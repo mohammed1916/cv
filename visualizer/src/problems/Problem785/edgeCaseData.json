@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem785",
+  "number": "785",
+  "approaches": [
+    { "id": "main", "name": "BFS two-colouring", "isMain": true }
+  ],
+  "tags": ["Isolated Node", "Disconnected Parts", "Odd Cycle", "Even Cycle"],
+  "cases": [
+    {
+      "id": "req-isolated",
+      "title": "A single node with no edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated Node",
+      "derivationTrace": "Requirement: the graph may have one node and no edges, which is trivially bipartite",
+      "inputExample": "[[]]",
+      "description": "There is nothing to colour against, so the single node gets one colour and the answer is true.",
+      "testCriteria": "The solver must return true.",
+      "patterns": ["two-colouring", "isolated-start"]
+    },
+    {
+      "id": "req-disconnected",
+      "title": "Several components must each be coloured",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disconnected Parts",
+      "derivationTrace": "Requirement: the graph may be disconnected, so every component needs its own BFS start",
+      "inputExample": "[[1],[0],[3],[2]]",
+      "description": "Two separate edges are each bipartite, but a search started from one node never reaches the other edge.",
+      "testCriteria": "The solver must return true after colouring both components.",
+      "patterns": ["two-colouring", "component-loop"]
+    },
+    {
+      "id": "strat-odd",
+      "title": "A triangle is an odd cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Cycle",
+      "derivationTrace": "Strategy: an edge between two nodes of the same colour proves an odd cycle, so the graph is not bipartite",
+      "inputExample": "[[1,2],[0,2],[0,1]]",
+      "description": "Three mutually connected nodes cannot be split into two colour classes without one edge joining equal colours.",
+      "testCriteria": "The solver must return false on the first conflicting edge.",
+      "patterns": ["two-colouring", "odd-cycle"]
+    },
+    {
+      "id": "strat-even",
+      "title": "A four-cycle alternates cleanly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even Cycle",
+      "derivationTrace": "Strategy: an even cycle lets colours alternate all the way round, so no conflict appears",
+      "inputExample": "[[1,3],[0,2],[1,3],[0,2]]",
+      "description": "The four nodes split into two alternating colour classes, and every edge joins them.",
+      "testCriteria": "The solver must return true.",
+      "patterns": ["two-colouring", "even-cycle"]
+    }
+  ]
+}

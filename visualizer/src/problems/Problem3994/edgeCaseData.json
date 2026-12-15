@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3994",
+  "number": "3994",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count crossings between bands",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ordered",
+    "Reverse",
+    "Single band",
+    "Duplicates",
+    "Band boundaries"
+  ],
+  "cases": [
+    {
+      "id": "req-ordered",
+      "title": "Already in band order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordered",
+      "derivationTrace": "Values already sorted by band need no swaps",
+      "inputExample": "{\"nums\":[1,2,3,4],\"a\":2,\"b\":3}",
+      "description": "Each value has no earlier value from a higher band, so the count stays at zero.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "already-ordered"
+      ]
+    },
+    {
+      "id": "req-reverse",
+      "title": "Reversed bands",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reverse",
+      "derivationTrace": "A reversed run crosses every pair of different bands",
+      "inputExample": "{\"nums\":[5,4,3,2,1],\"a\":2,\"b\":4}",
+      "description": "The count of cross-band pairs is the answer, so reversed input is a strong check.",
+      "testCriteria": "The answer must count every pair that must cross.",
+      "patterns": [
+        "cross-band-count",
+        "reversal"
+      ]
+    },
+    {
+      "id": "req-single-band",
+      "title": "All values in the middle band",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single band",
+      "derivationTrace": "If all values are in one band, no value has to cross another band",
+      "inputExample": "{\"nums\":[3,3,3],\"a\":2,\"b\":4}",
+      "description": "Equal values in the middle band never need to pass each other.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "single-group"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Repeated values across bands",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Duplicates count as separate elements in the crossing total",
+      "inputExample": "{\"nums\":[6,1,6,1],\"a\":3,\"b\":5}",
+      "description": "Repeated values stress the counting of earlier elements.",
+      "testCriteria": "The answer must count each duplicate pair once.",
+      "patterns": [
+        "duplicates",
+        "counting"
+      ]
+    },
+    {
+      "id": "str-boundary",
+      "title": "Values equal to a and b",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Band boundaries",
+      "derivationTrace": "Values exactly equal to a and to b belong to the middle band",
+      "inputExample": "{\"nums\":[5,10,4,11],\"a\":5,\"b\":10}",
+      "description": "The boundary values sit in the middle band, so they must not be treated as outside it.",
+      "testCriteria": "The answer must treat the values equal to a and b as middle-band values.",
+      "patterns": [
+        "boundary-inclusion"
+      ]
+    }
+  ]
+}

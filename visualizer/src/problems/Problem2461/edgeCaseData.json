@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2461",
+  "number": "2461",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with a count map and distinct check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Full window",
+    "All distinct"
+  ],
+  "cases": [
+    {
+      "id": "req-full-length",
+      "title": "Window equal to the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full window",
+      "derivationTrace": "Requirement: k equal to the length leaves one window",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":3}",
+      "description": "There is only one window, so the answer is its sum if the values are distinct.",
+      "testCriteria": "The solver must handle a single window.",
+      "patterns": [
+        "sliding-window",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "req-no-distinct-window",
+      "title": "Every window repeats a value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: when all windows have duplicates, the answer is zero",
+      "inputExample": "{\"nums\":[4,4,4,4],\"k\":2}",
+      "description": "No window of length two has distinct values, so there is no valid answer.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "sliding-window",
+        "distinct-check"
+      ]
+    },
+    {
+      "id": "strat-window-slide",
+      "title": "Sliding removes the old value and keeps the count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All distinct",
+      "derivationTrace": "Strategy: when the window slides, the removed value must reduce its count correctly",
+      "inputExample": "{\"nums\":[1,2,1,3,4],\"k\":3}",
+      "description": "Repeated values appear again as they leave the window; a missed decrement would reject windows that are valid.",
+      "testCriteria": "The maximum must reflect windows whose values are all distinct.",
+      "patterns": [
+        "sliding-window",
+        "count-map"
+      ]
+    }
+  ]
+}

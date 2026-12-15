@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2410",
+  "number": "2410",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort both lists and match each trainer greedily",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unmatched",
+    "Ties",
+    "Ordering",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-all-too-weak",
+      "title": "Every trainer is weaker than every player",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unmatched",
+      "derivationTrace": "Requirement: a player needs a trainer at least as strong, so a weak field yields no pairs",
+      "inputExample": "{\"players\":[9,8,7],\"trainers\":[1,2]}",
+      "description": "No trainer can train any player in this roster.",
+      "testCriteria": "The solver must report zero matches and must not match anyone by accident.",
+      "patterns": [
+        "sorted-greedy-matching",
+        "no-match"
+      ]
+    },
+    {
+      "id": "str-equal-ability",
+      "title": "Equal abilities can be matched",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the matching rule uses less than or equal, so a trainer equal to a player counts",
+      "inputExample": "{\"players\":[4,4,6],\"trainers\":[4,6]}",
+      "description": "Equal ability values sit on both sides, which tests the inclusive comparison.",
+      "testCriteria": "The solver must count the equal pairs and not reject a trainer that matches exactly.",
+      "patterns": [
+        "sorted-greedy-matching",
+        "inclusive-comparison"
+      ]
+    },
+    {
+      "id": "str-skip-weak-trainer",
+      "title": "A weak trainer is skipped, not wasted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: a trainer that cannot reach the weakest unmatched player is passed over while stronger trainers still match",
+      "inputExample": "{\"players\":[5,10],\"trainers\":[1,6,12]}",
+      "description": "The first trainer is too weak, but the later trainers still reach both players.",
+      "testCriteria": "The solver must skip the weak trainer and match the remaining players in ascending order.",
+      "patterns": [
+        "sorted-greedy-matching",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-unsorted-input",
+      "title": "Input order must not matter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the lists arrive in any order, so the solution must sort before matching",
+      "inputExample": "{\"players\":[3,3,1,8],\"trainers\":[8,2,3,1,3]}",
+      "description": "Repeated abilities appear across unsorted lists.",
+      "testCriteria": "The answer must be the same as for the sorted lists, including repeated abilities.",
+      "patterns": [
+        "sorted-greedy-matching",
+        "order-independence"
+      ]
+    }
+  ]
+}

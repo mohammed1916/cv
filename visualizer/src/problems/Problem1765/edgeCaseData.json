@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1765",
+  "number": "1765",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Multi-source breadth-first search from water",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Breadth-First Search",
+    "Matrix"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single water cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Breadth-First Search",
+      "derivationTrace": "Requirement: one water cell is the only source",
+      "inputExample": "[[1,0],[0,0]]",
+      "description": "Distances spread from the single source.",
+      "testCriteria": "Heights must equal Manhattan distance from the water cell.",
+      "patterns": "multi-source-bfs"
+    },
+    {
+      "id": "strat-all",
+      "title": "Every cell is water",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Breadth-First Search",
+      "derivationTrace": "Strategy: all distances are zero when every cell is a source",
+      "inputExample": "[[0,0],[0,0]]",
+      "description": "No cell is farther than zero from water.",
+      "testCriteria": "Every height must be zero.",
+      "patterns": "multi-source-bfs"
+    },
+    {
+      "id": "strat-long",
+      "title": "One source in a long row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Breadth-First Search",
+      "derivationTrace": "Strategy: the frontier expands one layer per step",
+      "inputExample": "[[1,1,1,1,0]]",
+      "description": "Heights increase by one per layer away from the source.",
+      "testCriteria": "The visual must show layer-by-layer expansion.",
+      "patterns": "multi-source-bfs"
+    }
+  ]
+}

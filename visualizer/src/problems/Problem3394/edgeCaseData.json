@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3394",
+  "number": "3394",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort along an axis and merge overlapping spans",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Touching Edges",
+    "Single Group",
+    "Overlap Chain",
+    "Two Axes"
+  ],
+  "cases": [
+    {
+      "id": "req-touching",
+      "title": "Rectangles touching edge to edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching Edges",
+      "derivationTrace": "Requirement: a start equal to the running reach still starts a new section, so touching is a cut point",
+      "inputExample": "{\"n\":5,\"rectangles\":[[0,0,2,2],[2,0,4,2],[4,0,5,2]]}",
+      "description": "Two rectangles meeting exactly at a boundary can be separated by a cut.",
+      "testCriteria": "The trace shows a new group starting at the equal boundary.",
+      "patterns": [
+        "interval-merge",
+        "boundary-equal"
+      ]
+    },
+    {
+      "id": "req-one-group",
+      "title": "Everything overlaps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Group",
+      "derivationTrace": "Requirement: when all spans overlap there is only one group, so no pair of cuts exists",
+      "inputExample": "{\"n\":4,\"rectangles\":[[0,0,4,1],[1,0,3,1],[0,0,4,1]]}",
+      "description": "A single connected band cannot produce three separate sections.",
+      "testCriteria": "The group count stays at one and the answer is false.",
+      "patterns": [
+        "interval-merge",
+        "single-group"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "A long overlap chain merges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap Chain",
+      "derivationTrace": "Strategy: a later span can extend the reach of an earlier group, so the reach must take the maximum end",
+      "inputExample": "{\"n\":6,\"rectangles\":[[0,0,2,1],[1,0,3,1],[2,0,4,1],[3,0,5,1],[4,0,6,1]]}",
+      "description": "Each span overlaps the previous reach, and the reach must keep growing without starting a new group.",
+      "testCriteria": "The reach is updated with the larger end and the group count does not change.",
+      "patterns": [
+        "interval-merge",
+        "running-max"
+      ]
+    },
+    {
+      "id": "strat-axes",
+      "title": "Cuts along the other axis",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Axes",
+      "derivationTrace": "Strategy: the answer is true if either axis gives three groups, so both axes must be tried",
+      "inputExample": "{\"n\":5,\"rectangles\":[[0,0,5,1],[0,2,5,3],[0,4,5,5]]}",
+      "description": "The grid may be cuttable only along one axis, so the solver must check both.",
+      "testCriteria": "The trace shows the x check failing and the y check succeeding.",
+      "patterns": [
+        "interval-merge",
+        "both-axes"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2406",
+  "number": "2406",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by start, earliest-ending group",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identical",
+    "Shared Endpoint",
+    "Nested",
+    "Disjoint"
+  ],
+  "cases": [
+    {
+      "id": "req-same",
+      "title": "Identical intervals",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical",
+      "derivationTrace": "Requirement: intervals that are identical all overlap, so each needs its own group",
+      "inputExample": "{\"intervals\":[[2,4],[2,4],[2,4]]}",
+      "description": "Three copies of the same interval all share every point.",
+      "testCriteria": "The answer is three.",
+      "patterns": [
+        "sort-by-start",
+        "interval-overlap"
+      ]
+    },
+    {
+      "id": "str-endpoint",
+      "title": "Intervals share one endpoint",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Endpoint",
+      "derivationTrace": "Strategy: intervals are closed, so a shared endpoint is an overlap and forces a new group",
+      "inputExample": "{\"intervals\":[[1,3],[3,5]]}",
+      "description": "The point three belongs to both intervals.",
+      "testCriteria": "Shared endpoints count as overlap.",
+      "patterns": [
+        "sort-by-start",
+        "min-heap-ends"
+      ]
+    },
+    {
+      "id": "str-nested",
+      "title": "One interval contains several",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: a long interval must stay in its own group while short ones fit around it",
+      "inputExample": "{\"intervals\":[[1,10],[2,3],[4,5]]}",
+      "description": "The short intervals are disjoint from each other but all sit inside the long one.",
+      "testCriteria": "The group count equals the depth of the overlap.",
+      "patterns": [
+        "sort-by-start",
+        "min-heap-ends"
+      ]
+    },
+    {
+      "id": "str-disjoint",
+      "title": "No overlaps at all",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Disjoint",
+      "derivationTrace": "Strategy: when intervals are separated, a single group is enough",
+      "inputExample": "{\"intervals\":[[1,2],[3,4],[5,6]]}",
+      "description": "Each interval ends before the next starts.",
+      "testCriteria": "One group holds every interval.",
+      "patterns": [
+        "sort-by-start",
+        "min-heap-ends"
+      ]
+    }
+  ]
+}

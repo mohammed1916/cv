@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem733",
+  "number": "733",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Flood fill DFS",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same colour",
+    "Start on edge",
+    "Four neighbours",
+    "Blocked region"
+  ],
+  "cases": [
+    {
+      "id": "req-same",
+      "title": "Same colour means no change",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same colour",
+      "derivationTrace": "Requirement: repainting a region with its own colour changes nothing",
+      "inputExample": "{\"image\":[[3,3],[3,0]],\"sr\":0,\"sc\":0,\"color\":3}",
+      "description": "Original case: the start pixel already has the target colour.",
+      "testCriteria": "The image must come back unchanged and no stack activity should occur.",
+      "patterns": [
+        "flood-fill-dfs",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-diagonal",
+      "title": "Diagonal pixels are not neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Four neighbours",
+      "derivationTrace": "Requirement: only the four orthogonal directions connect pixels",
+      "inputExample": "{\"image\":[[1,0],[0,1]],\"sr\":0,\"sc\":0,\"color\":4}",
+      "description": "Original case: the diagonal pixel has the old colour but is not connected.",
+      "testCriteria": "Only the start pixel becomes 4; the diagonal pixel must keep its colour.",
+      "patterns": [
+        "flood-fill-dfs",
+        "four-connectivity"
+      ]
+    },
+    {
+      "id": "strat-stack",
+      "title": "The stack repaints each connected pixel once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocked region",
+      "derivationTrace": "Strategy: the explicit stack holds painted cells until their neighbours are checked, and a painted cell is never pushed again",
+      "inputExample": "{\"image\":[[2,2,2],[2,9,2],[2,2,2]],\"sr\":0,\"sc\":0,\"color\":5}",
+      "description": "Original case: a single blocking pixel forces the fill to go around it.",
+      "testCriteria": "The fill must reach the far corner and leave the blocking pixel untouched.",
+      "patterns": [
+        "flood-fill-dfs",
+        "explicit-stack"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One pixel image",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start on edge",
+      "derivationTrace": "Requirement: the start pixel can be the only pixel",
+      "inputExample": "{\"image\":[[7]],\"sr\":0,\"sc\":0,\"color\":4}",
+      "description": "Original case: the start is on every edge at once.",
+      "testCriteria": "The single pixel must be repainted and no neighbour lookup can change anything else.",
+      "patterns": [
+        "flood-fill-dfs",
+        "boundary-check"
+      ]
+    }
+  ]
+}

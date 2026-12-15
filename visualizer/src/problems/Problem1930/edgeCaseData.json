@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1930",
+  "number": "1930",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Outer pair windows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeats",
+    "Distinct",
+    "Window"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Strings shorter than three letters cannot form a triple",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window",
+      "derivationTrace": "Requirement: a length-3 palindrome needs three positions, so short strings have none",
+      "inputExample": "ab",
+      "description": "Two letters cannot host an outer pair with a middle letter between them.",
+      "testCriteria": "The answer is zero, with no windows examined.",
+      "patterns": [
+        "length-guard"
+      ]
+    },
+    {
+      "id": "str-run",
+      "title": "One letter repeated gives a single palindrome",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: count distinct letters, not index pairs, so runs must not inflate the total",
+      "inputExample": "aaaaa",
+      "description": "Many index pairs produce the same palindrome. Each letter counts only once.",
+      "testCriteria": "Only the distinct palindrome of that letter is counted, however long the run is.",
+      "patterns": [
+        "outer-pair-window",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "str-spread",
+      "title": "Letters with no repeats between them",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window",
+      "derivationTrace": "Strategy: a letter needs a first and last occurrence with something between them",
+      "inputExample": "abcdefghijklmnopqrstuvwxyz",
+      "description": "Every letter occurs once, so no outer pair spans a middle letter.",
+      "testCriteria": "Every letter's first and last occurrence coincide, so no window contributes.",
+      "patterns": [
+        "outer-pair-window"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Interior letters that repeat inside a window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct",
+      "derivationTrace": "Strategy: between the first and last x, distinct letters are counted once each",
+      "inputExample": "xyzyxzx",
+      "description": "Inside the x window the letters y and z repeat; they should count once per outer letter.",
+      "testCriteria": "Duplicate middle letters within one window contribute once.",
+      "patterns": [
+        "outer-pair-window",
+        "distinct-count"
+      ]
+    }
+  ]
+}

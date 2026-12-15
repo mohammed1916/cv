@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2111",
+  "number": "2111",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Patience tails per residue class",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single class each",
+    "Whole array",
+    "Duplicates",
+    "Tails"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "k equals length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single class each",
+      "derivationTrace": "Requirement: every residue class has one position, so no comparison is needed",
+      "inputExample": "{\"arr\":[8,3,6],\"k\":3}",
+      "description": "Every residue class has one position, so no comparison is needed.",
+      "testCriteria": "The answer must report zero changes.",
+      "patterns": [
+        "residue-classes"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "k of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole array",
+      "derivationTrace": "Requirement: with k equal to one, the whole array must be non-decreasing, which makes this a single longest-subsequence problem",
+      "inputExample": "{\"arr\":[6,2,9,4],\"k\":1}",
+      "description": "With k equal to one, the whole array must be non-decreasing, which makes this a single longest-subsequence problem.",
+      "testCriteria": "The kept values must form a non-decreasing subsequence, and the changes are the rest.",
+      "patterns": [
+        "residue-classes",
+        "lis-tails"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Equal values in a class",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: equal values are allowed to stay, so the search must accept repeated tails",
+      "inputExample": "{\"arr\":[3,3,3,3],\"k\":2}",
+      "description": "Equal values are allowed to stay, so the search must accept repeated tails.",
+      "testCriteria": "No value should change because equal neighbours are non-decreasing.",
+      "patterns": [
+        "lis-tails"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Replacement of a tail",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tails",
+      "derivationTrace": "Strategy: the main approach longest kept subsequence in each class",
+      "inputExample": "{\"arr\":[5,1,4,2,6,3,9,7],\"k\":2}",
+      "description": "A later smaller value must replace an existing tail rather than extend the run.",
+      "testCriteria": "The trace must show a tail being lowered, and the count must match the class sizes minus kept values.",
+      "patterns": [
+        "lis-tails",
+        "binary-search-answer"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem267",
+  "number": "267",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtrack over half counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Impossible",
+    "Single Letter",
+    "Duplicate Avoidance",
+    "Middle Letter"
+  ],
+  "cases": [
+    {
+      "id": "req-impossible",
+      "title": "No palindrome can be built",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: more than one odd count means the answer set is empty",
+      "inputExample": "\"abc\"",
+      "description": "Three letters each appear once, so no palindrome is possible and the search should not start.",
+      "testCriteria": "The answer is an empty list.",
+      "patterns": [
+        "odd-count-check",
+        "early-rejection"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One letter is its own palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: a single letter is the middle of its own palindrome",
+      "inputExample": "\"z\"",
+      "description": "There is no left half to build, and the middle letter alone forms the result.",
+      "testCriteria": "The answer contains exactly the one letter.",
+      "patterns": [
+        "backtracking",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-dupes",
+      "title": "Repeated letters must not repeat results",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate Avoidance",
+      "derivationTrace": "Requirement: distinct palindromes are required, so swapping equal letters must not create a copy",
+      "inputExample": "\"aabb\"",
+      "description": "Both letters appear twice, so swapping the two copies of the same letter in the left half would repeat a result.",
+      "testCriteria": "Every returned palindrome is distinct.",
+      "patterns": [
+        "backtracking",
+        "dedupe-choices"
+      ]
+    },
+    {
+      "id": "strat-middle",
+      "title": "The odd letter becomes the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle Letter",
+      "derivationTrace": "Strategy: the single odd letter is kept aside as the middle, and the rest form the left half",
+      "inputExample": "\"aabbc\"",
+      "description": "The letter c has the only odd count, so it must sit in the middle while the left half is built from the remaining letters.",
+      "testCriteria": "Every returned palindrome has c in the middle position.",
+      "patterns": [
+        "backtracking",
+        "odd-middle"
+      ]
+    }
+  ]
+}

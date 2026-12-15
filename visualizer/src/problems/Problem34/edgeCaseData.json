@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem34",
+  "number": "34",
+  "approaches": [
+    {
+      "id": "two-binary-searches",
+      "name": "Two binary searches",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Absent",
+    "Run",
+    "Empty",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-absent-gap",
+      "title": "Target falls between two values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absent",
+      "derivationTrace": "Requirement: a missing target must return the absent pair",
+      "inputExample": "{\"nums\":[1,2,4,4,6],\"target\":3}",
+      "description": "The target lies between two present values, so neither search finds an exact match.",
+      "testCriteria": "The answer is the absent pair, and both searches end without matching.",
+      "patterns": [
+        "absent-value",
+        "leftmost-bound-search"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "Every value is the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Run",
+      "derivationTrace": "Requirement: a run that fills the whole list must start at the first index and end at the last",
+      "inputExample": "{\"nums\":[7,7,7,7],\"target\":7}",
+      "description": "The run covers the entire list, so both bounds are at the list ends.",
+      "testCriteria": "The answer spans from the first index to the last index of the list.",
+      "patterns": [
+        "leftmost-bound-search",
+        "rightmost-bound-search"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: a list with no values cannot contain the target",
+      "inputExample": "{\"nums\":[],\"target\":5}",
+      "description": "There is no index to test, so both searches must end immediately.",
+      "testCriteria": "The answer is the absent pair, and no index is read from the empty list.",
+      "patterns": [
+        "absent-value",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "req-duplicates-start",
+      "title": "Duplicates at the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the left search must not step below index zero when the run begins at the start",
+      "inputExample": "{\"nums\":[2,2,3,5,5,5,8],\"target\":2}",
+      "description": "The run begins at index zero, so the leftmost search has to stop at the first index.",
+      "testCriteria": "The answer begins at index zero and ends where the run stops, with no index below zero.",
+      "patterns": [
+        "leftmost-bound-search",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "strat-rightmost",
+      "title": "Rightmost search finds the end of a run",
+      "origin": "strategy",
+      "approach": "two-binary-searches",
+      "tag": "Run",
+      "derivationTrace": "Strategy: the second search finds the first value above the target, and one step back gives the last index",
+      "inputExample": "{\"nums\":[1,3,3,3,9],\"target\":3}",
+      "description": "The run sits in the middle of the list, so the last index is found by stepping back from the first larger value.",
+      "testCriteria": "The answer's last index is the end of the run, not the position of the first above-target value.",
+      "patterns": [
+        "rightmost-bound-search"
+      ]
+    }
+  ]
+}

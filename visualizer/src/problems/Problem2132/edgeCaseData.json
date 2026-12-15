@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2132",
+  "number": "2132",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums and difference grid",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Obstacles",
+    "Overlap",
+    "Tight fit"
+  ],
+  "cases": [
+    {
+      "id": "req-no-room",
+      "title": "A stamp larger than the grid places nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tight fit",
+      "derivationTrace": "Requirement: the stamp must fit fully inside the grid",
+      "inputExample": "{\"grid\":[[0,0],[0,0]],\"stampHeight\":3,\"stampWidth\":1}",
+      "description": "When no placement exists, any empty cell is uncovered, so the answer is false.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "req-all-filled",
+      "title": "A fully occupied grid needs no stamps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Obstacles",
+      "derivationTrace": "Requirement: occupied cells never need coverage",
+      "inputExample": "{\"grid\":[[1,1],[1,1]],\"stampHeight\":1,\"stampWidth\":1}",
+      "description": "With no empty cell, coverage is vacuously complete.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "str-overlap",
+      "title": "Overlapping legal stamps still cover the cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: a difference grid counts every legal placement, so overlaps add coverage without rejecting",
+      "inputExample": "{\"grid\":[[0,0,0],[0,1,0],[0,0,0]],\"stampHeight\":2,\"stampWidth\":2}",
+      "description": "Two placements share a cell, which is allowed, so the cell only needs positive coverage.",
+      "testCriteria": "Output is consistent with every empty cell having at least one legal placement over it.",
+      "patterns": [
+        "difference-array",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3193",
+  "number": "3193",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix inversion DP over requirements",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Conflict",
+    "Zero Count",
+    "Full Prefix",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "strat-prefix-dp",
+      "title": "Requirements tracked by prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: build the permutation one prefix at a time, keeping the inversion count required at each marked end",
+      "inputExample": "{\"n\":4,\"requirements\":[[0,0],[1,1],[2,0]]}",
+      "description": "Several requirements sit at different ends, so the test checks that each prefix is constrained independently.",
+      "testCriteria": "The solver must combine requirements across prefixes rather than checking only the final one.",
+      "patterns": [
+        "prefix-inversion-dp"
+      ]
+    },
+    {
+      "id": "req-conflict",
+      "title": "Two counts for the same end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Conflict",
+      "derivationTrace": "Requirement: one prefix cannot have two different inversion counts",
+      "inputExample": "{\"n\":4,\"requirements\":[[2,1],[2,2]]}",
+      "description": "The two requirements disagree at the same end, so no permutation qualifies.",
+      "testCriteria": "The solver must return zero for contradictory requirements.",
+      "patterns": [
+        "conflicting-requirements",
+        "prefix-inversion-dp"
+      ]
+    },
+    {
+      "id": "req-zero-count-full",
+      "title": "Whole array must be increasing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Count",
+      "derivationTrace": "Requirement: zero inversions over the full length forces the sorted order",
+      "inputExample": "{\"n\":5,\"requirements\":[[4,0]]}",
+      "description": "With zero inversions over the full prefix, only one permutation fits.",
+      "testCriteria": "The answer must reflect the single valid arrangement.",
+      "patterns": [
+        "prefix-inversion-dp",
+        "zero-cost-check"
+      ]
+    },
+    {
+      "id": "req-maximum-count",
+      "title": "Maximum inversions at the last end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Prefix",
+      "derivationTrace": "Requirement: a prefix of length three can hold at most three inversions, which only the reversed order reaches",
+      "inputExample": "{\"n\":3,\"requirements\":[[2,3]]}",
+      "description": "The count sits at the largest value any prefix allows, so only the reverse order qualifies.",
+      "testCriteria": "The solver must stay within the limit and find the single arrangement that reaches it.",
+      "patterns": [
+        "prefix-inversion-dp",
+        "boundary-index"
+      ]
+    }
+  ]
+}

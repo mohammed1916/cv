@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1324",
+  "number": "1324",
+  "approaches": [
+    { "id": "main", "name": "Build rows by column index", "isMain": true }
+  ],
+  "tags": ["Single word", "Short word padding", "Trailing spaces"],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "One word stacks into one column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: a sentence can be one word, and then each row holds one letter",
+      "inputExample": "{\"s\":\"Z\"}",
+      "description": "With one letter the row count is one, which checks the smallest output.",
+      "testCriteria": "The answer is a single row with the letter Z.",
+      "patterns": ["column-read", "single-word"]
+    },
+    {
+      "id": "req-two-equal-words",
+      "title": "Two words of equal length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: each row reads the same index from every word, so equal lengths need no padding",
+      "inputExample": "{\"s\":\"CAT SAT\"}",
+      "description": "Two three-letter words read down the columns to make three rows of two letters each.",
+      "testCriteria": "The answer is CS, AA and TT in that order.",
+      "patterns": ["column-read", "equal-length-words"]
+    },
+    {
+      "id": "req-short-word-padding",
+      "title": "A shorter word leaves a gap, and trailing spaces go",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short word padding",
+      "derivationTrace": "Requirement: a shorter word has no letter at later rows, so a space is put there, and trailing spaces are removed",
+      "inputExample": "{\"s\":\"AB CDEF\"}",
+      "description": "The first word stops at row one, so its row-two slot is a space, and the lower rows keep a leading space because the second word is longer.",
+      "testCriteria": "The answer is AC, BD, then a row with a leading space and E, then a row with a leading space and F.",
+      "patterns": ["column-read", "pad-short-words", "trim-trailing-spaces"]
+    },
+    {
+      "id": "strat-width-rows",
+      "title": "The longest word sets the row count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trailing spaces",
+      "derivationTrace": "Strategy: the number of rows equals the length of the longest word, so the outer loop runs that many times",
+      "inputExample": "{\"s\":\"HI MOM ALPHABET\"}",
+      "description": "A long last word means the row count is set by that word alone, while the short words contribute spaces to the lower rows.",
+      "testCriteria": "The number of rows equals the length of ALPHABET, which is eight, and the trailing spaces in the lower rows are removed.",
+      "patterns": ["column-read", "longest-word-sets-rows"]
+    }
+  ]
+}

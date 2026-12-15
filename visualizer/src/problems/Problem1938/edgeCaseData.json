@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1938",
+  "number": "1938",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Path trie with greedy bits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Root path",
+    "Bits",
+    "Queries"
+  ],
+  "cases": [
+    {
+      "id": "req-root-only",
+      "title": "A query on the root sees only its own value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root path",
+      "derivationTrace": "Requirement: the path includes the node itself, so the root's path is just the root",
+      "inputExample": "{\"parents\":[-1],\"queries\":[[0,0]]}",
+      "description": "The only path is the root, and the answer uses its label alone.",
+      "testCriteria": "The answer is the XOR of the query value with the root label.",
+      "patterns": [
+        "root-path"
+      ]
+    },
+    {
+      "id": "str-self",
+      "title": "A query whose best label is the node itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Root path",
+      "derivationTrace": "Strategy: the node's own label must be included in the candidate set",
+      "inputExample": "{\"parents\":[-1,0,0,2],\"queries\":[[3,1],[1,3]]}",
+      "description": "A path check that forgets the node itself gives a smaller answer.",
+      "testCriteria": "Each query considers labels from the node up to the root, including the node.",
+      "patterns": [
+        "root-path",
+        "trie-query"
+      ]
+    },
+    {
+      "id": "str-bits",
+      "title": "Queries that differ on the high bit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bits",
+      "derivationTrace": "Strategy: bit-by-bit lookup prefers the opposite bit when it exists on the path",
+      "inputExample": "{\"parents\":[-1,0,1,1],\"queries\":[[2,7],[3,0]]}",
+      "description": "High-bit differences decide the greedy choice before lower bits matter.",
+      "testCriteria": "The trie lookup chooses the opposite bit whenever a matching label exists.",
+      "patterns": [
+        "bit-greedy",
+        "trie-query"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2237",
+  "number": "2237",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Difference array then prefix sums of brightness",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Range",
+    "Clipping",
+    "Overlap",
+    "Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-lamp-at-edge",
+      "title": "Lamp at the street start",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Range",
+      "derivationTrace": "Requirement: a lamp at position zero covers only positions that exist",
+      "inputExample": "{\"n\":5,\"lights\":[[0,1]],\"requirement\":[1,1,0,0,0]}",
+      "description": "The lamp's range starts at the first position and reaches the second.",
+      "testCriteria": "The trace must show the start of the coverage at index zero.",
+      "patterns": [
+        "difference-array",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-zero-requirement",
+      "title": "Zero requirements are always met",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Requirement: a position with requirement zero needs no lamp",
+      "inputExample": "{\"n\":4,\"lights\":[[2,0]],\"requirement\":[0,0,0,0]}",
+      "description": "Every position has a zero requirement, so the count depends only on whether brightness is at least zero.",
+      "testCriteria": "The count must equal n, and the trace should show the comparison for each position.",
+      "patterns": [
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-overlap-sum",
+      "title": "Overlapping lamps add brightness",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: difference entries at the start and end of each lamp's range make overlaps add up",
+      "inputExample": "{\"n\":6,\"lights\":[[1,2],[3,1]],\"requirement\":[0,1,2,1,1,0]}",
+      "description": "Two lamps overlap at one position, so the brightness there is higher than either lamp alone.",
+      "testCriteria": "The trace must show the difference adds and removes for each lamp, and the final brightness must match the cumulative sums.",
+      "patterns": [
+        "difference-array",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-range-clipped",
+      "title": "Range beyond the street",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Clipping",
+      "derivationTrace": "Requirement: a lamp's range can extend past the street end, so coverage must be clipped",
+      "inputExample": "{\"n\":3,\"lights\":[[1,12]],\"requirement\":[1,1,1]}",
+      "description": "A large range from the middle lamp reaches past both ends.",
+      "testCriteria": "The coverage must stop at the street boundary, and no out-of-range index may be read.",
+      "patterns": [
+        "difference-array",
+        "bounds-clipping"
+      ]
+    }
+  ]
+}

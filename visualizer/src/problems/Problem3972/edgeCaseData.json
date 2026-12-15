@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3972",
+  "number": "3972",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit-compare subarray scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Negative sums",
+    "Zero sum",
+    "Digit reuse",
+    "Multi-digit sums"
+  ],
+  "cases": [
+    {
+      "id": "req-negative",
+      "title": "All sums negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative sums",
+      "derivationTrace": "Requirement: only positive sums are counted",
+      "inputExample": "{\"nums\":[-5,-5],\"x\":5}",
+      "description": "Every subarray sum is negative, so the count must be zero even though the digits match.",
+      "testCriteria": "Solver must not count negative sums.",
+      "patterns": [
+        "digit-match",
+        "positive-only"
+      ]
+    },
+    {
+      "id": "req-zero-sum",
+      "title": "Zero sum is excluded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero sum",
+      "derivationTrace": "Requirement: sums must be positive, so a zero total does not count",
+      "inputExample": "{\"nums\":[4,-4,4],\"x\":4}",
+      "description": "Some subarrays sum to 0, which fails the positive rule, while others sum to 4.",
+      "testCriteria": "Count must include only the positive sums.",
+      "patterns": [
+        "digit-match",
+        "positive-only"
+      ]
+    },
+    {
+      "id": "main-reuse",
+      "title": "Same element in several subarrays",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit reuse",
+      "derivationTrace": "Strategy: each start index can produce several matching subarrays",
+      "inputExample": "{\"nums\":[1,-1,11],\"x\":1}",
+      "description": "Different subarrays starting at the same index can match, so the scan must count each end separately.",
+      "testCriteria": "Solver total must match the brute-force count.",
+      "patterns": [
+        "prefix-sum",
+        "brute-force-extend"
+      ]
+    },
+    {
+      "id": "req-multi-digit",
+      "title": "Multi-digit sum ends differ",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Multi-digit sums",
+      "derivationTrace": "Requirement: values up to 9 in size can sum into multi-digit values",
+      "inputExample": "{\"nums\":[12],\"x\":1}",
+      "description": "The total 12 starts with 1 but ends with 2, so it does not count.",
+      "testCriteria": "Solver must read the full decimal sum.",
+      "patterns": [
+        "decimal-digits"
+      ]
+    }
+  ]
+}

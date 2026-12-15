@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem757",
+  "number": "757",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by end and keep the two latest points",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identical",
+    "Unit length",
+    "Nested",
+    "Greedy"
+  ],
+  "cases": [
+    {
+      "id": "req-identical-intervals",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical",
+      "derivationTrace": "Requirement: duplicate intervals still need two chosen points",
+      "inputExample": "[[1,3],[1,3],[1,3]]",
+      "description": "Three identical intervals share a whole range, so two points inside it suffice.",
+      "testCriteria": "The result is 2.",
+      "patterns": [
+        "greedy-interval-points"
+      ]
+    },
+    {
+      "id": "req-unit-length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unit length",
+      "derivationTrace": "Requirement: an interval of length one forces both chosen points to the same spot",
+      "inputExample": "[[2,2],[4,4]]",
+      "description": "Each interval has a single integer, so the points must be those two values.",
+      "testCriteria": "The result is 2.",
+      "patterns": [
+        "greedy-interval-points"
+      ]
+    },
+    {
+      "id": "str-main-nested",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: sorting by end keeps the latest right side first, so a nested interval adds its inner pair",
+      "inputExample": "[[1,5],[2,3],[3,4]]",
+      "description": "An inner interval forces points close to its right end, and the sort order handles that.",
+      "testCriteria": "The result is the number of points the greedy choice adds, checked against a minimal cover.",
+      "patterns": [
+        "greedy-interval-points",
+        "sorting"
+      ]
+    }
+  ]
+}

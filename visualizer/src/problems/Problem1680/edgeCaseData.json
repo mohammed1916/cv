@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1680",
+  "number": "1680",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running value shifted by each new width",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum",
+    "Width change",
+    "Upper limit"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "Concatenate only the number one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "With n equal to one, the only binary piece is 1",
+      "inputExample": "1",
+      "description": "The smallest legal n gives a result with no shifting, so the running value starts and ends at one.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "running-shift",
+        "minimal-input"
+      ]
+    },
+    {
+      "id": "req-power-of-two-width",
+      "title": "Width grows at a power of two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Width change",
+      "derivationTrace": "The binary width of the next number grows when the number reaches a power of two",
+      "inputExample": "4",
+      "description": "Appending 4 is the first time the width increases, so the shift must use the new width.",
+      "testCriteria": "The visual must show the width step at the new power and the running value matching the modular result.",
+      "patterns": [
+        "width-change",
+        "running-shift"
+      ]
+    },
+    {
+      "id": "strat-running-shift",
+      "title": "Shift by the width of each appended piece",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Width change",
+      "derivationTrace": "Each new number is appended by shifting the running value by its own bit width",
+      "inputExample": "7",
+      "description": "Several widths appear inside one run, which tests that the shift uses the width of each piece, not of the total.",
+      "testCriteria": "The answer must use the width of every appended number and reduce modulo the prime at each step.",
+      "patterns": [
+        "running-shift",
+        "modular-arithmetic"
+      ]
+    },
+    {
+      "id": "req-upper-limit",
+      "title": "Largest accepted n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper limit",
+      "derivationTrace": "The largest accepted input runs the full width sequence",
+      "inputExample": "60",
+      "description": "The biggest legal n checks that the modular reduction keeps the running value bounded.",
+      "testCriteria": "The answer must stay below the modulus and match a value reduced step by step.",
+      "patterns": [
+        "upper-bound",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

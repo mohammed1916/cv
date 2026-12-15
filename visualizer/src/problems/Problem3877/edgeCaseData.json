@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3877",
+  "number": "3877",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subset XOR reachability table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty subset",
+    "Unreachable target",
+    "Duplicates cancel",
+    "Keep everything"
+  ],
+  "cases": [
+    {
+      "id": "target-zero",
+      "title": "Target zero needs the empty subset",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty subset",
+      "derivationTrace": "Requirement: target 0 can be reached by keeping nothing, so every element may be removed",
+      "inputExample": "{\"nums\":[3,5],\"target\":0}",
+      "description": "The best answer keeps no element.",
+      "testCriteria": "The table must start with the empty subset at XOR 0.",
+      "patterns": [
+        "subset-xor-table",
+        "empty-subset"
+      ]
+    },
+    {
+      "id": "unreachable",
+      "title": "Target cannot be reached",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable target",
+      "derivationTrace": "Requirement: some targets have no subset with that XOR, so the answer is impossible",
+      "inputExample": "{\"nums\":[2,4],\"target\":1}",
+      "description": "Every subset XOR is even, so an odd target is never reached.",
+      "testCriteria": "The answer must signal impossibility.",
+      "patterns": [
+        "subset-xor-table",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "duplicates-cancel",
+      "title": "Repeated values cancel in XOR",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates cancel",
+      "derivationTrace": "Strategy: keeping two equal values gives XOR zero, so the table must track counts rather than sets alone",
+      "inputExample": "{\"nums\":[7,7,7],\"target\":7}",
+      "description": "Three equal values give XOR 7 only from an odd count of them.",
+      "testCriteria": "The table must keep the largest subset count per XOR value.",
+      "patterns": [
+        "subset-xor-table",
+        "count-maximisation"
+      ]
+    },
+    {
+      "id": "keep-everything",
+      "title": "Keeping every element is best",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Keep everything",
+      "derivationTrace": "Strategy: when the full XOR already equals the target, nothing is removed",
+      "inputExample": "{\"nums\":[1,2,4],\"target\":7}",
+      "description": "The full array already XORs to the target.",
+      "testCriteria": "The removal count must be zero.",
+      "patterns": [
+        "subset-xor-table",
+        "count-maximisation"
+      ]
+    }
+  ]
+}

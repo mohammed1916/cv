@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1142",
+  "number": "1142",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join and group in SQL",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty window",
+    "Distinct sessions",
+    "Rounding",
+    "Window edges"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-window",
+      "title": "Nobody is active in the window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty window",
+      "derivationTrace": "Requirement: with no active users the average must be zero, not an error",
+      "inputExample": "{\"activity\":[{\"user_id\":1,\"session_id\":1,\"activity_date\":\"2019-05-01\",\"activity_type\":\"open_session\"}]}",
+      "description": "The only row is outside the window, so there is no user to divide by.",
+      "testCriteria": "The visual must show the zero result and no division.",
+      "patterns": [
+        "sql-date-window",
+        "empty-aggregate"
+      ]
+    },
+    {
+      "id": "strat-distinct-sessions",
+      "title": "Same session for two users",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct sessions",
+      "derivationTrace": "Strategy: distinct sessions and distinct users are counted separately, so a shared session counts once in the numerator",
+      "inputExample": "{\"activity\":[{\"user_id\":1,\"session_id\":5,\"activity_date\":\"2019-07-01\",\"activity_type\":\"open_session\"},{\"user_id\":2,\"session_id\":5,\"activity_date\":\"2019-07-02\",\"activity_type\":\"open_session\"},{\"user_id\":2,\"session_id\":6,\"activity_date\":\"2019-07-03\",\"activity_type\":\"open_session\"}]}",
+      "description": "Session 5 is shared by two users and session 6 belongs to one of them.",
+      "testCriteria": "The visual must show three distinct session-user links but only two distinct sessions in the numerator.",
+      "patterns": [
+        "sql-date-window",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "strat-rounding-mean",
+      "title": "Mean needs rounding",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: the division happens after both distinct counts are known, then the result is rounded",
+      "inputExample": "{\"activity\":[{\"user_id\":1,\"session_id\":1,\"activity_date\":\"2019-07-01\",\"activity_type\":\"open_session\"},{\"user_id\":2,\"session_id\":2,\"activity_date\":\"2019-07-02\",\"activity_type\":\"open_session\"},{\"user_id\":2,\"session_id\":3,\"activity_date\":\"2019-07-03\",\"activity_type\":\"end_session\"}]}",
+      "description": "Three sessions over two users is not a whole number.",
+      "testCriteria": "The visual must show the unrounded quotient and the value after rounding.",
+      "patterns": [
+        "sql-date-window",
+        "rounding"
+      ]
+    },
+    {
+      "id": "req-window-edges",
+      "title": "Boundary days count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window edges",
+      "derivationTrace": "Requirement: the window includes the first and last day",
+      "inputExample": "{\"activity\":[{\"user_id\":1,\"session_id\":1,\"activity_date\":\"2019-06-28\",\"activity_type\":\"open_session\"},{\"user_id\":1,\"session_id\":2,\"activity_date\":\"2019-07-27\",\"activity_type\":\"open_session\"},{\"user_id\":2,\"session_id\":3,\"activity_date\":\"2019-07-28\",\"activity_type\":\"open_session\"}]}",
+      "description": "The two boundary rows count and the row after the end does not.",
+      "testCriteria": "The visual must show the boundary rows inside the window.",
+      "patterns": [
+        "sql-date-window",
+        "inclusive-bounds"
+      ]
+    }
+  ]
+}

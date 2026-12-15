@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem485",
+  "number": "485",
+  "approaches": [
+    { "id": "main", "name": "Single pass with a running count", "isMain": true }
+  ],
+  "tags": ["Reset", "Run", "Boundary", "Input format"],
+  "cases": [
+    {
+      "id": "req-no-ones",
+      "title": "No ones at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reset",
+      "derivationTrace": "Requirement: the array may contain only zeros, so no run ever starts",
+      "inputExample": "0,0,0",
+      "description": "Every zero resets the current run, so the best run never grows.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["running-count", "reset-on-zero"]
+    },
+    {
+      "id": "strat-run-end",
+      "title": "The best run ends at the last value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run",
+      "derivationTrace": "Strategy: the best run must be recorded even when no zero follows it",
+      "inputExample": "1,0,1,1",
+      "description": "The final run of two ones is the longest, and it ends at the array's end.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["running-count", "best-so-far"]
+    },
+    {
+      "id": "req-single",
+      "title": "A single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the array may have length one",
+      "inputExample": "1",
+      "description": "With one value, the run is either the value or nothing.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["running-count"]
+    },
+    {
+      "id": "req-separators",
+      "title": "Spaces as separators",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Input format",
+      "derivationTrace": "Visual rule: values may be separated by commas or by spaces",
+      "inputExample": "1 1  0 1",
+      "description": "A double space must not create an empty value.",
+      "testCriteria": "The answer is 2, read from the four values 1, 1, 0, 1.",
+      "patterns": ["input-parsing"]
+    }
+  ]
+}

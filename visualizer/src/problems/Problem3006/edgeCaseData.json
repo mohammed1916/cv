@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3006",
+  "number": "3006",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan each start of a and check a nearby start of b in a window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Edge Distance",
+    "Exact Match",
+    "No Match"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-k",
+      "title": "Distance zero only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Match",
+      "inputExample": "{\"s\":\"xaybz\",\"a\":\"a\",\"b\":\"b\",\"k\":0}",
+      "description": "With k equal to zero, b must start at the same position as a, which is impossible when the two strings differ.",
+      "testCriteria": "The result must be empty.",
+      "patterns": [
+        "window-scan",
+        "distance-check"
+      ]
+    },
+    {
+      "id": "strat-edge",
+      "title": "Match at the boundary of the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edge Distance",
+      "inputExample": "{\"s\":\"zaaqb\",\"a\":\"a\",\"b\":\"b\",\"k\":2}",
+      "description": "A b starting exactly k positions after an a is within range, which tests the inclusive distance rule.",
+      "testCriteria": "The output must include the start of a that has b exactly k positions away.",
+      "patterns": [
+        "window-scan",
+        "distance-check"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No b anywhere",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Match",
+      "inputExample": "{\"s\":\"aaaa\",\"a\":\"a\",\"b\":\"bb\",\"k\":5}",
+      "description": "When b never occurs, no index of a can qualify even when a appears many times.",
+      "testCriteria": "The result must be an empty list.",
+      "patterns": [
+        "window-scan"
+      ]
+    }
+  ]
+}

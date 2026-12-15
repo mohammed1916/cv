@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1424",
+  "number": "1424",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bucket cells by anti-diagonal",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ragged rows",
+    "Single row",
+    "Single column",
+    "Reverse each diagonal"
+  ],
+  "cases": [
+    {
+      "id": "req-ragged",
+      "title": "Rows of different lengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ragged rows",
+      "derivationTrace": "Requirement: rows may be shorter, so a diagonal can be missing cells",
+      "inputExample": "[[1, 2, 3], [4], [5, 6]]",
+      "description": "Original: short rows leave gaps in some diagonals.",
+      "testCriteria": "The output must list every value exactly once in diagonal order.",
+      "patterns": [
+        "anti-diagonal-buckets",
+        "ragged-input"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "Single row is read left to right in reverse diagonals",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: one row has one cell per diagonal",
+      "inputExample": "[[7, 8, 9]]",
+      "description": "Original: each diagonal holds one value, so the order is the row order.",
+      "testCriteria": "The output must be 7, 8, 9.",
+      "patterns": [
+        "anti-diagonal-buckets",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-single-column",
+      "title": "Single column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single column",
+      "derivationTrace": "Requirement: one column has one cell per diagonal, going down",
+      "inputExample": "[[1], [2], [3]]",
+      "description": "Original: moving down the column visits the diagonals in order.",
+      "testCriteria": "The output must be 1, 2, 3.",
+      "patterns": [
+        "anti-diagonal-buckets",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-reverse",
+      "title": "Each diagonal is read from the bottom up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reverse each diagonal",
+      "derivationTrace": "Strategy: within a diagonal, cells are emitted from the largest row index upwards",
+      "inputExample": "[[1, 2], [3, 4], [5, 6]]",
+      "description": "Original: the diagonal order reverses inside each bucket.",
+      "testCriteria": "The output must reverse the order inside every multi-cell diagonal.",
+      "patterns": [
+        "anti-diagonal-buckets",
+        "reverse-bucket"
+      ]
+    }
+  ]
+}

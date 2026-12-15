@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1634",
+  "number": "1634",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-pointer merge of term lists",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Side",
+    "Cancellation",
+    "Equal Powers",
+    "Constant Term"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "One polynomial is empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Side",
+      "derivationTrace": "Requirement: a polynomial may have no terms, so the other side is copied unchanged",
+      "inputExample": "{\"poly1\":[],\"poly2\":[[3,2],[1,0]]}",
+      "description": "With one side empty, the merge only copies the other list.",
+      "testCriteria": "The result matches the non-empty polynomial.",
+      "patterns": [
+        "two-pointer-merge",
+        "empty-input"
+      ]
+    },
+    {
+      "id": "req-constant",
+      "title": "Constants that cancel",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Constant Term",
+      "derivationTrace": "Requirement: terms with zero coefficient must be dropped from the result",
+      "inputExample": "{\"poly1\":[[7,0]],\"poly2\":[[-7,0]]}",
+      "description": "The only terms share power zero and sum to zero.",
+      "testCriteria": "The result has no terms.",
+      "patterns": [
+        "drop-zero-sum",
+        "constant-term"
+      ]
+    },
+    {
+      "id": "str-cancel",
+      "title": "Equal powers that cancel",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cancellation",
+      "derivationTrace": "Strategy: when two equal powers sum to zero, the term must be removed instead of stored",
+      "inputExample": "{\"poly1\":[[2,3],[5,1]],\"poly2\":[[-2,3],[4,0]]}",
+      "description": "The cubic terms cancel, leaving only the lower terms.",
+      "testCriteria": "Power three disappears from the output.",
+      "patterns": [
+        "two-pointer-merge",
+        "drop-zero-sum"
+      ]
+    },
+    {
+      "id": "str-equal",
+      "title": "Equal powers that add",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Powers",
+      "derivationTrace": "Strategy: when the pointers meet equal powers, their coefficients are added into one term",
+      "inputExample": "{\"poly1\":[[1,2],[1,1]],\"poly2\":[[1,2],[1,0]]}",
+      "description": "Both polynomials have a square term, which must merge into one.",
+      "testCriteria": "Only one term of power two remains, with the summed coefficient.",
+      "patterns": [
+        "two-pointer-merge",
+        "merge-equal-powers"
+      ]
+    }
+  ]
+}

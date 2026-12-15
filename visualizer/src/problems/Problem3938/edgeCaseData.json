@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3938",
+  "number": "3938",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Column-by-column state DP over exit points",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Row Path",
+    "Negative Values",
+    "Zero Grid"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "All zero cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Grid",
+      "derivationTrace": "Requirement: cell values can be 0",
+      "inputExample": "[[0,0],[0,0]]",
+      "description": "The shared sum is zero for every path, so the answer must be zero.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "grid-dp"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Values",
+      "derivationTrace": "Requirement: values can be negative down to -100",
+      "inputExample": "[[-1,-2],[-3,-4]]",
+      "description": "A path with the least negative shared total must win, so maximisation must not default to zero.",
+      "testCriteria": "The answer must be the largest value among feasible paths, even if negative.",
+      "patterns": [
+        "grid-dp",
+        "maximize-negative"
+      ]
+    },
+    {
+      "id": "str-corner",
+      "title": "Path must end at the corner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Row Path",
+      "derivationTrace": "Strategy: the last column must end at the required corner state",
+      "inputExample": "[[1,2],[3,4]]",
+      "description": "The DP must require the final state to be the corner, so states that do not reach it cannot score.",
+      "testCriteria": "Answers must only come from states that end at the corner.",
+      "patterns": [
+        "grid-dp",
+        "state-transition"
+      ]
+    }
+  ]
+}

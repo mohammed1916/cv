@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem777",
+  "number": "777",
+  "approaches": [
+    { "id": "main", "name": "Two pointers over non-X letters", "isMain": true }
+  ],
+  "tags": ["Identical", "Wrong Direction", "Order Preserved", "Crossing Letters"],
+  "cases": [
+    {
+      "id": "req-same",
+      "title": "Identical strings need no moves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical",
+      "derivationTrace": "Requirement: zero swaps is allowed, so equal strings are always reachable",
+      "inputExample": "{\"start\":\"XL\",\"end\":\"XL\"}",
+      "description": "No swap is needed, so the answer is true.",
+      "testCriteria": "The solver must return true.",
+      "patterns": ["two-pointers", "letter-order"]
+    },
+    {
+      "id": "req-direction",
+      "title": "An L cannot move right",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrong Direction",
+      "derivationTrace": "Requirement: a swap XL to LX moves L left, and LX to XL is the only legal way to move L right",
+      "inputExample": "{\"start\":\"XL\",\"end\":\"LX\"}",
+      "description": "The L would have to move left, which is the reverse of the stated operation for this pair.",
+      "testCriteria": "The solver must return false.",
+      "patterns": ["two-pointers", "direction-check"]
+    },
+    {
+      "id": "strat-order",
+      "title": "Letters keep their relative order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order Preserved",
+      "derivationTrace": "Strategy: the L and R letters can only pass X, so their sequence never changes",
+      "inputExample": "{\"start\":\"RXXL\",\"end\":\"XXRL\"}",
+      "description": "The R moves right through two X cells, while the L stays put, so the letter sequence R then L is kept.",
+      "testCriteria": "The solver must return true by matching the two lists of letters in order.",
+      "patterns": ["two-pointers", "letter-order"]
+    },
+    {
+      "id": "strat-cross",
+      "title": "Letters cannot cross each other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Crossing Letters",
+      "derivationTrace": "Strategy: an R and an L never swap places, so the pair RL cannot become LR",
+      "inputExample": "{\"start\":\"RL\",\"end\":\"LR\"}",
+      "description": "Each R can only move right past X, and each L only left past X, so RL is locked in its order.",
+      "testCriteria": "The solver must return false when the letter order differs.",
+      "patterns": ["two-pointers", "letter-order"]
+    }
+  ]
+}

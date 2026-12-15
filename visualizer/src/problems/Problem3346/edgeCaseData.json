@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3346",
+  "number": "3346",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Candidate targets within k",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No operations",
+    "Zero range",
+    "Outside values",
+    "Operation cap"
+  ],
+  "cases": [
+    {
+      "id": "req-no-ops",
+      "title": "No operations allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No operations",
+      "derivationTrace": "Requirement: zero operations means only values already equal to the target count",
+      "inputExample": "{\"nums\":[1,2,2],\"k\":1,\"numOperations\":0}",
+      "description": "Without changes the best frequency is the largest number of equal values.",
+      "testCriteria": "The answer must equal the largest count of an existing value; the trace should show no operation spent.",
+      "patterns": [
+        "candidate-targets",
+        "operation-budget"
+      ]
+    },
+    {
+      "id": "req-zero-range",
+      "title": "Range of zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero range",
+      "derivationTrace": "Requirement: k equal to zero means a value can only match itself",
+      "inputExample": "{\"nums\":[3,3,5],\"k\":0,\"numOperations\":1}",
+      "description": "With no range, only equal values can be grouped, and the operation adds nothing.",
+      "testCriteria": "The trace must show candidates restricted to the values themselves.",
+      "patterns": [
+        "candidate-targets"
+      ]
+    },
+    {
+      "id": "str-outside-values",
+      "title": "Target not present in the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Outside values",
+      "derivationTrace": "Strategy: the best target may be a value that no element holds, reachable from two different numbers",
+      "inputExample": "{\"nums\":[1,10],\"k\":4,\"numOperations\":1}",
+      "description": "Targets between the two values are each within k of one or the other, so a new target can win.",
+      "testCriteria": "The trace must show targets outside the original values being considered.",
+      "patterns": [
+        "candidate-targets",
+        "range-coverage"
+      ]
+    },
+    {
+      "id": "str-operation-cap",
+      "title": "Operation count limits the gain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Operation cap",
+      "derivationTrace": "Strategy: a close cluster has more candidates than operations, so the budget caps the frequency",
+      "inputExample": "{\"nums\":[5,6,7,8],\"k\":2,\"numOperations\":2}",
+      "description": "Several elements are within range of one target, but only two can be changed.",
+      "testCriteria": "The trace must show the frequency computed as equal count plus the smaller of the budget and the remaining in-range count.",
+      "patterns": [
+        "candidate-targets",
+        "operation-budget"
+      ]
+    }
+  ]
+}

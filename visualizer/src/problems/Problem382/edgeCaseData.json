@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem382",
+  "number": "382",
+  "approaches": [
+    { "id": "main", "name": "Reservoir sampling", "isMain": true }
+  ],
+  "tags": ["Single Node", "Duplicates", "Negative", "Long List"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A list with one node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: the list has at least one node, so the only node is always the answer",
+      "inputExample": "{\"values\":[7]}",
+      "description": "With one node the first draw keeps it, and no later node can replace it.",
+      "testCriteria": "Every getRandom call returns the single value.",
+      "patterns": ["reservoir-sampling", "single-candidate"]
+    },
+    {
+      "id": "req-duplicate-values",
+      "title": "Equal values at different positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: each node is equally likely, even when two nodes hold the same value",
+      "inputExample": "{\"values\":[4,4,4,9]}",
+      "description": "Three nodes share a value, so the sampling must track positions rather than values.",
+      "testCriteria": "The chance of drawing value 4 is three times the chance of drawing 9, because the choice is made per node.",
+      "patterns": ["reservoir-sampling", "position-not-value"]
+    },
+    {
+      "id": "req-negative-values",
+      "title": "Negative values in the list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: node values can be negative, and the sampler must return them unchanged",
+      "inputExample": "{\"values\":[-3,0,-3,8]}",
+      "description": "The kept value is copied as-is, so the sign must not affect which node is kept.",
+      "testCriteria": "Returned values include the negative entries exactly as stored.",
+      "patterns": ["reservoir-sampling", "value-passthrough"]
+    },
+    {
+      "id": "strat-reservoir-replacement",
+      "title": "Replacement chance falls with each node",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long List",
+      "derivationTrace": "Strategy: the i-th node replaces the kept value with probability 1 over i, so the draw must use the running count",
+      "inputExample": "{\"values\":[1,2,3,4,5,6]}",
+      "description": "A fixed draw range would keep early nodes too often. The draw must grow with the node count.",
+      "testCriteria": "The draw for the i-th node is taken from 1 to i, and the replacement decision uses that count.",
+      "patterns": ["reservoir-sampling", "running-count-draw"]
+    }
+  ]
+}

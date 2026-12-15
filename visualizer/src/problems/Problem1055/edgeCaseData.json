@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1055",
+  "number": "1055",
+  "approaches": [
+    { "id": "main", "name": "Greedy subsequence matching", "isMain": true }
+  ],
+  "tags": ["Impossible letter", "Single piece", "Repeated letters", "Restart the source"],
+  "cases": [
+    {
+      "id": "req-impossible",
+      "title": "A target letter missing from the source",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible letter",
+      "derivationTrace": "Requirement: the answer is -1 when some target letter never appears in the source",
+      "inputExample": "{\"source\":\"abc\",\"target\":\"abd\"}",
+      "description": "The letter d is not in the source, so no number of subsequences can spell the target.",
+      "testCriteria": "The answer is -1.",
+      "patterns": ["greedy-subsequence", "impossible-check"]
+    },
+    {
+      "id": "req-one",
+      "title": "The source spells the target in one piece",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single piece",
+      "derivationTrace": "Requirement: when the target is a subsequence of the source, one piece is enough",
+      "inputExample": "{\"source\":\"abc\",\"target\":\"abc\"}",
+      "description": "Taking every letter of the source in order forms the target directly.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["greedy-subsequence", "single-pass"]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Repeated letters need a second pass",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: the first piece stops when the source runs out, so a repeated letter at the end of the target starts a new piece",
+      "inputExample": "{\"source\":\"aab\",\"target\":\"aaaa\"}",
+      "description": "The first piece matches two a letters, then the b cannot help. The second piece covers the last two a letters.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["greedy-subsequence", "restart-piece"]
+    },
+    {
+      "id": "strat-restart",
+      "title": "Target order forces many restarts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Restart the source",
+      "derivationTrace": "Strategy: the target runs against the source order, so each piece can take only one letter",
+      "inputExample": "{\"source\":\"abc\",\"target\":\"cbaa\"}",
+      "description": "Each letter of the target comes earlier in the source than the previous one, so every piece takes one letter until the last two a letters.",
+      "testCriteria": "The answer is 4.",
+      "patterns": ["greedy-subsequence", "restart-piece"]
+    }
+  ]
+}

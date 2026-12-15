@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2960",
+  "number": "2960",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left-to-right draining scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero battery",
+    "Cascading drain",
+    "Exact drain",
+    "Mixed values",
+    "Single device"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-battery",
+      "title": "Device already at zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero battery",
+      "derivationTrace": "Requirement: a device with zero percent is not tested",
+      "inputExample": "{\"batteryPercentages\":[0,5]}",
+      "description": "The first device is empty, so it is skipped and the second still counts only if it survives earlier drains.",
+      "testCriteria": "The solver must not test a device whose battery is zero.",
+      "patterns": [
+        "left-to-right-scan",
+        "drain-count"
+      ]
+    },
+    {
+      "id": "str-cascade",
+      "title": "Earlier test drains later devices",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cascading drain",
+      "derivationTrace": "Strategy: each tested device lowers every later device by one, so later decisions depend on the earlier ones",
+      "inputExample": "{\"batteryPercentages\":[3,0,1]}",
+      "description": "The first device is tested and drains the rest, changing whether later devices qualify.",
+      "testCriteria": "The solver must apply each drain before deciding the next device.",
+      "patterns": [
+        "left-to-right-scan",
+        "running-offset"
+      ]
+    },
+    {
+      "id": "req-exact-drain",
+      "title": "Battery meets the drain exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact drain",
+      "derivationTrace": "Requirement: a device is tested only while its battery stays above zero after earlier drains",
+      "inputExample": "{\"batteryPercentages\":[1,1,1,1]}",
+      "description": "Each device uses the drains from earlier tests, so only the first one can be tested.",
+      "testCriteria": "The solver must stop counting once the drain reaches zero.",
+      "patterns": [
+        "left-to-right-scan",
+        "running-offset"
+      ]
+    },
+    {
+      "id": "req-mixed-values",
+      "title": "Mixed values across the list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed values",
+      "derivationTrace": "Requirement: values can be any percentage from 0 to 100",
+      "inputExample": "{\"batteryPercentages\":[100,50,20,0,99]}",
+      "description": "Several values sit near the ends of the range, which changes the count as drains accumulate.",
+      "testCriteria": "The solver must handle full and empty batteries in the same list.",
+      "patterns": [
+        "left-to-right-scan",
+        "bounded-input"
+      ]
+    },
+    {
+      "id": "req-single-device",
+      "title": "Only one device",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single device",
+      "derivationTrace": "Requirement: a one-device list has no later devices to drain",
+      "inputExample": "{\"batteryPercentages\":[1]}",
+      "description": "With one device the test count is decided by its own battery alone.",
+      "testCriteria": "The solver must return the value for a single device.",
+      "patterns": [
+        "left-to-right-scan"
+      ]
+    }
+  ]
+}

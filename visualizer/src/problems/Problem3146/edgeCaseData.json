@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3146",
+  "number": "3146",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Index gap per character",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Shuffled",
+    "Reversed",
+    "Full alphabet",
+    "Index gaps"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: s can have length 1",
+      "inputExample": "{\"s\":\"a\",\"t\":\"a\"}",
+      "description": "One letter at the same index in both strings gives no difference.",
+      "testCriteria": "The answer should be zero.",
+      "patterns": [
+        "index-gap-sum"
+      ]
+    },
+    {
+      "id": "req-shuffled",
+      "title": "Shuffled letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shuffled",
+      "derivationTrace": "Requirement: t is a permutation of s, so letters can move far from their start",
+      "inputExample": "{\"s\":\"abcd\",\"t\":\"dbca\"}",
+      "description": "Every letter moves, and the gaps are not all the same size.",
+      "testCriteria": "The solver should add the absolute gap for each letter once.",
+      "patterns": [
+        "index-gap-sum"
+      ]
+    },
+    {
+      "id": "req-reversed",
+      "title": "Reversed order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reversed",
+      "derivationTrace": "Requirement: t can reverse s",
+      "inputExample": "{\"s\":\"abcde\",\"t\":\"edcba\"}",
+      "description": "Every letter moves to the mirrored position, which gives large gaps.",
+      "testCriteria": "The answer should reflect the total of every gap.",
+      "patterns": [
+        "index-gap-sum"
+      ]
+    },
+    {
+      "id": "req-full-alphabet",
+      "title": "All twenty-six letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full alphabet",
+      "derivationTrace": "Requirement: s can contain every lowercase letter",
+      "inputExample": "{\"s\":\"abcdefghijklmnopqrstuvwxyz\",\"t\":\"zyxwvutsrqponmlkjihgfedcba\"}",
+      "description": "Every letter is present once, so the sum covers the whole alphabet.",
+      "testCriteria": "The solver should handle every letter without skipping one.",
+      "patterns": [
+        "index-gap-sum"
+      ]
+    },
+    {
+      "id": "strat-index-gaps",
+      "title": "Absolute gaps per letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Index gaps",
+      "derivationTrace": "Strategy: the absolute index difference of each letter is added to the total",
+      "inputExample": "{\"s\":\"xyzw\",\"t\":\"wzyx\"}",
+      "description": "Four letters with different offsets check that the gaps are absolute.",
+      "testCriteria": "The trace should show the absolute gap for each letter.",
+      "patterns": [
+        "index-gap-sum"
+      ]
+    }
+  ]
+}

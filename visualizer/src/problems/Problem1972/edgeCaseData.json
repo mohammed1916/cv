@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1972",
+  "number": "1972",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-day first and last partner",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Call",
+    "Same Day",
+    "Both Directions"
+  ],
+  "cases": [
+    {
+      "id": "req-single-call",
+      "title": "One call is both first and last",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Call",
+      "derivationTrace": "Requirement: a user can have one call in a day, which is then both first and last",
+      "inputExample": "{\"Calls\":[{\"caller_id\":5,\"recipient_id\":6,\"call_time\":\"2022-03-01 08:00:00\"}]}",
+      "description": "Both people have one call that day, so the first and last partner are the same person.",
+      "testCriteria": "Both users must appear in the result.",
+      "patterns": [
+        "ordered-first-last",
+        "single-row-group"
+      ]
+    },
+    {
+      "id": "req-two-partners",
+      "title": "Different first and last partners",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Day",
+      "derivationTrace": "Requirement: a day can contain calls with several partners",
+      "inputExample": "{\"Calls\":[{\"caller_id\":1,\"recipient_id\":2,\"call_time\":\"2022-03-02 09:00:00\"},{\"caller_id\":1,\"recipient_id\":3,\"call_time\":\"2022-03-02 15:00:00\"}]}",
+      "description": "User 1 starts the day with partner 2 and ends it with partner 3, so the day fails the rule.",
+      "testCriteria": "User 1 must be excluded for that day.",
+      "patterns": [
+        "ordered-first-last",
+        "partner-mismatch"
+      ]
+    },
+    {
+      "id": "strat-both-legs",
+      "title": "Recipient side counts too",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both Directions",
+      "derivationTrace": "Strategy: every call is copied into a row for each participant",
+      "inputExample": "{\"Calls\":[{\"caller_id\":7,\"recipient_id\":8,\"call_time\":\"2022-03-03 07:00:00\"},{\"caller_id\":9,\"recipient_id\":8,\"call_time\":\"2022-03-03 19:00:00\"}]}",
+      "description": "User 8 is only ever a recipient, yet the rule still applies to the calls they receive.",
+      "testCriteria": "The recipient rows must be included when ranking calls for that user.",
+      "patterns": [
+        "union-legs",
+        "self-join-expansion"
+      ]
+    },
+    {
+      "id": "strat-per-day",
+      "title": "Same pair on different days",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same Day",
+      "derivationTrace": "Strategy: ranking restarts for each user and calendar day",
+      "inputExample": "{\"Calls\":[{\"caller_id\":4,\"recipient_id\":5,\"call_time\":\"2022-03-04 10:00:00\"},{\"caller_id\":4,\"recipient_id\":5,\"call_time\":\"2022-03-05 11:00:00\"},{\"caller_id\":4,\"recipient_id\":6,\"call_time\":\"2022-03-05 12:00:00\"}]}",
+      "description": "Ranking uses the calendar day, so a partner repeated on another day does not carry over.",
+      "testCriteria": "The check must be made separately for each day, not across the whole history.",
+      "patterns": [
+        "partition-by-day",
+        "group-then-compare"
+      ]
+    }
+  ]
+}

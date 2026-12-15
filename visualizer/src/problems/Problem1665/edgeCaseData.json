@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1665",
+  "number": "1665",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by slack then greedy",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Slack",
+    "Equal Slack",
+    "Tight Start"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-slack",
+      "title": "Single task with no slack",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Slack",
+      "derivationTrace": "Requirement: when actual equals minimum, the task needs exactly its minimum energy",
+      "inputExample": "{\"tasks\":[[3,3]]}",
+      "description": "The only task starts with no surplus energy, so the answer is its minimum.",
+      "testCriteria": "The answer must be three.",
+      "patterns": [
+        "sorting",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-equal-slack",
+      "title": "Tasks with equal slack",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Slack",
+      "derivationTrace": "Requirement: when two tasks have equal slack, their order does not change the answer",
+      "inputExample": "{\"tasks\":[[2,5],[4,7]]}",
+      "description": "Both tasks have slack three, so the sort tie must still produce the minimum.",
+      "testCriteria": "The answer must match the greedy result for either tie order.",
+      "patterns": [
+        "sorting",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "st-slack-order",
+      "title": "Largest slack goes last",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tight Start",
+      "derivationTrace": "Strategy: sort by slack descending, so tight starts that need energy come first",
+      "inputExample": "{\"tasks\":[[1,10],[9,10],[5,6]]}",
+      "description": "The task with the largest slack is last in the order, so it does not force a high starting energy.",
+      "testCriteria": "The starting energy must be the maximum of spent plus minimum over the sorted order.",
+      "patterns": [
+        "sorting",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "st-zero-first",
+      "title": "Zero slack task after a loose one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tight Start",
+      "derivationTrace": "Strategy: a zero-slack task with a large actual cost must still be handled before the loose one",
+      "inputExample": "{\"tasks\":[[5,5],[1,3]]}",
+      "description": "Slack zero and slack two are both present, so ordering by slack changes the peak.",
+      "testCriteria": "The solver must not simply sort by actual cost.",
+      "patterns": [
+        "sorting",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2600",
+  "number": "2600",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fill picks in value order with min",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero picks",
+    "Only ones",
+    "Negatives forced",
+    "Full take"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-k",
+      "title": "No picks at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero picks",
+      "derivationTrace": "Requirement: k may be zero, so the sum must be zero",
+      "inputExample": "{\"numOnes\":2,\"numZeros\":2,\"numNegOnes\":2,\"k\":0}",
+      "description": "The picks are empty.",
+      "testCriteria": "The total must be zero.",
+      "patterns": [
+        "greedy-group-order",
+        "min-cap"
+      ]
+    },
+    {
+      "id": "req-ones",
+      "title": "Picks all come from ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Only ones",
+      "derivationTrace": "Requirement: when k is at most the number of ones, only ones are taken",
+      "inputExample": "{\"numOnes\":6,\"numZeros\":1,\"numNegOnes\":4,\"k\":3}",
+      "description": "The picks are fully inside the group of +1 values.",
+      "testCriteria": "The total must equal k.",
+      "patterns": [
+        "greedy-group-order",
+        "min-cap"
+      ]
+    },
+    {
+      "id": "strat-neg",
+      "title": "Picks spill into negatives",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives forced",
+      "derivationTrace": "Strategy: after ones and zeros are exhausted, the remaining picks must take -1 values",
+      "inputExample": "{\"numOnes\":2,\"numZeros\":3,\"numNegOnes\":4,\"k\":8}",
+      "description": "The +1 and 0 groups are used up before the last picks take negative values.",
+      "testCriteria": "The total must subtract the forced negatives.",
+      "patterns": [
+        "greedy-group-order",
+        "min-cap"
+      ]
+    },
+    {
+      "id": "req-full",
+      "title": "Take every item",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full take",
+      "derivationTrace": "Requirement: k can equal the total count, so every item is taken",
+      "inputExample": "{\"numOnes\":1,\"numZeros\":1,\"numNegOnes\":1,\"k\":3}",
+      "description": "Every group is taken in full.",
+      "testCriteria": "The total must be the sum of all values.",
+      "patterns": [
+        "greedy-group-order"
+      ]
+    }
+  ]
+}

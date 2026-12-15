@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2612",
+  "number": "2612",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first search over reachable positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Banned",
+    "Window",
+    "Reachability"
+  ],
+  "cases": [
+    {
+      "id": "req-banned-neighbour",
+      "title": "Banned position beside the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Banned",
+      "derivationTrace": "Requirement: banned positions can never be entered, even when they sit inside the window",
+      "inputExample": "{\"n\":4,\"p\":0,\"banned\":[1],\"k\":2}",
+      "description": "A banned neighbour blocks the only short move, so some targets stay unreachable.",
+      "testCriteria": "The visual must show banned cells as blocked and skipped in the search.",
+      "patterns": [
+        "blocked-cells"
+      ]
+    },
+    {
+      "id": "req-window-one",
+      "title": "Window of length one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window",
+      "derivationTrace": "Requirement: a window of length one allows only the position itself",
+      "inputExample": "{\"n\":3,\"p\":1,\"banned\":[],\"k\":1}",
+      "description": "With a length of one, no reverse operation moves the marker.",
+      "testCriteria": "The visual must show every other position unreached.",
+      "patterns": [
+        "boundary-k"
+      ]
+    },
+    {
+      "id": "str-sorted-unvisited",
+      "title": "Unvisited positions by parity class",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reachability",
+      "derivationTrace": "Strategy: positions in one parity class can be scanned with a sorted structure so each is visited once",
+      "inputExample": "{\"n\":5,\"p\":2,\"banned\":[0,4],\"k\":3}",
+      "description": "Each reachable target is taken from the sorted unvisited set, so later searches skip finished positions.",
+      "testCriteria": "The solver must show queue expansion and unvisited removal, with banned positions never added.",
+      "patterns": [
+        "bfs-reachability",
+        "sorted-set-unvisited"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3633",
+  "number": "3633",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair enumeration with both ride orders",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single pair",
+    "Order matters",
+    "Waiting",
+    "Equal rides"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One land and one water ride",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pair",
+      "derivationTrace": "Requirement: the only pair has two possible orders",
+      "inputExample": "{\"landStartTime\":[2],\"landDuration\":[3],\"waterStartTime\":[1],\"waterDuration\":[4]}",
+      "description": "With one ride of each kind, the answer is the better of two orders.",
+      "testCriteria": "The answer must compare both orders for the single pair.",
+      "patterns": [
+        "pair-enumeration",
+        "both-orders"
+      ]
+    },
+    {
+      "id": "strat-order-matters",
+      "title": "Order changes the finish",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order matters",
+      "derivationTrace": "Strategy: the two orders give different finishes here",
+      "inputExample": "{\"landStartTime\":[5],\"landDuration\":[1],\"waterStartTime\":[1],\"waterDuration\":[2]}",
+      "description": "Water-first finishes earlier than land-first, so the order test decides the answer.",
+      "testCriteria": "The solver must keep the earlier of the two orders.",
+      "patterns": [
+        "both-orders"
+      ]
+    },
+    {
+      "id": "strat-waiting",
+      "title": "Second ride waits for the first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Waiting",
+      "derivationTrace": "Strategy: a ride cannot start before the other ends when it is taken second",
+      "inputExample": "{\"landStartTime\":[1,4],\"landDuration\":[2,1],\"waterStartTime\":[3],\"waterDuration\":[1]}",
+      "description": "The water ride opens while the land ride is still running, so some pairs must wait.",
+      "testCriteria": "The waiting time must be included when the second ride starts later than its opening.",
+      "patterns": [
+        "waiting-allowed",
+        "pair-enumeration"
+      ]
+    },
+    {
+      "id": "req-equal-rides",
+      "title": "Two identical land rides",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal rides",
+      "derivationTrace": "Requirement: duplicate rides should give the same result and not change the minimum",
+      "inputExample": "{\"landStartTime\":[2,2],\"landDuration\":[3,3],\"waterStartTime\":[2],\"waterDuration\":[3]}",
+      "description": "Duplicate land rides give equal finishes for each pair.",
+      "testCriteria": "The answer must be the same as for one land ride.",
+      "patterns": [
+        "pair-enumeration"
+      ]
+    }
+  ]
+}

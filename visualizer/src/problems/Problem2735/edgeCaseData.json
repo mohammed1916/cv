@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2735",
+  "number": "2735",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rotation count with prefix minimum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single type",
+    "No rotation",
+    "Cheap rotation",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single-type",
+      "title": "One type needs no rotation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single type",
+      "derivationTrace": "Requirement: with one chocolate type the only choice is to buy it at its own index",
+      "inputExample": "{\"nums\": [5], \"x\": 3}",
+      "description": "There is nothing to rotate for, so the cost is the single price.",
+      "testCriteria": "The answer must show zero rotations and the single purchase.",
+      "patterns": [
+        "rotation-count"
+      ]
+    },
+    {
+      "id": "strategy-no-rotation",
+      "title": "Rotations too expensive to use",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No rotation",
+      "derivationTrace": "Strategy: a large rotation cost makes buying each type at its own index cheapest",
+      "inputExample": "{\"nums\": [9, 2, 7], \"x\": 1000}",
+      "description": "Any rotation costs more than the total savings, so the best plan uses zero rotations.",
+      "testCriteria": "The trace must consider zero rotations as the best option.",
+      "patterns": [
+        "rotation-count",
+        "prefix-minimum"
+      ]
+    },
+    {
+      "id": "strategy-cheap-rotation",
+      "title": "Cheap rotations let each type be bought from a cheaper index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cheap rotation",
+      "derivationTrace": "Strategy: with a small rotation cost, shifting once can reveal a cheaper price for a type",
+      "inputExample": "{\"nums\": [20, 1, 15], \"x\": 1}",
+      "description": "Rotating lets the second type be bought at a cheaper price.",
+      "testCriteria": "The trace must show the prefix minimum after each rotation.",
+      "patterns": [
+        "rotation-count",
+        "prefix-minimum"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal prices give equal results",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal prices make several rotation counts tie",
+      "inputExample": "{\"nums\": [4, 4, 4], \"x\": 2}",
+      "description": "Every rotation gives the same prices, so the tie has no effect on the cost.",
+      "testCriteria": "The answer must show that extra rotations do not lower the cost.",
+      "patterns": [
+        "rotation-count"
+      ]
+    }
+  ]
+}

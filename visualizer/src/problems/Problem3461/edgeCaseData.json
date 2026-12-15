@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3461",
+  "number": "3461",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Repeated neighbour sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shortest Input",
+    "Mod Wrap",
+    "Equal Result",
+    "Carry Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-shortest",
+      "title": "Shortest legal input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shortest Input",
+      "derivationTrace": "Requirement: the input has at least three digits, so one round runs",
+      "inputExample": "{\"s\":\"123\"}",
+      "description": "A single round leaves two digits to compare.",
+      "testCriteria": "Answer must compare the two survivors.",
+      "patterns": [
+        "minimal-input",
+        "reduction-round"
+      ]
+    },
+    {
+      "id": "req-mod-wrap",
+      "title": "Sums that wrap past ten",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mod Wrap",
+      "derivationTrace": "Requirement: each sum is taken modulo ten",
+      "inputExample": "{\"s\":\"9999\"}",
+      "description": "Each pair sums to eighteen, which becomes eight after the modulo.",
+      "testCriteria": "Answer must use the modulo result.",
+      "patterns": [
+        "mod-arithmetic"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal digits already",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Result",
+      "derivationTrace": "Requirement: the final pair must compare equal for a true answer",
+      "inputExample": "{\"s\":\"1111\"}",
+      "description": "Repeated digits reduce to a matching final pair.",
+      "testCriteria": "Answer must be true.",
+      "patterns": [
+        "final-compare"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "Long reduction chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry Chain",
+      "derivationTrace": "Strategy: each round drops one digit, so the chain length is the input length minus two",
+      "inputExample": "{\"s\":\"98765432\"}",
+      "description": "The chain runs through several rounds, and the final pair depends on every earlier round.",
+      "testCriteria": "Answer must reflect the full round-by-round reduction.",
+      "patterns": [
+        "reduction-round",
+        "mod-arithmetic"
+      ]
+    }
+  ]
+}

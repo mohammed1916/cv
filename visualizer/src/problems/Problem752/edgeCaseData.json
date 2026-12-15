@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem752",
+  "number": "752",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first search over lock states",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dead ends",
+    "Start blocked",
+    "Wrap",
+    "Target"
+  ],
+  "cases": [
+    {
+      "id": "req-start-dead",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dead ends",
+      "derivationTrace": "Requirement: the starting state must be checked against dead ends before searching",
+      "inputExample": "[[\"0000\"],\"1111\"]",
+      "description": "The start is itself a dead end, so no move is possible.",
+      "testCriteria": "The solver returns -1 immediately.",
+      "patterns": [
+        "bfs-shortest-path",
+        "blocked-states"
+      ]
+    },
+    {
+      "id": "req-target-is-start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target",
+      "derivationTrace": "Requirement: zero moves are needed when the target is already the start",
+      "inputExample": "[[],\"0000\"]",
+      "description": "The target equals the starting state with nothing blocked.",
+      "testCriteria": "The result is 0.",
+      "patterns": [
+        "bfs-shortest-path"
+      ]
+    },
+    {
+      "id": "str-main-wrap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap",
+      "derivationTrace": "Strategy: each wheel wraps 9 to 0 and 0 to 9, so one move can reach a far digit",
+      "inputExample": "[[],\"9000\"]",
+      "description": "The target is reachable by moving the first wheel backwards once across the wrap.",
+      "testCriteria": "The result is 1 because the wrap-around move is counted.",
+      "patterns": [
+        "bfs-shortest-path",
+        "wrap-around"
+      ]
+    },
+    {
+      "id": "str-main-target-dead",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Target",
+      "derivationTrace": "Strategy: a dead-end target can never be reached, so the queue runs out",
+      "inputExample": "[[\"1234\"],\"1234\"]",
+      "description": "The target is blocked, so the search must end with no path.",
+      "testCriteria": "The result is -1 after the queue empties.",
+      "patterns": [
+        "bfs-shortest-path",
+        "blocked-states"
+      ]
+    }
+  ]
+}

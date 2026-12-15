@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2091",
+  "number": "2091",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Three end-removal plans",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same side",
+    "Opposite sides",
+    "Mixed ends",
+    "Single element"
+  ],
+  "cases": [
+    {
+      "id": "strategy-same-side",
+      "title": "Both extremes removed from one end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same side",
+      "derivationTrace": "Strategy: removing through the farther extreme from one side covers both",
+      "inputExample": "{\"nums\":[2,9,4,1,6]}",
+      "description": "The minimum and maximum sit near one end, so one side's removal is cheapest.",
+      "testCriteria": "Check the reported deletion count equals the cheaper one-sided plan and the visual removes from that end only.",
+      "patterns": [
+        "three-plans",
+        "extreme-positions"
+      ]
+    },
+    {
+      "id": "strategy-opposite-ends",
+      "title": "Extremes at opposite ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Opposite sides",
+      "derivationTrace": "Strategy: a mixed plan removes one extreme from each end",
+      "inputExample": "{\"nums\":[1,5,7,8,3,9,2]}",
+      "description": "The minimum is near the left and the maximum near the right, so a mixed removal may beat either one-sided plan.",
+      "testCriteria": "The visual should show the mixed plan and the count should be the smallest of the three options.",
+      "patterns": [
+        "three-plans",
+        "mixed-ends"
+      ]
+    },
+    {
+      "id": "strategy-single-element",
+      "title": "Single element is both extremes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single element",
+      "derivationTrace": "Strategy: when min and max are the same element, one deletion suffices",
+      "inputExample": "{\"nums\":[4]}",
+      "description": "With one element, that element is both the minimum and maximum.",
+      "testCriteria": "The answer should be one deletion, and the visual should not double count it.",
+      "patterns": [
+        "three-plans",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-extremes-tied",
+      "title": "Repeated extreme values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed ends",
+      "derivationTrace": "Requirement: any one occurrence of the minimum and maximum is enough",
+      "inputExample": "{\"nums\":[3,1,3,1,8,3]}",
+      "description": "Duplicate minimum and maximum values should not change the minimum removal count.",
+      "testCriteria": "The visual should target one occurrence of each extreme and the count should match the cheapest plan.",
+      "patterns": [
+        "three-plans",
+        "extreme-positions"
+      ]
+    }
+  ]
+}

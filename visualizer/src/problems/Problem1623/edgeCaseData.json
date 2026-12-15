@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1623",
+  "number": "1623",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Triple join with id and name filters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shared id",
+    "Shared name",
+    "Distinct triple",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-distinct-ids",
+      "title": "Each member needs a different id",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct triple",
+      "derivationTrace": "Requirement: the three students must have three different ids, otherwise the triple is invalid",
+      "inputExample": "{\"SchoolA\":[{\"student_id\":1,\"student_name\":\"Mia\"}],\"SchoolB\":[{\"student_id\":1,\"student_name\":\"Noor\"}],\"SchoolC\":[{\"student_id\":3,\"student_name\":\"Oli\"}]}",
+      "description": "A shared id across two schools must remove the triple.",
+      "testCriteria": "The output must be empty because an id repeats.",
+      "patterns": [
+        "triple-join",
+        "id-filter"
+      ]
+    },
+    {
+      "id": "strat-shared-name",
+      "title": "Same name in two schools",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared name",
+      "derivationTrace": "Strategy: the name filter removes a triple whose names repeat, even when the ids differ",
+      "inputExample": "{\"SchoolA\":[{\"student_id\":1,\"student_name\":\"Pia\"}],\"SchoolB\":[{\"student_id\":2,\"student_name\":\"Pia\"}],\"SchoolC\":[{\"student_id\":3,\"student_name\":\"Quin\"}]}",
+      "description": "Different ids with one repeated name tests the second filter.",
+      "testCriteria": "The solver must exclude the triple because two names match.",
+      "patterns": [
+        "triple-join",
+        "name-filter"
+      ]
+    },
+    {
+      "id": "strat-all-valid",
+      "title": "Every combination passes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: all three lists contribute, and the result is sorted by the member ids",
+      "inputExample": "{\"SchoolA\":[{\"student_id\":5,\"student_name\":\"Rhea\"},{\"student_id\":2,\"student_name\":\"Sam\"}],\"SchoolB\":[{\"student_id\":7,\"student_name\":\"Tai\"}],\"SchoolC\":[{\"student_id\":4,\"student_name\":\"Uma\"}]}",
+      "description": "Two rows in one school show the sort order of the output.",
+      "testCriteria": "The result must list the valid triples in ascending order by member A, then B, then C.",
+      "patterns": [
+        "triple-join",
+        "sorted-output"
+      ]
+    },
+    {
+      "id": "req-one-row-each",
+      "title": "Smallest input with one row per school",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct triple",
+      "derivationTrace": "Requirement: each school needs at least one row, so the minimum input is one student per list",
+      "inputExample": "{\"SchoolA\":[{\"student_id\":1,\"student_name\":\"Vic\"}],\"SchoolB\":[{\"student_id\":2,\"student_name\":\"Wen\"}],\"SchoolC\":[{\"student_id\":3,\"student_name\":\"Xan\"}]}",
+      "description": "The smallest valid input checks that a single triple is formed.",
+      "testCriteria": "The answer must contain exactly one triple.",
+      "patterns": [
+        "triple-join",
+        "boundary-case"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2695",
+  "number": "2695",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "valueOf and toString on a wrapper",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty list",
+    "Negative values",
+    "Both conversions",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty list as one side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty list",
+      "derivationTrace": "Requirement: a wrapper can hold no items",
+      "inputExample": "{\"a\":[],\"b\":[5]}",
+      "description": "An empty wrapper contributes nothing to a sum and prints as an empty bracket pair.",
+      "testCriteria": "The empty side is treated as zero in addition and as an empty list when printed.",
+      "patterns": [
+        "coercion-hooks",
+        "wrapper-class"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values in both lists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: values can be negative, so the conversion must not drop signs",
+      "inputExample": "{\"a\":[-5,3],\"b\":[2,-10]}",
+      "description": "Both lists contain negative numbers, so the total must include their signs.",
+      "testCriteria": "The sum keeps every sign and the printed form keeps each negative value.",
+      "patterns": [
+        "coercion-hooks"
+      ]
+    },
+    {
+      "id": "strat-both-paths",
+      "title": "One object used in two conversions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both conversions",
+      "derivationTrace": "Strategy: valueOf serves addition and toString serves printing on the same object",
+      "inputExample": "{\"a\":[1,2,3],\"b\":[10]}",
+      "description": "The same wrapper is used in a numeric addition and in a string conversion, so both hooks must be checked on one object.",
+      "testCriteria": "The addition uses valueOf and the printed text uses toString for the same wrapper.",
+      "patterns": [
+        "coercion-hooks",
+        "wrapper-class"
+      ]
+    },
+    {
+      "id": "req-value-bounds",
+      "title": "Values at the input limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the visualization accepts values up to 1000 in magnitude and eight per list",
+      "inputExample": "{\"a\":[1000,-1000,0,7,8,9,10,11],\"b\":[1]}",
+      "description": "The largest allowed magnitude and the largest allowed list length appear together.",
+      "testCriteria": "The large values are not rounded or truncated in either conversion.",
+      "patterns": [
+        "bounds-check",
+        "coercion-hooks"
+      ]
+    }
+  ]
+}

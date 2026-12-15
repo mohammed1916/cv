@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1950",
+  "number": "1950",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack spans",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window length",
+    "Single element",
+    "Equal values",
+    "Dips"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One element gives one window length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the only window length is 1, so the answer is the element itself",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "A one-element array has exactly one window of length one.",
+      "testCriteria": "Solver must return the lone value for length one.",
+      "patterns": [
+        "window-length",
+        "degenerate-input"
+      ]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: every window of a given length has the same minimum when all values match",
+      "inputExample": "{\"nums\":[4,4,4,4]}",
+      "description": "Every window of every length has minimum four.",
+      "testCriteria": "Solver must not drift when stack pops contain equal values.",
+      "patterns": [
+        "monotonic-stack",
+        "equal-keys"
+      ]
+    },
+    {
+      "id": "strat-dip-spans",
+      "title": "A single dip limits many windows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dips",
+      "derivationTrace": "Strategy: the monotonic stack finds how far each value stays the minimum, so a deep dip caps long windows",
+      "inputExample": "{\"nums\":[5,1,4,2,6,3]}",
+      "description": "The value 1 is the minimum for a long span, while the surrounding peaks only cover short windows.",
+      "testCriteria": "Solver must compute the span of each value through the stack, not check every window.",
+      "patterns": [
+        "monotonic-stack",
+        "span-width"
+      ]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative values alongside positive ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dips",
+      "derivationTrace": "Requirement: the minimum can be negative, and the maximum-of-minimums can still be a positive value",
+      "inputExample": "{\"nums\":[-3,-1,-7,2]}",
+      "description": "Negatives set minimums for most windows while a positive value stands alone.",
+      "testCriteria": "Solver must keep signed comparisons and not clamp negatives to zero.",
+      "patterns": [
+        "monotonic-stack",
+        "signed-values"
+      ]
+    }
+  ]
+}

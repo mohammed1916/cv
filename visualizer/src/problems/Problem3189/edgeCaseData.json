@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3189",
+  "number": "3189",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort rows and columns separately",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shared Line",
+    "Sorted Order",
+    "Already Placed"
+  ],
+  "cases": [
+    {
+      "id": "req-shared-row",
+      "title": "Every rook in one row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared Line",
+      "derivationTrace": "Requirement: rows and columns can each be fixed on their own, so a shared row must still be spread across distinct target rows",
+      "inputExample": "{\"n\":3,\"rooks\":[[1,0],[1,1],[1,2]]}",
+      "description": "All rooks start in the same row, so the row sequence after sorting is constant and the cost comes entirely from spreading it.",
+      "testCriteria": "The result must reflect that each rook needs a different target row, while the column side is already in order.",
+      "patterns": [
+        "independent-axes",
+        "sorted-matching"
+      ]
+    },
+    {
+      "id": "strat-sort-match",
+      "title": "Unsorted rooks matched by rank",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted Order",
+      "derivationTrace": "Strategy: sort the rows, then pair the i-th smallest row with target row i",
+      "inputExample": "{\"n\":4,\"rooks\":[[3,3],[0,0],[2,1],[1,2]]}",
+      "description": "The input is out of order on both axes, so the test checks that sorting happens before the distance sum rather than comparing raw positions.",
+      "testCriteria": "The answer must come from ranked rows and ranked columns, not from the order the rooks were given.",
+      "patterns": [
+        "sort-then-match",
+        "sorted-matching"
+      ]
+    },
+    {
+      "id": "req-already-peaceful",
+      "title": "Board already peaceful",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Placed",
+      "derivationTrace": "Requirement: when every row and column holds exactly one rook, no move is needed",
+      "inputExample": "{\"n\":3,\"rooks\":[[0,2],[1,0],[2,1]]}",
+      "description": "Each row and each column has exactly one rook, so the sorted positions already equal their indices.",
+      "testCriteria": "The solver must report that the board needs no moves.",
+      "patterns": [
+        "zero-cost-check"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single rook on a one-cell board",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Placed",
+      "derivationTrace": "Requirement: the smallest board is 1 by 1, so the only rook is already in place",
+      "inputExample": "{\"n\":1,\"rooks\":[[0,0]]}",
+      "description": "The boundary case has one rook and one target, so the index arithmetic must not go out of range.",
+      "testCriteria": "The solver must handle a single rook without indexing past the board.",
+      "patterns": [
+        "zero-cost-check",
+        "boundary-index"
+      ]
+    }
+  ]
+}

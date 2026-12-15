@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2154",
+  "number": "2154",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Set lookup with doubling walk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Chain",
+    "Absent",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-absent",
+      "title": "Original value is absent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absent",
+      "derivationTrace": "Requirement: the starting value is not in the list, so no doubling happens",
+      "inputExample": "{\"nums\":[2,4,8],\"original\":3}",
+      "description": "The first lookup fails, so the chain must stop immediately without any doubling.",
+      "testCriteria": "No doubling happens, so the returned value must be the starting value.",
+      "patterns": [
+        "hash-set-lookup",
+        "doubling-chain"
+      ]
+    },
+    {
+      "id": "main-chain",
+      "title": "Long doubling chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: each doubled value must be found in the set before the next doubling, so a chain of present values is followed to the end",
+      "inputExample": "{\"nums\":[1,2,4,8,16],\"original\":1}",
+      "description": "The chain runs through every power of two present in the list and stops at the first gap.",
+      "testCriteria": "The chain must follow every doubled value present in the list and stop at the first missing one.",
+      "patterns": [
+        "hash-set-lookup",
+        "doubling-chain"
+      ]
+    },
+    {
+      "id": "main-dup",
+      "title": "Duplicates in the list do not change the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the set collapses repeated values, so a value listed several times behaves like a single member",
+      "inputExample": "{\"nums\":[3,3,6,6,6,12],\"original\":3}",
+      "description": "Repeated entries should not extend or shorten the chain.",
+      "testCriteria": "Repeated list entries must not change where the chain stops.",
+      "patterns": [
+        "hash-set-lookup",
+        "duplicate-collapse"
+      ]
+    }
+  ]
+}

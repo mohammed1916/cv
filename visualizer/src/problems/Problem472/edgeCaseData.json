@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem472",
+  "number": "472",
+  "approaches": [
+    { "id": "main", "name": "Word break per word", "isMain": true }
+  ],
+  "tags": ["Pieces", "Reuse", "Dead end", "Validation"],
+  "cases": [
+    {
+      "id": "req-whole-word",
+      "title": "A word cannot be its own piece",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pieces",
+      "derivationTrace": "Requirement: a concatenated word is built from at least two shorter listed words",
+      "inputExample": "[\"ab\",\"abab\",\"c\"]",
+      "description": "The word ab is listed, but it cannot be made from itself. Only abab qualifies, because it splits into two copies of ab.",
+      "testCriteria": "The output contains abab and not ab.",
+      "patterns": ["word-break", "exclude-self"]
+    },
+    {
+      "id": "strat-reuse",
+      "title": "A piece can be reused",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reuse",
+      "derivationTrace": "Strategy: the prefix table lets the same listed word fill several positions",
+      "inputExample": "[\"go\",\"gogo\",\"gogogo\"]",
+      "description": "gogogo is built from three uses of go, and gogo from two. Each check reuses the same piece.",
+      "testCriteria": "Both gogo and gogogo are reported, and go is not.",
+      "patterns": ["word-break", "dp-prefix", "hash-set-lookup"]
+    },
+    {
+      "id": "strat-dead-end",
+      "title": "A partial match is not enough",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dead end",
+      "derivationTrace": "Strategy: the prefix table must reach the full length, not just a long prefix",
+      "inputExample": "[\"cat\",\"dog\",\"catsdog\"]",
+      "description": "catsdog starts with listed pieces, but the piece cats is not listed, so the table stops before the end.",
+      "testCriteria": "The output is empty, because catsdog is not fully built.",
+      "patterns": ["word-break", "dp-prefix"]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Duplicate words are rejected",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Validation",
+      "derivationTrace": "Visual rule: each listed word appears once in the set",
+      "inputExample": "[\"x\",\"x\"]",
+      "description": "A repeated entry makes the input ambiguous for the displayed word set.",
+      "testCriteria": "The input is rejected with the uniqueness message.",
+      "patterns": ["input-validation"]
+    }
+  ]
+}

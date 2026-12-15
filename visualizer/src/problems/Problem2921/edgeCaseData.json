@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2921",
+  "number": "2921",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fenwick max trees over price ranks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Negative Profits",
+    "Middle Index",
+    "Too Few"
+  ],
+  "cases": [
+    {
+      "id": "req-too-few",
+      "title": "Fewer than three items give no triplet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too Few",
+      "derivationTrace": "Requirement: a triplet needs three indices, so two items cannot form one",
+      "inputExample": "{\"prices\":[1,2],\"profits\":[3,4]}",
+      "description": "No ordered triplet exists, so the search must end with nothing.",
+      "testCriteria": "The trace reports that no triplet is available.",
+      "patterns": [
+        "fenwick-max",
+        "no-solution-check"
+      ]
+    },
+    {
+      "id": "str-duplicate-prices",
+      "title": "Equal prices break the strict increase",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the price order must be strictly increasing, so equal prices cannot be neighbours in a triplet",
+      "inputExample": "{\"prices\":[2,2,3,4],\"profits\":[1,2,3,4]}",
+      "description": "The two prices of two cannot both appear in the triplet, so the rank structure must treat them as unrelated.",
+      "testCriteria": "The trace never pairs the two equal prices in one triplet.",
+      "patterns": [
+        "fenwick-max",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "str-negative-profits",
+      "title": "Negative profits still need a triplet",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Profits",
+      "derivationTrace": "Strategy: the answer is the best triplet even when every sum is negative",
+      "inputExample": "{\"prices\":[1,2,3],\"profits\":[-5,-1,-7]}",
+      "description": "Each option is negative, so the solver must still return the least negative triplet rather than skipping.",
+      "testCriteria": "The trace reports the largest of the available negative totals.",
+      "patterns": [
+        "fenwick-max",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "req-middle-partners",
+      "title": "Each middle index uses its best left and right partners",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Middle Index",
+      "derivationTrace": "Requirement: a triplet is fixed by its middle index, so the best left and right partners must be found for each middle",
+      "inputExample": "{\"prices\":[3,1,4,2,5],\"profits\":[2,7,1,6,3]}",
+      "description": "The middle index with the largest profit may not be the best choice, so every middle needs both sides checked.",
+      "testCriteria": "The trace finds left and right partners for at least two middle indices.",
+      "patterns": [
+        "fenwick-max",
+        "middle-index"
+      ]
+    }
+  ]
+}

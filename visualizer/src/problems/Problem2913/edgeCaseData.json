@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2913",
+  "number": "2913",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fix a start index and extend the end with a distinct set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeats",
+    "Single Element",
+    "Distinct Growth"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "A single element is one subarray",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: with one element there is exactly one subarray and one distinct value",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "The only subarray contributes one squared distinct count.",
+      "testCriteria": "The trace shows one start, one end and a distinct count of one.",
+      "patterns": [
+        "fixed-start-extension"
+      ]
+    },
+    {
+      "id": "str-repeat-no-growth",
+      "title": "A repeat does not raise the distinct count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the set absorbs a repeated value without growing, so the square stays constant",
+      "inputExample": "{\"nums\":[3,3,3]}",
+      "description": "Every subarray here has one distinct value, so each contributes one.",
+      "testCriteria": "The trace keeps the distinct count at one as the end index moves right.",
+      "patterns": [
+        "fixed-start-extension",
+        "distinct-set"
+      ]
+    },
+    {
+      "id": "str-new-value-growth",
+      "title": "A new value raises the square",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct Growth",
+      "derivationTrace": "Strategy: the distinct count grows only at the first occurrence of a value inside the current subarray",
+      "inputExample": "{\"nums\":[1,2,1,3]}",
+      "description": "The value 1 returns later, so the subarrays that contain it again keep their counts while a new value increases them.",
+      "testCriteria": "The trace shows the distinct count rising only when a value is first added.",
+      "patterns": [
+        "fixed-start-extension",
+        "distinct-set"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2336",
+  "number": "2336",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Counter plus min heap of returned numbers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicate Return",
+    "Already Available",
+    "Queue Order"
+  ],
+  "cases": [
+    {
+      "id": "req-return-before-pop",
+      "title": "Return a number before it is popped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Available",
+      "derivationTrace": "Requirement: adding a number that is still in the infinite set must not create a second copy",
+      "inputExample": "{\"operations\":[\"addBack\",\"popSmallest\",\"popSmallest\"],\"arguments\":[[3],[],[]]}",
+      "description": "Adding 3 while it is still in the infinite set should change nothing, so pops still return 1 then 2.",
+      "testCriteria": "The popped values should be 1 and 2, with no duplicate 3 jumping ahead.",
+      "patterns": [
+        "set-membership",
+        "counter-plus-heap"
+      ]
+    },
+    {
+      "id": "strat-returned-jumps",
+      "title": "A returned number jumps the queue",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Queue Order",
+      "derivationTrace": "Strategy: a returned number sits in the heap and beats the counter next time",
+      "inputExample": "{\"operations\":[\"popSmallest\",\"popSmallest\",\"addBack\",\"popSmallest\"],\"arguments\":[[],[],[2],[]]}",
+      "description": "After 1 and 2 are popped, returning 2 should make it the next value, ahead of the counter at 3.",
+      "testCriteria": "The third pop should return 2, not 3.",
+      "patterns": [
+        "counter-plus-heap",
+        "min-heap-priority"
+      ]
+    },
+    {
+      "id": "req-duplicate-return",
+      "title": "Same number returned twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate Return",
+      "derivationTrace": "Requirement: a number returned twice must be handed out only once more",
+      "inputExample": "{\"operations\":[\"popSmallest\",\"addBack\",\"addBack\",\"popSmallest\",\"popSmallest\"],\"arguments\":[[],[1],[1],[],[]]}",
+      "description": "Returning 1 twice after it was popped should not make it available twice.",
+      "testCriteria": "The pops should yield 1, then 1 once more, then 2. The second return must not add a third copy of 1.",
+      "patterns": [
+        "set-membership",
+        "no-duplicate-entries"
+      ]
+    }
+  ]
+}

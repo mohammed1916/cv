@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1433",
+  "number": "1433",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and compare",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal letters",
+    "Sorted order",
+    "Single letter"
+  ],
+  "cases": [
+    {
+      "id": "req-equal-letters",
+      "title": "Same letters in another order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal letters",
+      "derivationTrace": "Requirement: anagrams can break each other in both directions",
+      "inputExample": "{\"first\":\"abc\",\"second\":\"cba\"}",
+      "description": "The multiset of letters is identical, so every position compares equal in both directions.",
+      "testCriteria": "The solver returns true.",
+      "patterns": [
+        "sort-compare"
+      ]
+    },
+    {
+      "id": "str-one-direction-fails",
+      "title": "Sorted order must be checked in both directions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted order",
+      "derivationTrace": "Strategy: a pair may fail in one direction while the other direction holds",
+      "inputExample": "{\"first\":\"abe\",\"second\":\"acd\"}",
+      "description": "Sorting both strings gives positionwise pairs that do not dominate in one direction.",
+      "testCriteria": "The solver reports false, because neither direction dominates position by position.",
+      "patterns": [
+        "sort-compare",
+        "dominance-check"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "Single letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: strings of length one still compare the one position",
+      "inputExample": "{\"first\":\"a\",\"second\":\"b\"}",
+      "description": "A single position is enough to test the dominance in either direction.",
+      "testCriteria": "The answer matches the one-letter comparison.",
+      "patterns": [
+        "sort-compare"
+      ]
+    }
+  ]
+}

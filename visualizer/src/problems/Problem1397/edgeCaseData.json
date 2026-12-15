@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1397",
+  "number": "1397",
+  "approaches": [
+    { "id": "main", "name": "Digit DP with KMP automaton", "isMain": true }
+  ],
+  "tags": ["Forbidden Substring", "Equal Bounds", "Single Letter", "Overlapping Match"],
+  "cases": [
+    {
+      "id": "req-forbidden-in-range",
+      "title": "Every string in the range contains the forbidden letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Forbidden Substring",
+      "derivationTrace": "Requirement: the answer counts strings that do not contain evil at all",
+      "inputExample": "{\"n\":2,\"s1\":\"aa\",\"s2\":\"ab\",\"evil\":\"a\"}",
+      "description": "Both strings in the range begin with a, so both contain the forbidden single letter.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["digit-dp", "kmp-automaton"]
+    },
+    {
+      "id": "req-equal-bounds",
+      "title": "Equal bounds leave one candidate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Bounds",
+      "derivationTrace": "Requirement: s1 may equal s2, so the range may contain a single string",
+      "inputExample": "{\"n\":2,\"s1\":\"xy\",\"s2\":\"xy\",\"evil\":\"z\"}",
+      "description": "The range holds only xy, and it does not contain z, so it is good.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["digit-dp", "range-bounds"]
+    },
+    {
+      "id": "strategy-single-letter",
+      "title": "Excluding one letter from the full alphabet",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Letter",
+      "derivationTrace": "Strategy: the digit DP over one position should subtract the forbidden letter from the alphabet",
+      "inputExample": "{\"n\":1,\"s1\":\"a\",\"s2\":\"z\",\"evil\":\"m\"}",
+      "description": "All 26 letters lie in the range, and only m is forbidden.",
+      "testCriteria": "The answer is 25.",
+      "patterns": ["digit-dp", "kmp-automaton"]
+    },
+    {
+      "id": "strategy-overlap-match",
+      "title": "The forbidden string can match across overlapping states",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlapping Match",
+      "derivationTrace": "Strategy: the automaton must keep a partial match, and a repeated pattern can overlap itself",
+      "inputExample": "{\"n\":3,\"s1\":\"aaa\",\"s2\":\"aab\",\"evil\":\"aa\"}",
+      "description": "Both strings in the range contain aa, and the overlapping suffix must keep the automaton in a matched state rather than resetting to zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["digit-dp", "kmp-automaton"]
+    }
+  ]
+}

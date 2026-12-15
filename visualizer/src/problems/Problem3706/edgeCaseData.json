@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3706",
+  "number": "3706",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single sweep with earliest partner",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Equal",
+    "Late unlike"
+  ],
+  "cases": [
+    {
+      "id": "one",
+      "title": "One word has no pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: with one word there is no second index",
+      "inputExample": "[\"m\"]",
+      "description": "The sweep never starts, so the result is zero.",
+      "testCriteria": "The solver returns zero.",
+      "patterns": [
+        "earliest-partner"
+      ]
+    },
+    {
+      "id": "late",
+      "title": "The only unlike word is last",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late unlike",
+      "derivationTrace": "Strategy: a late unlike word is the earliest partner for every word that matches the first",
+      "inputExample": "[\"b\",\"b\",\"b\",\"c\"]",
+      "description": "Every earlier word matches the first, so the earliest unequal partner is index zero only for the last word.",
+      "testCriteria": "The trace shows the first unlike index and its distance to the last word.",
+      "patterns": [
+        "earliest-partner"
+      ]
+    },
+    {
+      "id": "equal",
+      "title": "All equal words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal",
+      "derivationTrace": "Requirement: equal words produce no pair",
+      "inputExample": "[\"k\",\"k\",\"k\"]",
+      "description": "No sweep position finds a partner, so the answer is zero.",
+      "testCriteria": "The trace shows every position skipped.",
+      "patterns": [
+        "earliest-partner"
+      ]
+    }
+  ]
+}

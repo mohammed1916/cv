@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1876",
+  "number": "1876",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding three-character window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeated Letter",
+    "Short String",
+    "Window Boundary"
+  ],
+  "cases": [
+    {
+      "id": "strat-window-check",
+      "title": "Each window is checked for three letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window Boundary",
+      "derivationTrace": "Visit every length-three window",
+      "inputExample": "\"xyzxy\"",
+      "description": "Every three-character window must be inspected, including the ones that touch the end.",
+      "testCriteria": "The count must include only windows whose three characters are all different, and the final boundary window must be considered.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-adjacent-repeat",
+      "title": "Adjacent repeats disqualify windows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Letter",
+      "derivationTrace": "Distinct count must be exactly three",
+      "inputExample": "\"aabbcc\"",
+      "description": "Some windows contain an adjacent repeat even though the whole string has three distinct letters.",
+      "testCriteria": "Windows containing a repeated letter must not count, even when the full string has more than three letters.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-short-string",
+      "title": "Short string has no window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short String",
+      "derivationTrace": "Requirement: no windows exist",
+      "inputExample": "\"ab\"",
+      "description": "A string shorter than three characters has no length-three substring.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-exact-three",
+      "title": "One window at the boundary counts once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window Boundary",
+      "derivationTrace": "Requirement: boundary counted exactly once",
+      "inputExample": "\"pqr\"",
+      "description": "The string is exactly one window.",
+      "testCriteria": "The count must be one, not zero or two.",
+      "patterns": [
+        "sliding-window"
+      ]
+    }
+  ]
+}

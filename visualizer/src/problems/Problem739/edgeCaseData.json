@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem739",
+  "number": "739",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic decreasing stack",
+      "isMain": true
+    },
+    {
+      "id": "nested",
+      "name": "Nested scan",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Equal temperatures",
+    "No warmer day",
+    "Strict warmer",
+    "Long run"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Equal temperatures are not warmer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal temperatures",
+      "derivationTrace": "Requirement: warmer means strictly higher",
+      "inputExample": "[44,44,44,45]",
+      "description": "Original case: a run of equal values ends with one warmer day.",
+      "testCriteria": "Equal days must not pop each other, so only the final warmer day resolves the earlier waits.",
+      "patterns": [
+        "monotonic-stack",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "req-never",
+      "title": "No warmer day ahead",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No warmer day",
+      "derivationTrace": "Requirement: days with no later warmer day keep 0",
+      "inputExample": "[90,80,70]",
+      "description": "Original case: the temperatures only fall.",
+      "testCriteria": "Every answer must stay 0 and the stack must still hold the days.",
+      "patterns": [
+        "monotonic-stack",
+        "no-answer"
+      ]
+    },
+    {
+      "id": "strat-main",
+      "title": "The stack resolves colder days in a burst",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strict warmer",
+      "derivationTrace": "Strategy: a warmer day pops every colder day on top of the stack, and each popped day receives its wait",
+      "inputExample": "[60,65,62,70,68,75]",
+      "description": "Original case: one warm day resolves several waiting days at once.",
+      "testCriteria": "The trace must show the stack popping more than one day at the same index.",
+      "patterns": [
+        "monotonic-stack",
+        "burst-pop"
+      ]
+    },
+    {
+      "id": "strat-nested",
+      "title": "The nested scan walks past colder days",
+      "origin": "strategy",
+      "approach": "nested",
+      "tag": "Long run",
+      "derivationTrace": "Strategy: for day 0, the nested scan walks forward past each colder day before finding the warmer one",
+      "inputExample": "[50,40,30,60]",
+      "description": "Original case: the first day must look past two colder days.",
+      "testCriteria": "The trace must show the forward scan for day 0 and the wait it finds.",
+      "patterns": [
+        "nested-scan",
+        "forward-search"
+      ]
+    }
+  ]
+}

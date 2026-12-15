@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1467",
+  "number": "1467",
+  "approaches": [
+    { "id": "main", "name": "Colour-by-colour DP", "isMain": true }
+  ],
+  "tags": ["Single balls", "Forced splits", "Dominant colour", "Symmetric boxes"],
+  "cases": [
+    {
+      "id": "req-single-balls",
+      "title": "One ball of each of two colours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single balls",
+      "derivationTrace": "Requirement: each box gets half of the balls, so with one of each colour every split leaves the boxes with one distinct colour each",
+      "inputExample": "[1,1]",
+      "description": "Whichever colour goes into the first box, both boxes end up with one distinct colour. The probability is certain.",
+      "testCriteria": "The output is 1.",
+      "patterns": ["colour-split-dp", "probability-count"]
+    },
+    {
+      "id": "req-forced-split",
+      "title": "Two colours that must divide evenly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Forced splits",
+      "derivationTrace": "Requirement: the two boxes must hold the same total, so each colour's contribution must add up to half",
+      "inputExample": "[2,2]",
+      "description": "Each box must hold exactly two balls. Several splits fail the equal-distinct-colour test, so the answer is a fraction below one.",
+      "testCriteria": "The output is strictly between zero and one.",
+      "patterns": ["colour-split-dp", "probability-count"]
+    },
+    {
+      "id": "req-dominant",
+      "title": "One colour dominates the count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dominant colour",
+      "derivationTrace": "Requirement: when one colour has many balls, its split still matters for the distinct-colour count",
+      "inputExample": "[6,2]",
+      "description": "The larger colour can be split unevenly, which changes which box has the second colour. The DP must count those splits in the same table.",
+      "testCriteria": "The output is a valid probability between zero and one.",
+      "patterns": ["colour-split-dp", "state-counts"]
+    },
+    {
+      "id": "strat-symmetric",
+      "title": "Three equal colour groups",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Symmetric boxes",
+      "derivationTrace": "Strategy: the table tracks balls in the first box and the distinct colours in each box, so symmetric swaps are counted correctly",
+      "inputExample": "[2,2,2]",
+      "description": "Three colours with equal counts create many symmetric splits. The state must keep the two distinct counts separate, not just their sum.",
+      "testCriteria": "The output is a valid probability, and the favourable count uses both boxes' distinct colour totals.",
+      "patterns": ["colour-split-dp", "state-counts"]
+    }
+  ]
+}

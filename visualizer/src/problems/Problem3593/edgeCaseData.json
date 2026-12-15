@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3593",
+  "number": "3593",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bottom-up lift count with the largest child total",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leaf",
+    "Star",
+    "Chain",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-two-nodes",
+      "title": "Two nodes make one leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaf",
+      "derivationTrace": "Requirement: the smallest tree has one parent with one leaf child, so no lift can be needed",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1]],\"cost\":[3,4]}",
+      "description": "The root has one child, so its target is that child total and nothing falls short.",
+      "testCriteria": "The leaf total must be set first and the root must add no lift.",
+      "patterns": [
+        "leaf-base",
+        "single-child"
+      ]
+    },
+    {
+      "id": "strat-star-lifts",
+      "title": "Several unequal children are lifted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "Strategy: every child below the largest total is counted once for that parent",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[0,2],[0,3]],\"cost\":[2,1,4,7]}",
+      "description": "Three leaves have different totals, so two of them fall short of the largest and each contributes one lift.",
+      "testCriteria": "The raised count must equal the number of children strictly below the largest total at the root.",
+      "patterns": [
+        "max-child-target"
+      ]
+    },
+    {
+      "id": "strat-chain-no-lift",
+      "title": "A path never lifts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: each node on a path has one child, so there is nothing to equalise",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[2,3]],\"cost\":[1,1,1,1]}",
+      "description": "Single-child nodes never have a sibling to compare, so the bottom-up pass must add no lifts.",
+      "testCriteria": "The visualization must pass every node without a lift and the total must stay at zero.",
+      "patterns": [
+        "single-child-no-lift"
+      ]
+    },
+    {
+      "id": "strat-tied-children",
+      "title": "Equal children need no lift",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: children that already match the largest total are not counted",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[0,2]],\"cost\":[5,2,2]}",
+      "description": "Both leaves have the same total, so neither falls short and the parent adds nothing to the count.",
+      "testCriteria": "The count must not increase at the root when children tie.",
+      "patterns": [
+        "equal-children-no-raise"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1141",
+  "number": "1141",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join and group in SQL",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Outside window",
+    "Window edges",
+    "Duplicate sessions",
+    "Gap days"
+  ],
+  "cases": [
+    {
+      "id": "req-outside",
+      "title": "Every row lies outside the window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Outside window",
+      "derivationTrace": "Requirement: only the 30 days ending on the fixed date count",
+      "inputExample": "{\"activity\":[{\"user_id\":1,\"session_id\":1,\"activity_date\":\"2019-06-01\",\"activity_type\":\"open_session\"}]}",
+      "description": "The only activity is weeks before the window, so the result has no rows.",
+      "testCriteria": "The visual must show the row filtered out of the window.",
+      "patterns": [
+        "sql-date-window",
+        "filter-before-group"
+      ]
+    },
+    {
+      "id": "req-edges",
+      "title": "Both ends of the window are included",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window edges",
+      "derivationTrace": "Requirement: the window is inclusive at both ends",
+      "inputExample": "{\"activity\":[{\"user_id\":1,\"session_id\":1,\"activity_date\":\"2019-06-28\",\"activity_type\":\"open_session\"},{\"user_id\":2,\"session_id\":2,\"activity_date\":\"2019-07-27\",\"activity_type\":\"open_session\"},{\"user_id\":3,\"session_id\":3,\"activity_date\":\"2019-07-28\",\"activity_type\":\"open_session\"}]}",
+      "description": "The first and last days of the window count, and the day after the end does not.",
+      "testCriteria": "The visual must show the two boundary days included and the next day excluded.",
+      "patterns": [
+        "sql-date-window",
+        "inclusive-bounds"
+      ]
+    },
+    {
+      "id": "strat-dup-user-day",
+      "title": "One user, many rows, same day",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate sessions",
+      "derivationTrace": "Strategy: count distinct users per day, so repeated activity from one user counts once",
+      "inputExample": "{\"activity\":[{\"user_id\":3,\"session_id\":4,\"activity_date\":\"2019-07-10\",\"activity_type\":\"scroll_down\"},{\"user_id\":3,\"session_id\":4,\"activity_date\":\"2019-07-10\",\"activity_type\":\"end_session\"},{\"user_id\":8,\"session_id\":9,\"activity_date\":\"2019-07-10\",\"activity_type\":\"open_session\"}]}",
+      "description": "User 3 is active twice on the same day and must appear only once for that day.",
+      "testCriteria": "The visual must show the day with two distinct users, not three rows.",
+      "patterns": [
+        "sql-date-window",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "strat-gap-days",
+      "title": "Days with no activity are left out",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap days",
+      "derivationTrace": "Strategy: the grouping only produces days that have rows, so empty days disappear",
+      "inputExample": "{\"activity\":[{\"user_id\":1,\"session_id\":1,\"activity_date\":\"2019-07-01\",\"activity_type\":\"open_session\"},{\"user_id\":2,\"session_id\":2,\"activity_date\":\"2019-07-05\",\"activity_type\":\"open_session\"}]}",
+      "description": "Days between the two active days have no rows and must not appear in the result.",
+      "testCriteria": "The visual must show the gap days skipped.",
+      "patterns": [
+        "sql-date-window",
+        "group-by-day"
+      ]
+    }
+  ]
+}

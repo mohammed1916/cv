@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem573",
+  "number": "573",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "First-trip saving per nut",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single nut",
+    "Negative saving",
+    "Ties",
+    "Start distance"
+  ],
+  "cases": [
+    {
+      "id": "req-single-nut",
+      "title": "One nut sets the only choice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single nut",
+      "derivationTrace": "Requirement: with one nut, there is nothing to compare",
+      "description": "The only possible first trip is the squirrel to that nut, then each later trip is nut to tree and back.",
+      "testCriteria": "The visual should show one first-trip choice and count the squirrel start only once.",
+      "patterns": [
+        "single-choice"
+      ],
+      "inputExample": "{\"height\":3,\"width\":3,\"tree\":[0,0],\"squirrel\":[2,2],\"nuts\":[[1,1]]}"
+    },
+    {
+      "id": "str-negative-saving",
+      "title": "Every saving can be negative",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative saving",
+      "derivationTrace": "Strategy: the largest saving is chosen even when all savings are below zero",
+      "description": "The squirrel is far from both nuts while the tree is close to them, so each swap makes the first trip worse.",
+      "testCriteria": "The visual must still pick the least negative saving rather than skipping the choice.",
+      "patterns": [
+        "least-bad-choice"
+      ],
+      "inputExample": "{\"height\":5,\"width\":5,\"tree\":[0,0],\"squirrel\":[4,4],\"nuts\":[[0,1],[1,0]]}"
+    },
+    {
+      "id": "str-tie-saving",
+      "title": "Equal savings across nuts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when two nuts give the same saving, the answer does not depend on which is picked",
+      "description": "Two nuts are placed symmetrically around the tree, so their first-trip savings are equal.",
+      "testCriteria": "The visual should show both candidates with equal saving and the same total distance for either.",
+      "patterns": [
+        "symmetric-tie"
+      ],
+      "inputExample": "{\"height\":3,\"width\":3,\"tree\":[1,1],\"squirrel\":[1,2],\"nuts\":[[1,0],[0,1]]}"
+    },
+    {
+      "id": "str-squirrel-at-tree",
+      "title": "Squirrel starts at the tree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start distance",
+      "derivationTrace": "Strategy: a start at the tree removes any first-trip advantage",
+      "description": "If the squirrel starts at the tree, the first trip is the same as any other trip and no saving exists.",
+      "testCriteria": "The visual should show zero saving for every nut and the total as the plain round trips.",
+      "patterns": [
+        "zero-saving"
+      ],
+      "inputExample": "{\"height\":3,\"width\":3,\"tree\":[1,1],\"squirrel\":[1,1],\"nuts\":[[0,0],[2,2]]}"
+    }
+  ]
+}

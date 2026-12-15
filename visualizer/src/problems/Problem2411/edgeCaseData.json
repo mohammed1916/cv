@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2411",
+  "number": "2411",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Nearest occurrence of each bit from the right",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Single Bit",
+    "Spread Bits",
+    "Repeated Bits"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-values",
+      "title": "Zeros need no bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: values range from 0 to 15, and zero has no set bit to cover",
+      "inputExample": "{\"nums\":[0,0,0]}",
+      "description": "Every start already reaches the target OR value of zero with a single element.",
+      "testCriteria": "Each answer must be the shortest possible length, which is one.",
+      "patterns": [
+        "suffix-or",
+        "nearest-occurrence-per-bit"
+      ]
+    },
+    {
+      "id": "str-far-single-bit",
+      "title": "A lone high bit far to the right",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spread Bits",
+      "derivationTrace": "Strategy: the end must reach the nearest occurrence of every bit that appears in the suffix",
+      "inputExample": "{\"nums\":[1,0,0,8]}",
+      "description": "The bit for 8 appears only at the last index, which forces long subarrays from the left.",
+      "testCriteria": "The solver must extend the subarray to the last index for the early starts.",
+      "patterns": [
+        "suffix-or",
+        "nearest-occurrence-per-bit"
+      ]
+    },
+    {
+      "id": "str-repeated-bits",
+      "title": "Repeated bits stop the search early",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Bits",
+      "derivationTrace": "Strategy: the nearest occurrence overrides earlier ones, so a repeated bit does not extend the subarray",
+      "inputExample": "{\"nums\":[2,6,2,6]}",
+      "description": "Each bit appears again close by, so the nearest occurrence is closer than the last one.",
+      "testCriteria": "The solver must use the nearest index of each bit, not the first or last index in the array.",
+      "patterns": [
+        "suffix-or",
+        "nearest-occurrence-per-bit"
+      ]
+    },
+    {
+      "id": "req-full-mask-split",
+      "title": "All four bits spread across the array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Spread Bits",
+      "derivationTrace": "Requirement: the maximum value 15 needs four bits, and each may sit at a different index",
+      "inputExample": "{\"nums\":[8,0,4,0,2,0,1]}",
+      "description": "The maximum suffix OR needs every bit, and the bits are far apart.",
+      "testCriteria": "The solver must track four separate nearest indices and return the widest needed span from each start.",
+      "patterns": [
+        "suffix-or",
+        "bitmask-coverage"
+      ]
+    }
+  ]
+}

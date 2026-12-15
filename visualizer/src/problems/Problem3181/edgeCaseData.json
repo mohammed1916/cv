@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3181",
+  "number": "3181",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted rewards with a reachable-sum set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Single reward",
+    "Sorted order",
+    "Reachable sums"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single reward is taken once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single reward",
+      "derivationTrace": "Requirement: one value can be the only reward, so the answer is that value",
+      "inputExample": "[50]",
+      "description": "With one reward the best total is that reward at its largest allowed value.",
+      "testCriteria": "The answer must equal the single value.",
+      "patterns": [
+        "base-case",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Repeated rewards count once in the set",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: each distinct reward is considered once, so repeats do not add new choices",
+      "inputExample": "[3,3,3,3]",
+      "description": "Repeated values should not be treated as separate choices.",
+      "testCriteria": "The solver must show each distinct value once.",
+      "patterns": [
+        "reachable-sums",
+        "duplicate-handling"
+      ]
+    },
+    {
+      "id": "strat-sorted-gate",
+      "title": "Only totals below the next reward can use it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted order",
+      "derivationTrace": "Strategy: a reward extends only totals smaller than it, read before the set is extended",
+      "inputExample": "[1,2,5,20]",
+      "description": "Larger rewards can only follow totals below them, which tests the ordering rule at a larger value.",
+      "testCriteria": "The solver must show which totals qualify for each reward.",
+      "patterns": [
+        "reachable-sums",
+        "sorted-order"
+      ]
+    },
+    {
+      "id": "strat-mixed-set",
+      "title": "Several rewards with overlapping totals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reachable sums",
+      "derivationTrace": "Strategy: different reward orders build the same totals, so the set keeps only distinct sums",
+      "inputExample": "[4,9,10,15,30]",
+      "description": "Totals can be reached in several ways, and the set must avoid double counting them.",
+      "testCriteria": "The solver must show the final reachable set and its maximum.",
+      "patterns": [
+        "reachable-sums",
+        "sorted-order"
+      ]
+    }
+  ]
+}

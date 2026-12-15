@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3125",
+  "number": "3125",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Clear the top bit and fill the lower bits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One",
+    "Power of two",
+    "All ones",
+    "Largest bit"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "The smallest n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One",
+      "derivationTrace": "Requirement: n is at least 1, so the answer for n equal to one is determined by a single bit",
+      "inputExample": "1",
+      "description": "With one bit there is no room to build a range with zero AND, so the answer comes from the boundary.",
+      "testCriteria": "The solver must return the value the statement rule gives for n equal to one.",
+      "patterns": [
+        "bit-manipulation",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "req-power",
+      "title": "A power of two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Power of two",
+      "derivationTrace": "Requirement: a single set bit forces the top bit to be cleared",
+      "inputExample": "16",
+      "description": "Only one bit is set, so the answer loses that bit and fills the lower positions.",
+      "testCriteria": "The output must come from clearing the top bit and filling the lower ones.",
+      "patterns": [
+        "bit-manipulation",
+        "top-bit"
+      ]
+    },
+    {
+      "id": "req-all-ones",
+      "title": "All lower bits set",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All ones",
+      "derivationTrace": "Requirement: n of the form two to the power minus one is a boundary of the bit width",
+      "inputExample": "31",
+      "description": "Every bit is already set, so the top clear step must reduce the width.",
+      "testCriteria": "The answer must be the largest value below the width boundary.",
+      "patterns": [
+        "bit-manipulation",
+        "width-boundary"
+      ]
+    },
+    {
+      "id": "str-clear",
+      "title": "Clear the top bit and set all lower bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Largest bit",
+      "derivationTrace": "Strategy: the largest valid x keeps everything below the top bit, so the top bit must be cleared and the lower bits set",
+      "inputExample": "1000",
+      "description": "The trace must show the top bit being removed and the lower bits filled.",
+      "testCriteria": "The trace must match the bit-by-bit result of the solver.",
+      "patterns": [
+        "bit-manipulation",
+        "top-bit"
+      ]
+    }
+  ]
+}

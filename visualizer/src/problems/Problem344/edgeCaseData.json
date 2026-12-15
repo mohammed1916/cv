@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem344",
+  "number": "344",
+  "approaches": [
+    { "id": "main", "name": "Two pointers swapping inward", "isMain": true }
+  ],
+  "tags": ["Single character", "Even length", "Odd middle", "Non-letter characters"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single character stays in place",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single character",
+      "derivationTrace": "Requirement: the array has one element, so the left and right pointers start together",
+      "inputExample": "[\"a\"]",
+      "description": "The pointers meet immediately, so no swap happens.",
+      "testCriteria": "The solver returns the same single character with no swaps.",
+      "patterns": ["two-pointers", "base-case"]
+    },
+    {
+      "id": "req-even",
+      "title": "Even length swaps every pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Even length",
+      "derivationTrace": "Requirement: an even-length array has pairs of positions that must each be swapped once",
+      "inputExample": "[\"x\",\"y\"]",
+      "description": "The two characters swap places and the pointers cross.",
+      "testCriteria": "The solver returns y then x.",
+      "patterns": ["two-pointers", "pair-swap"]
+    },
+    {
+      "id": "req-odd-middle",
+      "title": "The middle character of an odd array does not move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd middle",
+      "derivationTrace": "Requirement: the centre position maps to itself when the length is odd",
+      "inputExample": "[\"p\",\"q\",\"r\"]",
+      "description": "The outer characters swap while the middle one stays put.",
+      "testCriteria": "The solver returns r, q, p.",
+      "patterns": ["two-pointers", "centre-fixed"]
+    },
+    {
+      "id": "strat-non-letters",
+      "title": "Spaces and digits move like any other character",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Non-letter characters",
+      "derivationTrace": "Strategy: the swap does not inspect the character, so every printable character is treated the same way",
+      "inputExample": "[\"A\",\" \",\"1\",\"-\"]",
+      "description": "Punctuation, digits and spaces must be swapped like letters, with no special-case filtering.",
+      "testCriteria": "The solver returns -, 1, space, A.",
+      "patterns": ["two-pointers", "no-filtering"]
+    }
+  ]
+}

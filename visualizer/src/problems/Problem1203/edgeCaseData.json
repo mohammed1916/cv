@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1203",
+  "number": "1203",
+  "approaches": [
+    { "id": "main", "name": "Two topological sorts and a stable merge", "isMain": true }
+  ],
+  "tags": ["Ungrouped Item", "Group Dependency", "Cycle"],
+  "cases": [
+    {
+      "id": "req-ungrouped",
+      "title": "An item with no group still needs its own place",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ungrouped Item",
+      "derivationTrace": "Requirement: an item marked -1 belongs to no group, so it must still obey its item-level dependencies",
+      "inputExample": "{\"n\":2,\"m\":1,\"group\":[-1,0],\"before_items\":[[],[0]]}",
+      "description": "Item 0 has no group and item 1 must follow it. The ungrouped item must be ordered as if it had its own group.",
+      "testCriteria": "Item 0 appears before item 1 in the output, and the answer is non-empty.",
+      "patterns": ["topological-sort", "ungrouped-singleton"]
+    },
+    {
+      "id": "strat-group-dependency",
+      "title": "Groups order first, items inside a group follow",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Group Dependency",
+      "derivationTrace": "Strategy: a dependency between groups orders the whole groups, and dependencies inside one group order only its items",
+      "inputExample": "{\"n\":4,\"m\":2,\"group\":[0,0,1,1],\"before_items\":[[],[0],[1],[0]]}",
+      "description": "Group 1 items depend on group 0 items, so group 0 must come as a block first. Inside group 0, item 1 follows item 0.",
+      "testCriteria": "Every group-0 item precedes every group-1 item, and item 0 precedes item 1 within group 0.",
+      "patterns": ["topological-sort", "group-level-order", "stable-merge"]
+    },
+    {
+      "id": "req-cycle-cross-group",
+      "title": "Acyclic items can still form a cyclic group graph",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle",
+      "derivationTrace": "Requirement: item-level dependencies must be acyclic, and group-level ones must also be acyclic; here item edges are fine but two cross-group edges reverse each other",
+      "inputExample": "{\"n\":4,\"m\":2,\"group\":[0,0,1,1],\"before_items\":[[2],[],[],[1]]}",
+      "description": "Item 0 needs item 2 from group 1, and item 3 needs item 1 from group 0. Each item-level chain is fine, but the group graph has a cycle.",
+      "testCriteria": "The answer must be empty, because no ordering can keep each group contiguous.",
+      "patterns": ["topological-sort", "cycle-detection", "group-level-order"]
+    },
+    {
+      "id": "req-item-cycle",
+      "title": "A cycle inside one group is detected",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle",
+      "derivationTrace": "Requirement: two items that need each other can never be ordered, even within one group",
+      "inputExample": "{\"n\":3,\"m\":2,\"group\":[0,0,1],\"before_items\":[[1],[0],[]]}",
+      "description": "Items 0 and 1 are in the same group and need each other. The item sort must report the cycle.",
+      "testCriteria": "The answer is empty.",
+      "patterns": ["topological-sort", "cycle-detection"]
+    }
+  ]
+}

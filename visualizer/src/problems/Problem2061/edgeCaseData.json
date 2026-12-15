@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2061",
+  "number": "2061",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate robot states until a repeat",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single open cell",
+    "Walled start",
+    "Cycle detection"
+  ],
+  "cases": [
+    {
+      "id": "str-single",
+      "title": "One open cell repeats four facing directions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single open cell",
+      "derivationTrace": "The state includes the facing direction, so the robot cycles through all four directions in one cell",
+      "inputExample": "[[1,1],[1,1]]",
+      "description": "The only reachable cell is the start, with rotations in place.",
+      "testCriteria": "The count of cleaned cells must be one, and the repeated state must stop the simulation.",
+      "patterns": [
+        "state-repeat",
+        "direction-state"
+      ]
+    },
+    {
+      "id": "req-walled",
+      "title": "Walls box the start into one cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Walled start",
+      "derivationTrace": "No move is possible, so only the start cell is cleaned",
+      "inputExample": "[[0,0,0],[0,1,0],[0,0,0]]",
+      "description": "The robot is surrounded by walls on every side.",
+      "testCriteria": "The result must be one.",
+      "patterns": [
+        "grid-bounds"
+      ]
+    },
+    {
+      "id": "str-loop",
+      "title": "An open rectangle repeats its perimeter route",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle detection",
+      "derivationTrace": "The route around the border repeats, so the simulation must stop once the state recurs",
+      "inputExample": "[[1,1,1],[1,1,1],[1,1,1]]",
+      "description": "The robot walks a closed loop along the border.",
+      "testCriteria": "The count must equal the distinct visited cells, not the number of steps.",
+      "patterns": [
+        "state-repeat",
+        "distinct-cells"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1591",
+  "number": "1591",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Must-paint-before graph and cycle check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single color",
+    "Cycle",
+    "Nested rectangles",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-one-color",
+      "title": "One color fills the grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single color",
+      "derivationTrace": "Requirement: a single color needs no ordering between colors",
+      "inputExample": "{\"targetGrid\":[[2,2],[2,2]]}",
+      "description": "With one color there are no pairs to order, so the grid must be accepted.",
+      "testCriteria": "The solver must accept a uniform grid.",
+      "patterns": [
+        "bounding-box",
+        "cycle-check"
+      ]
+    },
+    {
+      "id": "req-interlock",
+      "title": "Two colors that block each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle",
+      "derivationTrace": "Requirement: each color must be painted before the other if it sits in the other bounding box",
+      "inputExample": "{\"targetGrid\":[[1,2],[2,1]]}",
+      "description": "Both bounding boxes cover the other color, which forces a cycle in the paint order.",
+      "testCriteria": "The solver must detect the cycle and reject the grid.",
+      "patterns": [
+        "bounding-box",
+        "cycle-check",
+        "topological-sort"
+      ]
+    },
+    {
+      "id": "strat-nested-box",
+      "title": "Inner color inside an outer rectangle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested rectangles",
+      "derivationTrace": "Strategy: an outer color whose rectangle contains an inner color must be painted first",
+      "inputExample": "{\"targetGrid\":[[1,1,1],[1,2,1],[1,1,1]]}",
+      "description": "The outer color is painted before the inner one, giving one valid order.",
+      "testCriteria": "The graph must contain only the outer-to-inner edge, and the check must pass.",
+      "patterns": [
+        "bounding-box",
+        "topological-sort"
+      ]
+    },
+    {
+      "id": "strat-mixed-row",
+      "title": "Overlapping rectangles in one row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: each pair of rectangles that covers the other color adds one edge, and the graph is checked as a whole",
+      "inputExample": "{\"targetGrid\":[[3,4,3]]}",
+      "description": "Only one direction of edge exists here, so the check must not invent a reverse edge.",
+      "testCriteria": "The solver must not report a cycle from a one-way containment.",
+      "patterns": [
+        "bounding-box",
+        "cycle-check"
+      ]
+    }
+  ]
+}

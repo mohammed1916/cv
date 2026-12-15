@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2565",
+  "number": "2565",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix and suffix match meet at cut",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already matched",
+    "Impossible prefix",
+    "Meeting cut",
+    "Order matters",
+    "Full removal"
+  ],
+  "cases": [
+    {
+      "id": "req-already",
+      "title": "Already a subsequence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already matched",
+      "derivationTrace": "Requirement: t can already be a subsequence of s",
+      "inputExample": "{\"s\":\"abcde\",\"t\":\"ace\"}",
+      "description": "No removal is needed.",
+      "testCriteria": "The score must be zero.",
+      "patterns": [
+        "prefix-suffix-match"
+      ]
+    },
+    {
+      "id": "req-impossible-prefix",
+      "title": "First letter never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible prefix",
+      "derivationTrace": "Requirement: t may contain letters missing from s",
+      "inputExample": "{\"s\":\"abc\",\"t\":\"z\"}",
+      "description": "No prefix of t can match at all.",
+      "testCriteria": "The solver must remove all of t.",
+      "patterns": [
+        "prefix-suffix-match"
+      ]
+    },
+    {
+      "id": "main-meet",
+      "title": "Prefix and suffix meet at the cheapest cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Meeting cut",
+      "derivationTrace": "Strategy: a prefix of t matched from the left and a suffix matched from the right leave a middle span to delete",
+      "inputExample": "{\"s\":\"abcxyz\",\"t\":\"azb\"}",
+      "description": "The best removal is the middle letter that cannot be matched.",
+      "testCriteria": "The solver must delete exactly the unmatchable middle span.",
+      "patterns": [
+        "prefix-suffix-match",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "main-order",
+      "title": "Order of letters matters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order matters",
+      "derivationTrace": "Strategy: a letter order mismatch forces a cut between the two matches",
+      "inputExample": "{\"s\":\"ab\",\"t\":\"ba\"}",
+      "description": "Letters appear in the wrong order for a direct match.",
+      "testCriteria": "The removed span must be contiguous.",
+      "patterns": [
+        "prefix-suffix-match"
+      ]
+    },
+    {
+      "id": "req-full-removal",
+      "title": "No letters match at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full removal",
+      "derivationTrace": "Requirement: s and t may share no letters",
+      "inputExample": "{\"s\":\"xyz\",\"t\":\"qrs\"}",
+      "description": "Every letter of t has to be removed.",
+      "testCriteria": "The score must equal the length of t.",
+      "patterns": [
+        "prefix-suffix-match"
+      ]
+    }
+  ]
+}

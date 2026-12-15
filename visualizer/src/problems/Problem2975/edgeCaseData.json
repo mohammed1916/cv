@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2975",
+  "number": "2975",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Common gap sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Common Side",
+    "Border Gap",
+    "Mixed Gaps",
+    "Largest Common"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No side length in both directions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Common Side",
+      "derivationTrace": "Requirement: the square needs one common length, and this pair has none.",
+      "inputExample": "{\"m\":3,\"n\":5,\"h_fences\":[2],\"v_fences\":[]}",
+      "description": "The horizontal gaps and the vertical gaps share no length, so no square can be formed.",
+      "testCriteria": "The solver must return the sentinel for no common side, not a zero or a stale area.",
+      "patterns": [
+        "gap-sets",
+        "no-solution"
+      ]
+    },
+    {
+      "id": "req-border",
+      "title": "Only the borders give a side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Border Gap",
+      "derivationTrace": "Requirement: border lines are always present, so a side can come from the field edges alone.",
+      "inputExample": "{\"m\":4,\"n\":4,\"h_fences\":[],\"v_fences\":[]}",
+      "description": "With no interior fences, the only gap in each direction is the full border length, which is the common side.",
+      "testCriteria": "The border gap must be treated as a valid fence line in both directions.",
+      "patterns": [
+        "gap-sets",
+        "border-line"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Two interior fences in one direction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Gaps",
+      "derivationTrace": "Strategy: the gap set includes every difference between two lines, so interior pairs can produce the common side.",
+      "inputExample": "{\"m\":8,\"n\":4,\"h_fences\":[3,6],\"v_fences\":[]}",
+      "description": "A horizontal gap of 3 comes from two interior fences rather than a border. The solver must include gaps made between any two fence lines.",
+      "testCriteria": "The common gap 3 must be found from the interior pair, and the area must follow from it.",
+      "patterns": [
+        "gap-sets",
+        "pairwise-differences"
+      ]
+    },
+    {
+      "id": "str-largest",
+      "title": "Several common gaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Largest Common",
+      "derivationTrace": "Strategy: several common gaps exist, so the largest one must be chosen by a descending scan.",
+      "inputExample": "{\"m\":6,\"n\":5,\"h_fences\":[3],\"v_fences\":[2,4]}",
+      "description": "More than one length appears in both directions. The answer must be the largest such length, not the first one found.",
+      "testCriteria": "The solver should consider the candidates from largest to smallest and stop at the first match.",
+      "patterns": [
+        "gap-sets",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

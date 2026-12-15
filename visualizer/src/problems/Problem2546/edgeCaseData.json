@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2546",
+  "number": "2546",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count-of-ones invariant",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already equal",
+    "All zeros",
+    "Lone one",
+    "Both have one"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Strings already match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already equal",
+      "derivationTrace": "Requirement: the strings can match at the start",
+      "inputExample": "{\"s\":\"0\",\"target\":\"0\"}",
+      "description": "The strings are identical, so no operation is required and the answer must be yes.",
+      "testCriteria": "The result must confirm equality without any operations.",
+      "patterns": [
+        "bit-or-invariant"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "No ones at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All zeros",
+      "derivationTrace": "Requirement: the source may have no ones",
+      "inputExample": "{\"s\":\"000\",\"target\":\"010\"}",
+      "description": "Without a one in the source, no operation can create one, so a target with a one is unreachable.",
+      "testCriteria": "The solver must reject because the target has a one the source cannot produce.",
+      "patterns": [
+        "bit-or-invariant"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "One that must survive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lone one",
+      "derivationTrace": "Requirement: a one cannot be removed",
+      "inputExample": "{\"s\":\"1\",\"target\":\"0\"}",
+      "description": "A one can never disappear, so a source with only a one cannot turn into a zero target.",
+      "testCriteria": "The solver must reject the lone one case.",
+      "patterns": [
+        "bit-or-invariant"
+      ]
+    },
+    {
+      "id": "str-4",
+      "title": "Both strings contain a one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both have one",
+      "derivationTrace": "Strategy: the strings match when equal or both contain a one",
+      "inputExample": "{\"s\":\"0010\",\"target\":\"1100\"}",
+      "description": "Both strings have at least one one, so the invariant allows the change even though the positions differ.",
+      "testCriteria": "The solver must accept based on the shared one and not on exact position matching.",
+      "patterns": [
+        "bit-or-invariant"
+      ]
+    }
+  ]
+}

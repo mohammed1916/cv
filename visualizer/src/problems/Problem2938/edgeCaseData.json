@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2938",
+  "number": "2938",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count passes in one scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All same",
+    "Alternating",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "req-all-black",
+      "title": "Only black balls",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All same",
+      "derivationTrace": "With no white balls to move there are no passes",
+      "inputExample": "{\"s\":\"1111\"}",
+      "description": "Checks the zero-cost result when no white ball is present.",
+      "testCriteria": "Solver returns zero.",
+      "patterns": [
+        "single-scan",
+        "zero-cost"
+      ]
+    },
+    {
+      "id": "req-all-white",
+      "title": "Only white balls",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All same",
+      "derivationTrace": "No black ball sits to the left of any white ball, so no passes are counted",
+      "inputExample": "{\"s\":\"0000\"}",
+      "description": "Checks the zero-cost result for the other colour.",
+      "testCriteria": "Solver returns zero.",
+      "patterns": [
+        "single-scan",
+        "zero-cost"
+      ]
+    },
+    {
+      "id": "strat-alternating",
+      "title": "Colours alternate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Each white ball passes the black balls seen so far, which grows each time a black ball appears",
+      "inputExample": "{\"s\":\"101010\"}",
+      "description": "Tests the running count of blacks being added at each white ball.",
+      "testCriteria": "Solver returns the sum of the running black counts at each white ball.",
+      "patterns": [
+        "single-scan",
+        "running-count"
+      ]
+    },
+    {
+      "id": "strat-single-late-white",
+      "title": "One white ball at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single",
+      "derivationTrace": "A single white ball must pass every black ball before it",
+      "inputExample": "{\"s\":\"1100001\"}",
+      "description": "Checks a long single pass with many blacks before one white.",
+      "testCriteria": "Solver returns the number of blacks before the final white ball.",
+      "patterns": [
+        "single-scan",
+        "running-count"
+      ]
+    }
+  ]
+}

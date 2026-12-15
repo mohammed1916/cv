@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2116",
+  "number": "2116",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Balance range scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Odd length",
+    "Fixed",
+    "Free",
+    "Early close"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Odd number of characters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd length",
+      "derivationTrace": "Requirement: an odd-length string can never be balanced, so the range check must not even be needed",
+      "inputExample": "{\"s\":\"(()\",\"locked\":\"111\"}",
+      "description": "An odd-length string can never be balanced, so the range check must not even be needed.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "parity-check"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "All characters locked",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fixed",
+      "derivationTrace": "Requirement: nothing can change, so the fixed brackets alone decide the result",
+      "inputExample": "{\"s\":\"))((\",\"locked\":\"1111\"}",
+      "description": "Nothing can change, so the fixed brackets alone decide the result.",
+      "testCriteria": "The answer must be false, and the trace must show the balance dropping below zero.",
+      "patterns": [
+        "balance-range"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "All characters unlocked",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Free",
+      "derivationTrace": "Requirement: every position can change, so a valid pattern exists if the length allows it",
+      "inputExample": "{\"s\":\"))\",\"locked\":\"00\"}",
+      "description": "Every position can change, so a valid pattern exists if the length allows it.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "balance-range",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Starts with a closing bracket that is fixed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early close",
+      "derivationTrace": "Strategy: the main approach track lowest and highest possible open count",
+      "inputExample": "{\"s\":\"))(\",\"locked\":\"100\"}",
+      "description": "A locked close bracket at the start drives the lowest balance below zero immediately.",
+      "testCriteria": "The result must be false for the odd-length string, and the trace must reject before the end.",
+      "patterns": [
+        "balance-range",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

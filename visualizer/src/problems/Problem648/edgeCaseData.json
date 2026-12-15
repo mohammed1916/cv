@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem648",
+  "number": "648",
+  "approaches": [
+    { "id": "main", "name": "Trie prefix lookup", "isMain": true }
+  ],
+  "tags": ["No Root", "Shortest Root", "Exact Match", "Duplicate Roots"],
+  "cases": [
+    {
+      "id": "req-no-root",
+      "title": "A word with no matching root stays unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Root",
+      "derivationTrace": "Requirement: a word that starts with no dictionary root keeps its original spelling",
+      "inputExample": "{\"dictionary\":[\"xyz\"],\"sentence\":\"abc def\"}",
+      "description": "Neither word starts with the root, so the sentence must come back unchanged.",
+      "testCriteria": "The answer is abc def.",
+      "patterns": ["prefix-match", "passthrough"]
+    },
+    {
+      "id": "strategy-shortest-root",
+      "title": "The shortest matching root wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shortest Root",
+      "derivationTrace": "Strategy: the trie walk must stop at the first root it reaches, which is the shortest prefix",
+      "inputExample": "{\"dictionary\":[\"abcd\",\"ab\"],\"sentence\":\"abcde\"}",
+      "description": "Both roots match the word, but the shorter one is found first along the path. The longer root must not replace it.",
+      "testCriteria": "The answer is ab.",
+      "patterns": ["trie-prefix-lookup", "shortest-prefix-match"]
+    },
+    {
+      "id": "strategy-root-equals-word",
+      "title": "A root equal to the whole word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Match",
+      "derivationTrace": "Strategy: a root may match the whole word, and a longer word with the same start must still be replaced",
+      "inputExample": "{\"dictionary\":[\"cat\"],\"sentence\":\"cat cats\"}",
+      "description": "The first word is itself a root and stays the same. The second word begins with the root and is shortened to it.",
+      "testCriteria": "The answer is cat cat.",
+      "patterns": ["trie-prefix-lookup", "exact-node-match"]
+    },
+    {
+      "id": "strategy-duplicate-roots",
+      "title": "Repeated roots in the dictionary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate Roots",
+      "derivationTrace": "Strategy: inserting the same root twice must leave one trie end marker, not two",
+      "inputExample": "{\"dictionary\":[\"a\",\"a\"],\"sentence\":\"aa ba\"}",
+      "description": "The root a appears twice in the dictionary. Duplicates must not change the result, and the single letter root still applies to words that start with a.",
+      "testCriteria": "The answer is a ba.",
+      "patterns": ["trie-insert", "duplicate-keys"]
+    }
+  ]
+}

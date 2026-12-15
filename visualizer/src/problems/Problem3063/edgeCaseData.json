@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3063",
+  "number": "3063",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count then build",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Uniform",
+    "Order",
+    "Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a list of length one gives one node",
+      "inputExample": "[6]",
+      "description": "The shortest legal list.",
+      "testCriteria": "The output must be one node with frequency one.",
+      "patterns": [
+        "frequency-count",
+        "minimal-input"
+      ]
+    },
+    {
+      "id": "req-uniform",
+      "title": "All values the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform",
+      "derivationTrace": "Requirement: each distinct value becomes one node, so repeated values collapse",
+      "inputExample": "[4,4,4,4,4]",
+      "description": "Every position has the same value.",
+      "testCriteria": "The output must be one node with frequency five.",
+      "patterns": [
+        "frequency-count",
+        "collapse-duplicates"
+      ]
+    },
+    {
+      "id": "strat-first-seen-order",
+      "title": "Order follows first appearance",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the build keeps the order in which each value is first seen",
+      "inputExample": "[5,2,5,8,2,2]",
+      "description": "The counts are correct but the node order depends on first appearance.",
+      "testCriteria": "The trace must show nodes in first-seen order, not sorted order.",
+      "patterns": [
+        "frequency-count",
+        "first-seen-order"
+      ]
+    },
+    {
+      "id": "req-zero-value",
+      "title": "Zero is a valid value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the values run from 0 to 9, so zero must be counted like any other",
+      "inputExample": "[0,0,9,0]",
+      "description": "Zero appears most often and must not be treated as missing.",
+      "testCriteria": "The node for zero must carry frequency three.",
+      "patterns": [
+        "frequency-count",
+        "zero-handling"
+      ]
+    }
+  ]
+}

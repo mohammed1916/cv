@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3953",
+  "number": "3953",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each index and value, paying one change per shared-factor neighbour",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Coprime",
+    "Single",
+    "Factors"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: nums may hold a single value, so no neighbour can share a factor",
+      "inputExample": "{\"nums\":[8],\"maxVal\":12}",
+      "description": "With one element there is no other index to pay for.",
+      "testCriteria": "The cost must be the change only, and the best value stays within maxVal or the original value.",
+      "patterns": [
+        "candidate-value",
+        "cost-per-neighbour"
+      ]
+    },
+    {
+      "id": "str-factor",
+      "title": "Shared factors cost one each",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Factors",
+      "derivationTrace": "Strategy: each index that shares a factor with the chosen value adds one unit of cost",
+      "inputExample": "{\"nums\":[6,10,15],\"maxVal\":12}",
+      "description": "Several values share the factor two or three with the candidate, so the cost grows.",
+      "testCriteria": "The chosen value must be the one whose value minus cost is largest.",
+      "patterns": [
+        "cost-per-neighbour",
+        "candidate-value"
+      ]
+    },
+    {
+      "id": "str-cap",
+      "title": "Small maxVal limits candidates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Coprime",
+      "derivationTrace": "Strategy: when maxVal is 1, every value is 1 and every pair is coprime",
+      "inputExample": "{\"nums\":[4,4,4,4],\"maxVal\":1}",
+      "description": "The only candidate outside the array is 1, which is coprime with everything.",
+      "testCriteria": "The candidate set must include the original values and the values from 1 to maxVal.",
+      "patterns": [
+        "candidate-value"
+      ]
+    }
+  ]
+}

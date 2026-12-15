@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1787",
+  "number": "1787",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Index class DP over xor states",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Period",
+    "Zero",
+    "Domain",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-period-one",
+      "title": "Period of one forces zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Period",
+      "derivationTrace": "Requirement: every window of length k xors to zero, so k equal to 1 makes each element zero",
+      "inputExample": "{\"nums\":[4,0,5],\"k\":1}",
+      "description": "With k equal to 1, each window is a single element, so every entry must become zero. The cost depends on how many entries are nonzero.",
+      "testCriteria": "The answer must be driven by how many entries are not already zero.",
+      "patterns": [
+        "index-class",
+        "xor-zero"
+      ]
+    },
+    {
+      "id": "strat-period-equals-length",
+      "title": "Period equals the array length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Period",
+      "derivationTrace": "One window covers everything, so each class holds one index",
+      "inputExample": "{\"nums\":[2,5,1,6],\"k\":4}",
+      "description": "One window covers the whole array, so each class holds a single index and the xor of all of them must be zero.",
+      "testCriteria": "The solver must handle k equal to the length with one-element classes.",
+      "patterns": [
+        "index-class",
+        "xor-zero"
+      ]
+    },
+    {
+      "id": "strat-already-consistent",
+      "title": "Already consistent, no change needed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Each class holds one value and the class values xor to zero",
+      "inputExample": "{\"nums\":[3,3,3,3],\"k\":2}",
+      "description": "Each class already holds one repeated value, and those values cancel in the window. No change should be needed.",
+      "testCriteria": "The cost must be zero, reached through the xor-0 state without changes.",
+      "patterns": [
+        "index-class",
+        "xor-zero"
+      ]
+    },
+    {
+      "id": "strat-large-value-domain",
+      "title": "Largest visualized value sets the domain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Domain",
+      "derivationTrace": "The xor domain must cover the bit length of the largest value",
+      "inputExample": "{\"nums\":[7,0,7,1],\"k\":2}",
+      "description": "The largest value sets the size of the xor state space. Every reachable xor state up to that bit length must be considered.",
+      "testCriteria": "The xor domain must include values up to 7.",
+      "patterns": [
+        "index-class",
+        "xor-domain"
+      ]
+    },
+    {
+      "id": "strat-repeats-in-class",
+      "title": "Repeated values inside one class",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Cost per class is group size minus the count of the chosen value",
+      "inputExample": "{\"nums\":[1,1,1,1,2,2],\"k\":3}",
+      "description": "A class with repeated values can keep its most common value and change the rest. The cost must come from the group size minus that count.",
+      "testCriteria": "The cost per class must equal the group size minus the count of the chosen value.",
+      "patterns": [
+        "index-class",
+        "group-cost"
+      ]
+    }
+  ]
+}

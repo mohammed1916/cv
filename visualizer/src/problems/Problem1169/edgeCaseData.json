@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1169",
+  "number": "1169",
+  "approaches": [
+    { "id": "main", "name": "Pairwise check per name", "isMain": true }
+  ],
+  "tags": ["Amount", "Window", "Same City", "Ordering"],
+  "cases": [
+    {
+      "id": "req-amount-boundary",
+      "title": "Amount exactly at the limit is valid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Amount",
+      "derivationTrace": "Requirement: flag amounts strictly over 1000, so 1000 itself must pass",
+      "inputExample": "{\"transactions\":[\"ada,10,1000,rome\",\"bo,12,1001,rome\"]}",
+      "description": "The amount check is strict, so the boundary transaction stays unflagged while the one above it is flagged.",
+      "testCriteria": "Only the transaction with amount 1001 appears in the result.",
+      "patterns": ["threshold-check", "strict-boundary"]
+    },
+    {
+      "id": "req-window-edge",
+      "title": "A gap of exactly 60 minutes counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window",
+      "derivationTrace": "Requirement: the time gap must be at most 60, so a gap of 60 is inside the window",
+      "inputExample": "{\"transactions\":[\"eli,100,50,oslo\",\"eli,160,50,lima\"]}",
+      "description": "Two same-name transactions sixty minutes apart in different cities sit exactly on the window edge.",
+      "testCriteria": "Both transactions are flagged because the gap equals the limit.",
+      "patterns": ["pairwise-window", "inclusive-boundary"]
+    },
+    {
+      "id": "req-same-city",
+      "title": "Same name and same city is not a conflict",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same City",
+      "derivationTrace": "Requirement: the pair must be in different cities, so a close pair in one city is not invalid by itself",
+      "inputExample": "{\"transactions\":[\"sam,0,90,nara\",\"sam,30,90,nara\"]}",
+      "description": "Two cheap transactions close in time in the same city have no violation.",
+      "testCriteria": "The result is empty.",
+      "patterns": ["pairwise-window", "filter-by-key"]
+    },
+    {
+      "id": "strat-pair-scan",
+      "title": "Flag a partner without flagging both sides twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: a per-name pair check marks the first transaction and stops once a partner is found",
+      "inputExample": "{\"transactions\":[\"ren,10,300,kyoto\",\"ren,40,200,kyoto\",\"ren,100,400,lima\"]}",
+      "description": "The first trip is close to the middle one only in the same city, so it is not flagged by that pair. The last trip is within 60 minutes of the middle trip in another city, so both later trips are flagged.",
+      "testCriteria": "The result lists the second and third transactions, in input order, and not the first.",
+      "patterns": ["pairwise-window", "early-exit", "sorted-output"]
+    }
+  ]
+}

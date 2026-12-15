@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3747",
+  "number": "3747",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit counting of zero-free numbers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest",
+    "Zero digit boundary",
+    "Stop at zero",
+    "Upper bound",
+    "Zero free n"
+  ],
+  "cases": [
+    {
+      "id": "req-n-one",
+      "title": "Smallest n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: n can be one, the smallest allowed value",
+      "inputExample": "{\"n\":1}",
+      "description": "The only candidate is the number one itself.",
+      "testCriteria": "The solver must return the count for one.",
+      "patterns": [
+        "digit-counting",
+        "boundary-small"
+      ]
+    },
+    {
+      "id": "req-zero-digit-n",
+      "title": "n with a zero digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero digit boundary",
+      "derivationTrace": "Requirement: n may contain zeros, which are removed before the count",
+      "inputExample": "{\"n\":10}",
+      "description": "Numbers with zeros map to zero-free numbers, so the count must follow the zero-free rule.",
+      "testCriteria": "The solver must count only zero-free integers up to n.",
+      "patterns": [
+        "digit-counting",
+        "zero-free"
+      ]
+    },
+    {
+      "id": "strat-stop-at-zero",
+      "title": "Zero digit stops the prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stop at zero",
+      "derivationTrace": "Strategy: a zero digit in n blocks any prefix that matches n, so the walk stops there",
+      "inputExample": "{\"n\":1000}",
+      "description": "Once the walk meets a zero, the remaining branches of n cannot be zero-free.",
+      "testCriteria": "The solver must stop the walk at the first zero digit.",
+      "patterns": [
+        "digit-counting",
+        "prefix-digits"
+      ]
+    },
+    {
+      "id": "req-upper-bound",
+      "title": "Largest allowed n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper bound",
+      "derivationTrace": "Requirement: n can be as large as 10 to the 15th",
+      "inputExample": "{\"n\":1000000000000000}",
+      "description": "The count has many digit positions, so the arithmetic must stay exact.",
+      "testCriteria": "The solver must return an exact count for the upper bound.",
+      "patterns": [
+        "digit-counting",
+        "overflow-safe-arithmetic"
+      ]
+    },
+    {
+      "id": "strat-self-zero-free",
+      "title": "n itself is zero-free",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero free n",
+      "derivationTrace": "Strategy: when every digit of n is nonzero, n itself is one more count",
+      "inputExample": "{\"n\":4521}",
+      "description": "The walk reaches the end without a zero, so n is added.",
+      "testCriteria": "The solver must add one for n when it is zero-free.",
+      "patterns": [
+        "digit-counting",
+        "prefix-digits"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem73",
+  "number": "73",
+  "approaches": [
+    { "id": "main", "name": "Two passes with row and column marks", "isMain": true }
+  ],
+  "tags": ["No zeros", "Corner", "Single row", "Original marks"],
+  "cases": [
+    {
+      "id": "req-no-zeros",
+      "title": "Grid without zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No zeros",
+      "derivationTrace": "Requirement: a grid may contain no zero, and then nothing changes",
+      "inputExample": "[[1,2],[3,4]]",
+      "description": "The marking pass finds nothing, so the clearing pass must leave every cell as it was.",
+      "testCriteria": "The grid is returned unchanged.",
+      "patterns": ["no-op-pass", "in-place-update"]
+    },
+    {
+      "id": "req-corner-zero",
+      "title": "Zero in a corner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Corner",
+      "derivationTrace": "Requirement: a zero can sit at a boundary, so only one row and one column are marked",
+      "inputExample": "[[0,5],[6,7]]",
+      "description": "The corner zero marks one row and one column, and the other cells of that row and column must become zero too.",
+      "testCriteria": "Exactly the top row and left column are zero afterwards.",
+      "patterns": ["row-column-marks", "boundary-cell"]
+    },
+    {
+      "id": "req-single-row",
+      "title": "Single row with a zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: the grid can be one row, where a zero clears its own column",
+      "inputExample": "[[-3,0,4]]",
+      "description": "The zero's row is the whole grid, and its column is a single cell, so the clearing covers both directions.",
+      "testCriteria": "The whole row is zero.",
+      "patterns": ["row-column-marks", "degenerate-shape"]
+    },
+    {
+      "id": "strat-original-marks",
+      "title": "Marks come only from the original zeros",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Original marks",
+      "derivationTrace": "Strategy: marks are recorded in the first pass, so cells cleared later never create new marks",
+      "inputExample": "[[1,0,3,4],[5,6,7,8],[9,10,0,12]]",
+      "description": "Two zeros in different rows and columns. Clearing one cross must not create a mark that extends beyond the original zeros.",
+      "testCriteria": "Only the rows and columns of the two original zeros are cleared.",
+      "patterns": ["marker-pass", "two-pass-in-place"]
+    }
+  ]
+}

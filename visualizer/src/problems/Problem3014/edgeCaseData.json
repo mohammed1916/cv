@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3014",
+  "number": "3014",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Frequency ranking into rounds",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Rounds",
+    "Ties",
+    "Single letter"
+  ],
+  "cases": [
+    {
+      "id": "ninth-letter",
+      "title": "Ninth distinct letter needs a second press",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounds",
+      "derivationTrace": "Strategy: after eight letters, each further letter costs one more press per occurrence",
+      "inputExample": "{\"word\":\"abcdefghi\"}",
+      "description": "Nine different letters, each once, so the ninth letter is the first one that needs a second press.",
+      "testCriteria": "The total must reflect that exactly one letter lands in the second round.",
+      "patterns": [
+        "frequency-ranking",
+        "rounds-of-eight"
+      ]
+    },
+    {
+      "id": "letter-ties",
+      "title": "Equal counts ordered by letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: equal counts keep a stable letter order, and the total does not depend on that order",
+      "inputExample": "{\"word\":\"aabbccdd\"}",
+      "description": "Four letters tie, so only their position in the ranking changes.",
+      "testCriteria": "The solver must rank tied letters deterministically and must not change the total.",
+      "patterns": [
+        "frequency-ranking",
+        "tie-breaking"
+      ]
+    },
+    {
+      "id": "single-letter",
+      "title": "One repeated letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: the word may use one letter only",
+      "inputExample": "{\"word\":\"zzzz\"}",
+      "description": "A single key carries every press, so the rounds rule never triggers.",
+      "testCriteria": "The result must equal the full count of that letter.",
+      "patterns": [
+        "frequency-ranking"
+      ]
+    }
+  ]
+}

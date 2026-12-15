@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2033",
+  "number": "2033",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Median of quotients",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Residue mismatch",
+    "Single cell",
+    "Even count"
+  ],
+  "cases": [
+    {
+      "id": "residue-mismatch",
+      "title": "Two residues cannot be joined",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Residue mismatch",
+      "derivationTrace": "Values with different remainders modulo x can never become equal by adding or subtracting x.",
+      "inputExample": "{\"grid\":[[1,2]],\"x\":2}",
+      "description": "The residues of 1 and 2 differ by modulo 2, so the grid has no valid answer.",
+      "testCriteria": "The answer must report impossibility rather than a number.",
+      "patterns": [
+        "residue-classes",
+        "feasibility-check"
+      ]
+    },
+    {
+      "id": "single-cell",
+      "title": "A single cell needs no moves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single cell",
+      "derivationTrace": "One value is already uniform, so the median is the value itself.",
+      "inputExample": "{\"grid\":[[5]],\"x\":3}",
+      "description": "The cost of moving a one-element list is zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "median-cost"
+      ]
+    },
+    {
+      "id": "even-count-median",
+      "title": "Even count with two medians",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even count",
+      "derivationTrace": "With an even number of quotients, any value between the middle two gives the same minimum cost.",
+      "inputExample": "{\"grid\":[[1,3]],\"x\":2}",
+      "description": "The quotients are 0 and 1, so one move connects them.",
+      "testCriteria": "The solver must choose a valid middle quotient and return the minimum distance sum.",
+      "patterns": [
+        "median-cost",
+        "sorted-quotients"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem607",
+  "number": "607",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Exclude salespeople tied to one company",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No orders",
+    "Excluded company",
+    "Exclusion set",
+    "Similar name"
+  ],
+  "cases": [
+    {
+      "id": "req-no-orders-kept",
+      "title": "Salesperson with no orders is kept",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No orders",
+      "derivationTrace": "Requirement: anyone not linked to the excluded company stays, including people with no orders",
+      "description": "The salesperson never handled an order, so no exclusion rule applies to them.",
+      "testCriteria": "The output must include this salesperson. The visual should show an empty exclusion set for them.",
+      "patterns": [
+        "keep-unlinked"
+      ],
+      "inputExample": "{\"salesperson\":[{\"sales_id\":1,\"name\":\"Mo\"}],\"company\":[],\"orders\":[]}"
+    },
+    {
+      "id": "str-other-company",
+      "title": "Orders only for other companies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exclusion set",
+      "derivationTrace": "Strategy: exclude only salespeople linked to the matching company",
+      "description": "The salesperson sold only to a company that is not the excluded one, so they must remain.",
+      "testCriteria": "The output must include the salesperson. The visual should show the exclusion set empty for this person.",
+      "patterns": [
+        "exclusion-by-company"
+      ],
+      "inputExample": "{\"salesperson\":[{\"sales_id\":2,\"name\":\"Ni\"}],\"company\":[{\"com_id\":1,\"name\":\"Blue\"}],\"orders\":[{\"order_id\":1,\"sales_id\":2,\"com_id\":1}]}"
+    },
+    {
+      "id": "str-excluded",
+      "title": "One linked order removes the salesperson",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Excluded company",
+      "derivationTrace": "Strategy: any order for the excluded company excludes that salesperson",
+      "description": "Salesperson three handled an order for the excluded company, so they must be removed even though they have other orders.",
+      "testCriteria": "The output must omit salesperson three and keep salesperson four. The visual should show the removal.",
+      "patterns": [
+        "exclude-by-order"
+      ],
+      "inputExample": "{\"salesperson\":[{\"sales_id\":3,\"name\":\"Op\"},{\"sales_id\":4,\"name\":\"Pa\"}],\"company\":[{\"com_id\":5,\"name\":\"RED\"},{\"com_id\":6,\"name\":\"Green\"}],\"orders\":[{\"order_id\":2,\"sales_id\":3,\"com_id\":5},{\"order_id\":3,\"sales_id\":4,\"com_id\":6}]}"
+    },
+    {
+      "id": "str-similar-name",
+      "title": "A similar company name is not excluded",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Similar name",
+      "derivationTrace": "Strategy: match the company name exactly",
+      "description": "The company name only resembles the excluded one, so an exact match is required and the salesperson stays.",
+      "testCriteria": "The visual should show the near-match company not triggering exclusion.",
+      "patterns": [
+        "exact-match"
+      ],
+      "inputExample": "{\"salesperson\":[{\"sales_id\":5,\"name\":\"Qi\"}],\"company\":[{\"com_id\":7,\"name\":\"REDD\"}],\"orders\":[{\"order_id\":4,\"sales_id\":5,\"com_id\":7}]}"
+    }
+  ]
+}

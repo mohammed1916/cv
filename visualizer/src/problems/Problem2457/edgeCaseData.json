@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2457",
+  "number": "2457",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Round up to a power of ten and clear trailing digits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already fine",
+    "Carry",
+    "Power of ten"
+  ],
+  "cases": [
+    {
+      "id": "req-already-beautiful",
+      "title": "Already beautiful returns zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already fine",
+      "derivationTrace": "Requirement: when the digit sum is already at most target, the addition is zero",
+      "inputExample": "{\"n\":1,\"target\":1}",
+      "description": "A single digit of one already meets the limit, so no addition is needed.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "round-up-power",
+        "no-op"
+      ]
+    },
+    {
+      "id": "req-carry-chain",
+      "title": "A carry runs through several nines",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Carry",
+      "derivationTrace": "Requirement: rounding up can ripple through a run of nines",
+      "inputExample": "{\"n\":999,\"target\":1}",
+      "description": "The next multiple of a large power of ten clears the nines and creates a single leading digit.",
+      "testCriteria": "The solver should compute the carry chain correctly.",
+      "patterns": [
+        "round-up-power",
+        "carry"
+      ]
+    },
+    {
+      "id": "strat-power-choice",
+      "title": "Several powers of ten are candidates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power of ten",
+      "derivationTrace": "Strategy: try each power of ten, keep the smallest addition that meets the target",
+      "inputExample": "{\"n\":39,\"target\":3}",
+      "description": "Rounding to tens and to hundreds gives different digit sums; the test checks the smallest valid addition is chosen.",
+      "testCriteria": "The solver must choose the smallest candidate.",
+      "patterns": [
+        "round-up-power",
+        "candidate-search"
+      ]
+    }
+  ]
+}

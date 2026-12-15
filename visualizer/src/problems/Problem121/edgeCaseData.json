@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem121",
+  "number": "121",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single pass running minimum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Trend",
+    "Size",
+    "Minimum",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-fall",
+      "title": "Falling prices give no profit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trend",
+      "derivationTrace": "Requirement: a purchase must come before a sale",
+      "inputExample": "{\"prices\":[9,7,5,3]}",
+      "description": "Every later price is lower than an earlier one, so no transaction can profit.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "running-minimum",
+        "no-profit"
+      ]
+    },
+    {
+      "id": "req-one-price",
+      "title": "One price cannot make a trade",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Constraint: the list may have a single day",
+      "inputExample": "{\"prices\":[4]}",
+      "description": "A buy and sell need two different days.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "base-case",
+        "running-minimum"
+      ]
+    },
+    {
+      "id": "strat-min-track",
+      "title": "The best sale uses the earlier minimum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Minimum",
+      "derivationTrace": "The solver keeps the lowest price seen so far and compares each new day against it",
+      "inputExample": "{\"prices\":[3,1,4,2,6]}",
+      "description": "The best profit uses the lowest earlier price, not the immediately previous one.",
+      "testCriteria": "The answer is 5 from buying at 1 and selling at 6.",
+      "patterns": [
+        "running-minimum",
+        "single-pass"
+      ]
+    },
+    {
+      "id": "req-limit",
+      "title": "Long price lists need the trace limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Visual limit: at most 60 prices",
+      "inputExample": "{\"prices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]}",
+      "description": "The trace caps the number of days, so longer lists must be rejected.",
+      "testCriteria": "Lists over 60 prices return a limit message.",
+      "patterns": [
+        "input-validation"
+      ]
+    }
+  ]
+}

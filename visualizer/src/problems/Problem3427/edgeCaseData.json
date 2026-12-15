@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3427",
+  "number": "3427",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Start-shifted subarray sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Start at front",
+    "Length one shift",
+    "Repeated large values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: one element has one shifted subarray",
+      "inputExample": "[7]",
+      "description": "The start index is clamped to the front, so one value is added.",
+      "testCriteria": "The answer must be that value.",
+      "patterns": [
+        "prefix-sum",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-front",
+      "title": "Start clamped at the front",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start at front",
+      "derivationTrace": "Strategy: when i minus nums[i] is negative, the start is set to zero",
+      "inputExample": "[1,2,3]",
+      "description": "Several early indices would start before the array, so the clamp decides their sums.",
+      "testCriteria": "The clamp must prevent any negative start.",
+      "patterns": [
+        "prefix-sum",
+        "bounds"
+      ]
+    },
+    {
+      "id": "strat-shift",
+      "title": "Shifts of length one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length one shift",
+      "derivationTrace": "Strategy: a value of one makes each subarray start one place earlier",
+      "inputExample": "[1,1,1,1]",
+      "description": "Each shifted start is adjacent, so sums overlap in a simple pattern.",
+      "testCriteria": "The total must count each overlap as the rule states.",
+      "patterns": [
+        "prefix-sum",
+        "overlap"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Repeated large values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated large values",
+      "derivationTrace": "Requirement: values up to 1000 over twelve positions",
+      "inputExample": "[1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000,1000]",
+      "description": "Large repeated values test that totals are summed without losing precision.",
+      "testCriteria": "The total must be exact for every position.",
+      "patterns": [
+        "prefix-sum",
+        "integer-sum"
+      ]
+    }
+  ]
+}

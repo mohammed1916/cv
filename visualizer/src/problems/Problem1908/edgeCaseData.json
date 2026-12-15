@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1908",
+  "number": "1908",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "XOR all heap sizes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Single",
+    "Parity",
+    "Limits"
+  ],
+  "cases": [
+    {
+      "id": "req-all-empty",
+      "title": "All heaps empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: heaps may have zero stones, and a player with no move loses",
+      "inputExample": "[0,0,0]",
+      "description": "With no stones anywhere, the first player has no legal move and must lose.",
+      "testCriteria": "The solver must report that the first player does not win.",
+      "patterns": [
+        "no-move-loss"
+      ]
+    },
+    {
+      "id": "req-single-heap",
+      "title": "One heap only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the game can have a single heap",
+      "inputExample": "[7]",
+      "description": "A single nonempty heap lets the first player take everything, so the first player wins.",
+      "testCriteria": "The solver must report a first-player win for one nonempty heap.",
+      "patterns": [
+        "single-heap"
+      ]
+    },
+    {
+      "id": "main-paired-cancel",
+      "title": "Equal heaps cancel in pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: equal heap sizes cancel under XOR, so the total may be zero even with many heaps",
+      "inputExample": "[6,6,3,3]",
+      "description": "Each pair of equal heaps cancels, so the running XOR returns to zero and the first player loses.",
+      "testCriteria": "The solver must report no first-player win when the XOR is zero.",
+      "patterns": [
+        "xor-cancellation"
+      ]
+    },
+    {
+      "id": "main-largest-allowed",
+      "title": "Largest heap sizes and the maximum count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limits",
+      "derivationTrace": "Strategy: the XOR must handle the largest bit patterns with the most heaps",
+      "inputExample": "[15,8,4,2,1,15]",
+      "description": "Fifteen is the largest heap size and six is the largest heap count, so the XOR must keep all bits correct.",
+      "testCriteria": "The XOR result must follow every bit, and the solver must report the win or loss from that total.",
+      "patterns": [
+        "xor-nonzero-win",
+        "bit-patterns"
+      ]
+    }
+  ]
+}

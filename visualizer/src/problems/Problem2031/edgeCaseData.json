@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2031",
+  "number": "2031",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix balance counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Balance ties",
+    "All same",
+    "Modulo"
+  ],
+  "cases": [
+    {
+      "id": "all-zeros",
+      "title": "All zeros never win",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All same",
+      "derivationTrace": "Every element is zero, so every subarray has more zeros than ones.",
+      "inputExample": "[0,0,0]",
+      "description": "Each prefix balance decreases, so no earlier prefix is smaller than a later one.",
+      "testCriteria": "The count must be zero; a solver that counts equal balances fails.",
+      "patterns": [
+        "prefix-sum",
+        "balance-transform"
+      ]
+    },
+    {
+      "id": "all-ones",
+      "title": "All ones counts every subarray",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All same",
+      "derivationTrace": "Every element is one, so every subarray qualifies.",
+      "inputExample": "[1,1]",
+      "description": "Three subarrays are all ones, so the total depends on the length growing.",
+      "testCriteria": "The count must include every subarray of a run of ones.",
+      "patterns": [
+        "prefix-sum",
+        "balance-transform"
+      ]
+    },
+    {
+      "id": "tie-not-counted",
+      "title": "A tie does not count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Balance ties",
+      "derivationTrace": "A subarray with equal ones and zeros has balance zero, which is not more ones.",
+      "inputExample": "[1,0]",
+      "description": "Only the single one counts; the full pair ties and must be excluded.",
+      "testCriteria": "The solver must use a strict comparison between prefix balances.",
+      "patterns": [
+        "prefix-sum",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "req-length-one-each",
+      "title": "Mixed single values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulo",
+      "derivationTrace": "Requirement: each element is only 0 or 1, so single-element subarrays decide some counts directly",
+      "inputExample": "[0,1,0,1,1]",
+      "description": "Single ones and single zeros are the simplest checks on the balance rule.",
+      "testCriteria": "Expose whether single elements are counted with the same balance rule as longer subarrays.",
+      "patterns": [
+        "balance-transform",
+        "fenwick-count"
+      ]
+    }
+  ]
+}

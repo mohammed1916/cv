@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1881",
+  "number": "1881",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy insertion scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Positive Number",
+    "Negative Sign",
+    "Equal Digits",
+    "Append Case"
+  ],
+  "cases": [
+    {
+      "id": "strat-positive-before-smaller",
+      "title": "Positive numbers insert before a smaller digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Positive Number",
+      "derivationTrace": "Insert before the first digit smaller than x",
+      "inputExample": "[\"73\",\"6\"]",
+      "description": "Placing the digit before the first smaller digit gives the largest positive value.",
+      "testCriteria": "The inserted digit must appear before the first digit that is smaller than it.",
+      "patterns": [
+        "greedy-insertion"
+      ]
+    },
+    {
+      "id": "strat-negative-before-larger",
+      "title": "Negative numbers insert before a larger digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Sign",
+      "derivationTrace": "Reduce magnitude for negative values",
+      "inputExample": "[\"-13\",\"2\"]",
+      "description": "For negative numbers, the best insertion reduces magnitude, which means placing before the first larger digit.",
+      "testCriteria": "The sign must be preserved, and the digit must be inserted before the first digit that is larger than x.",
+      "patterns": [
+        "greedy-insertion"
+      ]
+    },
+    {
+      "id": "req-equal-digits",
+      "title": "Equal digits give the same value anywhere",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Digits",
+      "derivationTrace": "Requirement: ties do not change the value",
+      "inputExample": "[\"99\",\"9\"]",
+      "description": "When the inserted digit equals every existing digit, the placement does not change the value.",
+      "testCriteria": "The output must contain the inserted digit, and its numeric value must match any other placement.",
+      "patterns": [
+        "greedy-insertion"
+      ]
+    },
+    {
+      "id": "req-append-case",
+      "title": "Negative with no larger digit appends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Append Case",
+      "derivationTrace": "Requirement: append when no earlier position improves",
+      "inputExample": "[\"-99\",\"9\"]",
+      "description": "No digit of the negative magnitude is larger than the inserted digit, so the search reaches the end.",
+      "testCriteria": "The inserted digit must be appended after the existing digits, keeping the minus sign.",
+      "patterns": [
+        "greedy-insertion"
+      ]
+    }
+  ]
+}

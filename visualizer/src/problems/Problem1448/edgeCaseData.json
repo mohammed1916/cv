@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1448",
+  "number": "1448",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth-first with path maximum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Root only",
+    "Ties count",
+    "Path maximum",
+    "Negative values"
+  ],
+  "cases": [
+    {
+      "id": "req-root-only",
+      "title": "Root-only tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root only",
+      "derivationTrace": "Requirement: the root has no path above it, so it is always good",
+      "inputExample": "{\"values\":[3]}",
+      "description": "The root is the only node and has nothing above it.",
+      "testCriteria": "The count is one.",
+      "patterns": [
+        "tree-dfs",
+        "path-max"
+      ]
+    },
+    {
+      "id": "req-ties-count",
+      "title": "Equal values on a path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties count",
+      "derivationTrace": "Requirement: a node is good when it is at least as large as the path maximum",
+      "inputExample": "{\"values\":[2,2,2]}",
+      "description": "A tie with the path maximum still counts as good.",
+      "testCriteria": "Every node is counted.",
+      "patterns": [
+        "tree-dfs",
+        "path-max"
+      ]
+    },
+    {
+      "id": "str-path-maximum",
+      "title": "A small node under a larger ancestor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Path maximum",
+      "derivationTrace": "Strategy: pass the largest value on the path down, so a node under a larger ancestor is not good",
+      "inputExample": "{\"values\":[3,1,4,null,null,2,null]}",
+      "description": "The node with value two sits below a four, so it cannot be good.",
+      "testCriteria": "The count excludes the node below the larger ancestor.",
+      "patterns": [
+        "tree-dfs",
+        "path-max"
+      ]
+    },
+    {
+      "id": "str-negative-values",
+      "title": "Negative values follow the same rule",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: comparisons with negative values use the same at-least rule",
+      "inputExample": "{\"values\":[-1,null,-3]}",
+      "description": "The root is good by itself, but the smaller negative child is below the path maximum.",
+      "testCriteria": "Only the root is counted.",
+      "patterns": [
+        "tree-dfs",
+        "path-max"
+      ]
+    }
+  ]
+}

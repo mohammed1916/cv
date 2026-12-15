@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2205",
+  "number": "2205",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Distinct users filtered by date and amount",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Inclusive boundary",
+    "Repeat buyer",
+    "Amount threshold",
+    "No match"
+  ],
+  "cases": [
+    {
+      "id": "req-inclusive-bounds",
+      "title": "Both dates and the threshold are inclusive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Inclusive boundary",
+      "derivationTrace": "Requirement: the date range and the amount threshold include their endpoints",
+      "inputExample": "{\"purchases\":[{\"user_id\":4,\"time_stamp\":\"2024-03-01\",\"amount\":50},{\"user_id\":5,\"time_stamp\":\"2024-03-31\",\"amount\":50}],\"startDate\":\"2024-03-01\",\"endDate\":\"2024-03-31\",\"minAmount\":50}",
+      "description": "Both purchases sit exactly on a range boundary and exactly on the amount threshold, so both qualify.",
+      "testCriteria": "Both users must be counted.",
+      "patterns": [
+        "date-range-filter",
+        "inclusive-endpoints"
+      ]
+    },
+    {
+      "id": "strat-filters-both",
+      "title": "Both date and amount filters apply",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Amount threshold",
+      "derivationTrace": "Strategy: a purchase must pass the date filter and the amount filter together",
+      "inputExample": "{\"purchases\":[{\"user_id\":1,\"time_stamp\":\"2024-02-10\",\"amount\":49},{\"user_id\":2,\"time_stamp\":\"2024-02-10\",\"amount\":50},{\"user_id\":3,\"time_stamp\":\"2024-03-01\",\"amount\":80}],\"startDate\":\"2024-02-10\",\"endDate\":\"2024-02-29\",\"minAmount\":50}",
+      "description": "One purchase is just below the threshold and one is after the end date. Only purchases passing both filters count.",
+      "testCriteria": "The solver must exclude the purchase below the threshold and the purchase outside the date range, leaving only qualifying users.",
+      "patterns": [
+        "date-range-filter",
+        "amount-filter"
+      ]
+    },
+    {
+      "id": "strat-repeat-buyer",
+      "title": "A user with two qualifying purchases",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeat buyer",
+      "derivationTrace": "Strategy: the count is of distinct users, so repeat purchases count once",
+      "inputExample": "{\"purchases\":[{\"user_id\":7,\"time_stamp\":\"2024-04-02\",\"amount\":60},{\"user_id\":7,\"time_stamp\":\"2024-04-09\",\"amount\":70},{\"user_id\":8,\"time_stamp\":\"2024-04-03\",\"amount\":10}],\"startDate\":\"2024-04-01\",\"endDate\":\"2024-04-30\",\"minAmount\":50}",
+      "description": "User seven qualifies twice, and user eight never reaches the threshold.",
+      "testCriteria": "User seven must count once, and the result must not be the number of qualifying purchases.",
+      "patterns": [
+        "distinct-count",
+        "date-range-filter"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No purchase qualifies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: a valid input can have no qualifying purchase",
+      "inputExample": "{\"purchases\":[{\"user_id\":9,\"time_stamp\":\"2023-12-31\",\"amount\":100}],\"startDate\":\"2024-01-01\",\"endDate\":\"2024-01-31\",\"minAmount\":10}",
+      "description": "The only purchase is before the range, so nothing qualifies.",
+      "testCriteria": "The solver must report no eligible users.",
+      "patterns": [
+        "distinct-count",
+        "empty-result"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3801",
+  "number": "3801",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subset merge cost dynamic program",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two lists",
+    "Duplicates",
+    "Four lists"
+  ],
+  "cases": [
+    {
+      "id": "req-two-singles",
+      "title": "Two single-element lists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two lists",
+      "derivationTrace": "Requirement: the smallest input has two lists, each with one value",
+      "inputExample": "{\"lists\":[[3],[-3]]}",
+      "description": "Both lists are length one, so the only merge is a single split with a median gap.",
+      "testCriteria": "The solver must return the cost of that one merge.",
+      "patterns": [
+        "subset-dp",
+        "median-cost"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Duplicate values in several lists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: lists may share values, and the median must still be chosen from the sorted members",
+      "inputExample": "{\"lists\":[[1,1,4],[1,4],[4,4,4]]}",
+      "description": "Repeated values can make two different splits look similar, so the median positions must be read from the sorted merge.",
+      "testCriteria": "The median used for each group must come from its sorted members, including duplicates.",
+      "patterns": [
+        "subset-dp",
+        "median-cost"
+      ]
+    },
+    {
+      "id": "req-four-lists",
+      "title": "Four lists in one merge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Four lists",
+      "derivationTrace": "Requirement: up to four lists and twelve values, so the subset table has 15 masks",
+      "inputExample": "{\"lists\":[[-20,-5,0],[-10,2],[3,7],[15,20]]}",
+      "description": "The full table of subsets is exercised, and every mask must be combined in increasing order.",
+      "testCriteria": "The trace must cover every subset of the four lists before the full set.",
+      "patterns": [
+        "subset-dp",
+        "bitmask-order"
+      ]
+    }
+  ]
+}

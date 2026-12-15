@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1259",
+  "number": "1259",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Catalan split",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dynamic Programming",
+    "Catalan",
+    "Counting",
+    "Minimum",
+    "Modulo",
+    "Split at Partner",
+    "Uneven Split"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "Two people, one handshake",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: at least two people in the valid input range",
+      "inputExample": "2",
+      "description": "With two people there is exactly one way to pair them, so the count is at its smallest valid value.",
+      "testCriteria": "The solver answer is one, and the visual shows a single chord.",
+      "patterns": [
+        "catalan-split",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-large-count",
+      "title": "Largest allowed group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulo",
+      "derivationTrace": "Requirement: the answer is reported modulo 1000000007",
+      "inputExample": "20",
+      "description": "The count grows quickly, so the answer must be taken modulo the stated prime.",
+      "testCriteria": "The answer is a value below the modulus, computed without overflow.",
+      "patterns": [
+        "catalan-split",
+        "modular-arithmetic"
+      ]
+    },
+    {
+      "id": "str-four-people",
+      "title": "Four people around the circle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split at Partner",
+      "derivationTrace": "Strategy: the chord from person zero splits the rest into two independent arcs",
+      "inputExample": "4",
+      "description": "Person zero pairs with one partner, leaving two people on each side of the chord.",
+      "testCriteria": "The visual splits the circle at the chord, and the answer equals the sum of the two side products.",
+      "patterns": [
+        "catalan-split",
+        "interval-dp"
+      ]
+    },
+    {
+      "id": "str-six-people",
+      "title": "Six people with two sides of different sizes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uneven Split",
+      "derivationTrace": "Strategy: each partner choice contributes a product of two smaller counts",
+      "inputExample": "6",
+      "description": "Partner choices of zero leave four people on one side and none on the other.",
+      "testCriteria": "The solver answer combines the uneven splits, and the visual shows each arc length.",
+      "patterns": [
+        "catalan-split",
+        "interval-dp"
+      ]
+    }
+  ]
+}

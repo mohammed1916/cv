@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2820",
+  "number": "2820",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Split shares with a window total and tie list",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Nulls",
+    "Repeats",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-null-candidate",
+      "title": "Empty choices are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nulls",
+      "derivationTrace": "Requirement: a vote row can have no candidate, so it must not count toward any total",
+      "inputExample": "{\"votes\":[{\"voter\":\"P\",\"candidate\":null},{\"voter\":\"Q\",\"candidate\":\"R\"}]}",
+      "description": "The row without a candidate contributes nothing, so the visual should show only the valid vote.",
+      "testCriteria": "Solver should return only the valid candidate.",
+      "patterns": [
+        "null-filter",
+        "empty-value"
+      ]
+    },
+    {
+      "id": "req-repeated-pick",
+      "title": "Repeated picks by one voter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: a voter may repeat a choice, which must not add extra weight",
+      "inputExample": "{\"votes\":[{\"voter\":\"P\",\"candidate\":\"R\"},{\"voter\":\"P\",\"candidate\":\"R\"},{\"voter\":\"P\",\"candidate\":\"S\"}]}",
+      "description": "Duplicate pairs collapse before the split, so the voter still has one vote spread over two choices.",
+      "testCriteria": "Solver should split one vote evenly across the distinct choices.",
+      "patterns": [
+        "deduplicate",
+        "fractional-share"
+      ]
+    },
+    {
+      "id": "strat-tied-leaders",
+      "title": "Several candidates tie for first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: after summing shares, every candidate equal to the maximum total is kept",
+      "inputExample": "{\"votes\":[{\"voter\":\"A\",\"candidate\":\"X\"},{\"voter\":\"B\",\"candidate\":\"Y\"},{\"voter\":\"C\",\"candidate\":\"Y\"},{\"voter\":\"D\",\"candidate\":\"X\"}]}",
+      "description": "Two candidates end with the same total, so the result must list both in name order.",
+      "testCriteria": "Solver should return all tied leaders sorted by name.",
+      "patterns": [
+        "window-share",
+        "tie-list"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3158",
+  "number": "3158",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count then XOR values seen exactly twice",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Occurrence",
+    "Triple Occurrence",
+    "Pairs Only"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Each value appears once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Occurrence",
+      "derivationTrace": "Requirement: no value has count two, so none should contribute",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "A set of distinct values is the first thing the count step must reject.",
+      "testCriteria": "The solver must show that no value is included in the xor.",
+      "patterns": [
+        "frequency-count",
+        "filter-by-count"
+      ]
+    },
+    {
+      "id": "req-three",
+      "title": "Value appears three times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Triple Occurrence",
+      "derivationTrace": "Requirement: a count of three is not exactly two, so it is skipped",
+      "inputExample": "{\"nums\":[4,4,4,7,7]}",
+      "description": "Counts above two must be excluded even though they are at least two.",
+      "testCriteria": "Only the value with count exactly two may contribute.",
+      "patterns": [
+        "frequency-count",
+        "exact-count"
+      ]
+    },
+    {
+      "id": "main-pairs",
+      "title": "Several values seen exactly twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs Only",
+      "derivationTrace": "Strategy: xor across the qualifying values in a fixed order",
+      "inputExample": "{\"nums\":[9,5,9,5,2,2,8]}",
+      "description": "More than one value qualifies, so the xor must combine them all.",
+      "testCriteria": "The trace should list each qualifying value once before the combined result.",
+      "patterns": [
+        "frequency-count",
+        "xor-reduce"
+      ]
+    },
+    {
+      "id": "main-mixed",
+      "title": "Mixed counts in one array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Triple Occurrence",
+      "derivationTrace": "Strategy: a value with count one, two and three appear together to test the filter",
+      "inputExample": "{\"nums\":[1,1,2,2,2,3,3,4]}",
+      "description": "Counts of one, two and three coexist, so only the count-two value should be used.",
+      "testCriteria": "The trace must show the exact-count filter applied to each value.",
+      "patterns": [
+        "frequency-count",
+        "exact-count"
+      ]
+    }
+  ]
+}

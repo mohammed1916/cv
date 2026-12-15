@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem234",
+  "number": "234",
+  "approaches": [
+    { "id": "reverse-half", "name": "Reverse the second half", "isMain": true },
+    { "id": "copy-array", "name": "Copy into an array", "isMain": false }
+  ],
+  "tags": ["Single Node", "Odd Length", "Even Length", "Late Mismatch"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A single node is always a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: the list has at least one node, and one value reads the same both ways",
+      "inputExample": "[9]",
+      "description": "There is nothing to compare, so the middle search and the reversal must still finish cleanly.",
+      "testCriteria": "The solver returns true and does not read past the only node.",
+      "patterns": ["two-halves-compare"]
+    },
+    {
+      "id": "strat-even-middle",
+      "title": "Even length has no centre node",
+      "origin": "strategy",
+      "approach": "reverse-half",
+      "tag": "Even Length",
+      "derivationTrace": "Strategy: with an even count the fast pointer reaches the end exactly, so both halves have the same length",
+      "inputExample": "[3,5,5,3]",
+      "description": "The slow pointer stops at the second of the two middle nodes, and the reversed half must be compared with the first half of equal length.",
+      "testCriteria": "The solver returns true for this palindrome of even length.",
+      "patterns": ["slow-fast-middle", "two-halves-compare"]
+    },
+    {
+      "id": "strat-odd-middle",
+      "title": "A middle node is left out of the comparison",
+      "origin": "strategy",
+      "approach": "reverse-half",
+      "tag": "Odd Length",
+      "derivationTrace": "Strategy: with an odd count one node in the middle has no partner and must not break the comparison",
+      "inputExample": "[3,5,9,5,3]",
+      "description": "The centre value is compared with nothing, and the outer pairs still match.",
+      "testCriteria": "The solver returns true and ignores the centre node in the comparison.",
+      "patterns": ["slow-fast-middle", "two-halves-compare"]
+    },
+    {
+      "id": "strat-late-mismatch",
+      "title": "The mismatch is at the far end",
+      "origin": "strategy",
+      "approach": "reverse-half",
+      "tag": "Late Mismatch",
+      "derivationTrace": "Strategy: the first and last values differ, so the comparison must stop at that pair",
+      "inputExample": "[1,2,3,4,1]",
+      "description": "Only the outer pair disagrees. The inner pairs are not the reason for the answer.",
+      "testCriteria": "The solver returns false.",
+      "patterns": ["two-halves-compare"]
+    },
+    {
+      "id": "strat-copy-odd",
+      "title": "The copy approach handles an odd centre",
+      "origin": "strategy",
+      "approach": "copy-array",
+      "tag": "Odd Length",
+      "derivationTrace": "Strategy: the copy approach compares the array with its reverse, so the odd centre must match itself",
+      "inputExample": "[4,9,4]",
+      "description": "The array reversed is the same array, so the copy approach must report a palindrome.",
+      "testCriteria": "The solver returns true for the copied array comparison.",
+      "patterns": ["array-reverse-compare"]
+    }
+  ]
+}

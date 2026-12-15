@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2062",
+  "number": "2062",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with last-occurrence tracking",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing vowel",
+    "Exact window",
+    "Repeated vowels"
+  ],
+  "cases": [
+    {
+      "id": "str-missing",
+      "title": "A missing vowel blocks every match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing vowel",
+      "derivationTrace": "Any substring lacking one of the five vowels cannot count",
+      "inputExample": "\"aeiouxaeio\"",
+      "description": "One required vowel never appears in the sentence.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "last-occurrence",
+        "window-validity"
+      ]
+    },
+    {
+      "id": "str-exact",
+      "title": "Exactly one complete vowel window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact window",
+      "derivationTrace": "The first substring that contains all five vowels is counted only with consistent starts",
+      "inputExample": "\"aeiou\"",
+      "description": "The string is exactly the five vowels.",
+      "testCriteria": "The result must count the one substring and its valid starts.",
+      "patterns": [
+        "last-occurrence"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Repeated vowels create many start choices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated vowels",
+      "derivationTrace": "Each extra copy of a vowel enlarges the set of valid starts at a given end",
+      "inputExample": "\"aaeiouu\"",
+      "description": "Repeated runs of vowels appear before the complete window.",
+      "testCriteria": "The result must count every start that keeps all five vowels present.",
+      "patterns": [
+        "sliding-window",
+        "start-choices"
+      ]
+    }
+  ]
+}

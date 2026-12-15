@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2969",
+  "number": "2969",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backward DP with deque",
+      "isMain": true
+    },
+    {
+      "id": "scan-range",
+      "name": "Backward DP scanning range",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single Fruit",
+    "Reach Limit",
+    "Tie Costs"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One fruit must be paid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Fruit",
+      "derivationTrace": "Requirement: the list can be one long, so the empty tail must be the base of the recurrence.",
+      "inputExample": "{\"prices\":[7]}",
+      "description": "With a single fruit there is no later purchase to free, so the only option is to pay for it.",
+      "testCriteria": "The solver should pay the single price and show a one-step backward pass with an empty tail.",
+      "patterns": [
+        "base-case",
+        "backward-dp"
+      ]
+    },
+    {
+      "id": "req-reach",
+      "title": "A cheap late fruit reaches the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reach Limit",
+      "derivationTrace": "Requirement: buying fruit i frees a fixed range, so the reach of each position limits the choice.",
+      "inputExample": "{\"prices\":[3,20,1,1,1]}",
+      "description": "Paying for an expensive early fruit is wasteful when a later cheap fruit can cover the rest. The reach boundary decides which later fruit can be bought.",
+      "testCriteria": "Each candidate must be inside the window of fruit i (i+1 through 2i+1) before its cost is compared.",
+      "patterns": [
+        "sliding-window",
+        "reach-limit"
+      ]
+    },
+    {
+      "id": "str-ties",
+      "title": "Equal costs at the deque front",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Costs",
+      "derivationTrace": "Strategy: the deque removes candidates with cost at least as large as the new one, so ties are a direct test of that comparison.",
+      "inputExample": "{\"prices\":[2,2,2,2,2]}",
+      "description": "When several candidates share a cost, the rule that drops equal-cost candidates decides which one survives. Equal values are where a wrong comparison shows up.",
+      "testCriteria": "The retained candidate must be a valid cheapest choice, and the result must match the other approach on this input.",
+      "patterns": [
+        "monotone-deque",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "str-expire",
+      "title": "Candidates expire from the back",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reach Limit",
+      "derivationTrace": "Strategy: the window slides left as i falls, so the back of the deque is the end that expires first.",
+      "inputExample": "{\"prices\":[1,2,3,4,5,6,7,8,9,10]}",
+      "description": "Long chains push many candidates out of reach as i decreases. Each step can pop several entries from the back before computing the cost.",
+      "testCriteria": "Frames must show back pops happening before each cost is computed, and no expired candidate may supply a cost.",
+      "patterns": [
+        "monotone-deque",
+        "sliding-window"
+      ]
+    }
+  ]
+}

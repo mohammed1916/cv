@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem986",
+  "number": "986",
+  "approaches": [
+    { "id": "main", "name": "Two pointers", "isMain": true }
+  ],
+  "tags": ["Empty list", "Touching endpoints", "Nested interval", "No overlap"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "One list is empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty list",
+      "derivationTrace": "Requirement: each list may hold zero intervals, and then no overlap is possible",
+      "inputExample": "{\"a\":[],\"b\":[[1,2]]}",
+      "description": "With no intervals in the first list, the pointer walk must end at once and return nothing.",
+      "testCriteria": "The result must be an empty list.",
+      "patterns": ["two-pointers", "interval-overlap"]
+    },
+    {
+      "id": "strat-touch",
+      "title": "Intervals that touch at one point",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Touching endpoints",
+      "derivationTrace": "Strategy: an overlap of a single point counts, so the comparison of the two ends must use the closed interval rule",
+      "inputExample": "{\"a\":[[0,2]],\"b\":[[2,5]]}",
+      "description": "The intervals share only the value 2, which is a valid intersection of length zero.",
+      "testCriteria": "The result must be [[2,2]].",
+      "patterns": ["two-pointers", "interval-overlap", "closed-endpoints"]
+    },
+    {
+      "id": "strat-nested",
+      "title": "One interval contains several",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested interval",
+      "derivationTrace": "Strategy: a long interval can overlap several short ones, so the pointer on the long interval must stay put while the short one advances",
+      "inputExample": "{\"a\":[[0,10]],\"b\":[[2,3],[5,7]]}",
+      "description": "The long interval contains both short intervals, and each short interval is an overlap in its own right.",
+      "testCriteria": "The result must be [[2,3],[5,7]].",
+      "patterns": ["two-pointers", "interval-overlap"]
+    },
+    {
+      "id": "strat-disjoint",
+      "title": "Disjoint intervals produce nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No overlap",
+      "derivationTrace": "Strategy: when the current pair does not overlap, the pointer on the earlier-ending interval moves on and nothing is recorded",
+      "inputExample": "{\"a\":[[0,1]],\"b\":[[3,4]]}",
+      "description": "The two intervals are separated by a gap, so no overlap is recorded.",
+      "testCriteria": "The result must be an empty list.",
+      "patterns": ["two-pointers", "interval-overlap"]
+    }
+  ]
+}

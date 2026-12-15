@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3626",
+  "number": "3626",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-store average split (SQL draft)",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Product",
+    "Level Prices",
+    "Empty Store"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Store with one product",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Product",
+      "derivationTrace": "Requirement: a store needs at least two products to be compared",
+      "inputExample": "{\"stores\":[{\"store_id\":1,\"store_name\":\"North\"}],\"inventory\":[{\"store_id\":1,\"product_id\":1,\"price\":8,\"quantity\":3}]}",
+      "description": "A single product has no above or below side, so the store should not be reported.",
+      "testCriteria": "The store is not reported.",
+      "patterns": [
+        "window-average",
+        "conditional-sum"
+      ]
+    },
+    {
+      "id": "req-level",
+      "title": "All prices equal the average",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Level Prices",
+      "derivationTrace": "Requirement: a product priced exactly at the average belongs to neither side",
+      "inputExample": "{\"stores\":[{\"store_id\":2,\"store_name\":\"South\"}],\"inventory\":[{\"store_id\":2,\"product_id\":4,\"price\":10,\"quantity\":5},{\"store_id\":2,\"product_id\":5,\"price\":10,\"quantity\":2}]}",
+      "description": "Level prices leave both sides empty, so neither stock total is larger.",
+      "testCriteria": "The store is not reported.",
+      "patterns": [
+        "window-average",
+        "conditional-sum"
+      ]
+    },
+    {
+      "id": "main-imbalance",
+      "title": "Above-average stock smaller",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Product",
+      "derivationTrace": "Strategy: compare the two side totals for a store that has a clear split",
+      "inputExample": "{\"stores\":[{\"store_id\":1,\"store_name\":\"North\"},{\"store_id\":3,\"store_name\":\"East\"}],\"inventory\":[{\"store_id\":1,\"product_id\":1,\"price\":8,\"quantity\":3},{\"store_id\":1,\"product_id\":2,\"price\":20,\"quantity\":1},{\"store_id\":1,\"product_id\":3,\"price\":14,\"quantity\":2},{\"store_id\":3,\"product_id\":6,\"price\":9,\"quantity\":6},{\"store_id\":3,\"product_id\":7,\"price\":30,\"quantity\":1}]}",
+      "description": "The above-average stock of the first store is smaller than its below-average stock, so it should be reported.",
+      "testCriteria": "The first store appears and the other one is judged on its own totals.",
+      "patterns": [
+        "window-average",
+        "conditional-sum"
+      ]
+    }
+  ]
+}

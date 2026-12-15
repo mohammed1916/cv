@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3117",
+  "number": "3117",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dynamic programming over pieces and AND targets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Impossible",
+    "Equal targets",
+    "Full length"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element and one target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: with one piece, the whole array must match the single target",
+      "inputExample": "{\"nums\":[6],\"and_values\":[6]}",
+      "description": "The only piece is the whole array, so its AND must equal the target.",
+      "testCriteria": "The answer must be the value of that element.",
+      "patterns": [
+        "dp-partition",
+        "single-piece"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "No valid split exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: every piece must end at a position whose AND matches its target",
+      "inputExample": "{\"nums\":[1,2,3],\"and_values\":[3,3]}",
+      "description": "The AND of any tail piece cannot reach the target, so the answer must signal impossibility.",
+      "testCriteria": "The solver must report -1 rather than a sum.",
+      "patterns": [
+        "dp-partition",
+        "impossible-state"
+      ]
+    },
+    {
+      "id": "req-equal-targets",
+      "title": "Repeated target values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal targets",
+      "derivationTrace": "Requirement: equal target values can share cheap positions but still need separate pieces",
+      "inputExample": "{\"nums\":[2,2,2,2],\"and_values\":[2,2]}",
+      "description": "Each piece needs its own non-empty range, so two pieces must split the array.",
+      "testCriteria": "The total must count both pieces.",
+      "patterns": [
+        "dp-partition",
+        "equal-targets"
+      ]
+    },
+    {
+      "id": "str-dp",
+      "title": "Each piece takes the cheapest end with the right AND",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full length",
+      "derivationTrace": "Strategy: the dp keeps the cheapest sum for each prefix of targets",
+      "inputExample": "{\"nums\":[3,5,6,7,1,4],\"and_values\":[1,4]}",
+      "description": "Multiple splits are possible, and the dp must choose the minimum among valid ones.",
+      "testCriteria": "The trace must show the dp row updated for each piece.",
+      "patterns": [
+        "dp-partition",
+        "minimum-sum"
+      ]
+    }
+  ]
+}

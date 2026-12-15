@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2598",
+  "number": "2598",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy count by remainder",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Negative values",
+    "Short list",
+    "Repeated remainder",
+    "Zero remainder"
+  ],
+  "cases": [
+    {
+      "id": "req-negative",
+      "title": "Negative numbers use non-negative remainders",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: adding or subtracting multiples of value keeps the remainder non-negative",
+      "inputExample": "{\"nums\":[-1,-2,-3,-4],\"value\":3}",
+      "description": "All numbers are negative, so their remainders must be normalised before counting.",
+      "testCriteria": "The answer must treat negative values by their non-negative remainder.",
+      "patterns": [
+        "remainder-buckets",
+        "greedy-smallest-missing"
+      ]
+    },
+    {
+      "id": "strat-short",
+      "title": "Short list stops early",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Short list",
+      "derivationTrace": "Strategy: when a remainder runs out, the first missing number is the answer",
+      "inputExample": "{\"nums\":[0,1],\"value\":5}",
+      "description": "Two numbers cover only the first two residues of a value of five.",
+      "testCriteria": "The answer must stop at the first unreachable number.",
+      "patterns": [
+        "remainder-buckets",
+        "greedy-smallest-missing"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "One remainder covers several rounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated remainder",
+      "derivationTrace": "Requirement: a remainder bucket can be spent more than once, so repeated remainders matter",
+      "inputExample": "{\"nums\":[0,0,1],\"value\":2}",
+      "description": "Two numbers share remainder zero and one number has remainder one.",
+      "testCriteria": "The answer must reflect how many times each bucket is used.",
+      "patterns": [
+        "remainder-buckets",
+        "greedy-smallest-missing"
+      ]
+    },
+    {
+      "id": "req-zero-rem",
+      "title": "No number has remainder zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero remainder",
+      "derivationTrace": "Requirement: zero itself must be buildable, so an empty bucket for remainder zero gives zero",
+      "inputExample": "{\"nums\":[1,2],\"value\":4}",
+      "description": "No number can produce the value zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "remainder-buckets"
+      ]
+    }
+  ]
+}

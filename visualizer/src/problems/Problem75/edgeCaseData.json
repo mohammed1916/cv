@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem75",
+  "number": "75",
+  "approaches": [
+    { "id": "main", "name": "One-pass Dutch national flag", "isMain": true }
+  ],
+  "tags": ["Uniform", "Single", "Missing band", "Blue swap"],
+  "cases": [
+    {
+      "id": "req-uniform",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform",
+      "derivationTrace": "Requirement: every value can be the same",
+      "inputExample": "[2,2,2]",
+      "description": "Every value is a blue swap, so hi shrinks until mid meets it, and nothing moves forward.",
+      "testCriteria": "The array is unchanged and the loop ends.",
+      "patterns": ["three-region-partition", "boundary-shrink"]
+    },
+    {
+      "id": "req-single",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: n is at least 1",
+      "inputExample": "[1]",
+      "description": "With one element the three regions never need a swap.",
+      "testCriteria": "Returns the same single value.",
+      "patterns": ["three-region-partition", "single-element"]
+    },
+    {
+      "id": "req-missing-band",
+      "title": "One band is absent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing band",
+      "derivationTrace": "Requirement: the values 0, 1 and 2 need not all appear",
+      "inputExample": "[2,0,2,0]",
+      "description": "The white region stays empty, so mid passes straight over it while red and blue swaps finish the array.",
+      "testCriteria": "All zeros come before all twos, with no ones.",
+      "patterns": ["three-region-partition", "empty-region"]
+    },
+    {
+      "id": "strat-blue-not-inspected",
+      "title": "Blue swap does not advance mid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blue swap",
+      "derivationTrace": "Strategy: the value swapped into mid from hi has not been inspected yet",
+      "inputExample": "[0,2,1,2,0]",
+      "description": "After a 2 is swapped to the back, mid must stay put so the incoming value is read on the next step.",
+      "testCriteria": "The swapped-in value is inspected before mid moves past it.",
+      "patterns": ["three-region-partition", "inspect-before-advance"]
+    }
+  ]
+}

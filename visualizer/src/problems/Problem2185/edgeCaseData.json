@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2185",
+  "number": "2185",
+  "approaches": [
+    { "id": "main", "name": "Letter-by-letter prefix comparison", "isMain": true }
+  ],
+  "tags": ["Whole Word", "Longer Prefix", "Repeated Words", "Shared Start"],
+  "cases": [
+    {
+      "id": "req-whole-word",
+      "title": "A prefix equal to the whole word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole Word",
+      "derivationTrace": "Requirement: a word counts as having the prefix when the prefix equals the entire word",
+      "inputExample": "{\"words\":[\"cat\",\"catalog\"],\"pref\":\"cat\"}",
+      "description": "The first word equals the prefix exactly, so it should count alongside the longer word that begins with it.",
+      "testCriteria": "The solver must count both words and the trace must show the exact-length match.",
+      "patterns": ["prefix-compare", "exact-match"]
+    },
+    {
+      "id": "req-longer-prefix",
+      "title": "A prefix longer than the word never matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Longer Prefix",
+      "derivationTrace": "Requirement: a word shorter than the prefix cannot start with it",
+      "inputExample": "{\"words\":[\"ab\",\"abcdef\"],\"pref\":\"abc\"}",
+      "description": "The short word fails before the prefix is complete, so only the long word can match.",
+      "testCriteria": "The trace must stop comparing the short word early and the count must exclude it.",
+      "patterns": ["prefix-compare", "length-guard"]
+    },
+    {
+      "id": "strat-repeated-words",
+      "title": "Duplicate words each count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Words",
+      "derivationTrace": "Strategy: each list entry is checked on its own, so repeated words are counted once per occurrence",
+      "inputExample": "{\"words\":[\"pay\",\"pay\",\"apple\"],\"pref\":\"pa\"}",
+      "description": "The same word appears twice and both entries start with the prefix, so both must be counted.",
+      "testCriteria": "The count must include each occurrence and the trace must show two separate matches for the duplicate word.",
+      "patterns": ["prefix-compare", "per-entry-check"]
+    },
+    {
+      "id": "strat-shared-start",
+      "title": "Words that share the first letter but diverge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Start",
+      "derivationTrace": "Strategy: the comparison stops at the first differing letter, so words that share only one letter fail after the second check",
+      "inputExample": "{\"words\":[\"stone\",\"stop\",\"sto\"],\"pref\":\"sto\"}",
+      "description": "Several words share the opening letters, and the comparison must stop as soon as a letter differs.",
+      "testCriteria": "The trace must show the letter-by-letter stop point for each word and the final count matches only words that keep all prefix letters.",
+      "patterns": ["prefix-compare", "early-stop"]
+    }
+  ]
+}

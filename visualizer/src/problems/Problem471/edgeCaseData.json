@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem471",
+  "number": "471",
+  "approaches": [
+    { "id": "main", "name": "Memoised split and repeat", "isMain": true }
+  ],
+  "tags": ["Short", "Repeat", "Split", "Validation"],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Short text is kept as it is",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short",
+      "derivationTrace": "Requirement: a k[...] form needs at least five characters to be shorter, so four letters never shrink",
+      "inputExample": "\"abcd\"",
+      "description": "Text of four letters or fewer cannot be made shorter by any bracket form, so the answer is the text itself.",
+      "testCriteria": "The output equals the input unchanged.",
+      "patterns": ["string-encoding", "short-base-case"]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "A repeated block beats the raw text",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeat",
+      "derivationTrace": "Strategy: a whole number of copies of a shorter block should try the k[block] form",
+      "inputExample": "\"ababab\"",
+      "description": "Three copies of the block ab can be written in fewer characters than the six letters themselves.",
+      "testCriteria": "The output uses a repeat form with the block ab and a count of three, and it is shorter than the input.",
+      "patterns": ["repeat-period", "memo-interval"]
+    },
+    {
+      "id": "strat-no-gain",
+      "title": "Splitting must be strictly shorter to win",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split",
+      "derivationTrace": "Strategy: when no split or repeat is shorter, the stored best must stay the raw text",
+      "inputExample": "\"abcde\"",
+      "description": "Five distinct letters have no repeat and no useful split, so every candidate is at least as long as the text.",
+      "testCriteria": "The output is the raw text, with no bracket form added.",
+      "patterns": ["memo-interval", "greedy-choice"]
+    },
+    {
+      "id": "req-visual-cap",
+      "title": "Longer text is refused by the visual",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Validation",
+      "derivationTrace": "Visual limit: the trace draws at most sixteen letters",
+      "inputExample": "\"abcdefghijklmnopq\"",
+      "description": "Seventeen letters are valid for the rule but exceed the drawing limit.",
+      "testCriteria": "The input is rejected with the visual-limit message.",
+      "patterns": ["input-validation", "visual-cap"]
+    }
+  ]
+}

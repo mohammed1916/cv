@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem184",
+  "number": "184",
+  "approaches": [
+    { "id": "main", "name": "Correlated MAX subquery", "isMain": true },
+    { "id": "per-department-maximum", "name": "Per-department maximum table", "isMain": false }
+  ],
+  "tags": ["Ties", "Single Department Member", "Unknown Department", "Department Split"],
+  "cases": [
+    {
+      "id": "req-tie",
+      "title": "Two employees tie at the department maximum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: several employees may share the top salary in a department, and all of them are reported",
+      "inputExample": "{\"employees\":[{\"id\":1,\"name\":\"Ann\",\"salary\":100,\"managerId\":null,\"departmentId\":1},{\"id\":2,\"name\":\"Bob\",\"salary\":100,\"managerId\":null,\"departmentId\":1},{\"id\":3,\"name\":\"Cy\",\"salary\":80,\"managerId\":null,\"departmentId\":1}],\"departments\":[{\"id\":1,\"name\":\"Ops\"}]}",
+      "description": "Ann and Bob both earn the department maximum, so both rows must appear. Cy is below the maximum and must not.",
+      "testCriteria": "The result must contain Ann and Bob under Ops and must not contain Cy.",
+      "patterns": ["correlated-max", "tie-keep"]
+    },
+    {
+      "id": "req-single-member",
+      "title": "A department with one employee",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Department Member",
+      "derivationTrace": "Requirement: a department with one employee has that employee as its maximum",
+      "inputExample": "{\"employees\":[{\"id\":4,\"name\":\"Dev\",\"salary\":55,\"managerId\":null,\"departmentId\":2}],\"departments\":[{\"id\":2,\"name\":\"Research\"}]}",
+      "description": "The subquery over the department has only one salary, which is the employee's own salary.",
+      "testCriteria": "The result must contain Dev under Research.",
+      "patterns": ["correlated-max", "self-comparison"]
+    },
+    {
+      "id": "strat-main-unknown-department",
+      "title": "An employee with a department missing from the table",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unknown Department",
+      "derivationTrace": "Strategy: the join to Department drops rows whose departmentId has no match",
+      "inputExample": "{\"employees\":[{\"id\":6,\"name\":\"Eve\",\"salary\":70,\"managerId\":null,\"departmentId\":9}],\"departments\":[{\"id\":1,\"name\":\"Ops\"}]}",
+      "description": "Eve is the maximum of her department 9, but there is no department row for 9, so the inner join must not report her.",
+      "testCriteria": "The result must be empty.",
+      "patterns": ["correlated-max", "inner-join"]
+    },
+    {
+      "id": "strat-per-department-split",
+      "title": "Each department keeps its own maximum",
+      "origin": "strategy",
+      "approach": "per-department-maximum",
+      "tag": "Department Split",
+      "derivationTrace": "Strategy: the maximum table is built per department, so a high salary in one department must not hide another department's top",
+      "inputExample": "{\"employees\":[{\"id\":1,\"name\":\"Ann\",\"salary\":100,\"managerId\":null,\"departmentId\":1},{\"id\":2,\"name\":\"Bob\",\"salary\":90,\"managerId\":null,\"departmentId\":1},{\"id\":3,\"name\":\"Cy\",\"salary\":100,\"managerId\":null,\"departmentId\":2}],\"departments\":[{\"id\":1,\"name\":\"Ops\"},{\"id\":2,\"name\":\"Dev\"}]}",
+      "description": "Ann and Cy share the same top salary but belong to different departments. Each must be compared only with its own department maximum.",
+      "testCriteria": "The result must contain Ann under Ops and Cy under Dev, and must not contain Bob.",
+      "patterns": ["department-maximum", "group-by-max"]
+    }
+  ]
+}

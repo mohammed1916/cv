@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2249",
+  "number": "2249",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Full scan of the bounding box",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Overlap",
+    "Single circle"
+  ],
+  "cases": [
+    {
+      "id": "req-edge-box",
+      "title": "Circles touching the box edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: centres and radii are small integers, so the scan box must include every circle fully",
+      "inputExample": "{\"circles\":[[-6,-6,1],[6,6,1]]}",
+      "description": "Two far-apart corner circles force the scan box to span the whole coordinate range.",
+      "testCriteria": "The solver must scan the box built from min and max of x-r, y-r, x+r, y+r and count points on both circles.",
+      "patterns": [
+        "bounding-box",
+        "boundary-points"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One circle with a point on its rim",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single circle",
+      "derivationTrace": "Requirement: the test is less than or equal to r squared, so rim points must count",
+      "inputExample": "{\"circles\":[[0,0,2]]}",
+      "description": "A lone circle whose rim lattice points are included by the inclusive comparison.",
+      "testCriteria": "The visual should show rim points highlighted as inside, not only interior points.",
+      "patterns": [
+        "inclusive-test"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Overlapping circles counted once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: a point covered by several circles still counts once",
+      "inputExample": "{\"circles\":[[0,0,2],[1,0,2],[0,1,1]]}",
+      "description": "Several circles share interior points, which tests that the answer is a union count, not a sum.",
+      "testCriteria": "The solver must not double count points covered by more than one circle.",
+      "patterns": [
+        "union-count"
+      ]
+    },
+    {
+      "id": "strat-main-scan",
+      "title": "Scan order of the box",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: test each box point against every circle until one covers it",
+      "inputExample": "{\"circles\":[[2,2,1],[-2,-2,1],[3,-1,2]]}",
+      "description": "Mixed-sign centres show that the scan must start from the global minimum in both axes.",
+      "testCriteria": "The visual should move row by row through the box and stop testing a point once one circle covers it.",
+      "patterns": [
+        "grid-sweep",
+        "early-exit"
+      ]
+    }
+  ]
+}

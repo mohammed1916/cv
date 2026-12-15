@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem244",
+  "number": "244",
+  "approaches": [
+    { "id": "index-merge", "name": "Index then merge two sorted lists", "isMain": true },
+    { "id": "scan-per-query", "name": "Scan the whole list per query", "isMain": false }
+  ],
+  "tags": ["Repeated Word", "Reused Index", "Pointer Advance", "Adjacent Pair"],
+  "cases": [
+    {
+      "id": "req-repeated-words",
+      "title": "Each word keeps its own sorted position list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Word",
+      "derivationTrace": "Requirement: a word can appear many times, so the index stores every position for each word in increasing order",
+      "inputExample": "[[\"ant\", \"bee\", \"cow\", \"bee\", \"ant\"], \"ant\", \"cow\"]",
+      "description": "The word ant appears at two positions. Both must be available to the merge for the query.",
+      "testCriteria": "The solver returns the smallest gap between the ant and cow positions.",
+      "patterns": ["position-index", "two-pointer-merge"]
+    },
+    {
+      "id": "strat-reused-index",
+      "title": "One index answers several queries",
+      "origin": "strategy",
+      "approach": "index-merge",
+      "tag": "Reused Index",
+      "derivationTrace": "Strategy: the index is built once, so a second query on the same list must not change the stored positions",
+      "inputExample": "[[\"ant\", \"bee\", \"cow\", \"bee\", \"ant\"], \"bee\", \"ant\"]",
+      "description": "The same word list is queried with a different pair. The stored lists are reused rather than rebuilt.",
+      "testCriteria": "The solver returns the smallest gap between bee and ant, which differs from the previous query.",
+      "patterns": ["position-index", "two-pointer-merge"]
+    },
+    {
+      "id": "strat-pointer-advance",
+      "title": "The smaller position moves first",
+      "origin": "strategy",
+      "approach": "index-merge",
+      "tag": "Pointer Advance",
+      "derivationTrace": "Strategy: advancing the smaller position is the only move that can reduce the gap, so the merge must follow that rule",
+      "inputExample": "[[\"lamp\", \"desk\", \"lamp\", \"desk\", \"chair\", \"lamp\"], \"desk\", \"chair\"]",
+      "description": "The position lists interleave, so the pointer for the earlier position must move to find a closer pair.",
+      "testCriteria": "The solver returns 1, which only the advancing rule reaches.",
+      "patterns": ["two-pointer-merge"]
+    },
+    {
+      "id": "strat-scan-alt",
+      "title": "A scan per query agrees on adjacent words",
+      "origin": "strategy",
+      "approach": "scan-per-query",
+      "tag": "Adjacent Pair",
+      "derivationTrace": "Strategy: the scan approach is the reference for neighbouring query words",
+      "inputExample": "[[\"go\", \"go\", \"stop\"], \"go\", \"stop\"]",
+      "description": "The two query words sit next to each other at the end of the list, so the smallest gap is 1.",
+      "testCriteria": "The scan approach returns the same gap as the index approach.",
+      "patterns": ["per-query-scan"]
+    }
+  ]
+}

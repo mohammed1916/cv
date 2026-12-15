@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1415",
+  "number": "1415",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count-based digit selection over a prefix tree",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Out of range",
+    "First",
+    "Last",
+    "Branch choice"
+  ],
+  "cases": [
+    {
+      "id": "req-out-of-range",
+      "title": "Rank beyond the total count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Out of range",
+      "derivationTrace": "Requirement: n letters give 3 times 2 to the power n minus one strings, so a larger rank has no answer",
+      "inputExample": "1 4",
+      "description": "Original: with length one there are only three strings, so rank four is impossible.",
+      "testCriteria": "The answer must be the empty string.",
+      "patterns": [
+        "count-bounds",
+        "edge-empty-result"
+      ]
+    },
+    {
+      "id": "req-first",
+      "title": "Rank one is the alphabetically first string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First",
+      "derivationTrace": "Requirement: the smallest rank must take the earliest allowed letter at every position",
+      "inputExample": "3 1",
+      "description": "Original: the first valid string starts with a and avoids repeats.",
+      "testCriteria": "The answer must be the first string in alphabetical order for length three.",
+      "patterns": [
+        "digit-selection",
+        "lexicographic-order"
+      ]
+    },
+    {
+      "id": "req-last",
+      "title": "Last rank is the largest string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last",
+      "derivationTrace": "Requirement: the largest rank must take the latest allowed letter at every position",
+      "inputExample": "3 12",
+      "description": "Original: the total count for length three is the largest valid rank.",
+      "testCriteria": "The answer must be the final string for length three.",
+      "patterns": [
+        "digit-selection",
+        "lexicographic-order"
+      ]
+    },
+    {
+      "id": "strat-block-choice",
+      "title": "Each position picks a block of remaining strings",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Branch choice",
+      "derivationTrace": "Strategy: the number of completions per branch is a power of two, so the block index picks the letter",
+      "inputExample": "2 5",
+      "description": "Original: at each position the remaining rank divided by the block size selects the next letter.",
+      "testCriteria": "The answer must follow the block choice at each depth.",
+      "patterns": [
+        "digit-selection",
+        "prefix-tree"
+      ]
+    }
+  ]
+}

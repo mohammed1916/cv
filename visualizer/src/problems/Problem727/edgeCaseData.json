@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem727",
+  "number": "727",
+  "approaches": [
+    { "id": "main", "name": "DP over subsequence matches", "isMain": true }
+  ],
+  "tags": ["No match", "Single letter", "Tightened window", "Repeated letters"],
+  "cases": [
+    {
+      "id": "req-no-subsequence",
+      "title": "The target letters are out of order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: the second string must appear in order as a subsequence, so letters in the wrong order produce no window",
+      "inputExample": "{\"s1\":\"xyzw\",\"s2\":\"wyx\"}",
+      "description": "All three letters of the target appear in the first string, but not in the required order.",
+      "testCriteria": "The solver must return the empty string.",
+      "patterns": ["dp-table", "subsequence-match"]
+    },
+    {
+      "id": "req-single-letter-target",
+      "title": "A one-letter target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a one-letter target is matched by any single occurrence, so the shortest window is one character",
+      "inputExample": "{\"s1\":\"qqpq\",\"s2\":\"q\"}",
+      "description": "The target is a single letter that appears in several places.",
+      "testCriteria": "The returned window is a single q, which is the shortest possible.",
+      "patterns": ["dp-table", "subsequence-match"]
+    },
+    {
+      "id": "str-backtrack-tighten",
+      "title": "A later start gives a shorter window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tightened window",
+      "derivationTrace": "Strategy: the forward match can start early, so the start pointers are kept per target position to find the latest start for each complete window",
+      "inputExample": "{\"s1\":\"bcxbcdb\",\"s2\":\"bcd\"}",
+      "description": "The first complete match starts at the first b, but a later start gives a much shorter window.",
+      "testCriteria": "The returned window is the shorter one that begins at the later b, not the first complete match.",
+      "patterns": ["dp-table", "subsequence-match"]
+    },
+    {
+      "id": "req-repeated-letters",
+      "title": "Repeated letters with an overlap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated letters",
+      "derivationTrace": "Requirement: the same letter can serve two target positions only if the two uses are different characters, so overlaps must not reuse one character",
+      "inputExample": "{\"s1\":\"aaaa\",\"s2\":\"aa\"}",
+      "description": "Each target a needs its own character in the first string.",
+      "testCriteria": "The returned window has length two, and it starts at the leftmost possible position.",
+      "patterns": ["dp-table", "subsequence-match"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem81",
+  "number": "81",
+  "approaches": [
+    { "id": "main", "name": "Binary search with duplicate shrinking", "isMain": true }
+  ],
+  "tags": ["Hidden half", "Not rotated", "Single", "Sorted half"],
+  "cases": [
+    {
+      "id": "req-hidden-half",
+      "title": "Equal values hide the sorted half",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hidden half",
+      "derivationTrace": "Requirement: duplicates can make nums[lo], nums[mid] and nums[hi] equal",
+      "inputExample": "{\"nums\":[1,1,1,1,2,1,1],\"target\":2}",
+      "description": "When the ends and middle match, neither half can be declared sorted, so both ends must shrink by one.",
+      "testCriteria": "Finds the target after shrinking past the equal edges.",
+      "patterns": ["rotated-binary-search", "duplicate-edge-shrink"]
+    },
+    {
+      "id": "req-not-rotated",
+      "title": "Array with no rotation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Not rotated",
+      "derivationTrace": "Requirement: the pivot can be at the start, so the array is simply sorted",
+      "inputExample": "{\"nums\":[1,2,3,4,5],\"target\":6}",
+      "description": "The sorted-half test always passes on the left, and a target above every value must end not found.",
+      "testCriteria": "Reports not found for a target above the largest value.",
+      "patterns": ["rotated-binary-search", "not-found-empty-window"]
+    },
+    {
+      "id": "req-single",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: nums can have length one",
+      "inputExample": "{\"nums\":[3],\"target\":3}",
+      "description": "The window holds one index, so the midpoint is the only value to compare.",
+      "testCriteria": "Returns found when the value matches.",
+      "patterns": ["rotated-binary-search", "single-element"]
+    },
+    {
+      "id": "strat-left-half-sorted",
+      "title": "Left half is sorted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted half",
+      "derivationTrace": "Strategy: when nums[lo] is at most nums[mid], the left half is in order and the target test decides the side",
+      "inputExample": "{\"nums\":[5,6,7,1,2,3,4],\"target\":6}",
+      "description": "The target lies inside the sorted left half, so the window moves left instead of right.",
+      "testCriteria": "Narrows to the left half and finds the target there.",
+      "patterns": ["rotated-binary-search", "sorted-half-test"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem364",
+  "number": "364",
+  "approaches": [
+    { "id": "main", "name": "Two passes over the nesting", "isMain": true }
+  ],
+  "tags": ["No integers", "Flat list", "Ragged depth", "Empty nests"],
+  "cases": [
+    {
+      "id": "req-no-integers",
+      "title": "Lists with no integers add nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No integers",
+      "derivationTrace": "Requirement: only integers contribute to the sum, so a structure without integers sums to zero",
+      "inputExample": "[[],[]]",
+      "description": "Two empty lists hold no values. The first pass finds no depth and the sum must be zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["two-pass-depth", "depth-weighted-sum"]
+    },
+    {
+      "id": "req-flat-list",
+      "title": "A flat list weights every value by one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flat list",
+      "derivationTrace": "Requirement: when all integers sit at depth one, the deepest level is one and every weight is one",
+      "inputExample": "[3,4]",
+      "description": "Both integers are in the outermost list. The weight is one for each, so the sum is their plain total.",
+      "testCriteria": "The answer is 7.",
+      "patterns": ["two-pass-depth", "depth-weighted-sum"]
+    },
+    {
+      "id": "req-ragged-depth",
+      "title": "Weights follow the deepest level, not the outer one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ragged depth",
+      "derivationTrace": "Requirement: the weight is measured up from the deepest integer, so the depth of the whole structure matters",
+      "inputExample": "[[5],[[6],7]]",
+      "description": "The deepest integer sits at depth three. The integer at depth two gets weight two, and the one at depth three gets weight one.",
+      "testCriteria": "The answer is 30.",
+      "patterns": ["two-pass-depth", "depth-weighted-sum"]
+    },
+    {
+      "id": "strat-empty-nests",
+      "title": "Empty nests do not deepen the structure",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty nests",
+      "derivationTrace": "Strategy: only integers set the maximum depth, so empty nested lists must not push the depth up",
+      "inputExample": "[[],[[]],9]",
+      "description": "The nested empty lists go deeper but hold no integer. The only integer is at depth one, so its weight stays one.",
+      "testCriteria": "The answer is 9.",
+      "patterns": ["two-pass-depth", "depth-weighted-sum"]
+    }
+  ]
+}

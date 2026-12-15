@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3881",
+  "number": "3881",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binomial split around the chosen position",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single person",
+    "No visible people",
+    "Impossible count",
+    "Edge position",
+    "Both sides"
+  ],
+  "cases": [
+    {
+      "id": "single-person",
+      "title": "Only one person",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single person",
+      "derivationTrace": "Requirement: with one position there are no neighbours to see",
+      "inputExample": "{\"n\":1,\"pos\":0,\"k\":0}",
+      "description": "The lone person sees nobody.",
+      "testCriteria": "The count for zero visible people must be consistent with the single position.",
+      "patterns": [
+        "binomial-split",
+        "empty-case"
+      ]
+    },
+    {
+      "id": "no-visible",
+      "title": "Zero visible people required",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No visible people",
+      "derivationTrace": "Requirement: k can be zero, so every choice must hide everyone",
+      "inputExample": "{\"n\":4,\"pos\":1,\"k\":0}",
+      "description": "The chosen position must see nobody.",
+      "testCriteria": "The split must count only the zero-visible assignments.",
+      "patterns": [
+        "binomial-split",
+        "boundary-k"
+      ]
+    },
+    {
+      "id": "too-many-visible",
+      "title": "More visible people than exist",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible count",
+      "derivationTrace": "Requirement: k can be as large as n, which may exceed what the side counts allow",
+      "inputExample": "{\"n\":5,\"pos\":2,\"k\":5}",
+      "description": "Not enough people are available on the two sides to reach k.",
+      "testCriteria": "The count must handle the case where no split fits.",
+      "patterns": [
+        "binomial-split",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "edge-position",
+      "title": "Chosen position at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edge position",
+      "derivationTrace": "Strategy: one side has zero people, so the binomial sum has only one active term",
+      "inputExample": "{\"n\":6,\"pos\":0,\"k\":2}",
+      "description": "The left side is empty, so every visible person sits on the right.",
+      "testCriteria": "The sum must respect the empty side.",
+      "patterns": [
+        "binomial-split",
+        "edge-side"
+      ]
+    },
+    {
+      "id": "both-sides",
+      "title": "Chosen position in the middle with both sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both sides",
+      "derivationTrace": "Strategy: every split of the visible count between left and right must be added",
+      "inputExample": "{\"n\":7,\"pos\":3,\"k\":3}",
+      "description": "Three people on each side can contribute to the visible count.",
+      "testCriteria": "Every left and right split must be combined.",
+      "patterns": [
+        "binomial-split",
+        "sum-over-splits"
+      ]
+    }
+  ]
+}

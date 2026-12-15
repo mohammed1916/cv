@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2974",
+  "number": "2974",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and swap pairs",
+      "isMain": true
+    },
+    {
+      "id": "heap-simulation",
+      "name": "Priority queue simulation",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single Pair",
+    "Duplicates",
+    "Sorted Pairs",
+    "Equal Values"
+  ],
+  "cases": [
+    {
+      "id": "req-pair",
+      "title": "Only one round",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Pair",
+      "derivationTrace": "Requirement: the smallest even length is one round, which checks the basic pair order.",
+      "inputExample": "{\"nums\":[5,2]}",
+      "description": "There is one round, so the sorted pair decides the whole output. The larger value of the round goes first.",
+      "testCriteria": "The output order within the single round must place Bob’s value before Alice’s.",
+      "patterns": [
+        "pairwise-rounds",
+        "sorting"
+      ]
+    },
+    {
+      "id": "req-dupes",
+      "title": "Every value repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: duplicates are allowed, so equal minima must still pair into rounds.",
+      "inputExample": "{\"nums\":[4,4,4,4]}",
+      "description": "All values are equal, so the removal order is invisible in the values. The round structure must still hold.",
+      "testCriteria": "The number of rounds and the output length must match the input, even when every removed value is identical.",
+      "patterns": [
+        "pairwise-rounds",
+        "duplicates"
+      ]
+    },
+    {
+      "id": "str-sorted",
+      "title": "Unsorted input needs one sort first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted Pairs",
+      "derivationTrace": "Strategy: pairing adjacent sorted values is the core step, so the sort must come before any removal.",
+      "inputExample": "{\"nums\":[9,1,8,2,7,3]}",
+      "description": "The input is not sorted. Pairing must use the sorted order, and the swap must be applied per pair rather than to the whole list.",
+      "testCriteria": "The solver must sort first, then add each round’s larger value before the smaller one.",
+      "patterns": [
+        "sorting",
+        "pairwise-rounds"
+      ]
+    },
+    {
+      "id": "str-heap",
+      "title": "Heap picks equal minima",
+      "origin": "strategy",
+      "approach": "heap-simulation",
+      "tag": "Equal Values",
+      "derivationTrace": "Strategy: the priority queue version is a second approach, so duplicates test that both give identical output.",
+      "inputExample": "{\"nums\":[3,1,3,1]}",
+      "description": "Two equal minima can be popped in either order. The appended values must come out the same regardless of which equal entry is chosen.",
+      "testCriteria": "The heap simulation must match the sorted-pairs approach on this input.",
+      "patterns": [
+        "heap-simulation",
+        "tie-handling"
+      ]
+    }
+  ]
+}

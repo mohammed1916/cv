@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem972",
+  "number": "972",
+  "approaches": [
+    { "id": "main", "name": "Convert to fractions", "isMain": true }
+  ],
+  "tags": ["Trailing zeros", "Repeating nines", "Close values", "Repeating zeros"],
+  "cases": [
+    {
+      "id": "req-trailing-zeros",
+      "title": "Extra trailing digits do not change the value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trailing zeros",
+      "derivationTrace": "Requirement: the strings may have different lengths for the same number, so the comparison cannot rely on the text",
+      "inputExample": "{\"s\":\"0.5\",\"t\":\"0.50\"}",
+      "description": "The two strings differ in text but both equal one half once converted to a fraction.",
+      "testCriteria": "The answer must be true.",
+      "patterns": ["fraction-conversion", "cross-multiply-equality"]
+    },
+    {
+      "id": "strat-nines",
+      "title": "A repeating nine equals one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeating nines",
+      "derivationTrace": "Strategy: the repeating block of nines gives a denominator of 9 that reduces to the whole number 1",
+      "inputExample": "{\"s\":\"0.(9)\",\"t\":\"1\"}",
+      "description": "The repeating nine converts to exactly one, so a number with a repeating part can equal a whole number.",
+      "testCriteria": "The answer must be true.",
+      "patterns": ["fraction-conversion", "repeating-block", "cross-multiply-equality"]
+    },
+    {
+      "id": "strat-close",
+      "title": "Numbers that look alike are different",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Close values",
+      "derivationTrace": "Strategy: two repeating blocks that differ in one digit give different fractions, so the cross products must differ",
+      "inputExample": "{\"s\":\"0.(3)\",\"t\":\"0.(30)\"}",
+      "description": "The two numbers share a leading repeat, but 0.(30) is about 0.303 and 0.(3) is about 0.333.",
+      "testCriteria": "The answer must be false.",
+      "patterns": ["fraction-conversion", "repeating-block", "cross-multiply-equality"]
+    },
+    {
+      "id": "strat-zero-repeat",
+      "title": "A repeating zero adds nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeating zeros",
+      "derivationTrace": "Strategy: a repeating block of zeros leaves the numerator at zero, so the whole part alone sets the value",
+      "inputExample": "{\"s\":\"12.(0)\",\"t\":\"12\"}",
+      "description": "The repeating zero contributes nothing, so this string equals the integer 12.",
+      "testCriteria": "The answer must be true.",
+      "patterns": ["fraction-conversion", "repeating-block"]
+    }
+  ]
+}

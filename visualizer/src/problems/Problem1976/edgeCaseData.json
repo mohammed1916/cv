@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1976",
+  "number": "1976",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra with path counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Single Route",
+    "Large Count"
+  ],
+  "cases": [
+    {
+      "id": "req-single-route",
+      "title": "Only one road",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Route",
+      "derivationTrace": "Requirement: the network may have just two intersections",
+      "inputExample": "{\"n\":2,\"roads\":[[0,1,7]]}",
+      "description": "The only way from intersection 0 to the last intersection is the single road, so one route exists.",
+      "testCriteria": "The answer must be one route.",
+      "patterns": [
+        "shortest-path",
+        "single-route"
+      ]
+    },
+    {
+      "id": "strat-equal-tie",
+      "title": "Two equal routes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: an equal-length alternative adds to the count",
+      "inputExample": "{\"n\":4,\"roads\":[[0,1,1],[1,3,1],[0,2,1],[2,3,1]]}",
+      "description": "Two routes of total length two reach the end, so equal ties must be counted, not dropped.",
+      "testCriteria": "The count must include both equal routes.",
+      "patterns": [
+        "shortest-path-count",
+        "tie-accumulation"
+      ]
+    },
+    {
+      "id": "strat-reset",
+      "title": "Later cheaper route resets count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: a strictly shorter route replaces the old count",
+      "inputExample": "{\"n\":3,\"roads\":[[0,2,6],[0,1,2],[1,2,3]]}",
+      "description": "The direct road is found first, but the detour through intersection 1 is shorter and must reset the count.",
+      "testCriteria": "The result must count only the shortest route, not the earlier longer one.",
+      "patterns": [
+        "shortest-path-count",
+        "count-reset"
+      ]
+    },
+    {
+      "id": "req-long-chain",
+      "title": "Many steps, large counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Count",
+      "derivationTrace": "Requirement: the count can grow large, so it is reduced by the modulus",
+      "inputExample": "{\"n\":5,\"roads\":[[0,1,1],[0,2,1],[1,3,1],[2,3,1],[3,4,1]]}",
+      "description": "Two equal routes reach an intermediate node and then merge, so counts double at each equal step.",
+      "testCriteria": "The solver must keep the count reduced modulo the prime.",
+      "patterns": [
+        "shortest-path-count",
+        "modular-count"
+      ]
+    }
+  ]
+}

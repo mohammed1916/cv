@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem450",
+  "number": "450",
+  "approaches": [
+    { "id": "main", "name": "Recursive search, then splice or successor", "isMain": true }
+  ],
+  "tags": ["Missing key", "Leaf", "One child", "Two children"],
+  "cases": [
+    {
+      "id": "req-missing",
+      "title": "A key that is not present changes nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing key",
+      "derivationTrace": "Requirement: the key may not exist in the tree, so the search must reach an empty child and return it unchanged",
+      "inputExample": "{\"tree\":[5,3,6,2,4,null,7],\"key\":1}",
+      "description": "The search goes left from 5 and then left from 3, reaches the empty left side of 2, and returns without any change.",
+      "testCriteria": "The returned tree has the same seven values in the same positions.",
+      "patterns": ["bst-search-delete"]
+    },
+    {
+      "id": "req-leaf",
+      "title": "Deleting a leaf removes it without touching its parent's other side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaf",
+      "derivationTrace": "Requirement: a node can have no children, so the splice must return an empty replacement",
+      "inputExample": "{\"tree\":[8,4,12,2,6,10,14],\"key\":2}",
+      "description": "The key 2 is a leaf under 4. Its parent should keep 6 as its right child and lose only the left child.",
+      "testCriteria": "The result has the values 8, 4, 12, 6, 10 and 14, and 4 has no left child.",
+      "patterns": ["bst-search-delete"]
+    },
+    {
+      "id": "str-one-child",
+      "title": "A node with one child is replaced by that child",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One child",
+      "derivationTrace": "Strategy: the splice branch must return the single child, not an empty node",
+      "inputExample": "{\"tree\":[5,3,null,2],\"key\":3}",
+      "description": "The key 3 has only a left child, 2. The parent 5 should now point to 2 directly.",
+      "testCriteria": "The result is 5 with left child 2 and no right child.",
+      "patterns": ["bst-search-delete", "splice-single-child"]
+    },
+    {
+      "id": "str-successor",
+      "title": "A node with two children takes its inorder successor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two children",
+      "derivationTrace": "Strategy: when both children exist, the replacement must be the smallest value in the right subtree, and that value must be removed from its old place",
+      "inputExample": "{\"tree\":[10,5,15,null,null,12,20],\"key\":10}",
+      "description": "The root 10 has two children. Its successor is 12, the leftmost node of the right subtree, and 12 must disappear from under 15.",
+      "testCriteria": "The new root is 12, 15 keeps only its right child 20, and 5 is unchanged.",
+      "patterns": ["bst-search-delete", "inorder-successor"]
+    }
+  ]
+}

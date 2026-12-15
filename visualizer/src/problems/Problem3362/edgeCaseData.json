@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3362",
+  "number": "3362",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sweep with a heap of farthest right ends",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unused Query",
+    "Impossible",
+    "Nested Ranges",
+    "Single Index"
+  ],
+  "cases": [
+    {
+      "id": "unused-query",
+      "title": "Spare query",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unused Query",
+      "derivationTrace": "Two positions covered by one query, with a second query unnecessary",
+      "inputExample": "{\"nums\":[0,0],\"queries\":[[0,1]]}",
+      "description": "A zero array does not need any query.",
+      "testCriteria": "The solver must not use queries it does not need.",
+      "patterns": [
+        "greedy-heap",
+        "coverage-sweep"
+      ]
+    },
+    {
+      "id": "impossible",
+      "title": "Not enough queries",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "One value requires more decrements than the queries provide",
+      "inputExample": "{\"nums\":[3],\"queries\":[[0,0]]}",
+      "description": "The heap runs out before the value is covered.",
+      "testCriteria": "The solver must return the sentinel when coverage is short.",
+      "patterns": [
+        "greedy-heap",
+        "bounds"
+      ]
+    },
+    {
+      "id": "nested-ranges",
+      "title": "Nested ranges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested Ranges",
+      "derivationTrace": "A wide query contains two narrower ones",
+      "inputExample": "{\"nums\":[2,2,1],\"queries\":[[0,2],[0,1],[1,2],[2,2]]}",
+      "description": "The farthest right end is chosen first, so nested ranges are compared by their end.",
+      "testCriteria": "The solver must prefer the query whose right end reaches farthest.",
+      "patterns": [
+        "greedy-heap",
+        "coverage-sweep"
+      ]
+    },
+    {
+      "id": "single-index",
+      "title": "Single index used twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Index",
+      "derivationTrace": "One index has the only useful queries",
+      "inputExample": "{\"nums\":[1,0,1],\"queries\":[[0,2],[2,2]]}",
+      "description": "The second query is the only one that reaches the last index.",
+      "testCriteria": "The solver must pick the query that reaches the last index.",
+      "patterns": [
+        "greedy-heap",
+        "bounds"
+      ]
+    }
+  ]
+}

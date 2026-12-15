@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem987",
+  "number": "987",
+  "approaches": [
+    { "id": "main", "name": "Coordinates then sort", "isMain": true }
+  ],
+  "tags": ["Single node", "Left chain", "Same cell ties"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One node forms one column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the tree may have one node, which then forms the only column",
+      "inputExample": "[5]",
+      "description": "With one node there is one column holding one value.",
+      "testCriteria": "The result must be [[5]].",
+      "patterns": ["tree-coordinates", "column-sort"]
+    },
+    {
+      "id": "strat-left-chain",
+      "title": "A left chain spreads across columns",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Left chain",
+      "derivationTrace": "Strategy: each left step lowers the column by one, so a chain of left children fills several columns in order",
+      "inputExample": "[2,1,null,0]",
+      "description": "The root's left chain of two nodes occupies three distinct columns, from left to right.",
+      "testCriteria": "The result must be [[0],[1],[2]], from the leftmost column to the rightmost.",
+      "patterns": ["tree-coordinates", "column-sort"]
+    },
+    {
+      "id": "strat-same-cell",
+      "title": "Two nodes share a column and row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same cell ties",
+      "derivationTrace": "Strategy: when two nodes land on the same column and the same depth, they must be ordered by value",
+      "inputExample": "[8,3,9,null,6,4,null]",
+      "description": "The nodes 6 and 4 both sit in the centre column at depth two, so their order depends on the value tie rule.",
+      "testCriteria": "The result must be [[3],[8,4,6],[9]], with the centre column sorted by value.",
+      "patterns": ["tree-coordinates", "column-sort", "tie-handling"]
+    }
+  ]
+}

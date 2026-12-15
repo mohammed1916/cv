@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3658",
+  "number": "3658",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Closed form with n",
+      "isMain": true
+    },
+    {
+      "id": "direct",
+      "name": "Direct sums then gcd",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Smallest n",
+    "Upper Limit",
+    "Closed Form",
+    "Direct Sum Check"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Smallest n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest n",
+      "derivationTrace": "Requirement: n is at least one",
+      "inputExample": "{\"n\":1}",
+      "description": "With one term each, the two sums are one and two, which tests the base of the identity.",
+      "testCriteria": "The solver must return the gcd of the two sums for n equal to one.",
+      "patterns": [
+        "gcd-identity",
+        "closed-form"
+      ]
+    },
+    {
+      "id": "req-max",
+      "title": "Largest allowed n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper Limit",
+      "derivationTrace": "Requirement: n is at most 40 in this visualization",
+      "inputExample": "{\"n\":40}",
+      "description": "The largest input checks that the formula does not overflow the displayed values.",
+      "testCriteria": "The solver must report the value for the largest n it accepts.",
+      "patterns": [
+        "gcd-identity",
+        "closed-form"
+      ]
+    },
+    {
+      "id": "str-closed",
+      "title": "Closed form for a middle value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Closed Form",
+      "derivationTrace": "Strategy: the sums reduce to squares and products, so the gcd equals n",
+      "inputExample": "{\"n\":12}",
+      "description": "A mid-range value confirms the closed form against the derivation.",
+      "testCriteria": "The solver must show the closed form giving n.",
+      "patterns": [
+        "gcd-identity",
+        "closed-form"
+      ]
+    },
+    {
+      "id": "str-direct",
+      "title": "Direct sums agree",
+      "origin": "strategy",
+      "approach": "direct",
+      "tag": "Direct Sum Check",
+      "derivationTrace": "Strategy: summing both sequences directly should match the closed form",
+      "inputExample": "{\"n\":6}",
+      "description": "The direct method is an alternative that must reach the same gcd.",
+      "testCriteria": "The solver must show the direct sums and their gcd.",
+      "patterns": [
+        "gcd-identity",
+        "direct-sum"
+      ]
+    }
+  ]
+}

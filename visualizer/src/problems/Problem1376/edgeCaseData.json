@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1376",
+  "number": "1376",
+  "approaches": [
+    { "id": "depth-first-head", "name": "Depth-first from head", "isMain": true },
+    { "id": "breadth-first-level", "name": "Breadth-first by level", "isMain": false }
+  ],
+  "tags": ["Head Alone", "Single Chain", "Wide Star", "Level Order"],
+  "cases": [
+    {
+      "id": "req-head-alone",
+      "title": "The head has no reports",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Head Alone",
+      "derivationTrace": "Requirement: with one employee, the news is already known at the head, so no time passes",
+      "inputExample": "{\"n\":1,\"headID\":0,\"manager\":[-1],\"informTime\":[0]}",
+      "description": "The head is the only node, so the answer is the starting time and no edge is traversed.",
+      "testCriteria": "The answer must be the head's starting time, with no spread time added.",
+      "patterns": ["tree-spread", "root-start"]
+    },
+    {
+      "id": "req-chain",
+      "title": "Each manager informs one report",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Chain",
+      "derivationTrace": "Requirement: a chain has one path, so the answer is the sum of informTime values along it",
+      "inputExample": "{\"n\":4,\"headID\":3,\"manager\":[1,2,3,-1],\"informTime\":[5,6,7,2]}",
+      "description": "The news travels one hop after another. Each manager's wait adds to the next, and the leaf's own time is not added.",
+      "testCriteria": "The answer is the sum of the informTime values for every manager on the path, excluding the leaf.",
+      "patterns": ["tree-spread", "path-sum"]
+    },
+    {
+      "id": "req-star",
+      "title": "Head with many direct reports",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wide Star",
+      "derivationTrace": "Requirement: all reports receive news from the head at the same time, so only the head's wait decides the answer",
+      "inputExample": "{\"n\":5,\"headID\":0,\"manager\":[-1,0,0,0,0],\"informTime\":[3,1,4,2,0]}",
+      "description": "Every direct report is reached at the same moment, after the head's own wait. The reports' own wait times do not add anything, because they have no one left to inform.",
+      "testCriteria": "The answer equals the head's informTime value and ignores the reports' informTime values.",
+      "patterns": ["tree-spread", "max-over-children"]
+    },
+    {
+      "id": "str-level",
+      "title": "Uneven depths across levels",
+      "origin": "strategy",
+      "approach": "breadth-first-level",
+      "tag": "Level Order",
+      "derivationTrace": "Strategy: the breadth-first variant carries accumulated time with each queued employee, so deeper branches must keep their own time",
+      "inputExample": "{\"n\":6,\"headID\":2,\"manager\":[4,5,-1,2,2,4],\"informTime\":[1,0,3,2,6,1]}",
+      "description": "Different branches have different depths and waiting times. The breadth-first queue must store the accumulated time for each node, not one global clock.",
+      "testCriteria": "The answer is the largest accumulated time reached at any employee, including the deepest branch.",
+      "patterns": ["tree-spread", "level-order-queue"]
+    }
+  ]
+}

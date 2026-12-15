@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1126",
+  "number": "1126",
+  "approaches": [
+    { "id": "main", "name": "Join and group in SQL", "isMain": true }
+  ],
+  "tags": ["Average Ties", "One Qualifying", "Two Types"],
+  "cases": [
+    {
+      "id": "req-average-tie",
+      "title": "An event exactly at the average",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Average Ties",
+      "derivationTrace": "Requirement: the comparison is strictly greater than the average, so a value equal to it does not count",
+      "inputExample": "{\"events\":[{\"business_id\":1,\"event_type\":\"click\",\"occurrences\":4},{\"business_id\":2,\"event_type\":\"click\",\"occurrences\":6},{\"business_id\":3,\"event_type\":\"click\",\"occurrences\":8},{\"business_id\":3,\"event_type\":\"view\",\"occurrences\":2}]}",
+      "description": "The click average is exactly 6, so business 2 sits on the average rather than above it. Only strictly greater values may count, so business 2 must not gain a qualifying row from its tie.",
+      "testCriteria": "Business 2 does not appear in the result, and business 3 does not qualify because it has only one type above average.",
+      "patterns": ["average-join", "strict-comparison"]
+    },
+    {
+      "id": "req-one-type-only",
+      "title": "Above average in only one event type",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One Qualifying",
+      "derivationTrace": "Requirement: the business must beat the average for more than one event type",
+      "inputExample": "{\"events\":[{\"business_id\":5,\"event_type\":\"open\",\"occurrences\":6},{\"business_id\":6,\"event_type\":\"open\",\"occurrences\":2}]}",
+      "description": "Business 5 is above the average for the open type, but it has no second type to qualify with, so it must be excluded.",
+      "testCriteria": "The result is empty.",
+      "patterns": ["average-join", "having-count"]
+    },
+    {
+      "id": "strat-two-types",
+      "title": "A business above average in two types",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Types",
+      "derivationTrace": "Strategy: each type's average is joined back to every row, then the rows above it are counted per business",
+      "inputExample": "{\"events\":[{\"business_id\":7,\"event_type\":\"a\",\"occurrences\":9},{\"business_id\":7,\"event_type\":\"b\",\"occurrences\":9},{\"business_id\":8,\"event_type\":\"a\",\"occurrences\":1},{\"business_id\":8,\"event_type\":\"b\",\"occurrences\":1}]}",
+      "description": "Business 7 is above the average in both types, so it should appear. Business 8 is below both averages and must not.",
+      "testCriteria": "The result is business 7 only.",
+      "patterns": ["average-join", "having-count"]
+    }
+  ]
+}

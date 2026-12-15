@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3673",
+  "number": "3673",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Idle session scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Threshold",
+    "Closed Rows",
+    "Boundary Idle",
+    "Single Row",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-threshold-equal",
+      "title": "Idle exactly at the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary Idle",
+      "derivationTrace": "Requirement: the comparison is at least the threshold, so an equal gap counts",
+      "inputExample": "{\"now\":600,\"idle\":30,\"sessions\":[{\"session_id\":\"AB12\",\"is_open\":1,\"last_active\":570}]}",
+      "description": "Tests the inclusive boundary of the idle rule.",
+      "testCriteria": "The trace includes the row whose gap equals the threshold.",
+      "patterns": [
+        "inclusive-threshold"
+      ]
+    },
+    {
+      "id": "str-main-closed",
+      "title": "Idle but closed row is excluded",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Closed Rows",
+      "derivationTrace": "Strategy: the open flag is checked alongside idle time",
+      "inputExample": "{\"now\":300,\"idle\":10,\"sessions\":[{\"session_id\":\"Z9\",\"is_open\":0,\"last_active\":100}]}",
+      "description": "An idle row that is already closed must not appear in the result.",
+      "testCriteria": "The trace rejects the row on the open check and the result is empty.",
+      "patterns": [
+        "filter-conjunction"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "Single row table",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: one candidate row to decide",
+      "inputExample": "{\"now\":1439,\"idle\":240,\"sessions\":[{\"session_id\":\"Q1\",\"is_open\":1,\"last_active\":0}]}",
+      "description": "The smallest table tests the scan with one row.",
+      "testCriteria": "The trace checks one row and reports it or none.",
+      "patterns": [
+        "single-scan"
+      ]
+    },
+    {
+      "id": "str-main-order",
+      "title": "Output sorted by session id",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: multiple qualifying rows must be listed in id order",
+      "inputExample": "{\"now\":500,\"idle\":5,\"sessions\":[{\"session_id\":\"C3\",\"is_open\":1,\"last_active\":10},{\"session_id\":\"A1\",\"is_open\":1,\"last_active\":20},{\"session_id\":\"B2\",\"is_open\":1,\"last_active\":0}]}",
+      "description": "The scan visits rows out of id order so the final ordering step matters.",
+      "testCriteria": "The trace output is sorted by session id.",
+      "patterns": [
+        "sort-output"
+      ]
+    }
+  ]
+}

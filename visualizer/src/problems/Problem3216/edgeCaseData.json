@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3216",
+  "number": "3216",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single adjacent swap scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorted",
+    "Parity",
+    "Length",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-sorted",
+      "title": "Already smallest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted",
+      "derivationTrace": "Requirement: a string with no same-parity inversion needs no swap",
+      "inputExample": "\"1357\"",
+      "description": "All digits are odd and ascending, so no adjacent pair can be swapped.",
+      "testCriteria": "The scan should find no swap and return the input unchanged.",
+      "patterns": [
+        "adjacent-swap-scan"
+      ]
+    },
+    {
+      "id": "str-parity-gate",
+      "title": "Out-of-order pair with different parity is skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: only same-parity neighbours can swap, so the first inversion must have matching parity",
+      "inputExample": "\"5402\"",
+      "description": "The pair 5 and 4 is out of order but has different parity; the swap must come from the pair 4 and 0.",
+      "testCriteria": "The scan should skip the first pair and swap the second pair.",
+      "patterns": [
+        "adjacent-swap-scan",
+        "parity-gate"
+      ]
+    },
+    {
+      "id": "req-one-digit",
+      "title": "Single digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: a one-digit string has no adjacent pair",
+      "inputExample": "\"7\"",
+      "description": "Without a pair the scan has nothing to do.",
+      "testCriteria": "The result should be the same digit.",
+      "patterns": [
+        "adjacent-swap-scan"
+      ]
+    },
+    {
+      "id": "str-equal-digits",
+      "title": "Equal digits do not swap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: a swap is only useful when the left digit is strictly larger",
+      "inputExample": "\"1111\"",
+      "description": "Equal neighbours are same parity but not out of order, so the scan must skip them.",
+      "testCriteria": "The scan should pass every pair without a swap.",
+      "patterns": [
+        "adjacent-swap-scan",
+        "strict-comparison"
+      ]
+    }
+  ]
+}

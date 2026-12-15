@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3381",
+  "number": "3381",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Lowest prefix per residue",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Negative values",
+    "Whole array",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-all-negative",
+      "title": "All values negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: nums can be negative, so the best window may be a single element",
+      "inputExample": "{\"nums\":[-3,-1,-4,-2],\"k\":2}",
+      "description": "The best subarray length must still be divisible by k even when every sum is negative.",
+      "testCriteria": "The answer is the largest sum of a valid even-length window.",
+      "patterns": [
+        "residue-lowest-prefix"
+      ]
+    },
+    {
+      "id": "req-whole-array",
+      "title": "k equals the array length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole array",
+      "derivationTrace": "Requirement: the whole array is a valid window when its length is divisible by k",
+      "inputExample": "{\"nums\":[1,-2,3,4],\"k\":4}",
+      "description": "Only one window is allowed, so the boundary prefix must be counted.",
+      "testCriteria": "The answer is the sum of the whole array.",
+      "patterns": [
+        "residue-lowest-prefix"
+      ]
+    },
+    {
+      "id": "str-tie-prefix",
+      "title": "Equal prefixes keep the earliest index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when two prefixes in one residue class tie, the solver keeps the first one seen",
+      "inputExample": "{\"nums\":[2,2,-4,2,2],\"k\":2}",
+      "description": "A tie in the lowest prefix does not change the best sum, so the first index is kept.",
+      "testCriteria": "The chosen prefix index yields the same maximum either way.",
+      "patterns": [
+        "residue-lowest-prefix",
+        "tie-break"
+      ]
+    }
+  ]
+}

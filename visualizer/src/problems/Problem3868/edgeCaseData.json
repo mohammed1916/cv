@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3868",
+  "number": "3868",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Surplus per value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Odd total",
+    "Balanced",
+    "Surplus"
+  ],
+  "cases": [
+    {
+      "id": "req-odd-total-1",
+      "title": "A value occurs an odd number of times overall",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd total",
+      "derivationTrace": "Requirement: a value with odd combined count cannot be split evenly, so the answer is the sentinel",
+      "inputExample": "{\"nums1\":[1],\"nums2\":[2]}",
+      "description": "The value 1 appears once across both arrays, an odd total, so the early exit applies.",
+      "testCriteria": "The trace shows the odd-total check triggering and returning the sentinel.",
+      "patterns": [
+        "count-table",
+        "parity-check",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-balanced-2",
+      "title": "The two arrays already match in counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balanced",
+      "derivationTrace": "Requirement: equal counts in both arrays give zero surplus for every value",
+      "inputExample": "{\"nums1\":[1,2],\"nums2\":[1,2]}",
+      "description": "Every value has the same count in both arrays, so no surplus is recorded.",
+      "testCriteria": "The trace shows a zero surplus for each value and a total of zero.",
+      "patterns": [
+        "count-table",
+        "surplus-sum"
+      ]
+    },
+    {
+      "id": "str-surplus-3",
+      "title": "Values concentrated in one array create a surplus",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Surplus",
+      "derivationTrace": "Strategy: sum only the positive half-differences, so each value is counted once",
+      "inputExample": "{\"nums1\":[1,1,2,2],\"nums2\":[3,3,4,4]}",
+      "description": "Values 1 and 2 are only in the first array, so each contributes a surplus, while values 3 and 4 contribute nothing.",
+      "testCriteria": "The trace shows the positive surplus for 1 and 2 and zero for 3 and 4.",
+      "patterns": [
+        "count-table",
+        "surplus-sum"
+      ]
+    }
+  ]
+}

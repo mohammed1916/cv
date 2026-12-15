@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2929",
+  "number": "2929",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Inclusion-exclusion over overfull children",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Limit",
+    "Overrun",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "req-limit-wide",
+      "title": "A limit larger than the total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit",
+      "derivationTrace": "Each child can hold more than n, so no correction term should appear",
+      "inputExample": "{\"n\":3,\"limit\":50}",
+      "description": "Every split is valid, so the answer is the plain count of nonnegative triples. This checks the base term alone.",
+      "testCriteria": "Solver returns the unconstrained count for three children and a large limit.",
+      "patterns": [
+        "inclusion-exclusion",
+        "base-count"
+      ]
+    },
+    {
+      "id": "strat-overrun-pairs",
+      "title": "Two children overflow at once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overrun",
+      "derivationTrace": "Inclusion-exclusion adds back pairs of overflowing children; with n=7 and limit=2 the second correction term is nonzero",
+      "inputExample": "{\"n\":7,\"limit\":2}",
+      "description": "Exercises the add-back step and the cut-off where a term becomes negative and must be dropped.",
+      "testCriteria": "Solver handles the positive correction for i=2 and the zero term for i=3 without negative triple counts.",
+      "patterns": [
+        "inclusion-exclusion",
+        "term-cutoff"
+      ]
+    },
+    {
+      "id": "req-max-size",
+      "title": "Large total with a tight limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large",
+      "derivationTrace": "The total is at the upper end of the constraints while each child is capped near one third",
+      "inputExample": "{\"n\":50,\"limit\":1}",
+      "description": "Checks the combinatorial terms for big totals and that the count stays exact.",
+      "testCriteria": "Solver returns the exact count for a large total with limit=1, without floating-point drift.",
+      "patterns": [
+        "inclusion-exclusion",
+        "exact-arithmetic"
+      ]
+    }
+  ]
+}

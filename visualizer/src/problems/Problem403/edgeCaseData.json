@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem403",
+  "number": "403",
+  "approaches": [
+    { "id": "main", "name": "Stack search over (stone, last jump)", "isMain": true }
+  ],
+  "tags": ["Two stones", "First jump", "Growing jumps", "Gap"],
+  "cases": [
+    {
+      "id": "req-two-stones",
+      "title": "Two stones, first jump of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two stones",
+      "derivationTrace": "Requirement: the first jump must be 1, and the second stone is at 1",
+      "inputExample": "[0,1]",
+      "description": "The frog reaches the last stone with the single allowed first jump.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["state-search"]
+    },
+    {
+      "id": "strat-first-jump",
+      "title": "The first jump is fixed at one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First jump",
+      "derivationTrace": "Strategy: the initial state has last jump 0, so only a jump of 1 is tried from stone 0",
+      "inputExample": "[0,2]",
+      "description": "The only stone after 0 is 2, which needs a first jump of 2 and is therefore not allowed.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["state-search"]
+    },
+    {
+      "id": "strat-growing",
+      "title": "Each jump may grow by one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Growing jumps",
+      "derivationTrace": "Strategy: from a last jump k, the next jump can be k-1, k or k+1",
+      "inputExample": "[0,1,3,6,10]",
+      "description": "The jumps 1, 2, 3 and 4 each grow by one, which the state search must keep track of.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["state-search"]
+    },
+    {
+      "id": "req-gap",
+      "title": "A missing stone blocks the path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap",
+      "derivationTrace": "Requirement: a jump must land exactly on a stone, so a missing stone can end the search",
+      "inputExample": "[0,1,2,4,7,11]",
+      "description": "After stone 2 the next jumps can only reach stones that exist, so the search explores several states before failing.",
+      "testCriteria": "The answer is the result of the full search, which must be false if no path reaches the last stone.",
+      "patterns": ["state-search"]
+    }
+  ]
+}

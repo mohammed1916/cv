@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1845",
+  "number": "1845",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Min-heap of free seats",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Fresh state",
+    "Returned seat",
+    "Interleaved"
+  ],
+  "cases": [
+    {
+      "id": "req-fresh",
+      "title": "A new manager reserves the first seat",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fresh state",
+      "derivationTrace": "Requirement: every seat starts free",
+      "inputExample": "{\"operations\":[\"reserve\",\"reserve\"]}",
+      "description": "Two reservations from a new manager must go to the smallest seats in order.",
+      "testCriteria": "The first reserved seat is one and the second is the next free seat.",
+      "patterns": [
+        "min-heap",
+        "free-pool"
+      ]
+    },
+    {
+      "id": "main-return-smaller",
+      "title": "Returning a seat below the minimum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Returned seat",
+      "derivationTrace": "Strategy: an unreserved seat rejoins the free pool and becomes the next minimum",
+      "inputExample": "{\"operations\":[\"reserve\",\"reserve\",\"reserve\",\"unreserve\",\"reserve\"],\"unreserveSeat\":1}",
+      "description": "A returned seat is smaller than anything still free, so it must be chosen next.",
+      "testCriteria": "The reserve after the unreserve returns the returned seat number.",
+      "patterns": [
+        "min-heap",
+        "free-pool"
+      ]
+    },
+    {
+      "id": "main-interleaved",
+      "title": "Mixed reserve and return sequence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interleaved",
+      "derivationTrace": "Strategy: the free set stays consistent after alternating operations",
+      "inputExample": "{\"operations\":[\"reserve\",\"unreserve\",\"reserve\",\"reserve\",\"unreserve\",\"reserve\"]}",
+      "description": "Alternating operations test that the pool is not duplicated or lost.",
+      "testCriteria": "Each reserve returns the current minimum of the free seats at that moment.",
+      "patterns": [
+        "min-heap",
+        "state-consistency"
+      ]
+    }
+  ]
+}

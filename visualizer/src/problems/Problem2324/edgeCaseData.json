@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2324",
+  "number": "2324",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join sales to prices and rank per user",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Join",
+    "Aggregate",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-one-sale",
+      "title": "A single sale",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Aggregate",
+      "derivationTrace": "Requirement: one sale produces one user and product row",
+      "inputExample": "{\"Sales\":[{\"sale_id\":1,\"product_id\":10,\"user_id\":5,\"quantity\":2}],\"Product\":[{\"product_id\":10,\"price\":4}]}",
+      "description": "The total is quantity times price.",
+      "testCriteria": "Returns one row for user 5 and product 10.",
+      "patterns": [
+        "sql-join-aggregate"
+      ]
+    },
+    {
+      "id": "req-tied-top",
+      "title": "Tied totals for one user",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when two products tie for the top spend, both are returned",
+      "inputExample": "{\"Sales\":[{\"sale_id\":1,\"product_id\":1,\"user_id\":3,\"quantity\":1},{\"sale_id\":2,\"product_id\":2,\"user_id\":3,\"quantity\":1}],\"Product\":[{\"product_id\":1,\"price\":6},{\"product_id\":2,\"price\":6}]}",
+      "description": "Both products spend the same amount for this user.",
+      "testCriteria": "Returns both rows for user 3.",
+      "patterns": [
+        "sql-join-aggregate",
+        "rank-ties"
+      ]
+    },
+    {
+      "id": "strat-rank",
+      "title": "Rank within each user",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Aggregate",
+      "derivationTrace": "Strategy: total spend per user and product, then keep the rows with the maximum per user",
+      "inputExample": "{\"Sales\":[{\"sale_id\":1,\"product_id\":1,\"user_id\":2,\"quantity\":3},{\"sale_id\":2,\"product_id\":2,\"user_id\":2,\"quantity\":1},{\"sale_id\":3,\"product_id\":2,\"user_id\":2,\"quantity\":2}],\"Product\":[{\"product_id\":1,\"price\":2},{\"product_id\":2,\"price\":5}]}",
+      "description": "Two sales of product two must be summed before comparing it with product one.",
+      "testCriteria": "Returns the top product total for user 2.",
+      "patterns": [
+        "sql-join-aggregate",
+        "partition-rank"
+      ]
+    }
+  ]
+}

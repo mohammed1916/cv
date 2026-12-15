@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem33",
+  "number": "33",
+  "approaches": [
+    {
+      "id": "sorted-half-search",
+      "name": "Binary search with the sorted half",
+      "isMain": true
+    },
+    {
+      "id": "linear-scan",
+      "name": "Linear scan",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Missing",
+    "Rotation",
+    "Single",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-absent",
+      "title": "Target absent from a rotated list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing",
+      "derivationTrace": "Requirement: the search must report absence when the target is not in the array",
+      "inputExample": "{\"nums\":[6,7,1,2,3,4,5],\"target\":8}",
+      "description": "The target is larger than every value, so no half can contain it.",
+      "testCriteria": "The answer is the absent marker, and the window closes without a match.",
+      "patterns": [
+        "absent-value",
+        "window-close"
+      ]
+    },
+    {
+      "id": "req-unrotated",
+      "title": "The array was never rotated",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rotation",
+      "derivationTrace": "Requirement: a rotation of zero is still a valid rotated array",
+      "inputExample": "{\"nums\":[2,5,9,12],\"target\":9}",
+      "description": "The left half is always sorted when there is no rotation, so the half test must still work.",
+      "testCriteria": "The answer is the index of the target in the unrotated array.",
+      "patterns": [
+        "sorted-half-check"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the smallest array still needs a valid middle and absent result",
+      "inputExample": "{\"nums\":[3],\"target\":-1}",
+      "description": "The window holds one index, and the target differs from its only value.",
+      "testCriteria": "The answer is the absent marker and the search does not step outside the array.",
+      "patterns": [
+        "window-close"
+      ]
+    },
+    {
+      "id": "req-edge-target",
+      "title": "Target sits at a window edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the target can be the first value of the rotated array",
+      "inputExample": "{\"nums\":[9,1,4],\"target\":9}",
+      "description": "The target is at the first index, where the comparison with the middle decides which side keeps it.",
+      "testCriteria": "The answer is the index of the first position, found without moving past the window's start.",
+      "patterns": [
+        "sorted-half-check"
+      ]
+    },
+    {
+      "id": "strat-left-unsorted",
+      "title": "The sorted half is on the right",
+      "origin": "strategy",
+      "approach": "sorted-half-search",
+      "tag": "Rotation",
+      "derivationTrace": "Strategy: when the left half is not sorted, the right half is, and the target test decides the side",
+      "inputExample": "{\"nums\":[5,1,3],\"target\":3}",
+      "description": "The middle value sits in the rotated part, so the sorted half is on the right and the target lies inside it.",
+      "testCriteria": "The answer is the index of the target, and the visual shows the right half chosen as the sorted side.",
+      "patterns": [
+        "sorted-half-check",
+        "binary-search-window"
+      ]
+    }
+  ]
+}

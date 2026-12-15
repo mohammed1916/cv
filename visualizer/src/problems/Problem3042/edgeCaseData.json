@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3042",
+  "number": "3042",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Check each pair of words directly",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Word",
+    "Identical Words",
+    "Prefix Only",
+    "Longer Earlier Word",
+    "Nested Matches"
+  ],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "Single word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Word",
+      "derivationTrace": "Requirement: with one word there is no pair",
+      "inputExample": "{\"words\":[\"aba\"]}",
+      "description": "The loop has no pair to test.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": [
+        "pair-check",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-identical",
+      "title": "Identical words form a pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Identical Words",
+      "derivationTrace": "Strategy: a word is both its own prefix and suffix",
+      "inputExample": "{\"words\":[\"a\",\"a\"]}",
+      "description": "Each word matches the other.",
+      "testCriteria": "The solver must count the pair.",
+      "patterns": [
+        "pair-check",
+        "self-match"
+      ]
+    },
+    {
+      "id": "str-prefix-only",
+      "title": "Prefix without suffix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix Only",
+      "derivationTrace": "Strategy: both tests must pass; a prefix alone is not enough",
+      "inputExample": "{\"words\":[\"ab\",\"abc\"]}",
+      "description": "The earlier word starts the later one but does not end it.",
+      "testCriteria": "The solver must not count the pair.",
+      "patterns": [
+        "pair-check",
+        "both-tests"
+      ]
+    },
+    {
+      "id": "str-longer-earlier",
+      "title": "Longer earlier word cannot match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Longer Earlier Word",
+      "derivationTrace": "Strategy: a longer earlier word cannot be a prefix of a shorter later word",
+      "inputExample": "{\"words\":[\"aba\",\"a\",\"ab\"]}",
+      "description": "The earlier word is longer than the later one in one pair.",
+      "testCriteria": "The solver must not count any pair with a longer earlier word.",
+      "patterns": [
+        "pair-check",
+        "length-order"
+      ]
+    },
+    {
+      "id": "str-nested",
+      "title": "Nested prefix and suffix matches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested Matches",
+      "derivationTrace": "Strategy: every earlier word is compared with every later word, so nested matches all count",
+      "inputExample": "{\"words\":[\"a\",\"aa\",\"aaa\"]}",
+      "description": "Each shorter word matches each longer one at both ends.",
+      "testCriteria": "The solver must count every nested pair.",
+      "patterns": [
+        "pair-check",
+        "nested-matches"
+      ]
+    }
+  ]
+}

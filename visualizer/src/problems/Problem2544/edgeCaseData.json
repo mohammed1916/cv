@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2544",
+  "number": "2544",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit walk with alternating sign",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single digit",
+    "Zeros",
+    "Even length",
+    "Upper bound"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One digit number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: the smallest number",
+      "inputExample": "{\"n\":7}",
+      "description": "A single digit has no alternation, so the answer is the digit itself with a positive sign.",
+      "testCriteria": "The result must be the digit with a positive sign.",
+      "patterns": [
+        "alternating-sign",
+        "digit-walk"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "Zeros inside the digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: flip the sign after every digit from the most significant one",
+      "inputExample": "{\"n\":100}",
+      "description": "Zeros still flip the sign, so the walk must count each digit position even when the digit is zero.",
+      "testCriteria": "The sign must alternate across zero digits as well.",
+      "patterns": [
+        "alternating-sign",
+        "digit-walk"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Even number of digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Even length",
+      "derivationTrace": "Requirement: the digit count can be any length",
+      "inputExample": "{\"n\":2468}",
+      "description": "With an even number of digits, the final sign is negative, which tests the last flip.",
+      "testCriteria": "The final digit must carry a negative sign.",
+      "patterns": [
+        "alternating-sign",
+        "digit-walk"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Largest allowed value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper bound",
+      "derivationTrace": "Requirement: n can reach 10^9",
+      "inputExample": "{\"n\":1000000000}",
+      "description": "The maximum value has ten digits with a single leading one, so the walk must handle the full length.",
+      "testCriteria": "The walk must cover all digits without overflow.",
+      "patterns": [
+        "alternating-sign",
+        "digit-walk"
+      ]
+    }
+  ]
+}

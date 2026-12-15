@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem117",
+  "number": "117",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Level-by-level queue linking",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Gap",
+    "Level",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-middle",
+      "title": "A missing node breaks the level link",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap",
+      "derivationTrace": "Requirement: the tree is not necessarily perfect",
+      "inputExample": "[1,2,3,4,null,null,7]",
+      "description": "A gap in a level means the next pointer must skip to the next existing node on that level.",
+      "testCriteria": "Node 4 points to 7 on the same level.",
+      "patterns": [
+        "sparse-levels",
+        "queue-links"
+      ]
+    },
+    {
+      "id": "req-one-branch",
+      "title": "A branch that ends early changes the next level",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap",
+      "derivationTrace": "Requirement: levels can have different widths",
+      "inputExample": "[1,null,2,null,3]",
+      "description": "The next node on the lower level comes from the shorter branch only.",
+      "testCriteria": "Each node points to the next node on its own level only.",
+      "patterns": [
+        "uneven-levels",
+        "queue-links"
+      ]
+    },
+    {
+      "id": "strat-queue",
+      "title": "Queue order gives the level order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Level",
+      "derivationTrace": "The solver processes children in queue order, left before right",
+      "inputExample": "[6,2,9,1,null,8,4]",
+      "description": "Queue order is the same as left-to-right level order.",
+      "testCriteria": "The next pointers join nodes exactly in queue order within each level.",
+      "patterns": [
+        "bfs-level-order",
+        "queue-links"
+      ]
+    },
+    {
+      "id": "req-limit",
+      "title": "The trace has a node limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Visual limit: at most 31 entries in this trace",
+      "inputExample": "[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32]",
+      "description": "The input has 32 entries, more than the 31 this trace allows, so the parser must reject it.",
+      "testCriteria": "The parser returns a limit message.",
+      "patterns": [
+        "input-validation"
+      ]
+    }
+  ]
+}

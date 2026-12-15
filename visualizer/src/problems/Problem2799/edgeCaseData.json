@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2799",
+  "number": "2799",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window of distinct counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Repeats",
+    "All Distinct",
+    "Late Completion"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element is one complete subarray",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: length 1 gives one subarray that contains the only distinct value",
+      "inputExample": "{\"nums\":[3]}",
+      "description": "The lone subarray is complete by definition.",
+      "testCriteria": "The count is one.",
+      "patterns": [
+        "single-element-base"
+      ]
+    },
+    {
+      "id": "strat-repeats",
+      "title": "Repeats collapse the distinct target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: target is the number of distinct values, here 1, so every subarray qualifies",
+      "inputExample": "{\"nums\":[2,2,2]}",
+      "description": "With only one distinct value, each subarray already contains all of them.",
+      "testCriteria": "All six subarrays are counted.",
+      "patterns": [
+        "sliding-window",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "strat-all-distinct",
+      "title": "Only the full array completes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Distinct",
+      "derivationTrace": "Strategy: when all values differ, a complete subarray must include every value",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "Only the subarray spanning the whole list contains all three distinct values.",
+      "testCriteria": "The count is one.",
+      "patterns": [
+        "sliding-window",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "strat-late",
+      "title": "Completion happens late, then every extension counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late Completion",
+      "derivationTrace": "Strategy: the window can be complete only after a late element, and then all longer ends count",
+      "inputExample": "{\"nums\":[1,2,1,2,3]}",
+      "description": "The first complete window ends at the last element, so only the ends from there onward add to the total.",
+      "testCriteria": "The total equals the number of ends at or after the first complete window for each start.",
+      "patterns": [
+        "sliding-window",
+        "distinct-count",
+        "suffix-count"
+      ]
+    }
+  ]
+}

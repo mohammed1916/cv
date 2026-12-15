@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2818",
+  "number": "2818",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prime-strength spans with greedy powers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Operations",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One element with one operation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the array can have a single element, so the spans collapse to one",
+      "inputExample": "{\"nums\":[8],\"k\":1}",
+      "description": "With one element the score is just that value, so the visual should show one span.",
+      "testCriteria": "Solver should return the element value as the score modulo the required prime.",
+      "patterns": [
+        "base-case",
+        "single-span"
+      ]
+    },
+    {
+      "id": "req-operations-limit",
+      "title": "Fewer operations than elements",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Operations",
+      "derivationTrace": "Requirement: k can be smaller than the array length, so only the strongest values get used",
+      "inputExample": "{\"nums\":[2,3,4],\"k\":1}",
+      "description": "Only one multiplication is allowed, so the choice of the largest strength matters.",
+      "testCriteria": "Solver should spend the single operation on the best element.",
+      "patterns": [
+        "limited-budget",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-equal-strength-ties",
+      "title": "Equal strengths and different spans",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: equal prime scores are ordered by value, but the number of subarrays each element covers decides the final count",
+      "inputExample": "{\"nums\":[8,8],\"k\":1}",
+      "description": "Both values have the same prime strength, yet their spans differ, so the ordering must use the value and the coverage.",
+      "testCriteria": "Solver should pick the value with the larger coverage count when values tie.",
+      "patterns": [
+        "tie-break",
+        "monotonic-span"
+      ]
+    }
+  ]
+}

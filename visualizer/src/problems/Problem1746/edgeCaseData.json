@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1746",
+  "number": "1746",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Kadane variant with a squared state",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Square the only negative",
+    "Keep the original"
+  ],
+  "cases": [
+    {
+      "id": "req-single-negative",
+      "title": "One negative value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a single element must be squared, so the answer is its square",
+      "inputExample": "[-3]",
+      "description": "The only subarray is the single element, so squaring it gives 9.",
+      "testCriteria": "The answer is 9.",
+      "patterns": [
+        "kadane-variant",
+        "square-state"
+      ]
+    },
+    {
+      "id": "main-square-dip",
+      "title": "Square a dip to bridge two positives",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Square the only negative",
+      "derivationTrace": "Strategy: track the best sum with and without the square, and combine them",
+      "inputExample": "[4,-6,1]",
+      "description": "Squaring the negative value turns the dip into a large positive that joins the neighbours.",
+      "testCriteria": "The answer uses the squared -6 and includes both neighbours.",
+      "patterns": [
+        "kadane-variant",
+        "square-state"
+      ]
+    },
+    {
+      "id": "main-all-negatives-keep",
+      "title": "Squaring a value that stays the same",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Keep the original",
+      "derivationTrace": "Strategy: when squaring does not help, the best sum equals the original best",
+      "inputExample": "[-1,-1,-1]",
+      "description": "Squaring -1 gives 1, which is the same magnitude, so the answer stays 1.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "kadane-variant",
+        "square-state"
+      ]
+    },
+    {
+      "id": "req-square-large-negative",
+      "title": "Square a larger negative value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Square the only negative",
+      "derivationTrace": "Requirement: squaring a larger magnitude can dominate the sum",
+      "inputExample": "[-2,-3,-4]",
+      "description": "Squaring -4 gives 16, which beats any subarray that includes the other negatives.",
+      "testCriteria": "The answer is 16.",
+      "patterns": [
+        "kadane-variant",
+        "square-state"
+      ]
+    }
+  ]
+}

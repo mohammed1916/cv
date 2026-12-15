@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2550",
+  "number": "2550",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subtract the two uniform choices",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Modulo",
+    "Symmetry"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Smallest allowed monkey count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n starts at 3",
+      "inputExample": "{\"n\":3}",
+      "description": "With three monkeys every mixed direction pattern still collides.",
+      "testCriteria": "The result must exclude exactly the two uniform patterns out of all 2^n.",
+      "patterns": [
+        "complement-counting"
+      ]
+    },
+    {
+      "id": "req-max",
+      "title": "Largest allowed monkey count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulo",
+      "derivationTrace": "Requirement: exponents grow quickly, so reduction is needed",
+      "inputExample": "{\"n\":12}",
+      "description": "The count of patterns grows fast; the modular reduction must keep the result in range.",
+      "testCriteria": "The answer must match the reduced value and never go negative after subtracting two.",
+      "patterns": [
+        "modular-arithmetic",
+        "complement-counting"
+      ]
+    },
+    {
+      "id": "main-symmetry",
+      "title": "Two uniform patterns are the only exceptions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Symmetry",
+      "derivationTrace": "Strategy: all-clockwise and all-anticlockwise are the only collision-free choices",
+      "inputExample": "{\"n\":4}",
+      "description": "Only the two uniform choices avoid neighbouring opposite directions.",
+      "testCriteria": "The solver must subtract exactly two, not one for each direction.",
+      "patterns": [
+        "complement-counting",
+        "symmetry"
+      ]
+    }
+  ]
+}

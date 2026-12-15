@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem37",
+  "number": "37",
+  "approaches": [
+    {
+      "id": "backtracking-reading-order",
+      "name": "Backtracking in reading order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Clues",
+    "Dead end",
+    "Frame limit",
+    "Complete"
+  ],
+  "cases": [
+    {
+      "id": "req-complete",
+      "title": "Board already complete",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Complete",
+      "derivationTrace": "Requirement: a board with no empty cell is already its own solution",
+      "inputExample": "[[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\"],[\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\",\"3\"],[\"7\",\"8\",\"9\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\"],[\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"1\"],[\"5\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\",\"3\",\"4\"],[\"8\",\"9\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\"],[\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\"7\",\"8\",\"9\",\"1\",\"2\",\"3\",\"4\",\"5\"],[\"9\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\"]]",
+      "description": "There is no empty cell, so the search has nothing to fill.",
+      "testCriteria": "The answer is the same board, unchanged, with every clue preserved.",
+      "patterns": [
+        "no-op-fill"
+      ]
+    },
+    {
+      "id": "req-clues-fixed",
+      "title": "Clues are never overwritten",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Clues",
+      "derivationTrace": "Requirement: the given clues stay fixed; only empty cells may change",
+      "inputExample": "[[\".\",\"2\",\".\",\"4\",\".\",\"6\",\".\",\"8\",\".\"],[\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\",\"3\"],[\"7\",\".\",\"9\",\".\",\"2\",\".\",\"4\",\".\",\"6\"],[\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"1\"],[\".\",\"6\",\".\",\"8\",\".\",\"1\",\".\",\"3\",\".\"],[\"8\",\"9\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\"],[\"3\",\".\",\"5\",\".\",\"7\",\".\",\"9\",\".\",\"2\"],[\"6\",\"7\",\"8\",\"9\",\"1\",\"2\",\"3\",\"4\",\"5\"],[\".\",\"1\",\".\",\"3\",\".\",\"5\",\".\",\"7\",\".\"]]",
+      "description": "Many cells are clues, and the solver must fill only the blanks around them.",
+      "testCriteria": "Every clue in the input appears unchanged in the answer, and every blank is filled with a digit that fits.",
+      "patterns": [
+        "fixed-clues"
+      ]
+    },
+    {
+      "id": "req-one-blank",
+      "title": "Only one cell is empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Clues",
+      "derivationTrace": "Requirement: a single empty cell has one digit that fits the row, column and box",
+      "inputExample": "[[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\"],[\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\",\"3\"],[\"7\",\"8\",\"9\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\"],[\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"1\"],[\"5\",\"6\",\"7\",\"8\",\".\",\"1\",\"2\",\"3\",\"4\"],[\"8\",\"9\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\"],[\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\"7\",\"8\",\"9\",\"1\",\"2\",\"3\",\"4\",\"5\"],[\"9\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\"]]",
+      "description": "All other cells are fixed, so only one digit can fit the one blank.",
+      "testCriteria": "The answer fills that one cell with the digit that completes its row, column and box.",
+      "patterns": [
+        "candidate-elimination"
+      ]
+    },
+    {
+      "id": "strat-dead-end",
+      "title": "Early guesses are undone",
+      "origin": "strategy",
+      "approach": "backtracking-reading-order",
+      "tag": "Dead end",
+      "derivationTrace": "Strategy: a guess that leaves an empty cell with no digit must be cleared and the next digit tried",
+      "inputExample": "[[\".\",\"2\",\".\",\"4\",\".\",\"6\",\".\",\"8\",\".\"],[\"4\",\".\",\"6\",\".\",\"8\",\".\",\"1\",\".\",\"3\"],[\".\",\"8\",\".\",\"1\",\".\",\"3\",\".\",\"5\",\".\"],[\"2\",\".\",\"4\",\".\",\"6\",\".\",\"8\",\".\",\"1\"],[\".\",\"6\",\".\",\"8\",\".\",\"1\",\".\",\"3\",\".\"],[\"8\",\".\",\"1\",\".\",\"3\",\".\",\"5\",\".\",\"7\"],[\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\"7\",\"8\",\"9\",\"1\",\"2\",\"3\",\"4\",\"5\"],[\"9\",\"1\",\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\"]]",
+      "description": "Many blanks sit in the top rows, so a wrong guess can leave a later cell with no legal digit.",
+      "testCriteria": "The answer is a complete board that keeps every clue and satisfies all rules; the visual shows at least one undone guess.",
+      "patterns": [
+        "backtrack",
+        "candidate-elimination"
+      ]
+    },
+    {
+      "id": "strat-frame-limit",
+      "title": "Few clues make a long search",
+      "origin": "strategy",
+      "approach": "backtracking-reading-order",
+      "tag": "Frame limit",
+      "derivationTrace": "Strategy: with few clues the search tries many digits before it finds a completion, and the trace stores a frame for each step",
+      "inputExample": "[[\"1\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"]]",
+      "description": "One clue leaves most cells open, so the search may record more frames than the visual budget allows.",
+      "testCriteria": "If the frame budget is exceeded, the visual reports the limit instead of showing a partial board; when it finishes, the answer is a complete valid board.",
+      "patterns": [
+        "backtrack",
+        "frame-budget"
+      ]
+    }
+  ]
+}

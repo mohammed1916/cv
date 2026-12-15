@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3781",
+  "number": "3781",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reachable target table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Position",
+    "No Ones",
+    "Ones Move Left",
+    "Already Packed"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Position",
+      "derivationTrace": "A single one can only stay where it is",
+      "inputExample": "{\"nums\":[5],\"s\":\"1\"}",
+      "description": "The shortest input has a single target position.",
+      "testCriteria": "The answer must be the value at that position.",
+      "patterns": [
+        "single-element",
+        "table-init"
+      ]
+    },
+    {
+      "id": "req-no-ones",
+      "title": "No ones in the string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Ones",
+      "derivationTrace": "There is nothing to move",
+      "inputExample": "{\"nums\":[3,1,4],\"s\":\"000\"}",
+      "description": "The empty case returns the base value.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "empty-case"
+      ]
+    },
+    {
+      "id": "strat-table",
+      "title": "Ones move only to the left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ones Move Left",
+      "derivationTrace": "Each one has a table of reachable targets, built from the one before it",
+      "inputExample": "{\"nums\":[2,9,4,1],\"s\":\"0110\"}",
+      "description": "The table of best scores is filled for each reachable target, using the prefix of earlier ones.",
+      "testCriteria": "The answer must use the best prefix over reachable earlier targets.",
+      "patterns": [
+        "dp-table",
+        "prefix-max"
+      ]
+    },
+    {
+      "id": "req-packed",
+      "title": "Ones already at the left",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Packed",
+      "derivationTrace": "No ones need to move",
+      "inputExample": "{\"nums\":[8,2,3],\"s\":\"110\"}",
+      "description": "When the ones are already packed to the left, the table keeps their own values.",
+      "testCriteria": "The answer must combine only the values already in place.",
+      "patterns": [
+        "dp-table",
+        "no-move"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2240",
+  "number": "2240",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count pens and fit pencils into the remaining budget",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Exact",
+    "Ties",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-pen-too-expensive",
+      "title": "Pen costs more than the total",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Budget",
+      "derivationTrace": "Requirement: a single item can cost more than the total budget",
+      "inputExample": "{\"total\":5,\"cost1\":9,\"cost2\":2}",
+      "description": "No pen fits, so only pencil choices can be counted.",
+      "testCriteria": "The count must consider zero pens, and the trace should show the pen loop stopping immediately.",
+      "patterns": [
+        "enumerate-first-item",
+        "budget-limit"
+      ]
+    },
+    {
+      "id": "req-exact-spend",
+      "title": "Budget spent exactly",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Exact",
+      "derivationTrace": "Requirement: spending exactly the total is allowed",
+      "inputExample": "{\"total\":6,\"cost1\":3,\"cost2\":3}",
+      "description": "Several combinations spend the whole budget with no remainder.",
+      "testCriteria": "The count must include every exact combination, and the trace must count the zero-remainder cases.",
+      "patterns": [
+        "enumerate-first-item"
+      ]
+    },
+    {
+      "id": "strat-equal-costs",
+      "title": "Equal item prices",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: equal prices make the two item types interchangeable, so the count stays symmetric",
+      "inputExample": "{\"total\":20,\"cost1\":4,\"cost2\":4}",
+      "description": "Two items with identical prices create symmetric combinations.",
+      "testCriteria": "The count must match the arithmetic for a single price, and the trace should show the loop counting each choice.",
+      "patterns": [
+        "enumerate-first-item"
+      ]
+    },
+    {
+      "id": "req-minimum-costs",
+      "title": "Smallest allowed costs",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: a cost can be one, so the number of options can be large",
+      "inputExample": "{\"total\":1,\"cost1\":1,\"cost2\":30}",
+      "description": "A total of one can buy one of the cheap items, and nothing else.",
+      "testCriteria": "The count must be the number of valid ways for the tiny budget, and the trace should stop early.",
+      "patterns": [
+        "enumerate-first-item"
+      ]
+    }
+  ]
+}

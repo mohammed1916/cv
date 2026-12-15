@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2144",
+  "number": "2144",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and skip the third",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small list",
+    "Ties",
+    "Free group"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "A single candy is paid for",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small list",
+      "derivationTrace": "Requirement: with one candy no free item is possible",
+      "inputExample": "[4]",
+      "description": "The smallest list checks that the lone candy is paid in full.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal costs still form groups of three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: several candies can share a cost",
+      "inputExample": "[5,5,5,5,5,5]",
+      "description": "With equal costs, the free slot should still land on every third position after sorting.",
+      "testCriteria": "The paid total excludes the free third candy in each group.",
+      "patterns": [
+        "greedy-choice",
+        "sorting"
+      ]
+    },
+    {
+      "id": "str-order",
+      "title": "The free candy should be the cheapest of its group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Free group",
+      "derivationTrace": "Strategy: sorting from highest to lowest makes the third item the cheapest in each triple",
+      "inputExample": "[1,9,3,8,2,7]",
+      "description": "The order of input must not change the result, and the free slot sits on the smallest value in each group.",
+      "testCriteria": "Output equals the sum of the paid positions after sorting.",
+      "patterns": [
+        "greedy-choice",
+        "sorting"
+      ]
+    }
+  ]
+}

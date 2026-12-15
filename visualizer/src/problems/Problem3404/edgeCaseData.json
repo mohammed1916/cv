@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3404",
+  "number": "3404",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reduced ratio counts per middle pair",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Too Short",
+    "Equal Values",
+    "Zero Gap",
+    "Reduced Ratios"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Too few elements",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too Short",
+      "derivationTrace": "Requirement: four positions with gaps need at least length four",
+      "inputExample": "[2, 4, 8]",
+      "description": "With three values no valid p<q<r<s exists.",
+      "testCriteria": "No middle pair produces a count and the result is zero.",
+      "patterns": [
+        "gap-constraint",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "req-gap",
+      "title": "Adjacent middle indices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Gap",
+      "derivationTrace": "Requirement: the middle pair must have a gap, so adjacent pairs are not counted",
+      "inputExample": "[1, 2, 4, 8, 16]",
+      "description": "Selecting adjacent middle positions would break the gap rule, so the loop must start two apart.",
+      "testCriteria": "The trace shows the middle pair only at distance at least two.",
+      "patterns": [
+        "gap-constraint",
+        "middle-pair"
+      ]
+    },
+    {
+      "id": "strat-reduce",
+      "title": "Reduced ratio keys",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reduced Ratios",
+      "derivationTrace": "Strategy: ratios are compared as reduced fractions so equal ratios with different magnitudes match",
+      "inputExample": "[2, 4, 8, 16, 32]",
+      "description": "Pairs like 2/4 and 4/8 are equal, so keys must divide by the gcd first.",
+      "testCriteria": "The trace shows the reduced key for each ratio.",
+      "patterns": [
+        "reduced-fraction",
+        "gcd-key"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal values everywhere",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Values",
+      "derivationTrace": "Strategy: when every value is equal all ratios are one, so the product of counts is the full combination count",
+      "inputExample": "[5, 5, 5, 5, 5, 5]",
+      "description": "Every ratio is the same key, which tests the matching product of counts.",
+      "testCriteria": "The trace shows one key with large counts on each side.",
+      "patterns": [
+        "reduced-fraction",
+        "count-product"
+      ]
+    }
+  ]
+}

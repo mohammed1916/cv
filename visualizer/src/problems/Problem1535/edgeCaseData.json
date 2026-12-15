@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1535",
+  "number": "1535",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate duels",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Streak",
+    "Front of queue",
+    "Champion"
+  ],
+  "cases": [
+    {
+      "id": "req-single-duel-streak",
+      "title": "A limit of one ends at the first duel",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Streak",
+      "derivationTrace": "Requirement: k is at least one",
+      "inputExample": "{\"arr\":[2,9,4],\"k\":1}",
+      "description": "With k equal to one, the winner of the first duel is champion at once.",
+      "testCriteria": "The visual should end after one duel with the larger value winning.",
+      "patterns": [
+        "streak-counter"
+      ]
+    },
+    {
+      "id": "req-max-at-front",
+      "title": "The maximum at the front never loses",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Front of queue",
+      "derivationTrace": "Requirement: the largest value wins against any other",
+      "inputExample": "{\"arr\":[7,3,5],\"k\":4}",
+      "description": "A champion that is already the largest value keeps winning every duel, so the streak only has to reach k.",
+      "testCriteria": "The visual should show the front value winning each duel until its streak reaches four.",
+      "patterns": [
+        "streak-counter",
+        "queue-rotation"
+      ]
+    },
+    {
+      "id": "strat-streak-reset",
+      "title": "A new champion resets the streak",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Streak",
+      "derivationTrace": "Strategy: track the current champion and its consecutive wins",
+      "inputExample": "{\"arr\":[4,2,9,5,1],\"k\":2}",
+      "description": "When a larger value takes over, the streak restarts at one for the new champion.",
+      "testCriteria": "The visual should reset the count at the moment the champion changes.",
+      "patterns": [
+        "streak-counter",
+        "queue-rotation"
+      ]
+    },
+    {
+      "id": "strat-large-k",
+      "title": "A large k is decided by the maximum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Champion",
+      "derivationTrace": "Strategy: once the maximum reaches the front it cannot lose",
+      "inputExample": "{\"arr\":[5,8,3,1],\"k\":10}",
+      "description": "The streak limit is larger than the array, so the eventual winner is the largest value, reached after the queue rotates.",
+      "testCriteria": "The visual should show the queue rotating until the maximum wins its duels.",
+      "patterns": [
+        "queue-rotation",
+        "maximum-wins"
+      ]
+    },
+    {
+      "id": "strat-rotation-of-queue",
+      "title": "The loser goes to the back",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Front of queue",
+      "derivationTrace": "Strategy: model the queue explicitly",
+      "inputExample": "{\"arr\":[1,6,3,8,2],\"k\":3}",
+      "description": "Each loser moves behind the others, so the order of the rest of the queue is preserved.",
+      "testCriteria": "The visual should move the loser to the back and keep the other values in order.",
+      "patterns": [
+        "queue-rotation",
+        "streak-counter"
+      ]
+    }
+  ]
+}

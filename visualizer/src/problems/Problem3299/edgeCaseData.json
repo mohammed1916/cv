@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3299",
+  "number": "3299",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Up and down chains with running sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Negative values",
+    "Equal values"
+  ],
+  "cases": [
+    {
+      "id": "req-one-value",
+      "title": "One element creates one chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "With one value, the only subsequence is that value itself",
+      "inputExample": "[7]",
+      "description": "The chain counts start at one and must not look for neighbours that are not there.",
+      "testCriteria": "The answer follows from the single-element chain alone.",
+      "patterns": [
+        "chain-sum",
+        "running-map"
+      ]
+    },
+    {
+      "id": "strat-equal-values",
+      "title": "Repeated equal values do not extend each other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Neighbouring equal values are not consecutive, so chains must not link them",
+      "inputExample": "[5,5,5]",
+      "description": "A chain must step by exactly one, so equal values should contribute only single-element chains.",
+      "testCriteria": "The total counts each equal value separately.",
+      "patterns": [
+        "chain-sum",
+        "running-map"
+      ]
+    },
+    {
+      "id": "strat-negative-modulo",
+      "title": "Negative values and a negative running total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "The final answer is normalised into the range 0 to MOD minus 1, even when the raw total is negative",
+      "inputExample": "[-1,0,1]",
+      "description": "Negative intermediate sums test the modular normalisation step.",
+      "testCriteria": "The reported answer is non-negative and matches the normalised total.",
+      "patterns": [
+        "chain-sum",
+        "modular-normalise"
+      ]
+    }
+  ]
+}

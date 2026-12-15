@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3412",
+  "number": "3412",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Closest unmarked mirror",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "No mirror",
+    "Nearest match",
+    "Repeated letters",
+    "Stack order"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a single letter has no earlier partner",
+      "inputExample": "{\"s\":\"a\"}",
+      "description": "With one position there is nothing to pair with, so the score contribution is nothing.",
+      "testCriteria": "The solver must not pair a position with itself.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-no-mirror",
+      "title": "No mirror letter present",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No mirror",
+      "derivationTrace": "Strategy: each letter is looked up for its mirror, and a missing mirror adds no score",
+      "inputExample": "{\"s\":\"abc\"}",
+      "description": "The mirror of each letter never appears earlier, so no pair forms.",
+      "testCriteria": "The score must stay at its starting value with all positions recorded for later matches.",
+      "patterns": [
+        "stack-matching",
+        "lookup"
+      ]
+    },
+    {
+      "id": "strat-nearest",
+      "title": "Two copies choose the nearest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nearest match",
+      "derivationTrace": "Strategy: the closest earlier unmarked position is taken, not the first one",
+      "inputExample": "{\"s\":\"aazz\"}",
+      "description": "Both a positions are earlier candidates, and the later one should be the match for the next mirror letter.",
+      "testCriteria": "The closest unmarked position must be marked, not the earliest.",
+      "patterns": [
+        "nearest-unmarked",
+        "stack-matching"
+      ]
+    },
+    {
+      "id": "strat-repeated",
+      "title": "Repeated letters share marks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: each mirrored pair marks both positions, so later letters see fewer candidates",
+      "inputExample": "{\"s\":\"azzaza\"}",
+      "description": "Marking changes which later positions can pair, so the order of matching matters.",
+      "testCriteria": "Marks must be applied to both positions before the next letter is examined.",
+      "patterns": [
+        "nearest-unmarked",
+        "stack-matching"
+      ]
+    }
+  ]
+}

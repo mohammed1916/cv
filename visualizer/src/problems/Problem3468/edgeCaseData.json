@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3468",
+  "number": "3468",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval shrink from the first element",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Empty Interval",
+    "Tight Bounds",
+    "Negative Shift"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: a single element has as many copies as its bound width plus one",
+      "inputExample": "{\"original\":[3],\"bounds\":[[1,5]]}",
+      "description": "The first value alone decides the count.",
+      "testCriteria": "Answer must equal the width of the only bound plus one.",
+      "patterns": [
+        "interval-count"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Bounds that cannot agree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Interval",
+      "derivationTrace": "Requirement: when the shifted intervals do not overlap, there are no copies",
+      "inputExample": "{\"original\":[1,2],\"bounds\":[[0,1],[5,6]]}",
+      "description": "The second bound forces a first value that the first bound forbids.",
+      "testCriteria": "Answer must be zero.",
+      "patterns": [
+        "interval-intersection"
+      ]
+    },
+    {
+      "id": "req-tight",
+      "title": "Bounds leave one choice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tight Bounds",
+      "derivationTrace": "Requirement: when the shifted bounds meet, only one first value fits",
+      "inputExample": "{\"original\":[2,4],\"bounds\":[[1,3],[1,3]]}",
+      "description": "The intersection of shifted intervals has a single point.",
+      "testCriteria": "Answer must be one.",
+      "patterns": [
+        "interval-intersection"
+      ]
+    },
+    {
+      "id": "strat-negative",
+      "title": "Negative shifts narrow the interval",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Shift",
+      "derivationTrace": "Strategy: shifts can be negative, so the bound arithmetic must still narrow the first value",
+      "inputExample": "{\"original\":[5,1,4],\"bounds\":[[-3,3],[-3,3],[-3,3]]}",
+      "description": "Shifts below the first element move the bounds in the opposite direction.",
+      "testCriteria": "Answer must handle negative shifts in the interval intersection.",
+      "patterns": [
+        "interval-intersection",
+        "shift-arithmetic"
+      ]
+    }
+  ]
+}

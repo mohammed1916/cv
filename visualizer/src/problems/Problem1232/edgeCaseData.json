@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1232",
+  "number": "1232",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cross product check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Vertical Line",
+    "Off the Line",
+    "Collinear Check"
+  ],
+  "cases": [
+    {
+      "id": "req-vertical",
+      "title": "Vertical line with no slope",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Vertical Line",
+      "derivationTrace": "Requirement: slopes are undefined for vertical lines, so the cross product must still work",
+      "inputExample": "{\"coordinates\":[[0,0],[0,1],[0,-3]]}",
+      "description": "Every point shares x = 0, which a slope-based approach would divide by zero on.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "cross-product",
+        "collinear-check"
+      ]
+    },
+    {
+      "id": "strat-off",
+      "title": "The last point leaves the line",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Off the Line",
+      "derivationTrace": "The direction from the first two points is checked against every later point, and the last point fails",
+      "inputExample": "{\"coordinates\":[[0,1],[1,3],[2,5],[3,8]]}",
+      "description": "The first three points are on one line, and the final point bends away from it.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "cross-product",
+        "collinear-check"
+      ]
+    },
+    {
+      "id": "strat-negative",
+      "title": "Negative coordinates on a diagonal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Collinear Check",
+      "derivationTrace": "Negative differences keep the cross product exact, so no sign handling is needed",
+      "inputExample": "{\"coordinates\":[[-2,-2],[0,0],[3,3]]}",
+      "description": "The line has slope 1 through the origin, and the points lie on both sides of it.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "cross-product"
+      ]
+    }
+  ]
+}

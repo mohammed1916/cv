@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem604",
+  "number": "604",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cursor and remaining count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exhausted",
+    "hasNext",
+    "Multi-digit counts"
+  ],
+  "cases": [
+    {
+      "id": "req-has-next-no-consume",
+      "title": "hasNext does not advance the cursor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "hasNext",
+      "derivationTrace": "Requirement: checking for more characters must not consume one",
+      "description": "Calling hasNext before reading should leave the next character unchanged, so both calls see the same first character.",
+      "testCriteria": "The visual should show the cursor and remaining count unchanged by hasNext.",
+      "patterns": [
+        "peek-only"
+      ],
+      "inputExample": "{\"compressed\":\"a2b1\",\"calls\":[\"hasNext\",\"next\",\"next\",\"hasNext\"]}"
+    },
+    {
+      "id": "str-exhausted-space",
+      "title": "Exhausted iterator returns a space",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exhausted",
+      "derivationTrace": "Strategy: after the last character, next returns a single space",
+      "description": "After the only character is consumed, the cursor has nothing left and the second read must use the fallback.",
+      "testCriteria": "The visual should show the remaining count reaching zero and the fallback return on the second read.",
+      "patterns": [
+        "exhaust-fallback"
+      ],
+      "inputExample": "{\"compressed\":\"q1\",\"calls\":[\"next\",\"hasNext\",\"next\"]}"
+    },
+    {
+      "id": "str-load-on-zero",
+      "title": "A new run loads only after the count empties",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exhausted",
+      "derivationTrace": "Strategy: the next run is read when the current count hits zero",
+      "description": "The first run has three characters, so the cursor should stay on the first run for three reads before moving on.",
+      "testCriteria": "The visual should show the cursor moving to the second run only after the third read of the first character.",
+      "patterns": [
+        "lazy-load"
+      ],
+      "inputExample": "{\"compressed\":\"x3y2\",\"calls\":[\"next\",\"next\",\"next\",\"next\",\"hasNext\"]}"
+    },
+    {
+      "id": "str-multi-digit",
+      "title": "A count with more than one digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multi-digit counts",
+      "derivationTrace": "Strategy: parse the full count before tracking remaining characters",
+      "description": "The count twelve must be read as one number, so the iterator has twelve copies of the first character.",
+      "testCriteria": "The visual should show the remaining count as twelve, not as one followed by a stray digit.",
+      "patterns": [
+        "parse-count"
+      ],
+      "inputExample": "{\"compressed\":\"m12n1\",\"calls\":[\"next\",\"next\",\"hasNext\"]}"
+    }
+  ]
+}

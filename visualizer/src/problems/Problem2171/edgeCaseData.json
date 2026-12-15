@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2171",
+  "number": "2171",
+  "approaches": [
+    { "id": "main", "name": "Sorted bags with prefix and suffix totals", "isMain": true }
+  ],
+  "tags": ["Single Bag", "Duplicates", "Emptying Bags", "Candidate Level"],
+  "cases": [
+    {
+      "id": "req-single-bag",
+      "title": "One bag is already even",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Bag",
+      "derivationTrace": "Requirement: a single nonempty bag trivially has equal counts, so nothing is removed",
+      "inputExample": "[7]",
+      "description": "With only one bag there is nothing to equalise, so the answer should be zero removals.",
+      "testCriteria": "The solver reports zero beans removed and the trace shows the single candidate level equal to the bag.",
+      "patterns": ["sorted-candidates", "single-group"]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "Equal bags need no removal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: bags may share a count, so the best candidate level can be the shared value",
+      "inputExample": "[5,5,5,5]",
+      "description": "All bags already match, so any level above the common value would only remove beans without helping.",
+      "testCriteria": "The solver reports zero removals and the trace shows the common value chosen as the level.",
+      "patterns": ["sorted-candidates", "duplicate-values"]
+    },
+    {
+      "id": "strat-empty-small-bag",
+      "title": "Emptying a small bag can be cheaper",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Emptying Bags",
+      "derivationTrace": "Strategy: a bag may be emptied entirely, which is allowed, so the candidate level can be applied to only the large bags",
+      "inputExample": "[1,1,10]",
+      "description": "Removing the two single beans entirely costs less than trimming the large bag down to match them.",
+      "testCriteria": "The trace must consider a removal of whole small bags as a candidate and the reported total must reflect the cheaper choice it shows.",
+      "patterns": ["sorted-candidates", "greedy-choice"]
+    },
+    {
+      "id": "strat-candidate-sweep",
+      "title": "Each level in the sorted list is a candidate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Candidate Level",
+      "derivationTrace": "Strategy: sorting lets the cost of every candidate level be read from prefix and suffix sums",
+      "inputExample": "[2,9,9,3]",
+      "description": "The unique values create different candidate levels, and the best one sits between two sorted neighbours.",
+      "testCriteria": "The trace must list candidate levels in sorted order and show the cost computed for each before choosing the minimum.",
+      "patterns": ["sorted-candidates", "prefix-sum"]
+    }
+  ]
+}

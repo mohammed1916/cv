@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2085",
+  "number": "2085",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Independent frequency tables",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One-sided Word",
+    "Repeated Inside Array",
+    "Only In One Array",
+    "Both Once"
+  ],
+  "cases": [
+    {
+      "id": "req-only-one-side",
+      "title": "A word appears in only one array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Only In One Array",
+      "derivationTrace": "Requirement: words can be unique to either array",
+      "inputExample": "{\"words1\":[\"pear\",\"fig\"],\"words2\":[\"fig\"]}",
+      "description": "A word absent from the other array cannot appear exactly once in both.",
+      "testCriteria": "Only the word present in both arrays with count one may be counted.",
+      "patterns": [
+        "frequency-table",
+        "set-intersection"
+      ]
+    },
+    {
+      "id": "str-repeat-in-first",
+      "title": "A word twice in the first array is excluded",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Inside Array",
+      "derivationTrace": "Strategy: a count of two in one array disqualifies the word",
+      "inputExample": "{\"words1\":[\"kiwi\",\"kiwi\",\"plum\"],\"words2\":[\"plum\",\"lime\"]}",
+      "description": "Repetition in either source must disqualify the word, not only repetition in both.",
+      "testCriteria": "The answer must exclude kiwi, which repeats in the first array, and count only plum.",
+      "patterns": [
+        "frequency-table",
+        "repeat-disqualifies"
+      ]
+    },
+    {
+      "id": "str-both-once",
+      "title": "Both arrays contain each qualifying word once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both Once",
+      "derivationTrace": "Strategy: both final counts equal one for each qualifying word",
+      "inputExample": "{\"words1\":[\"oak\",\"ash\",\"elm\"],\"words2\":[\"elm\",\"oak\"]}",
+      "description": "The positive case checks that words present once on each side are counted.",
+      "testCriteria": "The answer must count oak and elm, and must not count ash.",
+      "patterns": [
+        "frequency-table",
+        "both-counts-one"
+      ]
+    },
+    {
+      "id": "str-empty-second",
+      "title": "Empty second array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Only In One Array",
+      "derivationTrace": "Requirement: an array can be empty",
+      "inputExample": "{\"words1\":[\"bay\"],\"words2\":[]}",
+      "description": "No word can be counted when one side is empty.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "frequency-table",
+        "empty-input"
+      ]
+    }
+  ]
+}

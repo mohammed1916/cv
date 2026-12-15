@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem588",
+  "number": "588",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Directory trie with sorted listings",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing ancestors",
+    "Sorted names",
+    "File listing",
+    "Append accumulates"
+  ],
+  "cases": [
+    {
+      "id": "req-root-listing",
+      "title": "Listing the root shows sorted immediate names",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted names",
+      "derivationTrace": "Requirement: listing returns immediate children in sorted order",
+      "description": "Two top-level directories are created out of alphabetical order, so the listing must sort them.",
+      "testCriteria": "The listing must be sorted and contain only the immediate children. The visual should show the sort step.",
+      "patterns": [
+        "sorted-listing"
+      ],
+      "inputExample": "{\"operations\":[[\"mkdir\",\"/b/c\"],[\"mkdir\",\"/a\"],[\"ls\",\"/\"]]}"
+    },
+    {
+      "id": "str-file-listing",
+      "title": "Listing a file returns only its own name",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "File listing",
+      "derivationTrace": "Strategy: a file path resolves to a leaf and lists just that name",
+      "description": "Listing a file path is different from listing a directory, so only the file's own name should come back.",
+      "testCriteria": "The result must be only the file name. The visual should not list siblings under the parent directory.",
+      "patterns": [
+        "leaf-listing"
+      ],
+      "inputExample": "{\"operations\":[[\"addContentToFile\",\"/x/notes\",\"hi\"],[\"ls\",\"/x/notes\"]]}"
+    },
+    {
+      "id": "str-append-accumulates",
+      "title": "Repeated appends build one file",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Append accumulates",
+      "derivationTrace": "Strategy: each append modifies the same stored file node",
+      "description": "Two appends to one path must be concatenated, not replace the earlier content.",
+      "testCriteria": "The read should return the combined content. The visual should show the file node updated in place.",
+      "patterns": [
+        "append-in-place"
+      ],
+      "inputExample": "{\"operations\":[[\"addContentToFile\",\"/f\",\"ab\"],[\"addContentToFile\",\"/f\",\"cd\"],[\"readContentFromFile\",\"/f\"]]}"
+    },
+    {
+      "id": "str-missing-ancestors",
+      "title": "Creating a deep path builds missing ancestors",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing ancestors",
+      "derivationTrace": "Strategy: mkdir creates every missing directory on the path",
+      "description": "The deep directory does not exist yet, so the intermediate directories must be created before the final one.",
+      "testCriteria": "The listing of the parent must show the new child. The visual should show each created ancestor.",
+      "patterns": [
+        "create-path"
+      ],
+      "inputExample": "{\"operations\":[[\"mkdir\",\"/p/q/r\"],[\"ls\",\"/p\"]]}"
+    }
+  ]
+}

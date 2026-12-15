@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3664",
+  "number": "3664",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy split by x position",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pairing",
+    "Fixed Letter",
+    "Balance",
+    "Leftover"
+  ],
+  "cases": [
+    {
+      "id": "req-two-cards",
+      "title": "Two cards with the letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pairing",
+      "derivationTrace": "Requirement: at least two cards",
+      "inputExample": "{\"cards\":[\"ab\",\"ba\"],\"x\":\"a\"}",
+      "description": "Two cards that both carry the letter x form the smallest pairing.",
+      "testCriteria": "The solver must count the pairs it can form.",
+      "patterns": [
+        "greedy-pairing",
+        "letter-split"
+      ]
+    },
+    {
+      "id": "req-no-x",
+      "title": "Cards without the letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fixed Letter",
+      "derivationTrace": "Requirement: cards may not contain x at all",
+      "inputExample": "{\"cards\":[\"bc\",\"cd\"],\"x\":\"a\"}",
+      "description": "Cards without x cannot take part in any x-based pair.",
+      "testCriteria": "The solver must report no valid pairs from those cards.",
+      "patterns": [
+        "greedy-pairing",
+        "letter-split"
+      ]
+    },
+    {
+      "id": "str-balance",
+      "title": "Balance the two sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Balance",
+      "derivationTrace": "Strategy: cards with x first and x second must be split to balance the groups",
+      "inputExample": "{\"cards\":[\"xa\",\"ax\",\"xb\",\"bx\"],\"x\":\"x\"}",
+      "description": "Equal numbers on each side give the most pairs, which the greedy split must find.",
+      "testCriteria": "The solver must show the group sizes before and after the split.",
+      "patterns": [
+        "greedy-pairing",
+        "balanced-split"
+      ]
+    },
+    {
+      "id": "str-leftover",
+      "title": "Leftover cards after pairing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leftover",
+      "derivationTrace": "Strategy: unpaired cards remain and must not be counted",
+      "inputExample": "{\"cards\":[\"xa\",\"xa\",\"xa\",\"ax\"],\"x\":\"x\"}",
+      "description": "One side has more cards, so some stay unmatched.",
+      "testCriteria": "The solver must report the leftover count.",
+      "patterns": [
+        "greedy-pairing",
+        "balanced-split"
+      ]
+    }
+  ]
+}

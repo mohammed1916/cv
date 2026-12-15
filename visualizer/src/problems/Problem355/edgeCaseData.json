@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem355",
+  "number": "355",
+  "approaches": [
+    { "id": "main", "name": "Per-user lists with a global clock and merge", "isMain": true }
+  ],
+  "tags": ["Empty feed", "Recency", "Follow", "Merge order"],
+  "cases": [
+    {
+      "id": "req-empty-feed",
+      "title": "A user with no tweets gets an empty feed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty feed",
+      "derivationTrace": "Requirement: the feed lists visible tweets, and a new user has none",
+      "inputExample": "[[\"getNewsFeed\",7]]",
+      "description": "No one has posted and no one is followed. The feed must come back empty rather than fail.",
+      "testCriteria": "The feed result is an empty list.",
+      "patterns": ["per-user-lists", "k-way-merge"]
+    },
+    {
+      "id": "req-only-newest-ten",
+      "title": "Only the newest ten tweets appear",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Recency",
+      "derivationTrace": "Requirement: the feed holds at most ten tweets, ordered from newest to oldest",
+      "inputExample": "[[\"postTweet\",1,1],[\"postTweet\",1,2],[\"postTweet\",1,3],[\"postTweet\",1,4],[\"postTweet\",1,5],[\"postTweet\",1,6],[\"postTweet\",1,7],[\"postTweet\",1,8],[\"postTweet\",1,9],[\"postTweet\",1,10],[\"postTweet\",1,11],[\"getNewsFeed\",1]]",
+      "description": "User one posts eleven tweets, and the feed must drop the oldest one.",
+      "testCriteria": "The feed lists tweet ids 11 down to 2 and leaves out tweet 1.",
+      "patterns": ["global-clock", "k-way-merge"]
+    },
+    {
+      "id": "req-follow-unfollow",
+      "title": "Unfollowing removes the followee's tweets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Follow",
+      "derivationTrace": "Requirement: a follow adds the followee's tweets to the feed, and an unfollow removes them",
+      "inputExample": "[[\"postTweet\",2,50],[\"follow\",1,2],[\"getNewsFeed\",1],[\"unfollow\",1,2],[\"getNewsFeed\",1]]",
+      "description": "User one follows user two, reads the feed, unfollows, and reads again.",
+      "testCriteria": "The first feed contains tweet 50 and the second feed is empty.",
+      "patterns": ["follow-set", "k-way-merge"]
+    },
+    {
+      "id": "strat-merge-across-authors",
+      "title": "Tweets from two authors merge by time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Merge order",
+      "derivationTrace": "Strategy: each author's list is kept in time order, and the feed merges them by the global clock",
+      "inputExample": "[[\"postTweet\",3,10],[\"postTweet\",4,11],[\"follow\",3,4],[\"postTweet\",3,12],[\"getNewsFeed\",3]]",
+      "description": "User three's own tweets and the tweet from followee four must interleave by posting time, not grouped by author.",
+      "testCriteria": "The feed is tweet 12, then 11, then 10.",
+      "patterns": ["global-clock", "k-way-merge"]
+    }
+  ]
+}

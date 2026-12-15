@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1647",
+  "number": "1647",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy lower duplicate counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already Unique",
+    "All Equal",
+    "Zero Count",
+    "Repeated Counts"
+  ],
+  "cases": [
+    {
+      "id": "req-unique",
+      "title": "Already distinct counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Unique",
+      "derivationTrace": "Requirement: when every letter has a different count, no deletion is needed",
+      "inputExample": "{\"s\":\"abc\"}",
+      "description": "Each letter appears once, but they share the count one.",
+      "testCriteria": "Zero deletions are needed.",
+      "patterns": [
+        "no-op-case"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One letter only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Equal",
+      "derivationTrace": "Requirement: a string of one letter has only one count, so it is already unique",
+      "inputExample": "{\"s\":\"aaaa\"}",
+      "description": "There is only one frequency to compare.",
+      "testCriteria": "Zero deletions are needed.",
+      "patterns": [
+        "single-frequency"
+      ]
+    },
+    {
+      "id": "str-cascade",
+      "title": "Several letters share a count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Counts",
+      "derivationTrace": "Strategy: letters sharing a count are lowered one step at a time until each count is unique",
+      "inputExample": "{\"s\":\"aaabbbccc\"}",
+      "description": "Three letters each appear three times.",
+      "testCriteria": "Counts must step down until each letter has its own value.",
+      "patterns": [
+        "greedy-choice",
+        "frequency-buckets"
+      ]
+    },
+    {
+      "id": "str-zero",
+      "title": "A count drops to zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Count",
+      "derivationTrace": "Strategy: a letter may be deleted completely when lowering its count would hit an already used value",
+      "inputExample": "{\"s\":\"aabbccd\"}",
+      "description": "The single d cannot be lowered below one without disappearing.",
+      "testCriteria": "The solver may reduce a count to zero, which frees that letter.",
+      "patterns": [
+        "greedy-choice",
+        "zero-allowed"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1974",
+  "number": "1974",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shorter arc for each letter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Letter",
+    "Circle",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter from the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: the word can be a single letter",
+      "inputExample": "a",
+      "description": "The pointer starts on a, so typing a costs only the press.",
+      "testCriteria": "The answer must equal one press with no movement.",
+      "patterns": [
+        "pointer-start"
+      ]
+    },
+    {
+      "id": "strat-wrap",
+      "title": "Wrap-around is shorter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Circle",
+      "derivationTrace": "Strategy: the wheel has two directions, so take the smaller arc",
+      "inputExample": "az",
+      "description": "Moving from a to z is one step counter-clockwise, far shorter than 25 steps clockwise.",
+      "testCriteria": "The solver must use the short arc, so z costs one move plus one press.",
+      "patterns": [
+        "circular-distance",
+        "min-arc"
+      ]
+    },
+    {
+      "id": "strat-half-turn",
+      "title": "Exact half turn",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Circle",
+      "derivationTrace": "Strategy: opposite letters are equally far in both directions",
+      "inputExample": "an",
+      "description": "Letters a and n are 13 steps apart both ways, so either direction gives the same move count.",
+      "testCriteria": "The move count must be 13 and the answer must not double count the two arcs.",
+      "patterns": [
+        "circular-distance",
+        "tie-direction"
+      ]
+    },
+    {
+      "id": "strat-repeats",
+      "title": "Repeated letters need no movement",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the pointer stays put when the next letter equals the current one",
+      "inputExample": "aaaa",
+      "description": "After the first press the pointer does not move, so each repeat costs only one press.",
+      "testCriteria": "Repeated letters must add one second each with zero movement.",
+      "patterns": [
+        "pointer-stay",
+        "running-total"
+      ]
+    }
+  ]
+}

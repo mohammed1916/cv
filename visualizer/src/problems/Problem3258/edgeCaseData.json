@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3258",
+  "number": "3258",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with two symbol counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero allowance",
+    "Large allowance",
+    "Shrink on new symbol",
+    "Single symbol run",
+    "Single character"
+  ],
+  "cases": [
+    {
+      "id": "req-k0",
+      "title": "No symbol may appear",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero allowance",
+      "derivationTrace": "Requirement: k equals 0, so no substring can hold a zero or a one",
+      "inputExample": "{\"s\":\"0101\",\"k\":0}",
+      "description": "With k of 0 every non-empty substring breaks the limit.",
+      "testCriteria": "The window should shrink to nothing at every step and report no valid ends.",
+      "patterns": [
+        "sliding-window",
+        "two-counter-limit"
+      ]
+    },
+    {
+      "id": "req-allk",
+      "title": "k covers the whole string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large allowance",
+      "derivationTrace": "Requirement: k equals the length, so every substring is valid",
+      "inputExample": "{\"s\":\"0101\",\"k\":4}",
+      "description": "When k is at least the length the window never shrinks.",
+      "testCriteria": "Each right edge should count all of its starts.",
+      "patterns": [
+        "sliding-window",
+        "two-counter-limit"
+      ]
+    },
+    {
+      "id": "str-shrink",
+      "title": "A new symbol forces the left edge forward",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shrink on new symbol",
+      "derivationTrace": "Strategy: keep a left edge that moves when either symbol count exceeds k",
+      "inputExample": "{\"s\":\"0011\",\"k\":1}",
+      "description": "Adding a second zero breaks the limit, so the left edge has to move past the first zero.",
+      "testCriteria": "The trace should show the left edge moving when the second symbol of one kind arrives.",
+      "patterns": [
+        "sliding-window",
+        "two-counter-limit"
+      ]
+    },
+    {
+      "id": "str-run",
+      "title": "One symbol repeated",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single symbol run",
+      "derivationTrace": "Strategy: keep a left edge that moves when either symbol count exceeds k",
+      "inputExample": "{\"s\":\"1111\",\"k\":2}",
+      "description": "Only one symbol is present, so the limit is the only thing that shortens the window.",
+      "testCriteria": "The window should be capped at two ones at every right edge.",
+      "patterns": [
+        "sliding-window",
+        "two-counter-limit"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "A single character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single character",
+      "derivationTrace": "Requirement: a string of length one tests the smallest window",
+      "inputExample": "{\"s\":\"1\",\"k\":1}",
+      "description": "The one-character string is valid when k allows one of that symbol.",
+      "testCriteria": "The trace should count the single valid substring.",
+      "patterns": [
+        "sliding-window",
+        "two-counter-limit"
+      ]
+    }
+  ]
+}

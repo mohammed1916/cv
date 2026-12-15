@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2376",
+  "number": "2376",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small Bound",
+    "Repeated Digit",
+    "Zero Digits",
+    "Maximum Bound"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Smallest bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small Bound",
+      "derivationTrace": "With n equal to one, only one positive integer is in range, so the digit walk has a single position.",
+      "inputExample": "1",
+      "description": "The solver should handle a one-digit bound without any free positions to multiply.",
+      "testCriteria": "Single digit",
+      "patterns": [
+        "digit-dp",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Repeated digit at two places",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Digit",
+      "derivationTrace": "The number 11 is the first two-digit value with a repeat, so the digit set must reject it.",
+      "inputExample": "11",
+      "description": "The trace should show the used-digit set blocking the second 1.",
+      "testCriteria": "First repeat",
+      "patterns": [
+        "digit-dp",
+        "used-digit-mask"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Zeros in the middle of the bound",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Digits",
+      "derivationTrace": "A bound with repeated zeros forces the walk to choose smaller prefixes and fill later positions with fewer free digits.",
+      "inputExample": "1000",
+      "description": "The solver must count shorter numbers as well as those of the same length, so the zeros must not be treated as free.",
+      "testCriteria": "Zero run",
+      "patterns": [
+        "digit-dp",
+        "shorter-lengths"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Largest allowed bound",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Maximum Bound",
+      "derivationTrace": "The upper bound is near the top of the allowed range, so the number of digit positions and the tight flag both matter.",
+      "inputExample": "100000",
+      "description": "The trace should keep the tight branch alive until the last digit and then release it.",
+      "testCriteria": "Top of range",
+      "patterns": [
+        "digit-dp",
+        "tight-bound"
+      ]
+    }
+  ]
+}

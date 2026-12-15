@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem159",
+  "number": "159",
+  "approaches": [
+    { "id": "main", "name": "Sliding window with letter counts", "isMain": true }
+  ],
+  "tags": ["Uniform", "Three Letters", "Empty", "Shrink"],
+  "cases": [
+    {
+      "id": "req-one-letter",
+      "title": "Only one letter is present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform",
+      "derivationTrace": "Requirement: at most two distinct letters, and one distinct letter is allowed",
+      "inputExample": "\"aaaa\"",
+      "description": "The window never needs to shrink, so the whole string is the answer.",
+      "testCriteria": "The answer is 4.",
+      "patterns": ["sliding-window"]
+    },
+    {
+      "id": "req-three-letters",
+      "title": "Three letters force the window to move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Three Letters",
+      "derivationTrace": "Requirement: a third distinct letter must make the window invalid until the left edge moves past one letter type",
+      "inputExample": "\"abcabc\"",
+      "description": "Every window of length three contains all three letters, so the best valid window is only two letters long.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["sliding-window", "distinct-count"]
+    },
+    {
+      "id": "req-empty-string",
+      "title": "An empty string has no window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the string may be empty, so the best length starts at zero",
+      "inputExample": "\"\"",
+      "description": "The loop never runs, and the initial best value must be returned.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["sliding-window"]
+    },
+    {
+      "id": "str-shrink-on-third-letter",
+      "title": "The left edge jumps past a removed letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shrink",
+      "derivationTrace": "Strategy: when the count of distinct keys exceeds two, shrink from the left until one key disappears",
+      "inputExample": "\"xyxxzzyy\"",
+      "description": "After the letter z enters, the left edge must move past enough x and y letters to restore the two-letter limit.",
+      "testCriteria": "The solver's best length matches the longest two-letter window of the string, found by hand from the letter runs.",
+      "patterns": ["sliding-window", "shrink-until-valid"]
+    }
+  ]
+}

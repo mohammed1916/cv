@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1580",
+  "number": "1580",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-ends greedy placement",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "None fit",
+    "Two ends",
+    "Mixed ceilings"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No box fits any room",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "None fit",
+      "derivationTrace": "Requirement: every box may be taller than every ceiling",
+      "inputExample": "{\"boxes\":[5,6],\"warehouse\":[1,1]}",
+      "description": "The entrance ceilings are too low for either box, so nothing is placed.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "two-ends-scan"
+      ]
+    },
+    {
+      "id": "str-ends",
+      "title": "Boxes choose either entrance",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two ends",
+      "derivationTrace": "Strategy: from each entrance, take the room that is the highest reachable",
+      "inputExample": "{\"boxes\":[3,1,4],\"warehouse\":[4,2,5,3]}",
+      "description": "Each entrance gives access to a prefix of rooms, so the greedy choice works from both ends.",
+      "testCriteria": "The trace must show each placement and the entrance that was used.",
+      "patterns": [
+        "two-ends-scan",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Ceilings vary along the warehouse",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed ceilings",
+      "derivationTrace": "Strategy: a low ceiling can block a room that a taller box needs",
+      "inputExample": "{\"boxes\":[1,2,3],\"warehouse\":[3,1,9,2]}",
+      "description": "A room is only usable if the box fits under every ceiling on the way in.",
+      "testCriteria": "The trace must show a blocked room being skipped.",
+      "patterns": [
+        "two-ends-scan",
+        "sorted-boxes"
+      ]
+    }
+  ]
+}

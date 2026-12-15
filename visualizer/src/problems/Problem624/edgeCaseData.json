@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem624",
+  "number": "624",
+  "approaches": [
+    { "id": "main", "name": "Track running minimum and maximum", "isMain": true }
+  ],
+  "tags": ["Single values", "Same array trap", "All negative", "Value limits"],
+  "cases": [
+    {
+      "id": "req-single-values",
+      "title": "Single-value arrays still form a valid pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single values",
+      "derivationTrace": "Requirement: each array has at least one value, so two one-value arrays must yield a distance",
+      "inputExample": "[[-7],[-3]]",
+      "description": "Each array contributes exactly one number, and the answer is the gap between them.",
+      "testCriteria": "The solver returns the absolute difference between the two values.",
+      "patterns": ["boundary-size"]
+    },
+    {
+      "id": "strat-same-array-trap",
+      "title": "Two values from one array must not be paired",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same array trap",
+      "derivationTrace": "Strategy: the running extremes come only from earlier arrays, so a wide spread inside one array must be ignored",
+      "inputExample": "[[1,9],[2,3]]",
+      "description": "The first array alone spans 8, but a pair must take one value from each array. The correct answer uses 9 and 2.",
+      "testCriteria": "The solver's answer is the cross-array gap, not the internal spread of the first array.",
+      "patterns": ["running-extremes", "cross-group-pair"]
+    },
+    {
+      "id": "strat-all-negative",
+      "title": "All-negative arrays keep the sign logic",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All negative",
+      "derivationTrace": "Strategy: the farthest pair uses the smallest earlier value against the largest later value, which still works when every value is negative",
+      "inputExample": "[[-10,-2],[-6,-1]]",
+      "description": "All values are below zero, so the pair with the largest gap must still be found from the extremes.",
+      "testCriteria": "The solver returns the gap between -10 and -1.",
+      "patterns": ["running-extremes", "sign-handling"]
+    },
+    {
+      "id": "strat-value-limits",
+      "title": "Full-range values produce the largest possible distance",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Value limits",
+      "derivationTrace": "Strategy: the largest gap appears when the smallest and largest allowed values are in different arrays",
+      "inputExample": "[[10000,-10000],[-10000,10000]]",
+      "description": "The extreme allowed values sit in opposite arrays, so the distance is at its maximum.",
+      "testCriteria": "The solver returns 20000 without overflow or clamping.",
+      "patterns": ["running-extremes", "value-round-trip"]
+    }
+  ]
+}

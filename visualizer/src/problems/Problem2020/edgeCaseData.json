@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2020",
+  "number": "2020",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Anti-join on active accounts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary Dates",
+    "Anti Join",
+    "Duplicate Accounts"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Subscription touching the year end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary Dates",
+      "derivationTrace": "Requirement: a subscription that starts before 2021 and ends on the first day of 2021 still touches 2021",
+      "inputExample": "{\"Subscriptions\":[{\"account_id\":1,\"start_date\":\"2020-06-01\",\"end_date\":\"2021-01-01\"}],\"Streams\":[]}",
+      "description": "The subscription overlaps the year only on its end date.",
+      "testCriteria": "The account must count as active in 2021 when the overlap is on the boundary day.",
+      "patterns": [
+        "date-interval",
+        "anti-join"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Subscription ending before 2021",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary Dates",
+      "derivationTrace": "Requirement: a subscription that ends before 2021 starts does not qualify",
+      "inputExample": "{\"Subscriptions\":[{\"account_id\":2,\"start_date\":\"2019-01-01\",\"end_date\":\"2020-12-31\"}],\"Streams\":[]}",
+      "description": "The subscription ends one day before the year starts.",
+      "testCriteria": "The account must not count as active in 2021.",
+      "patterns": [
+        "date-interval",
+        "anti-join"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Stream outside 2021 does not rescue an account",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Anti Join",
+      "derivationTrace": "Strategy: only streams inside 2021 remove an account from the result",
+      "inputExample": "{\"Subscriptions\":[{\"account_id\":3,\"start_date\":\"2021-03-01\",\"end_date\":\"2021-09-01\"},{\"account_id\":4,\"start_date\":\"2021-02-01\",\"end_date\":\"2021-12-31\"}],\"Streams\":[{\"session_id\":90,\"account_id\":4,\"stream_date\":\"2022-01-05\"}]}",
+      "description": "The second account streams only after 2021, so it should still be kept, while the first account has no stream at all.",
+      "testCriteria": "Both accounts must be kept because neither has a stream dated inside 2021.",
+      "patterns": [
+        "anti-join",
+        "date-filter"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Account with two subscriptions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate Accounts",
+      "derivationTrace": "Strategy: one account can have several subscription rows, but it must be counted once",
+      "inputExample": "{\"Subscriptions\":[{\"account_id\":5,\"start_date\":\"2021-01-01\",\"end_date\":\"2021-02-01\"},{\"account_id\":5,\"start_date\":\"2021-05-01\",\"end_date\":\"2021-06-01\"}],\"Streams\":[{\"session_id\":91,\"account_id\":5,\"stream_date\":\"2021-03-10\"}]}",
+      "description": "The account has two active subscription rows and one stream inside 2021 that removes it from the result.",
+      "testCriteria": "The account must be removed once, not counted for each subscription row.",
+      "patterns": [
+        "anti-join",
+        "distinct-accounts"
+      ]
+    }
+  ]
+}

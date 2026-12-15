@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1159",
+  "number": "1159",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rank sales per seller and compare the second brand",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing second sale",
+    "Date order",
+    "Brand match"
+  ],
+  "cases": [
+    {
+      "id": "req-one-sale",
+      "title": "Seller with one sale has no second item",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing second sale",
+      "derivationTrace": "Requirement: a seller with fewer than two sales has no second sale, so the answer is no",
+      "inputExample": "{\"users\":[{\"user_id\":5,\"join_date\":\"2019-01-01\",\"favorite_brand\":\"blue\"}],\"items\":[{\"item_id\":1,\"item_brand\":\"blue\"}],\"orders\":[{\"order_id\":1,\"order_date\":\"2019-03-01\",\"item_id\":1,\"buyer_id\":9,\"seller_id\":5}]}",
+      "description": "The seller has one sale. The second-sale row does not exist.",
+      "testCriteria": "The output must be no for that seller, not a missing row.",
+      "patterns": [
+        "sql-window-rank",
+        "left-join-default"
+      ]
+    },
+    {
+      "id": "str-date-order",
+      "title": "Second sale follows date, not insertion order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Date order",
+      "derivationTrace": "Strategy: the window ordering uses the order date, so the sale listed second in the table may not be the second sale",
+      "inputExample": "{\"users\":[{\"user_id\":6,\"join_date\":\"2018-05-05\",\"favorite_brand\":\"red\"}],\"items\":[{\"item_id\":2,\"item_brand\":\"red\"},{\"item_id\":3,\"item_brand\":\"green\"}],\"orders\":[{\"order_id\":20,\"order_date\":\"2019-06-10\",\"item_id\":2,\"buyer_id\":1,\"seller_id\":6},{\"order_id\":21,\"order_date\":\"2019-04-10\",\"item_id\":3,\"buyer_id\":1,\"seller_id\":6}]}",
+      "description": "The rows are listed with the later date first. The earlier sale is the first sale, so the second is the red item.",
+      "testCriteria": "The answer must be yes, which shows the ordering uses dates.",
+      "patterns": [
+        "sql-window-rank",
+        "order-by-date"
+      ]
+    },
+    {
+      "id": "req-brand-match",
+      "title": "Second item brand matches the favourite",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Brand match",
+      "derivationTrace": "Requirement: the comparison is between the second item's brand and the seller's favourite brand, both as text",
+      "inputExample": "{\"users\":[{\"user_id\":7,\"join_date\":\"2017-09-09\",\"favorite_brand\":\"gold\"}],\"items\":[{\"item_id\":4,\"item_brand\":\"silver\"},{\"item_id\":5,\"item_brand\":\"gold\"}],\"orders\":[{\"order_id\":30,\"order_date\":\"2019-01-01\",\"item_id\":4,\"buyer_id\":2,\"seller_id\":7},{\"order_id\":31,\"order_date\":\"2019-02-01\",\"item_id\":5,\"buyer_id\":2,\"seller_id\":7}]}",
+      "description": "The second sale is gold and the favourite brand is gold, so the flag must be yes.",
+      "testCriteria": "The answer must be yes.",
+      "patterns": [
+        "sql-window-rank",
+        "text-compare"
+      ]
+    }
+  ]
+}

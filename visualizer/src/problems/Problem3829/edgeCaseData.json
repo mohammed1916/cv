@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3829",
+  "number": "3829",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two queues in arrival order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Queue",
+    "Empty Side",
+    "Cancellation",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Match with nobody waiting",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Side",
+      "derivationTrace": "Requirement: a match can be requested when one or both queues are empty",
+      "inputExample": "{\"ops\":[[\"matchDriverWithRider\"],[\"addRider\",5],[\"matchDriverWithRider\"]]}",
+      "description": "A match request that arrives before anyone is ready must give the sentinel pair and must not consume a later arrival.",
+      "testCriteria": "The early request answers the sentinel, and the later rider is still waiting for a driver.",
+      "patterns": [
+        "empty-queue-guard",
+        "fifo-queue"
+      ]
+    },
+    {
+      "id": "main-cancel",
+      "title": "Cancel a rider who is already matched",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cancellation",
+      "derivationTrace": "Strategy: cancellation only removes a rider who is still in the rider queue",
+      "inputExample": "{\"ops\":[[\"addRider\",3],[\"addDriver\",7],[\"matchDriverWithRider\"],[\"cancelRider\",3]]}",
+      "description": "Rider 3 is matched before the cancel arrives, so the cancel is a no-op and must not disturb later waiting riders.",
+      "testCriteria": "Only the match result is recorded; the cancel leaves an empty rider queue.",
+      "patterns": [
+        "remove-if-present",
+        "fifo-queue"
+      ]
+    },
+    {
+      "id": "main-order",
+      "title": "Duplicate rider ids in arrival order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: a cancel removes the first waiting copy, so the remaining copy keeps its place",
+      "inputExample": "{\"ops\":[[\"addRider\",4],[\"addRider\",9],[\"addRider\",4],[\"addDriver\",2],[\"cancelRider\",4],[\"matchDriverWithRider\"]]}",
+      "description": "The same id can wait twice; a cancel should remove one copy and the match should still pair the front of the queue.",
+      "testCriteria": "The match pairs the driver with the surviving earliest rider, which depends on which copy the cancel removed.",
+      "patterns": [
+        "fifo-queue",
+        "remove-first-match"
+      ]
+    }
+  ]
+}

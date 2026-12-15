@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2733",
+  "number": "2733",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Find min and max, then scan for a middle value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Too few",
+    "Middle value",
+    "Extremes"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value is both minimum and maximum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too few",
+      "derivationTrace": "Requirement: with one value the minimum and maximum are the same element",
+      "inputExample": "{\"nums\": [4]}",
+      "description": "The only element is both extremes, so nothing is neither.",
+      "testCriteria": "The answer must be -1 with the min and max shown as the same value.",
+      "patterns": [
+        "min-max-scan"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "Two values leave no middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too few",
+      "derivationTrace": "Requirement: every element of a two-element array is the minimum or the maximum",
+      "inputExample": "{\"nums\": [5, 9]}",
+      "description": "Both values are extremes, so the answer is -1.",
+      "testCriteria": "The answer must be -1 and the trace must show both values as extremes.",
+      "patterns": [
+        "min-max-scan"
+      ]
+    },
+    {
+      "id": "strategy-middle",
+      "title": "A middle value is returned",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle value",
+      "derivationTrace": "Strategy: after finding min and max, any other value is a valid answer",
+      "inputExample": "{\"nums\": [7, 2, 9, 4]}",
+      "description": "The values 4 and 7 lie strictly between the extremes 2 and 9.",
+      "testCriteria": "The answer must be one of the middle values and the trace must show the check.",
+      "patterns": [
+        "min-max-scan"
+      ]
+    },
+    {
+      "id": "strategy-extremes",
+      "title": "Values at the edges of the allowed range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extremes",
+      "derivationTrace": "Strategy: a value equal to 1 or 100 can only be an extreme when it is the smallest or largest",
+      "inputExample": "{\"nums\": [1, 100, 50]}",
+      "description": "The extremes sit at the range ends, and 50 is the only valid answer.",
+      "testCriteria": "The trace must reject 1 and 100 and return 50.",
+      "patterns": [
+        "min-max-scan",
+        "range-bounds"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem864",
+  "number": "864",
+  "approaches": [
+    { "id": "main", "name": "BFS over cell and key-mask states", "isMain": true }
+  ],
+  "tags": ["Key collection", "Locked door", "No path"],
+  "cases": [
+    {
+      "id": "req-single-key",
+      "title": "One key next to the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Key collection",
+      "derivationTrace": "Requirement: at least one key exists, so the answer is the distance to collect all keys",
+      "inputExample": "[\"@a\"]",
+      "description": "The only key is one step away, and no lock stands in the way.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["bfs-key-mask", "state-space"]
+    },
+    {
+      "id": "strat-key-opens-lock",
+      "title": "A lock is passed only after its key",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Locked door",
+      "derivationTrace": "Strategy: the key mask in each BFS state decides whether a lock cell is passable",
+      "inputExample": "[\"@aAb\"]",
+      "description": "The lock A sits between the two keys. The search must collect a first, which unlocks the cell, and then reach b.",
+      "testCriteria": "The answer is 3, and the solver must not treat the lock as a wall after a is collected.",
+      "patterns": ["bfs-key-mask", "state-space", "locked-door"]
+    },
+    {
+      "id": "req-blocked-by-lock",
+      "title": "The only key is behind its own lock",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No path",
+      "derivationTrace": "Requirement: keys can be unreachable, and then the answer is -1",
+      "inputExample": "[\"@A.a\"]",
+      "description": "The key a can only be reached through the lock A, and the lock needs that same key first.",
+      "testCriteria": "The answer is -1.",
+      "patterns": ["bfs-key-mask", "state-space"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2180",
+  "number": "2180",
+  "approaches": [
+    { "id": "main", "name": "Digit-sum parity over ranges", "isMain": true }
+  ],
+  "tags": ["Single Digit", "Tens Boundary", "Round Limit", "Parity"],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "The smallest limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: the limit can be one, so only the value one is considered and its digit sum is odd",
+      "inputExample": "1",
+      "description": "The only positive integer up to one has an odd digit sum, so nothing qualifies.",
+      "testCriteria": "The solver must report zero and the trace must show the digit sum of one being odd.",
+      "patterns": ["digit-parity", "boundary-small"]
+    },
+    {
+      "id": "req-tens-boundary",
+      "title": "A limit that ends a tens range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tens Boundary",
+      "derivationTrace": "Requirement: the limit may fall exactly on a value where the tens digit changes",
+      "inputExample": "10",
+      "description": "Ten has digit sum one, which is odd, so the count must not include it.",
+      "testCriteria": "The trace must check the value ten explicitly and the count must match the parity of the digit sums up to that point.",
+      "patterns": ["digit-parity", "range-boundary"]
+    },
+    {
+      "id": "strat-range-blocks",
+      "title": "Counting one block of ten at a time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Round Limit",
+      "derivationTrace": "Strategy: within each block of ten, the tens digit shifts the parity of every ones digit uniformly",
+      "inputExample": "80",
+      "description": "The upper limit is a multiple of ten, so the count can be built from complete blocks of ten.",
+      "testCriteria": "The trace must show the blocks of ten being counted and the final block ending exactly at the limit.",
+      "patterns": ["digit-parity", "block-count"]
+    },
+    {
+      "id": "strat-mixed-range",
+      "title": "A limit in the middle of a block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: a partial block must be counted value by value because the parity inside it is not uniform",
+      "inputExample": "35",
+      "description": "The limit stops inside the block of thirty values, so the partial block needs its own count.",
+      "testCriteria": "The trace must show the partial block counted separately from the full blocks before it.",
+      "patterns": ["digit-parity", "partial-block"]
+    }
+  ]
+}

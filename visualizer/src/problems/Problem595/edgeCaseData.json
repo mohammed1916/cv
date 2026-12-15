@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem595",
+  "number": "595",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Threshold filter on area or population",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Either threshold",
+    "Boundary",
+    "GDP ignored",
+    "Empty result"
+  ],
+  "cases": [
+    {
+      "id": "req-boundary-row",
+      "title": "A country exactly at a threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the threshold comparison is inclusive as the statement defines it",
+      "description": "The area is exactly at the cutoff, so the inclusive comparison decides whether the row is kept.",
+      "testCriteria": "The visual should apply the inclusive comparison and show the row kept or dropped consistently with the rule.",
+      "patterns": [
+        "inclusive-boundary"
+      ],
+      "inputExample": "{\"world\":[{\"name\":\"Edge\",\"area\":3000000,\"population\":1000,\"gdp\":5}]}"
+    },
+    {
+      "id": "str-population-only",
+      "title": "Population passes while area fails",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Either threshold",
+      "derivationTrace": "Strategy: either threshold is enough to keep a row",
+      "description": "Only the population condition holds, which should still be enough to keep the row.",
+      "testCriteria": "The row must appear with name, population and area in the output.",
+      "patterns": [
+        "or-condition"
+      ],
+      "inputExample": "{\"world\":[{\"name\":\"Crowd\",\"area\":10,\"population\":30000000,\"gdp\":1}]}"
+    },
+    {
+      "id": "str-gdp-ignored",
+      "title": "High GDP does not qualify a country",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "GDP ignored",
+      "derivationTrace": "Strategy: GDP is projected away and never tested",
+      "description": "Only area and population are relevant, so a very large GDP must not cause the row to be kept.",
+      "testCriteria": "The visual should drop the row and show GDP as not part of either test.",
+      "patterns": [
+        "ignore-irrelevant-column"
+      ],
+      "inputExample": "{\"world\":[{\"name\":\"Rich\",\"area\":100,\"population\":100,\"gdp\":999999999}]}"
+    },
+    {
+      "id": "str-empty-result",
+      "title": "No country meets either threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty result",
+      "derivationTrace": "Strategy: when every row fails both tests the result is empty",
+      "description": "Both rows fail each comparison, so the filter output should be empty rather than containing placeholder rows.",
+      "testCriteria": "The visual should show an empty result set with no highlighted rows.",
+      "patterns": [
+        "empty-filter"
+      ],
+      "inputExample": "{\"world\":[{\"name\":\"Small\",\"area\":5,\"population\":5,\"gdp\":5},{\"name\":\"Tiny\",\"area\":1,\"population\":2,\"gdp\":3}]}"
+    }
+  ]
+}

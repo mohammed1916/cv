@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1426",
+  "number": "1426",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Set membership for each successor",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No successor",
+    "Duplicates",
+    "Chain",
+    "Upper bound"
+  ],
+  "cases": [
+    {
+      "id": "req-no-successor",
+      "title": "No value has its successor present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No successor",
+      "derivationTrace": "Requirement: a count is only made when x plus one is present",
+      "inputExample": "[1, 3, 5]",
+      "description": "Original: every value is isolated, so nothing is counted.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "set-membership",
+        "edge-no-match"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Duplicate values each count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: each occurrence of x counts separately",
+      "inputExample": "[1, 1, 2, 2]",
+      "description": "Original: both copies of one count, and the second copy of two has no three.",
+      "testCriteria": "The answer must be two.",
+      "patterns": [
+        "set-membership",
+        "multiset-count"
+      ]
+    },
+    {
+      "id": "req-chain",
+      "title": "Consecutive run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chain",
+      "derivationTrace": "Requirement: in a run of consecutive values, every value but the largest counts",
+      "inputExample": "[0, 1, 2, 3]",
+      "description": "Original: each value except the top of the run has its successor present.",
+      "testCriteria": "The answer must be three.",
+      "patterns": [
+        "set-membership",
+        "consecutive-run"
+      ]
+    },
+    {
+      "id": "strat-upper-bound",
+      "title": "Largest possible value has no successor in range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Upper bound",
+      "derivationTrace": "Strategy: the largest allowed value cannot be counted because its successor is outside the range",
+      "inputExample": "[99, 98]",
+      "description": "Original: the upper limit of the value range is a boundary case for x plus one.",
+      "testCriteria": "The answer must be one, from the value ninety-eight.",
+      "patterns": [
+        "set-membership",
+        "boundary-value"
+      ]
+    }
+  ]
+}

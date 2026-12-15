@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2396",
+  "number": "2396",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Base scan with early exit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest Input",
+    "Early Failure",
+    "Largest Input"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Smallest allowed input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest Input",
+      "derivationTrace": "Requirement: n starts at 4, so the base range 2 to n minus 2 is non-empty",
+      "inputExample": "{\"n\":4}",
+      "description": "The base range has only base 2 and base 3 for this n.",
+      "testCriteria": "The result is computed from the two bases in range.",
+      "patterns": [
+        "base-conversion"
+      ]
+    },
+    {
+      "id": "str-early",
+      "title": "The first base already fails",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early Failure",
+      "derivationTrace": "Strategy: one non-palindrome base settles the answer, so the scan can stop at once",
+      "inputExample": "{\"n\":13}",
+      "description": "In base 2 the digits are not symmetric, so the remaining bases never need checking.",
+      "testCriteria": "The solver stops after the first failing base.",
+      "patterns": [
+        "base-conversion",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "str-mid",
+      "title": "Palindrome in base 2 but not later",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early Failure",
+      "derivationTrace": "Strategy: a value can be palindromic in one base and fail in the next, so every base must be checked",
+      "inputExample": "{\"n\":7}",
+      "description": "Seven is 111 in base 2, a palindrome, but 21 in base 3, which is not.",
+      "testCriteria": "The scan continues past a palindromic base until a failure appears.",
+      "patterns": [
+        "base-conversion",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "str-large",
+      "title": "Largest allowed input",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Largest Input",
+      "derivationTrace": "Strategy: a large n has many bases, so the digit loop must not rebuild all digits each time",
+      "inputExample": "{\"n\":2000}",
+      "description": "The bases run to 1998, so digit extraction runs many times.",
+      "testCriteria": "Each base is checked and the result is correct at the upper end.",
+      "patterns": [
+        "base-conversion",
+        "early-exit"
+      ]
+    }
+  ]
+}

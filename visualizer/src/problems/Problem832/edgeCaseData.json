@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem832",
+  "number": "832",
+  "approaches": [
+    { "id": "main", "name": "Two-pointer swap and invert", "isMain": true }
+  ],
+  "tags": ["Odd width", "Symmetry", "Bit inversion"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one-cell image",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd width",
+      "derivationTrace": "Requirement: the image is at least 1 by 1, so the only cell is the centre",
+      "inputExample": "[[0]]",
+      "description": "There are no pairs to swap, so the only cell is inverted alone.",
+      "testCriteria": "The output is [[1]]. The trace must show the middle branch, not a swap.",
+      "patterns": ["boundary-minimum", "two-pointers"]
+    },
+    {
+      "id": "strat-centre-column",
+      "title": "A centre column in an odd row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd width",
+      "derivationTrace": "Strategy: the pointers meet on the centre cell of an odd-width row",
+      "inputExample": "[[1,1,0],[1,0,1],[0,0,0]]",
+      "description": "The middle column is paired with itself, so it is inverted once and not swapped.",
+      "testCriteria": "The centre cell of each row is inverted exactly once. Swapping it with itself must not change its value twice.",
+      "patterns": ["two-pointers", "mirror-symmetry"]
+    },
+    {
+      "id": "strat-equal-pairs",
+      "title": "Equal mirrored pairs still flip",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Symmetry",
+      "derivationTrace": "Strategy: every mirrored pair is swapped and inverted even when its two values match",
+      "inputExample": "[[1,0,0,1],[0,1,1,0],[1,1,0,0],[0,0,1,1]]",
+      "description": "Even-width rows have no centre, and the first row has two ones at its ends that must both become zero.",
+      "testCriteria": "Pairs with equal values must still be inverted, so no pair is skipped.",
+      "patterns": ["two-pointers", "mirror-symmetry"]
+    }
+  ]
+}

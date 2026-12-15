@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2649",
+  "number": "2649",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth-first flatten with a recursive walk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Nesting",
+    "Empty",
+    "Depth",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-groups",
+      "title": "Empty groups are skipped without output",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: a nested group may hold nothing, so the walk must step over it cleanly",
+      "inputExample": "{\"arr\":[[],[1,[]],2]}",
+      "description": "Empty sub-arrays sit between real values and contribute nothing to the order.",
+      "testCriteria": "The visualization yields only the real values, in their left-to-right order.",
+      "patterns": [
+        "recursive-walk",
+        "empty-container"
+      ]
+    },
+    {
+      "id": "req-deep",
+      "title": "Deepest nesting keeps the order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Depth",
+      "derivationTrace": "Requirement: nesting can reach five levels, so the walk must return from each level in turn",
+      "inputExample": "{\"arr\":[1,[2,[3,[4,[5]]]]]}",
+      "description": "Each level is entered before its siblings are visited, so depth does not change the order.",
+      "testCriteria": "The trace shows the walk descending to the deepest list and climbing back out before the final sibling.",
+      "patterns": [
+        "recursive-walk",
+        "depth-first"
+      ]
+    },
+    {
+      "id": "strat-sibling",
+      "title": "Siblings resume after a sub-array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: a depth-first walk must resume the parent list after each child list ends",
+      "inputExample": "{\"arr\":[-1000,[1000],[0,[-1]],7]}",
+      "description": "Values on both sides of a nested list keep their original relative order.",
+      "testCriteria": "The output keeps the parent-level order around every nested list.",
+      "patterns": [
+        "recursive-walk",
+        "flatten-order"
+      ]
+    }
+  ]
+}

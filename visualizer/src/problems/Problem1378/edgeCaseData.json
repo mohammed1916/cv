@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1378",
+  "number": "1378",
+  "approaches": [
+    { "id": "left-join-lookup", "name": "Left join lookup", "isMain": true }
+  ],
+  "tags": ["No Identifier", "All Mapped", "Empty Lookup"],
+  "cases": [
+    {
+      "id": "req-unmapped",
+      "title": "An employee without an identifier still appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Identifier",
+      "derivationTrace": "Requirement: every employee row must be kept, so a missing match must produce an empty identifier rather than dropping the row",
+      "inputExample": "{\"Employees\":[{\"id\":3,\"name\":\"Nadia\"},{\"id\":9,\"name\":\"Pavel\"}],\"EmployeeUNI\":[{\"id\":3,\"unique_id\":21}]}",
+      "description": "One employee has a mapping and one does not. An inner join would hide the second employee, which is the failure this case catches.",
+      "testCriteria": "Both employee names appear in the result, and the unmatched one has an empty unique identifier.",
+      "patterns": ["left-join", "keep-left-rows"]
+    },
+    {
+      "id": "req-all-mapped",
+      "title": "Every employee has an identifier",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Mapped",
+      "derivationTrace": "Requirement: when all ids match, the output has one row per employee with the mapped identifier",
+      "inputExample": "{\"Employees\":[{\"id\":5,\"name\":\"Grace\"},{\"id\":2,\"name\":\"Hugo\"}],\"EmployeeUNI\":[{\"id\":2,\"unique_id\":8},{\"id\":5,\"unique_id\":14}]}",
+      "description": "No row should be added or duplicated when every lookup succeeds. The mapping table order differs from the employee order on purpose.",
+      "testCriteria": "Each employee appears once, paired with its own identifier and not a neighbouring row's identifier.",
+      "patterns": ["left-join", "one-to-one-lookup"]
+    },
+    {
+      "id": "str-empty-lookup",
+      "title": "The identifier table is empty",
+      "origin": "strategy",
+      "approach": "left-join-lookup",
+      "tag": "Empty Lookup",
+      "derivationTrace": "Strategy: the query's left join keeps the employee table as the base, so an empty right table still yields every employee",
+      "inputExample": "{\"Employees\":[{\"id\":7,\"name\":\"Iris\"}],\"EmployeeUNI\":[]}",
+      "description": "With no mapping rows at all, every employee must still be listed. This checks that the base table, not the lookup table, controls the row count.",
+      "testCriteria": "The employee row is returned with an empty identifier.",
+      "patterns": ["left-join", "keep-left-rows"]
+    }
+  ]
+}

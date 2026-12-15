@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1743",
+  "number": "1743",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Endpoint walk on adjacency",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two ends",
+    "Walking the chain",
+    "Negative values"
+  ],
+  "cases": [
+    {
+      "id": "req-single-pair",
+      "title": "A single pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two ends",
+      "derivationTrace": "Requirement: one pair makes a two-value array",
+      "inputExample": "[[-3,0]]",
+      "description": "Both values are ends, so the walk takes one step.",
+      "testCriteria": "The output has two values in an order that matches the pair.",
+      "patterns": [
+        "endpoint-start",
+        "graph-walk"
+      ]
+    },
+    {
+      "id": "main-middle-value",
+      "title": "Walk passes through a value with two neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Walking the chain",
+      "derivationTrace": "Strategy: from the endpoint, move to the neighbour that was not just visited",
+      "inputExample": "[[1,2],[3,2],[3,4]]",
+      "description": "The walk must choose the next neighbour of 2 that is not 1, which is 3.",
+      "testCriteria": "The output is 1, 2, 3, 4.",
+      "patterns": [
+        "endpoint-start",
+        "graph-walk"
+      ]
+    },
+    {
+      "id": "req-reversed-pairs",
+      "title": "Pairs given in mixed order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two ends",
+      "derivationTrace": "Requirement: pairs are unordered, so orientation does not matter",
+      "inputExample": "[[8,3],[6,8],[1,6]]",
+      "description": "The chain is 3, 8, 6, 1 even though the pairs are listed in a different order.",
+      "testCriteria": "The output is a valid order of the chain.",
+      "patterns": [
+        "endpoint-start",
+        "graph-walk"
+      ]
+    },
+    {
+      "id": "req-negative-chain",
+      "title": "Negative and large values in one chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: values can be negative and reach 100 in magnitude",
+      "inputExample": "[[10,-4],[10,20],[-9,20],[-9,-100]]",
+      "description": "The chain includes negative values at both ends.",
+      "testCriteria": "The output reproduces the chain in order.",
+      "patterns": [
+        "graph-walk"
+      ]
+    }
+  ]
+}

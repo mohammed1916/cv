@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem913",
+  "number": "913",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Retrograde game analysis",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Hole",
+    "Draw",
+    "Cat blocked",
+    "Mouse wins"
+  ],
+  "cases": [
+    {
+      "id": "req-hole",
+      "title": "The hole is off-limits to the cat",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hole",
+      "derivationTrace": "Requirement: the cat may never enter node zero, so moves into node zero must be removed from the cat's options",
+      "inputExample": "[[1,4],[0,2],[1,3],[2,4],[0,3]]",
+      "description": "A five-node cycle where node zero touches two other nodes. The cat must never be allowed onto node zero.",
+      "testCriteria": "No state in the solver may place the cat on node zero. The result must come from the rules, not an arbitrary default.",
+      "patterns": [
+        "game-state-retrograde",
+        "terminal-states"
+      ]
+    },
+    {
+      "id": "strat-draw",
+      "title": "A repeated position is a draw",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Draw",
+      "derivationTrace": "Strategy: states that never reach a terminal outcome stay unresolved and are reported as a draw",
+      "inputExample": "[[2,3],[2,3],[0,1],[0,1]]",
+      "description": "A bipartite graph where both players can keep circling without a forced win for either side.",
+      "testCriteria": "The answer must be a draw (0) when retrograde analysis leaves the start state unresolved.",
+      "patterns": [
+        "game-state-retrograde",
+        "draw-unresolved"
+      ]
+    },
+    {
+      "id": "strat-cat-blocked",
+      "title": "The cat is forced into a loss",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cat blocked",
+      "derivationTrace": "Strategy: when every cat move leads to a mouse-win state, the propagation must mark the cat state as lost",
+      "inputExample": "[[1,2],[0,3],[0,3],[1,2]]",
+      "description": "A small graph where the cat has no safe move from its start state.",
+      "testCriteria": "The answer must be the mouse win value, and the solver must propagate the loss from terminal states backwards.",
+      "patterns": [
+        "game-state-retrograde",
+        "terminal-states"
+      ]
+    }
+  ]
+}

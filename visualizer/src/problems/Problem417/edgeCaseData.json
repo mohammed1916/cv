@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem417",
+  "number": "417",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reverse flood from each ocean",
+      "isMain": true
+    },
+    {
+      "id": "per-cell-search",
+      "name": "Per-cell search",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Border",
+    "Flat cells",
+    "Interior",
+    "Single cell"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single cell is on both borders",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a 1x1 grid touches both oceans",
+      "inputExample": "\"[[5]]\"",
+      "description": "The only cell borders the Pacific and the Atlantic, so it qualifies.",
+      "testCriteria": "The visual must show that cell reached from both oceans.",
+      "patterns": [
+        "border-cell"
+      ]
+    },
+    {
+      "id": "req-row",
+      "title": "Single row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Border",
+      "derivationTrace": "Requirement: every cell in a single row touches an ocean edge",
+      "inputExample": "\"[[1,2,3]]\"",
+      "description": "In a one-row grid each cell is on a border, so the flood starts from both ends.",
+      "testCriteria": "The visual must show each cell reachable from the appropriate ocean sides.",
+      "patterns": [
+        "border-cell",
+        "reverse-flood"
+      ]
+    },
+    {
+      "id": "st-flat",
+      "title": "Flat plateau moves freely",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flat cells",
+      "derivationTrace": "The flood moves to equal heights too, so a flat area should qualify",
+      "inputExample": "\"[[2,2],[2,2]]\"",
+      "description": "Equal heights are not higher than the current cell, so the flood must pass across them.",
+      "testCriteria": "The visual must show equal-height neighbours included in the flood.",
+      "patterns": [
+        "non-decreasing-flood"
+      ]
+    },
+    {
+      "id": "st-basin",
+      "title": "Interior basin stays out",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interior",
+      "derivationTrace": "A low centre surrounded by high cells cannot be reached from either ocean upward",
+      "inputExample": "\"[[9,9,9],[9,1,9],[9,9,9]]\"",
+      "description": "The centre is lower than all its neighbours, so neither flood climbs into it from the edge.",
+      "testCriteria": "The centre must not appear in either ocean set.",
+      "patterns": [
+        "reverse-flood"
+      ]
+    },
+    {
+      "id": "st-cell-check",
+      "title": "Per-cell check on a small grid",
+      "origin": "strategy",
+      "approach": "per-cell-search",
+      "tag": "Border",
+      "derivationTrace": "The per-cell approach tests each cell directly, so it must agree with the flood on small grids",
+      "inputExample": "\"[[3,1,2],[1,9,1],[2,1,3]]\"",
+      "description": "Each cell is tested by searching toward both oceans, which is slower but should give the same set.",
+      "testCriteria": "The visual must show the per-cell search reaching the same result as the flood approach.",
+      "patterns": [
+        "per-cell-check"
+      ]
+    }
+  ]
+}

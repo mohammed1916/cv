@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3133",
+  "number": "3133",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fill free bits of x from the bottom",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Bits",
+    "Greedy",
+    "Large n"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "A single element keeps x",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: n can be 1, so the array holds only x",
+      "inputExample": "{\"n\":1,\"x\":12}",
+      "description": "With one element nothing needs to be placed, so the last element is x itself.",
+      "testCriteria": "The answer should equal x with no bit changes.",
+      "patterns": [
+        "free-bit-fill"
+      ]
+    },
+    {
+      "id": "req-low-bits-set",
+      "title": "Low bits of x are all set",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bits",
+      "derivationTrace": "Requirement: bits of x that are already 1 cannot be used for n minus one",
+      "inputExample": "{\"n\":4,\"x\":7}",
+      "description": "The three low bits of x are all ones, so the bits of n minus one must go above them.",
+      "testCriteria": "The solver should skip the ones and place bits starting at the first zero.",
+      "patterns": [
+        "free-bit-fill",
+        "bit-skip"
+      ]
+    },
+    {
+      "id": "req-gapped-bits",
+      "title": "Zeros and ones alternate in x",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bits",
+      "derivationTrace": "Requirement: x may have zeros between ones",
+      "inputExample": "{\"n\":5,\"x\":2}",
+      "description": "The zero bits of x are interleaved with one bits, so the placement must skip the ones in between.",
+      "testCriteria": "The trace should show the placement at each zero position of x.",
+      "patterns": [
+        "free-bit-fill",
+        "bit-skip"
+      ]
+    },
+    {
+      "id": "strat-lowest-free",
+      "title": "Lowest free position first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy",
+      "derivationTrace": "Strategy: place bits of n minus one from the lowest zero upward to keep the value minimal",
+      "inputExample": "{\"n\":6,\"x\":4}",
+      "description": "Using the lowest free position first keeps the last element as small as possible.",
+      "testCriteria": "The trace should place the least significant bit of n minus one in the lowest free slot.",
+      "patterns": [
+        "greedy-choice",
+        "free-bit-fill"
+      ]
+    },
+    {
+      "id": "req-large-n",
+      "title": "Largest n and x in range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large n",
+      "derivationTrace": "Requirement: n and x can each reach 200",
+      "inputExample": "{\"n\":200,\"x\":200}",
+      "description": "A large n needs many free bits, so the placement must run across several positions.",
+      "testCriteria": "The solver should keep placing bits until the remaining value is zero.",
+      "patterns": [
+        "free-bit-fill"
+      ]
+    }
+  ]
+}

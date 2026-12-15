@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem238",
+  "number": "238",
+  "approaches": [
+    { "id": "prefix-suffix", "name": "Prefix and suffix passes", "isMain": true },
+    { "id": "direct-product", "name": "Direct product per index", "isMain": false }
+  ],
+  "tags": ["Zero Element", "Negative Values", "Length Two"],
+  "cases": [
+    {
+      "id": "req-zero-element",
+      "title": "A single zero zeroes every other position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Element",
+      "derivationTrace": "Requirement: no division is allowed, so a zero must not be treated as a divisor",
+      "inputExample": "[4,0,6]",
+      "description": "Only the position holding the zero gets a non-zero product. Every other position includes the zero in its product.",
+      "testCriteria": "The solver puts the product of the other values at the zero position and zero everywhere else.",
+      "patterns": ["prefix-suffix-product"]
+    },
+    {
+      "id": "strat-negative-signs",
+      "title": "Signs are carried through both passes",
+      "origin": "strategy",
+      "approach": "prefix-suffix",
+      "tag": "Negative Values",
+      "derivationTrace": "Strategy: the prefix and suffix products multiply signed values, so the sign of each output depends on the count of negatives around it",
+      "inputExample": "[-2,3,-4,5]",
+      "description": "Each output position has a different number of negative values on each side. The signs must come out right at every position.",
+      "testCriteria": "The solver's outputs match the direct per-index product for every position.",
+      "patterns": ["prefix-suffix-product"]
+    },
+    {
+      "id": "strat-length-two",
+      "title": "Two elements are the smallest allowed input",
+      "origin": "strategy",
+      "approach": "prefix-suffix",
+      "tag": "Length Two",
+      "derivationTrace": "Strategy: with two elements each output is just the other element, so the empty prefix and suffix must be one",
+      "inputExample": "[9,4]",
+      "description": "The first output needs an empty left product and the second an empty right product, both of which must be one.",
+      "testCriteria": "The solver returns the other element at each position.",
+      "patterns": ["prefix-suffix-product", "empty-product-one"]
+    },
+    {
+      "id": "strat-direct-oracle",
+      "title": "The direct product agrees on repeated values",
+      "origin": "strategy",
+      "approach": "direct-product",
+      "tag": "Length Two",
+      "derivationTrace": "Strategy: the quadratic approach is the test oracle, so it must agree with the linear one on equal values",
+      "inputExample": "[2,2]",
+      "description": "Equal values make it easy to see whether an output is taken from the wrong position.",
+      "testCriteria": "The direct approach returns the same outputs as the prefix and suffix approach.",
+      "patterns": ["direct-product-oracle"]
+    }
+  ]
+}

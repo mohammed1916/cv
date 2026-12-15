@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3232",
+  "number": "3232",
+  "approaches": [
+    { "id": "main", "name": "Compare single-digit and double-digit sums", "isMain": true }
+  ],
+  "tags": ["Tie", "Single Category", "Boundary Value"],
+  "cases": [
+    {
+      "id": "strat-tie",
+      "title": "Equal category sums give Alice no win",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie",
+      "derivationTrace": "Strategy: Alice wins only with the larger sum, so equality sends the game to Bob",
+      "inputExample": "{\"nums\":[3,7,10]}",
+      "description": "The single-digit sum is 10 and the double-digit sum is also 10, so neither category has the larger sum.",
+      "testCriteria": "The solver must treat a tie as a loss for Alice, so a balanced list returns false.",
+      "patterns": ["category-sum", "tie-loss"]
+    },
+    {
+      "id": "strat-one-category",
+      "title": "Only one category present",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Category",
+      "derivationTrace": "Strategy: the empty category contributes zero, so the other category's sum decides the game",
+      "inputExample": "{\"nums\":[4,6,8]}",
+      "description": "All values are single digits, so the double-digit sum is zero and Alice takes the non-empty category.",
+      "testCriteria": "The answer must be true because the single-digit sum is positive and the other sum is zero.",
+      "patterns": ["category-sum", "empty-group"]
+    },
+    {
+      "id": "req-boundary",
+      "title": "The boundary between the categories",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary Value",
+      "derivationTrace": "Requirement: values run from 1 to 99, so 9 and 10 are the last single-digit and first double-digit values",
+      "inputExample": "{\"nums\":[9,10]}",
+      "description": "The two values sit on either side of the digit boundary, so the category split must put them in different groups.",
+      "testCriteria": "The solver must place 9 with the single digits and 10 with the double digits, giving sums 9 and 10 that are not equal.",
+      "patterns": ["category-sum", "boundary-split"]
+    }
+  ]
+}

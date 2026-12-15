@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2576",
+  "number": "2576",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted halves with two pointers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Duplicates",
+    "Odd count",
+    "Gap"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value cannot form a pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: One value cannot form a pair",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "A single value leaves no partner, so the number of marked indices must be zero.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Four equal values form two pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: Four equal values form two pairs",
+      "inputExample": "{\"nums\":[4,4,4,4]}",
+      "description": "Equal values can always pair with each other, so all four can be marked in two pairs.",
+      "testCriteria": "The answer must count all four indices.",
+      "patterns": [
+        "greedy-choice",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "strat-odd-count",
+      "title": "An odd count leaves one value unpaired",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd count",
+      "derivationTrace": "Strategy: An odd count leaves one value unpaired",
+      "inputExample": "{\"nums\":[1,2,3,4,5]}",
+      "description": "With an odd count the middle value cannot be used on the right half, so the pointers must stop before it.",
+      "testCriteria": "The count must be even and reflect one unpaired value.",
+      "patterns": [
+        "two-pointers",
+        "sorting"
+      ]
+    },
+    {
+      "id": "strat-gap",
+      "title": "Gaps that are too small to pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: Gaps that are too small to pair",
+      "inputExample": "{\"nums\":[2,3,6,8,9,10]}",
+      "description": "Some values sit too close to their partners, so the right pointer must skip ahead until a valid pair appears.",
+      "testCriteria": "The solver must skip values that are not large enough and still pair the rest.",
+      "patterns": [
+        "two-pointers",
+        "sorting"
+      ]
+    }
+  ]
+}

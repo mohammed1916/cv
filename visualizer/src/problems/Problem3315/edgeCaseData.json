@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3315",
+  "number": "3315",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Clear the bit below the lowest zero of each prime",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Impossible",
+    "Small",
+    "Run of Ones",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "req-even",
+      "title": "Prime two has no valid x",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: the even prime cannot be produced by x OR (x+1), so the entry needs a no-answer path",
+      "inputExample": "{\"nums\":[2]}",
+      "description": "The only even prime, which has no matching value.",
+      "testCriteria": "The solver must report the impossible entry clearly.",
+      "patterns": [
+        "no-solution-check",
+        "bit-trick"
+      ]
+    },
+    {
+      "id": "str-three",
+      "title": "Smallest odd prime",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Small",
+      "derivationTrace": "Strategy: the bit just below the lowest zero must be cleared to get the minimum x",
+      "inputExample": "{\"nums\":[3]}",
+      "description": "A tiny odd prime where the cleared bit is easy to follow.",
+      "testCriteria": "The trace must show the cleared bit and the final x.",
+      "patterns": [
+        "clear-bit",
+        "bit-trick"
+      ]
+    },
+    {
+      "id": "str-run",
+      "title": "Longer run of ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run of Ones",
+      "derivationTrace": "Strategy: a longer run of trailing ones pushes the cleared bit higher",
+      "inputExample": "{\"nums\":[11,13,31]}",
+      "description": "Primes with different trailing runs, so the cleared bit differs for each.",
+      "testCriteria": "Each entry must show its own run and cleared bit in the input order.",
+      "patterns": [
+        "clear-bit",
+        "independent-entries"
+      ]
+    },
+    {
+      "id": "str-large",
+      "title": "Large prime",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large",
+      "derivationTrace": "Strategy: the search for the lowest zero bit must cover the full width of the value",
+      "inputExample": "{\"nums\":[997]}",
+      "description": "The largest prime the view accepts.",
+      "testCriteria": "The solver must show a single valid answer and not read beyond the value width.",
+      "patterns": [
+        "clear-bit",
+        "bit-trick"
+      ]
+    }
+  ]
+}

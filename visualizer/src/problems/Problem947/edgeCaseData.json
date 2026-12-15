@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem947",
+  "number": "947",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find over shared rows and columns",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Isolated stones",
+    "Shared row",
+    "Single stone"
+  ],
+  "cases": [
+    {
+      "id": "str-component",
+      "title": "Each component keeps one stone",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared row",
+      "derivationTrace": "A connected group can be reduced until one stone remains.",
+      "inputExample": "[[0,0],[0,1],[1,1]]",
+      "description": "Shows the group collapsing to one remaining stone.",
+      "testCriteria": "Removals equal stones minus the number of components.",
+      "patterns": [
+        "union-find",
+        "component-count"
+      ]
+    },
+    {
+      "id": "req-isolated",
+      "title": "Stones alone in row and column cannot be removed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated stones",
+      "derivationTrace": "A stone that shares nothing has no partner to remove with.",
+      "inputExample": "[[0,0],[1,2]]",
+      "description": "Checks the visual keeps every isolated stone.",
+      "testCriteria": "Result is zero.",
+      "patterns": [
+        "union-find"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single stone cannot be removed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single stone",
+      "derivationTrace": "A component of one stone has no removable partner.",
+      "inputExample": "[[4,4]]",
+      "description": "Confirms the lone stone is kept.",
+      "testCriteria": "Result is zero.",
+      "patterns": [
+        "union-find"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2918",
+  "number": "2918",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare minimum sums and let zeros absorb the difference",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Equal Sums",
+    "Impossible"
+  ],
+  "cases": [
+    {
+      "id": "req-no-zeros-different",
+      "title": "Two fixed sums that differ cannot match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: without zeros, neither sum can change, so unequal sums stay unequal",
+      "inputExample": "{\"nums1\":[2,2],\"nums2\":[1,1,1]}",
+      "description": "Four and three never meet because no zero can be raised.",
+      "testCriteria": "The trace reports that equal sums are impossible.",
+      "patterns": [
+        "minimum-sum-compare",
+        "no-solution-check"
+      ]
+    },
+    {
+      "id": "req-equal-fixed",
+      "title": "Equal fixed sums need no replacement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Sums",
+      "derivationTrace": "Requirement: when both arrays have no zeros and their sums match, the answer is that sum",
+      "inputExample": "{\"nums1\":[1,2],\"nums2\":[3]}",
+      "description": "Both sums equal three and no zero needs a value.",
+      "testCriteria": "The trace shows the shared sum with no replacements.",
+      "patterns": [
+        "minimum-sum-compare"
+      ]
+    },
+    {
+      "id": "str-zero-absorbs",
+      "title": "The zero-containing array absorbs the gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: each zero must become at least one, so the array with the smaller minimum uses its zeros to catch up",
+      "inputExample": "{\"nums1\":[0,4,0],\"nums2\":[2,0]}",
+      "description": "The minimum sums are six and three, so the second array must raise its zero until the sums meet.",
+      "testCriteria": "The trace raises the zero in the second array to match the first array.",
+      "patterns": [
+        "minimum-sum-compare",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-zeros-both",
+      "title": "Zeros on both sides can meet",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: with zeros in both arrays, both minimum sums can be raised to a common value",
+      "inputExample": "{\"nums1\":[0,0],\"nums2\":[0,5]}",
+      "description": "The minimums are two and six, and the zeros in the first array can climb until they match.",
+      "testCriteria": "The trace raises the first array zeros and reports a shared sum.",
+      "patterns": [
+        "minimum-sum-compare",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

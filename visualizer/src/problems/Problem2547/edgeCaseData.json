@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2547",
+  "number": "2547",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval DP over split points",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single part",
+    "No repeats",
+    "Repeated values",
+    "All equal"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single part",
+      "derivationTrace": "Requirement: nums can have one element",
+      "inputExample": "{\"nums\":[5],\"k\":2}",
+      "description": "With one element there is only one piece, so the cost is the fixed part cost with no repeated values.",
+      "testCriteria": "The answer must be the cost of a single piece.",
+      "patterns": [
+        "dp-over-splits"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "All values distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No repeats",
+      "derivationTrace": "Requirement: distinct values are allowed",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":4}",
+      "description": "Every value appears once, so no value is kept inside a piece and the split choice only pays the fixed cost.",
+      "testCriteria": "The result must reflect the fixed split cost, with no repeat penalty.",
+      "patterns": [
+        "dp-over-splits"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Repeats inside one piece",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated values",
+      "derivationTrace": "Requirement: values may repeat",
+      "inputExample": "{\"nums\":[1,2,1,2],\"k\":1}",
+      "description": "Repeated values inside one piece add to the cost, so the DP must compare keeping them together with splitting them apart.",
+      "testCriteria": "The solver must weigh the repeat cost against an extra split.",
+      "patterns": [
+        "dp-over-splits"
+      ]
+    },
+    {
+      "id": "str-4",
+      "title": "Maximum repeats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All equal",
+      "derivationTrace": "Strategy: table of best cost for each prefix over split points",
+      "inputExample": "{\"nums\":[0,0,0,0,0],\"k\":3}",
+      "description": "Every value repeats, so the DP must find the split that trades the fixed cost against the repeated values.",
+      "testCriteria": "The trace must show the DP table choosing split points.",
+      "patterns": [
+        "dp-over-splits"
+      ]
+    }
+  ]
+}

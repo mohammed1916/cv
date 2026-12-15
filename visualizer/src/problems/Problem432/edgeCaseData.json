@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem432",
+  "number": "432",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count buckets in a doubly linked list",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Removal",
+    "Ties",
+    "Bucket moves"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-query",
+      "title": "Queries before any key exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: min and max are asked when the structure has no keys",
+      "inputExample": "[[\"getMaxKey\"],[\"getMinKey\"]]",
+      "description": "With no key stored, the extremes must come back as empty results instead of an error.",
+      "testCriteria": "Each query returns an empty answer and no key is invented.",
+      "patterns": [
+        "count-buckets"
+      ]
+    },
+    {
+      "id": "req-remove-to-zero",
+      "title": "A key leaves at zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Removal",
+      "derivationTrace": "Requirement: decrementing to zero removes the key entirely",
+      "inputExample": "[[\"inc\",\"a\"],[\"dec\",\"a\"],[\"getMinKey\"]]",
+      "description": "After the only key drops to zero, no bucket should remain to report.",
+      "testCriteria": "The minimum query returns an empty answer.",
+      "patterns": [
+        "count-buckets",
+        "key-removal"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Keys with the same count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: several keys may share a count, and any of them is a valid extreme",
+      "inputExample": "[[\"inc\",\"a\"],[\"inc\",\"b\"],[\"inc\",\"b\"],[\"dec\",\"b\"],[\"getMinKey\"],[\"getMaxKey\"]]",
+      "description": "Both keys end at count one, so min and max should both name a key with count one.",
+      "testCriteria": "Both answers are keys whose count is one.",
+      "patterns": [
+        "count-buckets"
+      ]
+    },
+    {
+      "id": "str-neighbour-bucket",
+      "title": "A key moves only to the adjacent count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bucket moves",
+      "derivationTrace": "Strategy: each increment or decrement moves one key to a neighbouring bucket, so the list order stays sorted",
+      "inputExample": "[[\"inc\",\"x\"],[\"inc\",\"x\"],[\"inc\",\"y\"],[\"dec\",\"x\"],[\"inc\",\"y\"],[\"getMaxKey\"]]",
+      "description": "After the moves, y has overtaken x, so the maximum must follow the bucket order rather than the last key touched.",
+      "testCriteria": "The maximum answer is y, not x.",
+      "patterns": [
+        "count-buckets",
+        "bucket-neighbour"
+      ]
+    }
+  ]
+}

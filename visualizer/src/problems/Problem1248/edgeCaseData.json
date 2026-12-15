@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1248",
+  "number": "1248",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix counts of odd values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Odd Values",
+    "Single Odd",
+    "Long Gap",
+    "Repeated Values"
+  ],
+  "cases": [
+    {
+      "id": "req-no-odd",
+      "title": "No odd values means no subarray",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Odd Values",
+      "derivationTrace": "Requirement: k must be at least 1, so an all-even array has no valid subarray",
+      "inputExample": "{\"nums\":[2,4,6],\"k\":1}",
+      "description": "Every value is even.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "prefix-sum",
+        "odd-count"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One odd value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Odd",
+      "derivationTrace": "Requirement: a single odd value is a subarray with k = 1",
+      "inputExample": "{\"nums\":[7],\"k\":1}",
+      "description": "The only subarray is the element itself.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "prefix-sum",
+        "odd-count"
+      ]
+    },
+    {
+      "id": "strat-gap",
+      "title": "Long gaps of even values between odd values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long Gap",
+      "derivationTrace": "Each run of even values widens the window of valid starts and ends",
+      "inputExample": "{\"nums\":[1,1,2,1,1],\"k\":3}",
+      "description": "The even value between the odd values gives the starts and ends room to move.",
+      "testCriteria": "The answer is 2.",
+      "patterns": [
+        "prefix-sum",
+        "odd-count"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Repeated odd values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Values",
+      "derivationTrace": "Equal prefix counts come from the same value repeating, so the lookup table holds several matches",
+      "inputExample": "{\"nums\":[3,3,3],\"k\":2}",
+      "description": "Every value is odd, so the prefix count rises by one at each step.",
+      "testCriteria": "The answer is 2.",
+      "patterns": [
+        "prefix-sum",
+        "odd-count"
+      ]
+    }
+  ]
+}

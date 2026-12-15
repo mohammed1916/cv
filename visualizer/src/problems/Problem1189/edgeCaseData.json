@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1189",
+  "number": "1189",
+  "approaches": [
+    { "id": "main", "name": "Limiting letter", "isMain": true }
+  ],
+  "tags": ["Short Text", "Repeats", "Scarce Letter"],
+  "cases": [
+    {
+      "id": "req-short-text",
+      "title": "One missing copy of a doubled letter blocks everything",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short Text",
+      "derivationTrace": "Requirement: one copy needs two l and two o, so a single l or o leaves no complete copy even when the other letters are present",
+      "inputExample": "{\"text\":\"balon\"}",
+      "description": "Every required letter appears exactly once, so a naive presence check would report a copy. The doubled letters must be counted in full.",
+      "testCriteria": "The answer must show that no complete copy exists. A partial count of one copy is wrong.",
+      "patterns": ["letter-demand-ratio", "bottleneck-letter"]
+    },
+    {
+      "id": "req-repeats",
+      "title": "Extra copies of one letter do not raise the answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: o appears four times but a copy uses two of them, so o alone allows two copies while l caps the answer at one",
+      "inputExample": "{\"text\":\"loonbalxoon\"}",
+      "description": "The text has many o and n characters, yet only the pair-limited l supply decides the copy count. Letters the word does not use, such as x, must be ignored.",
+      "testCriteria": "The limiting letter l must set the answer. The solver must not use the raw o count.",
+      "patterns": ["letter-demand-ratio", "bottleneck-letter"]
+    },
+    {
+      "id": "req-scarce",
+      "title": "A plentiful text can still have one scarce letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Scarce Letter",
+      "derivationTrace": "Requirement: most letters are abundant, but l arrives only twice, so it sets the minimum",
+      "inputExample": "{\"text\":\"bbbaaaollnnnoooooo\"}",
+      "description": "Several letters have large supply. The smallest supply-to-demand ratio must win, which here is the pair of l characters.",
+      "testCriteria": "The visual must show l as the limiting letter.",
+      "patterns": ["bottleneck-letter", "minimum-over-letters"]
+    },
+    {
+      "id": "strat-minimum",
+      "title": "Every letter must be checked, not just the first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: divide each letter count by its demand with integer division, then take the minimum across all five letters",
+      "inputExample": "{\"text\":\"ballnoo\"}",
+      "description": "Each of the five letters gives exactly one complete copy's worth of supply, so every limit ties at one. The tie checks that the minimum is taken over the full set and that integer division floors correctly.",
+      "testCriteria": "The answer must match the minimum over all five letters. A solver that stops after the first letter or uses rounding instead of flooring fails.",
+      "patterns": ["minimum-over-letters", "letter-demand-ratio"]
+    }
+  ]
+}

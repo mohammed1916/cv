@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem506",
+  "number": "506",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by score, assign ranks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorting",
+    "Medals",
+    "Numeric ranks"
+  ],
+  "cases": [
+    {
+      "id": "req-single-athlete",
+      "title": "Single athlete",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Medals",
+      "derivationTrace": "Requirement: the only athlete takes first place",
+      "inputExample": "[42]",
+      "description": "With one score, the first position is gold.",
+      "testCriteria": "The result is the gold label.",
+      "patterns": [
+        "sort-rank"
+      ]
+    },
+    {
+      "id": "req-medal-boundary",
+      "title": "Exactly three athletes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Medals",
+      "derivationTrace": "Requirement: the top three positions all receive medal labels",
+      "inputExample": "[10,30,20]",
+      "description": "Three scores fill exactly the medal positions, with no numeric rank.",
+      "testCriteria": "The labels are bronze, gold and silver in the input order.",
+      "patterns": [
+        "sort-rank",
+        "medal-labels"
+      ]
+    },
+    {
+      "id": "str-numeric-fourth",
+      "title": "Fourth place gets a number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Numeric ranks",
+      "derivationTrace": "Strategy: after the medal positions, ranks are written as numbers",
+      "inputExample": "[5,1,9,7]",
+      "description": "The fourth score is the first without a medal, so it gets the number four.",
+      "testCriteria": "The result is bronze, four, gold, silver in the input order.",
+      "patterns": [
+        "sort-rank",
+        "medal-labels"
+      ]
+    },
+    {
+      "id": "req-zero-score",
+      "title": "Zero score is valid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Medals",
+      "derivationTrace": "Requirement: a score of zero is allowed and ranks like any other score",
+      "inputExample": "[0,4]",
+      "description": "Zero is the smallest score and still gets a rank.",
+      "testCriteria": "The result is silver for zero and gold for four, in the input order.",
+      "patterns": [
+        "sort-rank"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1059",
+  "number": "1059",
+  "approaches": [
+    { "id": "main", "name": "DFS with visit states", "isMain": true }
+  ],
+  "tags": ["Dead end", "Cycle", "Destination has exit", "All paths arrive"],
+  "cases": [
+    {
+      "id": "req-dead",
+      "title": "A branch ends away from the destination",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dead end",
+      "derivationTrace": "Requirement: every path must end at the destination, so a sink elsewhere fails the check",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[0,2],[2,3]],\"source\":0,\"destination\":1}",
+      "description": "The path 0 to 2 to 3 stops at node 3, which is not the destination.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["dfs-visit-states", "dead-end"]
+    },
+    {
+      "id": "req-cycle",
+      "title": "A self-loop on the path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle",
+      "derivationTrace": "Requirement: a path that can repeat forever never reaches the destination in a finite way",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,1],[1,2]],\"source\":0,\"destination\":2}",
+      "description": "Node 1 points to itself, so a path can loop there forever.",
+      "testCriteria": "The answer is false, because the node 1 is entered while still in progress.",
+      "patterns": ["dfs-visit-states", "cycle-in-progress"]
+    },
+    {
+      "id": "strat-exit",
+      "title": "The destination must have no exit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Destination has exit",
+      "derivationTrace": "Strategy: the destination is accepted only when it has no outgoing edges, so an exit from it must fail",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,2]],\"source\":0,\"destination\":1}",
+      "description": "The path reaches node 1, but node 1 keeps moving to node 2, so some path does not stop at the destination.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["dfs-visit-states", "destination-sink"]
+    },
+    {
+      "id": "strat-all-arrive",
+      "title": "Two routes meet at the destination",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All paths arrive",
+      "derivationTrace": "Strategy: a node already proven good can be reused, so shared routes to the destination must still pass",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[0,2],[1,2]],\"source\":0,\"destination\":2}",
+      "description": "Both routes from the source, one direct and one through node 1, end at the destination with no exit.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["dfs-visit-states", "memoized-good-node"]
+    }
+  ]
+}

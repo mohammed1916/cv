@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2210",
+  "number": "2210",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compress plateaus, then count strict peaks and valleys",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Plateau",
+    "Monotone",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-plateau",
+      "title": "A flat run is one position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Plateau",
+      "derivationTrace": "Requirement: adjacent equal values form one plateau that counts once",
+      "inputExample": "[2,2,4,4,1,1]",
+      "description": "Repeated heights around a single peak must not be counted as several hills.",
+      "testCriteria": "The compressed sequence shows each plateau once and the count reflects one hill and one valley.",
+      "patterns": [
+        "compress-runs",
+        "local-extrema"
+      ]
+    },
+    {
+      "id": "req-monotone",
+      "title": "A steady slope has no turning point",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Monotone",
+      "derivationTrace": "Requirement: a hill or valley needs both neighbours on the same side",
+      "inputExample": "[1,2,3,4,5]",
+      "description": "Every interior value has smaller neighbours on one side and larger on the other.",
+      "testCriteria": "The visual shows no index qualifies and the count is zero.",
+      "patterns": [
+        "local-extrema"
+      ]
+    },
+    {
+      "id": "strat-edges",
+      "title": "First and last positions never count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: only interior compressed positions can have two neighbours to compare",
+      "inputExample": "[5,1,5,1,5]",
+      "description": "Alternating heights create turning points only in the interior, so the ends must be skipped.",
+      "testCriteria": "The two end positions are marked as not counted and the interior turns are counted.",
+      "patterns": [
+        "compress-runs",
+        "local-extrema"
+      ]
+    },
+    {
+      "id": "strat-shortest",
+      "title": "Shortest legal input",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: with three values there is exactly one interior position to test",
+      "inputExample": "[0,9,0]",
+      "description": "The smallest legal array has a single candidate, a valley here.",
+      "testCriteria": "The single interior position is tested once and the result is one.",
+      "patterns": [
+        "local-extrema"
+      ]
+    }
+  ]
+}

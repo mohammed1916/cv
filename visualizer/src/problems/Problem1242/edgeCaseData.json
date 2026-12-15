@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1242",
+  "number": "1242",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Concurrent breadth-first with locks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Page",
+    "Host Mismatch",
+    "Shared Visited",
+    "Cycle Back"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A start page with no links",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Page",
+      "derivationTrace": "Requirement: the crawl must still return the start page",
+      "inputExample": "{\"start\":\"http://one.test/\",\"links\":{\"http://one.test/\":[]}}",
+      "description": "No worker has anything new to fetch.",
+      "testCriteria": "The answer is the start page alone.",
+      "patterns": [
+        "concurrency-lock",
+        "bfs-frontier"
+      ]
+    },
+    {
+      "id": "req-host",
+      "title": "Another host is never fetched",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Host Mismatch",
+      "derivationTrace": "Requirement: only pages on the start host are crawled",
+      "inputExample": "{\"start\":\"http://h.test/\",\"links\":{\"http://h.test/\":[\"http://other.test/a\",\"http://h.test/b\"],\"http://h.test/b\":[]}}",
+      "description": "One link leaves the host, and it must be ignored.",
+      "testCriteria": "The answer is the two same-host pages.",
+      "patterns": [
+        "host-filter",
+        "bfs-frontier"
+      ]
+    },
+    {
+      "id": "strat-shared",
+      "title": "Shared visited set stops duplicate fetches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Visited",
+      "derivationTrace": "Two pages link to the same third page; the lock-guarded set records it once",
+      "inputExample": "{\"start\":\"http://s.test/\",\"links\":{\"http://s.test/\":[\"http://s.test/x\",\"http://s.test/y\"],\"http://s.test/x\":[\"http://s.test/y\"],\"http://s.test/y\":[\"http://s.test/x\"]}}",
+      "description": "Several workers could reach the same page at once.",
+      "testCriteria": "Each page appears once in the answer.",
+      "patterns": [
+        "concurrency-lock",
+        "seen-set"
+      ]
+    },
+    {
+      "id": "strat-cycle",
+      "title": "Two pages link to each other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle Back",
+      "derivationTrace": "Each page is claimed once, so the back link does not requeue the start page",
+      "inputExample": "{\"start\":\"http://c.test/\",\"links\":{\"http://c.test/\":[\"http://c.test/a\"],\"http://c.test/a\":[\"http://c.test/\"]}}",
+      "description": "The start page and one child form a loop.",
+      "testCriteria": "The answer contains exactly two pages.",
+      "patterns": [
+        "concurrency-lock",
+        "seen-set"
+      ]
+    }
+  ]
+}

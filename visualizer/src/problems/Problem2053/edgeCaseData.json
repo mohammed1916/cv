@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2053",
+  "number": "2053",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count occurrences, then scan in input order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Too few",
+    "Order preserved",
+    "All repeats"
+  ],
+  "cases": [
+    {
+      "id": "str-short",
+      "title": "Too few distinct strings yields an empty result",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Too few",
+      "derivationTrace": "The rank asks for more unique items than exist, so no answer is returned",
+      "inputExample": "{\"items\":[\"x\",\"y\",\"x\"],\"k\":2}",
+      "description": "Only one string appears exactly once.",
+      "testCriteria": "The result must be the empty string.",
+      "patterns": [
+        "frequency-count",
+        "rank-scan"
+      ]
+    },
+    {
+      "id": "req-order",
+      "title": "Selection follows the original order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order preserved",
+      "derivationTrace": "The rank counts unique strings in the order they first appear in the input",
+      "inputExample": "{\"items\":[\"m\",\"k\",\"z\",\"p\"],\"k\":3}",
+      "description": "All strings are unique, so the rank depends only on position.",
+      "testCriteria": "The third string in input order must be returned.",
+      "patterns": [
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Every value repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All repeats",
+      "derivationTrace": "Repeated values never count as unique",
+      "inputExample": "{\"items\":[\"a\",\"a\",\"b\",\"b\"],\"k\":1}",
+      "description": "No value occurs exactly once.",
+      "testCriteria": "The result must be the empty string.",
+      "patterns": [
+        "frequency-count"
+      ]
+    }
+  ]
+}

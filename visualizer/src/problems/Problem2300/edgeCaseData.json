@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2300",
+  "number": "2300",
+  "approaches": [
+    { "id": "main", "name": "Sort potions, binary search per spell", "isMain": true }
+  ],
+  "tags": ["Exact threshold", "Single pair", "Duplicates", "Maximum strength"],
+  "cases": [
+    {
+      "id": "req-exact-product",
+      "title": "A product that equals the success value exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact threshold",
+      "derivationTrace": "Requirement: a pair is successful when the product is at least the success value, so equality must count",
+      "inputExample": "{\"spells\":[3],\"potions\":[1,2,3],\"success\":3}",
+      "description": "Spell 3 with potion 1 gives exactly the success value, which must be counted.",
+      "testCriteria": "The count includes the equal-product potion, and the trace shows the search landing on that exact boundary.",
+      "patterns": ["binary-search-answer", "inclusive-threshold"]
+    },
+    {
+      "id": "req-single",
+      "title": "One spell and one potion",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pair",
+      "derivationTrace": "Requirement: each list holds at least one value, so the smallest input is a single pair",
+      "inputExample": "{\"spells\":[7],\"potions\":[7],\"success\":50}",
+      "description": "The only pair falls below the success value, so the spell has no qualifying potion.",
+      "testCriteria": "The trace shows the search over a one-element sorted list and the count reflects the single pair.",
+      "patterns": ["binary-search-answer", "sort-then-search"]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Repeated potion strengths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: sorting the potions and searching for the first success index counts all duplicates at and after that index",
+      "inputExample": "{\"spells\":[4,4],\"potions\":[4,4,2,4],\"success\":16}",
+      "description": "Several potions share the same strength, so the boundary index must include every copy that reaches the threshold.",
+      "testCriteria": "Each spell counts all equal-strength potions that pass, and the trace shows the boundary index used for both spells.",
+      "patterns": ["binary-search-answer", "duplicate-handling"]
+    },
+    {
+      "id": "strat-max",
+      "title": "Values at the top of the allowed range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Maximum strength",
+      "derivationTrace": "Strategy: the largest strengths can produce a product well above the success threshold, so the search must handle values at the top of the range",
+      "inputExample": "{\"spells\":[20,1],\"potions\":[20,1],\"success\":100}",
+      "description": "Only the maximum pair reaches the largest success value, so the comparison at the top of the range is tested.",
+      "testCriteria": "The trace shows the maximum-product pair compared correctly against the top of the success range.",
+      "patterns": ["binary-search-answer", "boundary-values"]
+    }
+  ]
+}

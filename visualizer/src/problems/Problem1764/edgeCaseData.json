@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1764",
+  "number": "1764",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Earliest match for each group",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Greedy",
+    "Matching"
+  ],
+  "cases": [
+    {
+      "id": "req-back",
+      "title": "Groups match back to back",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Matching",
+      "derivationTrace": "Requirement: a group may start immediately after the previous one ends",
+      "inputExample": "[[1],[2]]",
+      "description": "The second group begins right after the first.",
+      "testCriteria": "The visual must show zero gap between matches.",
+      "patterns": "greedy-earliest-match"
+    },
+    {
+      "id": "strat-earliest",
+      "title": "Take the earliest possible occurrence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Matching",
+      "derivationTrace": "Strategy: a later match only shrinks room for the remaining groups",
+      "inputExample": "[[2,1],[3]]",
+      "description": "The earliest match of the first group leaves room for the second.",
+      "testCriteria": "The visual must show the earliest start chosen for each group.",
+      "patterns": "greedy-earliest-match"
+    },
+    {
+      "id": "req-missing",
+      "title": "A later group is missing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Matching",
+      "derivationTrace": "Requirement: if any group cannot be found, the answer is false",
+      "inputExample": "[[9]]",
+      "description": "The group does not occur in the source array.",
+      "testCriteria": "The result must be false.",
+      "patterns": "greedy-earliest-match"
+    }
+  ]
+}

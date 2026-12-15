@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem705",
+  "number": "705",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Chained buckets by remainder",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same bucket",
+    "Duplicate add",
+    "Absent remove",
+    "Zero key"
+  ],
+  "cases": [
+    {
+      "id": "strat-same",
+      "title": "Keys sharing a bucket stay separate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same bucket",
+      "derivationTrace": "Strategy: keys with the same remainder share one chain and must not overwrite one another",
+      "inputExample": "[[\"add\",1],[\"add\",11],[\"add\",21],[\"remove\",11],[\"contains\",21],[\"contains\",1]]",
+      "description": "Keys 1, 11 and 21 all have remainder 1, so they sit in one chain.",
+      "testCriteria": "Removing one key must leave the others in the chain.",
+      "patterns": [
+        "hash-buckets",
+        "chaining"
+      ]
+    },
+    {
+      "id": "req-dup",
+      "title": "Adding a present key changes nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate add",
+      "derivationTrace": "Requirement: the set holds distinct keys only",
+      "inputExample": "[[\"add\",3],[\"add\",3],[\"contains\",3],[\"remove\",3],[\"contains\",3]]",
+      "description": "A second add must not create a second entry.",
+      "testCriteria": "The contains checks must be true then false after one remove.",
+      "patterns": [
+        "hash-buckets",
+        "set-semantics"
+      ]
+    },
+    {
+      "id": "strat-absent",
+      "title": "Removing an absent key is harmless",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Absent remove",
+      "derivationTrace": "Strategy: remove on a missing key must not disturb the chain",
+      "inputExample": "[[\"remove\",8],[\"contains\",8],[\"add\",8],[\"contains\",8]]",
+      "description": "The removal runs before the key exists, so the chain is unchanged.",
+      "testCriteria": "The first contains must be false and the second true.",
+      "patterns": [
+        "hash-buckets",
+        "missing-key"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "The key zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero key",
+      "derivationTrace": "Requirement: zero is a valid key with remainder zero",
+      "inputExample": "[[\"add\",0],[\"contains\",0],[\"remove\",0],[\"contains\",0]]",
+      "description": "Zero uses bucket zero, which must behave like the other buckets.",
+      "testCriteria": "The checks must be true, then false.",
+      "patterns": [
+        "hash-buckets"
+      ]
+    }
+  ]
+}

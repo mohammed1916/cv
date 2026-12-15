@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1414",
+  "number": "1414",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy largest Fibonacci term",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest",
+    "Exact fib",
+    "Greedy",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "req-one-term",
+      "title": "Target one is a single term",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: the smallest positive target needs exactly one term",
+      "inputExample": "1",
+      "description": "Original: the smallest target is already a term of the sequence.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "base-case",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-exact",
+      "title": "Target equal to a Fibonacci value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact fib",
+      "derivationTrace": "Requirement: a target that is itself a term needs one term",
+      "inputExample": "21",
+      "description": "Original: the greedy step must not overcount when the remainder reaches zero at once.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "greedy-choice",
+        "fibonacci-sequence"
+      ]
+    },
+    {
+      "id": "strat-greedy-gap",
+      "title": "Greedy choice leaves a small remainder",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy",
+      "derivationTrace": "Strategy: take the largest term that fits and repeat on the remainder",
+      "inputExample": "4",
+      "description": "Original: after taking the largest fitting term, the remainder is small and needs one more term.",
+      "testCriteria": "The answer must be the number of terms the greedy steps pick, which is two here.",
+      "patterns": [
+        "greedy-choice",
+        "remainder-loop"
+      ]
+    },
+    {
+      "id": "req-large-target",
+      "title": "Large target needs many steps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large",
+      "derivationTrace": "Requirement: the sequence must extend past the target before the greedy loop runs",
+      "inputExample": "1000000000",
+      "description": "Original: the generated sequence must be long enough to cover the largest allowed target.",
+      "testCriteria": "The answer must be small compared with the target and must come from the sequence built up to it.",
+      "patterns": [
+        "fibonacci-sequence",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

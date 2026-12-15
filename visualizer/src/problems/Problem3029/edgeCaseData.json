@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3029",
+  "number": "3029",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each second with a direct string comparison",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Full Removal",
+    "Immediate Match",
+    "Later Match",
+    "Minimum Size"
+  ],
+  "cases": [
+    {
+      "id": "req-whole-word",
+      "title": "Removing the whole word in one step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Removal",
+      "derivationTrace": "Requirement: k can equal the word length, so one step can clear everything",
+      "inputExample": "{\"word\":\"abc\",\"k\":3}",
+      "description": "k equals the word length, so the first second already removes every letter.",
+      "testCriteria": "The solver must return one second without comparing any suffix.",
+      "patterns": [
+        "full-removal",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-immediate",
+      "title": "The first second already restores the word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Immediate Match",
+      "derivationTrace": "Strategy: test t = 1 first, comparing the remaining suffix with the prefix",
+      "inputExample": "{\"word\":\"abab\",\"k\":2}",
+      "description": "After removing the first two letters, the rest equals the start of the word.",
+      "testCriteria": "The solver must stop at the first second and report it.",
+      "patterns": [
+        "direct-compare",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "str-later",
+      "title": "A match appears only after several removals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Later Match",
+      "derivationTrace": "Strategy: keep increasing t until the remaining suffix matches the prefix",
+      "inputExample": "{\"word\":\"abacaba\",\"k\":3}",
+      "description": "The first second fails, but the second second lines up because the word repeats its opening letters.",
+      "testCriteria": "The solver must skip the first failing second and report the later one.",
+      "patterns": [
+        "direct-compare",
+        "iterate-until-match"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "Single letter word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Size",
+      "derivationTrace": "Requirement: the shortest word, where k must be 1",
+      "inputExample": "{\"word\":\"z\",\"k\":1}",
+      "description": "One letter with one letter removed per second.",
+      "testCriteria": "The solver must treat the single removal as the full removal.",
+      "patterns": [
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-no-fit",
+      "title": "Removal that does not divide the length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Removal",
+      "derivationTrace": "Strategy: when k does not divide n, the last partial block must still be cleared",
+      "inputExample": "{\"word\":\"abcde\",\"k\":2}",
+      "description": "No second before the full clear matches, so the loop ends on the length test.",
+      "testCriteria": "The solver must return the first second where t times k reaches or passes the length.",
+      "patterns": [
+        "full-removal",
+        "early-exit"
+      ]
+    }
+  ]
+}

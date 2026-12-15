@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1790",
+  "number": "1790",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mismatch positions check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identical",
+    "One mismatch",
+    "Two mismatches"
+  ],
+  "cases": [
+    {
+      "id": "req-identical",
+      "title": "Equal strings need no swap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical",
+      "derivationTrace": "Requirement: zero mismatches already satisfies at most one swap",
+      "inputExample": "{\"s1\":\"abca\",\"s2\":\"abca\"}",
+      "description": "Identical strings with a repeated letter succeed without performing any swap.",
+      "testCriteria": "The answer is true and the trace does not require a swap.",
+      "patterns": [
+        "zero-mismatch-shortcut"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "A single mismatch cannot be repaired",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One mismatch",
+      "derivationTrace": "Requirement: a swap changes two positions, so one lone mismatch is impossible to fix",
+      "inputExample": "{\"s1\":\"abcd\",\"s2\":\"abce\"}",
+      "description": "Exactly one differing position leaves no partner to swap with.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "mismatch-count",
+        "pair-repair"
+      ]
+    },
+    {
+      "id": "strat-letters",
+      "title": "Two mismatches with wrong letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two mismatches",
+      "derivationTrace": "Strategy: exactly two mismatches must cross-match; here the letters do not",
+      "inputExample": "{\"s1\":\"aaxy\",\"s2\":\"aazw\"}",
+      "description": "Two positions differ, but swapping the letters in s1 cannot produce s2 letters at both positions.",
+      "testCriteria": "The answer is false; the solver must compare letters, not only the count.",
+      "patterns": [
+        "mismatch-count",
+        "pair-repair"
+      ]
+    },
+    {
+      "id": "strat-swap-ok",
+      "title": "Two mismatches that repair each other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two mismatches",
+      "derivationTrace": "Strategy: the two mismatched pairs must be reversed copies of each other",
+      "inputExample": "{\"s1\":\"xyzq\",\"s2\":\"zyxq\"}",
+      "description": "Positions 0 and 2 differ and each one holds the letter the other needs.",
+      "testCriteria": "The answer is true after exactly one swap of those two positions.",
+      "patterns": [
+        "mismatch-count",
+        "pair-repair"
+      ]
+    }
+  ]
+}

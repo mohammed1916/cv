@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2186",
+  "number": "2186",
+  "approaches": [
+    { "id": "main", "name": "Letter count differences summed", "isMain": true }
+  ],
+  "tags": ["Identical", "Disjoint", "Surplus", "Length Gap"],
+  "cases": [
+    {
+      "id": "req-identical",
+      "title": "Equal strings need no appends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical",
+      "derivationTrace": "Requirement: the strings may already have matching letter counts",
+      "inputExample": "{\"s\":\"abcab\",\"t\":\"bacba\"}",
+      "description": "Both strings use the same letters with the same counts, so no appends are needed.",
+      "testCriteria": "The solver reports zero appends and the trace shows every letter difference at zero.",
+      "patterns": ["letter-counts", "zero-difference"]
+    },
+    {
+      "id": "req-disjoint",
+      "title": "No shared letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint",
+      "derivationTrace": "Requirement: the strings may share no letters, so every letter of each string must be matched by an append to the other",
+      "inputExample": "{\"s\":\"abc\",\"t\":\"xyz\"}",
+      "description": "The letter sets do not overlap, so the answer is the total length of both strings.",
+      "testCriteria": "The trace must show every letter counted as a surplus on its own side and the total equal to the combined count.",
+      "patterns": ["letter-counts", "disjoint-sets"]
+    },
+    {
+      "id": "strat-surplus",
+      "title": "Surplus letters on each side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Surplus",
+      "derivationTrace": "Strategy: each letter's required appends equal the absolute difference of its counts, summed over the alphabet",
+      "inputExample": "{\"s\":\"aabbb\",\"t\":\"bcc\"}",
+      "description": "Letters a, b and c have different counts on each side, so the differences must be summed letter by letter.",
+      "testCriteria": "The trace must show a per-letter difference and the reported total must be the sum of those absolute differences.",
+      "patterns": ["letter-counts", "absolute-difference"]
+    },
+    {
+      "id": "strat-length-gap",
+      "title": "One string much longer than the other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length Gap",
+      "derivationTrace": "Strategy: the length gap appears only through letter counts, so a long string with few shared letters still needs many appends",
+      "inputExample": "{\"s\":\"a\",\"t\":\"abcdef\"}",
+      "description": "A single letter against a longer string leaves most letters unmatched on the long side.",
+      "testCriteria": "The trace must show the unmatched letters on the long side and the total reflecting those counts.",
+      "patterns": ["letter-counts", "absolute-difference"]
+    }
+  ]
+}

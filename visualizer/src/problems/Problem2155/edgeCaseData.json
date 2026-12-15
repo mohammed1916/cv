@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2155",
+  "number": "2155",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single sweep with running zero and one counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Boundaries",
+    "Ones",
+    "Prefix"
+  ],
+  "cases": [
+    {
+      "id": "req-all-ones",
+      "title": "All values are ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ones",
+      "derivationTrace": "Requirement: every value is one, so the best split is the very start",
+      "inputExample": "[1,1,1]",
+      "description": "Splitting before any element counts the most ones after the split. The sweep should report the start split.",
+      "testCriteria": "The reported split list must include the index at the start of the array.",
+      "patterns": [
+        "prefix-sum",
+        "running-count"
+      ]
+    },
+    {
+      "id": "req-all-zeros",
+      "title": "All values are zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: all values are zero, so the best split is at the end",
+      "inputExample": "[0,0,0,0]",
+      "description": "Zeros only score when they sit before a split, so the top end of the sweep decides the answer.",
+      "testCriteria": "The reported split list must include the index at the end of the array, and only that index when no other split ties.",
+      "patterns": [
+        "prefix-sum",
+        "running-count"
+      ]
+    },
+    {
+      "id": "main-ties",
+      "title": "Several splits share the best score",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: equal scores are all collected, so the sweep appends rather than replaces when the score matches the best",
+      "inputExample": "[0,1,0,1]",
+      "description": "A pattern with two different split positions giving the same total. Both must be reported.",
+      "testCriteria": "Every split that shares the best score must be reported, in increasing index order.",
+      "patterns": [
+        "prefix-sum",
+        "tie-collection"
+      ]
+    },
+    {
+      "id": "main-one-elem",
+      "title": "Single element array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix",
+      "derivationTrace": "Strategy: a one-element input has only two split positions, the start and the end",
+      "inputExample": "[1]",
+      "description": "The smallest input size, so the two split positions must both be scored correctly.",
+      "testCriteria": "Both split positions must be scored, and the reported list must follow the higher score.",
+      "patterns": [
+        "prefix-sum",
+        "running-count"
+      ]
+    }
+  ]
+}

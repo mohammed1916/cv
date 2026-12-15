@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem390",
+  "number": "390",
+  "approaches": [
+    { "id": "main", "name": "Head and step", "isMain": true }
+  ],
+  "tags": ["Minimum", "Odd count", "Large"],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "A single number needs no rounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: n is at least 1, so the smallest row has one number",
+      "inputExample": "1",
+      "description": "The only number is already the survivor, so no elimination happens.",
+      "testCriteria": "The answer is 1 with no rounds.",
+      "patterns": ["head-and-step"]
+    },
+    {
+      "id": "strat-right-odd-head",
+      "title": "A right round with an odd count moves the head",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd count",
+      "derivationTrace": "Strategy: the head only moves on a left round or on a right round with an odd count",
+      "inputExample": "6",
+      "description": "After the first left round the row is 2, 4, 6 (odd count). The right round removes 6 and 2, so the head moves to 4.",
+      "testCriteria": "The answer must be the value the head reaches after that right round, not the original first number.",
+      "patterns": ["head-and-step", "alternating-direction"]
+    },
+    {
+      "id": "req-large-n",
+      "title": "Very large n stays fast",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large",
+      "derivationTrace": "Requirement: n can be 10^9, so the row cannot be built",
+      "inputExample": "1000000000",
+      "description": "Only the head and the step are tracked, so the work is logarithmic in n.",
+      "testCriteria": "The solver returns quickly and does not expand the whole row.",
+      "patterns": ["head-and-step"]
+    }
+  ]
+}

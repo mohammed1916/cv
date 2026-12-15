@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1381",
+  "number": "1381",
+  "approaches": [
+    { "id": "lazy-increment-slot", "name": "Lazy increment per slot", "isMain": true }
+  ],
+  "tags": ["Empty Pop", "Full Stack", "Oversized Increment", "Pending Adds"],
+  "cases": [
+    {
+      "id": "req-empty-pop",
+      "title": "Pop on an empty stack",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Pop",
+      "derivationTrace": "Requirement: popping an empty stack reports minus one and leaves the stack unchanged",
+      "inputExample": "{\"max_size\":2,\"operations\":[[\"pop\"],[\"push\",4],[\"pop\"]]}",
+      "description": "The first pop must not touch any stored lazy add. The later push and pop still behave normally.",
+      "testCriteria": "The first reported result is the sentinel for an empty pop, and the later pop returns the pushed value.",
+      "patterns": ["stack-design", "lazy-add"]
+    },
+    {
+      "id": "req-full-stack",
+      "title": "A push into a full stack is ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Stack",
+      "derivationTrace": "Requirement: when the size equals the maximum, a push must have no effect",
+      "inputExample": "{\"max_size\":2,\"operations\":[[\"push\",5],[\"push\",6],[\"push\",7],[\"pop\"],[\"pop\"],[\"pop\"]]}",
+      "description": "The third push is dropped, so the value 7 must never appear in any pop result.",
+      "testCriteria": "No pop result equals the rejected value, and the later pops run out of stored values as expected.",
+      "patterns": ["stack-design", "capacity-check"]
+    },
+    {
+      "id": "str-oversized-increment",
+      "title": "An increment larger than the stack",
+      "origin": "strategy",
+      "approach": "lazy-increment-slot",
+      "tag": "Oversized Increment",
+      "derivationTrace": "Strategy: the increment applies to min(k, size) bottom elements, so a k above the current size must clamp instead of writing past the top",
+      "inputExample": "{\"max_size\":3,\"operations\":[[\"push\",2],[\"increment\",5,4],[\"pop\"],[\"pop\"]]}",
+      "description": "The increment asks for five bottom elements but only one exists. The add must affect that one element only.",
+      "testCriteria": "The first pop includes the full increment for the one existing element, and the second pop reports the empty sentinel.",
+      "patterns": ["stack-design", "lazy-add", "clamp-index"]
+    },
+    {
+      "id": "str-pending-adds",
+      "title": "Pending adds travel down on pop",
+      "origin": "strategy",
+      "approach": "lazy-increment-slot",
+      "tag": "Pending Adds",
+      "derivationTrace": "Strategy: each slot stores its own pending add, and popping a slot must pass that add to the slot below it",
+      "inputExample": "{\"max_size\":3,\"operations\":[[\"push\",1],[\"push\",2],[\"increment\",2,10],[\"pop\"],[\"pop\"]]}",
+      "description": "An increment on the bottom two slots is applied lazily. Popping the top must not lose the pending add that belongs to the slot beneath it.",
+      "testCriteria": "Each pop result includes every increment that reached that slot, and the top pop includes the bottom slot's add when it is passed down.",
+      "patterns": ["stack-design", "lazy-add", "pass-down-on-pop"]
+    }
+  ]
+}

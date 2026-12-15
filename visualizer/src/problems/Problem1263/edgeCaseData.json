@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1263",
+  "number": "1263",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "0-1 breadth-first search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Grid",
+    "Search",
+    "Deque",
+    "Unreachable",
+    "Corridor",
+    "Walk Free, Push Costs",
+    "Detour"
+  ],
+  "cases": [
+    {
+      "id": "req-unreachable",
+      "title": "Box cannot be pushed to the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: the search must end when no state is reachable",
+      "inputExample": "[\"S#B\",\"..T\"]",
+      "description": "A wall blocks the only route for the player to reach the box, so no pushes are possible.",
+      "testCriteria": "The solver reports that the target cannot be reached (it returns -1) and the search terminates.",
+      "patterns": [
+        "state-search",
+        "unreachable-state"
+      ]
+    },
+    {
+      "id": "req-one-row-corridor",
+      "title": "Box in a narrow corridor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Corridor",
+      "derivationTrace": "Requirement: the grid contains walls and open cells",
+      "inputExample": "[\"S.B.T\",\"#####\"]",
+      "description": "The box can only move along one line, so every push must be in the same direction.",
+      "testCriteria": "The answer is the push count along the corridor, not an alternative route.",
+      "patterns": [
+        "state-search",
+        "corridor"
+      ]
+    },
+    {
+      "id": "str-walk-vs-push",
+      "title": "Walking is free but pushing costs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Walk Free, Push Costs",
+      "derivationTrace": "Strategy: a move that does not push costs zero and goes to the front of the deque",
+      "inputExample": "[\"S..\",\".B.\",\"..T\"]",
+      "description": "The player can walk around the box at no cost, but every push adds a point to the total.",
+      "testCriteria": "The visual separates walking from pushing, and the answer counts only pushes.",
+      "patterns": [
+        "state-search",
+        "zero-one-bfs"
+      ]
+    },
+    {
+      "id": "str-diagonal-route",
+      "title": "Route that needs a detour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Detour",
+      "derivationTrace": "Strategy: explore player positions per box position",
+      "inputExample": "[\"S.#\",\"B#T\"]",
+      "description": "The direct route is blocked, so the player must detour to a new push side.",
+      "testCriteria": "The solver must find the detour and count only the pushes made along it.",
+      "patterns": [
+        "state-search",
+        "zero-one-bfs"
+      ]
+    }
+  ]
+}

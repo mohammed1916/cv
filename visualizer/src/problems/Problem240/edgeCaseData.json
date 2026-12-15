@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem240",
+  "number": "240",
+  "approaches": [
+    { "id": "staircase", "name": "Staircase from the top-right corner", "isMain": true },
+    { "id": "scan-cells", "name": "Scan every cell", "isMain": false }
+  ],
+  "tags": ["Single Cell", "Absent Between", "Negative Values", "Corner Path"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one-cell matrix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: rows and columns are each at least 1, so a 1 by 1 matrix is valid",
+      "inputExample": "{\"matrix\": [[5]], \"target\": 5}",
+      "description": "The starting corner is also the only cell. The search must answer from that cell alone.",
+      "testCriteria": "The solver reports the target as found.",
+      "patterns": ["staircase-search"]
+    },
+    {
+      "id": "strat-absent-between",
+      "title": "A value between two cells is absent",
+      "origin": "strategy",
+      "approach": "staircase",
+      "tag": "Absent Between",
+      "derivationTrace": "Strategy: the staircase must still report false when the target falls between neighbouring values",
+      "inputExample": "{\"matrix\": [[1, 4, 7], [2, 5, 8], [3, 6, 10]], \"target\": 9}",
+      "description": "The target lies between values that are present, so the walk must step out of the matrix without a match.",
+      "testCriteria": "The solver returns false after the walk leaves the grid.",
+      "patterns": ["staircase-search"]
+    },
+    {
+      "id": "strat-negative-corner",
+      "title": "Negative values move the staircase the same way",
+      "origin": "strategy",
+      "approach": "staircase",
+      "tag": "Negative Values",
+      "derivationTrace": "Strategy: the comparison rule is about order only, so negative values behave the same as positive ones",
+      "inputExample": "{\"matrix\": [[-5, -2], [0, 3]], \"target\": 3}",
+      "description": "The top-right corner is smaller than the target, so the search must drop the top row and reach the bottom-right cell.",
+      "testCriteria": "The solver reports the target as found in the bottom-right cell.",
+      "patterns": ["staircase-search"]
+    },
+    {
+      "id": "strat-scan-alt",
+      "title": "The direct scan agrees on a rectangular grid",
+      "origin": "strategy",
+      "approach": "scan-cells",
+      "tag": "Corner Path",
+      "derivationTrace": "Strategy: the scan is the reference for a non-square matrix with the target in the middle",
+      "inputExample": "{\"matrix\": [[2, 4, 6], [3, 5, 7]], \"target\": 4}",
+      "description": "The target is in the top row between smaller and larger neighbours. A correct staircase needs the same answer.",
+      "testCriteria": "The scan approach returns true, matching the staircase approach.",
+      "patterns": ["direct-cell-scan"]
+    }
+  ]
+}

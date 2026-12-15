@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem269",
+  "number": "269",
+  "approaches": [
+    { "id": "main", "name": "Edges plus topological sort", "isMain": true }
+  ],
+  "tags": ["Prefix", "Single word", "Cycle", "Duplicates", "Ties"],
+  "cases": [
+    {
+      "id": "req-prefix-conflict",
+      "title": "A longer word cannot precede its own prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prefix",
+      "derivationTrace": "Requirement: a word that starts with a shorter neighbour must not come first",
+      "inputExample": "[\"abcd\",\"ab\"]",
+      "description": "The first word extends the second, so no alphabet order can place it before its own prefix.",
+      "testCriteria": "The solver must report that no valid order exists and return an empty string.",
+      "patterns": ["prefix-conflict-check"]
+    },
+    {
+      "id": "req-single-word",
+      "title": "One word gives letters but no ordering edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: with one word there is no neighbouring pair to compare",
+      "inputExample": "[\"qzx\"]",
+      "description": "Every distinct letter still has to appear in the answer, even though no constraint links them.",
+      "testCriteria": "The result must contain each distinct letter of the word exactly once and nothing else.",
+      "patterns": ["topological-sort"]
+    },
+    {
+      "id": "str-cycle",
+      "title": "Constraints that loop back to the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: Kahn's sort leaves letters unemitted when edges form a cycle",
+      "inputExample": "[\"xy\",\"yz\",\"zx\"]",
+      "description": "Three neighbouring pairs force x before y, y before z and z before x, which cannot all hold.",
+      "testCriteria": "Kahn's queue empties before every letter is emitted, so the solver must return an empty string.",
+      "patterns": ["topological-sort", "cycle-detection"]
+    },
+    {
+      "id": "str-duplicate-pairs",
+      "title": "Equal neighbours add no constraint",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: a pair with no first differing letter must not create an edge",
+      "inputExample": "[\"ab\",\"ab\",\"cd\"]",
+      "description": "The repeated word gives nothing to compare, so only the step from the second to the third word matters.",
+      "testCriteria": "The order must respect the single informative pair and must not add an edge from a repeated pair; the result still contains every letter once.",
+      "patterns": ["topological-sort", "duplicate-edge-skip"]
+    },
+    {
+      "id": "str-free-letters",
+      "title": "Unconstrained letters still need a stable place",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: several letters can have indegree 0 at the same time, so the queue order decides the output",
+      "inputExample": "[\"qa\",\"pb\"]",
+      "description": "The two letters in the single pair are free relative to each other; the adjacency order makes the choice repeatable.",
+      "testCriteria": "The answer must follow the algorithm's sorted adjacency rule, so the same input always gives the same string.",
+      "patterns": ["topological-sort", "deterministic-tie-break"]
+    }
+  ]
+}

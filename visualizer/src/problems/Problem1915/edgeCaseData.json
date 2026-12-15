@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1915",
+  "number": "1915",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Parity mask counts with ten bit flips",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeated letters",
+    "Single letter",
+    "Empty prefix",
+    "Bit flips"
+  ],
+  "cases": [
+    {
+      "id": "req-repeated-letter",
+      "title": "A run of one letter has many wonderful substrings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated letters",
+      "derivationTrace": "Requirement: a repeated letter gives many substrings with an even count, which are all wonderful",
+      "inputExample": "\"aaaa\"",
+      "description": "Each substring of a single letter repeated an even number of times has zero odd letters, and odd lengths have one odd letter.",
+      "testCriteria": "The count should include both the even-length and odd-length substrings of the run.",
+      "patterns": [
+        "parity-mask",
+        "prefix-counts"
+      ]
+    },
+    {
+      "id": "str-one-bit-flip",
+      "title": "Masks that differ in exactly one bit are counted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bit flips",
+      "derivationTrace": "Strategy: a wonderful substring is a pair of prefixes whose masks match or differ in one bit, so the solver checks all ten flips",
+      "inputExample": "\"abcj\"",
+      "description": "A substring can have one letter with an odd count, which appears as a mask that differs from an earlier prefix by one bit.",
+      "testCriteria": "The trace should show a lookup for the current mask and for each of the ten single-bit variants.",
+      "patterns": [
+        "parity-mask",
+        "bit-flip-lookup"
+      ]
+    },
+    {
+      "id": "req-last-letter-only",
+      "title": "The highest letter uses the highest bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: letters from a to j map to ten distinct bits, so j must set the tenth bit",
+      "inputExample": "\"jj\"",
+      "description": "Letter j affects only bit nine, which checks the mapping at the edge of the alphabet.",
+      "testCriteria": "The visual should show the mask moving to bit nine and back, with the prefix table updated each time.",
+      "patterns": [
+        "bit-mapping",
+        "parity-mask"
+      ]
+    },
+    {
+      "id": "str-empty-prefix",
+      "title": "The empty prefix starts with count one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty prefix",
+      "derivationTrace": "Strategy: the table starts with mask zero counted once, so substrings beginning at position zero are found",
+      "inputExample": "\"ab\"",
+      "description": "Without the empty prefix seeded, substrings that start at the first letter would be missed.",
+      "testCriteria": "The trace should show the initial table entry for mask zero before the first character is read.",
+      "patterns": [
+        "prefix-counts",
+        "empty-prefix"
+      ]
+    }
+  ]
+}

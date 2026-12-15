@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem29",
+  "number": "29",
+  "approaches": [
+    {
+      "id": "doubling-chunks",
+      "name": "Doubling chunks",
+      "isMain": true
+    },
+    {
+      "id": "repeated-subtraction",
+      "name": "Repeated subtraction",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Overflow",
+    "Sign",
+    "Bounds",
+    "Chunks"
+  ],
+  "cases": [
+    {
+      "id": "req-overflow",
+      "title": "The only overflowing quotient is clamped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overflow",
+      "derivationTrace": "Requirement: the 32-bit result range excludes the positive value of the most negative dividend divided by -1",
+      "inputExample": "{\"dividend\":-2147483648,\"divisor\":-1}",
+      "description": "The single quotient that leaves the signed 32-bit range is clamped to the maximum value.",
+      "testCriteria": "The answer is the 32-bit maximum, not a wrapped negative number, and the clamping frame states the reason.",
+      "patterns": [
+        "overflow-clamp"
+      ]
+    },
+    {
+      "id": "req-sign",
+      "title": "Signs combine once and the quotient truncates",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sign",
+      "derivationTrace": "Requirement: truncation toward zero with mixed signs",
+      "inputExample": "{\"dividend\":-7,\"divisor\":2}",
+      "description": "Mixed signs make the quotient negative, and truncation moves the result toward zero rather than down.",
+      "testCriteria": "The answer is the truncated quotient with one negative sign, and the magnitudes are worked on without the sign.",
+      "patterns": [
+        "sign-handling",
+        "truncate-toward-zero"
+      ]
+    },
+    {
+      "id": "req-min-bound",
+      "title": "The most negative dividend has no positive twin",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the 32-bit minimum has no positive counterpart, so its magnitude needs care",
+      "inputExample": "{\"dividend\":-2147483648,\"divisor\":2}",
+      "description": "The most negative 32-bit value cannot be negated inside the 32-bit range, so its magnitude must be handled without flipping it.",
+      "testCriteria": "The answer is exact and within the 32-bit range, with no wrap-around from negating the minimum.",
+      "patterns": [
+        "magnitude-handling"
+      ]
+    },
+    {
+      "id": "strat-chunks",
+      "title": "Several chunk sizes are committed",
+      "origin": "strategy",
+      "approach": "doubling-chunks",
+      "tag": "Chunks",
+      "derivationTrace": "Strategy: doubling chunks commits the largest fitting divisor multiple, then repeats on the remainder",
+      "inputExample": "{\"dividend\":1000,\"divisor\":7}",
+      "description": "The quotient needs several committed chunks of different sizes before the remainder falls below the divisor.",
+      "testCriteria": "The answer equals the truncated quotient, and the visual shows at least two committed chunks of different sizes.",
+      "patterns": [
+        "doubling-chunks",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-subtract",
+      "title": "Small quotient under the slow alternative",
+      "origin": "strategy",
+      "approach": "repeated-subtraction",
+      "tag": "Chunks",
+      "derivationTrace": "Strategy: repeated subtraction takes one divisor per step, which is only reasonable for a small quotient",
+      "inputExample": "{\"dividend\":45,\"divisor\":6}",
+      "description": "The quotient is small, so subtracting one divisor at a time is short enough to compare with the chunk method.",
+      "testCriteria": "The alternative's answer equals the doubling method's answer for the same inputs.",
+      "patterns": [
+        "repeated-subtraction"
+      ]
+    }
+  ]
+}

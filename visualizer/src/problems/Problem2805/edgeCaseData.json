@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2805",
+  "number": "2805",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Chained timeouts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Cancel Before First",
+    "Cancel Edge",
+    "Period Growth",
+    "Minimum Spacing"
+  ],
+  "cases": [
+    {
+      "id": "req-cancel-first",
+      "title": "Cancel before the first run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cancel Before First",
+      "derivationTrace": "Requirement: the cancel time can be earlier than the first delay",
+      "inputExample": "{\"delay\":50,\"period\":20,\"cancelTime\":10}",
+      "description": "The first timer has not fired when cancellation happens.",
+      "testCriteria": "The callback never runs.",
+      "patterns": [
+        "timer-cancel",
+        "time-boundary"
+      ]
+    },
+    {
+      "id": "strat-growth",
+      "title": "Each wait grows by one period",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Period Growth",
+      "derivationTrace": "Strategy: the wait before run n is delay plus period times n",
+      "inputExample": "{\"delay\":50,\"period\":20,\"cancelTime\":225}",
+      "description": "Runs happen at increasing times, so the gaps are not constant.",
+      "testCriteria": "The run times follow delay, then the wait increases by period each time.",
+      "patterns": [
+        "chained-timeout",
+        "timer-cancel"
+      ]
+    },
+    {
+      "id": "strat-cancel-edge",
+      "title": "Cancel just before a scheduled run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cancel Edge",
+      "derivationTrace": "Strategy: a cancel one millisecond before the first run should suppress it",
+      "inputExample": "{\"delay\":50,\"period\":20,\"cancelTime\":49}",
+      "description": "Cancelling one millisecond before the first scheduled run.",
+      "testCriteria": "The callback does not run.",
+      "patterns": [
+        "timer-cancel",
+        "time-boundary"
+      ]
+    },
+    {
+      "id": "req-minimum-spacing",
+      "title": "Smallest allowed period",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Spacing",
+      "derivationTrace": "Requirement: delay and period can both be 20",
+      "inputExample": "{\"delay\":20,\"period\":20,\"cancelTime\":1000}",
+      "description": "Runs come as often as the rules allow.",
+      "testCriteria": "Runs are spaced at the minimum allowed gaps before cancellation.",
+      "patterns": [
+        "chained-timeout"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2614",
+  "number": "2614",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan both diagonals with a primality check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No primes",
+    "Shared center",
+    "Single cell"
+  ],
+  "cases": [
+    {
+      "id": "req-no-primes",
+      "title": "Diagonals without primes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No primes",
+      "derivationTrace": "Requirement: a diagonal can hold only composite or one values, so the answer may be none",
+      "inputExample": "{\"nums\":[[1,4],[6,8]]}",
+      "description": "Neither diagonal contains a prime value, so the search finds nothing.",
+      "testCriteria": "The visual must show every diagonal cell checked and rejected.",
+      "patterns": [
+        "primality-check"
+      ]
+    },
+    {
+      "id": "req-shared-center",
+      "title": "Odd size with a shared center",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared center",
+      "derivationTrace": "Requirement: in an odd square the two diagonals meet at the center cell, which must not be double counted",
+      "inputExample": "{\"nums\":[[2,1,1],[1,9,1],[1,1,7]]}",
+      "description": "The center cell belongs to both diagonals, so it is checked once per diagonal in the scan.",
+      "testCriteria": "The visual must mark the center as shared.",
+      "patterns": [
+        "diagonal-scan",
+        "shared-cell"
+      ]
+    },
+    {
+      "id": "str-single-cell",
+      "title": "One-by-one matrix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single cell",
+      "derivationTrace": "Strategy: the single cell is on both diagonals and is the only candidate",
+      "inputExample": "{\"nums\":[[5]]}",
+      "description": "The scan reads one cell and tests it once for primality.",
+      "testCriteria": "The solver must show one check and the result from that cell.",
+      "patterns": [
+        "boundary-length",
+        "primality-check"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1299",
+  "number": "1299",
+  "approaches": [
+    { "id": "main", "name": "Suffix maximum", "isMain": true }
+  ],
+  "tags": ["Single value", "Descending", "Equal values", "Maximum at start", "Maximum at end"],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "A one-element array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the array can have one element, which has nothing to its right",
+      "inputExample": "[5]",
+      "description": "The only position has no greater value to its right, so it receives the placeholder.",
+      "testCriteria": "The one position is written with -1 and the update phase has no comparison.",
+      "patterns": ["suffix-maximum", "base-case"]
+    },
+    {
+      "id": "req-descending",
+      "title": "Strictly decreasing values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Descending",
+      "derivationTrace": "Requirement: values can fall from left to right, so each position's answer is the next value to its right",
+      "inputExample": "[9,7,3]",
+      "description": "Each value is larger than everything after it, so the running maximum is always the immediate right neighbour.",
+      "testCriteria": "Each position receives the value immediately to its right, and the last position receives -1.",
+      "patterns": ["suffix-maximum", "right-to-left-scan"]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "Equal values do not count as greater",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: the replacement uses values strictly to the right, so a tie with the maximum is not a new maximum",
+      "inputExample": "[6,6,6,6]",
+      "description": "Every position sees an equal value to its right, so the replacement is the same value except at the last position.",
+      "testCriteria": "The update comparison reports no increase at each step, and the output has the repeated value with -1 at the end.",
+      "patterns": ["suffix-maximum", "tie-handling"]
+    },
+    {
+      "id": "strat-maximum-at-start",
+      "title": "The largest value is read before it is overwritten",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Maximum at start",
+      "derivationTrace": "Strategy: the scan reads each original value before writing its replacement, so the value must be captured first",
+      "inputExample": "[50,3,20,1]",
+      "description": "The 50 at the front is replaced by the largest value to its right, not by itself. Reading after overwriting would give the wrong answer.",
+      "testCriteria": "The current value is read from the original array before the output position is written, and the first position receives the largest of the later values.",
+      "patterns": ["suffix-maximum", "read-before-write"]
+    },
+    {
+      "id": "strat-maximum-at-end",
+      "title": "The largest value sits at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Maximum at end",
+      "derivationTrace": "Strategy: when the maximum is last, every earlier position reads the same running maximum until the end",
+      "inputExample": "[2,8,4,100]",
+      "description": "Every position before the last sees 100 to its right at some point, so the running maximum stays fixed once it is reached.",
+      "testCriteria": "Positions left of the final value receive values that depend on the largest value to their right, and the last position receives -1.",
+      "patterns": ["suffix-maximum", "running-maximum"]
+    }
+  ]
+}

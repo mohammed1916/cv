@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3888",
+  "number": "3888",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Target sweep with greedy square placement",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already equal",
+    "Unit squares",
+    "Square fits",
+    "Target choice",
+    "Forced corner"
+  ],
+  "cases": [
+    {
+      "id": "already-equal",
+      "title": "Grid already uniform",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already equal",
+      "derivationTrace": "Requirement: a uniform grid needs no operations",
+      "inputExample": "{\"grid\":[[2,2],[2,2]],\"k\":2}",
+      "description": "Every cell already holds the same value.",
+      "testCriteria": "The operation count must be zero.",
+      "patterns": [
+        "target-sweep",
+        "zero-cost"
+      ]
+    },
+    {
+      "id": "unit-squares",
+      "title": "Squares of size one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unit squares",
+      "derivationTrace": "Requirement: k equal to one turns every operation into a single cell",
+      "inputExample": "{\"grid\":[[0,4]],\"k\":1}",
+      "description": "Each increment touches a single cell.",
+      "testCriteria": "The count must match the cell differences.",
+      "patterns": [
+        "target-sweep",
+        "unit-operation"
+      ]
+    },
+    {
+      "id": "square-fits",
+      "title": "Square exactly fits the grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Square fits",
+      "derivationTrace": "Requirement: k can equal the smaller grid side, so a square may span the full height",
+      "inputExample": "{\"grid\":[[1,3,0],[4,2,1]],\"k\":2}",
+      "description": "The square must fit fully inside the grid at each placement.",
+      "testCriteria": "Placements that would overflow the edge must be refused.",
+      "patterns": [
+        "target-sweep",
+        "boundary-fit"
+      ]
+    },
+    {
+      "id": "target-choice",
+      "title": "Target choice matters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Target choice",
+      "derivationTrace": "Strategy: the sweep must try targets above the maximum cell, since the cheapest target is not always the largest value",
+      "inputExample": "{\"grid\":[[0,1],[1,0]],\"k\":2}",
+      "description": "Raising the target above the largest cell can change the cost.",
+      "testCriteria": "Each candidate target must be evaluated, not only the largest value.",
+      "patterns": [
+        "target-sweep",
+        "greedy-placement"
+      ]
+    },
+    {
+      "id": "forced-corner",
+      "title": "One cell forces a corner placement",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forced corner",
+      "derivationTrace": "Strategy: the first cell that still needs an increment fixes where a square starts",
+      "inputExample": "{\"grid\":[[4,0,0],[0,0,0]],\"k\":2}",
+      "description": "The top-left cell needs the most increments, so its square placement is forced.",
+      "testCriteria": "Placement must start at the first cell that still needs an increment.",
+      "patterns": [
+        "greedy-placement",
+        "forced-placement"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1964",
+  "number": "1964",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Patience tails with binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single obstacle",
+    "Equal heights",
+    "Dips",
+    "Strictly decreasing"
+  ],
+  "cases": [
+    {
+      "id": "req-single-obstacle",
+      "title": "One obstacle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single obstacle",
+      "derivationTrace": "Requirement: a single obstacle is its own course of length one",
+      "inputExample": "[5]",
+      "description": "One position with one obstacle.",
+      "testCriteria": "Solver must return one.",
+      "patterns": [
+        "patience-tails",
+        "edge-value"
+      ]
+    },
+    {
+      "id": "req-equal-heights",
+      "title": "Equal heights form a valid course",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal heights",
+      "derivationTrace": "Requirement: the course is non-decreasing, so equal heights extend it",
+      "inputExample": "[2,2,2,2]",
+      "description": "Every obstacle is equal to the previous one.",
+      "testCriteria": "Solver must accept equal values with an upper-bound search.",
+      "patterns": [
+        "patience-tails",
+        "non-decreasing"
+      ]
+    },
+    {
+      "id": "strat-dips-replacement",
+      "title": "Dips replace earlier tails",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dips",
+      "derivationTrace": "Strategy: a lower value replaces a tail, so the search must find the first larger tail",
+      "inputExample": "[3,1,5,6,4,2]",
+      "description": "Smaller values later in the array shorten or extend the tails.",
+      "testCriteria": "Solver must place each value at the correct tail.",
+      "patterns": [
+        "patience-tails",
+        "binary-search-tail"
+      ]
+    },
+    {
+      "id": "req-strictly-decreasing",
+      "title": "Decreasing heights",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Strictly decreasing",
+      "derivationTrace": "Requirement: a decreasing sequence cannot extend a course past length one",
+      "inputExample": "[9,8,7,6]",
+      "description": "Every obstacle is shorter than the previous one.",
+      "testCriteria": "Solver must return one for every position.",
+      "patterns": [
+        "patience-tails",
+        "edge-value"
+      ]
+    }
+  ]
+}

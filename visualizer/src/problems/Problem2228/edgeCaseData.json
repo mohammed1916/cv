@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2228",
+  "number": "2228",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Self-join on user with a seven-day window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Purchase",
+    "Same Day",
+    "Window Edge",
+    "Repeat Users"
+  ],
+  "cases": [
+    {
+      "id": "req-single-purchase",
+      "title": "One purchase is not a pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Purchase",
+      "derivationTrace": "Requirement: two distinct purchases are needed, so one row cannot qualify",
+      "inputExample": "{\"Purchases\":[{\"purchase_id\":1,\"user_id\":3,\"purchase_date\":\"2026-05-01\"}]}",
+      "description": "A user with a single purchase has no second row to join with.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "self-join",
+        "distinct-pair"
+      ]
+    },
+    {
+      "id": "strat-same-day",
+      "title": "Two purchases on one day",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same Day",
+      "derivationTrace": "Strategy: the join must allow two different purchases with the same date",
+      "inputExample": "{\"Purchases\":[{\"purchase_id\":10,\"user_id\":7,\"purchase_date\":\"2026-03-01\"},{\"purchase_id\":11,\"user_id\":7,\"purchase_date\":\"2026-03-01\"}]}",
+      "description": "Two separate purchases on the same day still form a qualifying pair.",
+      "testCriteria": "The user appears in the result once.",
+      "patterns": [
+        "self-join",
+        "date-window"
+      ]
+    },
+    {
+      "id": "strat-window-edge",
+      "title": "Exactly seven days apart",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window Edge",
+      "derivationTrace": "Strategy: the absolute day difference is compared with the window limit inclusively",
+      "inputExample": "{\"Purchases\":[{\"purchase_id\":20,\"user_id\":4,\"purchase_date\":\"2026-02-01\"},{\"purchase_id\":21,\"user_id\":4,\"purchase_date\":\"2026-02-08\"},{\"purchase_id\":22,\"user_id\":5,\"purchase_date\":\"2026-02-01\"},{\"purchase_id\":23,\"user_id\":5,\"purchase_date\":\"2026-02-09\"}]}",
+      "description": "User four is exactly seven days apart and qualifies, while user five is eight days apart and does not.",
+      "testCriteria": "The visual shows user four included and user five excluded.",
+      "patterns": [
+        "date-window",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "req-repeat-user",
+      "title": "Several purchases, one user listed once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat Users",
+      "derivationTrace": "Requirement: each qualifying user appears once even when many pairs match",
+      "inputExample": "{\"Purchases\":[{\"purchase_id\":30,\"user_id\":9,\"purchase_date\":\"2026-06-10\"},{\"purchase_id\":31,\"user_id\":9,\"purchase_date\":\"2026-06-11\"},{\"purchase_id\":32,\"user_id\":9,\"purchase_date\":\"2026-06-12\"}]}",
+      "description": "Three purchases create several matching pairs for the same user.",
+      "testCriteria": "The user is listed exactly once.",
+      "patterns": [
+        "self-join",
+        "distinct-output"
+      ]
+    }
+  ]
+}

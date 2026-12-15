@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1253",
+  "number": "1253",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy column assignment",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Greedy",
+    "Column Sums",
+    "Quotas",
+    "Infeasible",
+    "Full Columns First",
+    "Single Columns"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-quota",
+      "title": "Zero quota in both rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Quotas",
+      "derivationTrace": "Requirement: row totals must match the quotas exactly",
+      "inputExample": "{\"upper\":0,\"lower\":0,\"colsum\":[0,0]}",
+      "description": "With no ones to place in either row, every column must stay empty.",
+      "testCriteria": "Both rows are all zeros and the solver reports success.",
+      "patterns": [
+        "greedy-choice",
+        "quota-check"
+      ]
+    },
+    {
+      "id": "req-infeasible",
+      "title": "A column sum that forces too many ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Infeasible",
+      "derivationTrace": "Requirement: a sum of two forces a one in each row",
+      "inputExample": "{\"upper\":1,\"lower\":0,\"colsum\":[2]}",
+      "description": "A column sum of two must place a one in the bottom row, which the bottom quota forbids.",
+      "testCriteria": "The solver reports that the quotas cannot be met (its ok flag is false).",
+      "patterns": [
+        "quota-check",
+        "infeasible-detection"
+      ]
+    },
+    {
+      "id": "str-full-first",
+      "title": "Full columns are placed before single ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Columns First",
+      "derivationTrace": "Strategy: place forced ones first, then fill from the rows with remaining quota",
+      "inputExample": "{\"upper\":2,\"lower\":2,\"colsum\":[2,1,0,1]}",
+      "description": "Columns with sum two use up one quota from each row before single ones are assigned.",
+      "testCriteria": "The top and bottom rows each get exactly their quota, and the single columns fill the remaining slots.",
+      "patterns": [
+        "greedy-choice",
+        "full-columns-first"
+      ]
+    },
+    {
+      "id": "str-single-order",
+      "title": "Singles go to whichever row still needs them",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Columns",
+      "derivationTrace": "Strategy: top ones are spent first while they remain",
+      "inputExample": "{\"upper\":1,\"lower\":2,\"colsum\":[1,1,1]}",
+      "description": "Each single column takes a one from the top row until its quota is empty, then from the bottom row.",
+      "testCriteria": "The first single column goes to the top row and the rest go to the bottom row, matching both quotas.",
+      "patterns": [
+        "greedy-choice",
+        "quota-check"
+      ]
+    }
+  ]
+}

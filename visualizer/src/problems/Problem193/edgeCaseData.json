@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem193",
+  "number": "193",
+  "approaches": [
+    { "id": "main", "name": "Line-by-line pattern filter", "isMain": true }
+  ],
+  "tags": ["Near Misses", "Empty File", "Spacing"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "An empty file prints nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty File",
+      "derivationTrace": "Requirement: the answer lists matching lines in file order, so zero lines means zero output",
+      "inputExample": "",
+      "description": "There are no lines to test. The filter must finish without printing a blank line or an error.",
+      "testCriteria": "The trace shows no line checks and an empty printed result.",
+      "patterns": ["line-regex-filter", "empty-input"]
+    },
+    {
+      "id": "req-both-shapes",
+      "title": "Both accepted shapes appear in file order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Spacing",
+      "derivationTrace": "Requirement: two shapes are valid, so the filter must accept each one and keep the input order",
+      "inputExample": "555-123-4567\n(555) 987-6543\n555 111 2222",
+      "description": "The first two lines use the two accepted shapes and the third uses spaces, which is not accepted. The output keeps the first two lines in order.",
+      "testCriteria": "The first and second lines are printed in that order, and the third line is skipped.",
+      "patterns": ["line-regex-filter", "two-shapes"]
+    },
+    {
+      "id": "strat-near-miss",
+      "title": "A line with one extra digit is rejected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Near Misses",
+      "derivationTrace": "Strategy: the pattern must anchor both ends, so a longer number cannot match by containing a valid part",
+      "inputExample": "555-123-45678\n555-123-4567",
+      "description": "The first line has a valid-looking prefix followed by an extra digit. An unanchored pattern would wrongly accept it.",
+      "testCriteria": "The first line is skipped and only the second line is printed.",
+      "patterns": ["line-regex-filter", "anchored-pattern"]
+    },
+    {
+      "id": "strat-spacing",
+      "title": "A missing space after the area code is rejected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spacing",
+      "derivationTrace": "Strategy: the parenthesised shape needs exactly one space after the closing parenthesis",
+      "inputExample": "(555)123-4567\n(555) 123-4567",
+      "description": "Both lines look close to the accepted shape. Only the one with the required space after the closing parenthesis should be printed.",
+      "testCriteria": "The first line is skipped and the second line is printed.",
+      "patterns": ["line-regex-filter", "exact-separator"]
+    }
+  ]
+}

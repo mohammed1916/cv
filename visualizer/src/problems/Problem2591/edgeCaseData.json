@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2591",
+  "number": "2591",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "One dollar each, sevens, then repair the forbidden endings",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Too little",
+    "Forbidden ending",
+    "All eights",
+    "Exact fit"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Not enough money for everyone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too little",
+      "derivationTrace": "Requirement: every child needs at least one dollar, so the answer can be impossible",
+      "inputExample": "{\"money\":5,\"children\":6}",
+      "description": "There is one dollar less than the number of children.",
+      "testCriteria": "The answer must signal the impossible case.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-one-left",
+      "title": "One child left at 4 with 3 dollars",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forbidden ending",
+      "derivationTrace": "Strategy: a single child left with exactly 3 dollars cannot be fixed by giving 7 more",
+      "inputExample": "{\"money\":12,\"children\":2}",
+      "description": "After the sevens are handed out, one child has 1 dollar and the leftover is 3, which is a forbidden ending.",
+      "testCriteria": "The count must drop by one for the forbidden ending.",
+      "patterns": [
+        "forbidden-ending-repair",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-all-eights",
+      "title": "Everyone would get 8 with money left over",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All eights",
+      "derivationTrace": "Strategy: if every child reaches 8 and money remains, one child must be lowered",
+      "inputExample": "{\"money\":17,\"children\":2}",
+      "description": "Both children can reach 8 but one dollar is still unspent, which would leave a child with too much.",
+      "testCriteria": "The count must be one less than the number of children.",
+      "patterns": [
+        "forbidden-ending-repair",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-exact",
+      "title": "Money fits exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact fit",
+      "derivationTrace": "Requirement: the money can split into exact 8-dollar children with nothing left over",
+      "inputExample": "{\"money\":16,\"children\":2}",
+      "description": "Every child can reach exactly 8 dollars with no remainder.",
+      "testCriteria": "The count must equal the number of children.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    }
+  ]
+}

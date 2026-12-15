@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem886",
+  "number": "886",
+  "approaches": [
+    { "id": "main", "name": "BFS two-colouring of the dislike graph", "isMain": true }
+  ],
+  "tags": ["Isolated person", "Odd cycle", "Disconnected groups"],
+  "cases": [
+    {
+      "id": "req-isolated",
+      "title": "No dislikes at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated person",
+      "derivationTrace": "Requirement: dislikes can be empty, so every person is isolated and can join either group",
+      "inputExample": "{\"n\":4,\"dislikes\":[]}",
+      "description": "With no edges there is no conflict, so any split is valid.",
+      "testCriteria": "The solver must report that a split is possible.",
+      "patterns": ["bipartite-check"]
+    },
+    {
+      "id": "str-odd-cycle",
+      "title": "Three people who all dislike each other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd cycle",
+      "derivationTrace": "Strategy: BFS colouring fails when a neighbour already has the same colour, which an odd cycle forces",
+      "inputExample": "{\"n\":3,\"dislikes\":[[1,2],[2,3],[1,3]]}",
+      "description": "Three mutual dislikes form an odd cycle, so no two-group split can separate every pair.",
+      "testCriteria": "The solver must detect the same-colour conflict and report that the split is impossible.",
+      "patterns": ["bipartite-check", "bfs-two-coloring"]
+    },
+    {
+      "id": "req-disconnected",
+      "title": "Separate components colour independently",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disconnected groups",
+      "derivationTrace": "Requirement: unconnected components need their own starting colour",
+      "inputExample": "{\"n\":6,\"dislikes\":[[1,2],[3,4],[5,6]]}",
+      "description": "Each pair is its own component, so each must be coloured from a fresh start.",
+      "testCriteria": "The solver must visit every component and must not carry a colour from one into another.",
+      "patterns": ["bipartite-check", "connectivity"]
+    }
+  ]
+}

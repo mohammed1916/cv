@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2045",
+  "number": "2045",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two distinct hop counts with red-light waiting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single backtrack",
+    "Equal path length",
+    "Red boundary"
+  ],
+  "cases": [
+    {
+      "id": "str-backtrack",
+      "title": "One backtrack creates the second hop count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single backtrack",
+      "derivationTrace": "The second distinct hop count can come from a walk that goes back across one edge",
+      "inputExample": "{\"n\":3,\"edges\":[[1,2],[2,3]],\"time\":3,\"change\":5}",
+      "description": "A path of two edges is extended by a single round trip to reach the destination one hop later.",
+      "testCriteria": "The solver must select the second distinct hop count, not the shortest one, before simulating waits.",
+      "patterns": [
+        "bfs-two-states",
+        "second-best"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal-length routes do not add a new time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal path length",
+      "derivationTrace": "Two routes with the same hop count give the same arrival time, so they are not distinct",
+      "inputExample": "{\"n\":4,\"edges\":[[1,2],[1,3],[2,4],[3,4]],\"time\":2,\"change\":3}",
+      "description": "A diamond where both shortest routes have equal length.",
+      "testCriteria": "The second distinct time must come from a longer hop count, not from the duplicate route.",
+      "patterns": [
+        "distinct-values"
+      ]
+    },
+    {
+      "id": "str-red",
+      "title": "Arriving at a red boundary forces a wait",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Red boundary",
+      "derivationTrace": "The simulated departure time depends on whether elapsed time lands in the red part of the cycle",
+      "inputExample": "{\"n\":2,\"edges\":[[1,2]],\"time\":4,\"change\":3}",
+      "description": "The arrival time lands exactly on the start of a red phase.",
+      "testCriteria": "The waiting rule must add the red-phase remainder before the next travel time is counted.",
+      "patterns": [
+        "cycle-simulation"
+      ]
+    }
+  ]
+}

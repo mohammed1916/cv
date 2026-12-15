@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3851",
+  "number": "3851",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-user window greedy",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Span zero",
+    "Unsorted times",
+    "Independent users",
+    "Limit reached"
+  ],
+  "cases": [
+    {
+      "id": "req-span-zero-1",
+      "title": "Requests at the same instant compete",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Span zero",
+      "derivationTrace": "Requirement: span 0 makes each window a single time point, so equal times share it",
+      "inputExample": "{\"k\":1,\"span\":0,\"requests\":[[\"ann\",5],[\"ann\",5],[\"ann\",6]]}",
+      "description": "Two requests at time 5 fall in the same one-point window, so only one of them can be kept under a limit of one.",
+      "testCriteria": "The trace shows the second time-5 request being rejected by the window check.",
+      "patterns": [
+        "sliding-window",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-unsorted-times-2",
+      "title": "Input given out of time order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted times",
+      "derivationTrace": "Strategy: sort each user by time before the greedy check",
+      "inputExample": "{\"k\":1,\"span\":4,\"requests\":[[\"ann\",9],[\"ann\",1],[\"ann\",5]]}",
+      "description": "The requests are listed as 9, 1, 5, but the greedy check must run in time order, so the earliest request is kept first.",
+      "testCriteria": "The trace shows the per-user list reordered by time before any keep or drop decision.",
+      "patterns": [
+        "sliding-window",
+        "greedy-choice",
+        "sort-then-scan"
+      ]
+    },
+    {
+      "id": "req-independent-users-3",
+      "title": "Users do not affect one another",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Independent users",
+      "derivationTrace": "Requirement: the limit applies per user, not across the whole list",
+      "inputExample": "{\"k\":1,\"span\":2,\"requests\":[[\"bo\",3],[\"al\",3],[\"bo\",4]]}",
+      "description": "Two users can both be at time 3 without interfering, so the limit must be enforced separately for each name.",
+      "testCriteria": "The trace groups requests by user and never compares times across different users.",
+      "patterns": [
+        "group-by-key",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-limit-reached-4",
+      "title": "The window fills and later requests drop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit reached",
+      "derivationTrace": "Requirement: no inclusive window may hold more than k kept requests",
+      "inputExample": "{\"k\":2,\"span\":10,\"requests\":[[\"ann\",0],[\"ann\",1],[\"ann\",2],[\"ann\",3]]}",
+      "description": "Four close requests against a limit of two means some have to be dropped, and the kept set depends on the greedy order.",
+      "testCriteria": "The trace shows a rejection once the window already holds k kept times.",
+      "patterns": [
+        "sliding-window",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

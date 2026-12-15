@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3108",
+  "number": "3108",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find components with AND masks per query",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Disconnected",
+    "Same vertex",
+    "Zero weight",
+    "Bridge"
+  ],
+  "cases": [
+    {
+      "id": "req-disconnected",
+      "title": "Query across components",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disconnected",
+      "derivationTrace": "Requirement: a walk may not exist",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,5]],\"queries\":[[0,2]]}",
+      "description": "Vertex 2 has no edges, so no walk exists and the query must say so.",
+      "testCriteria": "The answer for this query signals no walk.",
+      "patterns": [
+        "union-find",
+        "component-check"
+      ]
+    },
+    {
+      "id": "req-same-vertex",
+      "title": "Start equals end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same vertex",
+      "derivationTrace": "Requirement: s and t may be equal",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,6]],\"queries\":[[1,1]]}",
+      "description": "A query from a vertex to itself tests how the solver treats an empty walk.",
+      "testCriteria": "The answer shows the solver rule for equal endpoints.",
+      "patterns": [
+        "union-find"
+      ]
+    },
+    {
+      "id": "strat-path-and",
+      "title": "Path cost is the AND along the walk",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bridge",
+      "derivationTrace": "Approach: union edges with AND masks per component",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,7],[1,2,14],[2,3,6]],\"queries\":[[0,3]]}",
+      "description": "The cost is the AND of the weights used, so a path with several edges can be cheaper than any single edge.",
+      "testCriteria": "The answer must reflect the AND mask of the chosen walk.",
+      "patterns": [
+        "union-find",
+        "and-mask"
+      ]
+    },
+    {
+      "id": "req-zero-weight",
+      "title": "Zero weight edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero weight",
+      "derivationTrace": "Requirement: weights are between 0 and 31",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,0],[1,2,31]],\"queries\":[[0,2]]}",
+      "description": "A zero weight makes the AND of the whole walk zero, which tests the minimum possible cost.",
+      "testCriteria": "The answer must be zero when a zero edge is on the walk.",
+      "patterns": [
+        "union-find",
+        "and-mask"
+      ]
+    }
+  ]
+}

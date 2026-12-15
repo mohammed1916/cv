@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1506",
+  "number": "1506",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "XOR of values and child references",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Root first",
+    "Root last"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the tree can have one node, which is the root",
+      "inputExample": "{\"vals\":[7],\"children\":[[]]}",
+      "description": "The only node is never listed as a child.",
+      "testCriteria": "Returns 7.",
+      "patterns": [
+        "xor-root",
+        "single-node"
+      ]
+    },
+    {
+      "id": "str-first",
+      "title": "Root at the start of the list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Root first",
+      "derivationTrace": "XOR over values and child references leaves only the root, regardless of list position",
+      "inputExample": "{\"vals\":[3,1,2],\"children\":[[1,2],[],[]]}",
+      "description": "The root's value appears once in the list and is never a child.",
+      "testCriteria": "Returns 3.",
+      "patterns": [
+        "xor-root",
+        "order-independent"
+      ]
+    },
+    {
+      "id": "str-last",
+      "title": "Root at the end of the list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Root last",
+      "derivationTrace": "The root is placed last, so the search cannot rely on it being first in the input",
+      "inputExample": "{\"vals\":[8,4,9],\"children\":[[4],[],[8]]}",
+      "description": "Value 9 is the root; 8 and 4 are referenced below it.",
+      "testCriteria": "Returns 9.",
+      "patterns": [
+        "xor-root",
+        "order-independent"
+      ]
+    }
+  ]
+}

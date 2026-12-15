@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3999",
+  "number": "3999",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Canonical rotation pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single word",
+    "Rotations",
+    "Duplicates",
+    "Length mismatch",
+    "Parity split"
+  ],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "One word forms one group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "A single word is one group by itself",
+      "inputExample": "{\"words\":[\"ab\"]}",
+      "description": "With one word there is nothing to merge with.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "single-group"
+      ]
+    },
+    {
+      "id": "req-rotations",
+      "title": "Words related by rotation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rotations",
+      "derivationTrace": "Rotating the even and odd parts can make two words equal",
+      "inputExample": "{\"words\":[\"abcd\",\"cdab\"]}",
+      "description": "Both words reduce to the same canonical pair of rotations.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "canonical-rotation"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Identical words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Identical words share a canonical pair",
+      "inputExample": "{\"words\":[\"abc\",\"abc\"]}",
+      "description": "Duplicates must not be counted as separate groups.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "duplicate-words"
+      ]
+    },
+    {
+      "id": "req-length-mismatch",
+      "title": "Different lengths never merge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length mismatch",
+      "derivationTrace": "Words of different lengths cannot have the same pair",
+      "inputExample": "{\"words\":[\"ab\",\"abcdefgh\"]}",
+      "description": "Length is preserved by the transformation, so these stay apart.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "length-key"
+      ]
+    },
+    {
+      "id": "str-parity-split",
+      "title": "Even and odd parts swap roles",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity split",
+      "derivationTrace": "The pair (a, b) is not the same as (b, a) for the two-letter words",
+      "inputExample": "{\"words\":[\"ab\",\"ba\",\"aa\"]}",
+      "description": "The main approach keys words by their even and odd letters, so swapped parts form different keys.",
+      "testCriteria": "The answer must match the number of distinct canonical pairs.",
+      "patterns": [
+        "parity-key",
+        "hash-grouping"
+      ]
+    }
+  ]
+}

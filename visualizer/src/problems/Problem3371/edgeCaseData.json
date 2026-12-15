@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3371",
+  "number": "3371",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each value as the outlier with a halved-rest check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Parity",
+    "Negative"
+  ],
+  "cases": [
+    {
+      "id": "req-repeated-value",
+      "title": "A repeated value can be the outlier",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: nums may repeat, and a value counted twice is still one candidate",
+      "inputExample": "{\"nums\":[2,2,4,-4,6]}",
+      "description": "Candidates come from distinct values, and the count of each value decides whether the rest still contains its half.",
+      "testCriteria": "The solver checks each distinct value once and does not double count it.",
+      "patterns": [
+        "distinct-candidates",
+        "count-map"
+      ]
+    },
+    {
+      "id": "str-odd-rest",
+      "title": "Odd remainder makes a candidate impossible",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: the rest must sum to twice a value, so an odd remainder skips that candidate",
+      "inputExample": "{\"nums\":[2,2,4,-4,6]}",
+      "description": "For each candidate, the remaining sum must split evenly before the lookup starts.",
+      "testCriteria": "Candidates with an odd rest are skipped before any lookup.",
+      "patterns": [
+        "parity-filter"
+      ]
+    },
+    {
+      "id": "req-negative-values",
+      "title": "Negative values can be special numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: values are integers from -1000 to 1000, so negative halves are valid",
+      "inputExample": "{\"nums\":[-6,-3,-1,4,5]}",
+      "description": "Half of a negative rest is still an integer when the rest is even, so negatives must not be treated as invalid.",
+      "testCriteria": "Negative candidates and halves are checked the same way as positive ones.",
+      "patterns": [
+        "sign-handling"
+      ]
+    }
+  ]
+}

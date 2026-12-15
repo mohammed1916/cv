@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4051",
+  "number": "4051",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums with a close band counted by binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Band",
+    "Zero K",
+    "Negatives"
+  ],
+  "cases": [
+    {
+      "id": "req-distant-band",
+      "title": "Close band removed from the total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Band",
+      "derivationTrace": "Requirement: subarrays whose sum is within k of the goal are excluded, so the close band must be subtracted",
+      "inputExample": "{\"nums\":[2,-1,3,1],\"goal\":3,\"k\":1}",
+      "description": "Several prefix sums land just inside the band around the goal; the visual should show which earlier prefixes are removed.",
+      "testCriteria": "Solver shows the close band count per end index and the subtraction from the total.",
+      "patterns": [
+        "prefix-sum",
+        "band-subtraction",
+        "binary-search-band"
+      ]
+    },
+    {
+      "id": "str-zero-k",
+      "title": "k of zero makes every sum distant",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero K",
+      "derivationTrace": "Strategy: the band interval becomes empty when k is zero, so the close count should be zero",
+      "inputExample": "{\"nums\":[1,1,1],\"goal\":2,\"k\":0}",
+      "description": "With k equal to zero no earlier prefix sits strictly inside the open band, so nothing is removed.",
+      "testCriteria": "Answer should match counting every subarray whose sum differs from the goal without any band removal.",
+      "patterns": [
+        "prefix-sum",
+        "binary-search-band",
+        "edge-zero"
+      ]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative values move prefixes both ways",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: negative numbers make prefix sums go down, so the sorted list must still contain every earlier prefix",
+      "inputExample": "{\"nums\":[-2,4,-1,-3],\"goal\":-1,\"k\":2}",
+      "description": "Prefix values rise and fall; the sorted list must hold them in value order to answer band queries.",
+      "testCriteria": "Visual should show the sorted prefix list and the band endpoints around the shifted goal.",
+      "patterns": [
+        "prefix-sum",
+        "sorted-prefix-list"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single element array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Band",
+      "derivationTrace": "Requirement: one element gives only one subarray, which may be inside or outside the band",
+      "inputExample": "{\"nums\":[5],\"goal\":5,\"k\":3}",
+      "description": "The only subarray sum equals the goal, so it sits in the close band and should be excluded.",
+      "testCriteria": "Answer is zero for this single subarray, shown as one prefix pair.",
+      "patterns": [
+        "prefix-sum",
+        "edge-single"
+      ]
+    }
+  ]
+}

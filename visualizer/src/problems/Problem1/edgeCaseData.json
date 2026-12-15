@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1",
+  "number": "1",
+  "approaches": [
+    { "id": "main", "name": "Single-pass hash map", "isMain": true }
+  ],
+  "tags": ["Duplicates", "Negatives", "Order", "No answer", "Bounds"],
+  "cases": [
+    {
+      "id": "req-equal-pair",
+      "title": "Two equal values form the pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: indices must be distinct, but the values may be equal, so the second copy must find the first.",
+      "inputExample": "{\"nums\": [3, 3], \"target\": 6}",
+      "description": "Both entries share one value, so the only valid answer uses both positions. It shows that equal values can complete each other.",
+      "testCriteria": "The answer is the two distinct indices 0 and 1, not the same index twice.",
+      "patterns": ["hash-map-lookup"]
+    },
+    {
+      "id": "strat-store-after-check",
+      "title": "A value must not pair with itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the map is checked before the current value is stored, so a value cannot match its own position.",
+      "inputExample": "{\"nums\": [4, 2, 4], \"target\": 8}",
+      "description": "The value 4 appears twice and 4 + 4 = 8, but a single 4 at index 0 cannot be paired with itself. The earlier copy is the only valid partner for index 2.",
+      "testCriteria": "The solver returns indices 0 and 2, which proves the lookup happens before the store.",
+      "patterns": ["hash-map-lookup", "store-after-check"]
+    },
+    {
+      "id": "req-negative-and-zero",
+      "title": "Negative and zero values sum to the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: values range over negatives as well as positives, so complements can be negative.",
+      "inputExample": "{\"nums\": [-3, 0, 4, -1], \"target\": -4}",
+      "description": "The complement of a negative value is also negative, and zero must be handled like any other number.",
+      "testCriteria": "The answer is indices 0 and 3, because -3 + -1 equals -4.",
+      "patterns": ["hash-map-lookup", "complement-search"]
+    },
+    {
+      "id": "req-no-pair",
+      "title": "No pair reaches the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No answer",
+      "derivationTrace": "Requirement: the statement promises one answer, but the visual must still show the no-match result for an input that is not promised to have one.",
+      "inputExample": "{\"nums\": [1, 2, 3], \"target\": 10}",
+      "description": "Every sum of two values is below the target, so the scan finishes without a hit.",
+      "testCriteria": "The solver reports that no pair exists and does not return a stale index pair.",
+      "patterns": ["hash-map-lookup", "no-match-exit"]
+    },
+    {
+      "id": "req-pair-at-end",
+      "title": "The pair sits at the far end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: any two positions may form the answer, including the last two.",
+      "inputExample": "{\"nums\": [9, 8, 7, 1, 2], \"target\": 3}",
+      "description": "The answer is only found at the last index, so the scan must not stop early.",
+      "testCriteria": "The answer is indices 3 and 4.",
+      "patterns": ["hash-map-lookup"]
+    }
+  ]
+}

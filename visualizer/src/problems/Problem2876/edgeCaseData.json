@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2876",
+  "number": "2876",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk with memoized answers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pure cycle",
+    "Tail into cycle",
+    "Chain of tails",
+    "Separate cycles"
+  ],
+  "cases": [
+    {
+      "id": "req-pure-cycle",
+      "title": "Every node sits on one cycle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pure cycle",
+      "derivationTrace": "Requirement: each node has one out-edge, so a single cycle covers all nodes",
+      "inputExample": "{\"edges\":[1,2,0]}",
+      "description": "Three nodes point around a loop, so each one visits all three.",
+      "testCriteria": "The answer for each node must be the cycle length.",
+      "patterns": [
+        "cycle-detection",
+        "memoized-walk"
+      ]
+    },
+    {
+      "id": "strat-tail-into-cycle",
+      "title": "A tail that feeds into a cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tail into cycle",
+      "derivationTrace": "Strategy: nodes outside the cycle add one per step until they reach an answered node",
+      "inputExample": "{\"edges\":[1,2,1,0]}",
+      "description": "Node 0 leads into a two-node cycle, and node 3 leads into node 0.",
+      "testCriteria": "The tail nodes must receive the cycle answer plus their distance.",
+      "patterns": [
+        "cycle-detection",
+        "memoized-walk"
+      ]
+    },
+    {
+      "id": "strat-chain-of-tails",
+      "title": "A long chain ending at a cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain of tails",
+      "derivationTrace": "Strategy: a chain reuses the answer of the node it points to",
+      "inputExample": "{\"edges\":[1,2,0,2,3]}",
+      "description": "Two nodes lead toward the same three-node cycle, one of them through the other.",
+      "testCriteria": "Each tail answer must equal its next node answer plus one.",
+      "patterns": [
+        "cycle-detection",
+        "memoized-walk"
+      ]
+    },
+    {
+      "id": "req-separate-cycles",
+      "title": "Two cycles with no connection",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Separate cycles",
+      "derivationTrace": "Requirement: independent components are solved separately",
+      "inputExample": "{\"edges\":[1,0,3,2]}",
+      "description": "Two independent two-node cycles.",
+      "testCriteria": "Each component reports its own cycle length.",
+      "patterns": [
+        "cycle-detection",
+        "component-split"
+      ]
+    }
+  ]
+}

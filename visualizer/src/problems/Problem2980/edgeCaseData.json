@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2980",
+  "number": "2980",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count evens",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All Odd",
+    "Single Even",
+    "Two Evens",
+    "Odd Mix"
+  ],
+  "cases": [
+    {
+      "id": "req-all-odd",
+      "title": "No even values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Odd",
+      "derivationTrace": "Requirement: with no even values, the answer is decided by the count alone.",
+      "inputExample": "{\"nums\":[1,3,5,7]}",
+      "description": "Every value is odd, so no OR of any subset can end in zero.",
+      "testCriteria": "The even count must stay at zero and the return-true branch must never run.",
+      "patterns": [
+        "counting",
+        "no-solution"
+      ]
+    },
+    {
+      "id": "req-single-even",
+      "title": "Only one even value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Even",
+      "derivationTrace": "Requirement: the smallest interesting case has exactly one even value.",
+      "inputExample": "{\"nums\":[6,9,11]}",
+      "description": "One even value is not enough, since an OR needs two even inputs to end in a zero.",
+      "testCriteria": "The solver must stay at count one and report no trailing zero.",
+      "patterns": [
+        "counting",
+        "single-even"
+      ]
+    },
+    {
+      "id": "str-two-evens",
+      "title": "Second even triggers the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Evens",
+      "derivationTrace": "Strategy: the algorithm stops as soon as the count reaches two.",
+      "inputExample": "{\"nums\":[7,12,9,20]}",
+      "description": "The first even value is only counted. The answer becomes true when the second even value is reached.",
+      "testCriteria": "The early exit must occur at the second even value, and the frames must show the count reaching two.",
+      "patterns": [
+        "counting",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "str-odd-mix",
+      "title": "Odd values between evens",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Mix",
+      "derivationTrace": "Strategy: the odd entries are skipped, so the count only moves on even values.",
+      "inputExample": "{\"nums\":[10,3,5,8,1]}",
+      "description": "Odd values between the two evens must be skipped without changing the count.",
+      "testCriteria": "Odd values must not increase the even count, and the exit happens at the second even value.",
+      "patterns": [
+        "counting",
+        "early-exit"
+      ]
+    }
+  ]
+}

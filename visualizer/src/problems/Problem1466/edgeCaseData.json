@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1466",
+  "number": "1466",
+  "approaches": [
+    { "id": "main", "name": "DFS from city 0", "isMain": true }
+  ],
+  "tags": ["Already oriented", "All outward", "Mixed directions"],
+  "cases": [
+    {
+      "id": "req-already-oriented",
+      "title": "Every road already points toward city zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already oriented",
+      "derivationTrace": "Requirement: a road needs reversing only when it points away from city zero",
+      "inputExample": "{\"n\":3,\"connections\":[[1,0],[2,0]]}",
+      "description": "Both roads already lead into city zero, so no road needs to be reversed.",
+      "testCriteria": "The output is 0.",
+      "patterns": ["tree-orientation", "dfs-from-root"]
+    },
+    {
+      "id": "req-all-outward",
+      "title": "Every road points away from city zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All outward",
+      "derivationTrace": "Requirement: each road drawn away from the root must be counted once",
+      "inputExample": "{\"n\":3,\"connections\":[[0,1],[0,2]]}",
+      "description": "Both roads start at city zero, so both must be reversed.",
+      "testCriteria": "The output is 2.",
+      "patterns": ["tree-orientation", "dfs-from-root"]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Only the roads walked in the wrong direction count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed directions",
+      "derivationTrace": "Strategy: the search walks each road in both directions, and a cost is added only when the drawn direction matches the walk away from zero",
+      "inputExample": "{\"n\":4,\"connections\":[[0,1],[2,1],[2,3]]}",
+      "description": "One road already points the right way when walked from zero, one does not, and the last one again points away from zero. The cost must follow the walking direction for each road.",
+      "testCriteria": "The output counts exactly the roads whose drawn direction points away from zero along the walk.",
+      "patterns": ["tree-orientation", "dfs-from-root", "edge-direction-cost"]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1171",
+  "number": "1171",
+  "approaches": [
+    { "id": "main", "name": "Prefix sums in a map", "isMain": true }
+  ],
+  "tags": ["Zero Sum", "Nested Runs", "Whole List"],
+  "cases": [
+    {
+      "id": "req-whole-list-zero",
+      "title": "The entire list sums to zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole List",
+      "derivationTrace": "Requirement: any run may be removed, including the whole list, so the dummy start node must be able to reach the end",
+      "inputExample": "{\"head\":[3,-1,-2]}",
+      "description": "The run that starts at the first node covers everything, so the result should be an empty list.",
+      "testCriteria": "The output is an empty list.",
+      "patterns": ["prefix-sum", "dummy-head"]
+    },
+    {
+      "id": "req-single-zero",
+      "title": "A single zero node is removed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Sum",
+      "derivationTrace": "Requirement: a run of length one whose value is zero is a zero-sum run",
+      "inputExample": "{\"head\":[0]}",
+      "description": "The smallest possible zero-sum run is one node with value zero.",
+      "testCriteria": "The output is an empty list.",
+      "patterns": ["prefix-sum", "single-element"]
+    },
+    {
+      "id": "strat-nested-runs",
+      "title": "Nested zero-sum runs collapse to the outer pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested Runs",
+      "derivationTrace": "Strategy: the last node stored for each prefix sum sets how far the pointer skips",
+      "inputExample": "{\"head\":[1,2,-3,-2,4,-4,5]}",
+      "description": "Inner zero-sum runs sit inside an outer one, so the map must be rewritten as the scan proceeds to skip the correct span.",
+      "testCriteria": "The output keeps the values before the outer run and after it, in order, with no inner leftovers.",
+      "patterns": ["prefix-sum", "hash-map-last-seen", "linked-list-splice"]
+    }
+  ]
+}

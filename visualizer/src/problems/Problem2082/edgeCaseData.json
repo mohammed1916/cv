@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2082",
+  "number": "2082",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter single bills, then count distinct customers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicate Customer",
+    "Threshold Boundary",
+    "Split Bills",
+    "Single Large Bill"
+  ],
+  "cases": [
+    {
+      "id": "req-no-large-bill",
+      "title": "No bill is above the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Large Bill",
+      "derivationTrace": "Requirement: no row may pass the filter",
+      "inputExample": "{\"Store\":[{\"bill_id\":1,\"customer_id\":3,\"amount\":120}]}",
+      "description": "When no single bill qualifies, the count must be zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "distinct-count",
+        "filter-first"
+      ]
+    },
+    {
+      "id": "str-threshold-exact",
+      "title": "A bill of exactly 500 does not count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold Boundary",
+      "derivationTrace": "Strategy: the comparison is strictly greater than 500",
+      "inputExample": "{\"Store\":[{\"bill_id\":1,\"customer_id\":7,\"amount\":500},{\"bill_id\":2,\"customer_id\":8,\"amount\":501}]}",
+      "description": "The boundary value must be excluded while the value just above it is included.",
+      "testCriteria": "Only customer 8 may be counted.",
+      "patterns": [
+        "distinct-count",
+        "boundary-strict"
+      ]
+    },
+    {
+      "id": "str-split-bills",
+      "title": "Small bills do not add up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split Bills",
+      "derivationTrace": "Strategy: the filter applies to each bill, so smaller bills are never summed",
+      "inputExample": "{\"Store\":[{\"bill_id\":1,\"customer_id\":5,\"amount\":300},{\"bill_id\":2,\"customer_id\":5,\"amount\":300}]}",
+      "description": "Two bills that total more than 500 must not qualify, since the rule is about single bills.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "distinct-count",
+        "filter-first"
+      ]
+    },
+    {
+      "id": "str-duplicate-customer",
+      "title": "One customer with several large bills counts once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate Customer",
+      "derivationTrace": "Strategy: DISTINCT removes repeated customer ids after the filter",
+      "inputExample": "{\"Store\":[{\"bill_id\":1,\"customer_id\":9,\"amount\":800},{\"bill_id\":2,\"customer_id\":9,\"amount\":650},{\"bill_id\":3,\"customer_id\":4,\"amount\":510}]}",
+      "description": "Repeated qualifying bills from the same customer must not inflate the count.",
+      "testCriteria": "The answer must count customers 9 and 4 once each, so the result is two.",
+      "patterns": [
+        "distinct-count",
+        "dedupe"
+      ]
+    }
+  ]
+}

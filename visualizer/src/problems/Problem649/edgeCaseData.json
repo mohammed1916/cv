@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem649",
+  "number": "649",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two queues by seat turn",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Queue",
+    "Greedy",
+    "Turns"
+  ],
+  "cases": [
+    {
+      "id": "req-single-party",
+      "title": "One party left from the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Turns",
+      "derivationTrace": "Requirement: the loop runs only while both parties have senators",
+      "inputExample": "\"RRRR\"",
+      "description": "Every seat belongs to one party, so no ban ever happens and that party wins.",
+      "testCriteria": "The answer names the only party present; no senator is removed.",
+      "patterns": [
+        "early-exit",
+        "queue-simulation"
+      ]
+    },
+    {
+      "id": "req-alternating",
+      "title": "Alternating seats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Turns",
+      "derivationTrace": "Requirement: the front of each queue faces the other party every round",
+      "inputExample": "\"RDRDRD\"",
+      "description": "Each round removes one senator from the opposing queue; the survivors rejoin at the back.",
+      "testCriteria": "The answer is one of the two parties names, and the trace shows one ban per round.",
+      "patterns": [
+        "queue-simulation",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-later-turn",
+      "title": "A senator who rejoins later still wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Turns",
+      "derivationTrace": "Strategy: the earlier seat bans; a survivor re-queues with turn number plus n",
+      "inputExample": "\"DRRDDRR\"",
+      "description": "The survivor's later turn decides the next face-off, so the seat order inside each queue matters.",
+      "testCriteria": "The solver must keep re-queued senators in turn order rather than resetting them to the front.",
+      "patterns": [
+        "greedy-choice",
+        "queue-simulation"
+      ]
+    }
+  ]
+}

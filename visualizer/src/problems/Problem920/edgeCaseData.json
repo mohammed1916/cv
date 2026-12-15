@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem920",
+  "number": "920",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DP over playlist length and distinct songs used",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Full reuse",
+    "Zero gap",
+    "Cyclic reuse"
+  ],
+  "cases": [
+    {
+      "id": "str-zero-gap",
+      "title": "Zero gap allows immediate repeats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero gap",
+      "derivationTrace": "Strategy: with a required gap of zero, any used song may replay at once",
+      "inputExample": "{\"n\":3,\"goal\":5,\"k\":0}",
+      "description": "Replays are unrestricted, so the state can grow by reusing any used song.",
+      "testCriteria": "The visual must show reuse transitions from every used count.",
+      "patterns": [
+        "dp-table",
+        "replay-choice"
+      ]
+    },
+    {
+      "id": "str-cyclic-reuse",
+      "title": "Gap of n minus one forces cycling",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cyclic reuse",
+      "derivationTrace": "Strategy: when the gap spans all other songs, a replay is possible only after every other song has played",
+      "inputExample": "{\"n\":4,\"goal\":4,\"k\":3}",
+      "description": "With only one arrangement pattern the playlist must use every song once.",
+      "testCriteria": "The visual must show that no repeat is possible within the required length and the count reflects full use.",
+      "patterns": [
+        "dp-table",
+        "gap-constraint"
+      ]
+    },
+    {
+      "id": "req-all-used",
+      "title": "Playlist uses each song once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full reuse",
+      "derivationTrace": "Requirement: a playlist of length n that uses every song once is a permutation",
+      "inputExample": "{\"n\":3,\"goal\":3,\"k\":1}",
+      "description": "Each song appears exactly once, so the state must end with all songs used.",
+      "testCriteria": "The visual must show the final state with every song counted.",
+      "patterns": [
+        "dp-table",
+        "full-use"
+      ]
+    }
+  ]
+}

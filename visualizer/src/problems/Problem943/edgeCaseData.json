@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem943",
+  "number": "943",
+  "approaches": [
+    { "id": "main", "name": "Bitmask DP over word order", "isMain": true }
+  ],
+  "tags": ["Single word", "Overlap chain", "Order matters", "Subset DP"],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "One word is its own superstring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: with one word, the superstring is that word and no overlap is needed",
+      "inputExample": "[\"abc\"]",
+      "description": "The mask has one bit, so the DP starts and ends at the same word.",
+      "testCriteria": "The answer is abc.",
+      "patterns": ["bitmask-dp", "base-case"]
+    },
+    {
+      "id": "strategy-overlap-chain",
+      "title": "A chain of single-letter overlaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap chain",
+      "derivationTrace": "Strategy: each adjacent pair shares one letter, so the superstring shortens by one per overlap",
+      "inputExample": "[\"ab\",\"bc\",\"cd\"]",
+      "description": "Each word's last letter starts the next word, so the whole chain merges into one string.",
+      "testCriteria": "The answer is abcd, length 4. Summing the word lengths without overlaps would give 6, so this checks that the overlaps are subtracted.",
+      "patterns": ["bitmask-dp", "overlap-table"]
+    },
+    {
+      "id": "strategy-order-matters",
+      "title": "The input order is not the best order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order matters",
+      "derivationTrace": "Strategy: the DP searches all visiting orders, so the answer must not depend on the order the words are given",
+      "inputExample": "[\"abq\",\"xyz\",\"zab\"]",
+      "description": "Taking the words in input order gives no overlaps. The best chain is xyz, then zab, then abq, which overlaps by one letter and then two.",
+      "testCriteria": "The answer is xyzabq, length 6. A solver that keeps the input order would return a longer string.",
+      "patterns": ["bitmask-dp", "order-search"]
+    },
+    {
+      "id": "strategy-subset-states",
+      "title": "Partial chains with different last words",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subset DP",
+      "derivationTrace": "Strategy: the same set of words can end at different words, so the DP state must keep the last word as well as the mask",
+      "inputExample": "[\"ca\",\"ac\",\"cb\"]",
+      "description": "Two words can finish a chain with different last letters. Keeping only the mask would lose the better ending.",
+      "testCriteria": "The answer has length 4 (for example cacb). The DP must track the last word for each mask to find it.",
+      "patterns": ["bitmask-dp", "last-element-state"]
+    }
+  ]
+}

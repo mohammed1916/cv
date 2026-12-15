@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem638",
+  "number": "638",
+  "approaches": [
+    { "id": "main", "name": "Memoised search over needs", "isMain": true }
+  ],
+  "tags": ["No Offers", "Overbuy", "Bundle", "Repeated Offer"],
+  "cases": [
+    {
+      "id": "req-no-offers",
+      "title": "Without offers the answer is list price",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Offers",
+      "derivationTrace": "Requirement: an empty offer list still allows buying each item at its single price",
+      "inputExample": "{\"price\":[2,5],\"special\":[],\"needs\":[1,2]}",
+      "description": "Each item is bought at list price, so the cost is one times two plus two times five.",
+      "testCriteria": "The answer is 12.",
+      "patterns": ["memoised-search", "base-case"]
+    },
+    {
+      "id": "req-no-overbuy",
+      "title": "An offer that buys too many is not allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overbuy",
+      "derivationTrace": "Requirement: an offer may only be applied when it does not exceed any remaining need",
+      "inputExample": "{\"price\":[4,6],\"special\":[[2,0,1]],\"needs\":[1,0]}",
+      "description": "The offer would give two of the first item, but only one is needed. It must be ignored, leaving the single price.",
+      "testCriteria": "The answer is 4.",
+      "patterns": ["feasibility-check", "memoised-search"]
+    },
+    {
+      "id": "strategy-bundle-then-singles",
+      "title": "A bundle wins, then singles finish the rest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bundle",
+      "derivationTrace": "Strategy: take the bundle first, then solve the smaller remainder recursively, and keep the cheaper total",
+      "inputExample": "{\"price\":[2,3],\"special\":[[1,1,4]],\"needs\":[2,2]}",
+      "description": "The bundle costs four against five at list price, and after using it the single-item remainder is priced directly.",
+      "testCriteria": "The answer is 9, which requires the bundle plus the remainder rather than all singles at 10.",
+      "patterns": ["memoised-search", "bundle-offers"]
+    },
+    {
+      "id": "strategy-repeated-offer",
+      "title": "The same offer can be applied more than once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Offer",
+      "derivationTrace": "Strategy: the recursion keeps the same offer available while the remainder still fits it",
+      "inputExample": "{\"price\":[5,1],\"special\":[[2,0,6]],\"needs\":[4,0]}",
+      "description": "Two uses of the offer cover all four needs. The memo must allow the same offer to be picked again from a smaller state.",
+      "testCriteria": "The answer is 12.",
+      "patterns": ["memoised-search", "repeated-choice"]
+    }
+  ]
+}

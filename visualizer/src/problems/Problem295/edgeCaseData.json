@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem295",
+  "number": "295",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two heaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Heaps",
+    "Running Median",
+    "Stream"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "req-one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Running Median",
+      "derivationTrace": "Requirement: after one value, the median is that value",
+      "inputExample": "[5]",
+      "description": "The smallest stream has one value, so both halves are small. The median must come from the only element without an index error.",
+      "testCriteria": "The median reported after one insert equals 5.",
+      "patterns": [
+        "running-median",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-even",
+      "title": "strat-even",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Heaps",
+      "derivationTrace": "Strategy: with an even count the median is the mean of the two middle values",
+      "inputExample": "[4,1,3,2]",
+      "description": "After four inserts the two halves hold two values each, so the median is the average of the largest lower value and smallest upper value.",
+      "testCriteria": "The median after the fourth insert is the average of the two middle values.",
+      "patterns": [
+        "heap-two-halves",
+        "size-balance"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "strat-duplicates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Heaps",
+      "derivationTrace": "Strategy: duplicate values must be placed consistently in the halves",
+      "inputExample": "[2,2,2,1]",
+      "description": "Equal values can sit on either side of the boundary. The rebalance rule must still keep the size difference at most one.",
+      "testCriteria": "The median stays correct and the size difference never exceeds one.",
+      "patterns": [
+        "heap-two-halves",
+        "duplicate-values"
+      ]
+    },
+    {
+      "id": "strat-descending",
+      "title": "strat-descending",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Running Median",
+      "derivationTrace": "Strategy: each new smaller value moves elements between the halves",
+      "inputExample": "[9,8,7,6,5]",
+      "description": "Every new value is smaller than the earlier ones, so it lands in the lower half and forces a move up. This exercises rebalancing on every insert.",
+      "testCriteria": "Each reported median matches the sorted prefix.",
+      "patterns": [
+        "heap-two-halves",
+        "rebalance-on-insert"
+      ]
+    }
+  ]
+}

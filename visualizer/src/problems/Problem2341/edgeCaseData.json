@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2341",
+  "number": "2341",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash count of waiting values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Odd Leftover",
+    "No Pairs",
+    "Repeated Values"
+  ],
+  "cases": [
+    {
+      "id": "req-odd-run",
+      "title": "Odd count of one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd Leftover",
+      "derivationTrace": "Requirement: an odd count leaves exactly one value waiting after pairing",
+      "inputExample": "[1,1,1,1,1]",
+      "description": "Five equal values form two pairs and one leftover.",
+      "testCriteria": "The output should be two pairs and one leftover.",
+      "patterns": [
+        "hash-count",
+        "leftover-parity"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No repeated values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Pairs",
+      "derivationTrace": "Requirement: with all values distinct, nothing pairs and everything is leftover",
+      "inputExample": "[1,2,3]",
+      "description": "Each value appears once, so no pair can form.",
+      "testCriteria": "The output should be zero pairs and three leftovers.",
+      "patterns": [
+        "hash-count",
+        "no-match"
+      ]
+    },
+    {
+      "id": "strat-waiting-set",
+      "title": "Values waiting for partners",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Values",
+      "derivationTrace": "Strategy: each match removes two waiting values, so a value that returns to waiting can pair later",
+      "inputExample": "[0,0,20,20,0]",
+      "description": "The zero value appears three times and the twenty appears twice, so the waiting set changes as matches form.",
+      "testCriteria": "The pair count and leftover should reflect repeated arrivals at the same value.",
+      "patterns": [
+        "hash-count",
+        "waiting-set"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem399",
+  "number": "399",
+  "approaches": [
+    { "id": "main", "name": "Weighted graph with DFS per query", "isMain": true }
+  ],
+  "tags": ["Unknown", "Chain", "Reverse", "Self"],
+  "cases": [
+    {
+      "id": "req-unknown",
+      "title": "A query variable absent from the equations",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unknown",
+      "derivationTrace": "Requirement: a query may name a variable that no equation mentions",
+      "inputExample": "{\"equations\": [[\"x\", \"y\"]], \"values\": [2], \"queries\": [[\"x\", \"z\"], [\"w\", \"w\"]]}",
+      "description": "Neither z nor w appears in the graph, so no ratio can be determined.",
+      "testCriteria": "Both queries return -1.",
+      "patterns": ["weighted-graph-dfs"]
+    },
+    {
+      "id": "strat-chain",
+      "title": "A ratio found through two edges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: multiply weights along the path from numerator to denominator",
+      "inputExample": "{\"equations\": [[\"a\", \"b\"], [\"b\", \"c\"]], \"values\": [2, 3], \"queries\": [[\"a\", \"c\"]]}",
+      "description": "a/b = 2 and b/c = 3 combine into a/c through b, so the DFS must multiply both weights.",
+      "testCriteria": "The answer is the product of the two edge weights.",
+      "patterns": ["weighted-graph-dfs"]
+    },
+    {
+      "id": "strat-reverse",
+      "title": "A query against the direction of an equation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reverse",
+      "derivationTrace": "Strategy: each equation also adds the reverse edge with weight 1/v",
+      "inputExample": "{\"equations\": [[\"p\", \"q\"]], \"values\": [4], \"queries\": [[\"q\", \"p\"]]}",
+      "description": "The equation gives p/q = 4, so the query q/p must use the reverse edge.",
+      "testCriteria": "The answer is 0.25.",
+      "patterns": ["weighted-graph-dfs", "reciprocal-edge"]
+    },
+    {
+      "id": "req-self",
+      "title": "A variable divided by itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self",
+      "derivationTrace": "Requirement: a query may have the same numerator and denominator",
+      "inputExample": "{\"equations\": [[\"m\", \"n\"]], \"values\": [5], \"queries\": [[\"m\", \"m\"]]}",
+      "description": "A variable known to the graph divided by itself is 1 by definition.",
+      "testCriteria": "The answer is 1, not -1, because m is present in the graph.",
+      "patterns": ["weighted-graph-dfs"]
+    }
+  ]
+}

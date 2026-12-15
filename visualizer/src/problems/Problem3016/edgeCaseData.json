@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3016",
+  "number": "3016",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Frequency ranking into rounds",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Rounds",
+    "Ties",
+    "Single letter"
+  ],
+  "cases": [
+    {
+      "id": "tenth-letter",
+      "title": "Ninth and tenth ranked letters pay two presses",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounds",
+      "derivationTrace": "Strategy: ranks eight and nine (zero-based) fall outside the first round of eight",
+      "inputExample": "\"abcdefghijjjj\"",
+      "description": "Ten distinct letters, with the most frequent letter at the top rank, so the two lowest-ranked letters pay the extra press while the frequent letter stays in round one.",
+      "testCriteria": "The solver must move only the lowest-ranked letters into round two while keeping the frequent letter in round one.",
+      "patterns": [
+        "frequency-ranking",
+        "rounds-of-eight"
+      ]
+    },
+    {
+      "id": "equal-counts",
+      "title": "Many letters with equal counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: equal counts are ordered by letter and do not change the total",
+      "inputExample": "\"abcdefghijklmno\"",
+      "description": "Fifteen letters appear once each, so the ranking is decided only by letter order.",
+      "testCriteria": "The total must follow the rounds rule for fifteen letters, regardless of order.",
+      "patterns": [
+        "frequency-ranking",
+        "tie-breaking"
+      ]
+    },
+    {
+      "id": "one-letter",
+      "title": "Single repeated letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: the word may use one letter only",
+      "inputExample": "\"qqqqq\"",
+      "description": "One key carries every press.",
+      "testCriteria": "The result must equal the count of that letter.",
+      "patterns": [
+        "frequency-ranking"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem257",
+  "number": "257",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DFS with shared path",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "One Child",
+    "Negative Values",
+    "Backtracking"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A lone root is a path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a root with no children is itself a leaf, so it forms the only path",
+      "inputExample": "[5]",
+      "description": "The root is a leaf, so the answer is one path containing only its value.",
+      "testCriteria": "The answer has exactly one path, written as the root value alone.",
+      "patterns": [
+        "root-to-leaf-path",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-one-child",
+      "title": "A single child extends the path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One Child",
+      "derivationTrace": "Requirement: the left child may be missing while the right exists, and the path must still reach the leaf",
+      "inputExample": "[3,null,7]",
+      "description": "There is no left child, so the search should skip it and follow the right child only.",
+      "testCriteria": "The one path runs from the root through the right child to the leaf, with an arrow between values.",
+      "patterns": [
+        "root-to-leaf-path",
+        "null-slot-handling"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values are printed as values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Values",
+      "derivationTrace": "Requirement: node values can be negative, so the path text must keep the minus sign",
+      "inputExample": "[-2,4,null]",
+      "description": "The path uses a negative root value, which should appear with its sign intact.",
+      "testCriteria": "The path text starts with the negative root value and then the child value.",
+      "patterns": [
+        "root-to-leaf-path",
+        "string-building"
+      ]
+    },
+    {
+      "id": "strat-backtrack",
+      "title": "Leaving a branch removes its node",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backtracking",
+      "derivationTrace": "Strategy: the shared path must shrink when the search returns, so the second branch does not carry the first one",
+      "inputExample": "[1,2,3,null,5]",
+      "description": "After the left subtree is finished, the right child must start from the root path again, not from the left leaf.",
+      "testCriteria": "Each path is exactly the nodes from the root to one leaf, so no path carries a value from a different branch.",
+      "patterns": [
+        "dfs-backtrack",
+        "root-to-leaf-path"
+      ]
+    }
+  ]
+}

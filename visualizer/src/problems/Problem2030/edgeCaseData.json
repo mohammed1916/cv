@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2030",
+  "number": "2030",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy smallest letter with a feasibility check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Required letter",
+    "Tight completion",
+    "Single letter"
+  ],
+  "cases": [
+    {
+      "id": "required-only-copy",
+      "title": "Required letter appears once at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Required letter",
+      "derivationTrace": "The required letter appears only once and near the end, so the scan must keep room for it.",
+      "inputExample": "{\"s\":\"zzyx\",\"k\":2,\"letter\":\"x\",\"repetition\":1}",
+      "description": "The greedy pick must not take an earlier letter that would leave no room for the required copy.",
+      "testCriteria": "The answer must contain the required letter; a pure smallest-letter scan fails.",
+      "patterns": [
+        "greedy-choice",
+        "feasibility-check"
+      ]
+    },
+    {
+      "id": "tight-completion",
+      "title": "Little room left for the reserve",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tight completion",
+      "derivationTrace": "After some picks, the remaining suffix is exactly long enough, so the choice is forced.",
+      "inputExample": "{\"s\":\"cabaa\",\"k\":3,\"letter\":\"a\",\"repetition\":2}",
+      "description": "The solver must see when it cannot skip a letter and still finish the k-length answer.",
+      "testCriteria": "Check that every answer position keeps enough characters for the remaining reserve.",
+      "patterns": [
+        "greedy-choice",
+        "feasibility-check"
+      ]
+    },
+    {
+      "id": "req-k-equals-length",
+      "title": "Full-length answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: k can equal the string length, so the answer is forced to be the whole string",
+      "inputExample": "{\"s\":\"aza\",\"k\":3,\"letter\":\"z\",\"repetition\":1}",
+      "description": "With k equal to the length, there is only one candidate and the greedy must reproduce it.",
+      "testCriteria": "The answer must be the whole string in order.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "letter-absent-from-tail",
+      "title": "Required letter only in the early part",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Required letter",
+      "derivationTrace": "The required letter appears early, so later positions must be filled without it while still meeting the reserve.",
+      "inputExample": "{\"s\":\"dcbaeee\",\"k\":3,\"letter\":\"e\",\"repetition\":2}",
+      "description": "The solver must keep two copies of e while choosing the smallest earlier letters.",
+      "testCriteria": "The answer must include at least the required number of copies of the letter.",
+      "patterns": [
+        "greedy-choice",
+        "monotonic-stack"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1525",
+  "number": "1525",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix and suffix distinct counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Repeated letters",
+    "Distinct letters",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One letter has no split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a split needs characters on both sides, so one letter gives zero",
+      "inputExample": "q",
+      "description": "With one character, no split point leaves both sides non-empty.",
+      "testCriteria": "The solver returns zero.",
+      "patterns": [
+        "prefix-suffix-count",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-repeated",
+      "title": "Repeated letters give equal sides",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated letters",
+      "derivationTrace": "Requirement: when each side holds one distinct letter, every split is good",
+      "inputExample": "ppp",
+      "description": "Both sides always see the same single letter.",
+      "testCriteria": "The solver counts every valid split.",
+      "patterns": [
+        "prefix-suffix-count"
+      ]
+    },
+    {
+      "id": "req-distinct",
+      "title": "Growing and shrinking counts meet once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct letters",
+      "derivationTrace": "Requirement: the left count grows while the right count shrinks, so only a balanced split matches",
+      "inputExample": "mnop",
+      "description": "Each side changes in opposite directions as the split moves.",
+      "testCriteria": "The solver counts only the splits where the two counts match.",
+      "patterns": [
+        "prefix-suffix-count",
+        "monotone-counts"
+      ]
+    },
+    {
+      "id": "strategy-boundary-index",
+      "title": "The split compares i with i plus one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: a split after index i compares the prefix ending at i with the suffix starting at i plus one",
+      "inputExample": "abcabd",
+      "description": "Off-by-one errors are easy here, so the comparison uses left[i] and right[i + 1] exactly.",
+      "testCriteria": "The solver result matches counting each split with the prefix ending at the left index and the suffix starting right after it.",
+      "patterns": [
+        "prefix-suffix-count",
+        "boundary-index"
+      ]
+    }
+  ]
+}

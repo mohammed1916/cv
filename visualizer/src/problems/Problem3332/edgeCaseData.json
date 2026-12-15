@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3332",
+  "number": "3332",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Day by city DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One city",
+    "One day",
+    "Travel chain",
+    "Stay only"
+  ],
+  "cases": [
+    {
+      "id": "req-one-city",
+      "title": "Only one city",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One city",
+      "derivationTrace": "Requirement: with one city, the only option is to stay each day",
+      "inputExample": "{\"n\":1,\"k\":2,\"stay_score\":[[5],[7]],\"travel_score\":[[0]]}",
+      "description": "Travel to the same city is zero, so every day is a stay and the points add up along the single city.",
+      "testCriteria": "The solver must not consider a travel move, and the trace should show one stay per day.",
+      "patterns": [
+        "day-city-dp"
+      ]
+    },
+    {
+      "id": "req-one-day",
+      "title": "Single day, two cities",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One day",
+      "derivationTrace": "Requirement: with one day, the best answer is the best single first-day score",
+      "inputExample": "{\"n\":2,\"k\":1,\"stay_score\":[[3,1]],\"travel_score\":[[0,4],[2,0]]}",
+      "description": "Only one day exists, so the choice is just which city to start in.",
+      "testCriteria": "The answer must be the maximum over the first-day row, shown as a single comparison.",
+      "patterns": [
+        "day-city-dp",
+        "max-over-states"
+      ]
+    },
+    {
+      "id": "str-travel-chain",
+      "title": "Travel beats staying",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Travel chain",
+      "derivationTrace": "Strategy: a large travel score makes moving between cities worth more than the flat stay score",
+      "inputExample": "{\"n\":2,\"k\":3,\"stay_score\":[[1,1],[1,1],[1,1]],\"travel_score\":[[0,9],[9,0]]}",
+      "description": "Alternating cities each day collects the travel score, which dominates the stay scores.",
+      "testCriteria": "The trace must show the DP choosing travel on each transition and never a stay that loses ground.",
+      "patterns": [
+        "day-city-dp",
+        "transition-choice"
+      ]
+    },
+    {
+      "id": "str-stay-only",
+      "title": "Staying is best",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stay only",
+      "derivationTrace": "Strategy: zero travel scores force the DP to rely on stay scores alone",
+      "inputExample": "{\"n\":2,\"k\":2,\"stay_score\":[[1,2],[10,0]],\"travel_score\":[[0,0],[0,0]]}",
+      "description": "With no travel benefit, each day should use the stay score of the city where the traveller already is.",
+      "testCriteria": "The answer must follow the stay path; the trace should show travel options losing the comparison.",
+      "patterns": [
+        "day-city-dp",
+        "transition-choice"
+      ]
+    }
+  ]
+}

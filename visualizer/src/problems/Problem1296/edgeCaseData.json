@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1296",
+  "number": "1296",
+  "approaches": [
+    { "id": "main", "name": "Greedy smallest-first", "isMain": true }
+  ],
+  "tags": ["Length check", "Single group", "Repeated values", "Gap"],
+  "cases": [
+    {
+      "id": "req-length-check",
+      "title": "Length not divisible by k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length check",
+      "derivationTrace": "Requirement: every group has exactly k values, so the total count must be a multiple of k",
+      "inputExample": "{\"nums\":[1,2,3,4],\"k\":3}",
+      "description": "Four values cannot be split into groups of three, so no grouping search is needed.",
+      "testCriteria": "The length test fails at the start, the trace ends at once, and the answer is false.",
+      "patterns": ["divisibility-check", "early-exit"]
+    },
+    {
+      "id": "req-single-group",
+      "title": "One group is the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single group",
+      "derivationTrace": "Requirement: when the length equals k, the array is either one run or not a run",
+      "inputExample": "{\"nums\":[9,7,8],\"k\":3}",
+      "description": "The values are unsorted but form the run 7, 8, 9, so the greedy step takes them as one group.",
+      "testCriteria": "A single group starting at the smallest value takes all three values, and the answer is true.",
+      "patterns": ["greedy-choice", "sorted-runs"]
+    },
+    {
+      "id": "req-repeated-values",
+      "title": "Each copy needs its own run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated values",
+      "derivationTrace": "Requirement: a value may appear several times, and each copy belongs to some group",
+      "inputExample": "{\"nums\":[1,1,2,2,3,3,4,4],\"k\":4}",
+      "description": "Two identical runs of 1 to 4 must be taken one after the other, and the counts must go down together.",
+      "testCriteria": "The first run takes one copy of each value, the second run takes the remaining copies, and the answer is true.",
+      "patterns": ["greedy-choice", "count-map", "multiset-runs"]
+    },
+    {
+      "id": "strat-gap-in-run",
+      "title": "A missing value breaks the run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: the run starting at the smallest value needs every following value present, so one missing value is fatal",
+      "inputExample": "{\"nums\":[1,2,4,5,6,7],\"k\":3}",
+      "description": "The run that starts at 1 needs a 3, which is absent. The failure branch should fire on that value and stop the search.",
+      "testCriteria": "The trace reaches the missing value 3, shows fewer copies than needed, and returns false.",
+      "patterns": ["greedy-choice", "count-map", "gap-detection"]
+    }
+  ]
+}

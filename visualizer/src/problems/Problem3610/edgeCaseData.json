@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3610",
+  "number": "3610",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fewest-prime table over sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unreachable",
+    "Single Prime",
+    "Parity",
+    "Table"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Smallest target has no prime sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: 1 is below the smallest prime, so no multiset of primes reaches it",
+      "inputExample": "1",
+      "description": "The table has no route to the target, so the answer must come from the unreachable branch.",
+      "testCriteria": "The result reports that the target is impossible.",
+      "patterns": [
+        "dp-table",
+        "unreachable-state"
+      ]
+    },
+    {
+      "id": "req-prime",
+      "title": "Target is itself prime",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Prime",
+      "derivationTrace": "Requirement: one prime already equals the target",
+      "inputExample": "11",
+      "description": "The smallest count is one, so the table fill should reach the answer on the first prime.",
+      "testCriteria": "The count is one and the chosen prime is the target.",
+      "patterns": [
+        "dp-table"
+      ]
+    },
+    {
+      "id": "main-parity",
+      "title": "Odd target needs an odd prime",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: an odd sum of primes needs an odd number of odd primes, so 2 alone cannot finish",
+      "inputExample": "27",
+      "description": "Since 2 is the only even prime, an odd target forces the combination to include an odd prime.",
+      "testCriteria": "The table shows a multi-prime route and rejects a two-prime shortcut.",
+      "patterns": [
+        "dp-table",
+        "greedy-choice-rejected"
+      ]
+    },
+    {
+      "id": "main-even",
+      "title": "Even target from repeated 2",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: repeated 2 can build any even number that is at least 4",
+      "inputExample": "20",
+      "description": "Building an even sum from copies of 2 is a useful reference point for how the table fills.",
+      "testCriteria": "The table records a count that uses 2 more than once.",
+      "patterns": [
+        "dp-table"
+      ]
+    }
+  ]
+}

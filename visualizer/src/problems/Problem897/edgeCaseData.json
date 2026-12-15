@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem897",
+  "number": "897",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Inorder walk with relinking",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shape",
+    "Chain",
+    "Single node"
+  ],
+  "cases": [
+    {
+      "id": "req-right-chain",
+      "title": "Tree already a right chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape",
+      "derivationTrace": "Requirement: a tree that only leans right is already sorted in order",
+      "inputExample": "{\"val\":1,\"right\":{\"val\":2,\"right\":{\"val\":3}}}",
+      "description": "The inorder walk visits nodes in the same order they already link.",
+      "testCriteria": "The visual must keep the sequence and clear any left pointers that might appear.",
+      "patterns": [
+        "inorder-relink"
+      ]
+    },
+    {
+      "id": "str-left-chain",
+      "title": "Left-leaning tree reversed into right chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shape",
+      "derivationTrace": "Strategy: an inorder walk of a left chain reverses the depth order into a single right chain",
+      "inputExample": "{\"val\":3,\"left\":{\"val\":2,\"left\":{\"val\":1}}}",
+      "description": "Every left link must be removed and the values must be chained rightward in ascending order.",
+      "testCriteria": "The visual must end with no left pointers and a right chain in ascending value order.",
+      "patterns": [
+        "inorder-relink",
+        "pointer-clearing"
+      ]
+    },
+    {
+      "id": "req-single-node",
+      "title": "Single node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: one node is already the entire chain",
+      "inputExample": "{\"val\":5}",
+      "description": "No relinking changes anything beyond the terminal null.",
+      "testCriteria": "The visual must show one node whose right link is empty.",
+      "patterns": [
+        "trivial-chain"
+      ]
+    },
+    {
+      "id": "str-balanced",
+      "title": "Balanced tree with both subtrees",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shape",
+      "derivationTrace": "Strategy: the relinked order must interleave left and right subtrees by inorder position",
+      "inputExample": "{\"val\":4,\"left\":{\"val\":2,\"left\":{\"val\":1},\"right\":{\"val\":3}},\"right\":{\"val\":6}}",
+      "description": "Subtree contents must be spliced into the sorted chain in order, not kept as branches.",
+      "testCriteria": "The visual must show the full ascending chain and no remaining left branch.",
+      "patterns": [
+        "inorder-relink"
+      ]
+    }
+  ]
+}

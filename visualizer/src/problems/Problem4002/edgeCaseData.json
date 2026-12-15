@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4002",
+  "number": "4002",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binomial count minus all-odd splits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All ones",
+    "Single part",
+    "Parity gap",
+    "Odd subtraction"
+  ],
+  "cases": [
+    {
+      "id": "req-k-equals-n",
+      "title": "Every part must be one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All ones",
+      "derivationTrace": "Only the all-ones split exists, and its product is odd",
+      "inputExample": "{\"n\":4,\"k\":4}",
+      "description": "When k equals n, the only split is all ones, which has an odd product.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "only-split"
+      ]
+    },
+    {
+      "id": "req-single-part",
+      "title": "One part is the whole number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single part",
+      "derivationTrace": "The single part is n itself, which is even here",
+      "inputExample": "{\"n\":6,\"k\":1}",
+      "description": "With one part, the product is n, so its parity decides the answer.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "single-part"
+      ]
+    },
+    {
+      "id": "req-parity-gap",
+      "title": "Parts cannot all be odd",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity gap",
+      "derivationTrace": "When n minus k is odd, no split has all odd parts",
+      "inputExample": "{\"n\":5,\"k\":2}",
+      "description": "Odd parts sum to a value with the same parity as k, so an all-odd split is impossible.",
+      "testCriteria": "The answer must equal the total number of splits.",
+      "patterns": [
+        "no-odd-split"
+      ]
+    },
+    {
+      "id": "str-odd-subtraction",
+      "title": "Removing the all-odd splits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd subtraction",
+      "derivationTrace": "The all-odd splits are counted separately and then removed",
+      "inputExample": "{\"n\":7,\"k\":3}",
+      "description": "The main approach subtracts the odd-only count from the total count.",
+      "testCriteria": "The answer must match the total minus the all-odd count.",
+      "patterns": [
+        "complement-count",
+        "binomial"
+      ]
+    }
+  ]
+}

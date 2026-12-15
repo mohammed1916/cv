@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3548",
+  "number": "3548",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each cut with one removable cell",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Connectivity",
+    "Balanced"
+  ],
+  "cases": [
+    {
+      "id": "req-two-cells",
+      "title": "Two cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the smallest grid has two cells",
+      "inputExample": "{\"grid\":[[1,2]]}",
+      "description": "A vertical cut separates the two cells.",
+      "testCriteria": "The check uses the discount rule once.",
+      "patterns": [
+        "minimal-grid"
+      ]
+    },
+    {
+      "id": "strat-connectivity",
+      "title": "Removal must keep a section connected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Connectivity",
+      "derivationTrace": "A removable cell that splits its section does not count",
+      "inputExample": "{\"grid\":[[1,3],[2,2],[1,1]]}",
+      "description": "Only removals that keep the section connected are allowed.",
+      "testCriteria": "The solver rejects a removal that splits its section.",
+      "patterns": [
+        "connectivity-check",
+        "discount-cell"
+      ]
+    },
+    {
+      "id": "strat-balanced",
+      "title": "Already balanced",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Balanced",
+      "derivationTrace": "A straight cut with equal sums needs no discount",
+      "inputExample": "{\"grid\":[[1,1],[1,1]]}",
+      "description": "The horizontal cut is already equal.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "cut-check"
+      ]
+    },
+    {
+      "id": "strat-vertical",
+      "title": "Vertical cut with a discount",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Connectivity",
+      "derivationTrace": "The discount can apply on a vertical cut too",
+      "inputExample": "{\"grid\":[[1,9],[1,9],[2,2]]}",
+      "description": "The vertical cut needs one cell removed from one side.",
+      "testCriteria": "The solver checks both cut directions.",
+      "patterns": [
+        "cut-check",
+        "discount-cell",
+        "connectivity-check"
+      ]
+    }
+  ]
+}

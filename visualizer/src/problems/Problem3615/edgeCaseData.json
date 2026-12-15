@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3615",
+  "number": "3615",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bitmask DP over outer endpoints",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Cycle Guard",
+    "Labels"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single node is a palindrome path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: one node is a valid path of length one",
+      "inputExample": "{\"n\":1,\"edges\":[],\"label\":\"a\"}",
+      "description": "The smallest path is a single node, which is its own palindrome.",
+      "testCriteria": "The longest palindromic path has one node.",
+      "patterns": [
+        "bitmask-dp",
+        "palindrome-expand"
+      ]
+    },
+    {
+      "id": "req-simple",
+      "title": "Path must not repeat a node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle Guard",
+      "derivationTrace": "Requirement: a simple path cannot revisit a node, so a triangle gives no extra length",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,2],[2,0]],\"label\":\"aaa\"}",
+      "description": "Even with a cycle, the path must stop before reusing a node.",
+      "testCriteria": "The answer never counts a node twice.",
+      "patterns": [
+        "bitmask-dp",
+        "visited-mask"
+      ]
+    },
+    {
+      "id": "main-labels",
+      "title": "Mismatched outer labels",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Labels",
+      "derivationTrace": "Strategy: the two endpoints must carry the same letter before the state extends",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[2,3]],\"label\":\"abab\"}",
+      "description": "Adjacent expansion is blocked when the endpoint letters differ, so the DP must try other pairs.",
+      "testCriteria": "The trace rejects an expansion with unequal labels.",
+      "patterns": [
+        "bitmask-dp",
+        "palindrome-expand"
+      ]
+    }
+  ]
+}

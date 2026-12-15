@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4004",
+  "number": "4004",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shortest-route pushes around the circle",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Negative total",
+    "Already fine",
+    "Single person",
+    "Circular carry",
+    "Wrap around"
+  ],
+  "cases": [
+    {
+      "id": "req-negative-total",
+      "title": "Total balance is negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative total",
+      "derivationTrace": "A negative total can never be repaired",
+      "inputExample": "{\"balance\":[-1,0]}",
+      "description": "No transfers can create money, so the answer is impossible.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "impossible-total"
+      ]
+    },
+    {
+      "id": "req-already-fine",
+      "title": "Nobody is negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already fine",
+      "derivationTrace": "With no negative balance, no transfer is needed",
+      "inputExample": "{\"balance\":[2,0,1]}",
+      "description": "The starting state is already valid.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "no-op"
+      ]
+    },
+    {
+      "id": "req-single-person",
+      "title": "One person in the circle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single person",
+      "derivationTrace": "A single person has no neighbour to receive from",
+      "inputExample": "{\"balance\":[0]}",
+      "description": "The circle has one node, so no move changes anything.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "single-node"
+      ]
+    },
+    {
+      "id": "str-circular-carry",
+      "title": "Units carried across several edges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Circular carry",
+      "derivationTrace": "The shortage must be carried around the circle through several neighbours",
+      "inputExample": "{\"balance\":[-3,1,5,-2]}",
+      "description": "The main approach pushes units along the cheapest route from a supplier to each person in need.",
+      "testCriteria": "The answer must match the cheapest route cost in moves.",
+      "patterns": [
+        "shortest-route",
+        "flow-push"
+      ]
+    },
+    {
+      "id": "req-wrap-around",
+      "title": "Supply on the other side of the wrap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap around",
+      "derivationTrace": "The nearest supplier can sit across the wrap-around edge",
+      "inputExample": "{\"balance\":[4,-6,1,1]}",
+      "description": "The route from the last person back to the first is the cheaper one here.",
+      "testCriteria": "The answer must use the wrap-around edge when it is cheaper.",
+      "patterns": [
+        "circular-edge"
+      ]
+    }
+  ]
+}

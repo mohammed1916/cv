@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3890",
+  "number": "3890",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count pair sums of cubes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Repeated Sums",
+    "Small Limit"
+  ],
+  "cases": [
+    {
+      "id": "req-small",
+      "title": "The smallest limit has no qualifying sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small Limit",
+      "derivationTrace": "Requirement: two positive cubes need at least 2 and only small sums can appear",
+      "inputExample": "{\"n\":1}",
+      "description": "With a limit of 1 no pair of positive cubes fits, so the answer must be empty.",
+      "testCriteria": "The solver must report no integers at all.",
+      "patterns": [
+        "cube-pair-enumeration",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "req-boundary",
+      "title": "The limit is exactly a taxicab-style sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the limit is inclusive, so a sum equal to n must be counted",
+      "inputExample": "{\"n\":1729}",
+      "description": "The sum 1729 has two representations and sits exactly on the limit.",
+      "testCriteria": "Including the limit must add the boundary sum to the answer; the trace must show it counted.",
+      "patterns": [
+        "cube-pair-enumeration",
+        "inclusive-bound"
+      ]
+    },
+    {
+      "id": "strat-pairs",
+      "title": "Ordered pairs must not double count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Sums",
+      "derivationTrace": "Strategy: enumerate a at most b so each unordered pair is seen once",
+      "inputExample": "{\"n\":4200}",
+      "description": "Swapping a and b gives the same sum, so an ordered scan would wrongly report a second way.",
+      "testCriteria": "A sum reached by one unordered pair must not reach the two-way threshold.",
+      "patterns": [
+        "cube-pair-enumeration",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "req-just-below",
+      "title": "One below the boundary drops the sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: an integer needs both representations inside the limit",
+      "inputExample": "{\"n\":1728}",
+      "description": "Just below 1729, the second representation is out of range, so the count changes.",
+      "testCriteria": "The answer must differ from the n equal to 1729 case; check the trace for the cut-off pair.",
+      "patterns": [
+        "cube-pair-enumeration",
+        "inclusive-bound"
+      ]
+    }
+  ]
+}

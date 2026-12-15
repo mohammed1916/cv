@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3501",
+  "number": "3501",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Brute force per query substring",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single character",
+    "Whole string",
+    "No zero run",
+    "Multiple queries"
+  ],
+  "cases": [
+    {
+      "id": "req-single-char",
+      "title": "A one-character query",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single character",
+      "derivationTrace": "Requirement: a query of length one has no block to trade with neighbours",
+      "inputExample": "{\"s\":\"101\",\"queries\":[[1,1]]}",
+      "description": "The substring is a single character, so the trade rule yields no gain.",
+      "testCriteria": "The solver should show the substring with its padding and no valid trade.",
+      "patterns": [
+        "single-char-base"
+      ]
+    },
+    {
+      "id": "req-whole",
+      "title": "Query covers the full string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole string",
+      "derivationTrace": "Requirement: a query can span the whole string, so padding and interior trades both apply",
+      "inputExample": "{\"s\":\"0110\",\"queries\":[[0,3]]}",
+      "description": "The full-span query checks that the padding works at both ends at once.",
+      "testCriteria": "The solver should show the trade it chooses inside the full span.",
+      "patterns": [
+        "padding",
+        "brute-force-trade"
+      ]
+    },
+    {
+      "id": "str-no-zero",
+      "title": "Substring has no zero run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No zero run",
+      "derivationTrace": "Strategy: without a zero run the best change is zero, so the brute force must not invent a gain",
+      "inputExample": "{\"s\":\"1110111\",\"queries\":[[0,2]]}",
+      "description": "A block of ones with no zero neighbours gives nothing to convert.",
+      "testCriteria": "The solver should report no gain for the all-ones substring.",
+      "patterns": [
+        "brute-force-trade"
+      ]
+    },
+    {
+      "id": "str-multi",
+      "title": "Several queries on one string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple queries",
+      "derivationTrace": "Strategy: each query is solved on its own substring, so the answers are independent",
+      "inputExample": "{\"s\":\"0100101\",\"queries\":[[0,3],[2,6],[4,4]]}",
+      "description": "Overlapping queries must not share state, which checks the per-query reset.",
+      "testCriteria": "The solver should show a separate answer per query.",
+      "patterns": [
+        "per-query-reset"
+      ]
+    }
+  ]
+}

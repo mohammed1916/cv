@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem894",
+  "number": "894",
+  "approaches": [
+    { "id": "main", "name": "Recursive split with memo", "isMain": true }
+  ],
+  "tags": ["Parity", "Base", "Split", "Reuse"],
+  "cases": [
+    {
+      "id": "req-even-size",
+      "title": "An even node count has no full tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: every full binary tree has an odd number of nodes, so an even n admits none",
+      "inputExample": "6",
+      "description": "Each node has zero or two children, which forces the total node count to be odd.",
+      "testCriteria": "The answer must be an empty list of trees, matching the parity check in algorithm.js.",
+      "patterns": ["parity-check", "full-binary-tree"]
+    },
+    {
+      "id": "req-single-node",
+      "title": "The smallest tree is one leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base",
+      "derivationTrace": "Requirement: n equals one, so the only tree is a root with no children",
+      "inputExample": "1",
+      "description": "The base case of the split is a single node with no children.",
+      "testCriteria": "The answer must contain exactly one tree, and that tree must be a single node with no children.",
+      "patterns": ["base-case", "full-binary-tree"]
+    },
+    {
+      "id": "strat-odd-split",
+      "title": "Each split uses odd sizes that sum to n minus one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split",
+      "derivationTrace": "Strategy: the left and right subtree sizes are both odd and add up to n - 1",
+      "inputExample": "7",
+      "description": "For seven nodes the root splits the six remaining nodes into odd pairs, so every candidate split must pass the odd-size rule.",
+      "testCriteria": "Every returned tree must have 7 nodes, and each internal node must have either zero or two children.",
+      "patterns": ["recursive-split", "odd-subtree-sizes"]
+    },
+    {
+      "id": "strat-memo-reuse",
+      "title": "Smaller sizes are reused from the memo",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reuse",
+      "derivationTrace": "Strategy: the memo stores the trees of each smaller odd size, so many splits share them",
+      "inputExample": "9",
+      "description": "Several splits of nine nodes need the same subtree sizes, so the table must return the stored lists instead of rebuilding them.",
+      "testCriteria": "The result must have the same count as the number of full binary trees with 9 nodes computed by algorithm.js, and the memo output must show sizes reused rather than rebuilt.",
+      "patterns": ["memo-by-size", "recursive-split"]
+    }
+  ]
+}

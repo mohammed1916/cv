@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1702",
+  "number": "1702",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy shift of the last one to the far block",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No zero",
+    "Single zero",
+    "Ones before zeros",
+    "Block of zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-no-zero",
+      "title": "No zero means no change",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No zero",
+      "derivationTrace": "Requirement: no zero means no change",
+      "inputExample": "\"1111\"",
+      "description": "With no zero there is nothing to move, so the string must come back unchanged.",
+      "testCriteria": "The visual must show no operation applied.",
+      "patterns": [
+        "greedy-zero-shift"
+      ]
+    },
+    {
+      "id": "req-single-zero",
+      "title": "One zero at the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single zero",
+      "derivationTrace": "Requirement: one zero at the end",
+      "inputExample": "\"1011\"",
+      "description": "A single zero is already the best position for the pattern, which tests the simplest case.",
+      "testCriteria": "The answer must match the solver output and the trace must show the zero block count is one.",
+      "patterns": [
+        "greedy-zero-shift"
+      ]
+    },
+    {
+      "id": "strategy-ones-before-zeros",
+      "title": "Ones before a block of zeros",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ones before zeros",
+      "derivationTrace": "Strategy: ones before a block of zeros",
+      "inputExample": "\"1001\"",
+      "description": "The first zero determines where the block of ones can end, so the test checks the position arithmetic.",
+      "testCriteria": "The trace must show the block position computed from the first zero and the zero count.",
+      "patterns": [
+        "greedy-zero-shift",
+        "index-arithmetic"
+      ]
+    },
+    {
+      "id": "strategy-leading-block",
+      "title": "Leading block of zeros",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Block of zeros",
+      "derivationTrace": "Strategy: leading block of zeros",
+      "inputExample": "\"0001000\"",
+      "description": "A long leading block must be folded into one zero at the far right, which tests the block placement.",
+      "testCriteria": "The visual must show the block of zeros collapse into one zero after the ones.",
+      "patterns": [
+        "greedy-zero-shift"
+      ]
+    },
+    {
+      "id": "req-length-one",
+      "title": "A single character string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single zero",
+      "derivationTrace": "Requirement: a single character string",
+      "inputExample": "\"0\"",
+      "description": "A string of length one has nothing to combine and must come back as it is.",
+      "testCriteria": "The answer must equal the input.",
+      "patterns": [
+        "greedy-zero-shift"
+      ]
+    }
+  ]
+}

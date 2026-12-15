@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2703",
+  "number": "2703",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count the rest parameter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Explicit undefined",
+    "Nested values",
+    "Limit"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "No arguments",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: a call can pass nothing",
+      "inputExample": "{\"args\":[]}",
+      "description": "The count of an empty argument list is the baseline.",
+      "testCriteria": "The count is zero and no argument is read.",
+      "patterns": [
+        "rest-parameters",
+        "base-case-leaf"
+      ]
+    },
+    {
+      "id": "req-explicit-undefined",
+      "title": "Explicit undefined counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Explicit undefined",
+      "derivationTrace": "Requirement: an explicit undefined still takes an argument slot",
+      "inputExample": "{\"args\":[null,null]}",
+      "description": "null in the input stands for an explicit undefined argument, and it still counts.",
+      "testCriteria": "Both explicit undefined values are counted.",
+      "patterns": [
+        "rest-parameters",
+        "explicit-undefined"
+      ]
+    },
+    {
+      "id": "req-nested",
+      "title": "Nested values count once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested values",
+      "derivationTrace": "Requirement: an array or object argument is one argument, not many",
+      "inputExample": "{\"args\":[[1,2],{\"a\":1},\"x\"]}",
+      "description": "Each top-level argument counts once even when it holds other values.",
+      "testCriteria": "The count is the number of top-level arguments and the contents are not counted.",
+      "patterns": [
+        "rest-parameters"
+      ]
+    },
+    {
+      "id": "strat-falsy",
+      "title": "Falsy values still count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limit",
+      "derivationTrace": "Strategy: the count must not skip falsy values such as 0, false or empty string",
+      "inputExample": "{\"args\":[0,false,\"\",null]}",
+      "description": "Zero, false, an empty string and undefined all occupy argument positions and must each add one.",
+      "testCriteria": "Every argument adds one to the count regardless of its truth value.",
+      "patterns": [
+        "rest-parameters",
+        "falsy-values"
+      ]
+    }
+  ]
+}

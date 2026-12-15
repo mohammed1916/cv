@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem342",
+  "number": "342",
+  "approaches": [
+    { "id": "main", "name": "Single bit at an even index", "isMain": true }
+  ],
+  "tags": ["Zero", "Negative", "Wrong bit", "Even bit"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero is not a power of four",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: powers of four are positive, and zero has no set bit",
+      "inputExample": "0",
+      "description": "Zero is excluded before any bit test runs.",
+      "testCriteria": "The solver returns false.",
+      "patterns": ["bit-mask", "positive-guard"]
+    },
+    {
+      "id": "req-negative",
+      "title": "A negative number is rejected",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: the value must be positive, even when its magnitude is a power of four",
+      "inputExample": "-16",
+      "description": "The magnitude is a power of four, but the sign makes the number invalid.",
+      "testCriteria": "The solver returns false.",
+      "patterns": ["bit-mask", "positive-guard"]
+    },
+    {
+      "id": "req-wrong-bit",
+      "title": "A power of two at an odd index is rejected",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrong bit",
+      "derivationTrace": "Requirement: a power of four has its single set bit at an even position",
+      "inputExample": "8",
+      "description": "Eight is a power of two, but its set bit sits at an odd index.",
+      "testCriteria": "The solver returns false.",
+      "patterns": ["bit-mask", "power-of-two-check"]
+    },
+    {
+      "id": "strat-even-bit",
+      "title": "A high even bit is accepted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even bit",
+      "derivationTrace": "Strategy: the mask 0x55555555 keeps only even bit positions, so a high even bit still passes",
+      "inputExample": "64",
+      "description": "Sixty-four is four cubed, and its set bit is at an even index, so the mask must keep it.",
+      "testCriteria": "The solver returns true, and the trace shows the masked result is non-zero.",
+      "patterns": ["bit-mask", "power-of-two-check"]
+    }
+  ]
+}

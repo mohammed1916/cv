@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2906",
+  "number": "2906",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix and suffix products",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Modulus edge",
+    "Shape"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A single cell has an empty product",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: with one cell there are no other cells, so the product of the others is the empty product one",
+      "inputExample": "{\"grid\":[[7]]}",
+      "description": "The only cell gets the empty product, not zero.",
+      "testCriteria": "The trace shows the prefix and suffix both empty for the one cell and the result set to one.",
+      "patterns": [
+        "prefix-suffix-products",
+        "empty-product"
+      ]
+    },
+    {
+      "id": "req-modulus-multiple",
+      "title": "A value that is a multiple of the modulus",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulus edge",
+      "derivationTrace": "Requirement: the modulus is 12345, so a cell with that value contributes zero to every product that includes it",
+      "inputExample": "{\"grid\":[[1,12345],[2,3]]}",
+      "description": "The cell equal to the modulus wipes out every other cell in its product, which tests the mod step.",
+      "testCriteria": "The trace shows zeros for cells whose product includes the modulus cell and the other cells equal to a product of the rest.",
+      "patterns": [
+        "prefix-suffix-products",
+        "modular-arithmetic"
+      ]
+    },
+    {
+      "id": "strat-shape",
+      "title": "The flattened order maps back to rows and columns",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shape",
+      "derivationTrace": "Strategy: flatten the grid row by row, compute prefix and suffix products on the flat list, then map each index back to its row and column",
+      "inputExample": "{\"grid\":[[1,2,3],[4,5,6]]}",
+      "description": "Flattening lets one pass handle every cell, and the index arithmetic must be correct across row boundaries.",
+      "testCriteria": "The trace writes each cell result to its own row and column and shows the flat index advancing across the row break.",
+      "patterns": [
+        "prefix-suffix-products",
+        "flatten-index"
+      ]
+    }
+  ]
+}

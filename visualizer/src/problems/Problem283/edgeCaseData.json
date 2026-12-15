@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem283",
+  "number": "283",
+  "approaches": [
+    { "id": "main", "name": "Write pointer with swaps", "isMain": true }
+  ],
+  "tags": ["All zeros", "No zeros", "Single element", "Relative order", "Negative values"],
+  "cases": [
+    {
+      "id": "req-all-zeros",
+      "title": "Nothing but zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All zeros",
+      "derivationTrace": "Requirement: the array can contain only zeros, so the write pointer never advances",
+      "inputExample": "[0,0,0]",
+      "description": "No non-zero value exists to move, so the array must stay as it is.",
+      "testCriteria": "The result must still be three zeros.",
+      "patterns": ["two-pointers-write-index"]
+    },
+    {
+      "id": "req-no-zeros",
+      "title": "No zeros to move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No zeros",
+      "derivationTrace": "Requirement: the array can contain no zero, so every value is swapped onto itself",
+      "inputExample": "[5,6,7]",
+      "description": "Each value is already in its final slot, so the order must not change.",
+      "testCriteria": "The result must be 5, 6, 7 in that order.",
+      "patterns": ["two-pointers-write-index"]
+    },
+    {
+      "id": "req-single-element",
+      "title": "One zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the array can have length one",
+      "inputExample": "[0]",
+      "description": "The lone zero is already at the tail, so there is nothing to swap.",
+      "testCriteria": "The result must be [0].",
+      "patterns": ["two-pointers-write-index"]
+    },
+    {
+      "id": "str-relative-order",
+      "title": "Non-zero values keep their order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Relative order",
+      "derivationTrace": "Strategy: the write pointer only moves forward, so non-zero values keep their original sequence",
+      "inputExample": "[4,0,0,0,2,0,9]",
+      "description": "Several zeros sit between non-zero values, so each non-zero must move past them without reordering.",
+      "testCriteria": "The non-zero values must appear as 4, 2, 9 in that order, followed by zeros.",
+      "patterns": ["two-pointers-write-index", "stable-partition"]
+    },
+    {
+      "id": "req-negative-values",
+      "title": "Negative values are not zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: only the value 0 counts as zero, so negative numbers must be kept",
+      "inputExample": "[-1,0,-2,0,3]",
+      "description": "The test is for zero alone; negative values are non-zero and must move forward like positive ones.",
+      "testCriteria": "The result must keep -1, -2 and 3 in order, followed by the zeros.",
+      "patterns": ["two-pointers-write-index"]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem724",
+  "number": "724",
+  "approaches": [
+    { "id": "main", "name": "Prefix sums", "isMain": true }
+  ],
+  "tags": ["No pivot", "Pivot at edge", "Negative values"],
+  "cases": [
+    {
+      "id": "req-no-pivot",
+      "title": "No index balances the two sides",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No pivot",
+      "derivationTrace": "Requirement: the sums must match at some index, so an increasing list with no balance has no answer",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "The left sum never equals the right sum at any index.",
+      "testCriteria": "The solver must return the no-pivot sentinel.",
+      "patterns": ["prefix-sum", "boundary-values"]
+    },
+    {
+      "id": "req-pivot-at-start",
+      "title": "All zeros make every index a pivot",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pivot at edge",
+      "derivationTrace": "Requirement: the leftmost balanced index is wanted, so a list where index zero already balances must return zero",
+      "inputExample": "{\"nums\":[0,0,0]}",
+      "description": "Every index balances, so the rule about the leftmost answer decides the result.",
+      "testCriteria": "The solver returns index zero, the leftmost balanced position.",
+      "patterns": ["prefix-sum", "boundary-values"]
+    },
+    {
+      "id": "str-negative-balance",
+      "title": "Negative values change the running sums",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: the running left sum can fall, so the comparison has to use signed sums rather than assuming the sum only grows",
+      "inputExample": "{\"nums\":[-4,2,5,-3,0]}",
+      "description": "Negative entries move the left and right sums in both directions, which tests the signed comparison.",
+      "testCriteria": "The solver compares signed sums at each index and reports whichever index first balances, or the sentinel when none does.",
+      "patterns": ["prefix-sum", "running-total"]
+    }
+  ]
+}

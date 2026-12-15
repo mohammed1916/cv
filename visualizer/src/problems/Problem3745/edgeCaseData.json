@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3745",
+  "number": "3745",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pick the subtracted index, then the two largest other values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum length",
+    "Negatives",
+    "Subtract choice",
+    "Duplicate maxima",
+    "Negative subtrahend"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "Exactly three values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: three indices must be chosen, so the array has exactly one triple",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "With three values, there is one order to choose from.",
+      "testCriteria": "The solver must return the expression for the only triple.",
+      "patterns": [
+        "exchange-choice",
+        "boundary-small"
+      ]
+    },
+    {
+      "id": "req-negative-values",
+      "title": "All values negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: values can be negative, which changes which pair is largest",
+      "inputExample": "{\"nums\":[-20,-20,-20]}",
+      "description": "Every term is the same, so the expression is the same for each choice.",
+      "testCriteria": "The solver must handle repeated negative values.",
+      "patterns": [
+        "exchange-choice",
+        "bounds"
+      ]
+    },
+    {
+      "id": "strat-subtract-choice",
+      "title": "Subtracted index matters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subtract choice",
+      "derivationTrace": "Strategy: the subtracted element should be the smallest, but the two largest others depend on it",
+      "inputExample": "{\"nums\":[10,20,-15,5]}",
+      "description": "Removing the subtracted element changes which two values are available as the largest others.",
+      "testCriteria": "The solver must try each subtracted index and keep the best.",
+      "patterns": [
+        "exchange-choice",
+        "best-pair-excluding-index"
+      ]
+    },
+    {
+      "id": "req-duplicate-maxima",
+      "title": "Several equal maxima",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate maxima",
+      "derivationTrace": "Requirement: the largest value may repeat, so the two largest others may be equal",
+      "inputExample": "{\"nums\":[7,7,1,7]}",
+      "description": "Equal maxima mean several choices give the same pair.",
+      "testCriteria": "The solver must still choose a valid pair of distinct indices.",
+      "patterns": [
+        "best-pair-excluding-index",
+        "ties"
+      ]
+    },
+    {
+      "id": "strat-negative-subtrahend",
+      "title": "Negative value subtracted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative subtrahend",
+      "derivationTrace": "Strategy: subtracting a negative value adds to the expression, so a negative index can be the best choice",
+      "inputExample": "{\"nums\":[5,-20,6,8]}",
+      "description": "Subtracting the smallest value can raise the total when it is negative.",
+      "testCriteria": "The solver must consider a negative subtrahend.",
+      "patterns": [
+        "exchange-choice",
+        "best-pair-excluding-index"
+      ]
+    }
+  ]
+}

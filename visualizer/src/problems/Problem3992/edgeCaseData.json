@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3992",
+  "number": "3992",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Move y letters to the front",
+      "isMain": true
+    },
+    {
+      "id": "stable-sort-by-letter",
+      "name": "Stable sort with a letter key"
+    },
+    {
+      "id": "swap-partition",
+      "name": "In-place swap partition"
+    }
+  ],
+  "tags": [
+    "Absent",
+    "Only y",
+    "Single letter",
+    "Interleaved"
+  ],
+  "cases": [
+    {
+      "id": "req-no-y",
+      "title": "The chosen letter never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absent",
+      "derivationTrace": "With no y present, the string keeps its order",
+      "inputExample": "{\"s\":\"abcab\",\"x\":\"a\",\"y\":\"z\"}",
+      "description": "If y is not in s, the rearrangement must return the original string.",
+      "testCriteria": "The result must equal s exactly.",
+      "patterns": [
+        "unchanged-order"
+      ]
+    },
+    {
+      "id": "req-only-y",
+      "title": "Every letter is y",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Only y",
+      "derivationTrace": "When all letters are y, moving them changes nothing",
+      "inputExample": "{\"s\":\"bbbb\",\"x\":\"a\",\"y\":\"b\"}",
+      "description": "The front group is the whole string, so the output is the same string.",
+      "testCriteria": "The result must equal s.",
+      "patterns": [
+        "all-same-letter"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One letter string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "A single letter cannot be reordered",
+      "inputExample": "{\"s\":\"q\",\"x\":\"q\",\"y\":\"r\"}",
+      "description": "Length one is the smallest input, and the result must match it.",
+      "testCriteria": "The result must be the single letter.",
+      "patterns": [
+        "minimum-length"
+      ]
+    },
+    {
+      "id": "str-interleaved-main",
+      "title": "Interleaved y and other letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interleaved",
+      "derivationTrace": "Every second letter is y, so the front group collects them all",
+      "inputExample": "{\"s\":\"xyxyxy\",\"x\":\"x\",\"y\":\"y\"}",
+      "description": "The main approach gathers y letters first while keeping the rest in order.",
+      "testCriteria": "The result must put all y letters before every other letter.",
+      "patterns": [
+        "stable-partition"
+      ]
+    },
+    {
+      "id": "str-swap-alt",
+      "title": "Swap partition on a mixed string",
+      "origin": "strategy",
+      "approach": "swap-partition",
+      "tag": "Interleaved",
+      "derivationTrace": "Swaps move each y to the front without a second list",
+      "inputExample": "{\"s\":\"axbyyxc\",\"x\":\"x\",\"y\":\"y\"}",
+      "description": "The in-place alternative must give the same arrangement as the main approach.",
+      "testCriteria": "The output must match the main approach exactly.",
+      "patterns": [
+        "in-place-partition"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1210",
+  "number": "1210",
+  "approaches": [
+    { "id": "main", "name": "Breadth-first search over snake positions", "isMain": true }
+  ],
+  "tags": ["Minimal grid", "Blocked cells", "Rotation"],
+  "cases": [
+    {
+      "id": "req-two-by-two",
+      "title": "The smallest open board needs one move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimal grid",
+      "derivationTrace": "Requirement: the grid is at least 2 by 2, so the smallest case is a fully open board",
+      "inputExample": "{\"grid\":[[0,0],[0,0]]}",
+      "description": "The snake starts lying across the top row and the target is the bottom row, so a single downward move is enough.",
+      "testCriteria": "The solver must find one move and show the snake dropping down, not rotating.",
+      "patterns": ["bfs-state", "snake-orientation"]
+    },
+    {
+      "id": "strat-detour-around-wall",
+      "title": "A blocked cell forces a route through the top-right",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocked cells",
+      "derivationTrace": "Strategy: the breadth-first search must find the route that avoids the wall, not just the straight one",
+      "inputExample": "{\"grid\":[[0,0,0],[1,0,0],[0,0,0]]}",
+      "description": "The blocked cell under the start stops a straight drop, so the snake has to slide right first and then move down.",
+      "testCriteria": "The visited states must avoid the blocked cell, and the path must include a sideways move before the first drop.",
+      "patterns": ["bfs-state", "obstacle-detour"]
+    },
+    {
+      "id": "strat-rotation-needed",
+      "title": "Only a rotation opens the way",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rotation",
+      "derivationTrace": "Strategy: a rotation is a state change with its own cost, so the search must include it",
+      "inputExample": "{\"grid\":[[0,0,1],[0,0,0],[0,0,0]]}",
+      "description": "The start is lying flat, and the neighbouring cells allow a downward move only when the snake also changes orientation at the corner.",
+      "testCriteria": "The solver must record rotation states, and the move count must come from the breadth-first distances in algorithm.js.",
+      "patterns": ["bfs-state", "snake-orientation"]
+    }
+  ]
+}

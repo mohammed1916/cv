@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2940",
+  "number": "2940",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack with binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same index",
+    "Unreachable",
+    "Reversed"
+  ],
+  "cases": [
+    {
+      "id": "req-same-index",
+      "title": "Both query positions are the same building",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same index",
+      "derivationTrace": "Two people at one building meet there immediately",
+      "inputExample": "{\"heights\":[3,1,4],\"queries\":[[2,2]]}",
+      "description": "Checks that a same-index query returns that index.",
+      "testCriteria": "Solver returns the building at index 2.",
+      "patterns": [
+        "monotonic-stack",
+        "same-index"
+      ]
+    },
+    {
+      "id": "strat-no-taller",
+      "title": "No taller building to the right",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unreachable",
+      "derivationTrace": "When no building is taller than both starts, the pair cannot meet",
+      "inputExample": "{\"heights\":[4,4,4],\"queries\":[[0,2]]}",
+      "description": "Tests the not-found branch of the stack search.",
+      "testCriteria": "Solver returns the not-found result for this query.",
+      "patterns": [
+        "monotonic-stack",
+        "not-found"
+      ]
+    },
+    {
+      "id": "strat-taller-later",
+      "title": "A taller building appears later",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unreachable",
+      "derivationTrace": "The leftmost meeting point is the first building after the later start that is taller than both heights",
+      "inputExample": "{\"heights\":[2,5,1,6,3],\"queries\":[[0,4],[1,2]]}",
+      "description": "Tests the search from the later start through a mix of heights.",
+      "testCriteria": "Solver answers both queries with their leftmost meeting buildings.",
+      "patterns": [
+        "monotonic-stack",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-reversed-pair",
+      "title": "Query given with the larger index first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reversed",
+      "derivationTrace": "The pair is unordered, so the solver must sort it before scanning",
+      "inputExample": "{\"heights\":[1,3,2,5],\"queries\":[[3,0]]}",
+      "description": "Checks that a reversed pair gives the same answer as the sorted pair.",
+      "testCriteria": "Solver answer matches the answer for [0,3].",
+      "patterns": [
+        "monotonic-stack",
+        "pair-order"
+      ]
+    }
+  ]
+}

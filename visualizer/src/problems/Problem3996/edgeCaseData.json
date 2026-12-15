@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3996",
+  "number": "3996",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Colour parity of the squares",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same square",
+    "Odd colour",
+    "Same colour",
+    "Colour split"
+  ],
+  "cases": [
+    {
+      "id": "req-same-square",
+      "title": "Start and target are the same square",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same square",
+      "derivationTrace": "The zero-move walk is even, so the answer is true",
+      "inputExample": "{\"start\":[0,0],\"target\":[0,0]}",
+      "description": "Zero moves is an even number, which the parity check must accept.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "zero-moves"
+      ]
+    },
+    {
+      "id": "req-adjacent",
+      "title": "Neighbouring squares of opposite colour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd colour",
+      "derivationTrace": "Moving one column changes the colour, so every route is odd",
+      "inputExample": "{\"start\":[0,0],\"target\":[0,1]}",
+      "description": "Adjacent squares differ in colour, which forces an odd move count.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "colour-flip"
+      ]
+    },
+    {
+      "id": "req-corners",
+      "title": "Opposite corners share a colour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same colour",
+      "derivationTrace": "Both corners have an even row plus column sum",
+      "inputExample": "{\"start\":[0,0],\"target\":[7,7]}",
+      "description": "Opposite corners share colour, so an even walk exists.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "corner-pair"
+      ]
+    },
+    {
+      "id": "req-off-diagonal",
+      "title": "Odd sums on both squares",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same colour",
+      "derivationTrace": "Both squares have odd row plus column sums, so they match",
+      "inputExample": "{\"start\":[0,1],\"target\":[7,6]}",
+      "description": "Shifted squares with matching colour stress the modulo check.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "modulo-check"
+      ]
+    },
+    {
+      "id": "str-colour-split",
+      "title": "Colours differ on a general pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Colour split",
+      "derivationTrace": "The start has an even sum and the target has an odd sum",
+      "inputExample": "{\"start\":[3,4],\"target\":[2,2]}",
+      "description": "The parity of the start and target sums decides the answer.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "parity-invariant"
+      ]
+    }
+  ]
+}

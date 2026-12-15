@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3035",
+  "number": "3035",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count letter pairs, then take the shortest words first",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unpairable Word",
+    "Single Letters",
+    "Shortest First",
+    "Odd Counts"
+  ],
+  "cases": [
+    {
+      "id": "req-unpairable",
+      "title": "One word that cannot be paired",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unpairable Word",
+      "derivationTrace": "Requirement: a palindrome of length three needs one repeated letter",
+      "inputExample": "[\"abc\"]",
+      "description": "The word has no repeated letters, so no palindrome of its length can be formed.",
+      "testCriteria": "The solver must report that the word cannot be used.",
+      "patterns": [
+        "pair-count",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-singles",
+      "title": "Single-letter words need no pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Letters",
+      "derivationTrace": "Strategy: a length-one word needs zero pairs, so it fits whenever a letter is left",
+      "inputExample": "[\"a\",\"a\",\"b\"]",
+      "description": "Several length-one words each use one letter and no pairs.",
+      "testCriteria": "The solver must count each single-letter word that fits the letter total.",
+      "patterns": [
+        "pair-count",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-shortest",
+      "title": "Taking the shortest word first limits the longer one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shortest First",
+      "derivationTrace": "Strategy: sort lengths ascending, then stop when letters or pairs run out",
+      "inputExample": "[\"aabb\",\"cc\"]",
+      "description": "The longer word would use the remaining letters if taken first, so the greedy order matters.",
+      "testCriteria": "The solver must take words in ascending length order and stop at the first that does not fit.",
+      "patterns": [
+        "greedy-choice",
+        "sorted-lengths"
+      ]
+    },
+    {
+      "id": "str-odd",
+      "title": "Odd counts leave a centre letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Counts",
+      "derivationTrace": "Strategy: a letter with an odd count contributes its floor half to pairs",
+      "inputExample": "[\"aaa\",\"bbb\"]",
+      "description": "Each letter has an odd count, so one copy per letter is left over.",
+      "testCriteria": "The solver must count pairs with floor division, not the raw counts.",
+      "patterns": [
+        "pair-count",
+        "floor-division"
+      ]
+    }
+  ]
+}

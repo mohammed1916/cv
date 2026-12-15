@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2141",
+  "number": "2141",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on runtime",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single computer",
+    "Capped batteries",
+    "Uneven batteries"
+  ],
+  "cases": [
+    {
+      "id": "req-one-pc",
+      "title": "One computer runs on the total energy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single computer",
+      "derivationTrace": "Requirement: with n equal to one, the answer is the sum of the batteries",
+      "inputExample": "{\"n\":1,\"batteries\":[4,2,3]}",
+      "description": "Every battery can contribute fully, so the sum is the runtime.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-cap",
+      "title": "A huge battery is capped by the target runtime",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Capped batteries",
+      "derivationTrace": "Requirement: one battery cannot power two computers at once",
+      "inputExample": "{\"n\":2,\"batteries\":[100,1,1]}",
+      "description": "The oversized battery contributes only up to the runtime, so the answer is limited.",
+      "testCriteria": "Output is bounded by the energy each computer can take.",
+      "patterns": [
+        "binary-search-answer",
+        "capped-sum"
+      ]
+    },
+    {
+      "id": "str-uneven",
+      "title": "Uneven batteries need the sum of capped contributions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uneven batteries",
+      "derivationTrace": "Strategy: the feasibility check sums min(battery, mid) over all batteries",
+      "inputExample": "{\"n\":3,\"batteries\":[5,1,1,1,8]}",
+      "description": "Several different battery sizes test that the sum uses each battery's own cap.",
+      "testCriteria": "The search returns the largest runtime whose capped total reaches n times the runtime.",
+      "patterns": [
+        "binary-search-answer",
+        "capped-sum"
+      ]
+    }
+  ]
+}

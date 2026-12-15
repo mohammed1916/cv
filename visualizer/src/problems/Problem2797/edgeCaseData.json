@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2797",
+  "number": "2797",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Merge placeholder slots",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Placeholders",
+    "No Placeholders",
+    "Short Call",
+    "Falsy Values"
+  ],
+  "cases": [
+    {
+      "id": "req-no-placeholder",
+      "title": "Bound values come first, call values follow",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Placeholders",
+      "derivationTrace": "Requirement: with no placeholder the fixed arguments precede the later ones",
+      "inputExample": "{\"bound\":[1,2],\"call\":[3]}",
+      "description": "Nothing is left open, so the later argument is appended after the fixed ones.",
+      "testCriteria": "The target function receives the fixed arguments followed by the call argument.",
+      "patterns": [
+        "argument-merge",
+        "partial-application"
+      ]
+    },
+    {
+      "id": "strat-gap",
+      "title": "Placeholders keep their positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Placeholders",
+      "derivationTrace": "Strategy: each placeholder consumes the next call argument in place",
+      "inputExample": "{\"bound\":[\"_\",2,\"_\"],\"call\":[10,20]}",
+      "description": "The first and third slots are open. The fixed 2 stays in the middle.",
+      "testCriteria": "The target receives 10, then 2, then 20.",
+      "patterns": [
+        "placeholder-slots",
+        "partial-application"
+      ]
+    },
+    {
+      "id": "strat-short-call",
+      "title": "A missing call value fills the slot with undefined",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Short Call",
+      "derivationTrace": "Strategy: fewer call values than placeholders leaves some slots without input",
+      "inputExample": "{\"bound\":[\"_\",\"_\"],\"call\":[7]}",
+      "description": "Only one value arrives for two open slots, so the second slot has nothing to receive.",
+      "testCriteria": "The first slot receives 7 and the second slot is undefined.",
+      "patterns": [
+        "placeholder-slots",
+        "missing-argument"
+      ]
+    },
+    {
+      "id": "req-falsy",
+      "title": "Falsy values are real arguments",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Falsy Values",
+      "derivationTrace": "Requirement: null and 0 are values, not placeholders",
+      "inputExample": "{\"bound\":[null,\"_\"],\"call\":[0]}",
+      "description": "Null is a fixed argument and 0 is a call value. Neither should be skipped.",
+      "testCriteria": "The target receives null then 0.",
+      "patterns": [
+        "placeholder-slots",
+        "falsy-values"
+      ]
+    }
+  ]
+}

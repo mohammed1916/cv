@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem386",
+  "number": "386",
+  "approaches": [
+    { "id": "main", "name": "Depth-first over decimal prefixes", "isMain": true }
+  ],
+  "tags": ["Single Digit", "Power of Ten", "Boundary", "Deep Prefix"],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "The smallest bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: n can be 1, so only the root 1 is visited",
+      "inputExample": "1",
+      "description": "The only root in range is 1, and it has no children at or below the bound.",
+      "testCriteria": "The output is the single number 1.",
+      "patterns": ["lexicographic-dfs", "single-root"]
+    },
+    {
+      "id": "req-power-of-ten",
+      "title": "A bound that is a power of ten",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Power of Ten",
+      "derivationTrace": "Requirement: when n is 10 to a power, the chain of prefixes ends exactly at the bound",
+      "inputExample": "100",
+      "description": "The walk goes 1, 10, 100 down one chain, so the bound sits at the end of a prefix path.",
+      "testCriteria": "100 is included, and nothing above 100 is output.",
+      "patterns": ["lexicographic-dfs", "bound-equals-child"]
+    },
+    {
+      "id": "req-children-skipped",
+      "title": "Children above the bound are skipped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: a prefix can have children beyond n, which must be pruned",
+      "inputExample": "25",
+      "description": "The prefix 3 would have children 30 onward, all above 25, so that subtree is pruned at its root.",
+      "testCriteria": "No number above 25 appears, and 3 is output without its missing children.",
+      "patterns": ["lexicographic-dfs", "prune-above-bound"]
+    },
+    {
+      "id": "strat-deep-chain-first",
+      "title": "The first branch descends fully before a sibling",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep Prefix",
+      "derivationTrace": "Strategy: each visit tries child digit 0 first, so the walk goes deep before it moves to the next sibling",
+      "inputExample": "120",
+      "description": "After 1 the walk goes to 10, then 100, before 11 can appear, which is the lexicographic order of the strings.",
+      "testCriteria": "The order places 1, 10, 100, 101 and so on before 11, and no sibling is output before its deepest allowed child.",
+      "patterns": ["lexicographic-dfs", "depth-before-sibling"]
+    }
+  ]
+}

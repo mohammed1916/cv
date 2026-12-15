@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3696",
+  "number": "3696",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two anchor scans",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Equal",
+    "Ends"
+  ],
+  "cases": [
+    {
+      "id": "one",
+      "title": "A single word has no pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: with one word no pair of indices exists",
+      "inputExample": "[\"a\"]",
+      "description": "There is no second index, so the answer must be zero.",
+      "testCriteria": "The solver returns zero.",
+      "patterns": [
+        "anchor-scan"
+      ]
+    },
+    {
+      "id": "equal",
+      "title": "All words equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal",
+      "derivationTrace": "Requirement: no unequal pair exists when every word matches",
+      "inputExample": "[\"x\",\"x\",\"x\"]",
+      "description": "Both anchor scans find nothing, so the result stays zero.",
+      "testCriteria": "The right scan and left scan both report no match and the answer is zero.",
+      "patterns": [
+        "anchor-scan"
+      ]
+    },
+    {
+      "id": "ends",
+      "title": "Ends equal but the middle differs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ends",
+      "derivationTrace": "Strategy: when both anchors match each other, the best pair must come from an inner word",
+      "inputExample": "[\"p\",\"q\",\"p\"]",
+      "description": "The first and last words are equal, so the pair must use the middle word with one end.",
+      "testCriteria": "The trace shows the right scan skipping the last word and the pair found from the middle index.",
+      "patterns": [
+        "anchor-scan"
+      ]
+    }
+  ]
+}

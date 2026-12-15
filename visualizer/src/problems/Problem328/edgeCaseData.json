@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem328",
+  "number": "328",
+  "approaches": [
+    { "id": "two-interleaved-chains", "name": "Two interleaved chains", "isMain": true },
+    { "id": "copy-into-arrays", "name": "Copy values into two arrays", "isMain": false }
+  ],
+  "tags": ["Empty List", "Single Node", "Two Nodes", "Odd Length", "Even Length"],
+  "cases": [
+    {
+      "id": "req-empty-list",
+      "title": "An empty list stays empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty List",
+      "derivationTrace": "Requirement: the head can be null, so there are no nodes to relink",
+      "inputExample": "{\"values\": []}",
+      "description": "Nothing needs to move, and the odd and even chains are both empty.",
+      "testCriteria": "The output is an empty list.",
+      "patterns": ["list-rewire"]
+    },
+    {
+      "id": "req-single-node",
+      "title": "A single node has no even chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: the list can have one node, so the even chain is empty",
+      "inputExample": "{\"values\": [9]}",
+      "description": "The only node is odd-positioned and stays where it is.",
+      "testCriteria": "The output is [9].",
+      "patterns": ["odd-even-partition"]
+    },
+    {
+      "id": "req-two-nodes",
+      "title": "Two nodes keep their order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Nodes",
+      "derivationTrace": "Requirement: with two nodes, the first is odd and the second is even, so the order is unchanged",
+      "inputExample": "{\"values\": [4, 7]}",
+      "description": "The regrouping puts the odd-position node first, which is already the case.",
+      "testCriteria": "The output is [4, 7].",
+      "patterns": ["odd-even-partition"]
+    },
+    {
+      "id": "strat-odd-length",
+      "title": "An odd length ends with the last odd node linked to the even head",
+      "origin": "strategy",
+      "approach": "two-interleaved-chains",
+      "tag": "Odd Length",
+      "derivationTrace": "Strategy: the saved even head must be attached after the last odd node, which is at the end when the length is odd",
+      "inputExample": "{\"values\": [1, 2, 3, 4, 5]}",
+      "description": "The last node is odd-positioned, so the even chain must attach to it and the even chain must end with a null next.",
+      "testCriteria": "The output is 1, 3, 5, 2, 4 in that order.",
+      "patterns": ["two-chain-relink", "odd-even-partition"]
+    },
+    {
+      "id": "strat-even-length",
+      "title": "An even length ends with an even node",
+      "origin": "strategy",
+      "approach": "two-interleaved-chains",
+      "tag": "Even Length",
+      "derivationTrace": "Strategy: when the length is even, the walk must stop with the last odd node pointing at the saved even head",
+      "inputExample": "{\"values\": [1, 2, 3, 4]}",
+      "description": "The final even node is not followed by an odd node, so the loop condition must handle that end.",
+      "testCriteria": "The output is 1, 3, 2, 4 in that order.",
+      "patterns": ["two-chain-relink", "list-rewire"]
+    },
+    {
+      "id": "strat-alt-copy-arrays",
+      "title": "The copy baseline agrees on a longer even list",
+      "origin": "strategy",
+      "approach": "copy-into-arrays",
+      "tag": "Even Length",
+      "derivationTrace": "Strategy: the copy method collects odd and even values in two arrays, so it is a direct check for the relink method",
+      "inputExample": "{\"values\": [10, 20, 30, 40, 50, 60]}",
+      "description": "A longer even list shows that the two chains alternate correctly over several rounds.",
+      "testCriteria": "The output matches the two-chain relink method for the same input.",
+      "patterns": ["odd-even-partition", "brute-force-oracle"]
+    }
+  ]
+}

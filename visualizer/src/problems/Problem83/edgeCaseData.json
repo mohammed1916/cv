@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem83",
+  "number": "83",
+  "approaches": [
+    { "id": "main", "name": "One pass bypassing duplicates", "isMain": true }
+  ],
+  "tags": ["Empty", "All equal", "Unique", "Run in middle"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the list can have length zero",
+      "inputExample": "[]",
+      "description": "There is no node to compare, so the loop must not read a next pointer.",
+      "testCriteria": "Returns an empty list without error.",
+      "patterns": ["linked-list-scan", "empty-guard"]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "Every node has the same value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All equal",
+      "derivationTrace": "Requirement: all values can repeat, leaving one node",
+      "inputExample": "[5,5,5,5]",
+      "description": "Each comparison removes one successor, so the head is the only survivor.",
+      "testCriteria": "Returns a single node with the shared value.",
+      "patterns": ["linked-list-scan", "bypass-successor"]
+    },
+    {
+      "id": "req-already-unique",
+      "title": "No repeated values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unique",
+      "derivationTrace": "Requirement: a sorted list can have no duplicates at all",
+      "inputExample": "[-2,0,3]",
+      "description": "Every comparison fails, so current advances each time and no node is removed.",
+      "testCriteria": "Returns the list unchanged.",
+      "patterns": ["linked-list-scan", "advance-only"]
+    },
+    {
+      "id": "strat-run-in-middle",
+      "title": "Run of duplicates in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run in middle",
+      "derivationTrace": "Strategy: current stays on a node while its successor repeats its value",
+      "inputExample": "[-4,-4,-1,0,0,6,6]",
+      "description": "Two separate runs of repeated values are bypassed while current keeps its position until the run ends.",
+      "testCriteria": "Each value appears exactly once in the result, in the original order.",
+      "patterns": ["linked-list-scan", "stay-while-duplicate"]
+    }
+  ]
+}

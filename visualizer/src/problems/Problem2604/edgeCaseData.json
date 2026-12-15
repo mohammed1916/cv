@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2604",
+  "number": "2604",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on time with hen walks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero distance",
+    "No grains",
+    "Two-way walk",
+    "Stacked hens"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Grain under a hen",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero distance",
+      "derivationTrace": "Requirement: a hen standing on a grain eats it with no time spent",
+      "inputExample": "{\"hens\":[5],\"grains\":[5]}",
+      "description": "The hen already sits on the only grain.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-reach-interval"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No grains",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No grains",
+      "derivationTrace": "Requirement: an empty grain list needs no time",
+      "inputExample": "{\"hens\":[1],\"grains\":[]}",
+      "description": "There is nothing to eat.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "strat-two-way",
+      "title": "Hen walks both directions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two-way walk",
+      "derivationTrace": "Strategy: each hen reaches grains on both sides, and the time must cover the farther side",
+      "inputExample": "{\"hens\":[0,10],\"grains\":[3,4,6]}",
+      "description": "Grains lie between the two hens, so the walk direction decides which hen eats which grain.",
+      "testCriteria": "The answer must reflect the best split of grains.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-reach-interval"
+      ]
+    },
+    {
+      "id": "req-stacked",
+      "title": "Hens stacked on one position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stacked hens",
+      "derivationTrace": "Requirement: several hens can share a position, which is useful for covering a spread",
+      "inputExample": "{\"hens\":[4,4,4],\"grains\":[0,8,9]}",
+      "description": "Three hens start together and must spread to reach grains at both ends.",
+      "testCriteria": "The answer must treat stacked hens as separate walkers.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-reach-interval"
+      ]
+    }
+  ]
+}

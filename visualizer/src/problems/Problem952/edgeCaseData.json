@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem952",
+  "number": "952",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union numbers through prime factor owners",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Union Find",
+    "Factors",
+    "Components"
+  ],
+  "cases": [
+    {
+      "id": "req-prime",
+      "title": "Isolated primes form singleton groups",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Factors",
+      "derivationTrace": "Requirement: a prime with no shared factor above one stays alone",
+      "inputExample": "[2,3,5,7]",
+      "description": "Each prime has only itself as a factor, so no union should occur and every component has size one.",
+      "testCriteria": "Largest component must be one and no unions should be recorded between distinct primes.",
+      "patterns": "union-find"
+    },
+    {
+      "id": "strat-owner",
+      "title": "First owner represents a prime",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Factors",
+      "derivationTrace": "Strategy: the first number carrying a prime becomes its representative",
+      "inputExample": "[4,6,9,15]",
+      "description": "Later numbers that share a prime are unioned to the first owner of that prime.",
+      "testCriteria": "The visual must show each later number attached to the owner of its shared prime.",
+      "patterns": "prime-owner"
+    },
+    {
+      "id": "strat-chain",
+      "title": "Chains join through intermediate numbers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Factors",
+      "derivationTrace": "Strategy: transitive connections merge components",
+      "inputExample": "[6,10,15]",
+      "description": "Pairs 6-10 and 10-15 share factors; the chain must join all three into one component.",
+      "testCriteria": "Component size must count the whole chain, not only directly sharing pairs.",
+      "patterns": "transitive-union"
+    }
+  ]
+}

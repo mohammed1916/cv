@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2708",
+  "number": "2708",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair negatives by magnitude",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single negative",
+    "All zero",
+    "Odd negatives",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single negative must be chosen",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single negative",
+      "derivationTrace": "Requirement: a group must be non-empty, so a lone negative value must be taken",
+      "inputExample": "{\"nums\":[-7]}",
+      "description": "The only value is negative and a group cannot be empty.",
+      "testCriteria": "The chosen group is the single value.",
+      "patterns": [
+        "greedy-choice",
+        "base-case-leaf"
+      ]
+    },
+    {
+      "id": "req-zeros",
+      "title": "Only zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All zero",
+      "derivationTrace": "Requirement: zero values form a valid group",
+      "inputExample": "{\"nums\":[0,0]}",
+      "description": "Zeros change nothing about the group strength but must still be handled.",
+      "testCriteria": "The result reflects a group made of zeros.",
+      "patterns": [
+        "greedy-choice",
+        "zero-handling"
+      ]
+    },
+    {
+      "id": "req-odd-negatives",
+      "title": "Odd number of negatives",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd negatives",
+      "derivationTrace": "Requirement: one negative value is left out when the count is odd",
+      "inputExample": "{\"nums\":[-5,-3,-1,2]}",
+      "description": "Three negatives cannot all be paired, so one must be excluded, and the choice of which one matters.",
+      "testCriteria": "The trace shows the pairing from largest magnitude and which negative is excluded.",
+      "patterns": [
+        "greedy-choice",
+        "sign-pairing"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Positives plus paired negatives",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: keep every positive, pair negatives by magnitude, and drop a lone leftover negative",
+      "inputExample": "{\"nums\":[3,-1,0,-4,2]}",
+      "description": "Positives are always kept and negatives pair from the largest magnitude; zero is neutral.",
+      "testCriteria": "The trace shows the positives taken first and the negatives paired in magnitude order.",
+      "patterns": [
+        "greedy-choice",
+        "sign-pairing"
+      ]
+    }
+  ]
+}

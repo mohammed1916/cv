@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem491",
+  "number": "491",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking with a per-depth skip set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Backtracking",
+    "Duplicates",
+    "Subsequence",
+    "Constraints"
+  ],
+  "cases": [
+    {
+      "id": "strat-equal-extend",
+      "title": "Equal values extend a subsequence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the rule allows equal neighbours",
+      "inputExample": "[4,4,7]",
+      "description": "Equal neighbours form a nondecreasing step, so they may both be included.",
+      "testCriteria": "The visual accepts the equal pair and then extends it with the later larger value.",
+      "patterns": [
+        "non-decreasing-rule"
+      ]
+    },
+    {
+      "id": "strat-depth-skip",
+      "title": "Repeated value at the same depth is skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backtracking",
+      "derivationTrace": "Strategy: a fresh used set at each depth",
+      "inputExample": "[7,6,7,7]",
+      "description": "Two identical choices at the same depth would generate the same sequence twice.",
+      "testCriteria": "At one depth each distinct value is tried once, so no duplicate sequence is emitted.",
+      "patterns": [
+        "per-depth-used-set"
+      ]
+    },
+    {
+      "id": "req-strictly-decreasing",
+      "title": "Strictly decreasing array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Constraints",
+      "derivationTrace": "Requirement: a length-two subsequence must be nondecreasing",
+      "inputExample": "[5,4,3,2]",
+      "description": "No pair of values is in nondecreasing order.",
+      "testCriteria": "The output is empty and the visual explains why no branch succeeds.",
+      "patterns": [
+        "no-valid-result"
+      ]
+    },
+    {
+      "id": "req-singleton",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Constraints",
+      "derivationTrace": "Requirement: length two or more is required",
+      "inputExample": "[9]",
+      "description": "One value cannot form a qualifying subsequence.",
+      "testCriteria": "The output is empty.",
+      "patterns": [
+        "length-floor"
+      ]
+    },
+    {
+      "id": "req-negative-zero",
+      "title": "Negative values and zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Constraints",
+      "derivationTrace": "Requirement: ordering applies to signed values",
+      "inputExample": "[-2,0,-2,3]",
+      "description": "Negative and zero values follow the same comparison rule as positive ones.",
+      "testCriteria": "Each distinct result appears once, and equal negatives are handled by the same depth rule.",
+      "patterns": [
+        "signed-values"
+      ]
+    }
+  ]
+}

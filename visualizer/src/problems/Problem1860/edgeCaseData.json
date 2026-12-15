@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1860",
+  "number": "1860",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate the larger remaining bank",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tie Breaking",
+    "Exhaustion",
+    "Zero Start"
+  ],
+  "cases": [
+    {
+      "id": "strat-tie-first",
+      "title": "Equal banks charge the first bank",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Breaking",
+      "derivationTrace": "Ties go to bank one",
+      "inputExample": "[2,2]",
+      "description": "When the two banks hold the same amount, the rule gives the first bank the charge.",
+      "testCriteria": "The check must show the first bank being charged on the opening tie, and the later state must follow from that choice.",
+      "patterns": [
+        "simulation-greedy"
+      ]
+    },
+    {
+      "id": "strat-larger-second",
+      "title": "The larger second bank is charged first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Breaking",
+      "derivationTrace": "Charge the bank with more free memory",
+      "inputExample": "[1,7]",
+      "description": "The second bank is the larger one, so the first charge must come from it.",
+      "testCriteria": "The first charge must be taken from the second bank, even though the first bank is listed first.",
+      "patterns": [
+        "simulation-greedy"
+      ]
+    },
+    {
+      "id": "req-exact-empty",
+      "title": "An exact fit empties a bank and the next second fails",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exhaustion",
+      "derivationTrace": "Requirement: equality with the remaining amount succeeds",
+      "inputExample": "[3,0]",
+      "description": "A request that exactly consumes the remaining memory is still a success, and the following second cannot be served.",
+      "testCriteria": "The failing second and remaining capacities must show that the exact fit was accepted and the next request was refused.",
+      "patterns": [
+        "simulation-greedy"
+      ]
+    },
+    {
+      "id": "req-both-empty",
+      "title": "Empty banks fail at the first second",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Start",
+      "derivationTrace": "Requirement: stop when neither bank can serve the next request",
+      "inputExample": "[0,0]",
+      "description": "Neither bank can serve the first request, so the simulation stops before any charge.",
+      "testCriteria": "The failing second must be the first second, and both capacities must remain zero.",
+      "patterns": [
+        "simulation-greedy"
+      ]
+    }
+  ]
+}

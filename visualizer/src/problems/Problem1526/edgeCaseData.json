@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1526",
+  "number": "1526",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sum of rises",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Flat",
+    "Single bar",
+    "Valley",
+    "Staircase"
+  ],
+  "cases": [
+    {
+      "id": "req-flat",
+      "title": "A level line after the first value adds nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flat",
+      "derivationTrace": "Requirement: equal neighbours need no new increments",
+      "inputExample": "[3,3,3]",
+      "description": "Only the first rise from zero is paid for.",
+      "testCriteria": "The solver total equals the first height.",
+      "patterns": [
+        "sum-of-rises",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One bar costs its height",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bar",
+      "derivationTrace": "Requirement: from zero, the first bar needs its full height of increments",
+      "inputExample": "[4]",
+      "description": "With one bar, the total is that bar height.",
+      "testCriteria": "The solver returns the height.",
+      "patterns": [
+        "sum-of-rises",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-valley",
+      "title": "A rise after a valley pays again",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Valley",
+      "derivationTrace": "Requirement: a drop is free, but the following rise must be paid again from the lower height",
+      "inputExample": "[4,1,3,0,2]",
+      "description": "The valley lets earlier increments stop, so the later rise starts a new layer.",
+      "testCriteria": "The solver total adds each rise above the previous height.",
+      "patterns": [
+        "sum-of-rises",
+        "drop-free"
+      ]
+    },
+    {
+      "id": "strategy-staircase",
+      "title": "Each step pays only its difference",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Staircase",
+      "derivationTrace": "Strategy: the answer is the sum of positive differences between neighbours, with the first value counted from zero",
+      "inputExample": "[1,2,4,3,6]",
+      "description": "Steps up add the difference, while the drop to three costs nothing.",
+      "testCriteria": "The solver sums each positive step and ignores the drop.",
+      "patterns": [
+        "sum-of-rises",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

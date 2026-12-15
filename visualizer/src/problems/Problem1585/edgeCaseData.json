@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1585",
+  "number": "1585",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Earliest unused source position per digit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identical",
+    "Blocked",
+    "Digit order",
+    "Greedy match"
+  ],
+  "cases": [
+    {
+      "id": "req-same",
+      "title": "Identical strings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical",
+      "derivationTrace": "Requirement: t may equal s",
+      "inputExample": "{\"s\":\"1234\",\"t\":\"1234\"}",
+      "description": "No sort operation is needed to keep the same digits in order.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "greedy-match"
+      ]
+    },
+    {
+      "id": "req-blocked",
+      "title": "Target puts a larger digit first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked",
+      "derivationTrace": "Requirement: a smaller digit cannot move past a larger one",
+      "inputExample": "{\"s\":\"14\",\"t\":\"41\"}",
+      "description": "Sorting a substring can never move the 4 in front of the 1.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "blocked-digit-check"
+      ]
+    },
+    {
+      "id": "str-match",
+      "title": "Digits matched in order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit order",
+      "derivationTrace": "Strategy: for each target digit, take the earliest unused source digit",
+      "inputExample": "{\"s\":\"1932\",\"t\":\"1392\"}",
+      "description": "Each digit is matched left to right and no smaller digit is stuck behind it.",
+      "testCriteria": "The trace must show the chosen source position for each target digit.",
+      "patterns": [
+        "greedy-match",
+        "earliest-position"
+      ]
+    },
+    {
+      "id": "str-greedy",
+      "title": "Repeated digits with a blocker",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy match",
+      "derivationTrace": "Strategy: a repeated digit must not pass a smaller digit that is still unused",
+      "inputExample": "{\"s\":\"70134\",\"t\":\"70314\"}",
+      "description": "The check fails when a smaller digit lies between the chosen source positions.",
+      "testCriteria": "The trace must show the blocker that causes the decision.",
+      "patterns": [
+        "greedy-match",
+        "blocked-digit-check"
+      ]
+    }
+  ]
+}

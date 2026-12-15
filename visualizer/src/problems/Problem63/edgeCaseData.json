@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem63",
+  "number": "63",
+  "approaches": [
+    { "id": "main", "name": "Table with blocked zeros", "isMain": true }
+  ],
+  "tags": ["Blocked Start", "Blocked Finish", "Blocked Middle", "Single Cell"],
+  "cases": [
+    {
+      "id": "req-blocked-start",
+      "title": "The start cell is an obstacle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked Start",
+      "derivationTrace": "Requirement: the start cell can hold an obstacle, which leaves no route at all",
+      "inputExample": "{\"obstacleGrid\": [[1, 0], [0, 0]]}",
+      "description": "The start must contribute a count of zero, so every route built from it is zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["grid-dp", "blocked-cell-zero"]
+    },
+    {
+      "id": "req-blocked-finish",
+      "title": "The finish cell is an obstacle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked Finish",
+      "derivationTrace": "Requirement: the bottom-right cell can be blocked, so the table value there must be zero",
+      "inputExample": "{\"obstacleGrid\": [[0, 0], [0, 1]]}",
+      "description": "Routes can reach the cells above and to the left of the finish, but none may enter the finish itself.",
+      "testCriteria": "The answer is 0, even though the cells before the finish have routes.",
+      "patterns": ["grid-dp", "blocked-cell-zero"]
+    },
+    {
+      "id": "strat-blocked-middle",
+      "title": "An obstacle in the interior reroutes the table",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocked Middle",
+      "derivationTrace": "Forcing an interior cell to zero removes its routes from every cell that depends on it",
+      "inputExample": "{\"obstacleGrid\": [[0, 0, 0], [0, 1, 0], [0, 0, 0]]}",
+      "description": "The centre obstacle stops the routes that would pass through it, so the cells after it count only the routes that go around.",
+      "testCriteria": "The centre cell is 0 in the table, and the answer matches the solver.",
+      "patterns": ["grid-dp", "blocked-cell-zero"]
+    },
+    {
+      "id": "strat-single-open-cell",
+      "title": "A one-cell open grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Cell",
+      "derivationTrace": "A single open cell is both start and finish, so the table has one entry of one",
+      "inputExample": "{\"obstacleGrid\": [[0]]}",
+      "description": "The only cell is open, so it starts one empty route.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["grid-dp", "blocked-cell-zero"]
+    }
+  ]
+}

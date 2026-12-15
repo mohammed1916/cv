@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1078",
+  "number": "1078",
+  "approaches": [
+    { "id": "main", "name": "Scan three-word windows", "isMain": true }
+  ],
+  "tags": ["Overlap", "Last word", "Same words"],
+  "cases": [
+    {
+      "id": "req-no-following",
+      "title": "The phrase is at the very end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last word",
+      "derivationTrace": "Requirement: a word must follow the phrase, so a phrase at the end produces nothing",
+      "inputExample": "{\"text\": \"see the bird\", \"first\": \"the\", \"second\": \"bird\"}",
+      "description": "The phrase the bird is the last two words, so there is no third word to record.",
+      "testCriteria": "The result is empty.",
+      "patterns": ["sliding-window", "phrase-match"]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "Overlapping phrase matches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: the window moves one word at a time, so matches that share a word are all found",
+      "inputExample": "{\"text\": \"x x x x\", \"first\": \"x\", \"second\": \"x\"}",
+      "description": "Each consecutive pair of x words is a match, and the windows overlap.",
+      "testCriteria": "The result lists x once for each match, in text order.",
+      "patterns": ["sliding-window", "phrase-match"]
+    },
+    {
+      "id": "req-same-word",
+      "title": "The two phrase words are identical",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same words",
+      "derivationTrace": "Requirement: the phrase may repeat one word, so both comparisons use the same value",
+      "inputExample": "{\"text\": \"red red blue\", \"first\": \"red\", \"second\": \"red\"}",
+      "description": "The first two words match the phrase red red, so the third word blue is recorded.",
+      "testCriteria": "The result is blue.",
+      "patterns": ["sliding-window", "phrase-match"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem812",
+  "number": "812",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try every triple with the shoelace formula",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Collinear",
+    "Triples",
+    "Sign",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-collinear",
+      "title": "Collinear points give zero area",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Collinear",
+      "derivationTrace": "Requirement: three points on one line form a degenerate triangle",
+      "inputExample": "[[0,0],[1,1],[2,2]]",
+      "description": "The shoelace value is zero for every triple here.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "degenerate-triangle",
+        "shoelace-formula"
+      ]
+    },
+    {
+      "id": "req-negative-coords",
+      "title": "Negative coordinates use absolute value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sign",
+      "derivationTrace": "Requirement: coordinates may be negative, so the signed sum must be taken in absolute value",
+      "inputExample": "[[-3,-1],[2,4],[-5,2]]",
+      "description": "The signed sum is negative for this triangle; the absolute value gives the area.",
+      "testCriteria": "The result must be the positive doubled area halved.",
+      "patterns": [
+        "shoelace-formula",
+        "absolute-value"
+      ]
+    },
+    {
+      "id": "str-single-triple",
+      "title": "Exactly three points leave one triple",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Triples",
+      "derivationTrace": "Strategy: with three points the brute-force loop tests only one triple",
+      "inputExample": "[[0,0],[4,0],[0,3]]",
+      "description": "The only triple is the whole input, so the maximum is that triangle.",
+      "testCriteria": "The answer must be 6.",
+      "patterns": [
+        "exhaustive-triples",
+        "shoelace-formula"
+      ]
+    },
+    {
+      "id": "req-coordinate-bounds",
+      "title": "Extreme coordinates give a large triangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: coordinates reach ±50, so the area must be computed without overflow concerns",
+      "inputExample": "[[-50,-50],[50,50],[50,-50]]",
+      "description": "A right triangle that spans the full grid gives the largest area in range.",
+      "testCriteria": "The answer must be 5000.",
+      "patterns": [
+        "shoelace-formula",
+        "bounds-check"
+      ]
+    }
+  ]
+}

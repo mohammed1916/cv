@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3094",
+  "number": "3094",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Probe each bit with common-bit counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "All ones",
+    "Single bit",
+    "Top bit"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Hidden value is zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the hidden value is any integer from 0 upward",
+      "inputExample": "0",
+      "description": "Every probe with a mask shows the same count of set bits, so no bit should be recovered as one.",
+      "testCriteria": "The recovered value must be zero.",
+      "patterns": [
+        "bit-probe"
+      ]
+    },
+    {
+      "id": "req-all-ones",
+      "title": "All thirty bits set",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All ones",
+      "derivationTrace": "Requirement: values use 30 bits",
+      "inputExample": "1073741823",
+      "description": "With every bit set, each probe shows a drop in set bits, which tests the opposite extreme.",
+      "testCriteria": "The recovered value must match all 30 bits.",
+      "patterns": [
+        "bit-probe",
+        "popcount"
+      ]
+    },
+    {
+      "id": "strat-top-bit",
+      "title": "Only the highest bit is set",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Top bit",
+      "derivationTrace": "Approach: compare the probe response with the baseline count",
+      "inputExample": "536870912",
+      "description": "A single high bit checks that probes for the top position are read correctly.",
+      "testCriteria": "The recovered answer has exactly that bit.",
+      "patterns": [
+        "bit-probe"
+      ]
+    },
+    {
+      "id": "req-mixed",
+      "title": "Mixed pattern of bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bit",
+      "derivationTrace": "Requirement: bits must be exact",
+      "inputExample": "778899",
+      "description": "A mixed number checks that both set and unset positions are recovered.",
+      "testCriteria": "Each bit position is recovered independently.",
+      "patterns": [
+        "bit-probe"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2569",
+  "number": "2569",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Lazy segment tree of ones",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Flip",
+    "Add",
+    "Range",
+    "Minimal"
+  ],
+  "cases": [
+    {
+      "id": "req-full-flip",
+      "title": "A flip that clears every one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flip",
+      "derivationTrace": "Requirement: A flip that clears every one",
+      "inputExample": "{\"nums1\":[1,1,1],\"nums2\":[2,4,5],\"queries\":[[1,0,2],[3,0,0]]}",
+      "description": "The whole array is ones, so one flip removes every contribution from nums2 and the sum drops to zero.",
+      "testCriteria": "After the flip the sum query must show no remaining contribution from nums2.",
+      "patterns": [
+        "range-flip",
+        "lazy-propagation"
+      ]
+    },
+    {
+      "id": "req-add-zero",
+      "title": "Adding zero leaves the sum unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Add",
+      "derivationTrace": "Requirement: Adding zero leaves the sum unchanged",
+      "inputExample": "{\"nums1\":[0,1,0,1],\"nums2\":[5,0,2,0],\"queries\":[[2,0,0],[3,0,0],[2,5,0]]}",
+      "description": "An add query with p = 0 must change nothing, while p = 5 must add five times the number of ones.",
+      "testCriteria": "The first sum query must match the baseline, and the later add must scale with the current count of ones.",
+      "patterns": [
+        "count-tracking",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-range-tail",
+      "title": "A flip range that ends at the last index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range",
+      "derivationTrace": "Strategy: A flip range that ends at the last index",
+      "inputExample": "{\"nums1\":[0,0,0,0,0,0],\"nums2\":[1,1,1,1,1,1],\"queries\":[[1,5,5],[1,0,5],[3,0,0]]}",
+      "description": "The lazy tree must apply a single-point flip at the tail, then a whole-array flip, without losing the first update.",
+      "testCriteria": "The sum after both flips must reflect the composed flips, showing the tree kept the earlier lazy tag.",
+      "patterns": [
+        "lazy-propagation",
+        "range-flip"
+      ]
+    },
+    {
+      "id": "strat-minimal",
+      "title": "A one-element array with repeated flips",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Minimal",
+      "derivationTrace": "Strategy: A one-element array with repeated flips",
+      "inputExample": "{\"nums1\":[1],\"nums2\":[0],\"queries\":[[1,0,0],[3,0,0],[1,0,0],[3,0,0]]}",
+      "description": "A single leaf must flip back and forth correctly, which checks the leaf case of the lazy tree.",
+      "testCriteria": "Each sum query must show the leaf toggling between the two states.",
+      "patterns": [
+        "segment-tree",
+        "lazy-propagation"
+      ]
+    }
+  ]
+}

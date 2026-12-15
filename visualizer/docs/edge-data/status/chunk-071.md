@@ -1,0 +1,21 @@
+# chunk-071 status
+Problem1409 | written | none
+Problem1410 | written | none
+Problem1411 | written | none
+Problem1412 | written | none
+Problem1413 | written | none
+Problem1414 | written | none
+Problem1415 | written | none
+Problem1416 | written | none
+Problem1417 | written | none
+Problem1418 | written | none
+Problem1419 | written | none
+Problem1420 | written | none
+Problem1421 | written | none
+Problem1422 | written | none
+Problem1423 | written | none
+Problem1424 | written | none
+Problem1425 | written | none
+Problem1426 | written | none
+Problem1427 | written | none
+Problem1428 | written | none

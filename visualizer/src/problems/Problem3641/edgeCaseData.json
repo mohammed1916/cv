@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3641",
+  "number": "3641",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with repeated-value count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Zero allowed",
+    "Counted once",
+    "Full window"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value stays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a one-element window has no repeats",
+      "inputExample": "{\"nums\":[3],\"k\":0}",
+      "description": "The window of one value has zero repeated values.",
+      "testCriteria": "The window length must be one.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-k-zero",
+      "title": "Zero allowed repeats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero allowed",
+      "derivationTrace": "Strategy: with k = 0 any repeat forces a shrink",
+      "inputExample": "{\"nums\":[1,1,2,2,3],\"k\":0}",
+      "description": "Each repeated pair must be removed from the left before the window is valid.",
+      "testCriteria": "The longest valid window must have no repeats.",
+      "patterns": [
+        "sliding-window",
+        "shrink-left"
+      ]
+    },
+    {
+      "id": "strat-counted-once",
+      "title": "Repeated value counts once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Counted once",
+      "derivationTrace": "Strategy: a value with four copies still counts as one repeated value",
+      "inputExample": "{\"nums\":[4,4,4,1,1,2],\"k\":1}",
+      "description": "The repeated-value count must not add extra for each extra copy.",
+      "testCriteria": "The window must follow counted-once repeats.",
+      "patterns": [
+        "sliding-window",
+        "distinct-repeat-count"
+      ]
+    },
+    {
+      "id": "strat-full-window",
+      "title": "All values distinct",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full window",
+      "derivationTrace": "Strategy: the full array is valid when nothing repeats",
+      "inputExample": "{\"nums\":[0,1,2,3,4,5,6],\"k\":2}",
+      "description": "No value repeats, so the whole array is a valid window.",
+      "testCriteria": "The answer must be the full length.",
+      "patterns": [
+        "sliding-window"
+      ]
+    }
+  ]
+}

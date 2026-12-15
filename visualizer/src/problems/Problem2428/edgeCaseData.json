@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2428",
+  "number": "2428",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Slide the hourglass over every top-left corner",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Grid",
+    "Corner Cells",
+    "Non-square",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-grid",
+      "title": "All zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Grid",
+      "derivationTrace": "Requirement: values can be zero, so the best sum can be zero",
+      "inputExample": "{\"grid\":[[0,0,0],[0,0,0],[0,0,0]]}",
+      "description": "Every hourglass sums to zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "sliding-window-2d",
+        "max-tracking"
+      ]
+    },
+    {
+      "id": "str-corners-excluded",
+      "title": "Large corners are not part of the hourglass",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corner Cells",
+      "derivationTrace": "Strategy: the two middle-row corners are skipped, so large values there must not be counted",
+      "inputExample": "{\"grid\":[[100,0,100],[0,1,0],[100,0,100]]}",
+      "description": "The four outer corners are large, but the hourglass excludes two of the middle-row cells.",
+      "testCriteria": "The answer must come from the hourglass shape, not from adding every cell in the 3 by 3 block.",
+      "patterns": [
+        "sliding-window-2d",
+        "shape-mask"
+      ]
+    },
+    {
+      "id": "req-non-square",
+      "title": "Rectangular grid with several positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Non-square",
+      "derivationTrace": "Requirement: the grid need not be square, so the scan must move across columns and rows separately",
+      "inputExample": "{\"grid\":[[9,0,0,9],[0,5,0,0],[0,0,0,0]]}",
+      "description": "A 3 by 4 grid holds exactly two hourglass positions.",
+      "testCriteria": "The solver must consider every valid position and return the largest sum.",
+      "patterns": [
+        "sliding-window-2d",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "str-tied-positions",
+      "title": "Equal sums at different positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when two positions give the same sum, the best is unchanged",
+      "inputExample": "{\"grid\":[[1,1,1],[1,1,1],[1,1,1],[1,1,1]]}",
+      "description": "Several hourglass positions have the same sum.",
+      "testCriteria": "The answer must be that shared value.",
+      "patterns": [
+        "sliding-window-2d",
+        "tie-handling"
+      ]
+    }
+  ]
+}

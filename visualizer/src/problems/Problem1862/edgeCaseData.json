@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1862",
+  "number": "1862",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix counts over multiples",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Unit Denominator",
+    "Self Pair",
+    "Sparse Values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single value pairs only with itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self Pair",
+      "derivationTrace": "Requirement: ordered pairs include a number with itself, so a one-element list still has one pair",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "The smallest possible list. The only pair is the number with itself.",
+      "testCriteria": "The answer equals floor(5 / 5) = 1; the trace has one divide frame.",
+      "patterns": [
+        "harmonic-multiples",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Repeated values are counted once per ordered pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the list may repeat values, and each position is its own pair member",
+      "inputExample": "{\"nums\":[7,7,7]}",
+      "description": "All values are equal, so every ordered pair gives the same quotient.",
+      "testCriteria": "Nine ordered pairs are counted; the count array does not merge them into one.",
+      "patterns": [
+        "value-range-counting",
+        "duplicate-values"
+      ]
+    },
+    {
+      "id": "req-unit",
+      "title": "Denominator 1 uses the whole value range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unit Denominator",
+      "derivationTrace": "Requirement: values start at 1, so a denominator of 1 makes every quotient equal to the numerator",
+      "inputExample": "{\"nums\":[1,100]}",
+      "description": "Denominator 1 forces the loop over multiples to run up to the largest value.",
+      "testCriteria": "The solver handles k up to the largest value without skipping ranges.",
+      "patterns": [
+        "harmonic-multiples",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-sparse",
+      "title": "Large gaps between values stay cheap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sparse Values",
+      "derivationTrace": "Strategy: prefix counts answer a value range in constant time, so a sparse list does not scan every integer",
+      "inputExample": "{\"nums\":[2,90]}",
+      "description": "Only two distinct values exist, but the top value is large. The prefix array still covers the whole range.",
+      "testCriteria": "Each denominator counts its multiple ranges through prefix differences; the result matches the sum of floor quotients.",
+      "patterns": [
+        "prefix-sum",
+        "value-range-counting"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3448",
+  "number": "3448",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit-class counting by end digit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leading zeros",
+    "Digit one",
+    "Digit nine",
+    "Digit seven"
+  ],
+  "cases": [
+    {
+      "id": "req-zeros",
+      "title": "Leading zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading zeros",
+      "derivationTrace": "Requirement: leading zeros do not change a substring value",
+      "inputExample": "{\"s\":\"0012\"}",
+      "description": "The substrings that start with zeros have the same value as their shorter forms. The visual must still count each start.",
+      "testCriteria": "The visual must show each start position and the value of the substring it begins.",
+      "patterns": [
+        "digit-class",
+        "leading-zeros"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "Single digit one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digit one",
+      "derivationTrace": "Requirement: every number is divisible by one",
+      "inputExample": "{\"s\":\"1\"}",
+      "description": "Every substring ending in 1 qualifies, so the count is the number of starts.",
+      "testCriteria": "The visual must show the shortcut applied to every start.",
+      "patterns": [
+        "digit-class",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-nine",
+      "title": "Digit sums for the end digit nine",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit nine",
+      "derivationTrace": "Strategy: divisibility by 9 depends only on the digit sum, so prefix sums mod 9 can be counted",
+      "inputExample": "{\"s\":\"99\"}",
+      "description": "The digit sum of each substring decides divisibility by 9. The visual must show the prefix sum residues it compares.",
+      "testCriteria": "The visual must show the residues counted and the matching starts.",
+      "patterns": [
+        "digit-class",
+        "prefix-residue"
+      ]
+    },
+    {
+      "id": "strat-seven",
+      "title": "Residues for the end digit seven",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit seven",
+      "derivationTrace": "Strategy: a prefix value scaled by a power of five gives a residue table for divisibility by 7",
+      "inputExample": "{\"s\":\"1427\"}",
+      "description": "The scaled prefix residues stand in for substring residues. The visual must show how the table changes at each digit.",
+      "testCriteria": "The visual must show the residue table update and the match count at the last digit.",
+      "patterns": [
+        "digit-class",
+        "prefix-residue"
+      ]
+    }
+  ]
+}

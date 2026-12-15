@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1462",
+  "number": "1462",
+  "approaches": [
+    { "id": "floyd-closure", "name": "Floyd-Warshall closure", "isMain": true },
+    { "id": "query-dfs", "name": "Per-query DFS", "isMain": false }
+  ],
+  "tags": ["No edges", "Direction matters", "Transitive chain", "Dead branch"],
+  "cases": [
+    {
+      "id": "req-no-edges",
+      "title": "No prerequisites means no reachable pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No edges",
+      "derivationTrace": "Requirement: without prerequisite pairs, no course is required before another",
+      "inputExample": "{\"n\":3,\"prerequisites\":[],\"queries\":[[0,1],[1,0]]}",
+      "description": "The reachability table starts empty, so every query must be answered false.",
+      "testCriteria": "The output is false for both queries.",
+      "patterns": ["transitive-closure"]
+    },
+    {
+      "id": "req-direction",
+      "title": "A prerequisite is one-way",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Direction matters",
+      "derivationTrace": "Requirement: the pair [a, b] means a must come before b, so a query is directional",
+      "inputExample": "{\"n\":2,\"prerequisites\":[[1,0]],\"queries\":[[0,1],[1,0]]}",
+      "description": "Course one is required before course zero, so only one of the two queries is true.",
+      "testCriteria": "The output is false for the query [0, 1] and true for [1, 0].",
+      "patterns": ["transitive-closure", "directed-edge"]
+    },
+    {
+      "id": "strat-chain",
+      "title": "A chain of prerequisites is transitive",
+      "origin": "strategy",
+      "approach": "floyd-closure",
+      "tag": "Transitive chain",
+      "derivationTrace": "Strategy: each intermediate course in the closure can join two reachable pairs",
+      "inputExample": "{\"n\":4,\"prerequisites\":[[0,1],[1,2],[2,3]],\"queries\":[[0,3],[3,0]]}",
+      "description": "Course zero reaches course three only through two intermediate courses. The closure must propagate that reachability.",
+      "testCriteria": "The output is true for [0, 3] and false for [3, 0].",
+      "patterns": ["transitive-closure", "floyd-warshall"]
+    },
+    {
+      "id": "strat-dead-branch",
+      "title": "A query into a separate branch stays false",
+      "origin": "strategy",
+      "approach": "query-dfs",
+      "tag": "Dead branch",
+      "derivationTrace": "Strategy: each query searches outward from its first course and stops when it finds the second, so unrelated branches must be explored without a false match",
+      "inputExample": "{\"n\":5,\"prerequisites\":[[0,1],[0,2],[3,4]],\"queries\":[[1,2],[0,4]]}",
+      "description": "Courses one and two are siblings, not a chain, so neither is required before the other. Course zero never reaches course four.",
+      "testCriteria": "The output is false for both queries.",
+      "patterns": ["graph-search-per-query", "transitive-closure"]
+    }
+  ]
+}

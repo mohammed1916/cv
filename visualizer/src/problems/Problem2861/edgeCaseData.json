@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2861",
+  "number": "2861",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on alloy count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero budget",
+    "Stock only",
+    "Two machines",
+    "Tight budget"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-budget",
+      "title": "No money to buy metal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero budget",
+      "derivationTrace": "Requirement: with zero budget only existing stock can be used",
+      "inputExample": "{\"n\":2,\"k\":1,\"budget\":0,\"composition\":[[1,1]],\"stock\":[5,5],\"cost\":[1,1]}",
+      "description": "The stock alone limits the alloy count. Purchases must not be counted.",
+      "testCriteria": "Checks that a zero budget still counts the stock.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "str-stock-only",
+      "title": "Stock covers every alloy",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stock only",
+      "derivationTrace": "Strategy: when the stock covers the demand, the binary search needs no purchase check",
+      "inputExample": "{\"n\":1,\"k\":2,\"budget\":0,\"composition\":[[2],[3]],\"stock\":[10],\"cost\":[2]}",
+      "description": "Ten units of stock supports several alloys without buying. The answer should be the largest count supported by stock.",
+      "testCriteria": "Checks the feasibility test without purchases.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "str-two-machines",
+      "title": "Two machines with different needs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two machines",
+      "derivationTrace": "Strategy: each machine needs its own purchase, so the feasibility test must check every machine",
+      "inputExample": "{\"n\":2,\"k\":2,\"budget\":20,\"composition\":[[1,2],[2,1]],\"stock\":[0,3],\"cost\":[1,3]}",
+      "description": "Each machine demands different metals. The binary search must check the cheapest machine each time.",
+      "testCriteria": "Checks the feasibility loop over machines.",
+      "patterns": [
+        "binary-search-answer",
+        "feasibility-check"
+      ]
+    },
+    {
+      "id": "req-tight-budget",
+      "title": "Budget barely covers one alloy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tight budget",
+      "derivationTrace": "Requirement: the budget is the only limit, so the answer is the largest count that the money can buy",
+      "inputExample": "{\"n\":1,\"k\":1,\"budget\":9,\"composition\":[[4]],\"stock\":[1],\"cost\":[3]}",
+      "description": "The stock covers one unit. Each additional alloy costs money at a fixed price.",
+      "testCriteria": "Checks the rounding of purchase costs.",
+      "patterns": [
+        "feasibility-check"
+      ]
+    }
+  ]
+}

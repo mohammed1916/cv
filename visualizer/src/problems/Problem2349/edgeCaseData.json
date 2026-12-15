@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2349",
+  "number": "2349",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Index-to-number map with a set of indices per number",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Reassignment",
+    "Missing",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-reassign",
+      "title": "Reassigning an index removes it from its old number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reassignment",
+      "derivationTrace": "Requirement: an index holds one number at a time, so a change must leave the old number",
+      "inputExample": "{\"operations\":[[\"change\",1,5],[\"change\",1,7],[\"find\",5],[\"find\",7]]}",
+      "description": "Original case: the same index is written twice with different numbers.",
+      "testCriteria": "After the second change, find(5) must no longer list index 1, and find(7) must list index 1.",
+      "patterns": [
+        "reassignment",
+        "hash-map-of-sets"
+      ]
+    },
+    {
+      "id": "req-missing",
+      "title": "Searching for a number nobody holds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing",
+      "derivationTrace": "Requirement: find can be asked about any number from 1 to 1000, including unused ones",
+      "inputExample": "{\"operations\":[[\"find\",3],[\"change\",0,3],[\"find\",3]]}",
+      "description": "Original case: a query before any change, then a query after the first write.",
+      "testCriteria": "The first find must show that nothing holds the number, and the second must show the index written by the change.",
+      "patterns": [
+        "missing-key-default",
+        "hash-map-of-sets"
+      ]
+    },
+    {
+      "id": "str-duplicates",
+      "title": "Several indices hold one number and the smallest wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: each number keeps a sorted set of indices so find reads the minimum",
+      "inputExample": "{\"operations\":[[\"change\",4,9],[\"change\",2,9],[\"change\",7,9],[\"find\",9]]}",
+      "description": "Original case: three indices share a value inserted out of order.",
+      "testCriteria": "find(9) must return the smallest of the three indices, showing the set keeps indices sorted.",
+      "patterns": [
+        "sorted-index-set",
+        "hash-map-of-sets"
+      ]
+    },
+    {
+      "id": "str-same-value",
+      "title": "Writing the value an index already holds changes nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reassignment",
+      "derivationTrace": "Strategy: a change to the current value must not remove the index from its own set",
+      "inputExample": "{\"operations\":[[\"change\",3,4],[\"change\",3,4],[\"find\",4]]}",
+      "description": "Original case: a no-op change followed by a lookup.",
+      "testCriteria": "find(4) must still return index 3, so the removal and insertion must not drop it.",
+      "patterns": [
+        "reassignment",
+        "hash-map-of-sets"
+      ]
+    }
+  ]
+}

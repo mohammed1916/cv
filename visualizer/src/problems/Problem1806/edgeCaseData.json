@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1806",
+  "number": "1806",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Follow index mapping cycle",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest",
+    "Power of two",
+    "Other period"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "Smallest even permutation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: the smallest even length is two",
+      "inputExample": "{\"n\":2}",
+      "description": "The permutation swaps two entries, and the period is short.",
+      "testCriteria": "The solver returns a positive count.",
+      "patterns": [
+        "cycle-period",
+        "permutation-map"
+      ]
+    },
+    {
+      "id": "strat-power",
+      "title": "Power-of-two length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power of two",
+      "derivationTrace": "Strategy: the perfect-shuffle order is a power of two for these lengths",
+      "inputExample": "{\"n\":8}",
+      "description": "Lengths that are powers of two have a shuffle period that the cycle walk must follow exactly.",
+      "testCriteria": "The walk returns to the initial order after the computed count.",
+      "patterns": [
+        "cycle-period",
+        "permutation-map"
+      ]
+    },
+    {
+      "id": "strat-other",
+      "title": "A different even period",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Other period",
+      "derivationTrace": "Strategy: a non-power length can have a different cycle, so the power shortcut is not valid",
+      "inputExample": "{\"n\":6}",
+      "description": "The period is not a power of two, so a fixed guess would be wrong.",
+      "testCriteria": "The solver follows the mapping instead of guessing.",
+      "patterns": [
+        "cycle-period",
+        "permutation-map"
+      ]
+    }
+  ]
+}

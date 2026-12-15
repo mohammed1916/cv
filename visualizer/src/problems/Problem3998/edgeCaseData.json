@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3998",
+  "number": "3998",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix-count feasibility per pattern",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Count mismatch",
+    "All questions",
+    "Fixed only",
+    "Prefix race"
+  ],
+  "cases": [
+    {
+      "id": "req-count-mismatch",
+      "title": "Too many fixed zeros in a pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Count mismatch",
+      "derivationTrace": "The pattern already has more zeros than s, so it is impossible",
+      "inputExample": "{\"s\":\"111\",\"patterns\":[\"1?1\",\"000\"]}",
+      "description": "A pattern with more fixed zeros than s has zeros cannot be reached.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "count-check"
+      ]
+    },
+    {
+      "id": "req-all-questions",
+      "title": "All positions are wildcards",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All questions",
+      "derivationTrace": "Any zero count is reachable when every position is a question mark",
+      "inputExample": "{\"s\":\"0101\",\"patterns\":[\"????\"]}",
+      "description": "With only question marks, the candidate can be built to match the zero count and prefix rule.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "free-fill"
+      ]
+    },
+    {
+      "id": "req-fixed-only",
+      "title": "No question marks at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fixed only",
+      "derivationTrace": "Without question marks, the pattern must match the reachable string itself",
+      "inputExample": "{\"s\":\"0110\",\"patterns\":[\"0110\",\"0101\"]}",
+      "description": "Fixed patterns test the prefix comparison with no freedom.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "no-freedom"
+      ]
+    },
+    {
+      "id": "str-prefix-race",
+      "title": "Candidate zeros fall behind at one prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix race",
+      "derivationTrace": "The candidate moves its zeros too late at the first prefix",
+      "inputExample": "{\"s\":\"0011\",\"patterns\":[\"1100\"]}",
+      "description": "The candidate must keep its zeros ahead of s at every prefix, and here it does not.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "prefix-sum",
+        "greedy-fill"
+      ]
+    }
+  ]
+}

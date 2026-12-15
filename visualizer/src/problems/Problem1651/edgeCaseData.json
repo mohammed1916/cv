@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1651",
+  "number": "1651",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Three-month window sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Months",
+    "Year Boundary",
+    "Window"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-months",
+      "title": "Windows with no rides still count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Months",
+      "derivationTrace": "Requirement: a window with no accepted rides still divides by three",
+      "inputExample": "{\"Drivers\":[{\"driver_id\":1,\"join_date\":\"2020-03-15\"}],\"Rides\":[{\"ride_id\":1,\"user_id\":4,\"requested_at\":\"2020-03-02\"}],\"AcceptedRides\":[{\"ride_id\":1,\"driver_id\":1,\"ride_distance\":40,\"ride_duration\":12}]}",
+      "description": "One accepted ride sits in March, so most windows contain no rides and must be averaged as zero.",
+      "testCriteria": "Each window total must be divided by three, not by the number of rides in it.",
+      "patterns": [
+        "sql-window",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-year-boundary",
+      "title": "Rides on the edge dates of 2020",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Year Boundary",
+      "derivationTrace": "Requirement: only requests dated inside 2020 count",
+      "inputExample": "{\"Drivers\":[{\"driver_id\":1,\"join_date\":\"2019-06-01\"}],\"Rides\":[{\"ride_id\":1,\"user_id\":1,\"requested_at\":\"2019-12-31\"},{\"ride_id\":2,\"user_id\":2,\"requested_at\":\"2020-12-31\"},{\"ride_id\":3,\"user_id\":3,\"requested_at\":\"2021-01-01\"}],\"AcceptedRides\":[{\"ride_id\":1,\"driver_id\":1,\"ride_distance\":5,\"ride_duration\":3},{\"ride_id\":2,\"driver_id\":1,\"ride_distance\":7,\"ride_duration\":4},{\"ride_id\":3,\"driver_id\":1,\"ride_distance\":9,\"ride_duration\":6}]}",
+      "description": "The first and last rides fall outside 2020, and the December ride is the only one that counts for the last window.",
+      "testCriteria": "Only the 2020-12-31 ride may contribute; the outside dates must be excluded.",
+      "patterns": [
+        "sql-window",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "st-unaccepted",
+      "title": "A request without an accepted row adds nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window",
+      "derivationTrace": "Strategy: totals come from accepted rides joined to requests, so an unaccepted request is ignored",
+      "inputExample": "{\"Drivers\":[{\"driver_id\":2,\"join_date\":\"2020-01-10\"}],\"Rides\":[{\"ride_id\":11,\"user_id\":5,\"requested_at\":\"2020-02-04\"},{\"ride_id\":12,\"user_id\":6,\"requested_at\":\"2020-02-09\"}],\"AcceptedRides\":[{\"ride_id\":11,\"driver_id\":2,\"ride_distance\":30,\"ride_duration\":10}]}",
+      "description": "Ride 12 was requested but never accepted, so it must not add distance or duration to February.",
+      "testCriteria": "February must reflect only ride 11 when divided across its three-month windows.",
+      "patterns": [
+        "sql-window",
+        "join-filter"
+      ]
+    }
+  ]
+}

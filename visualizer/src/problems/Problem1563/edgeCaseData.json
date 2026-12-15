@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1563",
+  "number": "1563",
+  "approaches": [
+    { "id": "main", "name": "Interval table with every split point", "isMain": true }
+  ],
+  "tags": ["Single stone", "Two stones", "Tie split", "Largest row"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single stone scores nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single stone",
+      "derivationTrace": "Requirement: the row can have one stone, and then no split exists",
+      "inputExample": "{\"stones\":[9]}",
+      "description": "There is no split point, so the game ends at once with no score for Alice.",
+      "testCriteria": "The result is 0 and the table's only diagonal entry is set.",
+      "patterns": ["interval-dp", "base-case"]
+    },
+    {
+      "id": "strat-two-stones",
+      "title": "Two stones give Alice the smaller side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two stones",
+      "derivationTrace": "For two stones the only split leaves one stone on each side, and the smaller stone is the score",
+      "inputExample": "{\"stones\":[4,6]}",
+      "description": "The two sides differ, so Bob discards the larger one and Alice scores the smaller. The table entry for the full row should show that smaller value.",
+      "testCriteria": "The final table cell equals the smaller of the two stones.",
+      "patterns": ["interval-dp", "split-point-choice"]
+    },
+    {
+      "id": "strat-tie",
+      "title": "Equal halves let Alice keep the better continuation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie split",
+      "derivationTrace": "When left and right sums are equal, the solver takes the better of the two continuations instead of either side",
+      "inputExample": "{\"stones\":[2,2,2,2]}",
+      "description": "The full row has no tying split, but the two-stone pieces inside it do. The visual should show the tie branch there, where the candidate is the larger of the two continuations.",
+      "testCriteria": "At least one split frame uses the tie message, and the table keeps the larger candidate.",
+      "patterns": ["interval-dp", "tie-break-max"]
+    },
+    {
+      "id": "req-largest",
+      "title": "The largest allowed row fills the whole table",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest row",
+      "derivationTrace": "Requirement: the row has at most eight stones, so the table and split count reach their maximum here",
+      "inputExample": "{\"stones\":[20,20,20,20,20,20,20,20]}",
+      "description": "Every split is a tie, so the table is filled completely and the cost is at its upper limit for this solver.",
+      "testCriteria": "The run finishes without exceeding the eight-stone limit and the final result is shown.",
+      "patterns": ["interval-dp", "upper-bound"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2537",
+  "number": "2537",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window over equal pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Threshold",
+    "All equal",
+    "Shrinking window"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: nums can have one entry",
+      "inputExample": "{\"nums\":[3],\"k\":1}",
+      "description": "There is one element and no pair can form, so the answer must reflect a single-element window.",
+      "testCriteria": "No subarray may be counted.",
+      "patterns": [
+        "sliding-window",
+        "pair-count"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "Exactly k pairs in one window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: slide the right end and count valid starts",
+      "inputExample": "{\"nums\":[2,2,2],\"k\":3}",
+      "description": "The count of equal pairs sits right at the threshold, so the window must count a start only when it reaches exactly k pairs or more.",
+      "testCriteria": "The start positions counted must match the threshold, not one above or below.",
+      "patterns": [
+        "sliding-window",
+        "pair-count"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Every value equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All equal",
+      "derivationTrace": "Requirement: repeated values give the most pairs",
+      "inputExample": "{\"nums\":[0,0,0,0],\"k\":6}",
+      "description": "Every pair is equal, so the window keeps growing and the answer covers every start.",
+      "testCriteria": "All subarrays that reach the pair threshold must be counted.",
+      "patterns": [
+        "sliding-window",
+        "pair-count"
+      ]
+    },
+    {
+      "id": "str-4",
+      "title": "Left side shrinks while pairs drop",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shrinking window",
+      "derivationTrace": "Strategy: remove the left value and update its pairs",
+      "inputExample": "{\"nums\":[1,2,1,2,1],\"k\":2}",
+      "description": "When the left end moves past a value, its pair count drops, so the window must shrink from the left correctly.",
+      "testCriteria": "Each shrink step must subtract the right number of pairs.",
+      "patterns": [
+        "sliding-window",
+        "pair-count"
+      ]
+    }
+  ]
+}

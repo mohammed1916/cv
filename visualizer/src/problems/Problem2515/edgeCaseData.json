@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2515",
+  "number": "2515",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Circular distance scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing target",
+    "Wrap around",
+    "Start on target",
+    "Repeated target"
+  ],
+  "cases": [
+    {
+      "id": "req-missing",
+      "title": "Target not present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing target",
+      "derivationTrace": "Requirement: when no word matches, there is no distance to report",
+      "inputExample": "{\"words\":[\"cat\",\"dog\"],\"target\":\"bird\",\"startIndex\":0}",
+      "description": "The target is not in the array, so the answer is the sentinel for no match.",
+      "testCriteria": "The output must be the no-match value, not a distance.",
+      "patterns": [
+        "circular-distance-scan",
+        "no-match"
+      ]
+    },
+    {
+      "id": "str-wrap",
+      "title": "Shorter route goes backwards",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap around",
+      "derivationTrace": "Strategy: the circular distance is the smaller of the forward and backward gaps",
+      "inputExample": "{\"words\":[\"a\",\"b\",\"c\",\"d\"],\"target\":\"d\",\"startIndex\":0}",
+      "description": "Going backwards from the start reaches the target in one step, which is shorter than walking forward three steps.",
+      "testCriteria": "The trace must compare the two directions and keep the shorter one.",
+      "patterns": [
+        "circular-distance-scan",
+        "wrap-around"
+      ]
+    },
+    {
+      "id": "str-start-target",
+      "title": "Start index already holds the target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start on target",
+      "derivationTrace": "Strategy: the start position itself gives distance zero",
+      "inputExample": "{\"words\":[\"x\",\"y\",\"z\"],\"target\":\"y\",\"startIndex\":1}",
+      "description": "The start cell matches, so no movement is needed.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "circular-distance-scan",
+        "zero-distance"
+      ]
+    },
+    {
+      "id": "str-repeated-target",
+      "title": "Several matches, nearest one wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated target",
+      "derivationTrace": "Strategy: each match is measured and only the best distance is kept",
+      "inputExample": "{\"words\":[\"x\",\"t\",\"x\",\"t\",\"x\"],\"target\":\"t\",\"startIndex\":4}",
+      "description": "Two matches lie at different circular distances from the start, and the closer one must win.",
+      "testCriteria": "The trace must update the best value only when a strictly smaller distance appears.",
+      "patterns": [
+        "circular-distance-scan",
+        "best-of-matches"
+      ]
+    }
+  ]
+}

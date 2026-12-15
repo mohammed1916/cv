@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem187",
+  "number": "187",
+  "approaches": [
+    { "id": "main", "name": "Hash set of seen windows", "isMain": true },
+    { "id": "two-bit-encoding", "name": "Two-bit encoding with a set", "isMain": false }
+  ],
+  "tags": ["Exact Length", "Overlap", "No Repeat", "Letters Only"],
+  "cases": [
+    {
+      "id": "req-short-sequence",
+      "title": "A sequence shorter than the window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Length",
+      "derivationTrace": "Requirement: a repeated window must have ten letters, so a shorter sequence has no windows to compare",
+      "inputExample": "ACGTACGT",
+      "description": "Eight letters cannot hold a single ten-letter window, so the loop never runs.",
+      "testCriteria": "The result must be empty.",
+      "patterns": ["sliding-window", "fixed-length"]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Overlapping windows count as repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: windows may overlap, so one run of identical letters repeats at many shifted positions",
+      "inputExample": "AAAAAAAAAAAA",
+      "description": "Twelve identical letters give three windows that are the same string at offsets 0, 1 and 2. The repeat must be listed once.",
+      "testCriteria": "The result must contain the ten-A window exactly once.",
+      "patterns": ["sliding-window", "set-dedupe"]
+    },
+    {
+      "id": "strat-main-no-repeat",
+      "title": "Every window is different",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Repeat",
+      "derivationTrace": "Strategy: the seen set is checked before each insertion, so a sequence with unique windows produces no repeats",
+      "inputExample": "AAAAAAAAAACCCCCCCCCC",
+      "description": "Each window has a different mix of A and C letters, so the seen set never finds a match.",
+      "testCriteria": "The result must be empty, and the trace must show every window added to seen without a repeat.",
+      "patterns": ["sliding-window", "seen-set"]
+    },
+    {
+      "id": "strat-two-bit-letters",
+      "title": "Encoded windows match the same repeats",
+      "origin": "strategy",
+      "approach": "two-bit-encoding",
+      "tag": "Letters Only",
+      "derivationTrace": "Strategy: two bits per letter turn each window into a number, so equal windows must give equal codes",
+      "inputExample": "GATTACAGATTACAGATTACA",
+      "description": "The window GATTACAGAT appears at two offsets. The encoded version must report it once, the same as the string version.",
+      "testCriteria": "The result must contain GATTACAGAT exactly once.",
+      "patterns": ["sliding-window", "bit-encoding"]
+    }
+  ]
+}

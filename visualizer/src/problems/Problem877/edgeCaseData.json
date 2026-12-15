@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem877",
+  "number": "877",
+  "approaches": [
+    { "id": "main", "name": "Interval DP on the best score lead", "isMain": true }
+  ],
+  "tags": ["Minimal", "Choice", "Equal values"],
+  "cases": [
+    {
+      "id": "req-minimal",
+      "title": "Smallest legal row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimal",
+      "derivationTrace": "Requirement: the row has an even number of piles and at least two piles",
+      "inputExample": "[3,4]",
+      "description": "With two piles the first player simply takes the larger one.",
+      "testCriteria": "The solver must handle the two-pile base case and report the first player's win from the lead.",
+      "patterns": ["interval-dp"]
+    },
+    {
+      "id": "str-choice",
+      "title": "The first player must choose an end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Choice",
+      "derivationTrace": "Strategy: dp[i][j] takes the better of removing the left or the right pile",
+      "inputExample": "[2,9,4,8]",
+      "description": "Taking the left pile and taking the right pile lead to different sub-intervals, so the best lead must compare both.",
+      "testCriteria": "The solver must compare both end removals on every sub-interval, not only the larger end.",
+      "patterns": ["interval-dp", "game-minimax"]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "Equal piles still need a full comparison",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: the total is odd, so ties cannot happen even when many piles are equal",
+      "inputExample": "[1,1,1,2]",
+      "description": "Several piles have the same value, so the choice depends on positions rather than sizes.",
+      "testCriteria": "The solver must still use interval comparisons and must not assume a fixed winner from equal values alone.",
+      "patterns": ["interval-dp"]
+    }
+  ]
+}

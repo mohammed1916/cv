@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1596",
+  "number": "1596",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count per customer and product, keep the top count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Single order",
+    "Product name lookup"
+  ],
+  "cases": [
+    {
+      "id": "req-tie-products",
+      "title": "Tie for the top product",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when two products share the highest count for a customer, both must be returned",
+      "inputExample": "{\"orders\":[{\"order_id\":1,\"customer_id\":10,\"product_id\":3},{\"order_id\":2,\"customer_id\":10,\"product_id\":4}],\"products\":[{\"product_id\":3,\"product_name\":\"pear\"},{\"product_id\":4,\"product_name\":\"plum\"}]}",
+      "description": "Each product was bought once, so both products tie for the first place for that customer.",
+      "testCriteria": "The result must contain both product rows for the customer.",
+      "patterns": [
+        "sql-group-count",
+        "window-rank"
+      ]
+    },
+    {
+      "id": "strat-single-order",
+      "title": "One order for one customer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single order",
+      "derivationTrace": "Strategy: a customer with a single order has a count of one, which is also the maximum",
+      "inputExample": "{\"orders\":[{\"order_id\":7,\"customer_id\":5,\"product_id\":2}],\"products\":[{\"product_id\":2,\"product_name\":\"kiwi\"}]}",
+      "description": "The grouping must still produce one result row for this customer.",
+      "testCriteria": "The output must contain the single product for that customer.",
+      "patterns": [
+        "sql-group-count",
+        "join-lookup"
+      ]
+    },
+    {
+      "id": "strat-name-join",
+      "title": "Product without any order is ignored",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Product name lookup",
+      "derivationTrace": "Strategy: the product list may contain items that never appear in orders, and those must not appear in the result",
+      "inputExample": "{\"orders\":[{\"order_id\":1,\"customer_id\":1,\"product_id\":8},{\"order_id\":2,\"customer_id\":1,\"product_id\":8}],\"products\":[{\"product_id\":8,\"product_name\":\"fig\"},{\"product_id\":9,\"product_name\":\"date\"}]}",
+      "description": "Only products with orders for a customer should be joined into the result.",
+      "testCriteria": "The product with no orders must not appear, and the name must come from the products table.",
+      "patterns": [
+        "sql-group-count",
+        "join-lookup"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1603",
+  "number": "1603",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Three capacity counters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty type",
+    "Exact capacity",
+    "Refusal",
+    "Mixed order"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-type",
+      "title": "A car type with no spaces",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty type",
+      "derivationTrace": "Requirement: a car is accepted only when its own counter is above zero",
+      "inputExample": "{\"slots\":[0,1,1],\"cars\":[1,2]}",
+      "description": "There are no big spaces, so the first request fails even though other spaces remain.",
+      "testCriteria": "The first result must be refused.",
+      "patterns": [
+        "counter-check",
+        "per-type-capacity"
+      ]
+    },
+    {
+      "id": "strat-exact-fill",
+      "title": "Counter reaches zero exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact capacity",
+      "derivationTrace": "Strategy: decrement the counter after each accepted car, so the last space is usable and the next request fails",
+      "inputExample": "{\"slots\":[1,1,1],\"cars\":[1,2,3,1]}",
+      "description": "Each type fills its single space and the second big car has nowhere to go.",
+      "testCriteria": "The final request must be refused after the counter hits zero.",
+      "patterns": [
+        "counter-check",
+        "per-type-capacity"
+      ]
+    },
+    {
+      "id": "strat-mixed-stream",
+      "title": "Interleaved requests with limits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed order",
+      "derivationTrace": "Strategy: the counters are independent, so the order of mixed requests changes only which requests succeed",
+      "inputExample": "{\"slots\":[2,0,1],\"cars\":[3,2,1,1,3]}",
+      "description": "Medium spaces are empty, while big spaces stay available for later requests.",
+      "testCriteria": "The accepted and refused sequence must follow each counter separately.",
+      "patterns": [
+        "counter-check",
+        "per-type-capacity"
+      ]
+    },
+    {
+      "id": "req-refusal-all",
+      "title": "No space for any request",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Refusal",
+      "derivationTrace": "Requirement: when every counter is zero, every request is refused",
+      "inputExample": "{\"slots\":[0,0,0],\"cars\":[2,3,1]}",
+      "description": "All three counters start at zero, so every request must fail.",
+      "testCriteria": "Every result must be false.",
+      "patterns": [
+        "counter-check",
+        "per-type-capacity"
+      ]
+    }
+  ]
+}

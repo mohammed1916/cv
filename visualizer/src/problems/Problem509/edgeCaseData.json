@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem509",
+  "number": "509",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bottom-up table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Base",
+    "Table",
+    "Loop",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "The smallest index has no table",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base",
+      "derivationTrace": "Requirement: n can be 0, so the base case must hold before any table is built",
+      "inputExample": "0",
+      "description": "With n = 0 the answer is the first Fibonacci value and no loop runs. This checks that the base case is taken before the table is used.",
+      "testCriteria": "The solver returns the base value directly, and its trace shows no table-fill step.",
+      "patterns": [
+        "fibonacci-base-case"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "Second base value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base",
+      "derivationTrace": "Requirement: n can be 1, the other base case",
+      "inputExample": "1",
+      "description": "The second base value is returned as is. A solver that always fills two table slots might read past the end here.",
+      "testCriteria": "The solver returns the input value through the base branch and does not index a missing table slot.",
+      "patterns": [
+        "fibonacci-base-case"
+      ]
+    },
+    {
+      "id": "req-top",
+      "title": "Largest allowed index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n is capped at 30, so the table must reach the top of that range",
+      "inputExample": "30",
+      "description": "The largest allowed index forces the loop through every fill step. It checks that the loop bound includes n itself.",
+      "testCriteria": "The solver result matches its own table value at index n, and the loop runs exactly n - 1 times.",
+      "patterns": [
+        "bottom-up-table"
+      ]
+    },
+    {
+      "id": "strat-first-fill",
+      "title": "First computed slot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Loop",
+      "derivationTrace": "Strategy: the bottom-up table starts computing at index 2, so n = 2 is the first case that runs the loop once",
+      "inputExample": "2",
+      "description": "The smallest input that enters the loop shows the first sum of the two stored base values.",
+      "testCriteria": "The solver sums the two starting entries once and returns that value at index 2.",
+      "patterns": [
+        "bottom-up-table",
+        "two-previous-terms"
+      ]
+    }
+  ]
+}

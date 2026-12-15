@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3976",
+  "number": "3976",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums after one scaled interval",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Divide truncation",
+    "Adjacent extension",
+    "Negative values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the array can hold one value, so the chosen interval is that value",
+      "inputExample": "{\"nums\":[-3],\"k\":2}",
+      "description": "The only interval is the one element, which is scaled then scored.",
+      "testCriteria": "Solver result must come from the reference scaling of one value.",
+      "patterns": [
+        "interval-scale",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-truncation",
+      "title": "Division rounds toward zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divide truncation",
+      "derivationTrace": "Requirement: the divide option truncates toward zero",
+      "inputExample": "{\"nums\":[5,-7],\"k\":2}",
+      "description": "Division of negative values by k must round toward zero, not down.",
+      "testCriteria": "Check the division path against the reference.",
+      "patterns": [
+        "interval-scale",
+        "truncate-toward-zero"
+      ]
+    },
+    {
+      "id": "main-extend",
+      "title": "Best subarray reaches past the scaled interval",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent extension",
+      "derivationTrace": "Strategy: the best subarray can start before or end after the scaled interval",
+      "inputExample": "{\"nums\":[4,-10,6],\"k\":3}",
+      "description": "Extensions on both sides of the modified interval add to the total.",
+      "testCriteria": "Solver must include the best left and right extensions.",
+      "patterns": [
+        "interval-scale",
+        "prefix-sum",
+        "kadane-extension"
+      ]
+    },
+    {
+      "id": "req-all-negative",
+      "title": "All values negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: every value can be negative, so the best answer may be a single small element",
+      "inputExample": "{\"nums\":[-2,-9,-4],\"k\":2}",
+      "description": "Scaling a negative interval by k makes it more negative, so the best choice may be the least negative element.",
+      "testCriteria": "Solver must not return zero when every option is negative.",
+      "patterns": [
+        "interval-scale",
+        "kadane-extension"
+      ]
+    }
+  ]
+}

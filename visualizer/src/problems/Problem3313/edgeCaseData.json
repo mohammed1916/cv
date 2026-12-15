@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3313",
+  "number": "3313",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two farthest ends by double search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Path",
+    "Star",
+    "Tie"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: one node with zero edges is still a tree and it is its own end",
+      "inputExample": "{\"n\":1,\"edges\":[]}",
+      "description": "The smallest tree; the only node is the last-marked node.",
+      "testCriteria": "The answer must be node 0 with no path to compare.",
+      "patterns": [
+        "tree-diameter",
+        "double-bfs"
+      ]
+    },
+    {
+      "id": "str-path",
+      "title": "Path has two ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Path",
+      "derivationTrace": "Strategy: on a path the farther end from any node is one of the two endpoints",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[2,3]]}",
+      "description": "A chain where the diameter is the whole chain.",
+      "testCriteria": "The two searches must find the endpoints and each node must be assigned the farther of them.",
+      "patterns": [
+        "tree-diameter",
+        "double-bfs"
+      ]
+    },
+    {
+      "id": "str-star",
+      "title": "Star with many leaves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "Strategy: from the centre every leaf is equally far, so the choice of end depends on the leaf order",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[0,2],[0,3]]}",
+      "description": "Central node with several leaves, which creates ties between the farthest leaves.",
+      "testCriteria": "The solver must report a consistent last-marked node per position and must show how ties are broken.",
+      "patterns": [
+        "tree-diameter",
+        "tie-breaking"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Two node tree tie",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie",
+      "derivationTrace": "Strategy: when both ends are equally far from a node, either end may be reported",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1]]}",
+      "description": "The smallest tree with a diameter, where each node has one farthest partner.",
+      "testCriteria": "Both nodes must be reported and the trace must show the distances used for each.",
+      "patterns": [
+        "tree-diameter",
+        "tie-breaking"
+      ]
+    }
+  ]
+}

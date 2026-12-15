@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1788",
+  "number": "1788",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums and best left endpoint per beauty value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal ends",
+    "Negative",
+    "Zero",
+    "Tie-break"
+  ],
+  "cases": [
+    {
+      "id": "req-two-flowers",
+      "title": "Smallest garden is two equal flowers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal ends",
+      "derivationTrace": "Requirement: both ends have equal beauty, with nothing between them",
+      "inputExample": "{\"flowers\":[4,4]}",
+      "description": "The smallest garden is two flowers with equal beauty and no flower between them.",
+      "testCriteria": "The answer must be the sum of the two endpoints only.",
+      "patterns": [
+        "equal-endpoints",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-negative-interior",
+      "title": "Negative interior is excluded",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative",
+      "derivationTrace": "Prefix sums add only positive beauty between the ends",
+      "inputExample": "{\"flowers\":[5,-3,-8,5]}",
+      "description": "Between equal endpoints only positive beauty is added. Negative interior values must not reduce the total.",
+      "testCriteria": "Negative interior values must not reduce the total.",
+      "patterns": [
+        "prefix-sum",
+        "positive-only"
+      ]
+    },
+    {
+      "id": "strat-best-left-score",
+      "title": "Repeated value keeps the best left score",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie-break",
+      "derivationTrace": "Several earlier positions share a value; the stored left must have the highest score",
+      "inputExample": "{\"flowers\":[4,9,4,9,4]}",
+      "description": "A value appears several times, so the stored left endpoint must be the one with the highest score, not simply the first occurrence.",
+      "testCriteria": "When a value repeats, the stored left endpoint must be the one with the higher score.",
+      "patterns": [
+        "best-left-map",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-zero-endpoints",
+      "title": "Zero is a valid endpoint value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Zero is a real map key and can pair with an earlier zero",
+      "inputExample": "{\"flowers\":[0,7,0,-1]}",
+      "description": "Zero beauty is a valid endpoint value and may pair with an earlier zero. The map must treat zero as a real key.",
+      "testCriteria": "The zero key must be stored and matched like any other value.",
+      "patterns": [
+        "best-left-map",
+        "equal-endpoints"
+      ]
+    },
+    {
+      "id": "strat-negative-endpoints",
+      "title": "Negative endpoints with no positive interior",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative",
+      "derivationTrace": "Endpoints may be negative and the interior contributes nothing",
+      "inputExample": "{\"flowers\":[-2,-5,-2]}",
+      "description": "Endpoints may be negative. With no positive flower between them, the interior adds nothing.",
+      "testCriteria": "The answer must be the endpoint sum with no positive interior.",
+      "patterns": [
+        "equal-endpoints",
+        "positive-only"
+      ]
+    }
+  ]
+}

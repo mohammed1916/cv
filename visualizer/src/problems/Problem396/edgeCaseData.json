@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem396",
+  "number": "396",
+  "approaches": [
+    { "id": "main", "name": "Incremental update from F(k-1)", "isMain": true }
+  ],
+  "tags": ["Single", "Equal values", "Negative", "Order"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element never changes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: n can be 1, and the only rotation is the array itself",
+      "inputExample": "7",
+      "description": "With one element, F(0) is zero and every rotation keeps it zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["incremental-update"]
+    },
+    {
+      "id": "strat-equal-values",
+      "title": "Equal values make every rotation the same",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: the update F(k) = F(k-1) + total - n times the moved value gives no change when all values are equal",
+      "inputExample": "5,5,5,5",
+      "description": "All rotations give the same F, so the maximum is the first value.",
+      "testCriteria": "The answer equals F(0) for every rotation.",
+      "patterns": ["incremental-update"]
+    },
+    {
+      "id": "strat-negative",
+      "title": "Negative values lower the total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative",
+      "derivationTrace": "Strategy: a negative moved value raises the update, so the maximum may come from a later rotation",
+      "inputExample": "-1,-100,4",
+      "description": "The best rotation is not the first one, because the negative values affect the running sum differently.",
+      "testCriteria": "The answer is the largest F value across all rotations, not F(0).",
+      "patterns": ["incremental-update", "keep-best"]
+    },
+    {
+      "id": "req-order",
+      "title": "Position changes the weighting",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: F weights each value by its index, so large values late in the array matter most",
+      "inputExample": "100000,1,1,1",
+      "description": "The large value's weight changes with each rotation, so the best rotation is not obvious.",
+      "testCriteria": "The answer is the maximum over all rotations, which the update must track correctly.",
+      "patterns": ["incremental-update", "keep-best"]
+    }
+  ]
+}

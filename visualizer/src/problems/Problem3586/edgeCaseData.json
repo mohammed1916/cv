@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3586",
+  "number": "3586",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "First positive paired with later negative",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No later negative",
+    "Several negatives",
+    "Order of tests",
+    "No tests"
+  ],
+  "cases": [
+    {
+      "id": "req-no-tests",
+      "title": "A patient with no tests",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No tests",
+      "derivationTrace": "Requirement: a patient without any test rows has no pair and should not appear in the result",
+      "inputExample": "{\"patients\":[{\"patient_id\":1,\"patient_name\":\"Ada\"}],\"covid_tests\":[]}",
+      "description": "The patient list is non-empty, but no test rows exist for it.",
+      "testCriteria": "The result should be empty for this patient.",
+      "patterns": [
+        "first-match-after",
+        "left-join-null"
+      ]
+    },
+    {
+      "id": "req-no-later-negative",
+      "title": "Positive with no later negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No later negative",
+      "derivationTrace": "Requirement: a pair needs a negative test after the first positive, so a positive with nothing after it is dropped",
+      "inputExample": "{\"patients\":[{\"patient_id\":2,\"patient_name\":\"Bo\"}],\"covid_tests\":[{\"test_id\":1,\"patient_id\":2,\"test_date\":\"2026-01-03\",\"result\":\"Positive\"}]}",
+      "description": "A single positive test and no follow-up.",
+      "testCriteria": "The patient should not be reported.",
+      "patterns": [
+        "first-match-after",
+        "pair-events-by-date"
+      ]
+    },
+    {
+      "id": "strategy-several-negatives",
+      "title": "Several negatives after the positive",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Several negatives",
+      "derivationTrace": "Strategy: the first later negative is the one that closes the recovery, so later negatives must be ignored",
+      "inputExample": "{\"patients\":[{\"patient_id\":3,\"patient_name\":\"Cy\"}],\"covid_tests\":[{\"test_id\":2,\"patient_id\":3,\"test_date\":\"2026-02-01\",\"result\":\"Positive\"},{\"test_id\":3,\"patient_id\":3,\"test_date\":\"2026-02-05\",\"result\":\"Negative\"},{\"test_id\":4,\"patient_id\":3,\"test_date\":\"2026-02-09\",\"result\":\"Negative\"}]}",
+      "description": "Two negatives after one positive, so the earlier of them defines the gap.",
+      "testCriteria": "The gap should use the earlier negative date.",
+      "patterns": [
+        "first-match-after",
+        "pair-events-by-date"
+      ]
+    },
+    {
+      "id": "strategy-order",
+      "title": "Negative before the positive",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order of tests",
+      "derivationTrace": "Strategy: a negative that comes before the first positive cannot close a recovery, so the scan must sort by date first",
+      "inputExample": "{\"patients\":[{\"patient_id\":4,\"patient_name\":\"Di\"}],\"covid_tests\":[{\"test_id\":5,\"patient_id\":4,\"test_date\":\"2026-03-01\",\"result\":\"Negative\"},{\"test_id\":6,\"patient_id\":4,\"test_date\":\"2026-03-04\",\"result\":\"Positive\"},{\"test_id\":7,\"patient_id\":4,\"test_date\":\"2026-03-10\",\"result\":\"Negative\"}]}",
+      "description": "An early negative is present, and the valid pair starts from the later positive.",
+      "testCriteria": "The pair should use the positive on March 4 and the negative on March 10.",
+      "patterns": [
+        "first-match-after",
+        "pair-events-by-date"
+      ]
+    }
+  ]
+}

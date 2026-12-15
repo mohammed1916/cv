@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3490",
+  "number": "3490",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit DP on sum and product",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Digit sum zero",
+    "Bounds",
+    "Large range"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A one-number range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: l may equal r, so the bounds subtraction must still count the single number",
+      "inputExample": "{\"l\":7,\"r\":7}",
+      "description": "With l equal to r, the count of beautiful numbers in the range is either 0 or 1, and the bound difference must reflect that exactly.",
+      "testCriteria": "The solver should show that the count for x minus the count for x minus one is the one-number result.",
+      "patterns": [
+        "bound-difference"
+      ]
+    },
+    {
+      "id": "req-zero-digit",
+      "title": "A digit zero makes the product zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digit sum zero",
+      "derivationTrace": "Requirement: a zero digit forces the digit product to zero, so divisibility depends on the digit sum alone",
+      "inputExample": "{\"l\":10,\"r\":20}",
+      "description": "Numbers with a zero digit have product zero, which the DP must treat as divisible by a nonzero sum.",
+      "testCriteria": "The solver should route zero-digit states through the product state and not divide by it.",
+      "patterns": [
+        "zero-product-state"
+      ]
+    },
+    {
+      "id": "str-tight",
+      "title": "Tight bound on the upper limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: the DP tracks whether the prefix still equals the bound, so counting up to r stops at r instead of going past it",
+      "inputExample": "{\"l\":95,\"r\":105}",
+      "description": "The tight flag decides which digits remain free, so numbers just above a power of ten must not be counted early.",
+      "testCriteria": "The solver should show the tight flag turning off once a smaller digit is chosen.",
+      "patterns": [
+        "digit-dp-tight"
+      ]
+    },
+    {
+      "id": "str-memo",
+      "title": "Repeated sum and product states",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large range",
+      "derivationTrace": "Strategy: memoization on position, sum and product collapses repeated prefixes",
+      "inputExample": "{\"l\":1000,\"r\":9999}",
+      "description": "Many different prefixes share the same sum and product, so the memo table must key on exactly those values.",
+      "testCriteria": "The solver should show memo hits when two prefixes reach the same sum and product state.",
+      "patterns": [
+        "memoized-digit-dp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2136",
+  "number": "2136",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Longest growth first",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single seed",
+    "Growth order",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "One seed finishes at plant plus grow time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single seed",
+      "derivationTrace": "Requirement: with one flower, the answer is its planting time plus growth time",
+      "inputExample": "{\"plantTime\":[5],\"growTime\":[3]}",
+      "description": "The smallest case checks that both durations are added, not one of them.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Equal growth times still finish in a bounded order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: several seeds can share the same growth time",
+      "inputExample": "{\"plantTime\":[2,4,3],\"growTime\":[5,5,5]}",
+      "description": "When growth times tie, the planting sequence still determines the latest bloom.",
+      "testCriteria": "Output reflects the final planting finish plus its growth time.",
+      "patterns": [
+        "greedy-choice",
+        "sorting"
+      ]
+    },
+    {
+      "id": "str-exchange",
+      "title": "Long growers planted first beat short growers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Growth order",
+      "derivationTrace": "Strategy: planting the longest growth first lets the growth of later seeds overlap planting",
+      "inputExample": "{\"plantTime\":[1,2,3],\"growTime\":[1,10,3]}",
+      "description": "Planting the seed with growth ten early avoids a late finish.",
+      "testCriteria": "The answer uses the longest-growth seed first and is not the input order.",
+      "patterns": [
+        "greedy-choice",
+        "sorting"
+      ]
+    }
+  ]
+}

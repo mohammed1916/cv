@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3735",
+  "number": "3735",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try every prefix and suffix reversal, keep the smallest",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length one",
+    "Already smallest",
+    "Prefix",
+    "Suffix",
+    "Repeated letters"
+  ],
+  "cases": [
+    {
+      "id": "req-length-one",
+      "title": "Single letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length one",
+      "derivationTrace": "Requirement: a reversal of length one is allowed and changes nothing",
+      "inputExample": "\"ba\"",
+      "description": "Length-two strings are the smallest non-trivial case for reversals.",
+      "testCriteria": "The solver must still return a valid string when a reversal does nothing.",
+      "patterns": [
+        "reversal-search",
+        "boundary-small"
+      ]
+    },
+    {
+      "id": "req-already-smallest",
+      "title": "Already in smallest order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already smallest",
+      "derivationTrace": "Requirement: the original string is kept if no reversal improves it",
+      "inputExample": "\"abc\"",
+      "description": "The original string is already the smallest arrangement reachable by one reversal.",
+      "testCriteria": "The solver must return the input unchanged when no candidate is smaller.",
+      "patterns": [
+        "reversal-search",
+        "keep-best"
+      ]
+    },
+    {
+      "id": "strat-prefix-wins",
+      "title": "Prefix reversal gives the smallest result",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix",
+      "derivationTrace": "Strategy: reversing a leading block can move the smallest letter to the front",
+      "inputExample": "\"dbca\"",
+      "description": "The best candidate comes from a prefix reversal, so the prefix loop must not be skipped.",
+      "testCriteria": "The solver must find the prefix candidate and keep it.",
+      "patterns": [
+        "reversal-search",
+        "prefix-candidates"
+      ]
+    },
+    {
+      "id": "strat-suffix-wins",
+      "title": "Suffix reversal gives the smallest result",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Suffix",
+      "derivationTrace": "Strategy: reversing a trailing block can fix the last positions",
+      "inputExample": "\"acdb\"",
+      "description": "The best candidate comes from a suffix reversal, so the suffix loop must also be checked.",
+      "testCriteria": "The solver must compare suffix candidates too.",
+      "patterns": [
+        "reversal-search",
+        "suffix-candidates"
+      ]
+    },
+    {
+      "id": "req-repeated-letters",
+      "title": "Repeated letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated letters",
+      "derivationTrace": "Requirement: repeated letters make many reversals produce the same string",
+      "inputExample": "\"aaaa\"",
+      "description": "Many candidates tie, so the result must stay stable.",
+      "testCriteria": "The solver must return the same string whatever tie it keeps.",
+      "patterns": [
+        "reversal-search",
+        "ties"
+      ]
+    }
+  ]
+}

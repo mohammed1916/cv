@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3817",
+  "number": "3817",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare each index decimal text with the digits ending at that index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single digit",
+    "Zeros",
+    "Multi digit",
+    "Late index"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "Single-digit string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: a one-character string has one position to check",
+      "inputExample": "{\"s\":\"0\"}",
+      "description": "The only index is zero and its text is a single digit.",
+      "testCriteria": "The check must run on index zero and report it when the digits match.",
+      "patterns": [
+        "single-position"
+      ]
+    },
+    {
+      "id": "strategy-zero-index",
+      "title": "Index zero versus a zero digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: index zero writes as the single digit zero",
+      "inputExample": "{\"s\":\"0010\"}",
+      "description": "Zeros appear at several positions, and only some of them spell their own index.",
+      "testCriteria": "The solver must compare each digit window exactly and not match a zero by accident.",
+      "patterns": [
+        "window-compare"
+      ]
+    },
+    {
+      "id": "strategy-multi-digit",
+      "title": "Two-digit index needs two ending digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multi digit",
+      "derivationTrace": "Strategy: index ten needs the two digits at positions nine and ten",
+      "inputExample": "{\"s\":\"12345678910\"}",
+      "description": "Early indices fail, but the final index is written with two characters that end at its position.",
+      "testCriteria": "The trace must show the two-digit window ending at the last position and mark it good.",
+      "patterns": [
+        "window-compare",
+        "variable-width"
+      ]
+    },
+    {
+      "id": "strategy-late-index",
+      "title": "Late index with a window that starts before the previous digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late index",
+      "derivationTrace": "Strategy: the window start is index minus the text length plus one",
+      "inputExample": "{\"s\":\"01234567891\"}",
+      "description": "The last index is long enough that its window starts inside the string, while the digit pattern does not match.",
+      "testCriteria": "The solver must reject the late index when its window does not equal its decimal text.",
+      "patterns": [
+        "window-start"
+      ]
+    }
+  ]
+}

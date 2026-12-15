@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3727",
+  "number": "3727",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort the squares and split at the ceiling half",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single item",
+    "Pair",
+    "Sign ignored",
+    "Zeros"
+  ],
+  "cases": [
+    {
+      "id": "single-item",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single item",
+      "derivationTrace": "Requirement: one element is at a plus position, since ceil(1/2) is one",
+      "inputExample": "{\"nums\":[-5]}",
+      "description": "The only square is added with a plus sign.",
+      "testCriteria": "The answer must be 25.",
+      "patterns": [
+        "sort-split",
+        "greedy-extremes"
+      ]
+    },
+    {
+      "id": "pair",
+      "title": "Two values with different squares",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair",
+      "derivationTrace": "Strategy: the largest square takes the plus sign and the smaller one takes the minus",
+      "inputExample": "{\"nums\":[1,2]}",
+      "description": "The squares are one and four, so the larger one gets the plus.",
+      "testCriteria": "The solver must give the plus to the larger square.",
+      "patterns": [
+        "sort-split",
+        "greedy-extremes"
+      ]
+    },
+    {
+      "id": "sign-ignored",
+      "title": "Negative and positive values with equal magnitude",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sign ignored",
+      "derivationTrace": "Requirement: the square removes the sign, so opposite values have equal squares",
+      "inputExample": "{\"nums\":[-3,3,2]}",
+      "description": "The first two values have the same square, so the order of their sign assignment must not matter.",
+      "testCriteria": "The answer must not depend on whether the matching squares were listed as negative or positive.",
+      "patterns": [
+        "sort-split",
+        "absolute-values"
+      ]
+    },
+    {
+      "id": "zeros",
+      "title": "All zero values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero squares contribute nothing whatever the sign",
+      "inputExample": "{\"nums\":[0,0,0,0]}",
+      "description": "Every square is zero, so the alternating sum is zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "sort-split",
+        "edge-zero-value"
+      ]
+    }
+  ]
+}

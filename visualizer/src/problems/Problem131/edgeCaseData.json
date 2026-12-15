@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem131",
+  "number": "131",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking with palindrome check",
+      "isMain": true
+    },
+    {
+      "id": "table",
+      "name": "Palindrome table plus backtracking",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single character",
+    "No palindrome split",
+    "Whole string palindrome",
+    "Repeated letters",
+    "Nested palindrome"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single character is its own partition",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single character",
+      "derivationTrace": "Requirement: a single character is its own partition",
+      "inputExample": "{\"s\": \"a\"}",
+      "description": "The shortest input has exactly one way to split.",
+      "testCriteria": "There is one partition, and it contains one single-character piece.",
+      "patterns": [
+        "backtrack-prefix-palindrome"
+      ]
+    },
+    {
+      "id": "req-whole",
+      "title": "The whole string may be one palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole string palindrome",
+      "derivationTrace": "Requirement: the whole string may be one palindrome",
+      "inputExample": "{\"s\": \"racecar\"}",
+      "description": "The full string reads the same both ways, so it is a valid single piece alongside the all-singles split.",
+      "testCriteria": "Both the one-piece partition and the all-singles partition must be found.",
+      "patterns": [
+        "backtrack-prefix-palindrome"
+      ]
+    },
+    {
+      "id": "req-no-long",
+      "title": "No multi-letter palindrome exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No palindrome split",
+      "derivationTrace": "Requirement: no multi-letter palindrome exists",
+      "inputExample": "{\"s\": \"abc\"}",
+      "description": "Every substring of length two or more fails the palindrome test.",
+      "testCriteria": "The only partition is every letter on its own.",
+      "patterns": [
+        "backtrack-prefix-palindrome"
+      ]
+    },
+    {
+      "id": "strat-pair",
+      "title": "An equal pair is a valid cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: at each start index, try every palindromic prefix and recurse on the rest",
+      "inputExample": "{\"s\": \"aab\"}",
+      "description": "The pair aa is a palindrome that a prefix-by-prefix check must find before continuing.",
+      "testCriteria": "Partitions that use aa as one piece must appear, alongside the ones that split it into two a pieces.",
+      "patterns": [
+        "backtrack-prefix-palindrome"
+      ]
+    },
+    {
+      "id": "strat-table",
+      "title": "Nested palindromes reuse the table",
+      "origin": "strategy",
+      "approach": "table",
+      "tag": "Nested palindrome",
+      "derivationTrace": "Strategy: precompute palindrome[i][j], then backtrack using the table",
+      "inputExample": "{\"s\": \"abba\"}",
+      "description": "The table must mark bb as a palindrome and then abba as a palindrome that contains it.",
+      "testCriteria": "Partitions include abba whole, and a-bb-a, and the all-singles split. A table that only marks length-two pieces would miss the outer one.",
+      "patterns": [
+        "palindrome-table",
+        "backtrack-prefix-palindrome"
+      ]
+    }
+  ]
+}

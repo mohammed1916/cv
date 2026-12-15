@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1121",
+  "number": "1121",
+  "approaches": [
+    { "id": "main", "name": "Largest equal group check", "isMain": true }
+  ],
+  "tags": ["Repeated Value", "Length Limit", "Single Lane"],
+  "cases": [
+    {
+      "id": "req-repeated-value",
+      "title": "A value that repeats in several places",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Value",
+      "derivationTrace": "Requirement: equal values must go into different sequences, so the largest repeat count sets the number of lanes",
+      "inputExample": "{\"nums\":[1,1,2,2,3,3,4],\"k\":2}",
+      "description": "Each of the values 1, 2 and 3 appears twice, so two lanes are needed. The check is that the split keeps every lane strictly increasing and long enough.",
+      "testCriteria": "The answer is true, and the two lanes each hold at least two strictly increasing values.",
+      "patterns": ["round-robin-lanes", "equal-value-spacing"]
+    },
+    {
+      "id": "req-too-short",
+      "title": "The array is too short for the repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Limit",
+      "derivationTrace": "Requirement: a value repeated f times needs f sequences of length k, so n must be at least k times f",
+      "inputExample": "{\"nums\":[5,5,5,6],\"k\":2}",
+      "description": "The value 5 appears three times, which requires three sequences of length two, but the array has only four values.",
+      "testCriteria": "The answer is false, found before any lane is built.",
+      "patterns": ["round-robin-lanes", "length-bound"]
+    },
+    {
+      "id": "strat-single-lane",
+      "title": "All values fit in one increasing lane",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Lane",
+      "derivationTrace": "Strategy: when no value repeats, one lane holds everything and must have length at least k",
+      "inputExample": "{\"nums\":[0,1,2,3],\"k\":4}",
+      "description": "Nothing repeats, so the largest repeat count is one and a single lane is used. The lane must have length at least k and be strictly increasing.",
+      "testCriteria": "The answer is true, with one lane holding all four values.",
+      "patterns": ["round-robin-lanes", "single-lane"]
+    }
+  ]
+}

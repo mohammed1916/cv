@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1119",
+  "number": "1119",
+  "approaches": [
+    { "id": "main", "name": "Filter each character", "isMain": true }
+  ],
+  "tags": ["Vowels Only", "No Vowels", "Mixed"],
+  "cases": [
+    {
+      "id": "req-all-vowels",
+      "title": "A string made only of vowels",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Vowels Only",
+      "derivationTrace": "Requirement: the output can be empty when every letter is removed",
+      "inputExample": "{\"s\":\"aeiou\"}",
+      "description": "Every character is a vowel, so nothing is kept. The result must be an empty string, not an error.",
+      "testCriteria": "The output is the empty string.",
+      "patterns": ["filter-characters", "empty-result"]
+    },
+    {
+      "id": "req-no-vowels",
+      "title": "A string with no vowels",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Vowels",
+      "derivationTrace": "Requirement: when no vowel is present, the output equals the input",
+      "inputExample": "{\"s\":\"rhythm\"}",
+      "description": "No character is removed, so the output must be identical to the input in the same order.",
+      "testCriteria": "The output is rhythm.",
+      "patterns": ["filter-characters", "identity-case"]
+    },
+    {
+      "id": "strat-repeated-vowel",
+      "title": "Repeated vowels between consonants",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: each character is checked on its own, so repeated vowels are each removed",
+      "inputExample": "{\"s\":\"banana\"}",
+      "description": "The vowel a appears three times between consonants. Each occurrence must be dropped while the consonants keep their order.",
+      "testCriteria": "The output is bnn.",
+      "patterns": ["filter-characters", "order-preserving"]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3251",
+  "number": "3251",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Table of ways with prefix sums for larger inputs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Zeros",
+    "Rising",
+    "Falling",
+    "Largest values"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "A single value has only its own splits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: with one element there is no transition, so only the first row matters",
+      "inputExample": "{\"nums\":[4]}",
+      "description": "The base row alone decides the answer.",
+      "testCriteria": "The first row should be filled for every value up to nums[0] and summed.",
+      "patterns": [
+        "value-dp-table",
+        "base-row"
+      ]
+    },
+    {
+      "id": "req-zeros",
+      "title": "All zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero bounds leave a single feasible path",
+      "inputExample": "{\"nums\":[0,0]}",
+      "description": "Zero bounds collapse the table to one column.",
+      "testCriteria": "The trace should show only column 0 carrying counts.",
+      "patterns": [
+        "value-dp-table",
+        "bound-forced"
+      ]
+    },
+    {
+      "id": "str-rise",
+      "title": "A rise that cuts off earlier values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rising",
+      "derivationTrace": "Strategy: nums rises from 1 to 5, so only earlier values at least 4 below the new value can be used",
+      "inputExample": "{\"nums\":[1,5]}",
+      "description": "The cut-off after a rise is the key transition the prefix sums must respect.",
+      "testCriteria": "The trace should show a range of earlier values being summed for each new column.",
+      "patterns": [
+        "monotone-split",
+        "prefix-sum-transition"
+      ]
+    },
+    {
+      "id": "str-fall",
+      "title": "A fall that frees every earlier value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Falling",
+      "derivationTrace": "Strategy: nums falls from 4 to 2, so no step cost applies",
+      "inputExample": "{\"nums\":[4,2]}",
+      "description": "A falling bound gives the widest range of earlier values.",
+      "testCriteria": "The step cost in the trace should be zero for the falling transition.",
+      "patterns": [
+        "monotone-split",
+        "prefix-sum-transition"
+      ]
+    },
+    {
+      "id": "req-max",
+      "title": "Values at the upper bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest values",
+      "derivationTrace": "Requirement: all values are 6, the widest table",
+      "inputExample": "{\"nums\":[6,6,6,6]}",
+      "description": "The largest table width with repeated equal bounds.",
+      "testCriteria": "The final sum should come from the last row across all columns.",
+      "patterns": [
+        "value-dp-table",
+        "modular-sum"
+      ]
+    }
+  ]
+}

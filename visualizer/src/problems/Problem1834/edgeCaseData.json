@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1834",
+  "number": "1834",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shortest ready task first",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Idle Start",
+    "Equal Duration",
+    "No Preemption",
+    "Arrival At Finish",
+    "Input Order"
+  ],
+  "cases": [
+    {
+      "id": "req-late-single",
+      "title": "Clock jumps to the only arrival",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Idle Start",
+      "derivationTrace": "Requirement: the first arrival can be after time 0",
+      "inputExample": "[[7,2]]",
+      "description": "No task is ready at the start, so the CPU idles until the single task arrives.",
+      "testCriteria": "The processing order is [0] and the trace shows the idle jump to time 7.",
+      "patterns": [
+        "idle-jump",
+        "single-task"
+      ]
+    },
+    {
+      "id": "req-equal-duration",
+      "title": "Equal durations use smaller index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Duration",
+      "derivationTrace": "Requirement: tasks can share both arrival and duration",
+      "inputExample": "[[0,3],[0,3],[0,3]]",
+      "description": "All three tasks are ready together with the same duration, so the index decides.",
+      "testCriteria": "The order is 0, 1, 2 with no reordering.",
+      "patterns": [
+        "index-tiebreak",
+        "ready-set"
+      ]
+    },
+    {
+      "id": "main-no-preempt",
+      "title": "Short late task waits for the running task",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Preemption",
+      "derivationTrace": "Strategy: a running task keeps the CPU until it finishes even if a shorter task arrives",
+      "inputExample": "[[0,6],[1,1]]",
+      "description": "The long task starts at time 0 and the shorter task arrives during it, so it must wait.",
+      "testCriteria": "The trace keeps task 0 running to completion before task 1 starts.",
+      "patterns": [
+        "non-preemptive-run",
+        "ready-set"
+      ]
+    },
+    {
+      "id": "main-arrival-at-finish",
+      "title": "Arrival exactly when CPU frees",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Arrival At Finish",
+      "derivationTrace": "Strategy: a task arriving at the finish time joins the ready set before the next choice",
+      "inputExample": "[[0,3],[3,1],[3,2]]",
+      "description": "Two tasks arrive at the exact moment the first finishes, so both compete for the next slot.",
+      "testCriteria": "The shorter arriving task is chosen next, and the trace shows both candidates at time 3.",
+      "patterns": [
+        "ready-set-update",
+        "shortest-ready-first"
+      ]
+    },
+    {
+      "id": "req-input-order",
+      "title": "Unsorted arrivals keep original indices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Input Order",
+      "derivationTrace": "Requirement: input is not sorted by arrival, but output names the original task indices",
+      "inputExample": "[[9,1],[2,4],[2,1]]",
+      "description": "The list must be ordered by arrival internally while the answer refers to the input positions.",
+      "testCriteria": "The output uses the original indices, not the sorted positions.",
+      "patterns": [
+        "index-preservation",
+        "arrival-sort"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem587",
+  "number": "587",
+  "approaches": [
+    { "id": "main", "name": "Graham scan keeping collinear points", "isMain": true }
+  ],
+  "tags": ["Collinear", "Angle sort", "Convex hull"],
+  "cases": [
+    {
+      "id": "req-collinear-edge",
+      "title": "A point on a hull edge must stay on the fence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Collinear",
+      "derivationTrace": "Requirement: the fence must enclose every point, so points lying on the boundary are kept",
+      "inputExample": "[[0,0],[1,0],[2,0],[1,1]]",
+      "description": "The point (1,0) lies exactly on the bottom edge between two corners. It is on the fence and should be kept.",
+      "testCriteria": "The output includes (1,0) along with the corners of the bottom edge.",
+      "patterns": ["collinear-keep", "boundary-points"]
+    },
+    {
+      "id": "strat-last-group-order",
+      "title": "The farthest point in the last angle group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Angle sort",
+      "derivationTrace": "Strategy: equal angles are ordered nearest first and the last group is reversed before the scan",
+      "inputExample": "[[0,0],[0,2],[0,1],[2,0],[2,2],[1,2]]",
+      "description": "Two points lie on the same ray from the start, on the final edge of the fence. The nearer one must not be removed when the farther one is pushed.",
+      "testCriteria": "The output includes (0,1) and (0,2) on the left edge, and it has five hull points.",
+      "patterns": ["angle-sort", "equal-angle-group"]
+    },
+    {
+      "id": "req-all-collinear",
+      "title": "Every point is collinear",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Convex hull",
+      "derivationTrace": "Requirement: the points can all lie on one line, so the fence is a segment",
+      "inputExample": "[[0,0],[1,1],[2,2]]",
+      "description": "All three points lie on one line. No turn is ever a true turn, so the hull is degenerate.",
+      "testCriteria": "The output contains all three points, with both ends of the segment included.",
+      "patterns": ["degenerate-hull"]
+    }
+  ]
+}

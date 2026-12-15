@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1508",
+  "number": "1508",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate, sort and sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single subarray",
+    "Duplicates",
+    "Full range"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single value and single rank",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single subarray",
+      "derivationTrace": "Requirement: left and right can both be 1, the smallest rank",
+      "inputExample": "{\"nums\":[5],\"left\":1,\"right\":1}",
+      "description": "Only one subarray exists, so the requested rank is its sum.",
+      "testCriteria": "Returns 5.",
+      "patterns": [
+        "subarray-sums",
+        "rank-range"
+      ]
+    },
+    {
+      "id": "str-dup",
+      "title": "Duplicate sums inside the range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Equal subarray sums occupy consecutive ranks, and each copy counts",
+      "inputExample": "{\"nums\":[1,1,1],\"left\":2,\"right\":4}",
+      "description": "Sums are 1, 1, 1, 2, 2, 3; the window of ranks includes repeated values.",
+      "testCriteria": "Adds each rank in the range, including repeated sums.",
+      "patterns": [
+        "subarray-sums",
+        "sorted-ranks"
+      ]
+    },
+    {
+      "id": "str-full",
+      "title": "Full range of ranks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full range",
+      "derivationTrace": "Choosing left at 1 and right at the total means every subarray sum is included",
+      "inputExample": "{\"nums\":[3,1,2],\"left\":1,\"right\":6}",
+      "description": "The total number of subarrays is six, so the full sorted list is summed.",
+      "testCriteria": "Returns the sum of every subarray sum.",
+      "patterns": [
+        "subarray-sums",
+        "full-range"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2275",
+  "number": "2275",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count bits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single candidate",
+    "Power of two",
+    "Shared bit",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One candidate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single candidate",
+      "derivationTrace": "Requirement: the candidate list can have one number",
+      "inputExample": "{\"candidates\":[7]}",
+      "description": "A single nonzero number has a nonzero AND with itself.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "bit-count"
+      ]
+    },
+    {
+      "id": "req-power-two",
+      "title": "Each candidate has a different bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Power of two",
+      "derivationTrace": "Requirement: bitwise AND of several values can be zero",
+      "inputExample": "{\"candidates\":[16,8,4]}",
+      "description": "No bit is shared by two numbers, so the best group has one element.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "bit-count",
+        "bitmask-shared-bit"
+      ]
+    },
+    {
+      "id": "strat-count-bits",
+      "title": "Count candidates per bit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared bit",
+      "derivationTrace": "Strategy: a nonzero AND needs one bit common to all chosen numbers",
+      "inputExample": "{\"candidates\":[3,5,6,7,12]}",
+      "description": "Counting each bit across candidates gives the largest group sharing that bit.",
+      "testCriteria": "The maximum count over bit positions is reported.",
+      "patterns": [
+        "bit-count",
+        "bitmask-shared-bit"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Large values use high bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: candidates go up to one million, so high bit positions matter",
+      "inputExample": "{\"candidates\":[1000000,999999,524288]}",
+      "description": "The count must cover all bit positions, not just the low ones.",
+      "testCriteria": "High bits are counted.",
+      "patterns": [
+        "bit-count"
+      ]
+    }
+  ]
+}

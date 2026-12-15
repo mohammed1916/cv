@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2454",
+  "number": "2454",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack for first greater, second stack for second greater",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal values",
+    "Decreasing",
+    "Second hop"
+  ],
+  "cases": [
+    {
+      "id": "req-equal-values",
+      "title": "Equal values never count as greater",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: greater must be strict, so repeated values do not satisfy the condition",
+      "inputExample": "{\"nums\":[4,4,4,4]}",
+      "description": "No later value is strictly bigger, so every answer is the sentinel.",
+      "testCriteria": "The solver must output the sentinel for every index.",
+      "patterns": [
+        "monotonic-stack",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "req-decreasing",
+      "title": "A decreasing run has no second greater",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Decreasing",
+      "derivationTrace": "Requirement: each element has fewer than two greater values after it",
+      "inputExample": "{\"nums\":[9,7,5,3,1]}",
+      "description": "Every value is followed only by smaller values, so no index has a second greater element.",
+      "testCriteria": "The solver should return the sentinel everywhere.",
+      "patterns": [
+        "monotonic-stack",
+        "no-match"
+      ]
+    },
+    {
+      "id": "strat-two-stacks",
+      "title": "The second greater waits on the first stack",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Second hop",
+      "derivationTrace": "Strategy: a value moves to the second stack after its first greater is found, then waits for its own second greater",
+      "inputExample": "{\"nums\":[2,4,0,9,6,3,7]}",
+      "description": "Some values are resolved only after being moved once; the test checks that a waiting value is not dropped.",
+      "testCriteria": "Each index must match the solver’s second-greater rule, with the moved values resolved in order.",
+      "patterns": [
+        "two-monotonic-stacks",
+        "delayed-resolution"
+      ]
+    }
+  ]
+}

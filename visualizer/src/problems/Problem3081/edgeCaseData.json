@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3081",
+  "number": "3081",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Least-used letter for each question mark, then sorted fill",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No question marks",
+    "Tie letters",
+    "Sorted fill"
+  ],
+  "cases": [
+    {
+      "id": "req-no-question",
+      "title": "No question marks means no changes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No question marks",
+      "derivationTrace": "Requirement: when no question mark is present, the string is returned unchanged",
+      "inputExample": "\"abc\"",
+      "description": "The identity case checks that the fill step does nothing.",
+      "testCriteria": "The output must equal the input string.",
+      "patterns": [
+        "identity-fill",
+        "least-count-fill"
+      ]
+    },
+    {
+      "id": "req-all-question",
+      "title": "All characters are question marks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No question marks",
+      "derivationTrace": "Requirement: every position is a question mark, so each letter is chosen from the least used",
+      "inputExample": "\"???\"",
+      "description": "Shows the least-count choice repeated with no fixed letters.",
+      "testCriteria": "The chosen letters must not repeat more than needed to balance counts.",
+      "patterns": [
+        "least-count-fill",
+        "sorted-placement"
+      ]
+    },
+    {
+      "id": "strat-tie-letters",
+      "title": "Several letters tie for least used",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie letters",
+      "derivationTrace": "Strategy: among letters with the lowest count, pick one; ties do not change the total cost",
+      "inputExample": "\"a?b?\"",
+      "description": "Several zero-count letters tie, so the choice affects only the order of picks.",
+      "testCriteria": "The chosen letters must be the least used at each step.",
+      "patterns": [
+        "greedy-choice",
+        "least-count-fill"
+      ]
+    },
+    {
+      "id": "strat-sorted",
+      "title": "Chosen letters are placed in sorted order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted fill",
+      "derivationTrace": "Strategy: the picked letters are sorted before filling, so the lexicographically smallest result comes from left-to-right placement",
+      "inputExample": "\"z?y?x\"",
+      "description": "Shows why sorting the picks matters for the final string.",
+      "testCriteria": "The filled question marks must read the picked letters in sorted order.",
+      "patterns": [
+        "sorted-placement",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

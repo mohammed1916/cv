@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1281",
+  "number": "1281",
+  "approaches": [
+    { "id": "main", "name": "Digit loop for product and sum", "isMain": true }
+  ],
+  "tags": ["Single digit", "Zero digit", "Large value"],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "One digit gives product equal to sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: with one digit the product and the sum are the same number",
+      "inputExample": "{\"n\":7}",
+      "description": "The product and the sum of one digit are both seven, so their difference is zero.",
+      "testCriteria": "The result is 0.",
+      "patterns": ["digit-loop", "digit-product-sum"]
+    },
+    {
+      "id": "req-zero-digit",
+      "title": "A zero digit wipes out the product",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero digit",
+      "derivationTrace": "Requirement: any zero digit makes the product zero, so the result is the negated digit sum",
+      "inputExample": "{\"n\":705}",
+      "description": "The product is zero because of the middle digit, and the digit sum is twelve.",
+      "testCriteria": "The result is -12.",
+      "patterns": ["digit-loop", "zero-product"]
+    },
+    {
+      "id": "strat-large-digits",
+      "title": "Large digits make the product grow",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large value",
+      "derivationTrace": "Strategy: the loop multiplies and adds each digit, so the product must not be computed with a shortcut",
+      "inputExample": "{\"n\":99999}",
+      "description": "Five nines multiply to a five-digit product, while their sum is only forty-five.",
+      "testCriteria": "The result is 59004.",
+      "patterns": ["digit-loop", "digit-product-sum"]
+    }
+  ]
+}

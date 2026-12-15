@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2286",
+  "number": "2286",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Segment tree over row capacity",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty hall",
+    "Full row",
+    "Gather limit",
+    "Scatter across rows"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Gather in an empty hall",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty hall",
+      "derivationTrace": "Requirement: no seat may be taken yet",
+      "inputExample": "{\"n\":1,\"m\":3,\"ops\":[[\"gather\",2,0]]}",
+      "description": "A group of two fits in the empty row.",
+      "testCriteria": "The first booking succeeds.",
+      "patterns": [
+        "segment-tree",
+        "range-query"
+      ]
+    },
+    {
+      "id": "req-full-row",
+      "title": "A row becomes full",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full row",
+      "derivationTrace": "Requirement: a row can be filled exactly",
+      "inputExample": "{\"n\":2,\"m\":3,\"ops\":[[\"gather\",3,0],[\"gather\",3,1]]}",
+      "description": "After one row is full, the next group must use a later allowed row.",
+      "testCriteria": "The second booking uses row one.",
+      "patterns": [
+        "segment-tree",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-gather-limit",
+      "title": "A group cannot pass the row limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gather limit",
+      "derivationTrace": "Requirement: maxRow restricts which rows may be used",
+      "inputExample": "{\"n\":2,\"m\":2,\"ops\":[[\"gather\",2,0],[\"gather\",2,0],[\"scatter\",2,1]]}",
+      "description": "The second gather fails because row zero is already used.",
+      "testCriteria": "Only rows up to maxRow are searched.",
+      "patterns": [
+        "segment-tree",
+        "range-query"
+      ]
+    },
+    {
+      "id": "strat-scatter",
+      "title": "Scatter splits seats across rows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Scatter across rows",
+      "derivationTrace": "Strategy: take free seats row by row until the group is served",
+      "inputExample": "{\"n\":2,\"m\":2,\"ops\":[[\"gather\",1,0],[\"scatter\",3,1]]}",
+      "description": "A scatter can use seats in several rows, so the free counts per row must be tracked.",
+      "testCriteria": "The total free seat count decides the scatter.",
+      "patterns": [
+        "segment-tree",
+        "free-count"
+      ]
+    }
+  ]
+}

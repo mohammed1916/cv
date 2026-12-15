@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2774",
+  "number": "2774",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search for the boundary after target",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Item",
+    "Absent Target",
+    "Repeated Values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One sorted item",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Item",
+      "derivationTrace": "One sorted item",
+      "inputExample": "{\"arr\":[6],\"target\":6}",
+      "description": "A single sorted value is both the first and last candidate.",
+      "testCriteria": "The solver must return index zero when the value matches.",
+      "patterns": [
+        "binary-search-boundary"
+      ]
+    },
+    {
+      "id": "req-absent-high",
+      "title": "Target above every value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absent Target",
+      "derivationTrace": "Target above every value",
+      "inputExample": "{\"arr\":[1,3,5],\"target\":9}",
+      "description": "The boundary after the target falls past the end, so the search must not read beyond the array.",
+      "testCriteria": "The solver must report the not-found result.",
+      "patterns": [
+        "binary-search-boundary",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "strat-run",
+      "title": "Last copy in a repeated run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Values",
+      "derivationTrace": "Last copy in a repeated run",
+      "inputExample": "{\"arr\":[2,2,2,7,7],\"target\":2}",
+      "description": "The boundary search must land after the whole run, and the answer is the last index of the run.",
+      "testCriteria": "The trace must show the boundary moving past every copy and return the last copy.",
+      "patterns": [
+        "binary-search-boundary"
+      ]
+    },
+    {
+      "id": "strat-below",
+      "title": "Target below every value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Absent Target",
+      "derivationTrace": "Target below every value",
+      "inputExample": "{\"arr\":[4,8,8],\"target\":3}",
+      "description": "The boundary is index zero, so there is no index before it to check.",
+      "testCriteria": "The trace must avoid reading index minus one and return not-found.",
+      "patterns": [
+        "binary-search-boundary",
+        "bounds-check"
+      ]
+    }
+  ]
+}

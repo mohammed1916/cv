@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem788",
+  "number": "788",
+  "approaches": [
+    { "id": "main", "name": "Per-number digit classification", "isMain": true }
+  ],
+  "tags": ["Tiny Range", "Boundary Ten", "Forbidden Digit", "Self-Symmetric Only"],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "The smallest range has no good number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tiny Range",
+      "derivationTrace": "Requirement: n can be 1, where the only candidate rotates to itself and does not count",
+      "inputExample": "1",
+      "description": "The digit 1 is valid after rotation but unchanged, so it does not count as good.",
+      "testCriteria": "The solver must return 0.",
+      "patterns": ["digit-classification", "unchanged-exclusion"]
+    },
+    {
+      "id": "req-ten",
+      "title": "Exactly at the first two-digit boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary Ten",
+      "derivationTrace": "Requirement: the counted range reaches two-digit numbers at ten",
+      "inputExample": "10",
+      "description": "Among one to ten, the numbers 2, 5, 6 and 9 are good, and the solver must include the boundary value itself.",
+      "testCriteria": "The solver must return 4.",
+      "patterns": ["digit-classification", "inclusive-range"]
+    },
+    {
+      "id": "strat-forbidden",
+      "title": "Any forbidden digit disqualifies the number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forbidden Digit",
+      "derivationTrace": "Strategy: each digit is classified as same, changed-valid or invalid, and one invalid digit rejects the number",
+      "inputExample": "19",
+      "description": "Numbers containing 3, 4 or 7 cannot rotate, so the check must reject them even when other digits are valid.",
+      "testCriteria": "The solver must count only numbers with no digit from 3, 4 or 7 and at least one changing digit.",
+      "patterns": ["digit-classification", "early-reject"]
+    },
+    {
+      "id": "strat-symmetric",
+      "title": "Numbers made only of self-symmetric digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Self-Symmetric Only",
+      "derivationTrace": "Strategy: digits 0, 1 and 8 rotate to themselves, so a number using only them never changes and is excluded",
+      "inputExample": "88",
+      "description": "Every digit of 88 is unchanged by rotation, so it is not good even though every digit is valid.",
+      "testCriteria": "The solver must exclude numbers made only of 0, 1 and 8, such as 88 and 101.",
+      "patterns": ["digit-classification", "unchanged-exclusion"]
+    }
+  ]
+}

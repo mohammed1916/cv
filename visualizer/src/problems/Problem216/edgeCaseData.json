@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem216",
+  "number": "216",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking with ascending digits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Infeasible",
+    "Two digits",
+    "Largest digit",
+    "Ascending order"
+  ],
+  "cases": [
+    {
+      "id": "req-infeasible",
+      "title": "The sum is out of reach",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Infeasible",
+      "derivationTrace": "Requirement: k distinct digits from 1 to 9 have a bounded maximum sum",
+      "inputExample": "{\"k\": 4, \"n\": 60}",
+      "description": "The largest four distinct digits sum to far less than 60, so no set exists.",
+      "testCriteria": "The result is the empty list.",
+      "patterns": [
+        "sum-pruning",
+        "backtracking"
+      ]
+    },
+    {
+      "id": "req-two-digits",
+      "title": "The smallest allowed k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two digits",
+      "derivationTrace": "Requirement: k starts at 2 in the constraints",
+      "inputExample": "{\"k\": 2, \"n\": 3}",
+      "description": "Only one pair of distinct digits reaches this sum.",
+      "testCriteria": "Each set has exactly two different digits and no digit repeats within a set.",
+      "patterns": [
+        "backtracking",
+        "fixed-size-combination"
+      ]
+    },
+    {
+      "id": "main-largest",
+      "title": "The largest digit is still reachable",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Largest digit",
+      "derivationTrace": "Strategy: pruning must not drop the top digit when the remaining sum is small",
+      "inputExample": "{\"k\": 2, \"n\": 17}",
+      "description": "The only pair that sums to 17 uses the digit 9, so the pruning rule must keep it.",
+      "testCriteria": "The trace shows the digit 9 tried as the last pick and the pair is recorded.",
+      "patterns": [
+        "sum-pruning",
+        "backtracking"
+      ]
+    },
+    {
+      "id": "main-order",
+      "title": "Ascending order prevents repeated permutations",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ascending order",
+      "derivationTrace": "Strategy: each next digit must be larger than the previous one",
+      "inputExample": "{\"k\": 3, \"n\": 9}",
+      "description": "Without an ordering rule, one set of digits could be reported in several orders.",
+      "testCriteria": "Each returned set appears once, with its digits in ascending order.",
+      "patterns": [
+        "ascending-combination",
+        "backtracking"
+      ]
+    }
+  ]
+}

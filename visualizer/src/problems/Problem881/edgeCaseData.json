@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem881",
+  "number": "881",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-pointer heaviest-lightest pairing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single rider",
+    "Pairing",
+    "Heaviest first",
+    "Exact fit"
+  ],
+  "cases": [
+    {
+      "id": "req-single-person",
+      "title": "One passenger",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single rider",
+      "derivationTrace": "Requirement: a single person needs one boat",
+      "inputExample": "{\"weights\":[4],\"limit\":9}",
+      "description": "One passenger, one boat.",
+      "testCriteria": "Exactly one boat is used.",
+      "patterns": [
+        "single-rider"
+      ]
+    },
+    {
+      "id": "req-no-pair",
+      "title": "No pair fits the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pairing",
+      "derivationTrace": "Requirement: when no pair fits, each person takes a boat alone",
+      "inputExample": "{\"weights\":[6,6,6,2],\"limit\":8}",
+      "description": "Only the lightest passenger can share with someone; the other heavy ones cannot.",
+      "testCriteria": "The boat count reflects the limited pairings, with one heavy passenger per boat where pairing fails.",
+      "patterns": [
+        "no-pair-fits"
+      ]
+    },
+    {
+      "id": "strat-lightest-pairs",
+      "title": "Heaviest first, lightest joins if it fits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heaviest first",
+      "derivationTrace": "The heaviest passenger always boards; the lightest is added only if the sum fits",
+      "inputExample": "{\"weights\":[5,1,4,2,3],\"limit\":6}",
+      "description": "The heaviest rider must leave on some boat, so the greedy choice is anchored there.",
+      "testCriteria": "Each boat departs with the heaviest remaining passenger and the lightest joins only when the pair stays within the limit.",
+      "patterns": [
+        "two-pointers",
+        "heaviest-first"
+      ]
+    },
+    {
+      "id": "strat-exact-fit",
+      "title": "Exact sum is accepted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact fit",
+      "derivationTrace": "A pair whose weights sum exactly to the limit is allowed",
+      "inputExample": "{\"weights\":[3,3,4,2],\"limit\":6}",
+      "description": "Some pairs reach the limit exactly.",
+      "testCriteria": "The inclusive limit check accepts exact fits and the boat count does not treat them as overloaded.",
+      "patterns": [
+        "inclusive-limit"
+      ]
+    }
+  ]
+}

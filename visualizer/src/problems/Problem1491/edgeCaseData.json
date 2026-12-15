@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1491",
+  "number": "1491",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single-pass totals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum",
+    "Maximum",
+    "Duplicates",
+    "Equal salaries"
+  ],
+  "cases": [
+    {
+      "id": "req-three",
+      "title": "Smallest allowed list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: at least three salaries, so one value remains after removing the minimum and maximum",
+      "inputExample": "{\"salary\":[1000,2000,3000]}",
+      "description": "With exactly three values the average is the middle one.",
+      "testCriteria": "The average of the single remaining value is returned.",
+      "patterns": [
+        "single-pass-extremes",
+        "bound-substitution"
+      ]
+    },
+    {
+      "id": "req-dup-min",
+      "title": "Repeated minimum removes only one copy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the statement removes one minimum and one maximum, not every equal value",
+      "inputExample": "{\"salary\":[4000,1000,1000,2000]}",
+      "description": "Two salaries equal the minimum; only one of them is excluded.",
+      "testCriteria": "The second 1000 remains in the average.",
+      "patterns": [
+        "single-pass-extremes",
+        "duplicate-extremes"
+      ]
+    },
+    {
+      "id": "str-equal",
+      "title": "All salaries equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal salaries",
+      "derivationTrace": "Min and max are the same value, so the single-pass totals must still exclude one of each",
+      "inputExample": "{\"salary\":[2500,2500,2500,2500]}",
+      "description": "Every salary is both the lowest and highest, so the average stays the same.",
+      "testCriteria": "The result equals the common salary.",
+      "patterns": [
+        "single-pass-extremes",
+        "running-totals"
+      ]
+    },
+    {
+      "id": "str-unsorted",
+      "title": "Extremes at the ends of the list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Maximum",
+      "derivationTrace": "Tracking the running minimum and maximum must work when the extremes are first and last",
+      "inputExample": "{\"salary\":[9000,1000,5000,3000]}",
+      "description": "The maximum comes first and the minimum second, so both extremes sit at the front and the average uses the rest.",
+      "testCriteria": "The average is taken over the two values in the middle of the list.",
+      "patterns": [
+        "single-pass-extremes",
+        "running-totals"
+      ]
+    }
+  ]
+}

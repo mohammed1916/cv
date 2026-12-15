@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem362",
+  "number": "362",
+  "approaches": [
+    { "id": "main", "name": "Timestamp queue with eviction", "isMain": true }
+  ],
+  "tags": ["Window edge", "Empty window", "Burst", "Eviction"],
+  "cases": [
+    {
+      "id": "req-window-edge",
+      "title": "A hit exactly at the cutoff has expired",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window edge",
+      "derivationTrace": "Requirement: only hits newer than timestamp minus the window count, so the boundary hit is excluded",
+      "inputExample": "{\"hits\":[5,10,11,20],\"timestamp\":20,\"windowSize\":10}",
+      "description": "The cutoff is ten. The hit at ten is exactly on the boundary and has expired, while the hit at eleven is still inside the window.",
+      "testCriteria": "The count at time twenty is 2.",
+      "patterns": ["sliding-window", "queue-eviction"]
+    },
+    {
+      "id": "req-empty-window",
+      "title": "Old hits leave a zero count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty window",
+      "derivationTrace": "Requirement: a query long after every hit returns zero",
+      "inputExample": "{\"hits\":[1,2],\"timestamp\":100,\"windowSize\":10}",
+      "description": "Both hits are far outside the window when the query is made.",
+      "testCriteria": "The count is 0 and the queue ends empty.",
+      "patterns": ["queue-eviction"]
+    },
+    {
+      "id": "req-burst",
+      "title": "Several hits at one timestamp count together",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Burst",
+      "derivationTrace": "Requirement: each hit is recorded, even when many share a timestamp",
+      "inputExample": "{\"hits\":[7,7,7,8],\"timestamp\":9,\"windowSize\":5}",
+      "description": "Three hits arrive at the same instant. They all fall in the window together and should be counted separately.",
+      "testCriteria": "The count is 4.",
+      "patterns": ["sliding-window", "queue-eviction"]
+    },
+    {
+      "id": "strat-evict-from-front",
+      "title": "Eviction stops at the first hit still in the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Eviction",
+      "derivationTrace": "Strategy: the queue is sorted by time, so eviction removes from the front and stops at the first live hit",
+      "inputExample": "{\"hits\":[1,4,6,9],\"timestamp\":12,\"windowSize\":6}",
+      "description": "The cutoff is six. Hits one, four and six leave from the front, and the hit at nine remains and is the only one counted.",
+      "testCriteria": "The count is 1 and the removed hits are one, four and six, in that order.",
+      "patterns": ["queue-eviction", "sliding-window"]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1796",
+  "number": "1796",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track top two distinct digits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One digit",
+    "No digits",
+    "Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-one-digit",
+      "title": "Only one distinct digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One digit",
+      "derivationTrace": "Requirement: repeated copies of one digit leave no second value",
+      "inputExample": "{\"s\":\"aa7b77\"}",
+      "description": "Digit 7 repeats, and letters do not count.",
+      "testCriteria": "The answer is -1.",
+      "patterns": [
+        "top-two-distinct"
+      ]
+    },
+    {
+      "id": "req-no-digit",
+      "title": "String without digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No digits",
+      "derivationTrace": "Requirement: a string with no digits has no second digit",
+      "inputExample": "{\"s\":\"abc\"}",
+      "description": "The scan finds nothing to track.",
+      "testCriteria": "The answer is -1.",
+      "patterns": [
+        "top-two-distinct"
+      ]
+    },
+    {
+      "id": "strat-zero",
+      "title": "Zero is a valid second digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: zero is a digit, so it can be the second largest",
+      "inputExample": "{\"s\":\"10a0\"}",
+      "description": "The largest digit is 1, and the only other digit is zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "top-two-distinct"
+      ]
+    }
+  ]
+}

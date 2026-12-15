@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2822",
+  "number": "2822",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Invert with a list for repeated values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeats",
+    "Numbers",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-single-pair",
+      "title": "Single pair stays a single key",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: an object with one entry must return a plain key, not a list",
+      "inputExample": "{\"pairs\":[[\"a\",\"x\"]]}",
+      "description": "Without repeated values there is no list to build, so the visual should show one simple entry.",
+      "testCriteria": "Solver should return a single-key result.",
+      "patterns": [
+        "base-case",
+        "no-collision"
+      ]
+    },
+    {
+      "id": "req-number-and-string",
+      "title": "Number and text with the same spelling",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Numbers",
+      "derivationTrace": "Requirement: the value is stringified, so the integer 1 and the text \"1\" collide",
+      "inputExample": "{\"pairs\":[[\"p\",1],[\"q\",\"1\"]]}",
+      "description": "Both values become the same string key, so they must be grouped together.",
+      "testCriteria": "Solver should put both original keys into one list under the shared string.",
+      "patterns": [
+        "type-coercion",
+        "string-key"
+      ]
+    },
+    {
+      "id": "strat-third-repeat",
+      "title": "Third key joins an existing list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: after a list exists, later keys must be appended to it rather than replacing it",
+      "inputExample": "{\"pairs\":[[\"a\",2],[\"b\",2],[\"c\",2],[\"d\",3]]}",
+      "description": "Three keys share one value, so the list must grow on the third arrival.",
+      "testCriteria": "Solver should append the third key to the existing list.",
+      "patterns": [
+        "list-append",
+        "collision"
+      ]
+    }
+  ]
+}

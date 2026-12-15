@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3866",
+  "number": "3866",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count then first unique even",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No even value",
+    "Repeats",
+    "Scan order"
+  ],
+  "cases": [
+    {
+      "id": "req-no-even-value-1",
+      "title": "Every value is odd",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No even value",
+      "derivationTrace": "Requirement: with no even values, the scan never finds a candidate",
+      "inputExample": "{\"nums\":[1,3,5]}",
+      "description": "The counting pass runs, but the second pass finds no even value to return.",
+      "testCriteria": "The trace shows the sentinel answer after scanning every element.",
+      "patterns": [
+        "frequency-table",
+        "ordered-scan"
+      ]
+    },
+    {
+      "id": "req-repeats-2",
+      "title": "Even values that repeat are skipped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: a value counts only when its total occurrence is exactly one",
+      "inputExample": "{\"nums\":[4,4,6,8,6]}",
+      "description": "Two evens repeat and one even appears once, so the scan must skip the repeats and return the single one.",
+      "testCriteria": "The trace shows the repeated evens rejected and the single even accepted.",
+      "patterns": [
+        "frequency-table",
+        "ordered-scan"
+      ]
+    },
+    {
+      "id": "str-scan-order-3",
+      "title": "The first qualifying value depends on input order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Scan order",
+      "derivationTrace": "Strategy: the second pass runs over the original order, not the sorted order",
+      "inputExample": "{\"nums\":[7,12,5,12,9,2]}",
+      "description": "The unique even value appears after a repeated even, so the scan order determines which value is returned.",
+      "testCriteria": "The trace shows the scan following the original order and stopping at the first qualifying value.",
+      "patterns": [
+        "frequency-table",
+        "ordered-scan"
+      ]
+    }
+  ]
+}

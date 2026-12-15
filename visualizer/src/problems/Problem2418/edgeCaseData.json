@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2418",
+  "number": "2418",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Repeatedly take the tallest remaining person",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Reverse Order",
+    "Mixed Order"
+  ],
+  "cases": [
+    {
+      "id": "req-single-person",
+      "title": "One person",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: at least one person is required, so a single name is a valid list",
+      "inputExample": "{\"names\":[\"Ann\"],\"heights\":[150]}",
+      "description": "The output is just the one name.",
+      "testCriteria": "The result must contain that name exactly once.",
+      "patterns": [
+        "pair-then-sort",
+        "selection-by-key"
+      ]
+    },
+    {
+      "id": "str-ascending-input",
+      "title": "Heights arrive shortest first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reverse Order",
+      "derivationTrace": "Strategy: the tallest is chosen each time, so an ascending input must be fully reversed",
+      "inputExample": "{\"names\":[\"Bo\",\"Cy\",\"Di\"],\"heights\":[120,140,160]}",
+      "description": "The input order is the opposite of the required output order.",
+      "testCriteria": "The result must list the tallest first and keep names paired with their heights.",
+      "patterns": [
+        "pair-then-sort",
+        "selection-by-key"
+      ]
+    },
+    {
+      "id": "req-mixed-order",
+      "title": "Heights in no particular order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed Order",
+      "derivationTrace": "Requirement: names and heights stay paired while being reordered",
+      "inputExample": "{\"names\":[\"Ed\",\"Fa\",\"Gu\",\"Hal\"],\"heights\":[500,100,300,900]}",
+      "description": "The heights are scattered, so the largest value must be found across the full list.",
+      "testCriteria": "Each name must stay with its own height, and the output must be sorted by height descending.",
+      "patterns": [
+        "pair-then-sort",
+        "key-preservation"
+      ]
+    }
+  ]
+}

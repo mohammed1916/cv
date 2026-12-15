@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3668",
+  "number": "3668",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single scan with set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Friend",
+    "Order Preserved",
+    "Membership",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-single-friend",
+      "title": "One friend",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Friend",
+      "derivationTrace": "Requirement: friends may have a single ID",
+      "inputExample": "{\"order\":[2,1,3],\"friends\":[1]}",
+      "description": "A single friend is kept only when it appears in the finishing order.",
+      "testCriteria": "The solver must return that one participant.",
+      "patterns": [
+        "set-membership",
+        "ordered-filter"
+      ]
+    },
+    {
+      "id": "req-all-friends",
+      "title": "Every participant is a friend",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order Preserved",
+      "derivationTrace": "Requirement: the friend list may cover every ID",
+      "inputExample": "{\"order\":[3,1,2],\"friends\":[1,2,3]}",
+      "description": "Every participant is kept, so the result must match the finishing order exactly.",
+      "testCriteria": "The solver must keep the original order.",
+      "patterns": [
+        "set-membership",
+        "ordered-filter"
+      ]
+    },
+    {
+      "id": "str-membership",
+      "title": "Friends mixed with non-friends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Membership",
+      "derivationTrace": "Strategy: a set lookup decides each participant as the scan passes it",
+      "inputExample": "{\"order\":[4,3,2,1],\"friends\":[1,4]}",
+      "description": "Friends at both ends and none in the middle test the scan.",
+      "testCriteria": "The solver must show each membership check.",
+      "patterns": [
+        "set-membership",
+        "ordered-filter"
+      ]
+    },
+    {
+      "id": "str-boundary",
+      "title": "Friends at the edges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the first and last finishers are both friends",
+      "inputExample": "{\"order\":[5,1,4,2,3],\"friends\":[2,5]}",
+      "description": "Boundary positions must be included and no duplicates appear.",
+      "testCriteria": "The solver must return the friends in finishing order.",
+      "patterns": [
+        "set-membership",
+        "ordered-filter"
+      ]
+    }
+  ]
+}

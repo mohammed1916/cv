@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3056",
+  "number": "3056",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Conditional aggregation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing age",
+    "Empty bucket",
+    "No activity"
+  ],
+  "cases": [
+    {
+      "id": "req-no-age-row",
+      "title": "Activity without an age row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing age",
+      "derivationTrace": "Requirement: only users with a known age bucket appear in the buckets",
+      "inputExample": "{\"Activities\":[{\"activity_id\":1,\"user_id\":7,\"activity_type\":\"send\",\"time_spent\":30}],\"Age\":[]}",
+      "description": "The user has activity but no age row, so the activity has no bucket to join to.",
+      "testCriteria": "The output must contain no bucket row for this activity.",
+      "patterns": [
+        "inner-join",
+        "missing-key"
+      ]
+    },
+    {
+      "id": "req-empty-bucket",
+      "title": "A bucket with no send time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty bucket",
+      "derivationTrace": "Requirement: each bucket needs a value for each activity type even when the total is zero",
+      "inputExample": "{\"Activities\":[{\"activity_id\":1,\"user_id\":1,\"activity_type\":\"open\",\"time_spent\":10}],\"Age\":[{\"age_bucket\":\"18-24\",\"user_id\":1}]}",
+      "description": "The bucket only has open time, so its send share is empty.",
+      "testCriteria": "The solver must show zero (not a missing value) for the send share in that bucket.",
+      "patterns": [
+        "conditional-aggregation",
+        "zero-fill"
+      ]
+    },
+    {
+      "id": "strat-no-activity",
+      "title": "No activity at all",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No activity",
+      "derivationTrace": "Strategy: shares divide by the overall total, so an empty total needs a guard",
+      "inputExample": "{\"Activities\":[],\"Age\":[{\"age_bucket\":\"25-34\",\"user_id\":2}]}",
+      "description": "The overall total is zero, which would divide by zero if no guard exists.",
+      "testCriteria": "The solver must show its guard for the zero total and must not produce a division error.",
+      "patterns": [
+        "division-guard",
+        "conditional-aggregation"
+      ]
+    }
+  ]
+}

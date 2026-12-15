@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem507",
+  "number": "507",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Paired divisor scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Divisors",
+    "Square root",
+    "Small input"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "One has no proper divisors",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small input",
+      "derivationTrace": "Requirement: one has no proper divisors other than itself",
+      "inputExample": "1",
+      "description": "The sum of proper divisors of one is zero, so it cannot be perfect.",
+      "testCriteria": "The result is false.",
+      "patterns": [
+        "divisor-pairs",
+        "small-input-guard"
+      ]
+    },
+    {
+      "id": "req-square-number",
+      "title": "Square number root counted once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Square root",
+      "derivationTrace": "Requirement: a square root divisor pairs with itself and must be counted once",
+      "inputExample": "9",
+      "description": "Three pairs with itself, so the sum must not count three twice.",
+      "testCriteria": "The result is false because the sum is four.",
+      "patterns": [
+        "divisor-pairs",
+        "sqrt-once"
+      ]
+    },
+    {
+      "id": "str-paired-divisors",
+      "title": "Paired divisors give a perfect number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divisors",
+      "derivationTrace": "Strategy: each divisor pair up to the square root contributes both members",
+      "inputExample": "28",
+      "description": "Pairs such as two and fourteen, four and seven all add to the sum of proper divisors.",
+      "testCriteria": "The result is true because the proper divisors add to twenty-eight.",
+      "patterns": [
+        "divisor-pairs",
+        "sqrt-scan"
+      ]
+    },
+    {
+      "id": "req-large-perfect",
+      "title": "Large perfect number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisors",
+      "derivationTrace": "Requirement: the scan stays fast up to the square root of the input",
+      "inputExample": "8128",
+      "description": "The scan only goes to ninety, so this value tests the bound.",
+      "testCriteria": "The result is true.",
+      "patterns": [
+        "divisor-pairs",
+        "sqrt-scan"
+      ]
+    }
+  ]
+}

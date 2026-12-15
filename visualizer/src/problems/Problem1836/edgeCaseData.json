@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1836",
+  "number": "1836",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count then copy unique values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Duplicates",
+    "Singleton",
+    "Interleaved",
+    "Ends"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty list has nothing to keep",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the list can hold zero nodes",
+      "inputExample": "[]",
+      "description": "With no nodes, both passes do nothing and the result is an empty list.",
+      "testCriteria": "The result is an empty list and no node is copied.",
+      "patterns": [
+        "boundary-empty",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "req-all-duplicates",
+      "title": "Every value repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: any value may occur more than once, so a list can contain no unique values",
+      "inputExample": "[4,4,4]",
+      "description": "Each value occurs more than once, so every node is removed.",
+      "testCriteria": "The result is empty; the copy pass must not keep any node.",
+      "patterns": [
+        "hash-count",
+        "remove-all-duplicates"
+      ]
+    },
+    {
+      "id": "req-single-node",
+      "title": "One unique node survives",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Singleton",
+      "derivationTrace": "Requirement: a list of length one is already unique",
+      "inputExample": "[9]",
+      "description": "The only node occurs exactly once, so it is kept.",
+      "testCriteria": "The result holds the single value 9.",
+      "patterns": [
+        "boundary-single-node",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "main-interleaved",
+      "title": "Counts must be complete before copying",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interleaved",
+      "derivationTrace": "Strategy: a value cannot be judged on its first appearance because a later copy may exist",
+      "inputExample": "[2,1,2,3,1,4]",
+      "description": "The first pass finishes before any node is copied, so the early 2 and 1 are removed correctly.",
+      "testCriteria": "The first pass completes before copying starts and the surviving values keep their original order.",
+      "patterns": [
+        "two-pass-count",
+        "order-preserving-filter"
+      ]
+    },
+    {
+      "id": "req-values-at-ends",
+      "title": "Duplicates at both ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ends",
+      "derivationTrace": "Requirement: the head and tail can be duplicated values, so the copy must handle the boundaries",
+      "inputExample": "[7,5,6,5,7,8]",
+      "description": "The first and last values repeat, and only the middle unique values remain.",
+      "testCriteria": "The result keeps 6 and 8 in order and removes both copies of 7 and 5.",
+      "patterns": [
+        "order-preserving-filter",
+        "boundary-ends"
+      ]
+    }
+  ]
+}

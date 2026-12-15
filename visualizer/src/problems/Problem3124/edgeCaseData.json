@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3124",
+  "number": "3124",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "SQL window ranking within each call type",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tie rank",
+    "Empty type",
+    "Name format",
+    "Duration format"
+  ],
+  "cases": [
+    {
+      "id": "req-ties",
+      "title": "Two calls with the same duration",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie rank",
+      "derivationTrace": "Requirement: rank within each type, so ties share a rank",
+      "inputExample": "{\"Contacts\":[{\"id\":1,\"first_name\":\"Ada\",\"last_name\":\"Lo\"},{\"id\":2,\"first_name\":\"Ben\",\"last_name\":\"Kim\"}],\"Calls\":[{\"contact_id\":1,\"type\":\"incoming\",\"duration\":300},{\"contact_id\":2,\"type\":\"incoming\",\"duration\":300}]}",
+      "description": "Two incoming calls with equal duration must both appear at rank one.",
+      "testCriteria": "The output must keep both tied rows.",
+      "patterns": [
+        "sql-window",
+        "rank-ties"
+      ]
+    },
+    {
+      "id": "req-type-empty",
+      "title": "A call type with no rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty type",
+      "derivationTrace": "Requirement: a type missing from calls has nothing to report",
+      "inputExample": "{\"Contacts\":[{\"id\":3,\"first_name\":\"Cy\",\"last_name\":\"Ng\"}],\"Calls\":[{\"contact_id\":3,\"type\":\"outgoing\",\"duration\":45}]}",
+      "description": "Only one type exists, so the other type must not invent a row.",
+      "testCriteria": "The output must contain only the outgoing call.",
+      "patterns": [
+        "sql-window",
+        "empty-group"
+      ]
+    },
+    {
+      "id": "req-duration-format",
+      "title": "Duration needs HH:MM:SS",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duration format",
+      "derivationTrace": "Requirement: durations are shown as hours, minutes and seconds with leading zeros",
+      "inputExample": "{\"Contacts\":[{\"id\":4,\"first_name\":\"Dee\",\"last_name\":\"Park\"}],\"Calls\":[{\"contact_id\":4,\"type\":\"incoming\",\"duration\":3725}]}",
+      "description": "A duration over one hour must show the hour part.",
+      "testCriteria": "The formatted value must be 01:02:05.",
+      "patterns": [
+        "sql-format",
+        "time-format"
+      ]
+    },
+    {
+      "id": "str-rank",
+      "title": "Rank calls inside each type, then keep the top three",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Name format",
+      "derivationTrace": "Strategy: rank with a window partitioned by type, join the contact name, and filter ranks one to three",
+      "inputExample": "{\"Contacts\":[{\"id\":5,\"first_name\":\"Eli\",\"last_name\":\"Ho\"},{\"id\":6,\"first_name\":\"Fay\",\"last_name\":\"Ruiz\"}],\"Calls\":[{\"contact_id\":5,\"type\":\"incoming\",\"duration\":90},{\"contact_id\":6,\"type\":\"incoming\",\"duration\":30},{\"contact_id\":6,\"type\":\"outgoing\",\"duration\":200}]}",
+      "description": "Ranks must reset for each type, so the outgoing call is ranked independently of the incoming ones.",
+      "testCriteria": "The trace must show the partition and the filter on rank.",
+      "patterns": [
+        "sql-window",
+        "partition-rank"
+      ]
+    }
+  ]
+}

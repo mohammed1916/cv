@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem830",
+  "number": "830",
+  "approaches": [
+    { "id": "main", "name": "Single scan of runs", "isMain": true }
+  ],
+  "tags": ["Threshold", "Boundaries"],
+  "cases": [
+    {
+      "id": "req-short-runs",
+      "title": "No run reaches three letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: a group needs at least three equal letters in a row",
+      "inputExample": "\"aab\"",
+      "description": "Every run here has length at most two, so nothing should be reported.",
+      "testCriteria": "The result is an empty list. The trace marks each closed run as too short.",
+      "patterns": ["run-length-scan", "threshold-filter"]
+    },
+    {
+      "id": "req-single",
+      "title": "A single letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: s has at least one letter, so the first run must still be closed",
+      "inputExample": "\"z\"",
+      "description": "The only run has length one and ends at the end of the string.",
+      "testCriteria": "The result is an empty list, and the trace closes the run exactly once at the end.",
+      "patterns": ["run-length-scan", "boundary-minimum"]
+    },
+    {
+      "id": "strat-final-run",
+      "title": "A group that touches the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundaries",
+      "derivationTrace": "Strategy: the loop closes the current run when i reaches s.length",
+      "inputExample": "\"bcxxxxx\"",
+      "description": "The qualifying run is the last thing in the string, so it closes only at the final boundary check.",
+      "testCriteria": "The interval for the final run must appear in the result. If the solver misses the end-of-string close, this case fails.",
+      "patterns": ["run-length-scan", "end-boundary"]
+    },
+    {
+      "id": "strat-exact-three",
+      "title": "Exactly three is included",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: the group test is length at least three, so the boundary value counts",
+      "inputExample": "\"ppqqqrr\"",
+      "description": "A pair of p is too short, a triple of q is exactly the threshold, and a pair of r is too short again.",
+      "testCriteria": "Only the interval of the triple of q may appear in the result.",
+      "patterns": ["run-length-scan", "threshold-filter"]
+    }
+  ]
+}

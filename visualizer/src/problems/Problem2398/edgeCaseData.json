@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2398",
+  "number": "2398",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with max deque",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact Budget",
+    "Shrinking Window",
+    "Ties in Max"
+  ],
+  "cases": [
+    {
+      "id": "req-exact",
+      "title": "Budget equals one robot cost exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Budget",
+      "derivationTrace": "Requirement: the cost is max charge plus runs times running cost, and the budget is inclusive",
+      "inputExample": "{\"charge_times\":[5],\"running_costs\":[3],\"budget\":8}",
+      "description": "The single robot costs exactly the budget, so it fits.",
+      "testCriteria": "The answer counts the robot.",
+      "patterns": [
+        "sliding-window",
+        "inclusive-bound"
+      ]
+    },
+    {
+      "id": "str-shrink",
+      "title": "Window must shrink as the maximum grows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shrinking Window",
+      "derivationTrace": "Strategy: when a new robot raises the max charge, the left edge moves until the cost fits again",
+      "inputExample": "{\"charge_times\":[3,9,4],\"running_costs\":[2,1,7],\"budget\":25}",
+      "description": "The large charge time at index one forces the left edge forward.",
+      "testCriteria": "The deque and window agree on the largest charge and the running total.",
+      "patterns": [
+        "monotonic-deque",
+        "sliding-window",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Equal charge times",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties in Max",
+      "derivationTrace": "Strategy: with equal max values, the deque must keep one entry without losing the window size",
+      "inputExample": "{\"charge_times\":[4,4,4,4],\"running_costs\":[1,2,3,4],\"budget\":10}",
+      "description": "All charge times are equal, so the maximum is the same at every position.",
+      "testCriteria": "Ties do not produce a wrong window size.",
+      "patterns": [
+        "monotonic-deque",
+        "sliding-window"
+      ]
+    }
+  ]
+}

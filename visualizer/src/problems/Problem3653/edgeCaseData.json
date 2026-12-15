@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3653",
+  "number": "3653",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk each progression modulo",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Stride",
+    "Overlap",
+    "Modulo"
+  ],
+  "cases": [
+    {
+      "id": "req-one-element",
+      "title": "Single element with one query",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: nums may have length one",
+      "inputExample": "{\"nums\":[5],\"queries\":[[0,0,1,3]]}",
+      "description": "A single index receives one multiplication, which tests the smallest update.",
+      "testCriteria": "The solver must apply the multiplier once to the only value.",
+      "patterns": [
+        "range-update",
+        "modular-multiply"
+      ]
+    },
+    {
+      "id": "req-stride",
+      "title": "Stride skips indices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stride",
+      "derivationTrace": "Requirement: the step k can be greater than one",
+      "inputExample": "{\"nums\":[1,2,3,4,5,6],\"queries\":[[0,5,2,3]]}",
+      "description": "A stride of two touches every other index, so untouched indices must keep their values.",
+      "testCriteria": "The solver must update only indices on the progression.",
+      "patterns": [
+        "range-update",
+        "arithmetic-progression"
+      ]
+    },
+    {
+      "id": "str-overlap",
+      "title": "Queries overlap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: two queries touch the same index, so multiplications compound",
+      "inputExample": "{\"nums\":[2,3,4],\"queries\":[[0,2,1,2],[1,2,1,5]]}",
+      "description": "The shared index must receive both multipliers in order.",
+      "testCriteria": "The solver must show the value after each query on shared indices.",
+      "patterns": [
+        "range-update",
+        "modular-multiply"
+      ]
+    },
+    {
+      "id": "str-modulo",
+      "title": "Large multiplier needs modulo",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo",
+      "derivationTrace": "Strategy: the product can exceed the safe range, so each step reduces modulo the prime",
+      "inputExample": "{\"nums\":[100,99],\"queries\":[[0,1,1,100000]]}",
+      "description": "A large multiplier tests that intermediate products are reduced before the XOR.",
+      "testCriteria": "The solver must keep the value under the modulus at every step.",
+      "patterns": [
+        "modular-multiply",
+        "range-update"
+      ]
+    }
+  ]
+}

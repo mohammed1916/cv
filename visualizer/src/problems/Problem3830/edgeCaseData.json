@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3830",
+  "number": "3830",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Delete each index and rescan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal Neighbours",
+    "Minimum Length",
+    "Deletion Bridge",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Equal neighbours never alternate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Neighbours",
+      "derivationTrace": "Requirement: equal neighbours break a run, so a constant array has run length one",
+      "inputExample": "{\"nums\":[5,5,5]}",
+      "description": "Every step is flat, so no deletion can create an alternating pair of steps longer than one element.",
+      "testCriteria": "The answer must stay at the minimum run size for any single deletion.",
+      "patterns": [
+        "equal-neighbour-break"
+      ]
+    },
+    {
+      "id": "req-short",
+      "title": "Two elements shrink to one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Length",
+      "derivationTrace": "Requirement: with two entries, one deletion leaves a single element",
+      "inputExample": "{\"nums\":[3,8]}",
+      "description": "The shortest legal input still allows one deletion, leaving a run of one.",
+      "testCriteria": "The solver must handle an empty or one-element remainder without reading past the array.",
+      "patterns": [
+        "boundary-length",
+        "delete-and-rescan"
+      ]
+    },
+    {
+      "id": "main-bridge",
+      "title": "Deleting the middle joins two steps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deletion Bridge",
+      "derivationTrace": "Strategy: removing one index creates a new neighbour pair whose step may keep the alternation going",
+      "inputExample": "{\"nums\":[1,3,2,4,4,1]}",
+      "description": "Removing one value between two peaks can join two steps that would otherwise break the run.",
+      "testCriteria": "The best answer must come from the deletion that joins the two neighbouring steps.",
+      "patterns": [
+        "delete-and-rescan",
+        "run-length-scan"
+      ]
+    },
+    {
+      "id": "main-boundary",
+      "title": "Deleting the first or last entry",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the first and last indices remove only one step, so they can still be the best deletion",
+      "inputExample": "{\"nums\":[9,1,5,2,8]}",
+      "description": "Trimming an end changes the run that starts there and must be compared with interior deletions.",
+      "testCriteria": "The boundary deletion is checked just like the interior ones.",
+      "patterns": [
+        "delete-and-rescan",
+        "boundary-length"
+      ]
+    }
+  ]
+}

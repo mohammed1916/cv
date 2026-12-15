@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem92",
+  "number": "92",
+  "approaches": [
+    { "id": "dummy-splice", "name": "Dummy head and in-place splicing", "isMain": true }
+  ],
+  "tags": ["Bounds", "Head change", "Splice order"],
+  "cases": [
+    {
+      "id": "req-single-position",
+      "title": "The window is one node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: 1 <= left <= right, so left equal to right is allowed and reverses nothing",
+      "inputExample": "{\"list\": [1, 2, 3], \"left\": 2, \"right\": 2}",
+      "description": "A window of one node must leave the list unchanged, and the splice loop must not run.",
+      "testCriteria": "The list comes back in the same order with the same links.",
+      "patterns": ["boundary-window", "no-op-splice"]
+    },
+    {
+      "id": "strat-window-from-head",
+      "title": "The window starts at the head",
+      "origin": "strategy",
+      "approach": "dummy-splice",
+      "tag": "Head change",
+      "derivationTrace": "Strategy: a dummy node before the head lets position 1 change like any other position",
+      "inputExample": "{\"list\": [7, 8, 9], \"left\": 1, \"right\": 2}",
+      "description": "The first node of the list changes when the window starts at position 1, which is where a missing dummy would break the result.",
+      "testCriteria": "The returned head is the node that was at position 2, and the node at position 3 is still linked after the window.",
+      "patterns": ["dummy-head", "pointer-splice"]
+    },
+    {
+      "id": "req-tail-window",
+      "title": "The window ends at the last node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: right can equal the list length, so there may be no node after the window",
+      "inputExample": "{\"list\": [1, 2, 3, 4], \"left\": 3, \"right\": 4}",
+      "description": "The window reaches the end, so curr.next becomes null during the splice.",
+      "testCriteria": "The last node of the returned list is the old position 3 and no pointer leads past the end.",
+      "patterns": ["window-at-end", "pointer-splice"]
+    },
+    {
+      "id": "strat-splice-order",
+      "title": "Read the next node before relinking",
+      "origin": "strategy",
+      "approach": "dummy-splice",
+      "tag": "Splice order",
+      "derivationTrace": "Strategy: moved.next must be read before curr.next is overwritten, or the rest of the list is lost",
+      "inputExample": "{\"list\": [10, 20, 30, 40, 50], \"left\": 2, \"right\": 4}",
+      "description": "A middle window with three splices shows whether each step keeps the chain intact.",
+      "testCriteria": "Every value appears exactly once, and the nodes outside positions 2 to 4 keep their places.",
+      "patterns": ["pointer-splice", "link-order"]
+    }
+  ]
+}

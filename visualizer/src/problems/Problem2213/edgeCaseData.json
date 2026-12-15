@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2213",
+  "number": "2213",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rescan runs after each replacement",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Replacement",
+    "Joined Runs",
+    "Self Update"
+  ],
+  "cases": [
+    {
+      "id": "req-self-update",
+      "title": "Replacing a character with itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self Update",
+      "derivationTrace": "Requirement: a query can set an index to its current character, which must leave the answer unchanged",
+      "inputExample": "{\"s\":\"aaab\",\"queryCharacters\":\"a\",\"queryIndices\":[0]}",
+      "description": "The update is a no-op, so the longest run before and after should match.",
+      "testCriteria": "The visual shows the string unchanged and the reported run equal to the previous one.",
+      "patterns": [
+        "point-update",
+        "run-scan"
+      ]
+    },
+    {
+      "id": "strat-join",
+      "title": "A replacement joins two runs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Joined Runs",
+      "derivationTrace": "Strategy: a changed character can merge a run on its left with a run on its right",
+      "inputExample": "{\"s\":\"abcaa\",\"queryCharacters\":\"a\",\"queryIndices\":[2]}",
+      "description": "Replacing the separator with the surrounding letter merges the runs into one longer run.",
+      "testCriteria": "The visual shows the merged run and the reported longest run includes both sides.",
+      "patterns": [
+        "run-scan",
+        "merge-runs"
+      ]
+    },
+    {
+      "id": "req-single-char",
+      "title": "A one-character string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self Update",
+      "derivationTrace": "Requirement: a single character is always one run, however it is updated",
+      "inputExample": "{\"s\":\"z\",\"queryCharacters\":\"z\",\"queryIndices\":[0]}",
+      "description": "The shortest string has one run and the only update keeps it.",
+      "testCriteria": "The reported longest run is one after the update.",
+      "patterns": [
+        "point-update"
+      ]
+    }
+  ]
+}

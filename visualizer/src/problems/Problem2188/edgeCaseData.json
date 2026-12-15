@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2188",
+  "number": "2188",
+  "approaches": [
+    { "id": "main", "name": "Dynamic programming over tire runs and pit stops", "isMain": true }
+  ],
+  "tags": ["Single Lap", "High Change Cost", "Two Tire Types", "Identical Tires"],
+  "cases": [
+    {
+      "id": "req-single-lap",
+      "title": "One lap uses the best first lap time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Lap",
+      "derivationTrace": "Requirement: with one lap, no change is ever needed, so the answer is the fastest first lap among the tire types",
+      "inputExample": "{\"tires\":[[3,2],[2,3]],\"changeTime\":5,\"numLaps\":1}",
+      "description": "A single lap never pays the change cost, so the choice reduces to the best first-lap time.",
+      "testCriteria": "The solver must return the smaller first-lap time and the trace must show no change step.",
+      "patterns": ["tire-dp", "single-lap"]
+    },
+    {
+      "id": "req-high-change-cost",
+      "title": "A large change penalty keeps one tire",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "High Change Cost",
+      "derivationTrace": "Requirement: a change penalty can be as large as its maximum, so staying on one tire may beat any switch",
+      "inputExample": "{\"tires\":[[2,3]],\"changeTime\":10,\"numLaps\":4}",
+      "description": "With one tire type a change would only waste time, so the answer should use that tire for every lap.",
+      "testCriteria": "The trace must show no change being chosen and the total built from consecutive laps on the same tire run.",
+      "patterns": ["tire-dp", "keep-same-tire"]
+    },
+    {
+      "id": "strat-two-types",
+      "title": "Switching tires between two types",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Tire Types",
+      "derivationTrace": "Strategy: each run on a tire pays one change penalty except the first, so the DP must compare run lengths for each tire",
+      "inputExample": "{\"tires\":[[2,3],[3,2]],\"changeTime\":5,\"numLaps\":4}",
+      "description": "The two tire types wear differently, so a mix of runs may beat using one tire throughout.",
+      "testCriteria": "The trace must compare at least one split of the laps into runs and show the change penalty added for each new run.",
+      "patterns": ["tire-dp", "run-split"]
+    },
+    {
+      "id": "strat-identical-tires",
+      "title": "Identical tires with different penalties",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Identical Tires",
+      "derivationTrace": "Strategy: when two listed tires are identical, a change between them is never worth its penalty",
+      "inputExample": "{\"tires\":[[4,2],[4,2]],\"changeTime\":3,\"numLaps\":5}",
+      "description": "Both tire types behave the same, so switching only adds the change penalty.",
+      "testCriteria": "The trace must show that the best plan avoids switching between the identical tires.",
+      "patterns": ["tire-dp", "keep-same-tire"]
+    }
+  ]
+}

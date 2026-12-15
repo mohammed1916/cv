@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3740",
+  "number": "3740",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group indices by value and check consecutive triples",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No triple",
+    "Exact triple",
+    "Window of three",
+    "Interleaved values",
+    "Value bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-no-triple",
+      "title": "No value repeats three times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No triple",
+      "derivationTrace": "Requirement: a triple needs three equal values, and no value may appear that often",
+      "inputExample": "{\"nums\":[1,1,2,2]}",
+      "description": "Each value appears at most twice, so no triple of indices exists.",
+      "testCriteria": "The solver must report the no-triple result.",
+      "patterns": [
+        "group-positions",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-exact-triple",
+      "title": "Exactly three equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact triple",
+      "derivationTrace": "Requirement: the only possible triple is the three positions of the one value",
+      "inputExample": "{\"nums\":[4,4,4]}",
+      "description": "With exactly three positions, one triple is the only choice.",
+      "testCriteria": "The solver must compute the distance for that single triple.",
+      "patterns": [
+        "group-positions",
+        "boundary-small"
+      ]
+    },
+    {
+      "id": "strat-consecutive-triples",
+      "title": "Closest occurrences of one value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window of three",
+      "derivationTrace": "Strategy: for a sorted list of positions, the tightest triple is three consecutive occurrences",
+      "inputExample": "{\"nums\":[2,1,2,9,2,2]}",
+      "description": "Only consecutive occurrences need to be compared, so the approach slides a window of three over each value group.",
+      "testCriteria": "The solver must pick the tightest consecutive window and not the first triple.",
+      "patterns": [
+        "group-positions",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-interleaved",
+      "title": "Two values interleaved",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Interleaved values",
+      "derivationTrace": "Requirement: several values can each have many positions at once",
+      "inputExample": "{\"nums\":[3,1,3,1,3,1,3,1]}",
+      "description": "Two groups compete for the best triple, so each group must be checked.",
+      "testCriteria": "The solver must consider every group and keep the best distance across groups.",
+      "patterns": [
+        "group-positions",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-value-bounds",
+      "title": "Smallest and largest allowed values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Value bounds",
+      "derivationTrace": "Requirement: values are from 1 to 9, so both ends of the range are valid keys",
+      "inputExample": "{\"nums\":[1,9,9,9]}",
+      "description": "The triple at the largest value has to be found even when the smallest value appears once.",
+      "testCriteria": "The solver must handle the boundary values as normal keys.",
+      "patterns": [
+        "group-positions",
+        "bounds"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1659",
+  "number": "1659",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row-profile DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Grid",
+    "Only Extroverts",
+    "Mixed Neighbours"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty one-cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Grid",
+      "derivationTrace": "Requirement: zero people means no happiness is earned",
+      "inputExample": "{\"m\":1,\"n\":1,\"introverts\":0,\"extroverts\":0}",
+      "description": "The single cell stays empty.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "boundary-case",
+        "dp-profile"
+      ]
+    },
+    {
+      "id": "req-one-extrovert",
+      "title": "Lone extrovert with no neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Only Extroverts",
+      "derivationTrace": "Requirement: a single person in a one-cell grid has no neighbour effects",
+      "inputExample": "{\"m\":1,\"n\":1,\"introverts\":0,\"extroverts\":1}",
+      "description": "The extrovert gets only the base happiness.",
+      "testCriteria": "The answer must be the base value for one extrovert.",
+      "patterns": [
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "st-mixed-square",
+      "title": "Introverts and extroverts beside each other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Neighbours",
+      "derivationTrace": "Strategy: the profile tracks the row above and the cell to the left, so both neighbour effects are counted",
+      "inputExample": "{\"m\":2,\"n\":2,\"introverts\":2,\"extroverts\":1}",
+      "description": "Placing an introvert and an extrovert next to each other changes both scores, so the best mixing is not obvious.",
+      "testCriteria": "The DP must consider the neighbour effects from both directions.",
+      "patterns": [
+        "dp-profile",
+        "bitmask-dp"
+      ]
+    },
+    {
+      "id": "st-strip",
+      "title": "Single row with a full count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Neighbours",
+      "derivationTrace": "Strategy: in a strip, every cell has only a left neighbour, and the counts must add up to the cells used",
+      "inputExample": "{\"m\":1,\"n\":3,\"introverts\":1,\"extroverts\":2}",
+      "description": "All three cells are filled, so the counts must be used exactly.",
+      "testCriteria": "The result must respect the counts of each type and the left-neighbour effects only.",
+      "patterns": [
+        "dp-profile",
+        "counting-state"
+      ]
+    }
+  ]
+}

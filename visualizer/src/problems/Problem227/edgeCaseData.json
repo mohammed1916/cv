@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem227",
+  "number": "227",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "One pass with a deferred-term stack",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single number",
+    "Precedence",
+    "Truncation",
+    "Deferred subtraction"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A lone number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single number",
+      "derivationTrace": "Requirement: an expression may be one integer",
+      "inputExample": "42",
+      "description": "There is no operator to apply.",
+      "testCriteria": "The result is 42.",
+      "patterns": [
+        "operator-precedence",
+        "edge-single-number"
+      ]
+    },
+    {
+      "id": "req-precedence",
+      "title": "Multiplication before addition",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Precedence",
+      "derivationTrace": "Requirement: the usual precedence applies",
+      "inputExample": "2 + 3 * 4",
+      "description": "The product must be taken before the sum.",
+      "testCriteria": "The result is 14, not 20.",
+      "patterns": [
+        "operator-precedence",
+        "deferred-term-stack"
+      ]
+    },
+    {
+      "id": "req-truncation",
+      "title": "Division truncates toward zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Truncation",
+      "derivationTrace": "Requirement: integer division drops the fraction",
+      "inputExample": "7 / 2 * 3",
+      "description": "The division runs left to right before the multiplication, so the fraction is dropped first.",
+      "testCriteria": "The result is 9, showing the truncation happens at the division step.",
+      "patterns": [
+        "operator-precedence",
+        "integer-division"
+      ]
+    },
+    {
+      "id": "main-deferred",
+      "title": "A subtraction after a product",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deferred subtraction",
+      "derivationTrace": "Strategy: a minus term is stored negated, so the product combines with the stack top",
+      "inputExample": "10 - 6 / 3 * 2",
+      "description": "The product 6 / 3 * 2 must be formed before it is subtracted from 10.",
+      "testCriteria": "The result is 6. The trace shows the negated term on the stack and later combined with the summed total.",
+      "patterns": [
+        "deferred-term-stack",
+        "operator-precedence"
+      ]
+    }
+  ]
+}

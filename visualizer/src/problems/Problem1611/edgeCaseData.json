@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1611",
+  "number": "1611",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Gray code inverse by XOR of right shifts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Power of two",
+    "Maximum range",
+    "Bit pattern"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero needs no operations",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the value is already zero, so the answer is the smallest possible",
+      "inputExample": "{\"n\":0}",
+      "description": "The boundary of the input range where the result must be zero.",
+      "testCriteria": "The solver must return zero without shifting or looping.",
+      "patterns": [
+        "gray-code",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "strat-prefix-xor",
+      "title": "Prefix XOR of the shifts builds the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bit pattern",
+      "derivationTrace": "Strategy: XOR each right-shifted copy of n into the result, which is the inverse Gray code",
+      "inputExample": "{\"n\":6}",
+      "description": "A value with several set bits makes each prefix XOR contribute to the result.",
+      "testCriteria": "The solver must follow the prefix-XOR steps and match the bit pattern of the answer.",
+      "patterns": [
+        "gray-code",
+        "prefix-xor"
+      ]
+    },
+    {
+      "id": "strat-power-of-two",
+      "title": "A single power of two uses the full chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power of two",
+      "derivationTrace": "Strategy: a lone set bit at position k needs the largest chain of single-bit operations",
+      "inputExample": "{\"n\":8}",
+      "description": "One set bit at a high position exercises the largest step count in the chain.",
+      "testCriteria": "The result must reflect the single bit and not treat it as a trivial case.",
+      "patterns": [
+        "gray-code",
+        "bit-chain"
+      ]
+    },
+    {
+      "id": "req-max-range",
+      "title": "The largest allowed value stays inside the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum range",
+      "derivationTrace": "Requirement: n is limited to 1023, so every shift must stay inside ten bits",
+      "inputExample": "{\"n\":1023}",
+      "description": "The top of the allowed range checks that no step reads bits past the input width.",
+      "testCriteria": "The answer must be produced without an out-of-range shift.",
+      "patterns": [
+        "gray-code",
+        "boundary-case"
+      ]
+    }
+  ]
+}

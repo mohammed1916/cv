@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1463",
+  "number": "1463",
+  "approaches": [
+    { "id": "main", "name": "Row-by-row DP over column pairs", "isMain": true }
+  ],
+  "tags": ["Single row", "Two columns", "Shared cell", "Column changes"],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "A single row collects only the starting cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: the robots start at the two top corners, so with one row they collect those two cells and nothing else",
+      "inputExample": "[[3,9]]",
+      "description": "There is no movement down, so the answer is the sum of the two starting cells.",
+      "testCriteria": "The output is 12.",
+      "patterns": ["grid-dp", "boundary-start"]
+    },
+    {
+      "id": "req-two-columns",
+      "title": "Robots cannot leave a two-column grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two columns",
+      "derivationTrace": "Requirement: each robot moves down and to the left, straight, or right, but must stay inside the grid",
+      "inputExample": "[[1,2],[3,4]]",
+      "description": "With two columns, the sideways moves are limited. The edge checks must stop a robot from stepping outside.",
+      "testCriteria": "The output is the sum of the cells the two robots can reach under the rules, with no index error.",
+      "patterns": ["grid-dp", "bounds-check"]
+    },
+    {
+      "id": "req-shared-cell",
+      "title": "A shared cell is counted once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared cell",
+      "derivationTrace": "Requirement: if both robots stand on the same cell in a row, its cherries are collected once",
+      "inputExample": "[[0,5,0],[0,5,0]]",
+      "description": "Both robots can meet on the middle cell of the second row. That cell must contribute once to the total.",
+      "testCriteria": "The output does not count the value five twice.",
+      "patterns": ["grid-dp", "shared-cell-once"]
+    },
+    {
+      "id": "strat-column-changes",
+      "title": "Each robot may change column by at most one per row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Column changes",
+      "derivationTrace": "Strategy: the state is the pair of columns, and each row tries the nine combinations of one-step moves",
+      "inputExample": "[[1,7,2],[9,3,4],[0,6,8]]",
+      "description": "The best route often changes column in a row. The state must keep both columns, so the table can track where each robot is after each row.",
+      "testCriteria": "The output is at least the sum of the first-row starting cells and the solver never uses a column change larger than one.",
+      "patterns": ["grid-dp", "column-pair-state"]
+    }
+  ]
+}

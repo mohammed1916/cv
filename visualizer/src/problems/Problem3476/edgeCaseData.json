@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3476",
+  "number": "3476",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy per skill with one extra worker tried on each task",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unmatched",
+    "Ties",
+    "One worker",
+    "Extra worker"
+  ],
+  "cases": [
+    {
+      "id": "req-unmatched",
+      "title": "Skills with no matching task",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unmatched",
+      "derivationTrace": "Requirement: a skill with no task must contribute nothing",
+      "inputExample": "{\"workers\":[1,1],\"tasks\":[[2,9],[1,4]]}",
+      "description": "One worker skill has no matching task, so only the reachable profit counts.",
+      "testCriteria": "The total must include only the matching skill.",
+      "patterns": [
+        "greedy-per-skill",
+        "skill-match"
+      ]
+    },
+    {
+      "id": "str-extra",
+      "title": "Extra worker unlocks a lower task",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extra worker",
+      "derivationTrace": "Strategy: trying one extra worker on each task changes which tasks are taken",
+      "inputExample": "{\"workers\":[1,2],\"tasks\":[[1,5],[1,4],[2,3]]}",
+      "description": "The extra worker can go to the second skill-one task, which the plain greedy pass would skip.",
+      "testCriteria": "The answer must be at least the plain greedy total and must include the extra choice.",
+      "patterns": [
+        "greedy-per-skill",
+        "extra-slot"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Equal profit ties",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal profits should be counted by the number of workers, not by order",
+      "inputExample": "{\"workers\":[3,3,3],\"tasks\":[[3,7],[3,7],[3,7],[3,2]]}",
+      "description": "Three equal top profits fill three workers exactly.",
+      "testCriteria": "The total must match the top profit repeated for each worker.",
+      "patterns": [
+        "greedy-per-skill",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "One worker and one task",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One worker",
+      "derivationTrace": "Requirement: the smallest workable input is one worker and one task",
+      "inputExample": "{\"workers\":[5],\"tasks\":[[5,9]]}",
+      "description": "With one worker the answer is the one task.",
+      "testCriteria": "The output must be that task profit.",
+      "patterns": [
+        "base-case"
+      ]
+    }
+  ]
+}

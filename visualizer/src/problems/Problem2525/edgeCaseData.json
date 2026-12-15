@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2525",
+  "number": "2525",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two flags then combine",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary values",
+    "Volume threshold",
+    "Neither",
+    "Just below volume"
+  ],
+  "cases": [
+    {
+      "id": "req-boundary",
+      "title": "Exact thresholds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary values",
+      "derivationTrace": "Requirement: thresholds are inclusive, so equal values count as bulky and heavy",
+      "inputExample": "{\"length\":10000,\"width\":1,\"height\":1,\"mass\":100}",
+      "description": "The length and the mass both sit exactly on their thresholds.",
+      "testCriteria": "The label must be Both.",
+      "patterns": [
+        "threshold-boundary",
+        "inclusive-check"
+      ]
+    },
+    {
+      "id": "str-volume",
+      "title": "Volume alone makes it bulky",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Volume threshold",
+      "derivationTrace": "Strategy: the bulky test uses the volume as well as the side lengths",
+      "inputExample": "{\"length\":1000,\"width\":1000,\"height\":1000,\"mass\":50}",
+      "description": "No side reaches ten thousand, but the volume reaches one billion.",
+      "testCriteria": "The label must be Bulky, and the volume must be shown.",
+      "patterns": [
+        "threshold-boundary",
+        "volume-check"
+      ]
+    },
+    {
+      "id": "str-neither",
+      "title": "Small and light box",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Neither",
+      "derivationTrace": "Strategy: when both flags are false the label is Neither",
+      "inputExample": "{\"length\":10,\"width\":10,\"height\":10,\"mass\":99}",
+      "description": "The box is small and one unit below the mass threshold.",
+      "testCriteria": "The label must be Neither.",
+      "patterns": [
+        "flag-combine",
+        "default-label"
+      ]
+    },
+    {
+      "id": "str-just-below",
+      "title": "Volume one unit below the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Just below volume",
+      "derivationTrace": "Strategy: a volume just under one billion is not bulky even though it is close",
+      "inputExample": "{\"length\":999,\"width\":1000,\"height\":1000,\"mass\":120}",
+      "description": "The volume is just short of the limit, so only the heavy flag is set.",
+      "testCriteria": "The label must be Heavy.",
+      "patterns": [
+        "threshold-boundary",
+        "near-miss"
+      ]
+    }
+  ]
+}

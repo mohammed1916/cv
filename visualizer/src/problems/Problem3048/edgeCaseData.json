@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3048",
+  "number": "3048",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search the second with a deadline check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing Index",
+    "Zero Decrements",
+    "Decrements Before Mark",
+    "Last Occurrence",
+    "Single Index"
+  ],
+  "cases": [
+    {
+      "id": "req-missing",
+      "title": "An index never appears in the change list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Index",
+      "derivationTrace": "Requirement: every index needs a marking second, so a missing index makes the task impossible",
+      "inputExample": "{\"nums\":[1,1],\"changeIndices\":[1]}",
+      "description": "Index two is never marked by any second.",
+      "testCriteria": "The solver must return minus one.",
+      "patterns": [
+        "binary-search-answer",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "str-zero",
+      "title": "Zero values need only the marking",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Decrements",
+      "derivationTrace": "Strategy: when every value is zero, the free seconds are not needed for decrements",
+      "inputExample": "{\"nums\":[0,0],\"changeIndices\":[1,2]}",
+      "description": "Each index can be marked as soon as it appears.",
+      "testCriteria": "The solver must return the second of the last marking.",
+      "patterns": [
+        "binary-search-answer",
+        "deadline-check"
+      ]
+    },
+    {
+      "id": "str-before-mark",
+      "title": "Decrements must happen before the mark",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Decrements Before Mark",
+      "derivationTrace": "Strategy: the free seconds before the last marking must cover the required decrements",
+      "inputExample": "{\"nums\":[2],\"changeIndices\":[1,1,1]}",
+      "description": "The index needs two decrements before its marking second.",
+      "testCriteria": "The solver must count the free seconds before the marking.",
+      "patterns": [
+        "binary-search-answer",
+        "deadline-check"
+      ]
+    },
+    {
+      "id": "str-last",
+      "title": "Only the last occurrence of an index marks it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last Occurrence",
+      "derivationTrace": "Strategy: the deadline for each index is its last appearance up to the candidate second",
+      "inputExample": "{\"nums\":[1,0],\"changeIndices\":[2,1,2,1]}",
+      "description": "Index one appears twice, so the later appearance is its deadline.",
+      "testCriteria": "The solver must use the last appearance up to the candidate second.",
+      "patterns": [
+        "binary-search-answer",
+        "last-occurrence"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single index and single second",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Index",
+      "derivationTrace": "Requirement: the smallest input has one index and one second",
+      "inputExample": "{\"nums\":[0],\"changeIndices\":[1]}",
+      "description": "The one index is already zero and is marked at second one.",
+      "testCriteria": "The solver must return one.",
+      "patterns": [
+        "binary-search-answer",
+        "boundary-length"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem555",
+  "number": "555",
+  "approaches": [
+    { "id": "main", "name": "Cut inside each string in both orientations", "isMain": true }
+  ],
+  "tags": ["Single string", "Reversed choice", "Equal strings", "Cut position"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single string still has two orientations",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single string",
+      "derivationTrace": "Requirement: one string can be used reversed, so both orientations must be candidates",
+      "inputExample": "[\"abc\"]",
+      "description": "With one string the loop has only that string, so the answer depends only on which orientation and cut is best.",
+      "testCriteria": "The answer must consider the reversed orientation as well as the original.",
+      "patterns": ["loop-cut", "orientation-choice"]
+    },
+    {
+      "id": "req-reversed",
+      "title": "A reversed string can win",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reversed choice",
+      "derivationTrace": "Requirement: each string may be reversed, so a reversed copy can start the largest result",
+      "inputExample": "[\"bca\",\"a\"]",
+      "description": "The first string starts with a small letter in its original form, while its reverse starts with a larger one.",
+      "testCriteria": "The reversed orientation must be chosen when it gives the larger candidate, and the original must be kept otherwise.",
+      "patterns": ["loop-cut", "orientation-choice"]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal strings give one answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal strings",
+      "derivationTrace": "Requirement: repeated strings produce the same candidate set, so choosing either copy must not change the result",
+      "inputExample": "[\"aa\",\"aa\"]",
+      "description": "Two identical strings should not create a new answer just because they are two separate items.",
+      "testCriteria": "The result must be the same whichever copy the cut is placed in.",
+      "patterns": ["loop-cut", "orientation-choice"]
+    },
+    {
+      "id": "strat-main-middle",
+      "title": "The best cut can fall in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cut position",
+      "derivationTrace": "Strategy: every cut position inside the chosen string is tried",
+      "inputExample": "[\"abc\",\"de\",\"fgh\"]",
+      "description": "Cutting only at the ends of a string misses candidates where the loop starts inside it. The solver must try each internal position.",
+      "testCriteria": "An internal cut must be considered for each string, so the best candidate can start part way through a string.",
+      "patterns": ["loop-cut", "cut-scan"]
+    }
+  ]
+}

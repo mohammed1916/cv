@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1444",
+  "number": "1444",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dynamic programming with prefix counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One piece",
+    "Apples per piece",
+    "Rectangle counts",
+    "Too many pieces"
+  ],
+  "cases": [
+    {
+      "id": "req-one-piece",
+      "title": "One piece means no cut",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One piece",
+      "derivationTrace": "Requirement: k can be one, so the whole pizza is the only piece",
+      "inputExample": "{\"pizza\":[\"A\"],\"k\":1}",
+      "description": "With one piece there are no cuts, and it must hold at least one apple.",
+      "testCriteria": "The answer is one.",
+      "patterns": [
+        "rectangle-dp",
+        "prefix-count"
+      ]
+    },
+    {
+      "id": "str-apples-per-piece",
+      "title": "Every piece needs an apple",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Apples per piece",
+      "derivationTrace": "Strategy: each cut must leave an apple on both sides",
+      "inputExample": "{\"pizza\":[\"A.\",\"..\",\"A.\"],\"k\":2}",
+      "description": "The apples are at the top and bottom, so a valid pair of pieces has to separate them.",
+      "testCriteria": "The count reflects only cut sets where each piece has an apple.",
+      "patterns": [
+        "rectangle-dp",
+        "prefix-count"
+      ]
+    },
+    {
+      "id": "str-rectangle-counts",
+      "title": "Rectangle apple counts decide the cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rectangle counts",
+      "derivationTrace": "Strategy: prefix sums answer whether a sub-rectangle contains an apple in constant time",
+      "inputExample": "{\"pizza\":[\"A.A\",\"...\",\"A..\"],\"k\":2}",
+      "description": "The rectangle test uses prefix counts, so the solver must use the correct region each time.",
+      "testCriteria": "The total matches the count over valid cut sets.",
+      "patterns": [
+        "rectangle-dp",
+        "prefix-count"
+      ]
+    },
+    {
+      "id": "req-too-many-pieces",
+      "title": "More pieces than apples",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too many pieces",
+      "derivationTrace": "Requirement: each piece needs an apple, so k cannot exceed the number of apples",
+      "inputExample": "{\"pizza\":[\"A.\",\"A.\"],\"k\":3}",
+      "description": "Only two apples exist, so three pieces each with an apple are impossible.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "rectangle-dp",
+        "prefix-count"
+      ]
+    }
+  ]
+}

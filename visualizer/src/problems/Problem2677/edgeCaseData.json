@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2677",
+  "number": "2677",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Slice consecutive pieces with a short last piece",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Empty",
+    "Exact"
+  ],
+  "cases": [
+    {
+      "id": "req-size-larger",
+      "title": "Chunk size larger than the array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: a chunk size bigger than the length yields one short piece",
+      "inputExample": "{\"arr\":[1,2,3],\"size\":5}",
+      "description": "The only piece is the whole array, shorter than the requested size.",
+      "testCriteria": "The visualization shows one piece that is shorter than the size.",
+      "patterns": [
+        "slice-chunks",
+        "short-tail"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: an empty input produces no pieces",
+      "inputExample": "{\"arr\":[],\"size\":3}",
+      "description": "Nothing to slice, so the result has zero pieces.",
+      "testCriteria": "The visualization shows an empty result and no chunk frames.",
+      "patterns": [
+        "slice-chunks",
+        "empty-input"
+      ]
+    },
+    {
+      "id": "strat-exact",
+      "title": "Length divides evenly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact",
+      "derivationTrace": "Strategy: when the size divides the length, no short tail appears",
+      "inputExample": "{\"arr\":[-1,0,1,2,3,4],\"size\":3}",
+      "description": "Every piece is full, so the last piece is not shorter.",
+      "testCriteria": "The visualization shows equal-sized pieces and no short tail.",
+      "patterns": [
+        "slice-chunks",
+        "short-tail"
+      ]
+    }
+  ]
+}

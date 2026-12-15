@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3517",
+  "number": "3517",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Half counts with an odd middle letter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Odd count",
+    "Ordering",
+    "Halving"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "One letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a one-letter palindrome is its own smallest rearrangement",
+      "inputExample": "{\"s\":\"a\"}",
+      "description": "With one letter the odd count goes straight to the middle.",
+      "testCriteria": "The answer must be the same letter.",
+      "patterns": [
+        "half-count-build"
+      ]
+    },
+    {
+      "id": "req-odd-middle",
+      "title": "Single odd letter sits in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd count",
+      "derivationTrace": "Requirement: an odd-length palindrome has one odd-count letter, which must be the middle",
+      "inputExample": "{\"s\":\"aba\"}",
+      "description": "The letter with an odd count must be the centre, and the rest mirror around it.",
+      "testCriteria": "The answer must place the odd letter in the middle.",
+      "patterns": [
+        "odd-middle"
+      ]
+    },
+    {
+      "id": "str-halving",
+      "title": "Every count even",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Halving",
+      "derivationTrace": "Strategy: when all counts are even, the middle stays empty and each half is the count divided by two",
+      "inputExample": "{\"s\":\"abccba\"}",
+      "description": "No odd letter exists, so the answer is built only from halves.",
+      "testCriteria": "The answer must have no middle letter.",
+      "patterns": [
+        "half-count-build"
+      ]
+    },
+    {
+      "id": "req-order",
+      "title": "Letters placed alphabetically",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordering",
+      "derivationTrace": "Requirement: the smallest rearrangement places letters from a upward on the left",
+      "inputExample": "{\"s\":\"zzmmmmzz\"}",
+      "description": "Several letters must appear in ascending order in the left half.",
+      "testCriteria": "The left half must list letters from smallest to largest.",
+      "patterns": [
+        "half-count-build",
+        "alphabetic-order"
+      ]
+    }
+  ]
+}

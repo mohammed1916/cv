@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem544",
+  "number": "544",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair mirrored seeds round by round",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Power of two",
+    "Rounds",
+    "Nesting"
+  ],
+  "cases": [
+    {
+      "id": "req-two-teams",
+      "title": "Two teams",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Power of two",
+      "derivationTrace": "Requirement: the team count is a power of two and at least 2",
+      "inputExample": "2",
+      "description": "The smallest bracket is a single match.",
+      "testCriteria": "The output is (1,2).",
+      "patterns": [
+        "bracket-pairing"
+      ]
+    },
+    {
+      "id": "req-four-teams",
+      "title": "Four teams",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Power of two",
+      "derivationTrace": "Requirement: the bracket has log2 rounds",
+      "inputExample": "4",
+      "description": "The first round pairs the outer seeds with each other and the inner seeds with each other.",
+      "testCriteria": "The output is ((1,4),(2,3)).",
+      "patterns": [
+        "bracket-pairing"
+      ]
+    },
+    {
+      "id": "strat-eight-teams",
+      "title": "Eight teams in three rounds",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounds",
+      "derivationTrace": "Strategy: pair position i with n+1-i, then repeat on the winners",
+      "inputExample": "8",
+      "description": "Each round pairs the team at position i with its mirror and the next round pairs those pairs.",
+      "testCriteria": "The output is (((1,8),(4,5)),((2,7),(3,6))).",
+      "patterns": [
+        "bracket-pairing",
+        "mirror-seed"
+      ]
+    }
+  ]
+}

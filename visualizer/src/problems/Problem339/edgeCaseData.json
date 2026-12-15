@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem339",
+  "number": "339",
+  "approaches": [
+    { "id": "main", "name": "Depth-first sum with depth", "isMain": true }
+  ],
+  "tags": ["Empty list", "Empty nested list", "Negative values", "Depth increases"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "An empty top-level list sums to zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty list",
+      "derivationTrace": "Requirement: the sum over no elements is zero",
+      "inputExample": "[]",
+      "description": "There are no integers, so the weighted sum is zero.",
+      "testCriteria": "The solver returns 0.",
+      "patterns": ["base-case", "depth-accumulate"]
+    },
+    {
+      "id": "req-empty-nested",
+      "title": "An empty nested list contributes nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty nested list",
+      "derivationTrace": "Requirement: a list can contain no integers at any depth",
+      "inputExample": "[[]]",
+      "description": "The nested list is entered but holds nothing, so its depth never multiplies a value.",
+      "testCriteria": "The solver returns 0.",
+      "patterns": ["depth-accumulate", "empty-container"]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative integers are weighted by their depth",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: integers may be negative, so a deeper negative value lowers the sum more",
+      "inputExample": "[-1,[2,[-3]]]",
+      "description": "Each integer contributes its value times its depth, so the signs must be kept through the recursion.",
+      "testCriteria": "The solver returns -1 times 1, plus 2 times 2, plus -3 times 3, which is -6.",
+      "patterns": ["depth-accumulate", "signed-values"]
+    },
+    {
+      "id": "strat-depth",
+      "title": "Each nested level adds one to the depth",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Depth increases",
+      "derivationTrace": "Strategy: entering a list adds one to the depth carried into it",
+      "inputExample": "[1,[2,[3,[4]]]]",
+      "description": "The same kind of value gets a larger weight at each deeper level.",
+      "testCriteria": "The solver returns 1 times 1, plus 2 times 2, plus 3 times 3, plus 4 times 4, which is 30.",
+      "patterns": ["depth-accumulate", "recursive-dfs"]
+    }
+  ]
+}

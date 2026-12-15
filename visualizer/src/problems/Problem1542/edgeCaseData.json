@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1542",
+  "number": "1542",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix parity mask",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity",
+    "Digits",
+    "Substrings",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "One digit is an awesome substring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digits",
+      "derivationTrace": "Requirement: any single digit can be the substring",
+      "inputExample": "7",
+      "description": "A single digit is already a palindrome, so the shortest allowed input has answer 1.",
+      "testCriteria": "The visual should show the one-character window and the answer of one.",
+      "patterns": [
+        "parity-mask-window"
+      ]
+    },
+    {
+      "id": "req-repeated-digit",
+      "title": "Repeated digits keep even parity",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: a palindrome needs at most one odd digit count",
+      "inputExample": "1111",
+      "description": "Every digit count in the whole string is even when the count is four, so the whole string qualifies.",
+      "testCriteria": "The answer should be 4 and the mask should return to zero at the end.",
+      "patterns": [
+        "parity-mask-window",
+        "prefix-mask"
+      ]
+    },
+    {
+      "id": "strat-even-digits-only",
+      "title": "Distinct digits each singly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: compare prefix masks for each pair of positions",
+      "inputExample": "2468",
+      "description": "Each digit appears once, so each single digit is the best window and no longer window has a palindrome-ready mask.",
+      "testCriteria": "The answer should be 1 and the mask should show a different bit per digit.",
+      "patterns": [
+        "parity-mask-window",
+        "prefix-mask"
+      ]
+    },
+    {
+      "id": "strat-whole-palindrome",
+      "title": "The whole string qualifies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Substrings",
+      "derivationTrace": "Strategy: the mask of the full string is zero",
+      "inputExample": "123321",
+      "description": "Each digit appears an even number of times, so the whole string can be rearranged into a palindrome.",
+      "testCriteria": "The answer should be 6 and the visual should show the full window.",
+      "patterns": [
+        "parity-mask-window",
+        "longest-window"
+      ]
+    },
+    {
+      "id": "strat-mask-window",
+      "title": "A window with one odd digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: track one bit per digit for odd counts",
+      "inputExample": "3242415",
+      "description": "A window whose parity mask has at most one set bit can form an awesome substring.",
+      "testCriteria": "The visual should highlight the best window and show the mask states along it.",
+      "patterns": [
+        "parity-mask-window",
+        "longest-window"
+      ]
+    }
+  ]
+}

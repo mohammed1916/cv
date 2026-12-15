@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1254",
+  "number": "1254",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Flood from the border",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Grid",
+    "Flood Fill",
+    "Border",
+    "Shape",
+    "Connected Regions",
+    "Thin Grid"
+  ],
+  "cases": [
+    {
+      "id": "req-border-land",
+      "title": "Land that touches the border",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Border",
+      "derivationTrace": "Requirement: a closed island cannot reach the grid edge",
+      "inputExample": "[[0,1],[1,0]]",
+      "description": "Every land cell in this small grid sits on the border, so none can be enclosed.",
+      "testCriteria": "The count is zero, because border-connected land is never a closed island.",
+      "patterns": [
+        "border-flood",
+        "closed-island"
+      ]
+    },
+    {
+      "id": "req-enclosed-block",
+      "title": "A two by two enclosed block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape",
+      "derivationTrace": "Requirement: connectivity is by side-adjacent cells",
+      "inputExample": "[[1,1,1,1],[1,0,0,1],[1,0,0,1],[1,1,1,1]]",
+      "description": "A block of land that is fully enclosed by water counts as one closed island.",
+      "testCriteria": "The count is one, and the block is treated as a single connected group.",
+      "patterns": [
+        "flood-fill",
+        "connected-components"
+      ]
+    },
+    {
+      "id": "str-diagonal-gap",
+      "title": "Enclosed cells that only touch diagonally",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Connected Regions",
+      "derivationTrace": "Strategy: flood from the border first, then count the remaining groups",
+      "inputExample": "[[1,1,1,1,1],[1,0,1,0,1],[1,1,1,1,1],[1,0,1,0,1]]",
+      "description": "Two enclosed land cells are separated by water, so each is its own group, while the bottom-row land touches the border.",
+      "testCriteria": "The count reflects only the two interior groups, not the border-touching cell.",
+      "patterns": [
+        "border-flood",
+        "connected-components"
+      ]
+    },
+    {
+      "id": "str-thin-grid",
+      "title": "A single-row grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Thin Grid",
+      "derivationTrace": "Strategy: the border pass reaches every cell when there is only one row",
+      "inputExample": "[[1,0,1]]",
+      "description": "Every cell in a one-row grid is on the border, so the flood pass covers all land.",
+      "testCriteria": "The count is zero, and the visual shows the whole row as border-connected.",
+      "patterns": [
+        "border-flood",
+        "bounds-check"
+      ]
+    }
+  ]
+}

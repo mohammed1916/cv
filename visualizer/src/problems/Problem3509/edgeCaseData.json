@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3509",
+  "number": "3509",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sign-and-sum states with product sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Limit",
+    "Sign",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "A zero can be the only match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: products may include zero, so a zero value must be able to satisfy the target sum alone",
+      "inputExample": "{\"nums\":[4,0,5],\"k\":-5,\"limit\":10}",
+      "description": "A zero makes every later product zero, so a sum that only works through the zero branch exposes whether zero-carrying states are kept.",
+      "testCriteria": "The answer must reflect the zero branch and must not discard it because the other values are large.",
+      "patterns": [
+        "zero-state",
+        "sign-state"
+      ]
+    },
+    {
+      "id": "str-over",
+      "title": "Over-limit product later rescued by zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limit",
+      "derivationTrace": "Strategy: a product above the limit is stored as over, so a later zero must still be able to pull it back to zero",
+      "inputExample": "{\"nums\":[6,7,0,2],\"k\":2,\"limit\":20}",
+      "description": "The product passes the limit before a zero arrives. The state has to survive as over so the zero can rescue it.",
+      "testCriteria": "The answer must treat the over-limit product correctly when a later zero joins it.",
+      "patterns": [
+        "over-limit-cap",
+        "zero-state"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No subsequence reaches the target sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the answer can be absent, so the result must signal no valid subsequence",
+      "inputExample": "{\"nums\":[1,2],\"k\":7,\"limit\":5}",
+      "description": "Every alternating sum of the small values is far below the target, so no state matches.",
+      "testCriteria": "The answer must be the no-match sentinel rather than a product.",
+      "patterns": [
+        "no-match-sentinel"
+      ]
+    },
+    {
+      "id": "req-limit-tight",
+      "title": "Limit excludes the largest product",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit",
+      "derivationTrace": "Requirement: the product must stay within limit, so the best unlimited product can be invalid",
+      "inputExample": "{\"nums\":[3,5,1],\"k\":4,\"limit\":8}",
+      "description": "The natural maximum product is above the limit, so the answer must come from a smaller valid product.",
+      "testCriteria": "The answer must respect the limit and pick the largest product that does.",
+      "patterns": [
+        "limit-filter"
+      ]
+    }
+  ]
+}

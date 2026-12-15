@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1359",
+  "number": "1359",
+  "approaches": [
+    { "id": "closed-form-product", "name": "Closed-form product", "isMain": true }
+  ],
+  "tags": ["Minimum", "Growth", "Large n"],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "One order has only one valid schedule",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: with one order the pickup must come before its delivery, leaving one arrangement",
+      "inputExample": "{\"n\":1}",
+      "description": "The smallest case has a single pickup and a single delivery, so only one ordering exists.",
+      "testCriteria": "The solver must return 1.",
+      "patterns": ["order-insertion", "product-formula"]
+    },
+    {
+      "id": "str-factor-step",
+      "title": "Each added order multiplies the choices",
+      "origin": "strategy",
+      "approach": "closed-form-product",
+      "tag": "Growth",
+      "derivationTrace": "Strategy: adding order k gives (2k-1) pickup gaps and k(2k-1) placements, so the running product updates by that factor",
+      "inputExample": "{\"n\":5}",
+      "description": "Five orders need the product over all steps, which shows the multiplication happening one order at a time.",
+      "testCriteria": "The solver must return the product of the factor for k from 1 to 5, computed by the formula and not by enumerating every schedule.",
+      "patterns": ["order-insertion", "product-formula"]
+    },
+    {
+      "id": "req-large-n",
+      "title": "The largest allowed n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large n",
+      "derivationTrace": "Requirement: n goes up to 8, so the result grows fast and must stay exact",
+      "inputExample": "{\"n\":8}",
+      "description": "The answer is large, which tests whether the arithmetic avoids overflow or rounding.",
+      "testCriteria": "The solver must return the exact integer, with no floating-point rounding.",
+      "patterns": ["order-insertion", "large-integer"]
+    }
+  ]
+}

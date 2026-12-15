@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem101",
+  "number": "101",
+  "approaches": [
+    { "id": "paired-recursion", "name": "Paired recursion", "isMain": true },
+    { "id": "queue-pairs", "name": "Queue of node pairs", "isMain": false }
+  ],
+  "tags": ["Single node", "Shape mismatch", "Value mismatch", "Outer pair", "Inner pair"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A lone root is symmetric",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a tree with one node has two empty sides that mirror each other",
+      "inputExample": "[1]",
+      "description": "Both children are missing, so the first mirror pair is two empty positions.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["single-node", "empty-pair"]
+    },
+    {
+      "id": "req-outer-pair",
+      "title": "Only the outer pair matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Outer pair",
+      "derivationTrace": "Requirement: the outer grandchildren must mirror each other, which can hold even when the inner side is empty",
+      "inputExample": "[1,2,2,3,null,null,3]",
+      "description": "The left child's left grandchild and the right child's right grandchild both hold 3, and the inner pair is empty.",
+      "testCriteria": "The answer is true, and the outer comparison is the one that carries the result.",
+      "patterns": ["outer-pair", "paired-recursion"]
+    },
+    {
+      "id": "strat-inner-pair",
+      "title": "The inner pair carries the match",
+      "origin": "strategy",
+      "approach": "paired-recursion",
+      "tag": "Inner pair",
+      "derivationTrace": "Strategy: the inner pair (left.right against right.left) is compared after the outer pair passes",
+      "inputExample": "[1,2,2,null,3,3,null]",
+      "description": "The outer pair is empty, so the whole answer rests on the inner comparison of the two 3s.",
+      "testCriteria": "The solver compares the inner pair, and the answer is true only because that comparison passes.",
+      "patterns": ["inner-pair", "paired-recursion"]
+    },
+    {
+      "id": "req-value-mismatch",
+      "title": "Both children exist but differ",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Value mismatch",
+      "derivationTrace": "Requirement: mirror positions must hold equal values",
+      "inputExample": "[1,2,3]",
+      "description": "Both children are present, so the shape matches, but the values do not.",
+      "testCriteria": "The answer is false at the first pair.",
+      "patterns": ["value-mismatch", "mirror-pair"]
+    },
+    {
+      "id": "req-one-child",
+      "title": "One child is missing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape mismatch",
+      "derivationTrace": "Requirement: a node with only one child cannot mirror an empty position",
+      "inputExample": "[1,2,null]",
+      "description": "The left child exists and the right child is missing, so the pair fails on shape before any value comparison.",
+      "testCriteria": "The answer is false, and the value comparison is not reached for that pair.",
+      "patterns": ["shape-mismatch", "mirror-pair"]
+    }
+  ]
+}

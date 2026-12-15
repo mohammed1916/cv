@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1149",
+  "number": "1149",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group views by viewer and date",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dates",
+    "Duplicates",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-two-days",
+      "title": "Same viewer on two dates does not count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dates",
+      "derivationTrace": "Requirement: a viewer must have two or more distinct articles on the same date, so the date is part of the grouping key",
+      "inputExample": "{\"views\":[{\"article_id\":4,\"author_id\":1,\"viewer_id\":8,\"view_date\":\"2022-05-01\"},{\"article_id\":6,\"author_id\":1,\"viewer_id\":8,\"view_date\":\"2022-05-02\"}]}",
+      "description": "One article per day on two different days. Each day is a separate group, so the viewer should not qualify.",
+      "testCriteria": "The result must be empty. A query that groups only by viewer would wrongly return the viewer.",
+      "patterns": [
+        "grouping-key",
+        "sql-group-distinct"
+      ]
+    },
+    {
+      "id": "str-same-article",
+      "title": "One article repeated does not qualify",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: count distinct article ids inside each viewer-date group, so repeated rows for one article count once",
+      "inputExample": "{\"views\":[{\"article_id\":3,\"author_id\":2,\"viewer_id\":5,\"view_date\":\"2021-01-10\"},{\"article_id\":3,\"author_id\":2,\"viewer_id\":5,\"view_date\":\"2021-01-10\"}]}",
+      "description": "The same article row appears twice on one day. The distinct count is one, so the viewer must not be returned.",
+      "testCriteria": "The result must be empty. A plain COUNT(*) would wrongly reach two.",
+      "patterns": [
+        "sql-group-distinct",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "req-sorted-distinct",
+      "title": "Each qualifying viewer appears once, in ascending order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordering",
+      "derivationTrace": "Requirement: the output lists each viewer once, sorted, even when several days qualify",
+      "inputExample": "{\"views\":[{\"article_id\":1,\"author_id\":9,\"viewer_id\":30,\"view_date\":\"2020-02-02\"},{\"article_id\":2,\"author_id\":9,\"viewer_id\":30,\"view_date\":\"2020-02-02\"},{\"article_id\":1,\"author_id\":9,\"viewer_id\":12,\"view_date\":\"2020-02-03\"},{\"article_id\":5,\"author_id\":9,\"viewer_id\":12,\"view_date\":\"2020-02-03\"},{\"article_id\":7,\"author_id\":9,\"viewer_id\":12,\"view_date\":\"2020-02-04\"},{\"article_id\":8,\"author_id\":9,\"viewer_id\":12,\"view_date\":\"2020-02-04\"}]}",
+      "description": "Viewer 12 qualifies on two different dates and viewer 30 qualifies on one. Each id must appear once and in ascending order.",
+      "testCriteria": "Expected ids must be unique and sorted ascending. Repeated qualification on several days must not repeat the id.",
+      "patterns": [
+        "distinct-output",
+        "sort-output"
+      ]
+    }
+  ]
+}

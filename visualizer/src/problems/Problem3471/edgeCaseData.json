@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3471",
+  "number": "3471",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Window counts filtered for exactly one window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single window",
+    "No answer",
+    "Duplicates in window",
+    "Value order"
+  ],
+  "cases": [
+    {
+      "id": "req-one-window",
+      "title": "k equals the array length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single window",
+      "derivationTrace": "Requirement: k may equal the length, leaving one window that contains every value",
+      "inputExample": "{\"nums\":[3,9,3],\"k\":3}",
+      "description": "Each value appears in exactly one window, so the largest value wins.",
+      "testCriteria": "The answer must be the largest value of the single window.",
+      "patterns": [
+        "sliding-window",
+        "window-count"
+      ]
+    },
+    {
+      "id": "str-none",
+      "title": "Every value shows up in several windows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No answer",
+      "derivationTrace": "Strategy: the count must be exactly one, so a value repeated across windows is excluded",
+      "inputExample": "{\"nums\":[2,2,2,2],\"k\":2}",
+      "description": "The filter removes every candidate, so the result falls back to the sentinel.",
+      "testCriteria": "The output must be -1 when no value has window count one.",
+      "patterns": [
+        "window-count",
+        "sentinel"
+      ]
+    },
+    {
+      "id": "req-dupes",
+      "title": "Duplicates inside one window count once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates in window",
+      "derivationTrace": "Requirement: distinct values per window, so repeats in one window do not add extra counts",
+      "inputExample": "{\"nums\":[5,5,1,5],\"k\":1}",
+      "description": "Window size one makes each position its own window, so the count is the number of windows that hold each value.",
+      "testCriteria": "The value 1 is the only one in exactly one window, so it must be the answer.",
+      "patterns": [
+        "window-count",
+        "distinct-per-window"
+      ]
+    },
+    {
+      "id": "req-order",
+      "title": "Largest qualifying value beats an earlier one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Value order",
+      "derivationTrace": "Requirement: among qualifying values the largest wins, not the first to qualify",
+      "inputExample": "{\"nums\":[0,50,0,50,7],\"k\":2}",
+      "description": "Several values might qualify, and the scan must keep the greatest one.",
+      "testCriteria": "The answer must be the largest value with exactly one window, not the first one found.",
+      "patterns": [
+        "max-filter"
+      ]
+    }
+  ]
+}

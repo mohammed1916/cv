@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem268",
+  "number": "268",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Gauss sum minus actual sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing Zero",
+    "Missing Largest",
+    "Unsorted Input",
+    "Sum Identity"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero is the gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Zero",
+      "derivationTrace": "Requirement: the range starts at 0, so a missing 0 must still be found",
+      "inputExample": "[1]",
+      "description": "The array has one value for range 0 to 1, so the expected sum includes a value that is absent.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "gauss-sum",
+        "range-check"
+      ]
+    },
+    {
+      "id": "req-largest",
+      "title": "The largest value is the gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Largest",
+      "derivationTrace": "Requirement: the range ends at n, so a missing n must also be found",
+      "inputExample": "[0,1]",
+      "description": "The values cover 0 and 1 for a length-two array, so the missing value is the top of the range.",
+      "testCriteria": "The answer equals the array length.",
+      "patterns": [
+        "gauss-sum",
+        "range-check"
+      ]
+    },
+    {
+      "id": "strat-unsorted",
+      "title": "Order does not matter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted Input",
+      "derivationTrace": "Strategy: the sum does not depend on the order, so the solver only needs the total",
+      "inputExample": "[2,0]",
+      "description": "The values are given out of order. The total must not depend on position.",
+      "testCriteria": "The answer is 1, the same as if the values were sorted.",
+      "patterns": [
+        "gauss-sum",
+        "order-independent"
+      ]
+    },
+    {
+      "id": "strat-identity",
+      "title": "The sum identity gives the gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sum Identity",
+      "derivationTrace": "Strategy: the expected total minus the actual total equals the one missing value",
+      "inputExample": "[5,2,0,4,1]",
+      "description": "Five values cover 0 to 5 except one, so the expected total minus the actual total isolates that value.",
+      "testCriteria": "The answer is the single absent value in the range.",
+      "patterns": [
+        "gauss-sum",
+        "sum-identity"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2298",
+  "number": "2298",
+  "approaches": [
+    { "id": "main", "name": "Conditional count by weekday", "isMain": true }
+  ],
+  "tags": ["Weekend", "Working day", "Leap day", "Empty group"],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One submission on a weekday",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Working day",
+      "derivationTrace": "Requirement: the table has at least one row, so one submission is the smallest input",
+      "inputExample": "{\"Tasks\":[{\"task_id\":1,\"assignee_id\":4,\"submit_date\":\"2024-03-06\"}]}",
+      "description": "A single weekday submission should land in the working-day bucket and leave the weekend bucket untouched.",
+      "testCriteria": "The output has one row for the weekday bucket, and the trace shows the weekend condition being false.",
+      "patterns": ["conditional-count", "calendar-weekday"]
+    },
+    {
+      "id": "req-leap-day",
+      "title": "February 29 in a leap year",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leap day",
+      "derivationTrace": "Requirement: submit_date is a real calendar date, so a leap day must be recognised as valid and placed on the correct weekday",
+      "inputExample": "{\"Tasks\":[{\"task_id\":2,\"assignee_id\":1,\"submit_date\":\"2024-02-29\"},{\"task_id\":3,\"assignee_id\":1,\"submit_date\":\"2024-03-02\"}]}",
+      "description": "The leap day is a valid date that falls on a weekday, and a second weekend date in the same month checks the boundary.",
+      "testCriteria": "The leap day is counted, and the trace shows the weekday computed from the real calendar rather than a fixed month length.",
+      "patterns": ["conditional-count", "calendar-weekday", "date-validity"]
+    },
+    {
+      "id": "strat-both-buckets",
+      "title": "Weekend and working-day counts for the same assignee",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Weekend",
+      "derivationTrace": "Strategy: two conditional sums are computed in one pass, so the same assignee can contribute to both buckets",
+      "inputExample": "{\"Tasks\":[{\"task_id\":4,\"assignee_id\":9,\"submit_date\":\"2023-06-03\"},{\"task_id\":5,\"assignee_id\":9,\"submit_date\":\"2023-06-04\"},{\"task_id\":6,\"assignee_id\":9,\"submit_date\":\"2023-06-05\"}]}",
+      "description": "A Saturday, a Sunday and a Monday for one assignee should split between the weekend and working-day buckets.",
+      "testCriteria": "The trace shows each row placed in exactly one bucket and the two counts for that assignee add up to the number of rows.",
+      "patterns": ["conditional-count", "two-buckets"]
+    },
+    {
+      "id": "strat-empty-bucket",
+      "title": "A bucket with no matching rows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty group",
+      "derivationTrace": "Strategy: a conditional count over no matching rows must still show a zero rather than disappearing",
+      "inputExample": "{\"Tasks\":[{\"task_id\":7,\"assignee_id\":2,\"submit_date\":\"2022-01-11\"},{\"task_id\":8,\"assignee_id\":2,\"submit_date\":\"2022-01-12\"}]}",
+      "description": "Every row here falls on a weekday, so the weekend bucket has no matches and the output must still reflect it.",
+      "testCriteria": "The weekend bucket appears with a zero count, not a missing value, and the trace shows the empty condition.",
+      "patterns": ["conditional-count", "zero-fill"]
+    }
+  ]
+}

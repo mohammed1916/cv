@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem414",
+  "number": "414",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track three ranks in one pass",
+      "isMain": true
+    },
+    {
+      "id": "sort-distinct",
+      "name": "Sort the distinct values",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Missing third",
+    "Negatives",
+    "Extremes"
+  ],
+  "cases": [
+    {
+      "id": "req-few",
+      "title": "Fewer than three distinct values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing third",
+      "derivationTrace": "Requirement: when no third distinct value exists, the answer is the maximum",
+      "inputExample": "\"[4,4,2]\"",
+      "description": "Only two distinct values exist, so the fallback to the largest value applies.",
+      "testCriteria": "The result must be the largest value rather than a duplicate.",
+      "patterns": [
+        "distinct-values",
+        "fallback-max"
+      ]
+    },
+    {
+      "id": "st-dup-max",
+      "title": "Repeats of the maximum do not fill a rank",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "The ranks must hold distinct values, so repeated maxima may not take the second or third slot",
+      "inputExample": "\"[9,9,9,8,7]\"",
+      "description": "Repeated copies of the largest value should not count as the second or third rank.",
+      "testCriteria": "The visual must skip values already present in a rank slot.",
+      "patterns": [
+        "top-k-distinct"
+      ]
+    },
+    {
+      "id": "st-neg",
+      "title": "All negative values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Empty slots must not be confused with the real value negative infinity",
+      "inputExample": "\"[-1,-2,-3]\"",
+      "description": "Every value is below zero, so an unfilled slot must not be treated as a real value.",
+      "testCriteria": "The visual must show the correct third-largest negative value, not an empty placeholder.",
+      "patterns": [
+        "sentinel-slots"
+      ]
+    },
+    {
+      "id": "st-sort-dup",
+      "title": "Sort then read the distinct third",
+      "origin": "strategy",
+      "approach": "sort-distinct",
+      "tag": "Duplicates",
+      "derivationTrace": "Deduplicating before sorting makes the third entry the third distinct value",
+      "inputExample": "\"[1,2,2,3,3,4]\"",
+      "description": "The sorted distinct list should be read at position three from the top.",
+      "testCriteria": "The visual must show the deduplicated list sorted descending before the third entry is read.",
+      "patterns": [
+        "sort-then-scan",
+        "dedupe-first"
+      ]
+    },
+    {
+      "id": "req-int-min",
+      "title": "Smallest 32-bit value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Extremes",
+      "derivationTrace": "Requirement: values may reach the signed 32-bit minimum, which must not be mistaken for an empty slot",
+      "inputExample": "\"[-2147483648,1,2]\"",
+      "description": "The minimum allowed value is a real candidate for the third rank.",
+      "testCriteria": "The visual must treat the minimum value as a genuine third distinct value.",
+      "patterns": [
+        "sentinel-slots",
+        "int32-bounds"
+      ]
+    }
+  ]
+}

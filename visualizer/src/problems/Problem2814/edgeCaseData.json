@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2814",
+  "number": "2814",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Flood BFS then traveler BFS",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Water",
+    "Stone",
+    "Timing"
+  ],
+  "cases": [
+    {
+      "id": "req-adjacent-start-water",
+      "title": "Water starts next to the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Water",
+      "derivationTrace": "Requirement: water spreads before the traveler moves, so a source beside the start may block the first step",
+      "inputExample": "[\"S*.D\"]",
+      "description": "The water arrives before the traveler can leave, so the visual should show the first cell being unusable.",
+      "testCriteria": "Solver should report that the traveler cannot survive the first minute.",
+      "patterns": [
+        "timing-race",
+        "source-adjacent"
+      ]
+    },
+    {
+      "id": "req-stone-wall",
+      "title": "A stone wall with no gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stone",
+      "derivationTrace": "Requirement: stones block both water and the traveler, so a complete wall means no route",
+      "inputExample": "[\"S.X\",\"..X\",\"*.X\",\"X.D\"]",
+      "description": "The destination sits behind a full wall, so the visual should show an empty frontier.",
+      "testCriteria": "Solver should return the no-route result.",
+      "patterns": [
+        "blocked-route",
+        "stone"
+      ]
+    },
+    {
+      "id": "strat-timed-corridor",
+      "title": "A corridor that is only passable early",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Timing",
+      "derivationTrace": "Strategy: the traveler BFS respects each cell flood time, so a late arrival can be pruned",
+      "inputExample": "[\"S...D\",\"....*\"]",
+      "description": "The route is usable only while the water has not reached the corridor cells, testing the timing comparison.",
+      "testCriteria": "Solver should respect flood times and report the earliest valid arrival or no route.",
+      "patterns": [
+        "flood-deadline",
+        "bfs-timing"
+      ]
+    }
+  ]
+}

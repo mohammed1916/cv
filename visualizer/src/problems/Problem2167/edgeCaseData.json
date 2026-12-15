@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2167",
+  "number": "2167",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix and suffix cost arrays with a split sweep",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Single car",
+    "Middle removals"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No illegal cars",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: no car carries illegal goods, so nothing needs removing and the cost is zero",
+      "inputExample": "0000",
+      "description": "Every position is safe. Both prefix and suffix costs stay at zero.",
+      "testCriteria": "No removal is needed, so the cost must be zero.",
+      "patterns": [
+        "prefix-suffix-cost",
+        "split-sweep"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "One illegal car at the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single car",
+      "derivationTrace": "Requirement: the cheapest way to clear one car at an end is a single end removal",
+      "inputExample": "1",
+      "description": "Single bad car. Removing from either end costs one unit, which is the answer.",
+      "testCriteria": "The cost must reflect removing the single bad car from one end.",
+      "patterns": [
+        "prefix-suffix-cost",
+        "split-sweep"
+      ]
+    },
+    {
+      "id": "main-middle",
+      "title": "Removing from the middle is cheaper",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle removals",
+      "derivationTrace": "Strategy: an isolated bad car in the middle of safe cars costs less than clearing from one end, so the split sweep must consider it",
+      "inputExample": "0010100",
+      "description": "Bad cars sit away from both ends. The sweep should choose a split that avoids paying for the whole prefix.",
+      "testCriteria": "The sweep must consider splits that avoid paying for the entire prefix or suffix.",
+      "patterns": [
+        "prefix-suffix-cost",
+        "split-sweep"
+      ]
+    },
+    {
+      "id": "main-all-bad",
+      "title": "Every car is illegal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle removals",
+      "derivationTrace": "Strategy: when all cars are bad, the cost of clearing from both ends competes with removing everything directly",
+      "inputExample": "111",
+      "description": "No safe car exists, so the choice is between end clearing and a full removal. Both costs are compared.",
+      "testCriteria": "When every car is bad, the cost must compare end clearing with removing all cars.",
+      "patterns": [
+        "prefix-suffix-cost",
+        "split-sweep"
+      ]
+    }
+  ]
+}

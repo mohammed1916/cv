@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3771",
+  "number": "3771",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk from every starting room",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Room",
+    "Equality",
+    "Negative Health",
+    "Restart"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One room with a single damage value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Room",
+      "derivationTrace": "One start, one room, one comparison",
+      "inputExample": "{\"hp\":5,\"damage\":[2],\"requirement\":[3]}",
+      "description": "The shortest dungeon checks only the first room.",
+      "testCriteria": "The answer must reflect a single comparison of health after damage against the requirement.",
+      "patterns": [
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Health equals the requirement exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equality",
+      "derivationTrace": "Health that matches the requirement earns the point",
+      "inputExample": "{\"hp\":10,\"damage\":[4,3],\"requirement\":[6,3]}",
+      "description": "The comparison is inclusive, so equal health must count.",
+      "testCriteria": "Equal health and requirement must score.",
+      "patterns": [
+        "inclusive-comparison"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Health goes below zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Health",
+      "derivationTrace": "Health can become negative while the walk continues",
+      "inputExample": "{\"hp\":3,\"damage\":[5,1],\"requirement\":[1,1]}",
+      "description": "Negative health is kept in the arithmetic and still compared with the requirement.",
+      "testCriteria": "Negative health is never clamped to zero; it simply fails any positive requirement.",
+      "patterns": [
+        "negative-state",
+        "running-subtraction"
+      ]
+    },
+    {
+      "id": "strat-restart",
+      "title": "Each start restarts with full health",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Restart",
+      "derivationTrace": "Damage taken from an earlier start does not carry over",
+      "inputExample": "{\"hp\":6,\"damage\":[2,2,2],\"requirement\":[4,1,1]}",
+      "description": "The strategy resets health for each starting room, so the walks are independent.",
+      "testCriteria": "Health must be reset to the full value at the start of every walk.",
+      "patterns": [
+        "restart-per-start",
+        "nested-walk"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2791",
+  "number": "2791",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairwise parity check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Odd Counts",
+    "Even Counts",
+    "Shared Ancestor"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "One node has no pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: pairs need two different nodes",
+      "inputExample": "{\"parent\":[-1],\"s\":\"a\"}",
+      "description": "With a single node there is no pair u < v to test.",
+      "testCriteria": "The count is zero and no path is built.",
+      "patterns": [
+        "single-element-base"
+      ]
+    },
+    {
+      "id": "strat-two-odd",
+      "title": "Two odd letters reject the path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Counts",
+      "derivationTrace": "Strategy: a palindrome needs at most one letter with an odd count",
+      "inputExample": "{\"parent\":[-1,0],\"s\":\"ab\"}",
+      "description": "The single edge carries a and b, each with an odd count, so the parity test must reject it.",
+      "testCriteria": "The pair is not counted.",
+      "patterns": [
+        "parity-mask",
+        "pairwise-path"
+      ]
+    },
+    {
+      "id": "strat-even",
+      "title": "Matching letters pass the parity test",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even Counts",
+      "derivationTrace": "Strategy: two equal letters give every count even",
+      "inputExample": "{\"parent\":[-1,0],\"s\":\"aa\"}",
+      "description": "Both letters are the same, so every letter count is even and the path can be rearranged.",
+      "testCriteria": "The pair is counted once.",
+      "patterns": [
+        "parity-mask",
+        "pairwise-path"
+      ]
+    },
+    {
+      "id": "strat-shared-ancestor",
+      "title": "The common ancestor is counted once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Ancestor",
+      "derivationTrace": "Strategy: a path climbs through the lowest common ancestor, which must not be double counted",
+      "inputExample": "{\"parent\":[-1,0,0,1],\"s\":\"abab\"}",
+      "description": "Paths between branches pass through a shared node. Collecting letters from both climbs must not repeat that node.",
+      "testCriteria": "The letter counts for each path include the common ancestor exactly once.",
+      "patterns": [
+        "tree-path-collection",
+        "parity-mask"
+      ]
+    }
+  ]
+}

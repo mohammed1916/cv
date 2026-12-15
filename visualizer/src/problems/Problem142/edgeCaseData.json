@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem142",
+  "number": "142",
+  "approaches": [
+    {
+      "id": "fast-slow",
+      "name": "Fast and slow then reset",
+      "isMain": true
+    },
+    {
+      "id": "visited",
+      "name": "Visited set",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single node",
+    "No cycle",
+    "Self loop",
+    "Tail and cycle",
+    "Head is cycle start"
+  ],
+  "cases": [
+    {
+      "id": "req-no-cycle",
+      "title": "A list that ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No cycle",
+      "derivationTrace": "Requirement: a list that ends",
+      "inputExample": "{\"values\": [1,2,3], \"pos\": -1}",
+      "description": "No loop exists, so there is no entry point to find.",
+      "testCriteria": "The answer must be null.",
+      "patterns": [
+        "fast-slow-pointers"
+      ]
+    },
+    {
+      "id": "req-self",
+      "title": "A node that loops to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self loop",
+      "derivationTrace": "Requirement: a node that loops to itself",
+      "inputExample": "{\"values\": [9], \"pos\": 0}",
+      "description": "The loop entry is the only node.",
+      "testCriteria": "The answer must be that node.",
+      "patterns": [
+        "fast-slow-pointers"
+      ]
+    },
+    {
+      "id": "req-tail",
+      "title": "A tail before the loop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tail and cycle",
+      "derivationTrace": "Requirement: a tail before the loop",
+      "inputExample": "{\"values\": [1,2,3,4,5,6,7], \"pos\": 2}",
+      "description": "The loop starts after two nodes, so the entry is not the head.",
+      "testCriteria": "The answer must be the node at index two, not the head or the last node.",
+      "patterns": [
+        "fast-slow-pointers"
+      ]
+    },
+    {
+      "id": "strat-reset",
+      "title": "Reset one pointer to the head",
+      "origin": "strategy",
+      "approach": "fast-slow",
+      "tag": "Tail and cycle",
+      "derivationTrace": "Strategy: find a meeting point, then move one pointer from the head and one from the meeting point one step at a time",
+      "inputExample": "{\"values\": [3,8,1,6,4,2], \"pos\": 1}",
+      "description": "After the meeting point, a pointer restarted at the head and a pointer at the meeting point move at the same speed.",
+      "testCriteria": "The two pointers must meet at the loop entry at index one, which is not the head.",
+      "patterns": [
+        "fast-slow-pointers",
+        "cycle-entry-reset"
+      ]
+    },
+    {
+      "id": "strat-head",
+      "title": "The head is the loop entry",
+      "origin": "strategy",
+      "approach": "visited",
+      "tag": "Head is cycle start",
+      "derivationTrace": "Strategy: store each node; the first node seen again is the loop entry",
+      "inputExample": "{\"values\": [2,5,9,7,0], \"pos\": 0}",
+      "description": "Every node belongs to the loop, so the first node seen twice is the head.",
+      "testCriteria": "The visited set must return the head node, not the node that closes the loop at the end.",
+      "patterns": [
+        "visited-set-cycle"
+      ]
+    }
+  ]
+}

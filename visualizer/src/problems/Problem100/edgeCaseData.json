@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem100",
+  "number": "100",
+  "approaches": [
+    { "id": "recursive-pairs", "name": "Recursive comparison", "isMain": true },
+    { "id": "iterative-stack", "name": "Iterative comparison with a stack", "isMain": false }
+  ],
+  "tags": ["Empty trees", "Shape mismatch", "Deep mismatch", "Value mismatch"],
+  "cases": [
+    {
+      "id": "req-both-empty",
+      "title": "Two empty trees are the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty trees",
+      "derivationTrace": "Requirement: two empty trees have the same shape and values",
+      "inputExample": "{\"p\": [], \"q\": []}",
+      "description": "Both roots are missing, so the first check returns at once.",
+      "testCriteria": "The answer is true, and no child pair is visited.",
+      "patterns": ["empty-input", "base-case"]
+    },
+    {
+      "id": "req-one-empty",
+      "title": "One empty tree and one tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape mismatch",
+      "derivationTrace": "Requirement: a tree and an empty tree are different",
+      "inputExample": "{\"p\": [1], \"q\": []}",
+      "description": "Only one root exists, so the shapes differ at the top.",
+      "testCriteria": "The answer is false at the root, without any value comparison.",
+      "patterns": ["shape-mismatch", "base-case"]
+    },
+    {
+      "id": "req-same-values-other-shape",
+      "title": "Same values in different positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape mismatch",
+      "derivationTrace": "Requirement: the same values in different positions are different trees",
+      "inputExample": "{\"p\": [1,2], \"q\": [1,null,2]}",
+      "description": "Both trees hold 1 and 2, but 2 is a left child in one and a right child in the other.",
+      "testCriteria": "The answer is false, found through the child comparison rather than a root value mismatch.",
+      "patterns": ["shape-mismatch", "position-check"]
+    },
+    {
+      "id": "strat-deep-mismatch",
+      "title": "The mismatch is at the bottom",
+      "origin": "strategy",
+      "approach": "recursive-pairs",
+      "tag": "Deep mismatch",
+      "derivationTrace": "Strategy: the left branch matches all the way down, so the difference appears only at the deepest pair",
+      "inputExample": "{\"p\": [1,2,3,4], \"q\": [1,2,3,5]}",
+      "description": "Every pair above the bottom matches, so the failure must propagate back up through the recursion.",
+      "testCriteria": "The earlier pairs are checked and pass, and the final answer is false only after the deepest pair returns false.",
+      "patterns": ["recursive-pairs", "deep-mismatch"]
+    }
+  ]
+}

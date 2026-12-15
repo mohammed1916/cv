@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1307",
+  "number": "1307",
+  "approaches": [
+    { "id": "main", "name": "Backtracking with weights", "isMain": true }
+  ],
+  "tags": ["Leading zero", "Single word", "Too many letters", "Unsolvable"],
+  "cases": [
+    {
+      "id": "req-leading-zero-blocks",
+      "title": "The only solution needs a leading zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading zero",
+      "derivationTrace": "Requirement: the first letter of a multi-letter word cannot be 0",
+      "inputExample": "{\"words\":[\"AB\"],\"result\":\"C\"}",
+      "description": "Making the weighted sum zero forces A to be 0, which a leading letter may not be. The search must reject that branch.",
+      "testCriteria": "Digit 0 is skipped for the leading letter, and the answer is false.",
+      "patterns": ["backtracking", "leading-zero-rule", "weighted-sum"]
+    },
+    {
+      "id": "req-single-word",
+      "title": "A word equal to the result",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: there may be one addend, and it may equal the result, so every weight cancels",
+      "inputExample": "{\"words\":[\"A\"],\"result\":\"A\"}",
+      "description": "The weight of A is one minus one, so any digit balances the sum and the first assignment works.",
+      "testCriteria": "The first digit tried for A gives a zero weighted sum, and the answer is true.",
+      "patterns": ["backtracking", "weighted-sum", "cancelling-weights"]
+    },
+    {
+      "id": "req-too-many-letters",
+      "title": "More than five distinct letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too many letters",
+      "derivationTrace": "Requirement: the puzzle can use up to ten letters, but this visualization accepts at most five",
+      "inputExample": "{\"words\":[\"AB\",\"CD\"],\"result\":\"EFG\"}",
+      "description": "Seven different letters would make the search too large for a step-by-step display, so the input is refused.",
+      "testCriteria": "The parser refuses the puzzle with a message about the letter limit, and no search begins.",
+      "patterns": ["input-limit"]
+    },
+    {
+      "id": "strat-unsolvable",
+      "title": "No digit assignment balances the sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsolvable",
+      "derivationTrace": "Strategy: the search tries every allowed assignment, and when none gives a zero weighted sum the answer is false",
+      "inputExample": "{\"words\":[\"AA\"],\"result\":\"B\"}",
+      "description": "Two copies of A equal 11 times A, which can never equal a single digit B unless A is zero, and a leading A may not be zero.",
+      "testCriteria": "Every assignment reaches the sum check with a non-zero total, and the done frame reports that the puzzle is not solvable.",
+      "patterns": ["backtracking", "weighted-sum", "exhaustive-failure"]
+    }
+  ]
+}

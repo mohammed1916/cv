@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4030",
+  "number": "4030",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bit-string palindrome check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Alphabet",
+    "Bits"
+  ],
+  "cases": [
+    {
+      "id": "req-one-letter",
+      "title": "One letter still expands to eight bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the string may be a single letter, which is the smallest input",
+      "inputExample": "{\"s\":\"a\"}",
+      "description": "A single letter is written as eight bits, so the palindrome check runs on the bits rather than the letter.",
+      "testCriteria": "Shows eight bits for the letter and checks them as a string.",
+      "patterns": [
+        "bit-string-palindrome"
+      ]
+    },
+    {
+      "id": "req-letter-vs-bits",
+      "title": "Letter palindrome does not imply bit palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bits",
+      "derivationTrace": "Requirement: the check is on the joined bit string, so reversing reverses each byte too",
+      "inputExample": "{\"s\":\"aa\"}",
+      "description": "The letters read the same both ways, but reversing the full bit string also reverses the bits inside each byte.",
+      "testCriteria": "Solver must test the bit string, so a repeated letter is not automatically accepted.",
+      "patterns": [
+        "bit-string-palindrome"
+      ]
+    },
+    {
+      "id": "req-max-length",
+      "title": "Sixteen letters make a 128-bit string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the visualization accepts up to sixteen letters",
+      "inputExample": "{\"s\":\"abcdefghijklmnop\"}",
+      "description": "The longest allowed input produces a long bit string with many mirrored pairs.",
+      "testCriteria": "Covers all 128 bits and reports the mirror comparison for each pair.",
+      "patterns": [
+        "bit-string-palindrome",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "strat-mirror-pairs",
+      "title": "Outer bit pairs decide first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alphabet",
+      "derivationTrace": "Strategy: compare bit i with bit 8n-1-i from the outside in",
+      "inputExample": "{\"s\":\"noon\"}",
+      "description": "A palindromic letter pattern can still fail at the byte boundaries, so the outermost pair is the first decision.",
+      "testCriteria": "Trace compares the outer bits first and stops at the first mismatch.",
+      "patterns": [
+        "two-pointers",
+        "bit-string-palindrome"
+      ]
+    }
+  ]
+}

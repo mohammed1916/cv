@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3333",
+  "number": "3333",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Run-length DP over lengths",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single runs",
+    "Oversized k",
+    "One long run",
+    "Mixed runs"
+  ],
+  "cases": [
+    {
+      "id": "req-single-runs",
+      "title": "Every run has length one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single runs",
+      "derivationTrace": "Requirement: each run can only shrink to length one, so there is one way per run",
+      "inputExample": "{\"word\":\"abc\",\"k\":1}",
+      "description": "No run offers a choice of length, so the count of candidate originals is fixed.",
+      "testCriteria": "The trace should show one option per run and no subtraction for short totals.",
+      "patterns": [
+        "run-length",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-oversized-k",
+      "title": "k above the longest possible total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Oversized k",
+      "derivationTrace": "Requirement: k can exceed every possible total length, so every candidate is excluded",
+      "inputExample": "{\"word\":\"aa\",\"k\":40}",
+      "description": "The total length can never reach k, so the subtracted part covers everything.",
+      "testCriteria": "The answer must be the value that results when all candidates are subtracted, shown with the DP table bounded by the word length.",
+      "patterns": [
+        "prefix-sum",
+        "length-bound-dp"
+      ]
+    },
+    {
+      "id": "str-one-long-run",
+      "title": "One run with many shrink options",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One long run",
+      "derivationTrace": "Strategy: a single run of length ten offers ten lengths that the DP must combine with the total",
+      "inputExample": "{\"word\":\"qqqqqqqqqq\",\"k\":4}",
+      "description": "The DP over lengths walks through every shrink option for one run, so the prefix sums must be correct.",
+      "testCriteria": "The trace must show the DP array updated once per length and the prefix sums used for the threshold.",
+      "patterns": [
+        "run-length",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "str-mixed-runs",
+      "title": "Several runs with different lengths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed runs",
+      "derivationTrace": "Strategy: combining runs of different lengths is where the convolution-like DP can go wrong",
+      "inputExample": "{\"word\":\"mmnnnoo\",\"k\":3}",
+      "description": "Each run contributes its own range of lengths, and the DP has to combine them in order.",
+      "testCriteria": "The trace must update the DP once per run, using the previous run result, and show the subtracted total.",
+      "patterns": [
+        "run-length",
+        "dp-over-runs"
+      ]
+    }
+  ]
+}

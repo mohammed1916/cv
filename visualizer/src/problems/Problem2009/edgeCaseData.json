@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2009",
+  "number": "2009",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window over distinct sorted values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Window Width",
+    "Already Consecutive"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Repeated values collapse",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: duplicates must be replaced, so count distinct values first",
+      "inputExample": "[5,5,5,5]",
+      "description": "Every entry is the same value, so only one distinct value survives and the rest must change.",
+      "testCriteria": "The solver must not treat the four copies as four separate values.",
+      "patterns": [
+        "distinct-values",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Gap between far values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window Width",
+      "derivationTrace": "Requirement: the kept values must fit in a run of length n",
+      "inputExample": "[1,100,50,2]",
+      "description": "Two values are far apart, so keeping the widest possible span is impossible.",
+      "testCriteria": "The answer must come from a window that cannot span the whole range.",
+      "patterns": [
+        "sliding-window",
+        "window-width"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Already a consecutive run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already Consecutive",
+      "derivationTrace": "Strategy: the window that already has length n should give zero changes",
+      "inputExample": "[3,1,2,4]",
+      "description": "The values already form a permutation of a consecutive run, so the sliding window should find no work to do.",
+      "testCriteria": "The window of width n must cover all distinct values and the change count must be zero.",
+      "patterns": [
+        "sliding-window",
+        "distinct-values"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Best window is not the first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window Width",
+      "derivationTrace": "Strategy: the right pointer must move past the left window start when a later window is denser",
+      "inputExample": "[1,2,3,100,101,102]",
+      "description": "The leftmost window covers only some values, while a later window covers more of them.",
+      "testCriteria": "The solver must slide past the first dense cluster and pick the later window with the most kept values.",
+      "patterns": [
+        "sliding-window",
+        "two-pointers"
+      ]
+    }
+  ]
+}

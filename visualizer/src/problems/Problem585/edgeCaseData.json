@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem585",
+  "number": "585",
+  "approaches": [
+    { "id": "main", "name": "Two GROUP BY counts then filtered sum", "isMain": true }
+  ],
+  "tags": ["Group count", "Unique location", "Filtered sum"],
+  "cases": [
+    {
+      "id": "req-shared-location",
+      "title": "A shared location fails the location rule",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unique location",
+      "derivationTrace": "Requirement: the coordinate pair must appear in exactly one row, or the row is excluded",
+      "inputExample": "[{\"pid\":1,\"tiv_2015\":10,\"tiv_2016\":100,\"lat\":1,\"lon\":1},{\"pid\":2,\"tiv_2015\":10,\"tiv_2016\":200,\"lat\":1,\"lon\":1}]",
+      "description": "Both rows share the same tiv_2015 value and the same coordinates. The tiv_2015 rule passes, but the location is not unique for either row.",
+      "testCriteria": "The total is 0.",
+      "patterns": ["group-count-exact-one"]
+    },
+    {
+      "id": "strat-both-rules",
+      "title": "Both rules must hold together",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Group count",
+      "derivationTrace": "Strategy: two counting passes build the counts, then one filtered pass sums the rows that pass both",
+      "inputExample": "[{\"pid\":1,\"tiv_2015\":5,\"tiv_2016\":50,\"lat\":2,\"lon\":3},{\"pid\":2,\"tiv_2015\":5,\"tiv_2016\":70,\"lat\":4,\"lon\":4},{\"pid\":3,\"tiv_2015\":9,\"tiv_2016\":20,\"lat\":6,\"lon\":6}]",
+      "description": "Rows 1 and 2 share a tiv_2015 value and each has its own location, so both qualify. Row 3 has a unique tiv_2015 value and must be left out even though its location is unique.",
+      "testCriteria": "The total is 120, the sum of tiv_2016 for rows 1 and 2.",
+      "patterns": ["two-pass-count", "filtered-sum"]
+    },
+    {
+      "id": "req-unique-tiv",
+      "title": "A unique tiv_2015 value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Filtered sum",
+      "derivationTrace": "Requirement: tiv_2015 must be shared with another row, so a unique value excludes the row",
+      "inputExample": "[{\"pid\":4,\"tiv_2015\":3,\"tiv_2016\":40,\"lat\":0,\"lon\":0}]",
+      "description": "One row with no other row sharing its tiv_2015 value.",
+      "testCriteria": "The total is 0.",
+      "patterns": ["group-count-exact-one"]
+    }
+  ]
+}

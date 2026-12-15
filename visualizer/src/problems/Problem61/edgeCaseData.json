@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem61",
+  "number": "61",
+  "approaches": [
+    { "id": "main", "name": "Ring and cut", "isMain": true }
+  ],
+  "tags": ["Empty List", "Zero Shift", "Full Cycle", "Large Shift", "Cut Point"],
+  "cases": [
+    {
+      "id": "req-empty-list",
+      "title": "An empty list has nothing to rotate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty List",
+      "derivationTrace": "Requirement: the list can have zero nodes, so the ring must not be formed",
+      "inputExample": "{\"list\": [], \"k\": 3}",
+      "description": "There is no node to close into a ring, so the cut step must not run.",
+      "testCriteria": "The answer is an empty list, with no error.",
+      "patterns": ["ring-cut", "empty-guard"]
+    },
+    {
+      "id": "req-zero-shift",
+      "title": "A zero shift leaves the list alone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Shift",
+      "derivationTrace": "Requirement: k can be 0, which is a valid rotation",
+      "inputExample": "{\"list\": [1, 2, 3], \"k\": 0}",
+      "description": "The ring is closed and immediately cut at the same place, so the order must be unchanged.",
+      "testCriteria": "The output keeps the original order of the nodes.",
+      "patterns": ["ring-cut", "modulo-shift"]
+    },
+    {
+      "id": "strat-full-cycle",
+      "title": "A shift equal to the length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Cycle",
+      "derivationTrace": "The ring cut point is found by k modulo the length, so a shift equal to the length returns to the start",
+      "inputExample": "{\"list\": [4, 5, 6], \"k\": 3}",
+      "description": "Shifting by the full length should give back the same order, and the cut must land after the last node.",
+      "testCriteria": "The output keeps the original order of the nodes, the same as a zero shift.",
+      "patterns": ["ring-cut", "modulo-shift"]
+    },
+    {
+      "id": "strat-large-shift",
+      "title": "A shift far larger than the length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Shift",
+      "derivationTrace": "A large k must be reduced modulo the length before the cut, or the cut would walk past the ring",
+      "inputExample": "{\"list\": [7, -2, 9, 0], \"k\": 6}",
+      "description": "Six steps on a four-node list is the same as two steps, so the cut is found from the reduced shift.",
+      "testCriteria": "The output matches a rotation by 2, and the trace shows the reduced shift.",
+      "patterns": ["ring-cut", "modulo-shift"]
+    },
+    {
+      "id": "strat-cut-point",
+      "title": "The new tail is found by its position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cut Point",
+      "derivationTrace": "After the ring is closed, the new tail sits length minus the reduced shift steps from the old tail",
+      "inputExample": "{\"list\": [1, 2, 3, 4, 5], \"k\": 2}",
+      "description": "The node that becomes the new tail must be the one just before the rotated front, and the old tail must link to the old head.",
+      "testCriteria": "The output starts at the node that follows the new tail, and the trace marks the cut after that new tail.",
+      "patterns": ["ring-cut", "cut-point"]
+    }
+  ]
+}

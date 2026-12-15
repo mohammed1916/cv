@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2072",
+  "number": "2072",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count strong scores per table, then compare",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tie",
+    "Threshold Boundary",
+    "Empty Table",
+    "Single University Wins"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-tables",
+      "title": "Both tables empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Table",
+      "derivationTrace": "Requirement: a table may contain no rows",
+      "inputExample": "{\"NewYork\":[],\"California\":[]}",
+      "description": "With no students, both counts are zero, so the result is a tie.",
+      "testCriteria": "The result must be the tie label.",
+      "patterns": [
+        "count-compare",
+        "empty-input"
+      ]
+    },
+    {
+      "id": "str-threshold-exact",
+      "title": "A score exactly at the cutoff counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold Boundary",
+      "derivationTrace": "Strategy: the comparison is greater-or-equal, so 90 is strong",
+      "inputExample": "{\"NewYork\":[{\"student_id\":1,\"score\":90}],\"California\":[{\"student_id\":2,\"score\":89}]}",
+      "description": "The cutoff is inclusive, so the boundary value must be counted.",
+      "testCriteria": "New York must win with one strong score against zero.",
+      "patterns": [
+        "count-compare",
+        "boundary-inclusive"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Equal strong counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie",
+      "derivationTrace": "Strategy: equal counts fall through to the tie label",
+      "inputExample": "{\"NewYork\":[{\"student_id\":1,\"score\":95},{\"student_id\":2,\"score\":40}],\"California\":[{\"student_id\":3,\"score\":91},{\"student_id\":4,\"score\":30}]}",
+      "description": "Table sizes are equal here, but the answer must come from strong counts, and both sides have one strong score.",
+      "testCriteria": "Both counts are one, so the result must be the tie label.",
+      "patterns": [
+        "count-compare",
+        "tie-label"
+      ]
+    },
+    {
+      "id": "str-single-university",
+      "title": "Only one university has strong scores",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single University Wins",
+      "derivationTrace": "Strategy: the larger count decides and the other side is zero",
+      "inputExample": "{\"NewYork\":[{\"student_id\":5,\"score\":10}],\"California\":[{\"student_id\":6,\"score\":99},{\"student_id\":7,\"score\":100}]}",
+      "description": "The winner is the university with more strong scores even when it has fewer rows.",
+      "testCriteria": "California must win because it has two strong scores and New York has none.",
+      "patterns": [
+        "count-compare",
+        "winner-label"
+      ]
+    }
+  ]
+}

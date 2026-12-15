@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2429",
+  "number": "2429",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Match high bits, then fill lowest",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Bit Order",
+    "Exact Fit"
+  ],
+  "cases": [
+    {
+      "id": "req-budget",
+      "title": "Budget smaller than the bits of num1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: num2 sets the number of bits x must have, so the budget can run out before num1 is fully matched",
+      "inputExample": "{\"num1\":1,\"num2\":7}",
+      "description": "The budget of three set bits is larger than what num1 can match, so the leftover bits must go to the lowest free positions.",
+      "testCriteria": "The answer must spend the full budget and place the extra bits at the lowest free positions, not at high ones.",
+      "patterns": [
+        "greedy-choice",
+        "bit-budget"
+      ]
+    },
+    {
+      "id": "main-top-bit",
+      "title": "Highest matched bit comes first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bit Order",
+      "derivationTrace": "Strategy: scan num1 from the top bit so the most valuable matches are taken while budget remains",
+      "inputExample": "{\"num1\":12,\"num2\":2}",
+      "description": "With a single unit of budget, num1 has two set bits, and the higher one is the one that should be taken.",
+      "testCriteria": "The result must use the top set bit of num1 and must not use the lower set bit.",
+      "patterns": [
+        "greedy-choice",
+        "bit-budget"
+      ]
+    },
+    {
+      "id": "main-exact",
+      "title": "Budget ends exactly on the last match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Fit",
+      "derivationTrace": "Strategy: after the match pass the budget can reach zero, so the fill pass must do nothing",
+      "inputExample": "{\"num1\":10,\"num2\":3}",
+      "description": "The two set bits of num2 are exactly used by the matching bits of num1, so no extra bit is needed.",
+      "testCriteria": "The answer must not add any bit after the budget is spent.",
+      "patterns": [
+        "greedy-choice",
+        "bit-budget"
+      ]
+    }
+  ]
+}

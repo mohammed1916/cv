@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem630",
+  "number": "630",
+  "approaches": [
+    { "id": "main", "name": "Sort by deadline with max-heap swap", "isMain": true }
+  ],
+  "tags": ["Deadline", "Sorting", "Swap", "Ties"],
+  "cases": [
+    {
+      "id": "req-course-too-long",
+      "title": "A course that cannot finish by its own deadline",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Deadline",
+      "derivationTrace": "Requirement: a course needs its duration to fit before its last day, even if it is the only course",
+      "inputExample": "[[5,4]]",
+      "description": "The only course takes five days but must end by day four, so nothing can be taken.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["deadline-check", "feasibility"]
+    },
+    {
+      "id": "req-tied-deadlines",
+      "title": "Several courses share one deadline",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal last days are allowed in any order, so the sort must still produce a valid schedule",
+      "inputExample": "[[2,5],[2,5],[2,5]]",
+      "description": "Three equal courses all end on day five, but only two of them fit in the available time.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["greedy-choice", "tie-handling"]
+    },
+    {
+      "id": "strategy-swap-for-shorter",
+      "title": "Swapping out the longest course keeps the count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Swap",
+      "derivationTrace": "Strategy: when the running total overruns, remove the longest course taken so far if the new one is shorter",
+      "inputExample": "[[3,4],[2,6],[4,6]]",
+      "description": "After two courses the total is five days. The third course overruns day six, but replacing the three-day course with the four-day course fits and the count stays the same.",
+      "testCriteria": "The answer is 2, and the heap must replace the longest entry rather than add a third course.",
+      "patterns": ["max-heap-swap", "greedy-choice"]
+    },
+    {
+      "id": "strategy-no-swap-for-longer",
+      "title": "A longer new course is dropped instead",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Swap",
+      "derivationTrace": "Strategy: swap only when the new course is shorter than the heap maximum",
+      "inputExample": "[[1,2],[3,3]]",
+      "description": "The second course would overrun, but it is longer than anything already taken, so swapping would not free time. It must be skipped.",
+      "testCriteria": "The answer is 1 and the taken set must not change.",
+      "patterns": ["max-heap-swap", "greedy-choice"]
+    },
+    {
+      "id": "strategy-sort-first",
+      "title": "Input order must not matter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorting",
+      "derivationTrace": "Strategy: the scan depends on deadline order, so the list must be sorted before the first course is taken",
+      "inputExample": "[[10,100],[2,3],[1,4]]",
+      "description": "The course with the latest deadline is listed first. A scan in input order would take it and miss the two shorter courses.",
+      "testCriteria": "The answer is 2, which requires the courses to be processed by deadline.",
+      "patterns": ["sorting-by-deadline", "greedy-choice"]
+    }
+  ]
+}

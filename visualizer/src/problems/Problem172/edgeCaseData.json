@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem172",
+  "number": "172",
+  "approaches": [
+    { "id": "main", "name": "Count factors of five", "isMain": true }
+  ],
+  "tags": ["Zero", "Boundary", "Power of Five", "Limit"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero factorial has no trailing zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: n can be 0, and the loop must still stop without counting anything",
+      "inputExample": "0",
+      "description": "The divisor 5 is already greater than 0, so the loop must end before adding any quotient.",
+      "testCriteria": "The loop must not run and the answer must be zero.",
+      "patterns": ["divisor-loop", "boundary-stop"]
+    },
+    {
+      "id": "req-below-five",
+      "title": "Values below five add no fives",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: a factor of 5 first appears at 5, so every smaller n gives no zeros",
+      "inputExample": "4",
+      "description": "The first divisor is 5, and it is larger than 4, so no multiple of 5 exists in range.",
+      "testCriteria": "The divisor test must fail on the first check and the result must be zero.",
+      "patterns": ["divisor-loop", "boundary-stop"]
+    },
+    {
+      "id": "strat-main-power",
+      "title": "A multiple of 25 adds a second five",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power of Five",
+      "derivationTrace": "Strategy: divide by 5, then by 25, so numbers with two factors of 5 are counted twice",
+      "inputExample": "25",
+      "description": "25 is a multiple of 5 and of 25, so it contributes to both the first and the second quotient.",
+      "testCriteria": "The trace must show the divisor growing from 5 to 25 and two separate add steps.",
+      "patterns": ["divisor-loop", "power-counting"]
+    },
+    {
+      "id": "req-upper-limit",
+      "title": "A large n needs several powers of five",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit",
+      "derivationTrace": "Requirement: n goes up to 10000, so the loop must cover every power of five up to that bound",
+      "inputExample": "10000",
+      "description": "Each power of five up to the bound adds its own quotient. The loop must keep going until the divisor passes n.",
+      "testCriteria": "The answer must be the sum of floor(n / 5^k) over every k with 5^k at most n.",
+      "patterns": ["divisor-loop", "power-counting"]
+    }
+  ]
+}

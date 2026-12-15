@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1174",
+  "number": "1174",
+  "approaches": [
+    { "id": "main", "name": "First order per customer", "isMain": true }
+  ],
+  "tags": ["First Order", "Tied Dates", "Rounding"],
+  "cases": [
+    {
+      "id": "req-first-order-only",
+      "title": "Later orders are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First Order",
+      "derivationTrace": "Requirement: only each customer's first order counts, so a later immediate order must not change the share",
+      "inputExample": "{\"deliveries\":[{\"delivery_id\":1,\"customer_id\":1,\"order_date\":\"2020-01-05\",\"customer_pref_delivery_date\":\"2020-01-08\"},{\"delivery_id\":2,\"customer_id\":1,\"order_date\":\"2020-02-02\",\"customer_pref_delivery_date\":\"2020-02-02\"}]}",
+      "description": "The customer's first order is delayed, and their second order is immediate. Only the first order should be judged.",
+      "testCriteria": "The share is 0 because the only counted order is not immediate.",
+      "patterns": ["first-per-group", "subquery-filter"]
+    },
+    {
+      "id": "req-tied-first-date",
+      "title": "Two orders on the same earliest day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tied Dates",
+      "derivationTrace": "Requirement: the first order is defined by order date, so two orders on the same earliest day need a rule to pick one",
+      "inputExample": "{\"deliveries\":[{\"delivery_id\":3,\"customer_id\":2,\"order_date\":\"2021-06-01\",\"customer_pref_delivery_date\":\"2021-06-01\"},{\"delivery_id\":4,\"customer_id\":2,\"order_date\":\"2021-06-01\",\"customer_pref_delivery_date\":\"2021-06-04\"}]}",
+      "description": "Two orders share the earliest date for one customer, so the choice of which row is the first order affects the answer.",
+      "testCriteria": "The solver's answer is consistent with its documented tie rule and does not count the same customer twice.",
+      "patterns": ["first-per-group", "tie-break"]
+    },
+    {
+      "id": "strat-rounded-share",
+      "title": "One customer's first order is the whole denominator",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: the denominator is the number of customers, not the number of deliveries",
+      "inputExample": "{\"deliveries\":[{\"delivery_id\":5,\"customer_id\":3,\"order_date\":\"2022-04-01\",\"customer_pref_delivery_date\":\"2022-04-01\"},{\"delivery_id\":6,\"customer_id\":3,\"order_date\":\"2022-04-05\",\"customer_pref_delivery_date\":\"2022-04-05\"},{\"delivery_id\":7,\"customer_id\":4,\"order_date\":\"2022-04-02\",\"customer_pref_delivery_date\":\"2022-04-06\"}]}",
+      "description": "Customer 3 has two orders but only the first one is counted, so there are two customers in the denominator.",
+      "testCriteria": "The reported share is 50.00.",
+      "patterns": ["first-per-group", "rounding", "denominator-choice"]
+    }
+  ]
+}

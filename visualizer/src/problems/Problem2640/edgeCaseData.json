@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2640",
+  "number": "2640",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running maximum with a running score",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Repeat max",
+    "Descending",
+    "Max then add"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a single element produces a one-entry answer",
+      "inputExample": "{\"nums\":[4]}",
+      "description": "The smallest array.",
+      "testCriteria": "The answer must contain one score and the trace must show one scan step.",
+      "patterns": [
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-repeat-max",
+      "title": "Repeated maximum value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat max",
+      "derivationTrace": "Requirement: when the same value is the maximum several times, the running maximum stays put",
+      "inputExample": "{\"nums\":[3,3,3]}",
+      "description": "Equal values in a row.",
+      "testCriteria": "The running maximum must not change after the first value and each score must keep growing.",
+      "patterns": [
+        "running-maximum",
+        "equal-values"
+      ]
+    },
+    {
+      "id": "req-descending",
+      "title": "Descending values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Descending",
+      "derivationTrace": "Requirement: the first value stays the maximum, so later values only add their own term",
+      "inputExample": "{\"nums\":[10,9,8,1]}",
+      "description": "A strictly decreasing sequence.",
+      "testCriteria": "The running maximum must stay at the first value and every step must add value plus that maximum.",
+      "patterns": [
+        "descending-input"
+      ]
+    },
+    {
+      "id": "strategy-max-first",
+      "title": "Maximum updates before the add",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Max then add",
+      "derivationTrace": "Strategy: the running maximum is updated first, so a new maximum counts in the same step",
+      "inputExample": "{\"nums\":[2,9,1,9]}",
+      "description": "A value that raises the maximum and a later value that equals it.",
+      "testCriteria": "The visual must show the maximum update before the score step at each index.",
+      "patterns": [
+        "update-before-use",
+        "prefix-score"
+      ]
+    }
+  ]
+}

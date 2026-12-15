@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3582",
+  "number": "3582",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join words into a tag, then cut to 100 characters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single word",
+    "Capitalization",
+    "Length cut",
+    "Spacing"
+  ],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "One word caption",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: a single word has no joins, so only its first letter rule applies",
+      "inputExample": "{\"caption\":\"hello\"}",
+      "description": "The smallest caption, with one word and no capitalization after the first.",
+      "testCriteria": "The solver should lowercase the first word and add the hash prefix.",
+      "patterns": [
+        "string-transform",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strategy-capitalize-rest",
+      "title": "Capitalize every later word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Capitalization",
+      "derivationTrace": "Strategy: the first word is lowercased and each later word has its first letter raised",
+      "inputExample": "{\"caption\":\"Video Tag Maker\"}",
+      "description": "Mixed capitalization across three words tests the first-word rule.",
+      "testCriteria": "The tag should start lowercase and each later word should start with a capital.",
+      "patterns": [
+        "string-transform",
+        "case-rule"
+      ]
+    },
+    {
+      "id": "strategy-length-cut",
+      "title": "Tag longer than 100 characters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length cut",
+      "derivationTrace": "Strategy: the joined tag is trimmed to 100 characters after the words are combined",
+      "inputExample": "{\"caption\":\"abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij abcdefghij\"}",
+      "description": "A long caption whose joined form exceeds the cut length.",
+      "testCriteria": "The output must be exactly the cut prefix, with no trailing partial word added.",
+      "patterns": [
+        "string-transform",
+        "length-cap"
+      ]
+    },
+    {
+      "id": "req-spacing",
+      "title": "Repeated spaces between words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Spacing",
+      "derivationTrace": "Requirement: the caption may contain only letters and spaces, so extra spaces must not add letters",
+      "inputExample": "{\"caption\":\"red   green\"}",
+      "description": "Several spaces between two words, which could create empty pieces when joined.",
+      "testCriteria": "The solver should not insert letters for the extra spaces.",
+      "patterns": [
+        "string-transform",
+        "split-words"
+      ]
+    }
+  ]
+}

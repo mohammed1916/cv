@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2925",
+  "number": "2925",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bottom-up minimum cover on tree",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Chain",
+    "Leaves",
+    "Subtree Choice"
+  ],
+  "cases": [
+    {
+      "id": "req-chain",
+      "title": "A chain keeps one node on the only path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chain",
+      "derivationTrace": "Requirement: a chain has one root-to-leaf path, so at least one node on it must stay",
+      "inputExample": "{\"edges\":[[0,1],[1,2]],\"values\":[3,4,5]}",
+      "description": "Only one path must keep a value, so the cover is a single choice along the chain.",
+      "testCriteria": "The trace keeps at least one node on the single path.",
+      "patterns": [
+        "tree-dp",
+        "path-cover"
+      ]
+    },
+    {
+      "id": "str-two-leaves",
+      "title": "Two leaves need separate covers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leaves",
+      "derivationTrace": "Strategy: each leaf path must retain a node, so two leaves demand two separate cover choices",
+      "inputExample": "{\"edges\":[[0,1],[0,2]],\"values\":[9,2,7]}",
+      "description": "The root is shared, but each leaf path must keep its own positive node.",
+      "testCriteria": "The trace checks both root-to-leaf paths before choosing the score.",
+      "patterns": [
+        "tree-dp",
+        "path-cover"
+      ]
+    },
+    {
+      "id": "str-subtree-choice",
+      "title": "A subtree choice changes the bottom-up answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subtree Choice",
+      "derivationTrace": "Strategy: the minimum cover is computed from the leaves upward, so a subtree decision shapes its parent",
+      "inputExample": "{\"edges\":[[0,1],[0,2],[2,3],[2,4]],\"values\":[4,6,1,8,2]}",
+      "description": "Node two has two leaves below it, so its best choice depends on what the leaves keep.",
+      "testCriteria": "The trace shows the bottom-up decision at node two before the root decision.",
+      "patterns": [
+        "tree-dp",
+        "subtree-choice"
+      ]
+    }
+  ]
+}

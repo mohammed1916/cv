@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3602",
+  "number": "3602",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Repeated division in base 16 and base 36",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single digit",
+    "Zero digits",
+    "Letters",
+    "Upper bound"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest-n",
+      "title": "The smallest n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: n equal to one gives square and cube of one, so each conversion is a single digit",
+      "inputExample": "{\"n\":1}",
+      "description": "Both conversions reduce to a single digit, so the join must place two ones together.",
+      "testCriteria": "The visualization must show one division step per conversion and the output must join the two strings.",
+      "patterns": [
+        "single-digit-conversion"
+      ]
+    },
+    {
+      "id": "strat-base36-letters",
+      "title": "Digits above nine become letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Letters",
+      "derivationTrace": "Strategy: base 36 needs letters for remainders from ten onward, so the symbol table must extend past F",
+      "inputExample": "{\"n\":10}",
+      "description": "The cube of ten is large enough that its base 36 form uses letters, and the lookup must map each remainder to its symbol.",
+      "testCriteria": "Each remainder shown must match the symbol for its value, including letters beyond F.",
+      "patterns": [
+        "base-36-letters"
+      ]
+    },
+    {
+      "id": "strat-power-of-base-zero",
+      "title": "Powers of the base produce zero digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero digits",
+      "derivationTrace": "Strategy: a value that is an exact power of the base gives a run of zero digits in that base",
+      "inputExample": "{\"n\":16}",
+      "description": "Sixteen squared is a power of sixteen, so its hexadecimal form has zeros after the leading one.",
+      "testCriteria": "The zero remainders must be emitted and must not be dropped during the division loop.",
+      "patterns": [
+        "power-of-base-zeros"
+      ]
+    },
+    {
+      "id": "strat-upper-bound",
+      "title": "Largest allowed n",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Upper bound",
+      "derivationTrace": "Strategy: the largest n gives the longest division chains for both conversions",
+      "inputExample": "{\"n\":1000}",
+      "description": "The cube of the largest value is the longest number to divide, so it checks the loop length and the letter table at the same time.",
+      "testCriteria": "The visualization must show the full sequence of remainders for both numbers and the joined result must be complete.",
+      "patterns": [
+        "long-division-chain"
+      ]
+    }
+  ]
+}

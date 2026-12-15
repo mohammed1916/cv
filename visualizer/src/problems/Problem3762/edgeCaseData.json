@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3762",
+  "number": "3762",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Remainder class then median level",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Remainder",
+    "Median level",
+    "Single",
+    "Windows",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-mixed-remainders",
+      "title": "A window with two remainder classes has no answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Remainder",
+      "derivationTrace": "Requirement: values can only meet inside one remainder class modulo k",
+      "inputExample": "{\"nums\":[3,5,8],\"k\":2,\"queries\":[[0,2]]}",
+      "description": "The values fall into two remainder classes, so the solver must return minus one without computing a cost.",
+      "testCriteria": "The mismatch frame should name the first value whose remainder differs, and the answer should be minus one.",
+      "patterns": [
+        "remainder-class",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "strat-even-length-median",
+      "title": "An even window uses the upper middle level",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Median level",
+      "derivationTrace": "Strategy: the target level is the element at floor(length / 2) of the sorted levels",
+      "inputExample": "{\"nums\":[2,4,6,8],\"k\":2,\"queries\":[[0,3]]}",
+      "description": "With four levels, the solver takes the upper of the two middle values, so the cost depends on that choice.",
+      "testCriteria": "The median frame should show the chosen level, and the cost should be the sum of distances to it.",
+      "patterns": [
+        "median-target",
+        "sorted-levels"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "A single value needs no operations",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a query can cover one element",
+      "inputExample": "{\"nums\":[7],\"k\":3,\"queries\":[[0,0]]}",
+      "description": "The only level is its own median, so the cost is zero.",
+      "testCriteria": "The answer should be zero with one level in the median frame.",
+      "patterns": [
+        "edge-length",
+        "median-target"
+      ]
+    },
+    {
+      "id": "strat-query-subrange",
+      "title": "A query can cover only part of the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Windows",
+      "derivationTrace": "Strategy: each query slices its own range, so mismatches outside it are ignored",
+      "inputExample": "{\"nums\":[1,11,21,5],\"k\":10,\"queries\":[[0,2],[1,3],[3,3]]}",
+      "description": "The first query is valid, the second includes a value from another remainder class, and the third is a single element.",
+      "testCriteria": "Each query should be evaluated only on its own slice.",
+      "patterns": [
+        "subarray-slice",
+        "remainder-class"
+      ]
+    },
+    {
+      "id": "req-k-one",
+      "title": "With k equal to one every value shares a class",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: k can be one, so the remainder test always passes",
+      "inputExample": "{\"nums\":[9,2,5],\"k\":1,\"queries\":[[0,2]]}",
+      "description": "All values have remainder zero, so the cost is computed on the raw values.",
+      "testCriteria": "The levels should equal the values themselves.",
+      "patterns": [
+        "boundary-value",
+        "median-target"
+      ]
+    }
+  ]
+}

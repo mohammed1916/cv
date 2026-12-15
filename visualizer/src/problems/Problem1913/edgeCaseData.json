@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1913",
+  "number": "1913",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort then take the two largest and two smallest",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Negatives",
+    "Minimum size"
+  ],
+  "cases": [
+    {
+      "id": "req-all-equal",
+      "title": "Repeated values give a zero difference",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: positions must be distinct, but values may repeat",
+      "inputExample": "[5,5,5,5]",
+      "description": "Every value is the same, so both products are equal no matter which four positions are chosen.",
+      "testCriteria": "The answer should be zero, showing that duplicates do not break the pair choice.",
+      "patterns": [
+        "duplicates",
+        "sorted-extremes"
+      ]
+    },
+    {
+      "id": "req-mixed-signs",
+      "title": "Two negatives make the small product large",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: values can be negative, so a product of two negatives can be the largest",
+      "inputExample": "[-10,-3,2,8,-1]",
+      "description": "The two most negative values multiply to a large positive, which can beat the product of the two largest values.",
+      "testCriteria": "The visual should show the two smallest values forming the second product and explain why the sign matters.",
+      "patterns": [
+        "sorted-extremes",
+        "sign-product"
+      ]
+    },
+    {
+      "id": "str-extremes-not-neighbours",
+      "title": "Extremes are the ends of the sorted list, not neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Minimum size",
+      "derivationTrace": "Strategy: sorting puts the candidates at both ends, so the solver reads only four positions",
+      "inputExample": "[1,2,3,100]",
+      "description": "The two smallest values are at the front and the two largest at the back, even though 1 and 2 are close in value.",
+      "testCriteria": "The trace should pick the ends of the sorted list, not any pair that looks close together.",
+      "patterns": [
+        "sorted-extremes"
+      ]
+    },
+    {
+      "id": "req-minimum-length",
+      "title": "Exactly four values is the smallest legal input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: four distinct positions must exist, so the array length has a lower bound of four",
+      "inputExample": "[7,1,9,4]",
+      "description": "With four values, every value is used by both products, so the choice of pairs is fixed.",
+      "testCriteria": "The solver should accept a four-value input and show both products using all four positions.",
+      "patterns": [
+        "boundary-size"
+      ]
+    }
+  ]
+}

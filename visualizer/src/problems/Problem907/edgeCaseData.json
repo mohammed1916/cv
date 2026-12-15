@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem907",
+  "number": "907",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack ownership of each minimum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Increasing run",
+    "Single value"
+  ],
+  "cases": [
+    {
+      "id": "str-equal-minima",
+      "title": "Equal minima need one owner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: a strict-left and non-strict-right boundary gives each subarray exactly one minimum owner",
+      "inputExample": "{\"arr\":[2,2,2]}",
+      "description": "Repeated minima would be counted several times without a tie rule.",
+      "testCriteria": "The visual must assign each subarray to one occurrence and the total must count each once.",
+      "patterns": [
+        "monotonic-stack",
+        "tie-breaking"
+      ]
+    },
+    {
+      "id": "str-increasing-flush",
+      "title": "Increasing values wait for the final flush",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Increasing run",
+      "derivationTrace": "Strategy: an increasing run stays on the stack until the end pops every element",
+      "inputExample": "{\"arr\":[1,2,3,4]}",
+      "description": "No element is popped during the scan, so ownership is resolved only after the input ends.",
+      "testCriteria": "The visual must show the final flush producing each element's contribution.",
+      "patterns": [
+        "monotonic-stack",
+        "final-flush"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "One value contributes itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the only subarray is the element itself",
+      "inputExample": "{\"arr\":[9]}",
+      "description": "The sum equals that single value.",
+      "testCriteria": "The visual must show the one contribution equal to the value.",
+      "patterns": [
+        "monotonic-stack"
+      ]
+    }
+  ]
+}

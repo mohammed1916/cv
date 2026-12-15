@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem744",
+  "number": "744",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search with wrap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Wrap",
+    "Duplicates",
+    "Start of range",
+    "Adjacent"
+  ],
+  "cases": [
+    {
+      "id": "req-wrap",
+      "title": "Target past the last letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap",
+      "derivationTrace": "Requirement: if no letter is greater, the answer wraps to the first letter",
+      "inputExample": "{\"letters\":[\"c\",\"f\",\"j\"],\"target\":\"k\"}",
+      "description": "Original case: the target is above every letter.",
+      "testCriteria": "The answer must wrap to the first letter.",
+      "patterns": [
+        "binary-search-answer",
+        "wrap-around"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Duplicates of the target are skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the search moves the lower bound past every letter that is not greater, so all copies of the target are passed",
+      "inputExample": "{\"letters\":[\"a\",\"c\",\"c\",\"e\"],\"target\":\"c\"}",
+      "description": "Original case: several copies of the target sit before the answer.",
+      "testCriteria": "The trace must show the lower bound moving past every copy of the target.",
+      "patterns": [
+        "binary-search-answer",
+        "duplicates"
+      ]
+    },
+    {
+      "id": "req-start",
+      "title": "Target before the first letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start of range",
+      "derivationTrace": "Requirement: any target below the first letter returns the first letter",
+      "inputExample": "{\"letters\":[\"d\",\"g\",\"k\"],\"target\":\"a\"}",
+      "description": "Original case: the target sorts before the whole list.",
+      "testCriteria": "The answer must be the first letter.",
+      "patterns": [
+        "binary-search-answer",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-adjacent",
+      "title": "Target between two neighbouring letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent",
+      "derivationTrace": "Strategy: the boundary sits between two adjacent letters, so the search must settle on the upper one",
+      "inputExample": "{\"letters\":[\"b\",\"d\"],\"target\":\"c\"}",
+      "description": "Original case: the answer is the next letter after a gap of one.",
+      "testCriteria": "The trace must narrow to the boundary between the two letters.",
+      "patterns": [
+        "binary-search-answer",
+        "boundary-search"
+      ]
+    }
+  ]
+}

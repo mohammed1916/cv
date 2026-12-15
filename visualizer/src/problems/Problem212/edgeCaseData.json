@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem212",
+  "number": "212",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Trie with backtracking",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Cell reuse",
+    "Duplicates",
+    "Dead prefix",
+    "Shared prefix"
+  ],
+  "cases": [
+    {
+      "id": "req-cell-reuse",
+      "title": "A word cannot reuse a cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cell reuse",
+      "derivationTrace": "Requirement: each board cell may be used at most once in a path",
+      "inputExample": "[[\"a\",\"a\"]], [\"aa\",\"aaa\"]",
+      "description": "Two cells can spell 'aa', but a third 'a' would have to reuse one of them.",
+      "testCriteria": "'aa' is reported and 'aaa' is not.",
+      "patterns": [
+        "backtracking-grid",
+        "no-reuse-marking"
+      ]
+    },
+    {
+      "id": "req-duplicate-word",
+      "title": "A repeated dictionary word is reported once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the answer is a set of distinct words",
+      "inputExample": "[[\"o\",\"a\"],[\"a\",\"b\"]], [\"oa\",\"oa\"]",
+      "description": "The same word appears twice in the list but has one path on the board.",
+      "testCriteria": "The output contains 'oa' only once.",
+      "patterns": [
+        "dedupe-results",
+        "trie"
+      ]
+    },
+    {
+      "id": "main-dead-prefix",
+      "title": "A dead prefix stops the branch early",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dead prefix",
+      "derivationTrace": "Strategy: the DFS leaves the trie as soon as a letter is not a child",
+      "inputExample": "[[\"a\",\"b\"],[\"c\",\"d\"]], [\"abcd\",\"xyz\"]",
+      "description": "The word 'abcd' cannot be spelled on this board, and 'xyz' has letters not on the board.",
+      "testCriteria": "The trace shows the DFS dropping a branch at the first missing child and never reporting either word.",
+      "patterns": [
+        "trie",
+        "prefix-prune"
+      ]
+    },
+    {
+      "id": "main-shared",
+      "title": "A found word does not stop the branch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared prefix",
+      "derivationTrace": "Strategy: a word end can still have children that form a longer word",
+      "inputExample": "[[\"a\",\"b\"],[\"c\",\"d\"]], [\"ab\",\"abd\"]",
+      "description": "The path for 'ab' is also the prefix of 'abd', so the search must keep going after reporting 'ab'.",
+      "testCriteria": "Both words are reported, showing that a found word does not cut the branch off.",
+      "patterns": [
+        "trie",
+        "prefix-prune",
+        "dedupe-results"
+      ]
+    }
+  ]
+}

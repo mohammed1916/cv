@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4014",
+  "number": "4014",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy pairing of largest with largest",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pairing",
+    "Hundredths",
+    "Uneven lists"
+  ],
+  "cases": [
+    {
+      "id": "req-unequal-lengths",
+      "title": "Prices and discounts have different lengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uneven lists",
+      "derivationTrace": "Requirement: only positions present in both lists can receive a discount",
+      "inputExample": "{\"prices\":[10,20,30],\"discounts\":[50]}",
+      "description": "One discount for three prices, so only the first price is discounted.",
+      "testCriteria": "The trace must show that only the paired position changes the total.",
+      "patterns": [
+        "greedy-choice",
+        "pairing"
+      ]
+    },
+    {
+      "id": "str-largest-pairing",
+      "title": "Largest discount with largest price",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairing",
+      "derivationTrace": "Strategy: sort both lists descending and pair them so the biggest saving is taken first",
+      "inputExample": "{\"prices\":[7,3,9],\"discounts\":[10,40,20]}",
+      "description": "Unsorted lists where the pairing order changes the total saving.",
+      "testCriteria": "The trace must show both lists sorted and each price paired with its discount.",
+      "patterns": [
+        "greedy-choice",
+        "sorted-pairing"
+      ]
+    },
+    {
+      "id": "req-full-discount",
+      "title": "A discount of one hundred percent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hundredths",
+      "derivationTrace": "Requirement: a discount is a percentage from 1 to 100",
+      "inputExample": "{\"prices\":[100000],\"discounts\":[100]}",
+      "description": "The largest price with the largest discount, which uses the full hundredths scale.",
+      "testCriteria": "The total must be shown without fractional rounding errors until the final division.",
+      "patterns": [
+        "fixed-point-arithmetic",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "req-cents",
+      "title": "Fractional totals stay exact",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hundredths",
+      "derivationTrace": "Requirement: totals are kept in hundredths until the end",
+      "inputExample": "{\"prices\":[1,1,1,1],\"discounts\":[1,1,1,99]}",
+      "description": "Small prices with mixed discounts, so the final total has a fractional part.",
+      "testCriteria": "The solver must keep exact hundredths and show the final division.",
+      "patterns": [
+        "fixed-point-arithmetic"
+      ]
+    }
+  ]
+}

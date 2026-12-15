@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2437",
+  "number": "2437",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count hours and minutes that fit the pattern",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Wildcard Hours",
+    "Fixed Digits",
+    "Wildcard Minutes"
+  ],
+  "cases": [
+    {
+      "id": "req-all-wild",
+      "title": "Every place unknown",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wildcard Hours",
+      "derivationTrace": "Requirement: with question marks everywhere, every valid hour and minute matches",
+      "inputExample": "{\"time\":\"??:??\"}",
+      "description": "No digit is fixed, so the hour count and the minute count are the full valid ranges.",
+      "testCriteria": "The answer must multiply all twenty-four hours by all sixty minutes.",
+      "patterns": [
+        "pattern-count",
+        "product-of-parts"
+      ]
+    },
+    {
+      "id": "main-fixed",
+      "title": "Fully fixed valid time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fixed Digits",
+      "derivationTrace": "Strategy: with no question marks each half of the pattern matches exactly one value",
+      "inputExample": "{\"time\":\"00:00\"}",
+      "description": "Both halves are fixed, so the product of the two counts is one.",
+      "testCriteria": "The answer must be one and the trace must show exactly one hour and one minute.",
+      "patterns": [
+        "pattern-count",
+        "product-of-parts"
+      ]
+    },
+    {
+      "id": "main-hour-tail",
+      "title": "Hour ending in a fixed digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wildcard Hours",
+      "derivationTrace": "Strategy: a fixed hour digit can rule out values that would be above twenty-three",
+      "inputExample": "{\"time\":\"?4:?2\"}",
+      "description": "The hour pattern ends in four, so only 04 and 14 fit; 24 is not a valid hour and must not be counted.",
+      "testCriteria": "The trace must show the valid hours from the pattern and must not count twenty-four.",
+      "patterns": [
+        "pattern-count",
+        "product-of-parts"
+      ]
+    }
+  ]
+}

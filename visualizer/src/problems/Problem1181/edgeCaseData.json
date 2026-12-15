@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1181",
+  "number": "1181",
+  "approaches": [
+    { "id": "main", "name": "Hash by first word", "isMain": true }
+  ],
+  "tags": ["Duplicate Joins", "Same Phrase", "Single Phrase"],
+  "cases": [
+    {
+      "id": "req-single-phrase",
+      "title": "One phrase cannot join with itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Phrase",
+      "derivationTrace": "Requirement: the join uses two phrases, so with only one phrase no merge is possible",
+      "inputExample": "[\"solo\"]",
+      "description": "A single phrase has nothing to merge with, so the result is empty.",
+      "testCriteria": "The result is an empty list.",
+      "patterns": ["pair-enumeration", "single-element"]
+    },
+    {
+      "id": "req-repeated-phrase",
+      "title": "The same phrase twice produces one join",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Phrase",
+      "derivationTrace": "Requirement: the output keeps distinct merged phrases, so repeated input phrases must not duplicate results",
+      "inputExample": "[\"ink pen\",\"pen cap\",\"ink pen\",\"cap\"]",
+      "description": "Two identical inputs create the same join, and the result must list it once.",
+      "testCriteria": "Each distinct merged phrase appears once in the sorted output.",
+      "patterns": ["set-deduplication", "pair-enumeration"]
+    },
+    {
+      "id": "strat-first-word-index",
+      "title": "Each phrase pairs with the phrases that start with its last word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate Joins",
+      "derivationTrace": "Strategy: index phrases by first word, then for each phrase check only the matching index bucket",
+      "inputExample": "[\"red blue\",\"blue green\",\"green sea\",\"sea red\"]",
+      "description": "The lookup pairs phrases whose words meet in the middle, and a cycle of joins must not loop forever or add a phrase twice.",
+      "testCriteria": "The merged results are unique and sorted, and each join appears exactly once.",
+      "patterns": ["hash-index", "pair-enumeration", "set-deduplication"]
+    }
+  ]
+}

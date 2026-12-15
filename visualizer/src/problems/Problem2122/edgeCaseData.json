@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2122",
+  "number": "2122",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and try each candidate gap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Candidate choice",
+    "Dead end",
+    "Sorted pairing"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Repeated values in both halves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: duplicate values must pair one-to-one, so the solver must not reuse a partner",
+      "inputExample": "[2,8,2,8]",
+      "description": "Duplicate values must pair one-to-one, so the solver must not reuse a partner.",
+      "testCriteria": "The recovered array must use each observation exactly once.",
+      "patterns": [
+        "pair-count",
+        "multiset-match"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Smallest value needs the right partner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Candidate choice",
+      "derivationTrace": "Requirement: the smallest value might pair with the wrong candidate first, so the solver must try the next one",
+      "inputExample": "[9,5,10,6]",
+      "description": "The smallest value might pair with the wrong candidate first, so the solver must try the next one.",
+      "testCriteria": "The recovered result must use the gap that completes all pairs.",
+      "patterns": [
+        "candidate-gap",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "No consistent gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dead end",
+      "derivationTrace": "Requirement: no single gap explains every pair, so the solver must reject the attempt and report failure",
+      "inputExample": "[1,2,3,10]",
+      "description": "No single gap explains every pair, so the solver must reject the attempt and report failure.",
+      "testCriteria": "The trace must show a rejected gap, and the output must reflect that no valid array exists.",
+      "patterns": [
+        "candidate-gap"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Sorted pairs share one gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted pairing",
+      "derivationTrace": "Strategy: the main approach pair the lowest unused value with its partner",
+      "inputExample": "[7,1,4,10]",
+      "description": "After sorting, the lowest values pair with partners at the same gap, which the main approach must find.",
+      "testCriteria": "The trace must show the sorted pairing and the gap found.",
+      "patterns": [
+        "sorted-pairing",
+        "candidate-gap"
+      ]
+    }
+  ]
+}

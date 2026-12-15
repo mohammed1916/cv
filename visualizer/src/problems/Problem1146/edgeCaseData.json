@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1146",
+  "number": "1146",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-index history with binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Untouched index",
+    "Older snapshot",
+    "Same snapshot writes",
+    "Newest snapshot"
+  ],
+  "cases": [
+    {
+      "id": "req-untouched",
+      "title": "Index never written",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Untouched index",
+      "derivationTrace": "Requirement: an index with no writes reads zero in any snapshot",
+      "inputExample": "{\"length\":2,\"ops\":[[\"snap\"],[\"get\",1,0]]}",
+      "description": "Reading a fresh index after a snapshot must give the initial value.",
+      "testCriteria": "The visual must show the default zero and no history entry.",
+      "patterns": [
+        "binary-search-history",
+        "default-value"
+      ]
+    },
+    {
+      "id": "strat-older",
+      "title": "Read an older snapshot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Older snapshot",
+      "derivationTrace": "Strategy: the history list is searched for the last entry whose id does not exceed the requested id",
+      "inputExample": "{\"length\":1,\"ops\":[[\"set\",0,3],[\"snap\"],[\"set\",0,7],[\"snap\"],[\"get\",0,0]]}",
+      "description": "Snapshot zero holds three, and the later write to seven must not show.",
+      "testCriteria": "The visual must show the binary search landing on the older entry.",
+      "patterns": [
+        "binary-search-history",
+        "last-at-most"
+      ]
+    },
+    {
+      "id": "strat-same-id-writes",
+      "title": "Several writes before one snapshot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same snapshot writes",
+      "derivationTrace": "Strategy: writes under the same id replace the earlier value at that id",
+      "inputExample": "{\"length\":2,\"ops\":[[\"set\",1,4],[\"set\",1,9],[\"snap\"],[\"get\",1,0]]}",
+      "description": "Two writes happen before the snapshot, and the later value is the one kept.",
+      "testCriteria": "The visual must show the last write taking effect and no duplicate id.",
+      "patterns": [
+        "binary-search-history",
+        "overwrite"
+      ]
+    },
+    {
+      "id": "req-newest",
+      "title": "Read the newest snapshot",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Newest snapshot",
+      "derivationTrace": "Requirement: a read on the most recent id must see every write before it",
+      "inputExample": "{\"length\":1,\"ops\":[[\"set\",0,5],[\"snap\"],[\"set\",0,8],[\"snap\"],[\"get\",0,1]]}",
+      "description": "The newest snapshot includes the write of eight.",
+      "testCriteria": "The visual must show the last entry being chosen.",
+      "patterns": [
+        "binary-search-history",
+        "last-at-most"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem966",
+  "number": "966",
+  "approaches": [
+    { "id": "main", "name": "Three-tier lookup", "isMain": true }
+  ],
+  "tags": ["Exact match", "Case only", "Vowel swap", "No match", "First wins"],
+  "cases": [
+    {
+      "id": "req-exact-first",
+      "title": "An exact match beats a case-only match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact match",
+      "derivationTrace": "Requirement: when a query exactly matches a word, that word is the answer regardless of other matches",
+      "inputExample": "{\"wordlist\":[\"Kite\",\"kite\"],\"queries\":[\"kite\"]}",
+      "description": "The query matches the second word exactly and the first word only ignoring case. The exact one must win.",
+      "testCriteria": "The solver must return kite.",
+      "patterns": ["hash-lookup", "priority-fallback"]
+    },
+    {
+      "id": "req-case-only",
+      "title": "A query that differs only in case",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Case only",
+      "derivationTrace": "Requirement: if no exact match exists, a case-insensitive match returns the stored spelling",
+      "inputExample": "{\"wordlist\":[\"Moon\"],\"queries\":[\"MOON\"]}",
+      "description": "The query is in capitals, so only the case-insensitive rule applies, and the stored word keeps its own spelling.",
+      "testCriteria": "The solver must return Moon with its original capital letter.",
+      "patterns": ["hash-lookup", "normalised-key"]
+    },
+    {
+      "id": "req-vowel-swap",
+      "title": "A query with the wrong vowels",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Vowel swap",
+      "derivationTrace": "Requirement: when case-insensitive matching fails, a match that ignores vowels is allowed",
+      "inputExample": "{\"wordlist\":[\"basket\"],\"queries\":[\"bosket\"]}",
+      "description": "The query differs from the word only in its vowels, so the vowel-insensitive rule returns the stored word.",
+      "testCriteria": "The solver must return basket.",
+      "patterns": ["hash-lookup", "normalised-key"]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No rule matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: when none of the three rules match, the answer is an empty string",
+      "inputExample": "{\"wordlist\":[\"cat\"],\"queries\":[\"dog\"]}",
+      "description": "The query is not the word exactly, ignoring case, or ignoring vowels, so no rule applies.",
+      "testCriteria": "The solver must return an empty string.",
+      "patterns": ["hash-lookup", "priority-fallback"]
+    },
+    {
+      "id": "strat-main-first-wins",
+      "title": "The earliest word wins among case matches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First wins",
+      "derivationTrace": "Strategy: build each lookup while scanning the word list in order, and keep only the first word stored under each key",
+      "inputExample": "{\"wordlist\":[\"Ab\",\"aB\"],\"queries\":[\"AB\"]}",
+      "description": "Both words match the query ignoring case, so the lookup must keep the one that appears first in the list.",
+      "testCriteria": "The solver must return Ab.",
+      "patterns": ["hash-lookup", "first-occurrence"]
+    }
+  ]
+}

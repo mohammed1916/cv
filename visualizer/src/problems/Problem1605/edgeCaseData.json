@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1605",
+  "number": "1605",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy minimum of remaining sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero line",
+    "Single row",
+    "Exhausted line",
+    "Equal totals"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-lines",
+      "title": "All sums are zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero line",
+      "derivationTrace": "Requirement: zero totals force a zero matrix",
+      "inputExample": "{\"rows\":[0,0],\"cols\":[0,0]}",
+      "description": "With no remaining total anywhere, every cell must stay zero.",
+      "testCriteria": "The matrix must be all zeros.",
+      "patterns": [
+        "greedy-min",
+        "exhaust-line"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "One row, several columns",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: one row must take every column total",
+      "inputExample": "{\"rows\":[7],\"cols\":[3,4]}",
+      "description": "The only row must absorb both column totals, so each cell equals its column total.",
+      "testCriteria": "The matrix must be one row with values 3 and 4.",
+      "patterns": [
+        "greedy-min",
+        "exhaust-line"
+      ]
+    },
+    {
+      "id": "strat-min-exhaust",
+      "title": "Smaller remainder exhausts one line",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exhausted line",
+      "derivationTrace": "Strategy: assign the smaller of the remaining row and column sums, which zeroes one line",
+      "inputExample": "{\"rows\":[5,2],\"cols\":[3,4]}",
+      "description": "The first assignment exhausts a column, so later cells must skip it.",
+      "testCriteria": "The remaining totals must reach zero without leaving stray amounts.",
+      "patterns": [
+        "greedy-min",
+        "exhaust-line"
+      ]
+    },
+    {
+      "id": "strat-equal-tie",
+      "title": "Row and column remainders tie",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal totals",
+      "derivationTrace": "Strategy: when the remaining row and column are equal, one assignment clears both at once",
+      "inputExample": "{\"rows\":[4,4],\"cols\":[4,4]}",
+      "description": "Equal totals clear a row and a column together, so the greedy step must handle that tie.",
+      "testCriteria": "The matrix must have the diagonal filled and all lines must reach zero.",
+      "patterns": [
+        "greedy-min",
+        "exhaust-line"
+      ]
+    }
+  ]
+}

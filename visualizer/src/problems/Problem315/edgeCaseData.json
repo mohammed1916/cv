@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem315",
+  "number": "315",
+  "approaches": [
+    { "id": "fenwick-compressed-ranks", "name": "Fenwick tree over compressed ranks", "isMain": true }
+  ],
+  "tags": ["Single Element", "Duplicates", "Descending", "Negatives", "Extreme Values"],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "A single value has nothing after it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: the list can have length 1, so there are no later elements to compare",
+      "inputExample": "{\"nums\": [4]}",
+      "description": "The only count is zero because no value is to the right.",
+      "testCriteria": "The output is a single zero.",
+      "patterns": ["right-to-left-scan"]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "Equal values are not counted as smaller",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the count is strict, so a later equal value does not add to the count",
+      "inputExample": "{\"nums\": [2, 2, 2]}",
+      "description": "Every value is equal to the ones after it, so no count rises.",
+      "testCriteria": "The output is all zeros.",
+      "patterns": ["coordinate-compression", "right-to-left-scan"]
+    },
+    {
+      "id": "strat-negative-ranks",
+      "title": "Negative values are ranked before counting",
+      "origin": "strategy",
+      "approach": "fenwick-compressed-ranks",
+      "tag": "Negatives",
+      "derivationTrace": "Strategy: compression maps each value to a positive rank, so negative values need the same ordering as positive ones",
+      "inputExample": "{\"nums\": [-3, -1, -4, 0]}",
+      "description": "The Fenwick index can only use positive ranks, so the mapping must keep the order of negative values intact.",
+      "testCriteria": "Each count matches a direct comparison with the values to its right.",
+      "patterns": ["coordinate-compression", "fenwick-tree"]
+    },
+    {
+      "id": "strat-descending-run",
+      "title": "A descending run counts every later element",
+      "origin": "strategy",
+      "approach": "fenwick-compressed-ranks",
+      "tag": "Descending",
+      "derivationTrace": "Strategy: in a descending list each index counts all later indices, so the counts fall by one each step",
+      "inputExample": "{\"nums\": [5, 4, 3, 2, 1]}",
+      "description": "Every value is larger than all values after it, which exercises the query for the largest possible count.",
+      "testCriteria": "The counts decrease by one from left to right, ending at zero.",
+      "patterns": ["fenwick-tree", "right-to-left-scan"]
+    },
+    {
+      "id": "strat-extreme-range",
+      "title": "Extreme bounds stay inside the rank table",
+      "origin": "strategy",
+      "approach": "fenwick-compressed-ranks",
+      "tag": "Extreme Values",
+      "derivationTrace": "Strategy: the largest and smallest allowed values must compress to the first and last ranks without overflow",
+      "inputExample": "{\"nums\": [10000, -10000, 0, 10000]}",
+      "description": "The extremes are included, and the repeated maximum shows the equal-value rule at the edge of the range.",
+      "testCriteria": "The first count is 2, the second and third are 0, and the last is 0.",
+      "patterns": ["coordinate-compression", "fenwick-tree"]
+    }
+  ]
+}

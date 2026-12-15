@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2671",
+  "number": "2671",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Value-to-count map with a count-of-counts table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Counts",
+    "Edge"
+  ],
+  "cases": [
+    {
+      "id": "strat-bucket-move",
+      "title": "Delete a value that appears more than once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Counts",
+      "derivationTrace": "Strategy: moving a value from its count bucket to the one below must keep the old bucket consistent",
+      "inputExample": "[[\"add\",2],[\"add\",2],[\"deleteOne\",2],[\"hasFrequency\",1]]",
+      "description": "After the second add the value sits in the count-two bucket; the delete must move it down.",
+      "testCriteria": "The visualization shows the value leaving one bucket and entering the lower one.",
+      "patterns": [
+        "count-of-counts",
+        "bucket-move"
+      ]
+    },
+    {
+      "id": "req-missing-delete",
+      "title": "Delete a value that is not present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge",
+      "derivationTrace": "Requirement: deleteOne on an absent value must do nothing",
+      "inputExample": "[[\"deleteOne\",3],[\"hasFrequency\",2]]",
+      "description": "Deleting from an empty tracker should leave every count untouched.",
+      "testCriteria": "The visualization shows no change to any bucket and a false frequency answer.",
+      "patterns": [
+        "count-of-counts",
+        "noop-guard"
+      ]
+    },
+    {
+      "id": "req-query-zero",
+      "title": "Query a frequency nobody has",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge",
+      "derivationTrace": "Requirement: hasFrequency must answer for counts that no value currently holds",
+      "inputExample": "[[\"add\",1],[\"hasFrequency\",4]]",
+      "description": "A frequency with an empty bucket is a valid query.",
+      "testCriteria": "The visualization shows the empty bucket and reports the answer without creating it.",
+      "patterns": [
+        "count-of-counts",
+        "empty-bucket-query"
+      ]
+    }
+  ]
+}

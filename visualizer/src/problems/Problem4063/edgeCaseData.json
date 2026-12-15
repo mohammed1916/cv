@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4063",
+  "number": "4063",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Earliest start per remainder with one negation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Remainders",
+    "One Negation",
+    "Windows"
+  ],
+  "cases": [
+    {
+      "id": "req-no-negation-needed",
+      "title": "Plain divisible window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Remainders",
+      "derivationTrace": "Requirement: a window can already be divisible without using the one allowed negation",
+      "inputExample": "{\"nums\":[4,1,3],\"k\":4}",
+      "description": "A plain subarray meets the divisibility rule; the negation layer should not be needed.",
+      "testCriteria": "Answer equals the longest plain window.",
+      "patterns": [
+        "prefix-remainder",
+        "earliest-start"
+      ]
+    },
+    {
+      "id": "str-use-negation",
+      "title": "A negation fixes the remainder",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One Negation",
+      "derivationTrace": "Strategy: track a second table for windows that include one negated value, so a flipped element can rescue the remainder",
+      "inputExample": "{\"nums\":[2,-3,5],\"k\":5}",
+      "description": "A single negation changes the sum enough to satisfy divisibility; the visual should show both tables.",
+      "testCriteria": "Visual shows the negated table entry that produces the answer.",
+      "patterns": [
+        "prefix-remainder",
+        "negation-state"
+      ]
+    },
+    {
+      "id": "req-negative-remainder",
+      "title": "Negative residues need normalising",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Remainders",
+      "derivationTrace": "Requirement: negative sums must map to non-negative remainders before comparison",
+      "inputExample": "{\"nums\":[-7,2,-1],\"k\":3}",
+      "description": "Negative partial sums can make remainder arithmetic misleading if not normalised.",
+      "testCriteria": "Answer treats remainders consistently for negative prefixes.",
+      "patterns": [
+        "prefix-remainder",
+        "modular-normalisation"
+      ]
+    },
+    {
+      "id": "req-single-element",
+      "title": "Single element array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Remainders",
+      "derivationTrace": "Requirement: one element can be the only candidate window",
+      "inputExample": "{\"nums\":[6],\"k\":3}",
+      "description": "A single divisible value gives the only window to check.",
+      "testCriteria": "Answer reflects one window or none.",
+      "patterns": [
+        "prefix-remainder",
+        "edge-single"
+      ]
+    }
+  ]
+}

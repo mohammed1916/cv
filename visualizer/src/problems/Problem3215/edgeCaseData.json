@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3215",
+  "number": "3215",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Parity counts per array",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Single",
+    "Parity",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-zeros",
+      "title": "All zero values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero has no set bits, so its parity is even",
+      "inputExample": "{\"a\":[0],\"b\":[0],\"c\":[0]}",
+      "description": "Zero is the even-parity baseline for every array.",
+      "testCriteria": "The even count should be one for each array and the triplet count should match that.",
+      "patterns": [
+        "parity-count",
+        "popcount-parity"
+      ]
+    },
+    {
+      "id": "req-single-each",
+      "title": "One value per array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: each array can hold a single value",
+      "inputExample": "{\"a\":[3],\"b\":[5],\"c\":[6]}",
+      "description": "With one value each, the answer depends only on the three parities.",
+      "testCriteria": "The frame should show the even and odd counts of length one for each array.",
+      "patterns": [
+        "parity-count"
+      ]
+    },
+    {
+      "id": "str-all-odd",
+      "title": "Three odd parities give odd XOR",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: the XOR of three odd parities is odd, so the triplet is excluded",
+      "inputExample": "{\"a\":[1],\"b\":[2],\"c\":[4]}",
+      "description": "Each value has one set bit, so the triplet XOR has an odd count and must not be counted.",
+      "testCriteria": "The combine step should show the odd branch contributing nothing to the even count.",
+      "patterns": [
+        "parity-count",
+        "xor-parity-rule"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Repeated values across arrays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: arrays may repeat values, so counts can be larger than one",
+      "inputExample": "{\"a\":[1,1,2],\"b\":[1,2,2],\"c\":[3,3,0]}",
+      "description": "Repeated values raise the counts without changing the parity rule.",
+      "testCriteria": "The counts for each array should match the multiplicities in the input.",
+      "patterns": [
+        "parity-count",
+        "counting-not-enumeration"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1363",
+  "number": "1363",
+  "approaches": [
+    { "id": "greedy-digit-counts", "name": "Greedy with digit counts", "isMain": true }
+  ],
+  "tags": ["Zero result", "Remainder one", "Remainder two", "Single digit"],
+  "cases": [
+    {
+      "id": "req-zero-only",
+      "title": "Only zeros make the zero result",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero result",
+      "derivationTrace": "Requirement: a number made only of zeros is written as a single zero, not as a run of zeros",
+      "inputExample": "{\"digits\":[0,0,0]}",
+      "description": "Every digit is zero, so the largest valid number is 0.",
+      "testCriteria": "The solver must return \"0\", not \"000\".",
+      "patterns": ["digit-count", "leading-zeros"]
+    },
+    {
+      "id": "req-remainder-two",
+      "title": "Remove the smallest digit with remainder two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Remainder two",
+      "derivationTrace": "Requirement: the fewest digits must be removed, so one digit with remainder two is enough when the sum leaves remainder two",
+      "inputExample": "{\"digits\":[4,4,4,2]}",
+      "description": "The digit sum is 14, which leaves remainder two, and the smallest digit with that remainder is 2.",
+      "testCriteria": "The solver must return \"444\".",
+      "patterns": ["digit-count", "remainder-fix"]
+    },
+    {
+      "id": "str-remainder-one",
+      "title": "Pick the two smallest digits when one digit is not enough",
+      "origin": "strategy",
+      "approach": "greedy-digit-counts",
+      "tag": "Remainder one",
+      "derivationTrace": "Strategy: count digits by remainder, then remove the smallest digit from the class that fixes the sum",
+      "inputExample": "{\"digits\":[5,5,1,1,3,2]}",
+      "description": "The sum leaves remainder two, and removing 2 is the smallest change that fixes it, after which the rest sorts into the largest number.",
+      "testCriteria": "The solver must return \"55311\".",
+      "patterns": ["digit-count", "remainder-fix", "sort-desc"]
+    },
+    {
+      "id": "req-no-valid-digits",
+      "title": "A single digit that cannot be used",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: when every digit must be removed, the answer is the empty string",
+      "inputExample": "{\"digits\":[1]}",
+      "description": "The one digit has remainder one, so removing it leaves nothing.",
+      "testCriteria": "The solver must return the empty string.",
+      "patterns": ["digit-count", "empty-result"]
+    }
+  ]
+}

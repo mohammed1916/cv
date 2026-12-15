@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3250",
+  "number": "3250",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Table of ways for each value of arr1",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Zeros",
+    "Rising",
+    "Falling",
+    "Largest values"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "A single value has only its own splits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: with one element there is no transition to check, so every choice in the first row counts",
+      "inputExample": "{\"nums\":[3]}",
+      "description": "With one element the answer depends only on the first row of the table.",
+      "testCriteria": "The first row should be filled for all values up to nums[0] and summed without any transition step.",
+      "patterns": [
+        "value-dp-table",
+        "base-row"
+      ]
+    },
+    {
+      "id": "req-zeros",
+      "title": "All zeros leave one option per position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: each nums value is 0, so each arr1 value must be 0 as well",
+      "inputExample": "{\"nums\":[0,0,0]}",
+      "description": "Zero bounds force a single path through the table.",
+      "testCriteria": "Only the zero column should carry counts, and the final sum should reflect that narrow path.",
+      "patterns": [
+        "value-dp-table",
+        "bound-forced"
+      ]
+    },
+    {
+      "id": "str-rise",
+      "title": "Rising values add a step cost",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rising",
+      "derivationTrace": "Strategy: nums goes from 2 to 6, so arr1 must rise by at least 4 at that position",
+      "inputExample": "{\"nums\":[2,6]}",
+      "description": "A rise in nums forces arr1 to grow by at least the difference, which changes which earlier values are allowed.",
+      "testCriteria": "Columns below the step should show zero or fewer contributing earlier values than columns above it.",
+      "patterns": [
+        "monotone-split",
+        "prefix-sum-transition"
+      ]
+    },
+    {
+      "id": "str-fall",
+      "title": "Falling values allow any earlier value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Falling",
+      "derivationTrace": "Strategy: nums drops from 5 to 1, so the step cost is zero and every earlier value up to the drop is allowed",
+      "inputExample": "{\"nums\":[5,1]}",
+      "description": "When nums falls, arr2 absorbs the drop and the transition does not need a step cost.",
+      "testCriteria": "The trace should show the step cost is zero for that transition.",
+      "patterns": [
+        "monotone-split",
+        "prefix-sum-transition"
+      ]
+    },
+    {
+      "id": "req-max",
+      "title": "Values at the upper bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest values",
+      "derivationTrace": "Requirement: every nums value is 6, the largest allowed value, so the table has the most columns",
+      "inputExample": "{\"nums\":[6,6,6,6,6,6]}",
+      "description": "The largest table width and the longest chain of equal bounds.",
+      "testCriteria": "The table should use columns 0 through 6 and the final count should be read from the last row only.",
+      "patterns": [
+        "value-dp-table",
+        "modular-sum"
+      ]
+    }
+  ]
+}

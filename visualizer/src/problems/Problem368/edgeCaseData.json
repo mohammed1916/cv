@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem368",
+  "number": "368",
+  "approaches": [
+    { "id": "main", "name": "Sorted longest-chain DP", "isMain": true }
+  ],
+  "tags": ["Single number", "No divisibility", "Gap in sorted order", "Parent link"],
+  "cases": [
+    {
+      "id": "req-single-number",
+      "title": "A single number is its own subset",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single number",
+      "derivationTrace": "Requirement: the input has at least one number, and a lone number trivially satisfies the rule",
+      "inputExample": "[42]",
+      "description": "There is no pair to test, so the answer is the one number itself.",
+      "testCriteria": "The answer is the list containing only 42.",
+      "patterns": ["sorted-chain-dp"]
+    },
+    {
+      "id": "req-no-divisibility",
+      "title": "Numbers with no divisor pair give a size-one subset",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No divisibility",
+      "derivationTrace": "Requirement: every pair must satisfy divisibility, and these primes share no such pair",
+      "inputExample": "[5,7,11]",
+      "description": "No number divides another, so the best subset has one element.",
+      "testCriteria": "The answer has exactly one element, and that element is one of 5, 7 or 11.",
+      "patterns": ["sorted-chain-dp"]
+    },
+    {
+      "id": "req-gap-in-order",
+      "title": "A chain can skip values in the sorted list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap in sorted order",
+      "derivationTrace": "Requirement: the subset is any subset, so chain members need not be adjacent after sorting",
+      "inputExample": "[3,4,16,8]",
+      "description": "The value three sorts first but divides none of the others, so it cannot start the best chain. The DP must skip it and link four, eight and sixteen.",
+      "testCriteria": "The answer is the three values 4, 8 and 16 in ascending order.",
+      "patterns": ["sorted-chain-dp"]
+    },
+    {
+      "id": "strat-parent-link",
+      "title": "The parent links rebuild one longest chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parent link",
+      "derivationTrace": "Strategy: each number records the earlier divisor that gave its best chain, so the subset can be rebuilt from the end",
+      "inputExample": "[1,2,4,3,6]",
+      "description": "Several chains reach length three. The answer must be one valid chain, built by following parent links from the best end.",
+      "testCriteria": "The answer has three elements, each dividing the next, for example 1, 2, 4 or 1, 3, 6.",
+      "patterns": ["sorted-chain-dp", "parent-links"]
+    }
+  ]
+}

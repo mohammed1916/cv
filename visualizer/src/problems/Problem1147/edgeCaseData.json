@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1147",
+  "number": "1147",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-end chunk matching",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Palindrome",
+    "No match",
+    "Repeated letters",
+    "Middle chunk"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter forms one chunk",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a single letter cannot be split into a prefix and suffix pair",
+      "inputExample": "{\"text\":\"a\"}",
+      "description": "With one letter the whole text is the middle chunk.",
+      "testCriteria": "The visual must show one chunk.",
+      "patterns": [
+        "two-end-matching",
+        "middle-chunk"
+      ]
+    },
+    {
+      "id": "strat-palindrome",
+      "title": "Palindrome peels to the centre",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Palindrome",
+      "derivationTrace": "Strategy: each shortest matching prefix and suffix are removed in turn until the middle is empty",
+      "inputExample": "{\"text\":\"abba\"}",
+      "description": "The outer letters match, then the inner pair matches, which gives a full decomposition.",
+      "testCriteria": "The visual must show each pair peeled and the empty middle.",
+      "patterns": [
+        "two-end-matching",
+        "peel-pairs"
+      ]
+    },
+    {
+      "id": "strat-no-match",
+      "title": "No prefix equals a suffix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No match",
+      "derivationTrace": "Strategy: if no shorter prefix equals a suffix, the whole remainder is one chunk",
+      "inputExample": "{\"text\":\"abc\"}",
+      "description": "The first and last letters differ and no longer prefix matches a suffix.",
+      "testCriteria": "The visual must show the middle chunk taken as one piece.",
+      "patterns": [
+        "two-end-matching",
+        "middle-chunk"
+      ]
+    },
+    {
+      "id": "strat-repeated",
+      "title": "Repeated letters match at the shortest length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: the shortest match is used, so repeated letters are peeled one length at a time",
+      "inputExample": "{\"text\":\"aaaa\"}",
+      "description": "The shortest match is a single letter, which gives several small chunks.",
+      "testCriteria": "The visual must show the shortest match chosen at each step.",
+      "patterns": [
+        "two-end-matching",
+        "shortest-match"
+      ]
+    },
+    {
+      "id": "strat-middle",
+      "title": "Unmatched centre stays whole",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle chunk",
+      "derivationTrace": "Strategy: after the matched pairs, the leftover centre is one chunk even if it has repeats",
+      "inputExample": "{\"text\":\"abcxab\"}",
+      "description": "The outer letters ab match, leaving cx in the middle as one chunk.",
+      "testCriteria": "The visual must show the remaining centre as one chunk.",
+      "patterns": [
+        "two-end-matching",
+        "middle-chunk"
+      ]
+    }
+  ]
+}

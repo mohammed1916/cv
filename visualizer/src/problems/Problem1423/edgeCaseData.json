@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1423",
+  "number": "1423",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window over the excluded middle",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Take all",
+    "Single card",
+    "Middle unreachable",
+    "Sliding window"
+  ],
+  "cases": [
+    {
+      "id": "req-take-all",
+      "title": "Take every card",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Take all",
+      "derivationTrace": "Requirement: when k equals the length, both ends cover the whole row",
+      "inputExample": "{\"cards\": [4, 1, 2], \"k\": 3}",
+      "description": "Original: the only choice is to take everything.",
+      "testCriteria": "The answer must be the total sum.",
+      "patterns": [
+        "prefix-suffix-sum",
+        "edge-full-take"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Take one card from an end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single card",
+      "derivationTrace": "Requirement: with k equal to one, the answer is the larger end",
+      "inputExample": "{\"cards\": [6, 9, 2], \"k\": 1}",
+      "description": "Original: one card must be taken from the left or the right end.",
+      "testCriteria": "The answer must be the larger end card.",
+      "patterns": [
+        "prefix-suffix-sum",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-middle",
+      "title": "Large middle card cannot be taken",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Middle unreachable",
+      "derivationTrace": "Requirement: only end cards can be taken, so a large middle card is out of reach",
+      "inputExample": "{\"cards\": [1, 100, 1, 1, 1], \"k\": 2}",
+      "description": "Original: the middle card is never at either end when k is small.",
+      "testCriteria": "The answer must not include the middle value.",
+      "patterns": [
+        "sliding-window",
+        "prefix-suffix-sum"
+      ]
+    },
+    {
+      "id": "strat-window",
+      "title": "Sliding window of untaken cards",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sliding window",
+      "derivationTrace": "Strategy: the cards left out form one contiguous window that slides across the row",
+      "inputExample": "{\"cards\": [3, 1, 6, 2, 8], \"k\": 3}",
+      "description": "Original: choosing which middle block to skip is the same as sliding a window of length n minus k.",
+      "testCriteria": "The answer must equal the best total over all windows of the right length.",
+      "patterns": [
+        "sliding-window",
+        "prefix-suffix-sum"
+      ]
+    }
+  ]
+}

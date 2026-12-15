@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem304",
+  "number": "304",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Padded 2D prefix table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prefix Sum 2D",
+    "Inclusion-Exclusion",
+    "Rectangle"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "req-single",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rectangle",
+      "derivationTrace": "Requirement: a query on one cell returns that cell",
+      "inputExample": "{\"matrix\":[[7]],\"row1\":0,\"col1\":0,\"row2\":0,\"col2\":0}",
+      "description": "The smallest rectangle is a single cell, so the answer is its value.",
+      "testCriteria": "The answer is 7.",
+      "patterns": [
+        "boundary-check",
+        "inclusion-exclusion"
+      ]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "strat-overlap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Inclusion-Exclusion",
+      "derivationTrace": "Strategy: the top-left corner is subtracted twice and must be added back",
+      "inputExample": "{\"matrix\":[[3,0,1],[1,0,2],[4,2,0]],\"row1\":1,\"col1\":1,\"row2\":2,\"col2\":2}",
+      "description": "Removing the strip above and the strip left subtracts the top-left corner twice. Adding it back is the step that keeps the answer correct.",
+      "testCriteria": "The answer equals the sum of the lower-right 2 by 2 block.",
+      "patterns": [
+        "inclusion-exclusion",
+        "corner-overlap"
+      ]
+    },
+    {
+      "id": "req-full",
+      "title": "req-full",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rectangle",
+      "derivationTrace": "Requirement: the whole matrix is a valid rectangle",
+      "inputExample": "{\"matrix\":[[1,2],[3,4]],\"row1\":0,\"col1\":0,\"row2\":1,\"col2\":1}",
+      "description": "The query covers all cells, so no subtraction strip is needed on the top or left.",
+      "testCriteria": "The answer equals the total of the matrix.",
+      "patterns": [
+        "padded-prefix",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-negatives",
+      "title": "strat-negatives",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rectangle",
+      "derivationTrace": "Strategy: negative values inside a block must not break the subtraction",
+      "inputExample": "{\"matrix\":[[-2,5],[0,-7]],\"row1\":0,\"col1\":1,\"row2\":1,\"col2\":1}",
+      "description": "The rectangle is one column of mixed signs. Subtraction of strips must still give the signed sum.",
+      "testCriteria": "The answer is the sum of column 1.",
+      "patterns": [
+        "padded-prefix",
+        "negative-values"
+      ]
+    }
+  ]
+}

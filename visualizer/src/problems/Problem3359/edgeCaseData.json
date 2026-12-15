@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3359",
+  "number": "3359",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count sorted blocks with width limits per row",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "Zero Threshold",
+    "Full Grid",
+    "Row Breaks",
+    "Column Sweep"
+  ],
+  "cases": [
+    {
+      "id": "single-cell",
+      "title": "One cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "A 1 by 1 grid with one value",
+      "inputExample": "{\"grid\":[[5]],\"k\":5}",
+      "description": "The only block is the cell itself.",
+      "testCriteria": "The solver must count the single cell when its value is at most k.",
+      "patterns": [
+        "block-count",
+        "bounds"
+      ]
+    },
+    {
+      "id": "zero-threshold",
+      "title": "Threshold zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Threshold",
+      "derivationTrace": "k is zero and all values are zero",
+      "inputExample": "{\"grid\":[[0,0],[0,0]],\"k\":0}",
+      "description": "Only zero values qualify at k equal to zero.",
+      "testCriteria": "The solver must accept zero values at the lowest threshold.",
+      "patterns": [
+        "block-count",
+        "threshold"
+      ]
+    },
+    {
+      "id": "row-breaks",
+      "title": "Rows break sortedness",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Row Breaks",
+      "derivationTrace": "A row that is not sorted limits every block that uses it",
+      "inputExample": "{\"grid\":[[1,3,2],[4,6,5]],\"k\":5}",
+      "description": "Each fixed left column measures how far each row stays sorted before it breaks.",
+      "testCriteria": "The solver must cut the widths where a row stops being sorted.",
+      "patterns": [
+        "monotonic-stack",
+        "block-count"
+      ]
+    },
+    {
+      "id": "full-grid",
+      "title": "Whole grid is valid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Grid",
+      "derivationTrace": "Every row and column is sorted and below k",
+      "inputExample": "{\"grid\":[[1,2],[2,3]],\"k\":9}",
+      "description": "The whole grid is one maximal block.",
+      "testCriteria": "The solver must count every sub-block that fits the widths.",
+      "patterns": [
+        "block-count"
+      ]
+    },
+    {
+      "id": "column-sweep",
+      "title": "Column order changes the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Column Sweep",
+      "derivationTrace": "A large first column with smaller values after it",
+      "inputExample": "{\"grid\":[[9,1,2],[9,2,3]],\"k\":4}",
+      "description": "The sweep starts at each left column, so the blocks that begin at column one differ from the others.",
+      "testCriteria": "The solver must check the column that starts each block and skip values above k.",
+      "patterns": [
+        "monotonic-stack",
+        "column-sweep"
+      ]
+    }
+  ]
+}

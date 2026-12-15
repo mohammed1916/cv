@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem270",
+  "number": "270",
+  "approaches": [
+    { "id": "main", "name": "Single guided walk", "isMain": true }
+  ],
+  "tags": ["Exact hit", "Skewed", "Single node", "Tie distance", "Negative"],
+  "cases": [
+    {
+      "id": "req-exact-hit",
+      "title": "The target equals a stored value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact hit",
+      "derivationTrace": "Requirement: the target can be a node value, so distance zero must be possible",
+      "inputExample": "[[8,3,12,1,null,10,14],10]",
+      "description": "The walk should stop on the matching node rather than keep descending past it.",
+      "testCriteria": "The returned value must be the target itself.",
+      "patterns": ["bst-guided-descent"]
+    },
+    {
+      "id": "req-skewed",
+      "title": "A tree that is a single chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Skewed",
+      "derivationTrace": "Requirement: any BST shape is legal, including one that behaves like a list",
+      "inputExample": "[[9,null,12,null,null,null,20],11]",
+      "description": "Every step goes right, so the walk length equals the tree height.",
+      "testCriteria": "The solver must return the nearest value on the chain, not the first value it meets.",
+      "patterns": ["bst-guided-descent"]
+    },
+    {
+      "id": "req-single-node",
+      "title": "A root with no children",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the tree has at least one node, so the root alone must be a valid answer",
+      "inputExample": "[[7],3]",
+      "description": "With one node, the walk cannot move and the root is the only candidate.",
+      "testCriteria": "The solver must return the root value.",
+      "patterns": ["bst-guided-descent"]
+    },
+    {
+      "id": "str-tie-distance",
+      "title": "Two stored values are equally close",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie distance",
+      "derivationTrace": "Strategy: the kept best changes only when a strictly closer node appears, so ties depend on visit order",
+      "inputExample": "[[10,4,16],13]",
+      "description": "Both 10 and 16 are three away from the target, so the update rule decides which one stays.",
+      "testCriteria": "The answer must be one of the tied nodes and must match the rule in algorithm.js.",
+      "patterns": ["bst-guided-descent", "tie-break-rule"]
+    },
+    {
+      "id": "str-negative-side",
+      "title": "The walk goes left into negative values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative",
+      "derivationTrace": "Strategy: the comparison with the target must work for negative keys too",
+      "inputExample": "[[-3,-7,1],-6]",
+      "description": "The target lies on the left side, so the walk moves there and the closer negative value wins.",
+      "testCriteria": "The solver must return the negative node nearest to the target, not the root.",
+      "patterns": ["bst-guided-descent"]
+    }
+  ]
+}

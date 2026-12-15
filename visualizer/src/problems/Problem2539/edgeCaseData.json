@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2539",
+  "number": "2539",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binomial product per length",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Repeated letter",
+    "Mixed counts",
+    "All distinct"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Only one letter type",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: the smallest string",
+      "inputExample": "\"a\"",
+      "description": "A one-letter string has a single count, so the product over letters reduces to one term for each subset size.",
+      "testCriteria": "The result must come from one letter count only.",
+      "patterns": [
+        "binomial-count",
+        "letter-counts"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Same letter repeated",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated letter",
+      "derivationTrace": "Requirement: repeated letters are allowed",
+      "inputExample": "\"aaaa\"",
+      "description": "A repeated letter has a large count, so binomial coefficients must be computed correctly for many subset sizes.",
+      "testCriteria": "The sum over sizes must count every non-empty pick from the repeated letter.",
+      "patterns": [
+        "binomial-count",
+        "letter-counts"
+      ]
+    },
+    {
+      "id": "str-3",
+      "title": "Letters with different counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed counts",
+      "derivationTrace": "Strategy: for each size, multiply the per-letter choices",
+      "inputExample": "\"aabbbc\"",
+      "description": "Letters with different counts make the per-letter product differ for each subset size, so the product must be computed per letter.",
+      "testCriteria": "Each subset size must multiply the letters in turn, not combine counts first.",
+      "patterns": [
+        "binomial-count",
+        "letter-counts",
+        "product-over-letters"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Every letter different",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All distinct",
+      "derivationTrace": "Requirement: all letters can differ",
+      "inputExample": "\"abcdef\"",
+      "description": "Every count is one, so each letter contributes the same small factor and the result is a simple sum.",
+      "testCriteria": "The count must reflect each single letter choice across sizes.",
+      "patterns": [
+        "binomial-count",
+        "letter-counts"
+      ]
+    }
+  ]
+}

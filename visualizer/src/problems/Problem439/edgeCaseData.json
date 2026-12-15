@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem439",
+  "number": "439",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Right-to-left stack",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Condition",
+    "Nested"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the expression may be one value with no condition",
+      "inputExample": "7",
+      "description": "With no condition there is nothing to collapse.",
+      "testCriteria": "The result is the digit itself.",
+      "patterns": [
+        "stack-collapse"
+      ]
+    },
+    {
+      "id": "req-true-branch",
+      "title": "Condition chooses the true branch",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Condition",
+      "derivationTrace": "Requirement: a true condition selects the value before the colon",
+      "inputExample": "T?1:2",
+      "description": "The condition is true, so the first branch wins.",
+      "testCriteria": "The result is one.",
+      "patterns": [
+        "stack-collapse"
+      ]
+    },
+    {
+      "id": "req-nested-false",
+      "title": "Nested condition on the false side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested",
+      "derivationTrace": "Requirement: a false condition moves to the nested expression on the right",
+      "inputExample": "F?1:T?2:3",
+      "description": "The first condition is false, so the nested condition is evaluated next.",
+      "testCriteria": "The result is two.",
+      "patterns": [
+        "stack-collapse",
+        "right-nested"
+      ]
+    },
+    {
+      "id": "str-left-nested",
+      "title": "Nested condition inside the true branch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: a nested condition on the left must be collapsed before the outer one",
+      "inputExample": "T?F?1:2:3",
+      "description": "Scanning right to left must finish the inner condition first, or the outer one would select the wrong value.",
+      "testCriteria": "The result is two.",
+      "patterns": [
+        "stack-collapse",
+        "nested-condition"
+      ]
+    }
+  ]
+}

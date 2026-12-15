@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3310",
+  "number": "3310",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reachable set from the suspicious method",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimal",
+    "Blocked",
+    "Cycle",
+    "Self Call"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Only the suspicious method exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimal",
+      "derivationTrace": "Requirement: with one method there is no outside caller to block removal",
+      "inputExample": "{\"n\":1,\"k\":0,\"invocations\":[]}",
+      "description": "The smallest graph: the suspicious method is the only method and nothing calls it.",
+      "testCriteria": "The result must show all methods removed, with an empty remaining set.",
+      "patterns": [
+        "reachability-closure"
+      ]
+    },
+    {
+      "id": "str-blocked",
+      "title": "Outside caller blocks removal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocked",
+      "derivationTrace": "Strategy: a call into the reachable set from a method outside it means removal is not allowed",
+      "inputExample": "{\"n\":3,\"k\":0,\"invocations\":[[0,1],[2,1]]}",
+      "description": "Method 2 is outside the set reached from method 0 and it calls method 1, so the set must stay.",
+      "testCriteria": "The trace must show the outside caller and leave every method in place.",
+      "patterns": [
+        "reachability-closure",
+        "outside-caller-check"
+      ]
+    },
+    {
+      "id": "str-cycle",
+      "title": "Cycle inside the suspicious set",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: a cycle within the reachable set must be collected once, not repeatedly",
+      "inputExample": "{\"n\":4,\"k\":1,\"invocations\":[[1,2],[2,1],[0,3]]}",
+      "description": "A loop between two methods reached from the suspicious one, with a separate outside call that does not enter the loop.",
+      "testCriteria": "The visited marking must stop the loop and the remaining methods must be listed in order.",
+      "patterns": [
+        "reachability-closure",
+        "visited-marking"
+      ]
+    },
+    {
+      "id": "str-self",
+      "title": "Self call and repeated pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Self Call",
+      "derivationTrace": "Strategy: a self call or a repeated invocation adds nothing new to the reachable set",
+      "inputExample": "{\"n\":2,\"k\":0,\"invocations\":[[0,0],[0,0]]}",
+      "description": "Repeated and self-referencing pairs that should not change the outcome.",
+      "testCriteria": "The answer must not be affected by duplicate edges, and the solver should report the method count it kept.",
+      "patterns": [
+        "reachability-closure",
+        "duplicate-edges"
+      ]
+    }
+  ]
+}

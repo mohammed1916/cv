@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem982",
+  "number": "982",
+  "approaches": [
+    { "id": "main", "name": "Pair AND counts", "isMain": true }
+  ],
+  "tags": ["Zero values", "No zero AND", "Too few values", "Full width values"],
+  "cases": [
+    {
+      "id": "req-zeros",
+      "title": "All zeros make every triple count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero values",
+      "derivationTrace": "Requirement: values can be 0, and the AND of any values that include 0 is 0",
+      "inputExample": "[0,0,0]",
+      "description": "Every ordered triple of zeros has AND zero, so the count covers all 27 index triples.",
+      "testCriteria": "The answer must be 27.",
+      "patterns": ["bitwise-and", "pair-count", "ordered-triples"]
+    },
+    {
+      "id": "strat-ones",
+      "title": "Shared bits prevent a zero AND",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No zero AND",
+      "derivationTrace": "Strategy: when every value shares a bit, no triple can AND to zero, so the pair counts must yield nothing",
+      "inputExample": "[1,1,1]",
+      "description": "Every value has the lowest bit set, so the AND of any triple keeps that bit.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": ["bitwise-and", "pair-count", "ordered-triples"]
+    },
+    {
+      "id": "req-too-few",
+      "title": "A single value cannot form a triple with zero AND",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too few values",
+      "derivationTrace": "Requirement: the array may be smaller than three, and a triple still needs three index positions",
+      "inputExample": "[7]",
+      "description": "Ordered triples may repeat an index, so one value can form a triple with itself, but its own bits must still AND to zero.",
+      "testCriteria": "The answer must be 0 because 7 AND 7 AND 7 is not zero.",
+      "patterns": ["bitwise-and", "ordered-triples"]
+    },
+    {
+      "id": "strat-wide",
+      "title": "Full-width values need all sixteen bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full width values",
+      "derivationTrace": "Strategy: the pair-AND table must cover values up to 65535, so the per-bit cancellation has to hold across all sixteen bits",
+      "inputExample": "[65535,0,1]",
+      "description": "A value with every bit set pairs with zero to give a zero AND, while the value 1 matches only some triples.",
+      "testCriteria": "The answer must match a brute-force count over all ordered triples of these three values.",
+      "patterns": ["bitwise-and", "pair-count", "ordered-triples"]
+    }
+  ]
+}

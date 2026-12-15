@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3861",
+  "number": "3861",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Smallest fitting capacity scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No fit",
+    "Ties",
+    "Exact fit"
+  ],
+  "cases": [
+    {
+      "id": "req-no-fit-1",
+      "title": "No box is large enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No fit",
+      "derivationTrace": "Requirement: if every capacity is below the item size, the answer is the sentinel",
+      "inputExample": "{\"capacity\":[1,2],\"itemSize\":5}",
+      "description": "Every box is too small, so the scan never records a best index.",
+      "testCriteria": "The trace skips every box and returns the sentinel value.",
+      "patterns": [
+        "linear-scan",
+        "best-fit"
+      ]
+    },
+    {
+      "id": "str-ties-2",
+      "title": "Two boxes with the same smallest capacity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: replace the best only when the capacity is strictly smaller, so the first index wins a tie",
+      "inputExample": "{\"capacity\":[4,3,3],\"itemSize\":3}",
+      "description": "Two boxes share the smallest fitting capacity, and the earlier index must be the one kept.",
+      "testCriteria": "The trace shows the later equal capacity not replacing the earlier best.",
+      "patterns": [
+        "linear-scan",
+        "best-fit",
+        "tie-break-lowest-index"
+      ]
+    },
+    {
+      "id": "req-exact-fit-3",
+      "title": "The item fills a box exactly, including zero size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact fit",
+      "derivationTrace": "Requirement: a capacity equal to the item size fits, so zero can fit zero",
+      "inputExample": "{\"capacity\":[0,0],\"itemSize\":0}",
+      "description": "Zero-size items and zero-capacity boxes meet the fit rule exactly, so the first index is the answer.",
+      "testCriteria": "The trace shows both boxes accepted as fits and the lowest index chosen.",
+      "patterns": [
+        "linear-scan",
+        "best-fit",
+        "boundary-equal"
+      ]
+    }
+  ]
+}

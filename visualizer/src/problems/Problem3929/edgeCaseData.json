@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3929",
+  "number": "3929",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums with a split table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Part",
+    "Zeros",
+    "Full Split"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One part takes everything",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Part",
+      "derivationTrace": "Requirement: k can be 1, so the whole array is one part",
+      "inputExample": "{\"nums\":[7,2],\"k\":1}",
+      "description": "A single part must absorb every value, so the cost is one triangular term of the total sum.",
+      "testCriteria": "The answer must reflect one part covering the full array.",
+      "patterns": [
+        "boundary-k",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-zeros",
+      "title": "Zero-valued parts cost nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: values can be 0, so a part can have sum 0",
+      "inputExample": "{\"nums\":[0,0,0],\"k\":2}",
+      "description": "Parts with zero sum have cost zero, so splitting zeros should not add cost.",
+      "testCriteria": "The solver must treat a zero-sum part as cost zero.",
+      "patterns": [
+        "zero-sum"
+      ]
+    },
+    {
+      "id": "str-full",
+      "title": "Every value gets its own part",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Split",
+      "derivationTrace": "Strategy: the table must allow k equal to the length",
+      "inputExample": "{\"nums\":[3,1,4,1],\"k\":4}",
+      "description": "When k equals n, every part holds exactly one value, which tests the last layer of the split table.",
+      "testCriteria": "The table must reach the final layer and report the sum of single-value costs.",
+      "patterns": [
+        "split-table",
+        "dp-layers"
+      ]
+    }
+  ]
+}

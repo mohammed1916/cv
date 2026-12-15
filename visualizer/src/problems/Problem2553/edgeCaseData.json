@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2553",
+  "number": "2553",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit expansion in order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single digit",
+    "Zeros",
+    "Order",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "Single digit value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: values can have one digit",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "The smallest value expands to one digit.",
+      "testCriteria": "The output must be the single digit in order.",
+      "patterns": [
+        "digit-manipulation"
+      ]
+    },
+    {
+      "id": "req-internal-zeros",
+      "title": "Internal zeros are kept",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: values may contain zeros in the middle",
+      "inputExample": "{\"nums\":[100000]}",
+      "description": "Zeros inside a number are digits too and must not be dropped.",
+      "testCriteria": "All six digits, including the interior zeros, must appear in order.",
+      "patterns": [
+        "digit-manipulation"
+      ]
+    },
+    {
+      "id": "main-order",
+      "title": "Order across numbers and digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: keep the array order, and within each number keep the digit order",
+      "inputExample": "{\"nums\":[90,8,101]}",
+      "description": "Each number expands in place before the next number begins.",
+      "testCriteria": "The solver must not sort or reverse digits across numbers.",
+      "patterns": [
+        "digit-manipulation",
+        "simulation"
+      ]
+    },
+    {
+      "id": "req-size-cap",
+      "title": "Longest allowed list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: up to 20 values",
+      "inputExample": "{\"nums\":[10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10]}",
+      "description": "The output length grows with the total digit count.",
+      "testCriteria": "The solver must expand every value without losing any digit.",
+      "patterns": [
+        "digit-manipulation"
+      ]
+    }
+  ]
+}

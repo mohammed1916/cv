@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2200",
+  "number": "2200",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mark windows around each key",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero distance",
+    "Overlap",
+    "Array edge",
+    "Key at end"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-k",
+      "title": "Zero distance returns only key positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero distance",
+      "derivationTrace": "Requirement: with k equal to zero, each window is just the key position",
+      "inputExample": "{\"nums\":[2,9,2,5],\"key\":9,\"k\":0}",
+      "description": "With no distance allowed, only the index holding the key is marked.",
+      "testCriteria": "Only the index that holds the key must be listed.",
+      "patterns": [
+        "window-mark",
+        "boundary-minimum"
+      ]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "Two windows overlap on one index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: an index covered by two windows must be listed once",
+      "inputExample": "{\"nums\":[3,4,9,6,9,1],\"key\":9,\"k\":1}",
+      "description": "The keys at indices two and four both reach index three, so the windows overlap there.",
+      "testCriteria": "Index three must appear once, even though two windows reach it.",
+      "patterns": [
+        "window-mark",
+        "set-union-marks"
+      ]
+    },
+    {
+      "id": "req-array-edge",
+      "title": "Window clipped at the array start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Array edge",
+      "derivationTrace": "Requirement: a window cannot extend below index zero",
+      "inputExample": "{\"nums\":[9,1,1,1],\"key\":9,\"k\":2}",
+      "description": "The key sits at index zero, so the window reaches only forward and is clipped at the front.",
+      "testCriteria": "No index below zero may be produced, and the window must stop at the array start.",
+      "patterns": [
+        "window-mark",
+        "bounds-clamp"
+      ]
+    },
+    {
+      "id": "strat-full-cover",
+      "title": "Distance equal to the length covers everything",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Key at end",
+      "derivationTrace": "Strategy: when k equals the length, one key marks the whole array",
+      "inputExample": "{\"nums\":[1,1,1,9],\"key\":9,\"k\":4}",
+      "description": "The key is at the end and k equals the array length, so its window reaches the first index.",
+      "testCriteria": "Every index must be listed, and the window must not produce indices outside the array.",
+      "patterns": [
+        "window-mark",
+        "bounds-clamp"
+      ]
+    }
+  ]
+}

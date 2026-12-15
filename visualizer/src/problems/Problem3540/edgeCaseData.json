@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3540",
+  "number": "3540",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shortest path over house and queries reached",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single house",
+    "Wrap-around",
+    "Repeated query",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-single-query",
+      "title": "One query house",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single house",
+      "derivationTrace": "Requirement: one query can be a single house",
+      "inputExample": "{\"forward\":[2,3],\"backward\":[4,1],\"queries\":[0]}",
+      "description": "The tour starts at house 0 and may end there.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-wrap-around",
+      "title": "Tour around the ring",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap-around",
+      "derivationTrace": "The cheapest route may go backward past house 0",
+      "inputExample": "{\"forward\":[1,2,3,4],\"backward\":[4,3,2,1],\"queries\":[2,0]}",
+      "description": "The backward direction is cheaper for part of the tour.",
+      "testCriteria": "The shortest path uses both directions as needed.",
+      "patterns": [
+        "ring-shortest-path",
+        "state-search"
+      ]
+    },
+    {
+      "id": "strat-repeated-query",
+      "title": "Same house repeated",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated query",
+      "derivationTrace": "A repeated query requires visiting the house again in order",
+      "inputExample": "{\"forward\":[2,2,2],\"backward\":[3,3,3],\"queries\":[1,1,1]}",
+      "description": "The state must count each visit separately.",
+      "testCriteria": "The answer counts the repeated visits.",
+      "patterns": [
+        "state-search"
+      ]
+    },
+    {
+      "id": "strat-order",
+      "title": "Queries in a fixed order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Visiting the houses out of order requires a longer tour",
+      "inputExample": "{\"forward\":[1,5,1,5],\"backward\":[5,1,5,1],\"queries\":[3,1,2]}",
+      "description": "Each target is reached only after the earlier targets.",
+      "testCriteria": "The shortest path follows the required sequence.",
+      "patterns": [
+        "state-search",
+        "ordered-targets"
+      ]
+    }
+  ]
+}

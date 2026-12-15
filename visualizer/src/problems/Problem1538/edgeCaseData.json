@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1538",
+  "number": "1538",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Query the first few and compare",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Probes",
+    "Majority",
+    "Tie",
+    "Agreement"
+  ],
+  "cases": [
+    {
+      "id": "req-tie",
+      "title": "Equal counts give no majority",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie",
+      "derivationTrace": "Requirement: the majority must be strict",
+      "inputExample": "{\"bits\":[0,1,0,1,0,1]}",
+      "description": "When zeros and ones are equal, the answer is -1 and no index is a strict majority.",
+      "testCriteria": "The visual should end with -1 and show that no index won the majority test.",
+      "patterns": [
+        "majority-answer",
+        "tie-check"
+      ]
+    },
+    {
+      "id": "req-minimum-size",
+      "title": "Smallest array with a majority",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Majority",
+      "derivationTrace": "Requirement: the array has at least five entries",
+      "inputExample": "{\"bits\":[1,1,1,0,0]}",
+      "description": "Five bits is the smallest allowed size, and a strict majority of three is enough to pick an answer index.",
+      "testCriteria": "The answer should be one of the indices holding 1.",
+      "patterns": [
+        "majority-answer"
+      ]
+    },
+    {
+      "id": "strat-majority-late",
+      "title": "The answer lies in the second half",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Majority",
+      "derivationTrace": "Strategy: use the first four bits as the reference",
+      "inputExample": "{\"bits\":[0,0,0,0,1,1,1,1,1]}",
+      "description": "The first four bits are not the majority, so the search must move to a later index that holds the majority value.",
+      "testCriteria": "The visual should show the probe moving past the first block and ending at an index holding 1.",
+      "patterns": [
+        "majority-answer",
+        "probe-compare"
+      ]
+    },
+    {
+      "id": "strat-agreement-classes",
+      "title": "Probes split indices into two groups",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Agreement",
+      "derivationTrace": "Strategy: compare each index with the reference through a probe",
+      "inputExample": "{\"bits\":[1,0,1,1,0,0,1,0,1,1]}",
+      "description": "Each probe tells whether two indices match, which places later indices into one of two classes.",
+      "testCriteria": "The visual should group indices by their agreement with the reference.",
+      "patterns": [
+        "probe-compare",
+        "agreement-classes"
+      ]
+    },
+    {
+      "id": "strat-single-minority",
+      "title": "One minority bit in a long run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Majority",
+      "derivationTrace": "Strategy: one disagreement cannot change the majority",
+      "inputExample": "{\"bits\":[1,1,1,1,1,1,0]}",
+      "description": "Only one bit disagrees with the rest, so the probes should keep pointing to the long run.",
+      "testCriteria": "The answer should be an index holding 1 and the visual should show the single 0 being skipped.",
+      "patterns": [
+        "probe-compare",
+        "majority-answer"
+      ]
+    }
+  ]
+}

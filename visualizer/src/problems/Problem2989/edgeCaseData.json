@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2989",
+  "number": "2989",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Total each student, then take the highest minus the lowest",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Zero Scores",
+    "Single Student"
+  ],
+  "cases": [
+    {
+      "id": "req-tie",
+      "title": "Two totals that match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "inputExample": "{\"Scores\":[{\"student_id\":1,\"student_name\":\"Ada\",\"assignment1\":10,\"assignment2\":20,\"assignment3\":30},{\"student_id\":2,\"student_name\":\"Ben\",\"assignment1\":30,\"assignment2\":20,\"assignment3\":10}]}",
+      "description": "Two students with different score lines can still have the same total, so the gap must be zero.",
+      "testCriteria": "The solver must report a gap of 0 and must not treat equal totals as a missing result.",
+      "patterns": [
+        "group-aggregate",
+        "max-min-gap"
+      ]
+    },
+    {
+      "id": "strat-zeros",
+      "title": "All-zero scores beside a normal row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Scores",
+      "inputExample": "{\"Scores\":[{\"student_id\":3,\"student_name\":\"Cy\",\"assignment1\":0,\"assignment2\":0,\"assignment3\":0},{\"student_id\":4,\"student_name\":\"Dee\",\"assignment1\":5,\"assignment2\":0,\"assignment3\":1}]}",
+      "description": "A student whose three scores are all zero is the lowest total, so the sum must include zeros instead of skipping that row.",
+      "testCriteria": "The lowest total must be 0 and the gap must equal the other student total.",
+      "patterns": [
+        "group-aggregate",
+        "max-min-gap"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "Only one student",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Student",
+      "inputExample": "{\"Scores\":[{\"student_id\":5,\"student_name\":\"Eve\",\"assignment1\":7,\"assignment2\":8,\"assignment3\":9}]}",
+      "description": "When one student is the whole table, highest and lowest are the same total.",
+      "testCriteria": "The gap must be 0 for a single student.",
+      "patterns": [
+        "max-min-gap"
+      ]
+    }
+  ]
+}

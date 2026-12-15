@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1853",
+  "number": "1853",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Format each date with a SQL function",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ordering",
+    "Leap Day",
+    "Single Digit Day"
+  ],
+  "cases": [
+    {
+      "id": "req-order",
+      "title": "Output follows date order, not insertion order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordering",
+      "derivationTrace": "Requirement: the output must be ordered by the date value, so unsorted input must still come out sorted",
+      "inputExample": "{\"Days\":[{\"day\":\"2031-03-01\"},{\"day\":\"2030-12-31\"},{\"day\":\"2031-01-01\"}]}",
+      "description": "The rows arrive out of order and cross a year boundary.",
+      "testCriteria": "The rows appear in ascending date order in the result.",
+      "patterns": [
+        "sql-order-by",
+        "date-formatting"
+      ]
+    },
+    {
+      "id": "req-leap",
+      "title": "A leap day gets its own weekday",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leap Day",
+      "derivationTrace": "Requirement: every calendar date must be formatted, including February 29 of a leap year",
+      "inputExample": "{\"Days\":[{\"day\":\"2032-02-29\"}]}",
+      "description": "Only one row, on the leap day.",
+      "testCriteria": "The weekday, month name, day and year all match the calendar for that date.",
+      "patterns": [
+        "date-formatting",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "strat-day",
+      "title": "Single-digit days have no leading zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Digit Day",
+      "derivationTrace": "Strategy: the format string must print the day without padding, which the SQL pattern controls",
+      "inputExample": "{\"Days\":[{\"day\":\"2031-07-04\"}]}",
+      "description": "A day number below 10 is the common formatting trap.",
+      "testCriteria": "The output shows the day without a leading zero.",
+      "patterns": [
+        "date-formatting",
+        "format-string"
+      ]
+    }
+  ]
+}

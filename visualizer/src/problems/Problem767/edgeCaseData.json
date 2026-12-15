@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem767",
+  "number": "767",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fill even then odd slots by frequency",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Impossible",
+    "Odd length",
+    "Frequency"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a single character has no neighbour to clash with",
+      "inputExample": "\"a\"",
+      "description": "One letter is already a valid arrangement.",
+      "testCriteria": "The result is the same letter.",
+      "patterns": [
+        "greedy-frequency"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: a letter that would need adjacent slots has no valid arrangement",
+      "inputExample": "\"aaab\"",
+      "description": "The most frequent letter fills more than half the positions, so no arrangement exists.",
+      "testCriteria": "The result is the empty string.",
+      "patterns": [
+        "greedy-frequency"
+      ]
+    },
+    {
+      "id": "str-main-odd-length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd length",
+      "derivationTrace": "Strategy: with odd length the even slots run out first, so the fill must wrap to slot one",
+      "inputExample": "\"aabbb\"",
+      "description": "The most frequent letter must start at slot zero and skip ahead by two.",
+      "testCriteria": "The result has no equal neighbours.",
+      "patterns": [
+        "greedy-frequency"
+      ]
+    },
+    {
+      "id": "str-main-frequency-order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Frequency",
+      "derivationTrace": "Strategy: letters are placed in frequency order so the most common letter takes the early slots",
+      "inputExample": "\"aaabbc\"",
+      "description": "The letter a is most frequent and must not be placed next to itself.",
+      "testCriteria": "The result has no equal adjacent letters.",
+      "patterns": [
+        "greedy-frequency",
+        "sorting"
+      ]
+    }
+  ]
+}

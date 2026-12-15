@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3715",
+  "number": "3715",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rooted DFS with per-square-free-part counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Root only",
+    "Matching parts",
+    "No match",
+    "Sibling isolation"
+  ],
+  "cases": [
+    {
+      "id": "root-only",
+      "title": "Tree with one node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root only",
+      "derivationTrace": "Requirement: with no ancestors, the root contributes nothing",
+      "inputExample": "{\"n\":1,\"edges\":[],\"nums\":[5]}",
+      "description": "The only node has no ancestor, so the sum must be zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "tree-dfs",
+        "edge-single-item"
+      ]
+    },
+    {
+      "id": "matching-chain",
+      "title": "Chain whose values share a square-free part",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Matching parts",
+      "derivationTrace": "Strategy: two values multiply to a perfect square exactly when their square-free parts are equal",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,2]],\"nums\":[2,8,18]}",
+      "description": "Along the chain each pair has the same square-free part, so ancestor pairs are counted.",
+      "testCriteria": "The solver must count ancestor pairs whose product is a square and not count the same node twice.",
+      "patterns": [
+        "tree-dfs",
+        "square-free-part",
+        "ancestor-counts"
+      ]
+    },
+    {
+      "id": "no-match",
+      "title": "Chain with no matching parts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No match",
+      "derivationTrace": "Strategy: distinct square-free parts never form a square product",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1]],\"nums\":[2,3]}",
+      "description": "The two values have different square-free parts, so no ancestor pair qualifies.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "tree-dfs",
+        "square-free-part"
+      ]
+    },
+    {
+      "id": "sibling-isolation",
+      "title": "Equal values on sibling branches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sibling isolation",
+      "derivationTrace": "Strategy: only ancestors count, so two children of the same parent must not be paired",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[0,2]],\"nums\":[4,1,1]}",
+      "description": "The two leaves have matching parts but neither is an ancestor of the other, so they must not contribute.",
+      "testCriteria": "The solver must not add a sibling pair; only root-to-node ancestry counts.",
+      "patterns": [
+        "tree-dfs",
+        "ancestor-counts"
+      ]
+    }
+  ]
+}

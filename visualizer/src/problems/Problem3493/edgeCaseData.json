@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3493",
+  "number": "3493",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find over shared values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Threshold k",
+    "Single row",
+    "Duplicate values",
+    "Disconnected"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One row only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: a single row has no partner, so it forms one component",
+      "inputExample": "{\"properties\":[[1,2,3]],\"k\":1}",
+      "description": "With one row there is nothing to join, and the component count must be exactly one.",
+      "testCriteria": "The solver should report one component and no unions.",
+      "patterns": [
+        "union-find-count"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Rows with repeated values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate values",
+      "derivationTrace": "Requirement: the count is of distinct values, so repeated entries inside a row must not inflate the overlap",
+      "inputExample": "{\"properties\":[[1,1,2],[2,2,3]],\"k\":2}",
+      "description": "The rows share only one distinct value, so a threshold of two must keep them apart.",
+      "testCriteria": "The solver should count distinct shared values and not raw repeats.",
+      "patterns": [
+        "distinct-overlap"
+      ]
+    },
+    {
+      "id": "str-threshold",
+      "title": "Overlap exactly equal to k",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold k",
+      "derivationTrace": "Strategy: rows are joined when the distinct overlap reaches k, so equality must union",
+      "inputExample": "{\"properties\":[[1,2,3,4],[3,4,5,6],[7,8,9,10]],\"k\":2}",
+      "description": "The first two rows share exactly k distinct values and must join, while the third stays apart.",
+      "testCriteria": "The solver should show a union for the exact-k pair and no union for the third row.",
+      "patterns": [
+        "threshold-union",
+        "union-find-count"
+      ]
+    },
+    {
+      "id": "str-chain",
+      "title": "A chain joins distant rows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Disconnected",
+      "derivationTrace": "Strategy: union-find merges transitively, so rows that never share directly can still end in one component",
+      "inputExample": "{\"properties\":[[1,2],[2,3],[3,4],[8,9]],\"k\":1}",
+      "description": "Rows one and three do not share a value, but a shared neighbour joins them.",
+      "testCriteria": "The solver should show a single component across the chain and a separate one for the isolated row.",
+      "patterns": [
+        "union-find-count",
+        "transitive-join"
+      ]
+    }
+  ]
+}

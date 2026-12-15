@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem870",
+  "number": "870",
+  "approaches": [
+    { "id": "main", "name": "Sorted greedy: beat the weakest or sacrifice to the strongest", "isMain": true }
+  ],
+  "tags": ["Sacrifice", "Dominance", "Ties", "Single"],
+  "cases": [
+    {
+      "id": "str-sacrifice",
+      "title": "A weak card is spent on the strongest opponent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sacrifice",
+      "derivationTrace": "Strategy: a card that cannot beat the weakest opponent is assigned to the strongest one",
+      "inputExample": "{\"nums1\":[1,5,9],\"nums2\":[4,8,2]}",
+      "description": "The smallest card cannot beat any opponent in the weakest slot, so the greedy must sacrifice it against the strongest opponent while the larger cards still win.",
+      "testCriteria": "The answer must place the smallest card against the strongest opponent and every other card must beat its assigned opponent.",
+      "patterns": ["greedy-choice", "sorted-extremes"]
+    },
+    {
+      "id": "req-dominance",
+      "title": "Every card can beat a distinct opponent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dominance",
+      "derivationTrace": "Requirement: the output is a permutation of nums1, so a full win requires a valid pairing",
+      "inputExample": "{\"nums1\":[5,9,12],\"nums2\":[1,6,8]}",
+      "description": "Each card is larger than some opponent, so no card needs to be wasted.",
+      "testCriteria": "No card should be sacrificed; each position must hold a card strictly greater than its opponent.",
+      "patterns": ["greedy-choice"]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal values never count as a win",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: a win means strictly greater, so equal values must be treated as losses",
+      "inputExample": "{\"nums1\":[3,3,3],\"nums2\":[3,3,3]}",
+      "description": "When every value is equal, no pairing wins and the output is still a rearrangement of nums1.",
+      "testCriteria": "The solver must not count equal values as wins and must still return a full permutation of nums1.",
+      "patterns": ["greedy-choice", "tie-handling"]
+    },
+    {
+      "id": "req-single",
+      "title": "A single pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the length can be one, the smallest legal size",
+      "inputExample": "{\"nums1\":[0],\"nums2\":[7]}",
+      "description": "With one card the only assignment is forced, so the answer must be that card in the only position.",
+      "testCriteria": "The result must have length one and contain the only card.",
+      "patterns": ["bounds-minimum"]
+    }
+  ]
+}

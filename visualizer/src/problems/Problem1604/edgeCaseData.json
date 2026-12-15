@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1604",
+  "number": "1604",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group by name, sort, sliding window of three",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exactly three",
+    "Window boundary",
+    "Unsorted input",
+    "Duplicate times"
+  ],
+  "cases": [
+    {
+      "id": "req-under-three",
+      "title": "Fewer than three swipes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exactly three",
+      "derivationTrace": "Requirement: an alert needs at least three swipes in the group",
+      "inputExample": "{\"keyName\":[\"di\",\"di\"],\"keyTime\":[\"09:00\",\"09:10\"]}",
+      "description": "Two swipes cannot form a triple, so the worker must not be flagged.",
+      "testCriteria": "The solver must return no alert for this worker.",
+      "patterns": [
+        "group-by-name",
+        "sliding-window-triple"
+      ]
+    },
+    {
+      "id": "strat-window-edge",
+      "title": "Three swipes exactly one hour apart",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window boundary",
+      "derivationTrace": "Strategy: check the span between the first and third swipe in each window of three",
+      "inputExample": "{\"keyName\":[\"ann\",\"ann\",\"ann\"],\"keyTime\":[\"10:00\",\"10:30\",\"11:00\"]}",
+      "description": "The span equals the window limit, which is the boundary case the check must classify.",
+      "testCriteria": "The result must follow the boundary rule the code encodes for this span.",
+      "patterns": [
+        "group-by-name",
+        "sliding-window-triple"
+      ]
+    },
+    {
+      "id": "strat-unsorted",
+      "title": "Times arrive out of order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted input",
+      "derivationTrace": "Strategy: sort each worker times before taking windows, since input order is arbitrary",
+      "inputExample": "{\"keyName\":[\"bo\",\"bo\",\"bo\"],\"keyTime\":[\"11:00\",\"09:00\",\"10:00\"]}",
+      "description": "The raw order spans two hours, but sorted times span one hour.",
+      "testCriteria": "The solver must sort before checking windows.",
+      "patterns": [
+        "group-by-name",
+        "sort-then-window"
+      ]
+    },
+    {
+      "id": "strat-duplicate-times",
+      "title": "Identical swipe times",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate times",
+      "derivationTrace": "Strategy: repeated times form a zero-length window, which still counts as three swipes",
+      "inputExample": "{\"keyName\":[\"cy\",\"cy\",\"cy\"],\"keyTime\":[\"08:00\",\"08:00\",\"08:00\"]}",
+      "description": "Three identical times fit in any window, so the worker is flagged.",
+      "testCriteria": "The solver must count repeated swipes instead of treating them as one.",
+      "patterns": [
+        "group-by-name",
+        "sliding-window-triple"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2862",
+  "number": "2862",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group by square-free part",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Singletons",
+    "Square products",
+    "Large values",
+    "Repeated values"
+  ],
+  "cases": [
+    {
+      "id": "req-singletons",
+      "title": "No pair forms a square",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Singletons",
+      "derivationTrace": "Requirement: when no two values multiply to a square, the best set is one index",
+      "inputExample": "{\"nums\":[2,3,5]}",
+      "description": "Every pairwise product is not a perfect square, so the answer is the largest single value.",
+      "testCriteria": "Expects the largest value.",
+      "patterns": [
+        "square-free-key"
+      ]
+    },
+    {
+      "id": "str-square-products",
+      "title": "Groups share a square-free part",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Square products",
+      "derivationTrace": "Strategy: indices whose product is a square share one key, so the group sums are compared",
+      "inputExample": "{\"nums\":[2,8,3,12]}",
+      "description": "Values two and eight share a key, and so do three and twelve. The larger group sum must win.",
+      "testCriteria": "Checks that the groups are summed separately.",
+      "patterns": [
+        "square-free-key",
+        "group-sum"
+      ]
+    },
+    {
+      "id": "req-large-values",
+      "title": "Values near the upper bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: values can reach one billion, so the square-free part must be computed without overflow",
+      "inputExample": "{\"nums\":[1000000000,1]}",
+      "description": "Large values with different square-free parts. Each must stay its own group.",
+      "testCriteria": "Checks the key of a large value.",
+      "patterns": [
+        "square-free-key"
+      ]
+    },
+    {
+      "id": "str-repeated",
+      "title": "Repeated equal values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Strategy: equal values share a key, so all copies belong to one group",
+      "inputExample": "{\"nums\":[4,4,4]}",
+      "description": "Three copies of one value form one group. The sum should include all three.",
+      "testCriteria": "Checks that repeated values are summed.",
+      "patterns": [
+        "group-sum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1999",
+  "number": "1999",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first queue over digit-built numbers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Queue",
+    "Digits",
+    "Leading Zero",
+    "No Answer"
+  ],
+  "cases": [
+    {
+      "id": "req-same-digit",
+      "title": "Both digits are the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digits",
+      "derivationTrace": "Requirement: when only one digit is allowed, the candidates are repdigit numbers",
+      "inputExample": "{\"k\":3,\"digit1\":4,\"digit2\":4}",
+      "description": "Only numbers made of the digit 4 are candidates, so the queue has one branch.",
+      "testCriteria": "The answer uses only that digit and stops at the first multiple above k.",
+      "patterns": [
+        "bfs-queue-digits"
+      ]
+    },
+    {
+      "id": "main-no-leading-zero",
+      "title": "Zero cannot lead",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading Zero",
+      "derivationTrace": "Strategy: the queue starts from non-zero digits so no number begins with zero",
+      "inputExample": "{\"k\":5,\"digit1\":0,\"digit2\":2}",
+      "description": "Zero is allowed inside the number but not as the first digit, which is a branch the queue must skip.",
+      "testCriteria": "The visual must show that no branch starts with zero.",
+      "patterns": [
+        "bfs-queue-digits",
+        "leading-zero-rule"
+      ]
+    },
+    {
+      "id": "req-smallest-multiple",
+      "title": "Small k with digits zero and one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digits",
+      "derivationTrace": "Requirement: the answer is the smallest number above k, so the queue order matters",
+      "inputExample": "{\"k\":1,\"digit1\":0,\"digit2\":1}",
+      "description": "The first number above 1 built from these digits is the first valid multiple, so ordering decides the result.",
+      "testCriteria": "The result must be the smallest value, not just any multiple.",
+      "patterns": [
+        "bfs-queue-digits",
+        "modular-state"
+      ]
+    },
+    {
+      "id": "req-no-answer",
+      "title": "No multiple exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Answer",
+      "derivationTrace": "Requirement: when every number built from the digits has the wrong remainder, there is no answer",
+      "inputExample": "{\"k\":2,\"digit1\":1,\"digit2\":3}",
+      "description": "Both digits are odd, so no built number ends in an even digit and none is divisible by 2.",
+      "testCriteria": "The visual must report that the queue empties without a match.",
+      "patterns": [
+        "bfs-queue-digits",
+        "modular-state",
+        "no-solution-sentinel"
+      ]
+    }
+  ]
+}

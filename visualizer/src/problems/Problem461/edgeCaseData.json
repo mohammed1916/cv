@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem461",
+  "number": "461",
+  "approaches": [
+    { "id": "main", "name": "XOR and count set bits", "isMain": true }
+  ],
+  "tags": ["Zero", "Single bit", "Max", "Equal"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Two zeros differ in no bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: both inputs can be zero, so the XOR is zero and nothing is counted",
+      "inputExample": "0, 0",
+      "description": "Both values have no set bits, so their XOR has no set bits.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["bit-xor", "popcount"]
+    },
+    {
+      "id": "req-single-bit",
+      "title": "One differing bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bit",
+      "derivationTrace": "Requirement: the inputs can differ in exactly one position",
+      "inputExample": "1, 0",
+      "description": "The values differ only in the lowest bit, so the XOR is 1 and has one set bit.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["bit-xor", "popcount"]
+    },
+    {
+      "id": "req-max",
+      "title": "The largest allowed value uses every low bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Max",
+      "derivationTrace": "Requirement: values go up to 2^31 - 1, so the count loop must handle thirty-one bits",
+      "inputExample": "2147483647, 0",
+      "description": "The first value has all thirty-one low bits set and the second has none, so every bit differs.",
+      "testCriteria": "The answer is 31.",
+      "patterns": ["bit-xor", "popcount"]
+    },
+    {
+      "id": "str-equal",
+      "title": "Equal inputs give an XOR of zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal",
+      "derivationTrace": "Strategy: XOR marks differing bits only, so identical values must produce a zero that the bit count stops on immediately",
+      "inputExample": "3, 3",
+      "description": "Every bit matches, so the XOR is zero and the bit-count loop should end without counting anything.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["bit-xor", "popcount"]
+    }
+  ]
+}

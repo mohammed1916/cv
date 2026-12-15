@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3566",
+  "number": "3566",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subset product search for the target",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Product mismatch",
+    "Single element match",
+    "Unit element",
+    "Mixed subset"
+  ],
+  "cases": [
+    {
+      "id": "req-mismatch",
+      "title": "Whole product is not a square of the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Product mismatch",
+      "derivationTrace": "Requirement: the total product must equal target squared",
+      "inputExample": "{\"nums\":[2,3,5],\"target\":6}",
+      "description": "The overall product cannot split into two equal-product halves.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "product-check",
+        "quick-reject"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single element equals the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element match",
+      "derivationTrace": "Requirement: a group may hold one element",
+      "inputExample": "{\"nums\":[2,3,6],\"target\":6}",
+      "description": "The product of the whole list is target squared, and one element already equals the target.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "subset-product",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-unit",
+      "title": "Element one can hide inside a group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unit element",
+      "derivationTrace": "Requirement: elements may be one",
+      "inputExample": "{\"nums\":[1,4,9],\"target\":6}",
+      "description": "The total is 36, but no group reaches the target product.",
+      "testCriteria": "The answer is false even though the total square matches.",
+      "patterns": [
+        "subset-product",
+        "bitmask-search"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Subset must hit target exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed subset",
+      "derivationTrace": "Strategy: enumerate subsets and test the product against the target",
+      "inputExample": "{\"nums\":[2,5,10,4],\"target\":10}",
+      "description": "The total product equals target squared, and a subset reaches the target.",
+      "testCriteria": "The search finds a group whose product is the target.",
+      "patterns": [
+        "bitmask-search",
+        "subset-product"
+      ]
+    }
+  ]
+}

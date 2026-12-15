@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem113",
+  "number": "113",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking path collection",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leaf",
+    "Backtracking",
+    "Sum"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "No matching leaf gives an empty list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaf",
+      "derivationTrace": "Requirement: return every matching leaf path, or none",
+      "inputExample": "{\"root\":[1,2,3],\"target_sum\":10}",
+      "description": "When no root-to-leaf sum matches, the result must be an empty list.",
+      "testCriteria": "The result is [].",
+      "patterns": [
+        "empty-result",
+        "leaf-check"
+      ]
+    },
+    {
+      "id": "req-two-paths",
+      "title": "Two leaves can both match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaf",
+      "derivationTrace": "Requirement: each matching root-to-leaf path is listed",
+      "inputExample": "{\"root\":[1,2,2,3,null,null,3],\"target_sum\":6}",
+      "description": "Several leaves may reach the same target, so the solver must keep every path.",
+      "testCriteria": "The result has two entries, [1,2,3] for each leaf that sums to 6, in traversal order.",
+      "patterns": [
+        "multiple-results",
+        "backtracking"
+      ]
+    },
+    {
+      "id": "strat-undo",
+      "title": "The working path must be undone after each branch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backtracking",
+      "derivationTrace": "The solver pushes a node, recurses, then pops it",
+      "inputExample": "{\"root\":[1,2],\"target_sum\":3}",
+      "description": "A leaked entry from one branch would appear in a sibling path.",
+      "testCriteria": "The saved path for the leaf is [1,2] and no other path contains the value 2.",
+      "patterns": [
+        "backtracking",
+        "undo-on-return"
+      ]
+    },
+    {
+      "id": "req-zero-value",
+      "title": "A zero value still counts as a node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sum",
+      "derivationTrace": "Constraint: values include zero",
+      "inputExample": "{\"root\":[0,0],\"target_sum\":0}",
+      "description": "Zero should be treated as a real node, not as a missing child.",
+      "testCriteria": "The path [0,0] is returned.",
+      "patterns": [
+        "null-vs-zero"
+      ]
+    }
+  ]
+}

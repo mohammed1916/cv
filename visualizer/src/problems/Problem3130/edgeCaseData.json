@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3130",
+  "number": "3130",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Run-ending tables with modulo",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Limit",
+    "Size",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-limit-one",
+      "title": "A limit of one forces alternation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit",
+      "derivationTrace": "Requirement: runs longer than one are forbidden at limit 1",
+      "inputExample": "{\"zero\":4,\"one\":3,\"limit\":1}",
+      "description": "Alternation is the only pattern allowed, so the count should be small and the window never widens past one step.",
+      "testCriteria": "The solver must treat each cell as a single step back.",
+      "patterns": [
+        "run-limit-window",
+        "alternation"
+      ]
+    },
+    {
+      "id": "req-largest",
+      "title": "Largest counts at the top of the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Requirement: both counts can reach 8 in this visualization",
+      "inputExample": "{\"zero\":8,\"one\":8,\"limit\":8}",
+      "description": "This is the largest input the visualization accepts. Modulo reduction is written into every cell, although values at this size stay below the modulus.",
+      "testCriteria": "The solver should finish with the same answer as the unreduced recurrence at this size, since the modulus is not reached here.",
+      "patterns": [
+        "run-limit-window",
+        "modulo-reduction"
+      ]
+    },
+    {
+      "id": "req-minimal",
+      "title": "Smallest counts with a cap of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: each count is at least 1",
+      "inputExample": "{\"zero\":1,\"one\":1,\"limit\":1}",
+      "description": "The smallest possible case: one zero and one one, which can only be arranged in two ways.",
+      "testCriteria": "The solver should show the two base arrangements being added.",
+      "patterns": [
+        "run-limit-window"
+      ]
+    },
+    {
+      "id": "strat-final-reduce",
+      "title": "The final sum is reduced once more",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the answer adds two cells and reduces the total again",
+      "inputExample": "{\"zero\":5,\"one\":5,\"limit\":2}",
+      "description": "Two capped tables meet at the last cell, so the reduction applies to their combined total.",
+      "testCriteria": "The final frame should show the combined total reduced by the modulus.",
+      "patterns": [
+        "modulo-reduction",
+        "ending-symbol-split"
+      ]
+    }
+  ]
+}

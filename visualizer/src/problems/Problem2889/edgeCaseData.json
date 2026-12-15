@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2889",
+  "number": "2889",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pivot rows into a month by city table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ordering",
+    "Single row",
+    "Negatives",
+    "Pivot cell"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One reading becomes a one-cell table",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: a pivot must still produce a table when only one city and one month exist",
+      "inputExample": "{\"weather\":[{\"city\":\"Oslo\",\"month\":\"Mar\",\"temperature\":-2}]}",
+      "description": "The smallest valid table: one row, one column, one cell.",
+      "testCriteria": "The trace shows a single month row and a single city column, with the one temperature placed where they cross.",
+      "patterns": [
+        "pivot-table",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-order",
+      "title": "Mixed-case city names sort by code point",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordering",
+      "derivationTrace": "Requirement: column and row order must be deterministic, so the test mixes upper and lower case city names",
+      "inputExample": "{\"weather\":[{\"city\":\"beta\",\"month\":\"Jan\",\"temperature\":3},{\"city\":\"Alpha\",\"month\":\"Jan\",\"temperature\":-1},{\"city\":\"beta\",\"month\":\"Feb\",\"temperature\":4},{\"city\":\"Alpha\",\"month\":\"Feb\",\"temperature\":0}]}",
+      "description": "Capital letters come before lowercase in code-point order, so the first city column changes depending on the sort rule.",
+      "testCriteria": "The city columns follow code-point order, not locale order, and each temperature stays in its own month and city cell.",
+      "patterns": [
+        "pivot-table",
+        "deterministic-order"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative and zero readings stay in their cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: temperatures are integers, so zero and negative values must not be dropped as falsy",
+      "inputExample": "{\"weather\":[{\"city\":\"Lima\",\"month\":\"Jan\",\"temperature\":0},{\"city\":\"Quito\",\"month\":\"Jan\",\"temperature\":-7},{\"city\":\"Lima\",\"month\":\"Feb\",\"temperature\":-3}]}",
+      "description": "A zero reading and a negative reading share a month; a missing cell is never shown in their place.",
+      "testCriteria": "Zero and negative values appear as numbers in the right cells, and the pivot does not treat them as empty.",
+      "patterns": [
+        "pivot-table",
+        "sparse-cells"
+      ]
+    },
+    {
+      "id": "strat-cross",
+      "title": "Each cell is found by its month and city pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pivot cell",
+      "derivationTrace": "Strategy: index the long rows by the pair (month, city), then fill the table cell by cell",
+      "inputExample": "{\"weather\":[{\"city\":\"Rome\",\"month\":\"May\",\"temperature\":21},{\"city\":\"Oslo\",\"month\":\"May\",\"temperature\":11},{\"city\":\"Rome\",\"month\":\"Jun\",\"temperature\":26}]}",
+      "description": "The pivot key is the pair, so a row for Rome in June must land under Rome and beside June, not under the first row read.",
+      "testCriteria": "The trace moves each row to the cell at its month and city intersection and shows the empty cell for a pair that has no row.",
+      "patterns": [
+        "pivot-table",
+        "hash-lookup"
+      ]
+    }
+  ]
+}

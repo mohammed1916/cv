@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2893",
+  "number": "2893",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count order minutes into fixed 60-minute intervals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Interval edge",
+    "Empty interval",
+    "Sum"
+  ],
+  "cases": [
+    {
+      "id": "req-boundary",
+      "title": "Minute at an interval boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Interval edge",
+      "derivationTrace": "Requirement: minutes at the start of an interval belong to that interval",
+      "inputExample": "{\"orders\":[[59,1],[60,2]]}",
+      "description": "Minute 59 and minute 60 should fall into different intervals.",
+      "testCriteria": "The two orders are counted in adjacent intervals, not the same one.",
+      "patterns": [
+        "interval-bucket"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "An interval with no orders",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty interval",
+      "derivationTrace": "Requirement: every fixed interval appears even when its count is zero",
+      "inputExample": "{\"orders\":[[5,2]]}",
+      "description": "The later intervals should appear with zero counts.",
+      "testCriteria": "All ten intervals are listed and the empty ones show zero.",
+      "patterns": [
+        "interval-bucket"
+      ]
+    },
+    {
+      "id": "st-sum",
+      "title": "Repeated minutes add up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sum",
+      "derivationTrace": "Strategy: each order count adds into its interval total",
+      "inputExample": "{\"orders\":[[7,2],[7,3]]}",
+      "description": "Both counts should add into the same interval total.",
+      "testCriteria": "The interval total equals the sum of both order counts.",
+      "patterns": [
+        "aggregation"
+      ]
+    }
+  ]
+}

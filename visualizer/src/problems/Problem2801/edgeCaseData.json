@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2801",
+  "number": "2801",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit DP with previous digit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Digit",
+    "Equal Bounds",
+    "Boundary Digits",
+    "Digit Length"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "Single digits all count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: a one-digit number has no neighbour and is stepping",
+      "inputExample": "{\"low\":\"1\",\"high\":\"9\"}",
+      "description": "Every single digit is stepping, so the range counts them all.",
+      "testCriteria": "The count covers 1 through 9 inclusive.",
+      "patterns": [
+        "digit-dp",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-equal-bounds",
+      "title": "A one-number range counts low once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Bounds",
+      "derivationTrace": "Strategy: the count is the difference plus the low bound itself when it is stepping",
+      "inputExample": "{\"low\":\"10\",\"high\":\"10\"}",
+      "description": "The number 10 is stepping (1 and 0 differ by one), so the range holds exactly one.",
+      "testCriteria": "The result is one.",
+      "patterns": [
+        "inclusive-bounds",
+        "digit-dp"
+      ]
+    },
+    {
+      "id": "strat-boundary",
+      "title": "Low is not stepping",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary Digits",
+      "derivationTrace": "Strategy: the inclusive correction must add low only when low itself is stepping",
+      "inputExample": "{\"low\":\"90\",\"high\":\"101\"}",
+      "description": "Low 90 is not stepping, so it must not be added, while 98 and 101 inside the range do count where stepping.",
+      "testCriteria": "The correction term is applied only for a stepping low.",
+      "patterns": [
+        "inclusive-bounds",
+        "digit-dp"
+      ]
+    },
+    {
+      "id": "req-digit-length",
+      "title": "Range crosses digit lengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digit Length",
+      "derivationTrace": "Requirement: bounds can have different numbers of digits",
+      "inputExample": "{\"low\":\"95\",\"high\":\"1010\"}",
+      "description": "The range spans two-digit and four-digit numbers, so the digit DP must handle leading zeros.",
+      "testCriteria": "Leading zeros are not treated as digits of the number.",
+      "patterns": [
+        "digit-dp",
+        "leading-zero"
+      ]
+    }
+  ]
+}

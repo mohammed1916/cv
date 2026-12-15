@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2908",
+  "number": "2908",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Smaller-value scan per peak",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No mountain",
+    "Plateau",
+    "Shortest side"
+  ],
+  "cases": [
+    {
+      "id": "req-no-mountain",
+      "title": "A monotone list has no mountain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No mountain",
+      "derivationTrace": "Requirement: a mountain needs a larger middle value than both outer values, so a straight slope has none",
+      "inputExample": "{\"nums\":[5,4,3]}",
+      "description": "Each middle index is lower than its left neighbour, so no peak exists.",
+      "testCriteria": "The trace finds no valid peak and reports the sentinel.",
+      "patterns": [
+        "enumeration",
+        "sentinel"
+      ]
+    },
+    {
+      "id": "req-plateau",
+      "title": "A plateau is not a peak",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Plateau",
+      "derivationTrace": "Requirement: the middle must be strictly greater than both sides, so equal neighbours do not form a mountain",
+      "inputExample": "{\"nums\":[3,3,3]}",
+      "description": "Equal values never satisfy the strict comparison.",
+      "testCriteria": "The trace rejects every middle index because a neighbour is not strictly smaller.",
+      "patterns": [
+        "enumeration",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "strat-nearest-side",
+      "title": "The smallest value on each side decides the total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shortest side",
+      "derivationTrace": "Strategy: for each peak take the smallest smaller value on the left and on the right, then keep the best total",
+      "inputExample": "{\"nums\":[9,2,7,4,1,8,5]}",
+      "description": "Several peaks have different side minima, so the best total must be compared across them.",
+      "testCriteria": "The trace shows the left and right minimum for each candidate peak and the running best total.",
+      "patterns": [
+        "enumeration",
+        "side-minimum"
+      ]
+    }
+  ]
+}

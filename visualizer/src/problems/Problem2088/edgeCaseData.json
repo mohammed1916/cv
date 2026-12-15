@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2088",
+  "number": "2088",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Directional height DP for each orientation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Pyramid",
+    "Single Cell",
+    "Edge Column",
+    "Both Orientations"
+  ],
+  "cases": [
+    {
+      "id": "req-all-empty",
+      "title": "No fertile cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Pyramid",
+      "derivationTrace": "Requirement: the land can contain no fertile cell",
+      "inputExample": "{\"grid\":[[0,0,0],[0,0,0],[0,0,0]]}",
+      "description": "With no fertile cells, no pyramid of height two can exist.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "directional-dp",
+        "empty-land"
+      ]
+    },
+    {
+      "id": "str-edge-apex",
+      "title": "An apex on the edge cannot form a pyramid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edge Column",
+      "derivationTrace": "Strategy: apexes in the first or last column have no two-sided support",
+      "inputExample": "{\"grid\":[[1,0],[1,1],[1,1]]}",
+      "description": "Support needs cells on both sides, so edge columns must not extend a pyramid.",
+      "testCriteria": "The count must exclude pyramids whose apex sits on the boundary column.",
+      "patterns": [
+        "directional-dp",
+        "support-check"
+      ]
+    },
+    {
+      "id": "str-both-orientations",
+      "title": "Upright and inverted pyramids are both counted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both Orientations",
+      "derivationTrace": "Strategy: the two directional passes add their totals",
+      "inputExample": "{\"grid\":[[0,1,0],[1,1,1],[0,1,0]]}",
+      "description": "A symmetric pattern shows that a single-direction count would miss the inverted shape.",
+      "testCriteria": "The total must include the pyramid counted in the upright pass and the one from the inverted pass.",
+      "patterns": [
+        "directional-dp",
+        "two-pass-total"
+      ]
+    },
+    {
+      "id": "str-single-cell",
+      "title": "A single fertile cell is not enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: height must reach at least two to count",
+      "inputExample": "{\"grid\":[[0,0,0],[0,1,0],[0,0,0]]}",
+      "description": "A lone fertile cell has height one and contributes nothing.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "directional-dp",
+        "minimum-height"
+      ]
+    }
+  ]
+}

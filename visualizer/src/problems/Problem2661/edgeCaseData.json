@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2661",
+  "number": "2661",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count painted cells per row and column",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Column first",
+    "Index order"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a 1 by 1 grid completes on the first paint",
+      "inputExample": "{\"arr\":[1],\"mat\":[[1]]}",
+      "description": "The only cell is both its row and its column.",
+      "testCriteria": "The answer is step 1.",
+      "patterns": [
+        "line-counter",
+        "single-cell"
+      ]
+    },
+    {
+      "id": "req-column-first",
+      "title": "A column completes before a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Column first",
+      "derivationTrace": "Requirement: the first full line can be a column, even when a row is closer in the list",
+      "inputExample": "{\"arr\":[1,3,2,4],\"mat\":[[1,2],[3,4]]}",
+      "description": "Column 0 finishes at the second paint while row 0 is still open.",
+      "testCriteria": "The first full line is the column, not the row.",
+      "patterns": [
+        "line-counter",
+        "first-full-line"
+      ]
+    },
+    {
+      "id": "strat-index",
+      "title": "Order follows arr, not the grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Index order",
+      "derivationTrace": "Strategy: the paint order comes from arr, so each value maps to its cell first",
+      "inputExample": "{\"arr\":[4,3,2,1],\"mat\":[[1,2],[3,4]]}",
+      "description": "The counters must be driven by the mapping from value to grid position.",
+      "testCriteria": "The stop step is taken from the position of the paint order.",
+      "patterns": [
+        "line-counter",
+        "value-to-position"
+      ]
+    }
+  ]
+}

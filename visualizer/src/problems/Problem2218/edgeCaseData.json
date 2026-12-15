@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2218",
+  "number": "2218",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix-sum grouped knapsack DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prefix choice",
+    "Exact count",
+    "Unreachable count",
+    "Single pile"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-k",
+      "title": "No coins to take",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact count",
+      "derivationTrace": "Requirement: taking zero coins gives zero value",
+      "inputExample": "{\"piles\":[[4,2],[9]],\"k\":0}",
+      "description": "Choosing nothing gives no value regardless of the piles.",
+      "testCriteria": "The result should be zero and the visual should show no pile taken.",
+      "patterns": [
+        "exact-count",
+        "prefix-sums"
+      ]
+    },
+    {
+      "id": "strategy-single-pile-prefix",
+      "title": "Only top prefixes of one pile",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single pile",
+      "derivationTrace": "Strategy: each pile contributes a prefix, so one pile offers only its top coins",
+      "inputExample": "{\"piles\":[[7,1,3]],\"k\":2}",
+      "description": "With one pile the best two coins are the top two in order.",
+      "testCriteria": "The visual should show only prefix sums of that pile, and the result should be the first two coins.",
+      "patterns": [
+        "prefix-sums",
+        "grouped-knapsack"
+      ]
+    },
+    {
+      "id": "strategy-deep-coin-blocked",
+      "title": "Deep coin needs the coins above it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix choice",
+      "derivationTrace": "Strategy: a coin beneath others can only be taken with them",
+      "inputExample": "{\"piles\":[[1,1,100],[5]],\"k\":2}",
+      "description": "The valuable coin is buried, so taking it requires taking the coins above first.",
+      "testCriteria": "The visual should show that the buried coin is not a standalone option.",
+      "patterns": [
+        "prefix-sums",
+        "grouped-knapsack"
+      ]
+    },
+    {
+      "id": "strategy-exact-unreachable",
+      "title": "Some counts cannot be reached",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unreachable count",
+      "derivationTrace": "Strategy: the DP marks exact counts no combination reaches",
+      "inputExample": "{\"piles\":[[3,3],[2,2]],\"k\":3}",
+      "description": "Exact counts depend on which prefixes are chosen, so some totals are blocked.",
+      "testCriteria": "The visual should show unreachable totals and the chosen combination should respect the exact count.",
+      "patterns": [
+        "grouped-knapsack",
+        "unreachable-state"
+      ]
+    },
+    {
+      "id": "strategy-mixed-piles",
+      "title": "Several piles compete",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix choice",
+      "derivationTrace": "Strategy: the optimal count per pile is found by combining prefixes across piles",
+      "inputExample": "{\"piles\":[[9,1],[8,8,2],[4]],\"k\":3}",
+      "description": "The best mix spans several piles rather than one.",
+      "testCriteria": "Check the visual combines one prefix choice per pile and the total matches the best exact-count combination.",
+      "patterns": [
+        "grouped-knapsack",
+        "prefix-sums"
+      ]
+    }
+  ]
+}

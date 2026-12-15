@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3878",
+  "number": "3878",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running OR from each left end",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Single element",
+    "Element equals OR",
+    "Growing OR"
+  ],
+  "cases": [
+    {
+      "id": "all-zeros",
+      "title": "All zero values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero is the OR of nothing and of zeros, so every subarray matches",
+      "inputExample": "{\"nums\":[0,0,0]}",
+      "description": "Every subarray has OR zero, which is inside it.",
+      "testCriteria": "Every subarray must be counted.",
+      "patterns": [
+        "running-or",
+        "zero-values"
+      ]
+    },
+    {
+      "id": "single-element",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a one-element subarray has OR equal to that element",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "The only subarray matches itself.",
+      "testCriteria": "The count must be one.",
+      "patterns": [
+        "running-or",
+        "empty-case"
+      ]
+    },
+    {
+      "id": "element-is-or",
+      "title": "Element already equals the OR",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Element equals OR",
+      "derivationTrace": "Strategy: the OR may equal one of its own values, which the test must detect",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "The OR of 1 and 2 is 3, and 3 is inside that subarray.",
+      "testCriteria": "Subarrays where the OR equals a member must be counted.",
+      "patterns": [
+        "running-or",
+        "membership-check"
+      ]
+    },
+    {
+      "id": "growing-or",
+      "title": "OR grows past each value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Growing OR",
+      "derivationTrace": "Strategy: the running OR picks up one new bit at a time, so most subarrays fail",
+      "inputExample": "{\"nums\":[8,4,2,1]}",
+      "description": "Each new element adds a new bit, so the OR rarely equals a member.",
+      "testCriteria": "The running OR must be updated correctly at each right end.",
+      "patterns": [
+        "running-or",
+        "bit-growth"
+      ]
+    },
+    {
+      "id": "or-equals-max",
+      "title": "OR equals the largest value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Element equals OR",
+      "derivationTrace": "Strategy: a larger value can absorb smaller ones in the OR",
+      "inputExample": "{\"nums\":[6,2,4]}",
+      "description": "The OR of 6 and 2 equals 6, which is already inside the subarray.",
+      "testCriteria": "The membership test must match the OR with the element.",
+      "patterns": [
+        "running-or",
+        "membership-check"
+      ]
+    }
+  ]
+}

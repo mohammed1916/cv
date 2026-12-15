@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3027",
+  "number": "3027",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort then scan with a blocker",
+      "isMain": true
+    },
+    {
+      "id": "brute-force",
+      "name": "Brute force check"
+    }
+  ],
+  "tags": [
+    "Column ties",
+    "Edge blockers",
+    "Stacked"
+  ],
+  "cases": [
+    {
+      "id": "one-column",
+      "title": "Points sharing one column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Column ties",
+      "derivationTrace": "Requirement: points may share an x value, which the sort must handle",
+      "inputExample": "[[1,5],[1,2],[1,9]]",
+      "description": "All points sit on one vertical line.",
+      "testCriteria": "The solver must order them by y inside the column and not count cross-column pairs.",
+      "patterns": [
+        "sort-then-scan",
+        "column-ties"
+      ]
+    },
+    {
+      "id": "equal-y-blocker",
+      "title": "Blocker on the lower edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edge blockers",
+      "derivationTrace": "Strategy: a point with the same y as the lower point on the fence edge blocks the pair",
+      "inputExample": "[[0,4],[3,4],[3,1]]",
+      "description": "The middle point sits on the top edge of the rectangle and shares the right column with the bottom point.",
+      "testCriteria": "The count must follow the inclusive blocking rule, matching the brute check.",
+      "patterns": [
+        "sort-then-scan",
+        "boundary-inclusion"
+      ]
+    },
+    {
+      "id": "stacked-column",
+      "title": "Stacked points lower the block line",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stacked",
+      "derivationTrace": "Strategy: a later point below an earlier blocker is blocked only if it is above the running top",
+      "inputExample": "[[0,10],[2,6],[4,8],[5,2]]",
+      "description": "Several points stack down a diagonal, and only some pairs are free.",
+      "testCriteria": "The running top blocker must update after each candidate.",
+      "patterns": [
+        "sort-then-scan",
+        "running-blocker"
+      ]
+    },
+    {
+      "id": "two-points",
+      "title": "Two points",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge blockers",
+      "derivationTrace": "Requirement: at least two distinct points exist",
+      "inputExample": "[[0,1],[1,0]]",
+      "description": "The smallest input has one candidate pair.",
+      "testCriteria": "The result must match the single pair check.",
+      "patterns": [
+        "sort-then-scan",
+        "boundary-length"
+      ]
+    }
+  ]
+}

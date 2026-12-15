@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2292",
+  "number": "2292",
+  "approaches": [
+    { "id": "main", "name": "Yearly counts, then consecutive-year check", "isMain": true }
+  ],
+  "tags": ["Year gap", "Year boundary", "Threshold", "Repeated product"],
+  "cases": [
+    {
+      "id": "req-year-gap",
+      "title": "Busy years separated by a gap do not count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Year gap",
+      "derivationTrace": "Requirement: the qualifying years must be consecutive, so two busy years with a missing year in between fail",
+      "inputExample": "{\"Orders\":[{\"order_id\":1,\"product_id\":10,\"quantity\":1,\"purchase_date\":\"2019-03-01\"},{\"order_id\":2,\"product_id\":10,\"quantity\":1,\"purchase_date\":\"2019-05-01\"},{\"order_id\":3,\"product_id\":10,\"quantity\":1,\"purchase_date\":\"2019-08-01\"},{\"order_id\":4,\"product_id\":10,\"quantity\":1,\"purchase_date\":\"2021-02-14\"},{\"order_id\":5,\"product_id\":10,\"quantity\":1,\"purchase_date\":\"2021-06-30\"},{\"order_id\":6,\"product_id\":10,\"quantity\":1,\"purchase_date\":\"2021-09-09\"}]}",
+      "description": "Two years each have three orders, but 2020 is missing, so the product must not be returned.",
+      "testCriteria": "The product is absent from the output and the trace shows the year pair 2019 and 2021 being rejected.",
+      "patterns": ["group-by-count", "consecutive-years"]
+    },
+    {
+      "id": "req-boundary",
+      "title": "Late December and early January are different years",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Year boundary",
+      "derivationTrace": "Requirement: busy years are counted by calendar year, so orders near New Year must not be merged into one period",
+      "inputExample": "{\"Orders\":[{\"order_id\":1,\"product_id\":7,\"quantity\":2,\"purchase_date\":\"2020-12-31\"},{\"order_id\":2,\"product_id\":7,\"quantity\":2,\"purchase_date\":\"2020-12-30\"},{\"order_id\":3,\"product_id\":7,\"quantity\":2,\"purchase_date\":\"2020-12-29\"},{\"order_id\":4,\"product_id\":7,\"quantity\":2,\"purchase_date\":\"2021-01-01\"},{\"order_id\":5,\"product_id\":7,\"quantity\":2,\"purchase_date\":\"2021-01-02\"},{\"order_id\":6,\"product_id\":7,\"quantity\":2,\"purchase_date\":\"2021-01-03\"}]}",
+      "description": "Six orders fall across two adjacent calendar years, which is a qualifying pair even though the dates are close together.",
+      "testCriteria": "The product appears once, and the trace groups the orders by year rather than by a rolling window of dates.",
+      "patterns": ["group-by-count", "calendar-bucket"]
+    },
+    {
+      "id": "strat-threshold",
+      "title": "Exactly three orders is the threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: the yearly count is filtered with a threshold, so the boundary value must be tested on both sides",
+      "inputExample": "{\"Orders\":[{\"order_id\":1,\"product_id\":3,\"quantity\":1,\"purchase_date\":\"2022-04-04\"},{\"order_id\":2,\"product_id\":3,\"quantity\":1,\"purchase_date\":\"2022-05-05\"},{\"order_id\":3,\"product_id\":3,\"quantity\":1,\"purchase_date\":\"2023-06-06\"},{\"order_id\":4,\"product_id\":3,\"quantity\":1,\"purchase_date\":\"2023-07-07\"},{\"order_id\":5,\"product_id\":3,\"quantity\":1,\"purchase_date\":\"2023-08-08\"},{\"order_id\":6,\"product_id\":9,\"quantity\":1,\"purchase_date\":\"2022-01-01\"},{\"order_id\":7,\"product_id\":9,\"quantity\":1,\"purchase_date\":\"2022-02-01\"},{\"order_id\":8,\"product_id\":9,\"quantity\":1,\"purchase_date\":\"2023-03-01\"},{\"order_id\":9,\"product_id\":9,\"quantity\":1,\"purchase_date\":\"2023-04-01\"}]}",
+      "description": "Product 3 has three orders in 2023 and two in 2022; product 9 has two orders in each year. Only one of them should pass.",
+      "testCriteria": "Product 3 is returned and product 9 is not, showing the filter is applied at the exact boundary.",
+      "patterns": ["group-by-count", "threshold-filter"]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "One product with many orders in many years",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated product",
+      "derivationTrace": "Strategy: each product must be checked independently, so a product should appear once even when several year pairs qualify",
+      "inputExample": "{\"Orders\":[{\"order_id\":1,\"product_id\":5,\"quantity\":1,\"purchase_date\":\"2018-01-10\"},{\"order_id\":2,\"product_id\":5,\"quantity\":1,\"purchase_date\":\"2018-02-10\"},{\"order_id\":3,\"product_id\":5,\"quantity\":1,\"purchase_date\":\"2018-03-10\"},{\"order_id\":4,\"product_id\":5,\"quantity\":1,\"purchase_date\":\"2019-01-10\"},{\"order_id\":5,\"product_id\":5,\"quantity\":1,\"purchase_date\":\"2019-02-10\"},{\"order_id\":6,\"product_id\":5,\"quantity\":1,\"purchase_date\":\"2019-03-10\"},{\"order_id\":7,\"product_id\":5,\"quantity\":1,\"purchase_date\":\"2020-01-10\"},{\"order_id\":8,\"product_id\":5,\"quantity\":1,\"purchase_date\":\"2020-02-10\"},{\"order_id\":9,\"product_id\":5,\"quantity\":1,\"purchase_date\":\"2020-03-10\"}]}",
+      "description": "Three consecutive busy years produce two qualifying pairs for one product, which can cause duplicate rows in a naive join.",
+      "testCriteria": "The product appears exactly once in the output.",
+      "patterns": ["group-by-count", "self-join-dedupe"]
+    }
+  ]
+}

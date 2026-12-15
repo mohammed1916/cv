@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3557",
+  "number": "3557",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix dynamic programming over end letters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Too short",
+    "No matching ends",
+    "Overlap limit",
+    "Prefix choice"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Word shorter than four letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too short",
+      "derivationTrace": "Requirement: a substring needs at least four letters",
+      "inputExample": "{\"word\":\"abc\"}",
+      "description": "No substring qualifies, so nothing can be chosen.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "length-threshold"
+      ]
+    },
+    {
+      "id": "req-nomatch",
+      "title": "No ends match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No matching ends",
+      "derivationTrace": "Requirement: first and last letters must agree",
+      "inputExample": "{\"word\":\"abcdefg\"}",
+      "description": "Every substring of length four or more starts and ends with different letters.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "end-letter-match"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Overlapping windows cannot both count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap limit",
+      "derivationTrace": "Requirement: chosen substrings do not intersect",
+      "inputExample": "{\"word\":\"aaaaaaaa\"}",
+      "description": "Each chosen substring uses at least four positions, so the count is limited by how many fit side by side.",
+      "testCriteria": "Only non-overlapping placements count.",
+      "patterns": [
+        "non-overlap",
+        "prefix-dp"
+      ]
+    },
+    {
+      "id": "str-prefix",
+      "title": "Choose the best prefix before each end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix choice",
+      "derivationTrace": "Strategy: best[i] is the better of skipping letter i and ending a substring at i",
+      "inputExample": "{\"word\":\"zabzzbz\"}",
+      "description": "Ending at different positions gives different counts, so the prefix table decides which substrings fit.",
+      "testCriteria": "The best count for the full word is built from the best counts of shorter prefixes.",
+      "patterns": [
+        "prefix-dp",
+        "greedy-vs-dp"
+      ]
+    }
+  ]
+}

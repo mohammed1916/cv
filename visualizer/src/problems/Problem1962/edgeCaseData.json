@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1962",
+  "number": "1962",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Max-heap halving",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single operation",
+    "Ties",
+    "Repeated reduction",
+    "Exhaustion"
+  ],
+  "cases": [
+    {
+      "id": "req-single-operation",
+      "title": "One operation on the largest pile",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single operation",
+      "derivationTrace": "Requirement: each operation touches only the largest pile at the time",
+      "inputExample": "{\"piles\":[9,4,7],\"k\":1}",
+      "description": "Only the largest pile is reduced once.",
+      "testCriteria": "Solver must reduce the largest pile.",
+      "patterns": [
+        "max-heap",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Piles tie for largest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when the largest is tied, any one of the tied piles can be reduced with the same total",
+      "inputExample": "{\"piles\":[6,6,6],\"k\":2}",
+      "description": "Ties give the same total regardless of which is taken.",
+      "testCriteria": "Solver must return the same total either way.",
+      "patterns": [
+        "max-heap",
+        "ties-kept"
+      ]
+    },
+    {
+      "id": "strat-repeated-reduction",
+      "title": "Same pile reduced more than once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated reduction",
+      "derivationTrace": "Strategy: a reduced pile goes back into the heap and can be the largest again",
+      "inputExample": "{\"piles\":[10,3],\"k\":3}",
+      "description": "After the first reduction, the same pile is still the largest.",
+      "testCriteria": "Solver must reinsert the reduced pile.",
+      "patterns": [
+        "max-heap",
+        "reinsert"
+      ]
+    },
+    {
+      "id": "req-exhaustion",
+      "title": "Piles run down to zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exhaustion",
+      "derivationTrace": "Requirement: a pile of one reduces to zero and must not produce a further operation",
+      "inputExample": "{\"piles\":[1,1],\"k\":5}",
+      "description": "The operations exceed the stones available.",
+      "testCriteria": "Solver must not loop or go negative.",
+      "patterns": [
+        "max-heap",
+        "edge-value"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1122",
+  "number": "1122",
+  "approaches": [
+    { "id": "main", "name": "Counting placement", "isMain": true }
+  ],
+  "tags": ["Leftovers", "Repeated Listed", "Single Element"],
+  "cases": [
+    {
+      "id": "req-leftovers",
+      "title": "Values missing from the order list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leftovers",
+      "derivationTrace": "Requirement: values not in arr2 follow the listed ones in ascending order",
+      "inputExample": "{\"arr1\":[9,4,9,2,7],\"arr2\":[7,9]}",
+      "description": "The values 2 and 4 are not listed. They must be placed after the listed block, and they must come out in ascending order even though they appear in a different order in arr1.",
+      "testCriteria": "The result is 7, 9, 9, 2, 4.",
+      "patterns": ["counting-sort", "custom-order"]
+    },
+    {
+      "id": "req-repeated-listed",
+      "title": "A listed value appears several times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Listed",
+      "derivationTrace": "Requirement: every copy of a listed value must be written together in the listed block",
+      "inputExample": "{\"arr1\":[5,5,5,0],\"arr2\":[0,5]}",
+      "description": "The value 5 appears three times and must be emitted as a block of three after the single 0.",
+      "testCriteria": "The result is 0, 5, 5, 5.",
+      "patterns": ["counting-sort", "custom-order"]
+    },
+    {
+      "id": "strat-single-element",
+      "title": "The smallest array with one listed value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Element",
+      "derivationTrace": "Strategy: count once, then write the listed value once and append nothing",
+      "inputExample": "{\"arr1\":[1],\"arr2\":[1]}",
+      "description": "Both arrays hold one element, so the counting step has a single entry to write. The output must contain that element once.",
+      "testCriteria": "The result is 1.",
+      "patterns": ["counting-sort", "custom-order"]
+    }
+  ]
+}

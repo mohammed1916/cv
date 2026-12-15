@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem614",
+  "number": "614",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-role membership count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two roles",
+    "Self-join",
+    "Empty result",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-no-chain",
+      "title": "No user plays both roles",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty result",
+      "derivationTrace": "Requirement: a kept user must both follow someone and have a follower",
+      "inputExample": "{\"follow\":[{\"follower\":\"A\",\"followee\":\"B\"},{\"follower\":\"C\",\"followee\":\"D\"}]}",
+      "description": "Nobody who has a follower also follows anyone, so no group qualifies.",
+      "testCriteria": "The result has no rows; no zero-count placeholder row is invented.",
+      "patterns": [
+        "empty-result"
+      ]
+    },
+    {
+      "id": "strat-two-roles",
+      "title": "Same person in both roles",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two roles",
+      "derivationTrace": "The same person appears as follower and as followee; counts come from the followee rows",
+      "inputExample": "{\"follow\":[{\"follower\":\"ann\",\"followee\":\"bo\"},{\"follower\":\"cy\",\"followee\":\"ann\"},{\"follower\":\"dee\",\"followee\":\"ann\"},{\"follower\":\"bo\",\"followee\":\"ann\"}]}",
+      "description": "One person is both a follower of another user and a followee. Their follower count must come from rows where they are the followee.",
+      "testCriteria": "Only users who also appear as a follower are kept, and each kept user is counted once per distinct follower pointing at them.",
+      "patterns": [
+        "two-role-membership",
+        "self-join-filter"
+      ]
+    },
+    {
+      "id": "req-repeated-row",
+      "title": "Repeated follow row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the same follow pair can appear more than once in the table",
+      "inputExample": "{\"follow\":[{\"follower\":\"ann\",\"followee\":\"bo\"},{\"follower\":\"ann\",\"followee\":\"bo\"},{\"follower\":\"cy\",\"followee\":\"ann\"},{\"follower\":\"ann\",\"followee\":\"cy\"}]}",
+      "description": "An exact repeated row must not inflate the count for the followee.",
+      "testCriteria": "The count for each kept user is not inflated by the duplicate, and reordering rows does not change the output.",
+      "patterns": [
+        "duplicate-rows"
+      ]
+    }
+  ]
+}

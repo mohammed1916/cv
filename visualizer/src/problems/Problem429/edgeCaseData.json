@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem429",
+  "number": "429",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first search by layers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Depth",
+    "Width",
+    "Layers"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "An empty tree has no levels",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the tree may have no nodes at all",
+      "inputExample": "[]",
+      "description": "With no root there is nothing to queue, so the traversal ends before it starts.",
+      "testCriteria": "Returns an empty list of levels without an error.",
+      "patterns": [
+        "bfs-levels"
+      ]
+    },
+    {
+      "id": "req-chain",
+      "title": "A single path gives one value per level",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Depth",
+      "derivationTrace": "Requirement: height can reach the node limit, so a chain is the deepest shape",
+      "inputExample": "[1,null,2,null,3,null]",
+      "description": "Each pass finds exactly one node, so every level holds a single value.",
+      "testCriteria": "Returns one inner list per depth, each with one value, in depth order.",
+      "patterns": [
+        "bfs-levels",
+        "deep-chain"
+      ]
+    },
+    {
+      "id": "req-width",
+      "title": "Siblings stay on one level",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Width",
+      "derivationTrace": "Requirement: a node may have many children, which all belong to the same depth",
+      "inputExample": "[1,null,2,3,4,null]",
+      "description": "Three children of the root must share one inner list rather than becoming three levels.",
+      "testCriteria": "Returns two inner lists; the second holds the three children in left-to-right order.",
+      "patterns": [
+        "bfs-levels",
+        "fan-out"
+      ]
+    },
+    {
+      "id": "str-layer-boundary",
+      "title": "Grandchildren wait for the whole layer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Layers",
+      "derivationTrace": "Strategy: the layer size is read before the queue grows, so deeper children are not mixed in",
+      "inputExample": "[1,null,2,3,null,4,5,null,null,6,null,null]",
+      "description": "Node 6 belongs to a deeper layer than 4 and 5, so it must start a new inner list.",
+      "testCriteria": "Depths stay separate: the values 2 and 3 share a list, 4 and 5 share the next, and 6 gets its own last list.",
+      "patterns": [
+        "bfs-levels",
+        "queue-layer-count"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem468",
+  "number": "468",
+  "approaches": [
+    { "id": "main", "name": "Separator, then group checks", "isMain": true }
+  ],
+  "tags": ["IPv4 valid", "Leading zero", "IPv6 valid", "Group count"],
+  "cases": [
+    {
+      "id": "req-ipv4",
+      "title": "A plain dotted address is IPv4",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "IPv4 valid",
+      "derivationTrace": "Requirement: an IPv4 address has four decimal groups separated by dots, each from 0 to 255",
+      "inputExample": "1.1.1.1",
+      "description": "Four groups, each a single digit, separated by dots.",
+      "testCriteria": "The answer is IPv4.",
+      "patterns": ["ip-format-check", "separator-first"]
+    },
+    {
+      "id": "req-leading-zero",
+      "title": "A group with a leading zero is not valid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading zero",
+      "derivationTrace": "Requirement: an IPv4 group cannot have a leading zero unless it is exactly zero",
+      "inputExample": "01.0.0.0",
+      "description": "The first group has two digits and starts with zero, so the address fails the IPv4 group rule.",
+      "testCriteria": "The answer is Neither.",
+      "patterns": ["ip-format-check", "separator-first"]
+    },
+    {
+      "id": "req-ipv6",
+      "title": "Eight hexadecimal groups form IPv6",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "IPv6 valid",
+      "derivationTrace": "Requirement: an IPv6 address has eight colon-separated groups of one to four hexadecimal digits",
+      "inputExample": "1:2:3:4:5:6:7:8",
+      "description": "Eight groups, each one hexadecimal digit, separated by colons.",
+      "testCriteria": "The answer is IPv6.",
+      "patterns": ["ip-format-check", "separator-first"]
+    },
+    {
+      "id": "str-group-count",
+      "title": "A double colon is not allowed in this format",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Group count",
+      "derivationTrace": "Strategy: after choosing IPv6 from the colon, the group count must be exactly eight, and an empty group from a double colon fails the group check",
+      "inputExample": "2001:0db8::1",
+      "description": "The address has an empty group where the double colon sits, and only four groups are present, so the group count check must reject it.",
+      "testCriteria": "The answer is Neither.",
+      "patterns": ["ip-format-check", "separator-first"]
+    }
+  ]
+}

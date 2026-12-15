@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem815",
+  "number": "815",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BFS over buses",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same Stop",
+    "Unreachable",
+    "Transfers"
+  ],
+  "cases": [
+    {
+      "id": "req-same-stop",
+      "title": "Source and target equal means no bus",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Stop",
+      "derivationTrace": "Requirement: if source equals target, no bus is needed",
+      "inputExample": "{\"routes\":[[2,4]],\"source\":4,\"target\":4}",
+      "description": "The walk is already at the target.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "zero-buses",
+        "bfs-stops"
+      ]
+    },
+    {
+      "id": "req-unreachable",
+      "title": "Disjoint routes never connect",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: when no chain of shared stops links the two stops, return -1",
+      "inputExample": "{\"routes\":[[1,2],[3,4]],\"source\":1,\"target\":4}",
+      "description": "The two routes share no stop, so there is no way across.",
+      "testCriteria": "The answer must be -1.",
+      "patterns": [
+        "bfs-stops",
+        "no-path"
+      ]
+    },
+    {
+      "id": "str-reuse-bus",
+      "title": "Each bus boards once even on a cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Transfers",
+      "derivationTrace": "Strategy: mark a bus as used the first time it is boarded, so cycles do not re-count it",
+      "inputExample": "{\"routes\":[[1,2,3],[3,1,4],[4,5]],\"source\":1,\"target\":5}",
+      "description": "Buses one and two share stops in a loop; the path needs three buses without repeating any.",
+      "testCriteria": "The answer must be 3, not larger because of the loop.",
+      "patterns": [
+        "bfs-stops",
+        "board-once"
+      ]
+    },
+    {
+      "id": "req-missing-source",
+      "title": "A source with no bus is unreachable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: if no route serves the source, the answer is -1",
+      "inputExample": "{\"routes\":[[1,2]],\"source\":9,\"target\":2}",
+      "description": "Nothing starts from stop nine.",
+      "testCriteria": "The answer must be -1.",
+      "patterns": [
+        "no-path",
+        "bfs-stops"
+      ]
+    }
+  ]
+}

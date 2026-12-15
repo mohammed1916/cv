@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3765",
+  "number": "3765",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix and suffix primality check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Non-prime prefix",
+    "Suffix check",
+    "Zeros",
+    "All prefixes",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-one-not-prime",
+      "title": "The number one fails at once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Non-prime prefix",
+      "derivationTrace": "Requirement: one is not prime, so a single-digit one fails the first check",
+      "inputExample": "{\"num\":1}",
+      "description": "The first prefix is one, which is not prime, so the check returns false before any suffix is read.",
+      "testCriteria": "The trace should stop after the first prefix frame.",
+      "patterns": [
+        "prime-check",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "strat-suffix-fails",
+      "title": "A prime prefix with a composite suffix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Suffix check",
+      "derivationTrace": "Strategy: the prefix check passes at length one, but the suffix check at the same length can still fail",
+      "inputExample": "{\"num\":29}",
+      "description": "Two is prime, so the prefix test passes. The suffix of length one is nine, which is not prime.",
+      "testCriteria": "The trace should show the prefix pass and the suffix failure at the same length.",
+      "patterns": [
+        "prefix-suffix",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "strat-zero-suffix-value",
+      "title": "A suffix with a leading zero is read as a number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: the suffix is converted with Number, so leading zeros are dropped",
+      "inputExample": "{\"num\":307}",
+      "description": "The two-digit suffix reads as the integer seven, which is prime, but the two-digit prefix thirty is not prime.",
+      "testCriteria": "The trace should show the suffix value without its leading zero and the failure on the prefix at length two.",
+      "patterns": [
+        "prefix-suffix",
+        "leading-zero"
+      ]
+    },
+    {
+      "id": "req-all-prefixes-prime",
+      "title": "Every prefix and suffix is prime",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All prefixes",
+      "derivationTrace": "Requirement: a number passes when every prefix and suffix is prime",
+      "inputExample": "{\"num\":373}",
+      "description": "The prefixes are three, thirty-seven and 373, and the suffixes are three, seventy-three and 373. All are prime.",
+      "testCriteria": "The trace should pass every length and end with the true result.",
+      "patterns": [
+        "prefix-suffix",
+        "full-scan"
+      ]
+    },
+    {
+      "id": "req-upper-bound",
+      "title": "A value at the upper limit fails on its first prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: num can be as large as one billion",
+      "inputExample": "{\"num\":1000000000}",
+      "description": "The one-digit prefix is one, so the check fails immediately even though the number is large.",
+      "testCriteria": "The number should be read as a string and the first prefix should fail the test.",
+      "patterns": [
+        "prime-check",
+        "bounds"
+      ]
+    }
+  ]
+}

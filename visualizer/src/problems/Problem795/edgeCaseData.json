@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem795",
+  "number": "795",
+  "approaches": [
+    { "id": "main", "name": "Difference of bounded counts", "isMain": true }
+  ],
+  "tags": ["Bounds", "Too large", "Runs"],
+  "cases": [
+    {
+      "id": "req-single-in-range",
+      "title": "One value exactly at both bounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the range is inclusive, so a single value equal to both bounds forms one valid subarray",
+      "inputExample": "{\"nums\":[5],\"left\":5,\"right\":5}",
+      "description": "The only subarray is the single value, and it sits exactly on both limits.",
+      "testCriteria": "The solver must count exactly one valid subarray.",
+      "patterns": ["single-element", "inclusive-bounds"]
+    },
+    {
+      "id": "req-all-too-large",
+      "title": "Every value exceeds the upper bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too large",
+      "derivationTrace": "Requirement: a subarray is valid only if its maximum is at most right, so any value above right blocks everything",
+      "inputExample": "{\"nums\":[9,9],\"left\":1,\"right\":3}",
+      "description": "Each value is above the upper bound, so no subarray can have a maximum inside the range.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": ["blocked-by-large-value"]
+    },
+    {
+      "id": "req-inclusive-zeros",
+      "title": "Zeros at the lower bound all count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: both bounds are included, so a run of values equal to left and right is fully countable",
+      "inputExample": "{\"nums\":[0,0,0],\"left\":0,\"right\":0}",
+      "description": "Every subarray of three equal zeros has its maximum on both bounds, so all of them should be counted.",
+      "testCriteria": "The solver must count every contiguous subarray of the three values.",
+      "patterns": ["inclusive-bounds", "run-count"]
+    },
+    {
+      "id": "strategy-large-value-resets-run",
+      "title": "A too-large value splits the valid runs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Runs",
+      "derivationTrace": "Strategy: the last too-large position bounds how far back a valid subarray can start",
+      "inputExample": "{\"nums\":[1,5,2,2],\"left\":2,\"right\":3}",
+      "description": "The value 1 is below the range and cannot start a valid subarray, and the value 5 cuts the array into two parts.",
+      "testCriteria": "The solver must count only the subarrays that lie entirely after the 5 and contain a value in range.",
+      "patterns": ["bounded-run-count", "last-bad-index"]
+    }
+  ]
+}

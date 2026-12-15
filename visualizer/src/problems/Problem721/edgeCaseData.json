@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem721",
+  "number": "721",
+  "approaches": [
+    { "id": "main", "name": "Union-Find over emails", "isMain": true },
+    { "id": "graph", "name": "Graph connected components", "isMain": false }
+  ],
+  "tags": ["Chained merge", "Same name twice", "Owner choice", "Single account"],
+  "cases": [
+    {
+      "id": "req-chained-accounts",
+      "title": "Two accounts joined through a shared email",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chained merge",
+      "derivationTrace": "Requirement: accounts that share any email belong to one person, so the two accounts must become one group",
+      "inputExample": "[[\"Ann\",\"a@x.io\",\"b@x.io\"],[\"Ann\",\"b@x.io\",\"c@x.io\"]]",
+      "description": "The two accounts share b@x.io, so they must be merged even though neither lists all three emails.",
+      "testCriteria": "The output has one group for Ann that contains all three emails, sorted.",
+      "patterns": ["union-find", "account-merge"]
+    },
+    {
+      "id": "req-same-name-two-people",
+      "title": "Same name on two unrelated accounts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same name twice",
+      "derivationTrace": "Requirement: the name alone does not identify a person, so accounts with no shared email must stay separate",
+      "inputExample": "[[\"Ann\",\"a@x.io\"],[\"Ann\",\"b@x.io\"]]",
+      "description": "Both accounts use the name Ann but share no email address.",
+      "testCriteria": "The output has two separate groups, each named Ann, with one email each.",
+      "patterns": ["union-find", "account-merge"]
+    },
+    {
+      "id": "str-owner-first-seen",
+      "title": "Different names on accounts that share an email",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Owner choice",
+      "derivationTrace": "Strategy: the owner recorded for each email is the name seen first, so a later account with another name must not change it",
+      "inputExample": "[[\"Bo\",\"p@x.io\"],[\"Cy\",\"p@x.io\",\"q@x.io\"]]",
+      "description": "The second account has a different name but shares an email with the first account.",
+      "testCriteria": "The merged group is labelled with the name from the first account that listed the shared email.",
+      "patterns": ["union-find", "account-merge"]
+    },
+    {
+      "id": "alt-graph-chain",
+      "title": "A chain of three emails across accounts",
+      "origin": "strategy",
+      "approach": "graph",
+      "tag": "Chained merge",
+      "derivationTrace": "Strategy: the graph approach links emails that share an account and collects each connected component with a search",
+      "inputExample": "[[\"Dee\",\"m@x.io\",\"n@x.io\"],[\"Dee\",\"n@x.io\",\"o@x.io\"],[\"Dee\",\"z@x.io\"]]",
+      "description": "The first two accounts form a chain through n@x.io, while the third account is alone and must stay separate.",
+      "testCriteria": "The component search gives one group of m, n and o, and a separate group holding z.",
+      "patterns": ["graph-components", "account-merge"]
+    },
+    {
+      "id": "req-single-account",
+      "title": "One account with one email",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single account",
+      "derivationTrace": "Requirement: an account can list a single email, so a lone account must still come back as one group",
+      "inputExample": "[[\"Eve\",\"e@x.io\"]]",
+      "description": "There is only one account and one email, so no merging can happen.",
+      "testCriteria": "The output is one group made of the name and that single email.",
+      "patterns": ["union-find", "account-merge"]
+    }
+  ]
+}

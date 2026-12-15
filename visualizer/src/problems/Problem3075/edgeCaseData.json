@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3075",
+  "number": "3075",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort descending and subtract the turn index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single child",
+    "Ties",
+    "Floor at zero"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One child, one turn",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single child",
+      "derivationTrace": "Requirement: the smallest case has one child and k equal to one",
+      "inputExample": "{\"happiness\":[7],\"k\":1}",
+      "description": "Shows the first pick with no earlier turns to subtract.",
+      "testCriteria": "The total must equal the only child value, since no earlier turn has reduced it.",
+      "patterns": [
+        "minimum-size",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-select-all",
+      "title": "Selecting every child",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when k equals the number of children, every child is picked",
+      "inputExample": "{\"happiness\":[2,5,3],\"k\":3}",
+      "description": "All children are taken, so the subtraction for each turn is visible on every entry.",
+      "testCriteria": "Every child contributes once, and the decay for each turn is applied in order.",
+      "patterns": [
+        "exhaust-selection",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-floor",
+      "title": "Happiness never drops below zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Floor at zero",
+      "derivationTrace": "Strategy: a child who has lost more points than they had contributes zero, not a negative amount",
+      "inputExample": "{\"happiness\":[1,1,1,1],\"k\":4}",
+      "description": "Later turns on small values show the floor rule clearly.",
+      "testCriteria": "The contribution of each later pick must be clamped at zero.",
+      "patterns": [
+        "floor-decay",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-ties",
+      "title": "Equal happiness values still need an order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when values tie, sorting still gives each pick its turn index, so the total is unchanged by which tied child is chosen first",
+      "inputExample": "{\"happiness\":[4,4,4,2],\"k\":3}",
+      "description": "Several children share the same value; the decay depends only on the turn, not the child.",
+      "testCriteria": "The total must not depend on the order among tied children.",
+      "patterns": [
+        "greedy-choice",
+        "ties-independent"
+      ]
+    }
+  ]
+}

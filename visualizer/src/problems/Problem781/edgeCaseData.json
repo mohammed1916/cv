@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem781",
+  "number": "781",
+  "approaches": [
+    { "id": "main", "name": "Group by answer with ceiling count", "isMain": true }
+  ],
+  "tags": ["Single Zero", "Group Boundary", "Partial Group", "Multiple Groups"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "A single rabbit that answers zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Zero",
+      "derivationTrace": "Requirement: an answer of 0 means the rabbit shares its colour with no other rabbit",
+      "inputExample": "[0]",
+      "description": "The only rabbit forms a group of size one, so the minimum is one.",
+      "testCriteria": "The solver must return 1.",
+      "patterns": ["group-by-answer", "ceiling-group"]
+    },
+    {
+      "id": "req-boundary",
+      "title": "Exactly one full group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Group Boundary",
+      "derivationTrace": "Requirement: an answer of 10 means each group holds 11 rabbits, so three rabbits with that answer fill one group",
+      "inputExample": "[10,10,10]",
+      "description": "Three rabbits answering ten all fit in one colour group of eleven, with no leftover.",
+      "testCriteria": "The solver must return 11, not 3, because the group is counted in full.",
+      "patterns": ["group-by-answer", "ceiling-group"]
+    },
+    {
+      "id": "strat-partial",
+      "title": "A partial group still needs the full size",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial Group",
+      "derivationTrace": "Strategy: each answer value a needs groups of size a+1, counted up in whole groups",
+      "inputExample": "[1,1,2]",
+      "description": "Two rabbits answering one form one group of size two, and one rabbit answering two needs a group of three, so the partial group still counts fully.",
+      "testCriteria": "The solver must return 5, adding the full group of two and the full group of three.",
+      "patterns": ["group-by-answer", "ceiling-group"]
+    },
+    {
+      "id": "strat-multi",
+      "title": "Several full groups with the same answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple Groups",
+      "derivationTrace": "Strategy: four rabbits answering one need two groups of two, so the count is the number of groups times the group size",
+      "inputExample": "[1,1,1,1]",
+      "description": "Four rabbits with answer one split exactly into two colour groups of two.",
+      "testCriteria": "The solver must return 4.",
+      "patterns": ["group-by-answer", "frequency-count"]
+    }
+  ]
+}

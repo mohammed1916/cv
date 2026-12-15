@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3506",
+  "number": "3506",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Min-heap merge of two cheapest",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single strain",
+    "Equal times",
+    "Split cost",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One strain only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single strain",
+      "derivationTrace": "Requirement: with one strain there is no merge, so the finish time is its own elimination time",
+      "inputExample": "{\"splitTime\":2,\"strains\":[7]}",
+      "description": "A single entry must finish without any split cost being added.",
+      "testCriteria": "The solver should report the lone elimination time.",
+      "patterns": [
+        "heap-merge"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Ties at the smallest value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal entries must be merged in a fixed order so the result is repeatable",
+      "inputExample": "{\"splitTime\":3,\"strains\":[4,4,4]}",
+      "description": "Ties test the deterministic choice of which pair to merge first.",
+      "testCriteria": "The solver should show a consistent merge order.",
+      "patterns": [
+        "heap-merge",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "str-split",
+      "title": "Split time dominates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split cost",
+      "derivationTrace": "Strategy: each merge adds splitTime to the slower side, so a large split time can outweigh small eliminations",
+      "inputExample": "{\"splitTime\":9,\"strains\":[1,2,3]}",
+      "description": "The split cost is large compared with the times, which shows the slower-side rule.",
+      "testCriteria": "The solver should show the slower side picking up the split time.",
+      "patterns": [
+        "heap-merge",
+        "slower-side-cost"
+      ]
+    },
+    {
+      "id": "str-many",
+      "title": "Many entries merged in sequence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal times",
+      "derivationTrace": "Strategy: the two cheapest entries are removed and one merged entry is pushed back each time",
+      "inputExample": "{\"splitTime\":1,\"strains\":[9,2,5,2,7,4]}",
+      "description": "Repeated merging tests that the heap always returns the smallest pair.",
+      "testCriteria": "The solver should show the heap contents after each merge.",
+      "patterns": [
+        "heap-merge"
+      ]
+    }
+  ]
+}

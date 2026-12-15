@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2306",
+  "number": "2306",
+  "approaches": [
+    { "id": "main", "name": "First-letter groups with suffix-set checks", "isMain": true }
+  ],
+  "tags": ["Minimum names", "No shared suffix", "Existing name", "Shared suffix"],
+  "cases": [
+    {
+      "id": "req-two-names",
+      "title": "The smallest list of names",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum names",
+      "derivationTrace": "Requirement: at least two ideas are given, so the smallest input is one candidate pair",
+      "inputExample": "{\"ideas\":[\"coffee\",\"cofax\"]}",
+      "description": "Two ideas can only form a pair by swapping their first letters, and the swap must produce two new names.",
+      "testCriteria": "The trace shows one candidate pair being checked against the existing-name test.",
+      "patterns": ["group-by-first-letter", "pair-check"]
+    },
+    {
+      "id": "req-same-letter",
+      "title": "Ideas that share a first letter cannot swap with each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No shared suffix",
+      "derivationTrace": "Requirement: a swap exchanges first letters between two different groups, so two ideas that start with the same letter gain nothing",
+      "inputExample": "{\"ideas\":[\"bread\",\"breed\",\"dread\"]}",
+      "description": "Several of these names share a first letter, so pairs drawn from that single group must be skipped rather than tested as swaps.",
+      "testCriteria": "The trace shows no swap between two ideas of the same first letter.",
+      "patterns": ["group-by-first-letter", "same-group-skip"]
+    },
+    {
+      "id": "strat-existing",
+      "title": "A swap that would recreate an existing name is invalid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Existing name",
+      "derivationTrace": "Strategy: a swap is valid only when neither new name is already in the list, so the existence check must run for both names",
+      "inputExample": "{\"ideas\":[\"apple\",\"alpha\",\"berry\",\"bcard\"]}",
+      "description": "One of the proposed names already appears in the list, so that exchange must be rejected even when the suffix sets differ.",
+      "testCriteria": "The trace shows the existence check rejecting the exchange and the counting not including it.",
+      "patterns": ["group-by-first-letter", "existence-check"]
+    },
+    {
+      "id": "strat-shared-suffix",
+      "title": "Two groups with a shared suffix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared suffix",
+      "derivationTrace": "Strategy: two groups whose suffix sets overlap produce no valid swap for the overlapping suffixes, so the set difference must be used",
+      "inputExample": "{\"ideas\":[\"cart\",\"coat\",\"dart\",\"doat\"]}",
+      "description": "The suffix art appears in both groups, so the pair that would share it cannot be counted.",
+      "testCriteria": "The trace shows the suffix set difference being used, and the shared suffix is excluded from the count.",
+      "patterns": ["group-by-first-letter", "suffix-set-difference"]
+    }
+  ]
+}

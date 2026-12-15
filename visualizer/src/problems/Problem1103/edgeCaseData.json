@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1103",
+  "number": "1103",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Round simulation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short",
+    "Exact fit",
+    "One person"
+  ],
+  "cases": [
+    {
+      "id": "req-candies-run-short",
+      "title": "The candies run out mid-gift",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short",
+      "derivationTrace": "Requirement: the last gift is capped at the candies that remain",
+      "inputExample": "{\"candies\":3,\"numPeople\":5}",
+      "description": "The plan asks for 1, then 2, then 3, but the candies run out after 1 and 2 are handed out, so later people get nothing.",
+      "testCriteria": "Solver returns [1,2,0,0,0].",
+      "patterns": [
+        "round-robin",
+        "capped-gift"
+      ]
+    },
+    {
+      "id": "str-exact-round",
+      "title": "The first round uses every candy",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact fit",
+      "derivationTrace": "Strategy: the round sizes 1 through 4 total exactly 10, so no cap is needed",
+      "inputExample": "{\"candies\":10,\"numPeople\":4}",
+      "description": "The gifts reach exactly the total, so no later round starts.",
+      "testCriteria": "Solver returns [1,2,3,4].",
+      "patterns": [
+        "round-robin",
+        "exact-total"
+      ]
+    },
+    {
+      "id": "req-one-person",
+      "title": "A single person gets every gift",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One person",
+      "derivationTrace": "Requirement: with one person each gift goes to them, so the last one is capped",
+      "inputExample": "{\"candies\":7,\"numPeople\":1}",
+      "description": "The person receives 1, 2, 3 and then the capped remainder 1.",
+      "testCriteria": "Solver returns [7].",
+      "patterns": [
+        "round-robin",
+        "capped-gift"
+      ]
+    }
+  ]
+}

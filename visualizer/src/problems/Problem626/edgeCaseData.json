@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem626",
+  "number": "626",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair swap by seat parity",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Odd count",
+    "Adjacent pairs",
+    "Single row",
+    "Unsorted rows"
+  ],
+  "cases": [
+    {
+      "id": "req-single-seat",
+      "title": "Only one seat",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd count",
+      "derivationTrace": "Requirement: an unpaired last seat keeps its own student",
+      "inputExample": "{\"seat\":[{\"id\":1,\"student\":\"Ann\"}]}",
+      "description": "With one seat there is no partner to swap with.",
+      "testCriteria": "The lone seat is unchanged.",
+      "patterns": [
+        "unpaired-tail"
+      ]
+    },
+    {
+      "id": "strat-pair-swap",
+      "title": "Adjacent pairs swap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent pairs",
+      "derivationTrace": "Odd seats take the next student and even seats take the previous one",
+      "inputExample": "{\"seat\":[{\"id\":1,\"student\":\"A\"},{\"id\":2,\"student\":\"B\"},{\"id\":3,\"student\":\"C\"},{\"id\":4,\"student\":\"D\"}]}",
+      "description": "Four seats form two pairs that each exchange students.",
+      "testCriteria": "Each odd seat receives the following student and each even seat receives the previous one; seat ids are unchanged.",
+      "patterns": [
+        "parity-swap",
+        "neighbour-exchange"
+      ]
+    },
+    {
+      "id": "req-odd-tail",
+      "title": "Odd count keeps the last",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd count",
+      "derivationTrace": "Requirement: the final odd seat is not paired",
+      "inputExample": "{\"seat\":[{\"id\":1,\"student\":\"A\"},{\"id\":2,\"student\":\"B\"},{\"id\":3,\"student\":\"C\"}]}",
+      "description": "The first two seats swap while the third has no partner.",
+      "testCriteria": "The first two seats are swapped and the last seat keeps its own student.",
+      "patterns": [
+        "unpaired-tail"
+      ]
+    },
+    {
+      "id": "req-unsorted-input",
+      "title": "Rows out of seat order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unsorted rows",
+      "derivationTrace": "Requirement: the swap depends on seat id, not on input position",
+      "inputExample": "{\"seat\":[{\"id\":3,\"student\":\"C\"},{\"id\":1,\"student\":\"A\"},{\"id\":2,\"student\":\"B\"}]}",
+      "description": "The table rows arrive in a scrambled order.",
+      "testCriteria": "The swap is decided by seat id, so the pairs are seats 1 and 2 with seat 3 left alone.",
+      "patterns": [
+        "id-not-position"
+      ]
+    }
+  ]
+}

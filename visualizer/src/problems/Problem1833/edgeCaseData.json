@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1833",
+  "number": "1833",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort costs and buy from the cheapest",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Budget boundary",
+    "Unaffordable gap",
+    "Equal costs"
+  ],
+  "cases": [
+    {
+      "id": "req-budget-too-small",
+      "title": "Budget below the cheapest bar",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget boundary",
+      "derivationTrace": "Requirement: a purchase is possible only if its cost fits the coins",
+      "inputExample": "{\"costs\":[5,3,4],\"coins\":2}",
+      "description": "No bar is affordable, so the count is zero.",
+      "testCriteria": "The answer is zero and no bar is counted.",
+      "patterns": [
+        "greedy-choice",
+        "budget-stop"
+      ]
+    },
+    {
+      "id": "main-first-unaffordable",
+      "title": "Stop at the first unaffordable sorted cost",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unaffordable gap",
+      "derivationTrace": "Strategy: after sorting, stop at the first cost that exceeds the remaining coins",
+      "inputExample": "{\"costs\":[1,6,2,9,3],\"coins\":10}",
+      "description": "A gap between cheap and expensive bars must end the scan immediately.",
+      "testCriteria": "The solver stops at the first failing sorted cost rather than checking later, larger costs.",
+      "patterns": [
+        "greedy-choice",
+        "sorted-scan"
+      ]
+    },
+    {
+      "id": "main-equal-costs",
+      "title": "Many bars with the same cost",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal costs",
+      "derivationTrace": "Strategy: equal cost bars add the same amount to the count",
+      "inputExample": "{\"costs\":[2,2,2,2],\"coins\":5}",
+      "description": "Identical costs must count one by one until the budget is exhausted.",
+      "testCriteria": "The count matches the number of identical purchases that fit.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    }
+  ]
+}

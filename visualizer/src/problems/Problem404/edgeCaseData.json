@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem404",
+  "number": "404",
+  "approaches": [
+    { "id": "main", "name": "Depth-first walk with a left flag", "isMain": true }
+  ],
+  "tags": ["Single node", "Left leaf", "Right leaf", "Deep left"],
+  "cases": [
+    {
+      "id": "req-single-root",
+      "title": "A root with no children",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a tree may have one node, which is the root and not a left child",
+      "inputExample": "{\"val\": 5, \"left\": null, \"right\": null}",
+      "description": "The root is a leaf, but it is not a left child, so it does not count.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["tree-dfs-flag"]
+    },
+    {
+      "id": "strat-left-and-right",
+      "title": "A left leaf and a right leaf side by side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Left leaf",
+      "derivationTrace": "Strategy: the left flag is set only when descending to a left child",
+      "inputExample": "{\"val\": 3, \"left\": {\"val\": 7, \"left\": null, \"right\": null}, \"right\": {\"val\": -2, \"left\": null, \"right\": null}}",
+      "description": "The left leaf 7 counts, and the right leaf -2 is skipped even though it is a leaf.",
+      "testCriteria": "The answer is 7.",
+      "patterns": ["tree-dfs-flag"]
+    },
+    {
+      "id": "strat-deep-left",
+      "title": "A left chain ends in a leaf",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep left",
+      "derivationTrace": "Strategy: the flag stays true only for left steps, so the deepest leaf on a left path still counts",
+      "inputExample": "{\"val\": 1, \"left\": {\"val\": 2, \"left\": {\"val\": 4, \"left\": null, \"right\": null}, \"right\": null}, \"right\": {\"val\": 3, \"left\": null, \"right\": null}}",
+      "description": "The leaf 4 is a left child of a left child, so it counts, while the right leaf 3 does not.",
+      "testCriteria": "The answer is 4.",
+      "patterns": ["tree-dfs-flag"]
+    }
+  ]
+}

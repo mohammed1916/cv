@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3168",
+  "number": "3168",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running waiting count with peak tracking",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Only Leaves",
+    "Only Arrivals",
+    "Alternating"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-leave",
+      "title": "Leave before any arrival",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Only Leaves",
+      "derivationTrace": "Requirement: the waiting count cannot go below zero",
+      "inputExample": "\"L\"",
+      "description": "A departure with nobody waiting tests the floor of the running count.",
+      "testCriteria": "The trace must not show a negative count, and the peak must be zero.",
+      "patterns": [
+        "running-count",
+        "floor-at-zero"
+      ]
+    },
+    {
+      "id": "req-all-arrive",
+      "title": "Only arrivals",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Only Arrivals",
+      "derivationTrace": "Requirement: with no departures the count only grows",
+      "inputExample": "\"EEEE\"",
+      "description": "The peak equals the length, so the final count and the peak match.",
+      "testCriteria": "The peak must equal the number of arrivals.",
+      "patterns": [
+        "running-count",
+        "peak-tracking"
+      ]
+    },
+    {
+      "id": "main-alt",
+      "title": "Alternating arrivals and departures",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: the peak is updated after each arrival and each departure lowers the count",
+      "inputExample": "\"EELEEL\"",
+      "description": "The count rises and falls, so the peak must be taken only at the high points.",
+      "testCriteria": "The trace must show the running count after every step and the highest value reached.",
+      "patterns": [
+        "running-count",
+        "peak-tracking"
+      ]
+    },
+    {
+      "id": "main-late-peak",
+      "title": "Peak after a dip",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: a later burst can exceed an earlier peak",
+      "inputExample": "\"ELLEEEL\"",
+      "description": "An early peak followed by a dip and a larger burst tests that the maximum is kept.",
+      "testCriteria": "The final peak must come from the later burst, not the first one.",
+      "patterns": [
+        "running-count",
+        "peak-tracking"
+      ]
+    }
+  ]
+}

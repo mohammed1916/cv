@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1401",
+  "number": "1401",
+  "approaches": [
+    { "id": "main", "name": "Closest point to centre", "isMain": true }
+  ],
+  "tags": ["Centre Inside", "Touching Edge", "Corner Miss", "Side Miss"],
+  "cases": [
+    {
+      "id": "req-centre-inside",
+      "title": "The circle centre lies inside the rectangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Centre Inside",
+      "derivationTrace": "Requirement: any overlap with the centre inside the rectangle is automatically true",
+      "inputExample": "{\"radius\":1,\"cx\":5,\"cy\":5,\"left\":3,\"bottom\":3,\"right\":8,\"top\":8}",
+      "description": "The closest point of the rectangle to the centre is the centre itself, so the distance is zero.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["closest-point-clamp", "distance-check"]
+    },
+    {
+      "id": "req-touching-edge",
+      "title": "The circle only touches the rectangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching Edge",
+      "derivationTrace": "Requirement: a shared point counts as overlapping, so the comparison is inclusive",
+      "inputExample": "{\"radius\":5,\"cx\":0,\"cy\":0,\"left\":3,\"bottom\":4,\"right\":10,\"top\":10}",
+      "description": "The nearest point is the corner (3,4), which is exactly five units from the centre.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["closest-point-clamp", "inclusive-bound"]
+    },
+    {
+      "id": "strategy-corner-miss",
+      "title": "The corner is just outside the circle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corner Miss",
+      "derivationTrace": "Strategy: clamp both coordinates, then compare the squared distance with the squared radius",
+      "inputExample": "{\"radius\":5,\"cx\":0,\"cy\":0,\"left\":4,\"bottom\":4,\"right\":10,\"top\":10}",
+      "description": "The nearest corner is (4,4), about 5.66 from the centre. Clamping only one axis would give a wrong answer.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["closest-point-clamp", "distance-check"]
+    },
+    {
+      "id": "req-side-miss",
+      "title": "The rectangle lies entirely to one side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Side Miss",
+      "derivationTrace": "Requirement: the rectangle may be far on one axis while crossing the centre's row",
+      "inputExample": "{\"radius\":2,\"cx\":0,\"cy\":0,\"left\":5,\"bottom\":-1,\"right\":7,\"top\":1}",
+      "description": "The centre's height falls inside the rectangle's vertical range, but the horizontal gap of five is larger than the radius.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["closest-point-clamp", "distance-check"]
+    }
+  ]
+}

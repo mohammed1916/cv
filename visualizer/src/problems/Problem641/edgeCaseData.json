@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem641",
+  "number": "641",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Ring buffer with moving head",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Full Ring",
+    "Empty Ring",
+    "Wrap Around",
+    "Both Ends"
+  ],
+  "cases": [
+    {
+      "id": "req-full-ring",
+      "title": "Insertions stop at capacity",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Ring",
+      "derivationTrace": "Requirement: the deque holds at most k values, so an insert into a full deque must be refused",
+      "inputExample": "{\"k\":2,\"ops\":[[\"insertLast\",1],[\"insertLast\",2],[\"insertFront\",3],[\"isFull\",null],[\"getFront\",null]]}",
+      "description": "The third insert is refused because the ring is already full, and the front must still be the first value.",
+      "testCriteria": "The refused insert returns false, isFull returns true, and getFront returns 1.",
+      "patterns": [
+        "ring-buffer",
+        "capacity-check"
+      ]
+    },
+    {
+      "id": "req-empty-deletes",
+      "title": "Deletes on an empty deque fail",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Ring",
+      "derivationTrace": "Requirement: deleting from an empty deque returns false and leaves the state unchanged",
+      "inputExample": "{\"k\":3,\"ops\":[[\"deleteFront\",null],[\"deleteLast\",null],[\"isEmpty\",null],[\"getRear\",null]]}",
+      "description": "Both deletes have nothing to remove, so neither moves the head or tail. The deque is still empty afterwards.",
+      "testCriteria": "Both deletes return false, isEmpty returns true, and getRear returns the empty-deque sentinel the solver uses, with the state otherwise unchanged.",
+      "patterns": [
+        "ring-buffer",
+        "empty-state"
+      ]
+    },
+    {
+      "id": "strategy-front-wraps-backward",
+      "title": "Inserting at the front moves the head backward around the ring",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap Around",
+      "derivationTrace": "Strategy: the front index steps back by one with wraparound, so the first slot is reached from index zero by moving to the last index",
+      "inputExample": "{\"k\":3,\"ops\":[[\"insertFront\",5],[\"insertFront\",6],[\"getRear\",null],[\"getFront\",null]]}",
+      "description": "Inserting at the front twice on an empty ring of three must place the second value before the first, wrapping the head from slot zero to the last slot.",
+      "testCriteria": "getRear returns 5 and getFront returns 6.",
+      "patterns": [
+        "ring-buffer",
+        "circular-index"
+      ]
+    },
+    {
+      "id": "strategy-both-ends-deletes",
+      "title": "Both ends shrink and grow independently",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both Ends",
+      "derivationTrace": "Strategy: the head and tail indices move in opposite directions, so a delete at one end must not disturb the other",
+      "inputExample": "{\"k\":4,\"ops\":[[\"insertLast\",1],[\"insertLast\",2],[\"insertFront\",0],[\"deleteLast\",null],[\"deleteFront\",null],[\"getFront\",null],[\"getRear\",null]]}",
+      "description": "Three values are added to both ends, then one value is removed from each end, leaving the middle value as both front and rear.",
+      "testCriteria": "After the deletes, getFront and getRear both return 1.",
+      "patterns": [
+        "ring-buffer",
+        "two-ended-queue"
+      ]
+    }
+  ]
+}

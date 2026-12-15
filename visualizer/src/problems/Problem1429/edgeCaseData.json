@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1429",
+  "number": "1429",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Queue with count map",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty query",
+    "Repeats",
+    "Arrival order"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-query",
+      "title": "A query before any add",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty query",
+      "derivationTrace": "Requirement: a query can arrive when nothing has been added yet",
+      "inputExample": "{\"ops\":[[\"first\"]]}",
+      "description": "Asking for a value before anything was added has no candidate, so the answer must be the sentinel.",
+      "testCriteria": "The answer list holds one entry, and it is the no-value sentinel.",
+      "patterns": [
+        "empty-state"
+      ]
+    },
+    {
+      "id": "str-repeat-removed",
+      "title": "A repeated value leaves the candidates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the queue must drop a value once its count passes one",
+      "inputExample": "{\"ops\":[[\"add\",5],[\"add\",5],[\"first\"],[\"add\",2],[\"first\"]]}",
+      "description": "The first value becomes a repeat, so the next query must skip it and report the newer unique value.",
+      "testCriteria": "The first query reports the sentinel; the second reports 2, not 5.",
+      "patterns": [
+        "hash-count",
+        "queue-order"
+      ]
+    },
+    {
+      "id": "str-earliest-wins",
+      "title": "Earliest unique value wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Arrival order",
+      "derivationTrace": "Strategy: order is by first arrival, not by value",
+      "inputExample": "{\"ops\":[[\"add\",9],[\"add\",4],[\"first\"],[\"add\",9],[\"first\"]]}",
+      "description": "Two values are unique at the first query; the earlier arrival must win even though it is larger.",
+      "testCriteria": "The first query reports 9; after 9 repeats, the answer switches to 4.",
+      "patterns": [
+        "queue-order",
+        "hash-count"
+      ]
+    }
+  ]
+}

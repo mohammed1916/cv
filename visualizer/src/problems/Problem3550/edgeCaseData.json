@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3550",
+  "number": "3550",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "First index whose digit sum matches",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "No match",
+    "First match",
+    "Digits"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero matches index zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the digit sum of 0 is 0",
+      "inputExample": "[0,5]",
+      "description": "The very first position can match on the smallest possible value.",
+      "testCriteria": "Index zero is returned at once.",
+      "patterns": [
+        "boundary-index",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No position matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: an answer of -1 must be possible",
+      "inputExample": "[1000,999]",
+      "description": "Neither position has a digit sum equal to its index.",
+      "testCriteria": "The scan finishes and reports no match.",
+      "patterns": [
+        "full-scan-no-hit"
+      ]
+    },
+    {
+      "id": "str-first",
+      "title": "A later match is never reached",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First match",
+      "derivationTrace": "Strategy: stop at the first index that matches",
+      "inputExample": "[10,11,2,3]",
+      "description": "Index 2 matches first, so the later match at index 3 is ignored.",
+      "testCriteria": "The answer is the earliest matching index, not the last.",
+      "patterns": [
+        "early-exit",
+        "first-hit"
+      ]
+    },
+    {
+      "id": "req-digits",
+      "title": "Multi-digit values use every digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digits",
+      "derivationTrace": "Requirement: values run up to 1000",
+      "inputExample": "[5,100,1]",
+      "description": "The digit sum of 100 is 1, so it matches index 1 even though its value is large.",
+      "testCriteria": "The digit sum is computed over all digits, not the number itself.",
+      "patterns": [
+        "digit-sum"
+      ]
+    }
+  ]
+}

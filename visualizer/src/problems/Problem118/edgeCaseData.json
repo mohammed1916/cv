@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem118",
+  "number": "118",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row-by-row construction",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Size",
+    "Edges",
+    "Sum",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-one-row",
+      "title": "One row is just the top 1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Constraint: numRows can be 1",
+      "inputExample": "1",
+      "description": "With one row, the output is only the first row.",
+      "testCriteria": "The output is [[1]].",
+      "patterns": [
+        "base-case",
+        "row-build"
+      ]
+    },
+    {
+      "id": "req-edges",
+      "title": "Each row starts and ends with 1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edges",
+      "derivationTrace": "Constraint: the boundary values are fixed at 1",
+      "inputExample": "4",
+      "description": "The first and last value of every row must be 1 before any interior sum is filled.",
+      "testCriteria": "Every row begins and ends with 1.",
+      "patterns": [
+        "boundary-values",
+        "row-build"
+      ]
+    },
+    {
+      "id": "strat-sum",
+      "title": "Interior cells add the two above",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sum",
+      "derivationTrace": "Each interior entry is row[j-1] + row[j] from the previous row",
+      "inputExample": "5",
+      "description": "The sum rule is applied only to interior positions.",
+      "testCriteria": "Row 4 is [1,4,6,4,1].",
+      "patterns": [
+        "pascal-recurrence",
+        "row-build"
+      ]
+    },
+    {
+      "id": "req-bound",
+      "title": "Input must be within the visual limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Visual limit: numRows is from 1 to 30",
+      "inputExample": "31",
+      "description": "The trace limit is smaller than the official constraint, so 31 must be rejected.",
+      "testCriteria": "The parser returns a message that asks for 1 to 30.",
+      "patterns": [
+        "input-validation"
+      ]
+    }
+  ]
+}

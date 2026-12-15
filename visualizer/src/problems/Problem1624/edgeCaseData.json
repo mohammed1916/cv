@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1624",
+  "number": "1624",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "First-index map and gap scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No repeat",
+    "Adjacent pair",
+    "Repeat at ends",
+    "Inner gap"
+  ],
+  "cases": [
+    {
+      "id": "req-no-repeat",
+      "title": "Every letter appears once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No repeat",
+      "derivationTrace": "Requirement: with no repeated letter there is no pair, so the answer must signal none",
+      "inputExample": "{\"s\":\"abc\"}",
+      "description": "The smallest case where no pair exists.",
+      "testCriteria": "The answer must be the solver's value for no pair, with no gap reported.",
+      "patterns": [
+        "first-last-index",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "strat-adjacent",
+      "title": "Adjacent equal letters give an empty gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent pair",
+      "derivationTrace": "Strategy: two equal letters side by side have zero letters between them",
+      "inputExample": "{\"s\":\"aa\"}",
+      "description": "The gap excludes the endpoints, so adjacent letters give zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "first-last-index",
+        "exclusive-endpoints"
+      ]
+    },
+    {
+      "id": "strat-repeat-ends",
+      "title": "Repeat at the far ends of the string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeat at ends",
+      "derivationTrace": "Strategy: the longest gap can come from the first and last occurrence of one letter",
+      "inputExample": "{\"s\":\"cbzxyc\"}",
+      "description": "The best letter is at both ends, which the scan must keep rather than replacing with later matches.",
+      "testCriteria": "The answer must use the first and last positions of c.",
+      "patterns": [
+        "first-last-index",
+        "first-occurrence"
+      ]
+    },
+    {
+      "id": "strat-inner-gap",
+      "title": "Best gap is inside the string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Inner gap",
+      "derivationTrace": "Strategy: a short repeat near the edge loses to a longer repeat in the middle",
+      "inputExample": "{\"s\":\"abcabxyzb\"}",
+      "description": "Several letters repeat, so the longest gap must be chosen across all of them.",
+      "testCriteria": "The solver must report the largest gap across all repeated letters.",
+      "patterns": [
+        "first-last-index",
+        "max-scan"
+      ]
+    }
+  ]
+}

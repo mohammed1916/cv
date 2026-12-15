@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1717",
+  "number": "1717",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy stack pass, higher pair first",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal scores",
+    "Nested pairs",
+    "No pairs",
+    "Greedy order"
+  ],
+  "cases": [
+    {
+      "id": "strat-1",
+      "title": "Equal pair values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal scores",
+      "derivationTrace": "Strategy: when x equals y, which pair is removed first must not change the total",
+      "inputExample": "{\"s\":\"abab\",\"x\":3,\"y\":3}",
+      "description": "Both pairs are worth the same, so the order of the two passes is a tie.",
+      "testCriteria": "The score must be the same whichever pass runs first.",
+      "patterns": [
+        "greedy-order",
+        "stack-matching"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Higher pair must be taken first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy order",
+      "derivationTrace": "Strategy: the stack removes the more valuable pair in the first pass so it gets priority",
+      "inputExample": "{\"s\":\"aabbba\",\"x\":2,\"y\":9}",
+      "description": "The pair ba is worth more here, and removing ab first would waste letters that could form ba.",
+      "testCriteria": "The total must come from taking the ba pairs in the first pass, not from the reverse order.",
+      "patterns": [
+        "greedy-order",
+        "stack-matching"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Nested letters form pairs in turn",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested pairs",
+      "derivationTrace": "Requirement: removal may create new adjacent pairs, so a stack must see the exposed letters",
+      "inputExample": "{\"s\":\"aaabbb\",\"x\":4,\"y\":2}",
+      "description": "After the inner ab is removed, the outer letters become adjacent and form another pair.",
+      "testCriteria": "The solver must count the exposed pair; a single left to right scan without a stack would miss it.",
+      "patterns": [
+        "stack-matching",
+        "nested-removal"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "No removable pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No pairs",
+      "derivationTrace": "Requirement: when the string has only one letter, the score is zero",
+      "inputExample": "{\"s\":\"aaaa\",\"x\":9,\"y\":1}",
+      "description": "The string holds no ab or ba, so no points are available.",
+      "testCriteria": "The solver must report no points, since no removal is possible.",
+      "patterns": [
+        "stack-matching",
+        "empty-result"
+      ]
+    }
+  ]
+}

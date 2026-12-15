@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem259",
+  "number": "259",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and two pointers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Too Few Values",
+    "Negative Values",
+    "Duplicates",
+    "Block Count"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Fewer than three values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too Few Values",
+      "derivationTrace": "Requirement: a triple needs three different indices",
+      "inputExample": "[[1,2],5]",
+      "description": "With two values there is no triple, so the count must be zero without entering the loop.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "base-case",
+        "sort-then-scan"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values can make small sums",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Values",
+      "derivationTrace": "Requirement: negative numbers can lower a sum far below the target",
+      "inputExample": "[[-3,-1,0,2],1]",
+      "description": "Several triples have sums below the target because of negative values. Only strictly smaller sums count.",
+      "testCriteria": "Triples whose sum equals the target are not counted, and the boundary is strict.",
+      "patterns": [
+        "two-pointers",
+        "sort-then-scan"
+      ]
+    },
+    {
+      "id": "req-dupes",
+      "title": "Equal values all count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: indices are distinct even when values are equal, so every index triple counts",
+      "inputExample": "[[2,2,2,2],7]",
+      "description": "Four equal values make four index triples, all with the same sum below the target.",
+      "testCriteria": "Each index triple is counted separately, not each distinct value triple.",
+      "patterns": [
+        "two-pointers",
+        "duplicate-values"
+      ]
+    },
+    {
+      "id": "strat-block",
+      "title": "A passing left adds a whole block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Block Count",
+      "derivationTrace": "Strategy: when the sum is below target, every right index up to the current one also works with this left index",
+      "inputExample": "[[5,1,4,2],8]",
+      "description": "The values are unsorted on purpose. Sorting first lets one passing pair add a whole block of valid triples at once.",
+      "testCriteria": "Exactly one valid triple exists after sorting, so the block counting must not double count.",
+      "patterns": [
+        "two-pointers",
+        "block-counting"
+      ]
+    }
+  ]
+}

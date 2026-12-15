@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2967",
+  "number": "2967",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Median-adjacent palindrome target",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Even count",
+    "Nearest palindrome to median",
+    "Already palindromic",
+    "Large spread"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a single value is its own target when it is a palindrome",
+      "inputExample": "{\"nums\":[1]}",
+      "description": "A one-element array needs no change for the value one.",
+      "testCriteria": "The solver must return zero cost.",
+      "patterns": [
+        "median-target"
+      ]
+    },
+    {
+      "id": "req-even-count",
+      "title": "Even number of values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Even count",
+      "derivationTrace": "Requirement: with an even length the median sits between two values, so the target may be either side",
+      "inputExample": "{\"nums\":[2,4]}",
+      "description": "Two middle choices exist, and the solver must compare their palindrome neighbours.",
+      "testCriteria": "The solver must choose the cheaper palindrome.",
+      "patterns": [
+        "median-target",
+        "palindrome-neighbour"
+      ]
+    },
+    {
+      "id": "str-nearest-palindrome",
+      "title": "Nearest palindrome is not the median itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nearest palindrome to median",
+      "derivationTrace": "Strategy: the best target is a palindrome close to the median, not the median when it is not a palindrome",
+      "inputExample": "{\"nums\":[4,20,50]}",
+      "description": "The median is 20, which is not a palindrome, so the solver must search palindromes around it.",
+      "testCriteria": "The solver must find the nearest palindrome on the cheaper side.",
+      "patterns": [
+        "median-target",
+        "palindrome-neighbour"
+      ]
+    },
+    {
+      "id": "req-already-palindromic",
+      "title": "Array of palindromes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already palindromic",
+      "derivationTrace": "Requirement: when the median is already a palindrome and all values are equal to it, the cost is zero",
+      "inputExample": "{\"nums\":[1,2,1]}",
+      "description": "The median value two is itself a palindrome, but the other values differ, so the cost is nonzero.",
+      "testCriteria": "The solver must compute the cost against the palindromic median.",
+      "patterns": [
+        "median-target"
+      ]
+    },
+    {
+      "id": "req-large-spread",
+      "title": "Values far apart",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large spread",
+      "derivationTrace": "Requirement: values can range from one to one thousand, so the cost can be large",
+      "inputExample": "{\"nums\":[1,1000,100]}",
+      "description": "The values are spread across the allowed range, so the palindrome target must be chosen carefully.",
+      "testCriteria": "The solver must handle the largest value without losing precision.",
+      "patterns": [
+        "median-target",
+        "bounded-input"
+      ]
+    }
+  ]
+}

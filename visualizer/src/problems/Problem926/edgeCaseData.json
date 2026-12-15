@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem926",
+  "number": "926",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix cost sweep with split point",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already monotone",
+    "All zeros",
+    "One descent"
+  ],
+  "cases": [
+    {
+      "id": "str-split",
+      "title": "Each zero chooses to flip or to keep the prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One descent",
+      "derivationTrace": "A single split point moves across the string and keeps the cheaper cost.",
+      "inputExample": "\"1100\"",
+      "description": "Shows the running cost of flipping earlier ones versus the current zero.",
+      "testCriteria": "Final cost equals the minimum over all split points.",
+      "patterns": [
+        "dp-prefix-cost",
+        "split-point"
+      ]
+    },
+    {
+      "id": "req-monotone",
+      "title": "A string already in order needs no flips",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already monotone",
+      "derivationTrace": "The cost stays at zero because every zero precedes every one.",
+      "inputExample": "\"000111\"",
+      "description": "Checks the visual does not flip anything for an ordered string.",
+      "testCriteria": "Result is zero.",
+      "patterns": [
+        "dp-prefix-cost"
+      ]
+    },
+    {
+      "id": "req-no-ones",
+      "title": "A string without ones needs no flips",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All zeros",
+      "derivationTrace": "With no ones there is nothing that could come before a zero, so the cost is zero.",
+      "inputExample": "\"0000\"",
+      "description": "Confirms the cost counter never grows without ones.",
+      "testCriteria": "Result is zero.",
+      "patterns": [
+        "dp-prefix-cost"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem804",
+  "number": "804",
+  "approaches": [
+    { "id": "main", "name": "Set of encoded strings", "isMain": true }
+  ],
+  "tags": ["Collisions", "Duplicates", "Single letters"],
+  "cases": [
+    {
+      "id": "req-different-words-same-code",
+      "title": "Different words can encode to the same string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Collisions",
+      "derivationTrace": "Requirement: the count is of distinct encoded strings, not of distinct words",
+      "inputExample": "[\"ee\",\"i\"]",
+      "description": "Two different letter sequences produce the same dots, so they count as one transformation.",
+      "testCriteria": "The solver must return one.",
+      "patterns": ["morse-collision", "set-distinct"]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "A single one-letter word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letters",
+      "derivationTrace": "Requirement: words may be one letter long, and the encoding must still produce a non-empty string",
+      "inputExample": "[\"a\"]",
+      "description": "One letter encodes to one short Morse string.",
+      "testCriteria": "The solver must return one.",
+      "patterns": ["single-letter-words"]
+    },
+    {
+      "id": "req-repeated-word",
+      "title": "A repeated word is counted once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the same word always gives the same string, so repeats add nothing new",
+      "inputExample": "[\"abc\",\"abc\"]",
+      "description": "The same word appears twice and produces one repeated encoding.",
+      "testCriteria": "The solver must return one, not two.",
+      "patterns": ["duplicate-words", "set-distinct"]
+    },
+    {
+      "id": "strategy-prefix-collision",
+      "title": "A two-letter word can match a one-letter word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Collisions",
+      "derivationTrace": "Strategy: concatenating codes can make a longer word look like a shorter one, so the set must hold the joined strings",
+      "inputExample": "[\"et\",\"a\"]",
+      "description": "The codes of the first word, joined, match the code of the second word exactly.",
+      "testCriteria": "The solver must count these as one distinct string, showing the encoding is compared as a whole.",
+      "patterns": ["concatenation-collision", "set-distinct"]
+    }
+  ]
+}

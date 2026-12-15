@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4029",
+  "number": "4029",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bitmask DP over served subsets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Arrival",
+    "Order",
+    "Floor"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A lone request needs no extension step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: at least one request, so the smallest subset is one request",
+      "inputExample": "{\"start\":0,\"requests\":[[0,0]]}",
+      "description": "The request sits on the start floor and arrives at time zero, so the only state is reached immediately.",
+      "testCriteria": "Shows a single seeded state and no extension step.",
+      "patterns": [
+        "bitmask-subset",
+        "single-item-base"
+      ]
+    },
+    {
+      "id": "req-wait",
+      "title": "Arrival time can dominate travel time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Arrival",
+      "derivationTrace": "Requirement: each request has an arrival time that the elevator may need to wait for",
+      "inputExample": "{\"start\":2,\"requests\":[[9,2],[0,4]]}",
+      "description": "The first request cannot be served before its arrival even though the elevator is already close.",
+      "testCriteria": "Seed time for the late request equals its arrival, not its travel distance.",
+      "patterns": [
+        "max-of-arrival-and-travel",
+        "bitmask-subset"
+      ]
+    },
+    {
+      "id": "req-floor-extremes",
+      "title": "Both floor limits at maximum size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Floor",
+      "derivationTrace": "Requirement: floors range from 0 to 20 and up to six requests",
+      "inputExample": "{\"start\":20,\"requests\":[[0,0],[1,20],[2,0],[3,20],[4,0],[5,20]]}",
+      "description": "Alternating extreme floors force long trips between consecutive requests and exercise the full mask.",
+      "testCriteria": "Handles six requests and reports the state for the full mask without overflow.",
+      "patterns": [
+        "bitmask-subset",
+        "boundary-size"
+      ]
+    },
+    {
+      "id": "strat-keep-min",
+      "title": "Keep the earlier arrival for the same mask and last request",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: two predecessor paths can reach the same mask and last request at different times",
+      "inputExample": "{\"start\":3,\"requests\":[[4,1],[4,5],[6,3]]}",
+      "description": "Several orders serve the same set of requests; the DP must keep only the earliest finish for each (subset, last request) pair.",
+      "testCriteria": "The keep step retains the smaller time whenever two candidates collide.",
+      "patterns": [
+        "bitmask-subset",
+        "keep-minimum-state"
+      ]
+    }
+  ]
+}

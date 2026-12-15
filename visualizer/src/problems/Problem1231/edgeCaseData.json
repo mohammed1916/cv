@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1231",
+  "number": "1231",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on answer",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Cuts",
+    "Minimum Piece",
+    "Tail Merge",
+    "Zero Sweetness"
+  ],
+  "cases": [
+    {
+      "id": "req-no-cut",
+      "title": "No cuts means one piece",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Cuts",
+      "derivationTrace": "Requirement: k = 0 leaves a single piece holding every bar",
+      "inputExample": "{\"sweetness\":[4,9,2],\"k\":0}",
+      "description": "The minimum piece is the whole sum.",
+      "testCriteria": "The answer is 15.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal bars split evenly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Piece",
+      "derivationTrace": "Requirement: k + 1 pieces of equal sum are the best possible split",
+      "inputExample": "{\"sweetness\":[5,5,5,5],\"k\":3}",
+      "description": "Four equal bars cut into four pieces leave each piece as its own sum.",
+      "testCriteria": "The answer is 5.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-tail",
+      "title": "The leftover tail merges into the last piece",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tail Merge",
+      "derivationTrace": "The greedy scan closes a piece only when it reaches the candidate; leftover bars merge into the last piece",
+      "inputExample": "{\"sweetness\":[1,2,3,10],\"k\":2}",
+      "description": "A candidate of 4 fails because the first pieces absorb the small bars, so the search has to go lower.",
+      "testCriteria": "The answer is 3.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-zero",
+      "title": "Zero sweetness always passes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Sweetness",
+      "derivationTrace": "With candidate 0 every bar closes a piece, so the feasibility check accepts",
+      "inputExample": "{\"sweetness\":[0,0,0],\"k\":1}",
+      "description": "Every bar is a valid piece, so the binary search range collapses to zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    }
+  ]
+}

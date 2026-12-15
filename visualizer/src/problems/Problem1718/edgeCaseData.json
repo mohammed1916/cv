@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1718",
+  "number": "1718",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking, largest value first",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest n",
+    "Value one",
+    "Backtrack",
+    "Largest n"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Single value sequence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest n",
+      "derivationTrace": "Requirement: n equals 1 gives a sequence of length 1 with no pair",
+      "inputExample": "{\"n\":1}",
+      "description": "The only value is one, which occupies one slot.",
+      "testCriteria": "The sequence must hold just the value 1.",
+      "patterns": [
+        "backtracking",
+        "fixed-size-fill"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "A greedy choice needs an undo",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backtrack",
+      "derivationTrace": "Strategy: placing the largest value can leave a gap that no later value fills, so the search must retreat",
+      "inputExample": "{\"n\":4}",
+      "description": "Some early large placements block later slots, which forces the search to clear them and try smaller values.",
+      "testCriteria": "The trace should show at least one undo if the chosen placement fails; the final sequence must place each value twice, except one, at exact distance.",
+      "patterns": [
+        "backtracking",
+        "undo-on-failure"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Value one sits in a single slot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Value one",
+      "derivationTrace": "Strategy: value one has no second copy, so its placement must not reserve a second cell",
+      "inputExample": "{\"n\":3}",
+      "description": "Value one occupies only one position, while every other value uses two positions at distance k.",
+      "testCriteria": "The solver must not write a second 1 in the sequence.",
+      "patterns": [
+        "backtracking",
+        "single-cell-value"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Largest allowed n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest n",
+      "derivationTrace": "Requirement: n goes up to 10, so the sequence has 19 slots",
+      "inputExample": "{\"n\":10}",
+      "description": "The largest supported size exercises the full backtracking search.",
+      "testCriteria": "The sequence must have length 19 and every value must sit at its required distance.",
+      "patterns": [
+        "backtracking",
+        "fixed-size-fill"
+      ]
+    }
+  ]
+}

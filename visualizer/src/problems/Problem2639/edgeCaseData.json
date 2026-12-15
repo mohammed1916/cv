@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2639",
+  "number": "2639",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Column-wise maximum of text lengths",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sign",
+    "Single cell",
+    "Magnitude",
+    "Column max"
+  ],
+  "cases": [
+    {
+      "id": "req-sign",
+      "title": "Minus sign counts toward width",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sign",
+      "derivationTrace": "Requirement: the text length includes a leading minus sign",
+      "inputExample": "{\"grid\":[[-1,20],[3,-456]]}",
+      "description": "Negative values that are longer as text than their positive counterparts.",
+      "testCriteria": "The width of each column must include the minus sign.",
+      "patterns": [
+        "text-length",
+        "sign-counted"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a one-cell grid has one column whose width is that cell text",
+      "inputExample": "{\"grid\":[[7]]}",
+      "description": "The smallest grid.",
+      "testCriteria": "The output must be a single width matching the text of the one cell.",
+      "patterns": [
+        "single-cell"
+      ]
+    },
+    {
+      "id": "req-magnitude",
+      "title": "Largest values in the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Magnitude",
+      "derivationTrace": "Requirement: values reach ten to the ninth in size, so text can be ten characters long",
+      "inputExample": "{\"grid\":[[0,1000000000],[-1000000000,5]]}",
+      "description": "Extreme values in both signs and a zero.",
+      "testCriteria": "Each width must reflect the longest text in its column, including the full-length extremes.",
+      "patterns": [
+        "large-values",
+        "text-width"
+      ]
+    },
+    {
+      "id": "strategy-column",
+      "title": "Each column keeps its own maximum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Column max",
+      "derivationTrace": "Strategy: a single pass keeps one running maximum per column across all rows",
+      "inputExample": "{\"grid\":[[1,22,333],[4444,5,66]]}",
+      "description": "Columns whose widest entry appears in different rows.",
+      "testCriteria": "Each column width must come from its own widest cell, not from the row it appears in.",
+      "patterns": [
+        "column-maximum",
+        "single-pass"
+      ]
+    }
+  ]
+}

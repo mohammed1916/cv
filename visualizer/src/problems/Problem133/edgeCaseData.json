@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem133",
+  "number": "133",
+  "approaches": [
+    {
+      "id": "dfs",
+      "name": "Depth-first with map",
+      "isMain": true
+    },
+    {
+      "id": "bfs",
+      "name": "Breadth-first with map",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Cycle back to start",
+    "Shared neighbour",
+    "Deep chain",
+    "Star hub"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A node with no neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a node with no neighbours",
+      "inputExample": "{\"adj_list\": [[]]}",
+      "description": "One node and no edges. The clone must be a separate node.",
+      "testCriteria": "The result is one new node with an empty neighbour list, and it must not be the original object.",
+      "patterns": [
+        "copy-map-of-originals"
+      ]
+    },
+    {
+      "id": "req-cycle",
+      "title": "Two nodes that point at each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle back to start",
+      "derivationTrace": "Requirement: two nodes that point at each other",
+      "inputExample": "{\"adj_list\": [[2],[1]]}",
+      "description": "Each node lists the other, so a naive copy would recurse forever.",
+      "testCriteria": "The clone of node 1 must point to the clone of node 2, which points back to the clone of node 1, with no duplicate copies.",
+      "patterns": [
+        "copy-map-of-originals",
+        "graph-cycle-guard"
+      ]
+    },
+    {
+      "id": "req-shared",
+      "title": "Each node is reached from several parents",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared neighbour",
+      "derivationTrace": "Requirement: each node is reached from several parents",
+      "inputExample": "{\"adj_list\": [[2,3],[1,3],[1,2]]}",
+      "description": "A triangle gives each node two parents, so a node must not be copied once per parent.",
+      "testCriteria": "Every clone appears exactly once and is shared by all its parents.",
+      "patterns": [
+        "copy-map-of-originals"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "A long chain is followed to its end",
+      "origin": "strategy",
+      "approach": "dfs",
+      "tag": "Deep chain",
+      "derivationTrace": "Strategy: recurse into each unvisited neighbour, storing copies in a map",
+      "inputExample": "{\"adj_list\": [[2],[1,3],[2,4],[3]]}",
+      "description": "Depth-first search follows the chain as far as it goes before returning.",
+      "testCriteria": "The cloned chain must keep the same order and end, with every link duplicated.",
+      "patterns": [
+        "copy-map-of-originals",
+        "graph-cycle-guard"
+      ]
+    },
+    {
+      "id": "strat-hub",
+      "title": "A hub with many leaves",
+      "origin": "strategy",
+      "approach": "bfs",
+      "tag": "Star hub",
+      "derivationTrace": "Strategy: queue unseen nodes, creating a copy when each is first met",
+      "inputExample": "{\"adj_list\": [[2,3,4],[1],[1],[1]]}",
+      "description": "Breadth-first search creates all the leaves from the hub before exploring any leaf deeper.",
+      "testCriteria": "The hub clone must link to three distinct leaf clones, and each leaf must link back to the hub clone only.",
+      "patterns": [
+        "copy-map-of-originals"
+      ]
+    }
+  ]
+}

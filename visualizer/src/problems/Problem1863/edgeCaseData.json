@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1863",
+  "number": "1863",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bit OR times half the subsets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Single Value",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "strat-bit-presence",
+      "title": "Duplicates do not add extra bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "OR identifies contributing bits once",
+      "inputExample": "[3,3]",
+      "description": "Two equal values contribute the same bits, so OR-ing them should not change the bit set.",
+      "testCriteria": "The total must reflect the bits present once, multiplied by the half-count factor, rather than counting duplicates as extra bits.",
+      "patterns": [
+        "bit-presence-or"
+      ]
+    },
+    {
+      "id": "strat-half-factor",
+      "title": "A single value appears in half the subsets",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Value",
+      "derivationTrace": "Each present bit appears in half of 2^n subsets",
+      "inputExample": "[5]",
+      "description": "With one element, the empty subset contributes zero and the one-element subset contributes the value itself.",
+      "testCriteria": "The total must equal the value, showing that each bit appears in exactly half of the subsets.",
+      "patterns": [
+        "bit-presence-or",
+        "subset-counting"
+      ]
+    },
+    {
+      "id": "req-all-zero",
+      "title": "Zeros contribute nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: no present bits means no contribution",
+      "inputExample": "[0,0,0]",
+      "description": "No bit is present in any value, so no subset XOR can be nonzero.",
+      "testCriteria": "The total must be zero.",
+      "patterns": [
+        "bit-presence-or"
+      ]
+    }
+  ]
+}

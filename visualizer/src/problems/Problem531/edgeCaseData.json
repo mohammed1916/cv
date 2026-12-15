@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem531",
+  "number": "531",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row and column counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Counts",
+    "Shape",
+    "Lonely"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "One black pixel alone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape",
+      "derivationTrace": "Requirement: the picture is non-empty",
+      "inputExample": "[[\"B\"]]",
+      "description": "The smallest picture: a single black pixel is trivially alone in its row and column.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "line-count"
+      ]
+    },
+    {
+      "id": "req-all-white",
+      "title": "No black pixels",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape",
+      "derivationTrace": "Requirement: the answer counts black pixels only",
+      "inputExample": "[[\"W\",\"W\"],[\"W\",\"W\"]]",
+      "description": "With no black pixel there is nothing to count.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "line-count"
+      ]
+    },
+    {
+      "id": "strat-shared-line",
+      "title": "Two blacks share a row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Counts",
+      "derivationTrace": "Strategy: count blacks per row and per column, then test each black pixel",
+      "inputExample": "[[\"B\",\"B\"],[\"B\",\"W\"]]",
+      "description": "A black pixel that shares its row or column with another black pixel must not count.",
+      "testCriteria": "The answer is 0 because every black pixel has a black neighbour in its row or column.",
+      "patterns": [
+        "line-count",
+        "row-col-counts"
+      ]
+    },
+    {
+      "id": "strat-rectangle",
+      "title": "A non-square picture",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lonely",
+      "derivationTrace": "Strategy: row counts indexed by row, column counts indexed by column",
+      "inputExample": "[[\"W\",\"B\",\"W\"],[\"W\",\"W\",\"W\"],[\"B\",\"W\",\"W\"]]",
+      "description": "A rectangle that is not square checks that rows and columns are indexed separately.",
+      "testCriteria": "The answer is 2, the pixels at (0,1) and (2,0).",
+      "patterns": [
+        "row-col-counts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem302",
+  "number": "302",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Four binary searches from the known pixel",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Connectivity",
+    "Edge Search",
+    "Known Pixel"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "req-single",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge Search",
+      "derivationTrace": "Requirement: a one-pixel image has a rectangle of exactly that pixel",
+      "inputExample": "{\"image\":[\"1\"],\"x\":0,\"y\":0}",
+      "description": "The known pixel is the only black one, so all four edges coincide with it.",
+      "testCriteria": "The rectangle is the single cell.",
+      "patterns": [
+        "boundary-check",
+        "edge-search"
+      ]
+    },
+    {
+      "id": "strat-edge",
+      "title": "strat-edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edge Search",
+      "derivationTrace": "Strategy: a binary search needs a black column or row to test the boundary",
+      "inputExample": "{\"image\":[\"0110\",\"0110\"],\"x\":0,\"y\":1}",
+      "description": "The black columns are contiguous and include the known pixel. Each edge search must probe whether a column still contains black pixels.",
+      "testCriteria": "The rectangle covers columns 1 and 2 and both rows.",
+      "patterns": [
+        "edge-search",
+        "column-probe"
+      ]
+    },
+    {
+      "id": "strat-off-centre",
+      "title": "strat-off-centre",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Known Pixel",
+      "derivationTrace": "Strategy: the known pixel need not be an extreme of the shape",
+      "inputExample": "{\"image\":[\"0010\",\"0111\",\"0010\"],\"x\":1,\"y\":1}",
+      "description": "The known pixel sits inside the shape, so searches must extend left, right, up and down from it rather than assume it is a corner.",
+      "testCriteria": "The rectangle spans all rows and columns 1 to 3.",
+      "patterns": [
+        "known-pixel-search",
+        "edge-search"
+      ]
+    },
+    {
+      "id": "req-l-shape",
+      "title": "req-l-shape",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Connectivity",
+      "derivationTrace": "Requirement: black pixels are connected, so the shape can be an L",
+      "inputExample": "{\"image\":[\"0000\",\"1100\",\"1000\"],\"x\":2,\"y\":0}",
+      "description": "The shape is connected but not a rectangle. The bounding box must still enclose every black pixel.",
+      "testCriteria": "The rectangle covers rows 1 to 2 and columns 0 to 1.",
+      "patterns": [
+        "connectivity-contiguous",
+        "edge-search"
+      ]
+    }
+  ]
+}

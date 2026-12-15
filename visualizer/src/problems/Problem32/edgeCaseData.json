@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem32",
+  "number": "32",
+  "approaches": [
+    {
+      "id": "index-stack",
+      "name": "Index stack",
+      "isMain": true
+    },
+    {
+      "id": "substring-check",
+      "name": "Check every substring",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Unmatched",
+    "Nesting",
+    "Base"
+  ],
+  "cases": [
+    {
+      "id": "req-unmatched",
+      "title": "Only unmatched brackets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unmatched",
+      "derivationTrace": "Requirement: a valid span needs an opening bracket before its closing bracket",
+      "inputExample": "\"))((\"",
+      "description": "Every closing bracket appears before any opening bracket, so nothing can be matched.",
+      "testCriteria": "The answer is zero, and each closing bracket is shown as a new base.",
+      "patterns": [
+        "unmatched-base"
+      ]
+    },
+    {
+      "id": "req-gap",
+      "title": "Adjacent pairs join into one span",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nesting",
+      "derivationTrace": "Requirement: two valid pairs next to each other form one longer valid substring",
+      "inputExample": "\"((()()\"",
+      "description": "Two matched pairs sit side by side and touch, so they form one longer span that the gap measure must include.",
+      "testCriteria": "The answer covers the joined pairs, and the measured gap runs from the base to the newest index.",
+      "patterns": [
+        "stack-gap-measure"
+      ]
+    },
+    {
+      "id": "req-open-left",
+      "title": "A leftover opening bracket does not hide earlier spans",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base",
+      "derivationTrace": "Requirement: an unmatched opening bracket is not a valid span and must not reset earlier spans",
+      "inputExample": "\"()(()\"",
+      "description": "An opening bracket near the end stays unmatched, but the pair before it is still a valid span.",
+      "testCriteria": "The answer is the longest valid span, and the leftover opening bracket remains on the stack without ending the count.",
+      "patterns": [
+        "stack-base-reset"
+      ]
+    },
+    {
+      "id": "strat-inner-pop",
+      "title": "The outer base survives inner pops",
+      "origin": "strategy",
+      "approach": "index-stack",
+      "tag": "Nesting",
+      "derivationTrace": "Strategy: a pop reveals the index below it, and the span is measured from that index",
+      "inputExample": "\"()(())\"",
+      "description": "An inner pair is popped while the outer base stays on the stack, so the full span is measured from that base.",
+      "testCriteria": "The answer covers the whole string, and the final span is measured from the base index rather than the last pop.",
+      "patterns": [
+        "index-stack",
+        "stack-gap-measure"
+      ]
+    }
+  ]
+}

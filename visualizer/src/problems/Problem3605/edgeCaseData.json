@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3605",
+  "number": "3605",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the limit with a gcd table and greedy edits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Budget",
+    "Tight",
+    "No edits"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value-gcd-one",
+      "title": "A single value of one is never stable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a stable window needs gcd at least two, and a single one has gcd one",
+      "inputExample": "{\"nums\":[1],\"maxC\":0}",
+      "description": "The only window has gcd one, so no edit is needed and the limit can drop to zero.",
+      "testCriteria": "The result must be the smallest limit with no edits needed, and the trace must show the window failing the gcd test.",
+      "patterns": [
+        "gcd-one-never-stable"
+      ]
+    },
+    {
+      "id": "req-single-value-needs-edit",
+      "title": "A single stable value needs its one edit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: a single value of six is stable, and with no budget the limit must grow to include it",
+      "inputExample": "{\"nums\":[6],\"maxC\":0}",
+      "description": "The window of length one has gcd six, so zero edits cannot fix it and the limit moves up.",
+      "testCriteria": "The search must reject the smaller limit because the required edit exceeds the budget.",
+      "patterns": [
+        "budget-forces-larger-limit"
+      ]
+    },
+    {
+      "id": "strat-budget-spend",
+      "title": "Spending the budget lowers the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Budget",
+      "derivationTrace": "Strategy: each edit breaks every window through its index, so the greedy choice places edits at the right end of a stable window",
+      "inputExample": "{\"nums\":[4,6,9,3],\"maxC\":1}",
+      "description": "One well-placed edit can split the stable run, and the search must find the limit at which exactly one edit suffices.",
+      "testCriteria": "The edited index shown must be the right end of a stable window and the limit must reflect the one allowed edit.",
+      "patterns": [
+        "greedy-right-edit",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "strat-gcd-across-stretch",
+      "title": "A stable stretch longer than its parts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tight",
+      "derivationTrace": "Strategy: the gcd of a window can stay at least two even when neighbouring pairs do not share the same factor, so the sparse table must cover the whole window",
+      "inputExample": "{\"nums\":[2,4,3,6,6,9],\"maxC\":2}",
+      "description": "Adjacent pairs may not share a factor while the full window does, so a pair-only check would give a wrong answer.",
+      "testCriteria": "The window gcd read from the table must match the gcd of the whole window, not just its first two values.",
+      "patterns": [
+        "sparse-table-gcd"
+      ]
+    },
+    {
+      "id": "strat-no-edits-needed",
+      "title": "Coprime neighbourhoods need no edits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No edits",
+      "derivationTrace": "Strategy: when every window already has gcd one, the greedy pass finds nothing to replace",
+      "inputExample": "{\"nums\":[2,3,5],\"maxC\":0}",
+      "description": "The prime values never share a factor across the windows, so the edit count stays at zero.",
+      "testCriteria": "The edit count shown must be zero and the result must come from the first valid probe.",
+      "patterns": [
+        "no-edit-path"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2613",
+  "number": "2613",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by x and two Fenwick trees on x plus y and x minus y",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum",
+    "Vertical",
+    "Diagonal"
+  ],
+  "cases": [
+    {
+      "id": "req-two-points",
+      "title": "Smallest legal input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: the visualization needs at least two points to form a pair",
+      "inputExample": "{\"nums1\":[1,4],\"nums2\":[2,-3]}",
+      "description": "The smallest input is exactly one pair, so the comparison is the only step.",
+      "testCriteria": "The visual must show a single pair being compared.",
+      "patterns": [
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "req-same-x",
+      "title": "Points sharing an x value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Vertical",
+      "derivationTrace": "Requirement: several points can share the same x coordinate, which affects the sort order",
+      "inputExample": "{\"nums1\":[3,3,3],\"nums2\":[-1,4,0]}",
+      "description": "Equal x values are ordered by index, so the sweep must handle ties in the first key.",
+      "testCriteria": "The visual must show the index tie-break at equal x.",
+      "patterns": [
+        "sort-sweep",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "str-diagonal-keys",
+      "title": "Diagonal keys across both trees",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal",
+      "derivationTrace": "Strategy: the x plus y and x minus y keys decide which earlier point is closest in each direction",
+      "inputExample": "{\"nums1\":[0,1,2,-2],\"nums2\":[0,1,2,-2]}",
+      "description": "Points on a diagonal produce extreme keys in one tree, so the query must find them in logarithmic steps.",
+      "testCriteria": "The solver must show the query and insert order for both trees.",
+      "patterns": [
+        "fenwick-prefix-max",
+        "sort-sweep"
+      ]
+    }
+  ]
+}

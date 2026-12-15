@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1127",
+  "number": "1127",
+  "approaches": [
+    { "id": "main", "name": "Join and group in SQL", "isMain": true }
+  ],
+  "tags": ["Both Platforms", "Zero Days", "Single Platform"],
+  "cases": [
+    {
+      "id": "req-both-platforms",
+      "title": "A user who buys on both platforms on one day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Both Platforms",
+      "derivationTrace": "Requirement: a user-day that uses both platforms belongs to the both category, not to either single platform",
+      "inputExample": "{\"spending\":[{\"user_id\":1,\"spend_date\":\"2024-03-01\",\"platform\":\"mobile\",\"amount\":10},{\"user_id\":1,\"spend_date\":\"2024-03-01\",\"platform\":\"desktop\",\"amount\":5}]}",
+      "description": "User 1 spends on both platforms on the same day. The row must be counted once in the both category with the combined amount.",
+      "testCriteria": "On 2024-03-01 the both category has total amount 15 and one user.",
+      "patterns": ["category-classification", "zero-fill"]
+    },
+    {
+      "id": "req-zero-fill",
+      "title": "A category with no purchases on a date",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Days",
+      "derivationTrace": "Requirement: every date and category pair appears, so an empty category shows zero",
+      "inputExample": "{\"spending\":[{\"user_id\":2,\"spend_date\":\"2024-03-02\",\"platform\":\"mobile\",\"amount\":7},{\"user_id\":3,\"spend_date\":\"2024-03-03\",\"platform\":\"desktop\",\"amount\":4}]}",
+      "description": "On 2024-03-02 nobody buys on desktop. That pair must still appear with zero amount and zero users rather than being dropped.",
+      "testCriteria": "On 2024-03-02 the desktop category shows total amount 0 and 0 users.",
+      "patterns": ["category-classification", "zero-fill"]
+    },
+    {
+      "id": "strat-same-platform-sum",
+      "title": "Several purchases on one platform in one day",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Platform",
+      "derivationTrace": "Strategy: the rows are first summed per user and day, then the user is counted once in their category",
+      "inputExample": "{\"spending\":[{\"user_id\":4,\"spend_date\":\"2024-03-04\",\"platform\":\"mobile\",\"amount\":3},{\"user_id\":4,\"spend_date\":\"2024-03-04\",\"platform\":\"mobile\",\"amount\":6}]}",
+      "description": "User 4 makes two mobile purchases on one day. They should add to one amount and count as one user in the mobile category.",
+      "testCriteria": "On 2024-03-04 the mobile category shows total amount 9 and one user.",
+      "patterns": ["category-classification", "group-then-count"]
+    }
+  ]
+}

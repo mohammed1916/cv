@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2870",
+  "number": "2870",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count occurrences, group by three",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Singleton",
+    "Remainder",
+    "Pairs"
+  ],
+  "cases": [
+    {
+      "id": "req-singleton",
+      "title": "A value that appears once makes the task impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Singleton",
+      "derivationTrace": "Requirement: an operation removes two or three equal values, so a lone value cannot be removed",
+      "inputExample": "[4,4,6,6,6,9]",
+      "description": "The value 9 appears once, so no grouping can remove it and the answer must signal impossibility.",
+      "testCriteria": "The solver must return -1 as soon as a count of 1 appears.",
+      "patterns": [
+        "count-map",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "strat-remainder-four",
+      "title": "Four copies need two groups of two",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder",
+      "derivationTrace": "Strategy: ceil(count / 3) groups; a count of four leaves a remainder that needs a pair",
+      "inputExample": "[5,5,5,5]",
+      "description": "Taking three leaves one copy, which is invalid, so the split must be two pairs.",
+      "testCriteria": "The per-value cost must be 2 for four copies, not 1 plus a leftover.",
+      "patterns": [
+        "count-map",
+        "ceil-groups"
+      ]
+    },
+    {
+      "id": "strat-exact-triple",
+      "title": "Exact multiples of three and mixed remainders",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder",
+      "derivationTrace": "Strategy: a count of 3 costs 1, a count of 5 costs 2 (three plus two)",
+      "inputExample": "[7,7,7,8,8,8,8,8]",
+      "description": "One value forms a single triple while the other needs a triple and a pair.",
+      "testCriteria": "The total must add the group costs for both values.",
+      "patterns": [
+        "count-map",
+        "ceil-groups"
+      ]
+    },
+    {
+      "id": "strat-pairs",
+      "title": "Pairs only for a value with count two",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs",
+      "derivationTrace": "Strategy: a count of two is one pair operation",
+      "inputExample": "[1,1,2,2,2,2,2]",
+      "description": "Two values with different remainders are combined in one total.",
+      "testCriteria": "The total must be 3: one pair for the 1s and a triple plus a pair for the 2s.",
+      "patterns": [
+        "count-map",
+        "pairs"
+      ]
+    }
+  ]
+}

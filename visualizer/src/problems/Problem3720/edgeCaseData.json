@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3720",
+  "number": "3720",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Keep the longest reusable prefix, bump one letter, sort the rest",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No answer",
+    "Bump position",
+    "Repeated letters",
+    "Single letter"
+  ],
+  "cases": [
+    {
+      "id": "no-answer",
+      "title": "No greater arrangement exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No answer",
+      "derivationTrace": "Requirement: when the target is already the largest arrangement, no permutation is greater",
+      "inputExample": "{\"s\":\"ba\",\"target\":\"ba\"}",
+      "description": "The letters can only be arranged as ab or ba, and neither is greater than ba.",
+      "testCriteria": "The answer must be the empty string.",
+      "patterns": [
+        "prefix-reuse",
+        "lexicographic-bump"
+      ]
+    },
+    {
+      "id": "bump-position",
+      "title": "Bump the letter at the last reusable position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bump position",
+      "derivationTrace": "Strategy: keep the longest prefix of target, raise the next letter, and sort the remainder",
+      "inputExample": "{\"s\":\"abc\",\"target\":\"abb\"}",
+      "description": "The prefix ab can be kept and the third position raised to c, giving a greater arrangement.",
+      "testCriteria": "The solver must keep the prefix and bump the next letter instead of rebuilding from scratch.",
+      "patterns": [
+        "prefix-reuse",
+        "lexicographic-bump",
+        "sorted-remainder"
+      ]
+    },
+    {
+      "id": "repeated-letters",
+      "title": "Repeated letters limit what can be reused",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: a prefix can only be kept while the letter counts still allow it",
+      "inputExample": "{\"s\":\"aab\",\"target\":\"aaa\"}",
+      "description": "Only two a letters exist, so the prefix cannot be extended to three a letters and the bump must come earlier.",
+      "testCriteria": "The solver must respect letter counts when reusing the prefix.",
+      "patterns": [
+        "prefix-reuse",
+        "letter-counts"
+      ]
+    },
+    {
+      "id": "single-letter",
+      "title": "One letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: one letter has no distinct arrangement",
+      "inputExample": "{\"s\":\"a\",\"target\":\"a\"}",
+      "description": "The only arrangement equals the target, so nothing is greater.",
+      "testCriteria": "The answer must be the empty string.",
+      "patterns": [
+        "edge-single-item"
+      ]
+    }
+  ]
+}

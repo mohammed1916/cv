@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3712",
+  "number": "3712",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count values once, then sum qualifying values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Divisor one",
+    "No match",
+    "Multiples",
+    "Single item"
+  ],
+  "cases": [
+    {
+      "id": "divisor-one",
+      "title": "Every count is divisible by one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisor one",
+      "derivationTrace": "Requirement: with k equal to one every value qualifies",
+      "inputExample": "{\"nums\":[4,4,9],\"k\":1}",
+      "description": "Any frequency is a multiple of one, so the answer is the plain sum of all elements.",
+      "testCriteria": "The total must count every occurrence, including repeats.",
+      "patterns": [
+        "hash-count",
+        "frequency-filter"
+      ]
+    },
+    {
+      "id": "no-match",
+      "title": "No value reaches a qualifying frequency",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No match",
+      "derivationTrace": "Strategy: count each value once, then skip every value whose count is not a multiple of k",
+      "inputExample": "{\"nums\":[2,3,5],\"k\":2}",
+      "description": "Every value appears once, so no count is a multiple of two and the total should be zero.",
+      "testCriteria": "The result must be zero rather than an empty or undefined value.",
+      "patterns": [
+        "hash-count",
+        "frequency-filter"
+      ]
+    },
+    {
+      "id": "exact-multiple",
+      "title": "Frequency is a larger multiple of k",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiples",
+      "derivationTrace": "Strategy: a count of four with k equal to two qualifies, but a count of three would not",
+      "inputExample": "{\"nums\":[7,7,7,7],\"k\":2}",
+      "description": "The count is a multiple of two, so every occurrence of that value joins the sum.",
+      "testCriteria": "The solver must add all four copies, not only one copy or the count itself.",
+      "patterns": [
+        "hash-count",
+        "frequency-filter"
+      ]
+    },
+    {
+      "id": "single-value",
+      "title": "One element only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single item",
+      "derivationTrace": "Requirement: a single element has frequency one",
+      "inputExample": "{\"nums\":[100],\"k\":1}",
+      "description": "The only value appears once, which is a multiple of one.",
+      "testCriteria": "The answer must be the element itself.",
+      "patterns": [
+        "edge-single-item"
+      ]
+    }
+  ]
+}

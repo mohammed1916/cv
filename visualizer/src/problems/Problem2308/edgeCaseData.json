@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2308",
+  "number": "2308",
+  "approaches": [
+    { "id": "main", "name": "ROW_NUMBER per gender, ordered round-robin", "isMain": true }
+  ],
+  "tags": ["Single gender", "Uneven groups", "Round-robin order", "Tie order"],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One user is one group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single gender",
+      "derivationTrace": "Requirement: the table has at least one row, so a single user forms a single group",
+      "inputExample": "{\"Genders\":[{\"user_id\":1,\"gender\":\"female\"}]}",
+      "description": "With one row, the numbering restarts nowhere and the output is that single user.",
+      "testCriteria": "The trace shows one numbered row and no interleaving step is needed.",
+      "patterns": ["row-number-partition", "single-group"]
+    },
+    {
+      "id": "req-one-gender",
+      "title": "Every user has the same gender",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single gender",
+      "derivationTrace": "Requirement: gender is text and can repeat across all rows, so one group can hold the whole table",
+      "inputExample": "{\"Genders\":[{\"user_id\":4,\"gender\":\"male\"},{\"user_id\":2,\"gender\":\"male\"},{\"user_id\":9,\"gender\":\"male\"}]}",
+      "description": "With one group, the round-robin ordering reduces to the sequence of row numbers in that group.",
+      "testCriteria": "The trace shows a single group being numbered and the output order follows the row numbers within it.",
+      "patterns": ["row-number-partition", "single-group"]
+    },
+    {
+      "id": "strat-uneven",
+      "title": "Groups of different sizes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uneven groups",
+      "derivationTrace": "Strategy: the round-robin reads one member per group per pass, so a short group must run out before a long one without breaking the order",
+      "inputExample": "{\"Genders\":[{\"user_id\":1,\"gender\":\"female\"},{\"user_id\":2,\"gender\":\"female\"},{\"user_id\":3,\"gender\":\"female\"},{\"user_id\":4,\"gender\":\"male\"}]}",
+      "description": "Three rows of one gender and a single row of another: the second group is exhausted after the first pass.",
+      "testCriteria": "The trace shows the short group exhausted early and the remaining rows from the long group following in order.",
+      "patterns": ["row-number-partition", "round-robin-interleave"]
+    },
+    {
+      "id": "strat-tie-order",
+      "title": "Equal row numbers across groups",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie order",
+      "derivationTrace": "Strategy: each pass has one row per group with the same number, so the tie must be broken by a fixed rule",
+      "inputExample": "{\"Genders\":[{\"user_id\":5,\"gender\":\"other\"},{\"user_id\":6,\"gender\":\"female\"},{\"user_id\":7,\"gender\":\"male\"},{\"user_id\":8,\"gender\":\"female\"},{\"user_id\":9,\"gender\":\"other\"}]}",
+      "description": "Both groups reach the same row number on each pass, so the output order between them depends on a tie-break rule.",
+      "testCriteria": "The trace shows the tie resolved by the same rule on every pass, and the output is stable across runs.",
+      "patterns": ["row-number-partition", "tie-break-order"]
+    }
+  ]
+}

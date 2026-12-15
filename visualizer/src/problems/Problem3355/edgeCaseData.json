@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3355",
+  "number": "3355",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Difference array coverage check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Coverage",
+    "Single Position",
+    "Full Range",
+    "Short Coverage"
+  ],
+  "cases": [
+    {
+      "id": "zero-array",
+      "title": "Already zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Coverage",
+      "derivationTrace": "Every value is zero, so no decrement is needed",
+      "inputExample": "{\"nums\":[0,0,0],\"queries\":[[0,2]]}",
+      "description": "A query can cover zeros without any harm.",
+      "testCriteria": "The solver must report that the array can be zeroed.",
+      "patterns": [
+        "difference-array",
+        "coverage-check"
+      ]
+    },
+    {
+      "id": "short-coverage",
+      "title": "Middle position is short",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Short Coverage",
+      "derivationTrace": "The second query covers only the outer positions",
+      "inputExample": "{\"nums\":[2,0,2],\"queries\":[[0,0],[0,2]]}",
+      "description": "Coverage at the last index is one, but its value needs two.",
+      "testCriteria": "The solver must find the position whose coverage is short.",
+      "patterns": [
+        "difference-array",
+        "coverage-check"
+      ]
+    },
+    {
+      "id": "single-position",
+      "title": "Single position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Position",
+      "derivationTrace": "One query covers the only position",
+      "inputExample": "{\"nums\":[1],\"queries\":[[0,0]]}",
+      "description": "The smallest nontrivial input.",
+      "testCriteria": "The solver must handle a one-element difference array.",
+      "patterns": [
+        "difference-array",
+        "bounds"
+      ]
+    },
+    {
+      "id": "full-range",
+      "title": "Repeated full-range queries",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Range",
+      "derivationTrace": "Three identical queries cover all positions",
+      "inputExample": "{\"nums\":[3,3,3],\"queries\":[[0,2],[0,2],[0,2]]}",
+      "description": "Repeated queries add up on every position.",
+      "testCriteria": "The solver must add coverage from every query, including duplicates.",
+      "patterns": [
+        "difference-array",
+        "coverage-check"
+      ]
+    }
+  ]
+}

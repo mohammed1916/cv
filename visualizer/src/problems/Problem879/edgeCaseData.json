@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem879",
+  "number": "879",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Capped DP over people and profit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero target",
+    "Capacity",
+    "Profit cap",
+    "Reuse guard"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-target",
+      "title": "Target of zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero target",
+      "derivationTrace": "Requirement: a zero profit target is reached by every selection, including the empty one",
+      "inputExample": "{\"headcount\":2,\"target\":0,\"jobs\":[{\"people\":1,\"profit\":0}]}",
+      "description": "Every selection meets a zero target.",
+      "testCriteria": "The count includes the empty selection only if the statement counts it; check the result follows that rule.",
+      "patterns": [
+        "zero-target",
+        "empty-selection"
+      ]
+    },
+    {
+      "id": "req-no-capacity",
+      "title": "No job fits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Capacity",
+      "derivationTrace": "Requirement: a job needing more people than the headcount cannot be chosen",
+      "inputExample": "{\"headcount\":1,\"target\":1,\"jobs\":[{\"people\":2,\"profit\":5}]}",
+      "description": "The only job needs more people than available.",
+      "testCriteria": "No qualifying scheme exists, so the count is zero.",
+      "patterns": [
+        "capacity-limit"
+      ]
+    },
+    {
+      "id": "strat-profit-cap",
+      "title": "Profit capped at the target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Profit cap",
+      "derivationTrace": "Profit beyond the target shares one qualifying state",
+      "inputExample": "{\"headcount\":5,\"target\":3,\"jobs\":[{\"people\":2,\"profit\":4},{\"people\":3,\"profit\":6},{\"people\":1,\"profit\":1}]}",
+      "description": "Several jobs exceed the target alone and would otherwise create many distinct states.",
+      "testCriteria": "Profits above the target are merged into one qualifying state, and each job is used at most once per scheme.",
+      "patterns": [
+        "capped-dp",
+        "profit-cap"
+      ]
+    },
+    {
+      "id": "strat-descending-people",
+      "title": "Descending people loop",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reuse guard",
+      "derivationTrace": "Each job updates the table from high headcount to low so it is not reused",
+      "inputExample": "{\"headcount\":4,\"target\":2,\"jobs\":[{\"people\":2,\"profit\":2},{\"people\":1,\"profit\":1}]}",
+      "description": "A single job could be counted twice if the table updates in the wrong direction.",
+      "testCriteria": "Each job contributes at most once to any scheme; the count matches a hand check of the subsets.",
+      "patterns": [
+        "0-1-knapsack",
+        "descending-update"
+      ]
+    }
+  ]
+}

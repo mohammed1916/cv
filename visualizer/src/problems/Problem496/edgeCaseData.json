@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem496",
+  "number": "496",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack over nums2",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Stack",
+    "Missing answers",
+    "Lookup",
+    "Stack drain"
+  ],
+  "cases": [
+    {
+      "id": "req-no-successor",
+      "title": "Value with no later greater value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing answers",
+      "derivationTrace": "Requirement: a value may have no greater value after it in nums2",
+      "inputExample": "{\"nums1\":[2],\"nums2\":[3,1,2]}",
+      "description": "The value two is last in nums2, so nothing can follow it.",
+      "testCriteria": "The answer is minus one, and the stack keeps the value until the end of the scan.",
+      "patterns": [
+        "monotonic-stack",
+        "default-minus-one"
+      ]
+    },
+    {
+      "id": "str-stack-drain",
+      "title": "One larger value drains the stack",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stack drain",
+      "derivationTrace": "Strategy: each larger value pops every smaller value still waiting on the stack",
+      "inputExample": "{\"nums1\":[1,2,3,4],\"nums2\":[1,2,3,4]}",
+      "description": "Each new value answers the one waiting before it, so the stack never holds more than one value.",
+      "testCriteria": "The answers are two, three, four and minus one, and each pop records the value that caused it.",
+      "patterns": [
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "req-descending-run",
+      "title": "Descending run never resolves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lookup",
+      "derivationTrace": "Requirement: when nums2 falls, no value has a greater value after it",
+      "inputExample": "{\"nums1\":[3,5],\"nums2\":[5,4,3]}",
+      "description": "Every value in a falling sequence waits on the stack, so both lookups get the default.",
+      "testCriteria": "Both answers are minus one, and the lookup maps values, not positions.",
+      "patterns": [
+        "monotonic-stack",
+        "value-lookup"
+      ]
+    }
+  ]
+}

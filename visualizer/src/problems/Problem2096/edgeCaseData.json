@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2096",
+  "number": "2096",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Lowest common ancestor path split",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same node",
+    "Ancestor start",
+    "Shared prefix",
+    "Up and down"
+  ],
+  "cases": [
+    {
+      "id": "req-same-node",
+      "title": "Start equals destination",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same node",
+      "derivationTrace": "Requirement: no movement is needed when the nodes are the same",
+      "inputExample": "{\"tree\":\"root with children left and right\",\"start\":\"left\",\"destination\":\"left\"}",
+      "description": "The route should be empty when the start and destination are one node.",
+      "testCriteria": "The instruction string should be empty and the visual should show no movement.",
+      "patterns": [
+        "lowest-common-ancestor",
+        "path-split"
+      ]
+    },
+    {
+      "id": "strategy-ancestor-start",
+      "title": "Destination below the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ancestor start",
+      "derivationTrace": "Strategy: when the start is the common ancestor, only downward moves remain",
+      "inputExample": "{\"tree\":\"root with left chain of three\",\"start\":\"root\",\"destination\":\"left-left\"}",
+      "description": "Starting at the ancestor means every step goes down toward the destination.",
+      "testCriteria": "The route should contain only direction letters for going down, with no up moves.",
+      "patterns": [
+        "lowest-common-ancestor",
+        "path-split"
+      ]
+    },
+    {
+      "id": "strategy-shared-prefix",
+      "title": "Shared prefix is removed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared prefix",
+      "derivationTrace": "Strategy: the common root-to-LCA prefix generates no movement",
+      "inputExample": "{\"tree\":\"root with two deep branches\",\"start\":\"left-right\",\"destination\":\"left-left\"}",
+      "description": "Both paths begin with the same steps, which should be discarded.",
+      "testCriteria": "The visual should show the shared portion dropped and only the divergent part kept.",
+      "patterns": [
+        "lowest-common-ancestor",
+        "path-split"
+      ]
+    },
+    {
+      "id": "strategy-up-then-down",
+      "title": "Up moves then down moves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Up and down",
+      "derivationTrace": "Strategy: the start's remaining path is climbed with up moves before following the destination",
+      "inputExample": "{\"tree\":\"root with left and right subtrees\",\"start\":\"left\",\"destination\":\"right\"}",
+      "description": "The start is in one subtree and the destination in another, so the route goes up first.",
+      "testCriteria": "The route should begin with an up move and then follow the destination branch.",
+      "patterns": [
+        "lowest-common-ancestor",
+        "up-moves"
+      ]
+    },
+    {
+      "id": "req-single-step",
+      "title": "One step apart",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Up and down",
+      "derivationTrace": "Requirement: adjacent nodes use exactly one move",
+      "inputExample": "{\"tree\":\"root with left child\",\"start\":\"root\",\"destination\":\"left\"}",
+      "description": "A parent and child differ by one edge.",
+      "testCriteria": "The route should be a single downward move.",
+      "patterns": [
+        "path-split",
+        "single-step"
+      ]
+    }
+  ]
+}

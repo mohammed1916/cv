@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3599",
+  "number": "3599",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval DP over contiguous pieces with XOR cost",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One piece",
+    "All singles",
+    "Zero xor",
+    "Split choice"
+  ],
+  "cases": [
+    {
+      "id": "req-one-piece",
+      "title": "A single piece takes the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One piece",
+      "derivationTrace": "Requirement: with k equal to one, the only piece is the whole array, so its XOR is the answer",
+      "inputExample": "{\"nums\":[3,5,6],\"k\":1}",
+      "description": "No split is possible, so the table must reduce to the XOR of every value.",
+      "testCriteria": "The final cell must hold the XOR of all values and the table must show no other pieces.",
+      "patterns": [
+        "single-piece"
+      ]
+    },
+    {
+      "id": "req-all-singletons",
+      "title": "As many pieces as values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All singles",
+      "derivationTrace": "Requirement: when k equals n, each piece holds one value and its cost is that value",
+      "inputExample": "{\"nums\":[4,9,2],\"k\":3}",
+      "description": "Every value is alone, so the total cost is the sum of the values themselves.",
+      "testCriteria": "The table must show each cell taking the one-value cost along the diagonal.",
+      "patterns": [
+        "all-singletons"
+      ]
+    },
+    {
+      "id": "strat-cancelling-xor",
+      "title": "Equal pairs cancel inside a piece",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero xor",
+      "derivationTrace": "Strategy: two equal values in one piece XOR to zero, so grouping equal values can lower the total",
+      "inputExample": "{\"nums\":[7,7,2,2],\"k\":2}",
+      "description": "Splitting so each equal pair sits together drives the piece costs to zero, which a greedy cut would not find.",
+      "testCriteria": "The visualization must show the minimum taking a zero-cost piece and the final cell must reflect that choice.",
+      "patterns": [
+        "xor-cancel",
+        "interval-dp"
+      ]
+    },
+    {
+      "id": "strat-split-scan",
+      "title": "The cheapest cut is not the first one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split choice",
+      "derivationTrace": "Strategy: each cell scans every possible last piece and keeps the minimum",
+      "inputExample": "{\"nums\":[1,2,4,8],\"k\":2}",
+      "description": "The best place to cut depends on the XOR of the suffix, so the table must compare every start index for each end.",
+      "testCriteria": "The chosen start for the final cell must match the minimum over all candidates shown in the scan.",
+      "patterns": [
+        "min-over-starts"
+      ]
+    }
+  ]
+}

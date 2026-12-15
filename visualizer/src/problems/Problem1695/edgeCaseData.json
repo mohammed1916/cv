@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1695",
+  "number": "1695",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with a set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Duplicate at edge",
+    "Shrinking window",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value is the whole answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: one value is the whole answer",
+      "inputExample": "[9]",
+      "description": "A single value has no duplicate, so the window is that value alone.",
+      "testCriteria": "The answer must equal the lone value.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strategy-duplicate-shrink",
+      "title": "Duplicate forces the left edge to move",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shrinking window",
+      "derivationTrace": "Strategy: duplicate forces the left edge to move",
+      "inputExample": "[4,2,4,5,6]",
+      "description": "A repeated value at the right edge must push the left edge past its earlier copy, which tests the shrink loop.",
+      "testCriteria": "The trace must show the window shrinking until the duplicate leaves.",
+      "patterns": [
+        "sliding-window",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-all-same",
+      "title": "Every value is a duplicate of the first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate at edge",
+      "derivationTrace": "Requirement: every value is a duplicate of the first",
+      "inputExample": "[7,7,7,7]",
+      "description": "Each new value is already in the window, so the window stays at length one.",
+      "testCriteria": "The visual must show the window never growing past one element.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-large-values",
+      "title": "Large values near the top of the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: large values near the top of the range",
+      "inputExample": "[10000,1,10000,2]",
+      "description": "Large sums test that the running total is tracked correctly and not clipped.",
+      "testCriteria": "The answer must match the largest unique window sum shown in the trace.",
+      "patterns": [
+        "sliding-window",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strategy-left-moves-twice",
+      "title": "Left edge moves more than once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shrinking window",
+      "derivationTrace": "Strategy: left edge moves more than once",
+      "inputExample": "[1,2,3,1,2,3,4]",
+      "description": "The second repeated value forces the left edge across two earlier copies, which checks that the set stays consistent.",
+      "testCriteria": "The trace must show the left edge move past both repeats before the window grows.",
+      "patterns": [
+        "sliding-window",
+        "two-pointers"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3831",
+  "number": "3831",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Build the search tree, then level-order scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing Level",
+    "Single Node",
+    "Even Count",
+    "Skewed Tree"
+  ],
+  "cases": [
+    {
+      "id": "req-missing",
+      "title": "Level below the tree height",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Level",
+      "derivationTrace": "Requirement: a level number can be deeper than the tree",
+      "inputExample": "{\"values\":[4,2,6],\"level\":5}",
+      "description": "The requested depth has no nodes, so the answer must be the sentinel rather than any value.",
+      "testCriteria": "The solver reports the sentinel for an empty level.",
+      "patterns": [
+        "empty-level-sentinel",
+        "bfs-level-order"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single node at the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: one value gives a tree of depth zero",
+      "inputExample": "{\"values\":[7],\"level\":0}",
+      "description": "The root is the only node, so its own value is the median.",
+      "testCriteria": "The one value on level zero is returned.",
+      "patterns": [
+        "single-element"
+      ]
+    },
+    {
+      "id": "main-even",
+      "title": "Even count on a level picks the upper middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even Count",
+      "derivationTrace": "Strategy: after sorting, an even count must take the upper of the two middle values",
+      "inputExample": "{\"values\":[8,4,12,2,6,10,14],\"level\":2}",
+      "description": "Four nodes sit on level two, so the median index must land on the larger middle value rather than the smaller.",
+      "testCriteria": "The answer is the upper middle of the four sorted values on that level.",
+      "patterns": [
+        "upper-median",
+        "bfs-level-order"
+      ]
+    },
+    {
+      "id": "main-skew",
+      "title": "Insertion order builds a skewed tree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skewed Tree",
+      "derivationTrace": "Strategy: sorted insertion makes each level a single node, so the median is that node",
+      "inputExample": "{\"values\":[1,2,3,4],\"level\":3}",
+      "description": "Inserting in increasing order creates a chain, so level three holds exactly one value.",
+      "testCriteria": "The lone node on that level is returned, which checks that the tree really is built in insertion order.",
+      "patterns": [
+        "bfs-level-order",
+        "tree-insert-order"
+      ]
+    }
+  ]
+}

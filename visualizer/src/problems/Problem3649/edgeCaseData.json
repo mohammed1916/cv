@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3649",
+  "number": "3649",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Check every index pair",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Sign",
+    "Duplicates",
+    "Equality"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero pairs with anything",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: values can be zero, where the two differences coincide",
+      "inputExample": "{\"nums\":[0,5,-3]}",
+      "description": "A zero makes the two differences equal the absolute value of the other entry, so the bounds meet exactly.",
+      "testCriteria": "The solver must treat each pair with a zero by the same inequality as any other pair.",
+      "patterns": [
+        "boundary-equality",
+        "pairwise-check"
+      ]
+    },
+    {
+      "id": "req-sign",
+      "title": "Opposite signs swap roles",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sign",
+      "derivationTrace": "Requirement: negative values change which of sum or difference is larger",
+      "inputExample": "{\"nums\":[4,-4,7,-7]}",
+      "description": "Pairs with opposite signs make the sum small and the difference large, which exercises both branches of the min and max.",
+      "testCriteria": "Both min and max must be taken over |a-b| and |a+b| rather than assuming an order.",
+      "patterns": [
+        "pairwise-check",
+        "min-max-branch"
+      ]
+    },
+    {
+      "id": "str-equality",
+      "title": "Equality at the bounds still counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equality",
+      "derivationTrace": "Strategy: the check uses non-strict bounds, so equality must pass",
+      "inputExample": "{\"nums\":[2,6]}",
+      "description": "The pair is tested exactly at the limit where the lower and upper bounds coincide with the absolute values.",
+      "testCriteria": "The solver must report the same verdict as its own inequality for an equality case.",
+      "patterns": [
+        "boundary-equality",
+        "pairwise-check"
+      ]
+    },
+    {
+      "id": "str-dup",
+      "title": "Duplicate values produce a zero difference",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: equal values give a zero difference, a special case of the low-difference bound",
+      "inputExample": "{\"nums\":[3,3,3]}",
+      "description": "Repeated values stress the distinct-pair interpretation, which the solver flags as needing confirmation.",
+      "testCriteria": "The solver must show every index pair and state how repeated value pairs are counted.",
+      "patterns": [
+        "pairwise-check",
+        "distinct-value-pairs"
+      ]
+    }
+  ]
+}

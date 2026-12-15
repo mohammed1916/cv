@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2962",
+  "number": "2962",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window on maximum occurrences",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "k equals one",
+    "Whole array is maximum",
+    "Max occurrences shift",
+    "Unique maximum",
+    "Maximum at cap"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "Each subarray needs one maximum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "k equals one",
+      "derivationTrace": "Requirement: with k = 1 any subarray containing the maximum at least once qualifies",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":1}",
+      "description": "Every subarray that contains the largest value counts.",
+      "testCriteria": "The solver must count all subarrays containing the maximum.",
+      "patterns": [
+        "sliding-window",
+        "maximum-occurrence"
+      ]
+    },
+    {
+      "id": "req-whole-array-max",
+      "title": "Array made of one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole array is maximum",
+      "derivationTrace": "Requirement: when all values equal the maximum, every subarray with enough entries qualifies",
+      "inputExample": "{\"nums\":[5,5,5],\"k\":2}",
+      "description": "Each subarray of length at least two contains two maximums.",
+      "testCriteria": "The solver must count all qualifying subarrays of equal values.",
+      "patterns": [
+        "sliding-window",
+        "maximum-occurrence"
+      ]
+    },
+    {
+      "id": "str-max-shift",
+      "title": "Maximum moves to a different value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Max occurrences shift",
+      "derivationTrace": "Strategy: the window tracks the current maximum, which changes as the window moves",
+      "inputExample": "{\"nums\":[2,1,3,3,1,3],\"k\":2}",
+      "description": "The maximum value is three here, and its occurrences are spread across the array.",
+      "testCriteria": "The solver must count only windows that contain at least k copies of the overall maximum.",
+      "patterns": [
+        "sliding-window",
+        "maximum-occurrence"
+      ]
+    },
+    {
+      "id": "req-unique-maximum",
+      "title": "Maximum occurs once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unique maximum",
+      "derivationTrace": "Requirement: with k at least two, a unique maximum cannot satisfy the count",
+      "inputExample": "{\"nums\":[1,2,3,4,5],\"k\":2}",
+      "description": "The largest value appears once, so no subarray can contain it twice.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-maximum-at-cap",
+      "title": "Longest allowed array with k at its cap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum at cap",
+      "derivationTrace": "Requirement: the array may have twelve entries and k may be four",
+      "inputExample": "{\"nums\":[1,5,1,5,1,5,1,5,1,5,1,5],\"k\":4}",
+      "description": "The maximum appears six times, spread through the array.",
+      "testCriteria": "The solver must handle the longest array and the largest k.",
+      "patterns": [
+        "sliding-window",
+        "bounded-input"
+      ]
+    }
+  ]
+}

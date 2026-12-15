@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1625",
+  "number": "1625",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BFS over reachable strings",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Even step",
+    "Cycle",
+    "Rotation",
+    "Short string"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "Shortest allowed string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short string",
+      "derivationTrace": "Requirement: the smallest even length is two digits, so the search must still terminate",
+      "inputExample": "{\"s\":\"74\",\"a\":3,\"b\":1}",
+      "description": "The smallest valid input checks the queue setup.",
+      "testCriteria": "The answer must be the smallest reachable string.",
+      "patterns": [
+        "bfs-reachable",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "strat-cycle-add",
+      "title": "Adding a cycles back to the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: with a = 5 the odd positions cycle after two additions, so the seen set must stop the loop",
+      "inputExample": "{\"s\":\"0000\",\"a\":5,\"b\":2}",
+      "description": "The add operation returns to the same string, which tests the visited check.",
+      "testCriteria": "The solver must terminate and report the smallest string.",
+      "patterns": [
+        "bfs-reachable",
+        "visited-set"
+      ]
+    },
+    {
+      "id": "strat-rotation-only",
+      "title": "Rotation reaches characters the add cannot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rotation",
+      "derivationTrace": "Strategy: the rotation step moves digits into odd positions that adding alone would not touch",
+      "inputExample": "{\"s\":\"5525\",\"a\":9,\"b\":2}",
+      "description": "Mixing rotation and addition gives a broader reachable set.",
+      "testCriteria": "The answer must reflect strings produced by both operations.",
+      "patterns": [
+        "bfs-reachable",
+        "rotation-step"
+      ]
+    },
+    {
+      "id": "req-largest-allowed",
+      "title": "Largest length and largest step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rotation",
+      "derivationTrace": "Requirement: the longest string with the biggest add and a valid rotation stays within the search limit",
+      "inputExample": "{\"s\":\"84398207\",\"a\":9,\"b\":7}",
+      "description": "The top of the allowed range checks the cost of the search.",
+      "testCriteria": "The solver must finish and report a string of the same length.",
+      "patterns": [
+        "bfs-reachable",
+        "boundary-case"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2397",
+  "number": "2397",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate column subsets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Select Everything",
+    "Zero Rows",
+    "Competing Subsets"
+  ],
+  "cases": [
+    {
+      "id": "req-all",
+      "title": "Selecting every column covers all rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Select Everything",
+      "derivationTrace": "Requirement: num_select can equal the number of columns, so the full set is allowed",
+      "inputExample": "{\"matrix\":[[0,0,0],[1,0,1]],\"num_select\":3}",
+      "description": "Choosing every column covers any row, so the count is the full row total.",
+      "testCriteria": "The count equals the number of rows.",
+      "patterns": [
+        "bitmask-enumeration",
+        "subset-coverage"
+      ]
+    },
+    {
+      "id": "str-zero",
+      "title": "Rows with no ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Rows",
+      "derivationTrace": "Strategy: an all-zero row is covered by every subset, so it counts every time",
+      "inputExample": "{\"matrix\":[[0,0],[0,0]],\"num_select\":1}",
+      "description": "Both rows are empty, so any choice of one column covers both.",
+      "testCriteria": "Empty rows are counted in every subset.",
+      "patterns": [
+        "bitmask-enumeration",
+        "subset-coverage"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Two subsets cover the same count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Competing Subsets",
+      "derivationTrace": "Strategy: the best subset must be found across all choices, not by greedy local picks",
+      "inputExample": "{\"matrix\":[[1,0,0],[0,1,0],[1,1,0]],\"num_select\":2}",
+      "description": "Two different pairs of columns can each cover the same number of rows.",
+      "testCriteria": "The maximum over all subsets is returned.",
+      "patterns": [
+        "bitmask-enumeration",
+        "subset-coverage"
+      ]
+    }
+  ]
+}

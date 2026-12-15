@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1006",
+  "number": "1006",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Signed term stack",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small N",
+    "Division Truncation",
+    "Long Cycle"
+  ],
+  "cases": [
+    {
+      "id": "req-small-n",
+      "title": "Input of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small N",
+      "derivationTrace": "Requirement: n can be 1, so there is no operator to apply",
+      "inputExample": "{\"n\":1}",
+      "description": "The loop never runs, so the stack holds only the starting value.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "signed-term-stack",
+        "operator-cycle"
+      ]
+    },
+    {
+      "id": "strat-division-truncation",
+      "title": "Division truncates toward zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Division Truncation",
+      "derivationTrace": "Strategy: the division inside a term is truncated, so the term value must be floored toward zero before the stack sums the terms",
+      "inputExample": "{\"n\":6}",
+      "description": "The first two operations form one term with an integer quotient, and the later subtraction creates a negative term.",
+      "testCriteria": "The answer must follow integer division for the first term, with no fractional part carried forward.",
+      "patterns": [
+        "signed-term-stack",
+        "operator-cycle"
+      ]
+    },
+    {
+      "id": "req-long-cycle",
+      "title": "Long run that repeats the operator cycle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long Cycle",
+      "derivationTrace": "Requirement: n can reach 60, so the operator cycle repeats many times and the stack must hold many terms",
+      "inputExample": "{\"n\":60}",
+      "description": "The operator cycle repeats about fifteen times, so the stack grows with each additive or subtractive term.",
+      "testCriteria": "The answer must be the sum of all stacked terms, with the signs set by each operator in the cycle.",
+      "patterns": [
+        "signed-term-stack",
+        "operator-cycle"
+      ]
+    }
+  ]
+}

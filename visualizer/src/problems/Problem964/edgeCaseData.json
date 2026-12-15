@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem964",
+  "number": "964",
+  "approaches": [
+    { "id": "main", "name": "Base-x digits with running totals", "isMain": true }
+  ],
+  "tags": ["Target equals x", "Division needed", "Large target", "Base digits"],
+  "cases": [
+    {
+      "id": "req-target-equals-x",
+      "title": "The target is the base itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target equals x",
+      "derivationTrace": "Requirement: a single copy of x is a valid expression with no operators",
+      "inputExample": "{\"x\":3,\"target\":3}",
+      "description": "The target matches the base, so no arithmetic is needed to produce it.",
+      "testCriteria": "The solver must return 0 operators.",
+      "patterns": ["base-x-expansion", "base-case"]
+    },
+    {
+      "id": "req-division-small",
+      "title": "A small target can need division",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Division needed",
+      "derivationTrace": "Requirement: division is allowed, so x divided by x gives 1 and this must be cheaper than other forms",
+      "inputExample": "{\"x\":2,\"target\":1}",
+      "description": "The target is 1, which needs one division of 2 by 2 and no other operator.",
+      "testCriteria": "The solver must return 1 operator.",
+      "patterns": ["base-x-expansion", "greedy-digit-cost"]
+    },
+    {
+      "id": "req-large-target",
+      "title": "A large target needs many places",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large target",
+      "derivationTrace": "Requirement: targets up to one billion mean the number of places is about log base x of the target, so the loop must stop when the target is used up",
+      "inputExample": "{\"x\":7,\"target\":999999999}",
+      "description": "The target has many base-7 places, so the running totals must be combined place by place rather than searched.",
+      "testCriteria": "The solver must finish quickly and return a count that is at least the number of base-7 places.",
+      "patterns": ["base-x-expansion", "running-totals"]
+    },
+    {
+      "id": "strat-main-base-digits",
+      "title": "Reading the target in base x sets each place",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Base digits",
+      "derivationTrace": "Strategy: divide the target by x repeatedly, keep the cheaper of two running totals for each place, then combine them",
+      "inputExample": "{\"x\":4,\"target\":19}",
+      "description": "19 in base 4 has places 1, 0 and 3. Each place either uses its digit copies or the complement, and the cheaper choice is kept at every step.",
+      "testCriteria": "The solver must return the operator count given by its running totals, and the trace must show a choice being kept at each place.",
+      "patterns": ["base-x-expansion", "running-totals", "greedy-digit-cost"]
+    }
+  ]
+}

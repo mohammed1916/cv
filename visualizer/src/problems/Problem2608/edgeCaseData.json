@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2608",
+  "number": "2608",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BFS from every node",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "Disconnected",
+    "Pendant path",
+    "Multiple cycles"
+  ],
+  "cases": [
+    {
+      "id": "req-tree",
+      "title": "Tree has no cycle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree",
+      "derivationTrace": "Requirement: a graph with no cycle must return minus one",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[2,3]]}",
+      "description": "A simple path with no closing edge.",
+      "testCriteria": "The answer must be minus one.",
+      "patterns": [
+        "bfs-from-every-source",
+        "cycle-detection"
+      ]
+    },
+    {
+      "id": "req-disconnected",
+      "title": "Cycle in a second component",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disconnected",
+      "derivationTrace": "Requirement: the graph may be disconnected, so each component must be searched",
+      "inputExample": "{\"n\":5,\"edges\":[[0,1],[2,3],[3,4],[4,2]]}",
+      "description": "One component is a tree, and the other holds the only cycle.",
+      "testCriteria": "The search must reach the second component.",
+      "patterns": [
+        "bfs-from-every-source",
+        "cycle-detection"
+      ]
+    },
+    {
+      "id": "strat-pendant",
+      "title": "Cycle reached through a pendant path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pendant path",
+      "derivationTrace": "Strategy: starting the search from a pendant node must still find the cycle when searched from a cycle node",
+      "inputExample": "{\"n\":5,\"edges\":[[0,1],[1,2],[2,3],[3,4],[4,1]]}",
+      "description": "A node hangs off a four-cycle, so only searches from the cycle find it.",
+      "testCriteria": "The shortest cycle must be the four-cycle, not an unreachable shortcut.",
+      "patterns": [
+        "bfs-from-every-source",
+        "cycle-detection"
+      ]
+    },
+    {
+      "id": "req-multi",
+      "title": "Several cycles of different lengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Multiple cycles",
+      "derivationTrace": "Requirement: the shortest of several cycles must be chosen",
+      "inputExample": "{\"n\":6,\"edges\":[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[1,4]]}",
+      "description": "A six-cycle and two four-cycles share edges.",
+      "testCriteria": "The answer must be the shortest of the candidate cycles.",
+      "patterns": [
+        "bfs-from-every-source",
+        "cycle-detection"
+      ]
+    }
+  ]
+}

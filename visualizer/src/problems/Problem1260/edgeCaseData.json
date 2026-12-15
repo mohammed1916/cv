@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1260",
+  "number": "1260",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Flatten and shift",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Matrix",
+    "Rotation",
+    "Index Mapping",
+    "Zero Shift",
+    "Wrap",
+    "Row Crossing",
+    "Single Column"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-shift",
+      "title": "No shift",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Shift",
+      "derivationTrace": "Requirement: k can be zero",
+      "inputExample": "{\"grid\":[[1,2],[3,4]],\"k\":0}",
+      "description": "A zero shift must leave every cell where it started.",
+      "testCriteria": "The result equals the input grid.",
+      "patterns": [
+        "index-mapping",
+        "identity-case"
+      ]
+    },
+    {
+      "id": "req-wrap-count",
+      "title": "Shift larger than the number of cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap",
+      "derivationTrace": "Requirement: k can exceed m times n",
+      "inputExample": "{\"grid\":[[7,8,9]],\"k\":7}",
+      "description": "A shift larger than the cell count wraps around more than once, so only the remainder matters.",
+      "testCriteria": "The visual reduces the shift before moving cells, and every value stays in the grid.",
+      "patterns": [
+        "index-mapping",
+        "modular-shift"
+      ]
+    },
+    {
+      "id": "str-row-crossing",
+      "title": "Values cross a row boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Row Crossing",
+      "derivationTrace": "Strategy: flatten to a line, move each index, then fold back into rows",
+      "inputExample": "{\"grid\":[[1,2,3],[4,5,6]],\"k\":2}",
+      "description": "Shifting by two moves the last values of the first row into the second row.",
+      "testCriteria": "Each value appears exactly once in its new position, and the row break is handled by the index mapping.",
+      "patterns": [
+        "index-mapping",
+        "flatten-rebuild"
+      ]
+    },
+    {
+      "id": "str-single-column",
+      "title": "A single column",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Column",
+      "derivationTrace": "Strategy: a one-wide grid is a plain circular shift",
+      "inputExample": "{\"grid\":[[1],[2],[3]],\"k\":1}",
+      "description": "With one column, the flattened order is the column top to bottom and the shift wraps the last value to the top.",
+      "testCriteria": "The shifted column has each value moved down by one position with wraparound.",
+      "patterns": [
+        "index-mapping",
+        "flatten-rebuild"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2981",
+  "number": "2981",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Run lengths per letter",
+      "isMain": true
+    },
+    {
+      "id": "brute-force",
+      "name": "Brute force substrings",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single Run",
+    "Too Short",
+    "Overlapping Lengths",
+    "Mixed Letters"
+  ],
+  "cases": [
+    {
+      "id": "req-single-run",
+      "title": "One long run of one letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Run",
+      "derivationTrace": "Requirement: a run of length r gives candidates r, r-1 and r-2, which may all be needed.",
+      "inputExample": "{\"s\":\"aaa\"}",
+      "description": "A single run of length three gives three candidate lengths for one letter, so the third largest is the shortest.",
+      "testCriteria": "The solver must keep the three candidates from one run and report the third largest.",
+      "patterns": [
+        "run-lengths",
+        "top-three"
+      ]
+    },
+    {
+      "id": "req-short",
+      "title": "No letter has three candidates",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too Short",
+      "derivationTrace": "Requirement: the answer can be missing, and the solver must say so.",
+      "inputExample": "{\"s\":\"abc\"}",
+      "description": "Each letter appears once, so no letter can supply three special substrings.",
+      "testCriteria": "The answer must be the sentinel, since no letter reaches three candidates.",
+      "patterns": [
+        "run-lengths",
+        "no-solution"
+      ]
+    },
+    {
+      "id": "str-overlap",
+      "title": "Equal lengths from two runs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlapping Lengths",
+      "derivationTrace": "Strategy: the top three list is a multiset, so repeated lengths are the decisive case.",
+      "inputExample": "{\"s\":\"zzzzxzzz\"}",
+      "description": "Two runs of the same letter produce repeated lengths. The top three must keep duplicates, not only distinct values.",
+      "testCriteria": "Duplicate candidate lengths from different runs must both count toward the top three.",
+      "patterns": [
+        "run-lengths",
+        "top-three",
+        "duplicates"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Several letters compete",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Letters",
+      "derivationTrace": "Strategy: the answer is a maximum over letters, so the lists must be kept separate.",
+      "inputExample": "{\"s\":\"qqqxqqqwwwww\"}",
+      "description": "Each letter has its own list of run candidates. The answer is the best letter, not the total across letters.",
+      "testCriteria": "The solver must compare per-letter results and report the largest valid one.",
+      "patterns": [
+        "run-lengths",
+        "per-letter-max"
+      ]
+    }
+  ]
+}

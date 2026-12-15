@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem253",
+  "number": "253",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and min-heap of end times",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Touching Reuse",
+    "Full Overlap",
+    "Reuse Earliest"
+  ],
+  "cases": [
+    {
+      "id": "req-touching",
+      "title": "A room is reused at the same instant",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching Reuse",
+      "derivationTrace": "Requirement: a room that frees at time t can host a meeting starting at t",
+      "inputExample": "[[1,4],[4,6],[6,8]]",
+      "description": "Each meeting starts exactly when the previous one ends, so one room is enough for all of them.",
+      "testCriteria": "The answer is one room, which checks that equal end and start times let the room be reused.",
+      "patterns": [
+        "interval-scheduling",
+        "min-heap-end-times"
+      ]
+    },
+    {
+      "id": "req-full",
+      "title": "Everything overlaps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Overlap",
+      "derivationTrace": "Requirement: when all meetings overlap at one moment, each needs its own room",
+      "inputExample": "[[0,5],[1,6],[2,7]]",
+      "description": "All three meetings are running together, so the heap should grow to its full size.",
+      "testCriteria": "The number of rooms equals the number of meetings.",
+      "patterns": [
+        "min-heap-end-times",
+        "sweep-overlap"
+      ]
+    },
+    {
+      "id": "strat-reuse",
+      "title": "Only the earliest-ending room is checked",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reuse Earliest",
+      "derivationTrace": "Strategy: the heap top is the room that frees first, so checking only the top is enough to decide reuse",
+      "inputExample": "[[5,9],[0,2],[1,6],[7,8]]",
+      "description": "The meetings are unsorted on purpose. After sorting, one room is reused and a second room is reused later, so the heap never needs to grow past two.",
+      "testCriteria": "The answer is two rooms, which checks that the heap top is compared with the start before popping.",
+      "patterns": [
+        "sort-by-start",
+        "min-heap-end-times",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2095",
+  "number": "2095",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Slow and fast pointers for the middle",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Two nodes",
+    "Odd length",
+    "Even length"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Single node list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the middle index is floor(length/2), which is zero for one node",
+      "inputExample": "{\"values\":[7]}",
+      "description": "Deleting the middle of a one-node list removes that only node.",
+      "testCriteria": "The resulting list should be empty and the visual should show the single node removed.",
+      "patterns": [
+        "slow-fast-pointers",
+        "middle-index"
+      ]
+    },
+    {
+      "id": "strategy-two-nodes",
+      "title": "Two nodes delete the second",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two nodes",
+      "derivationTrace": "Strategy: floor(2/2) selects index one as the middle",
+      "inputExample": "{\"values\":[4,9]}",
+      "description": "The second node is the one at the middle index.",
+      "testCriteria": "The remaining list should keep the first node only.",
+      "patterns": [
+        "slow-fast-pointers",
+        "middle-index"
+      ]
+    },
+    {
+      "id": "strategy-odd-middle",
+      "title": "Odd length middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd length",
+      "derivationTrace": "Strategy: the slow pointer lands on the exact center",
+      "inputExample": "{\"values\":[1,2,3,4,5]}",
+      "description": "The center node is removed and its neighbors are linked together.",
+      "testCriteria": "The visual should remove the center and keep the order of the others.",
+      "patterns": [
+        "slow-fast-pointers",
+        "relink-predecessor"
+      ]
+    },
+    {
+      "id": "strategy-even-middle",
+      "title": "Even length chooses the right of the two centers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even length",
+      "derivationTrace": "Strategy: the middle index is floor(length/2), the second of the two centers",
+      "inputExample": "{\"values\":[1,2,3,4]}",
+      "description": "With four nodes the index two node is removed, not the index one node.",
+      "testCriteria": "The remaining list should be one two four, confirming the removed node is at index two.",
+      "patterns": [
+        "slow-fast-pointers",
+        "middle-index"
+      ]
+    },
+    {
+      "id": "strategy-predecessor-relink",
+      "title": "Predecessor reconnects over the removed node",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd length",
+      "derivationTrace": "Strategy: the predecessor's next pointer skips the deleted node",
+      "inputExample": "{\"values\":[10,20,30]}",
+      "description": "Removing the middle must join the predecessor directly to the successor.",
+      "testCriteria": "Check the visual shows the predecessor pointing past the removed node with no dangling link.",
+      "patterns": [
+        "relink-predecessor",
+        "slow-fast-pointers"
+      ]
+    }
+  ]
+}

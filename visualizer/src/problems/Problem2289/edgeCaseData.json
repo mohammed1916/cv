@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2289",
+  "number": "2289",
+  "approaches": [
+    { "id": "main", "name": "Monotonic stack of removal rounds", "isMain": true }
+  ],
+  "tags": ["Sorted", "Equal values", "Chain", "Single element"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value needs no rounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the array has at least one element, so the smallest input has no adjacent pair to compare",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "A one-element array is already non-decreasing, so the stack never has a predecessor to compare against.",
+      "testCriteria": "The solver's round count is checked against the no-removal case, and the trace never pops.",
+      "patterns": ["monotonic-stack", "greedy-choice"]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal neighbours do not count as a descent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: the target order is non-decreasing, so equal neighbours are already in order",
+      "inputExample": "{\"nums\":[4,4,4,4]}",
+      "description": "A run of equal values is already in order, so a solver that pops on equality would overcount removals.",
+      "testCriteria": "The stack keeps every value because no strict larger-before-smaller pair exists, and the trace shows no removal round.",
+      "patterns": ["monotonic-stack", "strict-vs-weak-comparison"]
+    },
+    {
+      "id": "strat-chain",
+      "title": "A long descending chain removes one value per round",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: the stack records how many rounds each value waits, so a chain of larger predecessors must grow the count by one each step",
+      "inputExample": "{\"nums\":[9,8,7,6,5]}",
+      "description": "Each value is blocked by the one before it, so the waiting counts build up along the chain instead of resetting.",
+      "testCriteria": "The solver's trace shows the stored round counts increasing along the stack and the final answer matches the chain length it reports.",
+      "patterns": ["monotonic-stack", "chain-length-dp"]
+    },
+    {
+      "id": "strat-pop",
+      "title": "A tall earlier value is popped and its round count is inherited",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: when a later value arrives, stack entries it dominates are popped and the max round count is carried forward",
+      "inputExample": "{\"nums\":[3,9,1,2,8]}",
+      "description": "A late small value can be removed only after the larger values ahead of it, so popping must keep the largest waiting count seen.",
+      "testCriteria": "The trace shows at least one pop, and the final round count is the maximum recorded count carried out of the stack.",
+      "patterns": ["monotonic-stack", "pop-and-carry-max"]
+    }
+  ]
+}

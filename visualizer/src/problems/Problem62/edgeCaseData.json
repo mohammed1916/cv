@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem62",
+  "number": "62",
+  "approaches": [
+    { "id": "main", "name": "Table of route counts", "isMain": true }
+  ],
+  "tags": ["Single Cell", "Single Line", "Square Grid", "Thin Strip"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "Start and finish are the same cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: m and n can both be 1, so the start is already the finish",
+      "inputExample": "{\"m\": 1, \"n\": 1}",
+      "description": "No move is needed, so exactly one route, the empty one, exists.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["grid-dp", "route-count-table"]
+    },
+    {
+      "id": "req-single-line",
+      "title": "A single row has one route",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Line",
+      "derivationTrace": "Requirement: with one row, only right moves are possible, so there is one route",
+      "inputExample": "{\"m\": 1, \"n\": 5}",
+      "description": "Every cell in the only row has a count of one, because the cell above does not exist.",
+      "testCriteria": "The answer is 1, and the table is a row of ones.",
+      "patterns": ["grid-dp", "route-count-table"]
+    },
+    {
+      "id": "strat-square-symmetry",
+      "title": "A square grid is symmetric",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Square Grid",
+      "derivationTrace": "The table adds the count from above and from the left, which gives the same value when m equals n swapped",
+      "inputExample": "{\"m\": 4, \"n\": 4}",
+      "description": "Counts from the top edge and left edge grow in the same way, so the bottom-right cell is the same either way the grid is read.",
+      "testCriteria": "The answer matches the solver, and the trace shows the top row and left column filled with ones before the interior cells.",
+      "patterns": ["grid-dp", "route-count-table"]
+    },
+    {
+      "id": "strat-thin-strip",
+      "title": "A long narrow grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Thin Strip",
+      "derivationTrace": "A grid with two rows still needs the cell above and the cell to the left, but only two rows of counts",
+      "inputExample": "{\"m\": 2, \"n\": 9}",
+      "description": "The first row is all ones, and the second row accumulates from the left, which tests that the table does not reset at the row edge.",
+      "testCriteria": "The answer matches the solver, and the second row grows from left to right.",
+      "patterns": ["grid-dp", "route-count-table"]
+    }
+  ]
+}

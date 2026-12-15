@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2636",
+  "number": "2636",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Slot pool that starts the next task when one finishes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Idle slots",
+    "Zero time",
+    "Ties",
+    "Long task"
+  ],
+  "cases": [
+    {
+      "id": "req-idle",
+      "title": "More slots than tasks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Idle slots",
+      "derivationTrace": "Requirement: the limit can exceed the task count, so some slots never fill",
+      "inputExample": "{\"limit\":4,\"durations\":[120,30]}",
+      "description": "Fewer tasks than slots.",
+      "testCriteria": "All tasks must start at time zero and the trace must show unused slots.",
+      "patterns": [
+        "idle-capacity"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero-length tasks finish at once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero time",
+      "derivationTrace": "Requirement: a task with duration zero frees its slot at the same moment it starts",
+      "inputExample": "{\"limit\":2,\"durations\":[0,0,0,50]}",
+      "description": "Several tasks that take no time before one real task.",
+      "testCriteria": "Zero-length tasks must start and finish at the same time without blocking later tasks.",
+      "patterns": [
+        "zero-duration",
+        "instant-finish"
+      ]
+    },
+    {
+      "id": "strategy-ties",
+      "title": "Simultaneous finishes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when two tasks finish at the same time, the pool takes the next waiting task for one slot and then the other",
+      "inputExample": "{\"limit\":2,\"durations\":[100,100,50,50]}",
+      "description": "Two pairs of equal durations that finish at the same instants.",
+      "testCriteria": "The trace must show both freed slots being refilled and the final time must follow from the refills.",
+      "patterns": [
+        "tie-break",
+        "slot-refill"
+      ]
+    },
+    {
+      "id": "strategy-long",
+      "title": "One long task holds a slot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long task",
+      "derivationTrace": "Strategy: a single long task keeps one slot busy while the other slot works through the short tasks",
+      "inputExample": "{\"limit\":2,\"durations\":[300,10,10,10,10]}",
+      "description": "One task longer than all the others together.",
+      "testCriteria": "The short tasks must run on the free slot while the long task is still running.",
+      "patterns": [
+        "long-blocker",
+        "parallel-slots"
+      ]
+    }
+  ]
+}

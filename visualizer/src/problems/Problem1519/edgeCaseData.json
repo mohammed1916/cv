@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1519",
+  "number": "1519",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DFS with letter counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two nodes",
+    "Chain",
+    "Star",
+    "Repeated letter"
+  ],
+  "cases": [
+    {
+      "id": "req-two-nodes",
+      "title": "Edge direction does not change the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two nodes",
+      "derivationTrace": "Requirement: the tree is rooted at node 0 whatever order the edge is written in",
+      "inputExample": "{\"n\":2,\"edges\":[[1,0]],\"labels\":\"qq\"}",
+      "description": "Both nodes carry the same label, and the edge is written from child to parent.",
+      "testCriteria": "Each node count reflects its own subtree after rooting at node 0.",
+      "patterns": [
+        "tree-rooting",
+        "subtree-count"
+      ]
+    },
+    {
+      "id": "req-chain",
+      "title": "A chain accumulates counts upward",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chain",
+      "derivationTrace": "Requirement: in a deep path, the matches below a node add to its count",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[2,3]],\"labels\":\"aaba\"}",
+      "description": "Each node sees a longer subtree below it, so counts combine from the bottom.",
+      "testCriteria": "The solver result for each node counts only nodes below it with the same letter.",
+      "patterns": [
+        "subtree-count",
+        "bottom-up-accumulate"
+      ]
+    },
+    {
+      "id": "req-star",
+      "title": "A hub collects every leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Star",
+      "derivationTrace": "Requirement: the hub subtree includes all leaves",
+      "inputExample": "{\"n\":5,\"edges\":[[0,1],[0,2],[0,3],[0,4]],\"labels\":\"bbab\"}",
+      "description": "The root sees all other nodes, while each leaf only counts itself.",
+      "testCriteria": "The solver answer for the root equals the number of b labels in the whole tree.",
+      "patterns": [
+        "subtree-count",
+        "fan-in"
+      ]
+    },
+    {
+      "id": "strategy-bottom-up-merge",
+      "title": "Letter counts merge from the children",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letter",
+      "derivationTrace": "Strategy: each node combines its children count vectors and then adds its own letter",
+      "inputExample": "{\"n\":6,\"edges\":[[0,1],[0,2],[2,3],[2,4],[4,5]],\"labels\":\"abcaba\"}",
+      "description": "Several branches share letters, so merging vectors per child avoids double counting.",
+      "testCriteria": "The solver answer for each node is the count of its own letter in the merged vector.",
+      "patterns": [
+        "letter-vector",
+        "bottom-up-accumulate"
+      ]
+    }
+  ]
+}

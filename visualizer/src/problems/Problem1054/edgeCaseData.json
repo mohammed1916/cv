@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1054",
+  "number": "1054",
+  "approaches": [
+    { "id": "main", "name": "Max heap by frequency", "isMain": true }
+  ],
+  "tags": ["Single kind", "Two kinds", "Tie counts", "Dominant code", "Impossible input"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One kind of barcode",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single kind",
+      "derivationTrace": "Requirement: a list of length one has no neighbours, so it is already valid",
+      "inputExample": "{\"barcodes\":[7]}",
+      "description": "A single barcode has no neighbour to clash with.",
+      "testCriteria": "The output is [7].",
+      "patterns": ["max-heap-frequency", "edge-single-element"]
+    },
+    {
+      "id": "strat-tie",
+      "title": "Equal counts use the smaller value first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie counts",
+      "derivationTrace": "Strategy: the heap orders by count, then by value, so equal counts must place the smaller value first",
+      "inputExample": "{\"barcodes\":[2,1,1,2]}",
+      "description": "Both values appear twice. The heap picks the smaller one first, and the result must have no equal neighbours.",
+      "testCriteria": "No two adjacent entries are equal. The output starts with 1.",
+      "patterns": ["max-heap-frequency", "tie-break-by-value"]
+    },
+    {
+      "id": "strat-dominant",
+      "title": "A frequent value must alternate with others",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dominant code",
+      "derivationTrace": "Strategy: the most frequent value can fill at most every other slot, so the heap must hold it back when it equals the last placed value",
+      "inputExample": "{\"barcodes\":[4,4,4,4,5,6,7]}",
+      "description": "Value 4 occurs four times among seven entries, which is the maximum allowed. It has to occupy every other slot.",
+      "testCriteria": "The output has no equal neighbours, and value 4 sits in positions 0, 2, 4 and 6.",
+      "patterns": ["max-heap-frequency", "hold-back-last-value"]
+    },
+    {
+      "id": "req-impossible",
+      "title": "Too many of one value to arrange",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible input",
+      "derivationTrace": "Requirement: one value must not exceed half the list rounded up, otherwise two copies must touch",
+      "inputExample": "{\"barcodes\":[3,3,3,1]}",
+      "description": "Value 3 occurs three times among four entries, which is more than the two slots it can fill without touching.",
+      "testCriteria": "The parser rejects this input with the message that no arrangement avoids neighbours. The solver does not run.",
+      "patterns": ["max-heap-frequency", "invalid-input-guard"]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem945",
+  "number": "945",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted greedy assignment with carried predecessor",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already unique",
+    "Equal values",
+    "Single zero"
+  ],
+  "cases": [
+    {
+      "id": "str-carry",
+      "title": "The next value is one past the assigned predecessor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "In sorted order each duplicate takes the next free integer after the previous assignment.",
+      "inputExample": "[1,1,1]",
+      "description": "Shows bumps pushing duplicates forward one value at a time.",
+      "testCriteria": "Total increments equal the sum of the gaps needed.",
+      "patterns": [
+        "sort-then-greedy",
+        "carry-predecessor"
+      ]
+    },
+    {
+      "id": "req-unique",
+      "title": "Already distinct values need no increments",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already unique",
+      "derivationTrace": "No assigned value collides with another.",
+      "inputExample": "[3,7,9]",
+      "description": "Confirms zero increments.",
+      "testCriteria": "Result is zero.",
+      "patterns": [
+        "sort-then-greedy"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "A single zero stays at zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single zero",
+      "derivationTrace": "Zero is the smallest possible value and needs no change.",
+      "inputExample": "[0]",
+      "description": "Checks the boundary value is not moved.",
+      "testCriteria": "Result is zero.",
+      "patterns": [
+        "sort-then-greedy"
+      ]
+    }
+  ]
+}

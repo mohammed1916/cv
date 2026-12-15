@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem10",
+  "number": "10",
+  "approaches": [
+    { "id": "main", "name": "Bottom-up table over prefixes", "isMain": true }
+  ],
+  "tags": ["Empty text", "Dot", "Star", "Star skips", "Mismatch"],
+  "cases": [
+    {
+      "id": "req-empty-text",
+      "title": "Empty text against starred tokens",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty text",
+      "derivationTrace": "Requirement: text may have length 0, and a starred token may match zero times",
+      "inputExample": "{\"text\":\"\",\"pattern\":\"a*b*\"}",
+      "description": "Every starred token can drop out, so an empty text can still match.",
+      "testCriteria": "The first row shows the starred tokens dropping out and the final cell is true.",
+      "patterns": ["dp-table", "star-skip"]
+    },
+    {
+      "id": "strategy-star-skip",
+      "title": "A starred token takes zero repeats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star skips",
+      "derivationTrace": "Strategy: a starred token either drops out or absorbs one more matching character",
+      "inputExample": "{\"text\":\"xz\",\"pattern\":\"xy*z\"}",
+      "description": "The y* token matches nothing here, so the table must take the drop-out branch to reach the z.",
+      "testCriteria": "The cell for y* uses the drop-out branch, and the final cell is true.",
+      "patterns": ["dp-table", "star-skip"]
+    },
+    {
+      "id": "strategy-star-repeat",
+      "title": "A starred token absorbs repeated characters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "Strategy: a starred token copies the cell above when the current character matches it",
+      "inputExample": "{\"text\":\"aaaa\",\"pattern\":\"a*a\"}",
+      "description": "One starred token must cover several characters, and the last pattern letter then takes the final one.",
+      "testCriteria": "Cells in the star row carry the match forward for each text prefix, and the answer is true.",
+      "patterns": ["dp-table", "star-repeat"]
+    },
+    {
+      "id": "strategy-dot",
+      "title": "A dot matches any single character",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dot",
+      "derivationTrace": "Strategy: a dot in the pattern matches the current text character without comparing letters",
+      "inputExample": "{\"text\":\"ab\",\"pattern\":\".b\"}",
+      "description": "The dot accepts the a, so only the second letter needs a direct comparison.",
+      "testCriteria": "The dot cell is marked as a wildcard match, and the answer is true.",
+      "patterns": ["dp-table", "wildcard-match"]
+    },
+    {
+      "id": "strategy-mismatch",
+      "title": "Stars cannot rescue a wrong letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mismatch",
+      "derivationTrace": "Strategy: every starred choice must still end on the final letter",
+      "inputExample": "{\"text\":\"aab\",\"pattern\":\"c*a*c\"}",
+      "description": "Both starred tokens can be skipped or repeated, yet the trailing c never meets the b.",
+      "testCriteria": "Every route to the last cell is shown to fail, and the answer is false.",
+      "patterns": ["dp-table", "mismatch-check"]
+    }
+  ]
+}

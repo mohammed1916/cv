@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1776",
+  "number": "1776",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Right-to-left fleet stack",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Collision",
+    "Equal Speed",
+    "Fractional"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "Speeds never let a rear car catch up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Collision",
+      "derivationTrace": "Each car is slower than the car ahead, so no collision time should be produced.",
+      "inputExample": "{\"cars\":[[1,1],[2,2],[5,3]]}",
+      "description": "Every collision value is the sentinel for no collision.",
+      "testCriteria": [
+        "monotonic-stack",
+        "fleet-merge"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "Equal speeds keep their separation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Speed",
+      "derivationTrace": "Cars at the same speed never close the gap, so only the slower-behind cars can collide.",
+      "inputExample": "{\"cars\":[[0,4],[3,4],[6,2]]}",
+      "description": "The same-speed pairs report no collision and only valid pairs report a time.",
+      "testCriteria": [
+        "monotonic-stack",
+        "fleet-merge"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "The meeting time is not whole",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fractional",
+      "derivationTrace": "The collision instant can fall between integer times, so the output must keep the fractional value.",
+      "inputExample": "{\"cars\":[[1,4],[2,1]]}",
+      "description": "The reported time is not rounded and matches the exact distance divided by the relative speed.",
+      "testCriteria": [
+        "precision-check"
+      ]
+    }
+  ]
+}

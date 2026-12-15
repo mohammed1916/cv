@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3806",
+  "number": "3806",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy bit-by-bit from the top",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single number",
+    "Tight budget",
+    "Bit ceiling"
+  ],
+  "cases": [
+    {
+      "id": "req-single-number",
+      "title": "One number and one pick",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single number",
+      "derivationTrace": "Requirement: the smallest input has one number, and m can be 1",
+      "inputExample": "{\"nums\":[5],\"k\":2,\"m\":1}",
+      "description": "With one number, the answer is the best superset the budget allows for that single value.",
+      "testCriteria": "The trace must show one candidate cost per bit decision.",
+      "patterns": [
+        "greedy-bits",
+        "superset-cost"
+      ]
+    },
+    {
+      "id": "req-tight",
+      "title": "Budget is too small for any extra bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tight budget",
+      "derivationTrace": "Requirement: k can be 1, so an increase may not be affordable at all",
+      "inputExample": "{\"nums\":[6,7,9],\"k\":1,\"m\":2}",
+      "description": "Some bits can only be added at a cost above one, so the greedy choice must reject them.",
+      "testCriteria": "The solver must keep only the bits that fit inside the budget.",
+      "patterns": [
+        "greedy-bits",
+        "budget-check"
+      ]
+    },
+    {
+      "id": "req-high-bit",
+      "title": "A high bit needs a large increase",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bit ceiling",
+      "derivationTrace": "Requirement: values up to 15 and budgets up to 30 mean high bits may need big jumps",
+      "inputExample": "{\"nums\":[1,2,4,8,15],\"k\":30,\"m\":3}",
+      "description": "Testing a high bit first can force a large cost, and the trace must show the cheapest m values.",
+      "testCriteria": "The trace must test bits from the highest down and sum only the m smallest costs.",
+      "patterns": [
+        "greedy-bits",
+        "superset-cost"
+      ]
+    }
+  ]
+}

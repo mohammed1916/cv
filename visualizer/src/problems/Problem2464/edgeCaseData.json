@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2464",
+  "number": "2464",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix DP over the last valid piece",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Coprime",
+    "Single element",
+    "Split choice"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value that cannot pair with itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a piece needs its endpoints to share a factor above one, so a lone value of one fails",
+      "inputExample": "[1]",
+      "description": "The only possible piece is a single value of one, which is not valid, so the answer is impossible.",
+      "testCriteria": "The solver should report the impossible case.",
+      "patterns": [
+        "prefix-dp",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "req-coprime-break",
+      "title": "Adjacent coprime values force a split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Split choice",
+      "derivationTrace": "Requirement: a piece must have endpoints with gcd above one, so coprime neighbours must be split",
+      "inputExample": "[2,3,4]",
+      "description": "Some pieces can be joined, but the endpoints decide which splits are valid.",
+      "testCriteria": "The solver should consider several split points.",
+      "patterns": [
+        "prefix-dp",
+        "gcd-endpoints"
+      ]
+    },
+    {
+      "id": "strat-try-starts",
+      "title": "Multiple starts give the same count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split choice",
+      "derivationTrace": "Strategy: each start is tried for the last piece, and the minimum count is kept",
+      "inputExample": "[6,10,15,7]",
+      "description": "Several starting points produce the same number of pieces; the test checks the minimum is reported.",
+      "testCriteria": "The output must be the minimum over valid starts.",
+      "patterns": [
+        "prefix-dp",
+        "minimum-over-starts"
+      ]
+    }
+  ]
+}

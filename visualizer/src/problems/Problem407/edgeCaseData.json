@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem407",
+  "number": "407",
+  "approaches": [
+    { "id": "main", "name": "Min-heap flood from the border", "isMain": true }
+  ],
+  "tags": ["Flat", "Single pit", "High wall"],
+  "cases": [
+    {
+      "id": "req-flat",
+      "title": "A flat grid holds no water",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flat",
+      "derivationTrace": "Requirement: equal heights everywhere leave no basin",
+      "inputExample": "[[1,1,1],[1,1,1],[1,1,1]]",
+      "description": "Every cell is at the same height, so water cannot be held above any cell.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["heap-flood-fill"]
+    },
+    {
+      "id": "strat-single-pit",
+      "title": "One low cell inside a ring",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single pit",
+      "derivationTrace": "Strategy: the border level of 3 floods inward until it reaches the lower centre",
+      "inputExample": "[[3,3,3],[3,1,3],[3,3,3]]",
+      "description": "The centre cell is 1 and is surrounded by height 3, so it holds 2 units of water.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["heap-flood-fill"]
+    },
+    {
+      "id": "strat-high-wall",
+      "title": "A tall interior cell does not leak water",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "High wall",
+      "derivationTrace": "Strategy: the frontier level is set by the lowest border route, not by an interior wall",
+      "inputExample": "[[5,5,5,5],[5,1,9,5],[5,5,5,5]]",
+      "description": "The 9 in the middle of the top row is a wall, and the pit holds water up to the border level of 5.",
+      "testCriteria": "The answer is 4, because the pit is filled only to height 5.",
+      "patterns": ["heap-flood-fill"]
+    }
+  ]
+}

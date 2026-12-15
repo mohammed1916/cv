@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3314",
+  "number": "3314",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Lowest unset bit of each prime",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Impossible",
+    "Small",
+    "Bits",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "req-even",
+      "title": "Prime two has no valid x",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: x OR (x+1) always has its lowest bit set, so an even prime cannot be reached",
+      "inputExample": "{\"nums\":[2]}",
+      "description": "The only even prime; the expected answer is a case with no solution.",
+      "testCriteria": "The solver must report that no valid value exists for this entry rather than inventing one.",
+      "patterns": [
+        "no-solution-check",
+        "bit-trick"
+      ]
+    },
+    {
+      "id": "str-three",
+      "title": "Smallest odd prime",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Small",
+      "derivationTrace": "Strategy: for 3, the lowest zero bit sits at position 2, which decides the smallest x",
+      "inputExample": "{\"nums\":[3]}",
+      "description": "A small odd prime where the candidate can be checked by hand.",
+      "testCriteria": "The trace must show the lowest zero bit and the resulting x.",
+      "patterns": [
+        "lowest-zero-bit",
+        "bit-trick"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Several primes with different bit runs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bits",
+      "derivationTrace": "Strategy: each prime is solved independently, so the runs of ones at the bottom differ",
+      "inputExample": "{\"nums\":[7,13,3]}",
+      "description": "Primes whose binary forms end in different run lengths.",
+      "testCriteria": "Each entry must be solved separately and the result list must keep the input order.",
+      "patterns": [
+        "lowest-zero-bit",
+        "independent-entries"
+      ]
+    },
+    {
+      "id": "str-large",
+      "title": "Large prime near the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large",
+      "derivationTrace": "Strategy: a large prime has a longer trailing run of ones, so the candidate lies further down",
+      "inputExample": "{\"nums\":[997]}",
+      "description": "The largest prime the view allows, with a long pattern of low bits.",
+      "testCriteria": "The solver must show the search across bits and give one answer for the entry.",
+      "patterns": [
+        "lowest-zero-bit",
+        "bit-trick"
+      ]
+    }
+  ]
+}

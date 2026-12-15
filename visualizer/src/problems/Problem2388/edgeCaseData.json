@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2388",
+  "number": "2388",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort then carry forward",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Null Run",
+    "First Row",
+    "Unordered Input",
+    "Trailing Null"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "No nulls at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First Row",
+      "derivationTrace": "When every drink is present, no value needs filling and the output should match the input in id order.",
+      "inputExample": "{\"CoffeeShop\":[{\"id\":2,\"drink\":\"tea\"},{\"id\":1,\"drink\":\"milk\"}]}",
+      "description": "The rows should appear sorted by id with their drinks unchanged.",
+      "testCriteria": "Full table",
+      "patterns": [
+        "sql-carry-forward",
+        "sort-keys"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "A run of nulls",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Null Run",
+      "derivationTrace": "Several nulls in a row must all take the same nearest earlier value, not a value from further back.",
+      "inputExample": "{\"CoffeeShop\":[{\"id\":1,\"drink\":\"ale\"},{\"id\":2,\"drink\":null},{\"id\":3,\"drink\":null},{\"id\":4,\"drink\":\"cocoa\"},{\"id\":5,\"drink\":null}]}",
+      "description": "The trace should carry the last seen drink through the run and reset at the next non-null.",
+      "testCriteria": "Consecutive nulls",
+      "patterns": [
+        "sql-carry-forward",
+        "sql-null-handling"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Input given out of id order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unordered Input",
+      "derivationTrace": "The walk must follow the id order, not the order the rows were typed in, so a null may be filled from a row that appears later in the input.",
+      "inputExample": "{\"CoffeeShop\":[{\"id\":3,\"drink\":null},{\"id\":1,\"drink\":\"soda\"},{\"id\":2,\"drink\":null}]}",
+      "description": "The solver should sort first and then fill, which the trace should show explicitly.",
+      "testCriteria": "Shuffled rows",
+      "patterns": [
+        "sql-carry-forward",
+        "sort-keys"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Trailing null",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trailing Null",
+      "derivationTrace": "The last row is missing a drink, so the fill must reach the end of the walk.",
+      "inputExample": "{\"CoffeeShop\":[{\"id\":1,\"drink\":\"water\"},{\"id\":2,\"drink\":null}]}",
+      "description": "The final row should take the earlier value and not stay empty.",
+      "testCriteria": "End of walk",
+      "patterns": [
+        "sql-carry-forward",
+        "sql-null-handling"
+      ]
+    }
+  ]
+}

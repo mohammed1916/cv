@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2615",
+  "number": "2615",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group indices by value and use prefix sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Equal values",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a single element has no other index with the same value",
+      "inputExample": "{\"nums\":[4]}",
+      "description": "With one element, there is no other index to compare against.",
+      "testCriteria": "The visual must show the answer for the only index as zero.",
+      "patterns": [
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "Every value equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: when all values match, every index belongs to the same group",
+      "inputExample": "{\"nums\":[2,2,2,2]}",
+      "description": "All indices share one group, so the group sums must be reused across positions.",
+      "testCriteria": "The visual must show one group with all indices.",
+      "patterns": [
+        "group-by-value",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "str-alternating",
+      "title": "Two interleaved values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: the prefix sums of each group update when an index is passed",
+      "inputExample": "{\"nums\":[0,1,0,1,5]}",
+      "description": "Each group keeps a running count and sum, so each index reads its distances in constant time.",
+      "testCriteria": "The solver must show group updates and the single unmatched value.",
+      "patterns": [
+        "group-by-value",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

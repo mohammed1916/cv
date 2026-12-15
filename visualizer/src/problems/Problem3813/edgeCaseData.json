@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3813",
+  "number": "3813",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single pass counting vowels and consonants, then floor division",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No consonants",
+    "Spaces",
+    "Rounding",
+    "Vowel-heavy"
+  ],
+  "cases": [
+    {
+      "id": "req-only-vowels",
+      "title": "No consonant exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No consonants",
+      "derivationTrace": "Requirement: division by zero must be guarded",
+      "inputExample": "{\"s\":\"aeiou\"}",
+      "description": "Every letter is a vowel, so the consonant count is zero.",
+      "testCriteria": "The score must be the guarded zero value and no division may run.",
+      "patterns": [
+        "zero-guard"
+      ]
+    },
+    {
+      "id": "req-spaces-only",
+      "title": "Only spaces remain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No consonants",
+      "derivationTrace": "Requirement: spaces count for neither group",
+      "inputExample": "{\"s\":\"   \"}",
+      "description": "The input has no letters at all.",
+      "testCriteria": "The score is zero because neither count moves.",
+      "patterns": [
+        "zero-guard",
+        "skip-non-letters"
+      ]
+    },
+    {
+      "id": "strategy-floor-division",
+      "title": "Non-integer ratio is rounded down",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: the ratio uses integer floor, not rounding to nearest",
+      "inputExample": "{\"s\":\"aaaaabbb\"}",
+      "description": "Five vowels against three consonants gives a ratio between one and two.",
+      "testCriteria": "The result must be the floor of the ratio, not a rounded value.",
+      "patterns": [
+        "floor-ratio"
+      ]
+    },
+    {
+      "id": "strategy-spaces-ignored",
+      "title": "Spaces do not dilute the ratio",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spaces",
+      "derivationTrace": "Strategy: only letters update either counter",
+      "inputExample": "{\"s\":\"b a  ea  xyz\"}",
+      "description": "Spaces appear between letters and must not change either count.",
+      "testCriteria": "The counts must come from letters only, so the score matches a string with the spaces removed.",
+      "patterns": [
+        "skip-non-letters"
+      ]
+    }
+  ]
+}

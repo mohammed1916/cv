@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem423",
+  "number": "423",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Unique letters, then subtract",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single word",
+    "Repeated digit",
+    "Shared letters",
+    "Jumbled"
+  ],
+  "cases": [
+    {
+      "id": "req-one-word",
+      "title": "One digit word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: a string may spell a single digit",
+      "inputExample": "\"eight\"",
+      "description": "The string spells one word, so one digit is the answer.",
+      "testCriteria": "The visual must show that digit identified from its unique letters.",
+      "patterns": [
+        "unique-letter-first"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Repeated digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated digit",
+      "derivationTrace": "Requirement: the same digit may appear more than once",
+      "inputExample": "\"ninenine\"",
+      "description": "Two copies of the same word double every letter count, so the digit must be counted twice.",
+      "testCriteria": "The result must reflect both copies.",
+      "patterns": [
+        "letter-multiplicity"
+      ]
+    },
+    {
+      "id": "st-shared",
+      "title": "Shared letters are subtracted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared letters",
+      "derivationTrace": "The letter s appears in six and seven, so subtracting six first avoids double counting",
+      "inputExample": "\"sixseven\"",
+      "description": "Once the unique-letter digits are removed, the shared letters should go to the remaining digit.",
+      "testCriteria": "The visual must show shared letters decremented after unique letters are resolved.",
+      "patterns": [
+        "subtract-shared"
+      ]
+    },
+    {
+      "id": "st-shared-two",
+      "title": "Shared h between three and eight",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared letters",
+      "derivationTrace": "The letter h is shared by three and eight, so its count must split correctly",
+      "inputExample": "\"threeeight\"",
+      "description": "The h belongs to both words, and the subtraction order decides which digit receives it.",
+      "testCriteria": "The visual must show h resolved once and the remaining letters assigned to the correct digit.",
+      "patterns": [
+        "subtract-shared"
+      ]
+    },
+    {
+      "id": "st-jumbled",
+      "title": "Letters in any order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Jumbled",
+      "derivationTrace": "The input is a jumbled bag of letters, so order must not matter",
+      "inputExample": "\"fivenine\"",
+      "description": "The letters of two words are mixed, and the count method must ignore their position.",
+      "testCriteria": "The visual must show the counts, not the positions, driving the result.",
+      "patterns": [
+        "letter-counts"
+      ]
+    }
+  ]
+}

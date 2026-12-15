@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem20",
+  "number": "20",
+  "approaches": [
+    { "id": "main", "name": "Stack of openers", "isMain": true },
+    { "id": "pair-deletion", "name": "Repeated pair deletion", "isMain": false }
+  ],
+  "tags": ["Empty string", "Closer first", "Unmatched opener", "Mixed kinds", "Nested"],
+  "cases": [
+    {
+      "id": "req-empty-string",
+      "title": "An empty string is valid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty string",
+      "derivationTrace": "Requirement: the string may have length 0, and no opener is left unmatched",
+      "inputExample": "",
+      "description": "Nothing is open at the start or the end, so the bracket structure is trivially correct.",
+      "testCriteria": "The stack is never pushed, and the verdict is true.",
+      "patterns": ["stack-matching", "base-case"]
+    },
+    {
+      "id": "strategy-closer-first",
+      "title": "A closer with an empty stack fails at once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Closer first",
+      "derivationTrace": "Strategy: a closer must match the newest opener, and no opener exists yet",
+      "inputExample": "]",
+      "description": "The first character already closes something that was never opened.",
+      "testCriteria": "The check sees an empty stack at the first closer and returns false immediately.",
+      "patterns": ["stack-matching", "early-exit"]
+    },
+    {
+      "id": "strategy-unmatched-opener",
+      "title": "Leftover openers make the string invalid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unmatched opener",
+      "derivationTrace": "Strategy: no mismatch can occur here, so the leftover stack alone decides the answer",
+      "inputExample": "(((",
+      "description": "Every character is valid so far, yet three openers are never closed.",
+      "testCriteria": "The scan finishes with openers still on the stack, and the verdict is false.",
+      "patterns": ["stack-matching", "final-stack-check"]
+    },
+    {
+      "id": "strategy-mixed-kinds",
+      "title": "The wrong bracket kind is rejected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed kinds",
+      "derivationTrace": "Strategy: the closer must match the top opener by kind, not only by count",
+      "inputExample": "([)]",
+      "description": "The square bracket closes after a round opener that is still on top of the stack.",
+      "testCriteria": "The square closer is compared with the round opener on top, the kinds differ, and the answer is false.",
+      "patterns": ["stack-matching", "kind-compare"]
+    },
+    {
+      "id": "strategy-nested",
+      "title": "Nested pairs unwind in order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: each closer must pop the most recent unmatched opener",
+      "inputExample": "{[()]}",
+      "description": "Three kinds of nesting close from the inside outward, so the stack empties exactly.",
+      "testCriteria": "Each closer pops the matching newest opener, the stack ends empty, and the verdict is true.",
+      "patterns": ["stack-matching", "nested-pairs"]
+    }
+  ]
+}

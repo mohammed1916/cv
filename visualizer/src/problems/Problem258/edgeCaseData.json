@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem258",
+  "number": "258",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Repeated digit sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Single Digit",
+    "Multiple of Nine",
+    "Upper Bound",
+    "Multiple Rounds"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero stays zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the input range starts at 0, which is already a single digit",
+      "inputExample": "0",
+      "description": "Zero has one digit, so no round of digit addition should run.",
+      "testCriteria": "The answer equals the input.",
+      "patterns": [
+        "digit-sum-loop",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single digit needs no round",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: the loop continues only while the number has two or more digits",
+      "inputExample": "7",
+      "description": "The check on digit count must stop immediately for a one-digit number.",
+      "testCriteria": "Zero digit-sum rounds run and the answer equals the input.",
+      "patterns": [
+        "digit-sum-loop",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-nine",
+      "title": "Multiples of nine end at nine",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple of Nine",
+      "derivationTrace": "Strategy: the repeated digit sum preserves the remainder modulo nine, so a non-zero multiple of nine ends at nine",
+      "inputExample": "990",
+      "description": "The first round produces a two-digit total that is itself a multiple of nine, and the next round reaches the final digit.",
+      "testCriteria": "The answer is 9, which checks that the loop repeats until one digit remains.",
+      "patterns": [
+        "digit-sum-loop",
+        "modular-invariant"
+      ]
+    },
+    {
+      "id": "req-upper",
+      "title": "The largest allowed input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper Bound",
+      "derivationTrace": "Requirement: the input may be as large as 2^31 - 1, so the loop must handle a ten-digit number",
+      "inputExample": "2147483647",
+      "description": "The largest value has ten digits, so at least two rounds are needed before one digit remains.",
+      "testCriteria": "The loop ends with a single digit and the answer is in the range 0 to 9.",
+      "patterns": [
+        "digit-sum-loop",
+        "bounded-input"
+      ]
+    }
+  ]
+}

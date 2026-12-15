@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2495",
+  "number": "2495",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Last even index scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Even",
+    "Early Even",
+    "All Even"
+  ],
+  "cases": [
+    {
+      "id": "req-no-even",
+      "title": "No even value at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Even",
+      "derivationTrace": "Requirement: a product is even only when one factor is even, so an all-odd array has no qualifying subarray",
+      "inputExample": "[1,3,5]",
+      "description": "Without any even value, the running count must stay at zero for every ending.",
+      "testCriteria": "The total must be zero.",
+      "patterns": [
+        "last-even-index",
+        "prefix-count"
+      ]
+    },
+    {
+      "id": "strat-early-even",
+      "title": "Even value followed by odd values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early Even",
+      "derivationTrace": "Strategy: after one early even, later odd endings still count every start at or before that even",
+      "inputExample": "[2,1,3]",
+      "description": "The later odd values must keep counting earlier starts, which tests the last-even bookkeeping.",
+      "testCriteria": "The total must include the starts that reach back to the early even value.",
+      "patterns": [
+        "last-even-index",
+        "prefix-count"
+      ]
+    },
+    {
+      "id": "req-all-even",
+      "title": "Every value is even",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Even",
+      "derivationTrace": "Requirement: when all values are even, every subarray qualifies",
+      "inputExample": "[2,4,6,8]",
+      "description": "Each ending can start at any index, so the answer is the full count of subarrays.",
+      "testCriteria": "The total must equal the number of subarrays of the input.",
+      "patterns": [
+        "last-even-index",
+        "all-subarrays"
+      ]
+    }
+  ]
+}

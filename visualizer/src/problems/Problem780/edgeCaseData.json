@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem780",
+  "number": "780",
+  "approaches": [
+    { "id": "main", "name": "Backward Euclid-style modulo", "isMain": true }
+  ],
+  "tags": ["Same Point", "Overshoot", "Large Values", "Equal Coordinate"],
+  "cases": [
+    {
+      "id": "req-same",
+      "title": "Start and target are the same point",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Point",
+      "derivationTrace": "Requirement: zero moves is a valid answer when the points coincide",
+      "inputExample": "{\"sx\":4,\"sy\":6,\"tx\":4,\"ty\":6}",
+      "description": "The walk is already complete, so the answer is true.",
+      "testCriteria": "The solver must return true immediately.",
+      "patterns": ["backward-walk", "base-case"]
+    },
+    {
+      "id": "req-overshoot",
+      "title": "A target coordinate below the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overshoot",
+      "derivationTrace": "Requirement: each move only increases a coordinate, so a target below the start is unreachable",
+      "inputExample": "{\"sx\":5,\"sy\":2,\"tx\":3,\"ty\":2}",
+      "description": "The target's x is smaller than the start's x, and the walk can never decrease it.",
+      "testCriteria": "The solver must return false.",
+      "patterns": ["backward-walk", "invariant-check"]
+    },
+    {
+      "id": "strat-large",
+      "title": "One modulo replaces many subtractions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Values",
+      "derivationTrace": "Strategy: stepping backwards by subtraction would take too long, so a single modulo jumps past the repeats",
+      "inputExample": "{\"sx\":1,\"sy\":1,\"tx\":1000000000,\"ty\":1}",
+      "description": "The larger coordinate is far above the smaller one, so repeated subtraction would need a huge number of steps.",
+      "testCriteria": "The solver must finish quickly without one-by-one subtraction and must return a boolean.",
+      "patterns": ["backward-walk", "euclid-modulo"]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal coordinates stop the backward walk",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Coordinate",
+      "derivationTrace": "Strategy: when the two target coordinates are equal, no predecessor exists, so the loop must stop",
+      "inputExample": "{\"sx\":3,\"sy\":3,\"tx\":6,\"ty\":3}",
+      "description": "The target has equal coordinates, so only the start can explain it and the backward step must terminate.",
+      "testCriteria": "The solver must return the answer without a division by zero or an infinite loop.",
+      "patterns": ["backward-walk", "termination-guard"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem222",
+  "number": "222",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Spine comparison",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Single node",
+    "Perfect tree",
+    "Partial last level"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: zero nodes is allowed",
+      "inputExample": "0",
+      "description": "There is no root to count.",
+      "testCriteria": "The result is 0.",
+      "patterns": [
+        "tree-recursion",
+        "edge-empty-input"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a tree with one node has one node",
+      "inputExample": "1",
+      "description": "The root has no children.",
+      "testCriteria": "The result is 1.",
+      "patterns": [
+        "tree-recursion",
+        "edge-single-node"
+      ]
+    },
+    {
+      "id": "req-perfect",
+      "title": "A perfect tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Perfect tree",
+      "derivationTrace": "Requirement: when both spines match, the count is a power of two minus one",
+      "inputExample": "7",
+      "description": "The left and right spines have equal height, so the whole tree is full.",
+      "testCriteria": "The trace shows the root spines matching and the count returned without visiting every node.",
+      "patterns": [
+        "complete-tree-shortcut",
+        "perfect-subtree"
+      ]
+    },
+    {
+      "id": "main-partial",
+      "title": "Partial last level",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial last level",
+      "derivationTrace": "Strategy: spines differ at the root, so count both children and add the root",
+      "inputExample": "6",
+      "description": "The last level is only partly filled, so the spine heights differ and the solver must recurse.",
+      "testCriteria": "The trace shows the spine check at the root failing, then recursion into both children, and no node counted twice.",
+      "patterns": [
+        "complete-tree-shortcut",
+        "tree-recursion"
+      ]
+    }
+  ]
+}

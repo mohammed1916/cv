@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4018",
+  "number": "4018",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subtree group counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "Groups",
+    "Single node"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A tree with one node and no edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a tree on one node has zero edges",
+      "inputExample": "{\"groups\":[4],\"edges\":[]}",
+      "description": "The smallest tree, where no edge can be charged.",
+      "testCriteria": "The total must be zero because there are no edges to charge.",
+      "patterns": [
+        "tree-counting"
+      ]
+    },
+    {
+      "id": "str-subtree-counts",
+      "title": "Count group sizes below each node",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Groups",
+      "derivationTrace": "Strategy: root the tree, and for each node add the group counts of its subtree against the totals",
+      "inputExample": "{\"groups\":[1,2,1,2],\"edges\":[[0,1],[1,2],[1,3]]}",
+      "description": "Two groups spread over a small tree, so some edges separate same-group pairs.",
+      "testCriteria": "The trace must show subtree counts for each node and the charge added at each node.",
+      "patterns": [
+        "tree-counting",
+        "subtree-counts"
+      ]
+    },
+    {
+      "id": "req-same-group",
+      "title": "All nodes share one group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Groups",
+      "derivationTrace": "Requirement: pairs must be in the same group to be charged",
+      "inputExample": "{\"groups\":[3,3,3],\"edges\":[[0,1],[1,2]]}",
+      "description": "Every node has the same label, so the group counts are simple.",
+      "testCriteria": "The answer must follow from the single group only.",
+      "patterns": [
+        "tree-counting"
+      ]
+    },
+    {
+      "id": "req-alternating-path",
+      "title": "A path with alternating groups",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree",
+      "derivationTrace": "Requirement: each edge is charged for the same-group pairs it separates",
+      "inputExample": "{\"groups\":[1,2,3,1,2,3],\"edges\":[[0,1],[1,2],[2,3],[3,4],[4,5]]}",
+      "description": "A path with three groups repeated, so each edge separates a different set of pairs.",
+      "testCriteria": "Each edge must be charged by its own separated pairs and the trace must show them.",
+      "patterns": [
+        "tree-counting",
+        "path-shape"
+      ]
+    }
+  ]
+}

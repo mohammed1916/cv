@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem215",
+  "number": "215",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Size-k min-heap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Full length",
+    "Negatives",
+    "Ties with root"
+  ],
+  "cases": [
+    {
+      "id": "req-duplicates",
+      "title": "Duplicates count as separate ranks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the kth largest counts repeated values separately",
+      "inputExample": "{\"nums\": [3,3,3,1], \"k\": 2}",
+      "description": "The top two ranks are both 3 even though the value is repeated.",
+      "testCriteria": "The result is the repeated value, not the next distinct value.",
+      "patterns": [
+        "heap-size-k",
+        "rank-counting"
+      ]
+    },
+    {
+      "id": "req-full-length",
+      "title": "k equals the length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full length",
+      "derivationTrace": "Requirement: k can be as large as the array length",
+      "inputExample": "{\"nums\": [5,-2,7], \"k\": 3}",
+      "description": "The kth largest with k equal to n is the minimum value.",
+      "testCriteria": "The answer is the smallest element, found when the heap keeps everything.",
+      "patterns": [
+        "heap-size-k",
+        "edge-k-equals-n"
+      ]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative values order like other values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: the value range includes negatives",
+      "inputExample": "{\"nums\": [-1,-5,-3], \"k\": 1}",
+      "description": "The largest value is the maximum even when all values are negative.",
+      "testCriteria": "The result is -1, not zero or the first value.",
+      "patterns": [
+        "min-heap",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "main-ties",
+      "title": "A value equal to the root does not evict it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties with root",
+      "derivationTrace": "Strategy: only values strictly larger than the heap root replace it",
+      "inputExample": "{\"nums\": [4,4,4,2,1], \"k\": 2}",
+      "description": "Several values equal the current root. Replacing it with an equal value changes nothing useful.",
+      "testCriteria": "The trace shows that equal values are not pushed past the root, and the final root is the kth largest.",
+      "patterns": [
+        "heap-size-k",
+        "sift-down"
+      ]
+    }
+  ]
+}

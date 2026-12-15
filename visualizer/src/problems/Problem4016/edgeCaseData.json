@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4016",
+  "number": "4016",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate squares per side",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No overlap",
+    "Empty",
+    "Grid bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "A grid with no ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: a square needs cells of one, so an empty grid has no squares",
+      "inputExample": "{\"grid\":[[0,0],[0,0]]}",
+      "description": "No square can be formed, which is the empty result.",
+      "testCriteria": "The solver must report no valid pair of squares.",
+      "patterns": [
+        "square-enumeration"
+      ]
+    },
+    {
+      "id": "req-single-cell",
+      "title": "Only one square can exist",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Grid bounds",
+      "derivationTrace": "Requirement: two squares must both fit inside the grid",
+      "inputExample": "{\"grid\":[[1]]}",
+      "description": "The grid has one cell, so no two non-overlapping squares are possible.",
+      "testCriteria": "The solver must handle the case where a second square is absent.",
+      "patterns": [
+        "square-enumeration",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "str-shared-cell",
+      "title": "Squares that share one cell are rejected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No overlap",
+      "derivationTrace": "Strategy: for each side, check pairs of squares for a shared cell before taking the product",
+      "inputExample": "{\"grid\":[[1,1,0],[1,1,0],[0,0,1]]}",
+      "description": "A two by two block plus a lone cell, where the only two-square choices must avoid the shared cells.",
+      "testCriteria": "The trace must show each candidate pair and the reason it is rejected or accepted.",
+      "patterns": [
+        "square-enumeration",
+        "overlap-check"
+      ]
+    },
+    {
+      "id": "req-touching",
+      "title": "Touching squares do not overlap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No overlap",
+      "derivationTrace": "Requirement: squares that share an edge are not overlapping",
+      "inputExample": "{\"grid\":[[1,1,1,1],[1,1,1,1]]}",
+      "description": "Two side-by-side blocks that touch along an edge but share no cell.",
+      "testCriteria": "Touching squares must be accepted as a non-overlapping pair.",
+      "patterns": [
+        "overlap-check",
+        "boundary-value"
+      ]
+    }
+  ]
+}

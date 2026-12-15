@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1471",
+  "number": "1471",
+  "approaches": [
+    { "id": "main", "name": "Sort by distance from median", "isMain": true }
+  ],
+  "tags": ["Median", "Ties", "Sign", "Bounds"],
+  "cases": [
+    {
+      "id": "req-lower-median",
+      "title": "An even-length array uses the lower middle value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Median",
+      "derivationTrace": "Requirement: the reference is the middle value; with an even count the lower of the two middle values is used",
+      "inputExample": "{\"arr\":[1,2,3,4],\"k\":2}",
+      "description": "Four values have two middle positions. The reference is the lower one, two, so the strength of each value must be measured from two rather than from the average of the middle pair.",
+      "testCriteria": "The reference is two. The ranking gives four first (distance two), then three before one (both distance one, larger value first), so the result is [4, 3].",
+      "patterns": ["lower-median", "sorted-reference"]
+    },
+    {
+      "id": "req-distance-tie",
+      "title": "Equal distances on opposite sides are broken by value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: strength ties must be resolved so the answer is unique, and the larger value wins",
+      "inputExample": "{\"arr\":[-3,3,0,5],\"k\":2}",
+      "description": "The reference is zero. Negative three and three are the same distance away, so the larger value, three, must rank first. Five is farthest and comes first overall.",
+      "testCriteria": "The result is [5, 3]. Negative three must not appear, because the tie goes to the larger value.",
+      "patterns": ["tie-break", "distance-rank"]
+    },
+    {
+      "id": "req-negative-values",
+      "title": "Negative values are ranked by distance, not by size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sign",
+      "derivationTrace": "Requirement: strength is the absolute distance from the reference, so a large negative value can be the strongest",
+      "inputExample": "{\"arr\":[-10,-4,-1],\"k\":2}",
+      "description": "The reference is negative four. Negative ten is six away and negative one is three away. Ranking by raw value would put negative one first, which is wrong.",
+      "testCriteria": "The result is [-10, -1].",
+      "patterns": ["absolute-distance", "sign-handling"]
+    },
+    {
+      "id": "strat-full-ranking",
+      "title": "Extreme values at both ends tie in strength",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: sort by distance then value; the two extremes can share a distance with zero in the middle",
+      "inputExample": "{\"arr\":[1000,-1000,0],\"k\":3}",
+      "description": "The reference is zero, so both extremes sit a full thousand away. The ranking must put one thousand first because it is the larger value, then negative one thousand, then zero.",
+      "testCriteria": "The result is [1000, -1000, 0] when k equals the array length.",
+      "patterns": ["distance-rank", "tie-break", "full-selection"]
+    }
+  ]
+}

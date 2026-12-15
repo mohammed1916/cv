@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3045",
+  "number": "3045",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Trie over front and back letter pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Word",
+    "Repeated Word",
+    "Short Earlier Word",
+    "Reversed Pair",
+    "Many Candidates"
+  ],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "Single word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Word",
+      "derivationTrace": "Requirement: one word has no earlier word to pair with",
+      "inputExample": "{\"words\":[\"a\"]}",
+      "description": "The trie holds only the current word.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": [
+        "trie-index",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-repeated",
+      "title": "Repeated word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Word",
+      "derivationTrace": "Strategy: a repeated word is found along the same trie path",
+      "inputExample": "{\"words\":[\"aba\",\"aba\"]}",
+      "description": "The second copy finds the first one in the trie.",
+      "testCriteria": "The solver must count the repeated pair.",
+      "patterns": [
+        "trie-index",
+        "self-match"
+      ]
+    },
+    {
+      "id": "str-short-earlier",
+      "title": "Short earlier word inside a later one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Short Earlier Word",
+      "derivationTrace": "Strategy: the front-and-back key path must still include the short word",
+      "inputExample": "{\"words\":[\"a\",\"aba\",\"ab\"]}",
+      "description": "The one-letter word is both a prefix and suffix of the three-letter word.",
+      "testCriteria": "The solver must count the one-letter word with the later word.",
+      "patterns": [
+        "trie-index",
+        "prefix-suffix-key"
+      ]
+    },
+    {
+      "id": "str-reversed",
+      "title": "Reversed letters do not form a prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reversed Pair",
+      "derivationTrace": "Strategy: the front and back keys differ, so no path reaches the earlier word",
+      "inputExample": "{\"words\":[\"ab\",\"ba\"]}",
+      "description": "The letters are reversed, so the word is not a prefix of the other.",
+      "testCriteria": "The solver must not count the pair.",
+      "patterns": [
+        "trie-index",
+        "prefix-suffix-key"
+      ]
+    },
+    {
+      "id": "str-many",
+      "title": "Many candidates in one trie",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Many Candidates",
+      "derivationTrace": "Strategy: all earlier words share the trie, and each lookup accumulates matching end counts",
+      "inputExample": "{\"words\":[\"a\",\"ab\",\"aba\",\"aaa\"]}",
+      "description": "Several earlier words are nested inside later ones.",
+      "testCriteria": "The solver must count every matching pair.",
+      "patterns": [
+        "trie-index",
+        "nested-matches"
+      ]
+    }
+  ]
+}

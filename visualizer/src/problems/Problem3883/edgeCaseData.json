@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3883",
+  "number": "3883",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running ways table over values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single position",
+    "Zero sums",
+    "Large digit sum",
+    "Decreasing sums",
+    "Repeated digit sum"
+  ],
+  "cases": [
+    {
+      "id": "single-position",
+      "title": "One position only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single position",
+      "derivationTrace": "Requirement: with one position, the ways are the values with that digit sum",
+      "inputExample": "{\"digit_sum\":[0]}",
+      "description": "Only the value zero has digit sum zero.",
+      "testCriteria": "The table must count the matching values in range.",
+      "patterns": [
+        "value-ways-table",
+        "empty-case"
+      ]
+    },
+    {
+      "id": "zero-sums",
+      "title": "All digit sums zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero sums",
+      "derivationTrace": "Requirement: digit sum zero forces value zero, which is non-decreasing trivially",
+      "inputExample": "{\"digit_sum\":[0,0,0]}",
+      "description": "Only the value zero can match each position.",
+      "testCriteria": "The result must reflect a single forced value.",
+      "patterns": [
+        "value-ways-table",
+        "forced-value"
+      ]
+    },
+    {
+      "id": "large-digit-sum",
+      "title": "Digit sum above nine",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large digit sum",
+      "derivationTrace": "Requirement: digit sums can exceed nine, so the matching values must have several digits",
+      "inputExample": "{\"digit_sum\":[19]}",
+      "description": "A digit sum of 19 needs at least two digits in the value.",
+      "testCriteria": "The table must include multi-digit values.",
+      "patterns": [
+        "value-ways-table",
+        "digit-sum-match"
+      ]
+    },
+    {
+      "id": "decreasing-sums",
+      "title": "Digit sums decrease",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Decreasing sums",
+      "derivationTrace": "Strategy: the array values must still rise even when the digit sums fall",
+      "inputExample": "{\"digit_sum\":[5,3]}",
+      "description": "The second value must be at least the first although its digit sum is smaller.",
+      "testCriteria": "Non-decreasing values must be enforced separately from the digit sums.",
+      "patterns": [
+        "prefix-running-total",
+        "non-decreasing-transition"
+      ]
+    },
+    {
+      "id": "repeated-digit-sum",
+      "title": "Same digit sum repeated",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated digit sum",
+      "derivationTrace": "Strategy: repeated constraints reuse the running total of smaller values",
+      "inputExample": "{\"digit_sum\":[1,1,1,1]}",
+      "description": "Each position needs a value with digit sum one, and the values must keep growing or staying equal.",
+      "testCriteria": "The running total must carry earlier counts forward.",
+      "patterns": [
+        "prefix-running-total",
+        "value-ways-table"
+      ]
+    }
+  ]
+}

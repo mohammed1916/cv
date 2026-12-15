@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1368",
+  "number": "1368",
+  "approaches": [
+    { "id": "zero-one-bfs", "name": "0-1 breadth-first search", "isMain": true },
+    { "id": "dijkstra", "name": "Dijkstra", "isMain": false }
+  ],
+  "tags": ["Free path", "Single cell", "One change", "Mixed arrows"],
+  "cases": [
+    {
+      "id": "req-free-path",
+      "title": "The arrows already form a path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Free path",
+      "derivationTrace": "Requirement: following an arrow costs nothing, so a path made only of arrows has cost zero",
+      "inputExample": "[[1,3],[1,1]]",
+      "description": "From the top-left, the right arrow leads to a cell whose down arrow reaches the goal with no change.",
+      "testCriteria": "The solver must return 0.",
+      "patterns": ["zero-one-bfs", "grid-shortest-path"]
+    },
+    {
+      "id": "req-single-cell",
+      "title": "A one-cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the start and the goal are the same cell, so no move is needed",
+      "inputExample": "[[2]]",
+      "description": "The start is already the goal, so there is nothing to follow or change.",
+      "testCriteria": "The solver must return 0.",
+      "patterns": ["zero-one-bfs", "boundary-cases"]
+    },
+    {
+      "id": "str-one-change",
+      "title": "One changed arrow opens the route",
+      "origin": "strategy",
+      "approach": "zero-one-bfs",
+      "tag": "One change",
+      "derivationTrace": "Strategy: a free arrow move goes to the front of the deque and a changed direction goes to the back, so the first time a cell is reached has the least cost",
+      "inputExample": "[[1,1],[1,1]]",
+      "description": "Every arrow points right, so the goal in the lower-right needs one changed direction.",
+      "testCriteria": "The solver must return 1.",
+      "patterns": ["zero-one-bfs", "grid-shortest-path"]
+    },
+    {
+      "id": "str-dijkstra-agree",
+      "title": "Both shortest-path methods must agree on mixed arrows",
+      "origin": "strategy",
+      "approach": "dijkstra",
+      "tag": "Mixed arrows",
+      "derivationTrace": "Strategy: the same cost graph can be searched with a priority queue, so the Dijkstra result must match the 0-1 BFS result",
+      "inputExample": "[[2,1,2],[4,4,3],[1,4,1]]",
+      "description": "The arrows point in several directions, which forces the search to pick between following and changing at several cells.",
+      "testCriteria": "The cost must equal the cost found by the 0-1 BFS approach on the same grid.",
+      "patterns": ["dijkstra", "grid-shortest-path"]
+    }
+  ]
+}

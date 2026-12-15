@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3820",
+  "number": "3820",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Three breadth-first searches, then a squared-sum test on every node",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Marked node",
+    "Right triangle",
+    "No match",
+    "Path tree"
+  ],
+  "cases": [
+    {
+      "id": "strategy-marked-node",
+      "title": "A marked node is its own source",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Marked node",
+      "derivationTrace": "Strategy: a marked node has distance zero to itself, which is a valid triple member",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,2]],\"x\":0,\"y\":1,\"z\":2}",
+      "description": "The middle node is one of the marked nodes, and its distance triple contains zero.",
+      "testCriteria": "The count must include the middle node when its sorted distances satisfy the squared-sum rule.",
+      "patterns": [
+        "bfs-distances",
+        "zero-distance"
+      ]
+    },
+    {
+      "id": "strategy-no-match",
+      "title": "Star with no satisfying triple",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No match",
+      "derivationTrace": "Strategy: the hub sees equal distances, which cannot form the required relation",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[0,2],[0,3]],\"x\":1,\"y\":2,\"z\":3}",
+      "description": "Every marked leaf is the same distance from the hub.",
+      "testCriteria": "The count must be zero, showing the search can return no nodes.",
+      "patterns": [
+        "bfs-distances",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "req-path-spread",
+      "title": "Marks spread along a path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Path tree",
+      "derivationTrace": "Requirement: distances from each source are exact in a tree",
+      "inputExample": "{\"n\":6,\"edges\":[[0,1],[1,2],[2,3],[3,4],[4,5]],\"x\":0,\"y\":5,\"z\":2}",
+      "description": "Three marks sit at different depths along a long path.",
+      "testCriteria": "Each distance array must come from a full breadth-first search, so every node is tested with the correct triple.",
+      "patterns": [
+        "bfs-distances",
+        "path-tree"
+      ]
+    }
+  ]
+}

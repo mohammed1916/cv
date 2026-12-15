@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem960",
+  "number": "960",
+  "approaches": [
+    { "id": "main", "name": "Longest chain over columns", "isMain": true }
+  ],
+  "tags": ["Single column", "Already sorted", "Column order", "Unsortable"],
+  "cases": [
+    {
+      "id": "req-single-column",
+      "title": "One column that is out of order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single column",
+      "derivationTrace": "Requirement: with one column the only choice is to keep it or delete it, and it must be deleted when its rows are not sorted",
+      "inputExample": "[\"z\",\"a\"]",
+      "description": "Each row is one letter, and the first row is larger than the second, so the one column cannot stay.",
+      "testCriteria": "The solver must return 1 deletion.",
+      "patterns": ["column-chain", "base-case"]
+    },
+    {
+      "id": "req-already-sorted",
+      "title": "Every column can stay",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already sorted",
+      "derivationTrace": "Requirement: when every row is already in order, no column is deleted",
+      "inputExample": "[\"ace\",\"bdf\"]",
+      "description": "Both rows read in order from left to right, so the full set of columns is a valid chain.",
+      "testCriteria": "The solver must return 0 deletions.",
+      "patterns": ["column-chain", "sorted-check"]
+    },
+    {
+      "id": "req-column-order",
+      "title": "Kept columns follow their original positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Column order",
+      "derivationTrace": "Requirement: the kept columns must stay in their original left-to-right order, not be sorted by value",
+      "inputExample": "[\"acb\",\"bca\"]",
+      "description": "The first two columns form a valid chain, but the last column cannot follow either of them in its row order.",
+      "testCriteria": "The solver must return 1 deletion, showing that the chain is taken in position order.",
+      "patterns": ["column-chain", "column-dependency"]
+    },
+    {
+      "id": "strat-main-unsortable",
+      "title": "No two columns can be chained",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsortable",
+      "derivationTrace": "Strategy: for each column, find the longest chain ending at it using earlier columns that are ordered in every row",
+      "inputExample": "[\"qpo\",\"nmk\"]",
+      "description": "Every pair of columns is out of order in the first row, so each column is a chain of length one and only one column can be kept.",
+      "testCriteria": "The solver must return 2 deletions, and the trace must show every chain length staying at one.",
+      "patterns": ["longest-chain-dp", "column-dependency"]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2625",
+  "number": "2625",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive flatten with a depth limit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Depth zero",
+    "Depth beyond",
+    "Empty arrays"
+  ],
+  "cases": [
+    {
+      "id": "req-depth-zero",
+      "title": "No flattening requested",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Depth zero",
+      "derivationTrace": "Requirement: depth zero means the array is returned unchanged",
+      "inputExample": "{\"arr\":[[1,[2]]],\"n\":0}",
+      "description": "At depth zero, nested arrays stay nested.",
+      "testCriteria": "The visual must show no level removed.",
+      "patterns": [
+        "depth-limit"
+      ]
+    },
+    {
+      "id": "req-depth-beyond",
+      "title": "Depth larger than nesting",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Depth beyond",
+      "derivationTrace": "Requirement: a depth larger than the nesting flattens everything",
+      "inputExample": "{\"arr\":[1,[2,[3]]],\"n\":5}",
+      "description": "Once every level is flattened, a larger depth changes nothing.",
+      "testCriteria": "The visual must show a fully flat result.",
+      "patterns": [
+        "depth-limit",
+        "recursion"
+      ]
+    },
+    {
+      "id": "str-empty-nested",
+      "title": "Empty inner arrays",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty arrays",
+      "derivationTrace": "Strategy: empty arrays contribute no elements but still count as a level",
+      "inputExample": "{\"arr\":[[],[[]],5],\"n\":1}",
+      "description": "The recursion must skip empty arrays without losing the other values.",
+      "testCriteria": "The solver must show empty arrays removed and the other values kept.",
+      "patterns": [
+        "recursion",
+        "depth-limit"
+      ]
+    }
+  ]
+}

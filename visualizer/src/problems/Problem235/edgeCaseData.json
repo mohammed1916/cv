@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem235",
+  "number": "235",
+  "approaches": [
+    { "id": "main", "name": "Walk down by ordering", "isMain": true }
+  ],
+  "tags": ["Ancestor Itself", "Same Side", "Split Point", "Root Pair"],
+  "cases": [
+    {
+      "id": "req-node-is-ancestor",
+      "title": "One target is the ancestor of the other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ancestor Itself",
+      "derivationTrace": "Requirement: a node counts as its own descendant, so the answer can be one of the two targets",
+      "inputExample": "{\"root\": [5, 3, 8, 1, 4, 7, 9], \"p\": 3, \"q\": 1}",
+      "description": "The value 3 sits above the value 1. The lowest common ancestor is the higher one, 3 itself.",
+      "testCriteria": "The solver returns the node with value 3.",
+      "patterns": ["bst-split-point"]
+    },
+    {
+      "id": "strat-same-side-left",
+      "title": "Both targets lie left of the root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same Side",
+      "derivationTrace": "Strategy: when both targets are smaller than the current node, the walk must go left and keep going",
+      "inputExample": "{\"root\": [5, 3, 8, 1, 4, 7, 9], \"p\": 1, \"q\": 4}",
+      "description": "Both targets are below the root, so the root is skipped. The split happens lower down, at the node where the two values part.",
+      "testCriteria": "The solver walks left from the root and returns the node with value 3.",
+      "patterns": ["bst-split-point", "ordered-descent"]
+    },
+    {
+      "id": "strat-root-split",
+      "title": "The root separates the two targets",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Root Pair",
+      "derivationTrace": "Strategy: one target below and one above the current node means this node is already the split point",
+      "inputExample": "{\"root\": [5, 3, 8, 1, 4, 7, 9], \"p\": 4, \"q\": 9}",
+      "description": "The values sit on opposite sides of the root, so the walk stops at the first node.",
+      "testCriteria": "The solver returns the root node with value 5 without descending.",
+      "patterns": ["bst-split-point"]
+    },
+    {
+      "id": "strat-argument-order",
+      "title": "Swapping the targets gives the same node",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split Point",
+      "derivationTrace": "Strategy: the rule compares both values against the node, so the order of p and q must not matter",
+      "inputExample": "{\"root\": [5, 3, 8, 1, 4, 7, 9], \"p\": 9, \"q\": 7}",
+      "description": "Both targets sit on the right side of the root. The walk goes right, then splits at 8.",
+      "testCriteria": "The solver returns the node with value 8, the same as it would for the targets in the other order.",
+      "patterns": ["bst-split-point", "ordered-descent"]
+    }
+  ]
+}

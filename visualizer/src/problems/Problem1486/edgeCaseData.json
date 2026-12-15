@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1486",
+  "number": "1486",
+  "approaches": [
+    { "id": "main", "name": "Running XOR", "isMain": true }
+  ],
+  "tags": ["Single term", "Zero start", "Length", "Odd start"],
+  "cases": [
+    {
+      "id": "req-single-term",
+      "title": "One term is the start value itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single term",
+      "derivationTrace": "Requirement: n may be one, and then the only term is start plus twice zero",
+      "inputExample": "{\"n\":1,\"start\":7}",
+      "description": "There is one value in the sequence, which is the start value. The XOR of one value is that value.",
+      "testCriteria": "The result is 7.",
+      "patterns": ["running-xor", "minimum-size"]
+    },
+    {
+      "id": "req-zero-start",
+      "title": "A start of zero still produces a sequence of even values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero start",
+      "derivationTrace": "Requirement: start may be zero, so the terms begin at zero and step by two",
+      "inputExample": "{\"n\":3,\"start\":0}",
+      "description": "The terms are zero, two and four. Zero must be included in the XOR, not skipped as an empty value.",
+      "testCriteria": "The result is 6.",
+      "patterns": ["running-xor", "zero-value"]
+    },
+    {
+      "id": "req-long-sequence",
+      "title": "The longest sequence and the largest start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: n goes up to sixty and start up to one thousand, so the terms must all be generated",
+      "inputExample": "{\"n\":60,\"start\":1000}",
+      "description": "Sixty terms start at one thousand and step by two, so the last term is 1118. The running XOR must include every term.",
+      "testCriteria": "The result matches the XOR of the sixty values one thousand plus two times each index from zero to fifty-nine.",
+      "patterns": ["running-xor", "full-range"]
+    },
+    {
+      "id": "strat-odd-start",
+      "title": "An odd start keeps every term odd",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd start",
+      "derivationTrace": "Strategy: the accumulator is XORed with each generated term, so an odd start changes the parity of every term",
+      "inputExample": "{\"n\":4,\"start\":1}",
+      "description": "The terms are one, three, five and seven. Each is odd, so the answer's low bit depends on the count of terms, which the running XOR must track.",
+      "testCriteria": "The result is 0, because one XOR three XOR five XOR seven is zero.",
+      "patterns": ["running-xor", "parity"]
+    }
+  ]
+}

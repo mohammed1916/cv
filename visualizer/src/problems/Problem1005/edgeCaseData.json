@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1005",
+  "number": "1005",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by magnitude, then fix parity",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Negatives",
+    "Zero Element",
+    "Parity",
+    "Single Element"
+  ],
+  "cases": [
+    {
+      "id": "req-no-negatives",
+      "title": "All values are positive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Negatives",
+      "derivationTrace": "Requirement: nums can be all positive, so every remaining flip must hit a positive value",
+      "inputExample": "{\"nums\":[2,5,1],\"k\":2}",
+      "description": "No negative value exists, so the greedy loop breaks at once and the leftover flips decide the answer.",
+      "testCriteria": "The answer must reflect the leftover flips applied to the smallest value, using the parity of k.",
+      "patterns": [
+        "greedy-parity",
+        "sort-by-magnitude"
+      ]
+    },
+    {
+      "id": "strat-zero-absorbs-parity",
+      "title": "A zero absorbs an odd leftover flip",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Element",
+      "derivationTrace": "Strategy: flipping zero costs nothing, so an odd number of leftover flips can be absorbed by a zero",
+      "inputExample": "{\"nums\":[-3,0,4],\"k\":2}",
+      "description": "The most negative value is flipped first. One flip remains, and the zero can take it without loss.",
+      "testCriteria": "The answer must equal the sum after flipping -3, with no reduction for the leftover flip.",
+      "patterns": [
+        "greedy-parity",
+        "sort-by-magnitude"
+      ]
+    },
+    {
+      "id": "strat-odd-leftover",
+      "title": "Odd leftover on the smallest magnitude",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: when flips remain after all negatives are gone, the cheapest move is to spend an odd count on the smallest magnitude",
+      "inputExample": "{\"nums\":[4,-2,3],\"k\":2}",
+      "description": "One negative is flipped, and the leftover flip must land on the value with the smallest magnitude.",
+      "testCriteria": "The answer must subtract twice the smallest magnitude from the total, which is the cost of the final flip.",
+      "patterns": [
+        "greedy-parity",
+        "sort-by-magnitude"
+      ]
+    },
+    {
+      "id": "req-single-element",
+      "title": "Single value flipped an odd number of times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: nums can have one element, and k can be odd",
+      "inputExample": "{\"nums\":[-5],\"k\":3}",
+      "description": "Flipping -5 makes 5, then the remaining two flips cancel, so the parity check leaves the positive value.",
+      "testCriteria": "The answer must be 5.",
+      "patterns": [
+        "greedy-parity",
+        "sort-by-magnitude"
+      ]
+    }
+  ]
+}

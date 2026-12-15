@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem191",
+  "number": "191",
+  "approaches": [
+    { "id": "main", "name": "Clear the lowest set bit", "isMain": true }
+  ],
+  "tags": ["Zero", "Top Bit", "Repeated Clears", "All Ones"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "No set bits means no clears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: n can be 0, so the count must be 0 and the loop must not run",
+      "inputExample": "0",
+      "description": "The loop condition must be checked before any clear happens. Zero is the case where it must never run.",
+      "testCriteria": "The trace stops at the first check, and the count is 0.",
+      "patterns": ["clear-lowest-bit", "zero-value"]
+    },
+    {
+      "id": "req-all-ones",
+      "title": "The largest unsigned value has 32 set bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Ones",
+      "derivationTrace": "Requirement: the input is an unsigned 32-bit value, so 4294967295 has every bit set",
+      "inputExample": "4294967295",
+      "description": "The count must reach 32. A solution that treats the value as signed can stop early or loop forever on the high bit.",
+      "testCriteria": "The trace performs exactly 32 clears and the count is 32.",
+      "patterns": ["clear-lowest-bit", "unsigned-range"]
+    },
+    {
+      "id": "strat-top-bit",
+      "title": "Only the top bit is set",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Top Bit",
+      "derivationTrace": "Strategy: n AND (n - 1) removes the lowest set bit, so a single high bit needs exactly one clear",
+      "inputExample": "2147483648",
+      "description": "The one set bit is also the lowest set bit. After one clear the value is zero, and the count is 1.",
+      "testCriteria": "The trace shows one clear, with n going from 2^31 to 0, and the count is 1.",
+      "patterns": ["clear-lowest-bit", "single-set-bit"]
+    },
+    {
+      "id": "strat-repeated",
+      "title": "Each clear removes one bit from a mixed value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Clears",
+      "derivationTrace": "Strategy: the number of loop iterations equals the number of set bits, not the number of bit positions",
+      "inputExample": "12",
+      "description": "The value 12, which is 1100 in binary, has two set bits. The clears should happen exactly twice, which separates this method from a loop over all 32 positions.",
+      "testCriteria": "The trace shows two clears and the count is 2, with no extra iterations.",
+      "patterns": ["clear-lowest-bit", "bit-counting"]
+    }
+  ]
+}

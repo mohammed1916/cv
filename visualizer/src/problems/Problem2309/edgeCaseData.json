@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2309",
+  "number": "2309",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track each letter in a bitmask of cases",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Letters",
+    "Case",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-one-pair",
+      "title": "Only one letter has both cases",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Case",
+      "derivationTrace": "Requirement: a letter counts only when both its cases appear",
+      "inputExample": "{\"s\":\"aAbB\"}",
+      "description": "Two letters qualify and the larger one must win, so the answer is not the first matched letter.",
+      "testCriteria": "Returns the larger of the two qualifying letters in uppercase when the solver reports one.",
+      "patterns": [
+        "case-pairing",
+        "bitmask-seen"
+      ]
+    },
+    {
+      "id": "req-lower-only",
+      "title": "Lowercase only leaves no answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: an empty result is a valid answer",
+      "inputExample": "{\"s\":\"abcxyz\"}",
+      "description": "Every letter appears in one case only, so no letter qualifies.",
+      "testCriteria": "Shows that the solver reports no answer rather than a placeholder letter.",
+      "patterns": [
+        "case-pairing"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Repeated letters do not double count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Case",
+      "derivationTrace": "Strategy: one seen-flag per letter per case, so repeats change nothing",
+      "inputExample": "{\"s\":\"AAaaBbbB\"}",
+      "description": "Repeats of a letter must not make a single-case letter appear paired.",
+      "testCriteria": "The answer is the largest letter with both cases, here B, and repeats do not change it.",
+      "patterns": [
+        "bitmask-seen"
+      ]
+    }
+  ]
+}

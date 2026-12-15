@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1927",
+  "number": "1927",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Parity of question marks and half-sum comparison",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Odd marks",
+    "Balanced halves",
+    "Even marks",
+    "All marks"
+  ],
+  "cases": [
+    {
+      "id": "req-odd-marks",
+      "title": "An odd number of question marks decides the game",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd marks",
+      "derivationTrace": "Requirement: the total number of question marks decides who makes the last fill",
+      "inputExample": "\"?3\"",
+      "description": "With an odd total, Alice can take the last question mark and force the difference.",
+      "testCriteria": "The trace should show the parity branch and the result without a half-sum comparison.",
+      "patterns": [
+        "parity-decision",
+        "last-move"
+      ]
+    },
+    {
+      "id": "req-no-marks",
+      "title": "A fixed number has a fixed answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balanced halves",
+      "derivationTrace": "Requirement: without question marks there is no move, so the halves decide the result",
+      "inputExample": "\"1234\"",
+      "description": "No moves remain, so the answer depends only on whether the two half sums are equal.",
+      "testCriteria": "The result should follow from comparing the two halves.",
+      "patterns": [
+        "half-sum-compare",
+        "no-moves"
+      ]
+    },
+    {
+      "id": "str-even-marks-compare",
+      "title": "With an even count the two half sums decide",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even marks",
+      "derivationTrace": "Strategy: the main approach compares the sum gap with the mark gap, using the factor of nine",
+      "inputExample": "\"5?1?\"",
+      "description": "With an even number of question marks the outcome depends on whether the weighted gap can be matched.",
+      "testCriteria": "The trace should show the comparison of the two sides with the mark counts.",
+      "patterns": [
+        "half-sum-compare",
+        "mark-gap"
+      ]
+    },
+    {
+      "id": "req-all-marks",
+      "title": "All question marks gives a balanced count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All marks",
+      "derivationTrace": "Requirement: when every position is a question mark, both halves have the same mark count",
+      "inputExample": "\"????\"",
+      "description": "Both halves have equal marks and equal sums, so the comparison reduces to a tie check.",
+      "testCriteria": "The trace should show equal counts on both sides and the tie outcome.",
+      "patterns": [
+        "half-sum-compare",
+        "balanced-marks"
+      ]
+    }
+  ]
+}

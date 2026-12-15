@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1997",
+  "number": "1997",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix-sum DP over room first visits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dynamic Programming",
+    "Prefix Sum",
+    "Cycles"
+  ],
+  "cases": [
+    {
+      "id": "req-two-rooms",
+      "title": "Minimum number of rooms",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dynamic Programming",
+      "derivationTrace": "Requirement: with two rooms the first visit to room 1 has a direct cost",
+      "inputExample": "[0,0]",
+      "description": "The smallest case checks the base of the recurrence.",
+      "testCriteria": "The answer reflects one step of cost from room 0 to room 1.",
+      "patterns": [
+        "dp-prefix-sum"
+      ]
+    },
+    {
+      "id": "req-all-zero-target",
+      "title": "Every room sends back to room 0",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycles",
+      "derivationTrace": "Requirement: when every room returns to the start, each step costs the same accumulated amount",
+      "inputExample": "[0,0,0,0]",
+      "description": "Every backtrack goes to room 0, so the costs accumulate without a shortcut.",
+      "testCriteria": "The result must be the sum of the cumulative costs, not a single step.",
+      "patterns": [
+        "dp-prefix-sum",
+        "backtrack-jump"
+      ]
+    },
+    {
+      "id": "main-self-visit",
+      "title": "Each room visits itself on backtrack",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycles",
+      "derivationTrace": "Strategy: nextVisit[i] = i means the room is revisited immediately, so the cost is only the two-day step",
+      "inputExample": "[0,1,2,3]",
+      "description": "The recurrence uses the prefix of costs, and a self-return makes that prefix as short as possible.",
+      "testCriteria": "The visual must show the cost for each room from its own first arrival.",
+      "patterns": [
+        "dp-prefix-sum",
+        "backtrack-jump"
+      ]
+    },
+    {
+      "id": "req-mixed-backtracks",
+      "title": "Mixed backtrack targets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prefix Sum",
+      "derivationTrace": "Requirement: backtracks can land on different earlier rooms, so the prefix sums must start at the right place",
+      "inputExample": "[0,0,1,2,4]",
+      "description": "Each room sends back to a different earlier room, which tests the prefix window.",
+      "testCriteria": "The window from nextVisit[i] to i - 1 must be summed correctly.",
+      "patterns": [
+        "prefix-sum-window",
+        "dp-prefix-sum"
+      ]
+    }
+  ]
+}

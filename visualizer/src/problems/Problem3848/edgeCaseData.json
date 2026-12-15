@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3848",
+  "number": "3848",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit factorial sum, then sorted compare",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Digit",
+    "Zero Digit",
+    "Length Change",
+    "Repeated Digit"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: n can be one digit, where the digit factorial equals the digit",
+      "inputExample": "{\"n\":1}",
+      "description": "The factorial of one is one, so the digit sum matches the digits of n.",
+      "testCriteria": "The sorted digits match.",
+      "patterns": [
+        "digit-factorial",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Number containing zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Digit",
+      "derivationTrace": "Requirement: digit zero has factorial one, which changes the total",
+      "inputExample": "{\"n\":10}",
+      "description": "The zero digit contributes one, which can change the sorted digits.",
+      "testCriteria": "The comparison must use the digits as text, including the zero.",
+      "patterns": [
+        "digit-factorial",
+        "digit-sorted-compare"
+      ]
+    },
+    {
+      "id": "main-length",
+      "title": "Sum has a different length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length Change",
+      "derivationTrace": "Strategy: a sum with fewer digits cannot be a permutation",
+      "inputExample": "{\"n\":12}",
+      "description": "The sum is smaller than n, so the digit counts differ and the answer is false.",
+      "testCriteria": "The comparison must reject sums of a different length.",
+      "patterns": [
+        "digit-factorial",
+        "digit-sorted-compare"
+      ]
+    },
+    {
+      "id": "main-repeat",
+      "title": "Repeated digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Digit",
+      "derivationTrace": "Strategy: repeated digits make the multiset comparison sensitive to counts",
+      "inputExample": "{\"n\":111}",
+      "description": "Three equal digits give a sum with one digit, so the multiset check fails.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "digit-factorial",
+        "multiset-compare"
+      ]
+    }
+  ]
+}

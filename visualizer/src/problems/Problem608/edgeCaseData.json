@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem608",
+  "number": "608",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Root, inner and leaf by parent links",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Root",
+    "Inner",
+    "Leaf",
+    "Single node"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A lone node is a root and not a leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a null parent marks the root, even with no children",
+      "description": "The only node has no parent, so it is the root; with no children it must not also be called a leaf.",
+      "testCriteria": "The visual should label the node as root only. The output must contain one row.",
+      "patterns": [
+        "root-precedence"
+      ],
+      "inputExample": "{\"tree\":[{\"id\":1,\"p_id\":null}]}"
+    },
+    {
+      "id": "req-root-first",
+      "title": "Root rule takes precedence over children",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root",
+      "derivationTrace": "Requirement: the null-parent test is checked before the child test",
+      "description": "The root has a child, so the child test alone would say inner; the null-parent rule must still win.",
+      "testCriteria": "Node two must be labelled root and not inner. The visual should show the order of checks.",
+      "patterns": [
+        "check-order"
+      ],
+      "inputExample": "{\"tree\":[{\"id\":2,\"p_id\":null},{\"id\":5,\"p_id\":2}]}"
+    },
+    {
+      "id": "str-inner",
+      "title": "Node with parent and children",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Inner",
+      "derivationTrace": "Strategy: a non-root node that is some other row's parent is inner",
+      "description": "Node two has a parent and also appears as the parent of node three.",
+      "testCriteria": "The visual should label node two as inner. The label must come from the parent links only.",
+      "patterns": [
+        "parent-links"
+      ],
+      "inputExample": "{\"tree\":[{\"id\":1,\"p_id\":null},{\"id\":2,\"p_id\":1},{\"id\":3,\"p_id\":2}]}"
+    },
+    {
+      "id": "str-leaf",
+      "title": "Node with a parent and no children",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leaf",
+      "derivationTrace": "Strategy: a non-root node that never appears as a parent is a leaf",
+      "description": "Nodes four and six have parents but no rows name them as a parent, so both are leaves.",
+      "testCriteria": "The visual should label both children as leaves and the top node as root.",
+      "patterns": [
+        "no-children"
+      ],
+      "inputExample": "{\"tree\":[{\"id\":1,\"p_id\":null},{\"id\":4,\"p_id\":1},{\"id\":6,\"p_id\":1}]}"
+    }
+  ]
+}

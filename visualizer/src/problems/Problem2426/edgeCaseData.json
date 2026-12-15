@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2426",
+  "number": "2426",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairwise difference check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Negative Diff",
+    "Mixed Differences",
+    "Equal Arrays",
+    "Large Diff"
+  ],
+  "cases": [
+    {
+      "id": "str-basic-pairs",
+      "title": "Mixed differences with a small bound",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Differences",
+      "derivationTrace": "Strategy: each pair compares a difference with the earlier one, plus the bound",
+      "inputExample": "{\"nums1\":[3,2,5],\"nums2\":[2,2,1],\"diff\":1}",
+      "description": "Several earlier differences fall under the bound, and a few do not.",
+      "testCriteria": "The count must include only pairs where the earlier difference is small enough.",
+      "patterns": [
+        "difference-array",
+        "pair-counting-bound"
+      ]
+    },
+    {
+      "id": "req-negative-diff",
+      "title": "A negative bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Diff",
+      "derivationTrace": "Requirement: diff can be negative, so the inequality may need an earlier difference to be far smaller",
+      "inputExample": "{\"nums1\":[1,1],\"nums2\":[1,1],\"diff\":-1}",
+      "description": "With a negative bound, equal differences do not qualify.",
+      "testCriteria": "The solver must apply the sign of the bound correctly.",
+      "patterns": [
+        "difference-array",
+        "sign-handling"
+      ]
+    },
+    {
+      "id": "str-equal-arrays",
+      "title": "Identical arrays",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Arrays",
+      "derivationTrace": "Strategy: when the arrays match, every difference is zero and the bound alone decides",
+      "inputExample": "{\"nums1\":[4,4,4],\"nums2\":[4,4,4],\"diff\":0}",
+      "description": "All differences are equal, so the result depends only on the bound.",
+      "testCriteria": "The solver must count all qualifying pairs without skipping equal differences.",
+      "patterns": [
+        "difference-array",
+        "pair-counting-bound"
+      ]
+    },
+    {
+      "id": "req-large-diff",
+      "title": "A bound larger than every gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Diff",
+      "derivationTrace": "Requirement: a large bound lets every earlier index count",
+      "inputExample": "{\"nums1\":[0,9],\"nums2\":[9,0],\"diff\":100}",
+      "description": "The bound is larger than any possible difference.",
+      "testCriteria": "Every pair with an earlier index must be counted.",
+      "patterns": [
+        "difference-array",
+        "pair-counting-bound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3573",
+  "number": "3573",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "State machine with buys, short sales and transaction count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Transaction limit",
+    "Short sale",
+    "Flat prices",
+    "Two days"
+  ],
+  "cases": [
+    {
+      "id": "req-two-days",
+      "title": "Shortest allowed price list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two days",
+      "derivationTrace": "Requirement: with two days there is one possible open-and-close pair, so the DP must handle the minimum size",
+      "inputExample": "{\"prices\":[5,1],\"k\":1}",
+      "description": "The smallest legal price list, where the only trade is an open on day one and a close on day two.",
+      "testCriteria": "The solver should consider both a buy and a short sale on this single pair.",
+      "patterns": [
+        "state-machine-dp",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strategy-short-first",
+      "title": "Falling prices favour a short sale",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Short sale",
+      "derivationTrace": "Strategy: a short sale opens at a high price and closes later at a low price, so the open state must track it",
+      "inputExample": "{\"prices\":[9,7,4,2,6],\"k\":2}",
+      "description": "A steadily falling series where profits come from short sales rather than buys.",
+      "testCriteria": "The solver should show a short position being opened and closed within the k limit.",
+      "patterns": [
+        "state-machine-dp",
+        "short-sale"
+      ]
+    },
+    {
+      "id": "req-k-limit",
+      "title": "Transaction limit reached",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Transaction limit",
+      "derivationTrace": "Requirement: k counts opened transactions, so the DP must stop opening new ones at the limit",
+      "inputExample": "{\"prices\":[1,7,9,8,2,6],\"k\":1}",
+      "description": "A rising and falling sequence where a second transaction would help but the limit forbids it.",
+      "testCriteria": "The solver should not open a second transaction even though it would add profit.",
+      "patterns": [
+        "transaction-count",
+        "state-machine-dp"
+      ]
+    },
+    {
+      "id": "strategy-flat",
+      "title": "All prices equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flat prices",
+      "derivationTrace": "Strategy: when no price moves, every trade has zero profit and the DP should return zero",
+      "inputExample": "{\"prices\":[4,4,4,4],\"k\":2}",
+      "description": "No price difference exists, so each open and close pair cancels out.",
+      "testCriteria": "The result should be zero for every reachable state.",
+      "patterns": [
+        "state-machine-dp",
+        "flat-series"
+      ]
+    }
+  ]
+}

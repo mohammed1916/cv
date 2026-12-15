@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3257",
+  "number": "3257",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Top three candidates per row",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Column conflict",
+    "Top three cut",
+    "All negative",
+    "Ties",
+    "Wide grid"
+  ],
+  "cases": [
+    {
+      "id": "req-conflict",
+      "title": "Best cells share a column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Column conflict",
+      "derivationTrace": "Requirement: the largest cells in rows 0 and 1 share column 0, so one must move",
+      "inputExample": "{\"grid\":[[9,-9,-9],[9,-9,-9],[-9,-9,9]]}",
+      "description": "Candidates that share a column cannot both be used, which the reduced search must allow for.",
+      "testCriteria": "The trace should show a candidate being rejected because its column is taken.",
+      "patterns": [
+        "top-three-candidates",
+        "column-conflict"
+      ]
+    },
+    {
+      "id": "str-cut",
+      "title": "The best three cells in a row cover all options",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Top three cut",
+      "derivationTrace": "Strategy: each row keeps only its three largest cells, because two other rooks can block at most two columns",
+      "inputExample": "{\"grid\":[[1,2,3,9,8],[4,5,6,7,0],[-9,-8,-7,-6,-5]]}",
+      "description": "Only the top three per row are kept, so the trace should show which cells were dropped.",
+      "testCriteria": "The trace should show the two smallest cells of row 0 being dropped from the candidates.",
+      "patterns": [
+        "top-three-candidates",
+        "candidate-cut"
+      ]
+    },
+    {
+      "id": "req-neg",
+      "title": "All values negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All negative",
+      "derivationTrace": "Requirement: every candidate is negative, so the top three per row are still the right set",
+      "inputExample": "{\"grid\":[[-1,-2,-3],[-4,-5,-6],[-7,-8,-9]]}",
+      "description": "Negative values test that the candidate choice does not assume positive cells.",
+      "testCriteria": "The trace should show the top three of each row even when they are all negative.",
+      "patterns": [
+        "top-three-candidates",
+        "candidate-cut"
+      ]
+    },
+    {
+      "id": "str-ties",
+      "title": "Ties at the cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: a row full of equal values makes the top three cut ambiguous",
+      "inputExample": "{\"grid\":[[5,5,5,5],[5,5,5,5],[5,5,5,5]]}",
+      "description": "Ties at the cut must not drop a needed candidate.",
+      "testCriteria": "The trace should keep a consistent set of three candidates per row.",
+      "patterns": [
+        "top-three-candidates",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "req-wide",
+      "title": "A wide grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wide grid",
+      "derivationTrace": "Requirement: five columns mean the candidate cut removes more cells per row",
+      "inputExample": "{\"grid\":[[3,1,4,1,5],[9,2,6,5,3],[5,8,9,7,9]]}",
+      "description": "The cut must work when the row is longer than three cells.",
+      "testCriteria": "The trace should show the cut keeping exactly three cells per row.",
+      "patterns": [
+        "top-three-candidates",
+        "candidate-cut"
+      ]
+    }
+  ]
+}

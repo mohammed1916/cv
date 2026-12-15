@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem872",
+  "number": "872",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left-to-right leaf collection",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Shape differs",
+    "Leaf order",
+    "Internal values"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Two single-node trees",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a single node is a leaf",
+      "inputExample": "{\"tree1\":{\"val\":4,\"left\":null,\"right\":null},\"tree2\":{\"val\":4,\"left\":null,\"right\":null}}",
+      "description": "Both trees consist of one node, which is a leaf.",
+      "testCriteria": "The two leaf sequences are the same single value, so the trees are similar.",
+      "patterns": [
+        "single-leaf"
+      ]
+    },
+    {
+      "id": "strat-different-shape",
+      "title": "Shape differs, leaves match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shape differs",
+      "derivationTrace": "Only leaves are compared, so internal structure and values may differ",
+      "inputExample": "{\"tree1\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"tree2\":{\"val\":7,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":5,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":null}}}",
+      "description": "The trees have different internal nodes but the same leaf values in the same order.",
+      "testCriteria": "The leaf collection ignores internal values and depth, and the trees are reported similar.",
+      "patterns": [
+        "leaf-only-compare",
+        "left-first-traversal"
+      ]
+    },
+    {
+      "id": "req-order-matters",
+      "title": "Same leaves, reversed order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaf order",
+      "derivationTrace": "Requirement: left-to-right order is part of similarity",
+      "inputExample": "{\"tree1\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":{\"val\":3,\"left\":null,\"right\":null}},\"tree2\":{\"val\":7,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":2,\"left\":null,\"right\":null}}}",
+      "description": "Both trees have the same leaf values, but the second tree lists them in reverse order.",
+      "testCriteria": "The trees are not reported similar because the leaf sequences differ in order.",
+      "patterns": [
+        "order-sensitive"
+      ]
+    }
+  ]
+}

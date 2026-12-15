@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem805",
+  "number": "805",
+  "approaches": [
+    { "id": "main", "name": "Subset sums by size", "isMain": true }
+  ],
+  "tags": ["Trivial sizes", "Divisibility", "Zeros", "Pair split"],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One element cannot be split into two non-empty parts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trivial sizes",
+      "derivationTrace": "Requirement: both parts must be non-empty, so an array of length one has no valid split",
+      "inputExample": "[1]",
+      "description": "There is no way to form two non-empty groups from one value.",
+      "testCriteria": "The solver must return false.",
+      "patterns": ["no-valid-split"]
+    },
+    {
+      "id": "req-divisibility-fails",
+      "title": "A non-integer target sum rules out every size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisibility",
+      "derivationTrace": "Requirement: the smaller part's sum must be a whole number, so total times k must divide by n",
+      "inputExample": "[1,2,4]",
+      "description": "The total is not divisible by the array length for any small subset size, so no equal-average split can exist.",
+      "testCriteria": "The solver must return false after checking the divisibility test for each size.",
+      "patterns": ["divisibility-filter"]
+    },
+    {
+      "id": "req-all-zeros",
+      "title": "All zeros split evenly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: when every value is zero, any two non-empty parts share the average zero",
+      "inputExample": "[0,0]",
+      "description": "Both parts have average zero, so the split is valid.",
+      "testCriteria": "The solver must return true.",
+      "patterns": ["all-zero"]
+    },
+    {
+      "id": "strategy-subset-sum-by-size",
+      "title": "A size-two subset reaches the target sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair split",
+      "derivationTrace": "Strategy: for each size k, track which sums are reachable with exactly k elements, then test the target sum",
+      "inputExample": "[1,2,3,4]",
+      "description": "Two elements on one side and two on the other have the same average, which requires tracking sums by subset size.",
+      "testCriteria": "The solver must find a size-two subset whose sum matches the target and return true.",
+      "patterns": ["subset-sum-by-size", "divisibility-filter"]
+    }
+  ]
+}

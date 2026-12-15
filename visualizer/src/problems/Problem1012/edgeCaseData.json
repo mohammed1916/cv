@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1012",
+  "number": "1012",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count distinct-digit numbers and subtract",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Digit",
+    "Shorter Lengths",
+    "Walk Stops Early",
+    "Full Walk"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single digit has no repeat",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: the smallest n has one digit, so nothing can repeat",
+      "inputExample": "{\"n\":1}",
+      "description": "A one-digit number cannot repeat a digit, so the count of repeated-digit numbers is zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "complement-counting",
+        "digit-walk"
+      ]
+    },
+    {
+      "id": "req-shorter",
+      "title": "Shorter lengths all have distinct numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shorter Lengths",
+      "derivationTrace": "Requirement: every number with fewer digits than n is counted by place length, not checked one by one",
+      "inputExample": "{\"n\":100}",
+      "description": "Numbers below one hundred with one or two digits are counted before the three-digit case is examined.",
+      "testCriteria": "The visual must show the shorter lengths added before the walk over the three digits of n.",
+      "patterns": [
+        "complement-counting",
+        "length-counting"
+      ]
+    },
+    {
+      "id": "str-walk-stop",
+      "title": "Walk stops at the first repeated digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Walk Stops Early",
+      "derivationTrace": "Strategy: walk the digits of n from the left and stop when a digit is already used",
+      "inputExample": "{\"n\":2025}",
+      "description": "The second two in the number stops the walk, so the remaining places are not counted as distinct.",
+      "testCriteria": "The visual must show the walk stopping at the repeated digit and the count moving to the subtraction step.",
+      "patterns": [
+        "digit-walk",
+        "used-digit-set"
+      ]
+    },
+    {
+      "id": "str-full-walk",
+      "title": "Full walk means n itself is distinct",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Walk",
+      "derivationTrace": "Strategy: if the walk finishes without a repeat, n itself is added to the distinct count",
+      "inputExample": "{\"n\":98}",
+      "description": "Ninety-eight has no repeat, so the walk finishes and the last step counts n as distinct.",
+      "testCriteria": "The result must not subtract n twice; the final distinct count includes n exactly once.",
+      "patterns": [
+        "digit-walk",
+        "complement-counting"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3480",
+  "number": "3480",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate removed pair with prefix blocking",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum n",
+    "Single pair",
+    "Overlap",
+    "Duplicate pairs"
+  ],
+  "cases": [
+    {
+      "id": "req-n2",
+      "title": "Smallest n with one pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum n",
+      "derivationTrace": "Requirement: n of two is the smallest size that allows a conflicting pair",
+      "inputExample": "{\"n\":2,\"conflictingPairs\":[[1,2]]}",
+      "description": "Removing the only pair leaves every subarray valid.",
+      "testCriteria": "The result must count all subarrays of two elements plus the single values.",
+      "patterns": [
+        "base-case",
+        "enumerate-skip"
+      ]
+    },
+    {
+      "id": "str-reversed",
+      "title": "Reversed pair normalizes to the same conflict",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: each pair is sorted so that min comes first before the last-left table is filled",
+      "inputExample": "{\"n\":4,\"conflictingPairs\":[[3,1],[2,4]]}",
+      "description": "The first pair is given in reverse, so normalization must place the smaller value first.",
+      "testCriteria": "The answer must match a run where the pair is written as [1, 3].",
+      "patterns": [
+        "pair-normalize",
+        "last-left-table"
+      ]
+    },
+    {
+      "id": "str-dup",
+      "title": "Duplicate pairs need only one removal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate pairs",
+      "derivationTrace": "Strategy: removing one copy leaves the other, which still blocks subarrays",
+      "inputExample": "{\"n\":3,\"conflictingPairs\":[[1,3],[1,3]]}",
+      "description": "Discarding one copy does not free the subarrays that contain the other copy.",
+      "testCriteria": "The count must reflect the remaining copy.",
+      "patterns": [
+        "enumerate-skip",
+        "duplicate-pair"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single pair in a longer array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pair",
+      "derivationTrace": "Requirement: with one pair the answer is the count after discarding it",
+      "inputExample": "{\"n\":5,\"conflictingPairs\":[[2,4]]}",
+      "description": "With one pair the enumeration has one choice, so this checks the blocking sweep.",
+      "testCriteria": "The result is the count of subarrays after discarding the only pair.",
+      "patterns": [
+        "prefix-sum",
+        "enumerate-skip"
+      ]
+    }
+  ]
+}

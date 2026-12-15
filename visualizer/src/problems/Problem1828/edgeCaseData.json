@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1828",
+  "number": "1828",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare squared distance for each query",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Duplicates",
+    "Empty result"
+  ],
+  "cases": [
+    {
+      "id": "req-no-points-inside",
+      "title": "No point lies in a query circle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty result",
+      "derivationTrace": "Requirement: every query may return zero",
+      "inputExample": "{\"points\":[[9,9]],\"queries\":[[0,0,1]]}",
+      "description": "A query can be far from every point, so its count must be zero.",
+      "testCriteria": "The count for that query is zero.",
+      "patterns": [
+        "radius-test"
+      ]
+    },
+    {
+      "id": "main-boundary-point",
+      "title": "Point exactly on the circle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the test includes equality with the squared radius",
+      "inputExample": "{\"points\":[[3,4]],\"queries\":[[0,0,5]]}",
+      "description": "A point at exactly the radius must be included.",
+      "testCriteria": "The boundary point is counted as inside.",
+      "patterns": [
+        "radius-test",
+        "squared-distance"
+      ]
+    },
+    {
+      "id": "main-duplicate-points",
+      "title": "Repeated coordinates counted each time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: each listed point is counted independently",
+      "inputExample": "{\"points\":[[1,1],[1,1]],\"queries\":[[1,1,0]]}",
+      "description": "Repeated positions in the input are separate entries.",
+      "testCriteria": "The count reflects every listed copy, not just distinct coordinates.",
+      "patterns": [
+        "radius-test"
+      ]
+    }
+  ]
+}

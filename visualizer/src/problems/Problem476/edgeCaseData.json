@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem476",
+  "number": "476",
+  "approaches": [
+    { "id": "main", "name": "Mask of significant bits", "isMain": true }
+  ],
+  "tags": ["Smallest", "Leading zeros", "Powers of two", "Limits"],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "The smallest input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: num is at least 1, so its single bit must flip to zero",
+      "inputExample": "1",
+      "description": "The only significant bit is set, so flipping it leaves nothing.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["bit-mask", "xor-flip"]
+    },
+    {
+      "id": "strat-leading",
+      "title": "Leading zeros are not flipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading zeros",
+      "derivationTrace": "Strategy: the mask must match the bit length of num, not a fixed width",
+      "inputExample": "6",
+      "description": "The number 6 is 110 in binary. Flipping only its significant bits gives 001, which is 1.",
+      "testCriteria": "The answer is 1, not a value with extra leading ones.",
+      "patterns": ["bit-mask", "bit-length"]
+    },
+    {
+      "id": "req-power-two",
+      "title": "A power of two has one set bit before the complement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Powers of two",
+      "derivationTrace": "Requirement: a power of two has a single 1 followed by zeros, so the complement is all ones below it",
+      "inputExample": "8",
+      "description": "The binary form 1000 becomes 0111 under the complement.",
+      "testCriteria": "The answer is 7.",
+      "patterns": ["bit-mask", "power-of-two"]
+    },
+    {
+      "id": "req-limit",
+      "title": "The largest allowed value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: num is below 2 to the 31st, so the largest input has 31 set bits",
+      "inputExample": "2147483647",
+      "description": "Every bit is set, so the complement must be zero and the mask width must not overflow.",
+      "testCriteria": "The answer is 0, computed without a 32-bit overflow.",
+      "patterns": ["bit-mask", "overflow-guard"]
+    }
+  ]
+}

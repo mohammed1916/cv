@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem847",
+  "number": "847",
+  "approaches": [
+    { "id": "main", "name": "BFS over node and visited set", "isMain": true }
+  ],
+  "tags": ["Single node", "Path", "Star", "Cycle"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "One node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the graph can have one node, which is already fully visited",
+      "inputExample": "[[]]",
+      "description": "The starting state already has every node in its mask.",
+      "testCriteria": "The result is 0, found in the first dequeued state.",
+      "patterns": ["boundary-minimum", "bitmask-bfs"]
+    },
+    {
+      "id": "req-single-edge",
+      "title": "Two nodes joined by one edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Path",
+      "derivationTrace": "Requirement: the graph is connected, so two nodes need at least one edge",
+      "inputExample": "[[1],[0]]",
+      "description": "Starting at either node, one move visits the other.",
+      "testCriteria": "The result is 1.",
+      "patterns": ["boundary-minimum", "bitmask-bfs"]
+    },
+    {
+      "id": "strat-star-revisit",
+      "title": "Walks that return to the centre",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "Strategy: states record the current node, so a walk may pass through the centre more than once",
+      "inputExample": "[[1,2,3],[0],[0],[0]]",
+      "description": "Each leaf is only reachable through the centre, so the shortest walk returns there between leaves.",
+      "testCriteria": "The result is 4. The trace must show the centre being revisited with a different visited mask.",
+      "patterns": ["bitmask-bfs", "revisit-allowed"]
+    },
+    {
+      "id": "strat-line",
+      "title": "A line of four nodes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Path",
+      "derivationTrace": "Strategy: starting at an end of a path visits all nodes in a straight walk",
+      "inputExample": "[[1],[0,2],[1,3],[2]]",
+      "description": "The shortest walk runs from one end of the line to the other.",
+      "testCriteria": "The result is 3, reached from an end node without revisits.",
+      "patterns": ["bitmask-bfs", "path-walk"]
+    },
+    {
+      "id": "strat-cycle-four",
+      "title": "A cycle of four nodes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: on a cycle the shortest covering walk uses one fewer edge than the number of nodes",
+      "inputExample": "[[1,3],[0,2],[1,3],[0,2]]",
+      "description": "Going around the ring from any start visits every node after three moves.",
+      "testCriteria": "The result is 3, and the trace must show a state with all four bits set at distance 3.",
+      "patterns": ["bitmask-bfs", "cycle-walk"]
+    }
+  ]
+}

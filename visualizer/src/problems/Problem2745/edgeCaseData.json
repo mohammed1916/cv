@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2745",
+  "number": "2745",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DP over AA, BB and AB block counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimal counts",
+    "Ending state",
+    "No triple run",
+    "Skewed counts"
+  ],
+  "cases": [
+    {
+      "id": "req-minimal",
+      "title": "Each block type appears once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimal counts",
+      "derivationTrace": "Requirement: with one of each block the longest string still needs legal endings",
+      "inputExample": "{\"x\": 1, \"y\": 1, \"z\": 1}",
+      "description": "Only one of each block is available, so ordering alone decides the result.",
+      "testCriteria": "The trace must show the state after each block placement.",
+      "patterns": [
+        "block-dp"
+      ]
+    },
+    {
+      "id": "strategy-ending",
+      "title": "The last block decides what can come next",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ending state",
+      "derivationTrace": "Strategy: the DP state records whether the string ends in AA, BB or empty",
+      "inputExample": "{\"x\": 3, \"y\": 1, \"z\": 2}",
+      "description": "A block that ends in one letter blocks the next AA or BB depending on the state.",
+      "testCriteria": "The trace must show the state changing with each block.",
+      "patterns": [
+        "block-dp",
+        "last-state"
+      ]
+    },
+    {
+      "id": "strategy-no-triple",
+      "title": "No three equal letters in a row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No triple run",
+      "derivationTrace": "Strategy: the DP must refuse a block that would create AAA or BBB",
+      "inputExample": "{\"x\": 5, \"y\": 2, \"z\": 1}",
+      "description": "Placing too many A blocks together would form a triple, so the DP skips that choice.",
+      "testCriteria": "The trace must show the rejected transition.",
+      "patterns": [
+        "block-dp"
+      ]
+    },
+    {
+      "id": "req-skewed",
+      "title": "Many AA blocks and few BB blocks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Skewed counts",
+      "derivationTrace": "Requirement: the smaller count of one type caps how many complete pairs can alternate",
+      "inputExample": "{\"x\": 50, \"y\": 1, \"z\": 50}",
+      "description": "With one BB block, the AB blocks must bridge the many AA blocks.",
+      "testCriteria": "The answer must reflect the limit set by the smaller count.",
+      "patterns": [
+        "block-dp",
+        "count-limit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1747",
+  "number": "1747",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Self join on overlapping sessions (SQL teaching)",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overlap",
+    "Same IP",
+    "Touching times"
+  ],
+  "cases": [
+    {
+      "id": "req-same-ip",
+      "title": "Overlapping sessions on one IP",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same IP",
+      "derivationTrace": "Requirement: two sessions on the same IP address do not count as different addresses",
+      "inputExample": "[{\"account_id\":1,\"ip_address\":\"10.0.0.1\",\"login\":1,\"logout\":5},{\"account_id\":1,\"ip_address\":\"10.0.0.1\",\"login\":3,\"logout\":9}]",
+      "description": "The sessions overlap in time, but they share an IP, so the account is not flagged.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "sql-self-join",
+        "ip-inequality"
+      ]
+    },
+    {
+      "id": "req-touching",
+      "title": "Sessions that touch at one time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching times",
+      "derivationTrace": "Requirement: a logout equal to a later login counts as overlap",
+      "inputExample": "[{\"account_id\":2,\"ip_address\":\"10.0.0.1\",\"login\":1,\"logout\":5},{\"account_id\":2,\"ip_address\":\"10.0.0.2\",\"login\":5,\"logout\":8}]",
+      "description": "The first session ends at 5 and the second begins at 5, which counts as overlap.",
+      "testCriteria": "Account 2 is returned.",
+      "patterns": [
+        "sql-self-join",
+        "touching-endpoints"
+      ]
+    },
+    {
+      "id": "main-later-pair",
+      "title": "Overlap between sessions that are not adjacent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: compare every pair of sessions for the same account",
+      "inputExample": "[{\"account_id\":3,\"ip_address\":\"10.0.0.1\",\"login\":10,\"logout\":12},{\"account_id\":3,\"ip_address\":\"10.0.0.2\",\"login\":20,\"logout\":25},{\"account_id\":3,\"ip_address\":\"10.0.0.3\",\"login\":11,\"logout\":21}]",
+      "description": "The first and third sessions overlap even though the second one is in between in the input.",
+      "testCriteria": "Account 3 is returned.",
+      "patterns": [
+        "sql-self-join",
+        "pairwise-overlap"
+      ]
+    },
+    {
+      "id": "req-no-overlap",
+      "title": "Sessions with a gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: sessions with a gap between them are not flagged",
+      "inputExample": "[{\"account_id\":4,\"ip_address\":\"10.0.0.1\",\"login\":1,\"logout\":2},{\"account_id\":4,\"ip_address\":\"10.0.0.2\",\"login\":3,\"logout\":4}]",
+      "description": "The sessions do not overlap or touch, so the account is not flagged.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "sql-self-join",
+        "pairwise-overlap"
+      ]
+    }
+  ]
+}

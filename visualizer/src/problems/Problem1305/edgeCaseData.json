@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1305",
+  "number": "1305",
+  "approaches": [
+    { "id": "main", "name": "Two in-order walks and merge", "isMain": true }
+  ],
+  "tags": ["Single node", "One tree only", "Interleaved values", "Skewed tree"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Two trees with one node each",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: each tree may hold a single node, so both sorted lists have length one",
+      "inputExample": "{\"root1\":[5],\"root2\":[2]}",
+      "description": "The merge compares the two lone values once and then appends the one left over.",
+      "testCriteria": "One comparison frame is shown, then the leftover value is appended, and the result is sorted.",
+      "patterns": ["in-order-merge", "base-case"]
+    },
+    {
+      "id": "req-one-tree-only",
+      "title": "All values come from one tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One tree only",
+      "derivationTrace": "Requirement: one tree can hold every value that matters while the other holds a single value at the end",
+      "inputExample": "{\"root1\":[2,1,3],\"root2\":[10]}",
+      "description": "The second tree's only value is larger than all of the first tree's values, so the first list is exhausted before the second one is.",
+      "testCriteria": "The first list is used up, and the remaining value of the second tree is appended unchanged.",
+      "patterns": ["in-order-merge", "leftover-append"]
+    },
+    {
+      "id": "strat-interleaved-values",
+      "title": "Values alternate between the two trees",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interleaved values",
+      "derivationTrace": "Strategy: the merge takes the smaller front value each time, so values from both trees alternate in the output",
+      "inputExample": "{\"root1\":[2,1,4],\"root2\":[3,null,5]}",
+      "description": "The sorted lists are 1, 2, 4 and 3, 5. The output must switch between the lists at each comparison.",
+      "testCriteria": "The merged result alternates between the two sources, and each comparison picks the smaller front value.",
+      "patterns": ["in-order-merge", "two-pointer-merge"]
+    },
+    {
+      "id": "strat-skewed-trees",
+      "title": "Chains that lean one way",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skewed tree",
+      "derivationTrace": "Strategy: in-order walks of skewed trees must still produce a sorted list, even though the tree has no balance",
+      "inputExample": "{\"root1\":[1,null,2,null,3],\"root2\":[0,-5,null,-9]}",
+      "description": "One tree is a right chain and the other is a left chain. Both walks should still give sorted lists before the merge.",
+      "testCriteria": "The in-order walk of each chain visits its nodes in value order, and the merged output is sorted across negative and positive values.",
+      "patterns": ["in-order-merge", "skewed-structure"]
+    }
+  ]
+}

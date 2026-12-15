@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3246",
+  "number": "3246",
+  "approaches": [
+    { "id": "main", "name": "Points, then RANK with skipped positions", "isMain": true }
+  ],
+  "tags": ["Tied Points", "Skipped Position", "Zero Points", "Name Tie Break"],
+  "cases": [
+    {
+      "id": "strat-tie-skip",
+      "title": "Tied teams share a position and the next position is skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skipped Position",
+      "derivationTrace": "Strategy: RANK gives tied rows the same value and advances by the number of tied rows",
+      "inputExample": "{\"TeamStats\":[{\"team_id\":1,\"team_name\":\"Alder\",\"matches_played\":3,\"wins\":2,\"draws\":0,\"losses\":1},{\"team_id\":2,\"team_name\":\"Birch\",\"matches_played\":3,\"wins\":2,\"draws\":0,\"losses\":1},{\"team_id\":3,\"team_name\":\"Cedar\",\"matches_played\":3,\"wins\":0,\"draws\":0,\"losses\":3}]}",
+      "description": "Two teams finish level on six points, so they share a position and the third team's position reflects that tie.",
+      "testCriteria": "The two tied teams must share one position and the following team must skip a value.",
+      "patterns": ["rank-with-ties", "points-formula"]
+    },
+    {
+      "id": "strat-draw-points",
+      "title": "A draw is worth one point and a win three",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tied Points",
+      "derivationTrace": "Strategy: a win is worth three points and a draw one, so two draws (two points) must stay below one win",
+      "inputExample": "{\"TeamStats\":[{\"team_id\":4,\"team_name\":\"Elm\",\"matches_played\":2,\"wins\":0,\"draws\":2,\"losses\":0},{\"team_id\":5,\"team_name\":\"Fir\",\"matches_played\":1,\"wins\":1,\"draws\":0,\"losses\":0}]}",
+      "description": "Two draws (two points) are compared with one win (three points); the points formula decides the order.",
+      "testCriteria": "The points must be computed as three per win plus one per draw before ranking.",
+      "patterns": ["points-formula", "rank-with-ties"]
+    },
+    {
+      "id": "strat-zero-points",
+      "title": "A team with no wins or draws",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Points",
+      "derivationTrace": "Strategy: a team with only losses still gets a row and a position, with zero points",
+      "inputExample": "{\"TeamStats\":[{\"team_id\":6,\"team_name\":\"Gale\",\"matches_played\":2,\"wins\":0,\"draws\":0,\"losses\":2}]}",
+      "description": "A single team with only losses must still appear with zero points and position one.",
+      "testCriteria": "The output must contain one row with zero points.",
+      "patterns": ["points-formula", "single-row"]
+    },
+    {
+      "id": "strat-name-tie",
+      "title": "Equal points and equal position fall back to team name",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Name Tie Break",
+      "derivationTrace": "Strategy: the final order is position then team name, so ties on points are ordered alphabetically",
+      "inputExample": "{\"TeamStats\":[{\"team_id\":7,\"team_name\":\"Oak\",\"matches_played\":1,\"wins\":1,\"draws\":0,\"losses\":0},{\"team_id\":8,\"team_name\":\"Ash\",\"matches_played\":1,\"wins\":1,\"draws\":0,\"losses\":0}]}",
+      "description": "Two teams have identical records, so the output order must use the names.",
+      "testCriteria": "Both rows share one position and appear with the alphabetically first name first.",
+      "patterns": ["rank-with-ties", "name-tie-break"]
+    }
+  ]
+}

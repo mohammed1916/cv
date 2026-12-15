@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2006",
+  "number": "2006",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash counts with value minus k and value plus k lookups",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Hash Map",
+    "Duplicates",
+    "Pairs",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-large-k",
+      "title": "K larger than every difference",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: when k exceeds the spread of the values there are no pairs",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":99}",
+      "description": "No two values differ by 99, so the count is zero.",
+      "testCriteria": "The result is zero.",
+      "patterns": [
+        "hash-count-partners"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Duplicate values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: each duplicate index is its own element, so pairs of equal values with k > 0 do not count",
+      "inputExample": "{\"nums\":[5,5,8,8],\"k\":3}",
+      "description": "Equal values have difference zero, so only the cross pairs 5 and 8 count.",
+      "testCriteria": "The count uses the index pairs, not distinct values.",
+      "patterns": [
+        "hash-count-partners",
+        "duplicates-count"
+      ]
+    },
+    {
+      "id": "main-both-partners",
+      "title": "A value pairs with both value minus k and value plus k",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs",
+      "derivationTrace": "Strategy: each new value looks for earlier partners on both sides of its value",
+      "inputExample": "{\"nums\":[1,3,5,7,1,3],\"k\":2}",
+      "description": "Several values have partners below and above them, so both lookups must be counted.",
+      "testCriteria": "The visual must show both partner lookups for each value and the running count.",
+      "patterns": [
+        "hash-count-partners",
+        "pair-lookup-both-sides"
+      ]
+    }
+  ]
+}

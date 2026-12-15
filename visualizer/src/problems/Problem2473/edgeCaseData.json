@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2473",
+  "number": "2473",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra from each start city",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single city",
+    "Return multiplier",
+    "Cheap far city"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One city only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single city",
+      "derivationTrace": "Requirement: n can be one",
+      "inputExample": "{\"n\":1,\"roads\":[],\"apple_cost\":[5],\"k\":3}",
+      "description": "With no roads the only option is to buy in the city itself, so the trip has no travel cost.",
+      "testCriteria": "The answer equals the local apple price.",
+      "patterns": [
+        "single-node"
+      ]
+    },
+    {
+      "id": "req-return",
+      "title": "Return trips are multiplied",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Return multiplier",
+      "derivationTrace": "Requirement: the return road costs are multiplied by k",
+      "inputExample": "{\"n\":3,\"roads\":[[0,1,1],[1,2,1]],\"apple_cost\":[10,1,10],\"k\":5}",
+      "description": "Buying in the cheap middle city still costs a return trip, so the multiplier decides whether the detour is worth it.",
+      "testCriteria": "Each city compares its local price with the outbound and multiplied return costs.",
+      "patterns": [
+        "multiplier-return",
+        "dijkstra-from-source"
+      ]
+    },
+    {
+      "id": "strat-k1",
+      "title": "Multiplier of one makes trips symmetric",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Return multiplier",
+      "derivationTrace": "Strategy: with k equal to one, outbound and return costs are equal, so a trip is twice the road cost",
+      "inputExample": "{\"n\":3,\"roads\":[[0,1,2],[1,2,3],[0,2,9]],\"apple_cost\":[7,4,6],\"k\":1}",
+      "description": "Setting k to one removes the penalty, so the cheapest trip reuses the shortest paths from each city.",
+      "testCriteria": "The trace uses the same distance for outbound and return legs.",
+      "patterns": [
+        "dijkstra-from-source",
+        "symmetric-cost"
+      ]
+    },
+    {
+      "id": "req-far",
+      "title": "Cheap apple far away",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cheap far city",
+      "derivationTrace": "Requirement: the cheapest apple can be several roads away",
+      "inputExample": "{\"n\":3,\"roads\":[[0,1,2],[1,2,3]],\"apple_cost\":[9,9,2],\"k\":4}",
+      "description": "The distant city has the cheapest apple, so a start city must travel far to buy it, and the multiplier makes the return expensive.",
+      "testCriteria": "The view shows the trip to the far city as the minimum for the start city.",
+      "patterns": [
+        "shortest-path-choice"
+      ]
+    }
+  ]
+}

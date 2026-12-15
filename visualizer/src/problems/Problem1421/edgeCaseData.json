@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1421",
+  "number": "1421",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left join then zero fill",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing row",
+    "Two-key match",
+    "Left join",
+    "Repeated query"
+  ],
+  "cases": [
+    {
+      "id": "req-missing",
+      "title": "A query with no stored value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing row",
+      "derivationTrace": "Requirement: a query with no NPV row must show zero",
+      "inputExample": "{\"NPV\": [{\"id\": 1, \"year\": 2020, \"npv\": 5}], \"Queries\": [{\"id\": 2, \"year\": 2020}]}",
+      "description": "Original: the query has no match in the stored table.",
+      "testCriteria": "The result must show zero for the unmatched query.",
+      "patterns": [
+        "left-join",
+        "coalesce-default"
+      ]
+    },
+    {
+      "id": "req-two-keys",
+      "title": "Same id but different year",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two-key match",
+      "derivationTrace": "Requirement: both id and year must match before a value is taken",
+      "inputExample": "{\"NPV\": [{\"id\": 1, \"year\": 2020, \"npv\": 5}], \"Queries\": [{\"id\": 1, \"year\": 2021}, {\"id\": 1, \"year\": 2020}]}",
+      "description": "Original: an id match alone is not enough.",
+      "testCriteria": "The 2021 query must show zero, and the 2020 query must show five.",
+      "patterns": [
+        "join-on-composite-key"
+      ]
+    },
+    {
+      "id": "strat-left-join",
+      "title": "Keep every query row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Left join",
+      "derivationTrace": "Strategy: the query table drives the result, so unmatched rows survive the join",
+      "inputExample": "{\"NPV\": [], \"Queries\": [{\"id\": 7, \"year\": 1999}]}",
+      "description": "Original: with no stored rows the left join still returns the query.",
+      "testCriteria": "The output must contain the query row with zero.",
+      "patterns": [
+        "left-join",
+        "coalesce-default"
+      ]
+    },
+    {
+      "id": "req-repeat-query",
+      "title": "The same query asked twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated query",
+      "derivationTrace": "Requirement: each query row yields its own output row",
+      "inputExample": "{\"NPV\": [{\"id\": 3, \"year\": 2022, \"npv\": 9}], \"Queries\": [{\"id\": 3, \"year\": 2022}, {\"id\": 3, \"year\": 2022}]}",
+      "description": "Original: a repeated request should appear twice in the output.",
+      "testCriteria": "Both output rows must show nine.",
+      "patterns": [
+        "left-join",
+        "row-multiplicity"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem833",
+  "number": "833",
+  "approaches": [
+    { "id": "main", "name": "Sort and rebuild", "isMain": true }
+  ],
+  "tags": ["Mismatch", "Order", "Adjacent"],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "The source is not at the index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mismatch",
+      "derivationTrace": "Requirement: a replacement applies only when its source occurs at its index",
+      "inputExample": "{\"s\":\"abcdef\",\"indices\":[1],\"sources\":[\"xy\"],\"targets\":[\"q\"]}",
+      "description": "The text at index 1 is bc, not xy, so the operation must be skipped.",
+      "testCriteria": "The output equals the input string. The trace shows a skip, not a replacement.",
+      "patterns": ["substring-check", "skip-invalid-operation"]
+    },
+    {
+      "id": "strat-order",
+      "title": "Right-to-left order keeps the left index valid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: operations run from the largest index down so earlier indices are not shifted",
+      "inputExample": "{\"s\":\"abcdefgh\",\"indices\":[1,5],\"sources\":[\"bc\",\"fg\"],\"targets\":[\"x\",\"yyy\"]}",
+      "description": "The right replacement lengthens the text, but the left source sits before it and still matches.",
+      "testCriteria": "Both replacements must apply. A left-to-right pass would lose the second match.",
+      "patterns": ["index-order", "sort-operations"]
+    },
+    {
+      "id": "strat-adjacent",
+      "title": "Touching replacements",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent",
+      "derivationTrace": "Strategy: replacements may touch, since the parser only forbids overlap",
+      "inputExample": "{\"s\":\"xyzw\",\"indices\":[0,2],\"sources\":[\"xy\",\"zw\"],\"targets\":[\"p\",\"r\"]}",
+      "description": "The first source ends exactly where the second begins.",
+      "testCriteria": "Both replacements apply, producing the two new letters in order.",
+      "patterns": ["index-order", "sort-operations"]
+    }
+  ]
+}

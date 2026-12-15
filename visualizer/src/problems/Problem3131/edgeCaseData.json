@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3131",
+  "number": "3131",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Difference of minimums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Negative",
+    "Duplicates",
+    "Length",
+    "Minimum"
+  ],
+  "cases": [
+    {
+      "id": "req-negative-shift",
+      "title": "Negative values shift upward",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: values may be negative, so the shift can be large and positive",
+      "inputExample": "{\"nums1\":[-5,-1,3],\"nums2\":[1,5,9]}",
+      "description": "The smaller array must be lifted by a fixed amount, and the minimum of each array identifies it.",
+      "testCriteria": "The answer should be the lift that maps the smallest value of nums1 onto the smallest of nums2.",
+      "patterns": [
+        "minimum-anchor"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Repeated values keep one shift",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: repeated values do not change the shift because the arrays are compared as multisets",
+      "inputExample": "{\"nums1\":[4,4,4],\"nums2\":[1,1,1]}",
+      "description": "Every value is the same, so the minimum on each side carries the full information.",
+      "testCriteria": "The solver must return a single negative shift and not treat repeats as separate constraints.",
+      "patterns": [
+        "minimum-anchor"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One element each",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: arrays may have length 1",
+      "inputExample": "{\"nums1\":[7],\"nums2\":[-2]}",
+      "description": "With one element the only shift is the difference between the two values.",
+      "testCriteria": "The answer should equal the second value minus the first.",
+      "patterns": [
+        "minimum-anchor"
+      ]
+    },
+    {
+      "id": "strat-min-anchor",
+      "title": "Minimum of each array is enough",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Minimum",
+      "derivationTrace": "Strategy: compare the two minimums, then check nothing else is needed",
+      "inputExample": "{\"nums1\":[10,2,8,2],\"nums2\":[4,4,10,12]}",
+      "description": "Repeated minimums on the first side still give the same single shift, which shows the approach does not depend on which copy is chosen.",
+      "testCriteria": "The solver should compute the difference between the two minimums only.",
+      "patterns": [
+        "minimum-anchor"
+      ]
+    }
+  ]
+}

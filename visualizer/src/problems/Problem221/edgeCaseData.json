@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem221",
+  "number": "221",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Square dynamic programming",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All zeros",
+    "Single cell",
+    "Strip",
+    "Neighbour minimum"
+  ],
+  "cases": [
+    {
+      "id": "req-all-zeros",
+      "title": "No cell is 1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All zeros",
+      "derivationTrace": "Requirement: an all-zero matrix has no square",
+      "inputExample": "[[\"0\",\"0\"],[\"0\",\"0\"]]",
+      "description": "No square of ones exists.",
+      "testCriteria": "The output area is 0.",
+      "patterns": [
+        "dp-grid",
+        "edge-no-ones"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single 1 is a square",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a 1 by 1 square is valid",
+      "inputExample": "[[\"1\"]]",
+      "description": "The smallest possible square is one cell.",
+      "testCriteria": "The output area is 1.",
+      "patterns": [
+        "dp-grid",
+        "edge-single-cell"
+      ]
+    },
+    {
+      "id": "req-strip",
+      "title": "A strip of ones is not a square",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Strip",
+      "derivationTrace": "Requirement: a long rectangle only contributes side 1",
+      "inputExample": "[[\"1\",\"1\",\"1\",\"1\"]]",
+      "description": "A row of ones has height one, so the largest square has side one.",
+      "testCriteria": "The output area is 1, not the strip's length.",
+      "patterns": [
+        "dp-grid",
+        "square-not-rectangle"
+      ]
+    },
+    {
+      "id": "main-min",
+      "title": "The smallest neighbour limits the square",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Neighbour minimum",
+      "derivationTrace": "Strategy: dp at a corner is one more than the minimum of top, left and diagonal",
+      "inputExample": "[[\"1\",\"1\",\"0\"],[\"1\",\"1\",\"1\"],[\"0\",\"1\",\"1\"]]",
+      "description": "The bottom-right corner can extend only as far as its weakest neighbour allows.",
+      "testCriteria": "The trace shows the minimum of three neighbours chosen at the corner, and the final area matches a 2 by 2 square.",
+      "patterns": [
+        "square-dp",
+        "min-of-neighbours"
+      ]
+    }
+  ]
+}

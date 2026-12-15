@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2005",
+  "number": "2005",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Grundy values of Fibonacci-tree orders with XOR",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "Game Theory",
+    "Grundy",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest-order",
+      "title": "Smallest order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: order 1 is a single node, so the game has one possible move",
+      "inputExample": "{\"n\":1}",
+      "description": "The smallest tree in the input range has one node and no children.",
+      "testCriteria": "The result follows the single-move game.",
+      "patterns": [
+        "grundy-xor"
+      ]
+    },
+    {
+      "id": "main-grundy-pattern",
+      "title": "Middle order shows the XOR pattern",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Grundy",
+      "derivationTrace": "Strategy: the grundy value of each order is the XOR of its children, so a middle order exposes the pattern",
+      "inputExample": "{\"n\":5}",
+      "description": "The children values combine by XOR, which makes the winning move depend on the bit pattern.",
+      "testCriteria": "The visual must show each order value and the XOR of its children.",
+      "patterns": [
+        "grundy-xor",
+        "fibonacci-recursion"
+      ]
+    },
+    {
+      "id": "req-upper-bound",
+      "title": "Largest allowed order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the order is capped, so the recurrence must handle the largest allowed value",
+      "inputExample": "{\"n\":100}",
+      "description": "The largest order tests that the recurrence values stay within the supported range.",
+      "testCriteria": "The solver must complete for the largest order without overflow in the visual.",
+      "patterns": [
+        "fibonacci-recursion",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "req-two-nodes",
+      "title": "Order two tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree",
+      "derivationTrace": "Requirement: order two has a root with one child, so the first move removes a subtree",
+      "inputExample": "{\"n\":2}",
+      "description": "A small tree shows the removal rule in its simplest form.",
+      "testCriteria": "The answer reflects one removable subtree choice.",
+      "patterns": [
+        "grundy-xor",
+        "subtree-removal"
+      ]
+    }
+  ]
+}

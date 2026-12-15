@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3403",
+  "number": "3403",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Longest window per start position",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Friend",
+    "Short Word",
+    "Equal Letters",
+    "Length Cap"
+  ],
+  "cases": [
+    {
+      "id": "req-one-friend",
+      "title": "One friend takes all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Friend",
+      "derivationTrace": "Requirement: with one friend the piece is the entire word",
+      "inputExample": "{\"word\":\"moon\",\"numFriends\":1}",
+      "description": "A single friend takes the whole word, so the answer is that word.",
+      "testCriteria": "The early return gives the full word.",
+      "patterns": [
+        "window-length",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-short",
+      "title": "Word shorter than the friend count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short Word",
+      "derivationTrace": "Requirement: the window length cannot drop below one",
+      "inputExample": "{\"word\":\"ab\",\"numFriends\":3}",
+      "description": "The formula would give a non-positive length, so the window must still be at least one letter.",
+      "testCriteria": "The trace shows the length clamped and the answer is a single letter.",
+      "patterns": [
+        "window-length",
+        "boundary-guard"
+      ]
+    },
+    {
+      "id": "strat-window",
+      "title": "Longest window from each start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length Cap",
+      "derivationTrace": "Strategy: every piece has length at most n minus k plus one, so each start is compared using that cap",
+      "inputExample": "{\"word\":\"dcba\",\"numFriends\":2}",
+      "description": "A decreasing word means the best start is the last character, not the longest slice.",
+      "testCriteria": "The trace shows each start candidate and the lexical comparison.",
+      "patterns": [
+        "window-length",
+        "lexical-max"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Repeated letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Letters",
+      "derivationTrace": "Strategy: when many starts give the same letters, ties must not replace the best incorrectly",
+      "inputExample": "{\"word\":\"zzzz\",\"numFriends\":2}",
+      "description": "Equal slices should keep the same best value.",
+      "testCriteria": "The best value remains the same string across ties.",
+      "patterns": [
+        "window-length",
+        "lexical-max"
+      ]
+    }
+  ]
+}

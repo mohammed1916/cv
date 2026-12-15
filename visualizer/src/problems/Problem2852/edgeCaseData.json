@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2852",
+  "number": "2852",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Flood fill component sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Whole grid",
+    "Wall split",
+    "Single cell",
+    "All blocked"
+  ],
+  "cases": [
+    {
+      "id": "req-whole-grid",
+      "title": "Every cell reaches every other cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole grid",
+      "derivationTrace": "Requirement: with no blocked cells there is one component, so every remoteness is zero",
+      "inputExample": "[[1,2],[3,4]]",
+      "description": "The grid is connected. Nothing is out of reach, so the sum must come out to zero.",
+      "testCriteria": "Expects zero.",
+      "patterns": [
+        "flood-fill-components"
+      ]
+    },
+    {
+      "id": "str-wall-split",
+      "title": "A blocked wall splits the grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wall split",
+      "derivationTrace": "Strategy: each component adds its size times the value outside it, so the split must be counted per side",
+      "inputExample": "[[1,-1,2]]",
+      "description": "The wall leaves two separate single cells. Each one is out of reach of the other.",
+      "testCriteria": "Checks two components and their outside totals.",
+      "patterns": [
+        "flood-fill-components",
+        "component-sum"
+      ]
+    },
+    {
+      "id": "req-single-cell",
+      "title": "One open cell only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a single cell has no outside cells to reach, so its contribution is zero",
+      "inputExample": "[[5]]",
+      "description": "The only unblocked cell is alone and reaches nothing else. Its outside total is zero.",
+      "testCriteria": "Expects zero.",
+      "patterns": [
+        "component-sum"
+      ]
+    },
+    {
+      "id": "req-all-blocked",
+      "title": "No open cells at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All blocked",
+      "derivationTrace": "Requirement: with every cell blocked the total of open values is zero and there are no components",
+      "inputExample": "[[-1,-1],[-1,-1]]",
+      "description": "Every cell is blocked. The answer must be zero without any flood fill.",
+      "testCriteria": "Expects zero and no crash on empty components.",
+      "patterns": [
+        "empty-search"
+      ]
+    }
+  ]
+}

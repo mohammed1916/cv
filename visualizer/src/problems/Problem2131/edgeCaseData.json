@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2131",
+  "number": "2131",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair mirror counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Symmetric words",
+    "Mirror pairs",
+    "Center"
+  ],
+  "cases": [
+    {
+      "id": "req-center",
+      "title": "A lone symmetric word can sit in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Center",
+      "derivationTrace": "Requirement: a palindrome has at most one unpaired center word",
+      "inputExample": "[\"aa\",\"bb\",\"xy\",\"yx\",\"cc\"]",
+      "description": "Symmetric words with odd counts leave one spare word, which can be placed at the center.",
+      "testCriteria": "The center bonus is added once only, even if several symmetric words have odd counts.",
+      "patterns": [
+        "center-slot"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No words can form a pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mirror pairs",
+      "derivationTrace": "Requirement: the input may contain no mirror pair at all",
+      "inputExample": "[\"ab\",\"cd\",\"ef\"]",
+      "description": "With no reverse partners and no symmetric words, the answer is zero.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "hash-count"
+      ]
+    },
+    {
+      "id": "str-dup",
+      "title": "Repeated mirror pairs use the smaller count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mirror pairs",
+      "derivationTrace": "Strategy: a mirror pair is limited by the smaller of the two counts",
+      "inputExample": "[\"lc\",\"lc\",\"cl\",\"gg\",\"gg\",\"gg\"]",
+      "description": "Counts of lc and cl differ in a way that only the smaller count can pair up.",
+      "testCriteria": "Only matched pairs contribute four characters each.",
+      "patterns": [
+        "hash-count",
+        "min-of-pair"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem895",
+  "number": "895",
+  "approaches": [
+    { "id": "main", "name": "Frequency map and stack per frequency", "isMain": true }
+  ],
+  "tags": ["Ties", "Levels", "Pop order"],
+  "cases": [
+    {
+      "id": "req-tie-recency",
+      "title": "Equal counts resolve to the latest push",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when two values share the highest count, the more recently pushed one is popped",
+      "inputExample": "[[\"FreqStack\",\"push\",\"push\",\"push\",\"push\",\"pop\",\"pop\"],[[],[2],[9],[2],[9],[],[]]]",
+      "description": "Both 2 and 9 reach count two. The second 9 was pushed after the second 2, so it must come off first.",
+      "testCriteria": "The pops must return 9 and then 2.",
+      "patterns": ["frequency-levels", "stack-per-frequency"]
+    },
+    {
+      "id": "strat-level-drop",
+      "title": "Popping lowers a value's level",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Levels",
+      "derivationTrace": "Strategy: after a pop, the value moves down one frequency stack, so the next highest level is used",
+      "inputExample": "[[\"FreqStack\",\"push\",\"push\",\"push\",\"push\",\"push\",\"pop\",\"pop\",\"pop\"],[[],[1],[1],[2],[2],[2],[],[],[]]]",
+      "description": "After three pushes, 2 is at level three and 1 is at level two. Each pop must remove the value at the top of the highest non-empty level and then shift that value down.",
+      "testCriteria": "The pops must return 2, 2 and 1, and the answer must match the per-level stacks computed by algorithm.js.",
+      "patterns": ["frequency-levels", "stack-per-frequency"]
+    },
+    {
+      "id": "req-single-value",
+      "title": "One value can be pushed many times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pop order",
+      "derivationTrace": "Requirement: repeated pushes of one value must stack up to a single high level",
+      "inputExample": "[[\"FreqStack\",\"push\",\"push\",\"push\",\"pop\",\"pop\"],[[],[0],[0],[0],[],[]]]",
+      "description": "All pushes are the same value, so the frequency map keeps growing and each pop must step the count down through the levels.",
+      "testCriteria": "The pops must return 0 both times, and the second pop must not fail.",
+      "patterns": ["frequency-map", "stack-per-frequency"]
+    }
+  ]
+}

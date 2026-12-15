@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem590",
+  "number": "590",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack with expanded flag",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shape",
+    "Children first",
+    "Deferred parent",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A lone root is emitted last",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape",
+      "derivationTrace": "Requirement: a tree may contain only one node",
+      "inputExample": "[7]",
+      "description": "Original case: one node. Postorder still outputs it once.",
+      "testCriteria": "Output is [7].",
+      "patterns": [
+        "single-node"
+      ]
+    },
+    {
+      "id": "req-children-first",
+      "title": "Children are recorded before the parent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Children first",
+      "derivationTrace": "Requirement: every child subtree finishes before its parent appears",
+      "inputExample": "[1,null,2,3]",
+      "description": "Original case: a root with two leaves. The parent must be the last value.",
+      "testCriteria": "Output is [2,3,1].",
+      "patterns": [
+        "children-before-parent"
+      ]
+    },
+    {
+      "id": "strat-deferred-parent",
+      "title": "A chain shows a parent waiting for its child",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deferred parent",
+      "derivationTrace": "Strategy: push each node once without its output, then revisit it after its children are expanded",
+      "inputExample": "[1,null,2,null,3]",
+      "description": "Original case: a single-child chain. Each parent stays on the stack until the deeper child has been emitted.",
+      "testCriteria": "Output is [3,2,1].",
+      "patterns": [
+        "deferred-visit",
+        "expanded-flag"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "An empty tree gives an empty list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the tree may be empty",
+      "inputExample": "[]",
+      "description": "Original case: no root, so the stack never receives a node.",
+      "testCriteria": "Output is an empty array.",
+      "patterns": [
+        "empty-input"
+      ]
+    }
+  ]
+}

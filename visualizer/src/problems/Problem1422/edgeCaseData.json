@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1422",
+  "number": "1422",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sweep the split point with running counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shortest",
+    "All ones",
+    "All zeros",
+    "Sweep split"
+  ],
+  "cases": [
+    {
+      "id": "req-shortest",
+      "title": "Two characters, one split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shortest",
+      "derivationTrace": "Requirement: each side must be nonempty, so length two has exactly one split",
+      "inputExample": "\"01\"",
+      "description": "Original: the only split puts one zero on the left and one one on the right.",
+      "testCriteria": "The answer must be two.",
+      "patterns": [
+        "split-sweep",
+        "edge-minimum-length"
+      ]
+    },
+    {
+      "id": "req-all-ones",
+      "title": "No zeros to the left",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All ones",
+      "derivationTrace": "Requirement: a left side without zeros contributes nothing",
+      "inputExample": "\"111\"",
+      "description": "Original: every split leaves zero on the left, so only ones on the right count.",
+      "testCriteria": "The answer must be the largest count of ones available to the right of any split.",
+      "patterns": [
+        "split-sweep",
+        "prefix-count"
+      ]
+    },
+    {
+      "id": "req-all-zeros",
+      "title": "No ones on the right",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All zeros",
+      "derivationTrace": "Requirement: the right side can have no ones",
+      "inputExample": "\"000\"",
+      "description": "Original: all zeros on the left give the maximum from that side alone.",
+      "testCriteria": "The answer must be two.",
+      "patterns": [
+        "split-sweep",
+        "prefix-count"
+      ]
+    },
+    {
+      "id": "strat-sweep",
+      "title": "Running counts as the split moves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sweep split",
+      "derivationTrace": "Strategy: update zeros on the left and ones on the right one character at a time",
+      "inputExample": "\"011101\"",
+      "description": "Original: each split reuses the previous counts instead of recounting.",
+      "testCriteria": "The best value must come from the same split the running counts would reach.",
+      "patterns": [
+        "split-sweep",
+        "running-count"
+      ]
+    }
+  ]
+}

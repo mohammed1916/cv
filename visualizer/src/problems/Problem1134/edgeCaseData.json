@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1134",
+  "number": "1134",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit power sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single digit",
+    "Zero digit",
+    "Near miss",
+    "Upper bound"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "Single digit is its own power sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: a one-digit number has one digit raised to the power one",
+      "inputExample": "{\"n\":7}",
+      "description": "With one digit the sum is the digit itself, so every single-digit number is an Armstrong number.",
+      "testCriteria": "The visual must show one digit, one power and a match.",
+      "patterns": [
+        "digit-decomposition",
+        "power-sum"
+      ]
+    },
+    {
+      "id": "strat-zero-digit",
+      "title": "Zero digit still counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero digit",
+      "derivationTrace": "Strategy: every digit, including zero, is raised to the digit count",
+      "inputExample": "{\"n\":407}",
+      "description": "The zero digit contributes zero to the sum, but the other digits still need the full power.",
+      "testCriteria": "The visual must show the zero term as zero and the total equal to n.",
+      "patterns": [
+        "digit-decomposition",
+        "power-sum"
+      ]
+    },
+    {
+      "id": "strat-near-miss",
+      "title": "Close but not equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Near miss",
+      "derivationTrace": "Strategy: the total must match exactly, so a near match is a false answer",
+      "inputExample": "{\"n\":10}",
+      "description": "Two digits give a sum far from the input, and the comparison must say no.",
+      "testCriteria": "The visual must show the total and the mismatch clearly.",
+      "patterns": [
+        "digit-decomposition",
+        "exact-compare"
+      ]
+    },
+    {
+      "id": "req-upper-bound",
+      "title": "Largest allowed input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper bound",
+      "derivationTrace": "Requirement: n can reach 100000000, which has nine digits",
+      "inputExample": "{\"n\":100000000}",
+      "description": "With nine digits the power is nine, so the sum must be compared against a large number without overflow.",
+      "testCriteria": "The visual must handle nine digits and report a mismatch.",
+      "patterns": [
+        "digit-decomposition",
+        "large-input"
+      ]
+    }
+  ]
+}

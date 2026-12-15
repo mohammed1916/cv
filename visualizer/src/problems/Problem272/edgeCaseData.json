@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem272",
+  "number": "272",
+  "approaches": [
+    { "id": "main", "name": "In-order list with two pointers", "isMain": true }
+  ],
+  "tags": ["All nodes", "Single answer", "Target outside range", "Split point", "Equal distances"],
+  "cases": [
+    {
+      "id": "req-k-equals-size",
+      "title": "k asks for every node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All nodes",
+      "derivationTrace": "Requirement: k can equal the node count, so the answer is the whole tree",
+      "inputExample": "[[5,2,8],6,3]",
+      "description": "There is nothing to choose between, so the window must cover the full in-order list.",
+      "testCriteria": "The result must contain all three values, in any order.",
+      "patterns": ["sorted-window-two-pointers"]
+    },
+    {
+      "id": "req-k-one",
+      "title": "Only one value is wanted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single answer",
+      "derivationTrace": "Requirement: k can be 1, the smallest allowed size",
+      "inputExample": "[[13,7,19,3],8,1]",
+      "description": "The target sits between two values, so the single answer depends on which side is closer.",
+      "testCriteria": "The result must hold exactly one value, the one nearest to the target.",
+      "patterns": ["sorted-window-two-pointers"]
+    },
+    {
+      "id": "req-target-outside",
+      "title": "The target is below every stored value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target outside range",
+      "derivationTrace": "Requirement: the target is any number, so it can lie outside the stored values",
+      "inputExample": "[[10,5,15,2],-1,2]",
+      "description": "The split point is at the start, so the window can only grow to the right.",
+      "testCriteria": "The result must be the two smallest values in the tree.",
+      "patterns": ["sorted-window-two-pointers", "bst-inorder"]
+    },
+    {
+      "id": "str-split-point",
+      "title": "Window grows from the middle outward",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split point",
+      "derivationTrace": "Strategy: the closest values form a contiguous block around the split point in sorted order",
+      "inputExample": "[[20,10,30,5,15,25,35,12],16,4]",
+      "description": "The two pointers start on either side of the target and take the closer neighbour each time.",
+      "testCriteria": "The result must be a contiguous block of the in-order list containing the four nearest values.",
+      "patterns": ["sorted-window-two-pointers", "bst-inorder"]
+    },
+    {
+      "id": "str-equal-distances",
+      "title": "Two candidates are the same distance away",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal distances",
+      "derivationTrace": "Strategy: when both sides tie, the rule for taking one side decides the window",
+      "inputExample": "[[8,4,12],10,2]",
+      "description": "The values 8 and 12 are both two away from the target, so the choice must be consistent.",
+      "testCriteria": "The result must have two values and must follow the tie rule in algorithm.js.",
+      "patterns": ["sorted-window-two-pointers", "tie-break-rule"]
+    }
+  ]
+}

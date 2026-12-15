@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2064",
+  "number": "2064",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search the smallest load cap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single type",
+    "Cap bound",
+    "Spare stores",
+    "Exact division",
+    "Tight fit"
+  ],
+  "cases": [
+    {
+      "id": "req-single-type",
+      "title": "One store cannot hold two types",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single type",
+      "derivationTrace": "Requirement: each store takes only one product type, so a large type cannot share stores",
+      "inputExample": "{\"n\":2,\"quantities\":[9,4]}",
+      "description": "Each type must occupy its own group of stores, so the cap cannot be found by dividing the total by n.",
+      "testCriteria": "The visual should show that stores are not shared between types and the cap respects each type's required store count.",
+      "patterns": [
+        "store-exclusivity",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "strategy-exact-division",
+      "title": "A cap that divides a quantity exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact division",
+      "derivationTrace": "Strategy: ceil(quantity/cap) is exact when cap divides quantity",
+      "inputExample": "{\"n\":3,\"quantities\":[6,3]}",
+      "description": "Quantities that divide evenly should not push the cap one higher than needed.",
+      "testCriteria": "Check the chosen cap equals the smallest value whose ceiling counts fit the stores; no extra store should appear.",
+      "patterns": [
+        "binary-search-answer",
+        "ceil-division"
+      ]
+    },
+    {
+      "id": "strategy-spare-stores",
+      "title": "More stores than types",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spare stores",
+      "derivationTrace": "Strategy: when stores outnumber types, the search can settle on the smallest per-type quantity",
+      "inputExample": "{\"n\":10,\"quantities\":[1,1,1]}",
+      "description": "Extra stores should not raise the cap; they remain unused.",
+      "testCriteria": "The reported cap should be the minimum, and the visual should leave the surplus stores empty.",
+      "patterns": [
+        "binary-search-answer",
+        "spare-capacity"
+      ]
+    },
+    {
+      "id": "strategy-tight-fit",
+      "title": "Every store exactly used",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tight fit",
+      "derivationTrace": "Strategy: the feasibility check must accept a cap that uses every store with no slack",
+      "inputExample": "{\"n\":4,\"quantities\":[10,10,10,10]}",
+      "description": "Equal quantities that exactly fill the stores test the inclusive side of the feasibility check.",
+      "testCriteria": "The solver must accept the cap that gives one store per type, not reject it by one.",
+      "patterns": [
+        "binary-search-answer",
+        "feasibility-inclusive"
+      ]
+    },
+    {
+      "id": "req-one-type-all-stores",
+      "title": "One type spread over every store",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single type",
+      "derivationTrace": "Requirement: a single type may be split across all stores",
+      "inputExample": "{\"n\":5,\"quantities\":[100]}",
+      "description": "With one type, the cap is set by splitting that one quantity over all stores.",
+      "testCriteria": "The cap should equal the ceiling of the quantity divided by n, and no store should exceed it.",
+      "patterns": [
+        "store-exclusivity",
+        "ceil-division"
+      ]
+    }
+  ]
+}

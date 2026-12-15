@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem223",
+  "number": "223",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Inclusion-exclusion",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Disjoint",
+    "Touching edge",
+    "Contained",
+    "Negative corners",
+    "Degenerate"
+  ],
+  "cases": [
+    {
+      "id": "req-disjoint",
+      "title": "Rectangles do not overlap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint",
+      "derivationTrace": "Requirement: separated rectangles add their areas",
+      "inputExample": "0 0 2 2 3 3 5 5",
+      "description": "The rectangles are apart on both axes.",
+      "testCriteria": "The total is the sum of the two areas.",
+      "patterns": [
+        "inclusion-exclusion",
+        "interval-overlap-clamp"
+      ]
+    },
+    {
+      "id": "req-touching",
+      "title": "Shared edge overlaps zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching edge",
+      "derivationTrace": "Requirement: touching edges contribute no overlap area",
+      "inputExample": "0 0 2 2 2 0 4 2",
+      "description": "The rectangles meet on the line x = 2.",
+      "testCriteria": "The total is the sum of the two areas with no subtraction.",
+      "patterns": [
+        "inclusion-exclusion",
+        "interval-overlap-clamp"
+      ]
+    },
+    {
+      "id": "req-contained",
+      "title": "One rectangle inside another",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Contained",
+      "derivationTrace": "Requirement: the overlap equals the smaller rectangle",
+      "inputExample": "0 0 4 4 1 1 2 2",
+      "description": "The small rectangle lies fully inside the large one.",
+      "testCriteria": "The total equals the large rectangle's area.",
+      "patterns": [
+        "inclusion-exclusion"
+      ]
+    },
+    {
+      "id": "main-negative",
+      "title": "Negative corners keep the clamp correct",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative corners",
+      "derivationTrace": "Strategy: the overlap width is min of right edges minus max of left edges, clamped at zero",
+      "inputExample": "-2 -2 1 1 -1 -3 2 0",
+      "description": "The rectangles straddle the origin, so the overlap calculation must handle negative coordinates.",
+      "testCriteria": "The trace shows the overlap width and height computed from signed edges, and the total matches the inclusion-exclusion sum.",
+      "patterns": [
+        "inclusion-exclusion",
+        "interval-overlap-clamp"
+      ]
+    },
+    {
+      "id": "main-degenerate",
+      "title": "A zero-area rectangle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Degenerate",
+      "derivationTrace": "Strategy: a point-sized rectangle still uses the same formula",
+      "inputExample": "1 1 1 1 0 0 2 2",
+      "description": "The first rectangle has no area, so the total should equal the second rectangle's area.",
+      "testCriteria": "The result is 4, the area of the second rectangle, with no negative contribution.",
+      "patterns": [
+        "inclusion-exclusion",
+        "edge-zero-area"
+      ]
+    }
+  ]
+}

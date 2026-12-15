@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3742",
+  "number": "3742",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dynamic programme over cell and cost used",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Zero budget",
+    "Budget tradeoff",
+    "Unreachable",
+    "Free cells"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "Start is also the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the grid can be one cell, where the start and end coincide",
+      "inputExample": "{\"grid\":[[0]],\"k\":0}",
+      "description": "The path has no moves, so the answer is the start cell value.",
+      "testCriteria": "The solver must return the start cell score without looping.",
+      "patterns": [
+        "grid-dp",
+        "boundary-single"
+      ]
+    },
+    {
+      "id": "req-zero-budget",
+      "title": "No cost allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero budget",
+      "derivationTrace": "Requirement: k can be 0, so no cell with value 1 or 2 can be used",
+      "inputExample": "{\"grid\":[[0,2],[1,2]],\"k\":0}",
+      "description": "Cells with a cost cannot be entered when the budget is zero, so the reachable cells must be checked.",
+      "testCriteria": "The solver must avoid every costly cell.",
+      "patterns": [
+        "grid-dp",
+        "budget-dimension"
+      ]
+    },
+    {
+      "id": "strat-budget-tradeoff",
+      "title": "Pay for a higher score",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Budget tradeoff",
+      "derivationTrace": "Strategy: keep the best score for each cost, so a path that spends more budget can win",
+      "inputExample": "{\"grid\":[[0,2,1],[0,0,2]],\"k\":1}",
+      "description": "The best score may need a cost of one somewhere, and a cost-zero path may score lower.",
+      "testCriteria": "The solver must keep scores per cost level and return the best final one.",
+      "patterns": [
+        "grid-dp",
+        "budget-dimension"
+      ]
+    },
+    {
+      "id": "req-unreachable",
+      "title": "End cannot be reached in budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: when every path costs more than k, the answer is the unreachable value",
+      "inputExample": "{\"grid\":[[0,2],[2,2]],\"k\":0}",
+      "description": "Both routes must enter a costly cell, and the budget is zero.",
+      "testCriteria": "The solver must return the unreachable result.",
+      "patterns": [
+        "grid-dp",
+        "early-rejection"
+      ]
+    },
+    {
+      "id": "strat-free-cells",
+      "title": "Zero cells cost nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Free cells",
+      "derivationTrace": "Strategy: cells with value 0 add no cost, so long free routes can be taken",
+      "inputExample": "{\"grid\":[[0,0,0],[2,2,0]],\"k\":0}",
+      "description": "A cost-free route exists along the top and right side, which tests zero-cost moves.",
+      "testCriteria": "The solver must follow the zero-cost route and score it correctly.",
+      "patterns": [
+        "grid-dp",
+        "free-moves"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1271",
+  "number": "1271",
+  "approaches": [
+    { "id": "main", "name": "Repeated division to hexadecimal digits", "isMain": true }
+  ],
+  "tags": ["Mapping", "Validation", "Digit order"],
+  "cases": [
+    {
+      "id": "req-zero-and-one-mapping",
+      "title": "Zeros and ones get their own letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mapping",
+      "derivationTrace": "Requirement: the letters O and I stand in for the digits zero and one",
+      "inputExample": "\"4096\"",
+      "description": "4096 is 1000 in hexadecimal, so every zero becomes O and the single one becomes I.",
+      "testCriteria": "The output is IOOO.",
+      "patterns": ["digit-mapping", "base-conversion"]
+    },
+    {
+      "id": "req-rejected-digit",
+      "title": "A forbidden digit makes the value invalid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Validation",
+      "derivationTrace": "Requirement: digits two through nine are not allowed in the output",
+      "inputExample": "\"2\"",
+      "description": "The hexadecimal form of two is the digit 2 itself, so it cannot be spelled with letters and the value is rejected.",
+      "testCriteria": "The final verdict marks the value as not Hexspeak, with no converted string.",
+      "patterns": ["digit-validation", "base-conversion"]
+    },
+    {
+      "id": "req-mixed-letters",
+      "title": "Hex letters pass through unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mapping",
+      "derivationTrace": "Requirement: the letters A to F are already allowed and are kept as they are",
+      "inputExample": "\"48879\"",
+      "description": "48879 is BEEF in hexadecimal, which uses only allowed letters, so it is accepted without any substitution.",
+      "testCriteria": "The output is BEEF.",
+      "patterns": ["digit-mapping", "base-conversion"]
+    },
+    {
+      "id": "strat-digit-order",
+      "title": "Remainders arrive least significant first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit order",
+      "derivationTrace": "Strategy: repeated division yields the lowest digit first, so the digits are reversed before mapping",
+      "inputExample": "\"16\"",
+      "description": "16 is 10 in hexadecimal. Dividing produces 0 then 1, so the solver must reverse them before reading the string.",
+      "testCriteria": "The output reads IO, not OI.",
+      "patterns": ["digit-order", "base-conversion"]
+    }
+  ]
+}

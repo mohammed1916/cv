@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1198",
+  "number": "1198",
+  "approaches": [
+    { "id": "main", "name": "Advancing row pointers", "isMain": true }
+  ],
+  "tags": ["Single Row", "No Common Value", "Late Match", "Pointer Ties"],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One row means its first value is the answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: with one row every value is common to all rows, so the smallest is the first entry",
+      "inputExample": "[[3,8,20]]",
+      "description": "There are no other rows to check against, so the pointers never need to move.",
+      "testCriteria": "The answer is the first value of the row, with no pointer advances.",
+      "patterns": ["pointer-agreement", "single-row-baseline"]
+    },
+    {
+      "id": "req-no-common",
+      "title": "Disjoint rows return -1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Common Value",
+      "derivationTrace": "Requirement: when no value appears in every row, the answer is the sentinel -1",
+      "inputExample": "[[1,2,3],[4,5,6]]",
+      "description": "The two rows share nothing. The pointers advance until one row runs out.",
+      "testCriteria": "The answer is -1, and the trace must show a row exhausting its pointer.",
+      "patterns": ["pointer-agreement", "sentinel-result"]
+    },
+    {
+      "id": "req-late-match",
+      "title": "The smallest common value may appear late in a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Late Match",
+      "derivationTrace": "Requirement: the pointers must keep moving past values that are too small for some row",
+      "inputExample": "[[1,4,9,12],[2,4,8,12],[4,5,12,30]]",
+      "description": "Values 4 and 12 are common, but 4 is the smaller and sits in the middle of the first row.",
+      "testCriteria": "The answer must be the smaller shared value, not the larger one. The pointer must not stop at the first row's first value.",
+      "patterns": ["pointer-agreement", "advance-smaller-heads"]
+    },
+    {
+      "id": "strat-equal-zero",
+      "title": "Zero and the largest allowed value both appear",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pointer Ties",
+      "derivationTrace": "Strategy: when all heads are equal the loop returns immediately, and the boundary values 0 and 1000 must not break the comparison",
+      "inputExample": "[[0,5,1000],[0,5,1000]]",
+      "description": "The heads agree at zero straight away. The later shared 1000 shows the solver is not limited by a sentinel at the top of the range.",
+      "testCriteria": "The answer is the shared boundary value, found on the first comparison round without advancing any pointer.",
+      "patterns": ["pointer-agreement", "boundary-values"]
+    }
+  ]
+}

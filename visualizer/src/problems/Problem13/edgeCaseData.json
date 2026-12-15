@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem13",
+  "number": "13",
+  "approaches": [
+    { "id": "main", "name": "Subtract when smaller precedes larger", "isMain": true }
+  ],
+  "tags": ["Canonical", "Final symbol", "Subtractive", "Repeated symbols"],
+  "cases": [
+    {
+      "id": "req-longest-canonical",
+      "title": "The longest valid numeral stays within the length limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Canonical",
+      "derivationTrace": "Requirement: the numeral has at most 15 characters and is a canonical form up to 3999",
+      "inputExample": "MMMDCCCLXXXVIII",
+      "description": "Fifteen symbols with no subtractive pairs is the longest case the input allows.",
+      "testCriteria": "Every symbol is added with no subtraction, and the total is reached without a lookahead past the end.",
+      "patterns": ["lookahead-compare", "running-total"]
+    },
+    {
+      "id": "strategy-final-symbol",
+      "title": "The last symbol has no lookahead",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Final symbol",
+      "derivationTrace": "Strategy: each symbol is compared with the one after it, so the last symbol needs a rule for having none",
+      "inputExample": "XLIX",
+      "description": "The final I has nothing after it, so it must be added rather than subtracted.",
+      "testCriteria": "The final symbol is added and the trace does not read beyond the string.",
+      "patterns": ["lookahead-compare", "boundary-check"]
+    },
+    {
+      "id": "strategy-subtractive",
+      "title": "A smaller symbol before a larger one is subtracted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subtractive",
+      "derivationTrace": "Strategy: when the current value is less than the next, subtract it instead of adding",
+      "inputExample": "CMXC",
+      "description": "The C and the X are each followed by a larger symbol, so both flip into subtraction.",
+      "testCriteria": "Both flipped symbols show subtract in the trace, and the total is correct.",
+      "patterns": ["lookahead-compare", "subtractive-pair"]
+    },
+    {
+      "id": "strategy-repeated",
+      "title": "Repeated symbols are all added",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated symbols",
+      "derivationTrace": "Strategy: equal neighbours are not smaller than the next, so they add",
+      "inputExample": "DCCLXXXII",
+      "description": "Equal neighbours never trigger the subtract branch, so each repeat simply adds.",
+      "testCriteria": "Every repeated symbol takes the add branch and nothing is subtracted.",
+      "patterns": ["lookahead-compare", "running-total"]
+    }
+  ]
+}

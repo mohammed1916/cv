@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3594",
+  "number": "3594",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra over camp set, boat side and stage",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single person",
+    "Capacity",
+    "Stage wrap",
+    "Slowest rower"
+  ],
+  "cases": [
+    {
+      "id": "req-one-person",
+      "title": "One person crosses alone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single person",
+      "derivationTrace": "Requirement: a single person needs one forward trip and no return",
+      "inputExample": "{\"n\":1,\"k\":1,\"m\":1,\"time\":[5],\"mul\":[1]}",
+      "description": "The only state transition is a single crossing that empties the camp.",
+      "testCriteria": "The search must reach the goal in one trip and report that trip time.",
+      "patterns": [
+        "goal-first-trip"
+      ]
+    },
+    {
+      "id": "req-single-seat-return",
+      "title": "A one-seat boat must come back",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Capacity",
+      "derivationTrace": "Requirement: with capacity one, every forward trip after the first needs a rower coming back",
+      "inputExample": "{\"n\":2,\"k\":1,\"m\":1,\"time\":[2,3],\"mul\":[1]}",
+      "description": "The boat cannot carry two people, so the trace must show a return trip before the second forward trip.",
+      "testCriteria": "The visualization must show a backward move and the total must include both crossings.",
+      "patterns": [
+        "single-seat-return"
+      ]
+    },
+    {
+      "id": "strat-stage-wrap",
+      "title": "A long crossing moves the stage",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stage wrap",
+      "derivationTrace": "Strategy: the next stage is the floor of the trip length added to the stage, taken modulo m",
+      "inputExample": "{\"n\":2,\"k\":2,\"m\":2,\"time\":[3,4],\"mul\":[0.5,2]}",
+      "description": "Crossings change the stage used by later trips, so the same people can cost different amounts depending on the stage reached.",
+      "testCriteria": "The stage shown after each trip must equal the previous stage plus the floored length, modulo two.",
+      "patterns": [
+        "stage-modular-state"
+      ]
+    },
+    {
+      "id": "strat-slowest-rower",
+      "title": "Only the slowest rower sets the trip time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Slowest rower",
+      "derivationTrace": "Strategy: a group takes the maximum individual time, not the sum",
+      "inputExample": "{\"n\":3,\"k\":2,\"m\":1,\"time\":[1,1,9],\"mul\":[1]}",
+      "description": "Two fast people can cross together, but a pair including the slow person takes the slow person time.",
+      "testCriteria": "The trip length shown for a pair must equal the larger of the two times multiplied by the stage.",
+      "patterns": [
+        "max-time-group"
+      ]
+    }
+  ]
+}

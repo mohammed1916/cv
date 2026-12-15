@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1315",
+  "number": "1315",
+  "approaches": [
+    { "id": "main", "name": "Depth-first walk carrying parent and grandparent", "isMain": true }
+  ],
+  "tags": ["Single node", "Missing grandparent", "Even grandparent"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A lone root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the tree can have one node, which has no parent and no grandparent",
+      "inputExample": "{\"values\":[5]}",
+      "description": "With only a root, no node can have a grandparent, so the walk must not add anything.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["tree-dfs-ancestors", "missing-ancestor"]
+    },
+    {
+      "id": "req-grandchild-only",
+      "title": "Only the grandchild on an even branch counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Even grandparent",
+      "derivationTrace": "Requirement: a node counts only when its grandparent value is even",
+      "inputExample": "{\"values\":[4,3,5,null,null,8]}",
+      "description": "The root is even, so its grandchild counts, while the children of the odd node do not have an even grandparent.",
+      "testCriteria": "The answer is 8, the only node whose grandparent is 4. The nodes at depth one and two with no grandparent are skipped.",
+      "patterns": ["tree-dfs-ancestors", "grandparent-parity"]
+    },
+    {
+      "id": "req-mixed-depths",
+      "title": "Missing children mixed with grandchildren",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing grandparent",
+      "derivationTrace": "Requirement: nulls mark missing children, so the walk must skip the gaps and still find grandchildren",
+      "inputExample": "{\"values\":[2,4,null,6,1]}",
+      "description": "A left-leaning tree with one missing branch checks that a null child is not counted and that both grandchildren are found.",
+      "testCriteria": "The answer is 7: node 6 and node 1 both have grandparent 2, which is even.",
+      "patterns": ["tree-dfs-ancestors", "null-children"]
+    },
+    {
+      "id": "strat-carry-ancestors",
+      "title": "Pass the parent down the walk",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even grandparent",
+      "derivationTrace": "Strategy: each call receives its parent and grandparent, so the parent value must be passed down unchanged",
+      "inputExample": "{\"values\":[3,6,9,2,null,null,null,4]}",
+      "description": "A chain that goes down two levels on one side checks that the parent becomes the grandparent for the next call.",
+      "testCriteria": "The grandparent of the deepest node is checked correctly, and the answer matches a manual walk from the root.",
+      "patterns": ["tree-dfs-ancestors", "pass-ancestors-down"]
+    }
+  ]
+}

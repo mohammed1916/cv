@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2201",
+  "number": "2201",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count dug cells per artifact",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Partly dug",
+    "Duplicate digs",
+    "Overlapping artifacts"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "One-cell artifact with no digging",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a one-cell artifact needs its only cell dug",
+      "inputExample": "{\"n\":2,\"artifacts\":[[1,1,1,1]],\"dig\":[]}",
+      "description": "Nothing is dug, so the one-cell artifact stays covered.",
+      "testCriteria": "The solver must report that no artifact can be extracted.",
+      "patterns": [
+        "cell-coverage",
+        "boundary-minimum"
+      ]
+    },
+    {
+      "id": "strat-partial",
+      "title": "Three of four cells dug is not enough",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partly dug",
+      "derivationTrace": "Strategy: the dug-cell count is compared with the rectangle area, not with the number of digs",
+      "inputExample": "{\"n\":3,\"artifacts\":[[0,0,1,1]],\"dig\":[[0,0],[0,1],[1,0]]}",
+      "description": "Three of the four cells in the two by two artifact are dug. The last cell is still covered.",
+      "testCriteria": "The artifact must stay unextractable until every rectangle cell is dug.",
+      "patterns": [
+        "cell-coverage",
+        "area-compare"
+      ]
+    },
+    {
+      "id": "strat-duplicate-dig",
+      "title": "A repeated dig does not count twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate digs",
+      "derivationTrace": "Strategy: dug cells are a set, so a repeated dig must not add to the count",
+      "inputExample": "{\"n\":2,\"artifacts\":[[0,0,0,0],[0,1,1,1]],\"dig\":[[0,0],[0,0],[1,1]]}",
+      "description": "The cell zero-zero is dug twice. The one-cell artifact there is complete, but the vertical pair in column one still has an uncovered cell.",
+      "testCriteria": "A repeated dig must count once, so the one-cell artifact is extractable and the pair is not.",
+      "patterns": [
+        "cell-coverage",
+        "set-membership"
+      ]
+    },
+    {
+      "id": "strat-overlap-artifacts",
+      "title": "A dug cell shared by two artifacts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlapping artifacts",
+      "derivationTrace": "Strategy: each artifact is checked on its own, so a shared cell can serve both",
+      "inputExample": "{\"n\":2,\"artifacts\":[[0,0,1,0],[0,0,0,1]],\"dig\":[[0,0],[1,0],[0,1]]}",
+      "description": "Both artifacts include the cell zero-zero. Each artifact has all its cells dug, so both are extractable.",
+      "testCriteria": "Both artifacts must be counted independently, even though they share a cell.",
+      "patterns": [
+        "cell-coverage",
+        "independent-check"
+      ]
+    }
+  ]
+}

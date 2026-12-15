@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem540",
+  "number": "540",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on even positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Pairs",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-one-element",
+      "title": "A single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the array has at least one element",
+      "inputExample": "[7]",
+      "description": "A one-element array is already the answer.",
+      "testCriteria": "The answer is 7.",
+      "patterns": [
+        "pair-binary-search"
+      ]
+    },
+    {
+      "id": "req-single-last",
+      "title": "The single value at the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the single value may sit at either end",
+      "inputExample": "[1,1,2]",
+      "description": "The single value is the last element, so the search must reach the right boundary.",
+      "testCriteria": "The answer is 2.",
+      "patterns": [
+        "pair-binary-search"
+      ]
+    },
+    {
+      "id": "req-single-first",
+      "title": "The single value at the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the single value may sit at either end",
+      "inputExample": "[4,6,6]",
+      "description": "The single value is first, so the search must still reach the left boundary.",
+      "testCriteria": "The answer is 4.",
+      "patterns": [
+        "pair-binary-search"
+      ]
+    },
+    {
+      "id": "strat-pair-boundary",
+      "title": "Mid lands on a pair boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs",
+      "derivationTrace": "Strategy: in a valid array the first of each pair sits at an even index",
+      "inputExample": "[1,1,2,3,3]",
+      "description": "Rounding the middle down to an even index keeps the test aligned with the pairs.",
+      "testCriteria": "The answer is 2; at index 2 the neighbour differs, so the search keeps the answer at or left of index 2.",
+      "patterns": [
+        "pair-binary-search",
+        "even-index-alignment"
+      ]
+    }
+  ]
+}

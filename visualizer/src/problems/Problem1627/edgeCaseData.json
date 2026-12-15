@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1627",
+  "number": "1627",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find over multiples above threshold",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Threshold equals n",
+    "Threshold zero",
+    "Same city",
+    "Multiples"
+  ],
+  "cases": [
+    {
+      "id": "req-threshold-n",
+      "title": "Threshold at n removes all links",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold equals n",
+      "derivationTrace": "Requirement: when the threshold equals n, no divisor qualifies, so no city joins another",
+      "inputExample": "{\"n\":4,\"threshold\":4,\"queries\":[[1,2],[3,3]]}",
+      "description": "The highest threshold leaves every city in its own group.",
+      "testCriteria": "Only the same-city query may be connected; the others must not be.",
+      "patterns": [
+        "union-find",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-threshold-zero",
+      "title": "Threshold zero links everything",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold zero",
+      "derivationTrace": "Requirement: with threshold zero every divisor qualifies, so the groups merge widely",
+      "inputExample": "{\"n\":6,\"threshold\":0,\"queries\":[[2,5],[1,6]]}",
+      "description": "With no threshold, the divisor loop covers all numbers from 1 up.",
+      "testCriteria": "The solver must join the queried cities into one group.",
+      "patterns": [
+        "union-find",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "strat-same-city",
+      "title": "A city is always connected to itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same city",
+      "derivationTrace": "Strategy: the root of a city equals itself, so a query on one city is true",
+      "inputExample": "{\"n\":5,\"threshold\":2,\"queries\":[[4,4]]}",
+      "description": "A query with equal endpoints checks the find function.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "union-find",
+        "root-equality"
+      ]
+    },
+    {
+      "id": "strat-multiples-chain",
+      "title": "Multiples link into a larger component",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiples",
+      "derivationTrace": "Strategy: each divisor above the threshold joins its multiples, so one chain can connect distant cities",
+      "inputExample": "{\"n\":12,\"threshold\":2,\"queries\":[[3,9],[4,5],[7,8]]}",
+      "description": "Shared divisors above the threshold connect cities that are not adjacent.",
+      "testCriteria": "The solver must join cities through a shared multiple and report each query accordingly.",
+      "patterns": [
+        "union-find",
+        "multiples-link"
+      ]
+    }
+  ]
+}

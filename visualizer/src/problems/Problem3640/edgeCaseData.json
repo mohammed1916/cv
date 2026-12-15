@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3640",
+  "number": "3640",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Three-state dynamic programming over runs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum trionic",
+    "Negative values",
+    "Long descent",
+    "Multiple candidates"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "Shortest trionic array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum trionic",
+      "derivationTrace": "Requirement: four values are the smallest array that can be trionic",
+      "inputExample": "{\"nums\":[1,2,1,2]}",
+      "description": "Rise, fall, rise on four values.",
+      "testCriteria": "The solver must find the whole array as the best trionic subarray.",
+      "patterns": [
+        "dp-runs",
+        "trionic-states"
+      ]
+    },
+    {
+      "id": "strat-negatives",
+      "title": "Negative values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: negative sums use the same three states",
+      "inputExample": "{\"nums\":[-5,-3,-9,-1]}",
+      "description": "All values are negative, so the best trionic sum is the least negative one.",
+      "testCriteria": "The answer must handle negative running sums.",
+      "patterns": [
+        "dp-runs",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "strat-long-descent",
+      "title": "Long descent in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long descent",
+      "derivationTrace": "Strategy: the falling state must carry the best prefix through a long descent",
+      "inputExample": "{\"nums\":[7,8,2,-3,-4,-6,5,9]}",
+      "description": "A long falling run sits between a rise and a final rise.",
+      "testCriteria": "The falling state must keep the rise before the descent.",
+      "patterns": [
+        "dp-runs",
+        "trionic-states"
+      ]
+    },
+    {
+      "id": "strat-multiple",
+      "title": "Several candidate subarrays",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple candidates",
+      "derivationTrace": "Strategy: the best trionic subarray can start at different points",
+      "inputExample": "{\"nums\":[1,3,0,2,4,1,5,6]}",
+      "description": "Several trionic windows exist and their sums differ.",
+      "testCriteria": "The maximum must be taken over all candidates.",
+      "patterns": [
+        "dp-runs"
+      ]
+    }
+  ]
+}

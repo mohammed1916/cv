@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2028",
+  "number": "2028",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Missing total then share evenly",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Out of Range",
+    "Uneven Share",
+    "Single Missing"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Impossible target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Out of Range",
+      "derivationTrace": "Requirement: the missing rolls must each be a die face, so the total has a limit",
+      "inputExample": "{\"rolls\":[1,1],\"mean\":6,\"n\":3}",
+      "description": "The required missing total is larger than the largest possible sum of the missing rolls.",
+      "testCriteria": "The solver must report an impossible result.",
+      "patterns": [
+        "missing-total",
+        "feasibility"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Remainder spreads across rolls",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uneven Share",
+      "derivationTrace": "Strategy: when the missing total does not divide evenly, some rolls take one more",
+      "inputExample": "{\"rolls\":[3,4],\"mean\":4,\"n\":3}",
+      "description": "The missing total does not split into equal parts, so the remainder has to be spread out.",
+      "testCriteria": "The missing rolls must differ by at most one and sum to the required total.",
+      "patterns": [
+        "missing-total",
+        "even-split"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Single missing roll",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Missing",
+      "derivationTrace": "Requirement: n can be one",
+      "inputExample": "{\"rolls\":[1,1,1,1,1,1,1,1],\"mean\":1,\"n\":1}",
+      "description": "Only one roll is missing, so its value is fixed by the mean.",
+      "testCriteria": "The single missing value must be the only one reported.",
+      "patterns": [
+        "missing-total",
+        "boundary-length"
+      ]
+    }
+  ]
+}

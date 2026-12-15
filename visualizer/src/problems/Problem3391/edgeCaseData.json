@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3391",
+  "number": "3391",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-layer counts with a lazy max heap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Grid",
+    "Tie Layers",
+    "Repeated Writes",
+    "Clear Restores"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "No bits set yet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Grid",
+      "derivationTrace": "Requirement: before any write every layer has count zero, and the answer must still be a valid layer index",
+      "inputExample": "{\"n\":3,\"ops\":[],\"query\":true}",
+      "description": "Querying a freshly built grid should return a layer index even though every count is zero.",
+      "testCriteria": "The trace shows the initial heap entries and the returned index is the largest tied layer.",
+      "patterns": [
+        "initial-state",
+        "lazy-heap"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Layers with equal counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie Layers",
+      "derivationTrace": "Requirement: when counts tie, the largest layer index must win",
+      "inputExample": "{\"n\":3,\"ops\":[[\"set\",0,0,0],[\"set\",2,1,1],[\"set\",1,0,0]],\"query\":true}",
+      "description": "Two layers hold one bit each, so the answer must come from the higher index.",
+      "testCriteria": "The returned layer is the higher index, and the trace shows the tie-breaking order.",
+      "patterns": [
+        "tie-break",
+        "lazy-heap"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Repeated writes do nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Writes",
+      "derivationTrace": "Strategy: setting a bit that is already set must not change any count or push a new heap entry",
+      "inputExample": "{\"n\":3,\"ops\":[[\"set\",1,1,1],[\"set\",1,1,1],[\"unset\",1,1,1],[\"unset\",1,1,1]],\"query\":true}",
+      "description": "The same bit is written twice in a row and the count must move only once.",
+      "testCriteria": "The count moves only on the first write and only the first unset changes it back.",
+      "patterns": [
+        "idempotent-update",
+        "lazy-heap"
+      ]
+    },
+    {
+      "id": "strat-clear",
+      "title": "Clearing restores an older top",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Clear Restores",
+      "derivationTrace": "Strategy: after a clear the old heap entries become stale, so the query must skip any entry whose stored count no longer matches",
+      "inputExample": "{\"n\":3,\"ops\":[[\"set\",0,0,0],[\"set\",1,0,0],[\"set\",1,1,0],[\"unset\",1,1,0]],\"query\":true}",
+      "description": "A layer that was once the largest drops back after a clear, so stale heap entries must be skipped.",
+      "testCriteria": "The trace pops at least one stale entry before returning the layer.",
+      "patterns": [
+        "lazy-heap",
+        "stale-entries"
+      ]
+    }
+  ]
+}

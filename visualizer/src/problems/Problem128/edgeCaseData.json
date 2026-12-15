@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem128",
+  "number": "128",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash set from streak starts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Size",
+    "Duplicates",
+    "Starts",
+    "Sign"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty input is rejected",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Constraint: at least one number is needed",
+      "inputExample": "{\"nums\":[]}",
+      "description": "There is no sequence to measure, so the parser must reject the input.",
+      "testCriteria": "The solver reports that the input is empty rather than returning a streak.",
+      "patterns": [
+        "input-validation"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Duplicates do not extend a streak",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: repeated values count once",
+      "inputExample": "[1,2,2,3]",
+      "description": "A repeated value must not add to the streak length.",
+      "testCriteria": "The longest streak is 3 (values 1, 2, 3).",
+      "patterns": [
+        "duplicates",
+        "hash-set-streak"
+      ]
+    },
+    {
+      "id": "strat-starts",
+      "title": "Only streak starts are counted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Starts",
+      "derivationTrace": "The solver counts upward from a number only when number minus one is absent",
+      "inputExample": "[30,10,20,11,12,40]",
+      "description": "Counting from every value would repeat work inside the same streak.",
+      "testCriteria": "The longest streak is 3 (10, 11, 12).",
+      "patterns": [
+        "hash-set-streak",
+        "streak-start"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values are valid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sign",
+      "derivationTrace": "Constraint: values may be negative",
+      "inputExample": "[-2,-1,0,4]",
+      "description": "Streaks can cross zero, so the start check must not assume positive values.",
+      "testCriteria": "The longest streak is 3 (-2, -1, 0).",
+      "patterns": [
+        "signed-values",
+        "hash-set-streak"
+      ]
+    }
+  ]
+}

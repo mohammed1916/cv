@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2766",
+  "number": "2766",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash set of occupied positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Move onto occupied",
+    "Move to self",
+    "Repeated moves",
+    "Duplicate start"
+  ],
+  "cases": [
+    {
+      "id": "req-move-onto-occupied",
+      "title": "Move onto an occupied position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Move onto occupied",
+      "derivationTrace": "Requirement: positions in the result are unique",
+      "inputExample": "{\"nums\":[1,3],\"moveFrom\":[1],\"moveTo\":[3]}",
+      "description": "A marble moves onto a position that is already occupied, so the two merge into one occupied spot. The set must not count it twice.",
+      "testCriteria": "The trace must show the destination already present and the occupied set having one entry for that position.",
+      "patterns": [
+        "hash-set-occupancy"
+      ]
+    },
+    {
+      "id": "strat-move-self",
+      "title": "Move to the same position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Move to self",
+      "derivationTrace": "Strategy: the order of remove and add matters when the source equals the destination",
+      "inputExample": "{\"nums\":[4,7],\"moveFrom\":[4],\"moveTo\":[4]}",
+      "description": "Moving a marble to its own position removes and re-adds the same key. The example checks that the set ends with the same contents.",
+      "testCriteria": "The trace must show the position removed and added back without changing the final occupied list.",
+      "patterns": [
+        "hash-set-occupancy",
+        "remove-then-add"
+      ]
+    },
+    {
+      "id": "req-chain-moves",
+      "title": "Marble moves again after arriving",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated moves",
+      "derivationTrace": "Requirement: moves are applied in order",
+      "inputExample": "{\"nums\":[2],\"moveFrom\":[2,5],\"moveTo\":[5,9]}",
+      "description": "The second move starts from a position that was filled by the first move. The solver must use the updated set.",
+      "testCriteria": "The trace must show the second move finding its source occupied after the first move.",
+      "patterns": [
+        "hash-set-occupancy",
+        "sequential-updates"
+      ]
+    },
+    {
+      "id": "strat-duplicate-start",
+      "title": "Duplicate starting positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate start",
+      "derivationTrace": "Strategy: the initial list is converted to a set before any moves",
+      "inputExample": "{\"nums\":[6,6,2],\"moveFrom\":[6],\"moveTo\":[9]}",
+      "description": "Two marbles can start on the same position, and the set stores that position once. Moving it removes the position from the set even though a duplicate was present.",
+      "testCriteria": "The trace must show the set holding each start position once and the move leaving the duplicate starting point understood as one occupied spot.",
+      "patterns": [
+        "hash-set-occupancy",
+        "duplicate-keys"
+      ]
+    }
+  ]
+}

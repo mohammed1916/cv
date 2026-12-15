@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4038",
+  "number": "4038",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Run-start marking and single-run count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Runs",
+    "Repeats",
+    "Singles"
+  ],
+  "cases": [
+    {
+      "id": "req-one-element",
+      "title": "One element is one run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Runs",
+      "derivationTrace": "Requirement: the array has at least one value",
+      "inputExample": "[7]",
+      "description": "The single element starts exactly one run.",
+      "testCriteria": "Shows one run and counts that value once.",
+      "patterns": [
+        "run-start-marking"
+      ]
+    },
+    {
+      "id": "req-all-same",
+      "title": "Single run of equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Runs",
+      "derivationTrace": "Requirement: values may repeat in a row",
+      "inputExample": "[3,3,3]",
+      "description": "All copies sit together, so the value starts only one run.",
+      "testCriteria": "Counts the value as a single-run value.",
+      "patterns": [
+        "run-start-marking"
+      ]
+    },
+    {
+      "id": "req-split-value",
+      "title": "Value starts two runs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: the same value may appear in separate blocks",
+      "inputExample": "[2,2,5,2]",
+      "description": "Value 2 starts two runs, so its copies are not together.",
+      "testCriteria": "The value is excluded from the single-run count.",
+      "patterns": [
+        "run-start-marking",
+        "exact-count"
+      ]
+    },
+    {
+      "id": "req-alternating",
+      "title": "Alternating singles",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Singles",
+      "derivationTrace": "Requirement: a value may appear exactly once",
+      "inputExample": "[1,2,1,2,3]",
+      "description": "Value 3 appears once and starts one run, while 1 and 2 start two runs each.",
+      "testCriteria": "Counts only values that start exactly one run.",
+      "patterns": [
+        "run-start-marking",
+        "exact-count"
+      ]
+    },
+    {
+      "id": "strat-run-count",
+      "title": "Count runs per value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: record each run start and tally how many runs each value starts",
+      "inputExample": "[4,4,1,1,4]",
+      "description": "Value 4 starts two runs and is excluded; 1 starts one run and is counted.",
+      "testCriteria": "Tally per value matches the run-start marks.",
+      "patterns": [
+        "run-start-marking",
+        "exact-count"
+      ]
+    }
+  ]
+}

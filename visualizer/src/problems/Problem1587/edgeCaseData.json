@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1587",
+  "number": "1587",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Grouped sum with left join",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No activity",
+    "Withdrawals",
+    "Grouped sum"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "User with no transactions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No activity",
+      "derivationTrace": "Requirement: a user may have no transaction rows",
+      "inputExample": "{\"users\":[{\"account\":1,\"name\":\"Ada\"}],\"transactions\":[]}",
+      "description": "The left join keeps the user, and the balance is the sum of nothing.",
+      "testCriteria": "The output must show a balance of 0 for that user.",
+      "patterns": [
+        "left-join",
+        "group-sum"
+      ]
+    },
+    {
+      "id": "req-withdraw",
+      "title": "Negative amounts reduce the balance",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Withdrawals",
+      "derivationTrace": "Requirement: negative amounts are withdrawals",
+      "inputExample": "{\"users\":[{\"account\":2,\"name\":\"Bo\"}],\"transactions\":[{\"trans_id\":1,\"account\":2,\"amount\":40},{\"trans_id\":2,\"account\":2,\"amount\":-15}]}",
+      "description": "The two rows add to a net balance that may fall below the first deposit.",
+      "testCriteria": "The output must show the net amount.",
+      "patterns": [
+        "group-sum"
+      ]
+    },
+    {
+      "id": "str-grouped",
+      "title": "Several accounts with one zero amount",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Grouped sum",
+      "derivationTrace": "Strategy: group transactions by account and sum the amounts",
+      "inputExample": "{\"users\":[{\"account\":1,\"name\":\"Ada\"},{\"account\":2,\"name\":\"Bo\"},{\"account\":3,\"name\":\"Cy\"}],\"transactions\":[{\"trans_id\":1,\"account\":1,\"amount\":50},{\"trans_id\":2,\"account\":1,\"amount\":-20},{\"trans_id\":3,\"account\":2,\"amount\":0}]}",
+      "description": "Each account is summed separately, and a zero amount still belongs to its account.",
+      "testCriteria": "The trace must show each group and its sum.",
+      "patterns": [
+        "group-sum",
+        "left-join"
+      ]
+    }
+  ]
+}

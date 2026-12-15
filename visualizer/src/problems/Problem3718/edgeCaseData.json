@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3718",
+  "number": "3718",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk the multiples of k until one is missing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Consecutive present",
+    "First missing",
+    "Above range",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "consecutive-present",
+      "title": "Several early multiples are present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Consecutive present",
+      "derivationTrace": "Requirement: the answer is the first positive multiple absent from nums",
+      "inputExample": "{\"nums\":[3,6,9],\"k\":3}",
+      "description": "The walk passes 3, 6 and 9 and stops at the first multiple not in the list.",
+      "testCriteria": "The answer must be the next multiple after the run of present values.",
+      "patterns": [
+        "multiple-walk",
+        "hash-set-membership"
+      ]
+    },
+    {
+      "id": "first-missing",
+      "title": "The first multiple is absent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First missing",
+      "derivationTrace": "Strategy: test k itself first, so an absent k gives the answer immediately",
+      "inputExample": "{\"nums\":[1,2],\"k\":3}",
+      "description": "The first positive multiple of 3 is not in the list, so the walk stops at once.",
+      "testCriteria": "The answer must be k.",
+      "patterns": [
+        "multiple-walk"
+      ]
+    },
+    {
+      "id": "above-range",
+      "title": "Every value is smaller than k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Above range",
+      "derivationTrace": "Requirement: values can be far below the multiples being tested",
+      "inputExample": "{\"nums\":[5],\"k\":10}",
+      "description": "No value equals 10, so the walk must not wait for a larger number to appear.",
+      "testCriteria": "The answer must be 10.",
+      "patterns": [
+        "multiple-walk",
+        "edge-empty-match"
+      ]
+    },
+    {
+      "id": "duplicates",
+      "title": "Repeated values do not extend the run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the membership test must be set-based, so repeats do not change the result",
+      "inputExample": "{\"nums\":[4,4,8,8],\"k\":4}",
+      "description": "Repeated values must not be counted as extra multiples.",
+      "testCriteria": "The answer must step past 8 to the next multiple, not stop early.",
+      "patterns": [
+        "multiple-walk",
+        "hash-set-membership"
+      ]
+    }
+  ]
+}

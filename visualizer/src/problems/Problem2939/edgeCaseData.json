@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2939",
+  "number": "2939",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Set shared zero bits, then split differing bits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bits",
+    "Equal",
+    "Modulo"
+  ],
+  "cases": [
+    {
+      "id": "req-bit-width",
+      "title": "Values use the full bit width",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bits",
+      "derivationTrace": "Bits at and above n are fixed, so x should only change the low bits",
+      "inputExample": "{\"a\":12,\"b\":5,\"n\":4}",
+      "description": "Checks that the answer respects the bit width n.",
+      "testCriteria": "Solver result matches the greedy bit split modulo 1000000007.",
+      "patterns": [
+        "bit-greedy",
+        "fixed-high-bits"
+      ]
+    },
+    {
+      "id": "strat-equal-inputs",
+      "title": "Equal inputs split nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal",
+      "derivationTrace": "With a equal to b there are no differing bits to split, so the product is just the squared value",
+      "inputExample": "{\"a\":6,\"b\":6,\"n\":3}",
+      "description": "Tests the branch where the greedy split has nothing to distribute.",
+      "testCriteria": "Solver returns the product that the algorithm defines for equal inputs.",
+      "patterns": [
+        "bit-greedy",
+        "no-differing-bits"
+      ]
+    },
+    {
+      "id": "strat-large-modulo",
+      "title": "Product exceeds the modulus",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo",
+      "derivationTrace": "The product of two large values must be reduced modulo 1000000007 only at the end",
+      "inputExample": "{\"a\":1,\"b\":1099511627776,\"n\":50}",
+      "description": "Tests exact big-integer multiplication before the modulo.",
+      "testCriteria": "Solver result is the product reduced modulo 1000000007.",
+      "patterns": [
+        "bit-greedy",
+        "exact-arithmetic"
+      ]
+    }
+  ]
+}

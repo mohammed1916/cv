@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3896",
+  "number": "3896",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Nearest allowed value per index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity Classes",
+    "Repeated Values",
+    "Boundary Values"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "The value one must move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary Values",
+      "derivationTrace": "Requirement: 1 is not prime, so the nearest allowed value is above it",
+      "inputExample": "[1]",
+      "description": "A single minimum value that needs a raise.",
+      "testCriteria": "The solver must raise it to the nearest prime that matches the index requirement.",
+      "patterns": [
+        "nearest-allowed-value",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-alternating",
+      "title": "Alternating requirement across indices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity Classes",
+      "derivationTrace": "Requirement: indices alternate between prime and non-prime values",
+      "inputExample": "[2,2,2,2]",
+      "description": "Repeated primes must be split between the two index classes.",
+      "testCriteria": "The trace must show each index classified before its value is chosen.",
+      "patterns": [
+        "nearest-allowed-value",
+        "index-classes"
+      ]
+    },
+    {
+      "id": "strat-nearest",
+      "title": "Use the nearest value of each class independently",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Values",
+      "derivationTrace": "Strategy: each position takes its own nearest allowed value, so the total is a sum of independent increments",
+      "inputExample": "[9,10,11,12]",
+      "description": "Consecutive composite values have different nearest primes.",
+      "testCriteria": "Each increment must be computed from its own position; no global search is needed.",
+      "patterns": [
+        "nearest-allowed-value",
+        "independent-increments"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Large values near the upper limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary Values",
+      "derivationTrace": "Requirement: values up to 100000 need the prime table to extend past the maximum",
+      "inputExample": "[99991,100000]",
+      "description": "Values near the top of the range test that the precomputed table reaches far enough.",
+      "testCriteria": "The solver must find a nearest prime above the largest input, so the table must extend beyond it.",
+      "patterns": [
+        "nearest-allowed-value",
+        "sieve-table"
+      ]
+    }
+  ]
+}

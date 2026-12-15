@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3524",
+  "number": "3524",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Remainder counts for blocks ending at each index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Modulus",
+    "Remainder",
+    "Empty remainder",
+    "Running blocks"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "Modulus one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulus",
+      "derivationTrace": "Requirement: with k of one, every block has remainder zero",
+      "inputExample": "{\"nums\":[2,3,4],\"k\":1}",
+      "description": "Only remainder zero exists, so every block lands in one bucket.",
+      "testCriteria": "The result must put the whole block count in remainder zero.",
+      "patterns": [
+        "remainder-bucket"
+      ]
+    },
+    {
+      "id": "req-multiples",
+      "title": "Multiples of k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Remainder",
+      "derivationTrace": "Requirement: values that are multiples of k force every product remainder to zero",
+      "inputExample": "{\"nums\":[5,10,15],\"k\":5}",
+      "description": "Any block product is a multiple of five, so only remainder zero is counted.",
+      "testCriteria": "Remainder zero must hold every block.",
+      "patterns": [
+        "remainder-bucket"
+      ]
+    },
+    {
+      "id": "req-empty-bucket",
+      "title": "A remainder is never reached",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty remainder",
+      "derivationTrace": "Requirement: some remainders may have a count of zero",
+      "inputExample": "{\"nums\":[2,2],\"k\":5}",
+      "description": "Products of even values never reach some remainders, so those totals stay zero.",
+      "testCriteria": "The unreached remainders must be zero.",
+      "patterns": [
+        "remainder-bucket"
+      ]
+    },
+    {
+      "id": "str-running",
+      "title": "Blocks extend the previous row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Running blocks",
+      "derivationTrace": "Strategy: each new value extends every earlier block, so the previous row must shift forward",
+      "inputExample": "{\"nums\":[3,4,1,2],\"k\":5}",
+      "description": "Several blocks end at one index, and each extends independently.",
+      "testCriteria": "The totals must count each extended block once.",
+      "patterns": [
+        "prefix-remainder-table",
+        "dynamic-programming"
+      ]
+    }
+  ]
+}

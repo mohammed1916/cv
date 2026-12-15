@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2740",
+  "number": "2740",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort, then check neighbouring gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two values",
+    "Duplicates",
+    "Sort first",
+    "Range extremes"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Two values split one way",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two values",
+      "derivationTrace": "Requirement: with two numbers the only split puts one in each side",
+      "inputExample": "{\"nums\": [2, 9]}",
+      "description": "The gap between the two values is the only partition cost.",
+      "testCriteria": "The answer must be the difference between the two values.",
+      "patterns": [
+        "sorted-gap"
+      ]
+    },
+    {
+      "id": "strategy-duplicates",
+      "title": "Equal values give a zero gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: two equal neighbours after sorting make the gap zero",
+      "inputExample": "{\"nums\": [5, 5, 8]}",
+      "description": "Splitting between two equal values costs nothing.",
+      "testCriteria": "The answer must be 0 and the trace must show the equal neighbours.",
+      "patterns": [
+        "sorted-gap"
+      ]
+    },
+    {
+      "id": "strategy-sort-first",
+      "title": "The cheapest split is not where the input order suggests",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sort first",
+      "derivationTrace": "Strategy: the best split is between sorted neighbours, not neighbours in the input",
+      "inputExample": "{\"nums\": [30, 4, 12, 9]}",
+      "description": "Neighbours in the original order are far apart, but sorting brings close values together.",
+      "testCriteria": "The trace must show the sorted order and the smallest adjacent gap.",
+      "patterns": [
+        "sorted-gap"
+      ]
+    },
+    {
+      "id": "req-extremes",
+      "title": "Values at both ends of the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range extremes",
+      "derivationTrace": "Requirement: values from 1 to 1000 are allowed at both ends",
+      "inputExample": "{\"nums\": [1, 1000, 500]}",
+      "description": "The sorted gaps span the full range before the best split is found.",
+      "testCriteria": "The answer must compare the gaps and report the smallest one.",
+      "patterns": [
+        "sorted-gap",
+        "range-bounds"
+      ]
+    }
+  ]
+}

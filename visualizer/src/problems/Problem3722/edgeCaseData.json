@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3722",
+  "number": "3722",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try every prefix and suffix reversal, keep the smallest",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Already sorted",
+    "Full reversal",
+    "Two directions"
+  ],
+  "cases": [
+    {
+      "id": "single-letter",
+      "title": "One letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: reversing one letter changes nothing",
+      "inputExample": "\"q\"",
+      "description": "The only string after any reversal is the same single letter.",
+      "testCriteria": "The answer must be the same letter.",
+      "patterns": [
+        "edge-single-item",
+        "reversal-candidates"
+      ]
+    },
+    {
+      "id": "already-sorted",
+      "title": "String already smallest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already sorted",
+      "derivationTrace": "Strategy: a reversal can only be kept when it beats the current best",
+      "inputExample": "\"aab\"",
+      "description": "No reversal produces a smaller string, so the original must survive.",
+      "testCriteria": "The solver must not return a larger reversed candidate.",
+      "patterns": [
+        "reversal-candidates",
+        "lexicographic-min"
+      ]
+    },
+    {
+      "id": "full-reversal",
+      "title": "Reversing the whole string is best",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full reversal",
+      "derivationTrace": "Strategy: a prefix reversal of full length is one of the candidates",
+      "inputExample": "\"ba\"",
+      "description": "Reversing the whole string is the cheapest way to make the string smaller here.",
+      "testCriteria": "The solver must consider the full-length prefix reversal.",
+      "patterns": [
+        "reversal-candidates",
+        "lexicographic-min"
+      ]
+    },
+    {
+      "id": "two-directions",
+      "title": "Prefix and suffix choices disagree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two directions",
+      "derivationTrace": "Strategy: both the prefix and suffix families must be tried, because each can win",
+      "inputExample": "\"cab\"",
+      "description": "A prefix reversal and a suffix reversal produce different candidates, and only comparing both finds the smallest.",
+      "testCriteria": "The solver must compare candidates from both directions.",
+      "patterns": [
+        "reversal-candidates",
+        "lexicographic-min"
+      ]
+    }
+  ]
+}

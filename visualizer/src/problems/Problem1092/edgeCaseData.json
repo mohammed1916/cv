@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1092",
+  "number": "1092",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "LCS table, then merge",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Subsequence",
+    "No overlap",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-subsequence-inside",
+      "title": "One string already contains the other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Subsequence",
+      "derivationTrace": "Requirement: the answer must contain both strings as subsequences, so a shorter string inside a longer one adds nothing",
+      "inputExample": "{\"str1\":\"abc\",\"str2\":\"ac\"}",
+      "description": "Every letter of the shorter string can be matched inside the longer one.",
+      "testCriteria": "Solver returns \"abc\", the length of the longer string.",
+      "patterns": [
+        "lcs-table",
+        "merge-by-walk"
+      ]
+    },
+    {
+      "id": "str-no-overlap",
+      "title": "No letters are shared",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No overlap",
+      "derivationTrace": "Strategy: with no common letters the LCS is empty, so the answer is the two strings joined",
+      "inputExample": "{\"str1\":\"xy\",\"str2\":\"pq\"}",
+      "description": "The table has no matches, so the walk only takes letters from each string in turn.",
+      "testCriteria": "Solver returns a length-4 string built from both inputs, for example \"xypq\".",
+      "patterns": [
+        "lcs-table",
+        "merge-by-walk"
+      ]
+    },
+    {
+      "id": "str-repeated-letters",
+      "title": "Repeated letters are shared once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the LCS counts matching letters once each, so a repeat can be reused only where both strings have it",
+      "inputExample": "{\"str1\":\"aaa\",\"str2\":\"aa\"}",
+      "description": "The shorter string is fully matched inside the longer one, so only the extra a is added.",
+      "testCriteria": "Solver returns \"aaa\", length 3, not 5.",
+      "patterns": [
+        "lcs-table",
+        "repeated-symbols"
+      ]
+    }
+  ]
+}

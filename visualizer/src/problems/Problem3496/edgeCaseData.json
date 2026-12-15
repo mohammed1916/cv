@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3496",
+  "number": "3496",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval DP over blocks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Negative values",
+    "Adjacent blocks",
+    "Full span"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: with one element there is no deletion pair, so the score is zero",
+      "inputExample": "[5]",
+      "description": "A single value cannot form a pair, so the score must stay at its base.",
+      "testCriteria": "The solver should report zero and show no pair was taken.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: values range from negative to positive, so the best block is not always the largest one",
+      "inputExample": "[-9,4,-2,7]",
+      "description": "A negative value between positives can make a shorter block win, so every block must be scored.",
+      "testCriteria": "The solver should compare blocks rather than assume the full span is best.",
+      "patterns": [
+        "block-scoring"
+      ]
+    },
+    {
+      "id": "str-adjacent",
+      "title": "Adjacent elements form the first block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent blocks",
+      "derivationTrace": "Strategy: the shortest blocks are filled first, so each longer block reuses already-computed sub-blocks",
+      "inputExample": "[3,-1,2,6]",
+      "description": "Pairs of neighbours are the building blocks of every longer window, so their scores must be final before longer ones.",
+      "testCriteria": "The solver should show short blocks computed before the long ones.",
+      "patterns": [
+        "interval-dp",
+        "short-to-long"
+      ]
+    },
+    {
+      "id": "str-full",
+      "title": "The whole array is the best block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full span",
+      "derivationTrace": "Strategy: the final interval covers everything, and the answer is the best of three deletion choices there",
+      "inputExample": "[1,-2,3,-4,5]",
+      "description": "The top-level choice compares deleting the front, the back, or the whole middle, so the full span must be compared with its parts.",
+      "testCriteria": "The solver should show the three choices and which one is kept.",
+      "patterns": [
+        "three-way-choice",
+        "interval-dp"
+      ]
+    }
+  ]
+}

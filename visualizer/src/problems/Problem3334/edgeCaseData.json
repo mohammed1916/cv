@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3334",
+  "number": "3334",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Remove one element and score",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal values",
+    "Coprime values",
+    "Shared factor",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: identical values make gcd and lcm equal to the value itself",
+      "inputExample": "{\"nums\":[4,4,4]}",
+      "description": "The score of a set of equal values is simple, so removing one value changes little.",
+      "testCriteria": "The answer must be the same for every removal choice; the trace should show equal scores.",
+      "patterns": [
+        "gcd-lcm",
+        "remove-one-element"
+      ]
+    },
+    {
+      "id": "req-coprime",
+      "title": "Values with no shared factor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Coprime values",
+      "derivationTrace": "Requirement: pairwise coprime values make the gcd one, so the score is the lcm",
+      "inputExample": "{\"nums\":[2,3,5]}",
+      "description": "With no common divisor, the factor score is the product of the values left after removal.",
+      "testCriteria": "The trace should show gcd one and the lcm growing as the removed value is dropped.",
+      "patterns": [
+        "gcd-lcm",
+        "remove-one-element"
+      ]
+    },
+    {
+      "id": "str-shared-factor",
+      "title": "A shared factor the removal can break",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared factor",
+      "derivationTrace": "Strategy: removing the element that carries the shared factor can raise the score",
+      "inputExample": "{\"nums\":[6,12,5,10]}",
+      "description": "Removing the value without the common factor leaves a gcd that is larger than the full-array gcd.",
+      "testCriteria": "The trace must compare the score with no removal and with each single removal, and keep the best.",
+      "patterns": [
+        "gcd-lcm",
+        "remove-one-element",
+        "best-of-candidates"
+      ]
+    },
+    {
+      "id": "str-ties",
+      "title": "Several removals give the same score",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: ties must not change the answer, so the first best candidate and any tie should agree",
+      "inputExample": "{\"nums\":[2,2,2]}",
+      "description": "Removing any copy of the same value gives an identical remaining array.",
+      "testCriteria": "The answer must be the same whichever tied removal is reported; the trace must not show a different score for a tie.",
+      "patterns": [
+        "gcd-lcm",
+        "ties"
+      ]
+    }
+  ]
+}

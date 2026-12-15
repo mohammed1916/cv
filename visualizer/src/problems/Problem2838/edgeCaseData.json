@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2838",
+  "number": "2838",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort monsters, prefix sums of coins, binary search per hero",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ranking",
+    "Prefix",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-weakest",
+      "title": "Hero stronger than no monster",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ranking",
+      "derivationTrace": "Requirement: a hero can be weaker than every monster",
+      "inputExample": "{\"heroes\":[1],\"monsters\":[[2,5]]}",
+      "description": "The only monster is stronger than the hero, so no coins are collected.",
+      "testCriteria": "Result is zero for that hero.",
+      "patterns": [
+        "binary-search-answer",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "s-equal-strength",
+      "title": "Equal strength is beaten",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the search must include monsters whose strength equals the hero strength",
+      "inputExample": "{\"heroes\":[3],\"monsters\":[[3,4],[3,6]]}",
+      "description": "A hero of strength 3 beats both monsters of strength 3, so both coin amounts are collected.",
+      "testCriteria": "The answer must include both equal-strength monsters.",
+      "patterns": [
+        "binary-search-answer",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "s-all-beaten",
+      "title": "Strongest hero beats everything",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix",
+      "derivationTrace": "Strategy: when the hero is at the top strength, the search returns the full prefix",
+      "inputExample": "{\"heroes\":[20,1],\"monsters\":[[1,1],[5,2],[20,9]]}",
+      "description": "The strongest hero collects every coin, while the weakest collects only the first monster.",
+      "testCriteria": "The two heroes give different totals from the same prefix array.",
+      "patterns": [
+        "binary-search-answer",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "s-unsorted",
+      "title": "Monsters given out of strength order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ranking",
+      "derivationTrace": "Strategy: the solver must sort before taking prefix sums",
+      "inputExample": "{\"heroes\":[4,2,4],\"monsters\":[[9,1],[2,7],[4,3]]}",
+      "description": "Prefix sums are only valid after sorting by strength, so an unsorted scan would give wrong totals.",
+      "testCriteria": "Each hero total must follow the sorted strengths.",
+      "patterns": [
+        "binary-search-answer",
+        "sort-then-prefix"
+      ]
+    }
+  ]
+}

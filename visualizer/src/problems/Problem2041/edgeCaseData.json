@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2041",
+  "number": "2041",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Aggregate totals then filter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Join",
+    "Threshold",
+    "Experience"
+  ],
+  "cases": [
+    {
+      "id": "missing-rounds",
+      "title": "Interview without any round rows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Join",
+      "derivationTrace": "An interview with no score rows has no total, so the join must not invent one.",
+      "inputExample": "{\"candidates\":[{\"candidate_id\":1,\"interview_id\":10,\"years_of_exp\":3}],\"rounds\":[]}",
+      "description": "Without rounds, the inner join keeps nobody.",
+      "testCriteria": "The output must be empty.",
+      "patterns": [
+        "sql-aggregate-filter",
+        "inner-join"
+      ]
+    },
+    {
+      "id": "threshold-strict",
+      "title": "Total exactly at the threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "The total must be strictly above the cutoff, so an exact match must be excluded.",
+      "inputExample": "{\"candidates\":[{\"candidate_id\":2,\"interview_id\":11,\"years_of_exp\":5}],\"rounds\":[{\"interview_id\":11,\"score\":15}]}",
+      "description": "A total of exactly fifteen is not above fifteen.",
+      "testCriteria": "The candidate must not appear.",
+      "patterns": [
+        "sql-aggregate-filter",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "experience-boundary",
+      "title": "Experience exactly at the boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Experience",
+      "derivationTrace": "A candidate with exactly the minimum experience passes the experience rule.",
+      "inputExample": "{\"candidates\":[{\"candidate_id\":3,\"interview_id\":12,\"years_of_exp\":2}],\"rounds\":[{\"interview_id\":12,\"score\":8},{\"interview_id\":12,\"score\":9}]}",
+      "description": "Two experience years and a total of seventeen should pass both checks.",
+      "testCriteria": "The candidate must appear.",
+      "patterns": [
+        "sql-aggregate-filter",
+        "boundary-check"
+      ]
+    }
+  ]
+}

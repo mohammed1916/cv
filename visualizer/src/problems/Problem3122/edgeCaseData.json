@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3122",
+  "number": "3122",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Column dynamic programming over digit choices",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single row",
+    "Single column",
+    "Uniform",
+    "Neighbour clash"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "A single row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: with one row, only one value per column matters",
+      "inputExample": "{\"grid\":[[1,0,2]]}",
+      "description": "There are no neighbours to compare vertically, so the answer should come from the column alone.",
+      "testCriteria": "The solver must handle a grid with one row.",
+      "patterns": [
+        "column-dp",
+        "degenerate-shape"
+      ]
+    },
+    {
+      "id": "req-single-col",
+      "title": "A single column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single column",
+      "derivationTrace": "Requirement: one column means every row is a single cell",
+      "inputExample": "{\"grid\":[[3],[3],[3]]}",
+      "description": "Only vertical repeats matter, so the cost depends on how many cells change.",
+      "testCriteria": "The solver must count the required changes in this column.",
+      "patterns": [
+        "column-dp",
+        "degenerate-shape"
+      ]
+    },
+    {
+      "id": "req-uniform",
+      "title": "Every cell is the same digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform",
+      "derivationTrace": "Requirement: all cells equal means a full repaint or no change depending on the rule",
+      "inputExample": "{\"grid\":[[5,5],[5,5]]}",
+      "description": "A uniform grid is the simplest test that the cost function is zero when nothing needs to change.",
+      "testCriteria": "The answer must match the rule for an already valid grid.",
+      "patterns": [
+        "column-dp",
+        "uniform-grid"
+      ]
+    },
+    {
+      "id": "str-dp",
+      "title": "Choose a digit per column with a neighbour constraint",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Neighbour clash",
+      "derivationTrace": "Strategy: each column keeps the cheapest digit that does not clash with the previous column",
+      "inputExample": "{\"grid\":[[1,2,2],[3,3,1],[0,4,4]]}",
+      "description": "Adjacent columns must not share the same digit, so the dp state is the digit chosen for the previous column.",
+      "testCriteria": "The trace must show the previous digit excluded at each column.",
+      "patterns": [
+        "column-dp",
+        "neighbour-constraint"
+      ]
+    }
+  ]
+}

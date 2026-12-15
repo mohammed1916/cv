@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2175",
+  "number": "2175",
+  "approaches": [
+    { "id": "main", "name": "Two window rankings joined by team", "isMain": true }
+  ],
+  "tags": ["Tie Points", "No Change", "Drop Below", "Name Order"],
+  "cases": [
+    {
+      "id": "req-tie-points",
+      "title": "Equal points are ordered by name",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie Points",
+      "derivationTrace": "Requirement: teams with equal points need a deterministic rank, so the name breaks the tie",
+      "inputExample": "{\"team_points\":[{\"team_id\":1,\"name\":\"Bravo\",\"points\":10},{\"team_id\":2,\"name\":\"Alpha\",\"points\":10}],\"points_change\":[]}",
+      "description": "Two teams start level, so their old ranks depend only on the name order.",
+      "testCriteria": "The output must rank Alpha above Bravo before and after, and the rank difference must be zero for both.",
+      "patterns": ["sql-window-rank", "tie-break"]
+    },
+    {
+      "id": "req-no-change",
+      "title": "A team without a change keeps its points",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Change",
+      "derivationTrace": "Requirement: teams absent from the change list still appear, with a zero change",
+      "inputExample": "{\"team_points\":[{\"team_id\":1,\"name\":\"Ash\",\"points\":8},{\"team_id\":2,\"name\":\"Birch\",\"points\":5}],\"points_change\":[{\"team_id\":2,\"points_change\":0}]}",
+      "description": "Neither team's points move, so both rank differences should be zero.",
+      "testCriteria": "The trace must show a coalesced zero change for teams with no entry and the output must include every team.",
+      "patterns": ["sql-window-rank", "coalesce-default"]
+    },
+    {
+      "id": "strat-drop-below",
+      "title": "A large loss moves a team down several places",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Drop Below",
+      "derivationTrace": "Strategy: the new ranking is recomputed from the updated points, so a team can fall past several rivals at once",
+      "inputExample": "{\"team_points\":[{\"team_id\":1,\"name\":\"Crow\",\"points\":30},{\"team_id\":2,\"name\":\"Dove\",\"points\":20},{\"team_id\":3,\"name\":\"Eagle\",\"points\":10}],\"points_change\":[{\"team_id\":1,\"points_change\":-25}]}",
+      "description": "The leader drops below both rivals, which makes its rank difference negative.",
+      "testCriteria": "The new rank must be recomputed over all updated points and the reported difference for the leader must be negative.",
+      "patterns": ["sql-window-rank", "rank-shift"]
+    },
+    {
+      "id": "strat-name-order-after",
+      "title": "A new tie changes the name order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Name Order",
+      "derivationTrace": "Strategy: the second ranking uses the same tie-break on the new points, so a tie created by a change is resolved by name",
+      "inputExample": "{\"team_points\":[{\"team_id\":1,\"name\":\"Zenith\",\"points\":12},{\"team_id\":2,\"name\":\"Apex\",\"points\":9}],\"points_change\":[{\"team_id\":2,\"points_change\":3}]}",
+      "description": "After the change both teams have twelve points, so Apex moves above Zenith on the name tie-break.",
+      "testCriteria": "The trace must show the tie created after the change and the name order deciding the new ranks.",
+      "patterns": ["sql-window-rank", "tie-break"]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3306",
+  "number": "3306",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count at least k minus count at least k+1",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No vowels",
+    "Subtract",
+    "Zero consonants",
+    "Long word"
+  ],
+  "cases": [
+    {
+      "id": "req-no-vowel",
+      "title": "Word with no vowels",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No vowels",
+      "derivationTrace": "No window can hold the five vowels, so both counts are zero",
+      "inputExample": "{\"word\":\"bcdfghjklmnpqrst\",\"k\":0}",
+      "description": "Both at-least counts are zero and the difference is zero.",
+      "testCriteria": "Both at-least counts vanish and so does their difference.",
+      "patterns": [
+        "at-least-difference",
+        "zero-result"
+      ]
+    },
+    {
+      "id": "strat-subtract",
+      "title": "Mixed vowels and consonants with k 2",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subtract",
+      "derivationTrace": "The exact count is the at-least-k count minus the at-least-(k+1) count, so both must be correct",
+      "inputExample": "{\"word\":\"iaeioubcdfgxae\",\"k\":2}",
+      "description": "Subtraction only works if the two counts use the same window rule.",
+      "testCriteria": "The exact count is non-negative and matches the window-based reasoning.",
+      "patterns": [
+        "at-least-difference",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-only-vowels",
+      "title": "Only vowels with k 4 requires four consonants",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long word",
+      "derivationTrace": "A word with no consonants cannot satisfy k 4, so the counts should both stop early",
+      "inputExample": "{\"word\":\"aeiouaeiouaeiou\",\"k\":4}",
+      "description": "The at-least-k count must not count a window that lacks the consonants.",
+      "testCriteria": "The exact count is zero because both at-least counts vanish.",
+      "patterns": [
+        "at-least-difference",
+        "zero-result"
+      ]
+    }
+  ]
+}

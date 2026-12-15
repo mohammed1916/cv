@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem54",
+  "number": "54",
+  "approaches": [
+    { "id": "main", "name": "Shrinking boundaries", "isMain": true }
+  ],
+  "tags": ["Single Row", "Single Column", "Empty Matrix", "Leftover Line"],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "A single row is read left to right",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: m can be 1, so the top and bottom boundaries coincide",
+      "inputExample": "[[5, 6, 7]]",
+      "description": "There is one row, so the spiral is one pass along it and the bottom side must not be read again.",
+      "testCriteria": "The output is the row in its original order: 5, 6, 7.",
+      "patterns": ["boundary-shrink", "boundary-guard"]
+    },
+    {
+      "id": "req-single-column",
+      "title": "A single column is read top to bottom",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Column",
+      "derivationTrace": "Requirement: n can be 1, so the left and right boundaries coincide",
+      "inputExample": "[[1], [2], [3]]",
+      "description": "The right-side pass and the left-side pass would both visit the same cells unless the left side is guarded.",
+      "testCriteria": "The output is 1, 2, 3 with no value repeated.",
+      "patterns": ["boundary-shrink", "boundary-guard"]
+    },
+    {
+      "id": "req-empty-matrix",
+      "title": "An empty matrix yields an empty list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Matrix",
+      "derivationTrace": "Requirement: the matrix may have zero rows, so the boundary loop must not start",
+      "inputExample": "[]",
+      "description": "With no rows there is nothing to read, and reading the first row would fail.",
+      "testCriteria": "The output is an empty list.",
+      "patterns": ["boundary-shrink"]
+    },
+    {
+      "id": "strat-leftover-line",
+      "title": "A single leftover row after the outer ring",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leftover Line",
+      "derivationTrace": "After the outer ring is removed, the shrinking boundaries can leave one inner row that the bottom side would revisit",
+      "inputExample": "[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]",
+      "description": "Once the outer ring is read, the only cells left are one inner row. The bottom and left guards must stop that row from being read twice.",
+      "testCriteria": "Each of the 12 values appears exactly once, and the inner row is read as a single pass after the outer ring.",
+      "patterns": ["boundary-shrink", "boundary-guard"]
+    }
+  ]
+}

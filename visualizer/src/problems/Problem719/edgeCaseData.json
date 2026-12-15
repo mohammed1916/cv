@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem719",
+  "number": "719",
+  "approaches": [
+    { "id": "main", "name": "Binary search with two-pointer counting", "isMain": true }
+  ],
+  "tags": ["Gap zero", "Largest k", "Duplicates", "Single pair"],
+  "cases": [
+    {
+      "id": "req-all-equal",
+      "title": "Every value is the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap zero",
+      "derivationTrace": "Requirement: a pair of equal values has distance zero, so a list of equal values has only zero gaps",
+      "inputExample": "{\"nums\":[4,4,4],\"k\":2}",
+      "description": "Every pair has the same value, so the k-th smallest distance is the smallest possible.",
+      "testCriteria": "The answer must be a zero distance.",
+      "patterns": ["binary-search-answer", "two-pointers"]
+    },
+    {
+      "id": "req-largest-k",
+      "title": "The largest possible k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest k",
+      "derivationTrace": "Requirement: k can equal the number of pairs, so the answer must be the largest pair distance",
+      "inputExample": "{\"nums\":[1,6,3],\"k\":3}",
+      "description": "There are three pairs, so k asks for the biggest gap among them.",
+      "testCriteria": "The answer is the largest difference between any two values in the list.",
+      "patterns": ["binary-search-answer", "two-pointers"]
+    },
+    {
+      "id": "str-duplicate-gaps",
+      "title": "Duplicate values among several pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the two-pointer count must include pairs with a zero gap, so duplicates shift the count upward",
+      "inputExample": "{\"nums\":[9,1,1,7],\"k\":2}",
+      "description": "A repeated value gives a zero gap, which changes the count of pairs within each candidate distance.",
+      "testCriteria": "The count within each guessed distance includes the zero gap from the two equal 1s.",
+      "patterns": ["binary-search-answer", "two-pointers"]
+    },
+    {
+      "id": "req-single-pair",
+      "title": "Only two values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pair",
+      "derivationTrace": "Requirement: with two values there is exactly one pair, so k must be one and the answer is their difference",
+      "inputExample": "{\"nums\":[2,11],\"k\":1}",
+      "description": "The list holds one pair, which is also the first pair.",
+      "testCriteria": "The answer is the gap between the two values.",
+      "patterns": ["binary-search-answer", "two-pointers"]
+    }
+  ]
+}

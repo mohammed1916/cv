@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4056",
+  "number": "4056",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Check every pair of intervals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Endpoints",
+    "Nesting",
+    "Identical"
+  ],
+  "cases": [
+    {
+      "id": "req-touch",
+      "title": "Shared endpoint counts as intersecting",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Endpoints",
+      "derivationTrace": "Requirement: closed intervals that share one point intersect, so touching ends must be counted",
+      "inputExample": "{\"intervals\":[[1,3],[3,6],[7,9]]}",
+      "description": "The first two intervals meet at 3; the pair should count while the third stays apart.",
+      "testCriteria": "Solver counts the touching pair and leaves the separated pair out.",
+      "patterns": [
+        "pairwise-check",
+        "closed-interval"
+      ]
+    },
+    {
+      "id": "req-nested",
+      "title": "Nested and point intervals",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Endpoints",
+      "derivationTrace": "Requirement: a single point inside another interval is still an intersection",
+      "inputExample": "{\"intervals\":[[0,10],[4,4],[11,12]]}",
+      "description": "The point interval sits inside the long one, which should count; the far interval should not.",
+      "testCriteria": "Visual should show the containment case as a shared region.",
+      "patterns": [
+        "pairwise-check",
+        "containment"
+      ]
+    },
+    {
+      "id": "str-identical",
+      "title": "Identical intervals pair with each other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Identical",
+      "derivationTrace": "Strategy: the pair loop must test each unordered pair once, so identical intervals count once",
+      "inputExample": "{\"intervals\":[[2,5],[2,5],[2,5]]}",
+      "description": "Three identical intervals give three unordered pairs, all intersecting.",
+      "testCriteria": "Answer counts each unordered pair once, not ordered duplicates.",
+      "patterns": [
+        "pairwise-check",
+        "unordered-pairs"
+      ]
+    },
+    {
+      "id": "req-disjoint",
+      "title": "All disjoint",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Endpoints",
+      "derivationTrace": "Requirement: intervals that never touch produce no pairs",
+      "inputExample": "{\"intervals\":[[0,1],[2,3],[4,5]]}",
+      "description": "Every gap between intervals is strictly positive; the answer should show zero matches.",
+      "testCriteria": "Answer is zero.",
+      "patterns": [
+        "pairwise-check",
+        "no-candidate"
+      ]
+    }
+  ]
+}

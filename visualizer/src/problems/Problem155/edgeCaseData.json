@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem155",
+  "number": "155",
+  "approaches": [
+    { "id": "main", "name": "Parallel minimum stack", "isMain": true }
+  ],
+  "tags": ["Restore", "Duplicates", "Negatives"],
+  "cases": [
+    {
+      "id": "req-pop-restores-min",
+      "title": "Popping brings back an earlier minimum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Restore",
+      "derivationTrace": "Requirement: pop must undo the newest push, so getMin must return to the earlier minimum",
+      "inputExample": "[{\"type\":\"push\",\"val\":5},{\"type\":\"push\",\"val\":2},{\"type\":\"getMin\"},{\"type\":\"pop\"},{\"type\":\"getMin\"}]",
+      "description": "The smaller value is removed, so the stored minimum at the older depth must become the answer.",
+      "testCriteria": "The first getMin reads 2 and the second reads 5.",
+      "patterns": ["parallel-min-stack"]
+    },
+    {
+      "id": "req-duplicate-minimum",
+      "title": "A repeated minimum survives one pop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: equal values can both be pushed, so one pop must not erase a minimum that remains",
+      "inputExample": "[{\"type\":\"push\",\"val\":-1},{\"type\":\"push\",\"val\":-1},{\"type\":\"pop\"},{\"type\":\"getMin\"}]",
+      "description": "Two equal minimums are stored separately, so removing one leaves the other to answer getMin.",
+      "testCriteria": "getMin after the pop reads -1.",
+      "patterns": ["parallel-min-stack"]
+    },
+    {
+      "id": "str-negative-then-positive",
+      "title": "A later positive does not hide a stored negative",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Strategy: each depth keeps min(value, minimum below), so a larger value pushed later must not overwrite the minimum",
+      "inputExample": "[{\"type\":\"push\",\"val\":-4},{\"type\":\"push\",\"val\":7},{\"type\":\"top\"},{\"type\":\"getMin\"}]",
+      "description": "The top is 7, but the companion stack still reports -4 as the minimum at that depth.",
+      "testCriteria": "top reads 7 and getMin reads -4.",
+      "patterns": ["parallel-min-stack", "min-per-depth"]
+    }
+  ]
+}

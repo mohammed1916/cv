@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3791",
+  "number": "3791",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Check each value digit by digit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short numbers",
+    "Range edges",
+    "Carry"
+  ],
+  "cases": [
+    {
+      "id": "req-one-digit",
+      "title": "Only one-digit numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short numbers",
+      "derivationTrace": "Requirement: a number with fewer than two digits is never counted",
+      "inputExample": "{\"low\":1,\"high\":9}",
+      "description": "Every value in this range has one digit, so none may be counted even though one digit split would be equal.",
+      "testCriteria": "The count must be 0 for a range made only of one-digit values.",
+      "patterns": [
+        "digit-split",
+        "range-bounds"
+      ]
+    },
+    {
+      "id": "req-cross-boundary",
+      "title": "Range crosses from one digit into two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range edges",
+      "derivationTrace": "Requirement: the range can start just below a digit-count change",
+      "inputExample": "{\"low\":9,\"high\":11}",
+      "description": "The range includes the first two-digit values, so the solver must not treat 10 and 11 the same way.",
+      "testCriteria": "The solver must count only the values whose odd and even digit sums are equal.",
+      "patterns": [
+        "range-bounds",
+        "digit-split"
+      ]
+    },
+    {
+      "id": "req-four-digits",
+      "title": "Four-digit values at the top of the cap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range edges",
+      "derivationTrace": "Requirement: the visualization cap allows values near 3000 with four digits",
+      "inputExample": "{\"low\":2990,\"high\":3000}",
+      "description": "The range ends at the cap, so the four-digit split must add digits at alternating positions correctly.",
+      "testCriteria": "The solver must alternate positions across all four digits.",
+      "patterns": [
+        "digit-split",
+        "alternating-sum"
+      ]
+    },
+    {
+      "id": "req-zero-digit",
+      "title": "Zeros inside a number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Carry",
+      "derivationTrace": "Requirement: a zero digit still occupies a position and adds nothing to its sum",
+      "inputExample": "{\"low\":100,\"high\":110}",
+      "description": "Values with zeros in the middle or end are where mistakes in position parity show up.",
+      "testCriteria": "The solver must keep the zero as a position, so the two sums are compared by place.",
+      "patterns": [
+        "digit-split",
+        "alternating-sum"
+      ]
+    }
+  ]
+}

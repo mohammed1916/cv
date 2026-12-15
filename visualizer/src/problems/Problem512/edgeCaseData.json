@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem512",
+  "number": "512",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "First row per player partition, keeping its device",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Partition",
+    "Device",
+    "Same row"
+  ],
+  "cases": [
+    {
+      "id": "req-one-device",
+      "title": "Single login, single device",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Partition",
+      "derivationTrace": "Requirement: a player with one row has one device, which is that row device",
+      "inputExample": "[{\"player_id\":6,\"device_id\":11,\"event_date\":\"2026-04-20\",\"games_played\":2}]",
+      "description": "The only row for the player is also the first row, so its device is the answer.",
+      "testCriteria": "The result holds the player with device_id equal to the one input device.",
+      "patterns": [
+        "partition-first-row"
+      ]
+    },
+    {
+      "id": "strat-same-row",
+      "title": "Device follows the earliest date",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same row",
+      "derivationTrace": "Strategy: the device must come from the same row as the earliest date, not from any other row of the player",
+      "inputExample": "[{\"player_id\":3,\"device_id\":5,\"event_date\":\"2026-06-01\",\"games_played\":1},{\"player_id\":3,\"device_id\":7,\"event_date\":\"2026-03-15\",\"games_played\":9}]",
+      "description": "The player used device 7 first and device 5 later. A solver that takes the device of the last row or the most common device fails here.",
+      "testCriteria": "The result gives device 7, the device of the earliest row.",
+      "patterns": [
+        "partition-first-row",
+        "keep-whole-row"
+      ]
+    },
+    {
+      "id": "strat-interleaved",
+      "title": "Interleaved players with shared devices",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partition",
+      "derivationTrace": "Strategy: several players may share a device, so grouping must keep players apart",
+      "inputExample": "[{\"player_id\":8,\"device_id\":2,\"event_date\":\"2026-02-11\",\"games_played\":3},{\"player_id\":5,\"device_id\":2,\"event_date\":\"2026-02-03\",\"games_played\":6},{\"player_id\":8,\"device_id\":4,\"event_date\":\"2026-01-30\",\"games_played\":1}]",
+      "description": "Two players both use device 2, but the first device of player 8 is device 4. Groups must stay per player.",
+      "testCriteria": "Player 5 keeps device 2 and player 8 keeps device 4, sorted by player_id.",
+      "patterns": [
+        "partition-first-row"
+      ]
+    }
+  ]
+}

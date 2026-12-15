@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2972",
+  "number": "2972",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers over runs",
+      "isMain": true
+    },
+    {
+      "id": "binary-search",
+      "name": "Binary search per left end",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Already Increasing",
+    "Single Element",
+    "Single Dip",
+    "Equal Seam"
+  ],
+  "cases": [
+    {
+      "id": "req-increasing",
+      "title": "Whole array is increasing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Increasing",
+      "derivationTrace": "Requirement: the prefix can reach the end, so the code must branch before computing a suffix.",
+      "inputExample": "{\"nums\":[1,2,3,4,5]}",
+      "description": "When the whole array is strictly increasing, every subarray can be removed. The early exit must handle this without the suffix search.",
+      "testCriteria": "The solver should take the early path and count every subarray.",
+      "patterns": [
+        "increasing-run",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "One element array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: the smallest length exercises the same early branch as the full increasing case.",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "A single element is strictly increasing, so the removal count is the number of subarrays for length one.",
+      "testCriteria": "The early path must cover n equals one without reading outside the array.",
+      "patterns": [
+        "base-case",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "str-dip",
+      "title": "One dip near the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Dip",
+      "derivationTrace": "Strategy: the suffix run is found from the right and the prefix run from the left, so a single dip is the bridge between them.",
+      "inputExample": "{\"nums\":[6,5,1,2,3]}",
+      "description": "The prefix stops at the first element and the suffix starts after the dip. The two pointers must meet in between.",
+      "testCriteria": "The pointer for the suffix must move left only while the suffix keeps increasing.",
+      "patterns": [
+        "two-pointers",
+        "increasing-run"
+      ]
+    },
+    {
+      "id": "str-seam",
+      "title": "Equal neighbours across the removed gap",
+      "origin": "strategy",
+      "approach": "binary-search",
+      "tag": "Equal Seam",
+      "derivationTrace": "Strategy: the right end must satisfy a strict comparison, so an equal value at the seam is the decisive test.",
+      "inputExample": "{\"nums\":[1,4,2,2,5]}",
+      "description": "The first value that fits after the kept prefix must be strictly greater. Equal neighbours make the non-strict comparison a risk.",
+      "testCriteria": "Both the two-pointer and the binary search version must agree on the minimal valid right end.",
+      "patterns": [
+        "two-pointers",
+        "binary-search",
+        "strict-comparison"
+      ]
+    }
+  ]
+}

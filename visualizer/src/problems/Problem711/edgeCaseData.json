@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem711",
+  "number": "711",
+  "approaches": [
+    { "id": "main", "name": "Canonical shape signature", "isMain": true }
+  ],
+  "tags": ["Reflections", "Rotations", "Repeated shape", "Lone cell"],
+  "cases": [
+    {
+      "id": "req-mirror-pair",
+      "title": "Two islands that are mirror images",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reflections",
+      "derivationTrace": "Requirement: rotations and reflections of the same island count as one shape, so a mirror copy must not add a new shape",
+      "inputExample": "[\"110\",\"100\",\"000\",\"001\",\"011\"]",
+      "description": "An L-shaped island in the top-left is rotated into a second L-shaped island in the bottom-right, and both should share one canonical key.",
+      "testCriteria": "The two islands produce the same canonical key, so the shape is counted once.",
+      "patterns": ["canonical-form", "symmetry-normalise"]
+    },
+    {
+      "id": "req-lone-cells",
+      "title": "Separate single cells are one shape",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lone cell",
+      "derivationTrace": "Requirement: a single land cell has the same shape wherever it sits, so two lone cells count once",
+      "inputExample": "[\"1000\",\"0000\",\"0001\"]",
+      "description": "Two one-cell islands far apart have the same shape once moved to the origin.",
+      "testCriteria": "Both islands map to the same key, so the distinct count is one.",
+      "patterns": ["canonical-form", "symmetry-normalise"]
+    },
+    {
+      "id": "str-repeated-by-translation",
+      "title": "Same shape in a different place",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated shape",
+      "derivationTrace": "Strategy: each island is moved so its smallest row and column are zero before the key is built, so position must not matter",
+      "inputExample": "[\"1100\",\"1000\",\"0000\",\"0011\",\"0001\"]",
+      "description": "A three-cell island appears in the top-left and again lower on the right, with the second copy moved by translation only.",
+      "testCriteria": "The translated copy gets the same canonical key as the first island, so it is not counted as a new shape.",
+      "patterns": ["canonical-form", "symmetry-normalise"]
+    },
+    {
+      "id": "str-rotation-of-line",
+      "title": "A straight line and its turned copy",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rotations",
+      "derivationTrace": "Strategy: the eight symmetries include a quarter turn, so a horizontal bar and a vertical bar must share one key",
+      "inputExample": "[\"111\",\"000\",\"000\",\"100\",\"100\"]",
+      "description": "One horizontal three-cell bar and one vertical three-cell bar, which differ only by a quarter turn.",
+      "testCriteria": "Both bars reduce to the same key, so they count as one shape.",
+      "patterns": ["canonical-form", "symmetry-normalise"]
+    }
+  ]
+}

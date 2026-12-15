@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3930",
+  "number": "3930",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted insertion with exponent updates",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Start",
+    "Zero Base",
+    "Largest Element"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Array can start empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Start",
+      "derivationTrace": "Requirement: nums may have zero entries before the first query",
+      "inputExample": "{\"nums\":[],\"p\":2,\"queries\":[[5,1]]}",
+      "description": "With no prior values, the first insert is also the largest value, so the exponent is that value.",
+      "testCriteria": "Each query output must follow from the array after that insert.",
+      "patterns": [
+        "sorted-insert"
+      ]
+    },
+    {
+      "id": "req-zero-base",
+      "title": "Base zero stays zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Base",
+      "derivationTrace": "Requirement: p can be 0",
+      "inputExample": "{\"nums\":[4,4],\"p\":0,\"queries\":[[0,2],[9,1]]}",
+      "description": "Raising zero to a positive power keeps it zero, while raising it to the zero power is a separate question.",
+      "testCriteria": "Outputs must track 0 raised to the chosen exponent.",
+      "patterns": [
+        "modular-power"
+      ]
+    },
+    {
+      "id": "str-kth",
+      "title": "k points at the new largest value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Largest Element",
+      "derivationTrace": "Strategy: k=1 selects the maximum after inserting",
+      "inputExample": "{\"nums\":[1],\"p\":9,\"queries\":[[3,1],[3,2]]}",
+      "description": "The insertion sorts the array, then the k-th largest index is computed from the new size.",
+      "testCriteria": "The chosen exponent must come from the updated, sorted array.",
+      "patterns": [
+        "sorted-insert",
+        "kth-largest"
+      ]
+    }
+  ]
+}

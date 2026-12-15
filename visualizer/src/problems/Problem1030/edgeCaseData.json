@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1030",
+  "number": "1030",
+  "approaches": [
+    {
+      "id": "bfs",
+      "name": "BFS from the centre",
+      "isMain": true
+    },
+    {
+      "id": "sort",
+      "name": "Sort by distance",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Centre",
+    "Size",
+    "Ordering",
+    "Ties",
+    "Shape"
+  ],
+  "cases": [
+    {
+      "id": "req-edge-centre",
+      "title": "Centre on the boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Centre",
+      "derivationTrace": "Requirement: a centre on an edge has fewer neighbours, so rings are cut short",
+      "inputExample": "[2,3,0,0]",
+      "description": "On the boundary some neighbours fall outside the grid. Rings are cut short on one side and the order must still respect distance.",
+      "testCriteria": "Every cell appears exactly once, and the distances never decrease along the reported order.",
+      "patterns": [
+        "bfs-layers",
+        "boundary-clipping"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Requirement: the smallest grid has only the centre",
+      "inputExample": "[1,1,0,0]",
+      "description": "A one-cell grid has nothing to expand, so the queue empties after the centre is recorded.",
+      "testCriteria": "The order contains only the centre cell.",
+      "patterns": [
+        "bfs-layers"
+      ]
+    },
+    {
+      "id": "str-rings",
+      "title": "Rings of equal distance",
+      "origin": "strategy",
+      "approach": "bfs",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: the queue finishes one ring before starting the next",
+      "inputExample": "[3,3,1,1]",
+      "description": "Cells at distance one are all queued before any distance-two cell is popped, so the queue order forms rings.",
+      "testCriteria": "All cells of one distance value appear in one contiguous block of the reported order.",
+      "patterns": [
+        "bfs-layers"
+      ]
+    },
+    {
+      "id": "str-thin",
+      "title": "Long thin grid",
+      "origin": "strategy",
+      "approach": "bfs",
+      "tag": "Shape",
+      "derivationTrace": "Strategy: distances grow by one per step along a line",
+      "inputExample": "[1,6,0,5]",
+      "description": "With one row, each step away from the centre moves one cell further, so the expansion looks like two arms growing outward.",
+      "testCriteria": "Each distance value shows exactly as many cells as there are on the row at that distance.",
+      "patterns": [
+        "bfs-layers",
+        "line-expansion"
+      ]
+    },
+    {
+      "id": "str-tie-sort",
+      "title": "Ties keep a stable order",
+      "origin": "strategy",
+      "approach": "sort",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: several cells share one distance",
+      "inputExample": "[2,2,0,1]",
+      "description": "Several cells sit at the same distance. The sorting approach must break those ties by a fixed rule, and its output may differ from BFS while still being valid.",
+      "testCriteria": "The distance sequence must be nondecreasing; tied cells must follow the tie rule the solver states.",
+      "patterns": [
+        "sort-by-key",
+        "tie-break"
+      ]
+    }
+  ]
+}

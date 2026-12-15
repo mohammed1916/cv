@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1068",
+  "number": "1068",
+  "approaches": [
+    { "id": "main", "name": "Join and group in SQL", "isMain": true }
+  ],
+  "tags": ["Single sale", "Sale order", "Repeated product", "Quantity ignored"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One sale with one product",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single sale",
+      "derivationTrace": "Requirement: the join returns one row for each sale that has a matching product",
+      "inputExample": "{\"Sales\":[{\"sale_id\":1,\"product_id\":4,\"year\":2019,\"quantity\":2,\"price\":15}],\"Product\":[{\"product_id\":4,\"product_name\":\"Marker\"}]}",
+      "description": "A single sale joins to its product name and is reported once.",
+      "testCriteria": "The result is one row: Marker, 2019, 15.",
+      "patterns": ["sql-join", "edge-single-row"]
+    },
+    {
+      "id": "strat-order",
+      "title": "Rows follow the sale id, not the input order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sale order",
+      "derivationTrace": "Strategy: the query orders by sale_id, so the output order must follow it even when the input lists later sales first",
+      "inputExample": "{\"Sales\":[{\"sale_id\":9,\"product_id\":1,\"year\":2021,\"quantity\":1,\"price\":8},{\"sale_id\":3,\"product_id\":2,\"year\":2020,\"quantity\":4,\"price\":6}],\"Product\":[{\"product_id\":1,\"product_name\":\"Pen\"},{\"product_id\":2,\"product_name\":\"Notebook\"}]}",
+      "description": "Sale 9 appears first in the input, but sale 3 must come out first.",
+      "testCriteria": "The first output row is Notebook, 2020, 6, followed by Pen, 2021, 8.",
+      "patterns": ["sql-join", "order-by-key"]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "One product, several sales",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated product",
+      "derivationTrace": "Strategy: the join keeps every sale row, so a product sold twice must appear twice with its name repeated",
+      "inputExample": "{\"Sales\":[{\"sale_id\":1,\"product_id\":5,\"year\":2018,\"quantity\":1,\"price\":12},{\"sale_id\":2,\"product_id\":5,\"year\":2019,\"quantity\":3,\"price\":13}],\"Product\":[{\"product_id\":5,\"product_name\":\"Lamp\"}]}",
+      "description": "Both sales belong to the same product, so the name appears in both rows with each year and price.",
+      "testCriteria": "The result has two rows, both named Lamp, with years 2018 and 2019.",
+      "patterns": ["sql-join", "one-to-many"]
+    },
+    {
+      "id": "req-quantity",
+      "title": "Quantity is not part of the output",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Quantity ignored",
+      "derivationTrace": "Requirement: the report returns name, year and price, so quantity must not be multiplied in or shown",
+      "inputExample": "{\"Sales\":[{\"sale_id\":1,\"product_id\":2,\"year\":2022,\"quantity\":9,\"price\":4}],\"Product\":[{\"product_id\":2,\"product_name\":\"Cup\"}]}",
+      "description": "The quantity 9 is recorded on the sale, but the report keeps only the name, year and price.",
+      "testCriteria": "The result row is Cup, 2022, 4, with no quantity column.",
+      "patterns": ["sql-join", "column-projection"]
+    }
+  ]
+}

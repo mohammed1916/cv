@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2456",
+  "number": "2456",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sum views per creator and track each creator best video",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tie",
+    "Zero views",
+    "Single creator"
+  ],
+  "cases": [
+    {
+      "id": "req-creator-tie",
+      "title": "Tied totals return every creator",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie",
+      "derivationTrace": "Requirement: when several creators share the highest total, all of them are part of the answer",
+      "inputExample": "{\"creators\":[\"zed\",\"amy\"],\"ids\":[\"v1\",\"v2\"],\"views\":[4,4]}",
+      "description": "Two creators have the same total; the result must include both.",
+      "testCriteria": "The solver should not return only the first creator.",
+      "patterns": [
+        "group-sum",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "req-all-zero",
+      "title": "All zero views still counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero views",
+      "derivationTrace": "Requirement: views can be zero, so a zero total is valid",
+      "inputExample": "{\"creators\":[\"lee\",\"lee\"],\"ids\":[\"a1\",\"b2\"],\"views\":[0,0]}",
+      "description": "Every video has no views; the creator still exists and must be reported.",
+      "testCriteria": "The solver must not drop creators with a zero total.",
+      "patterns": [
+        "group-sum",
+        "zero-value"
+      ]
+    },
+    {
+      "id": "strat-best-video",
+      "title": "The best video decides the tie-break",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single creator",
+      "derivationTrace": "Strategy: keep each creator best video, using the id order when views match",
+      "inputExample": "{\"creators\":[\"ann\",\"ann\",\"ann\"],\"ids\":[\"c3\",\"a1\",\"b2\"],\"views\":[5,5,2]}",
+      "description": "One creator has several videos with equal top views; the reported video must follow the tie-break rule.",
+      "testCriteria": "The best video id must match the solver rule.",
+      "patterns": [
+        "group-sum",
+        "best-item-tie-break"
+      ]
+    }
+  ]
+}

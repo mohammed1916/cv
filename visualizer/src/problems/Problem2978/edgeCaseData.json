@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2978",
+  "number": "2978",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count points then self-join mirror",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Direction",
+    "Reversed Pair",
+    "Diagonal Point",
+    "Repeated Mirror"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Points with no mirror",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Direction",
+      "derivationTrace": "Requirement: a point without a reverse must be filtered out by the join.",
+      "inputExample": "{\"Coordinates\":[{\"X\":1,\"Y\":2},{\"X\":3,\"Y\":4}]}",
+      "description": "Neither point has a reversed partner, so the self-join must find nothing.",
+      "testCriteria": "The output must be empty, and the frames should show no matched mirror.",
+      "patterns": [
+        "self-join",
+        "mirror-pair"
+      ]
+    },
+    {
+      "id": "str-reversed",
+      "title": "Reversed pair counted once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reversed Pair",
+      "derivationTrace": "Strategy: the mirror join finds the pair from both sides, so the X less than Y filter removes the duplicate.",
+      "inputExample": "{\"Coordinates\":[{\"X\":1,\"Y\":2},{\"X\":2,\"Y\":1},{\"X\":2,\"Y\":1}]}",
+      "description": "Two orders of the same pair must appear once in the result, in the orientation with the smaller X.",
+      "testCriteria": "The output must list the pair once, with X less than Y, regardless of how many times each order appears.",
+      "patterns": [
+        "self-join",
+        "orientation-filter"
+      ]
+    },
+    {
+      "id": "str-diagonal",
+      "title": "Diagonal point needs two copies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal Point",
+      "derivationTrace": "Strategy: the diagonal rule uses the group count, so the count check is the decisive test.",
+      "inputExample": "{\"Coordinates\":[{\"X\":5,\"Y\":5},{\"X\":5,\"Y\":5},{\"X\":4,\"Y\":4}]}",
+      "description": "A point on the diagonal is its own mirror, so it counts only when it appears more than once.",
+      "testCriteria": "The diagonal point seen twice must appear and the one seen once must not.",
+      "patterns": [
+        "self-join",
+        "diagonal-count"
+      ]
+    },
+    {
+      "id": "req-repeated",
+      "title": "Counts do not multiply the pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Mirror",
+      "derivationTrace": "Requirement: the grouping step must collapse repeated rows before the mirror join.",
+      "inputExample": "{\"Coordinates\":[{\"X\":2,\"Y\":7},{\"X\":7,\"Y\":2},{\"X\":7,\"Y\":2},{\"X\":2,\"Y\":7}]}",
+      "description": "Repeated rows for both orders must still produce one row per unordered pair.",
+      "testCriteria": "The output must not repeat the pair because of how many rows exist.",
+      "patterns": [
+        "group-by-count",
+        "orientation-filter"
+      ]
+    }
+  ]
+}

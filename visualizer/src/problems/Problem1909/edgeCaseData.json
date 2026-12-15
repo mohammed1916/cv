@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1909",
+  "number": "1909",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Check first violation and test removal on each side",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "First Violation",
+    "Already Increasing",
+    "Removal Side"
+  ],
+  "cases": [
+    {
+      "id": "strat-two-sides",
+      "title": "Test removing either side of the first violation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First Violation",
+      "derivationTrace": "Strategy: at the first non-increasing pair, try removing the left value and the right value",
+      "inputExample": "{\"values\":[1,5,3,6]}",
+      "description": "The visual highlights the first violating pair and checks both candidates. Only one removal should need to succeed.",
+      "testCriteria": "The solver must accept when removing one of the two values makes the rest strictly increasing.",
+      "patterns": [
+        "two-sided-check",
+        "first-violation"
+      ]
+    },
+    {
+      "id": "req-already-increasing",
+      "title": "Already strictly increasing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Increasing",
+      "derivationTrace": "Requirement: the input may already be increasing, but exactly one element must still be removed",
+      "inputExample": "{\"values\":[1,2,3,4]}",
+      "description": "No violation exists, so the visual should show removal of any element keeping the order.",
+      "testCriteria": "The solver must return true, because removing a single element from an increasing array keeps it increasing.",
+      "patterns": [
+        "first-violation"
+      ]
+    },
+    {
+      "id": "strat-equal-neighbours",
+      "title": "Equal neighbours are a violation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First Violation",
+      "derivationTrace": "Strategy: the check is strictly increasing, so equal neighbours count as a violation",
+      "inputExample": "{\"values\":[2,2,3]}",
+      "description": "The visual shows the equal pair as the first violation and tests removing either value.",
+      "testCriteria": "The result must reflect the strict comparison.",
+      "patterns": [
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "req-violation-at-end",
+      "title": "Violation at the last pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Removal Side",
+      "derivationTrace": "Requirement: a violation at the end can be fixed by removing the last value",
+      "inputExample": "{\"values\":[1,2,4,3]}",
+      "description": "The problem appears only at the final pair, so only the right-side removal is useful.",
+      "testCriteria": "The solver must check the right side and accept the removal.",
+      "patterns": [
+        "two-sided-check"
+      ]
+    }
+  ]
+}

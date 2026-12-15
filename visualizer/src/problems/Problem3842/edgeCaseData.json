@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3842",
+  "number": "3842",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Toggle array of 100 bulbs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary Bulb",
+    "Repeated Toggle",
+    "No Lit"
+  ],
+  "cases": [
+    {
+      "id": "req-edge",
+      "title": "Last bulb number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary Bulb",
+      "derivationTrace": "Requirement: bulb numbers run from 1 to 100, so 100 is a valid boundary",
+      "inputExample": "{\"bulbs\":[100]}",
+      "description": "The highest bulb must be lit and must not be dropped by an off-by-one loop.",
+      "testCriteria": "Bulb 100 is the only bulb on.",
+      "patterns": [
+        "toggle-state",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "main-repeat",
+      "title": "Toggling the same bulb repeatedly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Toggle",
+      "derivationTrace": "Strategy: each entry flips state, so the parity of repeats decides",
+      "inputExample": "{\"bulbs\":[7,3,7,3]}",
+      "description": "Each bulb is flipped twice, so both end off.",
+      "testCriteria": "No bulb is on at the end.",
+      "patterns": [
+        "toggle-state",
+        "parity-count"
+      ]
+    },
+    {
+      "id": "main-none",
+      "title": "Every bulb cancels out",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Lit",
+      "derivationTrace": "Strategy: an empty result must still be a valid empty list",
+      "inputExample": "{\"bulbs\":[1,2,2,1]}",
+      "description": "The toggles pair up, so nothing remains lit.",
+      "testCriteria": "The result is the empty list.",
+      "patterns": [
+        "toggle-state",
+        "empty-result"
+      ]
+    }
+  ]
+}

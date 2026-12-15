@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem838",
+  "number": "838",
+  "approaches": [
+    { "id": "main", "name": "Nearest force scan", "isMain": true },
+    { "id": "simulation", "name": "Step simulation", "isMain": false }
+  ],
+  "tags": ["Forces", "Collision", "Simulation"],
+  "cases": [
+    {
+      "id": "req-no-push",
+      "title": "No pushes at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Forces",
+      "derivationTrace": "Requirement: the string may contain only dots, so no force is created",
+      "inputExample": "\"...\"",
+      "description": "Standing dominoes with nothing pushing them stay standing.",
+      "testCriteria": "The output equals the input. Both force sweeps must add zero.",
+      "patterns": ["force-sweep", "boundary-minimum"]
+    },
+    {
+      "id": "req-collision",
+      "title": "Equal pushes meet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Collision",
+      "derivationTrace": "Requirement: two opposite pushes at equal distance cancel",
+      "inputExample": "\"R.L\"",
+      "description": "The middle domino receives equal force from both sides.",
+      "testCriteria": "The output is R.L with the middle left standing, since the forces cancel to zero.",
+      "patterns": ["force-sweep", "force-cancel"]
+    },
+    {
+      "id": "strat-nearest",
+      "title": "The nearer push wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forces",
+      "derivationTrace": "Strategy: each domino's force from a push decays by one per step, so the closer push dominates",
+      "inputExample": "\"R..L\"",
+      "description": "Each middle domino is one step from one push and two from the other.",
+      "testCriteria": "The output is RRLL: each middle domino follows the closer push.",
+      "patterns": ["force-sweep", "nearest-source"]
+    },
+    {
+      "id": "alt-simulation-chain",
+      "title": "Chain reaction in steps",
+      "origin": "strategy",
+      "approach": "simulation",
+      "tag": "Simulation",
+      "derivationTrace": "Strategy (simulation alternative): each round applies every push at once until nothing changes",
+      "inputExample": "\"RR..L\"",
+      "description": "Two pushes from the left and one from the right meet in the middle over two rounds.",
+      "testCriteria": "The output is RRRLL. Stopping after one round would leave a dot.",
+      "patterns": ["simulation-rounds", "force-sweep"]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2018",
+  "number": "2018",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan maximal runs and test the word",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Blocked Cells",
+    "Exact Length",
+    "Vertical"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Blocked cell splits the run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked Cells",
+      "derivationTrace": "Requirement: a blocked cell ends a run, so a word cannot cross it",
+      "inputExample": "{\"board\":[\"a#b\",\"   \"],\"word\":\"ab\"}",
+      "description": "The two letters are separated by a blocked cell, so the word cannot run across it.",
+      "testCriteria": "The word must not be placed across the blocked cell.",
+      "patterns": [
+        "run-scan",
+        "blocked-boundary"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Run length must match exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Length",
+      "derivationTrace": "Strategy: a run longer than the word cannot host it, because the word must fill the run from end to end",
+      "inputExample": "{\"board\":[\"   \"],\"word\":\"ab\"}",
+      "description": "The run is three cells long and the word has two letters.",
+      "testCriteria": "The solver must reject a run whose length differs from the word length.",
+      "patterns": [
+        "run-scan",
+        "exact-length"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Vertical placement",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Vertical",
+      "derivationTrace": "Strategy: runs must be checked down columns as well as along rows",
+      "inputExample": "{\"board\":[\"a\",\"b\"],\"word\":\"ab\"}",
+      "description": "The word only fits when read down a single column.",
+      "testCriteria": "The vertical run must be detected and matched against the word.",
+      "patterns": [
+        "run-scan",
+        "column-scan"
+      ]
+    }
+  ]
+}

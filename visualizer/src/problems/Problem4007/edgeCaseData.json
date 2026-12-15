@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4007",
+  "number": "4007",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Candidate height pairing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single original",
+    "Same heights",
+    "No pairs",
+    "Pair sums"
+  ],
+  "cases": [
+    {
+      "id": "req-single-original",
+      "title": "One original plank",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single original",
+      "derivationTrace": "One plank can only form a fence of its own height",
+      "inputExample": "{\"heights\":[5]}",
+      "description": "The fence is the single original.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "minimum-input"
+      ]
+    },
+    {
+      "id": "req-same-heights",
+      "title": "Every plank has the same height",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same heights",
+      "derivationTrace": "Equal heights can be used singly or in pairs for the same candidate",
+      "inputExample": "{\"heights\":[3,3,3]}",
+      "description": "The candidate height is the shared height, and all planks count.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "single-value"
+      ]
+    },
+    {
+      "id": "req-no-pairs",
+      "title": "All heights distinct and far apart",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No pairs",
+      "derivationTrace": "No two planks add to a shared candidate",
+      "inputExample": "{\"heights\":[1,2,4,8]}",
+      "description": "Without matching sums, only single planks of one height can be used.",
+      "testCriteria": "The answer must match the largest single-height group.",
+      "patterns": [
+        "no-matching-sum"
+      ]
+    },
+    {
+      "id": "str-pair-sums",
+      "title": "Pairs that add to a candidate height",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair sums",
+      "derivationTrace": "Pairs with a matching sum are counted for each candidate height",
+      "inputExample": "{\"heights\":[4,4,6,2,8,2]}",
+      "description": "The main approach tests each candidate and pairs the remaining planks that sum to it.",
+      "testCriteria": "The answer must match the largest count over all candidate heights.",
+      "patterns": [
+        "pair-counting",
+        "candidate-sweep"
+      ]
+    }
+  ]
+}

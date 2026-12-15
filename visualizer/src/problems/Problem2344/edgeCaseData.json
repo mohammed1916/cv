@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2344",
+  "number": "2344",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Smallest divisor of the gcd, delete smaller values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Candidate",
+    "Already Valid",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-no-candidate",
+      "title": "No value divides the target gcd",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Candidate",
+      "derivationTrace": "Requirement: when no kept value divides the gcd of the targets, the task is impossible",
+      "inputExample": "{\"nums\":[4,3,6],\"nums_divide\":[8,2,6,10]}",
+      "description": "The gcd of the targets is two, and none of the numbers divides it.",
+      "testCriteria": "The answer should be the solver's impossible result, not a deletion count.",
+      "patterns": [
+        "gcd-target",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "strat-smallest-divisor",
+      "title": "Smallest valid candidate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already Valid",
+      "derivationTrace": "Strategy: among values that divide the gcd, keep the smallest so fewer deletions are needed",
+      "inputExample": "{\"nums\":[1,5,2,9],\"nums_divide\":[12,18]}",
+      "description": "The gcd is six. Two divides six and is the smallest value that qualifies, so the only value smaller than two, the one, must be deleted.",
+      "testCriteria": "The deletion count should match the number of entries smaller than the chosen divisor.",
+      "patterns": [
+        "gcd-target",
+        "smallest-divisor"
+      ]
+    },
+    {
+      "id": "req-duplicate-valid",
+      "title": "Duplicate values already valid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: duplicate values that divide the gcd keep their count",
+      "inputExample": "{\"nums\":[2,2,4],\"nums_divide\":[6,4]}",
+      "description": "The gcd is two and two already appears, so nothing smaller needs removal.",
+      "testCriteria": "The answer should be zero deletions.",
+      "patterns": [
+        "gcd-target",
+        "zero-deletions"
+      ]
+    }
+  ]
+}

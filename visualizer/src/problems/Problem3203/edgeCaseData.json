@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3203",
+  "number": "3203",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Combine the two diameters through the centres",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Path Tree",
+    "Star Tree"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "One tree is a single node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a tree with no edges has diameter zero, which still has to join the other tree",
+      "inputExample": "{\"edges1\":[],\"edges2\":[[0,1]]}",
+      "description": "The empty edge list tests the zero-diameter path.",
+      "testCriteria": "The solver must handle the empty tree without a crash.",
+      "patterns": [
+        "tree-diameter",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "strat-path-star",
+      "title": "Path joined to a star",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star Tree",
+      "derivationTrace": "Strategy: the merged diameter depends on the radius of each tree, so a star has a small radius",
+      "inputExample": "{\"edges1\":[[0,1],[1,2]],\"edges2\":[[0,1],[0,2],[0,3]]}",
+      "description": "A path and a star have very different radii, which tests the radius arithmetic.",
+      "testCriteria": "The answer must come from combining the two tree diameters through their centres.",
+      "patterns": [
+        "tree-diameter",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-long-path",
+      "title": "Two long paths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Path Tree",
+      "derivationTrace": "Strategy: two long paths, each with an odd diameter, check the rounding of the centre distance",
+      "inputExample": "{\"edges1\":[[0,1],[1,2],[2,3]],\"edges2\":[[0,1],[1,2],[2,3],[3,4]]}",
+      "description": "Odd and even diameters test the rounding in the merged result.",
+      "testCriteria": "The solver must round each radius correctly before combining.",
+      "patterns": [
+        "tree-diameter",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

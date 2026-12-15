@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1354",
+  "number": "1354",
+  "approaches": [
+    { "id": "reverse-max-heap", "name": "Reverse with max-heap", "isMain": true }
+  ],
+  "tags": ["Single value", "Ties", "Reduction"],
+  "cases": [
+    {
+      "id": "req-single-one",
+      "title": "A single value that is one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a one-element array starts as [1] and is never changed by an update",
+      "inputExample": "{\"target\":[1]}",
+      "description": "The target already equals the starting array, so no reverse step is needed.",
+      "testCriteria": "The solver must report that the target is buildable.",
+      "patterns": ["reverse-simulation", "base-case"]
+    },
+    {
+      "id": "req-single-large",
+      "title": "A single value above one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: with one element, every step sets the value to the sum of the others, which is zero, so only [1] is reachable",
+      "inputExample": "{\"target\":[12]}",
+      "description": "A single value larger than one cannot be produced from the starting array.",
+      "testCriteria": "The solver must report that the target is not buildable.",
+      "patterns": ["reverse-simulation", "base-case"]
+    },
+    {
+      "id": "str-reduce-max-mod",
+      "title": "Reduce the largest value modulo the sum of the rest",
+      "origin": "strategy",
+      "approach": "reverse-max-heap",
+      "tag": "Reduction",
+      "derivationTrace": "Strategy: undo the largest value by replacing it with its remainder modulo the sum of the others, using a max-heap",
+      "inputExample": "{\"target\":[9,3,5]}",
+      "description": "Repeated reductions shrink the largest value until every value is one, which needs the modulo step rather than one subtraction at a time.",
+      "testCriteria": "The solver must report that the target is buildable.",
+      "patterns": ["reverse-simulation", "max-heap"]
+    },
+    {
+      "id": "str-tie-zero-remainder",
+      "title": "A tie that reduces to zero",
+      "origin": "strategy",
+      "approach": "reverse-max-heap",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when the largest value equals the sum of the others, its remainder is zero, which is not a valid previous value",
+      "inputExample": "{\"target\":[2,2]}",
+      "description": "The two equal values can only come from a previous state that contains a zero, so the reverse walk must stop.",
+      "testCriteria": "The solver must report that the target is not buildable.",
+      "patterns": ["reverse-simulation", "max-heap"]
+    }
+  ]
+}

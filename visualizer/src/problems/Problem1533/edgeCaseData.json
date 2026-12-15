@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1533",
+  "number": "1533",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on halves",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Halves",
+    "Position",
+    "Negatives",
+    "Small sizes"
+  ],
+  "cases": [
+    {
+      "id": "req-two-elements",
+      "title": "Two elements resolve in one comparison",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small sizes",
+      "derivationTrace": "Requirement: the array has at least two elements",
+      "inputExample": "{\"array\":[2,1]}",
+      "description": "With two values, one of them must be the larger one, so the search ends at once.",
+      "testCriteria": "The visual should show the halves reduced to one element each and the answer chosen.",
+      "patterns": [
+        "binary-search-answer",
+        "halves-compare"
+      ]
+    },
+    {
+      "id": "req-large-first",
+      "title": "The large value is at the front",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Position",
+      "derivationTrace": "Requirement: one value is larger and all others are equal",
+      "inputExample": "{\"array\":[9,3,3,3]}",
+      "description": "The unique larger value can sit at either end of the array, and the search must not assume it is in the middle.",
+      "testCriteria": "The left half should win the comparison and the search should move to index 0.",
+      "patterns": [
+        "halves-compare"
+      ]
+    },
+    {
+      "id": "strat-large-last",
+      "title": "Large value in the last position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Halves",
+      "derivationTrace": "Strategy: compare the sums of two equal halves",
+      "inputExample": "{\"array\":[4,4,4,4,4,4,4,7]}",
+      "description": "The window is halved repeatedly; the half containing the large value always has the larger sum.",
+      "testCriteria": "The visual should keep the right half each time and end at index 7.",
+      "patterns": [
+        "binary-search-answer",
+        "halves-compare"
+      ]
+    },
+    {
+      "id": "strat-odd-length",
+      "title": "Odd length needs the middle choice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Halves",
+      "derivationTrace": "Strategy: split a window into two halves plus a middle element",
+      "inputExample": "{\"array\":[1,1,1,1,1,8,1]}",
+      "description": "With an odd length, the middle element is outside the equal halves and must be handled separately.",
+      "testCriteria": "The visual should show the middle element staying out of the comparison and the answer at index 5.",
+      "patterns": [
+        "halves-compare",
+        "odd-middle"
+      ]
+    },
+    {
+      "id": "strat-negative-values",
+      "title": "Negative values still sum correctly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Strategy: compare the real sums, not their absolute values",
+      "inputExample": "{\"array\":[-5,-5,-5,-2,-5]}",
+      "description": "The larger value can be a negative number that is still greater than the others, so the comparison must use the real values.",
+      "testCriteria": "The answer should be index 3 and the sums should be shown with their signs.",
+      "patterns": [
+        "halves-compare"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2722",
+  "number": "2722",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash map join by id",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unmatched Id",
+    "Conflicting Values",
+    "Single Match"
+  ],
+  "cases": [
+    {
+      "id": "req-unmatched",
+      "title": "An id appears on one side only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unmatched Id",
+      "derivationTrace": "Requirement: an id missing from one array must still appear in the result",
+      "inputExample": "{\"arr1\":[{\"id\":1,\"a\":4}],\"arr2\":[{\"id\":2,\"b\":9}]}",
+      "description": "Each side keeps its own unmatched object.",
+      "testCriteria": "The result must hold both ids.",
+      "patterns": [
+        "hash-map-join",
+        "union-keys"
+      ]
+    },
+    {
+      "id": "req-conflict",
+      "title": "Shared key with conflicting values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Conflicting Values",
+      "derivationTrace": "Requirement: when both sides define the same key, the second array wins",
+      "inputExample": "{\"arr1\":[{\"id\":3,\"v\":1}],\"arr2\":[{\"id\":3,\"v\":8}]}",
+      "description": "The overlapping value is taken from arr2.",
+      "testCriteria": "The merged object must show the arr2 value.",
+      "patterns": [
+        "hash-map-join",
+        "merge-priority"
+      ]
+    },
+    {
+      "id": "str-single",
+      "title": "Single match merged into one object",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Match",
+      "derivationTrace": "Strategy: index arr1 by id, then merge each arr2 object into the matching entry",
+      "inputExample": "{\"arr1\":[{\"id\":7,\"x\":1,\"y\":2}],\"arr2\":[{\"id\":7,\"z\":3}]}",
+      "description": "One entry gains the extra field from the second array.",
+      "testCriteria": "The trace must show one hash lookup and one merged object.",
+      "patterns": [
+        "hash-map-join"
+      ]
+    }
+  ]
+}

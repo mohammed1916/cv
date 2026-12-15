@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1771",
+  "number": "1771",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Joined-string palindrome span table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Zero",
+    "Repeats",
+    "Inner span"
+  ],
+  "cases": [
+    {
+      "id": "req-one-letter-each",
+      "title": "Both words must contribute a letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: each subsequence is nonempty, so the pair must straddle the join",
+      "inputExample": "{\"word1\":\"a\",\"word2\":\"a\"}",
+      "description": "The smallest valid input, where the only candidate pair spans the boundary. It checks that a palindrome inside one word is never returned.",
+      "testCriteria": "The answer must come from a pair with one position in each word.",
+      "patterns": [
+        "cross-boundary-pair",
+        "span-table"
+      ]
+    },
+    {
+      "id": "strat-no-match",
+      "title": "No letter in word1 matches word2",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "The span table is built, but no cross-boundary pair has equal ends",
+      "inputExample": "{\"word1\":\"xyz\",\"word2\":\"qrs\"}",
+      "description": "No outer pair can match, so the best-so-far value must come from the initial state, not from a within-word palindrome.",
+      "testCriteria": "The solver must report that no valid cross-word palindrome exists.",
+      "patterns": [
+        "cross-boundary-pair",
+        "span-table"
+      ]
+    },
+    {
+      "id": "strat-inner-crosses",
+      "title": "Inner span crosses the join",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Inner span",
+      "derivationTrace": "The span table is read for an interval that contains indices from both words",
+      "inputExample": "{\"word1\":\"bca\",\"word2\":\"acb\"}",
+      "description": "A matching outer pair can enclose letters from both words. The inner value must come from the joined table, not from one word alone.",
+      "testCriteria": "The inner span must read table entries whose range includes positions in word2.",
+      "patterns": [
+        "cross-boundary-pair",
+        "span-table"
+      ]
+    },
+    {
+      "id": "strat-all-repeats",
+      "title": "Every letter matches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "All pairs match, so the widest outer pair wins at the maximum length",
+      "inputExample": "{\"word1\":\"aaaaaa\",\"word2\":\"aaaaaa\"}",
+      "description": "With every pair matching, the answer depends on choosing the widest outer pair. This covers the maximum word length.",
+      "testCriteria": "The best pair must be the widest one that still has one letter from each word.",
+      "patterns": [
+        "cross-boundary-pair",
+        "maximum-length"
+      ]
+    },
+    {
+      "id": "strat-empty-inner",
+      "title": "Matches sit on the two outer ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "The inner interval is empty, so the table must not be read",
+      "inputExample": "{\"word1\":\"ab\",\"word2\":\"ba\"}",
+      "description": "When the matched ends are adjacent in the joined string, the inner span is empty and must count as zero.",
+      "testCriteria": "The empty inner interval must be treated as zero, not as a table lookup.",
+      "patterns": [
+        "cross-boundary-pair",
+        "empty-span"
+      ]
+    }
+  ]
+}

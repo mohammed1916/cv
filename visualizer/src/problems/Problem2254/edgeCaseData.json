@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2254",
+  "number": "2254",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Smallest free id with heap reuse and per-video counters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Id reuse",
+    "Removed video",
+    "Missing video"
+  ],
+  "cases": [
+    {
+      "id": "req-reuse",
+      "title": "A removed id is reused first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Id reuse",
+      "derivationTrace": "Requirement: the smallest free id is given before a new one",
+      "inputExample": "{\"ops\":[\"upload\",\"remove\",\"upload\"]}",
+      "description": "The second upload should take the released id, not a fresh larger one.",
+      "testCriteria": "The second upload's id equals the id released by the removal.",
+      "patterns": [
+        "heap-reuse"
+      ]
+    },
+    {
+      "id": "req-missing",
+      "title": "Query on a removed video",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Removed video",
+      "derivationTrace": "Requirement: a missing video answers with the missing marker",
+      "inputExample": "{\"ops\":[\"upload\",\"remove\",\"view\"]}",
+      "description": "The query should return the missing marker rather than a count.",
+      "testCriteria": "The answer shows the missing value for views and reactions.",
+      "patterns": [
+        "missing-value"
+      ]
+    },
+    {
+      "id": "st-free-heap",
+      "title": "Smallest free id from a heap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Id reuse",
+      "derivationTrace": "Strategy: a heap of released ids returns the smallest one on each upload",
+      "inputExample": "{\"ops\":[\"upload\",\"upload\",\"upload\",\"remove\",\"upload\"]}",
+      "description": "The heap should yield the smallest released id regardless of removal order.",
+      "testCriteria": "The uploaded id is the minimum of the released ids.",
+      "patterns": [
+        "heap-free-list"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2580",
+  "number": "2580",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Merge ranges into components",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Touching",
+    "Nested",
+    "Disjoint"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One range is one component",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: One range is one component",
+      "inputExample": "[[3,5]]",
+      "description": "A single range forms one group that can go either way, giving two ways.",
+      "testCriteria": "The answer must reflect exactly two groupings.",
+      "patterns": [
+        "interval-merge",
+        "components"
+      ]
+    },
+    {
+      "id": "req-touching",
+      "title": "Ranges sharing an endpoint stay together",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching",
+      "derivationTrace": "Requirement: Ranges sharing an endpoint stay together",
+      "inputExample": "[[1,3],[3,4],[6,7]]",
+      "description": "Ranges that share point 3 must be in one group; the third range stands alone.",
+      "testCriteria": "The grouping must merge the first two and keep the third separate.",
+      "patterns": [
+        "interval-merge",
+        "components"
+      ]
+    },
+    {
+      "id": "strat-nested",
+      "title": "A range that contains others",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: A range that contains others",
+      "inputExample": "[[0,20],[5,6],[10,10]]",
+      "description": "The outer range overlaps all others, so the whole set becomes one component.",
+      "testCriteria": "The solver must count one component despite the nesting.",
+      "patterns": [
+        "interval-merge",
+        "components"
+      ]
+    },
+    {
+      "id": "strat-disjoint",
+      "title": "Separate ranges that never touch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Disjoint",
+      "derivationTrace": "Strategy: Separate ranges that never touch",
+      "inputExample": "[[0,1],[2,3],[4,4]]",
+      "description": "Each range stands alone, so each one is a separate component.",
+      "testCriteria": "The count must reflect three independent components.",
+      "patterns": [
+        "interval-merge",
+        "components"
+      ]
+    }
+  ]
+}

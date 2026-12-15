@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2352",
+  "number": "2352",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash map of columns keyed by their sequence",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest grid",
+    "Order matters",
+    "Repeated rows",
+    "No match"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "The smallest grid has one row and one column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest grid",
+      "derivationTrace": "Requirement: the grid can be 1 by 1",
+      "inputExample": "{\"grid\":[[7]]}",
+      "description": "Original case: one cell is both its row and its column.",
+      "testCriteria": "The solver must count the single pair.",
+      "patterns": [
+        "sequence-key-map"
+      ]
+    },
+    {
+      "id": "str-order-matters",
+      "title": "A row matches only a column with the same order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order matters",
+      "derivationTrace": "Strategy: columns are keyed as ordered sequences, so reversed sequences must not match",
+      "inputExample": "{\"grid\":[[1,2],[2,1]]}",
+      "description": "Original case: each row is the reverse of the other row.",
+      "testCriteria": "Row 0 must match only column 0 and row 1 only column 1.",
+      "patterns": [
+        "sequence-key-map"
+      ]
+    },
+    {
+      "id": "str-repeated",
+      "title": "Repeated identical rows and columns multiply pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated rows",
+      "derivationTrace": "Strategy: a key that occurs several times adds one pair for every row and column combination",
+      "inputExample": "{\"grid\":[[5,5],[5,5]]}",
+      "description": "Original case: every row and every column is the same sequence.",
+      "testCriteria": "The solver must count all matching combinations, not just one per key.",
+      "patterns": [
+        "sequence-key-map",
+        "count-multiplicity"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No row equals any column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: the answer can be zero",
+      "inputExample": "{\"grid\":[[1,2],[3,4]]}",
+      "description": "Original case: no sequence in a row appears as a column.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "sequence-key-map"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem701",
+  "number": "701",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Iterative descent to an empty slot",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single root",
+    "Equal value",
+    "Deep left",
+    "Middle gap"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Insert beside a lone root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single root",
+      "derivationTrace": "Requirement: a one-node tree still needs a child slot",
+      "inputExample": "{\"root\":[5],\"val\":3}",
+      "description": "The value is smaller than the root, so it becomes the left child.",
+      "testCriteria": "The root must gain a left child holding 3.",
+      "patterns": [
+        "bst-insert",
+        "leaf-attach"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "An equal value goes right",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal value",
+      "derivationTrace": "Strategy: the insert rule sends equal values to the right side",
+      "inputExample": "{\"root\":[5,3,7],\"val\":5}",
+      "description": "The walk goes right at 5 and then left at 7, so the new 5 becomes a left child of 7.",
+      "testCriteria": "The inserted node must sit under 7 on the left.",
+      "patterns": [
+        "bst-insert",
+        "duplicate-rule"
+      ]
+    },
+    {
+      "id": "req-deep",
+      "title": "Insert far down the left side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Deep left",
+      "derivationTrace": "Requirement: the new leaf can be several levels down",
+      "inputExample": "{\"root\":[4,2,7,1],\"val\":0}",
+      "description": "The walk goes left at 4, left at 2, left at 1, then attaches a leaf.",
+      "testCriteria": "The new value must appear as the left child of 1.",
+      "patterns": [
+        "bst-insert",
+        "leaf-attach"
+      ]
+    },
+    {
+      "id": "strat-middle",
+      "title": "A value fits between two subtrees",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle gap",
+      "derivationTrace": "Strategy: the walk must choose left or right at each level to keep order",
+      "inputExample": "{\"root\":[10,5,15,3,7,12,20],\"val\":6}",
+      "description": "The value is above 5 and below 7, so it attaches as the right child of 5 side walk.",
+      "testCriteria": "The new value must go under 7 on the left, keeping the order of every ancestor.",
+      "patterns": [
+        "bst-insert",
+        "ordered-search"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2262",
+  "number": "2262",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Contribution sweep by last-seen position",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeats",
+    "Single letter",
+    "Distinct letters"
+  ],
+  "cases": [
+    {
+      "id": "req-one-letter",
+      "title": "Single character string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a one-letter string has one substring with one distinct letter",
+      "inputExample": "{\"s\":\"q\"}",
+      "description": "The smallest input shows the basic contribution.",
+      "testCriteria": "The visual should show a single contribution from the only index.",
+      "patterns": [
+        "contribution-sweep"
+      ]
+    },
+    {
+      "id": "req-all-same",
+      "title": "Repeated letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: repeats reduce the distinct count inside the window that spans two copies",
+      "inputExample": "{\"s\":\"aaa\"}",
+      "description": "Repeats make most substrings count one letter, which tests the previous-occurrence step.",
+      "testCriteria": "The visual should show the contribution shrink at each repeat.",
+      "patterns": [
+        "last-seen",
+        "contribution-sweep"
+      ]
+    },
+    {
+      "id": "strat-running-contribution",
+      "title": "Running contribution per end index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct letters",
+      "derivationTrace": "Strategy: at each end index, the running contribution changes only by the gap to the previous occurrence of that letter",
+      "inputExample": "{\"s\":\"abbca\"}",
+      "description": "Mixed repeats test the running sum rule at several places.",
+      "testCriteria": "The visual should show the running contribution and the running total after each index.",
+      "patterns": [
+        "contribution-sweep",
+        "last-seen"
+      ]
+    }
+  ]
+}

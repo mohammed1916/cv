@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3823",
+  "number": "3823",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reverse letters among letter positions, then reverse specials among special positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No letters",
+    "All letters",
+    "Mixed specials",
+    "Single letter"
+  ],
+  "cases": [
+    {
+      "id": "req-only-specials",
+      "title": "No letters present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No letters",
+      "derivationTrace": "Requirement: letter reversal has nothing to move",
+      "inputExample": "{\"s\":\"!@#-\"}",
+      "description": "Every character is a special character.",
+      "testCriteria": "Only the special characters are reversed and the letter pass is empty.",
+      "patterns": [
+        "two-pass-reverse"
+      ]
+    },
+    {
+      "id": "req-only-letters",
+      "title": "No special characters present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All letters",
+      "derivationTrace": "Requirement: the special pass has nothing to move",
+      "inputExample": "{\"s\":\"Abc\"}",
+      "description": "Every character is a letter.",
+      "testCriteria": "The result must be the letter reversal alone.",
+      "patterns": [
+        "two-pass-reverse"
+      ]
+    },
+    {
+      "id": "strategy-interleaved",
+      "title": "Letters and specials interleaved",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed specials",
+      "derivationTrace": "Strategy: each class keeps its own index set while its values are reversed",
+      "inputExample": "{\"s\":\"a!b@c#d-e\"}",
+      "description": "The two groups alternate, so both index sets are scattered.",
+      "testCriteria": "The result must keep every special character at its original index class and reverse each class in turn.",
+      "patterns": [
+        "index-classes",
+        "two-pass-reverse"
+      ]
+    },
+    {
+      "id": "strategy-single-letter",
+      "title": "Single letter among specials",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single letter",
+      "derivationTrace": "Strategy: a single letter forms a one-element reversal",
+      "inputExample": "{\"s\":\"Ab-Cd\"}",
+      "description": "Only one letter position feeds into a trivial reversal.",
+      "testCriteria": "The letter must stay in its position while the special character pass still runs.",
+      "patterns": [
+        "index-classes"
+      ]
+    }
+  ]
+}

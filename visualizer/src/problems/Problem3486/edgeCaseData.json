@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3486",
+  "number": "3486",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Upward walk with repeat budget",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Chain",
+    "Repeated value",
+    "Tie breaking"
+  ],
+  "cases": [
+    {
+      "id": "req-chain",
+      "title": "Two nodes in a chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chain",
+      "derivationTrace": "Requirement: the smallest tree has two nodes joined by one edge",
+      "inputExample": "{\"edges\":[[0,1,5]],\"nums\":[1,2]}",
+      "description": "A single downward path exists.",
+      "testCriteria": "The answer must cover the one edge.",
+      "patterns": [
+        "tree-walk",
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "Value repeats once on the path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated value",
+      "derivationTrace": "Strategy: the walk stops once a second repeat appears, so one repeat must be allowed and the next one must stop",
+      "inputExample": "{\"edges\":[[0,1,2],[1,2,4],[2,3,1]],\"nums\":[1,2,1,3]}",
+      "description": "The value 1 appears twice on the path, which is allowed once.",
+      "testCriteria": "The walk must include the allowed repeat and stop before the next one.",
+      "patterns": [
+        "upward-walk",
+        "repeat-budget"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Equal lengths choose fewer nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie breaking",
+      "derivationTrace": "Requirement: among paths of the same length, the one with fewer nodes is reported",
+      "inputExample": "{\"edges\":[[0,1,3],[0,2,3]],\"nums\":[0,1,2]}",
+      "description": "Two paths have the same total length but different node counts.",
+      "testCriteria": "The reported node count must be the smaller one on a tie.",
+      "patterns": [
+        "tie-break",
+        "upward-walk"
+      ]
+    }
+  ]
+}

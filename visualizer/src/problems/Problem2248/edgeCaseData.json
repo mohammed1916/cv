@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2248",
+  "number": "2248",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tally each value across arrays and keep values seen in all of them",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single-array",
+    "Disjoint",
+    "Sorted-output"
+  ],
+  "cases": [
+    {
+      "id": "req-one-array",
+      "title": "Only one array",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Single-array",
+      "derivationTrace": "Requirement: one array means every value in it is in all arrays",
+      "inputExample": "[[9,3,7]]",
+      "description": "With one array, the intersection is that array sorted.",
+      "testCriteria": "The output must be the sorted values of the single array.",
+      "patterns": [
+        "tally-counts",
+        "sorted-output"
+      ]
+    },
+    {
+      "id": "req-disjoint",
+      "title": "No shared value",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Disjoint",
+      "derivationTrace": "Requirement: arrays can share no value, so the result is empty",
+      "inputExample": "[[1,2],[3,4]]",
+      "description": "The two arrays have no common value.",
+      "testCriteria": "The result must be an empty list.",
+      "patterns": [
+        "tally-counts"
+      ]
+    },
+    {
+      "id": "strat-unsorted-input",
+      "title": "Unsorted arrays with a shared subset",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted-output",
+      "derivationTrace": "Strategy: values are counted regardless of order, and the result is sorted at the end",
+      "inputExample": "[[50,10,30],[30,50,20],[50,30]]",
+      "description": "Several values appear in every array, but the arrays are not sorted.",
+      "testCriteria": "The output must be the shared values in ascending order, and the trace should show the tally reaching the array count.",
+      "patterns": [
+        "tally-counts",
+        "sorted-output"
+      ]
+    },
+    {
+      "id": "strat-value-in-all-but-one",
+      "title": "A value missing from one array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Disjoint",
+      "derivationTrace": "Strategy: a value that misses one array must not be kept, even though it appears in most",
+      "inputExample": "[[5,8],[8,1],[2,8,5]]",
+      "description": "Value 5 misses the second array, so only 8 is in all three.",
+      "testCriteria": "The output must be [8], and the trace should show the count for 5 stopping one short.",
+      "patterns": [
+        "tally-counts",
+        "count-equals-arrays"
+      ]
+    }
+  ]
+}

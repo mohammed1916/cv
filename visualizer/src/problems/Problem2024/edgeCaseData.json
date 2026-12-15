@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2024",
+  "number": "2024",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with at most k flips",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Flips",
+    "Single Flip",
+    "Alternating"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "No flips allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Flips",
+      "derivationTrace": "Requirement: k can be zero, so only the existing run is available",
+      "inputExample": "{\"answerKey\":\"TTFT\",\"k\":0}",
+      "description": "No change is allowed, so the answer is the longest existing run of one letter.",
+      "testCriteria": "The solver must return the longest unchanged run.",
+      "patterns": [
+        "sliding-window",
+        "zero-budget"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Flip budget equal to the key length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Alternating",
+      "derivationTrace": "Requirement: k can equal the whole length of the key",
+      "inputExample": "{\"answerKey\":\"TF\",\"k\":2}",
+      "description": "Every answer can be changed, so the window covers the whole key.",
+      "testCriteria": "The full key must be reachable and the result must equal the key length.",
+      "patterns": [
+        "sliding-window",
+        "full-window"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "One flip inside a long block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Flip",
+      "derivationTrace": "Strategy: the window must keep at most k answers of the minority letter",
+      "inputExample": "{\"answerKey\":\"FFFFTTTT\",\"k\":1}",
+      "description": "Two blocks meet in the middle, and one allowed flip can extend the longer run.",
+      "testCriteria": "The window must expand past the boundary while keeping at most one minority letter.",
+      "patterns": [
+        "sliding-window",
+        "minority-count"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3520",
+  "number": "3520",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on threshold with pair counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unreachable",
+    "Maximum count",
+    "Ties",
+    "Search range"
+  ],
+  "cases": [
+    {
+      "id": "req-unreachable",
+      "title": "No positive gap exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: the answer is minus one when k exceeds every countable pair",
+      "inputExample": "{\"nums\":[1,1,1],\"k\":1}",
+      "description": "No pair has a positive descending gap, so the search has nothing to find.",
+      "testCriteria": "The answer must be minus one.",
+      "patterns": [
+        "threshold-search",
+        "no-match-sentinel"
+      ]
+    },
+    {
+      "id": "str-max-count",
+      "title": "k equals the total pair count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Maximum count",
+      "derivationTrace": "Strategy: the largest reachable k is the full count, which must still find the smallest threshold",
+      "inputExample": "{\"nums\":[3,1,2],\"k\":3}",
+      "description": "Every counted pair must be included at the right threshold.",
+      "testCriteria": "The answer must be the smallest threshold that reaches the full count.",
+      "patterns": [
+        "threshold-search"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal values create no gaps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: pairs with equal values have zero gap and must not count",
+      "inputExample": "{\"nums\":[4,4,4,4],\"k\":1}",
+      "description": "Repeated values are the zero-gap case, which must be excluded from the count.",
+      "testCriteria": "The answer must be minus one.",
+      "patterns": [
+        "no-match-sentinel"
+      ]
+    },
+    {
+      "id": "req-search-range",
+      "title": "Widest threshold range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Search range",
+      "derivationTrace": "Requirement: the threshold can be as large as the value spread",
+      "inputExample": "{\"nums\":[-9,9],\"k\":1}",
+      "description": "The search must span the full range from one to the maximum gap.",
+      "testCriteria": "The answer must be the single gap that makes the count reach one.",
+      "patterns": [
+        "threshold-search"
+      ]
+    }
+  ]
+}

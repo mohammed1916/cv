@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3513",
+  "number": "3513",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Largest power of two at most n, doubled",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small n",
+    "Power boundary",
+    "Exact power"
+  ],
+  "cases": [
+    {
+      "id": "req-n-one",
+      "title": "One entry",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small n",
+      "derivationTrace": "Requirement: n can be as small as one, below the power-of-two walk",
+      "inputExample": "{\"nums\":[1]}",
+      "description": "The small-n branch must return before the doubling loop.",
+      "testCriteria": "The answer must equal n for n of one.",
+      "patterns": [
+        "small-n-branch"
+      ]
+    },
+    {
+      "id": "req-n-two",
+      "title": "Two entries",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small n",
+      "derivationTrace": "Requirement: the small-n branch covers two entries too",
+      "inputExample": "{\"nums\":[2,1]}",
+      "description": "Two values are the other end of the small branch.",
+      "testCriteria": "The answer must equal n for n of two.",
+      "patterns": [
+        "small-n-branch"
+      ]
+    },
+    {
+      "id": "req-power-edge",
+      "title": "Just below a power of two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Power boundary",
+      "derivationTrace": "Requirement: the walk must stop at the largest power not above n",
+      "inputExample": "{\"nums\":[3,1,2,4,5,6,7]}",
+      "description": "n is seven, so the largest power of two at most n is four, not eight.",
+      "testCriteria": "The walk must stop at four and the answer must be twice that.",
+      "patterns": [
+        "power-of-two-walk"
+      ]
+    },
+    {
+      "id": "str-exact-power",
+      "title": "n is itself a power of two",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact power",
+      "derivationTrace": "Strategy: the doubling test must accept equality with n",
+      "inputExample": "{\"nums\":[8,7,6,5,4,3,2,1]}",
+      "description": "When n equals a power of two, the loop must still double into it.",
+      "testCriteria": "The walk must include n itself as the power.",
+      "patterns": [
+        "power-of-two-walk"
+      ]
+    }
+  ]
+}

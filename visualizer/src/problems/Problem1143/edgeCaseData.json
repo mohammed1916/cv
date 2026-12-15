@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1143",
+  "number": "1143",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-dimensional DP table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "No shared letter",
+    "Repeated letters",
+    "Order matters"
+  ],
+  "cases": [
+    {
+      "id": "req-same-letter",
+      "title": "Single shared letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: two one-letter words either match or do not",
+      "inputExample": "[\"a\",\"a\"]",
+      "description": "Both words are the same single letter, so the common subsequence is that letter.",
+      "testCriteria": "The table must fill one match and return one.",
+      "patterns": [
+        "two-dimensional-dp",
+        "match-diagonal"
+      ]
+    },
+    {
+      "id": "req-no-common",
+      "title": "No letter in common",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No shared letter",
+      "derivationTrace": "Requirement: when the alphabets are disjoint the table stays at zero",
+      "inputExample": "[\"abc\",\"xyz\"]",
+      "description": "No cell ever matches, so every entry takes the maximum of its neighbours, which is zero.",
+      "testCriteria": "The visual must show a zero table and the answer zero.",
+      "patterns": [
+        "two-dimensional-dp",
+        "no-match"
+      ]
+    },
+    {
+      "id": "strat-repeats",
+      "title": "Repeated letters in one word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: the match rule can reuse the same letter in both words, but only up to the shorter count",
+      "inputExample": "[\"aaaa\",\"aa\"]",
+      "description": "The shorter word has two a letters, so the answer is limited by that count.",
+      "testCriteria": "The visual must show the table capped at two matches.",
+      "patterns": [
+        "two-dimensional-dp",
+        "match-diagonal"
+      ]
+    },
+    {
+      "id": "strat-order",
+      "title": "Same letters in different order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order matters",
+      "derivationTrace": "Strategy: the table respects position, so reversed letters only match one at a time",
+      "inputExample": "[\"abcde\",\"edcba\"]",
+      "description": "Reversed words share letters but only one letter can be kept in order.",
+      "testCriteria": "The solver must return one, and the visual must show the cells that carry the max forward.",
+      "patterns": [
+        "two-dimensional-dp",
+        "order-sensitive"
+      ]
+    }
+  ]
+}

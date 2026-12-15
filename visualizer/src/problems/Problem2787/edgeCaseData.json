@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2787",
+  "number": "2787",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Knapsack over bases",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest Target",
+    "Linear Powers",
+    "Large Exponent"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Smallest target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest Target",
+      "derivationTrace": "Smallest target",
+      "inputExample": "{\"n\":1,\"x\":5}",
+      "description": "Only base one fits, so exactly one way exists.",
+      "testCriteria": "The solver must count the single valid set.",
+      "patterns": [
+        "knapsack-count"
+      ]
+    },
+    {
+      "id": "strat-linear",
+      "title": "Exponent one uses plain values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Linear Powers",
+      "derivationTrace": "Exponent one uses plain values",
+      "inputExample": "{\"n\":10,\"x\":1}",
+      "description": "With exponent one every base is a summand, so the table counts partitions into distinct parts.",
+      "testCriteria": "The trace must add each base as a 0/1 item.",
+      "patterns": [
+        "knapsack-count",
+        "zero-one-item"
+      ]
+    },
+    {
+      "id": "strat-large-exp",
+      "title": "Few bases fit the exponent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Exponent",
+      "derivationTrace": "Few bases fit the exponent",
+      "inputExample": "{\"n\":60,\"x\":5}",
+      "description": "Only a handful of bases have a fifth power at most sixty, so most table rows never change.",
+      "testCriteria": "The trace must skip bases whose power exceeds the target.",
+      "patterns": [
+        "knapsack-count",
+        "zero-one-item"
+      ]
+    },
+    {
+      "id": "strat-unreachable",
+      "title": "No base fits at all",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Exponent",
+      "derivationTrace": "No base fits at all",
+      "inputExample": "{\"n\":2,\"x\":3}",
+      "description": "The smallest cube above one is eight, so the only base that fits is one and two is not reachable with distinct cubes.",
+      "testCriteria": "The solver must return the count for an unreachable target.",
+      "patterns": [
+        "knapsack-count",
+        "zero-one-item"
+      ]
+    }
+  ]
+}

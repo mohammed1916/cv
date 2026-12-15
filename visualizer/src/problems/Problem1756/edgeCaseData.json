@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1756",
+  "number": "1756",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Move a fetched item to the back",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Design",
+    "Queue"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single item queue",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Design",
+      "derivationTrace": "Requirement: the only item is fetched and returned to the back",
+      "inputExample": "[[1],[1]]",
+      "description": "Fetching one item leaves the queue unchanged.",
+      "testCriteria": "The queue must still contain the single item.",
+      "patterns": "queue-fetch"
+    },
+    {
+      "id": "strat-last",
+      "title": "Fetching the last item leaves order unchanged",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Design",
+      "derivationTrace": "Strategy: moving the final item to the back does not reorder the queue",
+      "inputExample": "[[3,1,2],[3]]",
+      "description": "The last element is already at the back.",
+      "testCriteria": "The visual must show no rearrangement.",
+      "patterns": "queue-fetch"
+    },
+    {
+      "id": "strat-first",
+      "title": "Always fetch the first item",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Design",
+      "derivationTrace": "Strategy: fetching position one rotates the queue by one",
+      "inputExample": "[[1,2,3],[1],[1]]",
+      "description": "Repeated first fetches cycle through the queue.",
+      "testCriteria": "The visual must show the one-based position updating after each fetch.",
+      "patterns": "positional-update"
+    }
+  ]
+}

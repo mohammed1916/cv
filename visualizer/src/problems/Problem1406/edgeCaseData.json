@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1406",
+  "number": "1406",
+  "approaches": [
+    { "id": "main", "name": "Memoized best difference", "isMain": true }
+  ],
+  "tags": ["Single Pile", "Tie", "Take Limit", "Negative Values"],
+  "cases": [
+    {
+      "id": "req-single-pile",
+      "title": "A single pile goes to the first player",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Pile",
+      "derivationTrace": "Requirement: the first player can always take the only value",
+      "inputExample": "[7]",
+      "description": "Alice takes the one available value, and Bob has nothing left.",
+      "testCriteria": "The answer is Alice.",
+      "patterns": ["suffix-dp", "difference-minimax"]
+    },
+    {
+      "id": "req-tie",
+      "title": "Equal totals give a tie",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie",
+      "derivationTrace": "Requirement: the output must include a tie outcome when the best difference is zero",
+      "inputExample": "[0,0]",
+      "description": "Both values are zero, so every line of play ends with equal scores.",
+      "testCriteria": "The answer is Tie.",
+      "patterns": ["suffix-dp", "difference-minimax"]
+    },
+    {
+      "id": "strategy-take-limit",
+      "title": "The largest first pick does not guarantee the win",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Take Limit",
+      "derivationTrace": "Strategy: each start index is evaluated over the three legal takes, and the best difference is propagated back",
+      "inputExample": "[1,2,3,7]",
+      "description": "Taking the first value only leaves Bob a large suffix. The three-take option gives Alice a worse difference than Bob can secure.",
+      "testCriteria": "The answer is Bob.",
+      "patterns": ["suffix-dp", "difference-minimax"]
+    },
+    {
+      "id": "strategy-negative-values",
+      "title": "Negative values can make the taker lose",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Values",
+      "derivationTrace": "Strategy: the difference is measured as the first player's total minus the second player's, so negative piles reverse the sign",
+      "inputExample": "[-5,-1]",
+      "description": "Alice must take one of the two negative values. Taking -1 leaves -5 to Bob, but taking -5 first still leaves her behind.",
+      "testCriteria": "The answer is Bob.",
+      "patterns": ["suffix-dp", "difference-minimax"]
+    }
+  ]
+}

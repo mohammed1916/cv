@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3726",
+  "number": "3726",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit scan keeping nonzero digits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No zeros",
+    "Trailing zeros",
+    "Inner zeros",
+    "Max size"
+  ],
+  "cases": [
+    {
+      "id": "no-zeros",
+      "title": "No zero digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No zeros",
+      "derivationTrace": "Requirement: with no zeros the number is unchanged",
+      "inputExample": "{\"n\":7}",
+      "description": "Nothing is removed, so the output equals the input.",
+      "testCriteria": "The answer must be seven.",
+      "patterns": [
+        "digit-scan",
+        "string-filter"
+      ]
+    },
+    {
+      "id": "trailing-zeros",
+      "title": "Zeros after the leading digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trailing zeros",
+      "derivationTrace": "Strategy: keep only nonzero digits and read them back as an integer",
+      "inputExample": "{\"n\":1000}",
+      "description": "The three zeros are dropped and the leading one remains.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "digit-scan",
+        "string-filter"
+      ]
+    },
+    {
+      "id": "inner-zeros",
+      "title": "Zeros between nonzero digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Inner zeros",
+      "derivationTrace": "Strategy: scan left to right so zeros between digits are removed in place",
+      "inputExample": "{\"n\":10203}",
+      "description": "The zeros between kept digits are removed and the kept digits are concatenated.",
+      "testCriteria": "The answer must be the kept digits read as one integer, not the original number.",
+      "patterns": [
+        "digit-scan",
+        "string-filter"
+      ]
+    },
+    {
+      "id": "max-size",
+      "title": "Largest allowed value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Max size",
+      "derivationTrace": "Requirement: the input can be as large as one trillion",
+      "inputExample": "{\"n\":1000000000000}",
+      "description": "The result must still be computed exactly at the largest allowed size.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "digit-scan",
+        "large-numbers"
+      ]
+    }
+  ]
+}

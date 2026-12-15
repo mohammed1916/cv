@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem518",
+  "number": "518",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "1-D unbounded table over coins",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero amount",
+    "Unreachable",
+    "Order",
+    "Reuse"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-amount",
+      "title": "Zero amount",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero amount",
+      "derivationTrace": "Requirement: amount can be 0, where the empty combination is the only way",
+      "inputExample": "{\"amount\":0,\"coins\":[3]}",
+      "description": "dp[0] starts at 1 and is never changed, so the count does not depend on the coins.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "unbounded-coin-count",
+        "empty-combination"
+      ]
+    },
+    {
+      "id": "strat-unreachable",
+      "title": "Coins larger than the amount",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unreachable",
+      "derivationTrace": "Strategy: a coin above the amount never updates any cell",
+      "inputExample": "{\"amount\":5,\"coins\":[7,9]}",
+      "description": "Each coin is larger than the amount, so no combination exists.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "unbounded-coin-count"
+      ]
+    },
+    {
+      "id": "strat-coin-order",
+      "title": "Coin order does not double count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: processing one denomination at a time counts multisets, so the order in the input must not change the answer",
+      "inputExample": "{\"amount\":8,\"coins\":[2,5,3]}",
+      "description": "Listing the coins in another order must give the same count as sorted order, since the table counts combinations, not sequences.",
+      "testCriteria": "The solver answer matches its own result for the same coins listed in sorted order.",
+      "patterns": [
+        "unbounded-coin-count",
+        "multiset-count"
+      ]
+    },
+    {
+      "id": "strat-reuse",
+      "title": "A coin used many times",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reuse",
+      "derivationTrace": "Strategy: an unbounded coin may be reused, so dp[a - coin] is read after it is already updated in the same pass",
+      "inputExample": "{\"amount\":6,\"coins\":[1,2]}",
+      "description": "The coin 2 is reused several times. Reading the updated entry from the same pass is what allows reuse.",
+      "testCriteria": "The solver returns the number of ways using 1 and 2, based on its own table.",
+      "patterns": [
+        "unbounded-coin-count",
+        "forward-table-update"
+      ]
+    }
+  ]
+}

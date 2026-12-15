@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "TwoPointersBasics",
+  "number": "B11",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers moving inward on a sorted array",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal values",
+    "No pair",
+    "Adjacent"
+  ],
+  "cases": [
+    {
+      "id": "req-no-pair",
+      "title": "No pair reaches the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No pair",
+      "derivationTrace": "Requirement: if the pointers meet without a match the answer is absent",
+      "inputExample": "{\"nums\":[1,2,4,8],\"target\":7}",
+      "description": "Both pointers should move inward until they meet and report no pair.",
+      "testCriteria": "The result reports no pair.",
+      "patterns": [
+        "pointer-meet"
+      ]
+    },
+    {
+      "id": "req-adjacent",
+      "title": "Pair is adjacent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent",
+      "derivationTrace": "Requirement: the two indices must be distinct but may be next to each other",
+      "inputExample": "{\"nums\":[1,3,5],\"target\":8}",
+      "description": "The pointers should find the pair without skipping it.",
+      "testCriteria": "The reported indices are adjacent and distinct.",
+      "patterns": [
+        "distinct-indices"
+      ]
+    },
+    {
+      "id": "st-move",
+      "title": "Sum too large moves the right pointer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: when the sum is above the target, move the right pointer inward",
+      "inputExample": "{\"nums\":[1,2,6,9],\"target\":10}",
+      "description": "The right pointer should move so the sum decreases.",
+      "testCriteria": "Each step moves the pointer that the comparison requires.",
+      "patterns": [
+        "two-pointers-sorted"
+      ]
+    }
+  ]
+}

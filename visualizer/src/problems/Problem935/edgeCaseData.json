@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem935",
+  "number": "935",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dynamic counts per digit with knight transitions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Start digit choice",
+    "Isolated digit",
+    "Modular accumulation"
+  ],
+  "cases": [
+    {
+      "id": "str-start",
+      "title": "Every digit can start a sequence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start digit choice",
+      "derivationTrace": "Each digit starts with a count of one before any knight move is applied.",
+      "inputExample": "{\"length\":1}",
+      "description": "Shows all starting counts at once.",
+      "testCriteria": "Result for length one equals the number of digits that have a legal first press.",
+      "patterns": [
+        "dp-count-transitions",
+        "knight-graph"
+      ]
+    },
+    {
+      "id": "str-isolated",
+      "title": "The center digit has no outgoing move",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Isolated digit",
+      "derivationTrace": "Five has no knight move, so its count vanishes after the first step.",
+      "inputExample": "{\"length\":2}",
+      "description": "Checks the center count drops after one step.",
+      "testCriteria": "Count reflects only moves from digits that have edges.",
+      "patterns": [
+        "dp-count-transitions",
+        "knight-graph"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "Long sequences accumulate under a modulus",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modular accumulation",
+      "derivationTrace": "Counts grow quickly, so each step is reduced by the modulus.",
+      "inputExample": "{\"length\":50}",
+      "description": "Makes the wraparound visible on the count panel.",
+      "testCriteria": "Reported count is the modular result and is never negative.",
+      "patterns": [
+        "dp-count-transitions",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

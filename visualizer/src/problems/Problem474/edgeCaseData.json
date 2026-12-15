@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem474",
+  "number": "474",
+  "approaches": [
+    { "id": "main", "name": "Two-dimensional knapsack", "isMain": true }
+  ],
+  "tags": ["Zero budget", "Reuse", "Overflow", "Validation"],
+  "cases": [
+    {
+      "id": "req-zero-budget",
+      "title": "No budget means no strings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero budget",
+      "derivationTrace": "Requirement: m and n can both be zero, so every string must be rejected",
+      "inputExample": "{\"strs\":[\"0\",\"1\"],\"m\":0,\"n\":0}",
+      "description": "Each string needs at least one zero or one one, and the budget has neither.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["knapsack-2d", "dp-table"]
+    },
+    {
+      "id": "strat-once",
+      "title": "Identical strings are separate items",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reuse",
+      "derivationTrace": "Strategy: each string is one item, so two copies can count twice only if the budget allows",
+      "inputExample": "{\"strs\":[\"01\",\"01\"],\"m\":1,\"n\":1}",
+      "description": "Two equal strings each cost one zero and one one, but the budget covers only one of them.",
+      "testCriteria": "The answer is 1, not 2, so each item is used at most once.",
+      "patterns": ["knapsack-2d", "item-once"]
+    },
+    {
+      "id": "req-overflow",
+      "title": "Strings that cost more than the budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overflow",
+      "derivationTrace": "Requirement: a string that needs more zeros or ones than the budget must leave every cell unchanged",
+      "inputExample": "{\"strs\":[\"111\",\"00\"],\"m\":1,\"n\":2}",
+      "description": "111 needs three ones and 00 needs two zeros, and the budget gives only two ones and one zero.",
+      "testCriteria": "The answer is 0, and no table cell increases.",
+      "patterns": ["knapsack-2d", "capacity-check"]
+    },
+    {
+      "id": "req-bad-char",
+      "title": "A string with a non-binary character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Validation",
+      "derivationTrace": "Requirement: each string may contain only the characters 0 and 1",
+      "inputExample": "{\"strs\":[\"012\"],\"m\":1,\"n\":1}",
+      "description": "The digit 2 cannot be counted as a zero or a one.",
+      "testCriteria": "The input is rejected with the character-set message.",
+      "patterns": ["input-validation"]
+    }
+  ]
+}

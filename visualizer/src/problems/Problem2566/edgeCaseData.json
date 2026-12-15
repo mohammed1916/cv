@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2566",
+  "number": "2566",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Largest and smallest digit remap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single digit",
+    "Bounds",
+    "Leading digit",
+    "Repeated digit"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "Single digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: num can be one digit",
+      "inputExample": "{\"num\":9}",
+      "description": "A lone 9 cannot be raised, but it can be lowered to 0.",
+      "testCriteria": "The difference must follow the remap rules for one digit.",
+      "patterns": [
+        "digit-manipulation",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-all-nines",
+      "title": "All nines",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: every digit may already be 9",
+      "inputExample": "{\"num\":99999999}",
+      "description": "The largest value is unchanged while the smallest remaps every 9.",
+      "testCriteria": "The solver must handle the case with no non-9 digit.",
+      "patterns": [
+        "digit-manipulation",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "main-leading",
+      "title": "First digit remap for the minimum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading digit",
+      "derivationTrace": "Strategy: for the minimum, remap the first digit to 0 everywhere it appears",
+      "inputExample": "{\"num\":1234}",
+      "description": "The minimum remaps the leading digit only, which leaves a shorter number.",
+      "testCriteria": "The solver must not treat the result as a longer number.",
+      "patterns": [
+        "digit-manipulation",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "main-repeated",
+      "title": "Repeated digit in both directions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated digit",
+      "derivationTrace": "Strategy: each remap changes every occurrence of the chosen digit",
+      "inputExample": "{\"num\":90909}",
+      "description": "The same digit appears several times and all of its occurrences change together.",
+      "testCriteria": "The max and min must remap every matching digit.",
+      "patterns": [
+        "digit-manipulation",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

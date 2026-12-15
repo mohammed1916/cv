@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3328",
+  "number": "3328",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group by state with having filter and string aggregation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Below Threshold",
+    "Exact Threshold",
+    "Multiple States",
+    "Spaces"
+  ],
+  "cases": [
+    {
+      "id": "req-below",
+      "title": "State below the threshold is excluded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Below Threshold",
+      "derivationTrace": "Requirement: a state with fewer than three cities must not appear",
+      "inputExample": "{\"Cities\":[{\"state\":\"Ohio\",\"city\":\"Columbus\"},{\"state\":\"Ohio\",\"city\":\"Dayton\"}]}",
+      "description": "Two cities in one state.",
+      "testCriteria": "The result must be empty.",
+      "patterns": [
+        "group-having",
+        "threshold-filter"
+      ]
+    },
+    {
+      "id": "str-exact",
+      "title": "Exactly three cities",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Threshold",
+      "derivationTrace": "Strategy: the having clause keeps groups with three or more, so three is the boundary",
+      "inputExample": "{\"Cities\":[{\"state\":\"Iowa\",\"city\":\"Ames\"},{\"state\":\"Iowa\",\"city\":\"Boone\"},{\"state\":\"Iowa\",\"city\":\"Cedar\"}]}",
+      "description": "A state exactly at the threshold.",
+      "testCriteria": "The state must appear with its cities combined into one string.",
+      "patterns": [
+        "group-having",
+        "string-aggregation"
+      ]
+    },
+    {
+      "id": "str-multi",
+      "title": "Several states, mixed sizes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple States",
+      "derivationTrace": "Strategy: each state is grouped separately and only qualifying states are output",
+      "inputExample": "{\"Cities\":[{\"state\":\"Maine\",\"city\":\"Bangor\"},{\"state\":\"Maine\",\"city\":\"Ellsworth\"},{\"state\":\"Maine\",\"city\":\"Orono\"},{\"state\":\"Maine\",\"city\":\"Lewiston\"},{\"state\":\"Utah\",\"city\":\"Logan\"},{\"state\":\"Utah\",\"city\":\"Provo\"}]}",
+      "description": "One qualifying state beside one that does not.",
+      "testCriteria": "Only the qualifying state must appear.",
+      "patterns": [
+        "group-having",
+        "string-aggregation"
+      ]
+    },
+    {
+      "id": "str-spaces",
+      "title": "Names with spaces",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spaces",
+      "derivationTrace": "Strategy: names containing spaces must be kept intact when concatenated",
+      "inputExample": "{\"Cities\":[{\"state\":\"New York\",\"city\":\"New City\"},{\"state\":\"New York\",\"city\":\"Port Jervis\"},{\"state\":\"New York\",\"city\":\"Mount Kisco\"}]}",
+      "description": "State and city names with spaces.",
+      "testCriteria": "The aggregated string must keep the spaces inside each name.",
+      "patterns": [
+        "group-having",
+        "string-aggregation",
+        "text-preservation"
+      ]
+    }
+  ]
+}

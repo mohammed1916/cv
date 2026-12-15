@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2320",
+  "number": "2320",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fibonacci-style count for one side, squared",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Recurrence",
+    "Independence",
+    "Plots"
+  ],
+  "cases": [
+    {
+      "id": "req-one-plot",
+      "title": "One plot per side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Plots",
+      "derivationTrace": "Requirement: with one plot, the empty choice and the house are both allowed",
+      "inputExample": "1",
+      "description": "Each side has two options, so the total is four.",
+      "testCriteria": "Returns 4.",
+      "patterns": [
+        "side-recurrence-square"
+      ]
+    },
+    {
+      "id": "req-two-plots",
+      "title": "Two plots per side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Plots",
+      "derivationTrace": "Requirement: adjacent houses are forbidden, so a pair is not allowed",
+      "inputExample": "2",
+      "description": "Three single-side arrangements exist, so the total is nine.",
+      "testCriteria": "Returns 9.",
+      "patterns": [
+        "side-recurrence-square"
+      ]
+    },
+    {
+      "id": "strat-recur",
+      "title": "Recurrence for one side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Recurrence",
+      "derivationTrace": "Strategy: each side ends in empty or house, and house forces a previous empty",
+      "inputExample": "5",
+      "description": "The two sides do not interact, so the square of the one-side count is the answer.",
+      "testCriteria": "Returns the squared one-side count modulo 1000000007.",
+      "patterns": [
+        "side-recurrence-square",
+        "independent-sides"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem220",
+  "number": "220",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Window scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact match",
+    "Boundary value",
+    "Negatives",
+    "Index window",
+    "Zero window"
+  ],
+  "cases": [
+    {
+      "id": "req-t-zero",
+      "title": "Exact equal values with t of zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact match",
+      "derivationTrace": "Requirement: t of zero means the values must be equal",
+      "inputExample": "[1,5,9,1] k=3 t=0",
+      "description": "The two 1s are three indices apart, which is within k.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "value-range-check",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-boundary-t",
+      "title": "Difference exactly t counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary value",
+      "derivationTrace": "Requirement: the value condition is inclusive",
+      "inputExample": "[1,5] k=1 t=4",
+      "description": "The two values differ by exactly 4.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "value-range-check",
+        "inclusive-boundary"
+      ]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative values use absolute difference",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: the difference is an absolute value",
+      "inputExample": "[-3,3] k=2 t=6",
+      "description": "The values are on opposite sides of zero and differ by 6.",
+      "testCriteria": "The answer is true, showing that negative values are compared by distance.",
+      "patterns": [
+        "value-range-check",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "main-index",
+      "title": "A close value outside the index window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Index window",
+      "derivationTrace": "Strategy: the scan may compare only values inside the last k indices",
+      "inputExample": "[1,9,1] k=1 t=0",
+      "description": "The equal values are two indices apart. The value match alone is not enough.",
+      "testCriteria": "The answer is false, because the index condition fails even though the values are equal.",
+      "patterns": [
+        "sliding-window",
+        "index-window-check"
+      ]
+    },
+    {
+      "id": "main-zero-window",
+      "title": "A window of size zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero window",
+      "derivationTrace": "Strategy: with k of zero the window holds nothing",
+      "inputExample": "[1,2] k=0 t=5",
+      "description": "No earlier index is within distance zero, so no comparison is valid.",
+      "testCriteria": "The answer is false, showing that the scan compares nothing.",
+      "patterns": [
+        "sliding-window",
+        "edge-k-zero"
+      ]
+    }
+  ]
+}

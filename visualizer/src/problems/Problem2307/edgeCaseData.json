@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2307",
+  "number": "2307",
+  "approaches": [
+    { "id": "main", "name": "Weighted union-find over ratios", "isMain": true }
+  ],
+  "tags": ["Self pair", "Consistent cycle", "Contradictory cycle", "Disconnected"],
+  "cases": [
+    {
+      "id": "req-self-pair",
+      "title": "A variable compared with itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self pair",
+      "derivationTrace": "Requirement: an equation may name the same variable on both sides, and that ratio is always one",
+      "inputExample": "{\"equations\":[[\"a\",\"a\"]],\"values\":[2]}",
+      "description": "The ratio of a variable to itself is fixed at one, so any other stated value is a contradiction.",
+      "testCriteria": "The trace shows the self pair checked against the fixed ratio of one, and the contradiction flag follows from that check.",
+      "patterns": ["weighted-union-find", "self-loop-check"]
+    },
+    {
+      "id": "req-single-equation",
+      "title": "A single equation cannot contradict anything",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disconnected",
+      "derivationTrace": "Requirement: the list holds at least one equation, so the smallest input has no other relation to conflict with",
+      "inputExample": "{\"equations\":[[\"p\",\"q\"]],\"values\":[4]}",
+      "description": "One relation between two new variables defines their ratio and cannot conflict with anything.",
+      "testCriteria": "The trace shows the two variables joined once and no conflicting check being triggered.",
+      "patterns": ["weighted-union-find", "first-union"]
+    },
+    {
+      "id": "strat-cycle-consistent",
+      "title": "A cycle whose ratios multiply back to one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Consistent cycle",
+      "derivationTrace": "Strategy: a repeated pair of variables must match the ratio implied by their group, so a consistent triangle must pass the check",
+      "inputExample": "{\"equations\":[[\"x\",\"y\"],[\"y\",\"z\"],[\"x\",\"z\"]],\"values\":[2,3,6]}",
+      "description": "The third equation is implied by the first two, so the cycle closes without conflict.",
+      "testCriteria": "The trace shows the third equation checked against the implied ratio and accepted.",
+      "patterns": ["weighted-union-find", "cycle-consistency"]
+    },
+    {
+      "id": "strat-cycle-conflict",
+      "title": "A cycle whose ratios disagree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Contradictory cycle",
+      "derivationTrace": "Strategy: when the ratio around a loop does not return to one, the loop is contradictory",
+      "inputExample": "{\"equations\":[[\"a\",\"b\"],[\"b\",\"c\"],[\"c\",\"a\"]],\"values\":[2,3,0.5]}",
+      "description": "Following the loop multiplies the ratios to a value other than one, which is a contradiction even though each equation alone is valid.",
+      "testCriteria": "The trace shows the closing equation flagged against the ratio implied by the first two equations.",
+      "patterns": ["weighted-union-find", "cycle-consistency", "contradiction-detection"]
+    }
+  ]
+}

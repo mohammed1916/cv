@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3442",
+  "number": "3442",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count and parity extremes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shortest allowed",
+    "Negative result",
+    "Multiple odd letters"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Shortest allowed string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shortest allowed",
+      "derivationTrace": "Requirement: the string needs at least one letter with an odd count and one with an even count",
+      "inputExample": "\"aab\"",
+      "description": "The shortest valid input has a letter counted twice and a letter counted once.",
+      "testCriteria": "The visual must show both an odd and an even count being found.",
+      "patterns": [
+        "letter-count",
+        "parity-extremes"
+      ]
+    },
+    {
+      "id": "strat-negative",
+      "title": "Even minimum above odd maximum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative result",
+      "derivationTrace": "Strategy: the answer can be negative when the smallest even count is larger than the largest odd count",
+      "inputExample": "\"aaaabbbbc\"",
+      "description": "Here the largest odd count is one and the smallest even count is four, so the result is negative.",
+      "testCriteria": "The visual must show the odd maximum and even minimum and the subtraction order.",
+      "patterns": [
+        "letter-count",
+        "parity-extremes"
+      ]
+    },
+    {
+      "id": "strat-multi-odd",
+      "title": "Several odd letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple odd letters",
+      "derivationTrace": "Strategy: only the largest odd count matters, so the scan must compare all odd letters",
+      "inputExample": "\"aaabbbbccccc\"",
+      "description": "Several letters have odd counts. The visual must show the comparison that picks the largest one.",
+      "testCriteria": "The visual must show every letter count and the largest odd one being selected.",
+      "patterns": [
+        "letter-count",
+        "parity-extremes"
+      ]
+    }
+  ]
+}

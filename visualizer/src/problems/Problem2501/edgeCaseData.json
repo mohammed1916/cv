@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2501",
+  "number": "2501",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash set chain from each value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "No Streak",
+    "Chain of Squares"
+  ],
+  "cases": [
+    {
+      "id": "req-no-streak",
+      "title": "No square pair exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Streak",
+      "derivationTrace": "Requirement: a streak needs at least two values, so a set with no squared pair returns the impossible marker",
+      "inputExample": "{\"nums\":[5,10]}",
+      "description": "Five and ten do not form a square chain, so the answer falls back to the marker.",
+      "testCriteria": "The answer must be the marker for no streak.",
+      "patterns": [
+        "hash-set-chain",
+        "no-result"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "Chain that grows by squaring",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain of Squares",
+      "derivationTrace": "Strategy: from each start the chain follows repeated squaring while each square is present",
+      "inputExample": "{\"nums\":[3,9,81,6]}",
+      "description": "Three, nine and eighty-one form a three-step chain, while six is a distractor that must not join it.",
+      "testCriteria": "The longest chain length must be three.",
+      "patterns": [
+        "hash-set-chain",
+        "repeated-squaring"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "One value only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: a single value cannot form a streak of length two",
+      "inputExample": "{\"nums\":[16]}",
+      "description": "One value must not be reported as a streak.",
+      "testCriteria": "The answer must be the marker, not one.",
+      "patterns": [
+        "hash-set-chain",
+        "single-element"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1821",
+  "number": "1821",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Year and positive revenue filter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Revenue",
+    "Other Year",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "Zero is not positive",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Revenue",
+      "derivationTrace": "A zero revenue row fails the strict positive test while a positive row in the same year passes.",
+      "inputExample": "{\"rows\":[{\"customer_id\":1,\"year\":2021,\"revenue\":0},{\"customer_id\":2,\"year\":2021,\"revenue\":1}]}",
+      "description": "Only the customer with positive revenue is returned.",
+      "testCriteria": [
+        "sql-filter",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "Other years are excluded",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Other Year",
+      "derivationTrace": "Positive revenue in other years must not qualify the customer for the target year.",
+      "inputExample": "{\"rows\":[{\"customer_id\":5,\"year\":2019,\"revenue\":500},{\"customer_id\":5,\"year\":2022,\"revenue\":700}]}",
+      "description": "The result is empty.",
+      "testCriteria": [
+        "sql-filter",
+        "year-filter"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "No customer records",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "An empty table should give an empty result without errors.",
+      "inputExample": "{\"rows\":[]}",
+      "description": "The result has no rows.",
+      "testCriteria": [
+        "sql-filter",
+        "empty-input"
+      ]
+    }
+  ]
+}

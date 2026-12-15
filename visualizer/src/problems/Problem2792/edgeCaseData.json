@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2792",
+  "number": "2792",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bottom-up subtree values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero k",
+    "Duplicates",
+    "Negative Values",
+    "Depth"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-k",
+      "title": "Zero threshold counts every node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero k",
+      "derivationTrace": "Requirement: k may be 0, so a count of at least 0 is always met",
+      "inputExample": "{\"tree\":[2,null,1],\"k\":0}",
+      "description": "Every subtree has at least zero smaller values, so each node should be counted.",
+      "testCriteria": "The count equals the number of non-empty nodes.",
+      "patterns": [
+        "threshold-boundary",
+        "subtree-aggregate"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Equal values are not strictly smaller",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the comparison is strict, so equal values do not contribute",
+      "inputExample": "{\"tree\":[1,1,1],\"k\":1}",
+      "description": "Every node has the same value, so no node has a strictly smaller value below it.",
+      "testCriteria": "The count is zero.",
+      "patterns": [
+        "strict-comparison",
+        "subtree-aggregate"
+      ]
+    },
+    {
+      "id": "strat-negative",
+      "title": "Negative values compare like any other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Values",
+      "derivationTrace": "Strategy: strict comparison applies to negative integers too",
+      "inputExample": "{\"tree\":[-3,-7,-1],\"k\":1}",
+      "description": "The smaller values are negative, and the ordering still decides which subtrees qualify.",
+      "testCriteria": "Only the nodes whose subtree holds at least one strictly smaller value are counted.",
+      "patterns": [
+        "strict-comparison",
+        "subtree-aggregate"
+      ]
+    },
+    {
+      "id": "req-depth",
+      "title": "A skewed chain gathers values from every level",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Depth",
+      "derivationTrace": "Requirement: a deep left chain forces values to flow up through many levels",
+      "inputExample": "{\"tree\":[9,8,null,7,null,6],\"k\":2}",
+      "description": "Values from the bottom of the chain must reach every ancestor before the count is decided.",
+      "testCriteria": "Each ancestor sees the full set of values below it, not only its children.",
+      "patterns": [
+        "subtree-aggregate",
+        "post-order-visit"
+      ]
+    }
+  ]
+}

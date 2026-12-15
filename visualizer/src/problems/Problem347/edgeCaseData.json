@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem347",
+  "number": "347",
+  "approaches": [
+    { "id": "main", "name": "Bucket sort by frequency", "isMain": true }
+  ],
+  "tags": ["Single value", "All distinct", "Frequency order", "Negative values"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single value is the only answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: k must be between one and the number of distinct values, so k equals one here",
+      "inputExample": "{\"nums\":[4],\"k\":1}",
+      "description": "The one distinct value is the only candidate.",
+      "testCriteria": "The solver returns [4].",
+      "patterns": ["bucket-by-frequency", "base-case"]
+    },
+    {
+      "id": "req-all-distinct",
+      "title": "When k equals the distinct count, every value is returned",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All distinct",
+      "derivationTrace": "Requirement: when every value appears once, the top k covers all of them",
+      "inputExample": "{\"nums\":[3,1,2],\"k\":3}",
+      "description": "All frequencies are equal, so the selection takes every distinct value.",
+      "testCriteria": "The solver returns the three distinct values in any order.",
+      "patterns": ["bucket-by-frequency", "full-selection"]
+    },
+    {
+      "id": "req-frequency-order",
+      "title": "Higher counts are chosen before lower counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Frequency order",
+      "derivationTrace": "Requirement: the answer is ordered by frequency, not by value",
+      "inputExample": "{\"nums\":[5,5,5,6,6,9],\"k\":2}",
+      "description": "The value with the most copies must be chosen, followed by the next most frequent.",
+      "testCriteria": "The solver returns 5 and 6.",
+      "patterns": ["bucket-by-frequency", "count-ranking"]
+    },
+    {
+      "id": "strat-negative",
+      "title": "Negative values are counted like any other value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: the count map and buckets are keyed by the value itself, so a negative key needs no special handling",
+      "inputExample": "{\"nums\":[-1,-1,0],\"k\":1}",
+      "description": "The most frequent value is negative, so the bucket keys must cope with values below zero.",
+      "testCriteria": "The solver returns [-1].",
+      "patterns": ["bucket-by-frequency", "count-map"]
+    }
+  ]
+}

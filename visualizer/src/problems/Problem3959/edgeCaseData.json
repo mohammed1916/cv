@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3959",
+  "number": "3959",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit scan comparing squares with plain digit sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Digits",
+    "Boundary",
+    "Threshold"
+  ],
+  "cases": [
+    {
+      "id": "req-one-digit",
+      "title": "Single digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digits",
+      "derivationTrace": "Requirement: n can be a single digit, where squares and sum are equal",
+      "inputExample": "7",
+      "description": "With one digit the difference is zero, so the threshold decides the result.",
+      "testCriteria": "The result must be false because zero is below fifty.",
+      "patterns": [
+        "digit-scan"
+      ]
+    },
+    {
+      "id": "req-max",
+      "title": "Largest allowed n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: n goes up to one billion, which has ten digits including many zeros",
+      "inputExample": "1000000000",
+      "description": "Zeros add nothing to either total, so the largest digit dominates.",
+      "testCriteria": "The check must be computed digit by digit without overflow concerns.",
+      "patterns": [
+        "digit-scan",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "str-threshold",
+      "title": "Difference exactly at fifty",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: the test is at least fifty, so a difference of fifty must count as true",
+      "inputExample": "9999",
+      "description": "Four nines give a large difference, and the test compares against a threshold.",
+      "testCriteria": "The comparison must be inclusive of fifty.",
+      "patterns": [
+        "digit-scan",
+        "threshold-compare"
+      ]
+    }
+  ]
+}

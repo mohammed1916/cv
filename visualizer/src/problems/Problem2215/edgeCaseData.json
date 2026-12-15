@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2215",
+  "number": "2215",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two membership sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identical",
+    "Disjoint",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-identical",
+      "title": "Identical arrays give two empty answers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical",
+      "derivationTrace": "Requirement: a value is in an answer only when the other array lacks it",
+      "inputExample": "{\"nums1\":[1,2,2,3],\"nums2\":[3,2,1,1]}",
+      "description": "Both arrays hold the same distinct values, so neither answer should list anything.",
+      "testCriteria": "The visual shows both difference lists empty.",
+      "patterns": [
+        "set-difference",
+        "membership-check"
+      ]
+    },
+    {
+      "id": "req-disjoint",
+      "title": "No shared values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint",
+      "derivationTrace": "Requirement: with no overlap, every distinct value of each array is in its own answer",
+      "inputExample": "{\"nums1\":[0,9],\"nums2\":[1,8,8]}",
+      "description": "Nothing is shared, so each distinct value appears in the answer for its own array.",
+      "testCriteria": "The visual lists all distinct values of both arrays, each once.",
+      "patterns": [
+        "set-difference",
+        "membership-check"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Repeats are collapsed before comparing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: membership sets remove repeated occurrences before the membership check",
+      "inputExample": "{\"nums1\":[5,5,5,6],\"nums2\":[6,6,7]}",
+      "description": "Repeated values should not appear more than once in an answer.",
+      "testCriteria": "The visual shows each value once in the answer, with repeats collapsed.",
+      "patterns": [
+        "hash-set",
+        "set-difference"
+      ]
+    }
+  ]
+}

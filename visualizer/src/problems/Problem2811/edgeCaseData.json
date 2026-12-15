@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2811",
+  "number": "2811",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Short arrays and adjacent pair check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short",
+    "Pairs",
+    "Threshold"
+  ],
+  "cases": [
+    {
+      "id": "req-length-two",
+      "title": "Two values always work",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short",
+      "derivationTrace": "Requirement: a length of one or two has no inner pair to test",
+      "inputExample": "{\"nums\":[1,1],\"m\":30}",
+      "description": "Even with a large threshold, a two-value array splits into single values, so the visual should show the short-circuit.",
+      "testCriteria": "Solver should return true without scanning pairs.",
+      "patterns": [
+        "short-circuit",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-no-pair-reaches",
+      "title": "No adjacent pair reaches the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: every adjacent sum must be checked, and all of them can fall short",
+      "inputExample": "{\"nums\":[2,3,4,1],\"m\":9}",
+      "description": "Each neighbouring sum is below the threshold, so the answer depends on checking the whole scan.",
+      "testCriteria": "Solver should show each pair being rejected and return false.",
+      "patterns": [
+        "full-scan",
+        "threshold"
+      ]
+    },
+    {
+      "id": "strat-late-pair",
+      "title": "The only good pair is at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: stop at the first qualifying pair, so the qualifying pair must be found wherever it sits",
+      "inputExample": "{\"nums\":[1,1,1,1,9,9],\"m\":18}",
+      "description": "Only the last adjacent pair reaches the threshold, which tests that the scan does not stop early.",
+      "testCriteria": "Solver should reject earlier pairs and accept the final one.",
+      "patterns": [
+        "scan-order",
+        "early-exit"
+      ]
+    }
+  ]
+}

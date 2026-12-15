@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2748",
+  "number": "2748",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count first digits, then test each last digit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same digit",
+    "Shared factor",
+    "Order of pairs",
+    "Zero last digit"
+  ],
+  "cases": [
+    {
+      "id": "req-same",
+      "title": "Equal numbers with coprime digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same digit",
+      "derivationTrace": "Requirement: a pair needs the first digit of one number and the last digit of the other to be coprime",
+      "inputExample": "{\"nums\": [1, 1]}",
+      "description": "The digit 1 is coprime with itself, so the pair is beautiful.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "digit-coprime"
+      ]
+    },
+    {
+      "id": "strategy-shared",
+      "title": "Shared factor blocks a pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared factor",
+      "derivationTrace": "Strategy: digits with a common factor greater than one are rejected",
+      "inputExample": "{\"nums\": [2, 4]}",
+      "description": "The first digit 2 and the last digit 4 share the factor 2, so the pair fails.",
+      "testCriteria": "The answer must be zero with the gcd shown.",
+      "patterns": [
+        "digit-coprime"
+      ]
+    },
+    {
+      "id": "strategy-order",
+      "title": "Only earlier numbers pair with later ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order of pairs",
+      "derivationTrace": "Strategy: the first digit counts are built from earlier numbers only",
+      "inputExample": "{\"nums\": [11, 3, 5]}",
+      "description": "The order of the numbers decides which pairs are checked.",
+      "testCriteria": "The trace must show counts added after each number.",
+      "patterns": [
+        "prefix-count",
+        "digit-coprime"
+      ]
+    },
+    {
+      "id": "req-zero-last",
+      "title": "A last digit of zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero last digit",
+      "derivationTrace": "Requirement: gcd with zero equals the other digit, so only first digit 1 is coprime",
+      "inputExample": "{\"nums\": [10, 9]}",
+      "description": "Only a first digit of 1 is coprime with a last digit of 0.",
+      "testCriteria": "The trace must show gcd(1, 0) and the pair counted.",
+      "patterns": [
+        "digit-coprime"
+      ]
+    }
+  ]
+}

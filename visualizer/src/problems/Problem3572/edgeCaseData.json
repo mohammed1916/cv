@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3572",
+  "number": "3572",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best y per x, then three distinct x",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum distinct",
+    "Duplicate x",
+    "Greedy top three",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-exactly-three-x",
+      "title": "Exactly three distinct x values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum distinct",
+      "derivationTrace": "Requirement: the input must have at least three distinct x values, so the selection uses all of them",
+      "inputExample": "{\"x\":[1,1,2,3],\"y\":[9,4,7,2]}",
+      "description": "Repeated x values reduce the usable set to exactly the minimum of three.",
+      "testCriteria": "The solver should keep the best y for each x and sum all three.",
+      "patterns": [
+        "group-max",
+        "top-k-distinct"
+      ]
+    },
+    {
+      "id": "strategy-duplicate-x",
+      "title": "Many rows with one x",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate x",
+      "derivationTrace": "Strategy: only the largest y for each x may be used, so the other rows for that x are discarded",
+      "inputExample": "{\"x\":[2,2,2,5,6,7],\"y\":[1,50,20,30,8,9]}",
+      "description": "Several rows share the same x value, and only the strongest one should be kept.",
+      "testCriteria": "The chosen y for x=2 must be 50, not a sum of the three.",
+      "patterns": [
+        "group-max",
+        "top-k-distinct"
+      ]
+    },
+    {
+      "id": "strategy-greedy-top",
+      "title": "Greedy top three is enough",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy top three",
+      "derivationTrace": "Strategy: after taking the best y per x, the three largest values are valid because the x values differ",
+      "inputExample": "{\"x\":[1,2,3,4,5],\"y\":[10,40,35,5,30]}",
+      "description": "Five distinct x values with varied y values, so the top three must come from different groups.",
+      "testCriteria": "The three largest best-per-x values should be selected.",
+      "patterns": [
+        "greedy-choice",
+        "top-k-distinct"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal y values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: ties in y do not change the sum, but they must still come from distinct x values",
+      "inputExample": "{\"x\":[1,2,3,4],\"y\":[7,7,7,7]}",
+      "description": "Every candidate has the same y, so only the distinctness of x matters.",
+      "testCriteria": "Any three distinct x values give the same sum; the solver should not reuse an x.",
+      "patterns": [
+        "group-max",
+        "tie-handling"
+      ]
+    }
+  ]
+}

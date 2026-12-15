@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1797",
+  "number": "1797",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Expire then renew",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Expiry boundary",
+    "Missing token",
+    "Renewal"
+  ],
+  "cases": [
+    {
+      "id": "req-boundary",
+      "title": "Renewal exactly at expiry fails",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Expiry boundary",
+      "derivationTrace": "Requirement: a token is dead at the moment it expires",
+      "inputExample": "{\"timeToLive\":5,\"operations\":[[\"generate\",\"a\",1],[\"renew\",\"a\",6]]}",
+      "description": "The token generated at time 1 expires at 6, so the renewal at 6 has no effect.",
+      "testCriteria": "The renew at time 6 finds no live token.",
+      "patterns": [
+        "expire-before-op",
+        "exact-boundary"
+      ]
+    },
+    {
+      "id": "req-missing",
+      "title": "Renewing a missing token changes nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing token",
+      "derivationTrace": "Requirement: renew on an unknown key is a no-op",
+      "inputExample": "{\"timeToLive\":4,\"operations\":[[\"renew\",\"zz\",2],[\"count\",3]]}",
+      "description": "No token has the key zz, so the renewal leaves the count unchanged.",
+      "testCriteria": "The count is 0.",
+      "patterns": [
+        "expire-before-op"
+      ]
+    },
+    {
+      "id": "strat-extend",
+      "title": "Successful renewal extends the lifetime",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Renewal",
+      "derivationTrace": "Strategy: a renewal replaces the expiry with the current time plus the lifetime",
+      "inputExample": "{\"timeToLive\":5,\"operations\":[[\"generate\",\"a\",1],[\"renew\",\"a\",3],[\"count\",7]]}",
+      "description": "The token would expire at 6 without renewal, but the renewal at 3 extends it to 8.",
+      "testCriteria": "The token is still counted at time 7.",
+      "patterns": [
+        "expire-before-op",
+        "renew-extend"
+      ]
+    }
+  ]
+}

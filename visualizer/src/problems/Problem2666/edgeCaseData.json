@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2666",
+  "number": "2666",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Flag-guarded wrapper around fn",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty call",
+    "Later calls",
+    "Argument ignore",
+    "Arguments"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-call",
+      "title": "First call has no arguments",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty call",
+      "derivationTrace": "Requirement: the first call may pass no arguments and still counts as the one allowed call",
+      "inputExample": "{\"calls\":[[]]}",
+      "description": "The flag flips on the first call even when there are no arguments.",
+      "testCriteria": "The first result is the stand-in for an empty call.",
+      "patterns": [
+        "flag-guard",
+        "empty-arguments"
+      ]
+    },
+    {
+      "id": "req-later",
+      "title": "Later calls are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Later calls",
+      "derivationTrace": "Requirement: every call after the first must return nothing and must not run fn",
+      "inputExample": "{\"calls\":[[1,2],[3,4],[]]}",
+      "description": "The second and third calls should not change the result.",
+      "testCriteria": "Calls after the first report undefined, shown as null.",
+      "patterns": [
+        "flag-guard",
+        "single-run"
+      ]
+    },
+    {
+      "id": "strat-args",
+      "title": "Arguments pass through once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Arguments",
+      "derivationTrace": "Strategy: the first call must forward its arguments unchanged",
+      "inputExample": "{\"calls\":[[5,6,7,8]]}",
+      "description": "The wrapper passes all four arguments to the stand-in.",
+      "testCriteria": "The first result reflects the forwarded arguments.",
+      "patterns": [
+        "flag-guard",
+        "argument-forwarding"
+      ]
+    }
+  ]
+}

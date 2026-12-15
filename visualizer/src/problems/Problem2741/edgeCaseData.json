@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2741",
+  "number": "2741",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bitmask DP over used numbers and the last number",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No link",
+    "Chain of divisors",
+    "Single pair",
+    "Order matters"
+  ],
+  "cases": [
+    {
+      "id": "req-no-link",
+      "title": "Numbers that never divide each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No link",
+      "derivationTrace": "Requirement: when no two numbers are linked, no permutation is valid",
+      "inputExample": "{\"nums\": [3, 5]}",
+      "description": "Neither number divides the other, so the count is zero.",
+      "testCriteria": "The answer must be zero and the trace must show no valid transition.",
+      "patterns": [
+        "bitmask-dp"
+      ]
+    },
+    {
+      "id": "req-single-pair",
+      "title": "Exactly two linked numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pair",
+      "derivationTrace": "Requirement: two linked numbers have two valid orders",
+      "inputExample": "{\"nums\": [2, 4]}",
+      "description": "Both orders satisfy the divisibility rule.",
+      "testCriteria": "The answer must be 2.",
+      "patterns": [
+        "bitmask-dp"
+      ]
+    },
+    {
+      "id": "strategy-chain",
+      "title": "A chain of divisors",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain of divisors",
+      "derivationTrace": "Strategy: the DP state records the last number, so long chains are counted step by step",
+      "inputExample": "{\"nums\": [1, 2, 4, 8]}",
+      "description": "Each number divides the next, so many orders pass through the chain.",
+      "testCriteria": "The trace must show the DP states that carry the last number.",
+      "patterns": [
+        "bitmask-dp",
+        "last-state"
+      ]
+    },
+    {
+      "id": "strategy-order",
+      "title": "Order changes which neighbours are checked",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order matters",
+      "derivationTrace": "Strategy: the same set in a different order can be valid or invalid",
+      "inputExample": "{\"nums\": [6, 2, 3]}",
+      "description": "Some arrangements link 6 with both neighbours, others do not.",
+      "testCriteria": "The trace must show at least one valid and one invalid order.",
+      "patterns": [
+        "bitmask-dp",
+        "last-state"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1654",
+  "number": "1654",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BFS over position and last-jump state",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unreachable",
+    "Backward Limit",
+    "Forbidden Wall"
+  ],
+  "cases": [
+    {
+      "id": "req-unreachable",
+      "title": "Every forward move is blocked",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: positions cannot go below zero, so a blocked forward move at zero leaves no path",
+      "inputExample": "{\"forbidden\":[2,4,6],\"a\":2,\"b\":4,\"x\":1}",
+      "description": "From home every forward jump lands on a forbidden position and backward moves are off the line.",
+      "testCriteria": "The answer must be the not-reachable value, not a number of jumps.",
+      "patterns": [
+        "bfs-state",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "st-no-double-back",
+      "title": "Two backward jumps in a row are not allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backward Limit",
+      "derivationTrace": "Strategy: the state records whether the last jump was backward, so the search cannot chain two backward jumps",
+      "inputExample": "{\"forbidden\":[5,9],\"a\":2,\"b\":4,\"x\":8}",
+      "description": "A route that goes back twice can reach a position more cheaply, but it is not legal.",
+      "testCriteria": "The found path must alternate in direction-limited steps; a solver without the flag returns a shorter invalid route.",
+      "patterns": [
+        "bfs-state",
+        "state-flag"
+      ]
+    },
+    {
+      "id": "st-wall",
+      "title": "A forbidden wall forces a detour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forbidden Wall",
+      "derivationTrace": "Strategy: the search must go around a dense run of forbidden positions by backing up",
+      "inputExample": "{\"forbidden\":[3,4,5],\"a\":3,\"b\":1,\"x\":9}",
+      "description": "The forward path is cut at three, so the route must step back before advancing past the wall.",
+      "testCriteria": "The result must respect the blocked run and the cannot-go-negative limit.",
+      "patterns": [
+        "bfs-state",
+        "boundary-case"
+      ]
+    }
+  ]
+}

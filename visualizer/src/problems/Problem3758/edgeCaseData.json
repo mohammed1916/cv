@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3758",
+  "number": "3758",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left-to-right scan with jump",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overlaps",
+    "No words",
+    "Adjacent words",
+    "Skipped letters"
+  ],
+  "cases": [
+    {
+      "id": "strat-consumed-letters",
+      "title": "A word consumed by the jump hides the next word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlaps",
+      "derivationTrace": "Strategy: after a match the cursor jumps past the whole word, so letters inside it are not reconsidered",
+      "inputExample": "\"oneight\"",
+      "description": "The scan matches \"one\" and jumps past it, so the letters that would start \"eight\" are never examined. The solver output is the reference, and this case documents the consequence.",
+      "testCriteria": "Check that the trace jumps three positions after the first match and does not report a second digit from the same letters.",
+      "patterns": [
+        "greedy-scan",
+        "jump-past-match"
+      ]
+    },
+    {
+      "id": "strat-overlap-prefix",
+      "title": "A word that starts inside another word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlaps",
+      "derivationTrace": "Strategy: \"two\" and \"one\" share letters with \"twone\", so the first match decides what remains",
+      "inputExample": "\"twone\"",
+      "description": "The scan matches \"two\" first. The letters after it are read on their own, so the decision at the first position controls the output.",
+      "testCriteria": "Confirm the digits follow the left-to-right jump rule, with one character skipped when no word starts at the cursor.",
+      "patterns": [
+        "greedy-scan",
+        "overlap-decision"
+      ]
+    },
+    {
+      "id": "req-no-digit-words",
+      "title": "Text with no digit word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No words",
+      "derivationTrace": "Requirement: the input may contain no digit words at all",
+      "inputExample": "\"hello\"",
+      "description": "Every position is skipped, so the digit list stays empty.",
+      "testCriteria": "Each step should be a skip, and the final result should be empty.",
+      "patterns": [
+        "skip-scan",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "req-adjacent-words",
+      "title": "Several words with no gap between them",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent words",
+      "derivationTrace": "Requirement: consecutive digit words may touch",
+      "inputExample": "\"onetwothree\"",
+      "description": "Each match ends exactly where the next word starts, so the jump lands on the next match without a skipped character.",
+      "testCriteria": "Every jump should be followed directly by another match.",
+      "patterns": [
+        "greedy-scan",
+        "jump-past-match"
+      ]
+    },
+    {
+      "id": "req-letters-around-word",
+      "title": "Unrelated letters before and after a word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Skipped letters",
+      "derivationTrace": "Requirement: unrelated letters can surround a digit word",
+      "inputExample": "\"xzeroy\"",
+      "description": "The scan skips the unrelated letter at the start, matches the word, and then skips the trailing letter.",
+      "testCriteria": "The skip frames should mark the unrelated letters, and one digit should be produced.",
+      "patterns": [
+        "skip-scan",
+        "greedy-scan"
+      ]
+    }
+  ]
+}

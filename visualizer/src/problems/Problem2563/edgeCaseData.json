@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2563",
+  "number": "2563",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted two pointers at most counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Negatives",
+    "Duplicates",
+    "Boundary sums"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single number has no pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: nums can hold one value",
+      "inputExample": "{\"nums\":[0],\"lower\":0,\"upper\":0}",
+      "description": "A pair needs two distinct indices.",
+      "testCriteria": "The count must be zero.",
+      "patterns": [
+        "two-pointers",
+        "counting"
+      ]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative values and a shifted range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: values and bounds can be negative",
+      "inputExample": "{\"nums\":[-3,-1,2,4],\"lower\":-2,\"upper\":3}",
+      "description": "Negative sums must be counted in the same range logic.",
+      "testCriteria": "The solver must treat the bounds inclusively.",
+      "patterns": [
+        "two-pointers",
+        "counting"
+      ]
+    },
+    {
+      "id": "main-duplicates",
+      "title": "All values equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: count index pairs, not distinct values",
+      "inputExample": "{\"nums\":[0,0,0,0],\"lower\":0,\"upper\":0}",
+      "description": "Every index pair qualifies, so the count depends on how indices are counted.",
+      "testCriteria": "The solver must count all index pairs.",
+      "patterns": [
+        "two-pointers",
+        "counting"
+      ]
+    },
+    {
+      "id": "main-boundary-sums",
+      "title": "Sums exactly on the bounds",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary sums",
+      "derivationTrace": "Strategy: the at-most counts must include pairs whose sum equals each bound",
+      "inputExample": "{\"nums\":[5,-5,5,-5],\"lower\":-1,\"upper\":1}",
+      "description": "Some pair sums sit exactly on the lower or upper limit.",
+      "testCriteria": "Inclusive bounds must be respected at both ends.",
+      "patterns": [
+        "two-pointers",
+        "counting"
+      ]
+    }
+  ]
+}

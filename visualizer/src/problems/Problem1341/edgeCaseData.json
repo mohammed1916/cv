@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1341",
+  "number": "1341",
+  "approaches": [
+    { "id": "main", "name": "Two grouped queries: most active user, then best February movie", "isMain": true }
+  ],
+  "tags": ["User Tie", "Date Window", "Title Tie", "Single Row"],
+  "cases": [
+    {
+      "id": "req-user-name-tie",
+      "title": "Two users with the same rating count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "User Tie",
+      "derivationTrace": "Requirement: the most active user may be tied on count, so the name must break the tie in ascending order",
+      "inputExample": "{\"movies\":[{\"movie_id\":1,\"title\":\"Harbor Lights\"}],\"users\":[{\"user_id\":1,\"name\":\"Zed\"},{\"user_id\":2,\"name\":\"Amy\"}],\"ratings\":[{\"movie_id\":1,\"user_id\":1,\"rating\":4,\"created_at\":\"2020-01-05\"},{\"movie_id\":1,\"user_id\":2,\"rating\":3,\"created_at\":\"2020-01-06\"}]}",
+      "description": "Both users rated one movie, so the count is tied and the alphabetical name decides the first result row.",
+      "testCriteria": "The first result row is Amy, the name that sorts first, and the second row is the February movie.",
+      "patterns": ["group-count", "sort-tie-break"]
+    },
+    {
+      "id": "strategy-february-window",
+      "title": "Ratings just outside February are excluded",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Date Window",
+      "derivationTrace": "Strategy: the February filter is a half-open window from the first day to before the first of March, so the last day of February is in and March is out",
+      "inputExample": "{\"movies\":[{\"movie_id\":2,\"title\":\"Glass Orchard\"},{\"movie_id\":3,\"title\":\"Night Ferry\"}],\"users\":[{\"user_id\":3,\"name\":\"Lena\"},{\"user_id\":4,\"name\":\"Omar\"}],\"ratings\":[{\"movie_id\":2,\"user_id\":3,\"rating\":5,\"created_at\":\"2020-02-29\"},{\"movie_id\":3,\"user_id\":3,\"rating\":5,\"created_at\":\"2020-03-01\"},{\"movie_id\":3,\"user_id\":4,\"rating\":1,\"created_at\":\"2020-02-10\"}]}",
+      "description": "A five-star rating on the last day of February should count, while a five-star rating on the first of March should not affect the February average.",
+      "testCriteria": "Glass Orchard is the February winner, and the March rating does not raise Night Ferry.",
+      "patterns": ["date-window", "half-open-range"]
+    },
+    {
+      "id": "strategy-title-tie",
+      "title": "Movies tied on February average",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Title Tie",
+      "derivationTrace": "Strategy: the best movie is the highest February average, and equal averages are broken by title in ascending order",
+      "inputExample": "{\"movies\":[{\"movie_id\":5,\"title\":\"Tidewater\"},{\"movie_id\":6,\"title\":\"Amber Road\"}],\"users\":[{\"user_id\":5,\"name\":\"Ivy\"}],\"ratings\":[{\"movie_id\":5,\"user_id\":5,\"rating\":4,\"created_at\":\"2020-02-03\"},{\"movie_id\":6,\"user_id\":5,\"rating\":4,\"created_at\":\"2020-02-04\"}]}",
+      "description": "Both February averages are four, so the title that sorts first must be the second result.",
+      "testCriteria": "The second result is Amber Road.",
+      "patterns": ["sort-tie-break", "average-per-group"]
+    },
+    {
+      "id": "req-single-user-single-movie",
+      "title": "Smallest possible sample",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: the sample may contain one user, one movie and one rating, and each query still needs a row",
+      "inputExample": "{\"movies\":[{\"movie_id\":7,\"title\":\"Cedar Notes\"}],\"users\":[{\"user_id\":6,\"name\":\"Ruth\"}],\"ratings\":[{\"movie_id\":7,\"user_id\":6,\"rating\":2,\"created_at\":\"2020-02-14\"}]}",
+      "description": "The only user and the only February movie are both the single row in the data.",
+      "testCriteria": "The results are Ruth and Cedar Notes, in that order.",
+      "patterns": ["boundary-size", "group-count"]
+    }
+  ]
+}

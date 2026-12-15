@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3583",
+  "number": "3583",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count pairs around each middle value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Middle value",
+    "Minimum length",
+    "Out of range double"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "Three entries",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: the array needs three entries, so the only possible middle is the center element",
+      "inputExample": "{\"nums\":[1,2,4]}",
+      "description": "The shortest allowed array, where one middle value is available.",
+      "testCriteria": "The solver should count only the single possible triplet, if any.",
+      "patterns": [
+        "middle-element-count",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strategy-zeros",
+      "title": "Zeros as middle values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: the double of zero is zero, so zeros on both sides can be paired across the middle",
+      "inputExample": "{\"nums\":[0,0,0,0]}",
+      "description": "Every value is zero, so the left and right counts for each middle are large.",
+      "testCriteria": "The solver should count combinations with repeated zero values.",
+      "patterns": [
+        "middle-element-count",
+        "hash-count-left-right"
+      ]
+    },
+    {
+      "id": "strategy-middle-value",
+      "title": "Middle value with counts on both sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle value",
+      "derivationTrace": "Strategy: for each middle value the solver counts twice-values to its left and to its right, then multiplies",
+      "inputExample": "{\"nums\":[2,4,2,8,4,4]}",
+      "description": "A middle value that appears again, so counts on both sides are non-trivial.",
+      "testCriteria": "The solver should multiply the left and right counts for each middle.",
+      "patterns": [
+        "middle-element-count",
+        "hash-count-left-right"
+      ]
+    },
+    {
+      "id": "strategy-out-of-range",
+      "title": "Doubling beyond the value range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Out of range double",
+      "derivationTrace": "Strategy: a middle value whose double is beyond any value in the array has no partners",
+      "inputExample": "{\"nums\":[50,100,30,60]}",
+      "description": "The double of a large middle value does not appear in the array at all.",
+      "testCriteria": "The solver should report zero for middles whose double is absent.",
+      "patterns": [
+        "middle-element-count",
+        "hash-count-left-right"
+      ]
+    }
+  ]
+}

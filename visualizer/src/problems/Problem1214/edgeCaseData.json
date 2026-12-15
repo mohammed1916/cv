@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1214",
+  "number": "1214",
+  "approaches": [
+    { "id": "main", "name": "Inorder walks with two pointers", "isMain": true }
+  ],
+  "tags": ["Single node", "Same node", "Gaps", "Negative"],
+  "cases": [
+    {
+      "id": "req-single-nodes",
+      "title": "Two one-node trees",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: each tree has at least one node, so the smallest input is two single values",
+      "inputExample": "{\"root1\":[5],\"root2\":[3],\"target\":8}",
+      "description": "Each tree contributes exactly one value, so the answer depends on that single pair.",
+      "testCriteria": "The solver must return true, because 5 and 3 sum to the target.",
+      "patterns": ["inorder-walk", "two-pointers"]
+    },
+    {
+      "id": "strat-same-value-twice",
+      "title": "A value cannot pair with itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same node",
+      "derivationTrace": "Strategy: two pointers move across two separate sorted lists, so the value 3 from one tree must not be reused",
+      "inputExample": "{\"root1\":[3],\"root2\":[9],\"target\":6}",
+      "description": "Doubling 3 would give 6, but there is only one 3 and it lives in the first tree. The pair must take one element from each tree.",
+      "testCriteria": "The result must be false, and the pointers must not start from the same list.",
+      "patterns": ["two-pointers", "one-per-tree"]
+    },
+    {
+      "id": "strat-gaps-and-negatives",
+      "title": "Null gaps and negative values in an unbalanced tree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gaps",
+      "derivationTrace": "Strategy: the inorder walk must skip null children and keep negative values in the right order",
+      "inputExample": "{\"root1\":[4,2,null,-1],\"root2\":[3,null,6],\"target\":2}",
+      "description": "The first tree is a left-leaning chain with a negative value at the bottom. The inorder list has to follow the true sorted order, not the level order.",
+      "testCriteria": "The solver's sorted lists must come from an inorder walk, and the pair found must be -1 and 3 for a true result.",
+      "patterns": ["inorder-walk", "two-pointers", "null-children"]
+    }
+  ]
+}

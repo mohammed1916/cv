@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1372",
+  "number": "1372",
+  "approaches": [
+    { "id": "two-runs-bottom-up", "name": "Two runs per node, bottom-up", "isMain": true }
+  ],
+  "tags": ["Single Node", "Straight Chain", "Alternating Turns", "Branching"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A lone node has no edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a path needs at least one edge, so a one-node tree must report zero",
+      "inputExample": "{\"tree\":[7]}",
+      "description": "The smallest tree. Both runs are zero, so the best value must stay at its starting value.",
+      "testCriteria": "The answer must report no edges, since there is no second node to step to.",
+      "patterns": ["tree-dp", "bottom-up"]
+    },
+    {
+      "id": "req-straight-chain",
+      "title": "A straight chain cannot zigzag",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Straight Chain",
+      "derivationTrace": "Requirement: a zigzag must switch direction, so a chain that always goes one way has a run of one edge at most",
+      "inputExample": "{\"tree\":[1,null,2,null,3]}",
+      "description": "Every node has only a right child. The run that starts right is one step and the run that starts left is absent.",
+      "testCriteria": "The answer must stay at the one-direction run length, not the full chain length.",
+      "patterns": ["tree-dp", "zigzag-run"]
+    },
+    {
+      "id": "str-alternating",
+      "title": "A path that turns at every node",
+      "origin": "strategy",
+      "approach": "two-runs-bottom-up",
+      "tag": "Alternating Turns",
+      "derivationTrace": "Strategy: each node combines its left run with the right run of its child, so a turn at each level must be counted by the alternation",
+      "inputExample": "{\"tree\":[1,null,2,3,null,null,4]}",
+      "description": "The path goes right, then left, then right. The combined runs must chain across three levels rather than stop at the first turn.",
+      "testCriteria": "The answer equals the number of edges in the full alternating path, which is more than one.",
+      "patterns": ["tree-dp", "zigzag-run"]
+    },
+    {
+      "id": "str-branching",
+      "title": "The best zigzag starts in a side branch",
+      "origin": "strategy",
+      "approach": "two-runs-bottom-up",
+      "tag": "Branching",
+      "derivationTrace": "Strategy: best is updated at every node, so a zigzag inside a subtree must beat the root's own runs",
+      "inputExample": "{\"tree\":[5,3,8,null,2,9,null,null,null,4]}",
+      "description": "The root has short runs, but a node lower down has a longer alternating path. The best must be taken over all nodes, not only the root.",
+      "testCriteria": "The answer is the maximum run found at any node, including nodes that are not the root.",
+      "patterns": ["tree-dp", "global-best"]
+    }
+  ]
+}

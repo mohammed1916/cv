@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1869",
+  "number": "1869",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single pass run-length maxima",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal Runs",
+    "Single Bit",
+    "Alternating"
+  ],
+  "cases": [
+    {
+      "id": "req-equal-maxima",
+      "title": "Equal longest runs give the negative answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Runs",
+      "derivationTrace": "Requirement: strict comparison",
+      "inputExample": "\"001011\"",
+      "description": "Both bit values reach the same longest run, so the strict comparison must fail.",
+      "testCriteria": "The result must be false, because equality does not make ones strictly longer.",
+      "patterns": [
+        "run-length-scan"
+      ]
+    },
+    {
+      "id": "strat-alternating",
+      "title": "Alternating bits keep all runs at one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Restart run at each change",
+      "inputExample": "\"0101010\"",
+      "description": "Every run has length one, so both maxima are equal.",
+      "testCriteria": "The result must be false, showing the scan resets on every change.",
+      "patterns": [
+        "run-length-scan"
+      ]
+    },
+    {
+      "id": "strat-single-bit",
+      "title": "A lone one bit beats the absent zero run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Bit",
+      "derivationTrace": "Missing bit contributes zero",
+      "inputExample": "\"1\"",
+      "description": "With a single one and no zero, the zero run is zero and the one run is strictly larger.",
+      "testCriteria": "The result must be true, showing the absent zero run counts as zero.",
+      "patterns": [
+        "run-length-scan"
+      ]
+    }
+  ]
+}

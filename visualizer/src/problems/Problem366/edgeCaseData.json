@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem366",
+  "number": "366",
+  "approaches": [
+    { "id": "main", "name": "Post-order height grouping", "isMain": true }
+  ],
+  "tags": ["Single node", "Missing parent", "Taller side", "Complete tree"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A lone root is removed in the first round",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a root with no children is a leaf, so it is removed in round one",
+      "inputExample": "[7]",
+      "description": "The tree has one node, which is a leaf from the start.",
+      "testCriteria": "The answer is one round holding just 7.",
+      "patterns": ["post-order-height", "round-by-height"]
+    },
+    {
+      "id": "req-missing-parent",
+      "title": "Nodes under a missing parent are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing parent",
+      "derivationTrace": "Requirement: a null marks an absent node, so the values stored beneath it do not belong to the tree",
+      "inputExample": "[1,null,2,5,6]",
+      "description": "The root's left child is null, so the values at its child slots are not part of the tree. Only 1 and 2 remain.",
+      "testCriteria": "The answer is round one holding 2, then round two holding 1.",
+      "patterns": ["post-order-height", "round-by-height"]
+    },
+    {
+      "id": "strat-taller-side",
+      "title": "A node waits for its taller side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Taller side",
+      "derivationTrace": "Strategy: a node's round is one more than its taller child's round, so the deeper branch sets the timing",
+      "inputExample": "[1,2,3,4,null,null,null,8]",
+      "description": "The left branch is three levels deep and the right branch is a single leaf. The root must wait for the deep branch.",
+      "testCriteria": "The rounds are 8 and 3 in round one, 4 in round two, 2 in round three, and 1 in round four.",
+      "patterns": ["post-order-height", "round-by-height"]
+    },
+    {
+      "id": "strat-complete-tree",
+      "title": "A complete tree removes two layers of leaves early",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Complete tree",
+      "derivationTrace": "Strategy: in a balanced tree each round removes one whole level, which checks that the grouping follows height",
+      "inputExample": "[1,2,3,4,5,6,7]",
+      "description": "Leaves at the bottom form round one, the middle nodes form round two, and the root is last.",
+      "testCriteria": "The rounds are 4, 5, 6, 7; then 2, 3; then 1.",
+      "patterns": ["post-order-height", "round-by-height"]
+    }
+  ]
+}

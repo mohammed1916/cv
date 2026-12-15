@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3118",
+  "number": "3118",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Window aggregate joined to users with date filters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No purchase",
+    "Same date",
+    "Membership ties",
+    "Null join"
+  ],
+  "cases": [
+    {
+      "id": "req-no-purchase",
+      "title": "A user with no purchases",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No purchase",
+      "derivationTrace": "Requirement: every user row should be considered, even without a purchase",
+      "inputExample": "{\"Users\":[{\"user_id\":1,\"membership\":\"VIP\"},{\"user_id\":2,\"membership\":\"Standard\"}],\"Purchases\":[{\"user_id\":1,\"purchase_date\":\"2026-01-02\",\"amount_spend\":10}]}",
+      "description": "The second user has no purchases and must still be handled as a row of the result.",
+      "testCriteria": "The output must include the user with a null or zero aggregate, as the statement rules define.",
+      "patterns": [
+        "sql-join",
+        "outer-join"
+      ]
+    },
+    {
+      "id": "req-same-date",
+      "title": "Two purchases on the same date",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same date",
+      "derivationTrace": "Requirement: aggregates must combine rows on the same date rather than keep only one",
+      "inputExample": "{\"Users\":[{\"user_id\":3,\"membership\":\"Premium\"}],\"Purchases\":[{\"user_id\":3,\"purchase_date\":\"2026-02-06\",\"amount_spend\":4},{\"user_id\":3,\"purchase_date\":\"2026-02-06\",\"amount_spend\":9}]}",
+      "description": "Two rows for the same user and date must both contribute to the total.",
+      "testCriteria": "The sum for that date must include both amounts.",
+      "patterns": [
+        "sql-aggregate",
+        "same-group"
+      ]
+    },
+    {
+      "id": "req-tier-ties",
+      "title": "Users with the same membership",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Membership ties",
+      "derivationTrace": "Requirement: membership grouping must keep all users in a tier",
+      "inputExample": "{\"Users\":[{\"user_id\":4,\"membership\":\"Standard\"},{\"user_id\":5,\"membership\":\"Standard\"}],\"Purchases\":[{\"user_id\":4,\"purchase_date\":\"2026-03-01\",\"amount_spend\":2},{\"user_id\":5,\"purchase_date\":\"2026-03-01\",\"amount_spend\":5}]}",
+      "description": "Two users in one tier must be grouped together, not overwritten.",
+      "testCriteria": "The tier result must reflect both users.",
+      "patterns": [
+        "sql-group",
+        "tier-grouping"
+      ]
+    },
+    {
+      "id": "str-join",
+      "title": "Join purchases to users before grouping",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Null join",
+      "derivationTrace": "Strategy: join on user_id first, then group, so each purchase keeps its membership",
+      "inputExample": "{\"Users\":[{\"user_id\":6,\"membership\":\"VIP\"}],\"Purchases\":[{\"user_id\":7,\"purchase_date\":\"2026-04-03\",\"amount_spend\":8},{\"user_id\":6,\"purchase_date\":\"2026-04-03\",\"amount_spend\":1}]}",
+      "description": "A purchase with no matching user must not appear under any tier.",
+      "testCriteria": "The trace must show the unmatched purchase dropped at the join.",
+      "patterns": [
+        "sql-join",
+        "join-before-group"
+      ]
+    }
+  ]
+}

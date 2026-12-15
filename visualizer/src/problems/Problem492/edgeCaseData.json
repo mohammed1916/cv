@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem492",
+  "number": "492",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Descend from square root",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Square root",
+    "Divisors",
+    "Closest pair"
+  ],
+  "cases": [
+    {
+      "id": "req-square-area",
+      "title": "Square area gives equal sides",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Square root",
+      "derivationTrace": "Requirement: when the area is a perfect square the closest pair is equal sides",
+      "inputExample": "36",
+      "description": "The width starts at the integer square root, which is already the answer here.",
+      "testCriteria": "The result is 6 and 6 with a difference of zero.",
+      "patterns": [
+        "sqrt-start",
+        "closest-pair"
+      ]
+    },
+    {
+      "id": "req-prime-area",
+      "title": "Prime area forces width one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisors",
+      "derivationTrace": "Requirement: a prime has only the pair one and itself as divisors",
+      "inputExample": "13",
+      "description": "Walking down from the square root finds only width one.",
+      "testCriteria": "The result is 13 and 1, and the trace reaches width one without any earlier divisor.",
+      "patterns": [
+        "divisor-scan",
+        "sqrt-start"
+      ]
+    },
+    {
+      "id": "req-unit-area",
+      "title": "Smallest area",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisors",
+      "derivationTrace": "Requirement: the area can be one",
+      "inputExample": "1",
+      "description": "The only rectangle is one by one.",
+      "testCriteria": "The result is 1 and 1.",
+      "patterns": [
+        "sqrt-start"
+      ]
+    },
+    {
+      "id": "str-first-divisor",
+      "title": "First divisor found is the closest pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Closest pair",
+      "derivationTrace": "Strategy: the first width below the root that divides the area gives the smallest gap",
+      "inputExample": "30",
+      "description": "Descending from the square root reaches the first divisor pair, which must be the closest one.",
+      "testCriteria": "The width moves down past non-divisors and stops at the first one that divides the area.",
+      "patterns": [
+        "divisor-scan",
+        "closest-pair"
+      ]
+    }
+  ]
+}

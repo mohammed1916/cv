@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1799",
+  "number": "1799",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mask DP over used values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single pair",
+    "Equal values",
+    "Shared factors"
+  ],
+  "cases": [
+    {
+      "id": "req-one-pair",
+      "title": "Only one pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pair",
+      "derivationTrace": "Requirement: with two values there is one choice and one operation",
+      "inputExample": "{\"nums\":[6,4]}",
+      "description": "The only pairing is the whole array.",
+      "testCriteria": "The score is gcd times one.",
+      "patterns": [
+        "bitmask-dp",
+        "pair-choice"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal values share one pair GCD",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: equal values have a GCD equal to the value itself",
+      "inputExample": "{\"nums\":[3,3,3,3]}",
+      "description": "Every pairing gives the same GCD, so the answer depends only on operation order.",
+      "testCriteria": "All pairings give the same score.",
+      "patterns": [
+        "bitmask-dp"
+      ]
+    },
+    {
+      "id": "strat-shared",
+      "title": "Pairings compete over shared factors",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared factors",
+      "derivationTrace": "Strategy: the mask DP must compare pairings that share a factor",
+      "inputExample": "{\"nums\":[2,4,6,8]}",
+      "description": "Values share the factor two, so pairing choices change which GCDs appear.",
+      "testCriteria": "The solver chooses the pairing with the greatest weighted sum.",
+      "patterns": [
+        "bitmask-dp",
+        "pair-choice"
+      ]
+    }
+  ]
+}

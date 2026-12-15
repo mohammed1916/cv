@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2403",
+  "number": "2403",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bitmask DP over killed sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Monster",
+    "Equal Powers",
+    "Ordering Matters"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One monster",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Monster",
+      "derivationTrace": "Requirement: the growth rate starts at one, so one monster takes its power in days",
+      "inputExample": "[7]",
+      "description": "With one monster, the only order is the one given.",
+      "testCriteria": "The answer equals ceil of the power divided by one.",
+      "patterns": [
+        "bitmask-dp",
+        "ceil-division"
+      ]
+    },
+    {
+      "id": "str-equal",
+      "title": "Equal powers in every order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Powers",
+      "derivationTrace": "Strategy: when powers match, the order does not change the total, which tests the DP merges",
+      "inputExample": "[5,5,5]",
+      "description": "All orders give the same time, so the DP should return one value across states.",
+      "testCriteria": "The result is the same for every order.",
+      "patterns": [
+        "bitmask-dp",
+        "subset-dp"
+      ]
+    },
+    {
+      "id": "str-order",
+      "title": "A large monster first versus last",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering Matters",
+      "derivationTrace": "Strategy: the growth rate rises with each kill, so killing the strong monster later can be better",
+      "inputExample": "[60,1,1,1]",
+      "description": "Killing the strongest monster after the weak ones lowers the days spent on it.",
+      "testCriteria": "The DP must choose the order that minimises the total days.",
+      "patterns": [
+        "bitmask-dp",
+        "ceil-division"
+      ]
+    }
+  ]
+}

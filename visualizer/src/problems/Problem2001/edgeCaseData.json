@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2001",
+  "number": "2001",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reduce each ratio by gcd and count matches",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Hash Map",
+    "GCD",
+    "Ratio",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-single-rectangle",
+      "title": "Only one rectangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ratio",
+      "derivationTrace": "Requirement: a pair needs two rectangles, so one rectangle gives zero pairs",
+      "inputExample": "[[4,6]]",
+      "description": "With one entry there is nothing to pair with.",
+      "testCriteria": "The count is zero.",
+      "patterns": [
+        "pair-counting"
+      ]
+    },
+    {
+      "id": "req-ratio-not-size",
+      "title": "Same ratio, different sizes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ratio",
+      "derivationTrace": "Requirement: interchangeable means equal ratio, not equal size",
+      "inputExample": "[[2,4],[4,8],[1,2]]",
+      "description": "All three share a 1 to 2 ratio at different scales, so they all pair.",
+      "testCriteria": "Pairs come from the reduced ratio, not from the raw sizes.",
+      "patterns": [
+        "reduce-ratio-key",
+        "pair-counting"
+      ]
+    },
+    {
+      "id": "main-reduced-form",
+      "title": "Reduced forms match across orientations",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "GCD",
+      "derivationTrace": "Strategy: the reduced ratio is the key, so 2 to 3 and 3 to 2 must stay different",
+      "inputExample": "[[6,9],[2,3],[4,6],[9,6]]",
+      "description": "Some ratios match only after reduction, and a flipped ratio must not match.",
+      "testCriteria": "The visual must show each reduced key and the count of earlier matches.",
+      "patterns": [
+        "reduce-ratio-key",
+        "gcd-normalize"
+      ]
+    },
+    {
+      "id": "req-large-values",
+      "title": "Large side lengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hash Map",
+      "derivationTrace": "Requirement: sides can be as large as 100000, so reduction must be exact",
+      "inputExample": "[[100000,1],[1,100000],[100000,100000]]",
+      "description": "Large values test that the gcd reduction keeps the key exact.",
+      "testCriteria": "The count must reflect exact ratio equality.",
+      "patterns": [
+        "reduce-ratio-key"
+      ]
+    }
+  ]
+}

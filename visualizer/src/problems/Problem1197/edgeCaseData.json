@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1197",
+  "number": "1197",
+  "approaches": [
+    { "id": "main", "name": "Breadth-first on a window", "isMain": true }
+  ],
+  "tags": ["Origin", "Parity", "Negative Target", "Window Edge"],
+  "cases": [
+    {
+      "id": "req-origin",
+      "title": "The start is already the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Origin",
+      "derivationTrace": "Requirement: zero moves are needed when the knight starts on the target square",
+      "inputExample": "{\"x\":0,\"y\":0}",
+      "description": "The search pops the origin immediately, so no knight move is ever expanded.",
+      "testCriteria": "The trace should stop on the first pop, with no moves expanded.",
+      "patterns": ["bfs-shortest-path", "start-equals-target"]
+    },
+    {
+      "id": "req-parity",
+      "title": "Odd coordinate sums need an odd move count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: each knight move changes the sum of the coordinates by an odd amount, so the parity of x plus y fixes the parity of the answer",
+      "inputExample": "{\"x\":1,\"y\":0}",
+      "description": "The target has an odd coordinate sum, so the answer cannot be even. A one-move guess is ruled out by the same parity argument.",
+      "testCriteria": "The answer must be odd and greater than one, which the BFS distance must confirm.",
+      "patterns": ["parity-argument", "bfs-shortest-path"]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative targets reach the same answer by symmetry",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Target",
+      "derivationTrace": "Requirement: the board is symmetric, so a target in the negative quadrant must be reached through the same window",
+      "inputExample": "{\"x\":-2,\"y\":-1}",
+      "description": "The target is exactly one knight move away, but both coordinates are negative. The window must extend below zero.",
+      "testCriteria": "The answer must be a single move. A window that only covers non-negative coordinates would miss the target.",
+      "patterns": ["bfs-shortest-path", "symmetry-window"]
+    },
+    {
+      "id": "strat-window-edge",
+      "title": "The window must reach beyond the far target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window Edge",
+      "derivationTrace": "Strategy: the window extends two cells past the larger of |x| and |y|, so a route that overshoots the target still stays inside",
+      "inputExample": "{\"x\":12,\"y\":-12}",
+      "description": "A diagonal target at the edge of the allowed range. Routes often need to swing past the target before coming back, which the margin allows.",
+      "testCriteria": "The answer must be found inside the window. Shrinking the margin to the target's maximum coordinate would miss shorter routes.",
+      "patterns": ["bfs-bounded-window", "ring-expansion"]
+    }
+  ]
+}

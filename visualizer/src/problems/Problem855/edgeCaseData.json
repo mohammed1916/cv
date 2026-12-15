@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem855",
+  "number": "855",
+  "approaches": [
+    { "id": "main", "name": "Seat at the widest gap, preferring the left", "isMain": true }
+  ],
+  "tags": ["Empty room", "Ends", "Leave"],
+  "cases": [
+    {
+      "id": "req-first-student",
+      "title": "The first student takes seat 0",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty room",
+      "derivationTrace": "Requirement: with nobody seated, every seat is equally good, so the leftmost is chosen",
+      "inputExample": "{\"n\":10,\"ops\":[[\"seat\"]]}",
+      "description": "The room is empty, so the first arrival takes the first seat.",
+      "testCriteria": "The seated index is 0.",
+      "patterns": ["farthest-seat", "tie-breaking"]
+    },
+    {
+      "id": "req-end-seat",
+      "title": "The next student takes the far end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ends",
+      "derivationTrace": "Requirement: the seat at either end is counted as a gap with only one neighbour",
+      "inputExample": "{\"n\":10,\"ops\":[[\"seat\"],[\"seat\"]]}",
+      "description": "After seat 0 is taken, the farthest seat is the last one, which has no neighbour on its right.",
+      "testCriteria": "The second seated index is 9.",
+      "patterns": ["farthest-seat", "boundary-gap"]
+    },
+    {
+      "id": "strat-leave-reopens-gap",
+      "title": "A leaving student reopens a gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leave",
+      "derivationTrace": "Strategy: after a leave, the sorted list of seated indices changes, so the next pick must be recomputed",
+      "inputExample": "{\"n\":6,\"ops\":[[\"seat\"],[\"seat\"],[\"seat\"],[\"leave\",5],[\"seat\"]]}",
+      "description": "Seats 0, 5 and 2 are taken, then seat 5 is vacated. The last arrival must pick from the updated room rather than reuse the earlier choice.",
+      "testCriteria": "The final seated index is 5, because the right end is now the widest gap.",
+      "patterns": ["farthest-seat", "dynamic-seat-set"]
+    }
+  ]
+}

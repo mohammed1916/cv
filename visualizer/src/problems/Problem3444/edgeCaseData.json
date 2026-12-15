@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3444",
+  "number": "3444",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bitmask DP over targets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One target",
+    "Already a multiple",
+    "Shared lcm",
+    "Repeated target"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "One target, one number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One target",
+      "derivationTrace": "Requirement: every target needs a multiple among the numbers",
+      "inputExample": "{\"nums\":[5],\"target\":[8]}",
+      "description": "A single number must be raised until it is a multiple of the single target.",
+      "testCriteria": "The visual must show the raise from the number to the next multiple.",
+      "patterns": [
+        "bitmask-cover",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Number already a multiple",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already a multiple",
+      "derivationTrace": "Requirement: when a number is already a multiple of a target it costs nothing for that target",
+      "inputExample": "{\"nums\":[6,4],\"target\":[6]}",
+      "description": "The first number is already a multiple of the target, so its cost is zero.",
+      "testCriteria": "The visual must show zero cost for the already-multiple number.",
+      "patterns": [
+        "bitmask-cover",
+        "zero-cost"
+      ]
+    },
+    {
+      "id": "strat-lcm",
+      "title": "One number covers two targets",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared lcm",
+      "derivationTrace": "Strategy: a number covers a subset of targets by rising to a multiple of their lcm",
+      "inputExample": "{\"nums\":[5,9],\"target\":[4,6]}",
+      "description": "Covering both targets with one number needs a multiple of their lcm. The visual must show that lcm and the cost.",
+      "testCriteria": "The visual must show the lcm of the covered subset and the cost of raising to it.",
+      "patterns": [
+        "bitmask-cover",
+        "lcm-subset"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Repeated target entries",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated target",
+      "derivationTrace": "Strategy: each target entry is a separate requirement, so repeats still need coverage",
+      "inputExample": "{\"nums\":[7,3,10],\"target\":[2,2,3]}",
+      "description": "The repeated 2 must be covered as its own bit, and the mask has to track both copies.",
+      "testCriteria": "The visual must show each target entry as its own bit in the mask.",
+      "patterns": [
+        "bitmask-cover",
+        "lcm-subset"
+      ]
+    }
+  ]
+}

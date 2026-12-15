@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2347",
+  "number": "2347",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Check flush first, then count the largest rank group",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Flush",
+    "Three of a Kind",
+    "High Card"
+  ],
+  "cases": [
+    {
+      "id": "strat-flush-first",
+      "title": "Flush beats repeated ranks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flush",
+      "derivationTrace": "Strategy: test the suit first, since a flush outranks any count of equal ranks",
+      "inputExample": "{\"ranks\":[3,3,3,3,3],\"suits\":[\"a\",\"a\",\"a\",\"a\",\"a\"]}",
+      "description": "All five cards share a suit and all share a rank, so the flush check must come before the count check.",
+      "testCriteria": "The result should be a flush, not three of a kind.",
+      "patterns": [
+        "flush-first",
+        "priority-order"
+      ]
+    },
+    {
+      "id": "req-five-same-rank",
+      "title": "Five equal ranks in mixed suits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Three of a Kind",
+      "derivationTrace": "Requirement: any group of at least three equal ranks is at least three of a kind",
+      "inputExample": "{\"ranks\":[5,5,5,5,5],\"suits\":[\"a\",\"b\",\"c\",\"d\",\"a\"]}",
+      "description": "Five cards of the same rank cannot be a flush with four suits, so the count rule decides.",
+      "testCriteria": "The result should be at least three of a kind.",
+      "patterns": [
+        "rank-count",
+        "group-size"
+      ]
+    },
+    {
+      "id": "strat-high-card",
+      "title": "Five different ranks and suits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "High Card",
+      "derivationTrace": "Strategy: if no suit repeats the whole hand and no rank repeats, the fallback is high card",
+      "inputExample": "{\"ranks\":[1,4,7,9,12],\"suits\":[\"a\",\"b\",\"c\",\"d\",\"a\"]}",
+      "description": "Ranks are all distinct and suits are not all equal, so the largest group is one card.",
+      "testCriteria": "The result should be high card.",
+      "patterns": [
+        "rank-count",
+        "fallback-case"
+      ]
+    }
+  ]
+}

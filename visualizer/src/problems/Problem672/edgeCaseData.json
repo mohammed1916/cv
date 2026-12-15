@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem672",
+  "number": "672",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "State enumeration",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero presses",
+    "Single bulb",
+    "Button set",
+    "Repeated presses"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "No presses leaves the start state",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero presses",
+      "derivationTrace": "Requirement: exactly zero presses means the bulbs are unchanged",
+      "inputExample": "{\"n\":3,\"presses\":0}",
+      "description": "Without presses the only reachable state is the starting one.",
+      "testCriteria": "The solver counts one distinct state.",
+      "patterns": [
+        "state-enumeration"
+      ]
+    },
+    {
+      "id": "req-one-bulb",
+      "title": "One bulb only has two states",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bulb",
+      "derivationTrace": "Requirement: with n = 1 the buttons can only toggle that bulb",
+      "inputExample": "{\"n\":1,\"presses\":2}",
+      "description": "The bulb can be on or off, so at most two states are possible.",
+      "testCriteria": "The solver counts two states, not four button combinations.",
+      "patterns": [
+        "state-enumeration",
+        "periodicity"
+      ]
+    },
+    {
+      "id": "str-buttons",
+      "title": "Four buttons give four states after one press",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Button set",
+      "derivationTrace": "Strategy: each button produces a different state, so distinct states are counted, not button sequences",
+      "inputExample": "{\"n\":4,\"presses\":1}",
+      "description": "With at least three bulbs, one press can produce four different states.",
+      "testCriteria": "The solver counts four states for one press.",
+      "patterns": [
+        "state-enumeration",
+        "periodicity"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "Presses beyond the cycle repeat states",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated presses",
+      "derivationTrace": "Strategy: pressing buttons twice cancels, so the count does not grow without limit",
+      "inputExample": "{\"n\":3,\"presses\":6}",
+      "description": "Long press counts reuse earlier states because the same button twice returns to the start.",
+      "testCriteria": "The result for six presses matches the small set of states for three bulbs.",
+      "patterns": [
+        "state-enumeration",
+        "periodicity"
+      ]
+    }
+  ]
+}

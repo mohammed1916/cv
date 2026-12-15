@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1565",
+  "number": "1565",
+  "approaches": [
+    { "id": "main", "name": "Group by month with distinct counts", "isMain": true }
+  ],
+  "tags": ["Duplicates", "Repeat customer", "Filter boundary", "Empty month"],
+  "cases": [
+    {
+      "id": "strat-duplicate-order-row",
+      "title": "A repeated order row is counted once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "count distinct on order_id ignores a second row with the same id in the same month",
+      "inputExample": "{\"orders\":[{\"order_id\":101,\"customer_id\":1,\"order_date\":\"2024-02-03\",\"invoice\":40},{\"order_id\":101,\"customer_id\":1,\"order_date\":\"2024-02-03\",\"invoice\":40},{\"order_id\":102,\"customer_id\":2,\"order_date\":\"2024-02-09\",\"invoice\":35}]}",
+      "description": "The same order appears twice in the input. The February order count should count the id once, not twice.",
+      "testCriteria": "The February row shows an order count of 2 and a customer count of 2.",
+      "patterns": ["group-by-period", "count-distinct"]
+    },
+    {
+      "id": "strat-repeat-customer",
+      "title": "One customer with several orders is one customer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeat customer",
+      "derivationTrace": "The customer count is distinct on customer_id, while the order count is distinct on order_id",
+      "inputExample": "{\"orders\":[{\"order_id\":201,\"customer_id\":7,\"order_date\":\"2023-06-01\",\"invoice\":50},{\"order_id\":202,\"customer_id\":7,\"order_date\":\"2023-06-15\",\"invoice\":60},{\"order_id\":203,\"customer_id\":8,\"order_date\":\"2023-06-20\",\"invoice\":30}]}",
+      "description": "Customer 7 orders twice in June. The order count goes up by two, but the customer count should go up by only one for that customer.",
+      "testCriteria": "June shows three orders and two customers.",
+      "patterns": ["group-by-period", "count-distinct"]
+    },
+    {
+      "id": "req-boundary",
+      "title": "An invoice of exactly twenty is excluded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Filter boundary",
+      "derivationTrace": "Requirement: only invoices strictly above twenty count, so the boundary value must be dropped",
+      "inputExample": "{\"orders\":[{\"order_id\":301,\"customer_id\":3,\"order_date\":\"2022-09-05\",\"invoice\":20},{\"order_id\":302,\"customer_id\":4,\"order_date\":\"2022-09-07\",\"invoice\":21}]}",
+      "description": "The first order sits exactly on the boundary and must not count. Only the second order enters the grouping.",
+      "testCriteria": "September shows one order and one customer.",
+      "patterns": ["filter-before-group", "boundary-check"]
+    },
+    {
+      "id": "req-empty-month",
+      "title": "A month with no qualifying orders is absent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty month",
+      "derivationTrace": "Requirement: the output lists months that have at least one qualifying order, so a month where every order is filtered out does not appear",
+      "inputExample": "{\"orders\":[{\"order_id\":401,\"customer_id\":5,\"order_date\":\"2021-04-11\",\"invoice\":10},{\"order_id\":402,\"customer_id\":6,\"order_date\":\"2021-05-02\",\"invoice\":80}]}",
+      "description": "April has only a small invoice, so after the filter it has no rows and must not appear in the result.",
+      "testCriteria": "Only May appears in the output.",
+      "patterns": ["filter-before-group", "group-by-period"]
+    }
+  ]
+}

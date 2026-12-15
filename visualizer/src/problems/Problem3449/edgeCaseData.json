@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3449",
+  "number": "3449",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate every legal walk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "Unvisited",
+    "Dead End",
+    "Backtrack",
+    "Bottleneck"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One cell, one move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: with one index, every move must enter index 0",
+      "inputExample": "{\"points\":[5],\"m\":1}",
+      "description": "The only index receives its points on the first move, so the minimum equals that value.",
+      "testCriteria": "Answer must reflect the single index without any neighbour lookup.",
+      "patterns": [
+        "single-element",
+        "forced-move"
+      ]
+    },
+    {
+      "id": "req-unvisited",
+      "title": "A cell that the walk never reaches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unvisited",
+      "derivationTrace": "Requirement: with m=1 only index 0 is ever scored, so every other index stays at zero",
+      "inputExample": "{\"points\":[2,9,4],\"m\":1}",
+      "description": "Indices the walk never reaches keep a score of zero, which caps the minimum.",
+      "testCriteria": "Answer must show that untouched indices pull the minimum to zero.",
+      "patterns": [
+        "zero-minimum",
+        "reachability"
+      ]
+    },
+    {
+      "id": "strat-dead-end",
+      "title": "Walk stops early at a dead end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dead End",
+      "derivationTrace": "Strategy: the enumeration stops a branch when no neighbour exists",
+      "inputExample": "{\"points\":[3],\"m\":4}",
+      "description": "With one index there is nowhere to go after entering, so extra moves are not available.",
+      "testCriteria": "Answer must not count moves that cannot be made.",
+      "patterns": [
+        "dead-end-stop",
+        "enumerate-walks"
+      ]
+    },
+    {
+      "id": "strat-backtrack",
+      "title": "Bouncing back and forth",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backtrack",
+      "derivationTrace": "Strategy: enumeration revisits the same index and adds its points again on each visit",
+      "inputExample": "{\"points\":[1,1,8],\"m\":6}",
+      "description": "Repeated visits stack points, so the walk that bounces between two cheap indices is a meaningful branch.",
+      "testCriteria": "Answer must include repeated visits to the same index.",
+      "patterns": [
+        "enumerate-walks",
+        "backtracking"
+      ]
+    },
+    {
+      "id": "req-bottleneck",
+      "title": "A weak middle index limits everything",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bottleneck",
+      "derivationTrace": "Requirement: the minimum is the smallest total, so a low middle value dominates",
+      "inputExample": "{\"points\":[9,1,9],\"m\":3}",
+      "description": "Moves can pass through the weak middle index, and its small score sets the answer.",
+      "testCriteria": "Answer must reflect the weakest index rather than the average.",
+      "patterns": [
+        "bottleneck-minimum"
+      ]
+    }
+  ]
+}

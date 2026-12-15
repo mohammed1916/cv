@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3351",
+  "number": "3351",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running count and sum per ending value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Repeats",
+    "Adjacent Values",
+    "Value Range",
+    "Modulo"
+  ],
+  "cases": [
+    {
+      "id": "single-element",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Only the singleton subsequence exists",
+      "inputExample": "[7]",
+      "description": "The smallest input has one good subsequence.",
+      "testCriteria": "The solver must count the singleton once and return its value.",
+      "patterns": [
+        "bounds",
+        "value-indexed-dp"
+      ]
+    },
+    {
+      "id": "repeats",
+      "title": "Repeated values never link",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Equal neighbours do not differ by one",
+      "inputExample": "[2,2,2]",
+      "description": "Only singletons qualify, so repeated values must not extend each other.",
+      "testCriteria": "The solver must not link equal values in the value-indexed table.",
+      "patterns": [
+        "value-indexed-dp",
+        "neighbor-value"
+      ]
+    },
+    {
+      "id": "chain",
+      "title": "A chain of adjacent values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent Values",
+      "derivationTrace": "Values 1, 2, 3, 2 form a chain with a revisited value",
+      "inputExample": "[1,2,3,2]",
+      "description": "Each new element extends only the counts of values one step away.",
+      "testCriteria": "The solver must count the subsequences that end at the revisited 2 through both neighbours.",
+      "patterns": [
+        "value-indexed-dp",
+        "neighbor-value"
+      ]
+    },
+    {
+      "id": "value-range",
+      "title": "Extreme values far apart",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Value Range",
+      "derivationTrace": "Values at both ends of the allowed range",
+      "inputExample": "[1,1000,1]",
+      "description": "The values 1 and 1000 never link, so the answer is only the separate parts.",
+      "testCriteria": "The solver must index the table over the full value range without clipping.",
+      "patterns": [
+        "value-indexed-dp",
+        "bounds"
+      ]
+    },
+    {
+      "id": "long-alternating",
+      "title": "Long alternating chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo",
+      "derivationTrace": "Twelve elements alternating between two values",
+      "inputExample": "[1,2,1,2,1,2,1,2,1,2,1,2]",
+      "description": "The count grows quickly, so the running totals need to stay exact at the largest length.",
+      "testCriteria": "The solver must keep exact modular totals for the longest allowed input.",
+      "patterns": [
+        "value-indexed-dp",
+        "modulo"
+      ]
+    }
+  ]
+}

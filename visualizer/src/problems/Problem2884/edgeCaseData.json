@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2884",
+  "number": "2884",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Overwrite salary in place",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty table",
+    "Zero and negative",
+    "Large values",
+    "Names unchanged"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-table",
+      "title": "No employees",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty table",
+      "derivationTrace": "Requirement: an empty table stays empty",
+      "inputExample": "{\"employees\":[]}",
+      "description": "Nothing to double.",
+      "testCriteria": "The output must be empty.",
+      "patterns": [
+        "column-update",
+        "empty-table"
+      ]
+    },
+    {
+      "id": "strat-zero-negative",
+      "title": "Zero and negative values double correctly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero and negative",
+      "derivationTrace": "Strategy: doubling keeps the sign and maps zero to zero",
+      "inputExample": "{\"employees\":[{\"name\":\"Ada\",\"salary\":0},{\"name\":\"Bo\",\"salary\":-250}]}",
+      "description": "Negative salaries are still valid integers in the column.",
+      "testCriteria": "The salaries must become 0 and -500.",
+      "patterns": [
+        "column-update",
+        "sign-preserved"
+      ]
+    },
+    {
+      "id": "strat-large-values",
+      "title": "Large salary near the safe limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large values",
+      "derivationTrace": "Strategy: the doubled value must stay a safe integer",
+      "inputExample": "{\"employees\":[{\"name\":\"Lin\",\"salary\":4503599627370000}]}",
+      "description": "A large value whose double is still exact.",
+      "testCriteria": "The output must be 9007199254740000.",
+      "patterns": [
+        "column-update",
+        "safe-integer"
+      ]
+    },
+    {
+      "id": "req-names-unchanged",
+      "title": "Duplicate names are not merged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Names unchanged",
+      "derivationTrace": "Requirement: only the salary column changes; names and row count stay the same",
+      "inputExample": "{\"employees\":[{\"name\":\"Kim\",\"salary\":10},{\"name\":\"Kim\",\"salary\":20}]}",
+      "description": "Two rows share a name, and both must remain.",
+      "testCriteria": "Both rows must stay with their doubled salaries.",
+      "patterns": [
+        "column-update",
+        "row-alignment"
+      ]
+    }
+  ]
+}

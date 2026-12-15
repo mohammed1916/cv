@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1948",
+  "number": "1948",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subtree signature grouping",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single folder",
+    "Identical subtrees",
+    "Partial match"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single folder is never a duplicate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single folder",
+      "derivationTrace": "Requirement: a duplicate needs a second folder with the same subtree",
+      "inputExample": "[[\"a\"]]",
+      "description": "A lone folder has nothing to match.",
+      "testCriteria": "The folder remains.",
+      "patterns": [
+        "subtree-signature"
+      ]
+    },
+    {
+      "id": "str-identical",
+      "title": "Two folders with identical subtrees",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Identical subtrees",
+      "derivationTrace": "Strategy: folders with the same signature are removed together, including their subfolders",
+      "inputExample": "[[\"a\"],[\"a\",\"x\"],[\"b\"],[\"b\",\"x\"]]",
+      "description": "Two identical subtrees under different parents should both be removed.",
+      "testCriteria": "Both matching folders and their contents are deleted.",
+      "patterns": [
+        "subtree-signature",
+        "duplicate-removal"
+      ]
+    },
+    {
+      "id": "str-partial",
+      "title": "Matching names but different children",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial match",
+      "derivationTrace": "Strategy: a shared name is not enough; the whole subtree must match",
+      "inputExample": "[[\"p\"],[\"p\",\"q\"],[\"r\"],[\"r\",\"q\"],[\"r\",\"s\"]]",
+      "description": "Folders with the same name but different children must not be merged.",
+      "testCriteria": "Only folders whose full subtree matches are marked.",
+      "patterns": [
+        "subtree-signature",
+        "partial-match"
+      ]
+    }
+  ]
+}

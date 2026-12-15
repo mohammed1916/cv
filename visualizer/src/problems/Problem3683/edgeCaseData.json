@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3683",
+  "number": "3683",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Earliest single-task finish",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Task",
+    "Overlap",
+    "Same Start",
+    "Long Duration",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-single-task",
+      "title": "One task",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Task",
+      "derivationTrace": "Requirement: one pair [start, duration]",
+      "inputExample": "[[5,3]]",
+      "description": "Smallest input for the finish-time rule.",
+      "testCriteria": "The trace reports the single finish time.",
+      "patterns": [
+        "minimum-size"
+      ]
+    },
+    {
+      "id": "str-main-same-start",
+      "title": "Equal start times",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same Start",
+      "derivationTrace": "Strategy: tasks that start together compete for the earliest finish",
+      "inputExample": "[[4,9],[4,2],[4,5]]",
+      "description": "The minimum duration decides among equal starts.",
+      "testCriteria": "The trace picks the shortest duration among tasks with the same start.",
+      "patterns": [
+        "minimum-selection"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Overlapping windows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: task windows may overlap",
+      "inputExample": "[[1,10],[2,1],[3,4]]",
+      "description": "Checks the finish time is computed per task, not from ordering.",
+      "testCriteria": "The trace computes each finish as start plus duration.",
+      "patterns": [
+        "finish-time"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "Largest values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long Duration",
+      "derivationTrace": "Requirement: values reach 100",
+      "inputExample": "[[100,100],[99,1]]",
+      "description": "Upper bound of start and duration.",
+      "testCriteria": "The trace reports the earlier finish from the arithmetic.",
+      "patterns": [
+        "bounds"
+      ]
+    }
+  ]
+}

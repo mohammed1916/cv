@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2754",
+  "number": "2754",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bind stores context and leading arguments",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leading arguments",
+    "Context",
+    "Empty call"
+  ],
+  "cases": [
+    {
+      "id": "strat-leading-words",
+      "title": "Leading words come before call words",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading arguments",
+      "derivationTrace": "Strategy: bind fixes the leading arguments, so the call arguments come after them",
+      "inputExample": "{\"name\":\"Ada\",\"args\":[\"quietly\"],\"call\":[\"again\",\"now\"]}",
+      "description": "Bound arguments are placed first, and the later call arguments follow them in order. It checks the argument order used by a bound function.",
+      "testCriteria": "The trace must show the leading words appended before the call words in the final sentence.",
+      "patterns": [
+        "function-binding",
+        "argument-order"
+      ]
+    },
+    {
+      "id": "strat-empty-call",
+      "title": "Call with no extra arguments",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty call",
+      "derivationTrace": "Strategy: an empty later argument list must still produce the bound call",
+      "inputExample": "{\"name\":\"Lin\",\"args\":[\"softly\"],\"call\":[]}",
+      "description": "When the call adds nothing, the result depends only on the bound arguments. It shows that binding alone is a complete call.",
+      "testCriteria": "The trace must show the result built only from the leading arguments and the fixed context.",
+      "patterns": [
+        "function-binding"
+      ]
+    },
+    {
+      "id": "req-context-fixed",
+      "title": "Context stays the same for every call",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Context",
+      "derivationTrace": "Requirement: the bound function uses the context given at bind time",
+      "inputExample": "{\"name\":\"Ming\",\"args\":[],\"call\":[\"hello\"]}",
+      "description": "The context is fixed when binding, so it is the same no matter how the function is called later. It checks that the this value is not replaced by the caller.",
+      "testCriteria": "The trace must show the context name taken from the bound value and not from any other source.",
+      "patterns": [
+        "function-binding",
+        "context-capture"
+      ]
+    }
+  ]
+}

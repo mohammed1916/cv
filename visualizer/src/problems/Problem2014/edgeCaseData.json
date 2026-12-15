@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2014",
+  "number": "2014",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Level-by-level candidate growth with greedy subsequence check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Answer",
+    "Tie Break",
+    "Length Pruning"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "No letter repeats enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Answer",
+      "derivationTrace": "Requirement: the answer may be empty when no letter reaches k copies",
+      "inputExample": "{\"s\":\"abc\",\"k\":2}",
+      "description": "Each letter appears once, so no letter can repeat twice.",
+      "testCriteria": "The answer must be the empty string.",
+      "patterns": [
+        "letter-frequency",
+        "empty-answer"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "All one letter at the largest k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Pruning",
+      "derivationTrace": "Requirement: k can be as large as 6, so the candidate level shrinks fast",
+      "inputExample": "{\"s\":\"aaaaaa\",\"k\":6}",
+      "description": "The only letter appears exactly six times, so the answer uses it once.",
+      "testCriteria": "The result must be the single letter.",
+      "patterns": [
+        "level-growth",
+        "letter-frequency"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Equal length candidates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Break",
+      "derivationTrace": "Strategy: several candidates of the same length can survive, and the largest in lexicographic order must win",
+      "inputExample": "{\"s\":\"xyzxyzxy\",\"k\":2}",
+      "description": "Several letters can repeat the same number of times, so the solver must compare candidates of equal length.",
+      "testCriteria": "Among equal-length candidates, the lexicographically largest surviving sequence must be chosen.",
+      "patterns": [
+        "level-growth",
+        "lexicographic-tie"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1337",
+  "number": "1337",
+  "approaches": [
+    { "id": "main", "name": "Count ones, sort by count then index", "isMain": true }
+  ],
+  "tags": ["All Rows", "Tie Index", "Single Column", "Zero Row"],
+  "cases": [
+    {
+      "id": "req-k-equals-rows",
+      "title": "Ask for every row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Rows",
+      "derivationTrace": "Requirement: k can equal the number of rows, so the whole ranking must be returned in weakest-first order",
+      "inputExample": "{\"mat\":[[1],[0]],\"k\":2}",
+      "description": "Both rows are returned, and the row with no soldiers comes first even though it sits second in the matrix.",
+      "testCriteria": "The result is [1, 0].",
+      "patterns": ["sort-by-key", "boundary-k"]
+    },
+    {
+      "id": "strategy-tie-index",
+      "title": "Equal strength broken by row index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Index",
+      "derivationTrace": "Strategy: the sort key is the count and then the row index, so two rows with the same count keep their original order",
+      "inputExample": "{\"mat\":[[1,0],[1,0],[0,0]],\"k\":2}",
+      "description": "Rows zero and one both have one soldier, while row two has none. The tie between the first two must put row zero first.",
+      "testCriteria": "The result is [2, 0].",
+      "patterns": ["sort-by-key", "tie-break"]
+    },
+    {
+      "id": "req-single-column",
+      "title": "Matrix with one column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Column",
+      "derivationTrace": "Requirement: the matrix may have one column, so each row count is either zero or one",
+      "inputExample": "{\"mat\":[[1],[0],[1]],\"k\":1}",
+      "description": "Each row holds at most one soldier, so the single weakest row is the zero row.",
+      "testCriteria": "The result is [1].",
+      "patterns": ["boundary-size", "sort-by-key"]
+    },
+    {
+      "id": "req-zero-row",
+      "title": "A row with no soldiers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Row",
+      "derivationTrace": "Requirement: a row can be entirely zero, so it must rank first among the weakest",
+      "inputExample": "{\"mat\":[[1,1,1],[0,0,0],[1,0,0]],\"k\":2}",
+      "description": "The full-strength row is last, the empty row is first, and the row with one soldier comes second.",
+      "testCriteria": "The result is [1, 2].",
+      "patterns": ["sort-by-key", "zero-count"]
+    }
+  ]
+}

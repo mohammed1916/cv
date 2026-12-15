@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2092",
+  "number": "2092",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Time-layered propagation of the secret",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same timestamp",
+    "Late meeting",
+    "Unreachable",
+    "Source person"
+  ],
+  "cases": [
+    {
+      "id": "req-source-known",
+      "title": "The source person always knows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Source person",
+      "derivationTrace": "Requirement: the first person starts knowing the secret",
+      "inputExample": "{\"n\":3,\"meetings\":[[1,2,5]],\"firstPerson\":1}",
+      "description": "The source must appear in the answer even with no meetings at all.",
+      "testCriteria": "The answer should include the source and the visual should show it as informed from the start.",
+      "patterns": [
+        "source-included",
+        "time-layered-spread"
+      ]
+    },
+    {
+      "id": "strategy-same-time-chain",
+      "title": "Chain of meetings at the same time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same timestamp",
+      "derivationTrace": "Strategy: finish every same-time connection before advancing time",
+      "inputExample": "{\"n\":4,\"meetings\":[[0,1,3],[1,2,3]],\"firstPerson\":0}",
+      "description": "The secret must pass through the whole chain because both meetings share one timestamp.",
+      "testCriteria": "Check the chain members are all informed, which requires propagating within the timestamp.",
+      "patterns": [
+        "time-layered-spread",
+        "same-time-closure"
+      ]
+    },
+    {
+      "id": "strategy-late-meeting",
+      "title": "A later meeting cannot be used earlier",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late meeting",
+      "derivationTrace": "Strategy: propagation only follows meetings in time order",
+      "inputExample": "{\"n\":3,\"meetings\":[[1,2,4],[0,1,6]],\"firstPerson\":0}",
+      "description": "Person one learns the secret after the meeting with two has happened, so that meeting cannot pass it on.",
+      "testCriteria": "The visual should show person two as uninformed; reordering the meetings by time is required.",
+      "patterns": [
+        "time-ordering",
+        "time-layered-spread"
+      ]
+    },
+    {
+      "id": "strategy-unreachable",
+      "title": "Isolated people stay uninformed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unreachable",
+      "derivationTrace": "Strategy: people with no time-respecting path keep the secret out",
+      "inputExample": "{\"n\":4,\"meetings\":[[0,1,2]],\"firstPerson\":0}",
+      "description": "Two people never meet anyone who knows the secret.",
+      "testCriteria": "The result should exclude the isolated people and the visual should leave them unlit.",
+      "patterns": [
+        "time-layered-spread",
+        "unreachable-nodes"
+      ]
+    },
+    {
+      "id": "strategy-repeat-meetings",
+      "title": "Repeated meetings do not change outcome",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late meeting",
+      "derivationTrace": "Strategy: a repeated pair at the same time only needs one informed side",
+      "inputExample": "{\"n\":3,\"meetings\":[[0,2,1],[0,2,1]],\"firstPerson\":0}",
+      "description": "The same pair meeting twice should give the same spread as once.",
+      "testCriteria": "The result should include only the people reached once, with no duplicate handling errors.",
+      "patterns": [
+        "time-layered-spread",
+        "idempotent-edges"
+      ]
+    }
+  ]
+}

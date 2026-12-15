@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3652",
+  "number": "3652",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Window scan with rewritten profit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window",
+    "Hold",
+    "Sell",
+    "Full Window"
+  ],
+  "cases": [
+    {
+      "id": "req-min-window",
+      "title": "Smallest legal window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window",
+      "derivationTrace": "Requirement: window length is even and at least two",
+      "inputExample": "{\"prices\":[4,8],\"strategy\":[0,0],\"k\":2}",
+      "description": "The smallest window covers one buy-style half and one sell-style half.",
+      "testCriteria": "The solver must consider the only window correctly.",
+      "patterns": [
+        "sliding-window",
+        "window-change"
+      ]
+    },
+    {
+      "id": "req-full-window",
+      "title": "Whole array as one window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Window",
+      "derivationTrace": "Requirement: k can equal the number of days",
+      "inputExample": "{\"prices\":[3,1,4,2],\"strategy\":[1,-1,0,1],\"k\":4}",
+      "description": "With k equal to the length there is exactly one window, so every day is rewritten at once.",
+      "testCriteria": "The solver must score the single window and report the resulting profit.",
+      "patterns": [
+        "sliding-window",
+        "window-change"
+      ]
+    },
+    {
+      "id": "str-hold",
+      "title": "Days already on hold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Hold",
+      "derivationTrace": "Strategy: a window whose days are all hold leaves profit unchanged",
+      "inputExample": "{\"prices\":[7,2,9],\"strategy\":[0,0,0],\"k\":2}",
+      "description": "When nothing is traded the change should be zero, which the scan must report.",
+      "testCriteria": "The solver must show a zero change for the all-hold window.",
+      "patterns": [
+        "sliding-window",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "str-sell-loss",
+      "title": "Rewrite would lose money",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sell",
+      "derivationTrace": "Strategy: the rewritten window can be worse than the current plan",
+      "inputExample": "{\"prices\":[1,6,2],\"strategy\":[-1,1,0],\"k\":2}",
+      "description": "Some windows reduce profit, so the best change is zero and the solver must not force a change.",
+      "testCriteria": "The solver must keep the best change at zero when every window loses.",
+      "patterns": [
+        "sliding-window",
+        "max-with-zero"
+      ]
+    }
+  ]
+}

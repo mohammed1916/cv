@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2869",
+  "number": "2869",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan from the back, tracking missing values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum length",
+    "Duplicates",
+    "Bounds",
+    "Early exit"
+  ],
+  "cases": [
+    {
+      "id": "req-minimal-k",
+      "title": "A single needed value buried near the front",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: k can be 1, so only one value must be collected and it may sit anywhere",
+      "inputExample": "{\"nums\":[5,2,1,4,3],\"k\":1}",
+      "description": "Only value 1 is required, but it is not at either end, so the scan must keep going past several unrelated values.",
+      "testCriteria": "The solver must remove from the end until it reaches the single needed value, counting every removal.",
+      "patterns": [
+        "back-scan",
+        "missing-set"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Repeated values do not reduce the count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: each removal counts once, so a repeated needed value must not be counted twice",
+      "inputExample": "{\"nums\":[1,1,2,3,3,2],\"k\":3}",
+      "description": "Several copies of the same needed value appear; only the first one taken from the back clears it from the missing set.",
+      "testCriteria": "The count must treat each removal as one operation even when it hits a value already removed from the missing set.",
+      "patterns": [
+        "back-scan",
+        "missing-set",
+        "duplicates"
+      ]
+    },
+    {
+      "id": "req-full-set",
+      "title": "Every value must be removed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: k equal to the length forces a full collection",
+      "inputExample": "{\"nums\":[4,2,1,3],\"k\":4}",
+      "description": "The needed set is the whole array, so the scan cannot stop early.",
+      "testCriteria": "The answer must equal the array length.",
+      "patterns": [
+        "back-scan",
+        "full-collection"
+      ]
+    },
+    {
+      "id": "strat-early-finish",
+      "title": "Stop once the last needed value is taken",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early exit",
+      "derivationTrace": "Strategy: the loop returns as soon as the missing set is empty",
+      "inputExample": "{\"nums\":[2,1,6,6,1,3,2],\"k\":2}",
+      "description": "Values after the point where both 1 and 2 are collected are never touched, so the count stops before the front of the array.",
+      "testCriteria": "The count must stop at the first moment the missing set is empty, not at the end of the array.",
+      "patterns": [
+        "back-scan",
+        "early-exit"
+      ]
+    }
+  ]
+}

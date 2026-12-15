@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3495",
+  "number": "3495",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit count per value plus ceiling of half total",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single range",
+    "Smallest value",
+    "Parity",
+    "Multiple ranges"
+  ],
+  "cases": [
+    {
+      "id": "req-single-number",
+      "title": "A range of one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single range",
+      "derivationTrace": "Requirement: when l equals r, the array holds one number, so only its own division count matters",
+      "inputExample": "{\"ranges\":[[7,7]]}",
+      "description": "The array is a single element and the answer is the number of divisions it needs, not a pairing count.",
+      "testCriteria": "The solver should show the division count for that single value.",
+      "patterns": [
+        "digit-count",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-smallest",
+      "title": "Smallest value dominates",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest value",
+      "derivationTrace": "Requirement: the smallest element can need more operations than half the total, so it sets a floor",
+      "inputExample": "{\"ranges\":[[1,20]]}",
+      "description": "The value one needs no division but the others do, so the floor from the smallest element may decide the answer.",
+      "testCriteria": "The solver should show the max of the smallest element count and the ceiling of half the total.",
+      "patterns": [
+        "floor-from-minimum",
+        "ceil-half-total"
+      ]
+    },
+    {
+      "id": "str-parity",
+      "title": "Odd total of divisions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: each operation removes two divisions, so an odd total rounds up when halved",
+      "inputExample": "{\"ranges\":[[2,5]]}",
+      "description": "The total division count is odd here, which tests the ceiling in the half-total term.",
+      "testCriteria": "The solver should show the rounding step explicitly.",
+      "patterns": [
+        "ceil-half-total"
+      ]
+    },
+    {
+      "id": "str-many",
+      "title": "Several ranges summed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple ranges",
+      "derivationTrace": "Strategy: each query is independent, so the per-range answers are added at the end",
+      "inputExample": "{\"ranges\":[[1,4],[10,12],[30,33]]}",
+      "description": "The total must be the sum of separate range results and not a merged range.",
+      "testCriteria": "The solver should show one line per range and a running total.",
+      "patterns": [
+        "per-query-sum"
+      ]
+    }
+  ]
+}

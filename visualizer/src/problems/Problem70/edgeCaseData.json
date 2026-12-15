@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem70",
+  "number": "70",
+  "approaches": [
+    { "id": "main", "name": "Two-variable rolling DP", "isMain": true }
+  ],
+  "tags": ["Bounds", "Small loop", "Shift"],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Single step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n is at least 1, so the loop may not run at all",
+      "inputExample": "1",
+      "description": "With one step there is only the base case, so the answer is read straight from the initial pair.",
+      "testCriteria": "Returns the base value without running the loop.",
+      "patterns": ["base-case", "rolling-dp"]
+    },
+    {
+      "id": "req-max",
+      "title": "Largest allowed staircase",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n can be 45, so the count grows large but stays in a safe integer range",
+      "inputExample": "45",
+      "description": "The rolling pair avoids storing every count, so only the last two values stay alive at any time.",
+      "testCriteria": "Returns the correct count for the largest step count without overflow.",
+      "patterns": ["rolling-dp", "large-value-check"]
+    },
+    {
+      "id": "strat-one-iteration",
+      "title": "Exactly one loop iteration",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Small loop",
+      "derivationTrace": "Strategy: the loop runs n - 1 times, so n = 2 runs it once",
+      "inputExample": "2",
+      "description": "This is the smallest case where the add-and-shift step runs, so an off-by-one in the loop bound shows up here.",
+      "testCriteria": "Returns the two-step count after one add and one shift.",
+      "patterns": ["rolling-dp", "loop-bound"]
+    },
+    {
+      "id": "strat-shift-order",
+      "title": "Saved value must be the old one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shift",
+      "derivationTrace": "Strategy: one is overwritten before two is updated, so temp must hold the old one",
+      "inputExample": "3",
+      "description": "Without saving the old one first, the shift step would copy the new value into two and give a wrong count.",
+      "testCriteria": "Returns the three-step count, which depends on the saved value being the previous one.",
+      "patterns": ["rolling-dp", "temp-save-order"]
+    }
+  ]
+}

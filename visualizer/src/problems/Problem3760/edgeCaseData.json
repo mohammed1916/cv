@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3760",
+  "number": "3760",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "First-occurrence cut",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Distinct",
+    "Repeats",
+    "First occurrence"
+  ],
+  "cases": [
+    {
+      "id": "req-all-distinct",
+      "title": "Every letter starts its own piece",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct",
+      "derivationTrace": "Requirement: a string may have no repeated letter",
+      "inputExample": "\"abc\"",
+      "description": "Each letter is a first occurrence, so each one begins a new piece.",
+      "testCriteria": "Every position should produce a cut frame.",
+      "patterns": [
+        "first-occurrence",
+        "set-membership"
+      ]
+    },
+    {
+      "id": "strat-repeat-stays-in-piece",
+      "title": "A repeated letter stays with the earlier piece",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: a later occurrence of a letter that already starts a piece does not start another piece",
+      "inputExample": "\"abcabc\"",
+      "description": "The second run of letters never starts a new piece, so each repeated position is skipped.",
+      "testCriteria": "Repeat frames should appear for the second half, and the count should match the distinct letters.",
+      "patterns": [
+        "first-occurrence",
+        "set-membership"
+      ]
+    },
+    {
+      "id": "req-single-letter-run",
+      "title": "One letter repeated many times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: the string can be a single repeated letter",
+      "inputExample": "\"aaaa\"",
+      "description": "Only the first occurrence starts a piece, so every later position is a repeat.",
+      "testCriteria": "Exactly one cut frame should appear, followed by repeat frames.",
+      "patterns": [
+        "first-occurrence",
+        "edge-length"
+      ]
+    },
+    {
+      "id": "strat-first-appearance-order",
+      "title": "Cuts follow first appearances, not alphabetical order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First occurrence",
+      "derivationTrace": "Strategy: the cut positions are the indexes where each letter first appears",
+      "inputExample": "\"bcaab\"",
+      "description": "The letters first appear in the order b, c, a, so the recorded positions follow the string, not the alphabet.",
+      "testCriteria": "The starts list should follow the input order.",
+      "patterns": [
+        "first-occurrence",
+        "order-of-appearance"
+      ]
+    }
+  ]
+}

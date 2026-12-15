@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1098",
+  "number": "1098",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join and group in SQL",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No orders",
+    "Window edge",
+    "Threshold",
+    "Availability"
+  ],
+  "cases": [
+    {
+      "id": "req-no-orders",
+      "title": "A book has no orders in the window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No orders",
+      "derivationTrace": "Requirement: books with no orders have zero sales and still qualify",
+      "inputExample": "{\"Books\":[{\"book_id\":1,\"name\":\"Quiet Notes\",\"available_from\":\"2019-01-01\"},{\"book_id\":2,\"name\":\"Old Atlas\",\"available_from\":\"2019-01-01\"}],\"Orders\":[{\"book_id\":2,\"quantity\":1,\"dispatch_date\":\"2018-01-01\"}]}",
+      "description": "Book 1 has no orders at all, and book 2 has only an order outside the window.",
+      "testCriteria": "Solver returns books 1 and 2, both with zero sales in the window.",
+      "patterns": [
+        "left-join-default",
+        "window-sum"
+      ]
+    },
+    {
+      "id": "str-window-edges",
+      "title": "Dates at the window ends are judged separately",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window edge",
+      "derivationTrace": "Strategy: the start date is excluded and the end date is included",
+      "inputExample": "{\"Books\":[{\"book_id\":2,\"name\":\"Lantern Map\",\"available_from\":\"2018-12-01\"}],\"Orders\":[{\"book_id\":2,\"quantity\":3,\"dispatch_date\":\"2018-06-23\"},{\"book_id\":2,\"quantity\":4,\"dispatch_date\":\"2019-06-23\"}]}",
+      "description": "One order sits on the excluded start date and one on the included end date.",
+      "testCriteria": "Solver counts 4 copies only and keeps book 2.",
+      "patterns": [
+        "window-sum",
+        "date-boundary"
+      ]
+    },
+    {
+      "id": "str-threshold-exact",
+      "title": "Exactly ten copies is not fewer than ten",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: the condition is strictly less than ten, so a total of ten is excluded",
+      "inputExample": "{\"Books\":[{\"book_id\":3,\"name\":\"Tide Log\",\"available_from\":\"2018-12-01\"}],\"Orders\":[{\"book_id\":3,\"quantity\":6,\"dispatch_date\":\"2018-09-01\"},{\"book_id\":3,\"quantity\":4,\"dispatch_date\":\"2019-02-01\"}]}",
+      "description": "The total is exactly ten, sitting on the boundary of the filter.",
+      "testCriteria": "Solver returns no rows.",
+      "patterns": [
+        "having-filter",
+        "strict-threshold"
+      ]
+    },
+    {
+      "id": "req-not-yet-available",
+      "title": "Low sales do not help a book not yet available",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Availability",
+      "derivationTrace": "Requirement: a book must be available by the reference date, whatever its sales",
+      "inputExample": "{\"Books\":[{\"book_id\":4,\"name\":\"Late Print\",\"available_from\":\"2019-06-01\"}],\"Orders\":[{\"book_id\":4,\"quantity\":1,\"dispatch_date\":\"2019-03-01\"}]}",
+      "description": "The book has few sales but becomes available after the reference date.",
+      "testCriteria": "Solver returns no rows.",
+      "patterns": [
+        "availability-filter"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2068",
+  "number": "2068",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-letter frequency comparison",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Per letter",
+    "Length trap",
+    "Threshold",
+    "Identical words"
+  ],
+  "cases": [
+    {
+      "id": "strategy-length-trap",
+      "title": "Equal length does not mean equivalent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length trap",
+      "derivationTrace": "Strategy: matching total length does not guarantee each letter is within the difference",
+      "inputExample": "{\"word1\":\"aaaa\",\"word2\":\"bbbb\"}",
+      "description": "Both words have four letters, yet one letter differs by four.",
+      "testCriteria": "The result should be not almost equivalent, and the visual should show the letter whose gap exceeds three.",
+      "patterns": [
+        "per-letter-count",
+        "length-trap"
+      ]
+    },
+    {
+      "id": "strategy-threshold-boundary",
+      "title": "Difference exactly three is allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: the allowed difference is inclusive at three",
+      "inputExample": "{\"word1\":\"aaaab\",\"word2\":\"bbbbb\"}",
+      "description": "A letter gap of exactly three should pass the check.",
+      "testCriteria": "Check that the solver accepts the gap of three and does not reject it as too large.",
+      "patterns": [
+        "threshold-inclusive",
+        "per-letter-count"
+      ]
+    },
+    {
+      "id": "req-missing-letter",
+      "title": "Letter absent from one word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Per letter",
+      "derivationTrace": "Requirement: letters are compared across both words, so a missing letter counts as zero",
+      "inputExample": "{\"word1\":\"aaa\",\"word2\":\"xyz\"}",
+      "description": "A letter that appears only in one word contributes its full count to the difference.",
+      "testCriteria": "The visual should compare each letter including those present in only one word.",
+      "patterns": [
+        "per-letter-count",
+        "missing-as-zero"
+      ]
+    },
+    {
+      "id": "req-identical-words",
+      "title": "Identical words always pass",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical words",
+      "derivationTrace": "Requirement: with no differences, every letter gap is zero",
+      "inputExample": "{\"word1\":\"lmnop\",\"word2\":\"lmnop\"}",
+      "description": "The comparison should trivially succeed for identical words.",
+      "testCriteria": "The result should be almost equivalent, with every letter gap reported as zero.",
+      "patterns": [
+        "per-letter-count",
+        "identity"
+      ]
+    },
+    {
+      "id": "strategy-hidden-drift",
+      "title": "Balanced totals hide one drifting letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length trap",
+      "derivationTrace": "Strategy: the total counts can match while a single letter drifts by more than three",
+      "inputExample": "{\"word1\":\"abcdwxyz\",\"word2\":\"abcdpppp\"}",
+      "description": "Totals are equal, but letter gaps in the second half still need individual checks.",
+      "testCriteria": "The solver must report the drift; checking only the total length would be incorrect.",
+      "patterns": [
+        "length-trap",
+        "per-letter-count"
+      ]
+    }
+  ]
+}

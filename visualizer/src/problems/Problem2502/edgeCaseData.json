@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2502",
+  "number": "2502",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Leftmost free run scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Fragmented Memory",
+    "Oversized Request",
+    "Unknown Id"
+  ],
+  "cases": [
+    {
+      "id": "req-fragmented",
+      "title": "Holes that are too small",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fragmented Memory",
+      "derivationTrace": "Requirement: a request needs one contiguous run, so split free space cannot be combined",
+      "inputExample": "{\"n\":5,\"ops\":[[\"allocate\",2,1],[\"allocate\",2,2],[\"free\",1],[\"allocate\",3,3],[\"allocate\",2,4]]}",
+      "description": "After the free, the two free runs are too small for a three-unit request but fit a two-unit one.",
+      "testCriteria": "The request for three units must fail and the later two-unit request must take the leftmost run.",
+      "patterns": [
+        "leftmost-run",
+        "fragmentation"
+      ]
+    },
+    {
+      "id": "strat-oversized",
+      "title": "Request larger than memory",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Oversized Request",
+      "derivationTrace": "Strategy: the scan must reject a request that cannot fit in the whole memory",
+      "inputExample": "{\"n\":4,\"ops\":[[\"allocate\",5,1],[\"allocate\",4,2]]}",
+      "description": "The first request is larger than the memory; the failed request must not change the later allocation.",
+      "testCriteria": "The first result must be the failure marker and the second allocation must start at the beginning.",
+      "patterns": [
+        "leftmost-run",
+        "failure-result"
+      ]
+    },
+    {
+      "id": "req-unknown-free",
+      "title": "Free an id that owns nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unknown Id",
+      "derivationTrace": "Requirement: freeing an unknown id releases zero units and must not disturb other owners",
+      "inputExample": "{\"n\":3,\"ops\":[[\"allocate\",1,7],[\"free\",9],[\"allocate\",2,8]]}",
+      "description": "The unknown free must report zero released units and leave owner seven in place.",
+      "testCriteria": "The released count must be zero for the unknown id.",
+      "patterns": [
+        "leftmost-run",
+        "owner-map"
+      ]
+    }
+  ]
+}

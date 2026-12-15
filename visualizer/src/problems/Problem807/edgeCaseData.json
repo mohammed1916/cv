@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem807",
+  "number": "807",
+  "approaches": [
+    { "id": "main", "name": "Row and column caps", "isMain": true }
+  ],
+  "tags": ["Single cell", "Uniform grid", "Tall peak", "Mixed caps"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one-by-one grid has no room to grow",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the grid may be one cell, and its row and column skyline are that cell itself",
+      "inputExample": "[[5]]",
+      "description": "The only building is its own skyline in both directions.",
+      "testCriteria": "The solver must return zero, since no increase keeps the skyline unchanged.",
+      "patterns": ["single-cell"]
+    },
+    {
+      "id": "req-uniform-grid",
+      "title": "Equal heights already sit at their caps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform grid",
+      "derivationTrace": "Requirement: when every building is the same height, each cap equals its current height",
+      "inputExample": "[[3,3],[3,3]]",
+      "description": "Every building already matches the skyline, so there is nothing safe to add.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": ["already-capped"]
+    },
+    {
+      "id": "req-tall-peak",
+      "title": "A tall peak does not raise the low buildings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tall peak",
+      "derivationTrace": "Requirement: a building is capped by the smaller of its row and column maximum, so a peak in one row and column does not help others",
+      "inputExample": "[[0,0],[0,9]]",
+      "description": "The tallest building is in one corner, and the others are capped by their own row or column.",
+      "testCriteria": "The solver must return zero, since each building is already at its cap.",
+      "patterns": ["peak-limits-nothing", "cap-minimum"]
+    },
+    {
+      "id": "strategy-mixed-caps",
+      "title": "Each cell takes the smaller of its two maxima",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed caps",
+      "derivationTrace": "Strategy: for every cell the cap is the minimum of its row maximum and column maximum, and the gain is cap minus height",
+      "inputExample": "[[3,0],[0,4]]",
+      "description": "Some cells are limited by their row and others by their column, so the minimum has to be chosen cell by cell.",
+      "testCriteria": "The solver must add the gain for each cell using its own minimum, and sum the gains.",
+      "patterns": ["cap-minimum", "row-column-maxima"]
+    }
+  ]
+}

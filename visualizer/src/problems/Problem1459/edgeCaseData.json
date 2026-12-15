@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1459",
+  "number": "1459",
+  "approaches": [
+    { "id": "main", "name": "Pair as opposite corners", "isMain": true }
+  ],
+  "tags": ["Degenerate", "Empty result", "Ties sorted by id", "Each pair once"],
+  "cases": [
+    {
+      "id": "req-degenerate",
+      "title": "Two points on one vertical line make no rectangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Degenerate",
+      "derivationTrace": "Requirement: a rectangle needs positive area, so the two points must differ in both x and y",
+      "inputExample": "{\"Points\":[{\"id\":1,\"x_value\":2,\"y_value\":0},{\"id\":2,\"x_value\":2,\"y_value\":9}]}",
+      "description": "The two points share an x value, so the box they define has zero width and must not be listed.",
+      "testCriteria": "The output has no rows.",
+      "patterns": ["pair-enumeration", "positive-area-filter"]
+    },
+    {
+      "id": "req-empty-result",
+      "title": "A single point gives no pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty result",
+      "derivationTrace": "Requirement: with fewer than two points there are no pairs, so the result is empty",
+      "inputExample": "{\"Points\":[{\"id\":7,\"x_value\":4,\"y_value\":4}]}",
+      "description": "There is only one point, so the query must return an empty result rather than an error.",
+      "testCriteria": "The output has no rows.",
+      "patterns": ["pair-enumeration"]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal areas are ordered by the smaller point id, then the larger",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties sorted by id",
+      "derivationTrace": "Requirement: rows are sorted by area descending, then by the two point ids ascending",
+      "inputExample": "{\"Points\":[{\"id\":3,\"x_value\":0,\"y_value\":0},{\"id\":1,\"x_value\":2,\"y_value\":3},{\"id\":2,\"x_value\":0,\"y_value\":3},{\"id\":4,\"x_value\":2,\"y_value\":0}]}",
+      "description": "Two different rectangles have the same area, so the tie must be broken by the id columns in a fixed order.",
+      "testCriteria": "Rows with equal area appear in ascending order of the first id, and then the second id.",
+      "patterns": ["sort-tie-break", "pair-enumeration"]
+    },
+    {
+      "id": "strat-each-pair-once",
+      "title": "Each unordered pair is listed once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Each pair once",
+      "derivationTrace": "Strategy: compare only pairs where the first id is smaller, so (a, b) and (b, a) do not both appear",
+      "inputExample": "{\"Points\":[{\"id\":5,\"x_value\":1,\"y_value\":1},{\"id\":6,\"x_value\":4,\"y_value\":5},{\"id\":8,\"x_value\":1,\"y_value\":5}]}",
+      "description": "Three points give three possible pairs. A join without an id ordering would double every rectangle.",
+      "testCriteria": "Each pair of points appears at most once in the output.",
+      "patterns": ["pair-enumeration", "unordered-pairs"]
+    }
+  ]
+}

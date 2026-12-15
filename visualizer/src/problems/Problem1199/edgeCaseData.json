@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1199",
+  "number": "1199",
+  "approaches": [
+    { "id": "main", "name": "Min-heap merge", "isMain": true }
+  ],
+  "tags": ["Single Block", "Zero Time", "Split Cost", "Merge Order"],
+  "cases": [
+    {
+      "id": "req-single-block",
+      "title": "One block needs no split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Block",
+      "derivationTrace": "Requirement: with one worker there is nothing to merge, so the split cost never applies",
+      "inputExample": "{\"blocks\":[7],\"split\":3}",
+      "description": "The pool already holds the single finished time, so the answer is that block time and the split is not charged.",
+      "testCriteria": "The answer equals the one block time, and no merge frame adds the split.",
+      "patterns": ["heap-merge", "single-element-base"]
+    },
+    {
+      "id": "req-zero-time",
+      "title": "Zero block times still pay for each split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Time",
+      "derivationTrace": "Requirement: each merge adds the split cost even when both blocks take no time",
+      "inputExample": "{\"blocks\":[0,0,0,0],\"split\":5}",
+      "description": "Four zero-time blocks still need two rounds of merging with split cost five, then a final merge of two split results.",
+      "testCriteria": "The answer must include the split cost at each merge level, giving a total that is larger than the split alone.",
+      "patterns": ["heap-merge", "split-cost-accumulation"]
+    },
+    {
+      "id": "req-zero-split",
+      "title": "A zero split still forces a merge tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Split Cost",
+      "derivationTrace": "Requirement: even with no split cost, three blocks need two merges, and the slower branch sets the finish time",
+      "inputExample": "{\"blocks\":[1,2,3],\"split\":0}",
+      "description": "Merging costs nothing extra here, but the finish time still follows the merge order: the pair merged first adds its maximum.",
+      "testCriteria": "The answer is the finish time produced by merging the two smallest first. A plain maximum of the blocks is wrong.",
+      "patterns": ["heap-merge", "greedy-choice"]
+    },
+    {
+      "id": "strat-smallest-first",
+      "title": "Merging the two smallest first beats merging a larger pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Merge Order",
+      "derivationTrace": "Strategy: the min-heap always joins the two smallest pool values, which keeps the expensive split from stacking on large times",
+      "inputExample": "{\"blocks\":[1,2,3],\"split\":1}",
+      "description": "Joining 1 and 2 first gives a small intermediate value. Joining 2 and 3 first would push the split cost onto a larger time.",
+      "testCriteria": "The result must match the smallest-first merge order. A solver that merges the two largest values first gives a larger answer.",
+      "patterns": ["heap-merge", "greedy-choice", "split-cost-accumulation"]
+    }
+  ]
+}

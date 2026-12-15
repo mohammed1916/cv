@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem967",
+  "number": "967",
+  "approaches": [
+    { "id": "main", "name": "Backtracking digit by digit", "isMain": true }
+  ],
+  "tags": ["Leading zero", "Zero difference", "Single result", "Branching"],
+  "cases": [
+    {
+      "id": "req-leading-zero",
+      "title": "A leading zero is not allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading zero",
+      "derivationTrace": "Requirement: an n-digit number cannot start with 0, so the first digit ranges from 1 to 9",
+      "inputExample": "{\"n\":2,\"k\":8}",
+      "description": "The pair 0 and 8 differs by 8, but 08 would start with a zero. Only the valid two-digit numbers remain.",
+      "testCriteria": "The solver must exclude 08 and return the valid numbers that start with 1, 8 or 9.",
+      "patterns": ["backtracking", "digit-constraint"]
+    },
+    {
+      "id": "req-zero-difference",
+      "title": "A difference of zero repeats one digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero difference",
+      "derivationTrace": "Requirement: when k is 0, each next digit must equal the previous one",
+      "inputExample": "{\"n\":3,\"k\":0}",
+      "description": "Every valid number is a single digit repeated three times.",
+      "testCriteria": "The solver must return 111, 222 up to 999 and nothing else.",
+      "patterns": ["backtracking", "pruning"]
+    },
+    {
+      "id": "req-single-result",
+      "title": "Only one number survives",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single result",
+      "derivationTrace": "Requirement: with k of 9 the only digit pair is 0 and 9, and a leading zero removes one order of it",
+      "inputExample": "{\"n\":2,\"k\":9}",
+      "description": "Only one ordering of 0 and 9 starts with a non-zero digit, so the answer has one number.",
+      "testCriteria": "The solver must return exactly one number, 90.",
+      "patterns": ["backtracking", "digit-constraint"]
+    },
+    {
+      "id": "strat-main-branching",
+      "title": "Each digit branches to at most two choices",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Branching",
+      "derivationTrace": "Strategy: extend each partial number by every digit that is exactly k away from its last digit, and backtrack when the length is reached",
+      "inputExample": "{\"n\":3,\"k\":3}",
+      "description": "From each digit there are at most two choices, one below and one above, so the search tree stays small and each branch is pruned early.",
+      "testCriteria": "The solver must return only numbers whose neighbouring digits differ by exactly 3, and the trace must show pruned branches.",
+      "patterns": ["backtracking", "pruning", "digit-constraint"]
+    }
+  ]
+}

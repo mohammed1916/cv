@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1284",
+  "number": "1284",
+  "approaches": [
+    { "id": "main", "name": "BFS over bitmask states", "isMain": true }
+  ],
+  "tags": ["Already zero", "Single cell", "Unreachable"],
+  "cases": [
+    {
+      "id": "req-already-zero",
+      "title": "An all-zero matrix needs no flips",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already zero",
+      "derivationTrace": "Requirement: the target is the all-zero matrix, so a start state equal to the target has distance zero",
+      "inputExample": "[[0,0],[0,0]]",
+      "description": "The start mask already equals the target mask.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["bitmask-bfs", "shortest-flips"]
+    },
+    {
+      "id": "req-single-cell",
+      "title": "A lone one needs its own flip",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: flipping a cell toggles it and its neighbours, so a single cell with no neighbours is cleared by flipping itself",
+      "inputExample": "[[1]]",
+      "description": "The only cell is one, and the one flip available toggles it back to zero.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["bitmask-bfs", "shortest-flips"]
+    },
+    {
+      "id": "req-unreachable-pattern",
+      "title": "Some patterns cannot be cleared",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: the BFS may exhaust every state without reaching zero, and then the answer is -1",
+      "inputExample": "[[1,0]]",
+      "description": "In a single row of two cells, both possible flips toggle both cells, so the lone one can never be removed.",
+      "testCriteria": "The answer is -1.",
+      "patterns": ["bitmask-bfs", "unreachable-state"]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3092",
+  "number": "3092",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running count map with maximum after each step",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Removal",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single-step",
+      "title": "One step only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: nums and freq have the same length",
+      "inputExample": "{\"nums\":[5],\"freq\":[3]}",
+      "description": "A single step adds copies of one ID and the report is that count.",
+      "testCriteria": "The answer after the only step is the new count.",
+      "patterns": [
+        "running-count"
+      ]
+    },
+    {
+      "id": "strat-remove-empty",
+      "title": "Removal drops an ID to zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Removal",
+      "derivationTrace": "Approach: update counts, delete on zero, track max",
+      "inputExample": "{\"nums\":[2,2,3,3],\"freq\":[2,-2,3,-3]}",
+      "description": "Counts that return to zero must leave the map, so the maximum no longer reports them.",
+      "testCriteria": "After the zero step the ID is gone and the maximum comes from the remaining IDs.",
+      "patterns": [
+        "running-count",
+        "delete-at-zero"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Two IDs reach the same count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: report only the count value",
+      "inputExample": "{\"nums\":[1,2],\"freq\":[4,4]}",
+      "description": "Two IDs with equal counts test that the maximum is a value, not a choice of ID.",
+      "testCriteria": "The reported maximum equals the shared count.",
+      "patterns": [
+        "running-count"
+      ]
+    }
+  ]
+}

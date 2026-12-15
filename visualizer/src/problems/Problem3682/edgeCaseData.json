@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3682",
+  "number": "3682",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Index map lookup for minimum index sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Match",
+    "Duplicates",
+    "Single Match",
+    "Index Order",
+    "Length Bound"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "No shared value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Match",
+      "derivationTrace": "Requirement: if no value appears in both lists, the answer path must report none",
+      "inputExample": "{\"nums1\":[1,2],\"nums2\":[3,4]}",
+      "description": "Tests the empty-result path of the index lookup.",
+      "testCriteria": "The trace finds no common value and reports the no-match result.",
+      "patterns": [
+        "no-match"
+      ]
+    },
+    {
+      "id": "str-main-duplicates",
+      "title": "First occurrence decides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the index map stores the first position, so later duplicates do not replace it",
+      "inputExample": "{\"nums1\":[4,4,7],\"nums2\":[7,4,4]}",
+      "description": "Shows that the index map keeps the first position in nums2.",
+      "testCriteria": "The trace uses the first index for each value.",
+      "patterns": [
+        "first-occurrence"
+      ]
+    },
+    {
+      "id": "req-single-match",
+      "title": "Single common value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Match",
+      "derivationTrace": "Requirement: exactly one shared value",
+      "inputExample": "{\"nums1\":[9],\"nums2\":[9]}",
+      "description": "The smallest matching case.",
+      "testCriteria": "The trace reports the one candidate sum.",
+      "patterns": [
+        "single-candidate"
+      ]
+    },
+    {
+      "id": "str-main-order",
+      "title": "Best sum appears late",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Index Order",
+      "derivationTrace": "Strategy: the minimum may appear at a later position in nums1",
+      "inputExample": "{\"nums1\":[1,2,3,4],\"nums2\":[4,3,2,1]}",
+      "description": "The scan must keep comparing and not stop at the first match.",
+      "testCriteria": "The trace updates the best sum as it scans nums1.",
+      "patterns": [
+        "scan-all",
+        "running-minimum"
+      ]
+    }
+  ]
+}

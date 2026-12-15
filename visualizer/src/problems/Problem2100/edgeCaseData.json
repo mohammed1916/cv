@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2100",
+  "number": "2100",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Run lengths on both sides",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary days",
+    "Flat stretch",
+    "Zero time",
+    "Too short run"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-time",
+      "title": "No time required",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero time",
+      "derivationTrace": "Requirement: with zero required days every day qualifies",
+      "inputExample": "{\"security\":[5,3,4],\"time\":0}",
+      "description": "Each day's surrounding run requirement is trivially met.",
+      "testCriteria": "The result should include all days, and the visual should mark every day as good.",
+      "patterns": [
+        "run-length",
+        "boundary-days"
+      ]
+    },
+    {
+      "id": "strategy-boundary-days",
+      "title": "Edges cannot qualify",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary days",
+      "derivationTrace": "Strategy: the first and last days lack one side of history",
+      "inputExample": "{\"security\":[3,2,1,2,3],\"time\":1}",
+      "description": "Days at the ends cannot have enough history or future on one side.",
+      "testCriteria": "The visual should exclude the first and last days regardless of their values.",
+      "patterns": [
+        "run-length",
+        "boundary-days"
+      ]
+    },
+    {
+      "id": "strategy-flat-stretch",
+      "title": "Flat values count as nonincreasing and nondecreasing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flat stretch",
+      "derivationTrace": "Strategy: equal neighbors extend both run counts",
+      "inputExample": "{\"security\":[4,4,4,4,4],\"time\":1}",
+      "description": "A constant sequence should qualify for every interior day.",
+      "testCriteria": "The result should include all interior days, and the visual should show equal neighbors extending runs.",
+      "patterns": [
+        "run-length",
+        "nonstrict-comparison"
+      ]
+    },
+    {
+      "id": "strategy-too-short-run",
+      "title": "One side is one step short",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Too short run",
+      "derivationTrace": "Strategy: both run lengths must reach time",
+      "inputExample": "{\"security\":[5,4,6,5,6,7],\"time\":2}",
+      "description": "A day with a long run on one side but a short run on the other should be rejected.",
+      "testCriteria": "Check the visual's left and right run counts for each day and that only days meeting time on both sides are kept.",
+      "patterns": [
+        "run-length",
+        "two-sided-check"
+      ]
+    },
+    {
+      "id": "strategy-single-dip",
+      "title": "Single dip day",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Too short run",
+      "derivationTrace": "Strategy: a dip qualifies only if both neighbors are on the correct slope",
+      "inputExample": "{\"security\":[5,5,2,5,5],\"time\":1}",
+      "description": "The lowest day has nonincreasing history and nondecreasing future around it.",
+      "testCriteria": "The visual should show the dip qualifying and neighbors checked for the required slopes.",
+      "patterns": [
+        "run-length",
+        "two-sided-check"
+      ]
+    }
+  ]
+}

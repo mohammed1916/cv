@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3827",
+  "number": "3827",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count zero plus each all-ones length up to n",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "One",
+    "Power boundary",
+    "Large n"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Smallest allowed input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero is included in the count",
+      "inputExample": "{\"n\":0}",
+      "description": "The only integer in range is zero, and it counts.",
+      "testCriteria": "The count must include zero.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "Input of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One",
+      "derivationTrace": "Requirement: both zero and one are monobit",
+      "inputExample": "{\"n\":1}",
+      "description": "Zero and one both use a single repeated digit.",
+      "testCriteria": "The count must include both values.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "strategy-power-boundary",
+      "title": "Boundary just before a power of two",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power boundary",
+      "derivationTrace": "Strategy: all-ones numbers are two to the length minus one",
+      "inputExample": "{\"n\":7}",
+      "description": "The input is one less than a power of two, so its all-ones value is included.",
+      "testCriteria": "The count must include the all-ones value exactly at the boundary.",
+      "patterns": [
+        "all-ones-length"
+      ]
+    },
+    {
+      "id": "strategy-large-n",
+      "title": "Large input with many lengths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large n",
+      "derivationTrace": "Strategy: the loop stops once the next all-ones value exceeds n",
+      "inputExample": "{\"n\":1000}",
+      "description": "Many all-ones lengths fit below the limit.",
+      "testCriteria": "The loop must stop at the first value above n and count only the earlier lengths.",
+      "patterns": [
+        "all-ones-length"
+      ]
+    }
+  ]
+}

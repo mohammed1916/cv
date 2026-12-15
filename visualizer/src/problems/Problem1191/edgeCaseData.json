@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1191",
+  "number": "1191",
+  "approaches": [
+    { "id": "main", "name": "Kadane plus totals", "isMain": true }
+  ],
+  "tags": ["Single Copy", "Crossing Boundary", "Negative Total", "Repeat Count"],
+  "cases": [
+    {
+      "id": "req-single-copy",
+      "title": "With k equal to one, the answer is ordinary Kadane",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Copy",
+      "derivationTrace": "Requirement: when k is 1 there is no boundary to cross, so the answer is the best subarray of one copy",
+      "inputExample": "{\"arr\":[-3,5,-2],\"k\":1}",
+      "description": "A negative value at each end must be dropped, and the best window sits in the middle of a single copy.",
+      "testCriteria": "The answer equals the best subarray of the single array. Any crossing logic must not be used for k equal to 1.",
+      "patterns": ["kadane", "single-copy-baseline"]
+    },
+    {
+      "id": "strat-crossing",
+      "title": "A suffix of one copy can join a prefix of the next",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Crossing Boundary",
+      "derivationTrace": "Strategy: when the total is positive, each extra copy adds the whole total, so the answer combines the best suffix, the copies in between and the best prefix",
+      "inputExample": "{\"arr\":[5,-3,5],\"k\":2}",
+      "description": "The best single copy is 5, but the suffix 5 of the first copy joined to the prefix 5 of the second copy gives a larger run that crosses the boundary.",
+      "testCriteria": "The answer must be larger than the single-copy best. A solver that only runs Kadane on one copy fails.",
+      "patterns": ["prefix-suffix-combine", "kadane"]
+    },
+    {
+      "id": "req-negative-total",
+      "title": "A negative total means middle copies are dropped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Total",
+      "derivationTrace": "Requirement: when the whole array sums to a negative or zero value, adding middle copies never helps, so only the two ends can join",
+      "inputExample": "{\"arr\":[4,-10,3],\"k\":3}",
+      "description": "Three copies would seem to offer more room, yet the middle copy contributes a negative total. The useful run is the end of one copy joined to the start of the next.",
+      "testCriteria": "The answer must come from the boundary of two adjacent copies, and must not include a middle copy's negative total.",
+      "patterns": ["prefix-suffix-combine", "negative-total-guard"]
+    },
+    {
+      "id": "req-all-negative",
+      "title": "The empty subarray is the best choice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Total",
+      "derivationTrace": "Requirement: the empty subarray counts as zero, so when every value is negative the answer is zero",
+      "inputExample": "{\"arr\":[-5,-2,-9],\"k\":4}",
+      "description": "Every candidate sum is negative, so the best result is the empty selection.",
+      "testCriteria": "The answer must be the empty-selection value, not a negative number from a non-empty subarray.",
+      "patterns": ["empty-subarray-zero", "kadane"]
+    },
+    {
+      "id": "req-many-copies",
+      "title": "Many copies scale the positive total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat Count",
+      "derivationTrace": "Requirement: with a positive total and k up to 1000, the answer grows linearly with the number of middle copies",
+      "inputExample": "{\"arr\":[6,-1,6],\"k\":1000}",
+      "description": "Each copy adds 11 to the running total, so the best run spans almost the whole repeated sequence. Overflow is not a concern at this size, but the count of middle copies must be exact.",
+      "testCriteria": "The answer must include the middle copies multiplied by the total, with k minus two middle copies counted exactly.",
+      "patterns": ["prefix-suffix-combine", "repeat-count-scaling"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1290",
+  "number": "1290",
+  "approaches": [
+    { "id": "main", "name": "Shift and add", "isMain": true }
+  ],
+  "tags": ["Single bit", "Leading zeros", "All ones", "Length limit"],
+  "cases": [
+    {
+      "id": "req-single-bit",
+      "title": "A list with one zero node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bit",
+      "derivationTrace": "Requirement: the list may hold a single node, and that node may be 0",
+      "inputExample": "{\"head\":[0]}",
+      "description": "One shift and add on an empty running value gives just the node's bit, so the loop runs exactly once.",
+      "testCriteria": "One bit frame is shown before the done frame, and the running value equals that bit.",
+      "patterns": ["bit-accumulate", "base-case"]
+    },
+    {
+      "id": "req-leading-zeros",
+      "title": "Leading zeros add nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading zeros",
+      "derivationTrace": "Requirement: the most significant bits may be 0, so early nodes must not change the value",
+      "inputExample": "{\"head\":[0,0,1,0]}",
+      "description": "Doubling zero stays zero. The value only starts to move at the first one bit.",
+      "testCriteria": "The running value stays at zero through the first two nodes, then changes at the third.",
+      "patterns": ["bit-accumulate", "leading-zeros"]
+    },
+    {
+      "id": "strat-all-ones",
+      "title": "Every node doubles and adds one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All ones",
+      "derivationTrace": "Strategy: each step doubles the running value and adds the bit, so runs of ones grow fastest",
+      "inputExample": "{\"head\":[1,1,1,1,1,1,1]}",
+      "description": "A run of ones shows the doubling pattern at every step, which makes a wrong order of operations easy to spot.",
+      "testCriteria": "Each bit frame shows the previous running value doubled and then increased by one.",
+      "patterns": ["bit-accumulate", "shift-and-add"]
+    },
+    {
+      "id": "req-length-limit",
+      "title": "Lists longer than the visual limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length limit",
+      "derivationTrace": "Requirement: the problem allows long lists, but this visualization accepts at most 20 bits",
+      "inputExample": "{\"head\":[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1]}",
+      "description": "A 21-node list is one bit over the visual limit, so the input should be refused with a clear message instead of drawing a partial trace.",
+      "testCriteria": "The parser rejects the input with a message about the 20-bit limit, and no trace is built.",
+      "patterns": ["input-limit"]
+    }
+  ]
+}

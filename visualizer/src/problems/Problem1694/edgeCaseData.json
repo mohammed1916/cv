@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1694",
+  "number": "1694",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Strip separators then cut blocks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short number",
+    "Block sizes",
+    "Separators",
+    "Long number"
+  ],
+  "cases": [
+    {
+      "id": "req-two-digits",
+      "title": "Two digits form one block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short number",
+      "derivationTrace": "Requirement: two digits form one block",
+      "inputExample": "\"12\"",
+      "description": "The shortest legal number has two digits, which fit in one block with no split.",
+      "testCriteria": "The answer must be one block and the trace must show no dash decision.",
+      "patterns": [
+        "block-split-tail"
+      ]
+    },
+    {
+      "id": "strategy-four-tail",
+      "title": "Four digits split into two pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Block sizes",
+      "derivationTrace": "Strategy: four digits split into two pairs",
+      "inputExample": "\"1234\"",
+      "description": "The last four digits must be split into two blocks of two, so the tail rule must be tested rather than the general block size.",
+      "testCriteria": "The trace must show the four-digit tail split into two pairs.",
+      "patterns": [
+        "block-split-tail"
+      ]
+    },
+    {
+      "id": "strategy-five-tail",
+      "title": "Five digits leave a block of three",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Block sizes",
+      "derivationTrace": "Strategy: five digits leave a block of three",
+      "inputExample": "\"12345\"",
+      "description": "With five digits the first block takes three and the remaining two form the tail, which checks the greedy cut.",
+      "testCriteria": "The trace must show a block of three followed by a block of two.",
+      "patterns": [
+        "block-split-tail",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-mixed-separators",
+      "title": "Spaces and dashes are removed first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Separators",
+      "derivationTrace": "Requirement: spaces and dashes are removed first",
+      "inputExample": "\"1-2 3- 4\"",
+      "description": "Separators can appear anywhere, so the solver must remove them before counting digits.",
+      "testCriteria": "The visual must strip the separators before any block is cut.",
+      "patterns": [
+        "separator-strip"
+      ]
+    },
+    {
+      "id": "req-long-number",
+      "title": "Forty digits at the length cap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long number",
+      "derivationTrace": "Requirement: forty digits at the length cap",
+      "inputExample": "\"1234567890123456789012345678901234567890\"",
+      "description": "A long number forces many full blocks before the tail, which tests the loop boundary.",
+      "testCriteria": "The visual must show full blocks of three followed by a final tail, and the blocks must cover every digit.",
+      "patterns": [
+        "block-split-tail"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3839",
+  "number": "3839",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bucket words by k-letter prefix",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short Words",
+    "Exact Length",
+    "Singleton Groups",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Words shorter than k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short Words",
+      "derivationTrace": "Requirement: a word shorter than k has no prefix of length k",
+      "inputExample": "{\"words\":[\"ab\",\"abc\"],\"k\":3}",
+      "description": "Only the long enough word can form a bucket, so the short one must be ignored.",
+      "testCriteria": "The count of groups with two or more words is zero.",
+      "patterns": [
+        "prefix-buckets",
+        "length-filter"
+      ]
+    },
+    {
+      "id": "req-exact",
+      "title": "Word equal to k letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Length",
+      "derivationTrace": "Requirement: a word of length exactly k is its own prefix",
+      "inputExample": "{\"words\":[\"abc\",\"abcd\",\"abcx\"],\"k\":3}",
+      "description": "The three words share the same three-letter prefix, so they form one group.",
+      "testCriteria": "One group is counted.",
+      "patterns": [
+        "prefix-buckets"
+      ]
+    },
+    {
+      "id": "main-single",
+      "title": "Singleton prefixes are not groups",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Singleton Groups",
+      "derivationTrace": "Strategy: a bucket with one word does not count",
+      "inputExample": "{\"words\":[\"ab\",\"cd\",\"ef\"],\"k\":1}",
+      "description": "Each word has a unique first letter, so every bucket is a singleton.",
+      "testCriteria": "The count is zero.",
+      "patterns": [
+        "prefix-buckets",
+        "singleton-filter"
+      ]
+    },
+    {
+      "id": "req-dup",
+      "title": "Duplicate words count together",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the same word twice is still two words in one group",
+      "inputExample": "{\"words\":[\"aa\",\"aa\"],\"k\":2}",
+      "description": "Duplicates share the same prefix bucket and count toward the group size.",
+      "testCriteria": "One group is counted.",
+      "patterns": [
+        "prefix-buckets",
+        "hash-count"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2915",
+  "number": "2915",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Downward sum scan over the longest-length table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact Total",
+    "Single Use",
+    "Longest Choice",
+    "Unreachable"
+  ],
+  "cases": [
+    {
+      "id": "req-exact-total",
+      "title": "Taking every number reaches the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Total",
+      "derivationTrace": "Requirement: the target equals the total, so the full array is one valid subsequence",
+      "inputExample": "{\"nums\":[1,2,3],\"target\":6}",
+      "description": "The whole array is a valid subsequence and is the longest possible one.",
+      "testCriteria": "The trace reaches the full sum and keeps all indices.",
+      "patterns": [
+        "subset-sum-longest",
+        "knapsack-downward-scan"
+      ]
+    },
+    {
+      "id": "str-single-use",
+      "title": "A value cannot be reused to reach the target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Use",
+      "derivationTrace": "Strategy: the downward scan prevents reading a value that was just written in the same pass",
+      "inputExample": "{\"nums\":[4],\"target\":8}",
+      "description": "Reaching eight would need the single four twice, which the rule forbids, so the table must stay unreachable.",
+      "testCriteria": "The trace shows that no reachable sum equals eight.",
+      "patterns": [
+        "knapsack-downward-scan",
+        "single-use"
+      ]
+    },
+    {
+      "id": "str-longest-not-first",
+      "title": "The longest sum is not the first found",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Longest Choice",
+      "derivationTrace": "Strategy: two subsets reach five, and the table must keep the one with more elements",
+      "inputExample": "{\"nums\":[4,1,1,2,2],\"target\":5}",
+      "description": "Four plus one has two elements, while one plus two plus two has three, so the scan must prefer the longer chain.",
+      "testCriteria": "The trace keeps the length-three subset as the best for sum five.",
+      "patterns": [
+        "subset-sum-longest",
+        "knapsack-downward-scan"
+      ]
+    },
+    {
+      "id": "req-unreachable",
+      "title": "A target below every choice is unreachable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: when no subset sum equals the target, the answer is the empty result",
+      "inputExample": "{\"nums\":[5,7],\"target\":3}",
+      "description": "Both values exceed the target, so no subset can match it.",
+      "testCriteria": "The trace finishes without any reachable entry at the target.",
+      "patterns": [
+        "subset-sum-longest",
+        "no-solution-check"
+      ]
+    }
+  ]
+}

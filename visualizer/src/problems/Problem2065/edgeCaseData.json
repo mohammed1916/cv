@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2065",
+  "number": "2065",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking over feasible walks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero start",
+    "Time budget",
+    "Repeated nodes",
+    "Pruning"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-only",
+      "title": "No usable edge leaves only node zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero start",
+      "derivationTrace": "Requirement: a walk must start and end at node zero within the time budget",
+      "inputExample": "{\"values\":[5,7],\"edges\":[[0,1,3]],\"maxTime\":2}",
+      "description": "The edge needs more time than the budget allows, so the only valid walk stays at node zero.",
+      "testCriteria": "The answer should count only the value of node zero, and the visual should show no excursion.",
+      "patterns": [
+        "return-to-zero",
+        "time-budget"
+      ]
+    },
+    {
+      "id": "strategy-revisit-counted-once",
+      "title": "Revisiting a node does not add its value again",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated nodes",
+      "derivationTrace": "Strategy: each node value counts on its first visit in the current walk",
+      "inputExample": "{\"values\":[2,9],\"edges\":[[0,1,1]],\"maxTime\":10}",
+      "description": "A walk that goes out and back to node one should count its value once.",
+      "testCriteria": "The chosen walk's quality should count each node once; doubling node one's value would be wrong.",
+      "patterns": [
+        "unique-visit-sum",
+        "backtracking"
+      ]
+    },
+    {
+      "id": "strategy-pruned-branch",
+      "title": "A branch that cannot return is cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pruning",
+      "derivationTrace": "Strategy: shortest return distances prune moves that cannot reach zero in time",
+      "inputExample": "{\"values\":[1,4,8],\"edges\":[[0,1,2],[1,2,9]],\"maxTime\":5}",
+      "description": "Going to node two would exceed the time needed to return, so that branch should be abandoned.",
+      "testCriteria": "The visual should show the far branch pruned, and the result should match the walk that stays within the budget.",
+      "patterns": [
+        "return-distance-pruning",
+        "backtracking"
+      ]
+    },
+    {
+      "id": "strategy-zero-revisit",
+      "title": "Node zero is counted once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero start",
+      "derivationTrace": "Strategy: the start and end node is the same node and must not be double counted",
+      "inputExample": "{\"values\":[6,3],\"edges\":[[0,1,1]],\"maxTime\":4}",
+      "description": "The walk begins and ends at zero, yet node zero's value appears once in the quality.",
+      "testCriteria": "Check that the zero node contributes its value once even though the walk visits it twice.",
+      "patterns": [
+        "unique-visit-sum",
+        "return-to-zero"
+      ]
+    },
+    {
+      "id": "req-budget-boundary",
+      "title": "Time exactly equal to the budget is allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Time budget",
+      "derivationTrace": "Requirement: the walk must finish within the time budget, which includes equality",
+      "inputExample": "{\"values\":[0,5,5],\"edges\":[[0,1,2],[0,2,3]],\"maxTime\":4}",
+      "description": "One round trip costs exactly the budget and should still be allowed; a longer trip should not.",
+      "testCriteria": "The visual should keep the exact-budget walk and reject the walk whose time exceeds the budget.",
+      "patterns": [
+        "time-budget",
+        "boundary"
+      ]
+    }
+  ]
+}

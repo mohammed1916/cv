@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3541",
+  "number": "3541",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count letters and keep the best of each kind",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "No vowels",
+    "Tie",
+    "Skewed counts"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: the string can be a single letter",
+      "inputExample": "\"a\"",
+      "description": "One vowel is the best vowel and no consonant exists.",
+      "testCriteria": "The answer is one.",
+      "patterns": [
+        "counting"
+      ]
+    },
+    {
+      "id": "strat-no-vowel",
+      "title": "No vowels present",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No vowels",
+      "derivationTrace": "The best vowel count is zero",
+      "inputExample": "\"xyzzy\"",
+      "description": "Only consonants occur, so the vowel term must be zero.",
+      "testCriteria": "The answer uses only the consonant count.",
+      "patterns": [
+        "counting",
+        "best-per-class"
+      ]
+    },
+    {
+      "id": "strat-tie",
+      "title": "Equal counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie",
+      "derivationTrace": "Ties in each class do not change the best count",
+      "inputExample": "\"abab\"",
+      "description": "Both letters of each class share the same count.",
+      "testCriteria": "The answer is the sum of equal counts.",
+      "patterns": [
+        "counting"
+      ]
+    },
+    {
+      "id": "strat-skewed",
+      "title": "Uneven counts per class",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skewed counts",
+      "derivationTrace": "The most frequent letter in each class may differ from the most common overall",
+      "inputExample": "\"aaaaqqqbb\"",
+      "description": "The most frequent vowel is not the most frequent letter overall.",
+      "testCriteria": "The answer chooses the best letter in each class separately.",
+      "patterns": [
+        "best-per-class"
+      ]
+    }
+  ]
+}

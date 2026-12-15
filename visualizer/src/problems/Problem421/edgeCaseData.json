@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem421",
+  "number": "421",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bit by bit with prefix sets",
+      "isMain": true
+    },
+    {
+      "id": "all-pairs",
+      "name": "All pairs",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Bits",
+    "Duplicates",
+    "Pairs"
+  ],
+  "cases": [
+    {
+      "id": "req-zeros",
+      "title": "Both values are zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: pairs may repeat the same value, so [0,0] is a legal pair",
+      "inputExample": "[0,0]",
+      "description": "The only pair gives XOR zero, which is the answer.",
+      "testCriteria": "The result must be zero with a single pair considered.",
+      "patterns": [
+        "zero-pair"
+      ]
+    },
+    {
+      "id": "req-bits",
+      "title": "Powers of two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bits",
+      "derivationTrace": "Requirement: distinct powers of two share no bit, so the XOR of any two is their sum",
+      "inputExample": "[1,2,4,8]",
+      "description": "Each pair differs in exactly its own bits, so the best XOR comes from the two largest.",
+      "testCriteria": "The visual must show the high bits being decided first.",
+      "patterns": [
+        "bit-by-bit"
+      ]
+    },
+    {
+      "id": "st-dup",
+      "title": "Duplicates contribute nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Equal numbers XOR to zero, so repeats do not help",
+      "inputExample": "[5,5,5]",
+      "description": "Repeated values share every prefix, so the prefix sets should not inflate the result.",
+      "testCriteria": "The visual must show the prefix set containing one entry per distinct prefix.",
+      "patterns": [
+        "prefix-set"
+      ]
+    },
+    {
+      "id": "st-max-bit",
+      "title": "Largest 32-bit values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bits",
+      "derivationTrace": "The loop must begin at bit 30 so the largest 31-bit inputs are covered",
+      "inputExample": "[2147483647,0]",
+      "description": "The highest bit of the largest allowed value is the first bit the search must decide.",
+      "testCriteria": "The visual must start the bit scan at the top bit and find the full XOR.",
+      "patterns": [
+        "max-bit-width"
+      ]
+    },
+    {
+      "id": "st-all-pairs",
+      "title": "All pairs check on a small array",
+      "origin": "strategy",
+      "approach": "all-pairs",
+      "tag": "Pairs",
+      "derivationTrace": "The all-pairs approach is exact, so it must match the bitwise answer on small arrays",
+      "inputExample": "[3,10,5,25,2,8]",
+      "description": "Every pair is compared directly, which is slow but a useful cross-check.",
+      "testCriteria": "The visual must compare pairs one by one and keep the largest XOR.",
+      "patterns": [
+        "exhaustive-check"
+      ]
+    }
+  ]
+}

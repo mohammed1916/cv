@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2482",
+  "number": "2482",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row and column tallies",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Uniform",
+    "Zero row",
+    "Rectangular"
+  ],
+  "cases": [
+    {
+      "id": "req-cell",
+      "title": "One cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the grid can be one by one",
+      "inputExample": "{\"grid\":[[1]]}",
+      "description": "The only row and the only column each hold a single one, so the four tallies are tiny but must still be combined.",
+      "testCriteria": "The result for the single cell is computed from its row and column alone.",
+      "patterns": [
+        "row-column-tally"
+      ]
+    },
+    {
+      "id": "req-uniform",
+      "title": "All ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform",
+      "derivationTrace": "Requirement: every cell can hold the same value",
+      "inputExample": "{\"grid\":[[1,1],[1,1]]}",
+      "description": "Uniform rows and columns make the zero tallies all zero, which exposes a missing default.",
+      "testCriteria": "Zero tallies are handled without a special case.",
+      "patterns": [
+        "row-column-tally",
+        "zero-default"
+      ]
+    },
+    {
+      "id": "req-zerorow",
+      "title": "Row with no ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero row",
+      "derivationTrace": "Requirement: a row or column can hold only zeros",
+      "inputExample": "{\"grid\":[[0,0,0],[1,0,1]]}",
+      "description": "The first row has no ones, so its ones-count is zero and the difference must follow from the zero count.",
+      "testCriteria": "The first row is computed from the zero tallies.",
+      "patterns": [
+        "row-column-tally",
+        "zero-default"
+      ]
+    },
+    {
+      "id": "strat-rect",
+      "title": "Non-square grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rectangular",
+      "derivationTrace": "Strategy: the row count and column count are separate",
+      "inputExample": "{\"grid\":[[1,0,1,0],[0,0,1,1]]}",
+      "description": "Rows and columns have different lengths, so the solver must not swap the two dimensions.",
+      "testCriteria": "Row tallies have one entry per row and column tallies one per column.",
+      "patterns": [
+        "row-column-tally",
+        "rectangular-grid"
+      ]
+    }
+  ]
+}

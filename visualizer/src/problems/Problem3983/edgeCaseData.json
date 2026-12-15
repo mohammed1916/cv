@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3983",
+  "number": "3983",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy prefix and suffix matching",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length guard",
+    "Single gap",
+    "No room",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-too-long",
+      "title": "Source longer than target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length guard",
+      "derivationTrace": "Requirement: a source longer than the target cannot fit",
+      "inputExample": "{\"s\":\"abc\",\"t\":\"ab\"}",
+      "description": "The length check fails before any matching.",
+      "testCriteria": "Solver must return false.",
+      "patterns": [
+        "greedy-match",
+        "length-guard"
+      ]
+    },
+    {
+      "id": "main-gap",
+      "title": "One gap between matches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single gap",
+      "derivationTrace": "Strategy: a single position between the prefix and suffix matches is enough",
+      "inputExample": "{\"s\":\"abd\",\"t\":\"abcd\"}",
+      "description": "A replacement fits between the matched prefix and suffix.",
+      "testCriteria": "Solver must find the gap at index two.",
+      "patterns": [
+        "prefix-suffix-match",
+        "boundary-gap"
+      ]
+    },
+    {
+      "id": "req-no-room",
+      "title": "No position left",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No room",
+      "derivationTrace": "Requirement: matched letters can leave no room for a replacement",
+      "inputExample": "{\"s\":\"ab\",\"t\":\"ba\"}",
+      "description": "The letters appear out of order, so no gap has two free positions.",
+      "testCriteria": "Solver must return false.",
+      "patterns": [
+        "prefix-suffix-match"
+      ]
+    },
+    {
+      "id": "req-boundary",
+      "title": "Gap at the target boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the gap can sit at the start or end of the target",
+      "inputExample": "{\"s\":\"bc\",\"t\":\"abc\"}",
+      "description": "The extra letter comes before the match.",
+      "testCriteria": "Solver must check boundaries.",
+      "patterns": [
+        "prefix-suffix-match",
+        "boundary-gap"
+      ]
+    }
+  ]
+}

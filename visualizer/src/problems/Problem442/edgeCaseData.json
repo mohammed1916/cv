@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem442",
+  "number": "442",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sign marking in place",
+      "isMain": true
+    },
+    {
+      "id": "hash",
+      "name": "Hash set",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single",
+    "No duplicates",
+    "Two repeats",
+    "Sign reuse"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the array may have length one",
+      "inputExample": "[1]",
+      "description": "No value can appear twice.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "sign-marking"
+      ]
+    },
+    {
+      "id": "req-no-duplicates",
+      "title": "Every value once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No duplicates",
+      "derivationTrace": "Requirement: a permutation-like array has no duplicates to report",
+      "inputExample": "[1,2,3]",
+      "description": "Each slot gets marked once and never revisited.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "sign-marking"
+      ]
+    },
+    {
+      "id": "req-two-repeats",
+      "title": "Two values appear twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two repeats",
+      "derivationTrace": "Requirement: each value appears once or twice, so several repeats can coexist",
+      "inputExample": "[3,1,3,1]",
+      "description": "Two different values each repeat, and both must be reported.",
+      "testCriteria": "The result lists both repeated values.",
+      "patterns": [
+        "sign-marking"
+      ]
+    },
+    {
+      "id": "str-sign-reuse",
+      "title": "A negative slot is a repeat only on a later read",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sign reuse",
+      "derivationTrace": "Strategy: a slot is negated on its first visit, so only the second visit to the same slot reports a duplicate",
+      "inputExample": "[1,2,1]",
+      "description": "The first value marks slot zero, and the later one finds it negative, which is the duplicate signal.",
+      "testCriteria": "The result is the single repeated value one.",
+      "patterns": [
+        "sign-marking",
+        "slot-flag"
+      ]
+    },
+    {
+      "id": "alt-hash-repeats",
+      "title": "A set records repeats without changing the array",
+      "origin": "strategy",
+      "approach": "hash",
+      "tag": "Two repeats",
+      "derivationTrace": "Alternative strategy: remember seen values instead of marking slots",
+      "inputExample": "[1,2,2,1,3]",
+      "description": "The hash approach does not depend on sign marks, so it must agree with the marking method on the same input.",
+      "testCriteria": "The result contains the two repeated values, two and one.",
+      "patterns": [
+        "hash-membership"
+      ]
+    }
+  ]
+}

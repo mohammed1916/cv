@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3944",
+  "number": "3944",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Residue cost table for even and odd indices",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Zero Values",
+    "Residues Equal"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: nums can have length 1",
+      "inputExample": "{\"nums\":[0],\"k\":2}",
+      "description": "With one value there is only one parity class, so the other class must still get a distinct residue.",
+      "testCriteria": "The result must account for the empty second class.",
+      "patterns": [
+        "residue-cost-table"
+      ]
+    },
+    {
+      "id": "req-equal-residue",
+      "title": "Values that already share residues",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Residues Equal",
+      "derivationTrace": "Requirement: several values may already have the same residue",
+      "inputExample": "{\"nums\":[1,2,3,4],\"k\":2}",
+      "description": "Already matching residues cost nothing, which tests that the cost table is not inflated.",
+      "testCriteria": "The cost must be computed from actual moves.",
+      "patterns": [
+        "residue-cost-table"
+      ]
+    },
+    {
+      "id": "str-distinct",
+      "title": "Two classes must use different residues",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Values",
+      "derivationTrace": "Strategy: even and odd indices need distinct target residues",
+      "inputExample": "{\"nums\":[20,0,20,0,20],\"k\":6}",
+      "description": "The best pair must use two different residues, which a naive same-residue choice would miss.",
+      "testCriteria": "The solver must reject pairs with equal residues.",
+      "patterns": [
+        "residue-cost-table",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

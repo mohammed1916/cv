@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1445",
+  "number": "1445",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Conditional sum by date",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing fruit",
+    "Cancel out",
+    "Date order",
+    "Empty table"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-fruit",
+      "title": "A date has only one fruit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing fruit",
+      "derivationTrace": "Requirement: a date can have apples but no oranges, and it must still appear",
+      "inputExample": "{\"Sales\":[{\"sale_date\":\"2024-01-01\",\"fruit\":\"apples\",\"sold_num\":5}]}",
+      "description": "Missing rows for one fruit count as zero in the conditional sum.",
+      "testCriteria": "The date appears with the apple count as its difference.",
+      "patterns": [
+        "conditional-sum"
+      ]
+    },
+    {
+      "id": "str-cancel-out",
+      "title": "Equal sales cancel to zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cancel out",
+      "derivationTrace": "Strategy: the subtraction must keep a zero difference when both fruits sold the same",
+      "inputExample": "{\"Sales\":[{\"sale_date\":\"2024-02-10\",\"fruit\":\"apples\",\"sold_num\":3},{\"sale_date\":\"2024-02-10\",\"fruit\":\"oranges\",\"sold_num\":3}]}",
+      "description": "Equal sales on one date produce a difference of zero rather than being dropped.",
+      "testCriteria": "The date is reported with zero.",
+      "patterns": [
+        "conditional-sum"
+      ]
+    },
+    {
+      "id": "str-date-order",
+      "title": "Output is ordered by date",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Date order",
+      "derivationTrace": "Strategy: the output must be sorted by date even when rows arrive out of order",
+      "inputExample": "{\"Sales\":[{\"sale_date\":\"2024-03-02\",\"fruit\":\"oranges\",\"sold_num\":2},{\"sale_date\":\"2024-03-01\",\"fruit\":\"apples\",\"sold_num\":4}]}",
+      "description": "Rows arrive with the later date first, so the grouping must still list dates in ascending order.",
+      "testCriteria": "The earlier date appears first in the output.",
+      "patterns": [
+        "conditional-sum",
+        "sort-output"
+      ]
+    },
+    {
+      "id": "req-empty-table",
+      "title": "No sales rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty table",
+      "derivationTrace": "Requirement: the table can be empty",
+      "inputExample": "{\"Sales\":[]}",
+      "description": "With no rows, no date groups exist.",
+      "testCriteria": "The output has no rows.",
+      "patterns": [
+        "conditional-sum"
+      ]
+    }
+  ]
+}

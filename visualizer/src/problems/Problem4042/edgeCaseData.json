@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4042",
+  "number": "4042",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Range tally with parity state",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Zeros",
+    "Range",
+    "Parity"
+  ],
+  "cases": [
+    {
+      "id": "req-single-index",
+      "title": "Range of one index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a range may be one index long",
+      "inputExample": "{\"nums\":[3],\"k\":1,\"start\":[0,0],\"q\":1}",
+      "description": "A single-index range has one value, so validity depends only on k being one.",
+      "testCriteria": "Tally shows one value with odd count.",
+      "patterns": [
+        "range-tally"
+      ]
+    },
+    {
+      "id": "req-zeros",
+      "title": "Zeros are values too",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: values range from 0 to 9, so zero is a valid value",
+      "inputExample": "{\"nums\":[0,0,0,0],\"k\":1,\"start\":[0,3],\"q\":3}",
+      "description": "Zeros behave like any other digit; the tally must count them.",
+      "testCriteria": "Tally treats zero as a distinct value.",
+      "patterns": [
+        "range-tally",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "req-large-k",
+      "title": "Many distinct values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range",
+      "derivationTrace": "Requirement: k can reach 10 and the array can be 14 long",
+      "inputExample": "{\"nums\":[1,2,3,1,2,3],\"k\":3,\"start\":[0,5],\"q\":4}",
+      "description": "Three distinct values each appearing twice satisfy the distinct and parity checks together.",
+      "testCriteria": "Shows the query window accepted when the distinct count and parity both match.",
+      "patterns": [
+        "range-tally",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "strat-parity-state",
+      "title": "Parity state across windows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: keep a parity bit per value while the window moves",
+      "inputExample": "{\"nums\":[4,4,5,5,6],\"k\":2,\"start\":[1,4],\"q\":2}",
+      "description": "Moving the window flips parity for values entering or leaving, so the state must update incrementally.",
+      "testCriteria": "The parity state matches a fresh count for each window.",
+      "patterns": [
+        "range-tally",
+        "parity-state"
+      ]
+    }
+  ]
+}

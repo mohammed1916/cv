@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3161",
+  "number": "3161",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Segment tree of free prefix, suffix and longest run",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Obstacle Only",
+    "Boundary Block",
+    "Prefix Gap"
+  ],
+  "cases": [
+    {
+      "id": "req-first",
+      "title": "Obstacle at the first cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Obstacle Only",
+      "derivationTrace": "Requirement: an obstacle at zero leaves no free prefix",
+      "inputExample": "[[1,0],[2,3,1]]",
+      "description": "The first cell being blocked tests the leftmost summary.",
+      "testCriteria": "The block check must reflect that cell zero is not free.",
+      "patterns": [
+        "segment-tree",
+        "boundary-obstacle"
+      ]
+    },
+    {
+      "id": "req-exact",
+      "title": "Free run exactly equal to the block size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary Block",
+      "derivationTrace": "Requirement: a free run of exactly the requested size is enough",
+      "inputExample": "[[1,5],[2,4,4]]",
+      "description": "The equality case checks a strict versus non-strict comparison.",
+      "testCriteria": "The answer must be true because the run length equals the requested size.",
+      "patterns": [
+        "segment-tree",
+        "equality-check"
+      ]
+    },
+    {
+      "id": "main-prefix",
+      "title": "Query restricted to a prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix Gap",
+      "derivationTrace": "Strategy: the check reads the longest free run within [0, x], combining node summaries",
+      "inputExample": "[[1,8],[1,3],[2,8,3],[2,8,4]]",
+      "description": "A later obstacle should not affect an earlier prefix query, which depends on the summary combine step.",
+      "testCriteria": "The prefix queries must respond to the obstacles placed before them only.",
+      "patterns": [
+        "segment-tree",
+        "prefix-query"
+      ]
+    },
+    {
+      "id": "main-scatter",
+      "title": "Obstacles break free space into pieces",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix Gap",
+      "derivationTrace": "Strategy: several obstacles leave only short gaps, so the longest run decides",
+      "inputExample": "[[1,2],[1,6],[1,10],[2,15,3],[2,15,2]]",
+      "description": "Many small gaps show that the answer depends on the longest one, not the total free space.",
+      "testCriteria": "The trace should show the longest run changing as obstacles are added.",
+      "patterns": [
+        "segment-tree",
+        "longest-run"
+      ]
+    }
+  ]
+}

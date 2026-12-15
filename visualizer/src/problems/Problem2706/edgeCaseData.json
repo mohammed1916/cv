@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2706",
+  "number": "2706",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two cheapest prices",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact budget",
+    "Too expensive",
+    "Duplicates",
+    "Unsorted"
+  ],
+  "cases": [
+    {
+      "id": "req-exact",
+      "title": "Budget equals the cheapest pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact budget",
+      "derivationTrace": "Requirement: a pair that costs exactly the money leaves zero",
+      "inputExample": "{\"prices\":[3,3,4],\"money\":6}",
+      "description": "The cheapest pair costs exactly the budget, which is the boundary case.",
+      "testCriteria": "The leftover is zero and the result is non-negative.",
+      "patterns": [
+        "two-smallest",
+        "budget-check"
+      ]
+    },
+    {
+      "id": "req-too-expensive",
+      "title": "Cheapest pair is over budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too expensive",
+      "derivationTrace": "Requirement: if no pair fits, all the money is kept",
+      "inputExample": "{\"prices\":[5,9,7],\"money\":10}",
+      "description": "The cheapest pair costs more than the money, so no purchase happens.",
+      "testCriteria": "The original money is returned unchanged.",
+      "patterns": [
+        "two-smallest",
+        "budget-check"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Equal prices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: when several prices are equal any two of them can be the pair",
+      "inputExample": "{\"prices\":[2,2,2],\"money\":5}",
+      "description": "Every price is the same, so the choice of pair does not change the total.",
+      "testCriteria": "The leftover matches the single pair cost and no price is counted twice.",
+      "patterns": [
+        "two-smallest"
+      ]
+    },
+    {
+      "id": "strat-unsorted",
+      "title": "Smallest two are not first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted",
+      "derivationTrace": "Strategy: track the two smallest values in one scan instead of using the first two",
+      "inputExample": "{\"prices\":[9,1,8,2],\"money\":3}",
+      "description": "The cheapest two prices are at positions two and four, so taking the first two would be wrong.",
+      "testCriteria": "The trace shows the two smallest values being updated during the scan.",
+      "patterns": [
+        "two-smallest",
+        "single-scan"
+      ]
+    }
+  ]
+}

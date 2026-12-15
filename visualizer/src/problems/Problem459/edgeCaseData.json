@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem459",
+  "number": "459",
+  "approaches": [
+    { "id": "main", "name": "Try divisor lengths and rebuild", "isMain": true },
+    { "id": "rotation-check", "name": "Rotation check", "isMain": false }
+  ],
+  "tags": ["Single", "Repeat", "Divisor", "Near miss"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single character has no proper repeating unit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the string can have length one, and a proper prefix must be shorter than the whole string",
+      "inputExample": "a",
+      "description": "The only candidate prefix length would be zero, which is not allowed, so there is no repeat.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["divisor-enumeration"]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Two equal letters are one unit repeated twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat",
+      "derivationTrace": "Requirement: a proper prefix can be one character long, repeated to rebuild the whole string",
+      "inputExample": "aa",
+      "description": "The prefix of length one divides the length two, and repeating it twice gives aa.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["divisor-enumeration"]
+    },
+    {
+      "id": "str-divisor",
+      "title": "A longer unit must divide the length exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divisor",
+      "derivationTrace": "Strategy: only prefix lengths that divide n can tile the string, so the search should try divisors rather than every length",
+      "inputExample": "abcabcabc",
+      "description": "The length nine has divisors three and nine. The prefix abc, repeated three times, rebuilds the string.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["divisor-enumeration", "prefix-rebuild"]
+    },
+    {
+      "id": "alt-near-miss",
+      "title": "A near match that fails the rotation test",
+      "origin": "strategy",
+      "approach": "rotation-check",
+      "tag": "Near miss",
+      "derivationTrace": "Alternative rotation check: the string must appear inside s plus s with the outer characters removed, and a string whose only overlap is partial must fail",
+      "inputExample": "aabaa",
+      "description": "Its doubled form has no rotation equal to a whole repeated unit, so the check must reject it.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["rotation-check", "near-miss-reject"]
+    }
+  ]
+}

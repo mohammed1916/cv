@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3612",
+  "number": "3612",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sequential string simulation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Copy",
+    "Reverse",
+    "Append"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-delete",
+      "title": "Delete on an empty string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the deletion operation can run when nothing is left",
+      "inputExample": "{\"s\":\"*\"}",
+      "description": "A deletion with nothing to remove must leave the string empty instead of failing.",
+      "testCriteria": "The result is the empty string with no error.",
+      "patterns": [
+        "string-simulation"
+      ]
+    },
+    {
+      "id": "req-append",
+      "title": "Plain letters only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Append",
+      "derivationTrace": "Requirement: each letter is appended in order",
+      "inputExample": "{\"s\":\"xyz\"}",
+      "description": "The simplest route through the operations, used as a baseline for the other operations.",
+      "testCriteria": "The result is the letters in the same order.",
+      "patterns": [
+        "string-simulation"
+      ]
+    },
+    {
+      "id": "main-copy",
+      "title": "Copy then delete",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Copy",
+      "derivationTrace": "Strategy: a copy doubles the current text, and the next deletion removes only one character",
+      "inputExample": "{\"s\":\"ab#*\"}",
+      "description": "The copy duplicates the current content, so the trace should show the doubled text before the deletion.",
+      "testCriteria": "The trace shows the doubled text and then one removed letter.",
+      "patterns": [
+        "string-simulation",
+        "copy-operation"
+      ]
+    },
+    {
+      "id": "main-reverse",
+      "title": "Reverse between appends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reverse",
+      "derivationTrace": "Strategy: a reversal affects only the letters present at that moment",
+      "inputExample": "{\"s\":\"abc%d\"}",
+      "description": "Letters added after a reversal must go to the end of the reversed text.",
+      "testCriteria": "The trace shows the reversal first and the later letter appended at the end.",
+      "patterns": [
+        "string-simulation",
+        "reverse-operation"
+      ]
+    }
+  ]
+}

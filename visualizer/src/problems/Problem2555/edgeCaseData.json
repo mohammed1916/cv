@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2555",
+  "number": "2555",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with best prefix",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero width",
+    "Bounds",
+    "Two clusters",
+    "Wide window"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-width",
+      "title": "Zero width window with duplicate positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero width",
+      "derivationTrace": "Requirement: k can be 0, so a window covers only equal positions",
+      "inputExample": "{\"prize_positions\":[1,1,2,2,3],\"k\":0}",
+      "description": "Duplicate positions at the same coordinate fall inside a zero-width window.",
+      "testCriteria": "The solver must count every prize sharing the same position.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-one-prize",
+      "title": "Single prize",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: at least one prize exists",
+      "inputExample": "{\"prize_positions\":[4],\"k\":0}",
+      "description": "One prize can only be covered by one window.",
+      "testCriteria": "The answer must reflect that one prize.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "main-clusters",
+      "title": "Two separated clusters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two clusters",
+      "derivationTrace": "Strategy: best window ending before each start combined with the current window",
+      "inputExample": "{\"prize_positions\":[0,1,2,10,11,12],\"k\":2}",
+      "description": "Each cluster provides one window, and the best pair must be combined.",
+      "testCriteria": "The solver must combine the best window in one cluster with the best in the other.",
+      "patterns": [
+        "sliding-window",
+        "prefix-best"
+      ]
+    },
+    {
+      "id": "main-wide",
+      "title": "Window wide enough to cover everything",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wide window",
+      "derivationTrace": "Strategy: a window of width k can cover the whole sorted range",
+      "inputExample": "{\"prize_positions\":[3,4,9,10,20],\"k\":50}",
+      "description": "A single window covers all prizes, and splitting cannot do better.",
+      "testCriteria": "The count must include every prize.",
+      "patterns": [
+        "sliding-window"
+      ]
+    }
+  ]
+}

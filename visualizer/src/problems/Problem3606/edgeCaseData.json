@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3606",
+  "number": "3606",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter by rules, then sort by business line rank and code",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Invalid code",
+    "Inactive",
+    "Unknown line",
+    "Ranking",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-code",
+      "title": "An empty code is dropped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Invalid code",
+      "derivationTrace": "Requirement: a code must be non-empty and use only letters, digits or underscores",
+      "inputExample": "{\"code\":[\"\",\"SAVE_10\"],\"business_line\":[\"grocery\",\"grocery\"],\"is_active\":[true,true]}",
+      "description": "The first coupon has no characters, so it breaks the code rule while the second is fine.",
+      "testCriteria": "The empty entry must not appear in the output and the trace must show it dropped at its index.",
+      "patterns": [
+        "empty-code-drop"
+      ]
+    },
+    {
+      "id": "req-unknown-line",
+      "title": "A business line outside the four is dropped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unknown line",
+      "derivationTrace": "Requirement: the business line must be one of the four known names",
+      "inputExample": "{\"code\":[\"MILK1\",\"TOY2\"],\"business_line\":[\"grocery\",\"gardening\"],\"is_active\":[true,true]}",
+      "description": "The second coupon has a valid code but an unknown business line, so only the first survives.",
+      "testCriteria": "The result must keep only the grocery coupon and the trace must show the unknown line being rejected.",
+      "patterns": [
+        "unknown-category-drop"
+      ]
+    },
+    {
+      "id": "strat-inactive-drop",
+      "title": "An inactive coupon never reaches the sort",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Inactive",
+      "derivationTrace": "Strategy: the active flag is checked before a coupon is added to the kept list",
+      "inputExample": "{\"code\":[\"ON_1\",\"OFF_2\"],\"business_line\":[\"grocery\",\"grocery\"],\"is_active\":[true,false]}",
+      "description": "The second coupon is otherwise valid but inactive, so it must not be kept.",
+      "testCriteria": "The inactive coupon must be dropped while the active one is kept.",
+      "patterns": [
+        "flag-filter"
+      ]
+    },
+    {
+      "id": "strat-rank-over-code",
+      "title": "Rank decides before the code text",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ranking",
+      "derivationTrace": "Strategy: electronics sorts before restaurant regardless of how the codes compare as text",
+      "inputExample": "{\"code\":[\"ZZ\",\"AA\"],\"business_line\":[\"restaurant\",\"electronics\"],\"is_active\":[true,true]}",
+      "description": "The code AA is alphabetically first, but its business line ranks later, so the rank must dominate the order.",
+      "testCriteria": "The output must place the electronics coupon first and the trace must show the rank comparison.",
+      "patterns": [
+        "rank-then-code"
+      ]
+    },
+    {
+      "id": "strat-duplicate-codes",
+      "title": "Duplicate codes are both kept",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: nothing in the rules removes a repeated code, so both entries stay in the output",
+      "inputExample": "{\"code\":[\"X1\",\"X1\"],\"business_line\":[\"pharmacy\",\"pharmacy\"],\"is_active\":[true,true]}",
+      "description": "Two identical valid coupons sit side by side, and the sort must keep both without merging them.",
+      "testCriteria": "Both copies must appear in the output and the visualization must not collapse them.",
+      "patterns": [
+        "duplicate-kept"
+      ]
+    }
+  ]
+}

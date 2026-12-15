@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2511",
+  "number": "2511",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan between boundary forts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No enemy",
+    "Opposite pair",
+    "Same owner",
+    "Adjacent"
+  ],
+  "cases": [
+    {
+      "id": "req-no-enemy",
+      "title": "No enemy forts at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No enemy",
+      "derivationTrace": "Requirement: a capture needs at least one enemy fort in the gap",
+      "inputExample": "{\"forts\":[-1,1,-1]}",
+      "description": "Every value is a boundary or empty, so no interval contains an enemy fort.",
+      "testCriteria": "The answer must be zero and no gap should be recorded.",
+      "patterns": [
+        "boundary-gap-scan",
+        "no-candidate"
+      ]
+    },
+    {
+      "id": "str-opposite-pair",
+      "title": "Opposite boundaries around enemies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Opposite pair",
+      "derivationTrace": "Strategy: the gap is measured only between two boundary values of different kinds",
+      "inputExample": "{\"forts\":[1,0,0,-1,0,1]}",
+      "description": "The first gap has two enemy forts between opposite kinds; the second gap is between two forts of the same kind.",
+      "testCriteria": "The trace should record the gap of two and ignore the same-kind pair.",
+      "patterns": [
+        "boundary-gap-scan",
+        "opposite-kinds"
+      ]
+    },
+    {
+      "id": "str-same-owner",
+      "title": "Same owner on both ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same owner",
+      "derivationTrace": "Strategy: two boundaries of the same kind must not create a capture",
+      "inputExample": "{\"forts\":[1,0,0,1]}",
+      "description": "The enemy forts are between two identical boundaries, so nothing is captured.",
+      "testCriteria": "The visual must show the rejected pair explicitly.",
+      "patterns": [
+        "boundary-gap-scan",
+        "same-kind-rejected"
+      ]
+    },
+    {
+      "id": "str-adjacent",
+      "title": "Adjacent opposite boundaries",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent",
+      "derivationTrace": "Strategy: an empty gap of zero length is still a valid pair",
+      "inputExample": "{\"forts\":[1,-1,0,0,0]}",
+      "description": "The first pair is adjacent and has no enemy between them, so the candidate is zero.",
+      "testCriteria": "The gap length must be zero, not negative, and must not beat a larger later gap.",
+      "patterns": [
+        "boundary-gap-scan",
+        "zero-length-gap"
+      ]
+    }
+  ]
+}

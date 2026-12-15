@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3681",
+  "number": "3681",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy linear-basis maximum XOR",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Duplicates",
+    "Single Value",
+    "Bit Basis",
+    "Large Values"
+  ],
+  "cases": [
+    {
+      "id": "req-zeros",
+      "title": "All zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero values contribute nothing to any XOR",
+      "inputExample": "[0,0]",
+      "description": "The answer must stay zero without spurious basis entries.",
+      "testCriteria": "The trace keeps the basis empty and reports zero.",
+      "patterns": [
+        "zero-values"
+      ]
+    },
+    {
+      "id": "str-main-duplicates",
+      "title": "Duplicates do not add rank",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: a repeated value adds nothing to the linear basis",
+      "inputExample": "[6,6,6,3]",
+      "description": "Repeats must be rejected by the basis insertion step.",
+      "testCriteria": "The trace shows duplicates rejected and one basis entry per independent value.",
+      "patterns": [
+        "linear-basis"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Two values only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: a pair of values gives a small span",
+      "inputExample": "[1,2]",
+      "description": "Smallest legal input for the basis method.",
+      "testCriteria": "The trace reports the maximum over the small span.",
+      "patterns": [
+        "minimum-size"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Large bit values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Values",
+      "derivationTrace": "Requirement: values reach 10^9, so the top bit is about bit 29",
+      "inputExample": "[1000000000,536870912,1]",
+      "description": "Tests bit handling at the top of the range.",
+      "testCriteria": "The trace inserts values using the high bits correctly.",
+      "patterns": [
+        "bit-basis",
+        "high-bit"
+      ]
+    }
+  ]
+}

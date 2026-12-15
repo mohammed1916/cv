@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2345",
+  "number": "2345",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairwise interval containment check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identical Peaks",
+    "Nested",
+    "Disjoint"
+  ],
+  "cases": [
+    {
+      "id": "req-identical-peaks",
+      "title": "Identical peaks cover each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical Peaks",
+      "derivationTrace": "Requirement: identical peaks have identical intervals, so each one hides the other",
+      "inputExample": "[[2,2],[2,2],[5,1]]",
+      "description": "Two peaks at the same point cover the same ground interval, so neither is clearly visible.",
+      "testCriteria": "The count should exclude both identical peaks and keep only the separate one.",
+      "patterns": [
+        "interval-containment",
+        "identical-intervals"
+      ]
+    },
+    {
+      "id": "strat-nested-hidden",
+      "title": "Narrow mountain inside a wider one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: for each mountain, check whether another interval covers its left and right ends",
+      "inputExample": "[[3,3],[4,1]]",
+      "description": "The mountain at four has a narrow interval inside the wide one from three, so it is hidden.",
+      "testCriteria": "The solver should report one visible mountain.",
+      "patterns": [
+        "interval-containment",
+        "nested-check"
+      ]
+    },
+    {
+      "id": "req-disjoint",
+      "title": "Separate ground intervals",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint",
+      "derivationTrace": "Requirement: non-overlapping intervals cannot hide each other",
+      "inputExample": "[[1,1],[5,1]]",
+      "description": "The two intervals sit apart on the ground, so neither contains the other.",
+      "testCriteria": "Both mountains should count as visible.",
+      "patterns": [
+        "interval-containment",
+        "no-overlap"
+      ]
+    }
+  ]
+}

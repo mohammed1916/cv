@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem225",
+  "number": "225",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two queues, re-queue on push",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty stack",
+    "Last in",
+    "Drain",
+    "Re-queue order"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-new",
+      "title": "Empty on a new stack",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty stack",
+      "derivationTrace": "Requirement: a new stack has no elements",
+      "inputExample": "[[\"empty\"]]",
+      "description": "The stack starts with nothing in it.",
+      "testCriteria": "The empty check reports true.",
+      "patterns": [
+        "two-queue-stack",
+        "edge-empty-input"
+      ]
+    },
+    {
+      "id": "req-last-in",
+      "title": "Pop returns the latest push",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last in",
+      "derivationTrace": "Requirement: the stack is last in, first out",
+      "inputExample": "[[\"push\",1],[\"push\",2],[\"pop\"],[\"top\"]]",
+      "description": "The second value must leave first.",
+      "testCriteria": "The pop returns 2, and the following top returns 1.",
+      "patterns": [
+        "two-queue-stack",
+        "lifo-order"
+      ]
+    },
+    {
+      "id": "req-drain",
+      "title": "Empty again after all pops",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Drain",
+      "derivationTrace": "Requirement: removing every element empties the stack",
+      "inputExample": "[[\"push\",5],[\"pop\"],[\"empty\"]]",
+      "description": "After one push and one pop nothing remains.",
+      "testCriteria": "The empty check reports true.",
+      "patterns": [
+        "two-queue-stack",
+        "lifo-order"
+      ]
+    },
+    {
+      "id": "main-requeue",
+      "title": "Re-queuing keeps the newest value at the front",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Re-queue order",
+      "derivationTrace": "Strategy: after each push the older items move behind the new one",
+      "inputExample": "[[\"push\",1],[\"push\",2],[\"push\",3],[\"top\"],[\"pop\"],[\"top\"]]",
+      "description": "The queue front must be the stack top after every push. Without re-queuing, the front would be the oldest value.",
+      "testCriteria": "The first top returns 3, and after the pop the next top returns 2.",
+      "patterns": [
+        "queue-rotation",
+        "two-queue-stack"
+      ]
+    }
+  ]
+}

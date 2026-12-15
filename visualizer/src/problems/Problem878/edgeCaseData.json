@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem878",
+  "number": "878",
+  "approaches": [
+    { "id": "main", "name": "Binary search with inclusion-exclusion", "isMain": true }
+  ],
+  "tags": ["Equal divisors", "Coprime", "Large n"],
+  "cases": [
+    {
+      "id": "req-equal-divisors",
+      "title": "Both divisors are equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal divisors",
+      "derivationTrace": "Requirement: when a equals b, the least common multiple is a itself, so the sequence is a multiple of a",
+      "inputExample": "[3,4,4]",
+      "description": "The two families of multiples coincide, so the inclusion-exclusion must not subtract the overlap twice.",
+      "testCriteria": "The solver must return the nth multiple of the shared value.",
+      "patterns": ["inclusion-exclusion", "binary-search-answer"]
+    },
+    {
+      "id": "req-coprime",
+      "title": "Coprime divisors overlap only at the product",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Coprime",
+      "derivationTrace": "Requirement: coprime a and b have lcm equal to their product",
+      "inputExample": "[7,2,3]",
+      "description": "The overlap of the two multiple sets is spaced by the product, which changes the counting bound.",
+      "testCriteria": "The solver must count the overlap using the lcm and not the smaller divisor.",
+      "patterns": ["inclusion-exclusion", "lcm-overlap"]
+    },
+    {
+      "id": "str-large-n",
+      "title": "The answer needs modular reduction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large n",
+      "derivationTrace": "Strategy: the binary search runs over a value range that can be very large, and the result is reduced at the end",
+      "inputExample": "[1000000000,40000,39999]",
+      "description": "The search range is large and the answer can exceed the output modulus, so the reduction must happen only once at the end.",
+      "testCriteria": "The solver must keep the search exact and apply the modulus only to the returned value.",
+      "patterns": ["binary-search-answer", "modular-result"]
+    }
+  ]
+}

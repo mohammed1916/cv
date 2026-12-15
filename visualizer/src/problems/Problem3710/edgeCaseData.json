@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3710",
+  "number": "3710",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the separation distance with two-colouring",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two points",
+    "Small set",
+    "Odd cycle",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "two-points",
+      "title": "Only two points leave no same-group pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two points",
+      "derivationTrace": "Requirement: with two points, any split leaves every group with at most one point",
+      "inputExample": "{\"points\":[[0,0],[5,9]]}",
+      "description": "Each group has one point, so there is no pair inside a group whose distance could be measured.",
+      "testCriteria": "The answer must be zero, the value the statement gives for this shape of input.",
+      "patterns": [
+        "base-case",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "collinear-three",
+      "title": "Three points on a line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small set",
+      "derivationTrace": "Requirement: three points split into two non-empty groups in more than one way",
+      "inputExample": "{\"points\":[[0,0],[1,0],[2,0]]}",
+      "description": "Different splits give different smallest in-group distances, so the search must compare candidates rather than take the first split.",
+      "testCriteria": "The answer must be the best split, not the first valid one, so the solver has to test more than one grouping.",
+      "patterns": [
+        "binary-search-answer",
+        "two-coloring"
+      ]
+    },
+    {
+      "id": "odd-cycle",
+      "title": "Three mutually close points form an odd cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd cycle",
+      "derivationTrace": "Strategy: for a candidate distance, pairs closer than it must be separated; a triangle of such pairs cannot be two-coloured",
+      "inputExample": "{\"points\":[[0,0],[2,0],[1,1]]}",
+      "description": "All three pairwise distances are equal, so at a candidate just above that value every pair conflicts and the conflict graph has an odd cycle.",
+      "testCriteria": "The solver must reject the candidate that creates the odd cycle and return a smaller answer.",
+      "patterns": [
+        "odd-cycle",
+        "binary-search-answer",
+        "two-coloring"
+      ]
+    },
+    {
+      "id": "duplicate-points",
+      "title": "Repeated coordinates",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: two identical points are at distance zero and must be placed in different groups",
+      "inputExample": "{\"points\":[[3,3],[3,3],[0,9]]}",
+      "description": "Identical points force a conflict at every positive candidate, so the answer depends on how zero distances are handled.",
+      "testCriteria": "The answer must treat the duplicate pair as a zero-distance pair and not crash on an empty candidate list.",
+      "patterns": [
+        "duplicates",
+        "zero-distance"
+      ]
+    }
+  ]
+}

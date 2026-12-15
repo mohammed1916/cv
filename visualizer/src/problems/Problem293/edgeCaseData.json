@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem293",
+  "number": "293",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single left-to-right scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Adjacent Pairs",
+    "Plus Signs",
+    "Scan"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "req-single",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent Pairs",
+      "derivationTrace": "Requirement: a move needs two neighbouring plus signs, so one character has no move",
+      "inputExample": "+",
+      "description": "A single plus sign has no neighbour, so there is no valid move and the list of next states is empty.",
+      "testCriteria": "The result is an empty list.",
+      "patterns": [
+        "boundary-check",
+        "no-move"
+      ]
+    },
+    {
+      "id": "req-no-pairs",
+      "title": "req-no-pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent Pairs",
+      "derivationTrace": "Requirement: alternating signs contain no adjacent plus pair",
+      "inputExample": "+-+-",
+      "description": "No two neighbours are both plus, so nothing can flip. A solver that checks non-adjacent positions would invent moves.",
+      "testCriteria": "The result is an empty list.",
+      "patterns": [
+        "adjacent-pairs",
+        "no-move"
+      ]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "strat-overlap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Plus Signs",
+      "derivationTrace": "Strategy: overlapping pairs give separate next states",
+      "inputExample": "+++",
+      "description": "The pairs at positions 0 and 1 overlap at the middle sign. Each pair produces its own state, so the scan must record both rather than merge them.",
+      "testCriteria": "Two different next states are listed, one for each pair.",
+      "patterns": [
+        "single-scan",
+        "overlapping-pairs"
+      ]
+    },
+    {
+      "id": "strat-run",
+      "title": "strat-run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Scan",
+      "derivationTrace": "Strategy: a run of plus signs yields one state per adjacent pair",
+      "inputExample": "++++",
+      "description": "A run of four plus signs has three adjacent pairs, so three states should appear. The scan must not stop after the first match.",
+      "testCriteria": "Three next states are listed, each with a different pair flipped.",
+      "patterns": [
+        "single-scan",
+        "run-length"
+      ]
+    }
+  ]
+}

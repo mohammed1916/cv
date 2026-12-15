@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem56",
+  "number": "56",
+  "approaches": [
+    { "id": "main", "name": "Sort by start, then sweep", "isMain": true }
+  ],
+  "tags": ["Single Interval", "Touching Ends", "Unsorted Input", "Contained Interval"],
+  "cases": [
+    {
+      "id": "req-single-interval",
+      "title": "A single point interval",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Interval",
+      "derivationTrace": "Requirement: the list can hold one interval, and an interval may have start equal to end",
+      "inputExample": "[[4, 4]]",
+      "description": "Nothing needs merging, but the zero-length interval must be returned unchanged.",
+      "testCriteria": "The output is the same single interval, [4, 4].",
+      "patterns": ["sort-then-sweep", "interval-merge"]
+    },
+    {
+      "id": "req-touching-ends",
+      "title": "Intervals that meet at one point",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching Ends",
+      "derivationTrace": "Requirement: intervals that share an endpoint count as overlapping in this problem",
+      "inputExample": "[[1, 2], [2, 3]]",
+      "description": "The second interval starts exactly where the first ends, so they form one block.",
+      "testCriteria": "The output is one interval covering from 1 to 3.",
+      "patterns": ["sort-then-sweep", "interval-merge"]
+    },
+    {
+      "id": "strat-unsorted-input",
+      "title": "Overlaps only show after sorting",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted Input",
+      "derivationTrace": "Sorting by start puts any overlapping pair next to each other, so one sweep is enough",
+      "inputExample": "[[8, 10], [1, 3], [2, 6]]",
+      "description": "The first two intervals in input order do not overlap, but after sorting the 1 and 2 starts sit together.",
+      "testCriteria": "The output is [[1, 6], [8, 10]], and the trace shows a sort before any merge.",
+      "patterns": ["sort-then-sweep", "interval-merge"]
+    },
+    {
+      "id": "strat-contained-interval",
+      "title": "An interval inside the current block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Contained Interval",
+      "derivationTrace": "The block end must be the maximum of the ends seen so far, so a contained interval must not shrink it",
+      "inputExample": "[[1, 10], [2, 3], [4, 5]]",
+      "description": "Both later intervals sit inside the first one, so the merged block must keep the end 10 rather than the most recent end.",
+      "testCriteria": "The output is [[1, 10]].",
+      "patterns": ["sort-then-sweep", "running-end-max", "interval-merge"]
+    }
+  ]
+}

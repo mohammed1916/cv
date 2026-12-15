@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3363",
+  "number": "3363",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fix the first path, then search the other two",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimal Grid",
+    "Shared Cell",
+    "Diagonal Start",
+    "Zero Fruits"
+  ],
+  "cases": [
+    {
+      "id": "minimal-grid",
+      "title": "Smallest grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimal Grid",
+      "derivationTrace": "A 2 by 2 grid",
+      "inputExample": "{\"fruits\":[[1,2],[3,4]]}",
+      "description": "The smallest square where paths can share cells.",
+      "testCriteria": "The solver must handle the smallest grid without invalid moves.",
+      "patterns": [
+        "path-dp",
+        "bounds"
+      ]
+    },
+    {
+      "id": "shared-cell",
+      "title": "Shared centre cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Cell",
+      "derivationTrace": "A large value in the centre that more than one path can take",
+      "inputExample": "{\"fruits\":[[0,0,0],[0,9,0],[0,0,0]]}",
+      "description": "A shared cell must be counted once.",
+      "testCriteria": "The solver must count the centre value exactly once.",
+      "patterns": [
+        "path-dp",
+        "shared-cell"
+      ]
+    },
+    {
+      "id": "diagonal-start",
+      "title": "Diagonal start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal Start",
+      "derivationTrace": "Values increase along rows and columns",
+      "inputExample": "{\"fruits\":[[1,2,3],[4,5,6],[7,8,9]]}",
+      "description": "The first child follows the diagonal, and the other two children search around it.",
+      "testCriteria": "The solver must follow the diagonal as the first path.",
+      "patterns": [
+        "path-dp",
+        "diagonal-start"
+      ]
+    },
+    {
+      "id": "zero-fruits",
+      "title": "No fruit anywhere",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Fruits",
+      "derivationTrace": "Every cell is zero",
+      "inputExample": "{\"fruits\":[[0,0],[0,0]]}",
+      "description": "The answer is zero, and it must not depend on the path chosen.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": [
+        "path-dp",
+        "bounds"
+      ]
+    }
+  ]
+}

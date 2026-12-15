@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem88",
+  "number": "88",
+  "approaches": [
+    { "id": "main", "name": "Merge from the back", "isMain": true }
+  ],
+  "tags": ["Empty second", "Empty first prefix", "Leftovers", "Interleave"],
+  "cases": [
+    {
+      "id": "req-empty-second",
+      "title": "Second array is empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty second",
+      "derivationTrace": "Requirement: n can be zero",
+      "inputExample": "{\"nums1\":[1,2,3],\"m\":3,\"nums2\":[],\"n\":0}",
+      "description": "Nothing needs copying from nums2, so nums1 must be left as it is.",
+      "testCriteria": "nums1 is unchanged.",
+      "patterns": ["merge-from-back", "empty-input"]
+    },
+    {
+      "id": "req-empty-first-prefix",
+      "title": "First prefix is empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty first prefix",
+      "derivationTrace": "Requirement: m can be zero, so all real values come from nums2",
+      "inputExample": "{\"nums1\":[0],\"m\":0,\"nums2\":[1],\"n\":1}",
+      "description": "The nums1 side is exhausted at the start, so every slot is filled from nums2.",
+      "testCriteria": "nums1 ends with the values of nums2 in sorted order.",
+      "patterns": ["merge-from-back", "drain-second"]
+    },
+    {
+      "id": "req-leftovers-second",
+      "title": "Remaining values come from nums2",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leftovers",
+      "derivationTrace": "Requirement: every nums2 value can be smaller than the nums1 values",
+      "inputExample": "{\"nums1\":[4,5,0,0],\"m\":2,\"nums2\":[1,2],\"n\":2}",
+      "description": "nums2 keeps supplying the largest remaining value after nums1 is exhausted, so its leftovers must all be copied.",
+      "testCriteria": "Copies every remaining nums2 value into the front slots.",
+      "patterns": ["merge-from-back", "drain-second"]
+    },
+    {
+      "id": "strat-interleave-back",
+      "title": "Values interleave",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interleave",
+      "derivationTrace": "Strategy: the larger of the two unread tails fills the next free slot from the back",
+      "inputExample": "{\"nums1\":[-3,1,8,0,0,0,0],\"m\":3,\"nums2\":[-1,2,9,10],\"n\":4}",
+      "description": "The two arrays alternate in the sorted result, so the back-to-front choice must switch sources repeatedly.",
+      "testCriteria": "No unread nums1 value is overwritten before it is placed.",
+      "patterns": ["merge-from-back", "two-pointer-merge"]
+    }
+  ]
+}

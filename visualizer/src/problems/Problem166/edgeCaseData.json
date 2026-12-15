@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem166",
+  "number": "166",
+  "approaches": [
+    { "id": "main", "name": "Long division with a remainder table", "isMain": true }
+  ],
+  "tags": ["Zero", "Sign", "Terminating", "Cycle Start"],
+  "cases": [
+    {
+      "id": "req-zero-numerator",
+      "title": "A zero numerator gives a plain zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the numerator can be zero, and the sign must not appear in the output",
+      "inputExample": "{\"numerator\":0,\"denominator\":-5}",
+      "description": "Zero divided by any non-zero denominator is zero, so the sign rule must not produce a negative zero.",
+      "testCriteria": "The answer is the string \"0\".",
+      "patterns": ["long-division"]
+    },
+    {
+      "id": "req-mixed-signs",
+      "title": "Exactly one negative operand gives a minus sign",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sign",
+      "derivationTrace": "Requirement: the result is negative when exactly one of the inputs is negative",
+      "inputExample": "{\"numerator\":7,\"denominator\":-4}",
+      "description": "The integer part and the fraction are computed on absolute values, and the sign is added once at the front.",
+      "testCriteria": "The answer is \"-1.75\".",
+      "patterns": ["long-division", "sign-handling"]
+    },
+    {
+      "id": "req-repeat-after-prefix",
+      "title": "A repeat that starts after a non-repeating digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle Start",
+      "derivationTrace": "Requirement: the parentheses must start where the cycle begins, not at the first decimal digit",
+      "inputExample": "{\"numerator\":1,\"denominator\":6}",
+      "description": "The digit one comes before the repeating six, so the parentheses must wrap only the six.",
+      "testCriteria": "The answer is \"0.1(6)\".",
+      "patterns": ["remainder-table", "cycle-detection"]
+    },
+    {
+      "id": "str-terminating-fraction",
+      "title": "A fraction ends with a zero remainder",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Terminating",
+      "derivationTrace": "Strategy: the loop must stop when the remainder becomes zero, without adding a decimal point with no digits",
+      "inputExample": "{\"numerator\":3,\"denominator\":8}",
+      "description": "The digits end after three steps, so no repeat is needed and no trailing parentheses should appear.",
+      "testCriteria": "The answer is \"0.375\".",
+      "patterns": ["remainder-table", "terminating-expansion"]
+    }
+  ]
+}

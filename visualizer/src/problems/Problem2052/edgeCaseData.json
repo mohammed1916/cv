@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2052",
+  "number": "2052",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Suffix DP over fitting word blocks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Fits one row",
+    "Full rows",
+    "Short last word"
+  ],
+  "cases": [
+    {
+      "id": "str-whole",
+      "title": "The whole sentence fits in the last row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fits one row",
+      "derivationTrace": "Only the final row is free, so the cost of the full sentence is zero",
+      "inputExample": "{\"sentence\":\"tiny ants\",\"k\":20}",
+      "description": "Every word fits in one row.",
+      "testCriteria": "The result must be zero because the last row is not penalised.",
+      "patterns": [
+        "suffix-dp",
+        "last-row-free"
+      ]
+    },
+    {
+      "id": "str-full",
+      "title": "Each long word fills its own row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full rows",
+      "derivationTrace": "Rows that cannot hold two words force a choice of one word per row",
+      "inputExample": "{\"sentence\":\"aaaa bbbb cccc\",\"k\":4}",
+      "description": "Words exactly fill the width, so no two words share a row.",
+      "testCriteria": "The minimum must combine the unused space of each full row with the remaining suffix cost.",
+      "patterns": [
+        "suffix-dp",
+        "word-wrap"
+      ]
+    },
+    {
+      "id": "req-tail",
+      "title": "A short final word is not penalised",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short last word",
+      "derivationTrace": "The final row contributes no cost even with unused width",
+      "inputExample": "{\"sentence\":\"one two three four\",\"k\":9}",
+      "description": "The last word leaves most of its row empty.",
+      "testCriteria": "The solver must not add squared unused width for that final row.",
+      "patterns": [
+        "last-row-free"
+      ]
+    }
+  ]
+}

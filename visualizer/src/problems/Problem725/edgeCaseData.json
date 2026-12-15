@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem725",
+  "number": "725",
+  "approaches": [
+    { "id": "main", "name": "Count then cut", "isMain": true }
+  ],
+  "tags": ["More parts than nodes", "Exact division", "Extra nodes first", "Empty input"],
+  "cases": [
+    {
+      "id": "req-more-parts-than-nodes",
+      "title": "More parts than nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "More parts than nodes",
+      "derivationTrace": "Requirement: every part must be returned even when k is larger than the node count, so trailing parts are empty",
+      "inputExample": "{\"values\":[4,8],\"k\":5}",
+      "description": "There are fewer nodes than parts, so some parts have no nodes at all.",
+      "testCriteria": "Exactly k parts are returned, the first ones holding the nodes and the rest empty.",
+      "patterns": ["linked-list-split", "boundary-values"]
+    },
+    {
+      "id": "req-exact-division",
+      "title": "Nodes divide evenly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact division",
+      "derivationTrace": "Requirement: when the count divides by k, every part must have the same size",
+      "inputExample": "{\"values\":[1,2,3,4,5,6],\"k\":3}",
+      "description": "Six nodes into three parts leaves no remainder.",
+      "testCriteria": "Each part has the same number of nodes, in order.",
+      "patterns": ["linked-list-split", "even-partition"]
+    },
+    {
+      "id": "str-extra-nodes-first",
+      "title": "A remainder goes to the earlier parts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extra nodes first",
+      "derivationTrace": "Strategy: the remainder is handed out one node each to the first parts, so sizes differ by at most one with the larger ones first",
+      "inputExample": "{\"values\":[7,1,9,2,8],\"k\":3}",
+      "description": "Five nodes into three parts leaves a remainder of two, which must go to the first two parts.",
+      "testCriteria": "The first two parts are one node longer than the last part, and the nodes keep their original order.",
+      "patterns": ["linked-list-split", "even-partition"]
+    },
+    {
+      "id": "req-empty-list",
+      "title": "An empty list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty input",
+      "derivationTrace": "Requirement: an empty input still needs k parts, so every part is empty",
+      "inputExample": "{\"values\":[],\"k\":2}",
+      "description": "There are no nodes to cut, but the output still has k slots.",
+      "testCriteria": "Exactly k empty parts are returned.",
+      "patterns": ["linked-list-split", "boundary-values"]
+    }
+  ]
+}

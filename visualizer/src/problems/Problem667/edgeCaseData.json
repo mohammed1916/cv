@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem667",
+  "number": "667",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Zig-zag then consecutive tail",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Array",
+    "Permutation",
+    "Math"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "Only one distinct difference",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Permutation",
+      "derivationTrace": "Requirement: k can be 1, which allows only one difference value",
+      "inputExample": "{\"n\": 4, \"k\": 1}",
+      "description": "Writing the numbers in order gives a single difference of 1.",
+      "testCriteria": "The result is 1 through n in order.",
+      "patterns": [
+        "zigzag",
+        "consecutive-tail"
+      ]
+    },
+    {
+      "id": "req-k-max",
+      "title": "k one less than n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Permutation",
+      "derivationTrace": "Requirement: k can be n − 1, the largest allowed value",
+      "inputExample": "{\"n\": 5, \"k\": 4}",
+      "description": "The zig-zag must use every difference from n − 1 down to 1.",
+      "testCriteria": "The result has exactly four distinct differences.",
+      "patterns": [
+        "zigzag",
+        "distinct-differences"
+      ]
+    },
+    {
+      "id": "strat-zigzag-ends",
+      "title": "Zig-zag from both ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Permutation",
+      "derivationTrace": "Strategy: alternate low and high ends of the range until k differences are placed",
+      "inputExample": "{\"n\": 6, \"k\": 3}",
+      "description": "Each zig-zag step creates a new, distinct difference, so the count of differences is controlled.",
+      "testCriteria": "The output must contain exactly k distinct absolute differences, per algorithm.js.",
+      "patterns": [
+        "zigzag",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

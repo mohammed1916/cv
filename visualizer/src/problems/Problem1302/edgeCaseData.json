@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1302",
+  "number": "1302",
+  "approaches": [
+    { "id": "main", "name": "Level-order sweep", "isMain": true }
+  ],
+  "tags": ["Single node", "Uneven depth", "Missing children", "Deep chain"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A tree with only a root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the tree may consist of one node, which is also the deepest level",
+      "inputExample": "[4]",
+      "description": "The first level is also the last, so its sum is the root value.",
+      "testCriteria": "The sweep ends after the first level, and the reported sum equals the root value.",
+      "patterns": ["level-order-sweep", "base-case"]
+    },
+    {
+      "id": "req-uneven-depth",
+      "title": "Leaves on two different depths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uneven depth",
+      "derivationTrace": "Requirement: leaves can sit at different depths, and only the deepest ones count",
+      "inputExample": "[1,2,3,4,5,null,6,7,null,null,null,null,8]",
+      "description": "Some shallow nodes have no children, while a deeper branch continues. Stopping at the first leaf found would give the wrong sum.",
+      "testCriteria": "The sweep keeps going past shallower leaves, and the reported sum is the total of the last level that has nodes.",
+      "patterns": ["level-order-sweep", "deepest-level"]
+    },
+    {
+      "id": "req-missing-children",
+      "title": "A node with only one child",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing children",
+      "derivationTrace": "Requirement: null entries mean missing children, and a node may have a right child only",
+      "inputExample": "[5,null,6]",
+      "description": "The root's left child is absent and its right child is the only node on level one.",
+      "testCriteria": "The level-one frame contains only the right child, and the answer is that child's value.",
+      "patterns": ["level-order-sweep", "null-children"]
+    },
+    {
+      "id": "strat-deep-chain",
+      "title": "A single long branch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep chain",
+      "derivationTrace": "Strategy: each level holds one node, so the sweep takes one step per level and the deepest level is the chain's end",
+      "inputExample": "[1,2,null,3,null,4]",
+      "description": "The tree is a left chain of four nodes. The sweep must keep reaching the next level until the end of the chain.",
+      "testCriteria": "Each level frame holds exactly one node, and the final level's value is the answer.",
+      "patterns": ["level-order-sweep", "chain-depth"]
+    }
+  ]
+}

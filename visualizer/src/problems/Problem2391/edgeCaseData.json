@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2391",
+  "number": "2391",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Last-house prefix travel",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Absent Type",
+    "Last House",
+    "Shared Route"
+  ],
+  "cases": [
+    {
+      "id": "req-absent",
+      "title": "One truck type never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absent Type",
+      "derivationTrace": "Requirement: a truck type may have no garbage at all, so its cost is zero",
+      "inputExample": "{\"garbage\":[\"M\",\"M\",\"M\"],\"travel\":[2,3]}",
+      "description": "Paper garbage is absent everywhere, so only metal and glass cost time.",
+      "testCriteria": "The total counts the other trucks only.",
+      "patterns": [
+        "greedy-choice",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "str-far",
+      "title": "The last house is far from the depot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last House",
+      "derivationTrace": "Strategy: each truck must drive as far as its last house with garbage of its type",
+      "inputExample": "{\"garbage\":[\"P\",\"M\",\"G\",\"G\"],\"travel\":[5,1,10]}",
+      "description": "Glass trucks drive to the end of the route, so the long final road is paid for by that truck.",
+      "testCriteria": "Each truck stops at its own last house instead of the route end.",
+      "patterns": [
+        "prefix-sum",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-shared",
+      "title": "One house holds every type",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Route",
+      "derivationTrace": "Strategy: a house with all three types is counted once per truck, not once per house",
+      "inputExample": "{\"garbage\":[\"MPG\",\"P\",\"M\"],\"travel\":[4,4]}",
+      "description": "The first house sends all three trucks, so the travel is paid by each.",
+      "testCriteria": "Garbage time sums across all houses and all types exactly once.",
+      "patterns": [
+        "prefix-sum",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

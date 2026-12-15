@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2209",
+  "number": "2209",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix DP with carpet jumps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Coverage",
+    "Overlap",
+    "Edges"
+  ],
+  "cases": [
+    {
+      "id": "req-all-black",
+      "title": "No white tiles means no cost",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Coverage",
+      "derivationTrace": "Requirement: the cost counts only white tiles left visible, so a floor with none must cost zero",
+      "inputExample": "{\"floor\":\"0000\",\"numCarpets\":1,\"carpetLen\":3}",
+      "description": "An all-black floor has nothing to cover, so the visualization should show no visible white tiles.",
+      "testCriteria": "The result shows zero visible white tiles and no carpet is needed.",
+      "patterns": [
+        "prefix-sum",
+        "coverage-count"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Carpets may overlap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: carpets are fixed length and may overlap, so a covered tile can be covered again",
+      "inputExample": "{\"floor\":\"11011\",\"numCarpets\":2,\"carpetLen\":3}",
+      "description": "Two overlapping carpets cover the middle white tiles without counting any tile twice.",
+      "testCriteria": "The visual shows overlapping carpet spans and the coverage is not double counted.",
+      "patterns": [
+        "overlap-allowed",
+        "interval-cover"
+      ]
+    },
+    {
+      "id": "strat-full-carpet",
+      "title": "A carpet as long as the floor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edges",
+      "derivationTrace": "Strategy: a carpet jump lands on the prefix before its length; when the length equals the floor, that prefix is empty",
+      "inputExample": "{\"floor\":\"1010\",\"numCarpets\":2,\"carpetLen\":4}",
+      "description": "One carpet spans the whole floor, so the empty prefix must give the correct transition.",
+      "testCriteria": "The DP transition reaches the empty prefix and the answer reflects full coverage.",
+      "patterns": [
+        "prefix-dp",
+        "carpet-jump"
+      ]
+    },
+    {
+      "id": "req-spare",
+      "title": "Spare carpets add nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Coverage",
+      "derivationTrace": "Requirement: more carpets than white tiles cannot reduce the result below zero",
+      "inputExample": "{\"floor\":\"101\",\"numCarpets\":3,\"carpetLen\":1}",
+      "description": "Extra carpets beyond what the white tiles need do not change the answer.",
+      "testCriteria": "Spare carpets are shown as unused and the result matches the count when they are absent.",
+      "patterns": [
+        "greedy-choice",
+        "coverage-count"
+      ]
+    }
+  ]
+}

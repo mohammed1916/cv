@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1166",
+  "number": "1166",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Path store with parent validation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing parent",
+    "Duplicate path",
+    "Top level",
+    "Unknown path"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-parent",
+      "title": "Create under a missing parent is rejected",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing parent",
+      "derivationTrace": "Requirement: a new path can take a value only when its parent already exists",
+      "inputExample": "{\"ops\":[[\"create\",\"/a/b\",1],[\"get\",\"/a/b\"]]}",
+      "description": "The parent /a is not stored, so the create must fail and the lookup must return -1.",
+      "testCriteria": "The create must return false and the lookup must return -1.",
+      "patterns": [
+        "validation-reject",
+        "parent-check"
+      ]
+    },
+    {
+      "id": "req-duplicate",
+      "title": "Existing path cannot be overwritten",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate path",
+      "derivationTrace": "Requirement: a path can be created only once",
+      "inputExample": "{\"ops\":[[\"create\",\"/x\",1],[\"create\",\"/x\",2],[\"get\",\"/x\"]]}",
+      "description": "A second create on the same path.",
+      "testCriteria": "The second create must return false and the stored value must stay one.",
+      "patterns": [
+        "validation-reject",
+        "immutable-once-set"
+      ]
+    },
+    {
+      "id": "str-top-level",
+      "title": "Top-level path needs no parent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Top level",
+      "derivationTrace": "Strategy: the parent of a single-segment path is the root, which is always present",
+      "inputExample": "{\"ops\":[[\"create\",\"/top\",5],[\"get\",\"/top\"]]}",
+      "description": "A path with one segment has no stored parent to check.",
+      "testCriteria": "The create must succeed and the lookup must return five.",
+      "patterns": [
+        "validation-reject",
+        "root-parent"
+      ]
+    },
+    {
+      "id": "req-unknown",
+      "title": "Lookup of an unknown path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unknown path",
+      "derivationTrace": "Requirement: a path that was never created returns -1",
+      "inputExample": "{\"ops\":[[\"get\",\"/nothing\"]]}",
+      "description": "A lookup alone on an empty store.",
+      "testCriteria": "The result must be -1.",
+      "patterns": [
+        "lookup-table",
+        "sentinel-result"
+      ]
+    }
+  ]
+}

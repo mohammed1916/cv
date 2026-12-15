@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem475",
+  "number": "475",
+  "approaches": [
+    { "id": "main", "name": "Sort and move one pointer", "isMain": true }
+  ],
+  "tags": ["Nearest", "Pointer", "Sorting", "Validation"],
+  "cases": [
+    {
+      "id": "req-on-heater",
+      "title": "Every house sits on a heater",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nearest",
+      "derivationTrace": "Requirement: a house can share its position with a heater, so the distance can be zero",
+      "inputExample": "{\"houses\":[3,7],\"heaters\":[3,7]}",
+      "description": "Every house is covered without any spread, so the radius is zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["nearest-neighbour-distance"]
+    },
+    {
+      "id": "strat-pointer",
+      "title": "The heater pointer only moves right",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pointer",
+      "derivationTrace": "Strategy: once a heater is passed for a house, later houses are farther right and never need it again",
+      "inputExample": "{\"houses\":[1,2,3,9],\"heaters\":[5,1]}",
+      "description": "The house at 9 sits far beyond the heater at 5, so the largest nearest distance comes from the last house.",
+      "testCriteria": "The answer is 4, taken from the house at 9 and the heater at 5.",
+      "patterns": ["two-pointers", "sorted-sweep"]
+    },
+    {
+      "id": "req-unsorted",
+      "title": "Unsorted input must be ordered first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorting",
+      "derivationTrace": "Requirement: houses and heaters are given in any order, so the sweep needs sorted lists",
+      "inputExample": "{\"houses\":[10,2,6],\"heaters\":[9,1]}",
+      "description": "Without sorting, the single pointer would skip heaters that lie to the left of a later house.",
+      "testCriteria": "The answer matches the sorted sweep, which is 3.",
+      "patterns": ["sorting", "two-pointers"]
+    },
+    {
+      "id": "req-nonpositive",
+      "title": "A position of zero is refused",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Validation",
+      "derivationTrace": "Visual rule: positions are positive integers on the drawn line",
+      "inputExample": "{\"houses\":[0,4],\"heaters\":[2]}",
+      "description": "Zero is outside the drawn range of positions used by this visual.",
+      "testCriteria": "The input is rejected with the positive-integer message.",
+      "patterns": ["input-validation"]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1648",
+  "number": "1648",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy take the largest pile",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Colour",
+    "Single Order",
+    "Ties",
+    "Whole Stock"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One colour, one order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Colour",
+      "derivationTrace": "Requirement: with one colour every order takes from the same pile",
+      "inputExample": "{\"inventory\":[5],\"orders\":2}",
+      "description": "Each sale lowers the single pile.",
+      "testCriteria": "The total value is the sum of the two sales.",
+      "patterns": [
+        "single-pile",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-single-order",
+      "title": "One order from unequal piles",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Order",
+      "derivationTrace": "Requirement: one order sells one ball from the largest pile",
+      "inputExample": "{\"inventory\":[1,8,1,1],\"orders\":1}",
+      "description": "The largest pile is eight, so that pile supplies the sale.",
+      "testCriteria": "The value is eight.",
+      "patterns": [
+        "greedy-choice",
+        "max-heap"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Equal piles alternate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: equal piles are sold alternately, because either pile gives the same value",
+      "inputExample": "{\"inventory\":[4,4],\"orders\":3}",
+      "description": "Two equal piles compete for each sale.",
+      "testCriteria": "The answer follows the greedy rule when the largest pile is tied.",
+      "patterns": [
+        "greedy-choice",
+        "max-heap",
+        "ties"
+      ]
+    },
+    {
+      "id": "str-whole",
+      "title": "Sell the entire stock",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Whole Stock",
+      "derivationTrace": "Strategy: orders equal to the total stock must reduce every pile to zero",
+      "inputExample": "{\"inventory\":[2,8,3],\"orders\":13}",
+      "description": "The orders exhaust the whole inventory.",
+      "testCriteria": "The result counts every ball exactly once and stops at the empty piles.",
+      "patterns": [
+        "greedy-choice",
+        "max-heap",
+        "exhaust-stock"
+      ]
+    }
+  ]
+}

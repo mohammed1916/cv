@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem522",
+  "number": "522",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Longest-first candidate check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Blocked candidate",
+    "No answer",
+    "Minimum count"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "Two identical entries",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No answer",
+      "derivationTrace": "Requirement: at least two entries exist, and identical entries give no uncommon subsequence",
+      "inputExample": "[\"a\",\"a\"]",
+      "description": "Both entries are the same string, so every candidate is a subsequence of the other entry.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "candidate-subsequence-scan"
+      ]
+    },
+    {
+      "id": "strat-duplicate-longest",
+      "title": "Duplicate of the longest word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: a candidate that appears twice is contained in another entry, so it is blocked",
+      "inputExample": "[\"fish\",\"fish\",\"ash\"]",
+      "description": "The longest word appears twice, so it cannot be uncommon. The shorter word is not inside \"fish\", so it is the answer.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "candidate-subsequence-scan",
+        "duplicate-blocks"
+      ]
+    },
+    {
+      "id": "strat-blocked",
+      "title": "Longest candidate is a subsequence of another",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocked candidate",
+      "derivationTrace": "Strategy: candidates are tried longest first, and a blocked candidate must be skipped",
+      "inputExample": "[\"red\",\"rod\",\"rodent\"]",
+      "description": "The longest candidate is \"rodent\", which no other entry contains, so it is the answer.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "candidate-subsequence-scan",
+        "longest-first"
+      ]
+    },
+    {
+      "id": "strat-all-contained",
+      "title": "Every entry is contained in another",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No answer",
+      "derivationTrace": "Strategy: if each entry appears inside another entry, the answer is -1",
+      "inputExample": "[\"ab\",\"a\",\"b\",\"ba\"]",
+      "description": "Every shorter entry is a subsequence of a longer entry, so no candidate survives.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "candidate-subsequence-scan",
+        "no-answer"
+      ]
+    }
+  ]
+}

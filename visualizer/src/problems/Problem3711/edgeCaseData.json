@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3711",
+  "number": "3711",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy with a min-heap of kept negative amounts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No negatives",
+    "Deficit",
+    "Heap order",
+    "Single item"
+  ],
+  "cases": [
+    {
+      "id": "no-negatives",
+      "title": "Every amount is nonnegative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No negatives",
+      "derivationTrace": "Requirement: the balance never dips, so nothing is dropped",
+      "inputExample": "[3,0,5]",
+      "description": "With no negative amount the running balance never falls below zero, so the greedy pass should keep the whole list.",
+      "testCriteria": "The count of kept transactions must equal the length of the input.",
+      "patterns": [
+        "greedy-choice",
+        "running-balance"
+      ]
+    },
+    {
+      "id": "deficit-drop",
+      "title": "A dip forces one drop",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deficit",
+      "derivationTrace": "Strategy: when the balance goes negative, drop the most negative amount kept so far",
+      "inputExample": "[5,-8,-2,4]",
+      "description": "The balance falls below zero at the second negative, so the most negative kept value must be removed to restore it.",
+      "testCriteria": "The solver must drop a negative amount once the balance dips and must not drop the positive one.",
+      "patterns": [
+        "greedy-choice",
+        "heap-smallest-removed",
+        "running-balance"
+      ]
+    },
+    {
+      "id": "heap-order",
+      "title": "Several negatives compete for removal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heap order",
+      "derivationTrace": "Strategy: the heap returns the smallest negative first, so the largest loss is removed first",
+      "inputExample": "[4,-6,-1,-3,2]",
+      "description": "Several negatives are kept before the dip, and the choice of which one to remove decides how many transactions survive.",
+      "testCriteria": "The solver must pull the smallest negative from the heap rather than the most recent one.",
+      "patterns": [
+        "heap-smallest-removed",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "single-negative",
+      "title": "A single negative transaction",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single item",
+      "derivationTrace": "Requirement: a one-item list with a negative amount leaves a negative balance immediately",
+      "inputExample": "[-7]",
+      "description": "The only transaction drives the balance below zero, so it must be dropped and nothing remains.",
+      "testCriteria": "The kept count must be zero.",
+      "patterns": [
+        "edge-single-item",
+        "running-balance"
+      ]
+    }
+  ]
+}

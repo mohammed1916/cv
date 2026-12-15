@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1490",
+  "number": "1490",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive copy",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Repeated values",
+    "Deep chain"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A lone root is copied",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a tree may have one node and no children",
+      "inputExample": "{\"val\":[5],\"children\":[[]]}",
+      "description": "The copy must be a new node, not the original reference, even with no children.",
+      "testCriteria": "The clone has the same value and an empty children list, and it is a different object.",
+      "patterns": [
+        "tree-copy",
+        "single-node"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Equal values keep their own nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated values",
+      "derivationTrace": "Requirement: values can repeat, so copying must follow references rather than look up values",
+      "inputExample": "{\"val\":[1,1,1],\"children\":[[1,2],[],[]]}",
+      "description": "Three nodes share the value 1; the copy must keep the same shape and not merge them.",
+      "testCriteria": "The clone has three distinct nodes with the same child order as the input.",
+      "patterns": [
+        "tree-copy",
+        "identity-not-value"
+      ]
+    },
+    {
+      "id": "str-chain",
+      "title": "A deep chain of single children",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep chain",
+      "derivationTrace": "Recursion depth equals the chain length, so every level must be copied in order",
+      "inputExample": "{\"val\":[3,2,1,0],\"children\":[[1],[2],[3],[]]}",
+      "description": "Each node has one child, so the copy is a line that must end at the same leaf.",
+      "testCriteria": "The clone is a path with values 3, 2, 1, 0 in that order.",
+      "patterns": [
+        "tree-copy",
+        "recursion-depth"
+      ]
+    },
+    {
+      "id": "str-order",
+      "title": "Children are kept in their original order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Copying each child list in place preserves the order, which a set-based copy would lose",
+      "inputExample": "{\"val\":[4,7,2,9],\"children\":[[2,1],[],[3],[]]}",
+      "description": "The first listed child is a later index, so a sorted copy would reverse the sibling order.",
+      "testCriteria": "The clone lists children in the same order as the input at every node.",
+      "patterns": [
+        "tree-copy",
+        "order-preserved"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3155",
+  "number": "3155",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Top-down upgrade count per center",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Center",
+    "Budget Limit",
+    "Multiple Centers"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Center with no servers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Center",
+      "derivationTrace": "Requirement: servers can be zero, so there is nothing to upgrade or sell",
+      "inputExample": "[[0,5,3,2]]",
+      "description": "The smallest center checks that the loop does not start with a negative count.",
+      "testCriteria": "The center must contribute zero upgrades.",
+      "patterns": [
+        "top-down-search",
+        "edge-empty"
+      ]
+    },
+    {
+      "id": "req-no-money",
+      "title": "No money and expensive upgrades",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget Limit",
+      "derivationTrace": "Requirement: money plus sales must cover upgrade cost",
+      "inputExample": "[[4,0,0,9]]",
+      "description": "With no sale value and no money, the affordable count is limited by cost.",
+      "testCriteria": "The solver must stop at the first affordable count from the top.",
+      "patterns": [
+        "top-down-search",
+        "budget-check"
+      ]
+    },
+    {
+      "id": "main-sell-all",
+      "title": "Selling pays for upgrades",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Budget Limit",
+      "derivationTrace": "Strategy: test k from n downward using money + sell*(n-k) >= cost*k",
+      "inputExample": "[[6,10,8,4],[3,1,2,1]]",
+      "description": "Sell value can make many upgrades affordable, so the top-down test must stop at the right k.",
+      "testCriteria": "The trace should show each tested k and the stop point for both centers.",
+      "patterns": [
+        "top-down-search",
+        "budget-check"
+      ]
+    },
+    {
+      "id": "main-many",
+      "title": "Several centers summed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple Centers",
+      "derivationTrace": "Strategy: the answer is the sum of independent per-center results",
+      "inputExample": "[[2,0,5,1],[5,9,0,3],[1,1,1,1]]",
+      "description": "Centers do not interact, so the trace must keep each budget separate.",
+      "testCriteria": "The final total must equal the sum of the three per-center counts.",
+      "patterns": [
+        "independent-groups",
+        "sum-results"
+      ]
+    }
+  ]
+}

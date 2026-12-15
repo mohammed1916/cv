@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem606",
+  "number": "606",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive preorder with bracket rules",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Empty left",
+    "Left only",
+    "Negative values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single node has no brackets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a node without children is written as its value alone",
+      "inputExample": "[1]",
+      "description": "Original case: one node, so the string is just its value.",
+      "testCriteria": "Result is \"1\".",
+      "patterns": [
+        "leaf-no-brackets"
+      ]
+    },
+    {
+      "id": "strat-empty-left",
+      "title": "An empty left child is written as ()",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty left",
+      "derivationTrace": "Strategy: when a node has a right child but no left child, write an empty pair of brackets for the left group",
+      "inputExample": "[1,null,2]",
+      "description": "Original case: the root has only a right child. The string must keep the empty left group.",
+      "testCriteria": "Result is \"1()(2)\".",
+      "patterns": [
+        "empty-left-group"
+      ]
+    },
+    {
+      "id": "strat-left-only",
+      "title": "A left-only child omits the right group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Left only",
+      "derivationTrace": "Strategy: a left child alone is written as one group, with no trailing empty group",
+      "inputExample": "[3,4]",
+      "description": "Original case: the root has a left child and no right child.",
+      "testCriteria": "Result is \"3(4)\".",
+      "patterns": [
+        "omit-trailing-empty"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values are written as they are",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: node values may be negative",
+      "inputExample": "[-1,2,3]",
+      "description": "Original case: a negative root with two children.",
+      "testCriteria": "Result is \"-1(2)(3)\".",
+      "patterns": [
+        "signed-values"
+      ]
+    }
+  ]
+}

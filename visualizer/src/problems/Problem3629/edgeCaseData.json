@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3629",
+  "number": "3629",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first search with prime teleport",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Repeated prime",
+    "Plain steps",
+    "Shortcut"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One index needs no jump",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the start can already be the last index",
+      "inputExample": "[7]",
+      "description": "With one element the start and the end are the same index, so no movement is needed.",
+      "testCriteria": "The answer must show zero jumps and must not invent a teleport.",
+      "patterns": [
+        "boundary-start-end"
+      ]
+    },
+    {
+      "id": "strat-repeat-prime",
+      "title": "Same prime value appears again",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated prime",
+      "derivationTrace": "Strategy: a prime teleports once; later visits with the same prime must not add work",
+      "inputExample": "[3,6,9,3,7]",
+      "description": "Several indices share the prime 3, so the teleport rule is exercised more than once.",
+      "testCriteria": "The solver must use the prime rule once per prime and still reach the far index in the fewest steps.",
+      "patterns": [
+        "bfs-shortest-path",
+        "prime-teleport"
+      ]
+    },
+    {
+      "id": "strat-plain-steps",
+      "title": "No prime to teleport from",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Plain steps",
+      "derivationTrace": "Strategy: with no prime value, only neighbour moves are available",
+      "inputExample": "[4,8,6,5]",
+      "description": "Every value is composite or missing a useful prime, so the path is built from neighbour moves only.",
+      "testCriteria": "The answer must match a walk over adjacent indices with no teleport edges.",
+      "patterns": [
+        "bfs-shortest-path"
+      ]
+    },
+    {
+      "id": "strat-shortcut",
+      "title": "Prime jump skips the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shortcut",
+      "derivationTrace": "Strategy: a teleport to a far multiple can beat the adjacent walk",
+      "inputExample": "[5,2,10,7,15]",
+      "description": "The prime 5 links the first index to two far indices, which shortens the walk.",
+      "testCriteria": "The answer must use the teleport to reach the last index sooner than adjacent steps alone.",
+      "patterns": [
+        "bfs-shortest-path",
+        "prime-teleport"
+      ]
+    }
+  ]
+}

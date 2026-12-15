@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2573",
+  "number": "2573",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group letters then rebuild LCP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Zero-LCP",
+    "Chain",
+    "Impossible"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A one-by-one matrix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: A one-by-one matrix",
+      "inputExample": "{\"lcp\":[[1]]}",
+      "description": "A single position with LCP 1 must be assigned one letter, with no other positions to compare.",
+      "testCriteria": "The answer must be a one-letter word.",
+      "patterns": [
+        "greedy-choice",
+        "matrix-check"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "All zeros require distinct letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero-LCP",
+      "derivationTrace": "Requirement: All zeros require distinct letters",
+      "inputExample": "{\"lcp\":[[0,0],[0,0]]}",
+      "description": "Zero LCP everywhere means no two positions may share a letter, so each position needs its own.",
+      "testCriteria": "Two different letters must be used.",
+      "patterns": [
+        "greedy-choice",
+        "matrix-check"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "A chain of shared prefixes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: A chain of shared prefixes",
+      "inputExample": "{\"lcp\":[[3,2,1],[2,2,1],[1,1,1]]}",
+      "description": "The rebuilt LCP table must match every entry, which checks the chain of overlapping suffixes.",
+      "testCriteria": "The word must be rebuilt and its LCP table compared with the input, cell by cell.",
+      "patterns": [
+        "lcp-rebuild",
+        "matrix-check"
+      ]
+    },
+    {
+      "id": "strat-impossible",
+      "title": "An inconsistent LCP table",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Impossible",
+      "derivationTrace": "Strategy: An inconsistent LCP table",
+      "inputExample": "{\"lcp\":[[2,1],[1,1]]}",
+      "description": "The diagonal claims a longer shared prefix than the word length allows, so no word can match the table.",
+      "testCriteria": "The solver must report that no word fits rather than returning a word that fails the rebuild check.",
+      "patterns": [
+        "lcp-rebuild",
+        "matrix-check"
+      ]
+    }
+  ]
+}

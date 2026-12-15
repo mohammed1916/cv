@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3598",
+  "number": "3598",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Adjacent shared prefixes with prefix and suffix maxima",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ends",
+    "Middle",
+    "Single word",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "Nothing is left after a removal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: removing the only word leaves no neighbouring pair, so the best prefix is zero",
+      "inputExample": "{\"words\":[\"xyz\"]}",
+      "description": "With one word there is no adjacent pair to compare after the removal.",
+      "testCriteria": "The answer must be the zero value and the trace must show no pair being compared.",
+      "patterns": [
+        "no-pair-zero"
+      ]
+    },
+    {
+      "id": "req-two-words-end",
+      "title": "Removing an end word leaves one neighbour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ends",
+      "derivationTrace": "Requirement: after removing either end of a two-word list, only one word remains",
+      "inputExample": "{\"words\":[\"ab\",\"ab\"]}",
+      "description": "Both removals leave a single word, so no pair exists even though the two words match.",
+      "testCriteria": "The visualization must show the removal leaving no pair and the answer must not use the matching words.",
+      "patterns": [
+        "single-neighbour-zero"
+      ]
+    },
+    {
+      "id": "strat-bridge-pair",
+      "title": "Removing a middle word creates a new neighbour pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle",
+      "derivationTrace": "Strategy: after removing a middle index, its two neighbours become adjacent and their shared prefix must be measured",
+      "inputExample": "{\"words\":[\"cat\",\"car\",\"cab\",\"dog\"]}",
+      "description": "Removing the second word joins cat and cab, whose shared prefix is longer than any pair that survives unchanged.",
+      "testCriteria": "The visualization must show the bridge pair being compared for the removed middle index.",
+      "patterns": [
+        "bridge-pair",
+        "prefix-max"
+      ]
+    },
+    {
+      "id": "strat-equal-words-repeats",
+      "title": "Repeated words keep their shared prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: identical neighbours give the full word length as their shared prefix, and removing one copy must not lower it",
+      "inputExample": "{\"words\":[\"ab\",\"ab\",\"ab\",\"ab\"]}",
+      "description": "Every neighbouring pair is identical, so removing any index still leaves a pair with the full shared prefix.",
+      "testCriteria": "The shown answers must not drop when a duplicate is removed, and the maxima must be read from the correct side.",
+      "patterns": [
+        "equal-words-keep-prefix"
+      ]
+    }
+  ]
+}

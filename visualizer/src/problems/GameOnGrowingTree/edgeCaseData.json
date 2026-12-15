@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "GameOnGrowingTree",
+  "number": "CF-F",
+  "approaches": [
+    { "id": "main", "name": "Recompute with three branch slots per vertex", "isMain": true }
+  ],
+  "tags": ["Small tree", "Chains", "Stars", "Pruning", "Deep leaves"],
+  "cases": [
+    {
+      "id": "req-first-query",
+      "title": "The first query on the bare start vertex",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small tree",
+      "derivationTrace": "Requirement: the tree starts with one vertex, so the first query creates the only edge.",
+      "inputExample": "[1]",
+      "description": "With two vertices there is a single branch, so the score is small and nothing can be pruned.",
+      "testCriteria": "One score is reported for the two-vertex tree.",
+      "patterns": ["tree-growth", "branch-slots"]
+    },
+    {
+      "id": "strat-chain",
+      "title": "Each new vertex hangs from the newest one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chains",
+      "derivationTrace": "Strategy: a chain forces the slot update to run down one long path, which tests the top-down pass.",
+      "inputExample": "[1, 2, 3, 4]",
+      "description": "The tree becomes a path, so the longest branch grows by one at each query and passes through every ancestor.",
+      "testCriteria": "Scores increase along the chain, and the top-down pass reaches the far end of the path.",
+      "patterns": ["tree-growth", "two-pass-slots"]
+    },
+    {
+      "id": "req-star",
+      "title": "Every query attaches to vertex 1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stars",
+      "derivationTrace": "Requirement: any existing vertex can be the parent, so a star around vertex 1 is valid.",
+      "inputExample": "[1, 1, 1, 1]",
+      "description": "All new branches hang from one vertex, so the centre has many children and the score depends on its top branches.",
+      "testCriteria": "The scores match the sum of the two best branches at the centre.",
+      "patterns": ["tree-growth", "branch-slots"]
+    },
+    {
+      "id": "strat-prune-beyond-three",
+      "title": "More than three branches at one vertex",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pruning",
+      "derivationTrace": "Strategy: each vertex keeps only three branch slots, so the fourth and later branches must be pruned.",
+      "inputExample": "[1, 1, 1, 1, 1]",
+      "description": "Vertex 1 gets five children, which is more than the three slots it keeps, so the pruned branches must not change the score.",
+      "testCriteria": "Only the three longest branches enter the slots, and the pruned events appear in the trace.",
+      "patterns": ["branch-slots", "top-three-slots"]
+    },
+    {
+      "id": "req-deep-leaf",
+      "title": "A query attaches to a deep leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Deep leaves",
+      "derivationTrace": "Requirement: the parent can be any earlier vertex, including one deep in the tree.",
+      "inputExample": "[1, 2, 3, 4, 5, 4]",
+      "description": "The sixth query extends a branch that is already long, so the update must reach past the new leaf up to the root.",
+      "testCriteria": "The score after the last query reflects the lengthened branch through vertex 4.",
+      "patterns": ["tree-growth", "two-pass-slots"]
+    }
+  ]
+}

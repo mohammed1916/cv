@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3330",
+  "number": "3330",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count adjacent repeats",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No repeats",
+    "Single letter",
+    "Runs",
+    "Minimum length"
+  ],
+  "cases": [
+    {
+      "id": "req-no-repeat",
+      "title": "No adjacent pairs at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No repeats",
+      "derivationTrace": "Requirement: a word with all different neighbours has no repeated adjacent letter",
+      "inputExample": "{\"word\":\"abc\"}",
+      "description": "Each adjacent pair differs, so no key press could have been an accidental extra.",
+      "testCriteria": "The answer must report the base count with no pair counted.",
+      "patterns": [
+        "adjacent-pairs"
+      ]
+    },
+    {
+      "id": "req-single-run",
+      "title": "One long run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a single run of equal letters contributes every adjacent pair",
+      "inputExample": "{\"word\":\"zzzzz\"}",
+      "description": "Every neighbouring pair inside one run is a repeat, so the count grows with the run length.",
+      "testCriteria": "The trace should step through each adjacent pair and count each equal pair once.",
+      "patterns": [
+        "adjacent-pairs",
+        "run-length"
+      ]
+    },
+    {
+      "id": "str-run-boundary",
+      "title": "Two runs of different lengths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Runs",
+      "derivationTrace": "Strategy: count equal neighbours inside each run and ignore the boundary between runs",
+      "inputExample": "{\"word\":\"aabbbc\"}",
+      "description": "The boundary between the a-run and the b-run must not be counted, while the pairs inside each run must be.",
+      "testCriteria": "The trace must show the boundary pair skipped and the pairs inside the bbb run counted.",
+      "patterns": [
+        "adjacent-pairs",
+        "run-length"
+      ]
+    },
+    {
+      "id": "req-min-length",
+      "title": "Single letter word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: a one-letter word has no neighbours to compare",
+      "inputExample": "{\"word\":\"q\"}",
+      "description": "The smallest valid word has no pairs, so the answer is the base count only.",
+      "testCriteria": "The solver must not index past the end of the word.",
+      "patterns": [
+        "boundary-index"
+      ]
+    }
+  ]
+}

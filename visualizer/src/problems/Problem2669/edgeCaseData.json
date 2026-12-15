@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2669",
+  "number": "2669",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group rows by artist, then sort by count and name",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Grouping"
+  ],
+  "cases": [
+    {
+      "id": "strat-tie",
+      "title": "Two artists with the same count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: GROUP BY then ORDER BY count, name; equal counts must fall back to the name",
+      "inputExample": "{\"SpotifyRanking\":[{\"id\":1,\"artist\":\"Mira Vale\",\"track\":\"Harbor\",\"position\":3},{\"id\":2,\"artist\":\"Anton Reed\",\"track\":\"Lamp\",\"position\":7},{\"id\":3,\"artist\":\"Anton Reed\",\"track\":\"Glass\",\"position\":9}]}",
+      "description": "Two artists tie on count, so the secondary sort on name decides their order.",
+      "testCriteria": "The visualization shows the grouped counts and the tie resolved alphabetically by artist name.",
+      "patterns": [
+        "group-count",
+        "tie-break-order"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One ranking row for one artist",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Grouping",
+      "derivationTrace": "Requirement: every artist needs a count of at least one when they appear",
+      "inputExample": "{\"SpotifyRanking\":[{\"id\":10,\"artist\":\"Solo Ines\",\"track\":\"Field\",\"position\":1}]}",
+      "description": "A single record means the grouping has one group and nothing to compare.",
+      "testCriteria": "The result has exactly one row with an occurrence count of one.",
+      "patterns": [
+        "group-count"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Same artist on many positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Grouping",
+      "derivationTrace": "Requirement: an artist can hold several ranking positions over time",
+      "inputExample": "{\"SpotifyRanking\":[{\"id\":4,\"artist\":\"Rio Tan\",\"track\":\"A\",\"position\":1},{\"id\":5,\"artist\":\"Rio Tan\",\"track\":\"B\",\"position\":2},{\"id\":6,\"artist\":\"Rio Tan\",\"track\":\"C\",\"position\":3},{\"id\":7,\"artist\":\"Ola Park\",\"track\":\"D\",\"position\":4}]}",
+      "description": "Counts must add up across rows for the same artist, not reset per row.",
+      "testCriteria": "The visualization accumulates the repeated artist before any sorting step.",
+      "patterns": [
+        "group-count",
+        "aggregate-accumulate"
+      ]
+    }
+  ]
+}

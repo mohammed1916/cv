@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3853",
+  "number": "3853",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Repeated leftmost merge",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Distance limit",
+    "Chain merges",
+    "Far apart",
+    "Pair order"
+  ],
+  "cases": [
+    {
+      "id": "req-distance-limit-1",
+      "title": "Adjacent equal letters merge at the smallest gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distance limit",
+      "derivationTrace": "Requirement: k is at least 1, so neighbouring equal letters always qualify",
+      "inputExample": "{\"s\":\"aa\",\"k\":1}",
+      "description": "Two equal adjacent letters are the simplest merge, so the right letter is deleted and one letter remains.",
+      "testCriteria": "The trace shows one merge and a final single-letter string.",
+      "patterns": [
+        "repeated-merge",
+        "simulation"
+      ]
+    },
+    {
+      "id": "str-chain-merges-2",
+      "title": "One merge creates a new close pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain merges",
+      "derivationTrace": "Strategy: after each deletion, rescan the whole current string for the next close pair",
+      "inputExample": "{\"s\":\"abab\",\"k\":2}",
+      "description": "Deleting one letter brings two equal letters together, which then merge again, so the process is a chain.",
+      "testCriteria": "The trace shows at least two successive merges, each found by a fresh scan.",
+      "patterns": [
+        "repeated-merge",
+        "simulation"
+      ]
+    },
+    {
+      "id": "req-far-apart-3",
+      "title": "Equal letters are farther apart than k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Far apart",
+      "derivationTrace": "Requirement: the gap must be at most k, so a gap of k plus one never merges",
+      "inputExample": "{\"s\":\"abca\",\"k\":2}",
+      "description": "The two a letters sit three positions apart, which is beyond the limit, so the string is left unchanged.",
+      "testCriteria": "The trace shows no pair accepted and the result equal to the input.",
+      "patterns": [
+        "repeated-merge",
+        "distance-check"
+      ]
+    },
+    {
+      "id": "str-pair-order-4",
+      "title": "Several candidate pairs with the leftmost chosen first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair order",
+      "derivationTrace": "Strategy: always take the smallest left index, then the smallest right index",
+      "inputExample": "{\"s\":\"xyxzz\",\"k\":3}",
+      "description": "More than one equal pair is eligible, and the choice of the leftmost left index decides which letter survives.",
+      "testCriteria": "The trace shows the leftmost qualifying pair selected before any other.",
+      "patterns": [
+        "repeated-merge",
+        "leftmost-first"
+      ]
+    }
+  ]
+}

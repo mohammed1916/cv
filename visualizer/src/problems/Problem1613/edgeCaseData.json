@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1613",
+  "number": "1613",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive number range and left join",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Gap at start",
+    "Range end",
+    "Duplicate free",
+    "Single row"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-start",
+      "title": "Id 1 is missing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap at start",
+      "derivationTrace": "Requirement: the generated range starts at 1, so a table missing id 1 must report it",
+      "inputExample": "{\"customers\":[{\"customer_id\":2,\"customer_name\":\"Ana\"},{\"customer_id\":4,\"customer_name\":\"Ben\"}]}",
+      "description": "The first generated number has no match, which tests the lower bound of the range.",
+      "testCriteria": "The output must include 1 and 3 as missing ids.",
+      "patterns": [
+        "recursive-cte",
+        "left-join-gap"
+      ]
+    },
+    {
+      "id": "req-range-end",
+      "title": "Ids above the largest customer are never reported",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range end",
+      "derivationTrace": "Requirement: the range stops at the largest existing id, so no id past the table is listed",
+      "inputExample": "{\"customers\":[{\"customer_id\":1,\"customer_name\":\"Cai\"},{\"customer_id\":3,\"customer_name\":\"Dee\"}]}",
+      "description": "The table ends at 3, so the generated sequence must not continue to larger numbers.",
+      "testCriteria": "The output must contain only the gap inside the range.",
+      "patterns": [
+        "recursive-cte",
+        "range-bound"
+      ]
+    },
+    {
+      "id": "strat-single-row",
+      "title": "A single row gives no gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single row",
+      "derivationTrace": "Strategy: one row sets the bound, so a contiguous table leaves nothing missing",
+      "inputExample": "{\"customers\":[{\"customer_id\":1,\"customer_name\":\"Eli\"}]}",
+      "description": "The smallest valid table has no gaps.",
+      "testCriteria": "The result must be empty.",
+      "patterns": [
+        "recursive-cte",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "strat-generate-compare",
+      "title": "Generate the full range and compare",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate free",
+      "derivationTrace": "Strategy: generate every candidate, then keep the ones with no matching row",
+      "inputExample": "{\"customers\":[{\"customer_id\":5,\"customer_name\":\"Fay\"},{\"customer_id\":2,\"customer_name\":\"Gus\"},{\"customer_id\":3,\"customer_name\":\"Hal\"}]}",
+      "description": "Rows arrive out of order, and several gaps sit in the middle of the range.",
+      "testCriteria": "The solver must sort the missing ids ascending regardless of input order.",
+      "patterns": [
+        "recursive-cte",
+        "left-join-gap",
+        "sorted-output"
+      ]
+    }
+  ]
+}

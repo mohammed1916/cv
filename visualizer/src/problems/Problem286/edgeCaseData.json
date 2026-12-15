@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem286",
+  "number": "286",
+  "approaches": [
+    { "id": "main", "name": "Multi-source BFS from all gates", "isMain": true }
+  ],
+  "tags": ["No gate", "No empty room", "Walled off", "Several gates", "Single row"],
+  "cases": [
+    {
+      "id": "req-no-gate",
+      "title": "A grid without any gate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No gate",
+      "derivationTrace": "Requirement: the grid can contain no gate, so no room has a reachable distance",
+      "inputExample": "[[2147483647,-1],[2147483647,2147483647]]",
+      "description": "The search has no starting points, so every empty room must keep the sentinel value.",
+      "testCriteria": "Every empty room must still hold 2147483647.",
+      "patterns": ["multi-source-bfs"]
+    },
+    {
+      "id": "req-no-empty-room",
+      "title": "Gates and walls only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No empty room",
+      "derivationTrace": "Requirement: the grid can contain no empty room, so nothing needs updating",
+      "inputExample": "[[0,-1],[-1,0]]",
+      "description": "The gates are never overwritten, and there is nothing else to fill.",
+      "testCriteria": "The grid must come back unchanged.",
+      "patterns": ["multi-source-bfs"]
+    },
+    {
+      "id": "req-walled-off",
+      "title": "A room cut off by walls",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Walled off",
+      "derivationTrace": "Requirement: walls block movement, so a room enclosed by them is unreachable",
+      "inputExample": "[[0,-1,2147483647]]",
+      "description": "The room on the right is separated from the gate by a wall, so the search cannot reach it.",
+      "testCriteria": "The enclosed room must keep the sentinel value.",
+      "patterns": ["multi-source-bfs"]
+    },
+    {
+      "id": "str-several-gates",
+      "title": "Two gates each claim their nearest rooms",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Several gates",
+      "derivationTrace": "Strategy: seeding the queue with every gate makes the first visit the nearest distance",
+      "inputExample": "[[2147483647,0,2147483647],[2147483647,-1,2147483647],[0,2147483647,2147483647]]",
+      "description": "The room in the middle column sits between two gates, so the nearer one must set its value.",
+      "testCriteria": "Each empty room must hold the distance to its nearest gate, which the rings of the search produce.",
+      "patterns": ["multi-source-bfs"]
+    },
+    {
+      "id": "req-single-row",
+      "title": "A one-row grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: the grid can have one row, so the search runs in a line",
+      "inputExample": "[[2147483647,2147483647,0]]",
+      "description": "Distances increase one step at a time along the row.",
+      "testCriteria": "The room two steps from the gate must hold 2 and the one next to it must hold 1.",
+      "patterns": ["multi-source-bfs"]
+    }
+  ]
+}

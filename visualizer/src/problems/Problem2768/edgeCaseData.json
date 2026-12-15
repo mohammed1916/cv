@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2768",
+  "number": "2768",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count blocks by black cells in each 2 by 2 window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Corner block",
+    "Shared cells",
+    "Edge grid",
+    "Dense grid"
+  ],
+  "cases": [
+    {
+      "id": "req-corner-block",
+      "title": "Black cell in the corner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Corner block",
+      "derivationTrace": "Requirement: each black cell lies in up to four blocks, fewer at the edge",
+      "inputExample": "{\"m\":3,\"n\":4,\"coordinates\":[[0,0]]}",
+      "description": "A corner cell belongs to only one 2 by 2 block, so it contributes to exactly one count. It checks the boundary of the grid.",
+      "testCriteria": "The trace must show the corner cell adding one to the count for the block at the top-left.",
+      "patterns": [
+        "block-counting",
+        "grid-boundary"
+      ]
+    },
+    {
+      "id": "strat-shared-block",
+      "title": "Two black cells in the same block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared cells",
+      "derivationTrace": "Strategy: blocks are keyed by their top-left corner, so shared cells combine",
+      "inputExample": "{\"m\":2,\"n\":2,\"coordinates\":[[0,0],[1,1]]}",
+      "description": "Two black cells can share a block, which then has a count of two. The map must add to the same key rather than create a new one.",
+      "testCriteria": "The trace must show the single block incremented twice.",
+      "patterns": [
+        "block-counting",
+        "hash-map-count"
+      ]
+    },
+    {
+      "id": "req-minimum-grid",
+      "title": "Smallest grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge grid",
+      "derivationTrace": "Requirement: m and n are at least two",
+      "inputExample": "{\"m\":2,\"n\":2,\"coordinates\":[[1,0]]}",
+      "description": "A two by two grid has exactly one block, so the count is for that block alone. It checks the smallest allowed size.",
+      "testCriteria": "The trace must show one block considered and its count updated.",
+      "patterns": [
+        "block-counting"
+      ]
+    },
+    {
+      "id": "strat-dense",
+      "title": "Dense grid of black cells",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dense grid",
+      "derivationTrace": "Strategy: the count map only records blocks touched by a black cell",
+      "inputExample": "{\"m\":3,\"n\":3,\"coordinates\":[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]]}",
+      "description": "When every cell is black, every block has four black cells, and the blocks themselves are the only ones counted. It checks that the output handles a full grid.",
+      "testCriteria": "The trace must show every block updated with a count of four and no other counts.",
+      "patterns": [
+        "block-counting",
+        "hash-map-count"
+      ]
+    }
+  ]
+}

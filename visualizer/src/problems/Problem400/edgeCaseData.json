@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem400",
+  "number": "400",
+  "approaches": [
+    { "id": "main", "name": "Skip whole digit-length blocks", "isMain": true }
+  ],
+  "tags": ["Single digit", "Boundary", "Two-digit", "Large"],
+  "cases": [
+    {
+      "id": "req-first",
+      "title": "The first digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: n can be 1, which is inside the block of one-digit numbers",
+      "inputExample": "1",
+      "description": "The first digit of the infinite sequence is 1.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["digit-block-skip"]
+    },
+    {
+      "id": "strat-boundary",
+      "title": "The first digit of a two-digit number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: after the nine one-digit numbers, the next position starts the two-digit block",
+      "inputExample": "10",
+      "description": "Position 10 is the first digit of the number ten, which follows the single digits.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["digit-block-skip"]
+    },
+    {
+      "id": "strat-two-digit-second",
+      "title": "The second digit of a two-digit number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two-digit",
+      "derivationTrace": "Strategy: the offset inside the located number picks which digit to read",
+      "inputExample": "11",
+      "description": "Position 11 is the second digit of ten, so the answer is 0.",
+      "testCriteria": "The answer is 0, not 1.",
+      "patterns": ["digit-block-skip"]
+    },
+    {
+      "id": "req-large",
+      "title": "A position deep in a long block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large",
+      "derivationTrace": "Requirement: n can be 2^31 - 1, so many blocks must be skipped without a loop over every number",
+      "inputExample": "2147483647",
+      "description": "The solver must skip block by block and then locate one number, not write out the sequence.",
+      "testCriteria": "The solver returns one digit quickly and keeps all arithmetic within safe integer range.",
+      "patterns": ["digit-block-skip"]
+    }
+  ]
+}

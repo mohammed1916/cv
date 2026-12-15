@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem933",
+  "number": "933",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with a moving oldest pointer",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact boundary",
+    "Large gap",
+    "Single request"
+  ],
+  "cases": [
+    {
+      "id": "str-boundary",
+      "title": "A request exactly at the window edge still counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact boundary",
+      "derivationTrace": "The oldest-valid pointer only advances past requests strictly older than the window.",
+      "inputExample": "[100, 3100]",
+      "description": "Shows the pointer stopping on the boundary request.",
+      "testCriteria": "The count includes the boundary request.",
+      "patterns": [
+        "sliding-window",
+        "pointer-advance"
+      ]
+    },
+    {
+      "id": "str-large-gap",
+      "title": "A large gap removes every earlier request",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large gap",
+      "derivationTrace": "When the new time is far ahead, the pointer passes all earlier requests in one move.",
+      "inputExample": "[1, 5000]",
+      "description": "Checks the pointer jumps to the end of the queue.",
+      "testCriteria": "Count is one, only the newest request.",
+      "patterns": [
+        "sliding-window",
+        "pointer-advance"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single request returns one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single request",
+      "derivationTrace": "The first ping always counts itself.",
+      "inputExample": "[1]",
+      "description": "Confirms the trivial window.",
+      "testCriteria": "Result is one.",
+      "patterns": [
+        "sliding-window"
+      ]
+    }
+  ]
+}

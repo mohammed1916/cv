@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3247",
+  "number": "3247",
+  "approaches": [
+    { "id": "main", "name": "Odd and even subset counters", "isMain": true }
+  ],
+  "tags": ["Single Element", "All Even", "Zero Value", "Modular Count"],
+  "cases": [
+    {
+      "id": "req-single-odd",
+      "title": "One odd value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: the list can hold one value, and an odd value makes the only non-empty subset odd",
+      "inputExample": "[7]",
+      "description": "The only non-empty subset is the element itself, which is odd.",
+      "testCriteria": "The answer must be one.",
+      "patterns": ["parity-counters", "bound-check"]
+    },
+    {
+      "id": "strat-all-even",
+      "title": "All even values give no odd subset",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Even",
+      "derivationTrace": "Strategy: an even value doubles the even count and the odd count, so odd subsets never appear",
+      "inputExample": "[2,4,8]",
+      "description": "Every element is even, so every subset sum is even.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": ["parity-counters", "doubling-update"]
+    },
+    {
+      "id": "strat-zero-value",
+      "title": "Zero doubles the subsets without changing parity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Value",
+      "derivationTrace": "Strategy: zero is even, so including it or not keeps the parity of each subset",
+      "inputExample": "[0,3]",
+      "description": "The zero doubles every subset without changing parity, so each odd subset of the other value is counted twice.",
+      "testCriteria": "The result must be twice the answer for [3] alone.",
+      "patterns": ["parity-counters", "identity-update"]
+    },
+    {
+      "id": "strat-modular",
+      "title": "Many odd values stay below the modulus",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modular Count",
+      "derivationTrace": "Strategy: the subset count doubles with each element, so the counters are reduced modulo the fixed prime when needed",
+      "inputExample": "[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]",
+      "description": "Sixteen odd values give 2 to the power 15 odd subsets, which is below the modulus, so the reduction must not change the answer.",
+      "testCriteria": "The answer must be 32768 and must not drift from the exact count.",
+      "patterns": ["parity-counters", "modular-arithmetic"]
+    }
+  ]
+}

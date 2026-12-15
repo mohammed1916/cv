@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem729",
+  "number": "729",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Linear overlap scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Touching ends",
+    "Overlap",
+    "Single booking",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-touch",
+      "title": "Touching ends are not overlaps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching ends",
+      "derivationTrace": "Requirement: a half-open interval ends before its neighbour starts when the ends meet",
+      "inputExample": "[[7,8],[8,9],[9,10],[7,9]]",
+      "description": "Original case: each booking shares only a boundary point with the previous one, and the last one spans two of them.",
+      "testCriteria": "Adjacent bookings are accepted; the final [7, 9) clashes with the booking that starts at 7.",
+      "patterns": [
+        "interval-overlap",
+        "touching-ends"
+      ]
+    },
+    {
+      "id": "req-contain",
+      "title": "A booking inside another",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: any shared time, even a small slice, is an overlap",
+      "inputExample": "[[2,20],[5,6]]",
+      "description": "Original case: the new interval sits wholly inside a booked one, so it shares every point of it.",
+      "testCriteria": "The solver must refuse the nested booking even though neither endpoint of the new one lies outside the old one.",
+      "patterns": [
+        "interval-overlap",
+        "containment"
+      ]
+    },
+    {
+      "id": "strat-scan",
+      "title": "The scan must look past the first booking",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single booking",
+      "derivationTrace": "Strategy: the linear scan checks every stored booking, so a clash with a later entry is still found",
+      "inputExample": "[[0,2],[5,8],[3,6]]",
+      "description": "Original case: the third booking clashes only with the second stored interval, not the first.",
+      "testCriteria": "The answer must show the third booking refused because of the second stored interval.",
+      "patterns": [
+        "linear-scan",
+        "interval-overlap"
+      ]
+    },
+    {
+      "id": "req-bounds",
+      "title": "Invalid booking is rejected before the trace",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: each booking needs start before end",
+      "inputExample": "[[4,4]]",
+      "description": "Original case: an empty interval is not a valid booking.",
+      "testCriteria": "The input must be rejected with the start-before-end message and no trace is produced.",
+      "patterns": [
+        "input-validation",
+        "boundary-check"
+      ]
+    }
+  ]
+}

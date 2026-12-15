@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1209",
+  "number": "1209",
+  "approaches": [
+    { "id": "main", "name": "Run stack with counts", "isMain": true }
+  ],
+  "tags": ["Cascade", "Boundary", "Runs"],
+  "cases": [
+    {
+      "id": "req-k-two",
+      "title": "The smallest k removes every adjacent pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: k is at least 2, so k = 2 is the tightest allowed threshold",
+      "inputExample": "{\"s\":\"abba\",\"k\":2}",
+      "description": "With k = 2 the middle pair disappears first, which exposes two equal letters that then vanish too. The string can end empty.",
+      "testCriteria": "The result must be the empty string, and the stack must show the second removal happening after the first.",
+      "patterns": ["cascade-removal", "run-stack"]
+    },
+    {
+      "id": "strat-merge-after-removal",
+      "title": "A removal lets two runs of the same letter meet",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cascade",
+      "derivationTrace": "Strategy: a run is removed from the stack, so the run beneath it may now touch a later character",
+      "inputExample": "{\"s\":\"abbbaa\",\"k\":3}",
+      "description": "The three b's vanish, the two a's on either side join, and together they reach k. A scan that only looks at the original neighbours would stop too early.",
+      "testCriteria": "The solver must keep the surviving a-run on the stack and merge it with the later a characters before deciding to remove it.",
+      "patterns": ["cascade-removal", "run-stack"]
+    },
+    {
+      "id": "strat-short-runs-kept",
+      "title": "Runs shorter than k must survive",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Runs",
+      "derivationTrace": "Strategy: the stack should only pop a run once its count reaches k exactly",
+      "inputExample": "{\"s\":\"xyyzzzzyx\",\"k\":3}",
+      "description": "The first z-run is longer than k, so one z survives after a triple is removed. The leftover letters must keep their order.",
+      "testCriteria": "After the triple of z's is removed, one z must remain and sit between the y-runs in the stack.",
+      "patterns": ["run-stack", "count-threshold"]
+    },
+    {
+      "id": "req-no-cut",
+      "title": "A run longer than the string is never reached",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: k can be larger than the string length, so no run can ever reach it",
+      "inputExample": "{\"s\":\"aaaa\",\"k\":5}",
+      "description": "Nothing is removed, and the answer equals the input.",
+      "testCriteria": "The output must equal the input string, with no removal frames.",
+      "patterns": ["count-threshold"]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2166",
+  "number": "2166",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Raw bits with a flip flag and a live count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Flip",
+    "Count",
+    "Repeated ops"
+  ],
+  "cases": [
+    {
+      "id": "req-flip-twice",
+      "title": "Flip twice restores the bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flip",
+      "derivationTrace": "Requirement: two flips cancel out, so the logical value returns to the original",
+      "inputExample": "{\"size\":3,\"ops\":[[\"fix\",1],[\"flip\"],[\"flip\"],[\"count\"]]}",
+      "description": "Two flips with no change between them. The count should match the single set bit.",
+      "testCriteria": "After two flips the count must match the count before the flips.",
+      "patterns": [
+        "flip-flag",
+        "live-count"
+      ]
+    },
+    {
+      "id": "main-redundant",
+      "title": "Setting an already set bit changes nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated ops",
+      "derivationTrace": "Strategy: fix on a bit that is already logically one must not increase the count",
+      "inputExample": "{\"size\":4,\"ops\":[[\"fix\",2],[\"fix\",2],[\"count\"]]}",
+      "description": "A repeated fix. The stored bit must not be toggled a second time.",
+      "testCriteria": "The count is one, not two.",
+      "patterns": [
+        "flip-flag",
+        "live-count"
+      ]
+    },
+    {
+      "id": "main-flip-then-unfix",
+      "title": "Unfix after a global flip",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flip",
+      "derivationTrace": "Strategy: after a flip the logical meaning of each raw bit is inverted, so unfix must look at the logical value",
+      "inputExample": "{\"size\":3,\"ops\":[[\"fix\",0],[\"flip\"],[\"unfix\",0],[\"count\"]]}",
+      "description": "The bit is logically zero after the flip, so unfix on it must do nothing.",
+      "testCriteria": "Count after the sequence matches the number of logically set bits.",
+      "patterns": [
+        "flip-flag",
+        "live-count"
+      ]
+    },
+    {
+      "id": "main-to-string",
+      "title": "Rendering the whole bitset",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Count",
+      "derivationTrace": "Strategy: the rendered string reads each bit through the flip flag rather than the raw store",
+      "inputExample": "{\"size\":4,\"ops\":[[\"fix\",1],[\"flip\"],[\"toString\"]]}",
+      "description": "The string must show the logical bits after the flip, which is the inverse of the raw row.",
+      "testCriteria": "The rendered row is the complement of the raw row for every index.",
+      "patterns": [
+        "flip-flag",
+        "raw-store"
+      ]
+    }
+  ]
+}

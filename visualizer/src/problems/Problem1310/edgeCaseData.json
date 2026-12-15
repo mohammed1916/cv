@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1310",
+  "number": "1310",
+  "approaches": [
+    { "id": "main", "name": "Prefix XOR", "isMain": true }
+  ],
+  "tags": ["Single element", "Cancellation", "Full range"],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "A query that covers one position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: l can equal r, so the range may hold exactly one value",
+      "inputExample": "{\"arr\":[5],\"queries\":[[0,0]]}",
+      "description": "The shortest valid range checks that the start and end lookups still give the single value.",
+      "testCriteria": "The answer equals the one array value.",
+      "patterns": ["prefix-xor", "single-element-range"]
+    },
+    {
+      "id": "req-equal-values-cancel",
+      "title": "Repeated values cancel in pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cancellation",
+      "derivationTrace": "Requirement: XOR of equal values is zero, so an even-length run of one value must give zero",
+      "inputExample": "{\"arr\":[6,6,6,6],\"queries\":[[0,3],[1,2]]}",
+      "description": "Runs of one repeated value make the cancellation visible, and a shorter inner range checks that the answer is not always zero.",
+      "testCriteria": "The full range gives zero because four equal values cancel. The inner range of two equal values also gives zero.",
+      "patterns": ["prefix-xor", "xor-cancellation"]
+    },
+    {
+      "id": "req-full-range",
+      "title": "A query that spans the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full range",
+      "derivationTrace": "Requirement: l can be 0 and r can be the last index, so the prefix lookup at the far end must be valid",
+      "inputExample": "{\"arr\":[2,7,7,1],\"queries\":[[1,3],[0,0]]}",
+      "description": "Querying from the first index to the last exercises the largest prefix position, while a single-index query checks the other end.",
+      "testCriteria": "Range 1 to 3 gives 7 XOR 7 XOR 1, which is 1. Range 0 to 0 gives 2.",
+      "patterns": ["prefix-xor", "full-range-query"]
+    },
+    {
+      "id": "strat-prefix-table",
+      "title": "Answer from two stored prefix values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full range",
+      "derivationTrace": "Strategy: store prefix XOR once, then each query uses the value after r and the value before l",
+      "inputExample": "{\"arr\":[1,3,5,7,9],\"queries\":[[0,4],[2,3],[4,4]]}",
+      "description": "Several queries over the same array show that the stored prefix table is reused and never rebuilt.",
+      "testCriteria": "Each query answer matches the XOR of its own range, and the table built once gives all three answers.",
+      "patterns": ["prefix-xor", "precomputed-table"]
+    }
+  ]
+}

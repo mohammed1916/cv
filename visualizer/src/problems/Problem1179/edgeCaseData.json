@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1179",
+  "number": "1179",
+  "approaches": [
+    { "id": "main", "name": "Conditional aggregation", "isMain": true }
+  ],
+  "tags": ["Missing Month", "Single Row", "Column Pivot"],
+  "cases": [
+    {
+      "id": "req-missing-month",
+      "title": "A department with a month missing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Month",
+      "derivationTrace": "Requirement: a month with no row must appear as NULL in that department's column",
+      "inputExample": "{\"department\":[{\"id\":3,\"month\":\"Jan\",\"revenue\":500},{\"id\":3,\"month\":\"Mar\",\"revenue\":200}]}",
+      "description": "Department 3 has no February row, so its Feb column has to stay empty rather than becoming zero.",
+      "testCriteria": "The Feb_Revenue value for department 3 is NULL, and the Jan and Mar values are present.",
+      "patterns": ["conditional-aggregation", "null-for-missing"]
+    },
+    {
+      "id": "req-single-month-source",
+      "title": "One department with one month only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: one source row still produces one output row with twelve month columns",
+      "inputExample": "{\"department\":[{\"id\":9,\"month\":\"Dec\",\"revenue\":1234}]}",
+      "description": "Every other month column stays empty while the Dec column is filled from the only row.",
+      "testCriteria": "The output has one row with Dec_Revenue equal to 1234 and all other month columns NULL.",
+      "patterns": ["conditional-aggregation", "single-element"]
+    },
+    {
+      "id": "strat-case-per-month",
+      "title": "Each month column reads only its own rows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Column Pivot",
+      "derivationTrace": "Strategy: one CASE expression per month column, grouped by department id",
+      "inputExample": "{\"department\":[{\"id\":1,\"month\":\"Feb\",\"revenue\":70},{\"id\":1,\"month\":\"Apr\",\"revenue\":90},{\"id\":2,\"month\":\"Feb\",\"revenue\":15}]}",
+      "description": "A row for February must not leak into the April column, and each department keeps its own totals.",
+      "testCriteria": "Department 1 has Feb_Revenue 70 and Apr_Revenue 90, and department 2 has Feb_Revenue 15 with the other months NULL.",
+      "patterns": ["conditional-aggregation", "pivot", "group-by-key"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3182",
+  "number": "3182",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter students whose major courses are all taken with an A",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Major courses",
+    "Grades",
+    "Empty result",
+    "Join"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-course",
+      "title": "A missing major course excludes the student",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Major courses",
+      "derivationTrace": "Requirement: every course of the student's own major must be taken",
+      "inputExample": "{\"students\":[{\"student_id\":1,\"name\":\"Ada\",\"major\":\"CS\"}],\"courses\":[{\"course_id\":10,\"name\":\"Data\",\"credits\":3,\"major\":\"CS\"},{\"course_id\":11,\"name\":\"Systems\",\"credits\":3,\"major\":\"CS\"}],\"enrollments\":[{\"student_id\":1,\"course_id\":10,\"semester\":\"Fall\",\"grade\":\"A\"}]}",
+      "description": "The student has an A in one major course but has not taken the other, so must not be listed.",
+      "testCriteria": "The result must be empty.",
+      "patterns": [
+        "relational-division",
+        "sql-join"
+      ]
+    },
+    {
+      "id": "strat-one-b",
+      "title": "A single B grade removes the student",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Grades",
+      "derivationTrace": "Strategy: the condition requires an A in every major course, so one B fails it",
+      "inputExample": "{\"students\":[{\"student_id\":2,\"name\":\"Ben\",\"major\":\"Math\"}],\"courses\":[{\"course_id\":20,\"name\":\"Algebra\",\"credits\":3,\"major\":\"Math\"},{\"course_id\":21,\"name\":\"Logic\",\"credits\":3,\"major\":\"Math\"}],\"enrollments\":[{\"student_id\":2,\"course_id\":20,\"semester\":\"Fall\",\"grade\":\"A\"},{\"student_id\":2,\"course_id\":21,\"semester\":\"Spring\",\"grade\":\"B\"}]}",
+      "description": "Every major course is taken, but one grade is B, so the student should be excluded.",
+      "testCriteria": "The result must be empty and the solver must point to the B grade.",
+      "patterns": [
+        "relational-division",
+        "grade-filter"
+      ]
+    },
+    {
+      "id": "strat-other-major",
+      "title": "Courses from another major do not count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Major courses",
+      "derivationTrace": "Strategy: only courses in the student's own major are required, so other majors are ignored",
+      "inputExample": "{\"students\":[{\"student_id\":3,\"name\":\"Cy\",\"major\":\"Art\"}],\"courses\":[{\"course_id\":30,\"name\":\"Drawing\",\"credits\":2,\"major\":\"Art\"},{\"course_id\":31,\"name\":\"Circuits\",\"credits\":4,\"major\":\"Physics\"}],\"enrollments\":[{\"student_id\":3,\"course_id\":30,\"semester\":\"Fall\",\"grade\":\"A\"}]}",
+      "description": "The student has an A in the only major course and no other course is required.",
+      "testCriteria": "The student must be listed, and the other major's course must not affect the answer.",
+      "patterns": [
+        "relational-division",
+        "major-filter"
+      ]
+    },
+    {
+      "id": "strat-duplicate-rows",
+      "title": "Several enrollments for one course",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Join",
+      "derivationTrace": "Strategy: a student can have several rows for one course, and the result must still list them once",
+      "inputExample": "{\"students\":[{\"student_id\":4,\"name\":\"Dee\",\"major\":\"Bio\"}],\"courses\":[{\"course_id\":40,\"name\":\"Cells\",\"credits\":3,\"major\":\"Bio\"}],\"enrollments\":[{\"student_id\":4,\"course_id\":40,\"semester\":\"Fall\",\"grade\":\"A\"},{\"student_id\":4,\"course_id\":40,\"semester\":\"Spring\",\"grade\":\"A\"}]}",
+      "description": "The same course appears twice in the enrollments, which tests the join and grouping.",
+      "testCriteria": "The student must appear once.",
+      "patterns": [
+        "relational-division",
+        "distinct-output"
+      ]
+    }
+  ]
+}

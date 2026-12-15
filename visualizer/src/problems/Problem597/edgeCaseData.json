@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem597",
+  "number": "597",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Distinct pairs ratio",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicate pairs",
+    "Zero requests",
+    "Direction matters",
+    "Rounding"
+  ],
+  "cases": [
+    {
+      "id": "req-duplicate-pair",
+      "title": "Repeated request on different dates counts once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate pairs",
+      "derivationTrace": "Requirement: the denominator counts distinct sender and receiver pairs",
+      "description": "The same sender and receiver appear twice, so the request count should include only one pair.",
+      "testCriteria": "The visual should show the two rows merging into one distinct requested pair.",
+      "patterns": [
+        "distinct-pairs"
+      ],
+      "inputExample": "{\"friend_request\":[{\"sender_id\":1,\"send_to_id\":2,\"request_date\":\"2020-01-01\"},{\"sender_id\":1,\"send_to_id\":2,\"request_date\":\"2020-01-02\"}],\"request_accepted\":[]}"
+    },
+    {
+      "id": "req-no-requests",
+      "title": "No requests returns zero rather than dividing by zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero requests",
+      "derivationTrace": "Requirement: an empty request set gives a rate of zero",
+      "description": "The denominator is empty, so the division must be guarded and produce zero.",
+      "testCriteria": "The result must be zero. The visual should show the guard rather than an undefined division.",
+      "patterns": [
+        "empty-guard"
+      ],
+      "inputExample": "{\"friend_request\":[],\"request_accepted\":[]}"
+    },
+    {
+      "id": "str-direction",
+      "title": "Reverse direction is a different pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Direction matters",
+      "derivationTrace": "Strategy: a sender and receiver pair is ordered",
+      "description": "The same two people appear in opposite directions, which are two distinct requested pairs.",
+      "testCriteria": "The visual should keep both directions in the request count and match accepted pairs by direction.",
+      "patterns": [
+        "ordered-pairs"
+      ],
+      "inputExample": "{\"friend_request\":[{\"sender_id\":3,\"send_to_id\":4,\"request_date\":\"2020-02-01\"},{\"sender_id\":4,\"send_to_id\":3,\"request_date\":\"2020-02-01\"}],\"request_accepted\":[{\"requester_id\":3,\"accepter_id\":4,\"accept_date\":\"2020-02-05\"}]}"
+    },
+    {
+      "id": "str-rounding",
+      "title": "Ratio is rounded only at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: divide distinct counts, then round to two decimals once",
+      "description": "One accepted pair out of three requests gives a repeating fraction that must be rounded to two decimals at the end.",
+      "testCriteria": "The visual should show the unrounded ratio and then the final two-decimal value.",
+      "patterns": [
+        "round-last"
+      ],
+      "inputExample": "{\"friend_request\":[{\"sender_id\":1,\"send_to_id\":2,\"request_date\":\"2020-03-01\"},{\"sender_id\":2,\"send_to_id\":3,\"request_date\":\"2020-03-01\"},{\"sender_id\":3,\"send_to_id\":1,\"request_date\":\"2020-03-01\"}],\"request_accepted\":[{\"requester_id\":1,\"accepter_id\":2,\"accept_date\":\"2020-03-02\"}]}"
+    }
+  ]
+}

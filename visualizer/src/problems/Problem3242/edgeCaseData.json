@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3242",
+  "number": "3242",
+  "approaches": [
+    { "id": "main", "name": "Position map with neighbour lookup", "isMain": true }
+  ],
+  "tags": ["Corner Cell", "Edge Cell", "Repeated Query", "Diagonal Only"],
+  "cases": [
+    {
+      "id": "strat-corner-adjacent",
+      "title": "A corner has only two side neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corner Cell",
+      "derivationTrace": "Strategy: the lookup must skip off-grid cells, so a corner returns only the neighbours that exist",
+      "inputExample": "{\"grid\":[[5,2,7],[1,8,3],[0,6,4]],\"calls\":[[\"adjacentSum\",5]]}",
+      "description": "The value five sits in the top-left corner, so only two side neighbours are inside the grid.",
+      "testCriteria": "The sum must include exactly the two in-grid neighbours.",
+      "patterns": ["neighbour-lookup", "boundary-skip"]
+    },
+    {
+      "id": "strat-edge-diagonal",
+      "title": "A middle-edge cell with two diagonals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edge Cell",
+      "derivationTrace": "Strategy: an edge cell loses the outside diagonals, which the bounds check must remove",
+      "inputExample": "{\"grid\":[[5,2,7],[1,8,3],[0,6,4]],\"calls\":[[\"diagonalSum\",2]]}",
+      "description": "The value two sits on the top edge, so its diagonal neighbours are only the two below.",
+      "testCriteria": "The diagonal sum must use only the two diagonal cells inside the grid.",
+      "patterns": ["neighbour-lookup", "boundary-skip"]
+    },
+    {
+      "id": "strat-repeat-query",
+      "title": "The same value asked twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Query",
+      "derivationTrace": "Strategy: position is stored once, so a repeated call must return the same answer without changing state",
+      "inputExample": "{\"grid\":[[5,2,7],[1,8,3],[0,6,4]],\"calls\":[[\"adjacentSum\",8],[\"adjacentSum\",8]]}",
+      "description": "The centre value is asked for twice, which checks that lookups do not mutate the stored positions.",
+      "testCriteria": "Both answers must be identical.",
+      "patterns": ["neighbour-lookup", "stateless-query"]
+    },
+    {
+      "id": "strat-diagonal-only",
+      "title": "A diagonal query on the bottom-right corner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal Only",
+      "derivationTrace": "Strategy: diagonal queries use different offsets from side queries, so a corner value checks the offset table",
+      "inputExample": "{\"grid\":[[5,2,7],[1,8,3],[0,6,4]],\"calls\":[[\"diagonalSum\",4],[\"adjacentSum\",4]]}",
+      "description": "The value four is in the bottom-right corner, so the two query types see different neighbours.",
+      "testCriteria": "The diagonal and adjacent answers must differ and each must use its own neighbour set.",
+      "patterns": ["neighbour-lookup", "offset-table"]
+    }
+  ]
+}

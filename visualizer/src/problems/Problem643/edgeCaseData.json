@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem643",
+  "number": "643",
+  "approaches": [
+    { "id": "main", "name": "Fixed sliding window", "isMain": true }
+  ],
+  "tags": ["Whole Array", "All Negative", "Mixed Signs", "Single Element"],
+  "cases": [
+    {
+      "id": "req-whole-array",
+      "title": "A window equal to the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole Array",
+      "derivationTrace": "Requirement: k can equal the array length, leaving exactly one window",
+      "inputExample": "{\"nums\":[4,-2,7],\"k\":3}",
+      "description": "Only one window of length three exists, so its average is the answer.",
+      "testCriteria": "The answer is 3.0.",
+      "patterns": ["fixed-window", "base-case"]
+    },
+    {
+      "id": "req-all-negative",
+      "title": "Every value is negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Negative",
+      "derivationTrace": "Requirement: the maximum average can be negative, so the initial best must not start at zero",
+      "inputExample": "{\"nums\":[-5,-1,-9,-2],\"k\":2}",
+      "description": "Every window has a negative sum. Starting the best value at zero would report a wrong answer.",
+      "testCriteria": "The answer is -3.0.",
+      "patterns": ["fixed-window", "negative-values"]
+    },
+    {
+      "id": "strategy-mixed-signs-slide",
+      "title": "Sliding past a sign change",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Signs",
+      "derivationTrace": "Strategy: each step adds the entering value and removes the leaving value from the window sum",
+      "inputExample": "{\"nums\":[8,-3,-3,8,-1,5],\"k\":2}",
+      "description": "The window sums change sign several times. The best window is the one with eight and negative one, and it is found only if every slide is updated correctly.",
+      "testCriteria": "The answer is 3.5.",
+      "patterns": ["fixed-window", "sliding-window"]
+    },
+    {
+      "id": "strategy-window-one",
+      "title": "A window of one is the largest value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Element",
+      "derivationTrace": "Strategy: with k equal to one, each slide replaces the only value, so the answer is the maximum element",
+      "inputExample": "{\"nums\":[-2,0,-7],\"k\":1}",
+      "description": "The window holds one value at a time. The result must be the largest entry, which is zero and not a negative value.",
+      "testCriteria": "The answer is 0.0.",
+      "patterns": ["fixed-window", "sliding-window"]
+    }
+  ]
+}

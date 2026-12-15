@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem44",
+  "number": "44",
+  "approaches": [
+    {
+      "id": "bottom-up-prefix-table",
+      "name": "Bottom-up prefix table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty pattern",
+    "Star",
+    "Question",
+    "Exact"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-text",
+      "title": "Empty text against a star",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty pattern",
+      "derivationTrace": "Requirement: a star can match the empty string",
+      "inputExample": "{\"s\":\"\",\"p\":\"*\"}",
+      "description": "A pattern that is only a star can stand for nothing, so the empty text matches.",
+      "testCriteria": "The answer is a match, and the table's first row shows the star absorbing nothing.",
+      "patterns": [
+        "empty-match",
+        "prefix-table"
+      ]
+    },
+    {
+      "id": "req-trailing-star",
+      "title": "A star absorbs the rest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Star",
+      "derivationTrace": "Requirement: a star at the end can match any remaining run",
+      "inputExample": "{\"s\":\"abc\",\"p\":\"a*\"}",
+      "description": "After the leading letter, the star must absorb the rest of the text.",
+      "testCriteria": "The answer is a match, and the star's cell absorbs more than one character.",
+      "patterns": [
+        "star-absorb"
+      ]
+    },
+    {
+      "id": "req-question",
+      "title": "Question mark needs one character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Question",
+      "derivationTrace": "Requirement: a question mark matches exactly one character",
+      "inputExample": "{\"s\":\"ab\",\"p\":\"a?c\"}",
+      "description": "The pattern needs three characters while the text supplies two, so no match is possible.",
+      "testCriteria": "The answer is no match.",
+      "patterns": [
+        "single-char-wild"
+      ]
+    },
+    {
+      "id": "req-star-empty",
+      "title": "Star matches nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Star",
+      "derivationTrace": "Requirement: a star may match the empty run and let the rest align",
+      "inputExample": "{\"s\":\"aab\",\"p\":\"c*a*b\"}",
+      "description": "The first star matches nothing and the second star covers one letter, so the remaining pattern aligns.",
+      "testCriteria": "The answer is a match, and the trace shows at least one star matching an empty run.",
+      "patterns": [
+        "star-skip"
+      ]
+    },
+    {
+      "id": "strat-whole-string",
+      "title": "A prefix match is not enough",
+      "origin": "strategy",
+      "approach": "bottom-up-prefix-table",
+      "tag": "Exact",
+      "derivationTrace": "Strategy: the last cell asks about the whole text and whole pattern, not a prefix",
+      "inputExample": "{\"s\":\"aa\",\"p\":\"a\"}",
+      "description": "The pattern matches the first character of the text, but the text has more characters left over.",
+      "testCriteria": "The answer is no match, because the final table cell covers both full strings.",
+      "patterns": [
+        "prefix-table",
+        "exact-end-match"
+      ]
+    }
+  ]
+}

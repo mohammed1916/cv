@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2069",
+  "number": "2069",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Perimeter offset with arrival direction",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Large Moves",
+    "Origin Direction",
+    "Corners",
+    "Full Lap"
+  ],
+  "cases": [
+    {
+      "id": "req-large-move",
+      "title": "A move longer than the boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Moves",
+      "derivationTrace": "Requirement: a single step may exceed the perimeter, so the offset must wrap",
+      "inputExample": "{\"width\":3,\"height\":2,\"operations\":[[\"step\",9],[\"getPos\"],[\"getDir\"]]}",
+      "description": "A single long move should wrap around the boundary instead of being simulated one cell at a time.",
+      "testCriteria": "Position and direction must match a robot that walked the whole distance around the rectangle.",
+      "patterns": [
+        "modulo-wrap",
+        "perimeter-offset"
+      ]
+    },
+    {
+      "id": "str-zero-step",
+      "title": "A zero step leaves the origin facing east",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Origin Direction",
+      "derivationTrace": "Strategy: moved flag is set only by positive steps",
+      "inputExample": "{\"width\":4,\"height\":3,\"operations\":[[\"getDir\"],[\"step\",0],[\"getDir\"],[\"step\",1],[\"getDir\"]]}",
+      "description": "A zero-length step is a command that changes nothing, so the robot must still face east at the origin until it really moves.",
+      "testCriteria": "Direction after the zero step must remain the initial direction; only after a positive step may the origin-facing rule change.",
+      "patterns": [
+        "moved-flag",
+        "perimeter-offset"
+      ]
+    },
+    {
+      "id": "str-corner",
+      "title": "Corners take the arrival direction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corners",
+      "derivationTrace": "Strategy: corner orientation comes from the side that was just entered",
+      "inputExample": "{\"width\":4,\"height\":3,\"operations\":[[\"step\",4],[\"getDir\"],[\"step\",3],[\"getDir\"]]}",
+      "description": "Landing exactly on a corner is ambiguous unless the answer uses the direction the robot arrived with.",
+      "testCriteria": "The direction at each corner must follow the arrival side, not the side it would leave by.",
+      "patterns": [
+        "corner-orientation",
+        "perimeter-offset"
+      ]
+    },
+    {
+      "id": "str-full-lap",
+      "title": "A full lap returns to the origin facing south",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Lap",
+      "derivationTrace": "Strategy: the offset wraps to zero but the robot has moved",
+      "inputExample": "{\"width\":2,\"height\":2,\"operations\":[[\"step\",4],[\"getPos\"],[\"getDir\"]]}",
+      "description": "After exactly one perimeter the offset is zero, yet the robot is not in its untouched state.",
+      "testCriteria": "The position is the origin and the direction is the one that arrived at the origin after the lap, not the initial east.",
+      "patterns": [
+        "modulo-wrap",
+        "moved-flag"
+      ]
+    }
+  ]
+}

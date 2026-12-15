@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2477",
+  "number": "2477",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Ceiling of subtree size per edge",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Capital only",
+    "One seat",
+    "Partial loads",
+    "Many seats"
+  ],
+  "cases": [
+    {
+      "id": "req-capital",
+      "title": "Only the capital",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Capital only",
+      "derivationTrace": "Requirement: there can be no roads",
+      "inputExample": "{\"roads\":[],\"seats\":2}",
+      "description": "With one city nobody has to travel, so no edges carry cost.",
+      "testCriteria": "The total is zero.",
+      "patterns": [
+        "single-node"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "One seat per car",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One seat",
+      "derivationTrace": "Requirement: seats can be one",
+      "inputExample": "{\"roads\":[[0,1],[1,2],[1,3]],\"seats\":1}",
+      "description": "With one seat every person needs their own car, so each edge pays for its whole subtree.",
+      "testCriteria": "Each edge cost equals the number of people below it.",
+      "patterns": [
+        "subtree-sum",
+        "ceiling-division"
+      ]
+    },
+    {
+      "id": "strat-partial",
+      "title": "Partial car loads round up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial loads",
+      "derivationTrace": "Strategy: an edge costs the ceiling of its subtree size divided by seats",
+      "inputExample": "{\"roads\":[[0,1],[0,2],[2,3],[2,4]],\"seats\":2}",
+      "description": "Some subtrees fill a car exactly and others leave a seat empty, so the rounding direction matters.",
+      "testCriteria": "The trace shows a partly filled car rounded up to a full trip.",
+      "patterns": [
+        "ceiling-division",
+        "subtree-sum"
+      ]
+    },
+    {
+      "id": "req-many",
+      "title": "Many seats on a chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Many seats",
+      "derivationTrace": "Requirement: seats can be up to five",
+      "inputExample": "{\"roads\":[[0,1],[1,2]],\"seats\":5}",
+      "description": "A chain with a large car capacity shows that most subtrees fit in a single car.",
+      "testCriteria": "Each edge contributes one car when its subtree fits.",
+      "patterns": [
+        "ceiling-division",
+        "chain-tree"
+      ]
+    }
+  ]
+}

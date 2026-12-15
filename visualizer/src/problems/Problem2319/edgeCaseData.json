@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2319",
+  "number": "2319",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Check diagonals nonzero and all other cells zero",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Diagonal",
+    "Zero",
+    "Size"
+  ],
+  "cases": [
+    {
+      "id": "req-small",
+      "title": "A three by three example with a zero off-diagonal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Requirement: the smallest square has both diagonals and a middle",
+      "inputExample": "{\"grid\":[[1,0,2],[0,3,0],[4,0,5]]}",
+      "description": "Every off-diagonal cell is zero and all diagonal cells are nonzero.",
+      "testCriteria": "Returns true.",
+      "patterns": [
+        "diagonal-scan"
+      ]
+    },
+    {
+      "id": "req-zero-diagonal",
+      "title": "A zero on a diagonal fails",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Diagonal",
+      "derivationTrace": "Requirement: each diagonal cell must be nonzero",
+      "inputExample": "{\"grid\":[[1,0,2],[0,0,0],[4,0,5]]}",
+      "description": "The centre diagonal cell is zero, so the matrix is not an X-matrix.",
+      "testCriteria": "Returns false.",
+      "patterns": [
+        "diagonal-scan"
+      ]
+    },
+    {
+      "id": "strat-off",
+      "title": "One stray value off the diagonals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: scan every cell and test its position against the two diagonals",
+      "inputExample": "{\"grid\":[[2,0,0,1],[0,3,0,0],[0,0,4,0],[0,0,1,5]]}",
+      "description": "The sole stray nonzero at row three column one must cause a false result.",
+      "testCriteria": "Returns false, because a nonzero cell sits off both diagonals.",
+      "patterns": [
+        "diagonal-scan",
+        "cell-scan"
+      ]
+    }
+  ]
+}

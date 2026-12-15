@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3070",
+  "number": "3070",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix-sum corner count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Threshold",
+    "Zero values"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one-cell grid has one corner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the smallest grid is 1 by 1, so the corner table has one entry",
+      "inputExample": "{\"grid\":[[0]],\"k\":0}",
+      "description": "Checks that the prefix table and the loop bounds work with no room to grow.",
+      "testCriteria": "The count must be the number of submatrices whose sum is at most k, which here is determined by the single cell.",
+      "patterns": [
+        "boundary-size",
+        "prefix-sum-table"
+      ]
+    },
+    {
+      "id": "req-threshold-equal",
+      "title": "A sum exactly equal to k is included",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: the condition is at most k, so an equal sum must be counted",
+      "inputExample": "{\"grid\":[[3,1],[2,4]],\"k\":6}",
+      "description": "Makes the equality boundary visible in the corner table.",
+      "testCriteria": "A corner whose prefix equals k must add to the count.",
+      "patterns": [
+        "inclusive-threshold",
+        "prefix-sum-table"
+      ]
+    },
+    {
+      "id": "strat-zeros",
+      "title": "Zeros keep every corner at the same sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero values",
+      "derivationTrace": "Strategy: prefix values with zeros add nothing, so the table stays flat and all corners share one value",
+      "inputExample": "{\"grid\":[[0,0],[0,0]],\"k\":0}",
+      "description": "With all zeros and k at zero, every corner qualifies and the table shows no growth.",
+      "testCriteria": "The solver must count every corner, and the prefix table must not drift from zero.",
+      "patterns": [
+        "prefix-sum-table",
+        "zero-values"
+      ]
+    },
+    {
+      "id": "strat-inclusion",
+      "title": "Subtracting the overlap keeps prefixes correct",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: prefix equals cell plus above plus left minus above-left, so the overlap is removed once",
+      "inputExample": "{\"grid\":[[9,0,1],[0,5,0]],\"k\":5}",
+      "description": "A large corner value followed by small ones exposes an error if the overlap is double-counted.",
+      "testCriteria": "The prefix at each corner must equal the true sum of its rectangle, so the count reflects only valid corners.",
+      "patterns": [
+        "prefix-sum-table",
+        "inclusion-exclusion"
+      ]
+    }
+  ]
+}

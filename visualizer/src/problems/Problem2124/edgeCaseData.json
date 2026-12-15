@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2124",
+  "number": "2124",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single scan for b then a",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Late a",
+    "Scan"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One letter only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a string with one letter has no order to break, so the answer is true",
+      "inputExample": "\"b\"",
+      "description": "A string with one letter has no order to break, so the answer is true.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "single-pass-scan"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "An a after a b",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Late a",
+      "derivationTrace": "Requirement: the a in the middle comes after a b, which breaks the required order",
+      "inputExample": "\"bab\"",
+      "description": "The a in the middle comes after a b, which breaks the required order.",
+      "testCriteria": "The answer must be false, and the trace must mark the out-of-order letter.",
+      "patterns": [
+        "single-pass-scan",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Ordered letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Scan",
+      "derivationTrace": "Strategy: the main approach stop at the first out-of-order letter",
+      "inputExample": "\"aabb\"",
+      "description": "The main approach switches state at the first b and then watches for any a.",
+      "testCriteria": "The trace must show the seen-b state and report true.",
+      "patterns": [
+        "single-pass-scan"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3519",
+  "number": "3519",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit walk with closed-form completions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small range",
+    "Point range",
+    "Base",
+    "Length"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "Range of single digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small range",
+      "derivationTrace": "Requirement: every single digit has non-decreasing digits",
+      "inputExample": "{\"l\":\"1\",\"r\":\"9\",\"b\":10}",
+      "description": "All values fit in one digit, so the length-based counts must not double count.",
+      "testCriteria": "The answer must count each single digit once.",
+      "patterns": [
+        "digit-walk"
+      ]
+    },
+    {
+      "id": "req-point",
+      "title": "Equal bounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Point range",
+      "derivationTrace": "Requirement: l may equal r, which is a one-value range",
+      "inputExample": "{\"l\":\"23\",\"r\":\"23\",\"b\":8}",
+      "description": "The walk must count the single value only if it qualifies.",
+      "testCriteria": "The answer must be zero or one depending on that value.",
+      "patterns": [
+        "digit-walk"
+      ]
+    },
+    {
+      "id": "req-base-two",
+      "title": "Base two starts at zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base",
+      "derivationTrace": "Requirement: the range may begin at zero, which is a valid digit string",
+      "inputExample": "{\"l\":\"0\",\"r\":\"15\",\"b\":2}",
+      "description": "Zero and small binary values all have non-decreasing digits in base two.",
+      "testCriteria": "The answer must include zero.",
+      "patterns": [
+        "digit-walk",
+        "base-conversion"
+      ]
+    },
+    {
+      "id": "str-length",
+      "title": "Bounds with different lengths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length",
+      "derivationTrace": "Strategy: the walk for a shorter bound is a full closed-form count, not a digit walk",
+      "inputExample": "{\"l\":\"9\",\"r\":\"100\",\"b\":10}",
+      "description": "The range crosses a length boundary, so both walks are needed.",
+      "testCriteria": "The answer must combine the shorter-length count with the longer walk.",
+      "patterns": [
+        "digit-walk",
+        "length-split"
+      ]
+    }
+  ]
+}

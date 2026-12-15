@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2806",
+  "number": "2806",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Offset rounding",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties Round Up",
+    "Just Below Tie",
+    "Zero",
+    "Upper Bound"
+  ],
+  "cases": [
+    {
+      "id": "strat-tie",
+      "title": "Exactly halfway rounds up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties Round Up",
+      "derivationTrace": "Strategy: adding 5 before flooring to a multiple of 10 makes the midpoint round up",
+      "inputExample": "{\"purchaseAmount\":5}",
+      "description": "Five sits exactly between 0 and 10, and the rule sends it up.",
+      "testCriteria": "The rounded amount is 10 and the balance is 90.",
+      "patterns": [
+        "offset-rounding",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "req-below-tie",
+      "title": "Just below halfway rounds down",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Just Below Tie",
+      "derivationTrace": "Requirement: 4 is the largest value that still rounds down",
+      "inputExample": "{\"purchaseAmount\":4}",
+      "description": "Four is one step below the midpoint.",
+      "testCriteria": "The rounded amount is 0 and the balance is 100.",
+      "patterns": [
+        "offset-rounding"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero purchase keeps the full balance",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the purchase can be 0",
+      "inputExample": "{\"purchaseAmount\":0}",
+      "description": "Nothing is spent.",
+      "testCriteria": "The balance is 100.",
+      "patterns": [
+        "offset-rounding",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-upper",
+      "title": "Full purchase",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper Bound",
+      "derivationTrace": "Requirement: the purchase can be 100",
+      "inputExample": "{\"purchaseAmount\":100}",
+      "description": "A purchase that is already a multiple of 10.",
+      "testCriteria": "The balance is 0.",
+      "patterns": [
+        "offset-rounding"
+      ]
+    }
+  ]
+}

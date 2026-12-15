@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1192",
+  "number": "1192",
+  "approaches": [
+    { "id": "main", "name": "Tarjan low-link DFS", "isMain": true }
+  ],
+  "tags": ["Tree Shape", "Back Edge", "Reversed Listing"],
+  "cases": [
+    {
+      "id": "req-path",
+      "title": "A plain path is all bridges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree Shape",
+      "derivationTrace": "Requirement: with no cycles every edge is a cut edge, so the answer lists each edge of the path",
+      "inputExample": "{\"n\":4,\"connections\":[[0,1],[1,2],[2,3]]}",
+      "description": "The network has no redundant links. Each removal splits the path, so every edge must be reported.",
+      "testCriteria": "Every connection appears as a bridge, each exactly once.",
+      "patterns": ["bridge-detection", "tree-edges"]
+    },
+    {
+      "id": "req-cycle",
+      "title": "A full cycle has no bridges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Back Edge",
+      "derivationTrace": "Requirement: removing any single edge of a cycle leaves the nodes connected, so no edge is critical",
+      "inputExample": "{\"n\":3,\"connections\":[[0,1],[1,2],[2,0]]}",
+      "description": "Each node has a second route. The back edge closing the cycle must lower the low-link value enough to clear every tree edge.",
+      "testCriteria": "The result must be empty.",
+      "patterns": ["low-link", "back-edge"]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Only the tail edges of a triangle are bridges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Back Edge",
+      "derivationTrace": "Strategy: the triangle 0-1-2 contributes back edges that keep low values small, while the tail edges 2-3 and 3-4 have no back link",
+      "inputExample": "{\"n\":5,\"connections\":[[0,1],[1,2],[2,0],[2,3],[3,4]]}",
+      "description": "A cycle sits at one end of a tail. The DFS must keep the cycle edges out of the answer while reporting the tail edges.",
+      "testCriteria": "Only the two tail edges appear. A solver that compares low against the parent's discovery time incorrectly would also report a triangle edge.",
+      "patterns": ["low-link", "bridge-detection", "back-edge"]
+    },
+    {
+      "id": "req-reversed-listing",
+      "title": "Edge direction in the input does not change the answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reversed Listing",
+      "derivationTrace": "Requirement: a connection is undirected, so [1,0] and [0,1] describe the same edge",
+      "inputExample": "{\"n\":3,\"connections\":[[1,0],[2,1]]}",
+      "description": "Both edges are listed backwards relative to a root at 0. The parent-edge skip must recognize the parent even when the listing is reversed.",
+      "testCriteria": "Both edges are bridges and each is reported once, regardless of the order it was listed.",
+      "patterns": ["parent-edge-skip", "bridge-detection"]
+    }
+  ]
+}

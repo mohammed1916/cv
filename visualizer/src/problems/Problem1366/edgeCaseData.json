@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1366",
+  "number": "1366",
+  "approaches": [
+    { "id": "place-counts-sort", "name": "Place counts then sort", "isMain": true }
+  ],
+  "tags": ["Single ballot", "Place order", "Ties"],
+  "cases": [
+    {
+      "id": "req-single-ballot",
+      "title": "One ballot decides the order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single ballot",
+      "derivationTrace": "Requirement: with one ballot, the order of that ballot is the result",
+      "inputExample": "{\"votes\":[\"XYZ\"]}",
+      "description": "Each team has one place count and the ranking reads straight off the ballot.",
+      "testCriteria": "The output must be \"XYZ\".",
+      "patterns": ["place-count", "ballot-order"]
+    },
+    {
+      "id": "req-alphabetical-tie",
+      "title": "Every team ties on every place",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when all place counts match, the alphabetical order breaks the tie",
+      "inputExample": "{\"votes\":[\"ABC\",\"BCA\",\"CAB\"]}",
+      "description": "Each team is first, second and third exactly once, so no ballot separates them.",
+      "testCriteria": "The output must be \"ABC\".",
+      "patterns": ["place-count", "alphabetical-tie"]
+    },
+    {
+      "id": "str-place-order",
+      "title": "First place counts outweigh later places",
+      "origin": "strategy",
+      "approach": "place-counts-sort",
+      "tag": "Place order",
+      "derivationTrace": "Strategy: each team gets a count vector by place, and the sort compares the first place, then the second, and so on",
+      "inputExample": "{\"votes\":[\"WXYZ\",\"XYWZ\",\"YZWX\"]}",
+      "description": "Several teams have the same first-place count, so the second and later places decide the order.",
+      "testCriteria": "The output must follow the lexicographic comparison of the place-count vectors, with alphabetical ties only when every place matches.",
+      "patterns": ["place-count", "lexicographic-sort"]
+    }
+  ]
+}

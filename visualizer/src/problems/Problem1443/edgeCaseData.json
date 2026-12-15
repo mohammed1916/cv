@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1443",
+  "number": "1443",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth-first cost",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No apples",
+    "Far apple",
+    "Empty branch",
+    "Root only"
+  ],
+  "cases": [
+    {
+      "id": "req-no-apples",
+      "title": "No apples anywhere",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No apples",
+      "derivationTrace": "Requirement: the apple list can be entirely false",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,2]],\"has_apple\":[false,false,false]}",
+      "description": "With no apples, no edge needs to be walked.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "tree-dfs",
+        "subtree-flag"
+      ]
+    },
+    {
+      "id": "req-far-apple",
+      "title": "Apple at the far leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Far apple",
+      "derivationTrace": "Requirement: an apple at the end of a long path forces every edge on the path to be walked twice",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[2,3]],\"has_apple\":[false,false,false,true]}",
+      "description": "Each edge on the path to the apple is walked down and back.",
+      "testCriteria": "The total is twice the number of edges on the path.",
+      "patterns": [
+        "tree-dfs",
+        "subtree-flag"
+      ]
+    },
+    {
+      "id": "str-empty-branch",
+      "title": "Skip a branch without apples",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty branch",
+      "derivationTrace": "Strategy: a subtree with no apple below it must not contribute any edges",
+      "inputExample": "{\"n\":5,\"edges\":[[0,1],[0,2],[2,3],[2,4]],\"has_apple\":[false,false,false,true,false]}",
+      "description": "One branch of the root has an apple and another does not, so only the first branch adds time.",
+      "testCriteria": "Only the edges toward the apple are counted, each twice.",
+      "patterns": [
+        "tree-dfs",
+        "subtree-flag"
+      ]
+    },
+    {
+      "id": "req-root-only",
+      "title": "Apple at the root only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root only",
+      "derivationTrace": "Requirement: a one-vertex tree has no edges to walk",
+      "inputExample": "{\"n\":1,\"edges\":[],\"has_apple\":[true]}",
+      "description": "The apple is already at the start, so no time is needed.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "tree-dfs"
+      ]
+    }
+  ]
+}

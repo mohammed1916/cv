@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem358",
+  "number": "358",
+  "approaches": [
+    { "id": "main", "name": "Greedy heap with cooldown queue", "isMain": true }
+  ],
+  "tags": ["k zero", "Impossible", "Long gap", "Cooldown release"],
+  "cases": [
+    {
+      "id": "req-k-zero",
+      "title": "A spacing of zero imposes no rule",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "k zero",
+      "derivationTrace": "Requirement: equal characters must be at least k apart, and with k equal to zero any order is valid",
+      "inputExample": "{\"s\":\"aabb\",\"k\":0}",
+      "description": "Every arrangement of these letters satisfies a spacing of zero, so the solver must not report impossible.",
+      "testCriteria": "The answer is a rearrangement of aabb, not an impossible result.",
+      "patterns": ["greedy-max-frequency"]
+    },
+    {
+      "id": "req-impossible",
+      "title": "Too many copies of one letter cannot be spaced",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: three copies of a letter at spacing two need a string of length at least five",
+      "inputExample": "{\"s\":\"aaab\",\"k\":2}",
+      "description": "The letter a appears three times in a string of four characters, which cannot hold three copies at distance two.",
+      "testCriteria": "The solver reports that no valid arrangement exists.",
+      "patterns": ["greedy-max-frequency", "cooldown-queue"]
+    },
+    {
+      "id": "req-spacing-longer-than-string",
+      "title": "A spacing larger than the string still allows any order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long gap",
+      "derivationTrace": "Requirement: when k exceeds the length, no two equal characters can be within k of each other unless they repeat",
+      "inputExample": "{\"s\":\"abc\",\"k\":3}",
+      "description": "All three letters are distinct, so no pair can break the spacing rule whatever k is.",
+      "testCriteria": "The answer is a rearrangement of abc.",
+      "patterns": ["cooldown-queue"]
+    },
+    {
+      "id": "strat-cooldown-release",
+      "title": "A cooling letter comes back at the right slot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cooldown release",
+      "derivationTrace": "Strategy: a placed letter leaves the cooldown queue k slots later, so the heap must hold it back until then",
+      "inputExample": "{\"s\":\"aaabbc\",\"k\":2}",
+      "description": "The most frequent letter a must sit at slots zero, two and four, with b and c filling the gaps. The greedy choice must release each letter exactly when its cooldown ends.",
+      "testCriteria": "The answer places each a at distance at least two from the previous a, and is a valid arrangement of aaabbc.",
+      "patterns": ["greedy-max-frequency", "cooldown-queue", "heap-scheduling"]
+    }
+  ]
+}

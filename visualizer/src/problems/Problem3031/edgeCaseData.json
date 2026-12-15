@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3031",
+  "number": "3031",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Z-function lookup for each second",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Z Lookup",
+    "Uniform Letters",
+    "No Overlap",
+    "Single Letter",
+    "Repeated Block"
+  ],
+  "cases": [
+    {
+      "id": "str-z-lookup",
+      "title": "Z value answers the match in constant time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Z Lookup",
+      "derivationTrace": "Strategy: a single z[t*k] lookup replaces comparing the suffix with the prefix",
+      "inputExample": "{\"word\":\"abacaba\",\"k\":3}",
+      "description": "The z value at the removal offset decides whether the suffix still starts the word.",
+      "testCriteria": "The solver must use the z table lookup rather than a fresh comparison.",
+      "patterns": [
+        "z-function",
+        "constant-check"
+      ]
+    },
+    {
+      "id": "str-uniform",
+      "title": "Uniform letters always match at the first second",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uniform Letters",
+      "derivationTrace": "Strategy: when every letter is equal, the z value at offset k covers the rest",
+      "inputExample": "{\"word\":\"aaaaaa\",\"k\":1}",
+      "description": "Every suffix starts the word, so the first second works.",
+      "testCriteria": "The solver must report the first second.",
+      "patterns": [
+        "z-function",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "str-no-overlap",
+      "title": "No overlap until the word is fully removed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Overlap",
+      "derivationTrace": "Strategy: when k does not divide n, the final removal decides the answer",
+      "inputExample": "{\"word\":\"abcde\",\"k\":2}",
+      "description": "No remaining suffix starts the word, so the loop reaches the full-removal test.",
+      "testCriteria": "The solver must return the first second that clears every letter.",
+      "patterns": [
+        "z-function",
+        "full-removal"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "Single letter word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: the minimum length, where the z table has only z[0]",
+      "inputExample": "{\"word\":\"z\",\"k\":1}",
+      "description": "The only z value is the whole word, so one second is enough.",
+      "testCriteria": "The solver must return one second.",
+      "patterns": [
+        "boundary-length",
+        "z-function"
+      ]
+    },
+    {
+      "id": "str-repeated-block",
+      "title": "A repeated block gives a match at the block boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Block",
+      "derivationTrace": "Strategy: the z value at offset k equals the remaining length when the word is a repeated block",
+      "inputExample": "{\"word\":\"abab\",\"k\":2}",
+      "description": "The offset matches the start of the word exactly, so the first second works.",
+      "testCriteria": "The solver must report the first second.",
+      "patterns": [
+        "z-function",
+        "repeated-block"
+      ]
+    }
+  ]
+}

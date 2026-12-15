@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2430",
+  "number": "2430",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Suffix DP over repeated prefixes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Whole Delete",
+    "Repeat Prefix",
+    "Choice Order"
+  ],
+  "cases": [
+    {
+      "id": "req-no-repeat",
+      "title": "No repeated block at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole Delete",
+      "derivationTrace": "Requirement: a string with no repeated block can only be cleared in one operation",
+      "inputExample": "{\"s\":\"abcdx\"}",
+      "description": "Nothing repeats right after its own prefix, so the only legal move is deleting the whole remaining string.",
+      "testCriteria": "The answer must show the single whole-rest deletion from position 0 and no repeat move.",
+      "patterns": [
+        "suffix-dp",
+        "whole-delete"
+      ]
+    },
+    {
+      "id": "main-run",
+      "title": "A run of one letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeat Prefix",
+      "derivationTrace": "Strategy: each one-letter repeat lets the suffix from the next position be counted once more",
+      "inputExample": "{\"s\":\"aaaa\"}",
+      "description": "Every position can delete a single letter that is repeated right after it, so the count comes from stacking those steps.",
+      "testCriteria": "The answer must count each one-letter deletion, and the trace must show the dp value growing from the right.",
+      "patterns": [
+        "suffix-dp",
+        "repeat-prefix"
+      ]
+    },
+    {
+      "id": "req-choice-order",
+      "title": "Several repeat lengths from one start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Choice Order",
+      "derivationTrace": "Requirement: from one start, two different repeat lengths may exist, and the first found is not always best",
+      "inputExample": "{\"s\":\"abababab\"}",
+      "description": "Repeated blocks of length two and length four both start at position zero, so taking the longer deletion is not automatically the best.",
+      "testCriteria": "The answer must compare the choices from each start and keep the best suffix value.",
+      "patterns": [
+        "suffix-dp",
+        "repeat-prefix"
+      ]
+    }
+  ]
+}

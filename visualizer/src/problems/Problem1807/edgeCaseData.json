@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1807",
+  "number": "1807",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Map lookup and single-pass replacement",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unknown keys",
+    "Plain text",
+    "Adjacent pairs"
+  ],
+  "cases": [
+    {
+      "id": "req-unknown",
+      "title": "All keys unknown",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unknown keys",
+      "derivationTrace": "Requirement: an unknown key becomes a question mark",
+      "inputExample": "{\"s\":\"(x)(y)\",\"knowledge\":[[\"a\",\"alpha\"]]}",
+      "description": "No key in the bracket pairs is known.",
+      "testCriteria": "The output is two question marks in place of the pairs.",
+      "patterns": [
+        "lookup-replace",
+        "single-pass"
+      ]
+    },
+    {
+      "id": "req-plain",
+      "title": "Text without brackets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Plain text",
+      "derivationTrace": "Requirement: plain text passes through unchanged",
+      "inputExample": "{\"s\":\"no brackets here\",\"knowledge\":[[\"a\",\"alpha\"]]}",
+      "description": "No bracket pair means nothing is replaced.",
+      "testCriteria": "The output equals the input text.",
+      "patterns": [
+        "lookup-replace"
+      ]
+    },
+    {
+      "id": "strat-adjacent",
+      "title": "Adjacent known keys",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent pairs",
+      "derivationTrace": "Strategy: each pair is replaced once and inserted values are not scanned again",
+      "inputExample": "{\"s\":\"(a)(b)\",\"knowledge\":[[\"a\",\"(b)\"],[\"b\",\"x\"]]}",
+      "description": "The value for a contains brackets; it must not be treated as a new key.",
+      "testCriteria": "The output keeps the inserted text literal.",
+      "patterns": [
+        "lookup-replace",
+        "single-pass"
+      ]
+    }
+  ]
+}

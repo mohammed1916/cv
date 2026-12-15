@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3368",
+  "number": "3368",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Uppercase first character and lowercase the rest",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Mixed Case",
+    "Leading Digit",
+    "Spaces",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "single-word",
+      "title": "One uppercase word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed Case",
+      "derivationTrace": "A word in all capitals",
+      "inputExample": "{\"content\":[{\"content_id\":1,\"content_text\":\"HELLO\"}]}",
+      "description": "Only the first letter stays uppercase.",
+      "testCriteria": "The solver must return the word with its first letter uppercase and the rest lowercase.",
+      "patterns": [
+        "text-normalize",
+        "case-rules"
+      ]
+    },
+    {
+      "id": "mixed-case",
+      "title": "Mixed case word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed Case",
+      "derivationTrace": "Random capitals inside a phrase",
+      "inputExample": "{\"content\":[{\"content_id\":2,\"content_text\":\"hELLo wOrLD\"}]}",
+      "description": "Only the first character is changed to uppercase; the rest of the phrase is lowercase.",
+      "testCriteria": "The solver must lowercase the rest of the phrase including the second word.",
+      "patterns": [
+        "text-normalize",
+        "case-rules"
+      ]
+    },
+    {
+      "id": "leading-digit",
+      "title": "Leading digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading Digit",
+      "derivationTrace": "The first character is a digit",
+      "inputExample": "{\"content\":[{\"content_id\":3,\"content_text\":\"2nd PLACE\"}]}",
+      "description": "Uppercasing a digit changes nothing, and the remaining characters must still be lowercase.",
+      "testCriteria": "The solver must keep the digit and lowercase the rest.",
+      "patterns": [
+        "text-normalize",
+        "case-rules"
+      ]
+    },
+    {
+      "id": "spaces",
+      "title": "Several words",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spaces",
+      "derivationTrace": "Words after spaces keep their lowercase form",
+      "inputExample": "{\"content\":[{\"content_id\":4,\"content_text\":\"the QUICK brown\"}]}",
+      "description": "Only the first character of the whole text is capitalized, not each word.",
+      "testCriteria": "The solver must not capitalize the word after a space.",
+      "patterns": [
+        "text-normalize",
+        "case-rules"
+      ]
+    },
+    {
+      "id": "ordering",
+      "title": "Ids out of order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordering",
+      "derivationTrace": "Rows arrive in descending content_id order",
+      "inputExample": "{\"content\":[{\"content_id\":9,\"content_text\":\"zeta\"},{\"content_id\":2,\"content_text\":\"ALPHA\"}]}",
+      "description": "The output must be sorted by content_id.",
+      "testCriteria": "The solver must return rows sorted by content_id.",
+      "patterns": [
+        "text-normalize",
+        "ordering"
+      ]
+    }
+  ]
+}

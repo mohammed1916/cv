@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2694",
+  "number": "2694",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Map of event name to listener list",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing event",
+    "Order",
+    "Duplicates",
+    "Separate events"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-event",
+      "title": "Unused event name",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing event",
+      "derivationTrace": "Requirement: emit and unsubscribe must be safe for an event that has no listeners",
+      "inputExample": "{\"script\":[[\"emit\",\"load\"],[\"unsubscribe\",\"load\",\"f\"]]}",
+      "description": "Nothing has been subscribed to load, so both operations must do nothing rather than fail.",
+      "testCriteria": "No listener is called and the program completes without an error.",
+      "patterns": [
+        "event-registry",
+        "empty-state"
+      ]
+    },
+    {
+      "id": "strat-order",
+      "title": "Removing the middle listener keeps order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: keep each event list in subscription order and remove by position",
+      "inputExample": "{\"script\":[[\"subscribe\",\"x\",\"a\"],[\"subscribe\",\"x\",\"b\"],[\"subscribe\",\"x\",\"c\"],[\"unsubscribe\",\"x\",\"b\"],[\"emit\",\"x\"]]}",
+      "description": "Listeners run in subscription order, and removing the middle one leaves the other two in their relative order.",
+      "testCriteria": "The emitted calls follow the order a then c, with b gone.",
+      "patterns": [
+        "event-registry",
+        "ordered-listeners"
+      ]
+    },
+    {
+      "id": "strat-duplicate",
+      "title": "Same listener subscribed twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: removal finds one index with indexOf and removes that single entry",
+      "inputExample": "{\"script\":[[\"subscribe\",\"tick\",\"a\"],[\"subscribe\",\"tick\",\"a\"],[\"unsubscribe\",\"tick\",\"a\"],[\"emit\",\"tick\"]]}",
+      "description": "Subscribing the same listener twice stores two entries, so one unsubscribe removes only one of them.",
+      "testCriteria": "The listener is still called once after the removal, which the trace should show as one remaining entry.",
+      "patterns": [
+        "event-registry",
+        "duplicate-entries"
+      ]
+    },
+    {
+      "id": "req-separate-events",
+      "title": "Events are independent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Separate events",
+      "derivationTrace": "Requirement: each event name has its own list",
+      "inputExample": "{\"script\":[[\"subscribe\",\"a\",\"f\"],[\"emit\",\"b\"],[\"emit\",\"a\"]]}",
+      "description": "Emitting b must not reach the listener subscribed to a.",
+      "testCriteria": "Only the emit for a calls the listener, and the emit for b calls nothing.",
+      "patterns": [
+        "event-registry"
+      ]
+    }
+  ]
+}

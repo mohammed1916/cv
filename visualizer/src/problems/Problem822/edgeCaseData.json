@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem822",
+  "number": "822",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mark numbers that appear on both faces",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same Face",
+    "Empty Answer",
+    "Duplicates",
+    "Single Card"
+  ],
+  "cases": [
+    {
+      "id": "req-all-same",
+      "title": "Every card is hidden",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Answer",
+      "derivationTrace": "Requirement: when every card shows the same number on both faces, no number is safe",
+      "inputExample": "{\"fronts\":[2,2],\"backs\":[2,2]}",
+      "description": "Both numbers appear on both faces, so every candidate is marked bad.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "mark-shared-value",
+        "no-answer"
+      ]
+    },
+    {
+      "id": "req-same-face-marks",
+      "title": "A value on both faces is marked",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Face",
+      "derivationTrace": "Requirement: a card with equal faces poisons that value",
+      "inputExample": "{\"fronts\":[1,2,4],\"backs\":[1,3,4]}",
+      "description": "Values 1 and 4 each appear on one card's both faces; 2 and 3 do not.",
+      "testCriteria": "The answer must be 2.",
+      "patterns": [
+        "mark-shared-value",
+        "smallest-safe"
+      ]
+    },
+    {
+      "id": "str-mark-both-sides",
+      "title": "Mark numbers seen on either card face",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: collect the values that appear on both faces of any card",
+      "inputExample": "{\"fronts\":[5,7],\"backs\":[7,9]}",
+      "description": "Seven is shared by the second card, so it is marked even though it appears on different cards.",
+      "testCriteria": "The answer must be 5, because 5 is not on a shared face.",
+      "patterns": [
+        "mark-shared-value",
+        "set-membership"
+      ]
+    },
+    {
+      "id": "req-single-card",
+      "title": "One card with different faces",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Card",
+      "derivationTrace": "Requirement: a single card with different faces leaves both numbers safe",
+      "inputExample": "{\"fronts\":[1],\"backs\":[2]}",
+      "description": "Both faces are safe; the smaller is the answer.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "mark-shared-value",
+        "smallest-safe"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3901",
+  "number": "3901",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Smallest subset size per gcd",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeated Updates",
+    "Multiples of p",
+    "Trivial Divisor"
+  ],
+  "cases": [
+    {
+      "id": "req-p1",
+      "title": "Divisor one is always reachable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trivial Divisor",
+      "derivationTrace": "Requirement: every number is a multiple of 1, so the gcd condition is easy to satisfy",
+      "inputExample": "{\"nums\":[2,3],\"p\":1,\"queries\":[[0,5]]}",
+      "description": "With p equal to 1 the answer depends only on subset counts.",
+      "testCriteria": "The solver must reach a yes or no based only on subset sizes, shown in the trace.",
+      "patterns": [
+        "gcd-subset",
+        "trivial-divisor"
+      ]
+    },
+    {
+      "id": "req-same-value",
+      "title": "Update to the same value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Updates",
+      "derivationTrace": "Requirement: an update that leaves the array unchanged must leave the answer unchanged",
+      "inputExample": "{\"nums\":[6,10,15],\"p\":5,\"queries\":[[1,10],[1,10]]}",
+      "description": "Two identical updates in a row.",
+      "testCriteria": "Both query answers must be equal.",
+      "patterns": [
+        "gcd-subset",
+        "query-update"
+      ]
+    },
+    {
+      "id": "strat-smallest",
+      "title": "Keep the smallest subset for each gcd",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiples of p",
+      "derivationTrace": "Strategy: for each reachable gcd among multiples of p, store the smallest subset size",
+      "inputExample": "{\"nums\":[12,18,30,8],\"p\":6,\"queries\":[[3,24],[0,7]]}",
+      "description": "Several subsets share a gcd, so only the smallest size matters for the threshold test.",
+      "testCriteria": "The trace must show the minimal size kept for each gcd before the query is answered.",
+      "patterns": [
+        "gcd-subset",
+        "min-per-key"
+      ]
+    },
+    {
+      "id": "req-update-changes",
+      "title": "An update changes which gcd is reachable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Updates",
+      "derivationTrace": "Requirement: the answer must follow the current array after each query",
+      "inputExample": "{\"nums\":[4,9,25],\"p\":2,\"queries\":[[0,6],[1,8]]}",
+      "description": "Each query modifies the array, so the table must be rebuilt for each step.",
+      "testCriteria": "The second answer must reflect the first update, and the trace must show the table changing.",
+      "patterns": [
+        "gcd-subset",
+        "query-update"
+      ]
+    }
+  ]
+}

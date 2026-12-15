@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1144",
+  "number": "1144",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two patterns, cheaper one wins",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Ascending run",
+    "Equal neighbours",
+    "Already zigzag",
+    "Boundary positions"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One element has no neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a single value has no comparison, so no decrements are needed",
+      "inputExample": "[5]",
+      "description": "With no neighbours the zigzag condition is met trivially.",
+      "testCriteria": "The answer must be zero and the visual must show no changes.",
+      "patterns": [
+        "alternating-pattern",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-ascending",
+      "title": "Steady rise needs changes on one parity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ascending run",
+      "derivationTrace": "Strategy: each pattern assigns peaks and valleys to alternate positions, and the cheaper one is chosen",
+      "inputExample": "[1,2,3]",
+      "description": "An increasing run cannot alternate without lowering some positions.",
+      "testCriteria": "The visual must show both patterns and the cheaper cost.",
+      "patterns": [
+        "alternating-pattern",
+        "two-pattern-compare"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal neighbours force a decrement",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal neighbours",
+      "derivationTrace": "Strategy: a position equal to a neighbour fails the strict comparison, so it must be lowered",
+      "inputExample": "[7,7,7,7]",
+      "description": "Every adjacent pair is equal, so the pattern must lower alternate positions.",
+      "testCriteria": "The visual must show the forced decrements on the chosen positions.",
+      "patterns": [
+        "alternating-pattern",
+        "strict-compare"
+      ]
+    },
+    {
+      "id": "strat-already",
+      "title": "Input already alternates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already zigzag",
+      "derivationTrace": "Strategy: when one pattern already holds, its cost is zero",
+      "inputExample": "[9,1,9,1,9]",
+      "description": "The values already go up and down in turn, so one pattern costs nothing.",
+      "testCriteria": "The visual must show a zero total for that pattern.",
+      "patterns": [
+        "alternating-pattern",
+        "two-pattern-compare"
+      ]
+    },
+    {
+      "id": "strat-boundary",
+      "title": "Ends have only one neighbour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary positions",
+      "derivationTrace": "Strategy: the first and last positions only compare with one side",
+      "inputExample": "[3,10,3,10]",
+      "description": "The end positions have a single neighbour, which changes their cost.",
+      "testCriteria": "The visual must show the boundary check using one neighbour.",
+      "patterns": [
+        "alternating-pattern",
+        "boundary-check"
+      ]
+    }
+  ]
+}

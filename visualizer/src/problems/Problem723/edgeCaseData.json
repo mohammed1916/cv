@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem723",
+  "number": "723",
+  "approaches": [
+    { "id": "main", "name": "Repeat crush and fall", "isMain": true }
+  ],
+  "tags": ["Stable board", "Cascade", "Crossing runs", "Long run"],
+  "cases": [
+    {
+      "id": "req-stable-board",
+      "title": "A board with no run of three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stable board",
+      "derivationTrace": "Requirement: the board is already stable when no three equal candies line up, so nothing should change",
+      "inputExample": "[[1,2],[2,1]]",
+      "description": "Adjacent candies never form a line of three or more.",
+      "testCriteria": "The returned board matches the input exactly.",
+      "patterns": ["simulation", "stable-state"]
+    },
+    {
+      "id": "str-cascade-after-fall",
+      "title": "A new run appears after candies fall",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cascade",
+      "derivationTrace": "Strategy: after a crush and gravity, the candies above can form a fresh run, so the loop must go round again",
+      "inputExample": "[[1],[1],[2],[2],[2],[1]]",
+      "description": "Removing the middle 2s lets the 1s above fall into a new run of three.",
+      "testCriteria": "The solver marks a second round of candies after the first fall, and the final board has no run of three.",
+      "patterns": ["simulation", "cascade-rounds"]
+    },
+    {
+      "id": "str-crossing-runs",
+      "title": "Horizontal and vertical runs share a cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Crossing runs",
+      "derivationTrace": "Strategy: a candy in both a row run and a column run must be marked once, so the marks form a set",
+      "inputExample": "[[3,3,3],[3,2,2],[3,2,2]]",
+      "description": "A horizontal run of 3s and a vertical run of 3s meet at the top-left cell.",
+      "testCriteria": "The shared cell is cleared once, and every other candy in either run is also cleared in the same round.",
+      "patterns": ["simulation", "mark-then-clear"]
+    },
+    {
+      "id": "req-long-run",
+      "title": "A run longer than three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long run",
+      "derivationTrace": "Requirement: every candy in a run of three or more is crushed, so a longer run crushes all its members",
+      "inputExample": "[[4,4,4,4,1]]",
+      "description": "Four equal candies in a row are all part of a run.",
+      "testCriteria": "All four 4s are crushed in one round, and the remaining candy falls into place.",
+      "patterns": ["simulation", "mark-then-clear"]
+    }
+  ]
+}

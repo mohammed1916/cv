@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3274",
+  "number": "3274",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Parity of column plus row",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same Square",
+    "Adjacent Square",
+    "Same Parity"
+  ],
+  "cases": [
+    {
+      "id": "req-same-square",
+      "title": "The same square compared with itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Square",
+      "derivationTrace": "Requirement: the two squares may be identical, which must give the same color",
+      "inputExample": "{\"coordinate1\":\"c3\",\"coordinate2\":\"c3\"}",
+      "description": "The same square always matches itself.",
+      "testCriteria": "The visual must show both parities as equal for identical squares.",
+      "patterns": [
+        "parity-invariant"
+      ]
+    },
+    {
+      "id": "req-adjacent",
+      "title": "Neighbouring squares differ",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent Square",
+      "derivationTrace": "Requirement: moving one step changes the parity of the sum, so neighbours differ",
+      "inputExample": "{\"coordinate1\":\"a1\",\"coordinate2\":\"a2\"}",
+      "description": "Adjacent squares alternate colors.",
+      "testCriteria": "The visual must show the parity change from one row step.",
+      "patterns": [
+        "parity-invariant"
+      ]
+    },
+    {
+      "id": "strat-parity-sum",
+      "title": "Compare the two parities",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same Parity",
+      "derivationTrace": "Strategy: the two parities are computed and compared, so a pair with equal parities checks the equality branch",
+      "inputExample": "{\"coordinate1\":\"b2\",\"coordinate2\":\"g7\"}",
+      "description": "Two far squares with the same parity test the comparison.",
+      "testCriteria": "The visual must show both parities side by side and their comparison.",
+      "patterns": [
+        "parity-invariant"
+      ]
+    }
+  ]
+}

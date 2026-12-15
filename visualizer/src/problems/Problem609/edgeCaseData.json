@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem609",
+  "number": "609",
+  "approaches": [
+    { "id": "main", "name": "Hash files by content", "isMain": true }
+  ],
+  "tags": ["Duplicates", "Hashing", "Empty content", "Same name"],
+  "cases": [
+    {
+      "id": "req-cross-directory",
+      "title": "Duplicates can span several directories",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: a group may hold files from different directories, so the key must be the content alone",
+      "inputExample": "[\"docs a.txt(x9) b.txt(x9)\",\"img c.txt(x9)\"]",
+      "description": "Three files share one content string across two folders. They must land in a single group of three paths.",
+      "testCriteria": "The solver returns one group that contains all three full paths, with directory prefixes kept.",
+      "patterns": ["hash-grouping"]
+    },
+    {
+      "id": "strat-same-name-different-content",
+      "title": "Same file name with different content is not a duplicate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same name",
+      "derivationTrace": "Strategy: the bucket key is content, so a repeated file name must not group files",
+      "inputExample": "[\"one a.txt(1)\",\"two a.txt(2)\"]",
+      "description": "Both files are called a.txt, but their contents differ. Grouping by name would be wrong here.",
+      "testCriteria": "The solver returns no groups because no content string repeats.",
+      "patterns": ["hash-grouping"]
+    },
+    {
+      "id": "req-empty-content",
+      "title": "Empty content is still a shared value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty content",
+      "derivationTrace": "Requirement: the content may be an empty string, and two empty files still match",
+      "inputExample": "[\"p e.txt()\",\"q f.txt()\"]",
+      "description": "Two files with empty content are equal. The empty string is a valid bucket key and must not be skipped.",
+      "testCriteria": "The solver returns one group holding both paths.",
+      "patterns": ["hash-grouping", "empty-key"]
+    },
+    {
+      "id": "strat-same-directory-pair",
+      "title": "Two files in one directory can be the only duplicate pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: each path is bucketed by its full directory-plus-name, so one directory can contribute a group alone",
+      "inputExample": "[\"root/x g.txt(zz) h.txt(zz)\"]",
+      "description": "Only one directory is given, but it holds two files with the same content. The group should appear even though no other directory is present.",
+      "testCriteria": "The solver returns exactly one group with the two paths built from the root directory.",
+      "patterns": ["hash-grouping"]
+    }
+  ]
+}

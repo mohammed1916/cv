@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3475",
+  "number": "3475",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-row pattern flags with SQL-style projection",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prefix",
+    "Suffix",
+    "Run",
+    "Empty table"
+  ],
+  "cases": [
+    {
+      "id": "str-stop",
+      "title": "Stop codon at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Suffix",
+      "derivationTrace": "Strategy: the suffix check must look only at the last three letters",
+      "inputExample": "{\"samples\":[{\"sample_id\":2,\"dna_sequence\":\"ATGTAA\",\"species\":\"species-a\"}]}",
+      "description": "The sequence starts and ends with the patterns, so both flags should be set.",
+      "testCriteria": "Each flag must come from its own pattern without affecting the other.",
+      "patterns": [
+        "pattern-flag",
+        "suffix-check"
+      ]
+    },
+    {
+      "id": "str-prefix-only",
+      "title": "Start code without a stop",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix",
+      "derivationTrace": "Strategy: a start code alone must set one flag and not the other",
+      "inputExample": "{\"samples\":[{\"sample_id\":3,\"dna_sequence\":\"ATGCCC\",\"species\":\"species-b\"}]}",
+      "description": "The sequence begins with the start code but ends without a stop codon.",
+      "testCriteria": "The start flag must be set and the suffix flag must not.",
+      "patterns": [
+        "pattern-flag"
+      ]
+    },
+    {
+      "id": "req-run",
+      "title": "Run of three at the boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Run",
+      "derivationTrace": "Requirement: a run of three identical bases counts anywhere, including at the end",
+      "inputExample": "{\"samples\":[{\"sample_id\":4,\"dna_sequence\":\"CCCA\",\"species\":\"species-c\"}]}",
+      "description": "The run is at the start of the sequence, so the run flag must be set.",
+      "testCriteria": "The run flag must be 1 for the run and the other flags follow the letters.",
+      "patterns": [
+        "pattern-flag",
+        "run-check"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "No samples",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty table",
+      "derivationTrace": "Requirement: an empty sample list is valid input",
+      "inputExample": "{\"samples\":[]}",
+      "description": "The projection must return no rows rather than fail.",
+      "testCriteria": "The output must be an empty result.",
+      "patterns": [
+        "empty-input"
+      ]
+    }
+  ]
+}

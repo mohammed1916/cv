@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2260",
+  "number": "2260",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Last-seen index map",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeats",
+    "Single card",
+    "Distinct cards"
+  ],
+  "cases": [
+    {
+      "id": "req-no-repeat",
+      "title": "All cards distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct cards",
+      "derivationTrace": "Requirement: if no value repeats, no valid segment exists",
+      "inputExample": "{\"cards\":[1,2,3,4]}",
+      "description": "The answer should come from the missing-pair branch, not from a comparison.",
+      "testCriteria": "The visual should show every lookup missing and the result staying at the no-pair marker.",
+      "patterns": [
+        "hash-lookup"
+      ]
+    },
+    {
+      "id": "req-adjacent",
+      "title": "Adjacent equal cards",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: two adjacent copies give the shortest possible segment",
+      "inputExample": "{\"cards\":[9,9,1]}",
+      "description": "The shortest segment length is two when the repeat is adjacent.",
+      "testCriteria": "The visual should show the candidate measured from the earlier copy to the current index.",
+      "patterns": [
+        "last-seen",
+        "hash-lookup"
+      ]
+    },
+    {
+      "id": "strat-last-seen",
+      "title": "Latest index per value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: store the latest index of each value and measure each repeat against it",
+      "inputExample": "{\"cards\":[3,1,3,1,3]}",
+      "description": "Interleaved repeats test that the map keeps only the latest index, not the first.",
+      "testCriteria": "The visual should show the map updated to the newest index each time.",
+      "patterns": [
+        "last-seen",
+        "hash-lookup"
+      ]
+    }
+  ]
+}

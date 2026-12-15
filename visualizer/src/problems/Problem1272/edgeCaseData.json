@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1272",
+  "number": "1272",
+  "approaches": [
+    { "id": "main", "name": "Sweep and clip each interval", "isMain": true }
+  ],
+  "tags": ["Boundaries", "Empty pieces", "Ordering"],
+  "cases": [
+    {
+      "id": "req-inner-cut",
+      "title": "A cut inside one interval makes two pieces",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: the removed range can sit strictly inside an interval, leaving a left and a right piece",
+      "inputExample": "{\"intervals\":[[0,10]],\"toBeRemoved\":[2,5]}",
+      "description": "Cutting [2,5) out of [0,10) leaves the left piece and the right piece.",
+      "testCriteria": "The result is [0,2] and [5,10], in that order.",
+      "patterns": ["interval-clip", "half-open-intervals"]
+    },
+    {
+      "id": "req-touching-ends",
+      "title": "Touching at an endpoint removes nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: intervals are half-open, so sharing an endpoint is not an overlap",
+      "inputExample": "{\"intervals\":[[0,3],[5,8]],\"toBeRemoved\":[3,5]}",
+      "description": "The removed range [3,5) only touches the two intervals at their ends, so both survive unchanged.",
+      "testCriteria": "The result is [0,3] and [5,8].",
+      "patterns": ["half-open-intervals", "interval-clip"]
+    },
+    {
+      "id": "strat-full-cover",
+      "title": "A cut that swallows an interval leaves nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty pieces",
+      "derivationTrace": "Strategy: each interval is clipped to the parts outside the cut, so a full cover yields no piece",
+      "inputExample": "{\"intervals\":[[1,4]],\"toBeRemoved\":[0,6]}",
+      "description": "The removed range covers the whole interval, so no left or right piece remains.",
+      "testCriteria": "The result is an empty list.",
+      "patterns": ["interval-clip", "empty-result"]
+    },
+    {
+      "id": "strat-ordered-sweep",
+      "title": "Sorted disjoint input keeps its order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: the input is already sorted and disjoint, so pieces are emitted in one pass without sorting again",
+      "inputExample": "{\"intervals\":[[0,2],[4,6],[8,12]],\"toBeRemoved\":[1,9]}",
+      "description": "The cut trims the first interval to [0,1], deletes the middle one, and trims the last to [9,12].",
+      "testCriteria": "The result is [0,1] and [9,12], left to right.",
+      "patterns": ["sorted-sweep", "interval-clip"]
+    }
+  ]
+}

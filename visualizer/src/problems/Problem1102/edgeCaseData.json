@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1102",
+  "number": "1102",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Max-heap best-first search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Detour",
+    "Start cell"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "The start is the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a one-cell grid has a path made of that single cell",
+      "inputExample": "[[7]]",
+      "description": "The start and target are the same cell, so the path value is just that cell.",
+      "testCriteria": "Solver returns 7.",
+      "patterns": [
+        "best-first-search",
+        "boundary"
+      ]
+    },
+    {
+      "id": "str-detour",
+      "title": "The best path avoids a low middle column",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Detour",
+      "derivationTrace": "Strategy: the search keeps expanding the highest-minimum frontier, so it can route around a weak cell",
+      "inputExample": "[[9,1,9],[9,1,9],[9,9,9]]",
+      "description": "The direct middle route is weak, while the outer route keeps every cell high.",
+      "testCriteria": "Solver returns 9, not 1.",
+      "patterns": [
+        "best-first-search",
+        "frontier-max"
+      ]
+    },
+    {
+      "id": "req-start-cell-caps",
+      "title": "The start value limits every path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start cell",
+      "derivationTrace": "Requirement: the start cell is part of the path, so its value caps the minimum",
+      "inputExample": "[[2,9],[9,9]]",
+      "description": "Every path starts at the value 2, so the minimum cannot exceed 2.",
+      "testCriteria": "Solver returns 2.",
+      "patterns": [
+        "best-first-search",
+        "start-cap"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3544",
+  "number": "3544",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tree DP over distance and parity",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest tree",
+    "Inversion depth",
+    "Limit k"
+  ],
+  "cases": [
+    {
+      "id": "req-two-nodes",
+      "title": "Smallest tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest tree",
+      "derivationTrace": "Requirement: two nodes is the smallest allowed tree",
+      "inputExample": "{\"edges\":[[0,1]],\"nums\":[4,-2],\"k\":1}",
+      "description": "The root and its single child are the only nodes.",
+      "testCriteria": "The answer uses at most one inversion.",
+      "patterns": [
+        "tree-dp"
+      ]
+    },
+    {
+      "id": "strat-chain-inversion",
+      "title": "Chain with inversions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Inversion depth",
+      "derivationTrace": "Inverting a node affects the chain below it",
+      "inputExample": "{\"edges\":[[0,1],[1,2],[2,3]],\"nums\":[1,-3,2,-4],\"k\":2}",
+      "description": "A chain makes the distance to the nearest inversion important.",
+      "testCriteria": "The DP tracks the distance correctly.",
+      "patterns": [
+        "tree-dp",
+        "distance-state"
+      ]
+    },
+    {
+      "id": "strat-star",
+      "title": "Star with a centre root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Inversion depth",
+      "derivationTrace": "Several children share one parent",
+      "inputExample": "{\"edges\":[[0,1],[0,2],[0,3]],\"nums\":[-1,5,-5,2],\"k\":3}",
+      "description": "Children can be inverted independently of each other.",
+      "testCriteria": "The DP combines the children totals.",
+      "patterns": [
+        "tree-dp",
+        "child-combination"
+      ]
+    },
+    {
+      "id": "strat-k-one",
+      "title": "Distance limit of one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limit k",
+      "derivationTrace": "With k equal to one, inversions can only happen at the root",
+      "inputExample": "{\"edges\":[[0,1],[1,2]],\"nums\":[0,0,0],\"k\":1}",
+      "description": "The distance condition limits which nodes can be inverted.",
+      "testCriteria": "The answer respects the distance limit.",
+      "patterns": [
+        "distance-state"
+      ]
+    }
+  ]
+}

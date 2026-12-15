@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem589",
+  "number": "589",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack-based preorder",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shape",
+    "Width",
+    "Order",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A lone root is its own output",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape",
+      "derivationTrace": "Requirement: a tree may contain only one node",
+      "inputExample": "[4]",
+      "description": "Original case: a single node with no children. The traversal must output exactly that node.",
+      "testCriteria": "Output is [4] with no extra or missing values.",
+      "patterns": [
+        "single-node"
+      ]
+    },
+    {
+      "id": "req-wide",
+      "title": "Many children keep their left-to-right order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Width",
+      "derivationTrace": "Requirement: a node may have many children, and order matters",
+      "inputExample": "[1,null,2,3,4,5]",
+      "description": "Original case: one root with four leaf children. Output must list the root, then the children in their input order.",
+      "testCriteria": "Output is [1,2,3,4,5] in left-to-right child order.",
+      "patterns": [
+        "child-order"
+      ]
+    },
+    {
+      "id": "strat-depth-first",
+      "title": "A deep chain tests the stack discipline",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: pop a node, output it, then push its children in reverse so the first child is processed next",
+      "inputExample": "[1,null,2,null,3,null,4]",
+      "description": "Original case: a chain of single children. Each node must be emitted before its only child, so the stack has to go deep and come back.",
+      "testCriteria": "Output is [1,2,3,4] with each parent before its child.",
+      "patterns": [
+        "explicit-stack",
+        "reverse-push-children"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "An empty input gives an empty output",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the tree may be empty",
+      "inputExample": "[]",
+      "description": "Original case: no root. The stack starts empty and the output must be an empty list.",
+      "testCriteria": "Output is an empty array without errors.",
+      "patterns": [
+        "empty-input"
+      ]
+    }
+  ]
+}

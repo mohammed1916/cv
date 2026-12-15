@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2854",
+  "number": "2854",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Three-row calendar window per user",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Gap day",
+    "Window start",
+    "Per user",
+    "Month boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-gap-day",
+      "title": "A missing day breaks the window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap day",
+      "derivationTrace": "Requirement: a window needs one row for each of three consecutive calendar days, so a gap removes the average",
+      "inputExample": "{\"Steps\":[{\"user_id\":1,\"steps_count\":100,\"steps_date\":\"2026-01-01\"},{\"user_id\":1,\"steps_count\":200,\"steps_date\":\"2026-01-02\"},{\"user_id\":1,\"steps_count\":300,\"steps_date\":\"2026-01-04\"}]}",
+      "description": "January third is missing, so the January fourth row has no full three-day window.",
+      "testCriteria": "Checks that the qualify step drops the row whose window has a gap.",
+      "patterns": [
+        "calendar-window",
+        "gap-filter"
+      ]
+    },
+    {
+      "id": "str-window-start",
+      "title": "First two days have no full window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window start",
+      "derivationTrace": "Strategy: a window needs two earlier days, so the first rows of each user stay out of the result",
+      "inputExample": "{\"Steps\":[{\"user_id\":2,\"steps_count\":10,\"steps_date\":\"2026-03-01\"},{\"user_id\":2,\"steps_count\":20,\"steps_date\":\"2026-03-02\"},{\"user_id\":2,\"steps_count\":30,\"steps_date\":\"2026-03-03\"}]}",
+      "description": "Only the third day has two earlier days. The earlier rows must not produce averages.",
+      "testCriteria": "Checks that only the third row is returned.",
+      "patterns": [
+        "sliding-window",
+        "calendar-window"
+      ]
+    },
+    {
+      "id": "str-per-user",
+      "title": "Two users interleaved by date",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Per user",
+      "derivationTrace": "Strategy: the window is partitioned by user, so one user row must not borrow steps from another",
+      "inputExample": "{\"Steps\":[{\"user_id\":3,\"steps_count\":5,\"steps_date\":\"2026-04-01\"},{\"user_id\":4,\"steps_count\":70,\"steps_date\":\"2026-04-02\"},{\"user_id\":3,\"steps_count\":6,\"steps_date\":\"2026-04-02\"},{\"user_id\":3,\"steps_count\":7,\"steps_date\":\"2026-04-03\"}]}",
+      "description": "User four sits between user three rows. The partition must keep the sums apart.",
+      "testCriteria": "Checks that user four never appears in user three averages.",
+      "patterns": [
+        "partition-by-key"
+      ]
+    },
+    {
+      "id": "req-month-boundary",
+      "title": "Window crosses a month end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Month boundary",
+      "derivationTrace": "Requirement: calendar days are ordered by date, so January thirty-first is followed by February first",
+      "inputExample": "{\"Steps\":[{\"user_id\":5,\"steps_count\":8,\"steps_date\":\"2026-01-31\"},{\"user_id\":5,\"steps_count\":9,\"steps_date\":\"2026-02-01\"},{\"user_id\":5,\"steps_count\":10,\"steps_date\":\"2026-02-02\"}]}",
+      "description": "The window spans two months. Counting by day number alone would misplace the rows.",
+      "testCriteria": "Checks that date ordering crosses the month boundary correctly.",
+      "patterns": [
+        "calendar-window"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3807",
+  "number": "3807",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search threshold with BFS",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero hops",
+    "Disconnected",
+    "Zero cost"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-hops",
+      "title": "Zero allowed hops",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero hops",
+      "derivationTrace": "Requirement: k can be 0, which allows no edges on the path",
+      "inputExample": "{\"n\":3,\"k\":0,\"edges\":[[0,1,4],[1,2,2]]}",
+      "description": "With n above 1, the start and end nodes differ, so no path has zero hops.",
+      "testCriteria": "The solver must return -1.",
+      "patterns": [
+        "threshold-search",
+        "hop-limit"
+      ]
+    },
+    {
+      "id": "req-disconnected",
+      "title": "Target unreachable even with every repair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disconnected",
+      "derivationTrace": "Requirement: the graph can be split, so no threshold makes the end reachable",
+      "inputExample": "{\"n\":4,\"k\":3,\"edges\":[[0,1,2],[2,3,5]]}",
+      "description": "The two halves are never joined, so the threshold search must report that no answer exists.",
+      "testCriteria": "The result must be -1.",
+      "patterns": [
+        "threshold-search",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "req-zero-cost",
+      "title": "Repairs that cost nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero cost",
+      "derivationTrace": "Requirement: an edge cost can be 0, so the smallest candidate threshold is 0",
+      "inputExample": "{\"n\":3,\"k\":2,\"edges\":[[0,1,0],[1,2,0],[0,2,9]]}",
+      "description": "Repairs cost nothing, so the threshold search should settle on the lowest candidate.",
+      "testCriteria": "The answer must be the smallest candidate, and the trace must start from a threshold of 0.",
+      "patterns": [
+        "threshold-search",
+        "candidate-values"
+      ]
+    }
+  ]
+}

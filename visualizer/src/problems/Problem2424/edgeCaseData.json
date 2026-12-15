@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2424",
+  "number": "2424",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Advance a pointer over the uploaded prefix",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Gap",
+    "Duplicate",
+    "Full Prefix"
+  ],
+  "cases": [
+    {
+      "id": "req-no-uploads",
+      "title": "Nothing uploaded yet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: before any upload, the uploaded prefix from 1 is empty",
+      "inputExample": "{\"n\":3,\"ops\":[[\"longest\"],[\"upload\",2],[\"longest\"],[\"upload\",1],[\"longest\"]]}",
+      "description": "The first query happens before any video is uploaded.",
+      "testCriteria": "The first answer must be zero, and later answers must follow the uploads.",
+      "patterns": [
+        "prefix-pointer-advance",
+        "online-design"
+      ]
+    },
+    {
+      "id": "str-gap-fill",
+      "title": "Out-of-order uploads fill a gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: the pointer jumps forward only once the missing number arrives",
+      "inputExample": "{\"n\":4,\"ops\":[[\"upload\",3],[\"upload\",2],[\"longest\"],[\"upload\",1],[\"longest\"],[\"upload\",4],[\"longest\"]]}",
+      "description": "Videos 2 and 3 are uploaded before video 1, so the prefix stays at zero until 1 arrives.",
+      "testCriteria": "The solver must not advance past a missing video.",
+      "patterns": [
+        "prefix-pointer-advance",
+        "gap-handling"
+      ]
+    },
+    {
+      "id": "str-duplicate-upload",
+      "title": "Repeated upload of the same video",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate",
+      "derivationTrace": "Strategy: a repeated upload must not change the prefix",
+      "inputExample": "{\"n\":2,\"ops\":[[\"upload\",2],[\"upload\",2],[\"longest\"],[\"upload\",1],[\"longest\"]]}",
+      "description": "The same video is uploaded twice before the prefix can move.",
+      "testCriteria": "The solver must keep the same answer after the duplicate and advance correctly once video 1 arrives.",
+      "patterns": [
+        "prefix-pointer-advance",
+        "idempotent-update"
+      ]
+    },
+    {
+      "id": "req-full-prefix",
+      "title": "Every video uploaded in reverse",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Prefix",
+      "derivationTrace": "Requirement: when all videos are present, the prefix must reach n",
+      "inputExample": "{\"n\":5,\"ops\":[[\"upload\",5],[\"upload\",4],[\"upload\",3],[\"upload\",2],[\"upload\",1],[\"longest\"]]}",
+      "description": "The pointer must advance across the whole run at once.",
+      "testCriteria": "The answer must equal n.",
+      "patterns": [
+        "prefix-pointer-advance",
+        "amortised-advance"
+      ]
+    }
+  ]
+}

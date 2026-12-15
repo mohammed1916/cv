@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2943",
+  "number": "2943",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Longest removable runs on each axis",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Gap",
+    "Shorter axis"
+  ],
+  "cases": [
+    {
+      "id": "req-no-bars",
+      "title": "No bars removed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "With no bars removed, the largest hole is one cell",
+      "inputExample": "{\"n\":2,\"m\":3,\"h_bars\":[],\"v_bars\":[]}",
+      "description": "Checks the base case where neither axis has a run.",
+      "testCriteria": "Solver returns area one.",
+      "patterns": [
+        "greedy-run",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-run-length",
+      "title": "The longest consecutive run sets the side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "The hole side is the longer of the consecutive removed bars on each axis, capped by the shorter run",
+      "inputExample": "{\"n\":4,\"m\":4,\"h_bars\":[2,3],\"v_bars\":[2]}",
+      "description": "Tests the run-length calculation for a single run on one axis.",
+      "testCriteria": "Solver result matches the side from the run lengths.",
+      "patterns": [
+        "greedy-run",
+        "run-length"
+      ]
+    },
+    {
+      "id": "strat-shorter-axis",
+      "title": "The shorter run limits the square",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shorter axis",
+      "derivationTrace": "A square hole must fit both directions, so the smaller run is the bottleneck",
+      "inputExample": "{\"n\":8,\"m\":3,\"h_bars\":[2,3,4,5,6],\"v_bars\":[2,3]}",
+      "description": "Tests that the side is limited by the axis with the shorter run.",
+      "testCriteria": "Solver side equals the minimum of the two run lengths plus one.",
+      "patterns": [
+        "greedy-run",
+        "min-of-axes"
+      ]
+    }
+  ]
+}

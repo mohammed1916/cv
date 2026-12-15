@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3923",
+  "number": "3923",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first generations of midpoint triples",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Start in target",
+    "Unreachable",
+    "Floor rounding",
+    "Distinct starts"
+  ],
+  "cases": [
+    {
+      "id": "req-target-given",
+      "title": "The target is already a starting point",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start in target",
+      "derivationTrace": "Requirement: the target is already a starting point",
+      "inputExample": "{\"points\":[[1,2,3],[4,5,6]],\"target\":[4,5,6]}",
+      "description": "The target appears in the initial pool, so no generation is needed.",
+      "testCriteria": "The result must be zero generations and the trace must stop at the start frame.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-one-generation",
+      "title": "One midpoint reaches the target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct starts",
+      "derivationTrace": "Strategy: one midpoint reaches the target",
+      "inputExample": "{\"points\":[[0,0,0],[2,2,2]],\"target\":[1,1,1]}",
+      "description": "The midpoint of the two starts is exactly the target, so the first generation should find it.",
+      "testCriteria": "The trace must show the target appearing in generation one.",
+      "patterns": [
+        "midpoint-generation"
+      ]
+    },
+    {
+      "id": "req-unreachable-plane",
+      "title": "Every generation stays on one plane",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: every generation stays on one plane",
+      "inputExample": "{\"points\":[[0,0,0],[2,0,0]],\"target\":[1,1,0]}",
+      "description": "All starts share a zero second coordinate, so every midpoint keeps that coordinate at zero, and the target with a one there can never appear.",
+      "testCriteria": "The trace must detect that no new triples appear and report the unreachable result.",
+      "patterns": [
+        "fixed-point-stop",
+        "invariant-check"
+      ]
+    },
+    {
+      "id": "strat-floor-rounding",
+      "title": "Odd sums round down",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Floor rounding",
+      "derivationTrace": "Strategy: odd sums round down",
+      "inputExample": "{\"points\":[[0,0,1],[1,0,0]],\"target\":[0,0,0]}",
+      "description": "The midpoint of odd coordinate sums uses floor division, so the rounded value must be the lower integer in every coordinate.",
+      "testCriteria": "The produced midpoint must use floored values, not rounding up.",
+      "patterns": [
+        "floor-midpoint"
+      ]
+    },
+    {
+      "id": "req-distinct-pool",
+      "title": "Pool holds distinct triples only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct starts",
+      "derivationTrace": "Requirement: pool holds distinct triples only",
+      "inputExample": "{\"points\":[[1,1,1],[3,3,3],[5,5,5]],\"target\":[2,2,2]}",
+      "description": "Pairs are unordered and duplicates are removed, so each midpoint is counted once no matter which pair produced it.",
+      "testCriteria": "The trace must show each new triple added to the pool at most once.",
+      "patterns": [
+        "set-dedup"
+      ]
+    }
+  ]
+}

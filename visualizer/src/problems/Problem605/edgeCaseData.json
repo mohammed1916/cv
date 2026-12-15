@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem605",
+  "number": "605",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy left-to-right placement",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No request",
+    "Edges",
+    "Blocked",
+    "Full"
+  ],
+  "cases": [
+    {
+      "id": "req-none-needed",
+      "title": "Zero flowers requested is always possible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No request",
+      "derivationTrace": "Requirement: n may be zero",
+      "inputExample": "{\"flowerbed\":[1,0,1],\"n\":0}",
+      "description": "Original case: the request is empty, so the answer is true even though the bed is full.",
+      "testCriteria": "Result is true.",
+      "patterns": [
+        "zero-request"
+      ]
+    },
+    {
+      "id": "req-single-slot",
+      "title": "An edge slot with one free neighbour works",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edges",
+      "derivationTrace": "Requirement: the boundary has only one neighbour",
+      "inputExample": "{\"flowerbed\":[0],\"n\":1}",
+      "description": "Original case: one empty plot with no neighbours on either side.",
+      "testCriteria": "Result is true.",
+      "patterns": [
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-greedy-blocked",
+      "title": "Greedy placement stops at a blocked gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocked",
+      "derivationTrace": "Strategy: place a flower whenever both neighbours are empty, moving left to right",
+      "inputExample": "{\"flowerbed\":[1,0,0,0,1],\"n\":2}",
+      "description": "Original case: only the middle plot is free, so a second flower is impossible.",
+      "testCriteria": "Result is false.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-full-bed",
+      "title": "A bed with no free plot cannot take a flower",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full",
+      "derivationTrace": "Requirement: a planted plot cannot be planted again",
+      "inputExample": "{\"flowerbed\":[1,0,1,0,1],\"n\":1}",
+      "description": "Original case: every empty plot touches a flower.",
+      "testCriteria": "Result is false.",
+      "patterns": [
+        "no-free-slot"
+      ]
+    }
+  ]
+}

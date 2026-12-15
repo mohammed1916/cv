@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4047",
+  "number": "4047",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Level search over XOR states",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Single",
+    "Level"
+  ],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "Already zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: values range from 0 to 7, so zero is possible",
+      "inputExample": "{\"nums\":[0,0]}",
+      "description": "The total XOR is already zero, so no operation should be needed.",
+      "testCriteria": "Reports zero operations.",
+      "patterns": [
+        "xor-state-search"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "One value cannot be paired",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: an operation needs two different values",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "A single nonzero value has no partner for an operation, a boundary case.",
+      "testCriteria": "Shows the no-move outcome the algorithm defines for a single element.",
+      "patterns": [
+        "xor-state-search",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Level",
+      "derivationTrace": "Requirement: values may repeat",
+      "inputExample": "{\"nums\":[3,3,3]}",
+      "description": "XOR of equal values cancels, so one replacement can reach zero.",
+      "testCriteria": "Finds the shortest route in one level.",
+      "patterns": [
+        "xor-state-search",
+        "level-search"
+      ]
+    },
+    {
+      "id": "strat-levels",
+      "title": "Level-by-level search",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Level",
+      "derivationTrace": "Strategy: each level applies one operation to every state and stops at the first zero total",
+      "inputExample": "{\"nums\":[1,2,4,7]}",
+      "description": "Several operation orders reach different totals, so the first level that reaches zero is the minimum.",
+      "testCriteria": "Each level is expanded and the first level with total zero is reported.",
+      "patterns": [
+        "xor-state-search",
+        "level-search"
+      ]
+    }
+  ]
+}

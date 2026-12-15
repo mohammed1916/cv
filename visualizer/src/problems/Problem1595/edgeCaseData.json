@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1595",
+  "number": "1595",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bitmask DP over covered second-group points",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single point",
+    "Cheapest fallback",
+    "Bitmask coverage",
+    "Uncovered point"
+  ],
+  "cases": [
+    {
+      "id": "req-single-point",
+      "title": "One point on each side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single point",
+      "derivationTrace": "Requirement: with a single pair, the only edge must be paid",
+      "inputExample": "{\"cost\":[[7]]}",
+      "description": "The only way to connect the two groups is the one edge.",
+      "testCriteria": "The total cost must equal that single edge.",
+      "patterns": [
+        "bitmask-dp",
+        "cover-all"
+      ]
+    },
+    {
+      "id": "req-fallback",
+      "title": "A point left uncovered by the main choices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cheapest fallback",
+      "derivationTrace": "Requirement: every second-group point needs at least one edge, even if it is expensive",
+      "inputExample": "{\"cost\":[[1,9],[9,2],[1,5]]}",
+      "description": "A second-group point that no first-group point chooses must still be paid for by its cheapest edge.",
+      "testCriteria": "The fallback cost must be added for each uncovered second-group point.",
+      "patterns": [
+        "bitmask-dp",
+        "cheapest-fallback"
+      ]
+    },
+    {
+      "id": "strat-coverage-mask",
+      "title": "Mask tracks which second-group points are covered",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bitmask coverage",
+      "derivationTrace": "Strategy: the mask records covered second-group points while the first group is processed row by row",
+      "inputExample": "{\"cost\":[[0,100],[100,0],[50,50]]}",
+      "description": "The mask must keep the choices that cover each second-group point, so the cheap diagonal edges are used.",
+      "testCriteria": "The DP must find the minimum over all masks at the final row.",
+      "patterns": [
+        "bitmask-dp",
+        "cover-all"
+      ]
+    },
+    {
+      "id": "strat-equal-costs",
+      "title": "Equal costs with uncovered columns",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uncovered point",
+      "derivationTrace": "Strategy: when every edge costs the same, the fallback still has to cover every column",
+      "inputExample": "{\"cost\":[[3,3,3],[3,3,3]]}",
+      "description": "Two first-group points cannot cover three second-group points, so the fallback must add the remaining edge.",
+      "testCriteria": "The total must include an edge for every second-group point.",
+      "patterns": [
+        "bitmask-dp",
+        "cheapest-fallback"
+      ]
+    }
+  ]
+}

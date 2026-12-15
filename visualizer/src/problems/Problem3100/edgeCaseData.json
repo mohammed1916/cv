@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3100",
+  "number": "3100",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate drinking and rising exchange cost",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single bottle",
+    "Cost threshold",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One bottle and one cost",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bottle",
+      "derivationTrace": "Requirement: start with the given full bottles",
+      "inputExample": "{\"numBottles\":1,\"numExchange\":1}",
+      "description": "One full bottle is drunk and there is no exchange possible.",
+      "testCriteria": "The result is the single bottle drunk.",
+      "patterns": [
+        "simulation"
+      ]
+    },
+    {
+      "id": "req-no-exchange",
+      "title": "Too few empties to exchange",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cost threshold",
+      "derivationTrace": "Requirement: exchange needs enough empties for the current cost",
+      "inputExample": "{\"numBottles\":2,\"numExchange\":5}",
+      "description": "Two empty bottles cannot cover the cost of five, so the exchange loop never starts.",
+      "testCriteria": "Only the initial bottles are drunk.",
+      "patterns": [
+        "simulation",
+        "cost-check"
+      ]
+    },
+    {
+      "id": "strat-rising",
+      "title": "Cost rises after each exchange",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cost threshold",
+      "derivationTrace": "Approach: repeat exchanges while empties cover the current cost",
+      "inputExample": "{\"numBottles\":15,\"numExchange\":2}",
+      "description": "Each exchange raises the cost by one, so later exchanges need more empties and the loop must stop at the right point.",
+      "testCriteria": "The solver must stop when the cost is no longer affordable.",
+      "patterns": [
+        "simulation",
+        "rising-cost"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Largest allowed inputs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large",
+      "derivationTrace": "Requirement: inputs up to 100",
+      "inputExample": "{\"numBottles\":100,\"numExchange\":100}",
+      "description": "The maximum input checks the loop at the top of its range.",
+      "testCriteria": "The loop terminates with the correct total.",
+      "patterns": [
+        "simulation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2530",
+  "number": "2530",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Max heap of ceiling thirds",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Rounding",
+    "Fixed point"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "All values tied",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: duplicate maxima at the top of the heap",
+      "inputExample": "{\"nums\":[7,7,7],\"k\":3}",
+      "description": "Every heap entry starts equal, so the order of extraction depends only on the heap, not on the values.",
+      "testCriteria": "The score must follow repeated extraction of the same value and reinsertion of its rounded third.",
+      "patterns": [
+        "heap-max-extract",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "Rounding up on a reinsert",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: each reinsertion uses ceil(value / 3)",
+      "inputExample": "{\"nums\":[10,1],\"k\":2}",
+      "description": "A value of ten returns as four after rounding up, and the next extraction must use that rounded value.",
+      "testCriteria": "The second operation must see the rounded value, not the raw third.",
+      "patterns": [
+        "heap-max-extract",
+        "ceiling-rounding"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Values that stop shrinking",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fixed point",
+      "derivationTrace": "Requirement: k can exceed the steps needed to shrink a value",
+      "inputExample": "{\"nums\":[2],\"k\":12}",
+      "description": "A single element repeatedly returns to a value of one, so later operations keep adding one; k is larger than the number of distinct shrink steps.",
+      "testCriteria": "Every operation after the value reaches one must still add one to the score.",
+      "patterns": [
+        "heap-max-extract",
+        "fixed-point"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3632",
+  "number": "3632",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix XOR pair enumeration",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Threshold zero",
+    "Zero values",
+    "Large threshold"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value, equal to k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the only subarray has XOR equal to its value",
+      "inputExample": "{\"nums\":[9],\"k\":9}",
+      "description": "The one subarray has XOR 9, which meets the threshold exactly.",
+      "testCriteria": "The count must be exactly one.",
+      "patterns": [
+        "prefix-xor"
+      ]
+    },
+    {
+      "id": "strat-k-zero",
+      "title": "Threshold of zero accepts everything",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold zero",
+      "derivationTrace": "Strategy: with k = 0 every XOR passes the comparison",
+      "inputExample": "{\"nums\":[0,2],\"k\":0}",
+      "description": "Every subarray XOR is at least zero, so the count is the total number of subarrays.",
+      "testCriteria": "The count must equal the number of subarrays of the array.",
+      "patterns": [
+        "prefix-xor",
+        "pair-enumeration"
+      ]
+    },
+    {
+      "id": "strat-zero-values",
+      "title": "Zero values in the prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero values",
+      "derivationTrace": "Strategy: repeated zero prefixes create equal pairs",
+      "inputExample": "{\"nums\":[0,0,0],\"k\":1}",
+      "description": "All prefixes are zero, so every pair XORs to zero and nothing reaches k = 1.",
+      "testCriteria": "The count must be zero.",
+      "patterns": [
+        "prefix-xor"
+      ]
+    },
+    {
+      "id": "strat-large-threshold",
+      "title": "Threshold uses the high bit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large threshold",
+      "derivationTrace": "Strategy: the comparison is numeric, so high bits decide the result",
+      "inputExample": "{\"nums\":[15,1,8],\"k\":15}",
+      "description": "Only XOR values equal to 15 can reach the threshold, which tests the numeric comparison.",
+      "testCriteria": "The count must follow numeric comparison, not popcount.",
+      "patterns": [
+        "prefix-xor",
+        "numeric-compare"
+      ]
+    }
+  ]
+}

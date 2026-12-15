@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2133",
+  "number": "2133",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row and column sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Valid",
+    "Repeat",
+    "Column only"
+  ],
+  "cases": [
+    {
+      "id": "req-dupe-col",
+      "title": "A row can look fine while its column repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Column only",
+      "derivationTrace": "Requirement: rows and columns are checked separately",
+      "inputExample": "[[1,2,3],[2,3,1],[3,1,1]]",
+      "description": "Some rows are valid, but a column has a repeat, so checking rows alone is not enough.",
+      "testCriteria": "Output is false and the failing column is found.",
+      "patterns": [
+        "set-size-check"
+      ]
+    },
+    {
+      "id": "req-valid",
+      "title": "A valid Latin-style square passes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Valid",
+      "derivationTrace": "Requirement: every line has all values from one through n",
+      "inputExample": "[[1,2,3],[3,1,2],[2,3,1]]",
+      "description": "A correct square where every line is a permutation.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "set-size-check"
+      ]
+    },
+    {
+      "id": "str-single",
+      "title": "The smallest matrix has a single cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeat",
+      "derivationTrace": "Strategy: a one-by-one matrix must contain the value one",
+      "inputExample": "[[1]]",
+      "description": "The loop body runs once, so the set size test is checked at the minimum size.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "set-size-check"
+      ]
+    }
+  ]
+}

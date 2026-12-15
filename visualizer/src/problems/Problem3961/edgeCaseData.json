@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3961",
+  "number": "3961",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sink device with the smallest second-lowest unit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Sink",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One unit per device",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: each device can hold a single unit, so no transfer can help",
+      "inputExample": "{\"units\":[[5],[9],[3]]}",
+      "description": "The smallest device size, where the rule for one unit applies.",
+      "testCriteria": "The total must be the sum of each device's only unit.",
+      "patterns": [
+        "sink-device",
+        "single-unit-case"
+      ]
+    },
+    {
+      "id": "str-sink",
+      "title": "Sink collects the lowest unit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sink",
+      "derivationTrace": "Strategy: the device with the smallest second-lowest unit receives the cheapest unit",
+      "inputExample": "{\"units\":[[5,2],[9,4],[3,8]]}",
+      "description": "Several devices hold small units, and one must be chosen to absorb them.",
+      "testCriteria": "The sink choice must follow the smallest second-lowest value.",
+      "patterns": [
+        "sink-device",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Equal second-lowest units",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when two devices share the second-lowest unit, the choice must still give the same total",
+      "inputExample": "{\"units\":[[4,6],[7,6],[1,9]]}",
+      "description": "Two devices tie on the second-lowest unit.",
+      "testCriteria": "The total must not depend on which tied device is chosen.",
+      "patterns": [
+        "sink-device",
+        "tie-break"
+      ]
+    }
+  ]
+}

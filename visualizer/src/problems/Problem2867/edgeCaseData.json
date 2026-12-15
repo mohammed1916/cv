@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2867",
+  "number": "2867",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prime-count walks from each node",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Prime nodes",
+    "Chain",
+    "Star"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "One node and no edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a single node has no pairs, so the count is zero",
+      "inputExample": "{\"n\":1,\"edges\":[]}",
+      "description": "There is no path between two different nodes.",
+      "testCriteria": "Expects zero.",
+      "patterns": [
+        "path-count"
+      ]
+    },
+    {
+      "id": "str-prime-nodes",
+      "title": "Prime labels on the path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prime nodes",
+      "derivationTrace": "Strategy: a path counts only when exactly one node on it is prime, so labels decide the count",
+      "inputExample": "{\"n\":3,\"edges\":[[1,2],[1,3]]}",
+      "description": "Nodes two and three are prime labels. Paths through them must be judged by how many primes they include.",
+      "testCriteria": "Checks the prime test per node.",
+      "patterns": [
+        "prime-count",
+        "path-count"
+      ]
+    },
+    {
+      "id": "str-chain",
+      "title": "Chain of nodes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: walking outward from each node along a chain counts each path once",
+      "inputExample": "{\"n\":4,\"edges\":[[1,4],[4,3],[3,2]]}",
+      "description": "A chain gives one path between each pair of nodes. Every walk must stop at the end.",
+      "testCriteria": "Checks walk termination.",
+      "patterns": [
+        "path-count",
+        "dfs-walk"
+      ]
+    },
+    {
+      "id": "str-star",
+      "title": "Star around node one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "Strategy: a star shares a centre, so walks from leaves must cross the same node",
+      "inputExample": "{\"n\":4,\"edges\":[[1,2],[1,3],[1,4]]}",
+      "description": "Every leaf path crosses the centre. The prime count changes with the centre label.",
+      "testCriteria": "Checks shared-centre paths.",
+      "patterns": [
+        "path-count",
+        "prime-count"
+      ]
+    }
+  ]
+}

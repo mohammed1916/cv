@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3574",
+  "number": "3574",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track (doublings used, gcd) states",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Doubling budget",
+    "Length versus gcd",
+    "Full budget"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element and k equal to one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: with one element the only subarray is that element, and k can only be one",
+      "inputExample": "{\"nums\":[3],\"k\":1}",
+      "description": "The smallest legal input, where the subarray and the budget are both trivial.",
+      "testCriteria": "The solver should score the single element without needing any doubling.",
+      "patterns": [
+        "subarray-dp",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strategy-doubling",
+      "title": "Doubling spends the budget",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Doubling budget",
+      "derivationTrace": "Strategy: each doubling changes one value and consumes budget, so the reachable gcd depends on which values were doubled",
+      "inputExample": "{\"nums\":[6,12,3],\"k\":2}",
+      "description": "Values where doubling a small number lifts the common divisor across a longer subarray.",
+      "testCriteria": "The solver should track how many doublings each state has used.",
+      "patterns": [
+        "gcd-reachable-states",
+        "subarray-dp"
+      ]
+    },
+    {
+      "id": "strategy-length-gcd",
+      "title": "Longer subarray with smaller gcd",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length versus gcd",
+      "derivationTrace": "Strategy: the score is length times gcd, so a shorter subarray can beat a longer one with a smaller gcd",
+      "inputExample": "{\"nums\":[8,8,8,3,9],\"k\":1}",
+      "description": "A block of equal large values followed by values that lower the gcd of any longer span.",
+      "testCriteria": "The solver should compare the score across subarray lengths, not just the largest gcd.",
+      "patterns": [
+        "gcd-reachable-states",
+        "score-compare"
+      ]
+    },
+    {
+      "id": "req-full-budget",
+      "title": "k equals the array length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full budget",
+      "derivationTrace": "Requirement: k may be as large as the array, so the DP must not assume a small budget",
+      "inputExample": "{\"nums\":[2,5,7],\"k\":3}",
+      "description": "The budget is as large as the array, so every element could be doubled.",
+      "testCriteria": "The solver should handle a budget that is never exhausted.",
+      "patterns": [
+        "gcd-reachable-states",
+        "budget-bound"
+      ]
+    }
+  ]
+}

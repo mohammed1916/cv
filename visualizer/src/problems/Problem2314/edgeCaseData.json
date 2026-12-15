@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2314",
+  "number": "2314",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rank days per city with ROW_NUMBER",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window function",
+    "Ties",
+    "Database"
+  ],
+  "cases": [
+    {
+      "id": "req-one-row",
+      "title": "A city with one reading",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Database",
+      "derivationTrace": "Requirement: every city appears once in the output",
+      "inputExample": "{\"Weather\":[{\"city_id\":7,\"day\":\"2024-05-01\",\"degree\":12}]}",
+      "description": "A single row is its own maximum.",
+      "testCriteria": "Returns one row for city 7 with that day.",
+      "patterns": [
+        "window-rank-first"
+      ]
+    },
+    {
+      "id": "req-tie-day",
+      "title": "Equal readings pick the earlier day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when degrees tie, the earlier day wins",
+      "inputExample": "{\"Weather\":[{\"city_id\":1,\"day\":\"2023-03-09\",\"degree\":20},{\"city_id\":1,\"day\":\"2023-03-02\",\"degree\":20}]}",
+      "description": "The later row is listed first in the input, so ordering must be applied.",
+      "testCriteria": "Returns 2023-03-02 for city 1.",
+      "patterns": [
+        "window-rank-first",
+        "tie-break-order"
+      ]
+    },
+    {
+      "id": "strat-partition",
+      "title": "Partition per city before ranking",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window function",
+      "derivationTrace": "Strategy: partition by city and order by degree descending, then day ascending",
+      "inputExample": "{\"Weather\":[{\"city_id\":2,\"day\":\"2024-01-04\",\"degree\":-3},{\"city_id\":2,\"day\":\"2024-01-01\",\"degree\":8},{\"city_id\":3,\"day\":\"2024-01-02\",\"degree\":8}]}",
+      "description": "A global maximum would hide the top reading of the other city.",
+      "testCriteria": "Returns one row per city, each with its own highest reading.",
+      "patterns": [
+        "window-rank-first",
+        "partition-rank"
+      ]
+    }
+  ]
+}

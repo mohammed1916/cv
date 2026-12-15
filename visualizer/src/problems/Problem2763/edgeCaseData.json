@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2763",
+  "number": "2763",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-start sorted gap count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Permutation",
+    "Duplicates",
+    "Sorted gaps",
+    "Single element"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "Single element array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the array has at least one value",
+      "inputExample": "{\"nums\":[1]}",
+      "description": "A single value has no pair of neighbours in sorted order, so its imbalance is zero. It checks the base case.",
+      "testCriteria": "The trace must show a zero contribution for the one subarray.",
+      "patterns": [
+        "sorted-gaps"
+      ]
+    },
+    {
+      "id": "req-permutation",
+      "title": "Sorted permutation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Permutation",
+      "derivationTrace": "Requirement: values are 1 to the length of the array",
+      "inputExample": "{\"nums\":[1,2,3,4,5]}",
+      "description": "Distinct values with no gaps larger than one give a zero imbalance everywhere. It checks the case with no imbalance at all.",
+      "testCriteria": "The trace must show every adjacent sorted gap equal to one and therefore no imbalance counted.",
+      "patterns": [
+        "sorted-gaps",
+        "distinct-values"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Duplicates do not add imbalance",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: a repeated value must not increase the count of distinct neighbours",
+      "inputExample": "{\"nums\":[2,2,1,3]}",
+      "description": "Repeated values sit at the same sorted position and produce no gap between them. The example checks the duplicate handling in the seen set.",
+      "testCriteria": "The trace must show the second copy of a value leaving the imbalance unchanged.",
+      "patterns": [
+        "sorted-gaps",
+        "duplicate-handling"
+      ]
+    },
+    {
+      "id": "strat-gap-two",
+      "title": "Gap of two in sorted order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted gaps",
+      "derivationTrace": "Strategy: the imbalance counts gaps greater than one between sorted neighbours",
+      "inputExample": "{\"nums\":[1,3,5,2]}",
+      "description": "Gaps of two count once each, and the sorted order of the subarray matters more than the input order. The example checks the gap test.",
+      "testCriteria": "The trace must show each gap larger than one recorded as one imbalance point.",
+      "patterns": [
+        "sorted-gaps",
+        "ordered-set"
+      ]
+    }
+  ]
+}

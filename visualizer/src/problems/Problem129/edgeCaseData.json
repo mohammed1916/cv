@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem129",
+  "number": "129",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth-first accumulation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Zero digit",
+    "One-sided tree",
+    "Multi-digit prefix"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A lone root is a leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a lone root is a leaf",
+      "inputExample": "{\"root\": [7]}",
+      "description": "The root has no children, so it is already a complete root-to-leaf path.",
+      "testCriteria": "The total must equal the root digit itself, with no multiplication applied.",
+      "patterns": [
+        "tree-leaf-base-case"
+      ]
+    },
+    {
+      "id": "req-zero-digit",
+      "title": "A zero digit still shifts the number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero digit",
+      "derivationTrace": "Requirement: a zero digit still shifts the number",
+      "inputExample": "{\"root\": [1,0,2]}",
+      "description": "A zero in the middle of a path must still multiply the prefix by ten rather than being dropped.",
+      "testCriteria": "Both leaves are counted. The zero-digit path must read as a two-digit number, not as the digit 1 alone.",
+      "patterns": [
+        "dfs-accumulate-prefix"
+      ]
+    },
+    {
+      "id": "req-one-sided",
+      "title": "A chain with single children",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One-sided tree",
+      "derivationTrace": "Requirement: a chain with single children",
+      "inputExample": "{\"root\": [1,null,2,null,3]}",
+      "description": "Each node has only a right child, so there is exactly one leaf at the bottom.",
+      "testCriteria": "Only one path exists and it must be counted once, with the null left slots adding nothing.",
+      "patterns": [
+        "tree-leaf-base-case",
+        "null-child-zero"
+      ]
+    },
+    {
+      "id": "strat-carry",
+      "title": "The prefix multiplies by ten at each step",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multi-digit prefix",
+      "derivationTrace": "Strategy: carry current_sum down and multiply it by ten at each node",
+      "inputExample": "{\"root\": [2,3,1]}",
+      "description": "Two leaves produce two-digit numbers. Summing digits along each path instead of building a number gives a different total.",
+      "testCriteria": "The answer must treat each path as one base-ten number, so the two leaves contribute as numbers and not as digit sums.",
+      "patterns": [
+        "dfs-accumulate-prefix"
+      ]
+    }
+  ]
+}

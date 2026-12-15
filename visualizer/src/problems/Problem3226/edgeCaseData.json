@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3226",
+  "number": "3226",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare bits in order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal",
+    "Impossible",
+    "Clear all",
+    "Zero",
+    "High bit"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Already equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal",
+      "derivationTrace": "Requirement: when n and k match, no change is needed",
+      "inputExample": "{\"n\":5,\"k\":5}",
+      "description": "Every bit already matches.",
+      "testCriteria": "The result should be zero.",
+      "patterns": [
+        "bit-compare"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "A missing set bit in n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: a change only clears a set bit, so k cannot have a bit n lacks",
+      "inputExample": "{\"n\":2,\"k\":1}",
+      "description": "Bit zero is set in k but not in n, which no clear can fix.",
+      "testCriteria": "The result should be -1.",
+      "patterns": [
+        "bit-compare",
+        "impossible-sentinel"
+      ]
+    },
+    {
+      "id": "req-clear-all",
+      "title": "Clear several bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Clear all",
+      "derivationTrace": "Requirement: k can be zero, so every set bit of n must be cleared",
+      "inputExample": "{\"n\":13,\"k\":0}",
+      "description": "Thirteen has three set bits, so three changes are needed.",
+      "testCriteria": "The changes counter should reach three.",
+      "patterns": [
+        "bit-compare"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: n can be zero, which has no set bits",
+      "inputExample": "{\"n\":0,\"k\":0}",
+      "description": "Nothing changes when both values are zero.",
+      "testCriteria": "The result should be zero.",
+      "patterns": [
+        "bit-compare"
+      ]
+    },
+    {
+      "id": "str-high-bit",
+      "title": "Bit at position seven",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "High bit",
+      "derivationTrace": "Strategy: the scan reaches the highest bit of the visualization range",
+      "inputExample": "{\"n\":255,\"k\":127}",
+      "description": "Only the top bit of 255 is missing from 127, so one change is needed.",
+      "testCriteria": "The frame at bit seven should record a single change.",
+      "patterns": [
+        "bit-compare",
+        "high-bit-scan"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1128",
+  "number": "1128",
+  "approaches": [
+    { "id": "main", "name": "Normalise and count", "isMain": true }
+  ],
+  "tags": ["Reversed Pair", "Repeated Domino", "Distinct Values"],
+  "cases": [
+    {
+      "id": "req-turned-match",
+      "title": "A domino matches its turned copy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reversed Pair",
+      "derivationTrace": "Requirement: a domino can be rotated, so [a, b] and [b, a] are equivalent",
+      "inputExample": "[[1,2],[2,1]]",
+      "description": "The second domino is the first one turned around. Normalising the order must make them share a key.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["normalised-key", "pair-count"]
+    },
+    {
+      "id": "req-triple-repeat",
+      "title": "Three identical dominoes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Domino",
+      "derivationTrace": "Requirement: any two equivalent dominoes form a pair, so three equal ones give three pairs",
+      "inputExample": "[[3,3],[3,3],[3,3]]",
+      "description": "Three equal dominoes form every possible pair of two, which is three pairs. The count must not stop after the first match.",
+      "testCriteria": "The answer is 3.",
+      "patterns": ["normalised-key", "pair-count"]
+    },
+    {
+      "id": "strat-no-match",
+      "title": "Dominoes that never match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct Values",
+      "derivationTrace": "Strategy: each key is counted before it is added, so a new key contributes no pairs",
+      "inputExample": "[[1,4],[4,2],[2,1]]",
+      "description": "Each domino has a different normalised pair of values, so no two share a key even though values repeat across dominoes.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["normalised-key", "pair-count"]
+    }
+  ]
+}

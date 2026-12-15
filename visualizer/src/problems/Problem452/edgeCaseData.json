@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem452",
+  "number": "452",
+  "approaches": [
+    { "id": "main", "name": "Greedy by earliest right end", "isMain": true }
+  ],
+  "tags": ["Nested", "Touching", "Large values", "Order"],
+  "cases": [
+    {
+      "id": "req-nested",
+      "title": "A balloon inside another can share an arrow",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested",
+      "derivationTrace": "Requirement: balloons can overlap or contain one another, and one arrow can burst every balloon it touches",
+      "inputExample": "[1,10] [2,3] [4,5]",
+      "description": "The short balloon [2,3] lies inside [1,10], so one arrow at 3 covers both. The balloon [4,5] needs a second arrow.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["greedy-earliest-end", "interval-stabbing"]
+    },
+    {
+      "id": "req-touch",
+      "title": "Touching endpoints count as overlapping",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching",
+      "derivationTrace": "Requirement: an arrow at the boundary value bursts the balloon, so equal endpoints must be treated as hits",
+      "inputExample": "[1,2] [2,3] [3,4]",
+      "description": "The arrow at 2 bursts [1,2] and [2,3]. The balloon [3,4] starts at 3, so it needs another arrow.",
+      "testCriteria": "The answer is 2, not 3.",
+      "patterns": ["greedy-earliest-end", "interval-stabbing"]
+    },
+    {
+      "id": "req-large",
+      "title": "Very large and negative coordinates keep the order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: coordinates can be as large as 2^31 - 1 in magnitude, so comparisons must not rely on small values",
+      "inputExample": "[-2147483646,-2147483645] [2147483646,2147483647]",
+      "description": "The two balloons are far apart and never touch. Sorting and comparison must handle the full range without overflow.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["greedy-earliest-end"]
+    },
+    {
+      "id": "str-sort-by-end",
+      "title": "Sorting by right end gives the earliest safe shot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: sorting by start would shoot too late for an early-ending balloon, so the scan must take balloons in order of right end",
+      "inputExample": "[3,9] [1,2] [7,8] [2,5]",
+      "description": "Sorted by end, the first shot is at 2, which covers [1,2] and [2,5]. The balloon [3,9] starts after 2, so it opens a new arrow, and that arrow at 9 also covers [7,8].",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["greedy-earliest-end", "sort-by-end"]
+    }
+  ]
+}

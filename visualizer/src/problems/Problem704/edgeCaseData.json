@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem704",
+  "number": "704",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the interval",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Missing value",
+    "Edges",
+    "Between values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single element hit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a one-element array has one midpoint",
+      "inputExample": "{\"nums\":[3],\"target\":3}",
+      "description": "The only midpoint is the target.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "binary-search",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-first",
+      "title": "The target is the first element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edges",
+      "derivationTrace": "Requirement: the left edge must be reachable",
+      "inputExample": "{\"nums\":[-8,-2,0,5,9],\"target\":-8}",
+      "description": "The interval has to shrink all the way to the left edge.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "binary-search",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "strat-last",
+      "title": "The target is the last element",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edges",
+      "derivationTrace": "Strategy: discarding the left half must never skip the right edge",
+      "inputExample": "{\"nums\":[-8,-2,0,5,9],\"target\":9}",
+      "description": "The interval repeatedly moves right until only the last index remains.",
+      "testCriteria": "The answer must be 4.",
+      "patterns": [
+        "binary-search",
+        "interval-halving"
+      ]
+    },
+    {
+      "id": "strat-between",
+      "title": "A value between two entries is missing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Between values",
+      "derivationTrace": "Strategy: an interval that empties must return -1",
+      "inputExample": "{\"nums\":[1,4,6,9],\"target\":5}",
+      "description": "The midpoints bracket 5 without matching it, until the interval is empty.",
+      "testCriteria": "The answer must be -1.",
+      "patterns": [
+        "binary-search",
+        "not-found"
+      ]
+    }
+  ]
+}

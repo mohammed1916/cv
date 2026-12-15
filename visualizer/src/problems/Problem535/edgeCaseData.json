@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem535",
+  "number": "535",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two hash maps and a counter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeats",
+    "Reverse map",
+    "Limits"
+  ],
+  "cases": [
+    {
+      "id": "req-repeat-url",
+      "title": "The same URL twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: a long URL maps to one short URL",
+      "inputExample": "https://a.example/p\nhttps://a.example/p",
+      "description": "Encoding one URL twice must give the same short URL, not two codes.",
+      "testCriteria": "Both encodes return the same short URL, and decoding it gives the original text.",
+      "patterns": [
+        "dedupe-by-value"
+      ]
+    },
+    {
+      "id": "req-minimal-url",
+      "title": "A minimal URL",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: each URL is an http or https address with no spaces",
+      "inputExample": "http://x.io",
+      "description": "The shortest legal URL still needs the same prefix and code scheme.",
+      "testCriteria": "The returned short URL starts with the fixed prefix and decodes back to http://x.io.",
+      "patterns": [
+        "round-trip"
+      ]
+    },
+    {
+      "id": "strat-reverse-map",
+      "title": "Decoding uses the reverse map",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reverse map",
+      "derivationTrace": "Strategy: a counter gives each new URL a code, and the reverse map stores code to URL",
+      "inputExample": "https://a.example/one\nhttps://a.example/two\nhttps://a.example/one",
+      "description": "The third input repeats the first; the reverse map must still return each code's own URL.",
+      "testCriteria": "The third code equals the first, and decoding each code returns its exact URL.",
+      "patterns": [
+        "dedupe-by-value",
+        "round-trip"
+      ]
+    },
+    {
+      "id": "req-long-path",
+      "title": "A long path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: the stored URL is the exact input",
+      "inputExample": "https://a.example/long-path-segment-repeated-many-times",
+      "description": "A longer URL is stored unchanged; only the code is short.",
+      "testCriteria": "Decoding returns the whole string, character for character.",
+      "patterns": [
+        "round-trip"
+      ]
+    }
+  ]
+}

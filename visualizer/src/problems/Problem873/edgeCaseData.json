@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem873",
+  "number": "873",
+  "approaches": [
+    { "id": "main", "name": "Pair DP over ending indices with a value-to-index map", "isMain": true }
+  ],
+  "tags": ["No chain", "Long chain", "Skipped values"],
+  "cases": [
+    {
+      "id": "req-no-chain",
+      "title": "No triple forms a Fibonacci step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No chain",
+      "derivationTrace": "Requirement: a subsequence needs at least three terms, so no chain means the answer is zero",
+      "inputExample": "[1,2,4,8]",
+      "description": "No three values satisfy the rule that each term is the sum of the two before it.",
+      "testCriteria": "The solver must report zero when no chain of length three or more exists.",
+      "patterns": ["dp-pair-state"]
+    },
+    {
+      "id": "req-long-chain",
+      "title": "A long chain hidden among extra values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long chain",
+      "derivationTrace": "Requirement: the chain must be a subsequence, so unrelated values can sit between its terms",
+      "inputExample": "[2,3,5,6,8,11,13]",
+      "description": "The values 2, 3, 5, 8, 13 form a chain while 6 and 11 are distractors.",
+      "testCriteria": "The solver must find the full chain through the distractors and report its full length.",
+      "patterns": ["dp-pair-state"]
+    },
+    {
+      "id": "str-skipped",
+      "title": "The previous term is not adjacent in the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skipped values",
+      "derivationTrace": "Strategy: dp[j][k] looks up the earlier index i of arr[k] - arr[j] only if i is before j",
+      "inputExample": "[1,2,3,5,6,8,9]",
+      "description": "The chain 1, 2, 3, 5, 8 skips several values, so the lookup must reach back across gaps and still respect the index order.",
+      "testCriteria": "The solver must link each pair through the value map and must not accept a predecessor whose index is not smaller than the pair's first index.",
+      "patterns": ["dp-pair-state", "value-index-map"]
+    }
+  ]
+}

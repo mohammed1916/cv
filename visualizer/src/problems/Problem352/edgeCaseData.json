@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem352",
+  "number": "352",
+  "approaches": [
+    { "id": "main", "name": "Sorted disjoint ranges", "isMain": true }
+  ],
+  "tags": ["Bridge", "Duplicates", "Bounds", "Ordering"],
+  "cases": [
+    {
+      "id": "req-bridge",
+      "title": "A late value joins two ranges into one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bridge",
+      "derivationTrace": "Requirement: the stored ranges must be non-adjacent, so a value that fills the gap between two ranges must merge them",
+      "inputExample": "[4,8,5,7,6]",
+      "description": "After 4, 8, 5 and 7 there are two ranges. The value 6 touches both and should merge them into one range.",
+      "testCriteria": "The final answer is the single range from 4 to 8.",
+      "patterns": ["sorted-ranges", "bridge-neighbours"]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "A repeated value does not change the ranges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the summary describes the set of seen values, so a repeat adds nothing",
+      "inputExample": "[9,9,9,3]",
+      "description": "The value 9 arrives three times. The ranges must show 3 and 9 once each, with no extra range for the repeats.",
+      "testCriteria": "The answer is the two single-value ranges for 3 and 9.",
+      "patterns": ["sorted-ranges", "deduplicate-result"]
+    },
+    {
+      "id": "req-bounds",
+      "title": "The largest allowed value stays in range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: values run from 0 to 10000, so both ends of the range must be representable",
+      "inputExample": "[0,10000,9999]",
+      "description": "The smallest and largest values are separated, and the largest value sits next to a neighbour that should merge with it.",
+      "testCriteria": "The answer is the range from 0 to 0 followed by the range from 9999 to 10000.",
+      "patterns": ["sorted-ranges", "bridge-neighbours"]
+    },
+    {
+      "id": "strat-insert-in-order",
+      "title": "A value between two ranges keeps the list sorted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: the ranges stay sorted, so an insert must land between the right neighbours",
+      "inputExample": "[3,1,2]",
+      "description": "The values arrive out of order. Adding 1 and then 3 creates two ranges, and 2 bridges them. The output must stay sorted at every step.",
+      "testCriteria": "After all three values the answer is the single range from 1 to 3.",
+      "patterns": ["ordered-insert", "bridge-neighbours"]
+    }
+  ]
+}

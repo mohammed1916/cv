@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1814",
+  "number": "1814",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Difference counting by reversed value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Palindrome",
+    "No Pair",
+    "Trailing Zero"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "Every value reads the same reversed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Palindrome",
+      "derivationTrace": "Each value minus its reverse is zero, so every pair shares the same difference and all pairs count.",
+      "inputExample": "{\"nums\":[121,6,44]}",
+      "description": "The count equals the number of pairs, all of which share difference zero.",
+      "testCriteria": [
+        "difference-count",
+        "pair-counting"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "No two differences match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Pair",
+      "derivationTrace": "Each difference is unique, so no pair can be formed.",
+      "inputExample": "{\"nums\":[13,25,7]}",
+      "description": "The count is zero.",
+      "testCriteria": [
+        "difference-count",
+        "pair-counting"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "A trailing zero vanishes on reversal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trailing Zero",
+      "derivationTrace": "The reversed form of a value with trailing zeros drops those zeros, so the difference must use the shorter reversed number.",
+      "inputExample": "{\"nums\":[10,1,100]}",
+      "description": "The reversed value of ten is treated as one when computing its difference.",
+      "testCriteria": [
+        "difference-count",
+        "reverse-digits"
+      ]
+    }
+  ]
+}

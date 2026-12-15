@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3713",
+  "number": "3713",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Brute force over substrings with per-letter count checks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Repeated letter",
+    "Window placement",
+    "Uneven counts"
+  ],
+  "cases": [
+    {
+      "id": "single-letter",
+      "title": "One character string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a single letter is trivially balanced",
+      "inputExample": "{\"s\":\"q\"}",
+      "description": "The only substring has one distinct letter, so its count set has size one.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "brute-force-substrings"
+      ]
+    },
+    {
+      "id": "repeated-letter",
+      "title": "One letter repeated throughout",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated letter",
+      "derivationTrace": "Requirement: when only one letter exists, every substring is balanced",
+      "inputExample": "{\"s\":\"zzzz\"}",
+      "description": "Every substring contains a single distinct letter, so the longest balanced substring is the whole string.",
+      "testCriteria": "The answer must be the full length.",
+      "patterns": [
+        "brute-force-substrings",
+        "count-set-check"
+      ]
+    },
+    {
+      "id": "window-middle",
+      "title": "Longest balanced piece is not at the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window placement",
+      "derivationTrace": "Strategy: the scan from every start index must check every end index, not only the prefix",
+      "inputExample": "{\"s\":\"ccabab\"}",
+      "description": "The balanced piece sits at the end, so a solver that only tests prefixes would miss it.",
+      "testCriteria": "The solver must find the balanced piece near the end of the string.",
+      "patterns": [
+        "brute-force-substrings",
+        "count-set-check"
+      ]
+    },
+    {
+      "id": "uneven-counts",
+      "title": "Letters that never balance except in pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uneven counts",
+      "derivationTrace": "Strategy: a substring with three a letters and one b is unbalanced, but a short pair can be balanced",
+      "inputExample": "{\"s\":\"aaab\"}",
+      "description": "The whole string is unbalanced, so the answer comes from a short substring where the two letters match.",
+      "testCriteria": "The solver must reject the whole string and return the best shorter balanced substring.",
+      "patterns": [
+        "brute-force-substrings",
+        "count-set-check"
+      ]
+    }
+  ]
+}

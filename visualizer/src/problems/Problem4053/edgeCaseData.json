@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4053",
+  "number": "4053",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Nearest same-parity palindrome on each side",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity",
+    "Palindromes",
+    "Limits"
+  ],
+  "cases": [
+    {
+      "id": "req-parity-lock",
+      "title": "Parity cannot change",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: every operation moves a value by two, so an odd value can only reach odd palindromes",
+      "inputExample": "[7,10,3]",
+      "description": "Mixed parity values each look for a palindrome of their own parity; the visual should show the two parity classes separately.",
+      "testCriteria": "Answer sums cost per value using only palindromes with that value parity.",
+      "patterns": [
+        "parity-lock",
+        "nearest-palindrome"
+      ]
+    },
+    {
+      "id": "str-both-sides",
+      "title": "Nearest palindrome may be below or above",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Palindromes",
+      "derivationTrace": "Strategy: check the closest same-parity palindrome on both sides and keep the cheaper distance",
+      "inputExample": "[12]",
+      "description": "The value is not a palindrome, so the search must compare a palindrome below and one above.",
+      "testCriteria": "Visual should show both candidate distances and the chosen smaller one.",
+      "patterns": [
+        "nearest-palindrome",
+        "two-sided-search"
+      ]
+    },
+    {
+      "id": "req-already-palindrome",
+      "title": "Already palindromic values cost nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Palindromes",
+      "derivationTrace": "Requirement: a value that is already a palindrome needs no operation",
+      "inputExample": "[4,1,4]",
+      "description": "Values that already read the same both ways should contribute zero cost.",
+      "testCriteria": "Answer shows zero cost for palindromic entries and any cost only for the others.",
+      "patterns": [
+        "nearest-palindrome",
+        "zero-cost"
+      ]
+    },
+    {
+      "id": "req-scale-boundary",
+      "title": "Values near one billion",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: values up to one billion, where the nearest palindromes on the two sides may have different parity",
+      "inputExample": "[1000000000,999999999]",
+      "description": "Near the top of the range the closest palindromes of the right parity may be far apart; the visual must not assume a short search.",
+      "testCriteria": "Answer uses the nearest same-parity palindrome even when it lies many steps away.",
+      "patterns": [
+        "nearest-palindrome",
+        "large-values"
+      ]
+    }
+  ]
+}

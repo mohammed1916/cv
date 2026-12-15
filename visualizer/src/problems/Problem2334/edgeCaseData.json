@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2334",
+  "number": "2334",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack for the nearest smaller bounds",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Ties",
+    "No Valid Subarray"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "A single value above the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: a subarray of length one needs its only value to exceed threshold divided by one",
+      "inputExample": "{\"nums\":[5],\"threshold\":1}",
+      "description": "The only subarray is the element itself, and the test is whether it clears the full threshold.",
+      "testCriteria": "The solver should report a length of one when the value passes the test.",
+      "patterns": [
+        "monotonic-stack",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "Repeated equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal neighbours do not block each other, so a run of equal values can be a valid window",
+      "inputExample": "{\"nums\":[2,2,2],\"threshold\":100}",
+      "description": "Several equal values form a run, and the strict comparison needs to handle equal values correctly.",
+      "testCriteria": "The answer should respect strict comparisons inside the run rather than cutting it at each equal value.",
+      "patterns": [
+        "monotonic-stack",
+        "tie-breaking"
+      ]
+    },
+    {
+      "id": "strat-stack-bounds",
+      "title": "Bounds from a smaller value on each side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Valid Subarray",
+      "derivationTrace": "Strategy: for each value, the stack gives the nearest smaller value on both sides, which bounds its widest subarray",
+      "inputExample": "{\"nums\":[3,1,6,2],\"threshold\":9}",
+      "description": "The small value 1 blocks most of the array, so the bounds on either side of the larger values decide the best length.",
+      "testCriteria": "The solver should use the stack bounds to find the longest span where each value clears the threshold, returning a length or none.",
+      "patterns": [
+        "monotonic-stack",
+        "nearest-smaller-bounds"
+      ]
+    }
+  ]
+}

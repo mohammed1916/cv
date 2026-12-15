@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1099",
+  "number": "1099",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and two pointers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No pair",
+    "Strict limit",
+    "Distinct indices"
+  ],
+  "cases": [
+    {
+      "id": "req-no-pair-below",
+      "title": "Every pair meets or exceeds the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No pair",
+      "derivationTrace": "Requirement: if no pair sum is below the limit, the answer is -1",
+      "inputExample": "{\"values\":[10,20,30],\"limit\":15}",
+      "description": "The smallest possible pair is 30, already above the limit.",
+      "testCriteria": "Solver returns -1.",
+      "patterns": [
+        "two-pointers",
+        "no-answer"
+      ]
+    },
+    {
+      "id": "str-strict-limit",
+      "title": "A sum equal to the limit is rejected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strict limit",
+      "derivationTrace": "Strategy: the test is strictly below the limit, so an exact match is skipped",
+      "inputExample": "{\"values\":[6,6,1],\"limit\":12}",
+      "description": "The two 6s sum exactly to the limit, so only the pair with 1 is allowed.",
+      "testCriteria": "Solver returns 7.",
+      "patterns": [
+        "two-pointers",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "req-distinct-indices",
+      "title": "Equal values from two positions are allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct indices",
+      "derivationTrace": "Requirement: the two values must come from different positions, not one value used twice",
+      "inputExample": "{\"values\":[1,1],\"limit\":3}",
+      "description": "Two equal values exist, so the pair is valid only because they are different entries.",
+      "testCriteria": "Solver returns 2.",
+      "patterns": [
+        "two-pointers",
+        "distinct-positions"
+      ]
+    }
+  ]
+}

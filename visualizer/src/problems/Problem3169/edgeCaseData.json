@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3169",
+  "number": "3169",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Merge overlapping meetings, then subtract busy days",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overlap",
+    "Boundaries",
+    "Duplicates",
+    "Adjacency"
+  ],
+  "cases": [
+    {
+      "id": "req-edge-days",
+      "title": "Meetings touching both ends of the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: every meeting lies inside 1..days, so a meeting can start on day 1 and end on the last day",
+      "inputExample": "{\"days\":5,\"meetings\":[[1,1],[5,5]]}",
+      "description": "Two single-day meetings at the two ends leave the middle days free, which checks that the boundary days are counted exactly once.",
+      "testCriteria": "The answer must count the free days between the two ends and must not treat the ends as extra days.",
+      "patterns": [
+        "interval-merge",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-overlap-chain",
+      "title": "Overlapping meetings form one busy block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: sort by start and extend the current block while the next start is not after its end",
+      "inputExample": "{\"days\":8,\"meetings\":[[2,4],[3,6],[5,7]]}",
+      "description": "Three meetings overlap in a chain, so the merged busy block runs from day 2 to day 7 and the free days are only 1 and 8.",
+      "testCriteria": "The busy days must be counted once even though several meetings cover the same day.",
+      "patterns": [
+        "interval-merge",
+        "sorted-by-start"
+      ]
+    },
+    {
+      "id": "strat-duplicate",
+      "title": "Identical meetings do not add busy days",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: after sorting, a repeated interval merges into the block it already belongs to",
+      "inputExample": "{\"days\":6,\"meetings\":[[3,3],[3,3],[3,3]]}",
+      "description": "The same day is booked three times, so it should contribute exactly one busy day.",
+      "testCriteria": "The count of free days must equal the total days minus one busy day.",
+      "patterns": [
+        "interval-merge",
+        "duplicate-handling"
+      ]
+    },
+    {
+      "id": "strat-adjacent",
+      "title": "Back-to-back meetings are not overlapping",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacency",
+      "derivationTrace": "Strategy: merging only when the next start is at or before the current end keeps touching meetings separate",
+      "inputExample": "{\"days\":7,\"meetings\":[[1,2],[3,4],[6,6]]}",
+      "description": "Meetings that sit next to each other without sharing a day exercise the difference between merging and counting busy days.",
+      "testCriteria": "The busy-day total must equal the sum of the covered days, with no day counted twice and no free day lost.",
+      "patterns": [
+        "interval-merge",
+        "off-by-one-check"
+      ]
+    }
+  ]
+}

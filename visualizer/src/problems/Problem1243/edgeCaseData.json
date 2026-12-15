@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1243",
+  "number": "1243",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Round-by-round simulation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short Array",
+    "Plateau",
+    "Endpoints Fixed",
+    "Already Stable"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "A single element has no interior",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short Array",
+      "derivationTrace": "Requirement: the endpoints never change, so one element is already stable",
+      "inputExample": "[4]",
+      "description": "There is nothing to update.",
+      "testCriteria": "The answer is [4].",
+      "patterns": [
+        "round-simulation"
+      ]
+    },
+    {
+      "id": "req-stable",
+      "title": "A straight rise does not move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Stable",
+      "derivationTrace": "Requirement: a middle value between its neighbours holds, so a round changes nothing",
+      "inputExample": "[1,2,3]",
+      "description": "The only interior value sits between its neighbours.",
+      "testCriteria": "The answer is [1, 2, 3].",
+      "patterns": [
+        "round-simulation"
+      ]
+    },
+    {
+      "id": "req-endpoints",
+      "title": "Endpoints stay fixed while the middle rises",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Endpoints Fixed",
+      "derivationTrace": "Requirement: the first and last values are never updated",
+      "inputExample": "[5,1,5]",
+      "description": "The middle value climbs to meet the endpoints.",
+      "testCriteria": "The answer is [5, 5, 5].",
+      "patterns": [
+        "round-simulation",
+        "simultaneous-update"
+      ]
+    },
+    {
+      "id": "strat-plateau",
+      "title": "Equal neighbours form a plateau",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Plateau",
+      "derivationTrace": "The strict comparison fails on equal values, so the plateau holds from the start",
+      "inputExample": "[6,2,2,6]",
+      "description": "Each interior value equals one neighbour, so neither rule applies.",
+      "testCriteria": "The answer is [6, 2, 2, 6].",
+      "patterns": [
+        "round-simulation",
+        "simultaneous-update"
+      ]
+    }
+  ]
+}

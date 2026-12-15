@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3121",
+  "number": "3121",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Last lowercase and first uppercase positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Out of order",
+    "Missing case",
+    "Repeats",
+    "Single letter"
+  ],
+  "cases": [
+    {
+      "id": "req-out-of-order",
+      "title": "Uppercase appears before lowercase",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Out of order",
+      "derivationTrace": "Requirement: a special letter in this version needs every lowercase before every uppercase",
+      "inputExample": "{\"word\":\"aAbB\"}",
+      "description": "The uppercase A appears before the lowercase a finishes, so it breaks the rule.",
+      "testCriteria": "The letter a must not count.",
+      "patterns": [
+        "position-check",
+        "ordering-rule"
+      ]
+    },
+    {
+      "id": "req-missing",
+      "title": "A letter in only one case",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing case",
+      "derivationTrace": "Requirement: both forms must be present",
+      "inputExample": "{\"word\":\"aaa\"}",
+      "description": "Only lowercase a appears, so there is no uppercase partner.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "position-check",
+        "case-pairs"
+      ]
+    },
+    {
+      "id": "req-repeats",
+      "title": "Repeats after the uppercase",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: a later lowercase after an uppercase breaks the letter",
+      "inputExample": "{\"word\":\"abcBcA\"}",
+      "description": "The lowercase c appears after the uppercase B, which is a violation for that letter.",
+      "testCriteria": "The solver must track the last lowercase position, not just the presence of a letter.",
+      "patterns": [
+        "position-check",
+        "last-occurrence"
+      ]
+    },
+    {
+      "id": "str-positions",
+      "title": "Track last lowercase and first uppercase",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single letter",
+      "derivationTrace": "Strategy: for each letter, compare its last lowercase index with its first uppercase index",
+      "inputExample": "{\"word\":\"xyXY\"}",
+      "description": "Comparing two positions per letter is enough to decide validity.",
+      "testCriteria": "The trace must show the two indices for each letter.",
+      "patterns": [
+        "position-check",
+        "last-occurrence"
+      ]
+    }
+  ]
+}

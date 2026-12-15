@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2402",
+  "number": "2402",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Min heap of free and busy rooms",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Room",
+    "Delayed Meeting",
+    "Touching Ends",
+    "Tie Break"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Only one room exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Room",
+      "derivationTrace": "Requirement: with n equal to one, every meeting uses the same room in order",
+      "inputExample": "{\"n\":1,\"meetings\":[[0,2],[3,4]]}",
+      "description": "One room handles both meetings one after the other.",
+      "testCriteria": "The busiest room is room zero.",
+      "patterns": [
+        "min-heap",
+        "lowest-free-slot"
+      ]
+    },
+    {
+      "id": "str-delay",
+      "title": "Every room is busy when a meeting starts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Delayed Meeting",
+      "derivationTrace": "Strategy: a meeting that finds no free room starts when the earliest room frees, keeping its duration",
+      "inputExample": "{\"n\":2,\"meetings\":[[0,5],[1,3],[2,4]]}",
+      "description": "The third meeting waits for a room, so its end time shifts.",
+      "testCriteria": "The delayed meeting keeps its duration and starts at the earliest release.",
+      "patterns": [
+        "min-heap",
+        "delayed-start"
+      ]
+    },
+    {
+      "id": "str-touch",
+      "title": "A room frees exactly at a new start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Touching Ends",
+      "derivationTrace": "Strategy: a room whose meeting ends at the start time of another is free, so the endpoint is not counted as overlap",
+      "inputExample": "{\"n\":3,\"meetings\":[[0,2],[2,4],[4,6]]}",
+      "description": "Each meeting starts at the moment the previous one ends.",
+      "testCriteria": "Touching endpoints reuse the same room.",
+      "patterns": [
+        "min-heap",
+        "lowest-free-slot"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Two rooms hold the same count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Break",
+      "derivationTrace": "Strategy: when several rooms tie for most meetings, the lowest index wins",
+      "inputExample": "{\"n\":2,\"meetings\":[[0,2],[1,3]]}",
+      "description": "The two meetings overlap, so each takes a different room and both rooms end with one meeting.",
+      "testCriteria": "The result is the lowest-numbered room among those with the largest count.",
+      "patterns": [
+        "min-heap",
+        "lowest-free-slot"
+      ]
+    }
+  ]
+}

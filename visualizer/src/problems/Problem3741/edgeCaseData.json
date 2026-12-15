@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3741",
+  "number": "3741",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group indices by value and check consecutive triples",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No triple",
+    "Exact triple",
+    "Window of three",
+    "Interleaved values",
+    "Value bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-no-triple",
+      "title": "No value repeats three times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No triple",
+      "derivationTrace": "Requirement: a triple needs three equal values",
+      "inputExample": "{\"nums\":[1,2,3,4,5,6]}",
+      "description": "Every value is unique, so no triple exists.",
+      "testCriteria": "The solver must report the no-triple result.",
+      "patterns": [
+        "group-positions",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-exact-triple",
+      "title": "Exactly three equal values in a longer array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact triple",
+      "derivationTrace": "Requirement: the array may be longer, but only one value repeats three times",
+      "inputExample": "{\"nums\":[7,1,2,7,3,4,7]}",
+      "description": "Only one triple exists, with gaps between its indices.",
+      "testCriteria": "The solver must compute the distance for that single triple.",
+      "patterns": [
+        "group-positions",
+        "boundary-small"
+      ]
+    },
+    {
+      "id": "strat-consecutive-triples",
+      "title": "Tightest window among many occurrences",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window of three",
+      "derivationTrace": "Strategy: compare consecutive triples only, since a non-consecutive triple is always wider",
+      "inputExample": "{\"nums\":[5,8,5,1,5,8,5,8,8,8]}",
+      "description": "The window over each group must include the closest consecutive set of occurrences.",
+      "testCriteria": "The solver must choose the best consecutive window across both groups.",
+      "patterns": [
+        "group-positions",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-interleaved-long",
+      "title": "Four values interleaved over sixteen positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Interleaved values",
+      "derivationTrace": "Requirement: the array can have up to sixteen entries, so several groups may compete",
+      "inputExample": "{\"nums\":[1,2,3,4,1,2,3,4,1,2,3,4,1,2,3,4]}",
+      "description": "Each value has four positions, so each group has two candidate windows.",
+      "testCriteria": "The solver must check every group, not only the first.",
+      "patterns": [
+        "group-positions",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-value-bounds",
+      "title": "Values at both ends of the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Value bounds",
+      "derivationTrace": "Requirement: values are from 1 to 9",
+      "inputExample": "{\"nums\":[9,1,9,9,1,1,9]}",
+      "description": "Both extreme values repeat, so their windows must both be compared.",
+      "testCriteria": "The solver must treat the boundary values like any other key.",
+      "patterns": [
+        "group-positions",
+        "bounds"
+      ]
+    }
+  ]
+}

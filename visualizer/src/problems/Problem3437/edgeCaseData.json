@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3437",
+  "number": "3437",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Alternating-parity backtracking",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Two values",
+    "Parity skip",
+    "Dead end"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Only one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: with n = 1 the only permutation is the single value",
+      "inputExample": "{\"n\":1}",
+      "description": "With one value the search tree has one leaf and no parity check happens.",
+      "testCriteria": "The visual must show one complete permutation.",
+      "patterns": [
+        "backtracking",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "Two values must alternate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two values",
+      "derivationTrace": "Requirement: adjacent values in the result must differ in parity",
+      "inputExample": "{\"n\":2}",
+      "description": "Only the orders that switch parity between the two positions are allowed.",
+      "testCriteria": "The visual must show the one rejected adjacent pair and the accepted orders.",
+      "patterns": [
+        "backtracking",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "strat-parity-skip",
+      "title": "Skipped branches by parity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity skip",
+      "derivationTrace": "Strategy: the search tries values in order and skips a value whose parity matches the last one placed",
+      "inputExample": "{\"n\":4}",
+      "description": "Each skipped value prunes an entire subtree. The visual must show those skipped branches.",
+      "testCriteria": "The visual must show skipped candidates and the order in which accepted candidates appear.",
+      "patterns": [
+        "backtracking",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "strat-dead-end",
+      "title": "Some prefixes cannot finish",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dead end",
+      "derivationTrace": "Strategy: with three odd and two even values, some alternating prefixes cannot be completed",
+      "inputExample": "{\"n\":5}",
+      "description": "The alternation runs out of values of one parity on some branches. These branches must be shown as dead ends.",
+      "testCriteria": "The visual must mark a branch as a dead end when no unused value of the required parity remains.",
+      "patterns": [
+        "backtracking",
+        "dead-end"
+      ]
+    }
+  ]
+}

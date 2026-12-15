@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2216",
+  "number": "2216",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy pair builder",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already Beautiful",
+    "Triples",
+    "Odd Tail"
+  ],
+  "cases": [
+    {
+      "id": "req-already",
+      "title": "Already beautiful needs no deletion",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Beautiful",
+      "derivationTrace": "Requirement: an even-length array whose pairs already differ needs zero deletions",
+      "inputExample": "[1,2,3,4]",
+      "description": "Every pair already differs, so the greedy pass should keep everything.",
+      "testCriteria": "The visual keeps all values and reports zero deletions.",
+      "patterns": [
+        "greedy-choice",
+        "pair-build"
+      ]
+    },
+    {
+      "id": "strat-triple",
+      "title": "A run of three equal values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Triples",
+      "derivationTrace": "Strategy: equal candidates are skipped until a different value closes the open pair",
+      "inputExample": "[3,3,3,1,2]",
+      "description": "The extra copies in a run are discarded while the pair waits for a different value.",
+      "testCriteria": "The visual drops the extra equal values and keeps the pair that closes on a different value.",
+      "patterns": [
+        "greedy-choice",
+        "pair-build"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Triples",
+      "derivationTrace": "Requirement: when every value is equal, no pair can ever be completed",
+      "inputExample": "[2,2,2,2]",
+      "description": "Each candidate matches the open value, so the kept array can never be beautiful.",
+      "testCriteria": "The visual shows no complete pair and the kept array ends empty.",
+      "patterns": [
+        "greedy-choice",
+        "pair-build"
+      ]
+    },
+    {
+      "id": "strat-single",
+      "title": "A single value must be deleted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Tail",
+      "derivationTrace": "Strategy: an unmatched final value at odd length is removed",
+      "inputExample": "[4]",
+      "description": "One value cannot form a pair, so it is the unmatched tail.",
+      "testCriteria": "The visual removes the lone value and reports one deletion.",
+      "patterns": [
+        "greedy-choice",
+        "odd-tail"
+      ]
+    }
+  ]
+}

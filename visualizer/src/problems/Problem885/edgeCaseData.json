@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem885",
+  "number": "885",
+  "approaches": [
+    { "id": "main", "name": "Outward clockwise spiral of growing legs", "isMain": true }
+  ],
+  "tags": ["Single cell", "Outside grid", "Edge start"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one-cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the grid can be one cell, so the start is the only visit",
+      "inputExample": "[1,1,0,0]",
+      "description": "The walk must stop as soon as the single cell is recorded.",
+      "testCriteria": "The output must hold only the start cell.",
+      "patterns": ["spiral-walk"]
+    },
+    {
+      "id": "req-outside",
+      "title": "Spiral walks far outside a thin grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Outside grid",
+      "derivationTrace": "Requirement: the walk visits cells outside the grid, but those are never recorded",
+      "inputExample": "[1,5,0,2]",
+      "description": "In a single row the spiral leaves the grid on both sides and must keep walking until every cell is collected.",
+      "testCriteria": "The output must contain only in-grid cells and must be complete once the grid is full.",
+      "patterns": ["spiral-walk", "bounds-check"]
+    },
+    {
+      "id": "str-corner-start",
+      "title": "Start in a corner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edge start",
+      "derivationTrace": "Strategy: legs grow after every two turns, so a corner start spends many steps outside before entering the grid",
+      "inputExample": "[3,3,0,0]",
+      "description": "Starting at a corner means the first legs head outward and only later re-enter the grid.",
+      "testCriteria": "The solver must keep walking outside the grid without recording those cells and must record each in-grid cell exactly once.",
+      "patterns": ["spiral-walk", "growing-legs"]
+    }
+  ]
+}

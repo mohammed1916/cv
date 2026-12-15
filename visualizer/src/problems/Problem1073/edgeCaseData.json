@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1073",
+  "number": "1073",
+  "approaches": [
+    { "id": "main", "name": "Digit-by-digit addition with base -2 carry", "isMain": true }
+  ],
+  "tags": ["Carry", "Unequal length", "Zero result"],
+  "cases": [
+    {
+      "id": "req-unequal-length",
+      "title": "One number has more digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unequal length",
+      "derivationTrace": "Requirement: the shorter array is padded with leading zeros while the longer one still has digits",
+      "inputExample": "{\"arr1\": [1,1,1,1,1], \"arr2\": [1,0,1]}",
+      "description": "The second number has three digits, so its position beyond the third digit counts as zero.",
+      "testCriteria": "The sum has digits covering all five positions of the longer input, and no leading zeros are shown.",
+      "patterns": ["digit-carry", "pad-shorter-input"]
+    },
+    {
+      "id": "strat-carry-chain",
+      "title": "A carry keeps the loop running past the digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry",
+      "derivationTrace": "Strategy: in base -2 a carry can be negative, so the loop must continue while carry is nonzero after the digits end",
+      "inputExample": "{\"arr1\": [1,1], \"arr2\": [1]}",
+      "description": "After the digits of both numbers are used, a leftover carry still creates at least one more output digit.",
+      "testCriteria": "The loop continues through the final carry, and the answer includes the extra digit it produces.",
+      "patterns": ["digit-carry", "negative-base-carry"]
+    },
+    {
+      "id": "req-zero-sum",
+      "title": "Both inputs are zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero result",
+      "derivationTrace": "Requirement: zero is a valid base -2 numeral and the sum must stay zero",
+      "inputExample": "{\"arr1\": [0], \"arr2\": [0]}",
+      "description": "Adding zero and zero gives no carry and one zero digit.",
+      "testCriteria": "The answer is the single digit zero, not an empty array.",
+      "patterns": ["digit-carry"]
+    }
+  ]
+}

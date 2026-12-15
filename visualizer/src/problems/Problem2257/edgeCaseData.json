@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2257",
+  "number": "2257",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Four-direction sweep from each guard",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Walls",
+    "Blocked by guard",
+    "Empty grid"
+  ],
+  "cases": [
+    {
+      "id": "req-no-guards",
+      "title": "Grid with walls only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty grid",
+      "derivationTrace": "Requirement: with no guards nothing is guarded, so every free cell stays unguarded",
+      "inputExample": "{\"m\":2,\"n\":2,\"guards\":[],\"walls\":[[0,0]]}",
+      "description": "No guards means the sweep never starts, which tests the count of free cells.",
+      "testCriteria": "The visual should show every non-wall cell as unguarded.",
+      "patterns": [
+        "empty-sweep"
+      ]
+    },
+    {
+      "id": "req-guard-blocks",
+      "title": "A guard blocks another guard",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked by guard",
+      "derivationTrace": "Requirement: a sweep stops when it reaches another guard",
+      "inputExample": "{\"m\":1,\"n\":4,\"guards\":[[0,0],[0,2]],\"walls\":[]}",
+      "description": "The sweep from the left guard should stop before the second guard, so the second guard cannot be seen through.",
+      "testCriteria": "The visual should show the sweep stopping at the second guard.",
+      "patterns": [
+        "stop-at-blocker"
+      ]
+    },
+    {
+      "id": "strat-four-dirs",
+      "title": "Four sweeps per guard",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Walls",
+      "derivationTrace": "Strategy: from each guard, sweep up, down, left and right until a wall or guard",
+      "inputExample": "{\"m\":3,\"n\":3,\"guards\":[[1,1]],\"walls\":[[0,1]]}",
+      "description": "A wall on one side tests that the sweep in that direction ends early while others continue.",
+      "testCriteria": "The visual should show each direction sweep separately and mark the seen cells.",
+      "patterns": [
+        "grid-sweep",
+        "stop-at-blocker"
+      ]
+    }
+  ]
+}

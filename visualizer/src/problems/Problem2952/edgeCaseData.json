@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2952",
+  "number": "2952",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reach-extension greedy",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unsorted coins",
+    "Exact gap",
+    "Already covered",
+    "Small target",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-unsorted",
+      "title": "Coins given out of order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unsorted coins",
+      "derivationTrace": "Requirement: coin values arrive in any order, so the solver must sort them before extending reach",
+      "inputExample": "{\"coins\":[5,1],\"target\":3}",
+      "description": "The smallest coin must be considered first even though it appears second in the input.",
+      "testCriteria": "The solver must sort coins before checking reach.",
+      "patterns": [
+        "sorting",
+        "reach-extension"
+      ]
+    },
+    {
+      "id": "str-exact-gap",
+      "title": "Gap of exactly one missing sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact gap",
+      "derivationTrace": "Strategy: when the next coin is exactly reach plus two, one added coin of value reach plus one fills the gap",
+      "inputExample": "{\"coins\":[1,3],\"target\":6}",
+      "description": "After coin 1 the reachable range is 0 to 1, and coin 3 is just beyond it, so a single added coin is needed.",
+      "testCriteria": "The solver must add exactly one coin at the first gap and then cover the target.",
+      "patterns": [
+        "reach-extension",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-already-covered",
+      "title": "Coins already reach the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already covered",
+      "derivationTrace": "Requirement: a sorted run of coins that already reaches target needs no additions",
+      "inputExample": "{\"coins\":[1,2,4],\"target\":7}",
+      "description": "Each coin is no larger than reach plus one, so the whole range is covered without an addition.",
+      "testCriteria": "The solver must return zero additions.",
+      "patterns": [
+        "reach-extension"
+      ]
+    },
+    {
+      "id": "req-target-below-smallest",
+      "title": "Target smaller than every coin",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small target",
+      "derivationTrace": "Requirement: the target can require a coin smaller than any given value",
+      "inputExample": "{\"coins\":[2],\"target\":1}",
+      "description": "Sum 1 is not reachable with only a coin of value 2, so a value 1 coin must be added.",
+      "testCriteria": "The solver must add a coin when the target lies below the first given coin.",
+      "patterns": [
+        "reach-extension",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Repeated coin values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: duplicate coins are allowed and each one extends reach only when it is still usable",
+      "inputExample": "{\"coins\":[1,1,1],\"target\":60}",
+      "description": "Repeated ones keep the reachable range contiguous and reach the target without extra coins.",
+      "testCriteria": "The solver must not add coins when duplicates already cover the range.",
+      "patterns": [
+        "reach-extension",
+        "duplicates"
+      ]
+    }
+  ]
+}

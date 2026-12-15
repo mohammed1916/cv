@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "EuclideanGcdBasics",
+  "number": "B15",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reduce by remainders",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Math",
+    "Number Theory",
+    "Zero",
+    "Remainder",
+    "Equal Values"
+  ],
+  "cases": [
+    {
+      "id": "strat-chain",
+      "title": "Remainders shrink to zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder",
+      "derivationTrace": "Strategy: replace (a, b) with (b, a mod b)",
+      "inputExample": "{\"a\":252,\"b\":105}",
+      "description": "Each step keeps the common divisors and makes the second value strictly smaller.",
+      "testCriteria": "The trace ends when the second value reaches zero, and the remaining first value is the answer.",
+      "patterns": [
+        "remainder-chain"
+      ]
+    },
+    {
+      "id": "strat-zero-argument",
+      "title": "One argument is zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: the loop guard stops before any division by zero",
+      "inputExample": "{\"a\":0,\"b\":9}",
+      "description": "A zero argument is a valid input when the other argument is positive.",
+      "testCriteria": "The loop never divides by zero; the visual shows the nonzero argument as the result.",
+      "patterns": [
+        "zero-guard"
+      ]
+    },
+    {
+      "id": "req-both-zero",
+      "title": "Both arguments zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: at least one input must be positive",
+      "inputExample": "{\"a\":0,\"b\":0}",
+      "description": "The statement excludes this pair, so a silent answer would be wrong.",
+      "testCriteria": "The demo should reject or flag the input rather than present a gcd.",
+      "patterns": [
+        "input-validation"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal arguments",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Values",
+      "derivationTrace": "Requirement: a value is a divisor of itself",
+      "inputExample": "{\"a\":18,\"b\":18}",
+      "description": "Equal inputs share the value itself as a common divisor.",
+      "testCriteria": "The first remainder is zero, so the result is the shared value in one step.",
+      "patterns": [
+        "equal-inputs"
+      ]
+    },
+    {
+      "id": "req-coprime",
+      "title": "Coprime pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Math",
+      "derivationTrace": "Requirement: the chain can pass through a remainder of one",
+      "inputExample": "{\"a\":35,\"b\":12}",
+      "description": "The pair has no common factor beyond one, so the chain reaches a remainder of one.",
+      "testCriteria": "The visual shows the chain ending with a gcd of one and no spurious larger divisor.",
+      "patterns": [
+        "coprime-chain"
+      ]
+    }
+  ]
+}

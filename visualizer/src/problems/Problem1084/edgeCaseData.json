@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1084",
+  "number": "1084",
+  "approaches": [
+    { "id": "main", "name": "Check first and last sale dates per product", "isMain": true }
+  ],
+  "tags": ["Boundary", "Outside range", "No sales"],
+  "cases": [
+    {
+      "id": "req-boundary-day",
+      "title": "A sale on the last day of the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the range includes both ends, so a sale on 2019-03-31 still counts",
+      "inputExample": "{\"Product\": [{\"product_id\": 1, \"product_name\": \"Lamp\"}], \"Sales\": [{\"product_id\": 1, \"sale_date\": \"2019-01-01\"}, {\"product_id\": 1, \"sale_date\": \"2019-03-31\"}]}",
+      "description": "The earliest and latest sales sit exactly on the two ends of the range.",
+      "testCriteria": "Product 1 is returned.",
+      "patterns": ["date-range-check", "min-max-per-group"]
+    },
+    {
+      "id": "strat-one-outside",
+      "title": "One sale after the range removes the product",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Outside range",
+      "derivationTrace": "Strategy: the product must pass on both the earliest and latest sale, so a single outside sale rejects it",
+      "inputExample": "{\"Product\": [{\"product_id\": 2, \"product_name\": \"Mug\"}, {\"product_id\": 3, \"product_name\": \"Bowl\"}], \"Sales\": [{\"product_id\": 2, \"sale_date\": \"2019-02-10\"}, {\"product_id\": 2, \"sale_date\": \"2019-04-01\"}, {\"product_id\": 3, \"sale_date\": \"2019-02-15\"}]}",
+      "description": "Mug has a sale inside the quarter and one on the first of April, so it fails. Bowl has only in-quarter sales.",
+      "testCriteria": "The output is product 3 only.",
+      "patterns": ["date-range-check", "min-max-per-group"]
+    },
+    {
+      "id": "req-no-sales",
+      "title": "A product with no sales",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No sales",
+      "derivationTrace": "Requirement: a product that was never sold has no dates to test, so it is not in the answer",
+      "inputExample": "{\"Product\": [{\"product_id\": 4, \"product_name\": \"Vase\"}], \"Sales\": [{\"product_id\": 9, \"sale_date\": \"2019-02-01\"}]}",
+      "description": "Product 4 has no sale rows, and the sale row belongs to a product not in the list.",
+      "testCriteria": "The output is empty.",
+      "patterns": ["date-range-check", "inner-join-filter"]
+    }
+  ]
+}

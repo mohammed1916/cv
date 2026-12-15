@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1402",
+  "number": "1402",
+  "approaches": [
+    { "id": "main", "name": "Sort and take prefixes", "isMain": true }
+  ],
+  "tags": ["All Negative", "Zero Value", "Negative Prefix"],
+  "cases": [
+    {
+      "id": "req-all-negative",
+      "title": "Every dish hurts the total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Negative",
+      "derivationTrace": "Requirement: cooking nothing is allowed, so the best total can be zero",
+      "inputExample": "[-3,-5]",
+      "description": "No prefix of the sorted list gives a positive time-weighted total, so the best choice is to cook nothing.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["sorted-prefix-sum", "greedy-stop-on-negative"]
+    },
+    {
+      "id": "req-zero-value",
+      "title": "A zero-satisfaction dish keeps the running total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Value",
+      "derivationTrace": "Requirement: a zero value neither helps nor hurts the running prefix",
+      "inputExample": "[0,-2,3]",
+      "description": "After sorting, the running total goes 3, 3, 1. The zero keeps the total unchanged, and the -2 still adds a positive running value.",
+      "testCriteria": "The answer is 7.",
+      "patterns": ["sorted-prefix-sum", "running-total"]
+    },
+    {
+      "id": "strategy-negative-prefix",
+      "title": "Stop when the running prefix turns negative",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Prefix",
+      "derivationTrace": "Strategy: after sorting high to low, stop at the first prefix whose running sum is negative",
+      "inputExample": "[-1,-8,0,5]",
+      "description": "The sorted order is 5, 0, -1, -8. The running sums are 5, 5, 4 and -4, so the last dish is skipped.",
+      "testCriteria": "The answer is 14.",
+      "patterns": ["sorted-prefix-sum", "greedy-stop-on-negative"]
+    }
+  ]
+}

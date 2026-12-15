@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3847",
+  "number": "3847",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate active-player swaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Odd Points",
+    "Sixth Game",
+    "Single Game",
+    "Double Swap"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One game only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Game",
+      "derivationTrace": "Requirement: one game with no swap leaves player one holding the points",
+      "inputExample": "{\"nums\":[4]}",
+      "description": "Player one starts active, and game zero is neither odd nor a sixth game.",
+      "testCriteria": "The difference is the single score.",
+      "patterns": [
+        "simulation-swap",
+        "single-element"
+      ]
+    },
+    {
+      "id": "main-odd",
+      "title": "Odd points change the active player",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Points",
+      "derivationTrace": "Strategy: an odd score hands the points to the other player",
+      "inputExample": "{\"nums\":[3,5,8]}",
+      "description": "Odd game scores swap who is active, and even scores leave the role unchanged.",
+      "testCriteria": "The score difference reflects the swaps.",
+      "patterns": [
+        "simulation-swap",
+        "parity-swap"
+      ]
+    },
+    {
+      "id": "main-double",
+      "title": "Sixth game cancels an odd swap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Double Swap",
+      "derivationTrace": "Strategy: an odd sixth game swaps twice, so it returns to the same player",
+      "inputExample": "{\"nums\":[2,2,2,2,2,7]}",
+      "description": "Index five is both odd and a sixth game, so the two swaps cancel out.",
+      "testCriteria": "Player one receives the last score.",
+      "patterns": [
+        "simulation-swap",
+        "double-swap"
+      ]
+    },
+    {
+      "id": "main-sixth",
+      "title": "Sixth game with an even score",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sixth Game",
+      "derivationTrace": "Strategy: the sixth-game swap applies even when the score is even",
+      "inputExample": "{\"nums\":[1,1,1,1,1,4,2]}",
+      "description": "The first five odd scores alternate the active player, then the sixth game adds one more swap.",
+      "testCriteria": "The final active player is the one the rules require.",
+      "patterns": [
+        "simulation-swap",
+        "periodic-rule"
+      ]
+    }
+  ]
+}

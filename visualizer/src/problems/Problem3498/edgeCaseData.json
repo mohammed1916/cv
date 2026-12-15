@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3498",
+  "number": "3498",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Alphabet rank weighted sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Uniform string",
+    "Length limit",
+    "Position weight"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a one-letter string has a single position, so its score is the letter rank times one",
+      "inputExample": "{\"s\":\"c\"}",
+      "description": "The answer must be the rank of the letter with the single position weight applied.",
+      "testCriteria": "The solver should show one term in the sum.",
+      "patterns": [
+        "weighted-sum"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Repeated letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform string",
+      "derivationTrace": "Requirement: repeated letters keep their rank at each position, so only the position weight changes",
+      "inputExample": "{\"s\":\"zzzz\"}",
+      "description": "Every letter has the same rank, so the position weight is the only thing that varies.",
+      "testCriteria": "The solver should show the rank repeated with increasing position numbers.",
+      "patterns": [
+        "weighted-sum"
+      ]
+    },
+    {
+      "id": "str-end-letter",
+      "title": "Letter z at the end of the string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length limit",
+      "derivationTrace": "Strategy: rank is counted from the end of the alphabet, so z is the smallest rank and a is the largest",
+      "inputExample": "{\"s\":\"azyb\"}",
+      "description": "The mapping direction is the main pitfall, so a and z must be checked at opposite ends of the rank range.",
+      "testCriteria": "The solver should show a with a larger rank than z.",
+      "patterns": [
+        "alphabet-mapping"
+      ]
+    },
+    {
+      "id": "str-long",
+      "title": "Longest allowed string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Position weight",
+      "derivationTrace": "Strategy: the running total fits in a plain integer for the length limit, so no special type is needed",
+      "inputExample": "{\"s\":\"abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwx\"}",
+      "description": "A string at the top of the length range checks the accumulation without overflow concerns.",
+      "testCriteria": "The solver should show each term accumulating to the final sum.",
+      "patterns": [
+        "running-sum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2637",
+  "number": "2637",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Race the task against a limit timer",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tie",
+    "Zero limit",
+    "Empty value",
+    "Late task"
+  ],
+  "cases": [
+    {
+      "id": "req-tie",
+      "title": "Task and limit finish together",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie",
+      "derivationTrace": "Requirement: when delay equals limit the two timers meet, so the visual must state which side the rule chooses",
+      "inputExample": "{\"delay\":100,\"limit\":100,\"value\":\"done\"}",
+      "description": "The boundary where the task and the limit end at the same instant.",
+      "testCriteria": "The trace must follow the rule the visual states and must not show both outcomes.",
+      "patterns": [
+        "boundary-timing",
+        "race-tie"
+      ]
+    },
+    {
+      "id": "req-zero-limit",
+      "title": "Zero limit with an instant task",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero limit",
+      "derivationTrace": "Requirement: a limit of zero leaves no time at all",
+      "inputExample": "{\"delay\":0,\"limit\":0,\"value\":\"x\"}",
+      "description": "Both timers are zero.",
+      "testCriteria": "The outcome must be decided at time zero and the trace must show a single decisive step.",
+      "patterns": [
+        "zero-timer"
+      ]
+    },
+    {
+      "id": "req-empty-value",
+      "title": "Empty resolved value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty value",
+      "derivationTrace": "Requirement: an empty string is still a resolved value and must not be confused with no result",
+      "inputExample": "{\"delay\":20,\"limit\":50,\"value\":\"\"}",
+      "description": "The task finishes in time with an empty string.",
+      "testCriteria": "The resolved value must be the empty string, shown as resolved, not rejected.",
+      "patterns": [
+        "empty-value",
+        "resolve-path"
+      ]
+    },
+    {
+      "id": "strategy-late",
+      "title": "Late task is abandoned at the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late task",
+      "derivationTrace": "Strategy: the race rejects at the limit and does not wait for the slower task",
+      "inputExample": "{\"delay\":400,\"limit\":120,\"value\":\"late\"}",
+      "description": "The task is far slower than the limit.",
+      "testCriteria": "The trace must reject at the limit time and show the task still pending when the rejection happens.",
+      "patterns": [
+        "early-rejection",
+        "promise-race"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1601",
+  "number": "1601",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subset search with balance check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty grant",
+    "Balanced set",
+    "Unbalanced cycle",
+    "Self request"
+  ],
+  "cases": [
+    {
+      "id": "req-single-unbalanced",
+      "title": "One request cannot balance alone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty grant",
+      "derivationTrace": "Requirement: a granted set must leave every building with a net change of zero",
+      "inputExample": "{\"n\":3,\"requests\":[[0,1]]}",
+      "description": "Granting the only request moves one unit and leaves the buildings unbalanced.",
+      "testCriteria": "The answer must be zero granted requests.",
+      "patterns": [
+        "subset-search",
+        "net-balance"
+      ]
+    },
+    {
+      "id": "req-full-cycle",
+      "title": "Requests form a closed cycle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balanced set",
+      "derivationTrace": "Requirement: a cycle of transfers nets to zero at every building",
+      "inputExample": "{\"n\":3,\"requests\":[[0,1],[1,2],[2,0]]}",
+      "description": "All three requests together leave each building unchanged.",
+      "testCriteria": "The solver must grant every request in the cycle.",
+      "patterns": [
+        "subset-search",
+        "net-balance"
+      ]
+    },
+    {
+      "id": "strat-partial-subset",
+      "title": "Only some requests can be granted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unbalanced cycle",
+      "derivationTrace": "Strategy: enumerate subsets and keep the largest one with zero net change",
+      "inputExample": "{\"n\":2,\"requests\":[[0,1],[0,1],[1,0]]}",
+      "description": "Granting all three is unbalanced, but two of them can be granted together.",
+      "testCriteria": "The result must be the largest balanced subset, not the full list.",
+      "patterns": [
+        "subset-search",
+        "bitmask-enumeration"
+      ]
+    },
+    {
+      "id": "strat-self-request",
+      "title": "Request from a building to itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Self request",
+      "derivationTrace": "Strategy: a request whose source and target match changes no balance and can always be included",
+      "inputExample": "{\"n\":2,\"requests\":[[1,1],[0,1]]}",
+      "description": "The self request is free to grant, and it does not interact with the other transfer.",
+      "testCriteria": "The count must include the self request when the remaining set is balanced.",
+      "patterns": [
+        "subset-search",
+        "net-balance"
+      ]
+    }
+  ]
+}

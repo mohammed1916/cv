@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1903",
+  "number": "1903",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan from the right to the last odd digit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Last Odd Digit",
+    "No Odd Digit",
+    "Prefix Choice"
+  ],
+  "cases": [
+    {
+      "id": "strat-right-scan",
+      "title": "The last odd digit sets the cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last Odd Digit",
+      "derivationTrace": "Strategy: scan from the right and stop at the first odd digit, keeping everything before it",
+      "inputExample": "{\"num\":\"4823571\"}",
+      "description": "The visual scans from the right. Digits after the last odd one are dropped, and the prefix ending at that odd digit is returned.",
+      "testCriteria": "The result must be the prefix through the rightmost odd digit, with no later digits.",
+      "patterns": [
+        "right-scan",
+        "prefix"
+      ]
+    },
+    {
+      "id": "req-no-odd",
+      "title": "No odd digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Odd Digit",
+      "derivationTrace": "Requirement: if every digit is even, no odd-valued substring exists",
+      "inputExample": "{\"num\":\"8046\"}",
+      "description": "The scan finds no odd digit, so the visual should show an empty answer.",
+      "testCriteria": "The result must be the empty string.",
+      "patterns": [
+        "right-scan"
+      ]
+    },
+    {
+      "id": "req-odd-first",
+      "title": "Only the first digit is odd",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prefix Choice",
+      "derivationTrace": "Requirement: the answer can be a single digit when it is the only odd one",
+      "inputExample": "{\"num\":\"2002\"}",
+      "description": "Here the first digit is the only odd value in the string, so the prefix has length one.",
+      "testCriteria": "The solver must keep exactly the first character.",
+      "patterns": [
+        "boundary-size"
+      ]
+    },
+    {
+      "id": "req-single-digit",
+      "title": "A single odd digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last Odd Digit",
+      "derivationTrace": "Requirement: a one-character string that is odd is its own answer",
+      "inputExample": "{\"num\":\"7\"}",
+      "description": "The smallest odd input checks that the scan does not step outside the string.",
+      "testCriteria": "The result must be the same single character.",
+      "patterns": [
+        "boundary-size"
+      ]
+    }
+  ]
+}

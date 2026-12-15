@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4023",
+  "number": "4023",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval DP over floor ranges",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Interval",
+    "Both sides",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-already-there",
+      "title": "The only request is the start floor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Interval",
+      "derivationTrace": "Requirement: a request at the start is served at once",
+      "inputExample": "{\"start\":5,\"floors\":[5]}",
+      "description": "The elevator is already on the requested floor.",
+      "testCriteria": "The visited interval must never grow and the cost must be zero.",
+      "patterns": [
+        "interval-dp"
+      ]
+    },
+    {
+      "id": "str-both-sides",
+      "title": "Requests on both sides of the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both sides",
+      "derivationTrace": "Strategy: grow the visited interval from either end and keep the cheapest cost per interval",
+      "inputExample": "{\"start\":4,\"floors\":[1,9,6]}",
+      "description": "Requests above and below the start, so the growth order decides the cost.",
+      "testCriteria": "The trace must show interval states and the cheapest expansion kept for each.",
+      "patterns": [
+        "interval-dp",
+        "two-sided-growth"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Duplicate requests collapse",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: a floor requested twice is one stop",
+      "inputExample": "{\"start\":10,\"floors\":[12,12,8,8]}",
+      "description": "Repeated floors on both sides of the start.",
+      "testCriteria": "The solver must treat repeated floors as single requests.",
+      "patterns": [
+        "interval-dp",
+        "deduplicate-input"
+      ]
+    },
+    {
+      "id": "req-one-side",
+      "title": "All requests above the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Both sides",
+      "derivationTrace": "Requirement: when all requests are on one side the interval only grows one way",
+      "inputExample": "{\"start\":2,\"floors\":[3,4,7]}",
+      "description": "Every requested floor is above the start.",
+      "testCriteria": "The visited interval must grow only upward.",
+      "patterns": [
+        "interval-dp",
+        "boundary-value"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3021",
+  "number": "3021",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Parity counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum",
+    "Asymmetry",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "unit-field",
+      "title": "Single field each way",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: n and m can each be one, giving the smallest grid",
+      "inputExample": "{\"n\":1,\"m\":1}",
+      "description": "With one field per direction, there is a single pair.",
+      "testCriteria": "The solver must handle the odd-only case without dividing by zero.",
+      "patterns": [
+        "parity-count",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "asymmetric-ranges",
+      "title": "Different sizes of the two ranges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Asymmetry",
+      "derivationTrace": "Strategy: the two ranges can have different parity splits, so the count must use both",
+      "inputExample": "{\"n\":3,\"m\":10}",
+      "description": "The odd and even counts differ between the two ranges.",
+      "testCriteria": "The solver must multiply odd counts of one side by even counts of the other.",
+      "patterns": [
+        "parity-count"
+      ]
+    },
+    {
+      "id": "large-skewed",
+      "title": "Large bound with a small bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large",
+      "derivationTrace": "Requirement: the input may reach 100000 in one dimension",
+      "inputExample": "{\"n\":99999,\"m\":2}",
+      "description": "The large range produces the bulk of the pairs.",
+      "testCriteria": "The solver must use arithmetic and not iterate every pair.",
+      "patterns": [
+        "parity-count",
+        "closed-form"
+      ]
+    }
+  ]
+}

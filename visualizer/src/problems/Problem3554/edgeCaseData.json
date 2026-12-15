@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3554",
+  "number": "3554",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Distinct user-category pairs and shared user counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Threshold",
+    "Duplicates",
+    "Pair order",
+    "Alphabetical"
+  ],
+  "cases": [
+    {
+      "id": "req-threshold",
+      "title": "One shared user is not enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: a pair needs at least two distinct users",
+      "inputExample": "{\"product_info\":[{\"product_id\":1,\"category\":\"tea\"},{\"product_id\":2,\"category\":\"mugs\"}],\"product_purchases\":[{\"user_id\":7,\"product_id\":1},{\"user_id\":7,\"product_id\":2}]}",
+      "description": "One user spans both categories, which falls short of the threshold.",
+      "testCriteria": "The pair is excluded from the output.",
+      "patterns": [
+        "threshold-filter",
+        "group-count"
+      ]
+    },
+    {
+      "id": "str-distinct",
+      "title": "Repeated purchases count once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: take distinct user and category pairs before pairing categories",
+      "inputExample": "{\"product_info\":[{\"product_id\":1,\"category\":\"tea\"},{\"product_id\":2,\"category\":\"mugs\"}],\"product_purchases\":[{\"user_id\":3,\"product_id\":1},{\"user_id\":3,\"product_id\":1},{\"user_id\":3,\"product_id\":2},{\"user_id\":4,\"product_id\":1},{\"user_id\":4,\"product_id\":2}]}",
+      "description": "User 3 buys tea twice, and user 4 buys both categories; counting rows instead of users would overstate the shared count.",
+      "testCriteria": "Each user contributes at most once per category pair.",
+      "patterns": [
+        "distinct-before-join",
+        "count-distinct"
+      ]
+    },
+    {
+      "id": "req-order",
+      "title": "Pair names are listed alphabetically",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pair order",
+      "derivationTrace": "Requirement: each pair is shown once in alphabetical order",
+      "inputExample": "{\"product_info\":[{\"product_id\":1,\"category\":\"zinc\"},{\"product_id\":2,\"category\":\"apple\"}],\"product_purchases\":[{\"user_id\":1,\"product_id\":1},{\"user_id\":1,\"product_id\":2},{\"user_id\":2,\"product_id\":1},{\"user_id\":2,\"product_id\":2}]}",
+      "description": "The purchase order does not decide the output order; the names do.",
+      "testCriteria": "The pair appears once with the alphabetically earlier category first.",
+      "patterns": [
+        "pair-ordering",
+        "self-join-guard"
+      ]
+    }
+  ]
+}

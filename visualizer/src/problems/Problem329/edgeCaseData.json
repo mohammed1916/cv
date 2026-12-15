@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem329",
+  "number": "329",
+  "approaches": [
+    { "id": "main", "name": "Memoized DFS from every cell", "isMain": true }
+  ],
+  "tags": ["Single cell", "Plateau", "Start anywhere", "Shared subpaths"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single cell is a path of length one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a path can start at any cell, so a 1 by 1 grid must return 1",
+      "inputExample": "[[7]]",
+      "description": "With one cell there is no neighbour to move to, so the base answer of 1 must be the whole result.",
+      "testCriteria": "The solver returns 1 and the trace shows one cell memoised.",
+      "patterns": ["base-case", "memo-cache"]
+    },
+    {
+      "id": "req-plateau",
+      "title": "Equal neighbours do not extend a path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Plateau",
+      "derivationTrace": "Requirement: moves must be strictly increasing, so equal values cannot be chained",
+      "inputExample": "[[5,5],[5,5]]",
+      "description": "Every cell has equal neighbours only, so no move is allowed and each cell stands alone.",
+      "testCriteria": "The solver returns 1, and the trace never extends a cell into an equal neighbour.",
+      "patterns": ["strict-comparison"]
+    },
+    {
+      "id": "strat-start",
+      "title": "The longest path may start in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start anywhere",
+      "derivationTrace": "Strategy: DFS starts from every cell, so the global scan must see a start in the interior",
+      "inputExample": "[[1,2,3],[6,5,4]]",
+      "description": "The best path climbs from the smallest interior values, so starting from a corner would miss it.",
+      "testCriteria": "The solver returns the length of the longest strictly increasing path, and the scan step compares every cell.",
+      "patterns": ["scan-all-starts", "memo-cache"]
+    },
+    {
+      "id": "strat-memo",
+      "title": "A cached cell is reused by a different start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared subpaths",
+      "derivationTrace": "Strategy: memo stores each cell answer, so a second route into the same cell must not recompute it",
+      "inputExample": "[[3,1,2],[4,6,5],[2,8,7]]",
+      "description": "Several paths reach the same high cell, so its stored answer should be read instead of explored again.",
+      "testCriteria": "The solver returns the correct length, and the trace shows a memo hit for at least one revisited cell.",
+      "patterns": ["memo-cache", "dfs-on-dag"]
+    }
+  ]
+}

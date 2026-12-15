@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2288",
+  "number": "2288",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan and rewrite words",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Lone dollar",
+    "Dollar in middle",
+    "Zero discount",
+    "Full discount"
+  ],
+  "cases": [
+    {
+      "id": "req-lone-dollar",
+      "title": "A lone dollar sign",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lone dollar",
+      "derivationTrace": "Requirement: $ alone is not a price",
+      "inputExample": "{\"sentence\":\"$\",\"discount\":50}",
+      "description": "A dollar sign with no digits must be left unchanged.",
+      "testCriteria": "The sentence is unchanged.",
+      "patterns": [
+        "string-scan",
+        "price-detect"
+      ]
+    },
+    {
+      "id": "req-middle",
+      "title": "Dollar inside a word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dollar in middle",
+      "derivationTrace": "Requirement: only a word starting with $ and followed by digits is a price",
+      "inputExample": "{\"sentence\":\"a$5 $x\",\"discount\":10}",
+      "description": "Neither word is a price, so both are kept.",
+      "testCriteria": "The sentence is unchanged.",
+      "patterns": [
+        "string-scan",
+        "price-detect"
+      ]
+    },
+    {
+      "id": "req-zero-discount",
+      "title": "Zero discount",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero discount",
+      "derivationTrace": "Requirement: discount can be zero",
+      "inputExample": "{\"sentence\":\"$7 $8\",\"discount\":0}",
+      "description": "Prices stay the same but must still be written with two decimals.",
+      "testCriteria": "Each price has exactly two decimals.",
+      "patterns": [
+        "string-scan",
+        "fixed-decimal"
+      ]
+    },
+    {
+      "id": "strat-full",
+      "title": "Full discount gives zero prices",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full discount",
+      "derivationTrace": "Strategy: compute cents with integer arithmetic before formatting",
+      "inputExample": "{\"sentence\":\"$999999 $0\",\"discount\":100}",
+      "description": "Working in cents avoids floating point drift and keeps the two decimals exact.",
+      "testCriteria": "Each price becomes 0.00.",
+      "patterns": [
+        "string-scan",
+        "integer-cents"
+      ]
+    }
+  ]
+}

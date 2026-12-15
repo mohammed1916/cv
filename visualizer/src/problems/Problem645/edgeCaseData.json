@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem645",
+  "number": "645",
+  "approaches": [
+    { "id": "main", "name": "Count table", "isMain": true },
+    { "id": "xor", "name": "XOR and sum difference", "isMain": false }
+  ],
+  "tags": ["Duplicate", "Missing", "Minimum Length", "Missing First"],
+  "cases": [
+    {
+      "id": "req-duplicate-and-gap",
+      "title": "A repeat and a gap in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate",
+      "derivationTrace": "Requirement: the damaged list has exactly one repeated value and exactly one missing value",
+      "inputExample": "[2,1,2]",
+      "description": "The value two appears twice and the value three never appears. The answer must name both, in the order duplicate then missing.",
+      "testCriteria": "The answer is [2, 3].",
+      "patterns": ["count-table", "duplicate-detection"]
+    },
+    {
+      "id": "req-minimum-length",
+      "title": "The shortest allowed list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Length",
+      "derivationTrace": "Requirement: two elements is the smallest list, and the same pair of errors must still be found",
+      "inputExample": "[1,1]",
+      "description": "The value one is repeated and two is missing. This is the smallest case where both errors coexist.",
+      "testCriteria": "The answer is [1, 2].",
+      "patterns": ["count-table", "boundary-length"]
+    },
+    {
+      "id": "req-missing-first",
+      "title": "The missing value is the smallest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing First",
+      "derivationTrace": "Requirement: the missing value can be one, so the scan must include the first slot",
+      "inputExample": "[2,3,3,4]",
+      "description": "The value one never appears and three is repeated. A scan that starts at two would miss the gap.",
+      "testCriteria": "The answer is [3, 1].",
+      "patterns": ["count-table", "missing-detection"]
+    },
+    {
+      "id": "strategy-count-scan",
+      "title": "The count scan finds the repeat before the gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate",
+      "derivationTrace": "Strategy: count each value from one to n, then report the slot with count two and the slot with count zero",
+      "inputExample": "[4,3,6,2,1,1]",
+      "description": "The repeat is one and the gap is five. The scan must report both values regardless of where they sit in the list.",
+      "testCriteria": "The answer is [1, 5].",
+      "patterns": ["count-table", "frequency-scan"]
+    },
+    {
+      "id": "strategy-xor-difference",
+      "title": "XOR and sum split the duplicate from the gap",
+      "origin": "strategy",
+      "approach": "xor",
+      "tag": "Duplicate",
+      "derivationTrace": "Strategy: the XOR of the list against 1 to n gives duplicate xor missing, and the sum difference gives missing minus duplicate",
+      "inputExample": "[3,3,1]",
+      "description": "The alternative method works from two combined equations rather than a count table. The duplicate is three and the missing value is two.",
+      "testCriteria": "The answer is [3, 2], computed from the XOR and sum difference.",
+      "patterns": ["xor-difference", "constant-extra-space"]
+    }
+  ]
+}

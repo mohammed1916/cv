@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem350",
+  "number": "350",
+  "approaches": [
+    { "id": "main", "name": "Count map and consume", "isMain": true }
+  ],
+  "tags": ["Multiplicity", "Order", "Bounds"],
+  "cases": [
+    {
+      "id": "req-multiplicity",
+      "title": "A value appears as often as both lists allow",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Multiplicity",
+      "derivationTrace": "Requirement: keep a value as many times as both lists contain it",
+      "inputExample": "{\"nums1\":[1,1,1,2],\"nums2\":[1,1,3]}",
+      "description": "The first list has three copies of 1 and the second has two. The answer keeps two copies, not three and not one.",
+      "testCriteria": "The answer contains 1 exactly twice and no other value.",
+      "patterns": ["count-map", "consume-counts"]
+    },
+    {
+      "id": "req-order-from-second",
+      "title": "Repeated values keep the order of the second list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: any order is allowed, but the scan of nums2 fixes one natural order",
+      "inputExample": "{\"nums1\":[7,8,9],\"nums2\":[9,7,7,8]}",
+      "description": "The shared values appear in the second list, and the copies of 7 in nums2 are not both matched because nums1 has only one 7.",
+      "testCriteria": "The answer is 9, 7, 8 in that order, with 7 appearing once.",
+      "patterns": ["count-map", "consume-counts"]
+    },
+    {
+      "id": "strat-count-extremes",
+      "title": "Extreme values share a single count entry",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: the count map is keyed by value, so the lowest and highest allowed values must each be counted separately",
+      "inputExample": "{\"nums1\":[0,1000,1000],\"nums2\":[1000,1000,1000,0]}",
+      "description": "The value 1000 is counted twice in nums1 and can be consumed twice from nums2. The value 0 is consumed once.",
+      "testCriteria": "The answer contains 1000 twice and 0 once, with the count of 1000 limited by nums1.",
+      "patterns": ["count-map", "consume-counts"]
+    }
+  ]
+}

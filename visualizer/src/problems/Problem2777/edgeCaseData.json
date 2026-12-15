@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2777",
+  "number": "2777",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Step-by-day generator",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Day",
+    "Step Overshoot",
+    "Month Crossing",
+    "Empty Range"
+  ],
+  "cases": [
+    {
+      "id": "req-one-day",
+      "title": "Start equals end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Day",
+      "derivationTrace": "Start equals end",
+      "inputExample": "{\"start\":\"2024-02-28\",\"end\":\"2024-02-28\",\"step\":1}",
+      "description": "The range holds one date, so the generator yields once and stops.",
+      "testCriteria": "The trace must yield the start date once and then finish.",
+      "patterns": [
+        "generator-step"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Start after end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Range",
+      "derivationTrace": "Start after end",
+      "inputExample": "{\"start\":\"2025-03-10\",\"end\":\"2025-03-01\",\"step\":2}",
+      "description": "No date satisfies start up to end, so nothing is yielded.",
+      "testCriteria": "The trace must finish without any yield.",
+      "patterns": [
+        "generator-step",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "strat-overshoot",
+      "title": "Step skips past the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Step Overshoot",
+      "derivationTrace": "Step skips past the end",
+      "inputExample": "{\"start\":\"2025-01-01\",\"end\":\"2025-01-10\",\"step\":4}",
+      "description": "The last yielded date can be before end because the next step jumps past it.",
+      "testCriteria": "The trace must stop at the last date not after end.",
+      "patterns": [
+        "generator-step"
+      ]
+    },
+    {
+      "id": "strat-leap",
+      "title": "Leap day between months",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Month Crossing",
+      "derivationTrace": "Leap day between months",
+      "inputExample": "{\"start\":\"2024-02-27\",\"end\":\"2024-03-01\",\"step\":1}",
+      "description": "Day arithmetic must cross a leap February without skipping or repeating a date.",
+      "testCriteria": "The yielded dates must include the leap day and keep consecutive order.",
+      "patterns": [
+        "generator-step",
+        "calendar-arithmetic"
+      ]
+    }
+  ]
+}

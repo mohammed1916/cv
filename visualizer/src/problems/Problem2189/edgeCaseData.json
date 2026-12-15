@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2189",
+  "number": "2189",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row-cost table over total cards",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Distinct rows",
+    "Impossible totals"
+  ],
+  "cases": [
+    {
+      "id": "req-min-cards",
+      "title": "Too few cards for any row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the smallest row costs two cards, so a one-card total has no row to place",
+      "inputExample": "{\"n\":1}",
+      "description": "One card cannot form any row, so the table keeps only the empty-house entry at zero.",
+      "testCriteria": "The solver must return zero houses for a single card and must not treat the empty house as a row.",
+      "patterns": [
+        "boundary-minimum",
+        "dp-table"
+      ]
+    },
+    {
+      "id": "req-one-row",
+      "title": "Exactly one small row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct rows",
+      "derivationTrace": "Requirement: a total equal to one row cost has a single decomposition",
+      "inputExample": "{\"n\":2}",
+      "description": "Two cards is exactly the cost of a one-triangle row, the smallest possible house.",
+      "testCriteria": "One house must be counted, built from a single row of one triangle.",
+      "patterns": [
+        "exact-fit",
+        "dp-table"
+      ]
+    },
+    {
+      "id": "strat-no-reuse",
+      "title": "Each row size is used at most once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct rows",
+      "derivationTrace": "Strategy: the row-by-row table must not reuse a row inside the same pass",
+      "inputExample": "{\"n\":7}",
+      "description": "Seven cards can be split as two plus five, two different row sizes. The update must go from high totals to low so the cost-two row is not reused to reach seven.",
+      "testCriteria": "The count must reflect one house made of two distinct rows, with no double use of a single row size.",
+      "patterns": [
+        "zero-one-knapsack",
+        "reverse-update"
+      ]
+    },
+    {
+      "id": "strat-unreachable",
+      "title": "A total no row size reaches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Impossible totals",
+      "derivationTrace": "Strategy: an entry that no combination of row costs reaches stays at zero",
+      "inputExample": "{\"n\":3}",
+      "description": "Three cards cannot be split into row costs of two and five, so the table entry for three stays empty.",
+      "testCriteria": "The answer must be zero, with no house counted for a total that no row size reaches.",
+      "patterns": [
+        "unreachable-state",
+        "dp-table"
+      ]
+    }
+  ]
+}

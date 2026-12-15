@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem497",
+  "number": "497",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix weights and binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Weights",
+    "Binary search",
+    "Uniform sampling",
+    "Single rectangle",
+    "Weighted choice",
+    "Non-overlapping"
+  ],
+  "cases": [
+    {
+      "id": "req-single-rectangle",
+      "title": "Single rectangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single rectangle",
+      "derivationTrace": "Requirement: with one rectangle every draw comes from that rectangle",
+      "inputExample": "{\"rects\":[[0,0,1,1]]}",
+      "description": "The prefix total has one entry, so the search always lands on the first rectangle.",
+      "testCriteria": "Every draw is inside the one rectangle and the four lattice points are reachable.",
+      "patterns": [
+        "prefix-sum",
+        "lattice-points"
+      ]
+    },
+    {
+      "id": "str-weighted-choice",
+      "title": "Larger rectangle gets more weight",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Weighted choice",
+      "derivationTrace": "Strategy: choose a rectangle with probability equal to its share of lattice points",
+      "inputExample": "{\"rects\":[[0,0,1,1],[2,0,5,3]]}",
+      "description": "The second rectangle holds four times as many lattice points, so it must be chosen far more often.",
+      "testCriteria": "Across repeated draws, the larger rectangle dominates in proportion to its lattice count.",
+      "patterns": [
+        "prefix-sum",
+        "binary-search-answer",
+        "weighted-choice"
+      ]
+    },
+    {
+      "id": "req-disjoint-rects",
+      "title": "Separated rectangles",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Non-overlapping",
+      "derivationTrace": "Requirement: rectangles do not overlap, so a point belongs to one rectangle only",
+      "inputExample": "{\"rects\":[[0,0,1,1],[2,0,3,1]]}",
+      "description": "Non-overlapping rectangles mean the lattice count can be summed without removing shared points.",
+      "testCriteria": "The total count is the sum of the two rectangles, and no point is drawn twice.",
+      "patterns": [
+        "prefix-sum",
+        "non-overlap"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1993",
+  "number": "1993",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Ancestor and descendant checks per operation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "Ownership",
+    "Ancestors",
+    "Descendants"
+  ],
+  "cases": [
+    {
+      "id": "req-root-owner",
+      "title": "Only the locking user can unlock",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ownership",
+      "derivationTrace": "Requirement: an unlock needs the same user who locked the node",
+      "inputExample": "{\"parent\":[-1,0,0],\"operations\":[[\"lock\",1,3],[\"unlock\",1,4],[\"unlock\",1,3]]}",
+      "description": "A different user tries to unlock first and fails; the original owner then succeeds.",
+      "testCriteria": "The second unlock is rejected and the third is accepted.",
+      "patterns": [
+        "owner-token",
+        "operation-log"
+      ]
+    },
+    {
+      "id": "req-single-node",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ownership",
+      "derivationTrace": "Requirement: the tree may be just the root, and every operation still applies to node 0",
+      "inputExample": "{\"parent\":[-1],\"operations\":[[\"lock\",0,1],[\"lock\",0,2],[\"unlock\",0,1]]}",
+      "description": "The root is locked, a second lock is refused, and the owner unlocks.",
+      "testCriteria": "The visual shows refusal and then success on the same node.",
+      "patterns": [
+        "owner-token"
+      ]
+    },
+    {
+      "id": "main-upgrade-conditions",
+      "title": "Upgrade needs locked descendants and no locked ancestor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Descendants",
+      "derivationTrace": "Strategy: an upgrade must find a locked descendant below an unlocked node, with no locked ancestor above it",
+      "inputExample": "{\"parent\":[-1,0,1,1,0],\"operations\":[[\"lock\",2,7],[\"lock\",3,8],[\"upgrade\",1,9],[\"upgrade\",0,9]]}",
+      "description": "Node 1 can upgrade because both locked nodes sit below it; node 0 is checked against the same rule.",
+      "testCriteria": "The visual must show which descendants unlock and the new lock on the upgraded node.",
+      "patterns": [
+        "subtree-descendant-scan",
+        "owner-token"
+      ]
+    },
+    {
+      "id": "req-blocked-ancestor",
+      "title": "A locked ancestor blocks the upgrade",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ancestors",
+      "derivationTrace": "Requirement: an upgrade is refused when any ancestor is locked",
+      "inputExample": "{\"parent\":[-1,0,1,2],\"operations\":[[\"lock\",0,4],[\"lock\",2,5],[\"upgrade\",1,6]]}",
+      "description": "The root is locked, so the deeper upgrade must be rejected even though it has a locked descendant.",
+      "testCriteria": "The upgrade result is refused and no node changes its lock state.",
+      "patterns": [
+        "tree-ancestor-check"
+      ]
+    }
+  ]
+}

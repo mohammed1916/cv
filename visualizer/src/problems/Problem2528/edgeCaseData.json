@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2528",
+  "number": "2528",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search with greedy placement",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No budget",
+    "Zero range",
+    "Greedy right",
+    "Single city"
+  ],
+  "cases": [
+    {
+      "id": "req-no-budget",
+      "title": "No stations to add",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No budget",
+      "derivationTrace": "Requirement: with k equal to zero the answer is the current minimum power",
+      "inputExample": "{\"stations\":[1,2,3],\"r\":1,\"k\":0}",
+      "description": "No placement is possible, so the minimum of the current powers is the answer.",
+      "testCriteria": "The answer must equal the smallest current power.",
+      "patterns": [
+        "binary-search-answer",
+        "no-placement"
+      ]
+    },
+    {
+      "id": "req-zero-range",
+      "title": "Stations reach only their own city",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero range",
+      "derivationTrace": "Requirement: with r equal to zero, each placement helps exactly one city",
+      "inputExample": "{\"stations\":[0,0,5],\"r\":0,\"k\":2}",
+      "description": "Each new station adds to one city, so the budget must be split between the cities with the smallest power.",
+      "testCriteria": "The answer must be the best minimum the budget can reach.",
+      "patterns": [
+        "binary-search-answer",
+        "single-city-cover"
+      ]
+    },
+    {
+      "id": "str-greedy-right",
+      "title": "Place as far right as allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy right",
+      "derivationTrace": "Strategy: a missing station goes as far right as its range allows, so it covers the most future cities",
+      "inputExample": "{\"stations\":[1,0,2,0,1],\"r\":1,\"k\":3}",
+      "description": "A deficit at the left end should be covered by a station pushed right, which reaches more later cities.",
+      "testCriteria": "The trace must show each placement at the furthest allowed position.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-right-placement"
+      ]
+    },
+    {
+      "id": "str-single-city",
+      "title": "Single city with a budget",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single city",
+      "derivationTrace": "Strategy: with one city the budget is added directly to its power",
+      "inputExample": "{\"stations\":[4],\"r\":2,\"k\":4}",
+      "description": "With one city there is only one place to add power.",
+      "testCriteria": "The answer must equal the initial power plus the budget.",
+      "patterns": [
+        "binary-search-answer",
+        "single-city"
+      ]
+    }
+  ]
+}

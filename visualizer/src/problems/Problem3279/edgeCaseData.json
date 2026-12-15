@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3279",
+  "number": "3279",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sample each time step in one period",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Piston",
+    "Boundary",
+    "Full Period",
+    "Direction Mix"
+  ],
+  "cases": [
+    {
+      "id": "req-single-piston",
+      "title": "One piston bounces alone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Piston",
+      "derivationTrace": "Requirement: one piston has a fixed period, so its area alone is the whole problem",
+      "inputExample": "{\"height\":4,\"positions\":[2],\"directions\":[\"up\"]}",
+      "description": "A single piston shows the triangle wave over one period.",
+      "testCriteria": "The visual must show the piston area at each time step of one period.",
+      "patterns": [
+        "periodic-simulation"
+      ]
+    },
+    {
+      "id": "req-boundary",
+      "title": "Pistons at the rail ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: a position of 0 or height is a turning point, so its area is at an extreme",
+      "inputExample": "{\"height\":5,\"positions\":[0,5],\"directions\":[\"up\",\"down\"]}",
+      "description": "Pistons at the two ends of the rail test the turning points.",
+      "testCriteria": "The visual must show both pistons at their extremes at the boundary steps.",
+      "patterns": [
+        "periodic-simulation"
+      ]
+    },
+    {
+      "id": "strat-full-period",
+      "title": "Sample every step in one period",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Period",
+      "derivationTrace": "Strategy: the system repeats after twice the height, so only one period needs sampling",
+      "inputExample": "{\"height\":3,\"positions\":[1,2,3],\"directions\":[\"down\",\"up\",\"down\"]}",
+      "description": "Three pistons with mixed directions test the period length.",
+      "testCriteria": "The visual must show the period length and the sampled total at each step.",
+      "patterns": [
+        "periodic-simulation"
+      ]
+    },
+    {
+      "id": "strat-direction-mix",
+      "title": "Same start, opposite directions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Direction Mix",
+      "derivationTrace": "Strategy: two pistons at the same position moving apart give different totals",
+      "inputExample": "{\"height\":6,\"positions\":[0,3],\"directions\":[\"up\",\"up\"]}",
+      "description": "Same-direction pistons with different starts check the phase offset.",
+      "testCriteria": "The visual must show each piston's position at the same time step.",
+      "patterns": [
+        "periodic-simulation"
+      ]
+    }
+  ]
+}

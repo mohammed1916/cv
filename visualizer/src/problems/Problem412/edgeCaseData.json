@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem412",
+  "number": "412",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Direct test per number",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Order",
+    "Single rule"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Smallest n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: n = 1 is the lower limit and must output only the number",
+      "inputExample": "\"1\"",
+      "description": "The first entry is neither a multiple of 3 nor 5, so it is printed as a number.",
+      "testCriteria": "The result must be the single entry \"1\".",
+      "patterns": [
+        "boundary-input"
+      ]
+    },
+    {
+      "id": "st-fifteen",
+      "title": "Multiple of 15 takes the combined label",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Testing 15 before 3 and 5 is what makes the combined label appear",
+      "inputExample": "\"15\"",
+      "description": "The test for both divisors must come first, otherwise the Fizz or Buzz label wins.",
+      "testCriteria": "The last entry must read with the combined label, not a single label.",
+      "patterns": [
+        "divisibility-order"
+      ]
+    },
+    {
+      "id": "st-three",
+      "title": "Multiple of 3 only",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single rule",
+      "derivationTrace": "9 is a multiple of 3 but not 5",
+      "inputExample": "\"9\"",
+      "description": "A multiple of 3 alone gets the first label only.",
+      "testCriteria": "The entry must show only the 3 label.",
+      "patterns": [
+        "single-rule"
+      ]
+    },
+    {
+      "id": "st-five",
+      "title": "Multiple of 5 only",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single rule",
+      "derivationTrace": "10 is a multiple of 5 but not 3",
+      "inputExample": "\"10\"",
+      "description": "A multiple of 5 alone gets the second label only.",
+      "testCriteria": "The entry must show only the 5 label.",
+      "patterns": [
+        "single-rule"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2756",
+  "number": "2756",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Consecutive batch sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Last batch",
+    "Single batch",
+    "Zero values",
+    "Batch size"
+  ],
+  "cases": [
+    {
+      "id": "req-short-last-batch",
+      "title": "Last batch is shorter than k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last batch",
+      "derivationTrace": "Requirement: batches are consecutive and the last one may be short",
+      "inputExample": "{\"values\":[4,1,7,2,0],\"k\":2}",
+      "description": "The final group holds fewer than k items when the length is not a multiple of k. The batch sum must still be reported for that short group.",
+      "testCriteria": "The trace must show the final batch containing only the remaining values and its sum being reported.",
+      "patterns": [
+        "chunked-sum",
+        "boundary-batch"
+      ]
+    },
+    {
+      "id": "strat-batch-larger",
+      "title": "Batch size larger than the input",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single batch",
+      "derivationTrace": "Strategy: a batch size larger than the array gives a single partial batch",
+      "inputExample": "{\"values\":[9],\"k\":4}",
+      "description": "With one value and a batch size of four, there is exactly one short batch. It checks that the loop does not require a full batch.",
+      "testCriteria": "The trace must show one batch containing the single value and its sum.",
+      "patterns": [
+        "chunked-sum"
+      ]
+    },
+    {
+      "id": "strat-zeros",
+      "title": "All values are zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero values",
+      "derivationTrace": "Strategy: a sum of zero is a valid output and must not be dropped",
+      "inputExample": "{\"values\":[0,0,0,0],\"k\":3}",
+      "description": "Zeros make every batch sum zero, which is easy to confuse with a missing result. The example checks that zero sums are still reported.",
+      "testCriteria": "The trace must show a sum for each batch, including the zero sums.",
+      "patterns": [
+        "chunked-sum",
+        "zero-value"
+      ]
+    },
+    {
+      "id": "req-k-one",
+      "title": "Batch size of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Batch size",
+      "derivationTrace": "Requirement: k is at least one",
+      "inputExample": "{\"values\":[3,8,2],\"k\":1}",
+      "description": "With k equal to one, each value forms its own batch, so the output mirrors the input. It is the lower limit of the batch size.",
+      "testCriteria": "The trace must show each value processed as a separate batch.",
+      "patterns": [
+        "chunked-sum",
+        "boundary-batch"
+      ]
+    }
+  ]
+}

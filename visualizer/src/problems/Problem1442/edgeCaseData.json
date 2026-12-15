@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1442",
+  "number": "1442",
+  "approaches": [
+    {
+      "id": "brute-triples",
+      "name": "Brute force over triples",
+      "isMain": false
+    },
+    {
+      "id": "prefix-pairs",
+      "name": "Prefix XOR pairs",
+      "isMain": true
+    },
+    {
+      "id": "grouped-prefix",
+      "name": "Grouped prefix values",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Too short",
+    "Equal prefix",
+    "No zero XOR",
+    "Repeated values"
+  ],
+  "cases": [
+    {
+      "id": "req-too-short",
+      "title": "Array too short for a triple",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too short",
+      "derivationTrace": "Requirement: a triple needs two split points, so a one-value array gives no triples",
+      "inputExample": "[5]",
+      "description": "A single value cannot be split into two non-empty ranges.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "prefix-xor"
+      ]
+    },
+    {
+      "id": "req-no-zero-xor",
+      "title": "No segment XORs to zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No zero XOR",
+      "derivationTrace": "Requirement: a valid triple needs a segment whose XOR is zero",
+      "inputExample": "[1,2,4]",
+      "description": "Without a zero-XOR segment, no pair of prefix values can match.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "prefix-xor"
+      ]
+    },
+    {
+      "id": "str-equal-prefix",
+      "title": "Equal prefix values give every triple",
+      "origin": "strategy",
+      "approach": "prefix-pairs",
+      "tag": "Equal prefix",
+      "derivationTrace": "Strategy: equal prefix values mark zero-XOR segments, and each matching pair adds the valid split points",
+      "inputExample": "[2,2,2]",
+      "description": "Matching prefix values create the zero-XOR segments the counting depends on.",
+      "testCriteria": "The count matches a brute-force count over triples.",
+      "patterns": [
+        "prefix-xor",
+        "prefix-pairs"
+      ]
+    },
+    {
+      "id": "str-repeated-values",
+      "title": "Repeated values share prefix groups",
+      "origin": "strategy",
+      "approach": "grouped-prefix",
+      "tag": "Repeated values",
+      "derivationTrace": "Strategy: grouped prefix positions must add their contributions in one pass without double counting",
+      "inputExample": "[1,1,1,1]",
+      "description": "Many equal prefix values stress the grouped count, because each group contributes many valid splits.",
+      "testCriteria": "The grouped count equals the pair-based count.",
+      "patterns": [
+        "prefix-xor",
+        "grouped-count"
+      ]
+    }
+  ]
+}

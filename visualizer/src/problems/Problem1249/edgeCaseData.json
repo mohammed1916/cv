@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1249",
+  "number": "1249",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack of unmatched brackets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Stack",
+    "Unmatched",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-leading-closer",
+      "title": "A closer with nothing to pair is removed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unmatched",
+      "derivationTrace": "Requirement: a closer needs an earlier opener to be valid",
+      "inputExample": "))q",
+      "description": "A closing bracket that appears before any opener can never pair, so it is removed on the spot.",
+      "testCriteria": "Both leading closers are marked, and the letter order of the survivors is unchanged.",
+      "patterns": [
+        "unmatched-closer",
+        "stack-pairing"
+      ]
+    },
+    {
+      "id": "req-trailing-openers",
+      "title": "Openers left waiting at the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: every opener needs a later closer",
+      "inputExample": "(a(b",
+      "description": "Openers that are still waiting when the text ends have no closer, so they are removed.",
+      "testCriteria": "Both openers are marked after the scan finishes, and the letters a and b stay in order.",
+      "patterns": [
+        "unmatched-opener",
+        "stack-pairing"
+      ]
+    },
+    {
+      "id": "str-extra-closer",
+      "title": "A late closer after a matched pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stack",
+      "derivationTrace": "Strategy: the stack pops for each closer that has a waiting opener",
+      "inputExample": "x(y)z)",
+      "description": "The first pair matches on the stack, and the final closer finds the stack empty.",
+      "testCriteria": "The extra closer is the only mark, and the matched pair keeps both brackets.",
+      "patterns": [
+        "stack-pairing",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-nested-with-spare",
+      "title": "Nested pairs with a spare closer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stack",
+      "derivationTrace": "Strategy: inner closers pop the most recent opener first",
+      "inputExample": "((a)b)c)",
+      "description": "Nested openers pop in last-in order, leaving one closer unmatched at the end.",
+      "testCriteria": "Only the spare closer is marked; the nested pairs are kept intact.",
+      "patterns": [
+        "stack-pairing",
+        "nested-brackets"
+      ]
+    }
+  ]
+}

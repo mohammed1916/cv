@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2105",
+  "number": "2105",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers from both ends",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Meeting plant",
+    "Refill",
+    "Capacity"
+  ],
+  "cases": [
+    {
+      "id": "req-odd-meet",
+      "title": "Odd length meets on one plant",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Meeting plant",
+      "derivationTrace": "Requirement: both people reach the same plant when the length is odd",
+      "inputExample": "{\"plants\": [2, 2, 3], \"capacityA\": 3, \"capacityB\": 3}",
+      "description": "The middle plant is reached by both people with equal capacities.",
+      "testCriteria": "The meeting plant is watered once, by whichever person has the fuller can at that moment.",
+      "patterns": [
+        "two-pointers-meet",
+        "capacity-check"
+      ]
+    },
+    {
+      "id": "req-exact-fit",
+      "title": "Cans exactly fit every plant",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Capacity",
+      "derivationTrace": "Requirement: a refill is needed only when the water in hand is below the plant's need",
+      "inputExample": "{\"plants\": [1, 1, 1, 1], \"capacityA\": 1, \"capacityB\": 1}",
+      "description": "Each plant takes exactly the water in the can, so no refill is needed.",
+      "testCriteria": "The refill count must be zero.",
+      "patterns": [
+        "capacity-check",
+        "two-pointers-walk"
+      ]
+    },
+    {
+      "id": "strat-refill-both",
+      "title": "Both people refill near the ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Refill",
+      "derivationTrace": "Strategy: when a can is short on the way, refill it and then water the plant",
+      "inputExample": "{\"plants\": [4, 4, 4, 4], \"capacityA\": 5, \"capacityB\": 5}",
+      "description": "Each person runs short on a later plant and must refill from their own starting capacity.",
+      "testCriteria": "The solver must count refills from both pointers and not double count a plant.",
+      "patterns": [
+        "two-pointers-walk",
+        "refill-count"
+      ]
+    },
+    {
+      "id": "strat-fuller-can",
+      "title": "Meeting plant with unequal cans",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Meeting plant",
+      "derivationTrace": "Strategy: on a tie at the meeting plant the can holding more water waters it",
+      "inputExample": "{\"plants\": [3, 1, 4, 2, 5], \"capacityA\": 5, \"capacityB\": 8}",
+      "description": "The meeting plant is reached with different amounts left in each can.",
+      "testCriteria": "The fuller can decides whether a refill is needed at the meeting plant.",
+      "patterns": [
+        "two-pointers-meet",
+        "capacity-check"
+      ]
+    }
+  ]
+}

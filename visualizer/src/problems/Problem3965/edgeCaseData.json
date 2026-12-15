@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3965",
+  "number": "3965",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Post-order finish time with earliest and latest child finish",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Chain",
+    "Branch"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single task",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the tree may hold only the root, so it is also a leaf",
+      "inputExample": "{\"durations\":[7],\"edges\":[]}",
+      "description": "The root is the only task and finishes after its own duration.",
+      "testCriteria": "The finish time must equal the root duration.",
+      "patterns": [
+        "tree-post-order"
+      ]
+    },
+    {
+      "id": "req-chain",
+      "title": "Chain of tasks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chain",
+      "derivationTrace": "Requirement: a path tree has one child per parent, so earliest and latest coincide",
+      "inputExample": "{\"durations\":[2,3,4],\"edges\":[[0,1],[1,2]]}",
+      "description": "Each parent waits on exactly one child.",
+      "testCriteria": "The finish time must be computed from the bottom of the chain upward.",
+      "patterns": [
+        "tree-post-order",
+        "chain-shape"
+      ]
+    },
+    {
+      "id": "str-branch",
+      "title": "Branch with two children",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Branch",
+      "derivationTrace": "Strategy: a parent uses the earliest and latest child finish, so both children matter",
+      "inputExample": "{\"durations\":[2,5,1,4],\"edges\":[[0,1],[0,2],[2,3]]}",
+      "description": "The root has children that finish at different times.",
+      "testCriteria": "The parent finish must use the earliest and latest child finish values, not the sum.",
+      "patterns": [
+        "tree-post-order",
+        "earliest-latest"
+      ]
+    }
+  ]
+}

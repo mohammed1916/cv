@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3800",
+  "number": "3800",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair mismatches by type",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identical",
+    "Odd count",
+    "Cheap cross swap"
+  ],
+  "cases": [
+    {
+      "id": "req-identical",
+      "title": "Strings are already equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical",
+      "derivationTrace": "Requirement: the cost can be 0 when no index differs",
+      "inputExample": "{\"s\":\"0101\",\"t\":\"0101\",\"flipCost\":4,\"swapCost\":2,\"crossCost\":3}",
+      "description": "No mismatch exists, so the best plan does nothing.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "mismatch-count",
+        "zero-cost"
+      ]
+    },
+    {
+      "id": "req-odd-type",
+      "title": "Only one type of mismatch with an odd count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd count",
+      "derivationTrace": "Requirement: an odd number of same-type mismatches cannot be paired, so one flip is needed",
+      "inputExample": "{\"s\":\"000\",\"t\":\"111\",\"flipCost\":5,\"swapCost\":1,\"crossCost\":1}",
+      "description": "All three mismatches are the same type, so one of them must be fixed by a single flip.",
+      "testCriteria": "The cost must include exactly one lone flip for the leftover mismatch.",
+      "patterns": [
+        "mismatch-count",
+        "parity"
+      ]
+    },
+    {
+      "id": "req-cross-cheap",
+      "title": "Cross swap is the cheapest pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cheap cross swap",
+      "derivationTrace": "Requirement: a cross swap fixes two same-type mismatches at the same index",
+      "inputExample": "{\"s\":\"0011\",\"t\":\"1100\",\"flipCost\":9,\"swapCost\":8,\"crossCost\":1}",
+      "description": "Here the mismatches are of both types and a cross swap is cheap, so the pairing choice matters.",
+      "testCriteria": "The solver must choose the pairing that uses the cheapest combination of the three operations.",
+      "patterns": [
+        "cost-pairing",
+        "min-choice"
+      ]
+    }
+  ]
+}

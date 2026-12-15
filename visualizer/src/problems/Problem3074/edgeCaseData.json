@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3074",
+  "number": "3074",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Largest boxes first until the apples fit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single box",
+    "Exact fit",
+    "Tight capacity"
+  ],
+  "cases": [
+    {
+      "id": "req-single-box",
+      "title": "One box holds all apples",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single box",
+      "derivationTrace": "Requirement: the smallest case is one apple group and one box",
+      "inputExample": "{\"apple\":[3],\"capacity\":[5]}",
+      "description": "Shows that a single box that already covers the need stops the loop at one.",
+      "testCriteria": "The count must be one when the single box holds every apple.",
+      "patterns": [
+        "minimum-size",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-exact-total",
+      "title": "Boxes that exactly match the total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact fit",
+      "derivationTrace": "Requirement: the total must be reached exactly, not exceeded",
+      "inputExample": "{\"apple\":[4,2],\"capacity\":[3,3]}",
+      "description": "Two boxes exactly match the total, so the loop must stop at equality.",
+      "testCriteria": "The loop must stop once the held capacity reaches the total, and the count must match the boxes taken.",
+      "patterns": [
+        "exact-sum",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-largest",
+      "title": "Largest boxes are taken first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tight capacity",
+      "derivationTrace": "Strategy: sort capacities in descending order, then take boxes until the total is held",
+      "inputExample": "{\"apple\":[1,1,1],\"capacity\":[1,4,2,3]}",
+      "description": "The sorted order is what makes the greedy count minimal; an unsorted pick would take more boxes.",
+      "testCriteria": "The trace must show boxes taken in descending capacity order.",
+      "patterns": [
+        "greedy-choice",
+        "sorted-capacity"
+      ]
+    },
+    {
+      "id": "req-unsorted",
+      "title": "Input capacities arrive unsorted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tight capacity",
+      "derivationTrace": "Requirement: capacity order in the input is arbitrary",
+      "inputExample": "{\"apple\":[9],\"capacity\":[2,7,1]}",
+      "description": "The largest box is not first in the input, so the sort must happen before the loop.",
+      "testCriteria": "The solver must not rely on the input order of capacities.",
+      "patterns": [
+        "sorted-capacity",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

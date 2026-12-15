@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2813",
+  "number": "2813",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Top k then swap duplicates for new categories",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Categories",
+    "Ties",
+    "Full"
+  ],
+  "cases": [
+    {
+      "id": "req-all-same-category",
+      "title": "Every item shares one category",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Categories",
+      "derivationTrace": "Requirement: categories range from one to four, so a single category can dominate",
+      "inputExample": "{\"items\":[[5,1],[4,1],[3,1]],\"k\":2}",
+      "description": "Only one category exists, so no swap can ever add a distinct category and the answer is set by the top profits.",
+      "testCriteria": "Solver should keep the top two profits and report distinct count of one.",
+      "patterns": [
+        "single-category",
+        "no-swap"
+      ]
+    },
+    {
+      "id": "req-k-equals-n",
+      "title": "The subsequence is the whole list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full",
+      "derivationTrace": "Requirement: k can equal the number of items, leaving no candidates to swap in",
+      "inputExample": "{\"items\":[[1,1],[2,2]],\"k\":2}",
+      "description": "With no outside items left, the answer is fixed by the full set.",
+      "testCriteria": "Solver should return the full set profit plus distinct squared.",
+      "patterns": [
+        "boundary-k",
+        "no-candidates"
+      ]
+    },
+    {
+      "id": "strat-profit-ties",
+      "title": "Equal profits and a tempting swap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when profits tie, the swap uses the earlier index order and must still raise the distinct count",
+      "inputExample": "{\"items\":[[7,2],[7,2],[7,3],[2,4]],\"k\":2}",
+      "description": "The first two items share a category, so the duplicate should be swapped for a new category only when it helps.",
+      "testCriteria": "Solver should improve elegance by swapping the duplicate for the new category.",
+      "patterns": [
+        "tie-break",
+        "duplicate-swap"
+      ]
+    }
+  ]
+}

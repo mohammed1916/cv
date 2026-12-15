@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3463",
+  "number": "3463",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Repeated neighbour sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shortest Input",
+    "Long Chain",
+    "Zero Digits",
+    "Equal Result"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "All zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Digits",
+      "derivationTrace": "Requirement: zeros stay zero under every sum",
+      "inputExample": "{\"s\":\"000\"}",
+      "description": "Every reduction produces zeros, so the final pair is equal.",
+      "testCriteria": "Answer must be true.",
+      "patterns": [
+        "mod-arithmetic"
+      ]
+    },
+    {
+      "id": "req-shortest",
+      "title": "Shortest legal input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shortest Input",
+      "derivationTrace": "Requirement: the input has at least three digits",
+      "inputExample": "{\"s\":\"123\"}",
+      "description": "One round reduces the input to two digits.",
+      "testCriteria": "Answer must compare the two resulting digits.",
+      "patterns": [
+        "minimal-input",
+        "reduction-round"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "Longest allowed input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long Chain",
+      "derivationTrace": "Requirement: the input has at most twelve digits",
+      "inputExample": "{\"s\":\"123456789012\"}",
+      "description": "Eleven rounds are needed to reach two digits.",
+      "testCriteria": "Answer must match a direct simulation of every round.",
+      "patterns": [
+        "reduction-round"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal final digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Result",
+      "derivationTrace": "Strategy: pairs that sum to a multiple of ten collapse to zero",
+      "inputExample": "{\"s\":\"9090\"}",
+      "description": "Alternating nines and zeros tests whether the modular sums collapse as expected.",
+      "testCriteria": "Answer must reflect exact simulation, not a shortcut.",
+      "patterns": [
+        "mod-arithmetic",
+        "final-compare"
+      ]
+    }
+  ]
+}

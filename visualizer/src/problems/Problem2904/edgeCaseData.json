@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2904",
+  "number": "2904",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with k ones",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No match",
+    "Leading zeros",
+    "Tie break"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "Too few ones means no window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: when the string has fewer than k ones there is no beautiful substring",
+      "inputExample": "{\"s\":\"0000\",\"k\":1}",
+      "description": "The window can never hold the required number of ones.",
+      "testCriteria": "The trace shows the window never reaching the target count and the answer staying empty.",
+      "patterns": [
+        "sliding-window",
+        "no-candidate"
+      ]
+    },
+    {
+      "id": "req-leading-zeros",
+      "title": "Leading zeros are trimmed to the shortest form",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading zeros",
+      "derivationTrace": "Requirement: the shortest candidate starts at its first one, so zeros before it must be dropped",
+      "inputExample": "{\"s\":\"00110\",\"k\":2}",
+      "description": "Each valid window is tightened from the left until its first character is one.",
+      "testCriteria": "The trace shrinks the left edge past leading zeros before recording the candidate.",
+      "patterns": [
+        "sliding-window",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "strat-tie-break",
+      "title": "Equal lengths are broken by the smaller string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie break",
+      "derivationTrace": "Strategy: when two candidates have the same length, keep the one that is lexicographically smaller",
+      "inputExample": "{\"s\":\"1001011\",\"k\":2}",
+      "description": "Several windows of the same length contain two ones, so the comparison rule chooses one.",
+      "testCriteria": "The trace updates the best candidate only when the new one is shorter, or equal in length and smaller in text.",
+      "patterns": [
+        "sliding-window",
+        "lexicographic-tie"
+      ]
+    }
+  ]
+}

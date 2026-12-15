@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2163",
+  "number": "2163",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two heaps with prefix sums and a sweep",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal values",
+    "Minimum length",
+    "Sorted input"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Smallest legal length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: length three, so one value is removed and each side keeps one value",
+      "inputExample": "[9,1,5]",
+      "description": "The shortest input. Each split has exactly one choice per side.",
+      "testCriteria": "The reported difference must reflect the one removal allowed at this length.",
+      "patterns": [
+        "prefix-heap",
+        "sweep-split"
+      ]
+    },
+    {
+      "id": "main-equal",
+      "title": "Equal values across the split",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: when values tie, the heap holds several copies and the removal must take exactly one of each equal value",
+      "inputExample": "[4,4,4,4,4,4]",
+      "description": "All values equal makes every split identical. The heap pops must not double count.",
+      "testCriteria": "Each removal must take one copy at a time, so equal values are not counted twice.",
+      "patterns": [
+        "prefix-heap",
+        "sweep-split"
+      ]
+    },
+    {
+      "id": "main-sorted",
+      "title": "Already sorted input",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted input",
+      "derivationTrace": "Strategy: sorted input makes the prefix and suffix heaps trivially ordered, which checks the sweep bounds",
+      "inputExample": "[1,2,3,4,5,6,7,8,9]",
+      "description": "The split positions must be swept in order and the heap contents must match the sorted prefix.",
+      "testCriteria": "The sweep must check every valid boundary and match a brute-force scan.",
+      "patterns": [
+        "prefix-heap",
+        "sweep-split"
+      ]
+    }
+  ]
+}

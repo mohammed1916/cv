@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem651",
+  "number": "651",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Table of best counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dynamic Programming",
+    "Copy and paste",
+    "Table"
+  ],
+  "cases": [
+    {
+      "id": "req-few-presses",
+      "title": "Short sequence with no paste",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Table",
+      "derivationTrace": "Requirement: with few presses, typing A each time can be the best choice",
+      "inputExample": "3",
+      "description": "For small n, copy and paste does not gain enough, so the answer is just n.",
+      "testCriteria": "The last table cell equals n, showing the default press wins.",
+      "patterns": [
+        "dp-table",
+        "default-move"
+      ]
+    },
+    {
+      "id": "req-paste-wins",
+      "title": "Paste beats typing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Table",
+      "derivationTrace": "Requirement: a copy can pay off once the count grows",
+      "inputExample": "9",
+      "description": "A copy followed by several pastes multiplies the count, which typing one letter at a time cannot match.",
+      "testCriteria": "The solver's answer must be larger than n, and the trace must show a copy at an earlier key.",
+      "patterns": [
+        "dp-table",
+        "copy-paste-block"
+      ]
+    },
+    {
+      "id": "strat-block-end",
+      "title": "The best block ends at an earlier key",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Table",
+      "derivationTrace": "Strategy: a copy block that ends at key j is pasted i − j − 1 times",
+      "inputExample": "11",
+      "description": "The table tries every earlier end point for the copy, so the block boundary is the decision.",
+      "testCriteria": "The solver must compare all valid block ends j ≤ i − 3, as algorithm.js does.",
+      "patterns": [
+        "dp-table",
+        "copy-paste-block"
+      ]
+    }
+  ]
+}

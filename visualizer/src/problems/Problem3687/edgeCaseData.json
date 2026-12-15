@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3687",
+  "number": "3687",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tiered late-fee total",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty List",
+    "Tier Boundary",
+    "Day One",
+    "Max Late",
+    "Mixed Tiers"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "No books",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty List",
+      "derivationTrace": "Requirement: the list may hold zero counts",
+      "inputExample": "[]",
+      "description": "Empty input yields zero total.",
+      "testCriteria": "The trace reports a zero total.",
+      "patterns": [
+        "empty-input"
+      ]
+    },
+    {
+      "id": "str-main-tier-boundary",
+      "title": "Boundary at five days",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tier Boundary",
+      "derivationTrace": "Strategy: the fee rule changes between 5 and 6 late days",
+      "inputExample": "[5,6]",
+      "description": "Tests both sides of the tier boundary.",
+      "testCriteria": "The trace applies the doubled rate at 5 and the tripled rate at 6.",
+      "patterns": [
+        "tier-rule"
+      ]
+    },
+    {
+      "id": "str-main-day-one",
+      "title": "Exactly one late day",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Day One",
+      "derivationTrace": "Strategy: one late day is its own tier",
+      "inputExample": "[1,1]",
+      "description": "Tests the first tier.",
+      "testCriteria": "The trace applies the one-day fee.",
+      "patterns": [
+        "tier-rule"
+      ]
+    },
+    {
+      "id": "req-max-late",
+      "title": "Longest late count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Max Late",
+      "derivationTrace": "Requirement: a count can reach 60",
+      "inputExample": "[60,3,12]",
+      "description": "Upper bound of late days.",
+      "testCriteria": "The trace uses the top tier for the large count.",
+      "patterns": [
+        "bounds"
+      ]
+    },
+    {
+      "id": "str-main-mixed",
+      "title": "Mixed tiers in one list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Tiers",
+      "derivationTrace": "Strategy: the total sums fees from different tiers",
+      "inputExample": "[1,4,5,7,20]",
+      "description": "Several tiers mixed in one run.",
+      "testCriteria": "The trace shows each book added at its own tier.",
+      "patterns": [
+        "running-total"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2976",
+  "number": "2976",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Floyd-Warshall on letters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identity Position",
+    "Unreachable Letter",
+    "Chained Letters",
+    "Cheaper Detour"
+  ],
+  "cases": [
+    {
+      "id": "req-identity",
+      "title": "Source equals target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identity Position",
+      "derivationTrace": "Requirement: source and target can be equal, so the diagonal of the distance table must be zero.",
+      "inputExample": "{\"source\":\"abc\",\"target\":\"abc\",\"original\":[\"a\"],\"changed\":[\"b\"],\"cost\":[5]}",
+      "description": "Every position already matches, so no conversion is needed and the rules must not add cost.",
+      "testCriteria": "The result must come from zero-cost identities, without using any rule.",
+      "patterns": [
+        "identity-cost",
+        "letter-graph"
+      ]
+    },
+    {
+      "id": "req-unreachable",
+      "title": "A letter has no path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable Letter",
+      "derivationTrace": "Requirement: some letter pairs are unreachable, which must map to the sentinel.",
+      "inputExample": "{\"source\":\"ab\",\"target\":\"cb\",\"original\":[\"a\"],\"changed\":[\"b\"],\"cost\":[2]}",
+      "description": "The first position needs a to become c, and no chain of rules reaches c from a.",
+      "testCriteria": "The solver must return the unreachable sentinel, not a partial sum.",
+      "patterns": [
+        "letter-graph",
+        "no-solution"
+      ]
+    },
+    {
+      "id": "str-chain",
+      "title": "Two rules chained through a middle letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chained Letters",
+      "derivationTrace": "Strategy: the relaxation through the middle letter is the only route to the target letter.",
+      "inputExample": "{\"source\":\"x\",\"target\":\"z\",\"original\":[\"x\",\"y\"],\"changed\":[\"y\",\"z\"],\"cost\":[4,1]}",
+      "description": "No direct rule goes from x to z, so the answer must use x to y and then y to z.",
+      "testCriteria": "The Floyd-Warshall step must combine the two rules into one shortest path.",
+      "patterns": [
+        "floyd-warshall",
+        "graph-shortest-path"
+      ]
+    },
+    {
+      "id": "str-detour",
+      "title": "Detour cheaper than the direct rule",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cheaper Detour",
+      "derivationTrace": "Strategy: the table must keep the minimum over both the direct edge and the two-step route.",
+      "inputExample": "{\"source\":\"a\",\"target\":\"c\",\"original\":[\"a\",\"a\",\"b\"],\"changed\":[\"c\",\"b\",\"c\"],\"cost\":[9,2,3]}",
+      "description": "The direct rule from a to c is expensive, but a to b and then b to c is cheaper.",
+      "testCriteria": "The solver must pick the detour cost of five over the direct cost of nine.",
+      "patterns": [
+        "floyd-warshall",
+        "graph-shortest-path"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2358",
+  "number": "2358",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fill group sizes one, two, three in turn",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single student",
+    "Exact triangle",
+    "Leftover",
+    "Repeated grades"
+  ],
+  "cases": [
+    {
+      "id": "req-single-student",
+      "title": "One student forms one group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single student",
+      "derivationTrace": "Requirement: there can be a single entry",
+      "inputExample": "{\"grades\":[5]}",
+      "description": "Original case: the smallest input.",
+      "testCriteria": "The solver must treat the single student as one group.",
+      "patterns": [
+        "greedy-group-sizes"
+      ]
+    },
+    {
+      "id": "str-triangle",
+      "title": "The group sizes fill exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact triangle",
+      "derivationTrace": "Strategy: sizes 1, 2 and 3 total six students, so the groups close exactly",
+      "inputExample": "{\"grades\":[1,1,1,1,1,1]}",
+      "description": "Original case: six entries that match the triangular total.",
+      "testCriteria": "The solver must close whole groups of sizes one, two and three with no leftover.",
+      "patterns": [
+        "greedy-group-sizes",
+        "triangular-sum"
+      ]
+    },
+    {
+      "id": "str-leftover",
+      "title": "Leftover students do not start a valid group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leftover",
+      "derivationTrace": "Strategy: when the next size is larger than the remaining students, the greedy count stops",
+      "inputExample": "{\"grades\":[2,4,6,8,10,12,14,16]}",
+      "description": "Original case: eight students leave a remainder after three groups.",
+      "testCriteria": "The solver must stop before opening a group that cannot be filled.",
+      "patterns": [
+        "greedy-group-sizes",
+        "leftover-handling"
+      ]
+    },
+    {
+      "id": "req-repeated-grades",
+      "title": "Repeated grades do not change the count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated grades",
+      "derivationTrace": "Requirement: grades can repeat, and only the number of students matters for the group count",
+      "inputExample": "{\"grades\":[9,9,9,9]}",
+      "description": "Original case: identical values must not be merged or treated specially.",
+      "testCriteria": "The solver must treat the four entries as four students.",
+      "patterns": [
+        "greedy-group-sizes"
+      ]
+    }
+  ]
+}

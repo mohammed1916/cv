@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2415",
+  "number": "2415",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Swap each odd level inward from both ends",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Two Levels",
+    "Depth Parity",
+    "Deep Tree"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A root alone has no odd level",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: depth zero is even, so a one-node tree must be returned unchanged",
+      "inputExample": "{\"root\":[7]}",
+      "description": "The only level is the root, which is not reversed.",
+      "testCriteria": "The returned values must be the same single value.",
+      "patterns": [
+        "perfect-tree-levels",
+        "no-op"
+      ]
+    },
+    {
+      "id": "str-first-odd-level",
+      "title": "Depth one is reversed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Levels",
+      "derivationTrace": "Strategy: the first odd depth holds indexes 1 and 2, so a single swap is enough",
+      "inputExample": "{\"root\":[2,3,5]}",
+      "description": "Only the two children are swapped, and the root stays fixed.",
+      "testCriteria": "The solver must swap the two children and keep the root value.",
+      "patterns": [
+        "perfect-tree-levels",
+        "pairwise-swap-inward"
+      ]
+    },
+    {
+      "id": "str-depth-parity",
+      "title": "Depth two is left alone",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Depth Parity",
+      "derivationTrace": "Strategy: level depth two is even, so the grandchildren must keep their order",
+      "inputExample": "{\"root\":[0,1,2,3,4,5,6]}",
+      "description": "The middle level is reversed, but the leaves at depth two are not.",
+      "testCriteria": "The leaves must keep their original order while depth one changes.",
+      "patterns": [
+        "perfect-tree-levels",
+        "depth-parity"
+      ]
+    },
+    {
+      "id": "req-deep-perfect-tree",
+      "title": "Four levels with two odd ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Deep Tree",
+      "derivationTrace": "Requirement: a 15-node perfect tree has depths one and three that both need reversal",
+      "inputExample": "{\"root\":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}",
+      "description": "Both odd levels hold several nodes, so each slice must be reversed independently.",
+      "testCriteria": "The solver must reverse depths one and three and keep depths zero and two in place.",
+      "patterns": [
+        "perfect-tree-levels",
+        "pairwise-swap-inward"
+      ]
+    }
+  ]
+}

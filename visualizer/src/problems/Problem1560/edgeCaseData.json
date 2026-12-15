@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1560",
+  "number": "1560",
+  "approaches": [
+    { "id": "main", "name": "Clockwise walk with a wrap-aware range", "isMain": true }
+  ],
+  "tags": ["Single lap", "Wrap around", "Same start and end", "Smallest track"],
+  "cases": [
+    {
+      "id": "req-no-wrap",
+      "title": "A run that does not pass sector n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single lap",
+      "derivationTrace": "Requirement: the answer uses the sectors from start to end when the start is not after the end",
+      "inputExample": "{\"n\":4,\"rounds\":[1,2]}",
+      "description": "The run starts at 1 and ends at 2 without wrapping, so the busiest range is just the sectors between them.",
+      "testCriteria": "The result is 1 and 2, and the range frame uses the non-wrapping branch.",
+      "patterns": ["circular-walk", "range-no-wrap"]
+    },
+    {
+      "id": "strat-wrap",
+      "title": "A run that wraps past sector n",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap around",
+      "derivationTrace": "When the start is after the end, the solver takes 1 through end and start through n",
+      "inputExample": "{\"n\":5,\"rounds\":[3,5,2]}",
+      "description": "The run goes from 3 up to 5, wraps to 1, and ends at 2. The two pieces together cover every sector.",
+      "testCriteria": "The wrap branch is taken and the result includes all five sectors.",
+      "patterns": ["circular-walk", "range-after-wrap"]
+    },
+    {
+      "id": "strat-same-start-end",
+      "title": "Start and end on the same sector",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same start and end",
+      "derivationTrace": "When start equals end the non-wrapping branch returns just that sector",
+      "inputExample": "{\"n\":3,\"rounds\":[2,3,2]}",
+      "description": "The walk leaves the sector and returns to it. The solver's range rule treats the shared start and end as one sector in the answer.",
+      "testCriteria": "The result is the single sector 2, and the walk frame shows the sector 3 being entered.",
+      "patterns": ["circular-walk", "range-no-wrap"]
+    },
+    {
+      "id": "req-two-sectors",
+      "title": "Two sectors with a run back to start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest track",
+      "derivationTrace": "Requirement: n can be 2, so the walk must still behave correctly on the smallest circle",
+      "inputExample": "{\"n\":2,\"rounds\":[1,2,1]}",
+      "description": "On a two-sector track each lap alternates between the sectors, and the run starts and ends on sector 1.",
+      "testCriteria": "The result is 1, and the trace shows the walk entering sector 2 then sector 1.",
+      "patterns": ["circular-walk", "small-circle"]
+    }
+  ]
+}

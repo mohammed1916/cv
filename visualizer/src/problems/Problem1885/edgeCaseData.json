@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1885",
+  "number": "1885",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted differences with two-pointer sweep",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorting",
+    "Two Pointers",
+    "Ties",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "strat-sort-sweep",
+      "title": "Sorted differences let one sweep count pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorting",
+      "derivationTrace": "Strategy: sort the differences, then count pairs with a moving pointer",
+      "inputExample": "{\"first\":[4,1,7],\"second\":[2,6,3]}",
+      "description": "Each index contributes one difference. Sorting those differences turns the pair condition into a sweep where the pointer on the left only moves forward.",
+      "testCriteria": "The solver must count only index pairs with i before j and must not count the same pair twice.",
+      "patterns": [
+        "sorted-differences",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "strat-strict-ties",
+      "title": "Equal differences must not pair with each other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the comparison is strict, so equal values need a skip rule",
+      "inputExample": "{\"first\":[5,5,5],\"second\":[5,5,5]}",
+      "description": "All differences are zero. The strict inequality means no pair should be counted even though every value is equal.",
+      "testCriteria": "The count must be zero, which checks that the sweep does not accept equality.",
+      "patterns": [
+        "strict-comparison",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-negative-diff",
+      "title": "Negative differences still count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorting",
+      "derivationTrace": "Requirement: differences may be negative, so the sorted order is not the same as the input order",
+      "inputExample": "{\"first\":[-3,2,0],\"second\":[1,-4,6]}",
+      "description": "Negative differences sort to the front and still take part in pairings. The visual should show them on the same scale as positive ones.",
+      "testCriteria": "The solver must handle negative values through the sort without changing signs or dropping them.",
+      "patterns": [
+        "sorted-differences"
+      ]
+    },
+    {
+      "id": "req-single-pair",
+      "title": "Exactly two indices form the only pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: with length two there is exactly one pair to test",
+      "inputExample": "{\"first\":[1,9],\"second\":[2,3]}",
+      "description": "The smallest case checks the loop bounds: one pair, one comparison, and no pair with an index compared to itself.",
+      "testCriteria": "The count must come from exactly one comparison, with no index reused.",
+      "patterns": [
+        "boundary-size"
+      ]
+    }
+  ]
+}

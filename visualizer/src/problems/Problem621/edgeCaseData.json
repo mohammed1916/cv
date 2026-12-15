@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem621",
+  "number": "621",
+  "approaches": [
+    { "id": "main", "name": "Frequency skeleton formula", "isMain": true }
+  ],
+  "tags": ["No cooldown", "Tie at the top", "Dense tasks", "Single letter"],
+  "cases": [
+    {
+      "id": "req-no-cooldown",
+      "title": "With no cooldown the answer is the task count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No cooldown",
+      "derivationTrace": "Requirement: n can be zero, so no idle slot is ever needed",
+      "inputExample": "{\"tasks\":[\"A\",\"A\",\"B\"],\"n\":0}",
+      "description": "With n equal to zero, tasks can run back to back, so the schedule is exactly as long as the list.",
+      "testCriteria": "The solver returns the number of tasks.",
+      "patterns": ["formula", "boundary-size"]
+    },
+    {
+      "id": "strat-tie-at-top",
+      "title": "Two letters tied for the most frequent add a final row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie at the top",
+      "derivationTrace": "Strategy: the skeleton must count every letter that reaches maxFreq in the final row",
+      "inputExample": "{\"tasks\":[\"A\",\"A\",\"B\",\"B\"],\"n\":2}",
+      "description": "Both letters appear twice, so the final row needs a slot for each of them.",
+      "testCriteria": "The solver returns the skeleton size with the tie count added, which is longer than the task count.",
+      "patterns": ["formula", "frequency-count"]
+    },
+    {
+      "id": "strat-dense-tasks",
+      "title": "Dense tasks need no idle slots",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dense tasks",
+      "derivationTrace": "Strategy: when the skeleton fits inside the task count, the answer must be the task count",
+      "inputExample": "{\"tasks\":[\"A\",\"B\",\"C\",\"D\",\"A\",\"B\",\"C\",\"D\"],\"n\":1}",
+      "description": "Each letter appears twice and there are enough distinct letters to separate repeats, so no idle slot is needed.",
+      "testCriteria": "The solver returns the length of the task list.",
+      "patterns": ["formula", "greedy-choice"]
+    },
+    {
+      "id": "strat-single-letter",
+      "title": "A single repeated letter sets the full skeleton",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single letter",
+      "derivationTrace": "Strategy: with only one letter, every block is idle-padded by n",
+      "inputExample": "{\"tasks\":[\"Z\",\"Z\",\"Z\"],\"n\":5}",
+      "description": "One letter repeated three times with a long cooldown forces idle slots between every pair of repeats.",
+      "testCriteria": "The solver returns the skeleton size, which is larger than the task count.",
+      "patterns": ["formula", "idle-slots"]
+    }
+  ]
+}

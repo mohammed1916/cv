@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1889",
+  "number": "1889",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted packages, prefix sums, smallest fitting box per supplier",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Fit",
+    "Ties",
+    "Limits",
+    "Choice"
+  ],
+  "cases": [
+    {
+      "id": "req-oversize",
+      "title": "A supplier with no large enough box",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fit",
+      "derivationTrace": "Requirement: each package needs one box at least as large as it",
+      "inputExample": "{\"packages\":[5,6],\"boxes\":[[4],[7,9]]}",
+      "description": "The first supplier cannot hold the largest package at all, so it must be skipped rather than producing a negative or partial answer.",
+      "testCriteria": "The solver must ignore the supplier that cannot fit every package and use the other one.",
+      "patterns": [
+        "feasibility-check",
+        "skip-supplier"
+      ]
+    },
+    {
+      "id": "req-exact",
+      "title": "Exact fits and repeated sizes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: a box equal to a package leaves zero waste, and packages may repeat",
+      "inputExample": "{\"packages\":[3,3,8],\"boxes\":[[3,8],[9]]}",
+      "description": "Repeated package sizes and a box exactly equal to a package size should both count as zero waste for that package.",
+      "testCriteria": "Waste from exact-size boxes must be zero, and repeated packages must each be counted.",
+      "patterns": [
+        "exact-fit",
+        "duplicate-values"
+      ]
+    },
+    {
+      "id": "main-smallest-box",
+      "title": "Smallest fitting box for each package",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Choice",
+      "derivationTrace": "Strategy: after sorting, each package takes the first box size that is at least as large",
+      "inputExample": "{\"packages\":[2,4,7,10],\"boxes\":[[5,12,20],[8,11]]}",
+      "description": "Several boxes per supplier force the binary search for the smallest fitting size, and the prefix sums must split packages across box groups correctly.",
+      "testCriteria": "The waste for each supplier must come from the smallest fitting box per package, not the largest box.",
+      "patterns": [
+        "sorted-prefix-sums",
+        "smallest-fitting-box"
+      ]
+    },
+    {
+      "id": "main-min-supplier",
+      "title": "Choose the best supplier only",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Choice",
+      "derivationTrace": "Strategy: keep the minimum total across suppliers, not a sum",
+      "inputExample": "{\"packages\":[1,1,1,1,1,1],\"boxes\":[[20],[1,2,3,4]]}",
+      "description": "Two suppliers give different totals for identical packages, so the solver must keep the smaller total and not combine them.",
+      "testCriteria": "The answer must match the single smallest supplier total, with no addition across suppliers.",
+      "patterns": [
+        "min-across-suppliers"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2178",
+  "number": "2178",
+  "approaches": [
+    { "id": "main", "name": "Smallest even parts first with remainder absorbed", "isMain": true }
+  ],
+  "tags": ["Odd Total", "Single Part", "Exact Triangle", "Remainder"],
+  "cases": [
+    {
+      "id": "req-odd-total",
+      "title": "An odd total cannot be split into even parts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd Total",
+      "derivationTrace": "Requirement: every part is even, so their sum must be even",
+      "inputExample": "7",
+      "description": "No set of positive even numbers sums to an odd total, so the answer is an empty split.",
+      "testCriteria": "The solver must report that no split exists and the trace must show the parity check failing.",
+      "patterns": ["parity-check", "no-solution"]
+    },
+    {
+      "id": "req-single-part",
+      "title": "The smallest even total is one part",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Part",
+      "derivationTrace": "Requirement: the smallest positive even number is two, so a total of two can only be one part",
+      "inputExample": "2",
+      "description": "Two is itself a positive even number, so no further splitting is possible.",
+      "testCriteria": "The result must be a single part equal to the total, and the trace must show the loop ending immediately.",
+      "patterns": ["greedy-choice", "single-part"]
+    },
+    {
+      "id": "strat-exact-triangle",
+      "title": "A total equal to 2 plus 4 plus 6 plus 8 plus 10",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Triangle",
+      "derivationTrace": "Strategy: taking the smallest even parts in order, the remainder reaches zero exactly at the last part",
+      "inputExample": "30",
+      "description": "The running sums of consecutive even numbers hit this total exactly, so no adjustment to the last part is needed.",
+      "testCriteria": "The trace must show each part added in increasing order and the remaining amount reaching zero without an adjustment step.",
+      "patterns": ["greedy-choice", "arithmetic-progression"]
+    },
+    {
+      "id": "strat-remainder",
+      "title": "The leftover amount is merged into the last part",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder",
+      "derivationTrace": "Strategy: when the leftover is smaller than the next even part, it must be added to the final part to keep all parts distinct",
+      "inputExample": "14",
+      "description": "Taking two and four leaves eight, which is not a new distinct even part, so the leftover is absorbed by the largest part.",
+      "testCriteria": "The trace must show the leftover added to the last part and the final parts still distinct and even.",
+      "patterns": ["greedy-choice", "remainder-absorption"]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3947",
+  "number": "3947",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Budgeted DP over types with multiplicity",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Budget",
+    "Single Type",
+    "Equal Types"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Budget",
+      "derivationTrace": "Requirement: budget can be 0",
+      "inputExample": "{\"budget\":0,\"types\":[[1,1]]}",
+      "description": "Without budget nothing can be bought, so the answer must be zero.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "knapsack"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single type",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Type",
+      "derivationTrace": "Requirement: types can have one entry",
+      "inputExample": "{\"budget\":4,\"types\":[[2,3]]}",
+      "description": "With one type, only the copies of that one type are available, which tests the repeat rule.",
+      "testCriteria": "The answer must reflect only one type.",
+      "patterns": [
+        "knapsack",
+        "multiplicity"
+      ]
+    },
+    {
+      "id": "str-equal",
+      "title": "Two equal types",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Types",
+      "derivationTrace": "Strategy: duplicate factors change the copy counts",
+      "inputExample": "{\"budget\":30,\"types\":[[9,12],[9,12]]}",
+      "description": "Two identical types share their factor, so the count of related copies must be counted carefully.",
+      "testCriteria": "The answer must follow the copy rule for equal factors.",
+      "patterns": [
+        "knapsack",
+        "multiplicity"
+      ]
+    }
+  ]
+}

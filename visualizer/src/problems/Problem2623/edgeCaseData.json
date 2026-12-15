@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2623",
+  "number": "2623",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cache keyed by JSON of arguments",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No arguments",
+    "Repeats",
+    "Argument order"
+  ],
+  "cases": [
+    {
+      "id": "req-no-args",
+      "title": "Call with no arguments",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No arguments",
+      "derivationTrace": "Requirement: an empty argument list is still a valid key",
+      "inputExample": "{\"calls\":[[]]}",
+      "description": "The key for no arguments must be stored and reused.",
+      "testCriteria": "The visual must show a single cached entry.",
+      "patterns": [
+        "memo-key"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Repeated argument list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: the same argument list must return the stored value without another call",
+      "inputExample": "{\"calls\":[[2,3],[2,3],[3,2]]}",
+      "description": "The second identical call is a cache hit, and a different order is a miss.",
+      "testCriteria": "The visual must show a hit and a miss.",
+      "patterns": [
+        "memo-hit-miss"
+      ]
+    },
+    {
+      "id": "str-argument-order",
+      "title": "Same numbers in another order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Argument order",
+      "derivationTrace": "Strategy: the key depends on argument order, so reversed arguments do not share an entry",
+      "inputExample": "{\"calls\":[[1,2],[2,1]]}",
+      "description": "Keys are built from the full argument list in order.",
+      "testCriteria": "The solver must show two separate cache entries.",
+      "patterns": [
+        "memo-key",
+        "key-order"
+      ]
+    }
+  ]
+}

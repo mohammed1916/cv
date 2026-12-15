@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1346",
+  "number": "1346",
+  "approaches": [
+    { "id": "main", "name": "Seen set with double and half lookups", "isMain": true }
+  ],
+  "tags": ["Zero", "Order", "Negatives", "No Match"],
+  "cases": [
+    {
+      "id": "req-zero-pair",
+      "title": "Two zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: two distinct positions may both hold zero, and zero is double of zero",
+      "inputExample": "[0,0]",
+      "description": "The two positions are different even though the values are the same, so zero is its own double.",
+      "testCriteria": "The result is true.",
+      "patterns": ["duplicate-values", "seen-set"]
+    },
+    {
+      "id": "req-no-pair",
+      "title": "Two values with no double relation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Match",
+      "derivationTrace": "Requirement: the answer can be false, so the scan must finish without a match",
+      "inputExample": "[5,7,3]",
+      "description": "None of the values is twice another value in the array.",
+      "testCriteria": "The result is false after all three values are checked.",
+      "patterns": ["seen-set", "full-scan"]
+    },
+    {
+      "id": "strategy-half-after-double",
+      "title": "Half appears after its double",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: each value checks both its double and its half against values already seen, so a pair can be found in either order",
+      "inputExample": "[8,4]",
+      "description": "Eight comes first, so the match is found when four looks back for its double.",
+      "testCriteria": "The result is true.",
+      "patterns": ["seen-set", "two-way-lookup"]
+    },
+    {
+      "id": "strategy-negative-half",
+      "title": "Negative values with a half relation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Strategy: the even check must work for negative values as well, so the half of minus two is minus one",
+      "inputExample": "[-2,-1]",
+      "description": "Minus one is the half of minus two, and the even test must accept it.",
+      "testCriteria": "The result is true.",
+      "patterns": ["seen-set", "negative-keys"]
+    }
+  ]
+}

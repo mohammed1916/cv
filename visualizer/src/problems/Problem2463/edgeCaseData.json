@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2463",
+  "number": "2463",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort robots and factories, then DP over assigned robots",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact capacity",
+    "Zero distance",
+    "Two factories",
+    "Same position"
+  ],
+  "cases": [
+    {
+      "id": "req-exact-capacity",
+      "title": "Capacity equals the robot count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact capacity",
+      "derivationTrace": "Requirement: the total factory limit must cover all robots; equality is allowed",
+      "inputExample": "{\"robot\":[0,4],\"factory\":[[-2,1],[3,1]]}",
+      "description": "Each factory takes exactly one robot, so every robot must be assigned.",
+      "testCriteria": "The solver should not reject a feasible equal-capacity case.",
+      "patterns": [
+        "sorted-dp",
+        "capacity-limit"
+      ]
+    },
+    {
+      "id": "req-robot-on-factory",
+      "title": "A robot already at a factory costs nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero distance",
+      "derivationTrace": "Requirement: distance is absolute difference, so a robot on the factory adds zero",
+      "inputExample": "{\"robot\":[0,6],\"factory\":[[0,1],[6,1]]}",
+      "description": "Both robots sit on factories; the answer should reflect no travel.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "sorted-dp",
+        "distance-cost"
+      ]
+    },
+    {
+      "id": "strat-same-position",
+      "title": "Two factories at the same position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same position",
+      "derivationTrace": "Strategy: sorting and block assignment must work when factory positions tie",
+      "inputExample": "{\"robot\":[2,2,5],\"factory\":[[2,1],[2,2]]}",
+      "description": "Equal factory positions can take different blocks of robots; the DP must still consider each one.",
+      "testCriteria": "The total distance must match the solver’s block assignment.",
+      "patterns": [
+        "sorted-dp",
+        "block-assignment"
+      ]
+    }
+  ]
+}

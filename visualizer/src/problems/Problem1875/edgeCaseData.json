@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1875",
+  "number": "1875",
+  "approaches": [
+    {
+      "id": "group-dense-rank",
+      "name": "Group duplicate salaries and dense-rank them",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Grouping",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "req-no-duplicates",
+      "title": "No salary is shared",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: a salary must appear at least twice to form a team",
+      "inputExample": "{\"Employees\":[{\"employee_id\":4,\"name\":\"Ada\",\"salary\":300},{\"employee_id\":9,\"name\":\"Bo\",\"salary\":500}]}",
+      "description": "When every salary is unique, the grouped result has no rows at all.",
+      "testCriteria": "The output must be empty rather than listing singletons.",
+      "patterns": [
+        "group-filter",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "req-team-order",
+      "title": "Team numbers follow salary, not first appearance",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Grouping",
+      "derivationTrace": "Requirement: team_id is the dense rank of the shared salary",
+      "inputExample": "{\"Employees\":[{\"employee_id\":7,\"name\":\"Cy\",\"salary\":900},{\"employee_id\":2,\"name\":\"Di\",\"salary\":400},{\"employee_id\":5,\"name\":\"Ed\",\"salary\":900},{\"employee_id\":3,\"name\":\"Fa\",\"salary\":400}]}",
+      "description": "The higher salary appears first in the table, but the lower salary must receive the smaller team number.",
+      "testCriteria": "Team numbers must be assigned by ascending salary, and the rows must then be ordered by team and employee id.",
+      "patterns": [
+        "dense-rank",
+        "sort-by-group"
+      ]
+    },
+    {
+      "id": "str-three-in-group",
+      "title": "Three rows share one salary",
+      "origin": "strategy",
+      "approach": "group-dense-rank",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: count rows per salary, keep groups with count above one, then join back to the rows",
+      "inputExample": "{\"Employees\":[{\"employee_id\":30,\"name\":\"Gia\",\"salary\":250},{\"employee_id\":11,\"name\":\"Hal\",\"salary\":250},{\"employee_id\":21,\"name\":\"Ivy\",\"salary\":250},{\"employee_id\":4,\"name\":\"Jo\",\"salary\":100}]}",
+      "description": "A group larger than two must return every member, not only one representative per salary.",
+      "testCriteria": "All three shared rows appear with the same team number, ordered by employee id, and the singleton is excluded.",
+      "patterns": [
+        "group-count",
+        "join-back"
+      ]
+    },
+    {
+      "id": "str-single-row",
+      "title": "A single employee",
+      "origin": "strategy",
+      "approach": "group-dense-rank",
+      "tag": "Empty",
+      "derivationTrace": "Strategy: a lone row has a count of one, so the filter must remove it",
+      "inputExample": "{\"Employees\":[{\"employee_id\":1,\"name\":\"Kit\",\"salary\":1}]}",
+      "description": "The smallest table still has to pass through the count filter, so the solution must not assume at least one shared group.",
+      "testCriteria": "The result must be empty and the solver must not raise an error on a one-row table.",
+      "patterns": [
+        "group-filter",
+        "empty-result"
+      ]
+    }
+  ]
+}

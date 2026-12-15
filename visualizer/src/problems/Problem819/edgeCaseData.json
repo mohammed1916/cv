@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem819",
+  "number": "819",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Normalise and count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Case",
+    "Banned",
+    "Punctuation"
+  ],
+  "cases": [
+    {
+      "id": "req-case-and-punct",
+      "title": "Case and punctuation are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Case",
+      "derivationTrace": "Requirement: words are compared in lowercase with punctuation stripped",
+      "inputExample": "{\"paragraph\":\"Red fish; red FISH? red.\",\"banned\":[\"fish\"]}",
+      "description": "Capitalisation and punctuation must not split one word into several.",
+      "testCriteria": "The answer must be red.",
+      "patterns": [
+        "normalise-tokens",
+        "case-fold"
+      ]
+    },
+    {
+      "id": "req-punctuation-separators",
+      "title": "Punctuation separates words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Punctuation",
+      "derivationTrace": "Requirement: punctuation such as hyphens separates words",
+      "inputExample": "{\"paragraph\":\"rock-paper-rock\",\"banned\":[\"paper\"]}",
+      "description": "Hyphens split the text into separate tokens.",
+      "testCriteria": "The answer must be rock.",
+      "patterns": [
+        "normalise-tokens",
+        "punctuation-split"
+      ]
+    },
+    {
+      "id": "str-banned-skip",
+      "title": "Banned words are skipped before counting",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Banned",
+      "derivationTrace": "Strategy: drop banned tokens before tallying the frequencies",
+      "inputExample": "{\"paragraph\":\"a a a b b\",\"banned\":[\"a\"]}",
+      "description": "The most frequent token is banned, so the next one wins.",
+      "testCriteria": "The answer must be b.",
+      "patterns": [
+        "frequency-count",
+        "banned-filter"
+      ]
+    },
+    {
+      "id": "req-single-free-word",
+      "title": "Only one allowed word remains",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Banned",
+      "derivationTrace": "Requirement: at least one word must not be banned",
+      "inputExample": "{\"paragraph\":\"Ink ink ink, pen.\",\"banned\":[\"ink\"]}",
+      "description": "Every repeat is banned, leaving the one free word.",
+      "testCriteria": "The answer must be pen.",
+      "patterns": [
+        "frequency-count",
+        "banned-filter"
+      ]
+    }
+  ]
+}

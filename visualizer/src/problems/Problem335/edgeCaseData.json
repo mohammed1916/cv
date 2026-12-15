@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem335",
+  "number": "335",
+  "approaches": [
+    { "id": "main", "name": "Three local crossing patterns", "isMain": true }
+  ],
+  "tags": ["Short path", "Touching", "Spiral"],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Two moves cannot cross",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short path",
+      "derivationTrace": "Requirement: a crossing needs at least four segments before a new one can meet an earlier one",
+      "inputExample": "[2,1]",
+      "description": "Two short moves form an open path, so no earlier segment can be met.",
+      "testCriteria": "The solver returns false.",
+      "patterns": ["base-case", "local-crossing-check"]
+    },
+    {
+      "id": "req-touch-start",
+      "title": "A square that returns to its start touches the path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching",
+      "derivationTrace": "Requirement: touching an earlier segment counts as crossing, so the closing move must be checked",
+      "inputExample": "[2,2,2,2]",
+      "description": "The fourth move ends exactly on the starting point, which is a boundary case for the test.",
+      "testCriteria": "The solver returns true, and the trace names the case where the fourth move meets the first.",
+      "patterns": ["local-crossing-check", "boundary-touch"]
+    },
+    {
+      "id": "strat-spiral-out",
+      "title": "A growing spiral never crosses itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spiral",
+      "derivationTrace": "Strategy: each move is longer than the one three or more steps back, so none of the three patterns fire",
+      "inputExample": "[1,2,3,4,5,6]",
+      "description": "The path spirals outward, so each new segment passes outside every earlier one.",
+      "testCriteria": "The solver returns false, and no pattern case is reported.",
+      "patterns": ["spiral-outward", "local-crossing-check"]
+    }
+  ]
+}

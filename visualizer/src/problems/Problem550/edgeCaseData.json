@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem550",
+  "number": "550",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "First-day retention check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Database",
+    "Dates",
+    "First Login",
+    "Missed Return",
+    "Rounding",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "strat-first-login",
+      "title": "Only the first login anchors the check",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First Login",
+      "derivationTrace": "Strategy: isolate each player's first date before looking at later logins",
+      "inputExample": "{\"activity\":[{\"player\":1,\"day\":\"2026-03-01\"},{\"player\":1,\"day\":\"2026-03-02\"},{\"player\":2,\"day\":\"2026-03-05\"}]}",
+      "description": "The first login is the anchor, and later logins are compared only with it.",
+      "testCriteria": "Each player is assigned one anchor date before any comparison is drawn.",
+      "patterns": [
+        "first-date-anchor"
+      ]
+    },
+    {
+      "id": "strat-leap-boundary",
+      "title": "Next day crosses a leap-day month boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dates",
+      "derivationTrace": "Strategy: the next calendar day is computed from the calendar, not by adding to the day number",
+      "inputExample": "{\"activity\":[{\"player\":4,\"day\":\"2028-02-29\"},{\"player\":4,\"day\":\"2028-03-01\"}]}",
+      "description": "The day after the leap day is the first of the following month.",
+      "testCriteria": "The visual counts the March date as the next calendar day after the anchor.",
+      "patterns": [
+        "calendar-arithmetic"
+      ]
+    },
+    {
+      "id": "strat-missed-return",
+      "title": "Later sessions after a missed day do not count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missed Return",
+      "derivationTrace": "Strategy: only the exact next day qualifies",
+      "inputExample": "{\"activity\":[{\"player\":5,\"day\":\"2026-06-01\"},{\"player\":5,\"day\":\"2026-06-03\"},{\"player\":5,\"day\":\"2026-06-04\"}]}",
+      "description": "The two-day gap means the player missed the required return, and later consecutive days do not repair it.",
+      "testCriteria": "The player is not counted as retained.",
+      "patterns": [
+        "exact-next-day"
+      ]
+    },
+    {
+      "id": "req-rounding",
+      "title": "Share needs the stated precision",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rounding",
+      "derivationTrace": "Requirement: the result is a fraction rounded to the stated precision",
+      "inputExample": "{\"activity\":[{\"player\":1,\"day\":\"2026-04-01\"},{\"player\":1,\"day\":\"2026-04-02\"},{\"player\":2,\"day\":\"2026-04-01\"},{\"player\":3,\"day\":\"2026-04-01\"}]}",
+      "description": "Retained players are divided by all players, and the quotient must be rounded.",
+      "testCriteria": "Check that the numerator is the retained count, the denominator is the player count, and rounding follows the required precision.",
+      "patterns": [
+        "rounded-ratio"
+      ]
+    },
+    {
+      "id": "req-no-players",
+      "title": "No players",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the division must not run with zero players",
+      "inputExample": "{\"activity\":[]}",
+      "description": "A ratio over an empty set is undefined and must be handled explicitly.",
+      "testCriteria": "The visual avoids a division by zero and shows the empty-set outcome defined by the query rules.",
+      "patterns": [
+        "empty-denominator"
+      ]
+    }
+  ]
+}

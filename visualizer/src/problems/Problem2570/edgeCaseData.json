@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2570",
+  "number": "2570",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-pointer merge by id",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Disjoint",
+    "Shared",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-disjoint",
+      "title": "Two lists with no common id",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint",
+      "derivationTrace": "Requirement: Two lists with no common id",
+      "inputExample": "{\"nums1\":[[1,3],[4,5]],\"nums2\":[[2,9],[6,1]]}",
+      "description": "Both lists are sorted by id but share nothing, so the result is every pair from both lists in id order.",
+      "testCriteria": "The merged list must keep all four ids in sorted order with values unchanged.",
+      "patterns": [
+        "merge-sorted",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-shared",
+      "title": "Shared ids are summed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared",
+      "derivationTrace": "Requirement: Shared ids are summed",
+      "inputExample": "{\"nums1\":[[2,10],[5,1]],\"nums2\":[[2,4],[5,6],[9,3]]}",
+      "description": "Ids 2 and 5 appear in both lists, so their values add; id 9 comes only from the second list.",
+      "testCriteria": "Ids 2 and 5 must carry sums 14 and 7, and id 9 must pass through unchanged.",
+      "patterns": [
+        "merge-sorted",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "strat-big-sum",
+      "title": "A summed value above the single-list cap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared",
+      "derivationTrace": "Strategy: A summed value above the single-list cap",
+      "inputExample": "{\"nums1\":[[3,100]],\"nums2\":[[3,100]]}",
+      "description": "The two-pointer merge adds the values, so the total can exceed 100 even though each input value is at most 100.",
+      "testCriteria": "The output value for id 3 must equal the sum of the two inputs, not be clipped to the input range.",
+      "patterns": [
+        "merge-sorted",
+        "value-addition"
+      ]
+    },
+    {
+      "id": "strat-id-bounds",
+      "title": "Ids at the smallest and largest allowed values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: Ids at the smallest and largest allowed values",
+      "inputExample": "{\"nums1\":[[1,1],[10,1]],\"nums2\":[[10,1]]}",
+      "description": "Ids 1 and 10 are the ends of the allowed range, so the pointer logic must handle both ends.",
+      "testCriteria": "The id 10 entries must combine into one entry and id 1 must stay first.",
+      "patterns": [
+        "merge-sorted",
+        "two-pointers"
+      ]
+    }
+  ]
+}

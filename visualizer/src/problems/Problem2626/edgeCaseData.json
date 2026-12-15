@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2626",
+  "number": "2626",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left fold with a reducer map",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty input",
+    "Squares",
+    "Negative start"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-input",
+      "title": "Empty input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty input",
+      "derivationTrace": "Requirement: an empty list returns the initial value",
+      "inputExample": "{\"nums\":[],\"init\":4,\"fn\":\"sum\"}",
+      "description": "With no elements, the fold never runs.",
+      "testCriteria": "The visual must show the initial value returned.",
+      "patterns": [
+        "fold-accumulate"
+      ]
+    },
+    {
+      "id": "str-square-sum",
+      "title": "Squares reducer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Squares",
+      "derivationTrace": "Strategy: the reducer receives the accumulator and each element in order",
+      "inputExample": "{\"nums\":[-3,2],\"init\":0,\"fn\":\"squareSum\"}",
+      "description": "The accumulator adds the square of each element, so signs disappear.",
+      "testCriteria": "The solver must show each accumulator step.",
+      "patterns": [
+        "fold-accumulate",
+        "reducer-map"
+      ]
+    },
+    {
+      "id": "str-negative-start",
+      "title": "Negative starting value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative start",
+      "derivationTrace": "Strategy: the initial value seeds the first step, including when it is negative",
+      "inputExample": "{\"nums\":[1,-1,1],\"init\":-2,\"fn\":\"sum\"}",
+      "description": "The fold starts from the given negative value and adds each element.",
+      "testCriteria": "The solver must show the running total from the negative start.",
+      "patterns": [
+        "fold-accumulate"
+      ]
+    }
+  ]
+}

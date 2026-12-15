@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1600",
+  "number": "1600",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Preorder walk skipping the dead",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dead king",
+    "Birth order",
+    "Dead subtree",
+    "Repeated order"
+  ],
+  "cases": [
+    {
+      "id": "req-dead-king",
+      "title": "The king has died",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dead king",
+      "derivationTrace": "Requirement: the king is not returned once he has died",
+      "inputExample": "{\"king\":\"ana\",\"operations\":[[\"death\",\"ana\"],[\"order\"]]}",
+      "description": "With the king dead and no children, the inheritance list is empty.",
+      "testCriteria": "The order must be empty.",
+      "patterns": [
+        "tree-preorder",
+        "alive-filter"
+      ]
+    },
+    {
+      "id": "strat-birth-order",
+      "title": "Children stay in birth order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Birth order",
+      "derivationTrace": "Strategy: each parent keeps children in the order they were added",
+      "inputExample": "{\"king\":\"ana\",\"operations\":[[\"birth\",\"ana\",\"bo\"],[\"birth\",\"ana\",\"cy\"],[\"birth\",\"bo\",\"di\"],[\"order\"]]}",
+      "description": "The walk must visit the first child and its descendants before the second child.",
+      "testCriteria": "The order must follow the birth sequence at each level.",
+      "patterns": [
+        "tree-preorder",
+        "ordered-children"
+      ]
+    },
+    {
+      "id": "strat-dead-subtree",
+      "title": "Dead parent with living child",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dead subtree",
+      "derivationTrace": "Strategy: a dead node is skipped in the output, but its living descendants still inherit",
+      "inputExample": "{\"king\":\"ana\",\"operations\":[[\"birth\",\"ana\",\"bo\"],[\"birth\",\"bo\",\"di\"],[\"death\",\"bo\"],[\"order\"]]}",
+      "description": "Bo is dead, yet Di is alive and must still appear after Ana.",
+      "testCriteria": "The result must omit Bo and include Di.",
+      "patterns": [
+        "tree-preorder",
+        "alive-filter"
+      ]
+    },
+    {
+      "id": "strat-repeat-query",
+      "title": "Order queried after a change",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated order",
+      "derivationTrace": "Strategy: the walk must reflect the current state each time it runs",
+      "inputExample": "{\"king\":\"ana\",\"operations\":[[\"birth\",\"ana\",\"bo\"],[\"order\"],[\"death\",\"bo\"],[\"order\"]]}",
+      "description": "The first query includes Bo, the second excludes him.",
+      "testCriteria": "Each order call must reflect the changes made before it.",
+      "patterns": [
+        "tree-preorder",
+        "alive-filter"
+      ]
+    }
+  ]
+}

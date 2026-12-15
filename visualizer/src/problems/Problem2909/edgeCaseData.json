@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2909",
+  "number": "2909",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left minimum with suffix minimum per peak",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Peak Choice",
+    "No Triplet",
+    "Equal Values"
+  ],
+  "cases": [
+    {
+      "id": "req-no-peak",
+      "title": "A monotone run has no peak",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Triplet",
+      "derivationTrace": "Requirement: the middle value must exceed both outer values, so a strictly falling run offers no middle",
+      "inputExample": "{\"nums\":[9,7,4,2]}",
+      "description": "Every index has nothing smaller on its left, so no index can serve as a peak with a valid left partner.",
+      "testCriteria": "The solver reports that no triplet exists and no peak index is marked as valid.",
+      "patterns": [
+        "peak-scan",
+        "no-solution-check"
+      ]
+    },
+    {
+      "id": "str-equal-neighbour",
+      "title": "Equal values are not a mountain step",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Values",
+      "derivationTrace": "Strategy: the left and right conditions use strict comparisons, so a value equal to the peak must be rejected on either side",
+      "inputExample": "{\"nums\":[2,5,5,3,1]}",
+      "description": "The second value equals the peak, so it cannot be the right partner for that peak, while a later smaller value still can.",
+      "testCriteria": "The trace skips index 2 as a right partner and uses index 3 for the chosen triplet.",
+      "patterns": [
+        "strict-comparison",
+        "prefix-suffix-minimum"
+      ]
+    },
+    {
+      "id": "str-peak-choice",
+      "title": "Several peaks compete for the minimum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Peak Choice",
+      "derivationTrace": "Strategy: each index is tried as the peak, so the answer must compare the sums across different peaks",
+      "inputExample": "{\"nums\":[6,3,8,4,9,2,7]}",
+      "description": "Peaks 8 and 9 both have valid triplets, and the cheapest sum comes from a peak that is not the largest value.",
+      "testCriteria": "The solver compares at least two peak candidates and keeps the smallest total.",
+      "patterns": [
+        "prefix-suffix-minimum",
+        "peak-enumeration"
+      ]
+    }
+  ]
+}

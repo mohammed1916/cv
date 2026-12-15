@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1700",
+  "number": "1700",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count preferences then drain sandwiches",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All match",
+    "Nobody wants top",
+    "Mixed queue",
+    "Last sandwich"
+  ],
+  "cases": [
+    {
+      "id": "req-all-match",
+      "title": "Every student wants the top sandwich",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All match",
+      "derivationTrace": "Requirement: every student wants the top sandwich",
+      "inputExample": "{\"students\":[1,1,1],\"sandwiches\":[1,1,1]}",
+      "description": "When preferences match the stack exactly, nobody is left unable to eat.",
+      "testCriteria": "The answer must show zero students left.",
+      "patterns": [
+        "count-preferences"
+      ]
+    },
+    {
+      "id": "req-top-blocks",
+      "title": "Top sandwich nobody wants",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nobody wants top",
+      "derivationTrace": "Requirement: top sandwich nobody wants",
+      "inputExample": "{\"students\":[0,1],\"sandwiches\":[1,0]}",
+      "description": "If no student wants the top sandwich, the process stops at once.",
+      "testCriteria": "The visual must show no sandwich taken and everyone left.",
+      "patterns": [
+        "count-preferences"
+      ]
+    },
+    {
+      "id": "strategy-mixed-queue",
+      "title": "Rotation of a mixed queue",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed queue",
+      "derivationTrace": "Strategy: rotation of a mixed queue",
+      "inputExample": "{\"students\":[1,1,0,0],\"sandwiches\":[0,1,1,0]}",
+      "description": "The counts must drop as sandwiches are taken, and the solver must stop at the first sandwich with no taker.",
+      "testCriteria": "The trace must show the count for each type dropping as sandwiches are removed.",
+      "patterns": [
+        "count-preferences",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strategy-last-sandwich",
+      "title": "Only the last sandwich is unmatched",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last sandwich",
+      "derivationTrace": "Strategy: only the last sandwich is unmatched",
+      "inputExample": "{\"students\":[1,0,0],\"sandwiches\":[0,0,1]}",
+      "description": "The stop must happen exactly at the final sandwich, so the test checks the last count update.",
+      "testCriteria": "The answer must match the remaining count after the final sandwich fails.",
+      "patterns": [
+        "count-preferences"
+      ]
+    },
+    {
+      "id": "req-single-student",
+      "title": "Single student with no match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nobody wants top",
+      "derivationTrace": "Requirement: single student with no match",
+      "inputExample": "{\"students\":[0],\"sandwiches\":[1]}",
+      "description": "A single student and sandwich that do not match leaves one student unable to eat.",
+      "testCriteria": "The answer must show one student left.",
+      "patterns": [
+        "count-preferences"
+      ]
+    }
+  ]
+}

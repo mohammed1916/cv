@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1498",
+  "number": "1498",
+  "approaches": [
+    {
+      "id": "brute",
+      "name": "Brute force over subsets",
+      "isMain": false
+    },
+    {
+      "id": "pairs",
+      "name": "Every pair of ends",
+      "isMain": false
+    },
+    {
+      "id": "two-pointers",
+      "name": "Sort and two pointers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Duplicates",
+    "No valid subset",
+    "Many ties"
+  ],
+  "cases": [
+    {
+      "id": "str-single",
+      "title": "A single value counts only when doubled fits",
+      "origin": "strategy",
+      "approach": "brute",
+      "tag": "Single element",
+      "derivationTrace": "A one-element subset has min and max equal, so its test is twice the value",
+      "inputExample": "{\"nums\":[2,5],\"target\":4}",
+      "description": "Only the 2 fits, because 2 + 2 is within the target and 5 + 5 is not.",
+      "testCriteria": "Returns 1.",
+      "patterns": [
+        "subset-enumeration",
+        "min-max-test"
+      ]
+    },
+    {
+      "id": "req-dup",
+      "title": "Duplicate values are distinct elements",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: subsets are chosen by position, so equal values each count",
+      "inputExample": "{\"nums\":[2,2],\"target\":4}",
+      "description": "Each 2 is its own subset, and the pair of 2s is also valid.",
+      "testCriteria": "Returns 3.",
+      "patterns": [
+        "two-pointers",
+        "position-distinct"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No subset fits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No valid subset",
+      "derivationTrace": "Requirement: the answer can be zero when the smallest value already breaks the limit",
+      "inputExample": "{\"nums\":[7,8],\"target\":5}",
+      "description": "Every subset has a minimum plus maximum above 5.",
+      "testCriteria": "Returns 0.",
+      "patterns": [
+        "two-pointers",
+        "empty-answer"
+      ]
+    },
+    {
+      "id": "str-ties",
+      "title": "Many equal values and powers of two",
+      "origin": "strategy",
+      "approach": "two-pointers",
+      "tag": "Many ties",
+      "derivationTrace": "After sorting, the count for each smallest value uses powers of two over the valid largest positions",
+      "inputExample": "{\"nums\":[1,1,1],\"target\":2}",
+      "description": "Subsets of size one, two and three all pass; equal values multiply the count.",
+      "testCriteria": "Returns the total count of valid subsets, modulo the solver's constant.",
+      "patterns": [
+        "two-pointers",
+        "powers-of-two"
+      ]
+    }
+  ]
+}

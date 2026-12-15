@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1183",
+  "number": "1183",
+  "approaches": [
+    { "id": "main", "name": "Residue classes", "isMain": true }
+  ],
+  "tags": ["Window Too Large", "Zero Budget", "Uneven Classes"],
+  "cases": [
+    {
+      "id": "req-window-too-large",
+      "title": "The window does not fit the board",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window Too Large",
+      "derivationTrace": "Requirement: a square window larger than the board in either direction never appears, so every cell can be a one",
+      "inputExample": "{\"width\":3,\"height\":8,\"sideLength\":5,\"maxOnes\":1}",
+      "description": "The side length exceeds the width, so no window can be placed and the whole board is free.",
+      "testCriteria": "The answer is width times height, which is 24.",
+      "patterns": ["early-return", "boundary-size"]
+    },
+    {
+      "id": "req-zero-budget",
+      "title": "No ones allowed at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Budget",
+      "derivationTrace": "Requirement: at most maxOnes ones may appear in any window, and zero means the board must be all zeros",
+      "inputExample": "{\"width\":4,\"height\":4,\"sideLength\":2,\"maxOnes\":0}",
+      "description": "With a zero budget the answer is zero regardless of the board size.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["budget-threshold", "zero-case"]
+    },
+    {
+      "id": "strat-uneven-classes",
+      "title": "Residue classes that are not equal in size",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uneven Classes",
+      "derivationTrace": "Strategy: count how many cells fall in each residue class and place ones in the largest classes first",
+      "inputExample": "{\"width\":7,\"height\":5,\"sideLength\":3,\"maxOnes\":4}",
+      "description": "When the board does not divide evenly by the window side, some classes have one more cell than others, so the ordering matters.",
+      "testCriteria": "The answer picks the largest classes up to maxOnes and matches the count from direct enumeration.",
+      "patterns": ["residue-classes", "greedy-choice", "counting-classes"]
+    }
+  ]
+}

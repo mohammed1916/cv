@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1286",
+  "number": "1286",
+  "approaches": [
+    { "id": "main", "name": "Advance rightmost movable index", "isMain": true }
+  ],
+  "tags": ["Full length", "Last combination", "Lexicographic order"],
+  "cases": [
+    {
+      "id": "req-full-length",
+      "title": "Full length has one combination",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full length",
+      "derivationTrace": "Requirement: when the combination length equals the character count, the only combination is the whole string",
+      "inputExample": "{\"characters\":\"abc\",\"combination_length\":3}",
+      "description": "Taking every character gives exactly one combination, after which the iterator is exhausted.",
+      "testCriteria": "The sequence is abc, then hasNext is false.",
+      "patterns": ["lexicographic-combinations", "index-advance"]
+    },
+    {
+      "id": "req-single-letters",
+      "title": "Length one lists each character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lexicographic order",
+      "derivationTrace": "Requirement: with length one, each sorted character is its own combination",
+      "inputExample": "{\"characters\":\"ab\",\"combination_length\":1}",
+      "description": "Each character is returned in alphabetical order.",
+      "testCriteria": "The sequence is a, then b.",
+      "patterns": ["lexicographic-combinations", "index-advance"]
+    },
+    {
+      "id": "req-exhaust-pairs",
+      "title": "The last combination ends the iterator",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last combination",
+      "derivationTrace": "Requirement: after the final combination, no further advance is possible and hasNext must report false",
+      "inputExample": "{\"characters\":\"abcd\",\"combination_length\":2}",
+      "description": "Six pairs are produced in order, and the last pair cd is the boundary where the iterator stops.",
+      "testCriteria": "The sequence is ab, ac, ad, bc, bd, cd, and hasNext is false after cd.",
+      "patterns": ["lexicographic-combinations", "last-combination"]
+    },
+    {
+      "id": "strat-carry-advance",
+      "title": "Advancing skips to the next movable index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lexicographic order",
+      "derivationTrace": "Strategy: the rightmost index that can still move is incremented, and every index after it is reset to follow",
+      "inputExample": "{\"characters\":\"abcd\",\"combination_length\":3}",
+      "description": "After abd the last index is already at its maximum, so the move happens at the middle index and the tail resets.",
+      "testCriteria": "The sequence is abc, abd, acd, bcd.",
+      "patterns": ["lexicographic-combinations", "index-advance"]
+    }
+  ]
+}

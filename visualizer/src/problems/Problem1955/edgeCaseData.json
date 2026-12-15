@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1955",
+  "number": "1955",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Three running phase counters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing phase",
+    "Interleaving",
+    "Leading symbol",
+    "Single phase"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-phase",
+      "title": "A phase is missing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing phase",
+      "derivationTrace": "Requirement: a special subsequence needs all three blocks, so a missing phase gives zero",
+      "inputExample": "[0,1]",
+      "description": "Zeros and ones are present, but no two.",
+      "testCriteria": "Solver must return zero.",
+      "patterns": [
+        "phase-counters",
+        "missing-phase"
+      ]
+    },
+    {
+      "id": "strat-interleaved",
+      "title": "Phases repeat across the string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interleaving",
+      "derivationTrace": "Strategy: running counters must carry earlier phases through later repeats",
+      "inputExample": "[0,1,0,1,2,2]",
+      "description": "Zeros and ones alternate, so the counters must accumulate across the interleaved blocks.",
+      "testCriteria": "Solver must keep counters across repeats.",
+      "patterns": [
+        "phase-counters",
+        "running-totals"
+      ]
+    },
+    {
+      "id": "strat-leading-symbol",
+      "title": "Twos before any zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading symbol",
+      "derivationTrace": "Strategy: a leading two cannot start a special subsequence and must add nothing",
+      "inputExample": "[2,2,0,1,2]",
+      "description": "Early twos should not be counted, only those after the blocks start.",
+      "testCriteria": "Solver must ignore the leading twos.",
+      "patterns": [
+        "phase-counters",
+        "prefix-ignore"
+      ]
+    },
+    {
+      "id": "req-single-phase",
+      "title": "Only zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single phase",
+      "derivationTrace": "Requirement: all three phases must be present, so one repeated symbol yields zero",
+      "inputExample": "[0,0,0]",
+      "description": "Every character belongs to the first phase.",
+      "testCriteria": "Solver must return zero.",
+      "patterns": [
+        "phase-counters",
+        "missing-phase"
+      ]
+    }
+  ]
+}

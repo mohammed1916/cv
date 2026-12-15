@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1365",
+  "number": "1365",
+  "approaches": [
+    { "id": "sort-then-rank", "name": "Sort then rank", "isMain": true },
+    { "id": "counting-buckets", "name": "Counting buckets", "isMain": false }
+  ],
+  "tags": ["Equal values", "Zero", "Range ends", "Duplicates"],
+  "cases": [
+    {
+      "id": "req-all-equal",
+      "title": "Every value is the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: only strictly smaller values are counted, so equal values never add to each other's count",
+      "inputExample": "[7,7,7]",
+      "description": "No value is smaller than another, so every count is zero.",
+      "testCriteria": "The output must be [0,0,0].",
+      "patterns": ["smaller-count", "duplicates"]
+    },
+    {
+      "id": "req-zero-present",
+      "title": "Zeros and duplicates in the same list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the value zero is the smallest allowed, so zeros count as smaller than nothing and must not be counted for themselves",
+      "inputExample": "[0,5,0,2]",
+      "description": "Both zeros have count zero, while 5 has three smaller values and 2 has two.",
+      "testCriteria": "The output must be [0,3,0,2].",
+      "patterns": ["smaller-count", "duplicates"]
+    },
+    {
+      "id": "str-sort-rank",
+      "title": "Ranks come from sorted order, not from a repeated scan",
+      "origin": "strategy",
+      "approach": "sort-then-rank",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: sort a copy, then the first position of each value in the sorted list is the number of smaller values",
+      "inputExample": "[6,9,6,1]",
+      "description": "The first position of 6 in the sorted list is 1, so both sixes must get the same answer even though they sit at different indices.",
+      "testCriteria": "The output must be [1,3,1,0].",
+      "patterns": ["smaller-count", "sort-rank"]
+    },
+    {
+      "id": "str-buckets-range",
+      "title": "The counting table must cover both ends of the range",
+      "origin": "strategy",
+      "approach": "counting-buckets",
+      "tag": "Range ends",
+      "derivationTrace": "Strategy: a table indexed from 0 to 100 counts each value, and prefix sums give the number of smaller values",
+      "inputExample": "[100,0,50]",
+      "description": "The extreme values 0 and 100 are both used, so an off-by-one in the table would change the result.",
+      "testCriteria": "The output must be [2,0,1].",
+      "patterns": ["smaller-count", "counting-buckets"]
+    }
+  ]
+}

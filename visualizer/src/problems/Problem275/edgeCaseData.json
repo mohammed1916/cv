@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem275",
+  "number": "275",
+  "approaches": [
+    { "id": "main", "name": "Binary search on the sorted array", "isMain": true }
+  ],
+  "tags": ["All zero", "Single paper", "Crossing point", "Every paper qualifies", "Repeated counts"],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "Every paper has no citations",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All zero",
+      "derivationTrace": "Requirement: the sorted list can be all zeros, giving an h-index of zero",
+      "inputExample": "[0,0]",
+      "description": "No index satisfies the predicate with a positive count, so the search must return zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": ["binary-search-answer"]
+    },
+    {
+      "id": "req-single-paper",
+      "title": "One paper, sorted trivially",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single paper",
+      "derivationTrace": "Requirement: the array can have length one, so the search range is a single index",
+      "inputExample": "[9]",
+      "description": "The only paper is cited nine times, which supports an h-index of one.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": ["binary-search-answer"]
+    },
+    {
+      "id": "str-crossing-point",
+      "title": "The predicate switches part way through",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Crossing point",
+      "derivationTrace": "Strategy: the test citations[i] >= n - i is false then true, so the first true index gives the answer",
+      "inputExample": "[1,2,4,4,6,7,9]",
+      "description": "The predicate changes once across the list, so an off-by-one at the crossing gives a wrong h.",
+      "testCriteria": "The answer must match the count of papers from the crossing index to the end, as the algorithm defines it.",
+      "patterns": ["binary-search-answer", "monotone-predicate"]
+    },
+    {
+      "id": "str-every-paper-qualifies",
+      "title": "Every paper meets its threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Every paper qualifies",
+      "derivationTrace": "Strategy: when the first index already passes, the leftmost true index is zero",
+      "inputExample": "[5,6,7,8]",
+      "description": "Each paper has enough citations for its rank, so the search should return the full length.",
+      "testCriteria": "The answer must equal the number of papers, 4.",
+      "patterns": ["binary-search-answer", "monotone-predicate"]
+    },
+    {
+      "id": "req-repeated-counts",
+      "title": "Equal counts on consecutive papers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated counts",
+      "derivationTrace": "Requirement: equal values make the sorted list non-strictly increasing, which the search must accept",
+      "inputExample": "[3,3,3]",
+      "description": "Repeated values do not break monotonicity, so the leftmost true index is still well defined.",
+      "testCriteria": "The answer must be the value the algorithm returns for this list, which the solver derives from its own predicate.",
+      "patterns": ["binary-search-answer"]
+    }
+  ]
+}

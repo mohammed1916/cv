@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem410",
+  "number": "410",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search with greedy check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Parts",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "One part takes everything",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: k = 1 forces a single part, so the bound is the total sum",
+      "inputExample": "\"[4,4,4]\\n1\"",
+      "description": "With one part the answer is forced to the total, which is the top of the search range.",
+      "testCriteria": "The search must settle on the sum of all values.",
+      "patterns": [
+        "binary-search-answer",
+        "upper-bound-of-sum"
+      ]
+    },
+    {
+      "id": "req-k-max",
+      "title": "One part per value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: k equal to the length gives each value its own part",
+      "inputExample": "\"[7,2,9]\\n3\"",
+      "description": "When every value can sit alone, the largest value is the best possible maximum.",
+      "testCriteria": "The lower end of the search must be the largest single value.",
+      "patterns": [
+        "binary-search-answer",
+        "lower-bound-of-max"
+      ]
+    },
+    {
+      "id": "st-big-single",
+      "title": "One large value sets the floor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "The greedy check can never fill a bound below the largest value",
+      "inputExample": "\"[1,1,100]\\n2\"",
+      "description": "A single big value dominates, so the bound cannot drop below it whatever the split.",
+      "testCriteria": "Every probed bound must be at least the largest value, and the final answer must reflect that.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-check"
+      ]
+    },
+    {
+      "id": "st-zeros",
+      "title": "Zeros do not add to a part",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Zeros add nothing to a running sum, so a greedy fill must still count them as members",
+      "inputExample": "\"[0,0,5,0]\\n2\"",
+      "description": "Zeros sit between real values and should be packed without raising the bound.",
+      "testCriteria": "Zero values must be placed into parts without increasing the part count.",
+      "patterns": [
+        "greedy-check",
+        "zero-values"
+      ]
+    },
+    {
+      "id": "st-uneven",
+      "title": "Uneven fill needs a second pass of the search",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parts",
+      "derivationTrace": "A bound that fails to split into k parts must move the search higher",
+      "inputExample": "\"[2,3,1,5,4]\\n2\"",
+      "description": "A middle bound may pack too many parts, which should push the search upward.",
+      "testCriteria": "The visual must show a bound rejected for needing too many parts, then a higher bound accepted.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-check"
+      ]
+    }
+  ]
+}

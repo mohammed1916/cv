@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2367",
+  "number": "2367",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash set of the increasing values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No triplet",
+    "Missing link",
+    "Exact difference",
+    "Large difference"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "The shortest valid input has one triplet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact difference",
+      "derivationTrace": "Requirement: nums can have three values",
+      "inputExample": "{\"nums\":[0,1,2],\"diff\":1}",
+      "description": "Original case: the three values form the only candidate.",
+      "testCriteria": "The solver must count the single triplet.",
+      "patterns": [
+        "set-membership-triplet"
+      ]
+    },
+    {
+      "id": "str-missing-link",
+      "title": "A missing middle value breaks the triplet",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing link",
+      "derivationTrace": "Strategy: each triplet needs both the middle and top values in the set, so a single missing one rules it out",
+      "inputExample": "{\"nums\":[0,2,5],\"diff\":2}",
+      "description": "Original case: the value four would be needed but is absent.",
+      "testCriteria": "The solver must show that the chain is not complete.",
+      "patterns": [
+        "set-membership-triplet"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Only one of several candidates is a triplet",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No triplet",
+      "derivationTrace": "Strategy: each value is checked as the lowest member, so only chains that complete are counted",
+      "inputExample": "{\"nums\":[1,3,5,6,9],\"diff\":2}",
+      "description": "Original case: one chain is complete and the others stop early.",
+      "testCriteria": "The solver must count the one complete chain.",
+      "patterns": [
+        "set-membership-triplet"
+      ]
+    },
+    {
+      "id": "req-large-diff",
+      "title": "A large fixed difference",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large difference",
+      "derivationTrace": "Requirement: diff can reach 20 while values reach 200",
+      "inputExample": "{\"nums\":[0,20,40,60,80],\"diff\":20}",
+      "description": "Original case: the difference is large, so the chain is spread across the array.",
+      "testCriteria": "The solver must count triplets using the large difference.",
+      "patterns": [
+        "set-membership-triplet"
+      ]
+    }
+  ]
+}

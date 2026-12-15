@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1106",
+  "number": "1106",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack evaluation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Literal",
+    "Nesting",
+    "Mixed operators"
+  ],
+  "cases": [
+    {
+      "id": "req-single-literal",
+      "title": "The expression is a single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Literal",
+      "derivationTrace": "Requirement: a lone t or f is a complete expression",
+      "inputExample": "{\"expression\":\"t\"}",
+      "description": "There is no operator, so the value is the literal itself.",
+      "testCriteria": "Solver returns true.",
+      "patterns": [
+        "stack-evaluation",
+        "literal"
+      ]
+    },
+    {
+      "id": "str-nested-not",
+      "title": "Nested negations unwind from the inside",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nesting",
+      "derivationTrace": "Strategy: the innermost group is reduced first, then each outer NOT is applied in turn",
+      "inputExample": "{\"expression\":\"!(!(t))\"}",
+      "description": "Two NOT operators cancel, so the result matches the literal.",
+      "testCriteria": "Solver returns true.",
+      "patterns": [
+        "stack-evaluation",
+        "nested-group"
+      ]
+    },
+    {
+      "id": "str-mixed-operators",
+      "title": "Different operators combine in one expression",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed operators",
+      "derivationTrace": "Strategy: each group is reduced with its own operator, so the AND result feeds the OR",
+      "inputExample": "{\"expression\":\"|(&(t,t,f),!(t))\"}",
+      "description": "The AND group is false, the NOT is false, and the OR of the two is false.",
+      "testCriteria": "Solver returns false.",
+      "patterns": [
+        "stack-evaluation",
+        "operator-groups"
+      ]
+    }
+  ]
+}

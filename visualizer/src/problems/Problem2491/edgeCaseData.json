@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2491",
+  "number": "2491",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and pair extremes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorted Pairs",
+    "Impossible Total",
+    "Equal Skills"
+  ],
+  "cases": [
+    {
+      "id": "req-odd-total",
+      "title": "Total does not split evenly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible Total",
+      "derivationTrace": "Requirement: every team must have the same total, so the sum must divide by the number of teams",
+      "inputExample": "{\"skill\":[1,1,2,3]}",
+      "description": "The sum does not divide into equal team totals, so the sorted pairing must be rejected.",
+      "testCriteria": "The answer must be the impossible marker, not a partial chemistry sum.",
+      "patterns": [
+        "sorted-pairing",
+        "feasibility-check"
+      ]
+    },
+    {
+      "id": "strat-extremes",
+      "title": "Weakest with strongest pairing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted Pairs",
+      "derivationTrace": "Strategy: after sorting, the first and last values must share the target total",
+      "inputExample": "{\"skill\":[1,5,2,4]}",
+      "description": "A valid split where the two-pointer pairing must match the extremes first.",
+      "testCriteria": "The chemistry sum must equal the sum of each product of the valid pairs.",
+      "patterns": [
+        "sorted-pairing",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "All players share one skill",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Skills",
+      "derivationTrace": "Requirement: identical values give one shared total, so every pairing is valid",
+      "inputExample": "{\"skill\":[4,4,4,4]}",
+      "description": "Every pair has the same sum, so the answer is decided by the product values alone.",
+      "testCriteria": "The result must be the sum of identical pair products.",
+      "patterns": [
+        "sorted-pairing",
+        "duplicates"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3268",
+  "number": "3268",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sweep start and end events in time order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single shift",
+    "Touching endpoints",
+    "Stacked shifts",
+    "Per employee",
+    "Containment"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One shift",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single shift",
+      "derivationTrace": "Requirement: one shift has a peak of one and no pair overlap",
+      "inputExample": "{\"EmployeeShifts\":[{\"employee_id\":1,\"start_time\":0,\"end_time\":4}]}",
+      "description": "A single shift tests the start and end event pair.",
+      "testCriteria": "The trace should show one start and one end event and no overlap.",
+      "patterns": [
+        "sweep-line",
+        "active-count"
+      ]
+    },
+    {
+      "id": "req-touch",
+      "title": "Shifts that touch at a minute",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching endpoints",
+      "derivationTrace": "Requirement: an end event and a start event at the same minute must not overlap",
+      "inputExample": "{\"EmployeeShifts\":[{\"employee_id\":2,\"start_time\":0,\"end_time\":5},{\"employee_id\":2,\"start_time\":5,\"end_time\":9}]}",
+      "description": "The end event must be processed before the start event at the same minute.",
+      "testCriteria": "The active count should drop to zero before the next shift starts.",
+      "patterns": [
+        "sweep-line",
+        "event-order"
+      ]
+    },
+    {
+      "id": "str-stack",
+      "title": "Three shifts stacked",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stacked shifts",
+      "derivationTrace": "Strategy: sweep each shift start and end, track how many are active, and check the pair overlap",
+      "inputExample": "{\"EmployeeShifts\":[{\"employee_id\":3,\"start_time\":0,\"end_time\":10},{\"employee_id\":3,\"start_time\":2,\"end_time\":6},{\"employee_id\":3,\"start_time\":4,\"end_time\":12}]}",
+      "description": "Strategy: the active count reaches three where all shifts are open at once.",
+      "testCriteria": "The trace should show the active count climbing to three and the peak recorded.",
+      "patterns": [
+        "sweep-line",
+        "active-count"
+      ]
+    },
+    {
+      "id": "str-employees",
+      "title": "Two employees in one table",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Per employee",
+      "derivationTrace": "Strategy: sweep each shift start and end, track how many are active, and check the pair overlap",
+      "inputExample": "{\"EmployeeShifts\":[{\"employee_id\":4,\"start_time\":0,\"end_time\":3},{\"employee_id\":4,\"start_time\":1,\"end_time\":4},{\"employee_id\":5,\"start_time\":0,\"end_time\":2},{\"employee_id\":5,\"start_time\":10,\"end_time\":12}]}",
+      "description": "Strategy: the sweep must reset per employee, so one employee cannot raise another employee peak.",
+      "testCriteria": "The trace should show separate counts for the two employees.",
+      "patterns": [
+        "sweep-line",
+        "active-count"
+      ]
+    },
+    {
+      "id": "str-inside",
+      "title": "A shift inside a longer one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Containment",
+      "derivationTrace": "Strategy: sweep each shift start and end, track how many are active, and check the pair overlap",
+      "inputExample": "{\"EmployeeShifts\":[{\"employee_id\":6,\"start_time\":0,\"end_time\":20},{\"employee_id\":6,\"start_time\":5,\"end_time\":7}]}",
+      "description": "Strategy: the inner shift raises the active count while both are open.",
+      "testCriteria": "The trace should show the active count reaching two during the inner shift.",
+      "patterns": [
+        "sweep-line",
+        "active-count"
+      ]
+    }
+  ]
+}

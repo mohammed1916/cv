@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3841",
+  "number": "3841",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Path walk with letter parity counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node Path",
+    "Update Then Query",
+    "Odd Count Limit",
+    "Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-self",
+      "title": "Path from a node to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node Path",
+      "derivationTrace": "Requirement: a query can name the same node twice",
+      "inputExample": "{\"n\":1,\"edges\":[],\"s\":\"a\",\"queries\":[\"query 0 0\"]}",
+      "description": "The path has one letter, so exactly one odd count is possible.",
+      "testCriteria": "The answer is true for a single-letter path.",
+      "patterns": [
+        "tree-path-parity",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-update",
+      "title": "Update changes the parity answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Update Then Query",
+      "derivationTrace": "Requirement: updates change letters between queries",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,2]],\"s\":\"aba\",\"queries\":[\"query 0 2\",\"update 1 b\",\"query 0 2\"]}",
+      "description": "The same path is queried before and after a letter change, so the second answer must use the new letters.",
+      "testCriteria": "Both answers are reported in order and the second reflects the update.",
+      "patterns": [
+        "tree-path-parity",
+        "point-update"
+      ]
+    },
+    {
+      "id": "main-odd",
+      "title": "Three odd letters on the path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Count Limit",
+      "derivationTrace": "Strategy: two or more odd counts make a palindrome arrangement impossible",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[1,3]],\"s\":\"abcd\",\"queries\":[\"query 0 3\"]}",
+      "description": "The path has three letters each occurring once, so more than one count is odd.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "tree-path-parity",
+        "odd-count-limit"
+      ]
+    },
+    {
+      "id": "main-chain",
+      "title": "Chain of repeated letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: a chain path must count every node exactly once",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[2,3]],\"s\":\"aabb\",\"queries\":[\"query 0 3\",\"query 2 2\"]}",
+      "description": "Repeated letters pair up along the chain, while the single node query checks the trivial path.",
+      "testCriteria": "Both answers follow the parity rule.",
+      "patterns": [
+        "tree-path-parity",
+        "tree-path-walk"
+      ]
+    }
+  ]
+}

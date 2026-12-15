@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1314",
+  "number": "1314",
+  "approaches": [
+    { "id": "main", "name": "2D prefix sums", "isMain": true },
+    { "id": "direct", "name": "Direct block sum", "isMain": false }
+  ],
+  "tags": ["Single cell", "Clipped block", "Large k"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one-cell matrix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the matrix can be 1 by 1, and the block is then clipped to that one cell",
+      "inputExample": "{\"mat\":[[7]],\"k\":3}",
+      "description": "The block is much larger than the matrix, so the bounds must be clipped on every side.",
+      "testCriteria": "The only answer is 7.",
+      "patterns": ["block-sum", "clipped-bounds"]
+    },
+    {
+      "id": "req-edge-cells",
+      "title": "Corners and edges where the block is cut short",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Clipped block",
+      "derivationTrace": "Requirement: a block centred near the border cannot extend past row 0 or the last column",
+      "inputExample": "{\"mat\":[[1,0,2],[3,1,4]],\"k\":1}",
+      "description": "With two rows and three columns, every block is clipped, so the corner, edge and centre cells must each use their own clipped rectangle.",
+      "testCriteria": "With k = 1 every block reaches the far edge of this 2 by 3 matrix. The answers are 5, 11, 7 in each row, because the left and right corners see only their clipped 2 by 2 block and the middle column sees all six cells.",
+      "patterns": ["block-sum", "clipped-bounds"]
+    },
+    {
+      "id": "req-large-k",
+      "title": "A block larger than the matrix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large k",
+      "derivationTrace": "Requirement: k can be as large as 8, so one block may cover every cell of a small matrix",
+      "inputExample": "{\"mat\":[[9,9],[9,9]],\"k\":8}",
+      "description": "When k exceeds the matrix size, every cell should receive the total of the whole matrix.",
+      "testCriteria": "Each of the four answers is 36.",
+      "patterns": ["block-sum", "whole-matrix"]
+    },
+    {
+      "id": "strat-prefix-lookup",
+      "title": "Four prefix lookups for each block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Clipped block",
+      "derivationTrace": "Strategy: the block total comes from four corner lookups, so the clipped corners must map to the correct prefix entries",
+      "inputExample": "{\"mat\":[[0,5,0],[0,0,6]],\"k\":1}",
+      "description": "Mixed zeros and non-zero cells check that the four corner lookups subtract the correct overlaps.",
+      "testCriteria": "Each answer equals the direct sum over its clipped block, and the prefix method gives the same values as adding cells one by one.",
+      "patterns": ["prefix-sums-2d", "block-sum"]
+    }
+  ]
+}

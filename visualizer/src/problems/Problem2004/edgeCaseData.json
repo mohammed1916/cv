@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2004",
+  "number": "2004",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy by salary with running totals in SQL window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Database",
+    "Running Total",
+    "Budget",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-group",
+      "title": "One experience level has no candidates",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Database",
+      "derivationTrace": "Requirement: a level with no rows still reports a count of zero",
+      "inputExample": "{\"Candidates\":[{\"employee_id\":1,\"experience\":\"Junior\",\"salary\":20000}]}",
+      "description": "Only juniors are present, so the senior count must still appear as zero.",
+      "testCriteria": "The senior row shows zero accepted candidates.",
+      "patterns": [
+        "sql-union-all",
+        "zero-count-row"
+      ]
+    },
+    {
+      "id": "req-over-budget",
+      "title": "Senior alone exceeds the budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: a candidate whose running total passes the budget is not hired",
+      "inputExample": "{\"Candidates\":[{\"employee_id\":7,\"experience\":\"Senior\",\"salary\":90000},{\"employee_id\":8,\"experience\":\"Junior\",\"salary\":30000}]}",
+      "description": "The senior costs more than the whole budget, which leaves the rest for juniors.",
+      "testCriteria": "The senior is rejected and the junior decision uses the full budget.",
+      "patterns": [
+        "running-total-window",
+        "budget-cutoff"
+      ]
+    },
+    {
+      "id": "main-exact-budget",
+      "title": "Running total lands exactly on the budget",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Budget",
+      "derivationTrace": "Strategy: a running total equal to the budget is still accepted, so no money is left for juniors",
+      "inputExample": "{\"Candidates\":[{\"employee_id\":4,\"experience\":\"Senior\",\"salary\":30000},{\"employee_id\":5,\"experience\":\"Senior\",\"salary\":40000},{\"employee_id\":6,\"experience\":\"Junior\",\"salary\":1}]}",
+      "description": "Two seniors use exactly the budget, so the junior step has nothing left.",
+      "testCriteria": "The visual must show the boundary at exactly the budget value.",
+      "patterns": [
+        "running-total-window",
+        "budget-cutoff"
+      ]
+    },
+    {
+      "id": "req-salary-ties",
+      "title": "Equal salaries ordered by id",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal salaries use the id as a tie breaker, so the order is stable",
+      "inputExample": "{\"Candidates\":[{\"employee_id\":3,\"experience\":\"Senior\",\"salary\":25000},{\"employee_id\":2,\"experience\":\"Senior\",\"salary\":25000},{\"employee_id\":9,\"experience\":\"Junior\",\"salary\":5000}]}",
+      "description": "Two seniors share a salary, so the chosen one depends on the id order.",
+      "testCriteria": "The lower id is accepted first in the running total.",
+      "patterns": [
+        "running-total-window",
+        "stable-tie-break"
+      ]
+    }
+  ]
+}

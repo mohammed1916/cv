@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2029",
+  "number": "2029",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Residue counts with the zero-parity rule",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Residues",
+    "Zero parity",
+    "Small counts"
+  ],
+  "cases": [
+    {
+      "id": "req-no-residue-two",
+      "title": "Only residue one stones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Residues",
+      "derivationTrace": "Requirement: stones are compared only by value modulo 3, so a single residue class can be fully absent",
+      "inputExample": "[1]",
+      "description": "With one stone and no residue-2 stones, the opponent can always answer, so the case shows the missing-class rule.",
+      "testCriteria": "Explain why a single residue-one stone is a losing position for Alice.",
+      "patterns": "The answer must reflect that Alice cannot make the required mixed removal."
+    },
+    {
+      "id": "odd-zero-gap",
+      "title": "Odd zero count with a large gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero parity",
+      "derivationTrace": "Zero count is odd, so the residue-one and residue-two counts must differ by more than two.",
+      "inputExample": "[3,1,1,1,4]",
+      "description": "One residue-zero stone plus four residue-one stones makes the gap large enough for Alice to win.",
+      "testCriteria": "The solver must apply the odd-zero branch rather than the even-zero branch.",
+      "patterns": [
+        "parity-rule",
+        "residue-classes"
+      ]
+    },
+    {
+      "id": "even-zero-needs-both",
+      "title": "Even zero count needs both other residues",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero parity",
+      "derivationTrace": "Zero count is even, so Alice needs one stone from each of the other two residues.",
+      "inputExample": "[0,0,1,1]",
+      "description": "Two zero-residue stones and only residue-one stones leave no residue-two stone to play.",
+      "testCriteria": "The answer must be a loss; a solver that only checks the total count fails here.",
+      "patterns": [
+        "parity-rule"
+      ]
+    },
+    {
+      "id": "all-zero-residue",
+      "title": "All stones in residue zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Small counts",
+      "derivationTrace": "Every stone is a multiple of three, so the residue-one and residue-two counts are both zero.",
+      "inputExample": "[3,3,3]",
+      "description": "With three residue-zero stones and no other residue, the counts cannot give Alice a winning gap.",
+      "testCriteria": "The solver must handle empty residue classes without indexing errors.",
+      "patterns": [
+        "residue-classes",
+        "empty-class"
+      ]
+    }
+  ]
+}

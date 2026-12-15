@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1040",
+  "number": "1040",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted sliding window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Compact",
+    "Gaps",
+    "Spread",
+    "Window"
+  ],
+  "cases": [
+    {
+      "id": "req-compact",
+      "title": "Stones already consecutive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Compact",
+      "derivationTrace": "Requirement: the stones already form a run",
+      "inputExample": "{\"stones\":[4,5,6]}",
+      "description": "No gap lies between the stones, so neither the fewest nor the most moves is needed.",
+      "testCriteria": "Both reported values are zero.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-two-move",
+      "title": "Gap that forces two moves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gaps",
+      "derivationTrace": "Requirement: a window of span n holds n minus one stones with one hole at an end",
+      "inputExample": "{\"stones\":[1,2,3,5]}",
+      "description": "The window that holds the most stones is missing one interior spot, which is the special two-move case.",
+      "testCriteria": "The minimum is two, not one.",
+      "patterns": [
+        "sliding-window",
+        "special-case"
+      ]
+    },
+    {
+      "id": "str-spread-out",
+      "title": "Far apart stones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spread",
+      "derivationTrace": "Strategy: each window captures very few stones",
+      "inputExample": "{\"stones\":[1,10,20,30]}",
+      "description": "The stones are far apart, so a window of length n captures only one stone. The maximum comes from the outer gaps, not from the window.",
+      "testCriteria": "The maximum must come from the outer-gap formula, not from a window count.",
+      "patterns": [
+        "outer-gap"
+      ]
+    },
+    {
+      "id": "str-dense-block",
+      "title": "Dense block with an outlier",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window",
+      "derivationTrace": "Strategy: the window with most stones sets the minimum",
+      "inputExample": "{\"stones\":[1,2,3,4,30]}",
+      "description": "A tight block of stones and one distant outlier. The sliding window finds the block that already holds the most stones.",
+      "testCriteria": "The minimum equals n minus the largest count of stones inside any window of span n.",
+      "patterns": [
+        "sliding-window"
+      ]
+    }
+  ]
+}

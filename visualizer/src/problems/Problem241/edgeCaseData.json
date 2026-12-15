@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem241",
+  "number": "241",
+  "approaches": [
+    { "id": "memo-split", "name": "Split at each operator with memo", "isMain": true },
+    { "id": "interval-table", "name": "Interval table, bottom up", "isMain": false }
+  ],
+  "tags": ["Single Number", "Repeated Values", "Mixed Operators", "Zero Operand"],
+  "cases": [
+    {
+      "id": "req-single-number",
+      "title": "No operator means no grouping",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Number",
+      "derivationTrace": "Requirement: with no operator there is only one way to group the expression",
+      "inputExample": "7",
+      "description": "The result is the number itself, and the recursion must return that single value.",
+      "testCriteria": "The solver returns the single value 7.",
+      "patterns": ["interval-split"]
+    },
+    {
+      "id": "strat-repeated-values",
+      "title": "Different groupings can give the same value",
+      "origin": "strategy",
+      "approach": "memo-split",
+      "tag": "Repeated Values",
+      "derivationTrace": "Strategy: each split is kept, so equal results from different splits must both appear in the output before duplicates are handled",
+      "inputExample": "2-1-1",
+      "description": "Two different groupings produce the same value. The output rule decides whether duplicates are kept or merged, and the solver's rule must be followed.",
+      "testCriteria": "The solver's list matches the value set produced by enumerating every split, with duplicates handled as its own output rule states.",
+      "patterns": ["interval-split", "memoised-range"]
+    },
+    {
+      "id": "strat-mixed-operators",
+      "title": "Two operator kinds in one expression",
+      "origin": "strategy",
+      "approach": "memo-split",
+      "tag": "Mixed Operators",
+      "derivationTrace": "Strategy: the combine step must apply each operator to its own pair of sub-results",
+      "inputExample": "2*3-4*5",
+      "description": "The result changes with the split point, so the combine step must use the operator at that split and not a fixed one.",
+      "testCriteria": "The solver returns every distinct grouping value for this expression.",
+      "patterns": ["interval-split", "memoised-range"]
+    },
+    {
+      "id": "strat-zero-operand",
+      "title": "A zero operand collapses one branch",
+      "origin": "strategy",
+      "approach": "interval-table",
+      "tag": "Zero Operand",
+      "derivationTrace": "Strategy: the bottom-up table must give the same results as the recursion when one operand is zero",
+      "inputExample": "0*5+3",
+      "description": "The table is filled from short ranges to long ones. A zero or small operand must still produce every value the recursion gives.",
+      "testCriteria": "The interval table returns the same set of values as the memoised recursion.",
+      "patterns": ["interval-table"]
+    }
+  ]
+}

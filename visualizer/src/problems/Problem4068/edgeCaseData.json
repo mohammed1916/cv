@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4068",
+  "number": "4068",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sweep by start with best finished predecessor",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Chains",
+    "Gaps",
+    "Sorting"
+  ],
+  "cases": [
+    {
+      "id": "req-touching",
+      "title": "Touching meetings can chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chains",
+      "derivationTrace": "Requirement: a meeting that starts exactly when another ends is allowed to follow it",
+      "inputExample": "[[0,3,4],[3,6,5]]",
+      "description": "The two meetings share a boundary and should chain; the visual should show the zero-length idle gap.",
+      "testCriteria": "Answer includes both revenues and the zero gap.",
+      "patterns": [
+        "chain-dp",
+        "touching-end"
+      ]
+    },
+    {
+      "id": "str-overlap-choice",
+      "title": "Overlap forces a choice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chains",
+      "derivationTrace": "Strategy: among overlapping meetings only a non-overlapping chain can be taken, so the sweep keeps the best finished predecessor",
+      "inputExample": "[[0,5,6],[2,8,9],[6,9,4]]",
+      "description": "The first and second overlap while the third follows the first; the visual should show which chain wins.",
+      "testCriteria": "Visual shows the best predecessor used for each meeting.",
+      "patterns": [
+        "chain-dp",
+        "best-predecessor"
+      ]
+    },
+    {
+      "id": "req-unsorted-input",
+      "title": "Input given out of order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorting",
+      "derivationTrace": "Requirement: meetings may arrive in any order, so the sweep must sort by start before building the chain",
+      "inputExample": "[[9,12,2],[1,4,3],[4,9,5]]",
+      "description": "The list is out of time order; the visual should show the sorted sweep.",
+      "testCriteria": "Answer does not depend on input order.",
+      "patterns": [
+        "sorted-sweep",
+        "order-independence"
+      ]
+    },
+    {
+      "id": "req-single-meeting",
+      "title": "Single meeting",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chains",
+      "derivationTrace": "Requirement: one meeting is a chain by itself, earning its revenue with no gap",
+      "inputExample": "[[2,7,11]]",
+      "description": "The only meeting forms its own chain; no idle gap is counted.",
+      "testCriteria": "Answer equals its revenue.",
+      "patterns": [
+        "chain-dp",
+        "edge-single"
+      ]
+    }
+  ]
+}

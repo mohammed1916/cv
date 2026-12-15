@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1295",
+  "number": "1295",
+  "approaches": [
+    { "id": "main", "name": "Digit count", "isMain": true }
+  ],
+  "tags": ["Single digit", "Powers of ten", "Upper bound", "Mixed lengths"],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "A single one-digit number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: values start at 1, so the smallest number has exactly one digit",
+      "inputExample": "[7]",
+      "description": "One digit is odd, so the lone value must not be counted.",
+      "testCriteria": "The digit loop runs once, the parity test fails, and the final count is unchanged from zero.",
+      "patterns": ["digit-count-loop", "parity-test"]
+    },
+    {
+      "id": "req-powers-of-ten",
+      "title": "Values at each digit length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Powers of ten",
+      "derivationTrace": "Requirement: powers of ten change the digit count by exactly one each time",
+      "inputExample": "[1,10,100,1000]",
+      "description": "These values have one, two, three and four digits, so the even and odd tests alternate across the list.",
+      "testCriteria": "The trace shows digit counts of 1, 2, 3 and 4, and the even test passes only for the second and fourth values.",
+      "patterns": ["digit-count-loop", "parity-test"]
+    },
+    {
+      "id": "req-upper-bound",
+      "title": "The largest allowed value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper bound",
+      "derivationTrace": "Requirement: values go up to 100000, which has six digits",
+      "inputExample": "[100000,99999]",
+      "description": "The top value needs six strip steps, which is one more than the five-digit neighbour.",
+      "testCriteria": "The first value is counted with six strip steps and passes the even test, and the second has five steps and fails it.",
+      "patterns": ["digit-count-loop", "bound-check"]
+    },
+    {
+      "id": "strat-mixed-lengths",
+      "title": "Mixed lengths in one pass",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed lengths",
+      "derivationTrace": "Strategy: each number's digit count is computed on its own, so the count must reset for every value",
+      "inputExample": "[12,345,2,6,7896]",
+      "description": "The digit counts here are two, three, one, one and four. A count that is not reset between values would drift.",
+      "testCriteria": "Each value starts its digit count at zero, and the running total is raised only by the values with an even digit count.",
+      "patterns": ["digit-count-loop", "reset-per-item"]
+    }
+  ]
+}

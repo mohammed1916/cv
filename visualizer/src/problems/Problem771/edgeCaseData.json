@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem771",
+  "number": "771",
+  "approaches": [
+    { "id": "main", "name": "Jewel lookup set and running count", "isMain": true }
+  ],
+  "tags": ["Empty Set", "Case Sensitivity", "Repeats", "Lookup"],
+  "cases": [
+    {
+      "id": "req-empty-jewels",
+      "title": "No jewel types means no matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Set",
+      "derivationTrace": "Requirement: the jewel collection may hold zero distinct letters",
+      "inputExample": "{\"jewels\":\"\",\"stones\":\"xyz\"}",
+      "description": "The lookup set is empty, so every stone fails the check and the count stays at zero.",
+      "testCriteria": "The solver must return 0 and must not fail on an empty jewel string.",
+      "patterns": ["hash-set-lookup"]
+    },
+    {
+      "id": "req-case",
+      "title": "Upper and lower case are different stones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Case Sensitivity",
+      "derivationTrace": "Requirement: letters are case-sensitive, so the lookup must not fold case",
+      "inputExample": "{\"jewels\":\"Qa\",\"stones\":\"aAQq\"}",
+      "description": "Only the exact letters Q and a are jewels, so the lowercase q and uppercase A do not count.",
+      "testCriteria": "The solver must count exactly two matches for this input.",
+      "patterns": ["hash-set-lookup", "exact-match"]
+    },
+    {
+      "id": "strat-repeats",
+      "title": "Each repeated stone is counted again",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the count increments per stone, not per distinct stone",
+      "inputExample": "{\"jewels\":\"m\",\"stones\":\"mmmmz\"}",
+      "description": "The single jewel type appears four times in the stones, so the count should be four.",
+      "testCriteria": "The solver must count every occurrence, not deduplicate the stones.",
+      "patterns": ["hash-set-lookup", "frequency-count"]
+    },
+    {
+      "id": "strat-lookup",
+      "title": "Stones checked against a set need no nested loop",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lookup",
+      "derivationTrace": "Strategy: membership in a set answers each stone in constant time",
+      "inputExample": "{\"jewels\":\"Kp\",\"stones\":\"pKpPkK\"}",
+      "description": "Each stone is tested once against the set {K, p}, giving four matches among six stones.",
+      "testCriteria": "The solver must produce the match total from one pass over the stones.",
+      "patterns": ["hash-set-lookup", "single-pass"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1276",
+  "number": "1276",
+  "approaches": [
+    { "id": "main", "name": "Solve the two-equation system", "isMain": true }
+  ],
+  "tags": ["Non-negative", "Integer", "Impossible"],
+  "cases": [
+    {
+      "id": "req-empty-ingredients",
+      "title": "No ingredients means no burgers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Non-negative",
+      "derivationTrace": "Requirement: counts are nonnegative, and zero of each ingredient uses nothing",
+      "inputExample": "{\"tomatoSlices\":0,\"cheeseSlices\":0}",
+      "description": "With no slices at all, the only exact use is zero burgers of each kind.",
+      "testCriteria": "The answer is zero jumbo burgers and zero small burgers.",
+      "patterns": ["linear-system", "non-negative-check"]
+    },
+    {
+      "id": "req-odd-remainder",
+      "title": "A fractional burger count is impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Integer",
+      "derivationTrace": "Requirement: burger counts are whole numbers, so the solved jumbo count must be an integer",
+      "inputExample": "{\"tomatoSlices\":17,\"cheeseSlices\":4}",
+      "description": "The tomato slices left after using the cheese equation are odd, so the jumbo count would be a half.",
+      "testCriteria": "The answer is an empty list.",
+      "patterns": ["linear-system", "parity-check"]
+    },
+    {
+      "id": "req-negative-count",
+      "title": "Too little tomato makes a count negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: the solved counts must be nonnegative, so the tomato total must be large enough for the cheese",
+      "inputExample": "{\"tomatoSlices\":2,\"cheeseSlices\":2}",
+      "description": "Solving the equations gives a negative jumbo count, which no real arrangement can produce.",
+      "testCriteria": "The answer is an empty list.",
+      "patterns": ["linear-system", "non-negative-check"]
+    },
+    {
+      "id": "strat-verify-candidate",
+      "title": "Recompute both totals from the solved counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Integer",
+      "derivationTrace": "Strategy: the solver derives the jumbo count from the equations, then checks it by substituting back",
+      "inputExample": "{\"tomatoSlices\":16,\"cheeseSlices\":7}",
+      "description": "The solved pair uses sixteen tomato slices and seven cheese slices exactly when the substitution holds.",
+      "testCriteria": "The answer is [1,6] for [jumbo, small].",
+      "patterns": ["linear-system", "substitution-check"]
+    }
+  ]
+}

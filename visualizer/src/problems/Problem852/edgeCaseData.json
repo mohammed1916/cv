@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem852",
+  "number": "852",
+  "approaches": [
+    { "id": "main", "name": "Binary search on the slope", "isMain": true }
+  ],
+  "tags": ["Minimum size", "Peak near ends", "Halving"],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "The shortest mountain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: the array has at least three values, so a single rise and fall fits",
+      "inputExample": "[0,2,1]",
+      "description": "The smallest valid mountain has one interior peak.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["binary-search-slope"]
+    },
+    {
+      "id": "req-peak-near-start",
+      "title": "Peak just after the first slope",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Peak near ends",
+      "derivationTrace": "Requirement: the array rises before it falls, so the peak can never be index 0",
+      "inputExample": "[1,5,2,1]",
+      "description": "The peak is the second value. The first step must still count as a rise, so the search cannot start by discarding the left side.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["binary-search-slope"]
+    },
+    {
+      "id": "req-peak-near-end",
+      "title": "Peak just before the last value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Peak near ends",
+      "derivationTrace": "Requirement: the array falls after the peak, so the peak can never be the last index",
+      "inputExample": "[1,2,3,9,4]",
+      "description": "The last value is smaller than the peak, so the search has to stop on the index before the final element.",
+      "testCriteria": "The answer is 3.",
+      "patterns": ["binary-search-slope"]
+    },
+    {
+      "id": "strat-midpoint-compare",
+      "title": "Midpoint on the falling side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Halving",
+      "derivationTrace": "Strategy: compare arr[mid] with arr[mid + 1]; a falling midpoint keeps mid in range",
+      "inputExample": "[3,8,12,20,15,9,2]",
+      "description": "The first midpoint lands on the falling slope, so the search must keep the midpoint itself as a candidate.",
+      "testCriteria": "The answer is 3, found without skipping the peak.",
+      "patterns": ["binary-search-slope", "halving"]
+    }
+  ]
+}

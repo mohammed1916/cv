@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3030",
+  "number": "3030",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Accumulate window means into each pixel",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Threshold Reject",
+    "Window Average",
+    "Uniform Image",
+    "Untouched Pixel"
+  ],
+  "cases": [
+    {
+      "id": "str-reject",
+      "title": "One rejected window leaves its pixels unchanged",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold Reject",
+      "derivationTrace": "Strategy: validate each 3 by 3 window before adding its mean to the pixels",
+      "inputExample": "{\"image\":[[10,10,10],[10,10,10],[10,10,90]],\"threshold\":5}",
+      "description": "The bottom right neighbour jump breaks the threshold, so the only window containing it is skipped.",
+      "testCriteria": "The solver must not add a contribution for a window that fails the neighbour check.",
+      "patterns": [
+        "window-validation",
+        "threshold-check"
+      ]
+    },
+    {
+      "id": "req-uniform",
+      "title": "Uniform image has no neighbour differences",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform Image",
+      "derivationTrace": "Requirement: every neighbour difference is zero, so every window is valid",
+      "inputExample": "{\"image\":[[7,7,7],[7,7,7],[7,7,7]],\"threshold\":0}",
+      "description": "A flat image with threshold zero still accepts the one window.",
+      "testCriteria": "The solver must keep every pixel at the same value.",
+      "patterns": [
+        "window-validation",
+        "threshold-check"
+      ]
+    },
+    {
+      "id": "str-untouched",
+      "title": "Pixels outside every valid window keep their value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Untouched Pixel",
+      "derivationTrace": "Strategy: a pixel with a zero count keeps its original intensity",
+      "inputExample": "{\"image\":[[0,0,0,50],[0,0,0,50],[0,0,0,50]],\"threshold\":0}",
+      "description": "Use a wider image where the right column lies outside any accepted window.",
+      "testCriteria": "The solver must keep the untouched column at its original intensity.",
+      "patterns": [
+        "count-fallback",
+        "window-validation"
+      ]
+    },
+    {
+      "id": "req-minimum-size",
+      "title": "The smallest image is exactly one window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window Average",
+      "derivationTrace": "Requirement: a 3 by 3 image has a single window that covers every pixel",
+      "inputExample": "{\"image\":[[1,2,3],[4,5,6],[7,8,9]],\"threshold\":255}",
+      "description": "The single window gives every pixel the same contribution from one floored mean.",
+      "testCriteria": "The solver must produce a single floored mean for all nine pixels.",
+      "patterns": [
+        "window-average",
+        "floor-division"
+      ]
+    }
+  ]
+}

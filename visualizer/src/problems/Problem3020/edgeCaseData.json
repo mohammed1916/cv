@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3020",
+  "number": "3020",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Frequency chains",
+      "isMain": true
+    },
+    {
+      "id": "brute-force",
+      "name": "Brute force bases"
+    }
+  ],
+  "tags": [
+    "Ones",
+    "Chains",
+    "Breaks"
+  ],
+  "cases": [
+    {
+      "id": "ones-odd-even",
+      "title": "Several ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ones",
+      "derivationTrace": "Requirement: ones may all be used, and an odd count is needed for a palindromic chain",
+      "inputExample": "[1,1,1,1]",
+      "description": "Four ones cannot all be used in the symmetric pattern, so one must be dropped.",
+      "testCriteria": "The solver must keep the largest odd count of ones.",
+      "patterns": [
+        "frequency-chains",
+        "parity-count"
+      ]
+    },
+    {
+      "id": "chain-to-top",
+      "title": "Chain climbs to a single top value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chains",
+      "derivationTrace": "Strategy: a base may square while its value has at least two copies, then the top needs one copy",
+      "inputExample": "[2,2,4,4,16]",
+      "description": "The base repeats, its square repeats, and the last square appears once.",
+      "testCriteria": "The chain length must include the top value and both sides of the pattern.",
+      "patterns": [
+        "frequency-chains",
+        "squaring-chain"
+      ]
+    },
+    {
+      "id": "chain-break",
+      "title": "Chain breaks in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Breaks",
+      "derivationTrace": "Strategy: when a square is missing, the chain stops at the last valid level",
+      "inputExample": "[2,2,4]",
+      "description": "The base repeats but its square appears only once, so the climb stops early.",
+      "testCriteria": "The result must not extend beyond the last level that has a copy.",
+      "patterns": [
+        "frequency-chains",
+        "squaring-chain"
+      ]
+    },
+    {
+      "id": "brute-check",
+      "title": "Brute force over bases on repeats",
+      "origin": "strategy",
+      "approach": "brute-force",
+      "tag": "Chains",
+      "derivationTrace": "Alternative: testing each base with its own chain should match the chain count",
+      "inputExample": "[3,3,9,81]",
+      "description": "Two bases share a chain, and the brute method must agree with the chain walk.",
+      "testCriteria": "The brute-force approach must produce the same length as the chain method.",
+      "patterns": [
+        "brute-force-bases",
+        "squaring-chain"
+      ]
+    }
+  ]
+}

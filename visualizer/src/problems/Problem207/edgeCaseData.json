@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem207",
+  "number": "207",
+  "approaches": [
+    { "id": "main", "name": "DFS with three states", "isMain": true },
+    { "id": "alt", "name": "Kahn topological sort", "isMain": false }
+  ],
+  "tags": ["No Prerequisites", "Self Loop", "Cycle Blocks Others", "Chain"],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No prerequisites means every course can be taken",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Prerequisites",
+      "derivationTrace": "Requirement: the pair list can be empty, and then no course blocks another",
+      "inputExample": "3\n[]",
+      "description": "Every course is free to take. The check must succeed without visiting any edge.",
+      "testCriteria": "The answer is true and the trace shows no edge traversal.",
+      "patterns": ["cycle-detection", "empty-edge-list"]
+    },
+    {
+      "id": "req-single-course",
+      "title": "One course with no requirement is possible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Prerequisites",
+      "derivationTrace": "Requirement: numCourses can be 1, the smallest valid graph",
+      "inputExample": "1\n[]",
+      "description": "The single course has no prerequisite and is taken directly.",
+      "testCriteria": "The answer is true and the trace finishes one course.",
+      "patterns": ["cycle-detection", "single-element"]
+    },
+    {
+      "id": "strat-self-loop",
+      "title": "A course that requires itself can never be taken",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Self Loop",
+      "derivationTrace": "Strategy: when DFS reaches the course it is already visiting, the path is a cycle, and a self-loop is the shortest one",
+      "inputExample": "2\n[[1, 1]]",
+      "description": "Course 1 lists itself as a prerequisite. The in-progress mark on course 1 must be seen as a cycle.",
+      "testCriteria": "The answer is false, and the trace reports the in-progress course 1 as the cycle.",
+      "patterns": ["three-state-dfs", "self-loop"]
+    },
+    {
+      "id": "strat-cycle-blocks-others",
+      "title": "A cycle blocks courses that depend on it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle Blocks Others",
+      "derivationTrace": "Strategy: a course can be finished only if its whole prerequisite chain finishes, so a cycle blocks everything downstream",
+      "inputExample": "4\n[[1, 0], [2, 1], [0, 2], [3, 2]]",
+      "description": "Courses 0, 1 and 2 form a loop, and course 3 depends on the loop. Course 3 is blocked even though it is not in the loop.",
+      "testCriteria": "The answer is false, and the trace shows course 3 is never finished.",
+      "patterns": ["three-state-dfs", "downstream-block"]
+    },
+    {
+      "id": "strat-alt-chain",
+      "title": "A chain has a valid order with no cycle",
+      "origin": "strategy",
+      "approach": "alt",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: Kahn's method removes courses with zero remaining prerequisites, and a chain frees one course at a time",
+      "inputExample": "4\n[[3, 2], [2, 1], [1, 0]]",
+      "description": "The prerequisites form a line 0, 1, 2, 3. Kahn's method should take them in that order and empty the queue.",
+      "testCriteria": "The queue takes 0, then 1, then 2, then 3, and every course is taken, so the answer is true.",
+      "patterns": ["kahn-topological", "chain-order"]
+    },
+    {
+      "id": "strat-alt-stuck",
+      "title": "Kahn's method reports a cycle when courses never reach zero in-degree",
+      "origin": "strategy",
+      "approach": "alt",
+      "tag": "Cycle Blocks Others",
+      "derivationTrace": "Strategy: a course in a cycle never reaches zero in-degree, so the count of taken courses falls short",
+      "inputExample": "3\n[[0, 1], [1, 2], [2, 0]]",
+      "description": "Each course in the three-course loop always has a remaining prerequisite. The taken count must end below three.",
+      "testCriteria": "The queue starts empty, the taken count stays at 0, and the answer is false.",
+      "patterns": ["kahn-topological", "stuck-in-degree"]
+    }
+  ]
+}

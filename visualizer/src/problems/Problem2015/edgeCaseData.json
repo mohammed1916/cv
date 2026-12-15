@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2015",
+  "number": "2015",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sweep boundaries and merge neighbours",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Gap",
+    "Equal Neighbours",
+    "Overlap"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Gap with no building",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap",
+      "derivationTrace": "Requirement: buildings may leave unused positions between them",
+      "inputExample": "[[1,3,4],[10,12,6]]",
+      "description": "The stretch between the two buildings has no building at all, so it must not produce a segment.",
+      "testCriteria": "The output must skip the empty stretch between the two buildings.",
+      "patterns": [
+        "sweep-line",
+        "gap-skip"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Equal heights merge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Neighbours",
+      "derivationTrace": "Strategy: adjacent segments with the same height should be merged into one result",
+      "inputExample": "[[1,5,2],[5,9,2]]",
+      "description": "Two buildings meet at a boundary and have the same average height, so they should combine.",
+      "testCriteria": "The equal-height neighbours must merge rather than producing two segments.",
+      "patterns": [
+        "sweep-line",
+        "merge-neighbours"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Nested taller building",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: an inner taller building changes the average only inside its span",
+      "inputExample": "[[2,8,5],[4,6,9]]",
+      "description": "One building sits inside another and changes the average over its own span only.",
+      "testCriteria": "The sweep must split the outer span at the inner boundaries and average each piece.",
+      "patterns": [
+        "sweep-line",
+        "overlap-average"
+      ]
+    }
+  ]
+}

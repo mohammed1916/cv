@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1664",
+  "number": "1664",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix parity sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "No Fair Index",
+    "Equal Parity Sums"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: removing the only value leaves both parity sums at zero",
+      "inputExample": "[5]",
+      "description": "Removing the only element makes both even and odd sums equal.",
+      "testCriteria": "The count of fair indices must be one.",
+      "patterns": [
+        "prefix-sum",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No index can make the sums equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Fair Index",
+      "derivationTrace": "Requirement: when no removal balances the parity sums, the count is zero",
+      "inputExample": "[7,3,9,4]",
+      "description": "The total parity sums differ by enough that no single removal closes the gap.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "prefix-sum",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "st-all-equal",
+      "title": "Every removal keeps the sums equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Parity Sums",
+      "derivationTrace": "Strategy: keep running sums for each parity side and check the balance at each removal point",
+      "inputExample": "[1,1,1,1,1]",
+      "description": "Equal values split evenly between parities, so many indices are fair.",
+      "testCriteria": "The count must match the prefix-and-suffix check at each index.",
+      "patterns": [
+        "prefix-sum",
+        "parity-split"
+      ]
+    },
+    {
+      "id": "st-mixed-parity",
+      "title": "Removal of an odd-position value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Parity Sums",
+      "derivationTrace": "Strategy: removing an index shifts the parity of every later element, so the suffix sums swap sides",
+      "inputExample": "[4,1,4,2]",
+      "description": "After removing index one, the later even and odd positions trade places.",
+      "testCriteria": "The solver must swap the parity of the suffix, not just subtract the removed value.",
+      "patterns": [
+        "prefix-sum",
+        "parity-split"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1105",
+  "number": "1105",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DP over prefixes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single book",
+    "Packing choice",
+    "Full width"
+  ],
+  "cases": [
+    {
+      "id": "req-single-book",
+      "title": "One book makes one shelf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single book",
+      "derivationTrace": "Requirement: a lone book forms one shelf whose height is its own height",
+      "inputExample": "{\"books\":[[2,5]],\"shelfWidth\":4}",
+      "description": "There is only one choice of shelf and one book on it.",
+      "testCriteria": "Solver returns 5.",
+      "patterns": [
+        "prefix-dp",
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-packing-choice",
+      "title": "Splitting the books changes the total height",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Packing choice",
+      "derivationTrace": "Strategy: the DP tries each last-shelf range, so a split that is not greedy can still be best",
+      "inputExample": "{\"books\":[[3,2],[1,4],[2,1]],\"shelfWidth\":3}",
+      "description": "Packing the first book alone and the other two together is better than other splits.",
+      "testCriteria": "Solver returns 6.",
+      "patterns": [
+        "prefix-dp",
+        "range-choice"
+      ]
+    },
+    {
+      "id": "req-full-width",
+      "title": "Each book fills the shelf width",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full width",
+      "derivationTrace": "Requirement: when each book is as wide as the shelf, every book needs its own shelf",
+      "inputExample": "{\"books\":[[3,4],[3,1],[3,9]],\"shelfWidth\":3}",
+      "description": "No two books can share a shelf, so the answer is the sum of heights.",
+      "testCriteria": "Solver returns 14.",
+      "patterns": [
+        "prefix-dp",
+        "one-per-shelf"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3799",
+  "number": "3799",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate four distinct words",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No square",
+    "Minimum input",
+    "Shared letters"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "Exactly four words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum input",
+      "derivationTrace": "Requirement: the input can have only four words, so the four slots must use each word once",
+      "inputExample": "{\"words\":[\"abcd\",\"bxxa\",\"dyyc\",\"zzzz\"]}",
+      "description": "With only four words there is one set of distinct slots to test, and the corner rule decides it.",
+      "testCriteria": "The solver must test all arrangements of the four distinct words.",
+      "patterns": [
+        "word-combinations",
+        "corner-match"
+      ]
+    },
+    {
+      "id": "req-no-square",
+      "title": "Corner letters never line up",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No square",
+      "derivationTrace": "Requirement: an answer list can be empty when no four words meet at the corners",
+      "inputExample": "{\"words\":[\"aaaa\",\"bbbb\",\"cccc\",\"dddd\"]}",
+      "description": "No first or last letter matches across the words, so nothing should be reported.",
+      "testCriteria": "The result must be an empty list.",
+      "patterns": [
+        "word-combinations",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "req-shared",
+      "title": "Several squares share words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared letters",
+      "derivationTrace": "Requirement: the same word can fit more than one slot, which creates overlapping answers",
+      "inputExample": "{\"words\":[\"abca\",\"acbz\",\"azcb\",\"aaaa\",\"bcdb\",\"bxyb\",\"cddc\",\"cwwc\"]}",
+      "description": "Words with matching first and last letters can appear in several answers, and the output must list each one.",
+      "testCriteria": "The output must include every valid arrangement in sorted order.",
+      "patterns": [
+        "word-combinations",
+        "sorted-output"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem576",
+  "number": "576",
+  "approaches": [
+    { "id": "main", "name": "Memoised DFS over moves", "isMain": true }
+  ],
+  "tags": ["Boundary", "Memoization", "Modulo"],
+  "cases": [
+    {
+      "id": "req-one-cell-grid",
+      "title": "The grid is a single cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: m and n can both be 1, so every move leaves the grid",
+      "inputExample": "{\"m\":1,\"n\":1,\"maxMove\":3,\"startRow\":0,\"startColumn\":0}",
+      "description": "The only cell is the start. Each of the four directions leaves the grid immediately, so every short sequence ends outside.",
+      "testCriteria": "The answer counts every sequence that exits within three moves, and no sequence is counted twice.",
+      "patterns": ["boundary-exit", "single-cell"]
+    },
+    {
+      "id": "strat-center-reuse",
+      "title": "The centre is reached by many move orders",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Memoization",
+      "derivationTrace": "Strategy: the memo key (row, column, moves) lets the same state be counted once and reused",
+      "inputExample": "{\"m\":3,\"n\":3,\"maxMove\":4,\"startRow\":1,\"startColumn\":1}",
+      "description": "The centre cell of a three by three grid is reached through many different orders of moves. Without a memo the same sub-count is recomputed many times.",
+      "testCriteria": "The answer matches a plain recount, and the trace shows at least one memo hit.",
+      "patterns": ["memo-key", "grid-dp"]
+    },
+    {
+      "id": "req-zero-moves",
+      "title": "No moves are allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: maxMove can be 0, so the ball cannot leave unless it starts outside",
+      "inputExample": "{\"m\":4,\"n\":5,\"maxMove\":0,\"startRow\":2,\"startColumn\":3}",
+      "description": "The ball starts strictly inside a larger grid and is not allowed to move.",
+      "testCriteria": "The answer is zero.",
+      "patterns": ["zero-budget"]
+    },
+    {
+      "id": "req-large-count-modulo",
+      "title": "The count needs the modulo",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulo",
+      "derivationTrace": "Requirement: the count can grow beyond the integer limit, so the answer is reduced modulo 1000000007",
+      "inputExample": "{\"m\":50,\"n\":50,\"maxMove\":50,\"startRow\":25,\"startColumn\":25}",
+      "description": "A large grid with a long move budget gives a count far above the modulus, so every intermediate total must be reduced.",
+      "testCriteria": "The returned value is between 0 and 1000000006 inclusive.",
+      "patterns": ["modulo-accumulate"]
+    }
+  ]
+}

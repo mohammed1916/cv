@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2629",
+  "number": "2629",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Apply from the last function to the first",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Order",
+    "Empty",
+    "Limits"
+  ],
+  "cases": [
+    {
+      "id": "strategy-order",
+      "title": "Right-to-left order matters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the chosen loop walks the list backwards, so reordering two functions changes the result",
+      "inputExample": "{\"fns\":[\"inc\",\"dbl\"],\"x\":3}",
+      "description": "Two functions that do not commute. The reader should see that the last listed function runs first.",
+      "testCriteria": "The visual must show the value entering the last listed function and the first listed function applied last, and the result must reflect that order.",
+      "patterns": [
+        "function-composition",
+        "reverse-order-fold"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "An empty chain is identity",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: zero functions must still return the input",
+      "inputExample": "{\"fns\":[],\"x\":-7}",
+      "description": "With no functions the value must come back untouched, including negative inputs.",
+      "testCriteria": "The trace must show a start and a result with no apply steps.",
+      "patterns": [
+        "empty-input",
+        "identity-case"
+      ]
+    },
+    {
+      "id": "req-max-chain",
+      "title": "Longest allowed chain with squares",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: up to five functions, and squaring can grow values quickly",
+      "inputExample": "{\"fns\":[\"sq\",\"sq\",\"inc\",\"dbl\",\"inc\"],\"x\":-2}",
+      "description": "Five steps in one chain, with a squaring step that turns a negative input positive before later steps run.",
+      "testCriteria": "Each of the five applications must appear in order, and the sign change after the first square must be visible in the value.",
+      "patterns": [
+        "length-limit",
+        "sign-change"
+      ]
+    }
+  ]
+}

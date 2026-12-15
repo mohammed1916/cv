@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2577",
+  "number": "2577",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra on arrival times with parity",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimal",
+    "Parity",
+    "Blocked"
+  ],
+  "cases": [
+    {
+      "id": "req-minimal",
+      "title": "A two-by-two grid with no waiting",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimal",
+      "derivationTrace": "Requirement: A two-by-two grid with no waiting",
+      "inputExample": "{\"grid\":[[0,1],[1,2]]}",
+      "description": "Each neighbour opens at or before the step, so the answer is the plain path length to the corner.",
+      "testCriteria": "The answer must be the shortest path without any waiting.",
+      "patterns": [
+        "dijkstra",
+        "shortest-path"
+      ]
+    },
+    {
+      "id": "strat-parity",
+      "title": "A cell that opens late and needs a parity bounce",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: A cell that opens late and needs a parity bounce",
+      "inputExample": "{\"grid\":[[0,2],[1,3]]}",
+      "description": "When the neighbour opens late, the solver can bounce back and forth, but the arrival must match the cell parity.",
+      "testCriteria": "The answer must add a full bounce when the arrival parity does not match.",
+      "patterns": [
+        "dijkstra",
+        "parity-wait"
+      ]
+    },
+    {
+      "id": "strat-blocked",
+      "title": "Late cells along the edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocked",
+      "derivationTrace": "Strategy: Late cells along the edge",
+      "inputExample": "{\"grid\":[[0,3,4],[12,12,3],[12,12,4]]}",
+      "description": "Cells that open late force long waits along both routes, so the earliest arrival must come from the cheaper route.",
+      "testCriteria": "The solver must choose the cheaper route and not stop at the first arrival it finds.",
+      "patterns": [
+        "dijkstra",
+        "parity-wait"
+      ]
+    }
+  ]
+}

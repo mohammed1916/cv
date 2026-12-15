@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2724",
+  "number": "2724",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stable insertion sort by key",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Item",
+    "Negative Key",
+    "Tie Order"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single item",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Item",
+      "derivationTrace": "Requirement: the list may hold one object, which is already sorted",
+      "inputExample": "{\"key\":\"w\",\"items\":[{\"id\":\"only\",\"w\":3}]}",
+      "description": "Nothing needs to move.",
+      "testCriteria": "The output must be the same single item.",
+      "patterns": [
+        "stable-sort",
+        "trivial-order"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative and zero keys",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Key",
+      "derivationTrace": "Requirement: keys may be below zero, so ordering must handle signs",
+      "inputExample": "{\"key\":\"w\",\"items\":[{\"id\":\"p\",\"w\":0},{\"id\":\"q\",\"w\":-4},{\"id\":\"r\",\"w\":2}]}",
+      "description": "Negative keys move to the front.",
+      "testCriteria": "The result must put the most negative key first.",
+      "patterns": [
+        "stable-sort",
+        "numeric-key"
+      ]
+    },
+    {
+      "id": "str-ties",
+      "title": "Equal keys keep their input order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Order",
+      "derivationTrace": "Strategy: insertion keeps items with equal keys in their original relative order",
+      "inputExample": "{\"key\":\"w\",\"items\":[{\"id\":\"u\",\"w\":2},{\"id\":\"v\",\"w\":1},{\"id\":\"t\",\"w\":2}]}",
+      "description": "The two items with key 2 keep the order they had in the input.",
+      "testCriteria": "The trace must show the earlier key-2 item staying ahead of the later one.",
+      "patterns": [
+        "stable-sort",
+        "insertion-pass"
+      ]
+    }
+  ]
+}

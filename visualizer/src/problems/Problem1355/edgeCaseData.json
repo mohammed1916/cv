@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1355",
+  "number": "1355",
+  "approaches": [
+    { "id": "count-then-compare", "name": "Count then compare", "isMain": true }
+  ],
+  "tags": ["Single activity", "Tied minimum", "Equal counts", "Strict bounds"],
+  "cases": [
+    {
+      "id": "req-single-activity",
+      "title": "Only one activity exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single activity",
+      "derivationTrace": "Requirement: an activity is kept only when its count is strictly between the smallest and largest counts, and one activity has no such value",
+      "inputExample": "{\"activities\":[{\"id\":1,\"name\":\"Chess\"}],\"friends\":[{\"id\":1,\"name\":\"Kit\",\"activity\":1}]}",
+      "description": "The minimum and maximum are the same activity, so nothing lies strictly between them.",
+      "testCriteria": "The result must be empty.",
+      "patterns": ["group-count", "strict-bounds"]
+    },
+    {
+      "id": "str-tied-minimum",
+      "title": "Two activities share the smallest count",
+      "origin": "strategy",
+      "approach": "count-then-compare",
+      "tag": "Tied minimum",
+      "derivationTrace": "Strategy: count per activity, then exclude every activity whose count equals the minimum or the maximum, including ties",
+      "inputExample": "{\"activities\":[{\"id\":1,\"name\":\"Kayak\"},{\"id\":2,\"name\":\"Lute\"},{\"id\":3,\"name\":\"Mural\"},{\"id\":4,\"name\":\"Nine\"}],\"friends\":[{\"id\":1,\"name\":\"Ola\",\"activity\":1},{\"id\":2,\"name\":\"Pim\",\"activity\":2},{\"id\":3,\"name\":\"Quin\",\"activity\":3},{\"id\":4,\"name\":\"Rae\",\"activity\":3},{\"id\":5,\"name\":\"Sami\",\"activity\":4},{\"id\":6,\"name\":\"Tia\",\"activity\":4},{\"id\":7,\"name\":\"Ugo\",\"activity\":4}]}",
+      "description": "Kayak and Lute tie at the minimum, Nine is the unique maximum, and only Mural is strictly between.",
+      "testCriteria": "The result must be the single activity Mural with 2 participants.",
+      "patterns": ["group-count", "strict-bounds"]
+    },
+    {
+      "id": "req-equal-counts",
+      "title": "Every activity has the same count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal counts",
+      "derivationTrace": "Requirement: when all counts are equal, the minimum and the maximum are the same value, so no activity is strictly between them",
+      "inputExample": "{\"activities\":[{\"id\":1,\"name\":\"Oboe\"},{\"id\":2,\"name\":\"Piano\"}],\"friends\":[{\"id\":1,\"name\":\"Vic\",\"activity\":1},{\"id\":2,\"name\":\"Wren\",\"activity\":2}]}",
+      "description": "Both activities have one participant, so neither can be strictly inside the range.",
+      "testCriteria": "The result must be empty.",
+      "patterns": ["group-count", "strict-bounds"]
+    }
+  ]
+}

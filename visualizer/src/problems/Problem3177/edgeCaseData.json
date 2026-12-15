@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3177",
+  "number": "3177",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best chain per value and change count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Changes",
+    "Long input",
+    "Zero changes",
+    "Repeated values"
+  ],
+  "cases": [
+    {
+      "id": "req-long-equal",
+      "title": "Maximum length with all values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long input",
+      "derivationTrace": "Requirement: the length can reach 12, so a long equal run tests the upper limit",
+      "inputExample": "{\"nums\":[4,4,4,4,4,4,4,4,4,4,4,4],\"k\":3}",
+      "description": "A long run of one value checks the largest supported input length.",
+      "testCriteria": "The answer must be the full length of the array.",
+      "patterns": [
+        "per-value-chain",
+        "long-input"
+      ]
+    },
+    {
+      "id": "strat-zero-changes",
+      "title": "No changes with a repeated pattern",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero changes",
+      "derivationTrace": "Strategy: with zero changes the chain stays on a single value, so the best per-value chain is chosen",
+      "inputExample": "{\"nums\":[1,3,1,3,1],\"k\":0}",
+      "description": "Two values alternate, so the best chain stays on the value with more copies.",
+      "testCriteria": "The solver must choose the value with more copies and show the chain for it.",
+      "patterns": [
+        "per-value-chain",
+        "change-budget"
+      ]
+    },
+    {
+      "id": "strat-switch-pattern",
+      "title": "Switching values to extend chains",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Strategy: a new value can extend the best chain of another value, paying one change",
+      "inputExample": "{\"nums\":[1,2,3,4,1,2,3,4],\"k\":3}",
+      "description": "Each value appears several times, so the best chain for each value must be combined with the others.",
+      "testCriteria": "The solver must show chains that switch values and the change count they use.",
+      "patterns": [
+        "per-value-chain",
+        "change-budget"
+      ]
+    },
+    {
+      "id": "strat-mixed-budget",
+      "title": "A small budget with mixed repeats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Strategy: one change can connect two groups of the same value, so the table keeps both options",
+      "inputExample": "{\"nums\":[2,1,2,1,2,1,4],\"k\":2}",
+      "description": "Repeated alternating values and a late different value test which switches are worth paying for.",
+      "testCriteria": "The solver must show the switches used and keep the count within k.",
+      "patterns": [
+        "per-value-chain",
+        "change-budget"
+      ]
+    }
+  ]
+}

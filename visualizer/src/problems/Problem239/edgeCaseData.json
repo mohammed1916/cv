@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem239",
+  "number": "239",
+  "approaches": [
+    { "id": "main", "name": "Monotonic deque", "isMain": true },
+    { "id": "scan-window", "name": "Scan each window", "isMain": false }
+  ],
+  "tags": ["Window Size One", "Full Window", "Expiry", "Equal Values", "Decreasing Runs"],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "A window of one returns the input itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window Size One",
+      "derivationTrace": "Requirement: k is at least 1, so each window is a single value and its maximum is that value",
+      "inputExample": "{\"nums\": [4, -2, 7], \"k\": 1}",
+      "description": "Every window holds one element, so the output must match the input in order.",
+      "testCriteria": "The solver returns the three values unchanged.",
+      "patterns": ["monotonic-deque"]
+    },
+    {
+      "id": "req-k-full",
+      "title": "A window as long as the array gives one answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Window",
+      "derivationTrace": "Requirement: k can equal the length of nums, so there is exactly one window",
+      "inputExample": "{\"nums\": [1, 5, 2, 8], \"k\": 4}",
+      "description": "The only window is the whole array, so the output is a single maximum.",
+      "testCriteria": "The solver returns one value, the maximum of the whole array.",
+      "patterns": ["monotonic-deque"]
+    },
+    {
+      "id": "strat-front-expiry",
+      "title": "The front maximum leaves the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Expiry",
+      "derivationTrace": "Strategy: the deque front must be dropped once its index falls out of the window",
+      "inputExample": "{\"nums\": [9, 1, 2, 3, 0], \"k\": 2}",
+      "description": "The large value 9 is the maximum of the first window only. When it slides out, the maximum must come from the remaining values.",
+      "testCriteria": "The solver's first output is 9, and later outputs no longer include it.",
+      "patterns": ["monotonic-deque", "sliding-window"]
+    },
+    {
+      "id": "strat-equal-values",
+      "title": "Equal values stay in the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Values",
+      "derivationTrace": "Strategy: the rule drops only strictly smaller values, so equal values remain and must still expire correctly",
+      "inputExample": "{\"nums\": [3, 3, 3, 1], \"k\": 2}",
+      "description": "Several equal maxima sit in the deque at once. Each must leave on its own schedule rather than all at once.",
+      "testCriteria": "The solver returns the maximum 3 for each full window that contains a 3.",
+      "patterns": ["monotonic-deque"]
+    },
+    {
+      "id": "strat-scan-alt",
+      "title": "The direct scan agrees on a dip and rise",
+      "origin": "strategy",
+      "approach": "scan-window",
+      "tag": "Decreasing Runs",
+      "derivationTrace": "Strategy: the direct scan is the reference for windows that rise and fall",
+      "inputExample": "{\"nums\": [1, 3, -1, -3, 5], \"k\": 3}",
+      "description": "The window maxima move up and down in a way that shows whether an old candidate was kept too long.",
+      "testCriteria": "The scan approach returns the same window maxima as the monotonic deque.",
+      "patterns": ["direct-window-scan"]
+    }
+  ]
+}

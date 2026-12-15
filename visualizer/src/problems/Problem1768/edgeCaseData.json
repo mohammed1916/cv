@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1768",
+  "number": "1768",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Alternate indices while the shorter word ends",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "String",
+    "Two Pointers"
+  ],
+  "cases": [
+    {
+      "id": "req-first-shorter",
+      "title": "First word is shorter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Pointers",
+      "derivationTrace": "Requirement: the remaining letters of the longer word append at the end",
+      "inputExample": "[\"ab\",\"pqrs\"]",
+      "description": "Once the first word runs out, the second word's tail is appended.",
+      "testCriteria": "The result must keep the longer suffix in order.",
+      "patterns": "index-interleave"
+    },
+    {
+      "id": "req-second-shorter",
+      "title": "Second word is shorter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Pointers",
+      "derivationTrace": "Requirement: the first word's tail appends when the second word ends",
+      "inputExample": "[\"abcd\",\"pq\"]",
+      "description": "The tail from the first word is kept.",
+      "testCriteria": "The result must keep the first word's tail.",
+      "patterns": "index-interleave"
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal lengths alternate fully",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Pointers",
+      "derivationTrace": "Strategy: a shared index picks one letter from each word per step",
+      "inputExample": "[\"abc\",\"xyz\"]",
+      "description": "Every step takes one letter from each word.",
+      "testCriteria": "The visual must show the shared index advancing.",
+      "patterns": "index-interleave"
+    }
+  ]
+}

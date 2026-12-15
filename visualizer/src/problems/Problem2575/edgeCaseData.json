@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2575",
+  "number": "2575",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Extend prefix remainder by one digit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single digit",
+    "Divisor one",
+    "Long word",
+    "Large modulus"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "A one-digit word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: A one-digit word",
+      "inputExample": "{\"word\":\"7\",\"m\":7}",
+      "description": "A single digit divisible by m gives a divisible prefix at the only position.",
+      "testCriteria": "The output must have one entry that marks the divisibility of the digit.",
+      "patterns": [
+        "remainder-tracking"
+      ]
+    },
+    {
+      "id": "strat-leading-zero",
+      "title": "Leading zeros with divisor one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divisor one",
+      "derivationTrace": "Strategy: Leading zeros with divisor one",
+      "inputExample": "{\"word\":\"0007\",\"m\":1}",
+      "description": "Every prefix is divisible by 1, and the leading zeros show that a zero digit still extends the remainder correctly.",
+      "testCriteria": "Every position must be marked divisible.",
+      "patterns": [
+        "remainder-tracking",
+        "modular-arithmetic"
+      ]
+    },
+    {
+      "id": "strat-long-word",
+      "title": "A long word that would overflow if rebuilt",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long word",
+      "derivationTrace": "Strategy: A long word that would overflow if rebuilt",
+      "inputExample": "{\"word\":\"123456789012345678901234567890\",\"m\":97}",
+      "description": "Rebuilding each prefix as a number would overflow, so the solver must keep only the remainder.",
+      "testCriteria": "Each prefix must be tracked by remainder alone, never as a full number.",
+      "patterns": [
+        "remainder-tracking",
+        "modular-arithmetic"
+      ]
+    },
+    {
+      "id": "req-large-modulus",
+      "title": "A modulus larger than the prefix values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large modulus",
+      "derivationTrace": "Requirement: A modulus larger than the prefix values",
+      "inputExample": "{\"word\":\"99999\",\"m\":1000}",
+      "description": "Prefixes stay below the modulus for a while, so their remainders equal the prefix values themselves.",
+      "testCriteria": "The remainders must match the growing prefix until it passes the modulus.",
+      "patterns": [
+        "remainder-tracking"
+      ]
+    }
+  ]
+}

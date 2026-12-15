@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem91",
+  "number": "91",
+  "approaches": [
+    { "id": "prefix-dp", "name": "Prefix dynamic programming", "isMain": true }
+  ],
+  "tags": ["Zero", "Two-digit range", "Prefix DP"],
+  "cases": [
+    {
+      "id": "req-leading-zero",
+      "title": "A leading zero has no decoding",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: letters map from 1 to 26, so no letter can start with the digit 0",
+      "inputExample": "06",
+      "description": "The first digit decides whether any decoding exists at all. This input tests the early return.",
+      "testCriteria": "The answer is zero, and the solver stops before it builds the prefix table.",
+      "patterns": ["leading-zero", "early-return"]
+    },
+    {
+      "id": "req-zero-after-prefix",
+      "title": "A zero needs a digit before it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: 0 alone is not a code, and 30 is outside 10 to 26, so the 0 cannot be placed anywhere",
+      "inputExample": "2306",
+      "description": "The earlier digits can decode on their own, but the zero breaks the whole string, so the answer is zero.",
+      "testCriteria": "The result is zero, even though the first prefix on its own has a valid decoding.",
+      "patterns": ["zero-digit", "prefix-dp"]
+    },
+    {
+      "id": "req-pair-boundary",
+      "title": "Pairs at the edges of 10 to 26",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two-digit range",
+      "derivationTrace": "Requirement: a two-digit code counts only from 10 to 26, so 09 and 27 both fail",
+      "inputExample": "1027",
+      "description": "The pair 10 is valid, while 02 and 27 are not. The string has only one way to decode.",
+      "testCriteria": "Pairs 10 and 26 count as one letter, while pairs with a leading zero or above 26 are rejected.",
+      "patterns": ["two-digit-range", "prefix-dp"]
+    },
+    {
+      "id": "strat-both-routes",
+      "title": "Each prefix adds two routes",
+      "origin": "strategy",
+      "approach": "prefix-dp",
+      "tag": "Prefix DP",
+      "derivationTrace": "Strategy: dp[i] takes dp[i-1] from a single non-zero digit and dp[i-2] from a valid pair, so both must be added",
+      "inputExample": "111",
+      "description": "Here both the single-digit and the pair route are valid at most positions, so a solver that keeps only one route undercounts.",
+      "testCriteria": "Each prefix count includes both routes when both are valid, and the final count reflects every split.",
+      "patterns": ["prefix-dp", "two-route-count"]
+    }
+  ]
+}

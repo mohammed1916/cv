@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2628",
+  "number": "2628",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive compare with key sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Array vs object",
+    "Null",
+    "Key order"
+  ],
+  "cases": [
+    {
+      "id": "req-type-mismatch",
+      "title": "Array against object",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Array vs object",
+      "derivationTrace": "Requirement: an array never equals an object, even with matching indices",
+      "inputExample": "{\"o1\":[1,2],\"o2\":{\"0\":1,\"1\":2}}",
+      "description": "The types differ, so the comparison stops at the top level.",
+      "testCriteria": "The visual must show a type mismatch and no deeper walk.",
+      "patterns": [
+        "type-check",
+        "recursive-compare"
+      ]
+    },
+    {
+      "id": "req-null-value",
+      "title": "Null against false",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null",
+      "derivationTrace": "Requirement: null is compared as a value and never traversed",
+      "inputExample": "{\"o1\":null,\"o2\":false}",
+      "description": "Null and false are different values, so the answer is immediate.",
+      "testCriteria": "The visual must show null compared without a walk.",
+      "patterns": [
+        "primitive-compare"
+      ]
+    },
+    {
+      "id": "str-key-order",
+      "title": "Same keys in another order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Key order",
+      "derivationTrace": "Strategy: object keys are compared as sets, so order is ignored",
+      "inputExample": "{\"o1\":{\"x\":1,\"y\":2},\"o2\":{\"y\":2,\"x\":1}}",
+      "description": "Every key is checked on both sides, and the order of insertion does not matter.",
+      "testCriteria": "The solver must show key matching without order dependence.",
+      "patterns": [
+        "recursive-compare",
+        "key-set"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2526",
+  "number": "2526",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window counter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single window",
+    "Not yet full",
+    "Oldest leaves",
+    "Broken run"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "Window of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single window",
+      "derivationTrace": "Requirement: with k equal to one, each number alone decides the answer",
+      "inputExample": "{\"value\":4,\"k\":1,\"stream\":[4,4,5]}",
+      "description": "Each arriving number is its own window.",
+      "testCriteria": "Each answer must depend only on the latest number.",
+      "patterns": [
+        "sliding-window",
+        "window-of-one"
+      ]
+    },
+    {
+      "id": "str-not-full",
+      "title": "Window not yet full",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Not yet full",
+      "derivationTrace": "Strategy: a stream shorter than k cannot report a full run",
+      "inputExample": "{\"value\":7,\"k\":3,\"stream\":[7,7]}",
+      "description": "Two matching numbers are not enough for a window of three.",
+      "testCriteria": "Both answers must be false while the window is filling.",
+      "patterns": [
+        "sliding-window",
+        "warm-up"
+      ]
+    },
+    {
+      "id": "str-oldest-leaves",
+      "title": "Oldest value drops out",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Oldest leaves",
+      "derivationTrace": "Strategy: when the window slides, the removed value must update the match count",
+      "inputExample": "{\"value\":2,\"k\":2,\"stream\":[2,2,3,2,2]}",
+      "description": "The run of two copies is broken by three and then restored.",
+      "testCriteria": "The match count must go down when the oldest value leaves.",
+      "patterns": [
+        "sliding-window",
+        "removal-update"
+      ]
+    },
+    {
+      "id": "str-broken-run",
+      "title": "Run broken by a different value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Broken run",
+      "derivationTrace": "Strategy: a single different number resets the run",
+      "inputExample": "{\"value\":1,\"k\":3,\"stream\":[1,1,2,1,1,1]}",
+      "description": "The run of three is only reached after the interruption.",
+      "testCriteria": "The answer must be false until the last three numbers are all one.",
+      "patterns": [
+        "sliding-window",
+        "run-reset"
+      ]
+    }
+  ]
+}

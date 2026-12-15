@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1351",
+  "number": "1351",
+  "approaches": [
+    { "id": "staircase-walk", "name": "Staircase walk", "isMain": true }
+  ],
+  "tags": ["No negatives", "Single row", "Staircase", "Single cell"],
+  "cases": [
+    {
+      "id": "req-no-negatives",
+      "title": "A grid with no negative cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No negatives",
+      "derivationTrace": "Requirement: rows and columns never increase, so a grid with only non-negative values has no negative cell to count",
+      "inputExample": "[[3,2,1],[2,1,0]]",
+      "description": "All values are zero or positive and the ordering holds in both directions.",
+      "testCriteria": "The solver must return 0.",
+      "patterns": ["staircase-walk", "sorted-matrix"]
+    },
+    {
+      "id": "req-single-row",
+      "title": "One row where negatives sit at the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: a row is non-increasing, so every value after the first negative is also negative",
+      "inputExample": "[[5,-1,-2,-3]]",
+      "description": "Once the walk reaches the first negative in the row, all remaining cells in that row count.",
+      "testCriteria": "The solver must return 3.",
+      "patterns": ["staircase-walk", "sorted-matrix"]
+    },
+    {
+      "id": "str-staircase-left",
+      "title": "The walk must move left as well as down",
+      "origin": "strategy",
+      "approach": "staircase-walk",
+      "tag": "Staircase",
+      "derivationTrace": "Strategy: start at the bottom-left, move right past non-negatives and up past negatives, so the step direction must match the grid order",
+      "inputExample": "[[4,2,-1],[3,-1,-2],[-2,-3,-4]]",
+      "description": "The negative boundary moves up and left across the rows, so a walk that only moves in one direction misses cells.",
+      "testCriteria": "The solver must return 6.",
+      "patterns": ["staircase-walk", "sorted-matrix"]
+    },
+    {
+      "id": "req-single-cell",
+      "title": "A single negative cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the grid may be 1 by 1, so the walk starts and ends on the same cell",
+      "inputExample": "[[-100]]",
+      "description": "The only cell is negative, which tests the loop boundary at the smallest size.",
+      "testCriteria": "The solver must return 1.",
+      "patterns": ["staircase-walk", "boundary-cases"]
+    }
+  ]
+}

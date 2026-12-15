@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem774",
+  "number": "774",
+  "approaches": [
+    { "id": "main", "name": "Binary search on the largest allowed gap", "isMain": true }
+  ],
+  "tags": ["Minimum Count", "Dense Stations", "Count Needed", "Fractional Answer"],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Two stations with a single gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Count",
+      "derivationTrace": "Requirement: at least two station positions, so there is always one gap to split",
+      "inputExample": "{\"stations\":[0,100],\"k\":1}",
+      "description": "With one added station the only gap is halved, so the answer is half of the single gap.",
+      "testCriteria": "The solver must return 50 for this input and must not need a gap list of length zero.",
+      "patterns": ["binary-search-answer", "gap-split"]
+    },
+    {
+      "id": "req-dense",
+      "title": "Stations already close together",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dense Stations",
+      "derivationTrace": "Requirement: positions are strictly increasing integers, so unit gaps are the smallest possible",
+      "inputExample": "{\"stations\":[0,1,2,3],\"k\":1}",
+      "description": "Every gap is already one, so extra stations cannot make the largest gap smaller than one.",
+      "testCriteria": "The solver must return 1 and should not report a smaller value.",
+      "patterns": ["binary-search-answer", "gap-split"]
+    },
+    {
+      "id": "strat-count",
+      "title": "Counting stations needed for a candidate gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Count Needed",
+      "derivationTrace": "Strategy: for a candidate d, count the extra stations each gap needs and compare with k",
+      "inputExample": "{\"stations\":[0,4,10,11,20],\"k\":3}",
+      "description": "Large gaps need several extra stations at a given cap, and the feasibility count decides which cap is reachable.",
+      "testCriteria": "The solver must find the smallest cap whose required count is at most k, with the feasibility check monotone.",
+      "patterns": ["binary-search-answer", "feasibility-count"]
+    },
+    {
+      "id": "strat-frac",
+      "title": "The optimum is not a whole number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fractional Answer",
+      "derivationTrace": "Strategy: the answer is real-valued, so the search must work on floats rather than integers",
+      "inputExample": "{\"stations\":[0,3,7],\"k\":2}",
+      "description": "Splitting the gaps evenly with two stations gives a cap that is not an integer, so integer search would be wrong.",
+      "testCriteria": "The solver must return a fractional value within the search tolerance, not a rounded integer.",
+      "patterns": ["binary-search-answer", "real-valued-search"]
+    }
+  ]
+}

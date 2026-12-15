@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1342",
+  "number": "1342",
+  "approaches": [
+    { "id": "main", "name": "Halve when even, subtract one when odd", "isMain": true }
+  ],
+  "tags": ["Zero", "Smallest Step", "Even Only", "Mixed Parity", "Upper Bound"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Already zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the input may be zero, which needs no operations at all",
+      "inputExample": "0",
+      "description": "The loop condition is false immediately, so no step is taken.",
+      "testCriteria": "The result is 0.",
+      "patterns": ["boundary-size", "loop-guard"]
+    },
+    {
+      "id": "req-one",
+      "title": "Smallest positive input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest Step",
+      "derivationTrace": "Requirement: one is odd, so the only operation is a single subtraction",
+      "inputExample": "1",
+      "description": "The number is odd, so one subtraction reaches zero.",
+      "testCriteria": "The result is 1.",
+      "patterns": ["boundary-size", "odd-step"]
+    },
+    {
+      "id": "strategy-powers-of-two",
+      "title": "Only halvings",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even Only",
+      "derivationTrace": "Strategy: a power of two is halved at every step, so the count equals its exponent",
+      "inputExample": "64",
+      "description": "Every step before the last halves an even number, and only the final move from one to zero uses subtraction.",
+      "testCriteria": "The result is 7: six halvings from 64 down to 1, plus one subtraction from 1 to 0.",
+      "patterns": ["halving-chain", "bit-length"]
+    },
+    {
+      "id": "strategy-mixed-bits",
+      "title": "Odd and even steps alternate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Parity",
+      "derivationTrace": "Strategy: each odd value costs a subtraction before its halving, so the count depends on the set bits as well as the length",
+      "inputExample": "123",
+      "description": "The binary form has several ones, so subtractions and halvings alternate many times.",
+      "testCriteria": "The count includes one step for each set bit and one for each halving, matching the loop.",
+      "patterns": ["bit-counting", "halving-chain"]
+    },
+    {
+      "id": "req-upper-bound",
+      "title": "Largest allowed value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper Bound",
+      "derivationTrace": "Requirement: num can reach the upper limit of one million, so the step count must stay within the loop's range",
+      "inputExample": "1000000",
+      "description": "A large even number halves many times and can include subtractions on the way down.",
+      "testCriteria": "The loop finishes and the count is a plain integer without overflow.",
+      "patterns": ["large-input", "halving-chain"]
+    }
+  ]
+}

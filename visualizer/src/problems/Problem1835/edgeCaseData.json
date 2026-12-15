@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1835",
+  "number": "1835",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Distribute AND over XOR",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Zero bits",
+    "Cross product"
+  ],
+  "cases": [
+    {
+      "id": "req-single-each",
+      "title": "Both arrays have one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the arrays may each contain only one value",
+      "inputExample": "{\"nums1\":[5],\"nums2\":[3]}",
+      "description": "The only pair is the AND of two single values.",
+      "testCriteria": "The result equals the single pairwise AND.",
+      "patterns": [
+        "bitwise-distribution"
+      ]
+    },
+    {
+      "id": "main-zero-bits",
+      "title": "Values share no set bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero bits",
+      "derivationTrace": "Strategy: reduce each array by XOR before combining with AND",
+      "inputExample": "{\"nums1\":[1,2],\"nums2\":[4,8]}",
+      "description": "No bit is shared, so every pairwise AND is zero.",
+      "testCriteria": "The result is zero.",
+      "patterns": [
+        "bitwise-distribution",
+        "bit-mask"
+      ]
+    },
+    {
+      "id": "main-cross-product-check",
+      "title": "Small arrays where reduction must match enumeration",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cross product",
+      "derivationTrace": "Strategy: the reduced combination must equal the full pairwise XOR",
+      "inputExample": "{\"nums1\":[3,5,6],\"nums2\":[2,7]}",
+      "description": "Brute force over all pairs is the reference; the reduced method must match it.",
+      "testCriteria": "The reduced result matches a pairwise XOR of all AND products.",
+      "patterns": [
+        "bitwise-distribution",
+        "brute-force-check"
+      ]
+    }
+  ]
+}

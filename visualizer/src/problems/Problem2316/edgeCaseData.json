@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2316",
+  "number": "2316",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find component sizes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Components",
+    "Isolated",
+    "Pairs"
+  ],
+  "cases": [
+    {
+      "id": "req-no-edges",
+      "title": "No edges means every node is alone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated",
+      "derivationTrace": "Requirement: with no edges, each node is its own component",
+      "inputExample": "{\"n\":4,\"edges\":[]}",
+      "description": "Every node is isolated, so all pairs are unreachable.",
+      "testCriteria": "Returns 6 for four isolated nodes.",
+      "patterns": [
+        "component-size-pairs"
+      ]
+    },
+    {
+      "id": "req-one-component",
+      "title": "One component leaves no unreachable pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pairs",
+      "derivationTrace": "Requirement: a connected graph has zero unreachable pairs",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,2]]}",
+      "description": "All nodes connect, so nothing crosses components.",
+      "testCriteria": "Returns 0.",
+      "patterns": [
+        "component-size-pairs"
+      ]
+    },
+    {
+      "id": "strat-merge",
+      "title": "Merging sizes counts cross pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Components",
+      "derivationTrace": "Strategy: union nodes and subtract each merged size from the running pair total",
+      "inputExample": "{\"n\":5,\"edges\":[[0,1],[2,3]]}",
+      "description": "Two groups plus one isolated node give cross pairs in every combination of groups.",
+      "testCriteria": "Returns the count of pairs that cross between the three components.",
+      "patterns": [
+        "union-find",
+        "component-size-pairs"
+      ]
+    }
+  ]
+}

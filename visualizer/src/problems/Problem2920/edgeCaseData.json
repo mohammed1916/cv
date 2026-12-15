@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2920",
+  "number": "2920",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tree DP over the number of halvings above a node",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Halving",
+    "Tree",
+    "Large k",
+    "Zero Coins"
+  ],
+  "cases": [
+    {
+      "id": "req-two-nodes",
+      "title": "Two nodes have only one edge to decide",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree",
+      "derivationTrace": "Requirement: the smallest tree has one edge, so the root and child have a single relation",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1]],\"coins\":[4,9],\"k\":3}",
+      "description": "The child is the only node below the root, so the choice for each node is independent once the root is fixed.",
+      "testCriteria": "The trace shows the root and one child with their two choices.",
+      "patterns": [
+        "tree-dp",
+        "halving-count"
+      ]
+    },
+    {
+      "id": "str-halving-below",
+      "title": "A halving at an ancestor halves the subtree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Halving",
+      "derivationTrace": "Strategy: halving at a node halves every coin count below it, which the halving count h carries down",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[0,2],[2,3]],\"coins\":[8,0,5,12],\"k\":1}",
+      "description": "Halving the root reaches both subtrees, so the child values depend on the number of halvings above them.",
+      "testCriteria": "The trace passes a halving count to children and halves their coins.",
+      "patterns": [
+        "tree-dp",
+        "halving-count"
+      ]
+    },
+    {
+      "id": "str-large-k",
+      "title": "A large k favours halving",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large k",
+      "derivationTrace": "Strategy: subtracting k from small coins gives a negative score, so the halving option wins",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,2]],\"coins\":[2,40,6],\"k\":50}",
+      "description": "With k larger than most coin counts, the first way to take a node loses points and the DP must prefer halving.",
+      "testCriteria": "The trace picks the halving branch for the nodes where subtracting k is negative.",
+      "patterns": [
+        "tree-dp",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-zero-coins",
+      "title": "Zero coins give zero points",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Coins",
+      "derivationTrace": "Requirement: with no coins anywhere, every choice scores zero or below",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[0,2]],\"coins\":[0,0,0],\"k\":4}",
+      "description": "The best total is the same whichever choice is taken, and no node scores a positive amount.",
+      "testCriteria": "The trace reports the zero-coin total.",
+      "patterns": [
+        "tree-dp",
+        "zero-base"
+      ]
+    }
+  ]
+}

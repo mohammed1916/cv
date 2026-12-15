@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3079",
+  "number": "3079",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Repeat the largest digit for each number",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single digit",
+    "Repeated max digit",
+    "Multi-digit"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "A one-digit number is its own largest digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: numbers with one digit repeat the digit once",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "The smallest case; the encrypted value is the same digit.",
+      "testCriteria": "The sum must equal the single value, since its only digit is also the largest.",
+      "patterns": [
+        "minimum-size",
+        "digit-scan"
+      ]
+    },
+    {
+      "id": "req-repeated-max",
+      "title": "A largest digit repeated across all positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated max digit",
+      "derivationTrace": "Requirement: each digit of the number is replaced by the largest digit, so the length is preserved",
+      "inputExample": "{\"nums\":[111,9]}",
+      "description": "Repeated digits make the encrypted value a full run of the largest digit.",
+      "testCriteria": "The encrypted value of each number must have the same number of digits as the original.",
+      "patterns": [
+        "repeat-digit",
+        "digit-scan"
+      ]
+    },
+    {
+      "id": "strat-max-inside",
+      "title": "The largest digit can sit in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multi-digit",
+      "derivationTrace": "Strategy: scan all digits of each number, not just the first or last, to find the largest",
+      "inputExample": "{\"nums\":[1,20,305]}",
+      "description": "The largest digit is not at a fixed position, so the scan must check every digit.",
+      "testCriteria": "The largest digit must be found from the whole number, not from its first or last character.",
+      "patterns": [
+        "digit-scan",
+        "repeat-digit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2957",
+  "number": "2957",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left-to-right greedy change",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Chain of equal letters",
+    "Edge letters",
+    "Already separated",
+    "Replacement collision"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "Single letter needs no change",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: with one letter there is no neighbour to conflict with",
+      "inputExample": "{\"word\":\"a\"}",
+      "description": "A one-letter word has no adjacent pair, so no change is needed.",
+      "testCriteria": "The solver must report zero changes.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-equal-chain",
+      "title": "Run of identical letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain of equal letters",
+      "derivationTrace": "Strategy: each letter is compared with the one before it after earlier changes",
+      "inputExample": "{\"word\":\"aaaa\"}",
+      "description": "Every adjacent pair is equal, so the greedy change must be repeated across the whole run.",
+      "testCriteria": "The solver must keep changing letters so no adjacent pair is almost equal.",
+      "patterns": [
+        "greedy-choice",
+        "left-to-right-scan"
+      ]
+    },
+    {
+      "id": "req-alphabet-edge",
+      "title": "Letters at the ends of the alphabet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge letters",
+      "derivationTrace": "Requirement: z and y are almost equal, and the replacement must stay inside a to z",
+      "inputExample": "{\"word\":\"zy\"}",
+      "description": "The pair z and y is almost equal, but there is no letter above z, so the replacement must go below.",
+      "testCriteria": "The solver must find a legal replacement at the boundary of the alphabet.",
+      "patterns": [
+        "greedy-choice",
+        "alphabet-boundary"
+      ]
+    },
+    {
+      "id": "req-already-separated",
+      "title": "No conflicting neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already separated",
+      "derivationTrace": "Requirement: a word with no almost-equal adjacent pair needs no changes",
+      "inputExample": "{\"word\":\"ace\"}",
+      "description": "Each neighbouring pair is two apart, so the word is already valid.",
+      "testCriteria": "The solver must return zero changes.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-replacement-collision",
+      "title": "A change must not create a new conflict",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Replacement collision",
+      "derivationTrace": "Strategy: the replacement for one letter has to avoid the next letter too",
+      "inputExample": "{\"word\":\"bbcc\"}",
+      "description": "After changing a letter, the new value is compared with the letter that follows it, so the choice must look ahead one step.",
+      "testCriteria": "The solver must not pick a replacement that is almost equal to the following letter.",
+      "patterns": [
+        "greedy-choice",
+        "neighbour-check"
+      ]
+    }
+  ]
+}

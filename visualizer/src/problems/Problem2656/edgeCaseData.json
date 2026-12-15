@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2656",
+  "number": "2656",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy: take the maximum, then increment it",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Single value",
+    "Large k"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element used many times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: with one element, every operation returns that element plus its earlier increments",
+      "inputExample": "{\"nums\":[5],\"k\":3}",
+      "description": "The same value is taken on every step, so increments accumulate.",
+      "testCriteria": "The total reflects the element increasing by one each time.",
+      "patterns": [
+        "greedy-choice",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal maximums",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: several equal maximums must each be used as the maximum in turn",
+      "inputExample": "{\"nums\":[2,2,2],\"k\":2}",
+      "description": "Ties do not change the greedy choice but must be handled the same way.",
+      "testCriteria": "The total follows the greedy rule when the maximum repeats.",
+      "patterns": [
+        "greedy-choice",
+        "ties"
+      ]
+    },
+    {
+      "id": "strat-large-k",
+      "title": "Large k makes the increment dominate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large k",
+      "derivationTrace": "Strategy: a large k means the increments outweigh the starting values",
+      "inputExample": "{\"nums\":[1,2],\"k\":6}",
+      "description": "The incremented maximum can keep growing, so the trace must track each increment.",
+      "testCriteria": "The total equals the greedy sum across all six operations.",
+      "patterns": [
+        "greedy-choice",
+        "increment-tracking"
+      ]
+    }
+  ]
+}

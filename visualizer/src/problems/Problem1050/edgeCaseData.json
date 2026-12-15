@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1050",
+  "number": "1050",
+  "approaches": [
+    { "id": "main", "name": "Join and group in SQL", "isMain": true }
+  ],
+  "tags": ["No pair qualifies", "Exactly three", "Duplicate timestamps", "Output order"],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "Two records are not enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No pair qualifies",
+      "derivationTrace": "Requirement: the threshold is three records, so a pair with two must be dropped",
+      "inputExample": "{\"ActorDirector\":[{\"actor_id\":1,\"director_id\":1,\"timestamp\":1},{\"actor_id\":1,\"director_id\":1,\"timestamp\":2}]}",
+      "description": "The only pair has two rows, so the HAVING filter removes it and the result is empty.",
+      "testCriteria": "The result has no rows.",
+      "patterns": ["group-having-count", "empty-result"]
+    },
+    {
+      "id": "strat-threshold",
+      "title": "Exactly three is kept",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exactly three",
+      "derivationTrace": "Strategy: the filter is COUNT(*) >= 3, so the boundary value 3 must be kept and 2 dropped",
+      "inputExample": "{\"ActorDirector\":[{\"actor_id\":2,\"director_id\":5,\"timestamp\":1},{\"actor_id\":2,\"director_id\":5,\"timestamp\":4},{\"actor_id\":2,\"director_id\":5,\"timestamp\":9},{\"actor_id\":2,\"director_id\":6,\"timestamp\":3},{\"actor_id\":2,\"director_id\":6,\"timestamp\":7}]}",
+      "description": "Pair (2, 5) has exactly three rows and stays. Pair (2, 6) has two rows and is dropped.",
+      "testCriteria": "The result is exactly the pair (2, 5).",
+      "patterns": ["group-having-count", "threshold-boundary"]
+    },
+    {
+      "id": "strat-timestamps",
+      "title": "Equal timestamps still count as rows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate timestamps",
+      "derivationTrace": "Strategy: COUNT(*) counts rows, not distinct timestamps, so repeated timestamps must still add up",
+      "inputExample": "{\"ActorDirector\":[{\"actor_id\":7,\"director_id\":7,\"timestamp\":5},{\"actor_id\":7,\"director_id\":7,\"timestamp\":5},{\"actor_id\":7,\"director_id\":7,\"timestamp\":5}]}",
+      "description": "Three rows share one timestamp. Each is still a collaboration row, so the pair qualifies.",
+      "testCriteria": "The result is the pair (7, 7).",
+      "patterns": ["group-having-count", "duplicate-rows"]
+    },
+    {
+      "id": "req-order",
+      "title": "Output is sorted by actor then director",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Output order",
+      "derivationTrace": "Requirement: the output order is fixed by the ORDER BY clause, so rows arrive in any order and must be sorted",
+      "inputExample": "{\"ActorDirector\":[{\"actor_id\":9,\"director_id\":1,\"timestamp\":1},{\"actor_id\":9,\"director_id\":1,\"timestamp\":2},{\"actor_id\":9,\"director_id\":1,\"timestamp\":3},{\"actor_id\":3,\"director_id\":8,\"timestamp\":4},{\"actor_id\":3,\"director_id\":8,\"timestamp\":5},{\"actor_id\":3,\"director_id\":8,\"timestamp\":6},{\"actor_id\":3,\"director_id\":2,\"timestamp\":7},{\"actor_id\":3,\"director_id\":2,\"timestamp\":8},{\"actor_id\":3,\"director_id\":2,\"timestamp\":9}]}",
+      "description": "Three qualifying pairs appear in a scrambled order, and the final list must still be sorted by actor, then director.",
+      "testCriteria": "The result lists (3, 2), then (3, 8), then (9, 1).",
+      "patterns": ["group-having-count", "order-by-keys"]
+    }
+  ]
+}

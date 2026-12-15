@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1320",
+  "number": "1320",
+  "approaches": [
+    { "id": "main", "name": "Memoized choice of finger for each letter", "isMain": true }
+  ],
+  "tags": ["Single letter", "Repeated letter", "Two fingers"],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter with a free finger",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a word can be one letter, and the first letter costs nothing to type",
+      "inputExample": "{\"word\":\"A\"}",
+      "description": "The first letter is typed by a finger that has not moved yet, so the distance must be zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["memo-dp", "first-letter-free"]
+    },
+    {
+      "id": "req-repeat-letter",
+      "title": "The same letter typed again",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated letter",
+      "derivationTrace": "Requirement: a repeated letter can be typed by the finger already on it at no cost",
+      "inputExample": "{\"word\":\"ZOOM\"}",
+      "description": "Two equal letters in a row show that staying on the same key adds no distance, and that the other finger's position also matters.",
+      "testCriteria": "The answer is the cheapest total for ZOOM, where the second O reuses a finger already resting on it.",
+      "patterns": ["memo-dp", "repeat-costs-nothing"]
+    },
+    {
+      "id": "req-two-fingers-move",
+      "title": "A third letter forces one finger to move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two fingers",
+      "derivationTrace": "Requirement: with two fingers, the third distinct letter needs one of them to travel",
+      "inputExample": "{\"word\":\"ABC\"}",
+      "description": "Three letters in one row use both fingers for the first two, then the third must travel from one of them.",
+      "testCriteria": "The answer is the distance from the cheaper finger to C, which is 1 from B.",
+      "patterns": ["memo-dp", "finger-choice"]
+    },
+    {
+      "id": "strat-memo-state",
+      "title": "The memo key includes the other finger",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two fingers",
+      "derivationTrace": "Strategy: the cached cost depends on both the letter index and where the other finger rests, so both belong in the key",
+      "inputExample": "{\"word\":\"HAPPY\"}",
+      "description": "A word with a repeated letter at several positions tests that the memo does not reuse a cost from a different resting position.",
+      "testCriteria": "The answer matches a full search over both finger choices at every letter.",
+      "patterns": ["memo-dp", "state-includes-other-finger"]
+    }
+  ]
+}

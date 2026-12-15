@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3001",
+  "number": "3001",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Check whether the rook or bishop captures in one move, with blockers, else answer two",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Blocked Line",
+    "Bishop Path",
+    "Rook Path"
+  ],
+  "cases": [
+    {
+      "id": "req-blocked-rook",
+      "title": "Bishop blocks the rook file",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked Line",
+      "inputExample": "{\"a\":1,\"b\":1,\"c\":1,\"d\":3,\"e\":1,\"f\":5}",
+      "description": "The rook shares a file with the queen, but the bishop sits between them on that file, so the rook cannot capture in one move.",
+      "testCriteria": "The bishop has no diagonal to the queen here, so the answer must be 2.",
+      "patterns": [
+        "blocker-check",
+        "line-of-sight"
+      ]
+    },
+    {
+      "id": "strat-bishop",
+      "title": "Bishop captures on a diagonal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bishop Path",
+      "inputExample": "{\"a\":2,\"b\":2,\"c\":5,\"d\":5,\"e\":3,\"f\":3}",
+      "description": "The bishop lies on a clear diagonal to the queen, so one move is enough.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "blocker-check",
+        "line-of-sight"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "Neither piece can reach in one move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rook Path",
+      "inputExample": "{\"a\":1,\"b\":1,\"c\":2,\"d\":3,\"e\":8,\"f\":6}",
+      "description": "When no line is clear, the answer is the two-move bound.",
+      "testCriteria": "The answer must be 2.",
+      "patterns": [
+        "blocker-check"
+      ]
+    }
+  ]
+}

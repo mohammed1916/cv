@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem792",
+  "number": "792",
+  "approaches": [
+    { "id": "main", "name": "Waiting buckets", "isMain": true },
+    { "id": "index-lists", "name": "Per-letter index lists with binary search", "isMain": false }
+  ],
+  "tags": ["Subsequence", "Repeats", "Long words"],
+  "cases": [
+    {
+      "id": "req-duplicate-words",
+      "title": "Duplicate words are counted separately",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: the count is over the words list, so a repeated word contributes once for each entry",
+      "inputExample": "{\"s\":\"abcde\",\"words\":[\"a\",\"a\"]}",
+      "description": "The same word appears twice in the list, and both entries must be counted when they match.",
+      "testCriteria": "The solver must count two matches for the repeated word, not one.",
+      "patterns": ["duplicate-words"]
+    },
+    {
+      "id": "req-word-longer-than-s",
+      "title": "A word longer than s can never match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long words",
+      "derivationTrace": "Requirement: a subsequence cannot be longer than the string it is taken from",
+      "inputExample": "{\"s\":\"ab\",\"words\":[\"abc\"]}",
+      "description": "The word has more letters than s, so no selection of positions can spell it.",
+      "testCriteria": "The solver must report zero matches, with no word counted.",
+      "patterns": ["length-mismatch"]
+    },
+    {
+      "id": "req-repeated-letter-once",
+      "title": "A letter used twice needs two positions in s",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: a subsequence uses distinct positions, so one occurrence of a letter cannot serve twice",
+      "inputExample": "{\"s\":\"xay\",\"words\":[\"aa\",\"xy\"]}",
+      "description": "The first word needs the letter a twice, but s contains a only once; the second word is a clean subsequence.",
+      "testCriteria": "The solver must reject the word that repeats a letter and accept the other.",
+      "patterns": ["repeated-letter", "distinct-positions"]
+    },
+    {
+      "id": "strategy-bucket-advances-once",
+      "title": "A word waiting for a letter moves only past one match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subsequence",
+      "derivationTrace": "Strategy: a word moves to its next bucket each time its waited letter is read, and letters read earlier cannot be reused",
+      "inputExample": "{\"s\":\"ab\",\"words\":[\"ba\"]}",
+      "description": "The word begins with a letter that appears only before its second letter in s, so the bucket walk must end unfinished.",
+      "testCriteria": "The solver must leave the word unmatched, since its second letter is read only before the first.",
+      "patterns": ["bucket-advance", "subsequence-order"]
+    },
+    {
+      "id": "strategy-index-lists-run-out",
+      "title": "Searching past the last occurrence fails",
+      "origin": "strategy",
+      "approach": "index-lists",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: each letter's binary search must report no later position when the list has no entry past the current one",
+      "inputExample": "{\"s\":\"aaa\",\"words\":[\"aaaa\"]}",
+      "description": "The word needs more copies of a letter than s has, so the position search should run out of entries.",
+      "testCriteria": "The solver must detect that the position list is exhausted and reject the word.",
+      "patterns": ["next-occurrence-search", "distinct-positions"]
+    }
+  ]
+}

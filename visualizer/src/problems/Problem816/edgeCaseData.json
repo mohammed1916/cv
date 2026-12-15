@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem816",
+  "number": "816",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Split and enumerate",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Split",
+    "Leading Zero",
+    "Decimal"
+  ],
+  "cases": [
+    {
+      "id": "req-two-digits",
+      "title": "Two digits split only one way",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Split",
+      "derivationTrace": "Requirement: two digits give one split with a single digit on each side",
+      "inputExample": "\"(12)\"",
+      "description": "The only split is one digit and one digit, with no decimal point possible.",
+      "testCriteria": "The output must list the pair 1 and 2 only.",
+      "patterns": [
+        "split-enumerate",
+        "two-digit-split"
+      ]
+    },
+    {
+      "id": "req-leading-zero",
+      "title": "Leading zeros are restricted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading Zero",
+      "derivationTrace": "Requirement: a number may begin with 0 only when it is exactly 0",
+      "inputExample": "\"(0123)\"",
+      "description": "Halves such as 01 are not valid numbers, so only some splits survive.",
+      "testCriteria": "No output may contain 01 or 00 as an integer part.",
+      "patterns": [
+        "split-enumerate",
+        "leading-zero-check"
+      ]
+    },
+    {
+      "id": "req-trailing-zero",
+      "title": "A decimal part cannot end in zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Decimal",
+      "derivationTrace": "Requirement: a decimal part may not end with 0, and 00 is not allowed as a fraction",
+      "inputExample": "\"(100)\"",
+      "description": "Forms such as 1.00 or 10.0 are not allowed when the fraction ends in zero.",
+      "testCriteria": "Forms with a trailing zero in the decimal part must be rejected.",
+      "patterns": [
+        "decimal-placement",
+        "trailing-zero-check"
+      ]
+    },
+    {
+      "id": "str-decimal-positions",
+      "title": "Every decimal position is tried",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Decimal",
+      "derivationTrace": "Strategy: enumerate each split and each decimal position for both halves",
+      "inputExample": "\"(3456)\"",
+      "description": "Each half can take a decimal point at several places, so the enumeration must cover all of them.",
+      "testCriteria": "The output must contain every legal coordinate pair for these digits.",
+      "patterns": [
+        "split-enumerate",
+        "decimal-placement"
+      ]
+    }
+  ]
+}

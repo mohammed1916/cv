@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1223",
+  "number": "1223",
+  "approaches": [
+    { "id": "main", "name": "Dynamic programming by face and run length", "isMain": true }
+  ],
+  "tags": ["Length one", "Tight limits", "Modulo"],
+  "cases": [
+    {
+      "id": "req-length-one",
+      "title": "One roll can show any face",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length one",
+      "derivationTrace": "Requirement: n can be 1, and each face starts a run of length one",
+      "inputExample": "{\"n\":1,\"rollMax\":[1,2,3,4,5,6]}",
+      "description": "A single roll has six outcomes, whatever the limits are.",
+      "testCriteria": "The result must be 6.",
+      "patterns": ["run-length-dp", "base-case"]
+    },
+    {
+      "id": "strat-limit-one-all-faces",
+      "title": "Every limit of one forbids repeats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tight limits",
+      "derivationTrace": "Strategy: with limit 1 for every face, two equal rolls can never be adjacent",
+      "inputExample": "{\"n\":2,\"rollMax\":[1,1,1,1,1,1]}",
+      "description": "Any ordered pair of different faces is allowed, and no pair of equal faces is.",
+      "testCriteria": "The result must be 30, which is 6 times 5, and the solver must not count any repeated face pair.",
+      "patterns": ["run-length-dp", "repeat-limit"]
+    },
+    {
+      "id": "strat-mixed-limits",
+      "title": "Different limits per face in one sequence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tight limits",
+      "derivationTrace": "Strategy: each face keeps its own run limit, so the table must be indexed by face as well as run length",
+      "inputExample": "{\"n\":4,\"rollMax\":[2,1,1,3,1,2]}",
+      "description": "Face 1 can repeat once, face 4 can repeat twice, and the rest cannot repeat at all. The table must respect each face separately.",
+      "testCriteria": "The result must match the solver's table for these limits, and no face may exceed its own limit in a run.",
+      "patterns": ["run-length-dp", "per-face-limit"]
+    },
+    {
+      "id": "req-long-modulo",
+      "title": "A long sequence needs the modulo",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulo",
+      "derivationTrace": "Requirement: n can reach 5000 with large limits, so the count is huge",
+      "inputExample": "{\"n\":5000,\"rollMax\":[15,15,15,15,15,15]}",
+      "description": "With generous limits the count grows fast and must be reduced at each step.",
+      "testCriteria": "The result must be below 1000000007, and the run is performed without overflow.",
+      "patterns": ["run-length-dp", "modulo-reduction"]
+    }
+  ]
+}

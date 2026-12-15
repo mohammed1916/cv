@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1873",
+  "number": "1873",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Conditional projection over rows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Odd IDs",
+    "Name Case",
+    "Zero Bonus"
+  ],
+  "cases": [
+    {
+      "id": "strat-odd-check",
+      "title": "Every row appears, with zero for even IDs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd IDs",
+      "derivationTrace": "Case expression on each row",
+      "inputExample": "{\"Employees\":[{\"employee_id\":1,\"name\":\"Ben\",\"salary\":900},{\"employee_id\":2,\"name\":\"Mia\",\"salary\":700},{\"employee_id\":3,\"name\":\"Zed\",\"salary\":500}]}",
+      "description": "The rows are not filtered out. Even IDs stay in the result and receive a zero bonus.",
+      "testCriteria": "The result must contain all three employees, with full salary for the odd IDs and zero for the even one.",
+      "patterns": [
+        "conditional-projection"
+      ]
+    },
+    {
+      "id": "strat-name-case",
+      "title": "Only an uppercase leading M is excluded",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Name Case",
+      "derivationTrace": "Compare the first character exactly",
+      "inputExample": "{\"Employees\":[{\"employee_id\":5,\"name\":\"mark\",\"salary\":800},{\"employee_id\":7,\"name\":\"Mira\",\"salary\":600}]}",
+      "description": "A lowercase leading m is a different first character from an uppercase M in the intended comparison.",
+      "testCriteria": "The lowercase name with an odd ID must still receive its salary, while the uppercase M name must receive zero.",
+      "patterns": [
+        "conditional-projection"
+      ]
+    },
+    {
+      "id": "req-empty-table",
+      "title": "Empty table returns no rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Bonus",
+      "derivationTrace": "Requirement: projection keeps row count",
+      "inputExample": "{\"Employees\":[]}",
+      "description": "With no rows, the projection has nothing to output.",
+      "testCriteria": "The result must be empty, not a row of default values.",
+      "patterns": [
+        "conditional-projection"
+      ]
+    }
+  ]
+}

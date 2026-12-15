@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3269",
+  "number": "3269",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Grid DP over both arrays",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Parity",
+    "Length Gap",
+    "Single Array"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-side",
+      "title": "One array is empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: each array may have zero entries, so the grid must still work on an edge",
+      "inputExample": "{\"nums1\":[],\"nums2\":[1]}",
+      "description": "One side contributes nothing, so only the other array fixes the answer.",
+      "testCriteria": "The answer must follow the one non-empty array alone, with no phantom entries from the empty side.",
+      "patterns": [
+        "grid-dp",
+        "boundary-cases"
+      ]
+    },
+    {
+      "id": "req-parity-run",
+      "title": "Equal bits in a row force parity to alternate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: only 0 and 1 entries, and each array must increase, so runs of equal bits must take alternating parities",
+      "inputExample": "{\"nums1\":[1,1,1,1],\"nums2\":[0,0,0]}",
+      "description": "Long runs of the same bit show how the parity of each placed integer is forced.",
+      "testCriteria": "The visual must show every step alternating between even and odd choices.",
+      "patterns": [
+        "parity-alternation",
+        "grid-dp"
+      ]
+    },
+    {
+      "id": "strat-grid-choice",
+      "title": "The last-placed entry decides the cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length Gap",
+      "derivationTrace": "Strategy: the DP cell (i, j) keeps the smaller of two options, so a case where the two lengths differ tests which option is taken",
+      "inputExample": "{\"nums1\":[0,1,0,1],\"nums2\":[1,0]}",
+      "description": "Unequal lengths make the two options at each cell diverge, so the smaller choice must be tracked carefully.",
+      "testCriteria": "The solver must show both options for a cell and select the smaller maximum.",
+      "patterns": [
+        "grid-dp",
+        "two-sequence-min-max"
+      ]
+    },
+    {
+      "id": "strat-single-array",
+      "title": "Only one array has entries",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Array",
+      "derivationTrace": "Strategy: the grid edge is filled from one array only, so the edge rule must hold without the other row",
+      "inputExample": "{\"nums1\":[0,0,0,0],\"nums2\":[1]}",
+      "description": "One long run against a single entry checks the edge-fill rule.",
+      "testCriteria": "The edge values must match the one-array progression with no use of the other array.",
+      "patterns": [
+        "grid-dp",
+        "boundary-cases"
+      ]
+    }
+  ]
+}

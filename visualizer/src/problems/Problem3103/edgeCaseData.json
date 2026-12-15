@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3103",
+  "number": "3103",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Distinct hashtag count per tweet in a date range",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty range",
+    "Duplicates",
+    "Ties",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-range",
+      "title": "No tweets in range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty range",
+      "derivationTrace": "Requirement: the range may contain no rows",
+      "inputExample": "{\"Tweets\":[{\"tweet_id\":1,\"tweet_date\":\"2024-01-05\",\"tweet\":\"#alpha\"}]}",
+      "description": "When no tweet falls in the date range, the query must return no hashtags.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "date-filter",
+        "group-count"
+      ]
+    },
+    {
+      "id": "req-repeat-tag",
+      "title": "Repeated tag in one tweet counts once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: count each distinct hashtag once per tweet",
+      "inputExample": "{\"Tweets\":[{\"tweet_id\":1,\"tweet_date\":\"2024-02-03\",\"tweet\":\"#alpha #alpha #beta\"},{\"tweet_id\":2,\"tweet_date\":\"2024-02-04\",\"tweet\":\"#alpha\"}]}",
+      "description": "A hashtag repeated inside one tweet is counted once for that tweet.",
+      "testCriteria": "The count for the repeated tag reflects tweets, not occurrences.",
+      "patterns": [
+        "distinct-per-group"
+      ]
+    },
+    {
+      "id": "req-tie-top",
+      "title": "Tie for the top three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: report the top three by count",
+      "inputExample": "{\"Tweets\":[{\"tweet_id\":1,\"tweet_date\":\"2024-02-05\",\"tweet\":\"#x #y\"},{\"tweet_id\":2,\"tweet_date\":\"2024-02-06\",\"tweet\":\"#y #z\"},{\"tweet_id\":3,\"tweet_date\":\"2024-02-07\",\"tweet\":\"#z #x\"}]}",
+      "description": "Several hashtags share the same count, so the tie rule decides which appear in the top three.",
+      "testCriteria": "The tie rule chosen in the solver is shown consistently.",
+      "patterns": [
+        "top-n",
+        "tie-rule"
+      ]
+    },
+    {
+      "id": "strat-boundary-dates",
+      "title": "Boundary days belong to the range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Approach: filter by inclusive date range before grouping",
+      "inputExample": "{\"Tweets\":[{\"tweet_id\":1,\"tweet_date\":\"2024-02-01\",\"tweet\":\"#edge\"},{\"tweet_id\":2,\"tweet_date\":\"2024-02-29\",\"tweet\":\"#edge\"},{\"tweet_id\":3,\"tweet_date\":\"2024-03-01\",\"tweet\":\"#late\"}]}",
+      "description": "Inclusive date bounds are tested at the first and last days of the range.",
+      "testCriteria": "Only in-range tweets are counted in the date filter.",
+      "patterns": [
+        "date-filter",
+        "inclusive-bounds"
+      ]
+    }
+  ]
+}

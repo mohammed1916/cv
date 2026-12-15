@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "LowerBoundBasics",
+  "number": "B4",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Half-open boundary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Search",
+    "Binary Search",
+    "Duplicates",
+    "Boundary",
+    "Unsorted Input"
+  ],
+  "cases": [
+    {
+      "id": "strat-first-equal",
+      "title": "First of several equal values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: equality moves the right boundary left",
+      "inputExample": "{\"nums\":[2,4,4,4,9],\"target\":4}",
+      "description": "Equality is not yet a final answer, so the search keeps looking to the left for an earlier copy.",
+      "testCriteria": "The reported position is the leftmost equal value, not an arbitrary copy.",
+      "patterns": [
+        "right-boundary-left",
+        "first-occurrence"
+      ]
+    },
+    {
+      "id": "strat-insert",
+      "title": "Insertion point between values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Search",
+      "derivationTrace": "Strategy: find the first value at least the target",
+      "inputExample": "{\"nums\":[1,5,8,12],\"target\":7}",
+      "description": "The target is absent, but the lower bound still names the first position that is large enough.",
+      "testCriteria": "The result is the first position whose value is not less than the target, even though the target is missing.",
+      "patterns": [
+        "insertion-point"
+      ]
+    },
+    {
+      "id": "req-past-end",
+      "title": "Target greater than every element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the answer may equal the array length",
+      "inputExample": "{\"nums\":[1,3,6],\"target\":10}",
+      "description": "No element is large enough, so the boundary sits after the last index.",
+      "testCriteria": "The final boundary equals the array length and is shown as a valid insertion point.",
+      "patterns": [
+        "past-end"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty array boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the empty half-open interval is [0, 0)",
+      "inputExample": "{\"nums\":[],\"target\":0}",
+      "description": "There are no candidates, so the boundary is the only position.",
+      "testCriteria": "The visual shows an empty interval and returns position zero.",
+      "patterns": [
+        "empty-interval"
+      ]
+    },
+    {
+      "id": "req-unsorted",
+      "title": "Unsorted input is refused",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unsorted Input",
+      "derivationTrace": "Requirement: the boundary logic needs nondecreasing order",
+      "inputExample": "{\"nums\":[3,1,2],\"target\":2}",
+      "description": "A boundary found by halving is meaningless without sorted order.",
+      "testCriteria": "The parser reports the ordering requirement and does not start the search.",
+      "patterns": [
+        "input-validation"
+      ]
+    }
+  ]
+}

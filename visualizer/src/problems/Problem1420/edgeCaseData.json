@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1420",
+  "number": "1420",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dynamic table over maximum and comparisons",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No maximum",
+    "Single slot",
+    "Full changes",
+    "Max and cost table"
+  ],
+  "cases": [
+    {
+      "id": "req-no-max",
+      "title": "Zero comparisons is impossible for a nonempty array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No maximum",
+      "derivationTrace": "Requirement: the array has at least one value and must record a maximum",
+      "inputExample": "{\"n\": 3, \"m\": 2, \"k\": 0}",
+      "description": "Original: at least one comparison is needed to establish any maximum.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "dp-table",
+        "edge-zero"
+      ]
+    },
+    {
+      "id": "req-single-slot",
+      "title": "One position, one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single slot",
+      "derivationTrace": "Requirement: with length one every value is a maximum once",
+      "inputExample": "{\"n\": 1, \"m\": 4, \"k\": 1}",
+      "description": "Original: the single slot takes any value and records one comparison.",
+      "testCriteria": "The answer must equal the number of values, four.",
+      "patterns": [
+        "dp-table",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-full-changes",
+      "title": "The maximum changes at every position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full changes",
+      "derivationTrace": "Requirement: k may equal n, so each step may raise the running maximum",
+      "inputExample": "{\"n\": 3, \"m\": 3, \"k\": 3}",
+      "description": "Original: an increasing run is the only way to reach the largest cost.",
+      "testCriteria": "The answer must match the single increasing arrangement count.",
+      "patterns": [
+        "dp-table",
+        "running-maximum"
+      ]
+    },
+    {
+      "id": "strat-cost-table",
+      "title": "Table over maximum and cost",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Max and cost table",
+      "derivationTrace": "Strategy: track the running maximum and the cost so far at each position",
+      "inputExample": "{\"n\": 4, \"m\": 3, \"k\": 2}",
+      "description": "Original: keeping the maximum and cost separate lets the table reuse earlier positions.",
+      "testCriteria": "The answer must reproduce the total from the table and reduce modulo the fixed prime.",
+      "patterns": [
+        "dp-table",
+        "running-maximum"
+      ]
+    }
+  ]
+}

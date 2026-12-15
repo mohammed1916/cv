@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2557",
+  "number": "2557",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Gap walk with binary search on count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Banned run",
+    "Duplicates",
+    "Budget inside gap",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-banned-run",
+      "title": "Run of banned values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Banned run",
+      "derivationTrace": "Requirement: banned values can be consecutive",
+      "inputExample": "{\"banned\":[1,2,3],\"n\":4,\"maxSum\":100}",
+      "description": "The available values start only after a run of blocked integers.",
+      "testCriteria": "The solver must start the gap after the whole run.",
+      "patterns": [
+        "gap-walk",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Duplicates and bans above n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: banned can contain repeats and values above n",
+      "inputExample": "{\"banned\":[7,7,12],\"n\":10,\"maxSum\":30}",
+      "description": "Repeated bans collapse, and a ban above n changes nothing.",
+      "testCriteria": "The solver must treat the repeated 7 once and ignore 12 because it lies beyond n.",
+      "patterns": [
+        "gap-walk",
+        "set-membership"
+      ]
+    },
+    {
+      "id": "main-budget-gap",
+      "title": "Budget runs out inside a gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Budget inside gap",
+      "derivationTrace": "Strategy: binary search the largest count that fits the remaining budget inside a gap",
+      "inputExample": "{\"banned\":[2,5],\"n\":10,\"maxSum\":12}",
+      "description": "Some gaps fit fully, and the next gap is only partly affordable.",
+      "testCriteria": "The solver must stop with a partial count in the gap where the budget ends.",
+      "patterns": [
+        "gap-walk",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-upper-cap",
+      "title": "Largest sizes with a nearly empty ban list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n and maxSum reach the visualization caps",
+      "inputExample": "{\"banned\":[],\"n\":100,\"maxSum\":1000}",
+      "description": "The budget binds long before n.",
+      "testCriteria": "The count must come from the budget, not from n.",
+      "patterns": [
+        "gap-walk",
+        "binary-search-answer"
+      ]
+    }
+  ]
+}

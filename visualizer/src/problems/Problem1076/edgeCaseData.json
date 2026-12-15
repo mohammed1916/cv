@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1076",
+  "number": "1076",
+  "approaches": [
+    { "id": "main", "name": "Count per project, keep those equal to the maximum", "isMain": true }
+  ],
+  "tags": ["Ties", "Single project", "Max subquery"],
+  "cases": [
+    {
+      "id": "req-tie",
+      "title": "Two projects tie for the largest count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: every project with the maximum count is returned, not only the first one found",
+      "inputExample": "{\"Project\": [{\"project_id\": 1, \"employee_id\": 4}, {\"project_id\": 1, \"employee_id\": 5}, {\"project_id\": 2, \"employee_id\": 4}, {\"project_id\": 2, \"employee_id\": 6}]}",
+      "description": "Projects 1 and 2 each have two employees, so both belong in the answer.",
+      "testCriteria": "The output lists project 1 and project 2, in ascending order.",
+      "patterns": ["group-count", "max-with-ties"]
+    },
+    {
+      "id": "req-single-project",
+      "title": "Only one project exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single project",
+      "derivationTrace": "Requirement: the maximum of one count is that count, so the sole project is returned",
+      "inputExample": "{\"Project\": [{\"project_id\": 9, \"employee_id\": 3}]}",
+      "description": "There is only one group, so it is trivially the largest.",
+      "testCriteria": "The output is project 9.",
+      "patterns": ["group-count", "max-with-ties"]
+    },
+    {
+      "id": "strat-max-subquery",
+      "title": "The maximum must come from the counts, not one fixed project",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Max subquery",
+      "derivationTrace": "Strategy: the having clause compares each project with a maximum computed over all project counts",
+      "inputExample": "{\"Project\": [{\"project_id\": 3, \"employee_id\": 1}, {\"project_id\": 3, \"employee_id\": 2}, {\"project_id\": 3, \"employee_id\": 7}, {\"project_id\": 8, \"employee_id\": 1}]}",
+      "description": "Project 3 has three employees and project 8 has one. Only project 3 should appear, even though the maximum is taken across the grouped counts.",
+      "testCriteria": "The output is project 3 alone.",
+      "patterns": ["group-count", "max-with-ties"]
+    }
+  ]
+}

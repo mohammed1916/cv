@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem167",
+  "number": "167",
+  "approaches": [
+    { "id": "main", "name": "Two pointers from both ends", "isMain": true }
+  ],
+  "tags": ["Smallest", "Negatives", "Duplicates", "Move Pointers"],
+  "cases": [
+    {
+      "id": "req-two-values",
+      "title": "The smallest allowed array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: the array has at least two numbers, so the pointers start on two different positions",
+      "inputExample": "{\"numbers\":[1,2],\"target\":3}",
+      "description": "With only two values the pointers begin and end on the only pair, so no move is needed.",
+      "testCriteria": "The answer is the 1-based pair [1, 2].",
+      "patterns": ["two-pointers", "sorted-pair"]
+    },
+    {
+      "id": "req-negative-values",
+      "title": "Negative values change which side to move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: the target can be negative, so the sum comparison must work with values below zero",
+      "inputExample": "{\"numbers\":[-5,-2,0,4],\"target\":-7}",
+      "description": "The first sum, -5 plus 4, is -1, which is too large, so the right pointer moves left until it reaches the pair.",
+      "testCriteria": "The answer is the 1-based pair [1, 2], for the values -5 and -2.",
+      "patterns": ["two-pointers", "sorted-pair"]
+    },
+    {
+      "id": "req-duplicate-values",
+      "title": "Equal values can form the answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the same value may appear twice, and the pair must use two different positions",
+      "inputExample": "{\"numbers\":[2,2,5,9],\"target\":4}",
+      "description": "The pair is the two equal values at the front. The pointers must not reuse one position to make the sum.",
+      "testCriteria": "The answer is the 1-based pair [1, 2].",
+      "patterns": ["two-pointers", "sorted-pair"]
+    },
+    {
+      "id": "str-move-both-directions",
+      "title": "The pointers move in both directions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Move Pointers",
+      "derivationTrace": "Strategy: a total below the target moves left up, and a total above it moves right down",
+      "inputExample": "{\"numbers\":[1,3,4,6,8,11],\"target\":10}",
+      "description": "The first total, 1 plus 11, is 12 and too large, then 1 plus 8 is too small, so the pointers must alternate before they find the pair.",
+      "testCriteria": "The answer is the 1-based pair [3, 4], for the values 4 and 6.",
+      "patterns": ["two-pointers", "sorted-pair"]
+    }
+  ]
+}

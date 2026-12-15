@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2881",
+  "number": "2881",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Double salary into new column",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero salary",
+    "Large values",
+    "Row order"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-salary",
+      "title": "A zero salary doubles to zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero salary",
+      "derivationTrace": "Requirement: the bonus of a zero salary is zero, and it must still appear as a value",
+      "inputExample": "{\"employees\":[{\"name\":\"Ines\",\"salary\":0}]}",
+      "description": "The bonus column still needs a value for a row with no salary.",
+      "testCriteria": "The bonus must be zero.",
+      "patterns": [
+        "column-derive",
+        "arithmetic"
+      ]
+    },
+    {
+      "id": "strat-large-salary",
+      "title": "Doubling a large salary stays exact",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large values",
+      "derivationTrace": "Strategy: the doubled value must remain a safe whole number",
+      "inputExample": "{\"employees\":[{\"name\":\"Ravi\",\"salary\":4000000000000}]}",
+      "description": "A very large but exact value doubles to a value still below the safe limit.",
+      "testCriteria": "The bonus must be exactly 8000000000000.",
+      "patterns": [
+        "column-derive",
+        "safe-integer"
+      ]
+    },
+    {
+      "id": "strat-row-order",
+      "title": "Each bonus stays with its row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Row order",
+      "derivationTrace": "Strategy: the new column is matched by row, not by sorted name",
+      "inputExample": "{\"employees\":[{\"name\":\"Zed\",\"salary\":30},{\"name\":\"Amy\",\"salary\":10},{\"name\":\"Mo\",\"salary\":20}]}",
+      "description": "Names are out of alphabetical order, so a sort would misplace bonuses.",
+      "testCriteria": "Each bonus must sit on the row where its salary came from.",
+      "patterns": [
+        "column-derive",
+        "row-alignment"
+      ]
+    }
+  ]
+}

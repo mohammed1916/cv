@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3887",
+  "number": "3887",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find with parity",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No edges",
+    "Parallel edges",
+    "Even cycle",
+    "Odd cycle",
+    "Component merge"
+  ],
+  "cases": [
+    {
+      "id": "no-edges",
+      "title": "Single node with no edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No edges",
+      "derivationTrace": "Requirement: with no edges there is nothing to add or refuse",
+      "inputExample": "{\"n\":1,\"edges\":[]}",
+      "description": "The graph has no cycles at all.",
+      "testCriteria": "The count of added edges must be zero.",
+      "patterns": [
+        "union-find-parity",
+        "empty-case"
+      ]
+    },
+    {
+      "id": "parallel-edges",
+      "title": "Two edges on the same pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parallel edges",
+      "derivationTrace": "Requirement: two edges between the same nodes form a cycle of length two",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1,0],[0,1,1]]}",
+      "description": "The second edge closes a cycle whose weight parity differs.",
+      "testCriteria": "The second edge must be refused.",
+      "patterns": [
+        "union-find-parity",
+        "cycle-parity"
+      ]
+    },
+    {
+      "id": "even-cycle",
+      "title": "Even weight cycle is kept",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even cycle",
+      "derivationTrace": "Strategy: a cycle is allowed when its weight sum is even",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,1],[1,2,0],[2,0,1]]}",
+      "description": "The three edges close a cycle whose weight sum is two.",
+      "testCriteria": "The closing edge must be kept.",
+      "patterns": [
+        "union-find-parity",
+        "cycle-parity"
+      ]
+    },
+    {
+      "id": "odd-cycle",
+      "title": "Odd weight cycle is refused",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd cycle",
+      "derivationTrace": "Strategy: the edge that closes an odd-weight cycle must be dropped",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,1],[1,2,1],[2,0,1]]}",
+      "description": "The third edge would close a cycle of weight three.",
+      "testCriteria": "The third edge must be refused.",
+      "patterns": [
+        "union-find-parity",
+        "cycle-parity"
+      ]
+    },
+    {
+      "id": "component-merge",
+      "title": "Two components merge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Component merge",
+      "derivationTrace": "Strategy: a new edge joins two parity-labelled components",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,0],[2,3,1],[1,2,1]]}",
+      "description": "The last edge links two separate components and keeps their parity relation.",
+      "testCriteria": "Components must merge without refusing the bridge.",
+      "patterns": [
+        "union-find-parity",
+        "component-merge"
+      ]
+    }
+  ]
+}

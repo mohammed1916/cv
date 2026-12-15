@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3731",
+  "number": "3731",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan every integer between the smallest and largest values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Adjacent",
+    "Negatives",
+    "Bounds",
+    "Full range",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-adjacent-pair",
+      "title": "Two neighbouring values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent",
+      "derivationTrace": "Requirement: at least two distinct values, which may be neighbours",
+      "inputExample": "{\"nums\":[5,6]}",
+      "description": "Nothing lies strictly between the two values, so no integer is missing.",
+      "testCriteria": "The solver must report no missing values when the range is closed.",
+      "patterns": [
+        "range-scan",
+        "boundary-empty"
+      ]
+    },
+    {
+      "id": "req-negative-span",
+      "title": "Range crosses zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: values can be negative, so the scan starts below zero",
+      "inputExample": "{\"nums\":[-3,-1,2]}",
+      "description": "The scan must walk through the negative part and the positive part of the range.",
+      "testCriteria": "Missing values on both sides of zero must be reported in ascending order.",
+      "patterns": [
+        "range-scan",
+        "hash-membership"
+      ]
+    },
+    {
+      "id": "req-wide-bounds",
+      "title": "Values at both extreme bounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: values are integers from -100 to 100, so the range may be very wide",
+      "inputExample": "{\"nums\":[-100,-99,100]}",
+      "description": "The gap between the extremes is large, and every integer in it must be checked.",
+      "testCriteria": "The solver must cover the full range and must not stop early.",
+      "patterns": [
+        "range-scan",
+        "bounds"
+      ]
+    },
+    {
+      "id": "req-full-run",
+      "title": "No gaps at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full range",
+      "derivationTrace": "Requirement: the values may already be consecutive",
+      "inputExample": "{\"nums\":[4,5,6,7]}",
+      "description": "Every integer in the range is present, so the missing list is empty.",
+      "testCriteria": "The solver must return an empty result rather than an error.",
+      "patterns": [
+        "range-scan",
+        "boundary-empty"
+      ]
+    },
+    {
+      "id": "strat-scan-order",
+      "title": "Missing values come out sorted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the scan visits values in ascending order, so the output is already sorted",
+      "inputExample": "{\"nums\":[9,2,5]}",
+      "description": "Input order is unsorted, yet the scan from smallest to largest reports missing values in ascending order.",
+      "testCriteria": "The output must be sorted regardless of input order.",
+      "patterns": [
+        "range-scan",
+        "sorted-output"
+      ]
+    }
+  ]
+}

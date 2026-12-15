@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3341",
+  "number": "3341",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra with waiting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All open",
+    "Wait at gate",
+    "Start room",
+    "Detour"
+  ],
+  "cases": [
+    {
+      "id": "req-all-open",
+      "title": "All rooms open at time zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All open",
+      "derivationTrace": "Requirement: with no opening delays the path cost is the number of moves",
+      "inputExample": "{\"move_time\":[[0,0],[0,0]]}",
+      "description": "Every entry is immediately available, so only the step cost of one second per move matters.",
+      "testCriteria": "The answer must equal the number of moves to the last room, shown on the Dijkstra frontier.",
+      "patterns": [
+        "shortest-path",
+        "unit-step"
+      ]
+    },
+    {
+      "id": "str-wait-gate",
+      "title": "Must wait at a gate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wait at gate",
+      "derivationTrace": "Strategy: a room that opens late forces the search to wait before entering",
+      "inputExample": "{\"move_time\":[[0,9],[9,0]]}",
+      "description": "Both neighbours of the start open at time nine, so the search must absorb that wait.",
+      "testCriteria": "The trace must show the arrival time set to the opening time before the one-second step is added.",
+      "patterns": [
+        "shortest-path",
+        "waiting-cost"
+      ]
+    },
+    {
+      "id": "req-start-room",
+      "title": "Start room delay is ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start room",
+      "derivationTrace": "Requirement: the start room is entered at time zero, so its own opening value does not delay anything",
+      "inputExample": "{\"move_time\":[[9,0],[0,0]]}",
+      "description": "The first room is already occupied at time zero, so its value should not block the path.",
+      "testCriteria": "The trace must start from time zero at the top-left room regardless of its value.",
+      "patterns": [
+        "shortest-path",
+        "start-state"
+      ]
+    },
+    {
+      "id": "str-detour",
+      "title": "Shorter route is blocked",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Detour",
+      "derivationTrace": "Strategy: a direct route through a late room loses to a longer route through open rooms",
+      "inputExample": "{\"move_time\":[[0,1,9],[1,9,0],[0,0,0]]}",
+      "description": "Going down and across avoids the room that opens at nine, which the shortest-step route would take.",
+      "testCriteria": "The trace must show the search expanding the open detour before the late room.",
+      "patterns": [
+        "shortest-path",
+        "detour-choice"
+      ]
+    }
+  ]
+}

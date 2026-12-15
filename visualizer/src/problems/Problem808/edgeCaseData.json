@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem808",
+  "number": "808",
+  "approaches": [
+    { "id": "main", "name": "Memoised DP over volumes", "isMain": true }
+  ],
+  "tags": ["Zero volume", "Cap", "Rounding", "Symmetry"],
+  "cases": [
+    {
+      "id": "req-zero-volume",
+      "title": "Both soups empty at once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero volume",
+      "derivationTrace": "Requirement: with no soup at all, both pots run out together, which counts as a tie",
+      "inputExample": "0",
+      "description": "Both volumes are already empty, so neither finishes first and the tie rule applies.",
+      "testCriteria": "The solver must return one half.",
+      "patterns": ["tie-both-empty"]
+    },
+    {
+      "id": "req-capped-large-volume",
+      "title": "A very large volume is capped near one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cap",
+      "derivationTrace": "Requirement: at large volumes the chance that A empties first is effectively one, so the search need not expand",
+      "inputExample": "10000",
+      "description": "The volume is far beyond the point where the answer stops changing in any useful way.",
+      "testCriteria": "The solver must return the capped value of one without a deep recursion.",
+      "patterns": ["volume-cap", "early-return"]
+    },
+    {
+      "id": "req-partial-unit",
+      "title": "A volume that is not a multiple of 25 rounds up",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rounding",
+      "derivationTrace": "Requirement: soup moves in 25 ml units, so a leftover fraction counts as a full unit",
+      "inputExample": "1",
+      "description": "One millilitre is still one full unit of the smallest step.",
+      "testCriteria": "The solver must treat the single millilitre as one unit and return a probability between zero and one.",
+      "patterns": ["ceil-units"]
+    },
+    {
+      "id": "strategy-symmetric-start",
+      "title": "Equal starting volumes give symmetric states",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Symmetry",
+      "derivationTrace": "Strategy: the search starts from the same unit count in both pots, so its states mirror each other",
+      "inputExample": "50",
+      "description": "Two units in each pot give a small grid where the two pots are interchangeable at the start.",
+      "testCriteria": "The solver must start the memo at equal unit counts and return a probability between zero and one.",
+      "patterns": ["symmetric-start", "memoised-states"]
+    }
+  ]
+}

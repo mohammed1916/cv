@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3393",
+  "number": "3393",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row-major XOR count table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "Single Row",
+    "Mod Wrap",
+    "Target Unreachable"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Grid of one cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: a one-cell grid has exactly one path, whose XOR is that cell value",
+      "inputExample": "{\"grid\":[[5]],\"k\":5}",
+      "description": "The only path is the starting cell, so the answer depends on whether its value equals k.",
+      "testCriteria": "The top-left initialisation is the only step and the result is one or zero.",
+      "patterns": [
+        "path-count",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-row",
+      "title": "Single row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: with one row, only rightward moves exist, so the table reduces to a single chain",
+      "inputExample": "{\"grid\":[[1,2,3,4]],\"k\":6}",
+      "description": "With no down moves the table has one path, which must be tracked through each cell.",
+      "testCriteria": "Each cell takes its XOR from the left neighbour only.",
+      "patterns": [
+        "path-count",
+        "one-dimensional"
+      ]
+    },
+    {
+      "id": "strat-xor-state",
+      "title": "Each XOR value is a separate state",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Target Unreachable",
+      "derivationTrace": "Strategy: a cell can hold a count for every XOR value from 0 to 15, so a target that no path can reach must yield zero",
+      "inputExample": "{\"grid\":[[1,2],[3,4]],\"k\":15}",
+      "description": "Values up to 15 are representable, and some targets may simply be absent from every path.",
+      "testCriteria": "The bottom-right table entry for the target is zero when no path reaches it.",
+      "patterns": [
+        "xor-state",
+        "dp-table"
+      ]
+    },
+    {
+      "id": "strat-mod",
+      "title": "Counts exceed the modulus",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mod Wrap",
+      "derivationTrace": "Strategy: counts are kept modulo 1000000007, so additions must wrap correctly",
+      "inputExample": "{\"grid\":[[1,2,3,4,5,6,7,8],[8,7,6,5,4,3,2,1],[1,1,1,1,1,1,1,1]],\"k\":0}",
+      "description": "Path counts grow quickly on wide grids, so the modulus must be applied after each addition.",
+      "testCriteria": "The trace shows reduced values and the final answer lies in the modulo range.",
+      "patterns": [
+        "modular-arithmetic",
+        "dp-table"
+      ]
+    }
+  ]
+}

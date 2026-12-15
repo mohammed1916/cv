@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2202",
+  "number": "2202",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best of the reachable top values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero moves",
+    "Single element",
+    "Exact boundary",
+    "Too many moves"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-moves",
+      "title": "No moves leaves the first value on top",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero moves",
+      "derivationTrace": "Requirement: with zero moves the top is the first element",
+      "inputExample": "{\"nums\":[7,3,5],\"k\":0}",
+      "description": "Without any moves the stack top is the first value.",
+      "testCriteria": "The first element must be returned.",
+      "patterns": [
+        "top-value",
+        "boundary-minimum"
+      ]
+    },
+    {
+      "id": "req-single-odd",
+      "title": "One element and an odd number of moves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a single element must be removed on an odd move, leaving no top",
+      "inputExample": "{\"nums\":[4],\"k\":3}",
+      "description": "With one element, the moves alternate between removing it and restoring it, so an odd count leaves the stack empty.",
+      "testCriteria": "The solver must report that no value can be on top.",
+      "patterns": [
+        "parity-check",
+        "boundary-minimum"
+      ]
+    },
+    {
+      "id": "strat-one-move",
+      "title": "One move can only expose the second value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact boundary",
+      "derivationTrace": "Strategy: with one move the choice is limited to the second element",
+      "inputExample": "{\"nums\":[5,2,8],\"k\":1}",
+      "description": "After one move the only choice is to remove the top. The larger value at index two needs more moves to reach the top.",
+      "testCriteria": "The answer must reflect only the second value, not the larger value further down.",
+      "patterns": [
+        "reachable-window",
+        "exact-boundary"
+      ]
+    },
+    {
+      "id": "strat-beyond-length",
+      "title": "Moves equal the length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Too many moves",
+      "derivationTrace": "Strategy: the element at index k may not exist, but removed earlier values can be restored",
+      "inputExample": "{\"nums\":[5,2,8,1],\"k\":4}",
+      "description": "The number of moves equals the array length, so the element at index four does not exist. Earlier removed values are still available.",
+      "testCriteria": "The solver must use only the prefix before index k, never reading past the array.",
+      "patterns": [
+        "reachable-window",
+        "bounds-clamp"
+      ]
+    }
+  ]
+}

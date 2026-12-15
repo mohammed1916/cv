@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1313",
+  "number": "1313",
+  "approaches": [
+    { "id": "main", "name": "Direct expansion", "isMain": true }
+  ],
+  "tags": ["Single pair", "Mixed runs", "Largest run"],
+  "cases": [
+    {
+      "id": "req-single-pair",
+      "title": "One pair with one copy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pair",
+      "derivationTrace": "Requirement: frequency is at least 1, so the smallest pair writes exactly one value",
+      "inputExample": "[1,8]",
+      "description": "The minimum frequency shows the output has the same length as the number of copies, with no extra value added.",
+      "testCriteria": "The result is the single value 8.",
+      "patterns": ["run-length-expand", "minimum-frequency"]
+    },
+    {
+      "id": "req-mixed-runs",
+      "title": "Runs with different lengths in order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed runs",
+      "derivationTrace": "Requirement: pairs are read left to right, so output order must follow the input pair order",
+      "inputExample": "[4,2,1,6]",
+      "description": "A longer run followed by a short run checks that the output keeps the pairs in sequence.",
+      "testCriteria": "The result is four copies of 2 followed by one 6.",
+      "patterns": ["run-length-expand", "order-preserving"]
+    },
+    {
+      "id": "req-largest-run",
+      "title": "The largest frequency and value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest run",
+      "derivationTrace": "Requirement: frequency and value can each reach 100, so the output can reach 100 copies",
+      "inputExample": "[100,1]",
+      "description": "The upper limit checks that the expansion writes the full count and does not stop early.",
+      "testCriteria": "The result has 100 entries, all equal to 1.",
+      "patterns": ["run-length-expand", "maximum-size"]
+    },
+    {
+      "id": "strat-repeat-pair",
+      "title": "The same pair appears twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed runs",
+      "derivationTrace": "Strategy: each pair is expanded independently, so a repeated pair must not be merged or skipped",
+      "inputExample": "[3,7,3,7]",
+      "description": "Two identical pairs show that the expansion treats each pair on its own, even when the values match.",
+      "testCriteria": "The result is 7, 7, 7, 7, 7, 7 (three copies, then three copies), with no merging of the repeated pair.",
+      "patterns": ["run-length-expand", "independent-pairs"]
+    }
+  ]
+}

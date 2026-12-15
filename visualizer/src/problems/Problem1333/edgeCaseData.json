@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1333",
+  "number": "1333",
+  "approaches": [
+    { "id": "main", "name": "Filter each restaurant, then sort kept ids", "isMain": true }
+  ],
+  "tags": ["Vegan Flag", "Limits", "Tie Order", "Empty Result"],
+  "cases": [
+    {
+      "id": "req-vegan-flag-off",
+      "title": "Vegan filter switched off",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Vegan Flag",
+      "derivationTrace": "Requirement: the vegan rule applies only when the flag asks for it, so non-vegan restaurants must survive when it is zero",
+      "inputExample": "{\"restaurants\":[[1,5,0,10,2],[2,4,1,10,2]],\"veganFriendly\":0,\"maxPrice\":20,\"maxDistance\":5}",
+      "description": "The first restaurant is not vegan-friendly but still passes the price and distance limits, so it must be kept when the vegan filter is off.",
+      "testCriteria": "Both ids appear in the result, ordered by rating from highest to lowest.",
+      "patterns": ["filter-then-sort", "flag-check"]
+    },
+    {
+      "id": "strategy-limit-equal",
+      "title": "Price and distance exactly at the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limits",
+      "derivationTrace": "Strategy: a restaurant is dropped only when it is strictly above a limit, so equal values must pass",
+      "inputExample": "{\"restaurants\":[[5,4,1,20,6],[6,3,1,21,6]],\"veganFriendly\":1,\"maxPrice\":20,\"maxDistance\":6}",
+      "description": "Restaurant five costs exactly the maximum price and sits exactly at the maximum distance, while restaurant six is one unit over the price limit.",
+      "testCriteria": "Only restaurant five is kept, which shows that equal limits pass and values above the limit fail.",
+      "patterns": ["filter-then-sort", "boundary-inclusive"]
+    },
+    {
+      "id": "strategy-rating-tie",
+      "title": "Equal ratings ordered by larger id",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Order",
+      "derivationTrace": "Strategy: the sort key is rating then id, both descending, so a tie on rating needs the larger id first",
+      "inputExample": "{\"restaurants\":[[3,4,1,10,1],[9,4,1,10,1],[4,5,1,10,1]],\"veganFriendly\":1,\"maxPrice\":10,\"maxDistance\":1}",
+      "description": "Two restaurants share rating four, and a third has a higher rating. The tie between ids three and nine must put nine first.",
+      "testCriteria": "The order is the higher rating first, then nine before three.",
+      "patterns": ["sort-by-key", "tie-break"]
+    },
+    {
+      "id": "req-nothing-passes",
+      "title": "Every restaurant is filtered out",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Result",
+      "derivationTrace": "Requirement: the filters can remove every restaurant, so the output must be an empty list rather than an error",
+      "inputExample": "{\"restaurants\":[[3,5,1,100,4]],\"veganFriendly\":1,\"maxPrice\":50,\"maxDistance\":10}",
+      "description": "The only restaurant is too expensive for the price cap, so no id should be returned.",
+      "testCriteria": "The result is an empty array.",
+      "patterns": ["filter-then-sort", "empty-output"]
+    }
+  ]
+}

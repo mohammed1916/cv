@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2181",
+  "number": "2181",
+  "approaches": [
+    { "id": "main", "name": "Single pass folding each block into one sum", "isMain": true }
+  ],
+  "tags": ["Single Block", "Adjacent Delimiters", "Large Block", "Two Blocks"],
+  "cases": [
+    {
+      "id": "req-single-block",
+      "title": "One block between two delimiters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Block",
+      "derivationTrace": "Requirement: the list can contain only one nonzero block between the outer zeros",
+      "inputExample": "[0,4,0]",
+      "description": "There is one block with one value, so the output has one node holding that value.",
+      "testCriteria": "The solver must return one merged node with the block sum and the trace must show the delimiters dropped.",
+      "patterns": ["block-fold", "minimum-size"]
+    },
+    {
+      "id": "req-two-blocks",
+      "title": "Separate blocks stay separate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Blocks",
+      "derivationTrace": "Requirement: each zero-delimited run becomes its own node, so two runs give two nodes",
+      "inputExample": "[0,9,0,9,0]",
+      "description": "Two single-value blocks each become one node, and they must not be merged across the delimiter.",
+      "testCriteria": "The output must contain two nodes and the trace must show the zero between them ending the first block.",
+      "patterns": ["block-fold", "delimiter-split"]
+    },
+    {
+      "id": "strat-large-block",
+      "title": "A long block folds to one sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Block",
+      "derivationTrace": "Strategy: the running sum is only emitted at the next zero, so a long block adds every value into one total",
+      "inputExample": "[0,9,9,9,9,0]",
+      "description": "Four equal values form one block whose sum is their total.",
+      "testCriteria": "The trace must show the running sum growing across the block and a single emitted value at the closing zero.",
+      "patterns": ["block-fold", "running-sum"]
+    },
+    {
+      "id": "strat-mixed-values",
+      "title": "Inner values of different sizes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent Delimiters",
+      "derivationTrace": "Strategy: each block sums independently, so the running sum must reset at every delimiter and not carry into the next block",
+      "inputExample": "[0,1,0,2,3,0,4,0]",
+      "description": "A single-value block, a two-value block and another single-value block sit between delimiters, so each sum must restart at its own zero.",
+      "testCriteria": "The trace must show the running sum resetting at each zero and three output nodes with separate sums.",
+      "patterns": ["block-fold", "running-sum-reset"]
+    }
+  ]
+}

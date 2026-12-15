@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3954",
+  "number": "3954",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan the window of values within k of n with a bit test",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window",
+    "Bits",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-low",
+      "title": "Window starts at one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: n minus k can fall below 1, so the scan must clamp to 1",
+      "inputExample": "{\"n\":3,\"k\":10}",
+      "description": "A large k makes the lower end negative, so the window starts at 1.",
+      "testCriteria": "Only values from 1 up to n plus k are considered.",
+      "patterns": [
+        "window-clamp"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "Single value of n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: n can be 1, where the window is very small",
+      "inputExample": "{\"n\":1,\"k\":1}",
+      "description": "The smallest n, with a window of values 1 and 2.",
+      "testCriteria": "The total must include only the values that share no set bit with n.",
+      "patterns": [
+        "window-clamp",
+        "bit-test"
+      ]
+    },
+    {
+      "id": "str-share",
+      "title": "Shared bit excluded",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bits",
+      "derivationTrace": "Strategy: the bit-and test excludes any x that shares a set bit with n",
+      "inputExample": "{\"n\":5,\"k\":3}",
+      "description": "Values in the window that share bit 0 or bit 2 with n must be skipped.",
+      "testCriteria": "The sum must equal the total of the values whose bit-and with n is zero.",
+      "patterns": [
+        "bit-test",
+        "window-clamp"
+      ]
+    }
+  ]
+}

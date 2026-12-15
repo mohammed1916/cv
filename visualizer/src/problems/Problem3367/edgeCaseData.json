@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3367",
+  "number": "3367",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tree DP with removed and kept parent edge totals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Nodes",
+    "Star",
+    "Path",
+    "Keep Limit",
+    "Weight Ties"
+  ],
+  "cases": [
+    {
+      "id": "two-nodes",
+      "title": "Two nodes and one edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Nodes",
+      "derivationTrace": "A tree with a single edge",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1,7]],\"k\":1}",
+      "description": "The smallest tree has one choice.",
+      "testCriteria": "The solver must keep the only edge when k allows it.",
+      "patterns": [
+        "tree-dp",
+        "bounds"
+      ]
+    },
+    {
+      "id": "star",
+      "title": "Star with a single allowed edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "The centre has three children, but it may keep only one edge",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,5],[0,2,4],[0,3,3]],\"k\":1}",
+      "description": "The centre must choose the best child edge.",
+      "testCriteria": "The solver must keep the heaviest edge at the centre.",
+      "patterns": [
+        "tree-dp",
+        "child-choice"
+      ]
+    },
+    {
+      "id": "path",
+      "title": "Path with a limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Path",
+      "derivationTrace": "A path where the middle edge is heaviest",
+      "inputExample": "{\"n\":5,\"edges\":[[0,1,2],[1,2,9],[2,3,4],[3,4,1]],\"k\":1}",
+      "description": "A kept parent edge changes what the child may keep.",
+      "testCriteria": "The solver must weigh the removed and kept parent totals for each node.",
+      "patterns": [
+        "tree-dp",
+        "parent-edge-state"
+      ]
+    },
+    {
+      "id": "weight-ties",
+      "title": "Equal weights and a limit of two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Weight Ties",
+      "derivationTrace": "Three equal edges along a path",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,6],[1,2,6],[2,3,6]],\"k\":2}",
+      "description": "Ties mean several choices give the same total.",
+      "testCriteria": "The solver must return a total that equals one valid choice.",
+      "patterns": [
+        "tree-dp",
+        "keep-limit"
+      ]
+    },
+    {
+      "id": "keep-limit",
+      "title": "Limit of two at a branch",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Keep Limit",
+      "derivationTrace": "A branching node with two child edges and a limit of two",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,2],[0,2,8],[2,3,3]],\"k\":2}",
+      "description": "The branch can keep two edges, so both children must be checked.",
+      "testCriteria": "The solver must keep both edges when the limit allows.",
+      "patterns": [
+        "tree-dp",
+        "keep-limit"
+      ]
+    }
+  ]
+}

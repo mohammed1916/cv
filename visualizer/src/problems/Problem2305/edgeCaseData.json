@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2305",
+  "number": "2305",
+  "approaches": [
+    { "id": "main", "name": "Backtracking with unfairness pruning", "isMain": true }
+  ],
+  "tags": ["Minimum children", "One child per bag", "Even split", "Lopsided bags"],
+  "cases": [
+    {
+      "id": "req-two-children",
+      "title": "The fewest children allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum children",
+      "derivationTrace": "Requirement: k is at least two, so there is always a split to compare",
+      "inputExample": "{\"cookies\":[6,6],\"k\":2}",
+      "description": "Two equal bags shared between two children is the smallest real split.",
+      "testCriteria": "The trace shows the search trying both assignments of the two bags and the answer reflects the smaller unfairness of the pair.",
+      "patterns": ["backtracking", "min-max-partition"]
+    },
+    {
+      "id": "req-bags-equal-children",
+      "title": "Every child gets exactly one bag",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One child per bag",
+      "derivationTrace": "Requirement: k can equal the number of bags, so the only assignment is one bag per child",
+      "inputExample": "{\"cookies\":[1,50,1],\"k\":3}",
+      "description": "When the counts match, no bag can be combined, so the unfairness is forced by the bag sizes.",
+      "testCriteria": "The trace shows a single complete assignment being evaluated and no branch that leaves a child empty.",
+      "patterns": ["backtracking", "forced-assignment"]
+    },
+    {
+      "id": "strat-prune",
+      "title": "A branch that is already worse than the best is cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lopsided bags",
+      "derivationTrace": "Strategy: once a child's running total exceeds the best unfairness found so far, every extension of that branch can be dropped",
+      "inputExample": "{\"cookies\":[30,2,2,2],\"k\":2}",
+      "description": "One large bag makes some assignments clearly unfair early, so the pruning should skip them without visiting every leaf.",
+      "testCriteria": "The trace shows at least one pruned branch, and the best answer found is not replaced by a worse one.",
+      "patterns": ["backtracking", "branch-and-bound"]
+    },
+    {
+      "id": "strat-even",
+      "title": "Several equal bags across four children",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even split",
+      "derivationTrace": "Strategy: with identical bags many assignments tie, so the pruning test must accept equal partial totals without losing an optimal branch",
+      "inputExample": "{\"cookies\":[5,5,5,5,5,5],\"k\":4}",
+      "description": "Many assignments produce the same unfairness, so the search must find the optimum even though most branches tie.",
+      "testCriteria": "The trace shows tied branches being explored or pruned consistently, and the reported unfairness is consistent with the bag sizes.",
+      "patterns": ["backtracking", "symmetry-pruning"]
+    }
+  ]
+}

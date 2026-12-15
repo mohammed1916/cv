@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem876",
+  "number": "876",
+  "approaches": [
+    { "id": "main", "name": "Slow and fast pointers", "isMain": true }
+  ],
+  "tags": ["Single node", "Even length", "Odd length"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A list with one node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the list can have one node, where the head is also the middle",
+      "inputExample": "[7]",
+      "description": "The loop never advances, so the head must be returned.",
+      "testCriteria": "The returned node must be the only node in the list.",
+      "patterns": ["two-pointers"]
+    },
+    {
+      "id": "req-odd",
+      "title": "Odd length has one middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd length",
+      "derivationTrace": "Requirement: an odd-length list has exactly one middle node",
+      "inputExample": "[9,4,7,3,6,2,8]",
+      "description": "The middle is the fourth node, with three nodes on each side.",
+      "testCriteria": "The returned node must be the exact centre of the seven-node list.",
+      "patterns": ["two-pointers"]
+    },
+    {
+      "id": "str-even",
+      "title": "Even length returns the second middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even length",
+      "derivationTrace": "Strategy: the fast pointer reaches the end first, so the slow pointer stops at the upper middle",
+      "inputExample": "[5,6,8,2]",
+      "description": "With four nodes there are two middles, and the fast-pointer loop condition picks the later one.",
+      "testCriteria": "The solver must return the second of the two middle nodes, not the first.",
+      "patterns": ["two-pointers", "loop-condition"]
+    }
+  ]
+}

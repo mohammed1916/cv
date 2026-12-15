@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1427",
+  "number": "1427",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Net offset then single rotation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Net zero",
+    "Wrap around",
+    "Single letter",
+    "Net offset"
+  ],
+  "cases": [
+    {
+      "id": "req-net-zero",
+      "title": "Shifts cancel out",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Net zero",
+      "derivationTrace": "Requirement: a left shift and a right shift of equal size leave the string as it was",
+      "inputExample": "{\"s\": \"abcde\", \"shift\": [[0, 2], [1, 2]]}",
+      "description": "Original: the two operations undo each other.",
+      "testCriteria": "The output must equal the input string.",
+      "patterns": [
+        "net-offset",
+        "identity-case"
+      ]
+    },
+    {
+      "id": "req-wrap",
+      "title": "Amount larger than the length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap around",
+      "derivationTrace": "Requirement: rotating a full length returns the same string",
+      "inputExample": "{\"s\": \"abc\", \"shift\": [[1, 100]]}",
+      "description": "Original: one hundred right shifts on length three reduce to one.",
+      "testCriteria": "The output must be the input rotated right by one.",
+      "patterns": [
+        "modular-arithmetic",
+        "net-offset"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "One character never changes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: rotating a one-character string is always the same string",
+      "inputExample": "{\"s\": \"z\", \"shift\": [[0, 5]]}",
+      "description": "Original: any rotation of a single character is itself.",
+      "testCriteria": "The output must be z.",
+      "patterns": [
+        "modular-arithmetic",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-net-offset",
+      "title": "Net offset decides one rotation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Net offset",
+      "derivationTrace": "Strategy: add every signed shift, reduce modulo length, and rotate once",
+      "inputExample": "{\"s\": \"abcdefg\", \"shift\": [[1, 2], [0, 5]]}",
+      "description": "Original: the sequence of shifts only matters through its net total.",
+      "testCriteria": "The output must match a single rotation by the net offset.",
+      "patterns": [
+        "net-offset",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3783",
+  "number": "3783",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit by digit reversal",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Digit",
+    "Trailing Zeros",
+    "Upper Bound",
+    "Digit Reversal"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "A single digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Reversing one digit gives the same number",
+      "inputExample": "{\"n\":7}",
+      "description": "The smallest input has no change under reversal.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "single-digit"
+      ]
+    },
+    {
+      "id": "req-trailing",
+      "title": "Trailing zeros are lost when reversed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trailing Zeros",
+      "derivationTrace": "The reversed number has fewer digits",
+      "inputExample": "{\"n\":1200}",
+      "description": "Trailing zeros become leading zeros, which do not appear in the number.",
+      "testCriteria": "The reversed value must drop the zeros, and the distance must use that value.",
+      "patterns": [
+        "digit-reversal",
+        "trailing-zero"
+      ]
+    },
+    {
+      "id": "req-upper",
+      "title": "Largest allowed value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper Bound",
+      "derivationTrace": "The reversal is computed over the largest number of digits",
+      "inputExample": "{\"n\":100000}",
+      "description": "The upper limit checks the loop on the most digits.",
+      "testCriteria": "The loop must stop correctly at the end of the number.",
+      "patterns": [
+        "digit-reversal",
+        "upper-bound"
+      ]
+    },
+    {
+      "id": "strat-digit",
+      "title": "Reverse one digit at a time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit Reversal",
+      "derivationTrace": "Repeated division by ten and multiplication builds the reversed value",
+      "inputExample": "{\"n\":4321}",
+      "description": "The strategy takes the last digit each round, which the reversal then appends.",
+      "testCriteria": "The absolute distance between n and its reversal must be returned.",
+      "patterns": [
+        "digit-reversal",
+        "mod-ten"
+      ]
+    }
+  ]
+}

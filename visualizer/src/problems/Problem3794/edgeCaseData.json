@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3794",
+  "number": "3794",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Swap pairs inward within the prefix",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Whole string",
+    "Single character",
+    "Untouched tail"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "Reversing one character changes nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single character",
+      "derivationTrace": "Requirement: k can be 1, so the prefix is a single character",
+      "inputExample": "{\"s\":\"abcde\",\"k\":1}",
+      "description": "A one-character prefix has no pair to swap, so the string must come back the same.",
+      "testCriteria": "The solver must return the original string unchanged.",
+      "patterns": [
+        "prefix-reverse",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-whole",
+      "title": "The prefix is the whole string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole string",
+      "derivationTrace": "Requirement: k can equal the length, so the entire string is reversed",
+      "inputExample": "{\"s\":\"pqrstu\",\"k\":6}",
+      "description": "With k equal to the length, no tail remains, so every character takes part in a swap.",
+      "testCriteria": "The solver must reverse all characters and keep no tail.",
+      "patterns": [
+        "prefix-reverse",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-odd-middle",
+      "title": "Odd prefix length keeps a middle character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Untouched tail",
+      "derivationTrace": "Requirement: an odd k leaves a middle character in place",
+      "inputExample": "{\"s\":\"abcdefgh\",\"k\":5}",
+      "description": "The middle of the prefix never swaps with another position, while the tail after k stays fixed.",
+      "testCriteria": "The trace must show the middle position untouched and the characters after k unchanged.",
+      "patterns": [
+        "two-pointers",
+        "untouched-tail"
+      ]
+    }
+  ]
+}

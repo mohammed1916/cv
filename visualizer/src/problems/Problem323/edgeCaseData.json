@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem323",
+  "number": "323",
+  "approaches": [
+    { "id": "dfs-from-each-unvisited", "name": "Depth-first search from each unvisited node", "isMain": true }
+  ],
+  "tags": ["Single Component", "No Edges", "Isolated Nodes", "Edge Order"],
+  "cases": [
+    {
+      "id": "req-no-edges",
+      "title": "Only isolated nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Edges",
+      "derivationTrace": "Requirement: the edge list can be empty, so each node is its own component",
+      "inputExample": "{\"n\": 3, \"edges\": []}",
+      "description": "Three nodes with no edges give three separate components.",
+      "testCriteria": "The answer is 3.",
+      "patterns": ["dfs-components"]
+    },
+    {
+      "id": "req-single-node",
+      "title": "A single node is one component",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Component",
+      "derivationTrace": "Requirement: n can be 1, so there is one search pass and one component",
+      "inputExample": "{\"n\": 1, \"edges\": []}",
+      "description": "The only node starts and finishes one search.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["dfs-components"]
+    },
+    {
+      "id": "strat-isolated-among-chains",
+      "title": "Isolated nodes start their own passes",
+      "origin": "strategy",
+      "approach": "dfs-from-each-unvisited",
+      "tag": "Isolated Nodes",
+      "derivationTrace": "Strategy: the outer loop starts a search at every unvisited node, so a node with no edges still starts a pass",
+      "inputExample": "{\"n\": 6, \"edges\": [[0, 1], [1, 2], [3, 4]]}",
+      "description": "Node 5 has no edges, and nodes 0 to 2 and 3 to 4 form two groups. Three passes are needed.",
+      "testCriteria": "The answer counts the group of three, the pair, and the lone node.",
+      "patterns": ["dfs-components", "undirected-adjacency"]
+    },
+    {
+      "id": "strat-reversed-edges",
+      "title": "Edge direction does not change components",
+      "origin": "strategy",
+      "approach": "dfs-from-each-unvisited",
+      "tag": "Edge Order",
+      "derivationTrace": "Strategy: each edge must be stored in both directions, so a reversed edge reaches the same neighbour",
+      "inputExample": "{\"n\": 4, \"edges\": [[3, 1], [2, 0]]}",
+      "description": "The edges are written backwards compared with the usual order. Both must still connect their endpoints.",
+      "testCriteria": "The answer is 2, and the search from one endpoint reaches the other.",
+      "patterns": ["undirected-adjacency", "dfs-components"]
+    }
+  ]
+}

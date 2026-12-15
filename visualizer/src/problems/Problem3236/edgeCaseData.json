@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3236",
+  "number": "3236",
+  "approaches": [
+    { "id": "main", "name": "Recursive level walk and subordinate count", "isMain": true }
+  ],
+  "tags": ["Single Employee", "Chain", "Star", "Level Count"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A company with only the head",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Employee",
+      "derivationTrace": "Requirement: exactly one employee has no manager, so one row may be the whole company",
+      "inputExample": "{\"Employees\":[{\"employee_id\":1,\"employee_name\":\"Ada\",\"manager_id\":null,\"salary\":100}]}",
+      "description": "The only employee is the CEO, so the walk stops at level one with no reports.",
+      "testCriteria": "The output must show level one and a subordinate count of zero.",
+      "patterns": ["recursive-walk", "root-only"]
+    },
+    {
+      "id": "strat-chain",
+      "title": "A long management chain counts indirect reports",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: indirect reports are the whole subtree below a person, so a chain gives each level a larger total",
+      "inputExample": "{\"Employees\":[{\"employee_id\":1,\"employee_name\":\"Ada\",\"manager_id\":null,\"salary\":100},{\"employee_id\":2,\"employee_name\":\"Bo\",\"manager_id\":1,\"salary\":90},{\"employee_id\":3,\"employee_name\":\"Cy\",\"manager_id\":2,\"salary\":80},{\"employee_id\":4,\"employee_name\":\"Di\",\"manager_id\":3,\"salary\":70}]}",
+      "description": "Each person in the chain has exactly one direct report, but the upper levels also count everyone below them.",
+      "testCriteria": "The subordinate count must add all people below each manager, not just direct reports.",
+      "patterns": ["recursive-walk", "subtree-count"]
+    },
+    {
+      "id": "strat-star",
+      "title": "One manager with many direct reports",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "Strategy: a star has one level below the CEO, so all reports share the same level and count zero below them",
+      "inputExample": "{\"Employees\":[{\"employee_id\":5,\"employee_name\":\"Eve\",\"manager_id\":null,\"salary\":120},{\"employee_id\":6,\"employee_name\":\"Fay\",\"manager_id\":5,\"salary\":60},{\"employee_id\":7,\"employee_name\":\"Gus\",\"manager_id\":5,\"salary\":61},{\"employee_id\":8,\"employee_name\":\"Hal\",\"manager_id\":5,\"salary\":62}]}",
+      "description": "Three people report to the same manager, so the second level has three people with no reports of their own.",
+      "testCriteria": "The level-two rows must all show level two and a subordinate count of zero, and the CEO must count three.",
+      "patterns": ["recursive-walk", "level-grouping"]
+    },
+    {
+      "id": "strat-shared-level",
+      "title": "Two branches reach the same level",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Level Count",
+      "derivationTrace": "Strategy: the level is the distance from the CEO, so people in different branches at equal depth share a level",
+      "inputExample": "{\"Employees\":[{\"employee_id\":9,\"employee_name\":\"Ira\",\"manager_id\":null,\"salary\":200},{\"employee_id\":10,\"employee_name\":\"Jo\",\"manager_id\":9,\"salary\":150},{\"employee_id\":11,\"employee_name\":\"Kai\",\"manager_id\":9,\"salary\":151},{\"employee_id\":12,\"employee_name\":\"Lou\",\"manager_id\":10,\"salary\":90}]}",
+      "description": "Jo and Kai sit in separate branches under the same manager, and Lou is one level below Jo.",
+      "testCriteria": "The solver must not mix levels across branches and must count only the subtree under each person.",
+      "patterns": ["recursive-walk", "level-grouping"]
+    }
+  ]
+}

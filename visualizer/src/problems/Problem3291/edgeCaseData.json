@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3291",
+  "number": "3291",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reach lengths then cost DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Impossible",
+    "Overlap",
+    "Prefix"
+  ],
+  "cases": [
+    {
+      "id": "req-impossible",
+      "title": "Target contains a letter that no prefix starts with",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "If position 0 has no valid prefix, no cover exists and the answer is the no-cover sentinel",
+      "inputExample": "{\"words\":[\"ab\"],\"target\":\"ba\"}",
+      "description": "Nothing in the word list begins with the first target letter, so the cost stays infinite.",
+      "testCriteria": "The solver should report that no cover exists rather than a count.",
+      "patterns": [
+        "unreachable-target",
+        "reach-array"
+      ]
+    },
+    {
+      "id": "strat-overlap-reuse",
+      "title": "Repeated letters let one piece be reused several times",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "The reach array records the longest run from each position, and the cost DP must consider every shorter piece too",
+      "inputExample": "{\"words\":[\"aa\",\"aaa\"],\"target\":\"aaaaaa\"}",
+      "description": "Many overlapping prefixes exist at each position, so the cost DP must choose among different piece lengths.",
+      "testCriteria": "The minimum piece count is found, and shorter pieces inside a long run are not ignored.",
+      "patterns": [
+        "reach-array",
+        "cost-dp"
+      ]
+    },
+    {
+      "id": "req-chain",
+      "title": "A long target built from shorter words that each cover part of it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prefix",
+      "derivationTrace": "Multiple short words must combine, and the last piece must end exactly at n",
+      "inputExample": "{\"words\":[\"abc\",\"bc\",\"c\"],\"target\":\"abcbc\"}",
+      "description": "Words sharing suffixes and prefixes test that the valid-prefix set includes every starting point.",
+      "testCriteria": "The cover uses the fewest valid pieces and reaches the end of the target.",
+      "patterns": [
+        "reach-array",
+        "prefix-set"
+      ]
+    }
+  ]
+}

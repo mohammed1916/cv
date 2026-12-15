@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2346",
+  "number": "2346",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rank within each department, then scale to percent",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Row",
+    "Tied Marks",
+    "Department Groups"
+  ],
+  "cases": [
+    {
+      "id": "req-single-student",
+      "title": "One student in a department",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: a department with one student has one rank, so the percentage uses that rank only",
+      "inputExample": "{\"Students\":[{\"student_id\":1,\"department_id\":3,\"mark\":80}]}",
+      "description": "The only student is first in their department.",
+      "testCriteria": "The output percentage should follow the rank-to-percent formula for a single row.",
+      "patterns": [
+        "rank-within-group",
+        "single-group"
+      ]
+    },
+    {
+      "id": "strat-tied-marks",
+      "title": "Tied marks in one department",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tied Marks",
+      "derivationTrace": "Strategy: equal marks share a rank rather than being split by input order",
+      "inputExample": "{\"Students\":[{\"student_id\":4,\"department_id\":2,\"mark\":90},{\"student_id\":5,\"department_id\":2,\"mark\":90},{\"student_id\":6,\"department_id\":2,\"mark\":70}]}",
+      "description": "Two students tie at the top, so they should receive the same rank.",
+      "testCriteria": "The two tied students should have equal percentages, and the lowest mark should rank last.",
+      "patterns": [
+        "rank-within-group",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "req-department-split",
+      "title": "Ranks restart for each department",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Department Groups",
+      "derivationTrace": "Requirement: ranking is inside each department, so a high mark in one does not push down another",
+      "inputExample": "{\"Students\":[{\"student_id\":7,\"department_id\":1,\"mark\":60},{\"student_id\":8,\"department_id\":2,\"mark\":50},{\"student_id\":9,\"department_id\":2,\"mark\":95}]}",
+      "description": "Student 8 should rank against department two only, not against student 7 in department one.",
+      "testCriteria": "Each department should be ranked separately, with rank restarting at one in each.",
+      "patterns": [
+        "rank-within-group",
+        "partition-by-key"
+      ]
+    }
+  ]
+}

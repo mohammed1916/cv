@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1096",
+  "number": "1096",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive descent with sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Alternatives",
+    "Nesting",
+    "Duplicates",
+    "Plain text"
+  ],
+  "cases": [
+    {
+      "id": "req-alternatives",
+      "title": "Commas make a union of choices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Alternatives",
+      "derivationTrace": "Requirement: comma-separated options inside braces are unioned, then joined with the following letters",
+      "inputExample": "{a,b}c",
+      "description": "Two options share one suffix, so the result has one word for each option.",
+      "testCriteria": "Solver returns the sorted words [\"ac\",\"bc\"].",
+      "patterns": [
+        "brace-union",
+        "set-product"
+      ]
+    },
+    {
+      "id": "str-nested-product",
+      "title": "A nested group multiplies with its neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nesting",
+      "derivationTrace": "Strategy: a group inside a group is expanded first, then the adjacent letter multiplies its choices",
+      "inputExample": "{x,{y,z}}w",
+      "description": "The inner group adds y and z to the outer choice, then w is appended to each.",
+      "testCriteria": "Solver returns [\"xw\",\"yw\",\"zw\"].",
+      "patterns": [
+        "recursive-descent",
+        "set-product"
+      ]
+    },
+    {
+      "id": "str-duplicate-words",
+      "title": "Repeated choices produce one word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the answer is a set, so a product that repeats a word keeps it once",
+      "inputExample": "{a,a}{a,b}",
+      "description": "Both groups can produce the same words, so the product must be deduplicated.",
+      "testCriteria": "Solver returns [\"aa\",\"ab\"] with no repeats.",
+      "patterns": [
+        "set-product",
+        "distinct-output"
+      ]
+    },
+    {
+      "id": "req-plain-word",
+      "title": "No braces are present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Plain text",
+      "derivationTrace": "Requirement: a plain word is its own single expansion",
+      "inputExample": "abc",
+      "description": "The expression has no groups, so the expansion is just the word.",
+      "testCriteria": "Solver returns [\"abc\"].",
+      "patterns": [
+        "recursive-descent",
+        "base-case"
+      ]
+    }
+  ]
+}

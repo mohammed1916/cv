@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3364",
+  "number": "3364",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums over windows of allowed lengths",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Length",
+    "Full Range",
+    "Negative Values",
+    "No Positive Window"
+  ],
+  "cases": [
+    {
+      "id": "single-length",
+      "title": "One allowed length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Length",
+      "derivationTrace": "l and r are both 1",
+      "inputExample": "{\"nums\":[4],\"l\":1,\"r\":1}",
+      "description": "Only one window size and one window exist.",
+      "testCriteria": "The solver must return the single value when it is positive.",
+      "patterns": [
+        "prefix-sum",
+        "window-length"
+      ]
+    },
+    {
+      "id": "no-positive",
+      "title": "No positive window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Positive Window",
+      "derivationTrace": "Every value is negative",
+      "inputExample": "{\"nums\":[-2,-5,-1],\"l\":1,\"r\":3}",
+      "description": "Every window sum is negative, so the answer uses the no-answer rule.",
+      "testCriteria": "The solver must return the sentinel for no positive sum.",
+      "patterns": [
+        "prefix-sum",
+        "bounds"
+      ]
+    },
+    {
+      "id": "negative-mix",
+      "title": "Positive sums among negatives",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Values",
+      "derivationTrace": "Values with mixed signs and a window length range of 2 to 3",
+      "inputExample": "{\"nums\":[3,-2,5,-1,4],\"l\":2,\"r\":3}",
+      "description": "Subtracting prefix sums finds the smallest positive window among many candidates.",
+      "testCriteria": "The solver must find the smallest positive sum over the allowed lengths.",
+      "patterns": [
+        "prefix-sum",
+        "window-length"
+      ]
+    },
+    {
+      "id": "full-range",
+      "title": "Every length allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Range",
+      "derivationTrace": "All windows of any length have positive sums",
+      "inputExample": "{\"nums\":[1,1,1,1],\"l\":1,\"r\":4}",
+      "description": "The smallest positive window is the single element.",
+      "testCriteria": "The solver must return one, not the longest window sum.",
+      "patterns": [
+        "prefix-sum",
+        "window-length"
+      ]
+    }
+  ]
+}

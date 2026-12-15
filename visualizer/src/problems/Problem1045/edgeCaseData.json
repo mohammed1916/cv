@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1045",
+  "number": "1045",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join and group in SQL",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Coverage",
+    "Duplicates",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "req-no-purchases",
+      "title": "No purchases at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: with no purchase rows no customer qualifies",
+      "inputExample": "{\"Customer\":[],\"Product\":[{\"product_key\":7}]}",
+      "description": "The purchase table is empty, so no customer can have bought anything.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "group-count"
+      ]
+    },
+    {
+      "id": "req-repeat-rows",
+      "title": "Repeated purchase rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: repeated rows must not inflate the count",
+      "inputExample": "{\"Customer\":[{\"customer_id\":3,\"product_key\":7},{\"customer_id\":3,\"product_key\":7}],\"Product\":[{\"product_key\":7}]}",
+      "description": "The same product is bought twice. Counting rows instead of distinct products would give a false match.",
+      "testCriteria": "Customer 3 is judged on distinct products, so repeated rows do not change the outcome.",
+      "patterns": [
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "str-extra-product",
+      "title": "Purchase outside the list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Coverage",
+      "derivationTrace": "Strategy: an unlisted product changes the distinct count",
+      "inputExample": "{\"Customer\":[{\"customer_id\":4,\"product_key\":1},{\"customer_id\":4,\"product_key\":2},{\"customer_id\":4,\"product_key\":9}],\"Product\":[{\"product_key\":1},{\"product_key\":2}]}",
+      "description": "A customer buys both listed products and one unlisted product. The distinct count no longer equals the listed total, so the rule in the solver's SQL decides the outcome.",
+      "testCriteria": "The result follows the rule written in the solver's SQL for this input.",
+      "patterns": [
+        "group-count",
+        "join-filter"
+      ]
+    },
+    {
+      "id": "str-partial",
+      "title": "Partial coverage",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Coverage",
+      "derivationTrace": "Strategy: a customer missing one product is excluded",
+      "inputExample": "{\"Customer\":[{\"customer_id\":8,\"product_key\":3},{\"customer_id\":9,\"product_key\":3},{\"customer_id\":9,\"product_key\":4}],\"Product\":[{\"product_key\":3},{\"product_key\":4}]}",
+      "description": "Customer 8 covers only one of two products, while customer 9 covers both. Only customer 9 should be reported.",
+      "testCriteria": "The result includes customers whose distinct count matches the product total and excludes the rest.",
+      "patterns": [
+        "group-count"
+      ]
+    }
+  ]
+}

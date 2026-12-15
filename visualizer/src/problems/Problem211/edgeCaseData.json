@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem211",
+  "number": "211",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Trie with DFS on wildcards",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Prefix",
+    "Branch fan-out",
+    "Missing branch"
+  ],
+  "cases": [
+    {
+      "id": "req-length",
+      "title": "A dot matches exactly one letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: a wildcard stands for one letter, so word length must match the pattern",
+      "inputExample": "add ab; search .; search ..; search ...",
+      "description": "A single dot cannot match a two-letter word, and two dots match it exactly.",
+      "testCriteria": "Pattern length decides the outcome: the one-dot search is false, the two-dot search is true, and the three-dot search is false.",
+      "patterns": [
+        "trie",
+        "wildcard-matching"
+      ]
+    },
+    {
+      "id": "req-prefix",
+      "title": "A prefix is not a stored word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prefix",
+      "derivationTrace": "Requirement: a search needs an end-of-word marker, not just a path",
+      "inputExample": "add bad; search ba; search bad",
+      "description": "The path for 'ba' exists inside the trie but 'ba' was never added.",
+      "testCriteria": "The answer for 'ba' is false, while 'bad' is true.",
+      "patterns": [
+        "trie",
+        "end-of-word-marker"
+      ]
+    },
+    {
+      "id": "main-fanout",
+      "title": "A wildcard explores every child",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Branch fan-out",
+      "derivationTrace": "Strategy: at a dot, DFS must continue into each child and succeed if any branch works",
+      "inputExample": "add bad; add dad; add mad; search .ad; search b..",
+      "description": "Several children share the suffix. The first child tried may fail, so the search has to continue.",
+      "testCriteria": "The trace shows the DFS visiting more than one child at the dot and reporting true when a later child matches.",
+      "patterns": [
+        "trie",
+        "dfs-wildcard"
+      ]
+    },
+    {
+      "id": "main-missing",
+      "title": "A dot with no matching branch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing branch",
+      "derivationTrace": "Strategy: a missing child must end that branch without an error",
+      "inputExample": "add cat; search c.g; search z..",
+      "description": "The dot at position two has no child at the trie node, so the branch is abandoned.",
+      "testCriteria": "The result is false for both searches and the trace shows no crash when a child is absent.",
+      "patterns": [
+        "trie",
+        "dfs-wildcard"
+      ]
+    }
+  ]
+}

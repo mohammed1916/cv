@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3580",
+  "number": "3580",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Three latest reviews in a window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Three reviews",
+    "Strict rise",
+    "Distinct dates",
+    "Too few reviews"
+  ],
+  "cases": [
+    {
+      "id": "req-three-reviews",
+      "title": "Exactly three reviews",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Three reviews",
+      "derivationTrace": "Requirement: an employee needs three reviews, so the window takes all of them",
+      "inputExample": "{\"employees\":[{\"employee_id\":1,\"name\":\"Iris\"}],\"performance_reviews\":[{\"review_id\":1,\"employee_id\":1,\"review_date\":\"2026-01-01\",\"rating\":4},{\"review_id\":2,\"employee_id\":1,\"review_date\":\"2026-02-01\",\"rating\":5},{\"review_id\":3,\"employee_id\":1,\"review_date\":\"2026-03-01\",\"rating\":7}]}",
+      "description": "The smallest eligible employee, where the three reviews must all be used.",
+      "testCriteria": "The result should include the employee and the gap from the oldest to the newest review.",
+      "patterns": [
+        "window-rank",
+        "strict-rise"
+      ]
+    },
+    {
+      "id": "strategy-not-strict",
+      "title": "Flat rating breaks the streak",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strict rise",
+      "derivationTrace": "Strategy: the three ratings must rise strictly, so an equal pair disqualifies the employee",
+      "inputExample": "{\"employees\":[{\"employee_id\":2,\"name\":\"Jun\"}],\"performance_reviews\":[{\"review_id\":4,\"employee_id\":2,\"review_date\":\"2026-01-05\",\"rating\":6},{\"review_id\":5,\"employee_id\":2,\"review_date\":\"2026-02-05\",\"rating\":6},{\"review_id\":6,\"employee_id\":2,\"review_date\":\"2026-03-05\",\"rating\":8}]}",
+      "description": "Two ratings are equal, so the employee should be left out.",
+      "testCriteria": "The employee should not be reported.",
+      "patterns": [
+        "window-rank",
+        "strict-rise"
+      ]
+    },
+    {
+      "id": "strategy-recent-only",
+      "title": "Older reviews are ignored",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Three reviews",
+      "derivationTrace": "Strategy: only the three most recent reviews form the window, so older strong reviews must be dropped",
+      "inputExample": "{\"employees\":[{\"employee_id\":3,\"name\":\"Kai\"}],\"performance_reviews\":[{\"review_id\":7,\"employee_id\":3,\"review_date\":\"2025-06-01\",\"rating\":10},{\"review_id\":8,\"employee_id\":3,\"review_date\":\"2026-01-01\",\"rating\":2},{\"review_id\":9,\"employee_id\":3,\"review_date\":\"2026-02-01\",\"rating\":3},{\"review_id\":10,\"employee_id\":3,\"review_date\":\"2026-03-01\",\"rating\":4}]}",
+      "description": "An early high rating would distort the result if it were kept in the window.",
+      "testCriteria": "The result should use only the latest three reviews.",
+      "patterns": [
+        "window-rank",
+        "recent-window"
+      ]
+    },
+    {
+      "id": "req-distinct-dates",
+      "title": "Two reviews share a date",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct dates",
+      "derivationTrace": "Requirement: the window needs three distinct review dates, so a repeated date makes the order unclear",
+      "inputExample": "{\"employees\":[{\"employee_id\":4,\"name\":\"Lee\"}],\"performance_reviews\":[{\"review_id\":11,\"employee_id\":4,\"review_date\":\"2026-01-10\",\"rating\":3},{\"review_id\":12,\"employee_id\":4,\"review_date\":\"2026-01-10\",\"rating\":5},{\"review_id\":13,\"employee_id\":4,\"review_date\":\"2026-02-10\",\"rating\":6}]}",
+      "description": "A repeated date among the recent reviews, which the teaching variant rejects.",
+      "testCriteria": "The solver should refuse or flag the duplicate-date case rather than guess an order.",
+      "patterns": [
+        "window-rank",
+        "data-validation"
+      ]
+    }
+  ]
+}

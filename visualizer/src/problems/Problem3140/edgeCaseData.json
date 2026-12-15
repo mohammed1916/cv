@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3140",
+  "number": "3140",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Seat-id gaps as run keys",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No free seats",
+    "Isolated",
+    "Ties",
+    "Order",
+    "Gaps"
+  ],
+  "cases": [
+    {
+      "id": "req-no-free",
+      "title": "No free seats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No free seats",
+      "derivationTrace": "Requirement: the result may be empty when no seat is free",
+      "inputExample": "{\"Cinema\":[{\"seat_id\":1,\"free\":0},{\"seat_id\":2,\"free\":0}]}",
+      "description": "Every seat is taken, so no run exists to report.",
+      "testCriteria": "The output should be empty.",
+      "patterns": [
+        "run-key-gaps"
+      ]
+    },
+    {
+      "id": "req-isolated",
+      "title": "One isolated free seat",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated",
+      "derivationTrace": "Requirement: a single free seat is a run of length one",
+      "inputExample": "{\"Cinema\":[{\"seat_id\":1,\"free\":0},{\"seat_id\":2,\"free\":1},{\"seat_id\":3,\"free\":0}]}",
+      "description": "The only free seat forms its own run, so it is the longest.",
+      "testCriteria": "The output should list that seat as its own run.",
+      "patterns": [
+        "run-key-gaps"
+      ]
+    },
+    {
+      "id": "req-tied-runs",
+      "title": "Two runs of equal longest length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: every longest run is returned",
+      "inputExample": "{\"Cinema\":[{\"seat_id\":1,\"free\":1},{\"seat_id\":2,\"free\":1},{\"seat_id\":3,\"free\":0},{\"seat_id\":4,\"free\":1},{\"seat_id\":5,\"free\":1}]}",
+      "description": "Two runs of length two tie, so both must appear.",
+      "testCriteria": "The output should include both runs.",
+      "patterns": [
+        "run-key-gaps"
+      ]
+    },
+    {
+      "id": "req-unordered-rows",
+      "title": "Rows arrive out of order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: the table has no guaranteed order",
+      "inputExample": "{\"Cinema\":[{\"seat_id\":5,\"free\":1},{\"seat_id\":1,\"free\":1},{\"seat_id\":3,\"free\":1},{\"seat_id\":2,\"free\":1}]}",
+      "description": "Sorting by seat id is needed before runs can be detected.",
+      "testCriteria": "The runs should be found after ordering.",
+      "patterns": [
+        "run-key-gaps"
+      ]
+    },
+    {
+      "id": "strat-run-key",
+      "title": "Run key from seat id minus row number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gaps",
+      "derivationTrace": "Strategy: consecutive free seats share the same seat_id minus row number value",
+      "inputExample": "{\"Cinema\":[{\"seat_id\":1,\"free\":1},{\"seat_id\":2,\"free\":1},{\"seat_id\":4,\"free\":1},{\"seat_id\":5,\"free\":1},{\"seat_id\":6,\"free\":1}]}",
+      "description": "The gap between 2 and 4 splits the free seats into two runs, which the key separates.",
+      "testCriteria": "The trace should show two distinct run keys.",
+      "patterns": [
+        "run-key-gaps",
+        "gap-and-island"
+      ]
+    }
+  ]
+}

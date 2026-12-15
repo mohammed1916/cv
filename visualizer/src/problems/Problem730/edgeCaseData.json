@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem730",
+  "number": "730",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval DP with nearest-match correction",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Repeated letters",
+    "Nearest match",
+    "All distinct"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One letter is one palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a one-letter string is its own palindromic subsequence",
+      "inputExample": "\"c\"",
+      "description": "Original case: the table has only the base case.",
+      "testCriteria": "The solver must count the single letter once and show no multi-letter lengths.",
+      "patterns": [
+        "dp-interval",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Repeated letters count each length once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: when every end matches with no inner match, the recurrence adds both ends to the inner count",
+      "inputExample": "\"bbbb\"",
+      "description": "Original case: one letter repeated; each length produces one distinct palindrome.",
+      "testCriteria": "The table must count each run length once, with no duplicates from the repeated ends.",
+      "patterns": [
+        "dp-interval",
+        "nearest-match"
+      ]
+    },
+    {
+      "id": "strat-nearest",
+      "title": "Two inner matches trigger the correction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nearest match",
+      "derivationTrace": "Strategy: when the ends match and two or more matching letters lie inside, the wrapped palindromes are subtracted",
+      "inputExample": "\"aabaa\"",
+      "description": "Original case: the outer a letters have several inner a letters, so the duplicate correction is needed.",
+      "testCriteria": "The trace must show l and r moving to separate inner matches, and the subtraction of the inner correction cell.",
+      "patterns": [
+        "dp-interval",
+        "nearest-match",
+        "inclusion-exclusion"
+      ]
+    },
+    {
+      "id": "strat-one-inner",
+      "title": "Exactly one inner match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nearest match",
+      "derivationTrace": "Strategy: the single-inner-match branch adds one extra term instead of the two-inner correction",
+      "inputExample": "\"abaa\"",
+      "description": "Original case: the outer a letters have exactly one inner a.",
+      "testCriteria": "The trace must show l equal to r and the one-match branch.",
+      "patterns": [
+        "dp-interval",
+        "nearest-match"
+      ]
+    },
+    {
+      "id": "req-distinct",
+      "title": "No repeated letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All distinct",
+      "derivationTrace": "Requirement: when every letter is different, mismatched ends dominate",
+      "inputExample": "\"abcd\"",
+      "description": "Original case: no end pair matches, so only the mismatch rule runs.",
+      "testCriteria": "The solver must use the mismatch recurrence for every pair and never the matching branch.",
+      "patterns": [
+        "dp-interval",
+        "mismatch"
+      ]
+    }
+  ]
+}

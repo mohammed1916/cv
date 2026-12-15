@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1778",
+  "number": "1778",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth-first exploration, then breadth-first distance",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Blocked",
+    "Backtrack",
+    "Cycle",
+    "Corridor"
+  ],
+  "cases": [
+    {
+      "id": "req-no-route",
+      "title": "Target cannot be reached",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked",
+      "derivationTrace": "Requirement: report -1 when no route to the target exists",
+      "inputExample": "{\"grid\":[[-1,0,2]]}",
+      "description": "Every neighbour of the start is a wall. The solver must report that no route exists rather than invent one.",
+      "testCriteria": "The solver must report that the target is unreachable.",
+      "patterns": [
+        "hidden-grid-probe",
+        "unreachable-target"
+      ]
+    },
+    {
+      "id": "strat-backtrack-dead-end",
+      "title": "A dead-end branch must be left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backtrack",
+      "derivationTrace": "The probe enters a dead end, then reverses the move to return and continue",
+      "inputExample": "{\"grid\":[[-1,1,2],[1,0,0]]}",
+      "description": "The first explored branch dead-ends. The robot must move back along the reversed direction before trying the branch to the target.",
+      "testCriteria": "The robot must return from the dead end so the other branch is still explored.",
+      "patterns": [
+        "hidden-grid-probe",
+        "backtracking"
+      ]
+    },
+    {
+      "id": "strat-dfs-not-shortest",
+      "title": "First discovered route is not the shortest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "The open block gives several routes; breadth-first search must choose the fewest steps",
+      "inputExample": "{\"grid\":[[-1,1,1],[1,1,2]]}",
+      "description": "Depth-first search may discover a longer route first. The breadth-first step over learned cells must return the minimum.",
+      "testCriteria": "The reported distance must be the minimum over learned routes, not the first route found.",
+      "patterns": [
+        "hidden-grid-probe",
+        "breadth-first-distance"
+      ]
+    },
+    {
+      "id": "strat-corridor",
+      "title": "One-row corridor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corridor",
+      "derivationTrace": "A single row forces back-and-forth probing along one line",
+      "inputExample": "{\"grid\":[[2,1,1,1,-1]]}",
+      "description": "A corridor forces every step along one line. The distance must count the steps between the two ends, not the probes.",
+      "testCriteria": "The distance must match the corridor length between start and target.",
+      "patterns": [
+        "hidden-grid-probe",
+        "corridor"
+      ]
+    }
+  ]
+}

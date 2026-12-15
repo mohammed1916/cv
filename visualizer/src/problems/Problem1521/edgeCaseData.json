@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1521",
+  "number": "1521",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sparse table with binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single entry",
+    "Exact match",
+    "Monotone AND",
+    "Zero target"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value gives one subarray",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single entry",
+      "derivationTrace": "Requirement: the only subarray is the value itself, so its distance is fixed",
+      "inputExample": "{\"arr\":[5],\"target\":3}",
+      "description": "With one entry, the answer is the absolute gap between that value and the target.",
+      "testCriteria": "The solver returns the absolute difference between the entry and target.",
+      "patterns": [
+        "sparse-table",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-exact-hit",
+      "title": "A subarray can hit the target exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact match",
+      "derivationTrace": "Requirement: when some subarray AND equals the target, the answer is zero",
+      "inputExample": "{\"arr\":[12,10,6],\"target\":8}",
+      "description": "Some contiguous AND may land exactly on the target, which is the closest possible result.",
+      "testCriteria": "The solver returns zero if an exact AND exists.",
+      "patterns": [
+        "sparse-table",
+        "exact-hit"
+      ]
+    },
+    {
+      "id": "req-monotone",
+      "title": "Growing a range only removes bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Monotone AND",
+      "derivationTrace": "Requirement: extending a subarray can only clear bits, so the AND never increases as the right end grows",
+      "inputExample": "{\"arr\":[1023,511,255,127],\"target\":100}",
+      "description": "The AND falls as the window grows, so a binary search on the right end is valid.",
+      "testCriteria": "The solver result is found by searching the right end for each left end, not by scanning every pair.",
+      "patterns": [
+        "monotone-and",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "strategy-sparse-table",
+      "title": "Zero target still uses the table",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero target",
+      "derivationTrace": "Strategy: the table answers each range AND in constant time, so the search per left end stays cheap",
+      "inputExample": "{\"arr\":[7,14,28,56,3,9],\"target\":0}",
+      "description": "Even with a target of zero, the closest AND must be found over all ranges.",
+      "testCriteria": "The solver answers every range query from the table and returns the minimum distance.",
+      "patterns": [
+        "sparse-table",
+        "range-query"
+      ]
+    }
+  ]
+}

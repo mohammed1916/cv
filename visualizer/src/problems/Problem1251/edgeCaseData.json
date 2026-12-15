@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1251",
+  "number": "1251",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Match each sale to its period",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "SQL",
+    "Date Ranges",
+    "Weighted Average",
+    "Rounding",
+    "Period Lookup"
+  ],
+  "cases": [
+    {
+      "id": "req-boundary-day",
+      "title": "Sale on the first and last day of a period",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Date Ranges",
+      "derivationTrace": "Requirement: period dates include both endpoints",
+      "inputExample": "{\"prices\":[{\"product_id\":3,\"start_date\":\"2026-01-05\",\"end_date\":\"2026-01-09\",\"price\":50}],\"units_sold\":[{\"product_id\":3,\"purchase_date\":\"2026-01-09\",\"units\":2}]}",
+      "description": "Both period boundaries are inclusive, so a sale on the last day still uses that period price.",
+      "testCriteria": "The sale is priced at the period price, not at a default.",
+      "patterns": [
+        "date-range-match",
+        "inclusive-bounds"
+      ]
+    },
+    {
+      "id": "req-rounding",
+      "title": "Average that does not divide evenly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rounding",
+      "derivationTrace": "Requirement: report the average to two decimal places",
+      "inputExample": "{\"prices\":[{\"product_id\":4,\"start_date\":\"2026-02-01\",\"end_date\":\"2026-02-28\",\"price\":10}],\"units_sold\":[{\"product_id\":4,\"purchase_date\":\"2026-02-03\",\"units\":1},{\"product_id\":4,\"purchase_date\":\"2026-02-04\",\"units\":2}]}",
+      "description": "Revenue divided by units leaves a repeating decimal that must be rounded to two places.",
+      "testCriteria": "The displayed average is the weighted total rounded to two decimals, not the plain mean of prices.",
+      "patterns": [
+        "weighted-average",
+        "rounding"
+      ]
+    },
+    {
+      "id": "str-two-periods",
+      "title": "Two price periods for one product",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Period Lookup",
+      "derivationTrace": "Strategy: find the period for each sale, then aggregate by product",
+      "inputExample": "{\"prices\":[{\"product_id\":7,\"start_date\":\"2026-03-01\",\"end_date\":\"2026-03-10\",\"price\":20},{\"product_id\":7,\"start_date\":\"2026-03-11\",\"end_date\":\"2026-03-31\",\"price\":30}],\"units_sold\":[{\"product_id\":7,\"purchase_date\":\"2026-03-09\",\"units\":1},{\"product_id\":7,\"purchase_date\":\"2026-03-15\",\"units\":2}]}",
+      "description": "Each sale is matched to the one period that contains it, so the same product can use two different prices.",
+      "testCriteria": "Sales on either side of the boundary use their own period price and the weighted average mixes them correctly.",
+      "patterns": [
+        "date-range-match",
+        "weighted-average"
+      ]
+    },
+    {
+      "id": "str-two-products",
+      "title": "Two products with separate totals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Period Lookup",
+      "derivationTrace": "Strategy: the product key must be part of the aggregation",
+      "inputExample": "{\"prices\":[{\"product_id\":1,\"start_date\":\"2026-04-01\",\"end_date\":\"2026-04-30\",\"price\":8},{\"product_id\":2,\"start_date\":\"2026-04-01\",\"end_date\":\"2026-04-30\",\"price\":12}],\"units_sold\":[{\"product_id\":1,\"purchase_date\":\"2026-04-02\",\"units\":3},{\"product_id\":2,\"purchase_date\":\"2026-04-02\",\"units\":1}]}",
+      "description": "The same date range applies to two products, so grouping must keep their totals apart.",
+      "testCriteria": "Each product reports its own average and the other product does not leak into the result.",
+      "patterns": [
+        "group-by-key",
+        "weighted-average"
+      ]
+    }
+  ]
+}

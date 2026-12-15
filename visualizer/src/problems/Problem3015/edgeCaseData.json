@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3015",
+  "number": "3015",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairwise distance count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shortcut",
+    "Ordered",
+    "Minimal"
+  ],
+  "cases": [
+    {
+      "id": "minimal-houses",
+      "title": "Two houses",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimal",
+      "derivationTrace": "Requirement: at least two houses, so one pair exists",
+      "inputExample": "{\"n\":2,\"x\":1,\"y\":2}",
+      "description": "The smallest street is the only pair, and the extra street duplicates it.",
+      "testCriteria": "The counts must show a single pair, counted in both orders.",
+      "patterns": [
+        "pair-enumeration",
+        "ordered-pair-count"
+      ]
+    },
+    {
+      "id": "street-collapse",
+      "title": "Extra street joins a far pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shortcut",
+      "derivationTrace": "Strategy: a pair that the new street connects directly gets distance one",
+      "inputExample": "{\"n\":6,\"x\":1,\"y\":5}",
+      "description": "The extra street links houses that were far apart on the line.",
+      "testCriteria": "The solver must use the shortcut to shorten that pair to distance one.",
+      "patterns": [
+        "pair-enumeration",
+        "shortcut-distance"
+      ]
+    },
+    {
+      "id": "detour-route",
+      "title": "Shortest route uses a detour via the shortcut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shortcut",
+      "derivationTrace": "Strategy: the shortest path may walk to one end, cross the new street, then walk to the other house",
+      "inputExample": "{\"n\":6,\"x\":1,\"y\":5}",
+      "description": "Pair (2,6) is shorter by going to house 1, crossing, then walking from house 5.",
+      "testCriteria": "The distance must come from the cross-street route, not the direct line.",
+      "patterns": [
+        "shortcut-distance"
+      ]
+    },
+    {
+      "id": "ordered-total",
+      "title": "Ordered pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordered",
+      "derivationTrace": "Requirement: each unordered pair contributes to both orders",
+      "inputExample": "{\"n\":5,\"x\":2,\"y\":4}",
+      "description": "The totals must account for both directions of every pair.",
+      "testCriteria": "The total across all distances must equal n times (n minus 1).",
+      "patterns": [
+        "ordered-pair-count"
+      ]
+    }
+  ]
+}

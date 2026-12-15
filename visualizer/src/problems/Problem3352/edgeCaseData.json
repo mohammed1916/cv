@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3352",
+  "number": "3352",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Popcount reduction plus binomial count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest Input",
+    "Bound Exclusive",
+    "Popcount Chain",
+    "Equal Popcount",
+    "Operation Limit"
+  ],
+  "cases": [
+    {
+      "id": "smallest-input",
+      "title": "Smallest input is an empty range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest Input",
+      "derivationTrace": "N is 1, so the counted range [1, 1) is empty",
+      "inputExample": "{\"s\":\"1\",\"k\":1}",
+      "description": "The upper bound is excluded, so the range may be empty.",
+      "testCriteria": "The solver must return zero and not count N itself.",
+      "patterns": [
+        "bounds",
+        "popcount-count"
+      ]
+    },
+    {
+      "id": "operation-limit",
+      "title": "Operation limit cuts the chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Operation Limit",
+      "derivationTrace": "With k equal to one, only values whose popcount is one qualify",
+      "inputExample": "{\"s\":\"100\",\"k\":1}",
+      "description": "The count depends on how many steps each value needs to reach one.",
+      "testCriteria": "The solver must count only values that reach one within one operation.",
+      "patterns": [
+        "popcount-chain",
+        "step-limit"
+      ]
+    },
+    {
+      "id": "exclusive-bound",
+      "title": "Power of two bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bound Exclusive",
+      "derivationTrace": "N equals 8, which must not be counted",
+      "inputExample": "{\"s\":\"1000\",\"k\":2}",
+      "description": "The bound is exclusive, so the top value is never part of the count.",
+      "testCriteria": "The solver must leave out the value equal to N.",
+      "patterns": [
+        "popcount-count",
+        "bounds"
+      ]
+    },
+    {
+      "id": "equal-popcount",
+      "title": "Many values share one popcount",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Popcount",
+      "derivationTrace": "Many values in the range have the same popcount",
+      "inputExample": "{\"s\":\"1111111111\",\"k\":3}",
+      "description": "Values with the same popcount are grouped, so binomial coefficients count each group at once.",
+      "testCriteria": "The solver must add the binomial groups and not enumerate each value.",
+      "patterns": [
+        "popcount-count",
+        "binomial-count"
+      ]
+    }
+  ]
+}

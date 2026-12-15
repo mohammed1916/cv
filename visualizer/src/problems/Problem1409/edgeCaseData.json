@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1409",
+  "number": "1409",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Move each query to the front",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Positions",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-last-slot",
+      "title": "Query the last value first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Positions",
+      "derivationTrace": "Requirement: values range up to m, so the largest value starts at the far end",
+      "inputExample": "{\"m\": 5, \"queries\": [5, 1, 5]}",
+      "description": "Original: the first query must scan the whole list before moving the value.",
+      "testCriteria": "The first answer must equal m minus one, and the later answers must follow from the new order.",
+      "patterns": [
+        "linear-search-position",
+        "move-to-front"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Repeated query after a move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: a query may repeat, so a value already moved must be found again",
+      "inputExample": "{\"m\": 3, \"queries\": [2, 2, 2]}",
+      "description": "Original: after the first move the same value is already in front.",
+      "testCriteria": "Every repeat after the first must report position zero.",
+      "patterns": [
+        "move-to-front",
+        "repeat-query"
+      ]
+    },
+    {
+      "id": "strat-shift-prefix",
+      "title": "Shifting the prefix changes later positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Positions",
+      "derivationTrace": "Strategy: removing and inserting at the front shifts all earlier entries right by one",
+      "inputExample": "{\"m\": 4, \"queries\": [3, 4, 1]}",
+      "description": "Original: each query changes the positions of values that were ahead of it.",
+      "testCriteria": "Each reported position must reflect the list after the previous query, not the original order.",
+      "patterns": [
+        "linear-search-position",
+        "list-reorder"
+      ]
+    }
+  ]
+}

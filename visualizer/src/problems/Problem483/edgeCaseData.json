@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem483",
+  "number": "483",
+  "approaches": [
+    { "id": "main", "name": "Digit count, then binary search", "isMain": true }
+  ],
+  "tags": ["Digits", "Bounds", "Large n", "Validation"],
+  "cases": [
+    {
+      "id": "req-smallest-n",
+      "title": "The smallest accepted n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Visual rule: n is at least 3, so the smallest case is a three-valued number",
+      "inputExample": "3",
+      "description": "The number 3 is 11 in base 2, so the smallest good base is 2.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["base-representation", "small-base"]
+    },
+    {
+      "id": "strat-digit-count",
+      "title": "More digits can mean a smaller base",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digits",
+      "derivationTrace": "Strategy: try the longest all-ones form first, since more digits force a smaller base",
+      "inputExample": "13",
+      "description": "Thirteen is 111 in base 3, which beats the two-digit form 11 in base 12.",
+      "testCriteria": "The answer is 3, not 12.",
+      "patterns": ["base-representation", "binary-search-answer"]
+    },
+    {
+      "id": "strat-large",
+      "title": "A large n needs exact arithmetic",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large n",
+      "derivationTrace": "Strategy: the geometric sum for the base search can exceed normal integer precision",
+      "inputExample": "1000000000000000000",
+      "description": "Near the top of the range, floating-point sums lose exactness, so the search must use exact integers.",
+      "testCriteria": "The result is an exact integer found by the BigInt search, with no rounding.",
+      "patterns": ["bigint-exact", "binary-search-answer"]
+    },
+    {
+      "id": "req-below-range",
+      "title": "n below the visual range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Validation",
+      "derivationTrace": "Visual rule: the input must be at least 3",
+      "inputExample": "2",
+      "description": "The value 2 is excluded by the visual's bound, even though it is a valid number.",
+      "testCriteria": "The input is rejected with the lower-bound message.",
+      "patterns": ["input-validation"]
+    }
+  ]
+}

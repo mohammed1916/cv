@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem143",
+  "number": "143",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Find middle, reverse, weave",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Two values",
+    "Odd length",
+    "Even length",
+    "Reversal"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single value stays put",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a single value stays put",
+      "inputExample": "[4]",
+      "description": "There is only one node, so no reordering is needed.",
+      "testCriteria": "The output must be the same single value.",
+      "patterns": [
+        "slow-fast-middle"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "Two values swap order by the rule",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two values",
+      "derivationTrace": "Requirement: two values swap order by the rule",
+      "inputExample": "[1,2]",
+      "description": "The first half has one node and the second half has one node, so the weave changes nothing.",
+      "testCriteria": "The order must stay as given, since the first and last positions match.",
+      "patterns": [
+        "slow-fast-middle",
+        "interleave-merge"
+      ]
+    },
+    {
+      "id": "req-odd",
+      "title": "An odd count keeps the middle in the first half",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd length",
+      "derivationTrace": "Requirement: an odd count keeps the middle in the first half",
+      "inputExample": "[1,2,3,4,5]",
+      "description": "The middle node ends up in the first half, so the last node joins after the second half.",
+      "testCriteria": "The result must weave the first half and the reversed second half, with the middle value left in place.",
+      "patterns": [
+        "slow-fast-middle",
+        "interleave-merge"
+      ]
+    },
+    {
+      "id": "strat-reverse",
+      "title": "The second half is reversed before weaving",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reversal",
+      "derivationTrace": "Strategy: find the middle, reverse the second half, then alternate nodes from each half",
+      "inputExample": "[6,7,8,9]",
+      "description": "Reversing the second half is the step that makes the weave use the tail first.",
+      "testCriteria": "The reversed second half must be read from its last node to its first, so the pairing is correct.",
+      "patterns": [
+        "reverse-second-half",
+        "interleave-merge"
+      ]
+    }
+  ]
+}

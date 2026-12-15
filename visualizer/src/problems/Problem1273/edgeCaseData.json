@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1273",
+  "number": "1273",
+  "approaches": [
+    { "id": "main", "name": "Post-order subtree sums", "isMain": true }
+  ],
+  "tags": ["Zero sums", "Root", "Tree shape"],
+  "cases": [
+    {
+      "id": "req-zero-root",
+      "title": "A zero-sum root removes the whole tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root",
+      "derivationTrace": "Requirement: any subtree whose total is zero is deleted, and the root's subtree is the whole tree",
+      "inputExample": "{\"parent\":[-1,0,0],\"value\":[0,1,-1]}",
+      "description": "The root's total is zero, so deleting its subtree leaves no nodes at all.",
+      "testCriteria": "The remaining node count is 0.",
+      "patterns": ["subtree-sum", "post-order"]
+    },
+    {
+      "id": "req-zero-branch",
+      "title": "A zero-sum branch takes its children with it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero sums",
+      "derivationTrace": "Requirement: deletion removes the node and everything below it, even children whose own values are nonzero",
+      "inputExample": "{\"parent\":[-1,0,0,1,1],\"value\":[4,1,-1,-1,0]}",
+      "description": "Node 1 and its children sum to zero, so node 1, node 3 and node 4 all go, while the root and node 2 stay.",
+      "testCriteria": "The remaining node count is 2.",
+      "patterns": ["subtree-sum", "subtree-removal"]
+    },
+    {
+      "id": "req-single-node",
+      "title": "A lone root is kept when nonzero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree shape",
+      "derivationTrace": "Requirement: the smallest tree has one node, and its only subtree is itself",
+      "inputExample": "{\"parent\":[-1],\"value\":[7]}",
+      "description": "The only subtree sums to seven, so nothing is deleted.",
+      "testCriteria": "The remaining node count is 1.",
+      "patterns": ["subtree-sum", "post-order"]
+    },
+    {
+      "id": "strat-hidden-zero",
+      "title": "A nonzero node can hide a zero subtree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero sums",
+      "derivationTrace": "Strategy: sums are computed bottom-up before any removal decision, so a node's own value alone is not enough",
+      "inputExample": "{\"parent\":[-1,0,1],\"value\":[2,-1,1]}",
+      "description": "Node 1 has value -1 on its own, but its subtree adds up to zero, so the whole branch below the root is removed.",
+      "testCriteria": "The remaining node count is 1, the root only.",
+      "patterns": ["post-order", "subtree-sum"]
+    }
+  ]
+}

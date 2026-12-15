@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1905",
+  "number": "1905",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Flood fill each island with a mismatch flag",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Fully Inside",
+    "Partial Overlap",
+    "Single Cell"
+  ],
+  "cases": [
+    {
+      "id": "strat-flag-mismatch",
+      "title": "One cell outside disqualifies the island",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial Overlap",
+      "derivationTrace": "Strategy: flood fill the island in the second grid and set a flag when a cell is not land in the first grid",
+      "inputExample": "{\"grid1\":[[1,1,0],[0,1,0]],\"grid2\":[[1,1,0],[0,1,1]]}",
+      "description": "The visual floods one island and turns its flag on when it reaches a cell outside the first grid. A flagged island is not counted.",
+      "testCriteria": "The solver must not count the island that has any cell outside the first grid's land.",
+      "patterns": [
+        "flood-fill",
+        "mismatch-flag"
+      ]
+    },
+    {
+      "id": "strat-full-overlap",
+      "title": "An island entirely inside the first grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fully Inside",
+      "derivationTrace": "Strategy: an island whose every cell is land in the first grid is counted",
+      "inputExample": "{\"grid1\":[[1,1],[1,1]],\"grid2\":[[1,0],[1,1]]}",
+      "description": "All cells of the island are land in the first grid, so the flag stays off and the island is counted.",
+      "testCriteria": "The count must include this island once.",
+      "patterns": [
+        "flood-fill"
+      ]
+    },
+    {
+      "id": "req-single-cell",
+      "title": "Single-cell island",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: a one-cell island is a complete island on its own",
+      "inputExample": "{\"grid1\":[[0]],\"grid2\":[[1]]}",
+      "description": "The smallest island checks that the flood fill starts and stops correctly.",
+      "testCriteria": "The result must reflect that cell's status in the first grid.",
+      "patterns": [
+        "boundary-size"
+      ]
+    },
+    {
+      "id": "req-no-land",
+      "title": "No land in the second grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fully Inside",
+      "derivationTrace": "Requirement: with no land in the second grid there is nothing to count",
+      "inputExample": "{\"grid1\":[[1,1],[1,1]],\"grid2\":[[0,0],[0,0]]}",
+      "description": "The second grid is entirely water, so the visual should show no islands to test.",
+      "testCriteria": "The count must be zero.",
+      "patterns": [
+        "empty-result"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3386",
+  "number": "3386",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "One scan, keeping the earliest longest push",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Start time",
+    "Single event"
+  ],
+  "cases": [
+    {
+      "id": "req-single-event",
+      "title": "One press",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single event",
+      "derivationTrace": "Requirement: an event list may hold one press",
+      "inputExample": "{\"events\":[[7,4]]}",
+      "description": "The only press is measured from time 0, which is the baseline.",
+      "testCriteria": "The answer is index 7.",
+      "patterns": [
+        "single-scan-max"
+      ]
+    },
+    {
+      "id": "req-tie-earlier-index",
+      "title": "A tie goes to the earlier index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: on equal durations the smaller button index wins",
+      "inputExample": "{\"events\":[[5,3],[2,6],[1,9]]}",
+      "description": "Durations 3, 3 and 3 are equal and the rule must pick the smallest index.",
+      "testCriteria": "The answer is the smallest index with the longest duration.",
+      "patterns": [
+        "single-scan-max",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "str-start-time",
+      "title": "The first duration starts at time 0",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start time",
+      "derivationTrace": "Strategy: the scan begins with previous time 0, so the first press counts from the start",
+      "inputExample": "{\"events\":[[4,2],[1,5],[3,9]]}",
+      "description": "The first duration is its press time minus zero, which can be the longest one.",
+      "testCriteria": "The baseline of zero is applied to the first event only.",
+      "patterns": [
+        "single-scan-max"
+      ]
+    }
+  ]
+}

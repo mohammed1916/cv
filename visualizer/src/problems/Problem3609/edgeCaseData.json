@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3609",
+  "number": "3609",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backward walk from the target",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Moves",
+    "Axis",
+    "Parity",
+    "Scale"
+  ],
+  "cases": [
+    {
+      "id": "req-same",
+      "title": "Start already at the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Moves",
+      "derivationTrace": "Requirement: start and target may coincide, so zero moves is a valid answer",
+      "inputExample": "[5,5,5,5]",
+      "description": "The walk may need no moves at all. The backward loop must stop before it tries any step.",
+      "testCriteria": "The answer shows zero moves and does not loop or error.",
+      "patterns": [
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-axis",
+      "title": "Target on one axis",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Axis",
+      "derivationTrace": "Requirement: one coordinate matches, so one predecessor direction is forced",
+      "inputExample": "[2,3,2,9]",
+      "description": "Only one coordinate can change, so each backward step has a single candidate.",
+      "testCriteria": "The trace shows one candidate per step and no branching.",
+      "patterns": [
+        "backward-reduction",
+        "bfs"
+      ]
+    },
+    {
+      "id": "main-parity",
+      "title": "Odd coordinate blocks halving",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: a halving predecessor exists only when the coordinate is even",
+      "inputExample": "[3,1,10,5]",
+      "description": "An odd coordinate cannot come from halving, so the walk must use the other predecessor for it.",
+      "testCriteria": "The trace shows a rejected halving candidate and a valid subtraction-side candidate.",
+      "patterns": [
+        "backward-reduction",
+        "bfs"
+      ]
+    },
+    {
+      "id": "main-scale",
+      "title": "Large coordinates keep steps few",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Scale",
+      "derivationTrace": "Strategy: the number of moves is far smaller than the coordinate values",
+      "inputExample": "[1,1,1000000000,999999999]",
+      "description": "Walking forward one unit at a time would be too slow; the backward walk must shrink the values quickly.",
+      "testCriteria": "The trace stays short and reaches the start without visiting every value.",
+      "patterns": [
+        "backward-reduction",
+        "bfs"
+      ]
+    }
+  ]
+}

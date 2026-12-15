@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1825",
+  "number": "1825",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Re-sort the window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short window",
+    "Ties",
+    "Eviction",
+    "Extremes"
+  ],
+  "cases": [
+    {
+      "id": "req-short-window",
+      "title": "Query before the window is full",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short window",
+      "derivationTrace": "Requirement: a result needs at least m values, so an early query has no answer",
+      "inputExample": "{\"m\":3,\"k\":1,\"operations\":[[\"add\",4],[\"calc\"]]}",
+      "description": "Only one value has been added when the query runs.",
+      "testCriteria": "The result for this query must show that no average is available yet.",
+      "patterns": [
+        "sliding-window-stream",
+        "not-ready"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal values inside the window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: trimming removes k values from each end, and ties still count by position",
+      "inputExample": "{\"m\":3,\"k\":1,\"operations\":[[\"add\",5],[\"add\",5],[\"add\",5],[\"calc\"]]}",
+      "description": "All values are equal, so the trimmed set must still have the same value.",
+      "testCriteria": "The average must equal the shared value.",
+      "patterns": [
+        "sorted-window",
+        "trimmed-mean"
+      ]
+    },
+    {
+      "id": "strat-eviction",
+      "title": "Oldest value leaves the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Eviction",
+      "derivationTrace": "Strategy: the window keeps only the last m values, so an old extreme must stop affecting later results",
+      "inputExample": "{\"m\":3,\"k\":1,\"operations\":[[\"add\",1],[\"add\",9],[\"add\",2],[\"add\",8],[\"calc\"]]}",
+      "description": "The first value, 1, is the smallest and leaves the window before the query.",
+      "testCriteria": "The query must use only the last three values.",
+      "patterns": [
+        "sliding-window-stream",
+        "sorted-window"
+      ]
+    },
+    {
+      "id": "strat-extremes",
+      "title": "Extreme values at both ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extremes",
+      "derivationTrace": "Strategy: the k smallest and k largest must be removed by sorted position, not by value",
+      "inputExample": "{\"m\":4,\"k\":1,\"operations\":[[\"add\",0],[\"add\",1000],[\"add\",0],[\"add\",1000],[\"calc\"]]}",
+      "description": "Each end of the sorted window holds a value at the edge of the allowed range.",
+      "testCriteria": "Exactly k values must be dropped from each end, and the remaining average must be computed from the middle.",
+      "patterns": [
+        "sorted-window",
+        "trimmed-mean"
+      ]
+    }
+  ]
+}

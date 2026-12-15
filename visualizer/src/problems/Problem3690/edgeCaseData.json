@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3690",
+  "number": "3690",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first search over arrays",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identity",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "same",
+      "title": "Already equal arrays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identity",
+      "derivationTrace": "Requirement: zero operations when the start already equals the goal",
+      "inputExample": "{\"nums1\":[1,2,3],\"nums2\":[1,2,3]}",
+      "description": "If nothing needs to move, the answer is zero and no state should be explored.",
+      "testCriteria": "The solver returns zero and marks the start as matching.",
+      "patterns": [
+        "bfs-states"
+      ]
+    },
+    {
+      "id": "two",
+      "title": "Length two swaps the blocks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identity",
+      "derivationTrace": "Requirement: the smallest length still allows a block move",
+      "inputExample": "{\"nums1\":[1,2],\"nums2\":[2,1]}",
+      "description": "With two elements, moving one block past the other is the only change, so the answer is one.",
+      "testCriteria": "The solver returns one operation.",
+      "patterns": [
+        "bfs-states"
+      ]
+    },
+    {
+      "id": "dup",
+      "title": "Repeated values create equal states",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the seen set must treat repeated values by their full array, not by a single value",
+      "inputExample": "{\"nums1\":[2,2,5,2],\"nums2\":[5,2,2,2]}",
+      "description": "Different moves can produce the same array when values repeat, so the seen set must stop those duplicates from re-expanding.",
+      "testCriteria": "The solver finishes without revisiting identical arrays and reports the minimum depth.",
+      "patterns": [
+        "bfs-states",
+        "seen-set"
+      ]
+    },
+    {
+      "id": "reverse",
+      "title": "Full reversal of a longer array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identity",
+      "derivationTrace": "Requirement: the longest allowed length still needs a bounded search",
+      "inputExample": "{\"nums1\":[1,2,3,4,5,6],\"nums2\":[6,5,4,3,2,1]}",
+      "description": "Reversing six distinct values needs several block moves, so the search must go deeper than one level.",
+      "testCriteria": "The solver returns a positive operation count without exceeding the visual limit.",
+      "patterns": [
+        "bfs-states"
+      ]
+    }
+  ]
+}

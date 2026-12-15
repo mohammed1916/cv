@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2880",
+  "number": "2880",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mask and project",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No match",
+    "Target first",
+    "Empty table",
+    "Column choice"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "No row has the target identifier",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: the mask is all false, so no row is selected",
+      "inputExample": "{\"students\":[{\"student_id\":5,\"name\":\"Lena\",\"age\":21},{\"student_id\":9,\"name\":\"Omar\",\"age\":19}]}",
+      "description": "The target identifier is absent.",
+      "testCriteria": "The result must be empty and keep the two named columns.",
+      "patterns": [
+        "boolean-mask",
+        "filter-rows"
+      ]
+    },
+    {
+      "id": "strat-target-first",
+      "title": "Target row is first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Target first",
+      "derivationTrace": "Strategy: a mask on the first row must not stop the scan of the rest",
+      "inputExample": "{\"students\":[{\"student_id\":101,\"name\":\"Ruth\",\"age\":16},{\"student_id\":3,\"name\":\"Ben\",\"age\":14},{\"student_id\":101,\"name\":\"Hana\",\"age\":30}]}",
+      "description": "The target identifier appears at the start, so the first selected row sets the pattern.",
+      "testCriteria": "The output must contain every row where the identifier is the target.",
+      "patterns": [
+        "boolean-mask",
+        "filter-rows"
+      ]
+    },
+    {
+      "id": "req-empty-table",
+      "title": "No students at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty table",
+      "derivationTrace": "Requirement: an empty table yields an empty result with the right columns",
+      "inputExample": "{\"students\":[]}",
+      "description": "Nothing to filter.",
+      "testCriteria": "The output must be empty.",
+      "patterns": [
+        "boolean-mask",
+        "empty-table"
+      ]
+    },
+    {
+      "id": "strat-column-choice",
+      "title": "Other columns are dropped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Column choice",
+      "derivationTrace": "Strategy: the projection keeps only name and age, so the identifier column disappears",
+      "inputExample": "{\"students\":[{\"student_id\":101,\"name\":\"Sol\",\"age\":11}]}",
+      "description": "The student identifier is used for filtering but is not part of the output.",
+      "testCriteria": "The output must have only name and age.",
+      "patterns": [
+        "dataframe-projection",
+        "column-select"
+      ]
+    }
+  ]
+}

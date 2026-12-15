@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1079",
+  "number": "1079",
+  "approaches": [
+    { "id": "main", "name": "Backtracking over remaining tile counts", "isMain": true }
+  ],
+  "tags": ["Repeated letters", "Single tile", "Duplicates"],
+  "cases": [
+    {
+      "id": "req-single-tile",
+      "title": "One tile",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single tile",
+      "derivationTrace": "Requirement: any nonempty sequence counts, so one tile gives exactly one non-empty sequence",
+      "inputExample": "{\"tiles\": \"Q\"}",
+      "description": "The only sequence that can be formed is the single tile itself.",
+      "testCriteria": "The count equals one.",
+      "patterns": ["backtracking", "count-distinct-sequences"]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Repeated letters must not multiply the count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: the recursion picks each letter value once per level, so two identical tiles do not create two branches",
+      "inputExample": "{\"tiles\": \"AAB\"}",
+      "description": "Two A tiles could be chosen in either position, but the resulting strings are the same, so each must be counted once.",
+      "testCriteria": "Sequences that look the same are counted once, while different orders of different letters are still separate.",
+      "patterns": ["backtracking", "count-distinct-sequences", "multiset-counts"]
+    },
+    {
+      "id": "req-all-distinct",
+      "title": "All tiles are different letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: with no repeats, every ordering of every subset is a distinct sequence",
+      "inputExample": "{\"tiles\": \"ABC\"}",
+      "description": "No letter repeats, so the count comes from the arrangements of every subset of the three letters.",
+      "testCriteria": "The count includes all lengths from one to three, with no repeated strings.",
+      "patterns": ["backtracking", "count-distinct-sequences"]
+    }
+  ]
+}

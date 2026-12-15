@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3288",
+  "number": "3288",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Memoized rising and falling chains",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Point",
+    "Collinear",
+    "Shared Chains",
+    "Corner Point"
+  ],
+  "cases": [
+    {
+      "id": "req-single-point",
+      "title": "The point alone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Point",
+      "derivationTrace": "Requirement: a single point is a path of length one",
+      "inputExample": "{\"coordinates\":[[3,4]],\"k\":0}",
+      "description": "With one point, the rising and falling chains are both empty.",
+      "testCriteria": "The visual must show the path length as one.",
+      "patterns": [
+        "memoized-dfs",
+        "dag-longest-path"
+      ]
+    },
+    {
+      "id": "req-collinear",
+      "title": "Points on a diagonal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Collinear",
+      "derivationTrace": "Requirement: strictly increasing in both coordinates means points on a line cannot chain in both directions",
+      "inputExample": "{\"coordinates\":[[1,1],[2,2],[3,3]],\"k\":1}",
+      "description": "Points on one diagonal test the strict rule.",
+      "testCriteria": "The visual must show the chain using only points that are strictly larger.",
+      "patterns": [
+        "memoized-dfs",
+        "dag-longest-path"
+      ]
+    },
+    {
+      "id": "strat-shared-chains",
+      "title": "Chains reuse memoized values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Chains",
+      "derivationTrace": "Strategy: rising and falling chains from one point share sub-chains, so memo values are reused",
+      "inputExample": "{\"coordinates\":[[1,5],[2,6],[4,1],[3,3],[5,7]],\"k\":3}",
+      "description": "Several points reach the same successors, which tests the memo.",
+      "testCriteria": "The visual must show a memo hit for a point already computed.",
+      "patterns": [
+        "memoized-dfs",
+        "dag-longest-path"
+      ]
+    },
+    {
+      "id": "strat-corner-point",
+      "title": "A corner point with one side only",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corner Point",
+      "derivationTrace": "Strategy: a point at an extreme has no rising chain, so only the falling side counts",
+      "inputExample": "{\"coordinates\":[[0,0],[10,1],[1,10],[10,10]],\"k\":3}",
+      "description": "An extreme point tests the empty side of the chain.",
+      "testCriteria": "The visual must show the rising chain empty and the falling chain counted.",
+      "patterns": [
+        "memoized-dfs",
+        "dag-longest-path"
+      ]
+    }
+  ]
+}

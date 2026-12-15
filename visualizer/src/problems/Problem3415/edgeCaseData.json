@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3415",
+  "number": "3415",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Regex scan of descriptions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Three digits",
+    "Longer digit run",
+    "No digits",
+    "Ordering by id",
+    "Description limit"
+  ],
+  "cases": [
+    {
+      "id": "req-run",
+      "title": "Three digits in a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Three digits",
+      "derivationTrace": "Requirement: the description must contain a run of three digits",
+      "inputExample": "{\"products\":[{\"product_id\":1,\"product_name\":\"Alpha\",\"description\":\"code 123 here\"},{\"product_id\":2,\"product_name\":\"Beta\",\"description\":\"no digits\"}]}",
+      "description": "One description has a run of three digits and one has none, so the filter must separate them.",
+      "testCriteria": "Only the product with the digit run must appear in the result.",
+      "patterns": [
+        "regex-filter"
+      ]
+    },
+    {
+      "id": "strat-longer-run",
+      "title": "A longer digit run still matches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Longer digit run",
+      "derivationTrace": "Strategy: a run of four or more digits also contains three in a row",
+      "inputExample": "{\"products\":[{\"product_id\":3,\"product_name\":\"Gamma\",\"description\":\"batch 9876\"},{\"product_id\":4,\"product_name\":\"Delta\",\"description\":\"lot 12 and 34\"}]}",
+      "description": "The first description has a longer run, the second has only two-digit groups.",
+      "testCriteria": "The longer run must match and the split groups must not.",
+      "patterns": [
+        "regex-filter",
+        "pattern-boundary"
+      ]
+    },
+    {
+      "id": "strat-order",
+      "title": "Results sorted by product id",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering by id",
+      "derivationTrace": "Strategy: matches are reported in product_id order, not input order",
+      "inputExample": "{\"products\":[{\"product_id\":8,\"product_name\":\"Eta\",\"description\":\"item 555\"},{\"product_id\":2,\"product_name\":\"Theta\",\"description\":\"item 777\"}]}",
+      "description": "Both rows match, but the input lists the larger id first.",
+      "testCriteria": "The output order must be by product_id ascending.",
+      "patterns": [
+        "regex-filter",
+        "ordering"
+      ]
+    },
+    {
+      "id": "strat-length",
+      "title": "Description at the length limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Description limit",
+      "derivationTrace": "Strategy: descriptions up to 60 characters are allowed and must still be scanned",
+      "inputExample": "{\"products\":[{\"product_id\":5,\"product_name\":\"Iota\",\"description\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 123\"}]}",
+      "description": "The match is at the end of a long allowed description.",
+      "testCriteria": "The scan must reach the end of the description.",
+      "patterns": [
+        "regex-filter",
+        "bounds"
+      ]
+    }
+  ]
+}

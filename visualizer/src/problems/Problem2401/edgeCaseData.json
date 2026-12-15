@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2401",
+  "number": "2401",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers with OR mask",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "All Disjoint",
+    "Shared Bit",
+    "Repeated Value"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "One element is always nice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a single element has no pair to conflict with",
+      "inputExample": "{\"nums\":[31]}",
+      "description": "The only subarray is one element.",
+      "testCriteria": "The longest nice subarray has length one.",
+      "patterns": [
+        "sliding-window",
+        "bitmask-or"
+      ]
+    },
+    {
+      "id": "str-disjoint",
+      "title": "Powers of two never share a bit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Disjoint",
+      "derivationTrace": "Strategy: distinct powers of two have disjoint bits, so the whole array qualifies",
+      "inputExample": "{\"nums\":[1,2,4,8]}",
+      "description": "Every pair of values has no common bit, so the whole array is nice.",
+      "testCriteria": "The window grows to the full array.",
+      "patterns": [
+        "sliding-window",
+        "bitmask-or"
+      ]
+    },
+    {
+      "id": "str-shared",
+      "title": "A shared bit forces the left edge forward",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Bit",
+      "derivationTrace": "Strategy: when a new value shares a bit with the window OR, the left edge must move until the bit clears",
+      "inputExample": "{\"nums\":[3,5,1,6]}",
+      "description": "The value 5 shares bit one with 3, so the window must drop 3.",
+      "testCriteria": "The OR mask is updated by removing the left value.",
+      "patterns": [
+        "sliding-window",
+        "bitmask-or",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "Repeated value conflicts with itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Value",
+      "derivationTrace": "Strategy: a value next to an equal value shares every bit, so the window cannot contain both",
+      "inputExample": "{\"nums\":[6,6,6,1]}",
+      "description": "Each repeated six conflicts with the one before it.",
+      "testCriteria": "Windows never contain two equal nonzero values.",
+      "patterns": [
+        "sliding-window",
+        "bitmask-or"
+      ]
+    }
+  ]
+}

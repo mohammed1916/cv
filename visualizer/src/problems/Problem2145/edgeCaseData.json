@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2145",
+  "number": "2145",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Offset span",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero span",
+    "No room",
+    "Wide range"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero differences keep the span at zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero span",
+      "derivationTrace": "Requirement: all differences zero means every element equals the first",
+      "inputExample": "{\"differences\":[0,0],\"lower\":2,\"upper\":2}",
+      "description": "Every sequence is constant, so the count is the number of valid starts.",
+      "testCriteria": "Output matches the reference answer, which is one when the single value fits.",
+      "patterns": [
+        "prefix-sum",
+        "span"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "The span can be too wide to fit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No room",
+      "derivationTrace": "Requirement: the whole path must stay inside the bounds",
+      "inputExample": "{\"differences\":[3,-3,3],\"lower\":0,\"upper\":2}",
+      "description": "The path spans more than the allowed range, so no sequence exists.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "prefix-sum",
+        "span"
+      ]
+    },
+    {
+      "id": "str-drift",
+      "title": "The lowest point can come before the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wide range",
+      "derivationTrace": "Strategy: the minimum offset may be negative, so the start must shift up",
+      "inputExample": "{\"differences\":[-2,5,-1],\"lower\":-10,\"upper\":10}",
+      "description": "A dip below the start limits how far up the first value can go.",
+      "testCriteria": "Output counts placements of the first value where the whole path fits.",
+      "patterns": [
+        "prefix-sum",
+        "span"
+      ]
+    }
+  ]
+}

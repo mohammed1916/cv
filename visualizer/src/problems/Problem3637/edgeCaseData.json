@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3637",
+  "number": "3637",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan runs for the peak and valley",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum length",
+    "Flat segment",
+    "Full pattern",
+    "Descent only"
+  ],
+  "cases": [
+    {
+      "id": "req-min-length",
+      "title": "Shortest array with the three segments",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: each of the three segments needs at least one step",
+      "inputExample": "[1,3,2]",
+      "description": "Up then down with no final rise is not trionic.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "run-scan"
+      ]
+    },
+    {
+      "id": "strat-flat",
+      "title": "Equal neighbours break a segment",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flat segment",
+      "derivationTrace": "Strategy: strict direction means an equal pair ends the run",
+      "inputExample": "[1,2,2,3,1,4]",
+      "description": "The flat step at the start of the rise breaks the first segment.",
+      "testCriteria": "The answer must follow the strictness rule.",
+      "patterns": [
+        "run-scan",
+        "strict-direction"
+      ]
+    },
+    {
+      "id": "strat-full-pattern",
+      "title": "Up, down and up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full pattern",
+      "derivationTrace": "Strategy: a valid pattern uses one peak and one valley in order",
+      "inputExample": "[1,4,2,6,9]",
+      "description": "Rise to 4, fall to 2, rise to 9.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "run-scan"
+      ]
+    },
+    {
+      "id": "strat-descent-only",
+      "title": "Only one direction present",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Descent only",
+      "derivationTrace": "Strategy: a monotone array has no valid peak and valley",
+      "inputExample": "[5,4,3,2,1]",
+      "description": "The array only falls, so no rise segment exists.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "run-scan"
+      ]
+    }
+  ]
+}

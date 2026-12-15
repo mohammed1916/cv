@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2425",
+  "number": "2425",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Parity of each array length decides the terms",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Pair",
+    "Even Lengths",
+    "Odd Length",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-single-pair",
+      "title": "One value in each array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Pair",
+      "derivationTrace": "Requirement: each array may have one entry, so the only pairing is a single xor",
+      "inputExample": "{\"nums1\":[7],\"nums2\":[3]}",
+      "description": "With one pair, the result is the xor of the two values.",
+      "testCriteria": "The answer must be the xor of the two values, which has odd parity in each array.",
+      "patterns": [
+        "xor-parity",
+        "pair-counting"
+      ]
+    },
+    {
+      "id": "req-even-lengths",
+      "title": "Both lengths even",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Even Lengths",
+      "derivationTrace": "Requirement: each value appears an even number of times in the pairing, so the xor cancels",
+      "inputExample": "{\"nums1\":[1,2],\"nums2\":[4,8]}",
+      "description": "Every value pairs with an even count, which cancels out.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "xor-parity",
+        "cancellation"
+      ]
+    },
+    {
+      "id": "str-one-odd-length",
+      "title": "Only one array has odd length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Length",
+      "derivationTrace": "Strategy: a value from one array survives only when the other array has odd length",
+      "inputExample": "{\"nums1\":[1,2,3],\"nums2\":[4,5]}",
+      "description": "The values from nums1 survive once and the values from nums2 cancel.",
+      "testCriteria": "The solver must xor only the values whose partner length is odd.",
+      "patterns": [
+        "xor-parity",
+        "selective-xor"
+      ]
+    },
+    {
+      "id": "str-both-odd",
+      "title": "Both arrays have odd length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: when both lengths are odd, both sides contribute",
+      "inputExample": "{\"nums1\":[9,0,6],\"nums2\":[12,5,1]}",
+      "description": "Each side survives its own xor, so the result combines both.",
+      "testCriteria": "The solver must include both contributions.",
+      "patterns": [
+        "xor-parity",
+        "selective-xor"
+      ]
+    }
+  ]
+}

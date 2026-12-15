@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1891",
+  "number": "1891",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the piece length",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Answer Search",
+    "Exact Fit",
+    "Largest Length"
+  ],
+  "cases": [
+    {
+      "id": "strat-binary-length",
+      "title": "Search the length, count the pieces",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Answer Search",
+      "derivationTrace": "Strategy: binary search on the candidate length, counting pieces at each step",
+      "inputExample": "{\"ribbons\":[9,7,5],\"k\":3}",
+      "description": "The visual shows a candidate length with cut lines across the ribbons and a live count. The search should move up when enough pieces exist and down otherwise.",
+      "testCriteria": "The solver must return the largest length whose count meets k, and must test candidates by counting pieces rather than cutting.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-too-many-pieces",
+      "title": "k larger than any possible cut",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest Length",
+      "derivationTrace": "Requirement: when no length yields k pieces, the answer must signal zero",
+      "inputExample": "{\"ribbons\":[2,3],\"k\":9}",
+      "description": "The total length cannot provide that many pieces at any positive length. The visual should show the count never reaching k.",
+      "testCriteria": "The answer must be zero, not a length that cannot be cut.",
+      "patterns": [
+        "binary-search-answer",
+        "impossible-target"
+      ]
+    },
+    {
+      "id": "req-exact-multiples",
+      "title": "Every ribbon is an exact multiple",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Fit",
+      "derivationTrace": "Requirement: exact cuts should be counted without leftover pieces",
+      "inputExample": "{\"ribbons\":[8,4],\"k\":6}",
+      "description": "Lengths that divide each ribbon exactly produce whole pieces. The visual should show zero leftover on each ribbon at the answer.",
+      "testCriteria": "The returned length must divide the ribbons so that exactly the required count is produced.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-single-ribbon",
+      "title": "One ribbon and one piece",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest Length",
+      "derivationTrace": "Requirement: with one piece requested, the answer is the full ribbon length",
+      "inputExample": "{\"ribbons\":[6],\"k\":1}",
+      "description": "A single piece can use the whole ribbon. The search should converge to the full length.",
+      "testCriteria": "The solver must return the full ribbon length.",
+      "patterns": [
+        "boundary-size"
+      ]
+    }
+  ]
+}

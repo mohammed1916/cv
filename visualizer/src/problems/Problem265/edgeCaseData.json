@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem265",
+  "number": "265",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two cheapest previous colours",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single House",
+    "Two Colours",
+    "Tied Cheapest",
+    "Runner Up"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One house takes its cheapest colour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single House",
+      "derivationTrace": "Requirement: a single house has no neighbour constraint",
+      "inputExample": "[[4,2,9]]",
+      "description": "The first row is the whole answer, so the smallest cost is the result.",
+      "testCriteria": "The answer equals the smallest cost in the row.",
+      "patterns": [
+        "dp-rolling-row",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "Two colours only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Colours",
+      "derivationTrace": "Requirement: with two colours, each colour can only follow the other one",
+      "inputExample": "[[1,9],[9,1],[5,5]]",
+      "description": "With two colours the runner-up is the only different option, so the rule must still avoid the same colour twice.",
+      "testCriteria": "Each adjacent pair of houses uses different colours in the chosen colouring.",
+      "patterns": [
+        "dp-rolling-row",
+        "neighbour-constraint"
+      ]
+    },
+    {
+      "id": "req-tied",
+      "title": "Tied cheapest previous colours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tied Cheapest",
+      "derivationTrace": "Requirement: when two previous colours tie for cheapest, the colour choice must still avoid the house own colour",
+      "inputExample": "[[2,2,6],[2,2,6]]",
+      "description": "Two colours tie for cheapest on the first house, so the second colour must still differ from the one it follows.",
+      "testCriteria": "The answer respects the different-colour rule even though the cheapest previous values tie.",
+      "patterns": [
+        "two-smallest-min",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "strat-runner",
+      "title": "The runner-up is needed when the cheapest matches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Runner Up",
+      "derivationTrace": "Strategy: a colour that is also the cheapest previous colour must use the runner-up instead",
+      "inputExample": "[[8,4,6,3],[2,7,5,9],[6,1,4,8]]",
+      "description": "For some colours of the second house the cheapest previous colour is the same colour, so the runner-up value must be used.",
+      "testCriteria": "The DP uses the runner-up for the matching colour and the cheapest for the others.",
+      "patterns": [
+        "two-smallest-min",
+        "dp-rolling-row"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1300",
+  "number": "1300",
+  "approaches": [
+    { "id": "main", "name": "Binary search on the cap", "isMain": true }
+  ],
+  "tags": ["Target zero", "Target above total", "Tie breaking", "Single element"],
+  "cases": [
+    {
+      "id": "req-target-zero",
+      "title": "A target of zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target zero",
+      "derivationTrace": "Requirement: the target may be 0, which a cap of 0 reaches exactly",
+      "inputExample": "{\"arr\":[4,9,2],\"target\":0}",
+      "description": "The lowest possible cap already gives the exact target, so the search converges to the bottom of its range.",
+      "testCriteria": "The search settles at cap 0, the neighbour comparison is skipped because no lower cap exists, and the answer is 0.",
+      "patterns": ["binary-search-answer", "monotone-capped-sum", "lower-bound"]
+    },
+    {
+      "id": "req-target-above-total",
+      "title": "A target no cap can reach",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target above total",
+      "derivationTrace": "Requirement: the target can exceed the sum of the whole array, so the best cap is the largest value",
+      "inputExample": "{\"arr\":[1,2,3],\"target\":100}",
+      "description": "Even with no capping the sum is 6, far short of 100. The closest result is the largest cap that can be tried.",
+      "testCriteria": "The search never finds a cap that reaches the target, and the final answer is the maximum array value.",
+      "patterns": ["binary-search-answer", "monotone-capped-sum", "upper-bound"]
+    },
+    {
+      "id": "strat-tie-breaking",
+      "title": "Two caps are equally close",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie breaking",
+      "derivationTrace": "Strategy: the cap below the first reaching cap is compared with it, and ties go to the smaller cap",
+      "inputExample": "{\"arr\":[2,3,5],\"target\":7}",
+      "description": "Cap 2 gives sum 6 and cap 3 gives sum 8. Both are one away from 7, so the rule must pick the smaller cap.",
+      "testCriteria": "The distances at the two neighbouring caps are equal, the comparison uses less-than-or-equal, and the smaller cap is returned.",
+      "patterns": ["binary-search-answer", "neighbour-compare", "tie-breaking"]
+    },
+    {
+      "id": "req-single-element",
+      "title": "One element in the array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the array may have one value, so the only cap that matters is that value or below",
+      "inputExample": "{\"arr\":[7],\"target\":3}",
+      "description": "With one element the capped sum equals the cap itself, so the closest cap to the target is the target itself.",
+      "testCriteria": "The search range ends at the element's value, and the neighbour comparison picks the cap that equals the target.",
+      "patterns": ["binary-search-answer", "neighbour-compare"]
+    }
+  ]
+}

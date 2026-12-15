@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem747",
+  "number": "747",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track the top two",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact double",
+    "Tie at top",
+    "Single value",
+    "Zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-exact-double",
+      "title": "Exactly double the second",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact double",
+      "derivationTrace": "Requirement: at least twice means equal to twice counts",
+      "inputExample": "[4,8,1]",
+      "description": "Original case: the largest value equals exactly twice the second largest.",
+      "testCriteria": "The answer must be the index of the largest value.",
+      "patterns": [
+        "top-two-scan",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-top2",
+      "title": "Second largest, not second element",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie at top",
+      "derivationTrace": "Strategy: the scan keeps the true second largest value, which need not sit next to the largest",
+      "inputExample": "[1,6,3,5]",
+      "description": "Original case: the second position is not the second largest.",
+      "testCriteria": "The trace must update the second largest value as the scan goes, and the answer must be -1.",
+      "patterns": [
+        "top-two-scan",
+        "running-maximum"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Two equal maxima",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie at top",
+      "derivationTrace": "Requirement: the largest must be strictly more than the others by the factor",
+      "inputExample": "[5,5]",
+      "description": "Original case: the two largest are equal.",
+      "testCriteria": "The answer must be -1.",
+      "patterns": [
+        "top-two-scan",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: one value has no other values to compare against",
+      "inputExample": "[7]",
+      "description": "Original case: the only value is the largest.",
+      "testCriteria": "The answer must be index 0.",
+      "patterns": [
+        "top-two-scan",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "req-zeros",
+      "title": "All zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero is at least twice zero",
+      "inputExample": "[0,0]",
+      "description": "Original case: the maximum and the second largest are both zero.",
+      "testCriteria": "The answer must be the first index where the maximum appears.",
+      "patterns": [
+        "top-two-scan",
+        "tie-handling"
+      ]
+    }
+  ]
+}

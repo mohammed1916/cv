@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3129",
+  "number": "3129",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Run-ending tables",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Limit",
+    "Balance",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-limit-one",
+      "title": "A limit of one forces alternation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit",
+      "derivationTrace": "Requirement: a run may be at most limit long, so limit 1 means every run has length 1",
+      "inputExample": "{\"zero\":3,\"one\":2,\"limit\":1}",
+      "description": "With limit 1 the only valid arrays alternate symbols, so the zero and one counts can differ by at most one. The table should only accept single-symbol steps.",
+      "testCriteria": "The solver must respect that a run can never be longer than one and report the count that follows from alternation.",
+      "patterns": [
+        "run-limit-window",
+        "alternation"
+      ]
+    },
+    {
+      "id": "req-limit-loose",
+      "title": "A limit above both counts never binds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit",
+      "derivationTrace": "Requirement: when limit exceeds both totals, no run can exceed it",
+      "inputExample": "{\"zero\":2,\"one\":3,\"limit\":8}",
+      "description": "Because the limit is larger than either total, the cap never cuts a run. Every window should cover the whole prefix.",
+      "testCriteria": "The solver should show that the clipped window reaches the full prefix in every cell.",
+      "patterns": [
+        "run-limit-window"
+      ]
+    },
+    {
+      "id": "req-lopsided",
+      "title": "Lopsided counts can leave no valid array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balance",
+      "derivationTrace": "Requirement: a single one splits zeros into at most two runs, each capped by the limit",
+      "inputExample": "{\"zero\":6,\"one\":1,\"limit\":2}",
+      "description": "One separator gives at most two zero runs. With a cap of two, six zeros cannot fit, so the final cell should stay empty.",
+      "testCriteria": "The final cell must stay at zero and the trace should show no path reaching it.",
+      "patterns": [
+        "run-limit-window",
+        "balance-check"
+      ]
+    },
+    {
+      "id": "strat-window-cap",
+      "title": "The inner sum stops at the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limit",
+      "derivationTrace": "Strategy: the k loop runs from 1 to min(count, limit), so older runs beyond the cap are skipped",
+      "inputExample": "{\"zero\":4,\"one\":2,\"limit\":2}",
+      "description": "Four zeros with a cap of two must not add contributions from a run that is three or four long.",
+      "testCriteria": "Cells in the zero row should only sum over the last two valid ends.",
+      "patterns": [
+        "run-limit-window"
+      ]
+    },
+    {
+      "id": "strat-ending-split",
+      "title": "Two tables keep the ending symbol apart",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: ends0 and ends1 are separate tables so each continuation uses the right predecessor",
+      "inputExample": "{\"zero\":3,\"one\":3,\"limit\":3}",
+      "description": "Equal counts with a cap that is exactly the count tests that arrays ending in zero and in one are added separately.",
+      "testCriteria": "Both tables must be consulted for the final cell, and the total must be their sum.",
+      "patterns": [
+        "ending-symbol-split"
+      ]
+    }
+  ]
+}

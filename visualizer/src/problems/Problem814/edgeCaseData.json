@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem814",
+  "number": "814",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Post-order pruning",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leaves",
+    "Chains",
+    "Null Gaps"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-root",
+      "title": "A zero root with no ones disappears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaves",
+      "derivationTrace": "Requirement: a tree with no 1 anywhere is fully pruned",
+      "inputExample": "[0]",
+      "description": "The root has value 0 and no children, so it is removed and the result is empty.",
+      "testCriteria": "The output must be null.",
+      "patterns": [
+        "post-order-removal",
+        "all-zero-tree"
+      ]
+    },
+    {
+      "id": "req-all-ones",
+      "title": "Every subtree with a one stays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaves",
+      "derivationTrace": "Requirement: a subtree containing a 1 must be kept intact",
+      "inputExample": "[1,null,1,null,1]",
+      "description": "Every node is a one or leads to one, so nothing is removed.",
+      "testCriteria": "The tree must keep all three ones.",
+      "patterns": [
+        "post-order-removal",
+        "keep-ones"
+      ]
+    },
+    {
+      "id": "str-zero-chain",
+      "title": "A zero node stays above a one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chains",
+      "derivationTrace": "Strategy: the post-order pass removes children first, so a zero with a remaining one below must be kept",
+      "inputExample": "[1,0,0,null,null,0,1]",
+      "description": "The zero under the root has no one beneath it and is removed, but the other zero keeps its one child.",
+      "testCriteria": "The pruned tree must keep the root, the zero with the one child, and that one.",
+      "patterns": [
+        "post-order-removal",
+        "keep-zero-with-one-below"
+      ]
+    },
+    {
+      "id": "str-null-gaps",
+      "title": "Null slots do not create children",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Null Gaps",
+      "derivationTrace": "Strategy: nulls in the level-order list consume slots but add no node",
+      "inputExample": "[1,0,null,null,1]",
+      "description": "The zero node has a one as its right child, so it survives the pruning.",
+      "testCriteria": "The output must keep the zero and its one child.",
+      "patterns": [
+        "level-order-build",
+        "null-children-preserved"
+      ]
+    }
+  ]
+}

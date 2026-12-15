@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3707",
+  "number": "3707",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix score halving check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shortest",
+    "Odd total",
+    "Equal split"
+  ],
+  "cases": [
+    {
+      "id": "pair",
+      "title": "Two equal letters split evenly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shortest",
+      "derivationTrace": "Requirement: length two can only split at one cut",
+      "inputExample": "\"aa\"",
+      "description": "Each side has one letter with the same score.",
+      "testCriteria": "The solver returns true.",
+      "patterns": [
+        "prefix-halving"
+      ]
+    },
+    {
+      "id": "odd",
+      "title": "An odd total cannot split evenly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd total",
+      "derivationTrace": "Strategy: when the total score is odd, no cut can give two equal halves",
+      "inputExample": "\"ab\"",
+      "description": "The total score is odd, so the halving check fails at every cut.",
+      "testCriteria": "The trace shows the check failing and the result is false.",
+      "patterns": [
+        "prefix-halving"
+      ]
+    },
+    {
+      "id": "none",
+      "title": "Uneven letters skip the equal point",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal split",
+      "derivationTrace": "Strategy: a large letter can jump past the halfway point",
+      "inputExample": "\"zzz\"",
+      "description": "The prefix scores jump from below half to above half without landing on it.",
+      "testCriteria": "The trace shows both prefixes checked and neither equal.",
+      "patterns": [
+        "prefix-halving"
+      ]
+    }
+  ]
+}

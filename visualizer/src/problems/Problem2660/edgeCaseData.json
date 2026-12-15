@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2660",
+  "number": "2660",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Score each turn with the doubling rule, then compare",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tie",
+    "Ten pins",
+    "No bonus",
+    "Streak"
+  ],
+  "cases": [
+    {
+      "id": "req-tie",
+      "title": "Equal totals",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie",
+      "derivationTrace": "Requirement: two players can finish with the same score, which needs its own result",
+      "inputExample": "{\"player1\":[3,4],\"player2\":[4,3]}",
+      "description": "Both totals are equal, so the comparison must return a tie.",
+      "testCriteria": "The result is a tie.",
+      "patterns": [
+        "score-compare",
+        "tie-result"
+      ]
+    },
+    {
+      "id": "req-ten-pins",
+      "title": "Ten pins on the first turn",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ten pins",
+      "derivationTrace": "Requirement: a ten on the first turn can double the next turn’s score",
+      "inputExample": "{\"player1\":[10,0],\"player2\":[5,5]}",
+      "description": "The doubling rule applies to the turn that follows a ten.",
+      "testCriteria": "The totals reflect the doubled next turn.",
+      "patterns": [
+        "score-compare",
+        "conditional-double"
+      ]
+    },
+    {
+      "id": "strat-streak",
+      "title": "Two tens in a row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Streak",
+      "derivationTrace": "Strategy: a turn can be doubled once even if both previous throws were tens",
+      "inputExample": "{\"player1\":[10,10,1],\"player2\":[10,0,10]}",
+      "description": "The rule must check the previous two throws without doubling a turn twice.",
+      "testCriteria": "Each turn is doubled at most once.",
+      "patterns": [
+        "score-compare",
+        "look-back-two"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3832",
+  "number": "3832",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Gaps and islands over single-action days",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Threshold",
+    "Mixed Day",
+    "Ties",
+    "Gap"
+  ],
+  "cases": [
+    {
+      "id": "req-threshold",
+      "title": "Exactly five days qualifies, four does not",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: the pattern needs at least five consecutive days",
+      "inputExample": "{\"activity\":[{\"user_id\":1,\"action_date\":\"2024-01-01\",\"action\":\"view\"},{\"user_id\":1,\"action_date\":\"2024-01-02\",\"action\":\"view\"},{\"user_id\":1,\"action_date\":\"2024-01-03\",\"action\":\"view\"},{\"user_id\":1,\"action_date\":\"2024-01-04\",\"action\":\"view\"}]}",
+      "description": "Four consecutive days are one short of the threshold, so the user must produce no row.",
+      "testCriteria": "The result is empty for a four-day run.",
+      "patterns": [
+        "threshold-filter",
+        "gaps-and-islands"
+      ]
+    },
+    {
+      "id": "main-mixed",
+      "title": "A day with two actions breaks a run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Day",
+      "derivationTrace": "Strategy: a user-day with two distinct actions is not a usable day",
+      "inputExample": "{\"activity\":[{\"user_id\":2,\"action_date\":\"2024-02-01\",\"action\":\"buy\"},{\"user_id\":2,\"action_date\":\"2024-02-02\",\"action\":\"buy\"},{\"user_id\":2,\"action_date\":\"2024-02-03\",\"action\":\"buy\"},{\"user_id\":2,\"action_date\":\"2024-02-03\",\"action\":\"view\"},{\"user_id\":2,\"action_date\":\"2024-02-04\",\"action\":\"buy\"},{\"user_id\":2,\"action_date\":\"2024-02-05\",\"action\":\"buy\"},{\"user_id\":2,\"action_date\":\"2024-02-06\",\"action\":\"buy\"}]}",
+      "description": "The mixed day splits what would otherwise be one long run into two shorter ones.",
+      "testCriteria": "Neither piece reaches five days, so the output is empty.",
+      "patterns": [
+        "gaps-and-islands",
+        "distinct-day-filter"
+      ]
+    },
+    {
+      "id": "main-ties",
+      "title": "Equal-length runs for one user",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: ties break by action name ascending, then by later start date",
+      "inputExample": "{\"activity\":[{\"user_id\":3,\"action_date\":\"2024-03-01\",\"action\":\"search\"},{\"user_id\":3,\"action_date\":\"2024-03-02\",\"action\":\"search\"},{\"user_id\":3,\"action_date\":\"2024-03-03\",\"action\":\"search\"},{\"user_id\":3,\"action_date\":\"2024-03-04\",\"action\":\"search\"},{\"user_id\":3,\"action_date\":\"2024-03-05\",\"action\":\"search\"},{\"user_id\":3,\"action_date\":\"2024-03-10\",\"action\":\"share\"},{\"user_id\":3,\"action_date\":\"2024-03-11\",\"action\":\"share\"},{\"user_id\":3,\"action_date\":\"2024-03-12\",\"action\":\"share\"},{\"user_id\":3,\"action_date\":\"2024-03-13\",\"action\":\"share\"},{\"user_id\":3,\"action_date\":\"2024-03-14\",\"action\":\"share\"}]}",
+      "description": "Two five-day runs tie on length, so the tie-break rules decide which one is kept.",
+      "testCriteria": "Only one row per user is returned, chosen by the stated order.",
+      "patterns": [
+        "row-number-pick",
+        "tie-break-order"
+      ]
+    }
+  ]
+}

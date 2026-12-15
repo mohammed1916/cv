@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3445",
+  "number": "3445",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-digit-pair prefix tables",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length at least k",
+    "Zero-heavy",
+    "Digit pairs",
+    "Parity boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-window",
+      "title": "Window must be long enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length at least k",
+      "derivationTrace": "Requirement: only substrings of length k or more qualify",
+      "inputExample": "{\"s\":\"1001\",\"k\":3}",
+      "description": "The short substrings are excluded, and the valid window must be at least length three.",
+      "testCriteria": "The visual must show that windows shorter than k are not considered.",
+      "patterns": [
+        "prefix-parity",
+        "window-length"
+      ]
+    },
+    {
+      "id": "strat-zero-heavy",
+      "title": "Many zeros to balance",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero-heavy",
+      "derivationTrace": "Strategy: the second digit needs an even nonzero count, which many zeros can supply",
+      "inputExample": "{\"s\":\"22100\",\"k\":3}",
+      "description": "The 0 digits can supply an even nonzero count while the 1 digit supplies an odd count.",
+      "testCriteria": "The visual must show the counts of both digits in the chosen window.",
+      "patterns": [
+        "prefix-parity",
+        "count-difference"
+      ]
+    },
+    {
+      "id": "strat-pair-scan",
+      "title": "Each digit pair scanned separately",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit pairs",
+      "derivationTrace": "Strategy: the problem is run once for each ordered digit pair, with prefix counts and parities",
+      "inputExample": "{\"s\":\"11001\",\"k\":2}",
+      "description": "Each ordered pair gets its own prefix tables. The visual must show the pair being scanned.",
+      "testCriteria": "The visual must show the pair currently scanned and the best difference updated.",
+      "patterns": [
+        "prefix-parity",
+        "digit-pair-scan"
+      ]
+    },
+    {
+      "id": "strat-parity-edge",
+      "title": "Parity boundary between prefixes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity boundary",
+      "derivationTrace": "Strategy: a prefix is useful only when its parity pattern matches the needed complement at the boundary",
+      "inputExample": "{\"s\":\"10002\",\"k\":3}",
+      "description": "The boundary condition is what makes some windows valid and others not. The visual must show the matching prefix parity.",
+      "testCriteria": "The visual must show the parity key for the prefix and the one stored for the match.",
+      "patterns": [
+        "prefix-parity",
+        "table-lookup"
+      ]
+    }
+  ]
+}

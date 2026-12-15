@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem787",
+  "number": "787",
+  "approaches": [
+    { "id": "main", "name": "Dijkstra over city and stop-count states", "isMain": true }
+  ],
+  "tags": ["No Route", "Stop Limit Zero", "Stop Budget", "Dominated States"],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "The destination cannot be reached",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Route",
+      "derivationTrace": "Requirement: the flight graph may leave the destination disconnected from the source",
+      "inputExample": "{\"n\":3,\"flights\":[[0,1,5]],\"src\":0,\"dst\":2,\"k\":1}",
+      "description": "The only flight leads to city 1, and no flight leaves it, so city 2 is never reached.",
+      "testCriteria": "The solver must return -1.",
+      "patterns": ["dijkstra-state", "unreachable-goal"]
+    },
+    {
+      "id": "req-zero-stops",
+      "title": "No stops allowed and no direct flight",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stop Limit Zero",
+      "derivationTrace": "Requirement: k can be zero, which allows only direct flights",
+      "inputExample": "{\"n\":3,\"flights\":[[0,1,4],[1,2,4]],\"src\":0,\"dst\":2,\"k\":0}",
+      "description": "A route to city 2 needs one stop at city 1, which the zero-stop limit forbids.",
+      "testCriteria": "The solver must return -1.",
+      "patterns": ["dijkstra-state", "stop-limit"]
+    },
+    {
+      "id": "strat-budget",
+      "title": "A cheap long route inside the stop budget",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stop Budget",
+      "derivationTrace": "Strategy: the state carries the stops used, so a route with two stops is kept only while the budget allows it",
+      "inputExample": "{\"n\":4,\"flights\":[[0,1,10],[1,2,10],[2,3,10],[0,3,50]],\"src\":0,\"dst\":3,\"k\":2}",
+      "description": "The direct flight costs 50, while the three-leg route costs 30 and uses exactly two stops, which the budget allows.",
+      "testCriteria": "The solver must return 30, not the direct price.",
+      "patterns": ["dijkstra-state", "stop-budget"]
+    },
+    {
+      "id": "strat-dominated",
+      "title": "A state reached with more stops and higher cost is pruned",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dominated States",
+      "derivationTrace": "Strategy: a later state that is no cheaper and no fewer stops than an earlier pop can be dropped",
+      "inputExample": "{\"n\":3,\"flights\":[[0,1,1],[1,2,1],[0,2,5]],\"src\":0,\"dst\":2,\"k\":1}",
+      "description": "The two-leg route costs 2 with one stop, and the direct costly flight is dominated and must not replace it.",
+      "testCriteria": "The solver must return 2.",
+      "patterns": ["dijkstra-state", "dominance-pruning"]
+    }
+  ]
+}

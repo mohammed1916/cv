@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1156",
+  "number": "1156",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window per letter allowing one mismatch",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Bridge",
+    "Count cap"
+  ],
+  "cases": [
+    {
+      "id": "req-one-letter",
+      "title": "String of one repeated letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: when every character matches, the whole string is a valid run",
+      "inputExample": "aaaa",
+      "description": "No mismatch is needed, so the whole string is the longest run.",
+      "testCriteria": "The result must be the full length.",
+      "patterns": [
+        "sliding-window",
+        "edge-full"
+      ]
+    },
+    {
+      "id": "str-bridge",
+      "title": "One swap joins two runs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bridge",
+      "derivationTrace": "Strategy: a window may contain one foreign letter, which a swap can replace with a matching letter from elsewhere",
+      "inputExample": "aabaa",
+      "description": "Two runs of a are separated by one b. Swapping that b with an outside a joins both runs.",
+      "testCriteria": "The result must span the whole string, because a fifth a exists to take the swapped position.",
+      "patterns": [
+        "sliding-window",
+        "one-mismatch"
+      ]
+    },
+    {
+      "id": "str-count-cap",
+      "title": "Run cannot exceed the letter count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Count cap",
+      "derivationTrace": "Strategy: the window can be wider than the letter's total count only if it has spare cells, so the answer is capped at the total",
+      "inputExample": "aabaaa",
+      "description": "The window covering the whole string has one mismatch, but the swap can only borrow letters that exist.",
+      "testCriteria": "The result must not exceed the number of a letters in the whole string.",
+      "patterns": [
+        "sliding-window",
+        "count-cap"
+      ]
+    }
+  ]
+}

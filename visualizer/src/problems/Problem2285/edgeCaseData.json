@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2285",
+  "number": "2285",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Give big values to busy cities",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single road",
+    "Star",
+    "Ties in degree",
+    "Isolated city"
+  ],
+  "cases": [
+    {
+      "id": "req-single-road",
+      "title": "Two cities and one road",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single road",
+      "derivationTrace": "Requirement: n can be 2",
+      "inputExample": "{\"n\":2,\"roads\":[[0,1]]}",
+      "description": "Both cities have one road, so each gets a value and the road is worth their sum.",
+      "testCriteria": "The total is 3.",
+      "patterns": [
+        "degree-sort",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-isolated",
+      "title": "A city with no roads",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated city",
+      "derivationTrace": "Requirement: some cities can have no roads",
+      "inputExample": "{\"n\":3,\"roads\":[[0,1]]}",
+      "description": "An isolated city contributes nothing, so its value is irrelevant to the total.",
+      "testCriteria": "The total counts only the connected cities.",
+      "patterns": [
+        "degree-sort"
+      ]
+    },
+    {
+      "id": "req-star",
+      "title": "One hub city",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Star",
+      "derivationTrace": "Requirement: one city can touch many roads",
+      "inputExample": "{\"n\":4,\"roads\":[[0,1],[0,2],[0,3]]}",
+      "description": "The hub is counted once per road, so it should receive the largest value.",
+      "testCriteria": "The hub gets the largest value.",
+      "patterns": [
+        "degree-sort",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-degree-ties",
+      "title": "Equal degrees in a cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties in degree",
+      "derivationTrace": "Strategy: sort by road count and assign the largest values first",
+      "inputExample": "{\"n\":4,\"roads\":[[0,1],[1,2],[2,3],[3,0]]}",
+      "description": "All degrees are equal, so the order among ties must not change the total.",
+      "testCriteria": "The total is the same regardless of tie order.",
+      "patterns": [
+        "degree-sort",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

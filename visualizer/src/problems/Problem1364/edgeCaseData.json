@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1364",
+  "number": "1364",
+  "approaches": [
+    { "id": "aggregate-then-lookup", "name": "Aggregate then look up", "isMain": true }
+  ],
+  "tags": ["No contacts", "Trusted email", "Join totals"],
+  "cases": [
+    {
+      "id": "req-no-contacts",
+      "title": "A customer with no contacts still gets a zero count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No contacts",
+      "derivationTrace": "Requirement: a customer without contacts must report zero, not a missing value, for each count",
+      "inputExample": "{\"customers\":[{\"customer_id\":1,\"customer_name\":\"Nia\",\"email\":\"nia@example.test\"}],\"contacts\":[],\"invoices\":[{\"invoice_id\":10,\"user_id\":1,\"price\":50}]}",
+      "description": "The customer has an invoice but no contact rows, so the contact count must come out as zero.",
+      "testCriteria": "The output must show zero contacts and zero trusted contacts for the invoice, with the total of 50 on the invoice.",
+      "patterns": ["aggregate-join", "coalesce-zero"]
+    },
+    {
+      "id": "str-trusted-email",
+      "title": "A contact whose email belongs to another customer",
+      "origin": "strategy",
+      "approach": "aggregate-then-lookup",
+      "tag": "Trusted email",
+      "derivationTrace": "Strategy: build a set of registered emails, then count a contact as trusted only when its email is in that set",
+      "inputExample": "{\"customers\":[{\"customer_id\":1,\"customer_name\":\"Ola\",\"email\":\"ola@example.test\"},{\"customer_id\":2,\"customer_name\":\"Pim\",\"email\":\"pim@example.test\"}],\"contacts\":[{\"user_id\":1,\"contact_name\":\"Pim\",\"contact_email\":\"pim@example.test\"},{\"user_id\":1,\"contact_name\":\"Q\",\"contact_email\":\"q@example.test\"},{\"user_id\":2,\"contact_name\":\"Ola\",\"contact_email\":\"ola@example.test\"}],\"invoices\":[{\"invoice_id\":7,\"user_id\":1,\"price\":20},{\"invoice_id\":8,\"user_id\":1,\"price\":30},{\"invoice_id\":9,\"user_id\":2,\"price\":5}]}",
+      "description": "Ola has two contacts, only one of whose emails belongs to a registered customer, and Pim's single contact is also registered.",
+      "testCriteria": "Ola's rows must show 2 contacts and 1 trusted contact, Pim's must show 1 and 1, and each invoice must carry its customer's totals.",
+      "patterns": ["aggregate-join", "set-lookup"]
+    },
+    {
+      "id": "req-invoice-join",
+      "title": "Every invoice row keeps its own price",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Join totals",
+      "derivationTrace": "Requirement: totals are joined onto each invoice row, so the invoice list is not collapsed to one row per customer",
+      "inputExample": "{\"customers\":[{\"customer_id\":3,\"customer_name\":\"Rui\",\"email\":\"rui@example.test\"}],\"contacts\":[],\"invoices\":[{\"invoice_id\":11,\"user_id\":3,\"price\":0},{\"invoice_id\":12,\"user_id\":3,\"price\":9}]}",
+      "description": "The customer has two invoices, one of them priced at zero, and both rows must appear.",
+      "testCriteria": "The output must contain two invoice rows, each showing the same customer totals, and the zero-priced row must not be dropped.",
+      "patterns": ["aggregate-join", "row-preservation"]
+    }
+  ]
+}

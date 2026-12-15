@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1331",
+  "number": "1331",
+  "approaches": [
+    { "id": "main", "name": "Sort distinct values, then assign ranks", "isMain": true }
+  ],
+  "tags": ["Empty", "Single", "Duplicates", "Negatives"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "No values at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the array may be empty, so the distinct set and the rank table must both be empty",
+      "inputExample": "[]",
+      "description": "With no values there is nothing to rank, so the output is an empty list.",
+      "testCriteria": "The result is an empty array with no error.",
+      "patterns": ["boundary-size", "rank-table"]
+    },
+    {
+      "id": "req-single-value",
+      "title": "One negative value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a one-element array still needs a rank, which is the first rank",
+      "inputExample": "[-3]",
+      "description": "A single value is the smallest and only distinct value, so it receives rank one.",
+      "testCriteria": "The result is [1].",
+      "patterns": ["boundary-size", "rank-table"]
+    },
+    {
+      "id": "strategy-shared-rank",
+      "title": "Repeated values share one rank",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: ranks are built from distinct values only, so repeated entries must look up the same table entry",
+      "inputExample": "[7,7,-2,7]",
+      "description": "The value seven appears three times and should always map to the same rank, while the next distinct value takes the following rank.",
+      "testCriteria": "Every copy of the same value returns the same rank, and the next distinct value receives the next integer rank.",
+      "patterns": ["duplicate-values", "rank-table"]
+    },
+    {
+      "id": "strategy-negative-order",
+      "title": "Negative and zero values sort first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Strategy: ordering is numeric, so the sort must place negative values before zero and positive values",
+      "inputExample": "[0,-20,20,-20,5]",
+      "description": "Two copies of minus twenty tie for the lowest rank, and the output keeps the original positions.",
+      "testCriteria": "The lowest value gets rank one, the duplicate shares it, and the output order follows the input order.",
+      "patterns": ["duplicate-values", "sort-then-map"]
+    }
+  ]
+}

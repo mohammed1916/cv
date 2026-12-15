@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3704",
+  "number": "3704",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit DP with carry and running flags",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest",
+    "Zero digits",
+    "Carry"
+  ],
+  "cases": [
+    {
+      "id": "two",
+      "title": "Smallest n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: n two is the smallest allowed value, leaving only one pair",
+      "inputExample": "2",
+      "description": "The only split with no zero digit is one plus one.",
+      "testCriteria": "The solver returns one.",
+      "patterns": [
+        "digit-dp"
+      ]
+    },
+    {
+      "id": "zero-digit",
+      "title": "A zero digit forces a stopped addend",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero digits",
+      "derivationTrace": "Strategy: a zero in n can only be produced when an addend has already ended or carries in",
+      "inputExample": "10",
+      "description": "The ones digit must be produced without a zero digit in either addend, which constrains the carry.",
+      "testCriteria": "The trace shows the running flag turning off at a later place.",
+      "patterns": [
+        "digit-dp",
+        "carry-state"
+      ]
+    },
+    {
+      "id": "big",
+      "title": "Many places with a zero in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry",
+      "derivationTrace": "Strategy: a large n with interior zeros exercises both running and finished addend states",
+      "inputExample": "1000000",
+      "description": "The digits include several zeros, so the state set must keep both addends in the right states across places.",
+      "testCriteria": "The trace reports live state counts after each digit.",
+      "patterns": [
+        "digit-dp",
+        "carry-state"
+      ]
+    }
+  ]
+}

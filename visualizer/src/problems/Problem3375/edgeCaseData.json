@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3375",
+  "number": "3375",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count distinct values above k, largest first",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Impossible",
+    "Duplicates",
+    "Already equal"
+  ],
+  "cases": [
+    {
+      "id": "req-below-k",
+      "title": "A value below k makes the goal impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: values can only be lowered to a level that is at least k",
+      "inputExample": "{\"nums\":[3,5,7],\"k\":4}",
+      "description": "One value below k can never rise, so the answer is -1 by the greedy rule.",
+      "testCriteria": "The answer is -1 when any value is below k.",
+      "patterns": [
+        "impossible-check"
+      ]
+    },
+    {
+      "id": "req-all-equal-k",
+      "title": "Already equal to k needs no operation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already equal",
+      "derivationTrace": "Requirement: when every value is k, no operation is needed",
+      "inputExample": "{\"nums\":[4,4,4],\"k\":4}",
+      "description": "Nothing is above k, so the count of distinct levels above k is empty.",
+      "testCriteria": "The count of operations is zero.",
+      "patterns": [
+        "distinct-level-count"
+      ]
+    },
+    {
+      "id": "str-duplicates",
+      "title": "Duplicates above k count once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: each distinct value above k costs one operation, so repeats must be merged",
+      "inputExample": "{\"nums\":[9,9,6,6,4],\"k\":4}",
+      "description": "The repeated values collapse into the distinct levels 9 and 6, and the 4 needs no step.",
+      "testCriteria": "The answer counts distinct values above k, not occurrences.",
+      "patterns": [
+        "distinct-level-count",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

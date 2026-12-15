@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem524",
+  "number": "524",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by length then alphabetical, first subsequence match",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No match",
+    "Tie break",
+    "Too long",
+    "Repeated letters"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "No dictionary word matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: the dictionary may contain words that cannot be formed from s",
+      "inputExample": "{\"s\":\"mno\",\"dictionary\":[\"zz\"]}",
+      "description": "The only word needs a letter that s does not contain, so the answer is the empty string.",
+      "testCriteria": "The solver returns the empty string.",
+      "patterns": [
+        "subsequence-match",
+        "empty-answer"
+      ]
+    },
+    {
+      "id": "strat-tie-break",
+      "title": "Equal length, alphabetical choice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie break",
+      "derivationTrace": "Strategy: among equal-length matches the lexicographically smallest word must win",
+      "inputExample": "{\"s\":\"qbca\",\"dictionary\":[\"ca\",\"qa\",\"bc\"]}",
+      "description": "All three words are subsequences of s and have length 2. Sorting alphabetically gives \"bc\" first.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "subsequence-match",
+        "sort-by-length-then-alpha"
+      ]
+    },
+    {
+      "id": "strat-too-long",
+      "title": "Word longer than s",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Too long",
+      "derivationTrace": "Strategy: a word longer than s can never match, even if its letters look present",
+      "inputExample": "{\"s\":\"abc\",\"dictionary\":[\"abcd\",\"ab\"]}",
+      "description": "The longer word cannot fit in s, so the solver must skip it and return the shorter match.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "subsequence-match"
+      ]
+    },
+    {
+      "id": "strat-repeated",
+      "title": "Repeated letters in the word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: a repeated letter in the word needs a separate matching letter in s",
+      "inputExample": "{\"s\":\"abba\",\"dictionary\":[\"aba\",\"bb\"]}",
+      "description": "The word \"aba\" needs two a letters and a b between them, which s provides in order.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "subsequence-match",
+        "greedy-scan"
+      ]
+    }
+  ]
+}

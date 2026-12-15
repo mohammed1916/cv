@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1503",
+  "number": "1503",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Ants pass through each other",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No ants",
+    "Ends",
+    "One side",
+    "Symmetric"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No ants at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No ants",
+      "derivationTrace": "Requirement: the lists can be empty, so there is no last fall",
+      "inputExample": "{\"length\":7,\"left\":[],\"right\":[]}",
+      "description": "With no ants, there is no moment to report.",
+      "testCriteria": "Returns 0.",
+      "patterns": [
+        "pass-through-distance",
+        "empty-input"
+      ]
+    },
+    {
+      "id": "str-ends",
+      "title": "Ants at both ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ends",
+      "derivationTrace": "Passing through means each ant's exit time is its distance to the nearer edge in its direction",
+      "inputExample": "{\"length\":4,\"left\":[4],\"right\":[0]}",
+      "description": "The left ant starts at the far end and the right ant at the near end; both leave the plank after four units.",
+      "testCriteria": "Returns 4.",
+      "patterns": [
+        "pass-through-distance",
+        "max-distance"
+      ]
+    },
+    {
+      "id": "str-left",
+      "title": "Only left-moving ants",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One side",
+      "derivationTrace": "With no right-moving ants, the answer is the largest position among the left-moving ants",
+      "inputExample": "{\"length\":6,\"left\":[2,5],\"right\":[]}",
+      "description": "The ant at 5 is the furthest from the left edge.",
+      "testCriteria": "Returns 5.",
+      "patterns": [
+        "pass-through-distance",
+        "max-distance"
+      ]
+    },
+    {
+      "id": "str-sym",
+      "title": "Symmetric positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Symmetric",
+      "derivationTrace": "Left and right exit times are computed separately, and the larger one wins",
+      "inputExample": "{\"length\":7,\"left\":[1,3],\"right\":[4,6]}",
+      "description": "Left-side exit is 3; right-side exit is also 3.",
+      "testCriteria": "Returns 3.",
+      "patterns": [
+        "pass-through-distance",
+        "max-distance"
+      ]
+    }
+  ]
+}

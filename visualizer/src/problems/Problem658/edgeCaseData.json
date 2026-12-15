@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem658",
+  "number": "658",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search for window start",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Binary Search",
+    "Sliding Window",
+    "Sorted Array"
+  ],
+  "cases": [
+    {
+      "id": "req-target-far-right",
+      "title": "Target past the right end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted Array",
+      "derivationTrace": "Requirement: x can lie outside the array range",
+      "inputExample": "{\"arr\": [1, 2, 3], \"k\": 2, \"x\": 100}",
+      "description": "Every candidate window is on the left, so the window must end at the array's end.",
+      "testCriteria": "The answer is the last k values in order.",
+      "patterns": [
+        "binary-search-answer",
+        "window-edge"
+      ]
+    },
+    {
+      "id": "req-k-equals-length",
+      "title": "Window is the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted Array",
+      "derivationTrace": "Requirement: k can equal the array length",
+      "inputExample": "{\"arr\": [2, 5, 8], \"k\": 3, \"x\": 4}",
+      "description": "There is only one window, so the search has nothing to choose.",
+      "testCriteria": "The answer is the entire array in sorted order.",
+      "patterns": [
+        "binary-search-answer",
+        "window-edge"
+      ]
+    },
+    {
+      "id": "strat-tie-distance",
+      "title": "Equal distances on both sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted Array",
+      "derivationTrace": "Strategy: compare the window's left edge with the value just past its right edge",
+      "inputExample": "{\"arr\": [1, 3, 5, 7, 9, 11], \"k\": 3, \"x\": 6}",
+      "description": "Two values can sit the same distance from x; the tie rule decides the window.",
+      "testCriteria": "The answer must follow the tie rule in algorithm.js, not an arbitrary choice.",
+      "patterns": [
+        "binary-search-answer",
+        "tie-breaking"
+      ]
+    }
+  ]
+}

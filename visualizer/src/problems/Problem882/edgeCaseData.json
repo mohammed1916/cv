@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem882",
+  "number": "882",
+  "approaches": [
+    { "id": "main", "name": "Dijkstra over original nodes, then count subdivision nodes per edge", "isMain": true }
+  ],
+  "tags": ["No moves", "Partial edge", "Unreachable side"],
+  "cases": [
+    {
+      "id": "req-no-moves",
+      "title": "No moves allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No moves",
+      "derivationTrace": "Requirement: maxMoves can be zero, so only the start node is reachable",
+      "inputExample": "{\"edges\":[[0,1,4]],\"maxMoves\":0,\"n\":2}",
+      "description": "With no moves, the start is the only original node reached and no subdivision node can be used.",
+      "testCriteria": "The count must include only the start node and no subdivision nodes.",
+      "patterns": ["dijkstra"]
+    },
+    {
+      "id": "str-partial",
+      "title": "Edges partly used from both ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial edge",
+      "derivationTrace": "Strategy: each edge contributes min(cnt, moves left from u plus moves left from v)",
+      "inputExample": "{\"edges\":[[0,1,3],[1,2,4],[0,2,8]],\"maxMoves\":5,\"n\":3}",
+      "description": "Some edges are only partly reachable from one end and fully reachable from both, so the count must combine both sides.",
+      "testCriteria": "The solver must add each edge's reachable subdivision nodes by combining the moves left from each endpoint, capped by the edge length.",
+      "patterns": ["dijkstra", "subdivision-count"]
+    },
+    {
+      "id": "req-unreachable-side",
+      "title": "Edge beyond the reach",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable side",
+      "derivationTrace": "Requirement: nodes that cannot be reached give no moves into their own edges",
+      "inputExample": "{\"edges\":[[0,1,2],[2,3,1]],\"maxMoves\":3,\"n\":4}",
+      "description": "The second component is disconnected from the start, so its subdivision nodes must not be counted.",
+      "testCriteria": "The solver must count nothing from the disconnected edge.",
+      "patterns": ["dijkstra", "connectivity"]
+    }
+  ]
+}

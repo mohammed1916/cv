@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem90",
+  "number": "90",
+  "approaches": [
+    { "id": "sort-skip", "name": "Sort and skip equal siblings", "isMain": true }
+  ],
+  "tags": ["Duplicates", "Empty subset", "Sorting"],
+  "cases": [
+    {
+      "id": "req-all-equal",
+      "title": "Every value is the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: values may repeat, so a list of one repeated value has only one distinct subset per length",
+      "inputExample": "[0,0,0,0]",
+      "description": "Repeated values can create many identical subsets. Each length must appear once only.",
+      "testCriteria": "Each length from 0 to 4 appears exactly once, and no subset is returned twice.",
+      "patterns": ["duplicate-values", "sort-then-skip-siblings"]
+    },
+    {
+      "id": "req-empty-subset",
+      "title": "The empty subset is always present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty subset",
+      "derivationTrace": "Requirement: the empty subset is one of the answers for any non-empty list",
+      "inputExample": "[4]",
+      "description": "A single value gives the smallest non-trivial answer, and it still needs the empty path to be recorded.",
+      "testCriteria": "The result contains the empty list and the single-value list, and nothing else.",
+      "patterns": ["empty-subset", "single-value"]
+    },
+    {
+      "id": "strat-skip-sibling",
+      "title": "Skip only the sibling, not the deeper repeat",
+      "origin": "strategy",
+      "approach": "sort-skip",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: skip nums[i] only when it equals nums[i-1] at the same loop level, so a repeat can still follow inside one path",
+      "inputExample": "[1,2,2]",
+      "description": "The second 2 may extend a path that already holds a 2, which gives a valid subset. It must not start a second branch at the same level.",
+      "testCriteria": "A subset with one copy of the repeated value and a subset with two copies both appear, each exactly once.",
+      "patterns": ["sort-then-skip-siblings", "duplicate-values"]
+    },
+    {
+      "id": "strat-unsorted-equal",
+      "title": "Equal values must be grouped before the neighbour check",
+      "origin": "strategy",
+      "approach": "sort-skip",
+      "tag": "Sorting",
+      "derivationTrace": "Strategy: the duplicate test looks only at neighbours, so equal values must sit next to each other after sorting",
+      "inputExample": "[-1,0,-1]",
+      "description": "The two -1 values start apart. Without sorting the neighbour check would miss them and repeat subsets.",
+      "testCriteria": "The result contains no duplicate subsets even though the equal values are not adjacent in the input.",
+      "patterns": ["sort-then-skip-siblings", "duplicate-values"]
+    }
+  ]
+}

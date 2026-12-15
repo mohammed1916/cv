@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2842",
+  "number": "2842",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Top k frequencies with combinations at the tie",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Frequencies",
+    "Ties",
+    "Modular"
+  ],
+  "cases": [
+    {
+      "id": "req-too-few-letters",
+      "title": "Not enough distinct letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Frequencies",
+      "derivationTrace": "Requirement: k can exceed the number of distinct letters",
+      "inputExample": "{\"s\":\"aab\",\"k\":3}",
+      "description": "Only two distinct letters exist, so no subsequence of three distinct letter choices is possible.",
+      "testCriteria": "Result is zero.",
+      "patterns": [
+        "frequency-ranking"
+      ]
+    },
+    {
+      "id": "s-tie-cut",
+      "title": "Tie at the cut-off frequency",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: letters tied with the k-th frequency can be picked in several ways",
+      "inputExample": "{\"s\":\"aabbcc\",\"k\":2}",
+      "description": "Three letters share frequency two and only two slots remain, so the solver must choose which tied letters to use.",
+      "testCriteria": "The count must reflect choosing among the tied letters.",
+      "patterns": [
+        "frequency-ranking",
+        "combinatorics-mod"
+      ]
+    },
+    {
+      "id": "s-clear-top",
+      "title": "No tie at the cut-off",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Frequencies",
+      "derivationTrace": "Strategy: when the k-th frequency is unique, the choice is fixed and only the index picks multiply",
+      "inputExample": "{\"s\":\"aaabbc\",\"k\":2}",
+      "description": "The top two frequencies are three and two with no other letter at two, so the letter choice is fixed.",
+      "testCriteria": "The count is the product of index choices only.",
+      "patterns": [
+        "frequency-ranking",
+        "combinatorics-mod"
+      ]
+    },
+    {
+      "id": "req-k-one",
+      "title": "Single letter subsequence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Frequencies",
+      "derivationTrace": "Requirement: k can be 1",
+      "inputExample": "{\"s\":\"zzzyx\",\"k\":1}",
+      "description": "Only the most frequent letter is used, and each of its occurrences is a separate index choice.",
+      "testCriteria": "The count equals the number of occurrences of the top letter.",
+      "patterns": [
+        "frequency-ranking"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3000",
+  "number": "3000",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare squared diagonals, then break ties by area",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal Diagonals",
+    "Single Rectangle",
+    "Square Tie"
+  ],
+  "cases": [
+    {
+      "id": "req-diag-tie",
+      "title": "Two diagonals of equal length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Diagonals",
+      "inputExample": "{\"dimensions\":[[3,4],[4,3]]}",
+      "description": "The two rectangles share a diagonal length, so the decision must fall to area.",
+      "testCriteria": "Both rectangles have the same area, so the answer must be 12.",
+      "patterns": [
+        "squared-compare",
+        "tie-break-area"
+      ]
+    },
+    {
+      "id": "strat-square",
+      "title": "A square beside a longer rectangle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Square Tie",
+      "inputExample": "{\"dimensions\":[[5,5],[2,9]]}",
+      "description": "Squared diagonals avoid square roots and can show that a square can be the best answer even when another rectangle has a larger side.",
+      "testCriteria": "The solver must compare 50 with 85 for the diagonal and return the area of the rectangle with the larger squared diagonal.",
+      "patterns": [
+        "squared-compare"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One rectangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Rectangle",
+      "inputExample": "{\"dimensions\":[[1,1]]}",
+      "description": "A single rectangle is its own longest diagonal.",
+      "testCriteria": "The answer must be its area, 1.",
+      "patterns": [
+        "squared-compare"
+      ]
+    }
+  ]
+}

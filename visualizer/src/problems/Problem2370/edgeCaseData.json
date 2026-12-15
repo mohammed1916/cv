@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2370",
+  "number": "2370",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DP over letters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Gap",
+    "Alphabet",
+    "Single Letter",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "A single letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "The subsequence can be one character, so the smallest valid answer is set by the base case.",
+      "inputExample": "{\"s\":\"a\",\"k\":0}",
+      "description": "Checks that the base length of one is returned without any predecessor letter.",
+      "testCriteria": "Minimal input",
+      "patterns": [
+        "base-case",
+        "letter-dp"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Gaps exactly at the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Each step moves by exactly k letters, which is allowed because the rule uses an inclusive bound.",
+      "inputExample": "{\"s\":\"ace\",\"k\":2}",
+      "description": "The chain should extend through both steps, showing the inclusive comparison at the boundary.",
+      "testCriteria": "Inclusive bound",
+      "patterns": [
+        "letter-window",
+        "inclusive-bound"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Only repeats when k is zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "With k equal to zero, a letter can only follow the same letter, so the best chain is built from repeated runs.",
+      "inputExample": "{\"s\":\"aaba\",\"k\":0}",
+      "description": "The solver must not let different letters link together, even when they are adjacent in the string.",
+      "testCriteria": "Zero window",
+      "patterns": [
+        "letter-window",
+        "same-letter-chain"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "No wrap around the alphabet",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alphabet",
+      "derivationTrace": "The letters z and a are far apart in the alphabet, so they cannot link even with the largest allowed k, although they are neighbours in the string.",
+      "inputExample": "{\"s\":\"za\",\"k\":25}",
+      "description": "The check is on the absolute difference of letter codes, so z and a stay unlinked and the trace should show a split chain.",
+      "testCriteria": "Alphabet edge",
+      "patterns": [
+        "letter-window",
+        "no-wrap"
+      ]
+    }
+  ]
+}

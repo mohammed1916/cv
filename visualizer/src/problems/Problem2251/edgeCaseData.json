@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2251",
+  "number": "2251",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted starts and ends with counts at each arrival",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Single point",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-start-end",
+      "title": "Arrival exactly at start and end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: a flower blooms from start through end inclusive",
+      "inputExample": "{\"flowers\":[[2,4]],\"people\":[2,4,5]}",
+      "description": "The same flower is tested at its first bloom day, its last bloom day and one day after.",
+      "testCriteria": "The visual should show the inclusive start and end days separately.",
+      "patterns": [
+        "inclusive-interval"
+      ]
+    },
+    {
+      "id": "req-stacked",
+      "title": "Many flowers ending on one day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: several ends at the same time must all be subtracted together",
+      "inputExample": "{\"flowers\":[[1,3],[2,3],[3,3]],\"people\":[3,4]}",
+      "description": "Equal end times test whether the counter moves by the right amount in one step.",
+      "testCriteria": "The visual should show the count of ended flowers jumping by more than one.",
+      "patterns": [
+        "sorted-events"
+      ]
+    },
+    {
+      "id": "req-no-bloom",
+      "title": "Arrival before any bloom",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single point",
+      "derivationTrace": "Requirement: an arrival before every start has nothing in bloom",
+      "inputExample": "{\"flowers\":[[5,9],[7,8]],\"people\":[1]}",
+      "description": "The answer for this person should come only from the started and ended counts, with no special case.",
+      "testCriteria": "The visual should show zero flowers started and zero ended for the early arrival.",
+      "patterns": [
+        "empty-prefix"
+      ]
+    },
+    {
+      "id": "strat-two-sorted",
+      "title": "Two sorted lists and subtraction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: count starts up to t, subtract ends strictly before t",
+      "inputExample": "{\"flowers\":[[1,6],[3,4],[2,8],[4,4]],\"people\":[4,7]}",
+      "description": "Overlapping intervals with a shared end point test the strict end comparison against the inclusive start comparison.",
+      "testCriteria": "The visual should show both sorted lists with pointers advancing for each arrival time.",
+      "patterns": [
+        "sorted-events",
+        "two-pointers"
+      ]
+    }
+  ]
+}

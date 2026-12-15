@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3055",
+  "number": "3055",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rank then keep top share",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tiny group",
+    "Ties",
+    "Per state"
+  ],
+  "cases": [
+    {
+      "id": "req-group-of-one",
+      "title": "Single policy in a state",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tiny group",
+      "derivationTrace": "Requirement: the top share is computed from the size of each state group",
+      "inputExample": "{\"Fraud\":[{\"policy_id\":1,\"state\":\"Ohio\",\"fraud_score\":90},{\"policy_id\":2,\"state\":\"Iowa\",\"fraud_score\":10},{\"policy_id\":3,\"state\":\"Iowa\",\"fraud_score\":20}]}",
+      "description": "Ohio has a single policy, so the cut-off for its group is the first and only policy.",
+      "testCriteria": "The solver must show how it rounds the cut-off for a group of one and say whether that policy is kept.",
+      "patterns": [
+        "group-size-cutoff",
+        "rounding-rule"
+      ]
+    },
+    {
+      "id": "req-score-ties",
+      "title": "Tied scores at the cut-off",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: ties at the cut-off must be treated consistently",
+      "inputExample": "{\"Fraud\":[{\"policy_id\":1,\"state\":\"Maine\",\"fraud_score\":50},{\"policy_id\":2,\"state\":\"Maine\",\"fraud_score\":50},{\"policy_id\":3,\"state\":\"Maine\",\"fraud_score\":40},{\"policy_id\":4,\"state\":\"Maine\",\"fraud_score\":30}]}",
+      "description": "Two policies share the score at the cut-off position.",
+      "testCriteria": "The solver must show whether equal scores are both kept or split, using its own rank rule.",
+      "patterns": [
+        "tie-handling",
+        "rank-cutoff"
+      ]
+    },
+    {
+      "id": "strat-rank-within-state",
+      "title": "High score in a small state",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Per state",
+      "derivationTrace": "Strategy: ranks restart inside each state, so a global maximum is not enough",
+      "inputExample": "{\"Fraud\":[{\"policy_id\":1,\"state\":\"Texas\",\"fraud_score\":99},{\"policy_id\":2,\"state\":\"Texas\",\"fraud_score\":98},{\"policy_id\":3,\"state\":\"Texas\",\"fraud_score\":97},{\"policy_id\":4,\"state\":\"Texas\",\"fraud_score\":96},{\"policy_id\":5,\"state\":\"Texas\",\"fraud_score\":95},{\"policy_id\":6,\"state\":\"Texas\",\"fraud_score\":94},{\"policy_id\":7,\"state\":\"Texas\",\"fraud_score\":93},{\"policy_id\":8,\"state\":\"Texas\",\"fraud_score\":92},{\"policy_id\":9,\"state\":\"Texas\",\"fraud_score\":91},{\"policy_id\":10,\"state\":\"Texas\",\"fraud_score\":90},{\"policy_id\":11,\"state\":\"Utah\",\"fraud_score\":5}]}",
+      "description": "Utah has one low score that is the top of its own group, while Texas has many higher scores.",
+      "testCriteria": "The Utah policy must be kept as the top of its state even though its score is far below every Texas score.",
+      "patterns": [
+        "partition-rank",
+        "group-local-threshold"
+      ]
+    }
+  ]
+}

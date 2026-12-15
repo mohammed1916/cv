@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1100",
+  "number": "1100",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window of size K",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Repeat",
+    "Single letter"
+  ],
+  "cases": [
+    {
+      "id": "req-k-too-long",
+      "title": "The window is longer than the text",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: a window of length k needs k characters, so no window exists here",
+      "inputExample": "{\"text\":\"abc\",\"k\":5}",
+      "description": "The text has only three letters, so no length-5 window can be formed.",
+      "testCriteria": "Solver returns 0.",
+      "patterns": [
+        "sliding-window",
+        "no-window"
+      ]
+    },
+    {
+      "id": "str-repeat-inside-window",
+      "title": "A repeated letter disqualifies a window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeat",
+      "derivationTrace": "Strategy: the window must keep letter counts, so the window that starts on the repeated a is rejected",
+      "inputExample": "{\"text\":\"aabcd\",\"k\":3}",
+      "description": "Only windows with three distinct letters count, and the first one repeats a.",
+      "testCriteria": "Solver returns 2, for \"abc\" and \"bcd\".",
+      "patterns": [
+        "sliding-window",
+        "letter-counts"
+      ]
+    },
+    {
+      "id": "req-single-letter-windows",
+      "title": "Windows of length one are always valid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a length-one window has no repeat, so every position counts",
+      "inputExample": "{\"text\":\"aa\",\"k\":1}",
+      "description": "Each single letter is a valid window, even though the letter repeats across windows.",
+      "testCriteria": "Solver returns 2.",
+      "patterns": [
+        "sliding-window",
+        "boundary"
+      ]
+    }
+  ]
+}

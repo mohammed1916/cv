@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1403",
+  "number": "1403",
+  "approaches": [
+    { "id": "main", "name": "Greedy by largest", "isMain": true }
+  ],
+  "tags": ["Single Value", "Equal Halves", "Greedy Stop", "Order Restored"],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value must be taken by itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: the rest of the list is empty, so the taken sum is greater than zero",
+      "inputExample": "[9]",
+      "description": "The only value has nothing to compare against on the other side, so it is the whole answer.",
+      "testCriteria": "The answer is [9].",
+      "patterns": ["greedy-largest-first", "running-sum-compare"]
+    },
+    {
+      "id": "req-equal-halves",
+      "title": "A tie is not enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Halves",
+      "derivationTrace": "Requirement: the chosen sum must be strictly larger than the remainder",
+      "inputExample": "[5,5]",
+      "description": "Taking one five only ties the other five, so both values must be taken.",
+      "testCriteria": "The answer is [5,5].",
+      "patterns": ["greedy-largest-first", "strict-comparison"]
+    },
+    {
+      "id": "strategy-greedy-stop",
+      "title": "Stop as soon as the taken side wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy Stop",
+      "derivationTrace": "Strategy: keep adding the largest remaining value until the taken sum exceeds the rest",
+      "inputExample": "[4,4,1,1,1]",
+      "description": "Taking one four gives 4 against 7, which is not enough. A second four gives 8 against 3, which is enough and ends the loop.",
+      "testCriteria": "The answer is [4,4].",
+      "patterns": ["greedy-largest-first", "running-sum-compare"]
+    },
+    {
+      "id": "strategy-order-restored",
+      "title": "The answer is returned in non-increasing order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order Restored",
+      "derivationTrace": "Strategy: the taken values come out in the order they were picked from the sorted list",
+      "inputExample": "[1,6,3,2]",
+      "description": "The sorted order is 6, 3, 2, 1. Taking 6 alone ties 6, so 3 is added, giving 9 against 3.",
+      "testCriteria": "The answer is [6,3], in descending order.",
+      "patterns": ["greedy-largest-first", "running-sum-compare"]
+    }
+  ]
+}

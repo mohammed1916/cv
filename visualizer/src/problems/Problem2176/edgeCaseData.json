@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2176",
+  "number": "2176",
+  "approaches": [
+    { "id": "main", "name": "Group indices by value and test each pair", "isMain": true }
+  ],
+  "tags": ["Index Zero", "Unit k", "No Equal Pairs", "Equal Run"],
+  "cases": [
+    {
+      "id": "req-index-zero",
+      "title": "Index zero makes every product zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Index Zero",
+      "derivationTrace": "Requirement: indices start at zero, so a pair that includes index zero has product zero",
+      "inputExample": "{\"nums\":[4,4,1],\"k\":3}",
+      "description": "The pair (0, 1) has product zero, which is divisible by any k, so the pair counts when the values match.",
+      "testCriteria": "The trace must show the zero product for the pair starting at index zero and count it when the values are equal.",
+      "patterns": ["pair-enumeration", "zero-product"]
+    },
+    {
+      "id": "req-unit-k",
+      "title": "k equal to one accepts every product",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unit k",
+      "derivationTrace": "Requirement: k can be one, so divisibility is always true",
+      "inputExample": "{\"nums\":[2,2,2],\"k\":1}",
+      "description": "Every equal pair passes the divisibility test, so the answer equals the number of equal pairs.",
+      "testCriteria": "The solver must count all equal pairs and the trace must show each divisibility check passing.",
+      "patterns": ["pair-enumeration", "divisibility-test"]
+    },
+    {
+      "id": "req-no-equal-pairs",
+      "title": "No equal values means no pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Equal Pairs",
+      "derivationTrace": "Requirement: the first condition needs equal values, so distinct values give no qualifying pairs",
+      "inputExample": "{\"nums\":[1,2,3,4],\"k\":2}",
+      "description": "Every value is unique, so no pair passes the equality check regardless of k.",
+      "testCriteria": "The solver reports zero and the trace shows the value groups each having one index.",
+      "patterns": ["group-by-value", "empty-result"]
+    },
+    {
+      "id": "strat-equal-run",
+      "title": "A long equal run tests many index products",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Run",
+      "derivationTrace": "Strategy: grouping by value means all index pairs inside one group must be checked against k",
+      "inputExample": "{\"nums\":[3,3,3,3,3],\"k\":4}",
+      "description": "All values are equal, so every index pair is a candidate and only some products are divisible by four.",
+      "testCriteria": "The trace must enumerate the index pairs inside the single group and show which products pass the divisibility test.",
+      "patterns": ["group-by-value", "pair-enumeration"]
+    }
+  ]
+}

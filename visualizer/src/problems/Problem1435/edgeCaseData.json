@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1435",
+  "number": "1435",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bin with conditional counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty bins",
+    "Boundaries",
+    "One bin"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-bins",
+      "title": "Bins without sessions still appear",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty bins",
+      "derivationTrace": "Requirement: the chart lists every bin, even one with zero sessions",
+      "inputExample": "{\"Sessions\":[{\"session_id\":1,\"duration\":40}]}",
+      "description": "A single short session leaves the other bins empty, and they must still be reported.",
+      "testCriteria": "Every bin appears, with zero for the empty ones.",
+      "patterns": [
+        "bin-count",
+        "left-join-zero"
+      ]
+    },
+    {
+      "id": "req-bin-edges",
+      "title": "Durations on bin edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: bins are half-open, so an edge value belongs to the higher bin",
+      "inputExample": "{\"Sessions\":[{\"session_id\":1,\"duration\":300},{\"session_id\":2,\"duration\":899}]}",
+      "description": "Exact edge values and the last second of a bin tell whether the range is half-open.",
+      "testCriteria": "The value 300 counts in the second bin, and 899 in the third bin.",
+      "patterns": [
+        "bin-count",
+        "half-open-range"
+      ]
+    },
+    {
+      "id": "str-one-bin-each",
+      "title": "Each session lands in exactly one bin",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One bin",
+      "derivationTrace": "Strategy: the conditional count assigns each session to one bin, so totals sum to the session count",
+      "inputExample": "{\"Sessions\":[{\"session_id\":3,\"duration\":0},{\"session_id\":4,\"duration\":650},{\"session_id\":5,\"duration\":1200}]}",
+      "description": "The grouped counts should add back up to the number of sessions.",
+      "testCriteria": "The total across bins equals the number of sessions.",
+      "patterns": [
+        "bin-count",
+        "conditional-count"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2676",
+  "number": "2676",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Leading call runs at once, latest call in window runs at close",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Latest",
+    "Edge"
+  ],
+  "cases": [
+    {
+      "id": "req-boundary",
+      "title": "A call exactly at the window edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: a call at the exact close time belongs to the next window",
+      "inputExample": "{\"wait\":10,\"calls\":[0,10,20]}",
+      "description": "Timing boundaries decide whether a call is held or allowed through.",
+      "testCriteria": "The visualization shows which calls run immediately and which wait for a window.",
+      "patterns": [
+        "window-timing",
+        "boundary-edge"
+      ]
+    },
+    {
+      "id": "strat-latest",
+      "title": "Several calls inside one window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Latest",
+      "derivationTrace": "Strategy: calls inside the window replace the pending argument, keeping only the latest",
+      "inputExample": "{\"wait\":50,\"calls\":[0,5,10,15]}",
+      "description": "Only the final call in the window should survive to run at the close.",
+      "testCriteria": "The visualization shows earlier pending calls being dropped in favour of the latest one.",
+      "patterns": [
+        "latest-pending",
+        "window-timing"
+      ]
+    },
+    {
+      "id": "req-single-call",
+      "title": "A single call",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge",
+      "derivationTrace": "Requirement: a lone call runs immediately and opens a window with nothing pending",
+      "inputExample": "{\"wait\":7,\"calls\":[3]}",
+      "description": "With no later calls, nothing is deferred.",
+      "testCriteria": "The visualization shows one immediate run and no trailing run.",
+      "patterns": [
+        "window-timing",
+        "leading-call"
+      ]
+    }
+  ]
+}

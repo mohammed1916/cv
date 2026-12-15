@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem957",
+  "number": "957",
+  "approaches": [
+    { "id": "main", "name": "Simulate with cycle skip", "isMain": true }
+  ],
+  "tags": ["Zero days", "Edge cells", "Large n", "Cycle"],
+  "cases": [
+    {
+      "id": "req-zero-days",
+      "title": "No days pass",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero days",
+      "derivationTrace": "Requirement: n may be 0, in which case the state must be returned unchanged",
+      "inputExample": "{\"cells\":[1,0,1,0,1,0,1,0],\"n\":0}",
+      "description": "The cells are already the answer because no update is applied.",
+      "testCriteria": "The solver must return the input cells unchanged.",
+      "patterns": ["state-simulation", "base-case"]
+    },
+    {
+      "id": "req-edge-cells",
+      "title": "End cells are always empty after one day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge cells",
+      "derivationTrace": "Requirement: the first and last cells have only one neighbour, so they become 0 after any day",
+      "inputExample": "{\"cells\":[1,1,1,1,1,1,1,1],\"n\":1}",
+      "description": "Both ends have a missing neighbour and turn off. The middle cells are on only where their neighbours agree.",
+      "testCriteria": "The solver must return the first and last cells as 0 after one day.",
+      "patterns": ["state-simulation", "boundary-rule"]
+    },
+    {
+      "id": "req-large-n",
+      "title": "A huge day count must not be simulated day by day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large n",
+      "derivationTrace": "Requirement: n can be up to one billion, so the answer must come from a repeating cycle rather than a loop of n days",
+      "inputExample": "{\"cells\":[1,0,0,1,0,0,1,0],\"n\":1000000000}",
+      "description": "The eight cells have only a few possible states, so the sequence of states must repeat within a short number of days.",
+      "testCriteria": "The solver must finish quickly and return a state that is one of the states seen in the cycle.",
+      "patterns": ["cycle-detection", "modular-skip"]
+    },
+    {
+      "id": "strat-main-cycle-skip",
+      "title": "A repeated state lets the remaining days shrink",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: record each state with its day, and when one repeats, reduce the remaining days modulo the cycle length",
+      "inputExample": "{\"cells\":[0,0,1,0,1,1,0,0],\"n\":13}",
+      "description": "Simulating a few days finds a repeated state. The solver then skips whole cycles and only simulates the leftover days.",
+      "testCriteria": "The returned state must match a plain day-by-day simulation of 13 days, and the trace must show a cycle being detected.",
+      "patterns": ["cycle-detection", "modular-skip", "state-simulation"]
+    }
+  ]
+}

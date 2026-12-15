@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3587",
+  "number": "3587",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cheaper of the two alternating patterns",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Two patterns",
+    "Zero parity",
+    "Many evens first"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: one value already forms an alternating pattern, so no swap is needed",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "The smallest array, with no adjacent pair to compare.",
+      "testCriteria": "The solver should report zero swaps.",
+      "patterns": [
+        "alternating-pattern",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strategy-two-patterns",
+      "title": "Evens first versus odds first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two patterns",
+      "derivationTrace": "Strategy: the array must start with either an even or an odd value, and the cheaper pattern wins",
+      "inputExample": "{\"nums\":[1,2,3,4]}",
+      "description": "Both starting parities are plausible, and their costs differ.",
+      "testCriteria": "The solver should compute the cost of each starting parity and keep the minimum.",
+      "patterns": [
+        "alternating-pattern",
+        "two-candidates"
+      ]
+    },
+    {
+      "id": "strategy-zero-parity",
+      "title": "Zero counts as even",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero parity",
+      "derivationTrace": "Strategy: zero is even, so it belongs with the even values in the pattern",
+      "inputExample": "{\"nums\":[0,3,1,8]}",
+      "description": "A zero that could be mistaken for an odd or an empty value.",
+      "testCriteria": "The solver should treat zero as even when placing values.",
+      "patterns": [
+        "alternating-pattern",
+        "parity-classify"
+      ]
+    },
+    {
+      "id": "strategy-many-evens",
+      "title": "Many evens grouped at the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Many evens first",
+      "derivationTrace": "Strategy: when evens are grouped at the front, moving them to alternate positions costs the most, which tests the other pattern",
+      "inputExample": "{\"nums\":[2,4,6,1]}",
+      "description": "Most values share one parity and sit together, so the cheap pattern must be chosen carefully.",
+      "testCriteria": "The solver should prefer the pattern where the majority parity moves least.",
+      "patterns": [
+        "alternating-pattern",
+        "two-candidates"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3892",
+  "number": "3892",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate non-adjacent circular sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Circular Wrap",
+    "Impossible k",
+    "Zero Operations",
+    "Exact Half"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero peaks need no operations",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Operations",
+      "derivationTrace": "Requirement: k can be zero, so the empty selection costs nothing",
+      "inputExample": "{\"nums\":[2,1,2],\"k\":0}",
+      "description": "No peak is required, so no bump is needed.",
+      "testCriteria": "The answer must be zero with no positions chosen.",
+      "patterns": [
+        "circular-subset",
+        "zero-cost"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "More peaks than the ring can hold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible k",
+      "derivationTrace": "Requirement: no two chosen positions can be circularly adjacent, so k is capped at half the length",
+      "inputExample": "{\"nums\":[1,2,3,4,5,6],\"k\":4}",
+      "description": "With six positions at most three non-adjacent peaks fit on the ring.",
+      "testCriteria": "The solver must report the impossible sentinel rather than a cost.",
+      "patterns": [
+        "circular-subset",
+        "feasibility-bound"
+      ]
+    },
+    {
+      "id": "strat-wrap",
+      "title": "The last and first positions are adjacent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Circular Wrap",
+      "derivationTrace": "Strategy: the adjacency check must wrap from the last index to the first",
+      "inputExample": "{\"nums\":[1,9,1,9,1,9],\"k\":3}",
+      "description": "A selection that uses both ends would be invalid on a ring but valid on a line.",
+      "testCriteria": "The trace must reject any set that uses index 0 and index n-1 together.",
+      "patterns": [
+        "circular-subset",
+        "enumeration-with-pruning"
+      ]
+    },
+    {
+      "id": "strat-half",
+      "title": "Exact half on an even ring",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Half",
+      "derivationTrace": "Strategy: the largest feasible k on an even ring is n divided by two, with alternating positions only",
+      "inputExample": "{\"nums\":[4,1,4,1,4,1],\"k\":3}",
+      "description": "Only the two alternating patterns fit, so the enumeration has very few sets to check.",
+      "testCriteria": "The solver must consider exactly the alternating sets and report the cheaper one.",
+      "patterns": [
+        "circular-subset",
+        "alternating-pattern"
+      ]
+    }
+  ]
+}

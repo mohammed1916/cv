@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem746",
+  "number": "746",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bottom-up dynamic programming",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two steps",
+    "Free start",
+    "Zero cost",
+    "Minimum length"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Only two costs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: the array needs at least two entries",
+      "inputExample": "[3,7]",
+      "description": "Original case: the climber starts on a step and goes straight to the top.",
+      "testCriteria": "The answer must be the smaller cost.",
+      "patterns": [
+        "dp-min-cost",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-choice",
+      "title": "Each step takes the cheaper arrival",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two steps",
+      "derivationTrace": "Strategy: dp[i] keeps the cheaper of the one-step and two-step arrivals",
+      "inputExample": "[1,100,1,1,100,1]",
+      "description": "Original case: an expensive step is avoided by stepping over it.",
+      "testCriteria": "The trace must show the cheaper candidate chosen at each step.",
+      "patterns": [
+        "dp-min-cost",
+        "min-of-two"
+      ]
+    },
+    {
+      "id": "req-free-start",
+      "title": "Free starting steps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Free start",
+      "derivationTrace": "Requirement: the climber may begin on step zero or step one at no cost",
+      "inputExample": "[5,0,5,0]",
+      "description": "Original case: both starting steps can be used without paying.",
+      "testCriteria": "The trace must start both base values at zero.",
+      "patterns": [
+        "dp-min-cost",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "All zero costs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero cost",
+      "derivationTrace": "Requirement: zero costs are allowed",
+      "inputExample": "[0,0,0]",
+      "description": "Original case: every step is free.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "dp-min-cost",
+        "boundary-check"
+      ]
+    }
+  ]
+}

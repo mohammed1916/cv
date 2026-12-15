@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1534",
+  "number": "1534",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Triple loop",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Triples",
+    "Limits",
+    "Boundaries",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "Three equal values form one triple",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Triples",
+      "derivationTrace": "Requirement: the array has at least three values",
+      "inputExample": "{\"arr\":[1,1,1],\"a\":0,\"b\":0,\"c\":0}",
+      "description": "The smallest array has exactly one index triple, and equal values satisfy zero gaps.",
+      "testCriteria": "The visual should show the only triple and count it once.",
+      "patterns": [
+        "triple-enumeration"
+      ]
+    },
+    {
+      "id": "req-zero-limits-distinct",
+      "title": "Zero limits reject distinct values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: each limit is a non-negative integer",
+      "inputExample": "{\"arr\":[0,1,2],\"a\":0,\"b\":0,\"c\":0}",
+      "description": "With every limit at zero, any difference between values is a failure.",
+      "testCriteria": "The answer should be 0.",
+      "patterns": [
+        "triple-enumeration",
+        "limit-check"
+      ]
+    },
+    {
+      "id": "strat-index-order",
+      "title": "Only i less than j less than k counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: loop i < j < k",
+      "inputExample": "{\"arr\":[3,0,3,0],\"a\":3,\"b\":3,\"c\":3}",
+      "description": "The same triple of values can appear in several index orders; the count uses only increasing indices.",
+      "testCriteria": "The visual should show triples in increasing index order and skip reversed ones.",
+      "patterns": [
+        "triple-enumeration",
+        "index-order"
+      ]
+    },
+    {
+      "id": "strat-limit-equal",
+      "title": "Equal to the limit passes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundaries",
+      "derivationTrace": "Strategy: compare each gap with its own limit",
+      "inputExample": "{\"arr\":[2,5,9],\"a\":3,\"b\":4,\"c\":7}",
+      "description": "Each gap equals its limit exactly, and the rule uses less-than-or-equal.",
+      "testCriteria": "The visual should accept the triple and mark each gap as meeting its limit.",
+      "patterns": [
+        "limit-check",
+        "triple-enumeration"
+      ]
+    },
+    {
+      "id": "strat-one-gap-over",
+      "title": "One gap just over fails the triple",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundaries",
+      "derivationTrace": "Strategy: a triple passes only if all three checks pass",
+      "inputExample": "{\"arr\":[2,5,9],\"a\":2,\"b\":4,\"c\":7}",
+      "description": "The first gap is three but the limit is two, so the whole triple is rejected.",
+      "testCriteria": "The answer should be 0 and the failing gap should be highlighted.",
+      "patterns": [
+        "limit-check"
+      ]
+    }
+  ]
+}

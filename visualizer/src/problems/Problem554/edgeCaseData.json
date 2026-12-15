@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem554",
+  "number": "554",
+  "approaches": [
+    { "id": "main", "name": "Count seams in a hash map", "isMain": true }
+  ],
+  "tags": ["Single row", "No seams", "Aligned seams", "Row ends"],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One row gives the seam count directly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: the wall can have one row, so the best shared seam is just that row's seams",
+      "inputExample": "[[1,2,3]]",
+      "description": "With one row, every internal seam is shared by one row, so the best seam crosses no brick.",
+      "testCriteria": "The result is zero, because a line can run along a seam of the only row.",
+      "patterns": ["seam-count", "base-case"]
+    },
+    {
+      "id": "req-no-seams",
+      "title": "Solid rows have no seams",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No seams",
+      "derivationTrace": "Requirement: a row made of one brick has no internal edge, so a line must cross it",
+      "inputExample": "[[4],[4]]",
+      "description": "Two solid rows give no internal seam at all, so every row contributes a crossed brick.",
+      "testCriteria": "The result must equal the number of rows, because no seam is shared.",
+      "patterns": ["seam-count", "hash-count"]
+    },
+    {
+      "id": "req-aligned",
+      "title": "A shared seam reduces crossings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Aligned seams",
+      "derivationTrace": "Requirement: a vertical line through the most common seam crosses the fewest bricks",
+      "inputExample": "[[1,2,1],[2,2],[1,1,2]]",
+      "description": "Rows whose seams line up let one vertical line miss several bricks at once.",
+      "testCriteria": "The solver must choose the seam shared by the most rows, not the seam of any one row.",
+      "patterns": ["seam-count", "hash-count"]
+    },
+    {
+      "id": "strat-main-ends",
+      "title": "Row ends are not seams",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Row ends",
+      "derivationTrace": "Strategy: the seam count skips the position at the end of each row",
+      "inputExample": "[[2,2,2],[1,3,2],[2,1,3]]",
+      "description": "The right edge of every row sits at the same position. Counting it would make every row vote for that edge and hide the real best seam.",
+      "testCriteria": "The end position must not be counted, so the best seam here is the one shared by two rows.",
+      "patterns": ["seam-count", "hash-count"]
+    }
+  ]
+}

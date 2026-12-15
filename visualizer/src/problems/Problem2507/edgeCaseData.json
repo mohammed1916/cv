@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2507",
+  "number": "2507",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prime factor sum until fixed",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prime Input",
+    "Power of Two",
+    "Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-prime",
+      "title": "Prime input is already fixed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prime Input",
+      "derivationTrace": "Requirement: a prime has only itself as a prime factor, so the value stops at once",
+      "inputExample": "{\"n\":7}",
+      "description": "The prime value replaces itself, so the loop must stop immediately.",
+      "testCriteria": "The answer must be seven.",
+      "patterns": [
+        "prime-factor-sum",
+        "fixed-point"
+      ]
+    },
+    {
+      "id": "strat-power-two",
+      "title": "Repeated factors counted with repeats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power of Two",
+      "derivationTrace": "Strategy: factors are summed with repeats, so four becomes two plus two",
+      "inputExample": "{\"n\":4}",
+      "description": "The repeated prime must be counted twice, which tests the multiplicity rule.",
+      "testCriteria": "The answer must be four.",
+      "patterns": [
+        "prime-factor-sum",
+        "multiplicity"
+      ]
+    },
+    {
+      "id": "req-long-chain",
+      "title": "Several replacement steps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chain",
+      "derivationTrace": "Requirement: the value can need several replacements before it settles",
+      "inputExample": "{\"n\":1000}",
+      "description": "Repeated replacement walks through several values before reaching a prime.",
+      "testCriteria": "The answer must be the settled value after all steps.",
+      "patterns": [
+        "prime-factor-sum",
+        "iteration"
+      ]
+    }
+  ]
+}

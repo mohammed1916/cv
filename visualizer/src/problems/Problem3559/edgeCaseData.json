@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3559",
+  "number": "3559",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Climb to the lowest common ancestor and count path edges",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same node",
+    "Single edge",
+    "Long path",
+    "Path through root"
+  ],
+  "cases": [
+    {
+      "id": "req-same",
+      "title": "Query with the same node twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same node",
+      "derivationTrace": "Requirement: a query may repeat a node",
+      "inputExample": "{\"n\":3,\"edges\":[[1,2],[1,3]],\"queries\":[[2,2]]}",
+      "description": "The path has zero edges, so there is nothing to weight.",
+      "testCriteria": "The answer for this query is zero.",
+      "patterns": [
+        "empty-path",
+        "zero-length"
+      ]
+    },
+    {
+      "id": "req-adjacent",
+      "title": "Query on one edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single edge",
+      "derivationTrace": "Requirement: nodes may be adjacent",
+      "inputExample": "{\"n\":2,\"edges\":[[1,2]],\"queries\":[[1,2]]}",
+      "description": "The path has one edge, which admits only one parity-preserving choice.",
+      "testCriteria": "The result follows a one-edge path.",
+      "patterns": [
+        "path-length",
+        "single-edge"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "Query spanning a long chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long path",
+      "derivationTrace": "Requirement: paths may be long",
+      "inputExample": "{\"n\":5,\"edges\":[[1,2],[2,3],[3,4],[4,5]],\"queries\":[[1,5]]}",
+      "description": "The path covers the whole chain, so the edge count is the largest possible.",
+      "testCriteria": "The count reflects every edge on the chain.",
+      "patterns": [
+        "path-length",
+        "lca-climb"
+      ]
+    },
+    {
+      "id": "str-root",
+      "title": "Path passes through the root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Path through root",
+      "derivationTrace": "Strategy: climb both nodes until they meet at the ancestor",
+      "inputExample": "{\"n\":5,\"edges\":[[1,2],[1,3],[3,4],[3,5]],\"queries\":[[2,5]]}",
+      "description": "The two nodes sit on different branches, so the path goes up to a shared ancestor and back down.",
+      "testCriteria": "The edge count includes both climbs before the parity is applied.",
+      "patterns": [
+        "lca-climb",
+        "parent-walk"
+      ]
+    }
+  ]
+}

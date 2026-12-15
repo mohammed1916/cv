@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem430",
+  "number": "430",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive splice",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Child list",
+    "Nested",
+    "Tail"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single node with no child list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a list may have one node and no child, which needs no splicing",
+      "inputExample": "7->null",
+      "description": "Nothing is spliced, so the flattened list is the same one node.",
+      "testCriteria": "Returns one node whose next and previous links are empty.",
+      "patterns": [
+        "flatten-list"
+      ]
+    },
+    {
+      "id": "req-tail-child",
+      "title": "A child list hangs from the last node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tail",
+      "derivationTrace": "Requirement: a child may sit on the final node, so there is no saved next chain to reattach",
+      "inputExample": "1->2->null with child [3->4->null] at 2",
+      "description": "The child list is spliced after the last node, and the tail reconnects to nothing.",
+      "testCriteria": "The flattened order is 1, 2, 3, 4 with the forward and backward links matching.",
+      "patterns": [
+        "flatten-list",
+        "splice-child"
+      ]
+    },
+    {
+      "id": "req-nested",
+      "title": "Child lists inside child lists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested",
+      "derivationTrace": "Requirement: child lists may themselves have child lists, so flattening must recurse",
+      "inputExample": "1->2->3->null with child [4->5->null with child [6->null] at 5] at 2",
+      "description": "Node 6 is two levels down and must be spliced before its parent level is finished.",
+      "testCriteria": "The flattened order is 1, 2, 4, 5, 6, 3 with links consistent in both directions.",
+      "patterns": [
+        "flatten-list",
+        "recursive-splice"
+      ]
+    },
+    {
+      "id": "str-splice-then-reattach",
+      "title": "Splice in the middle, then reconnect the saved tail",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Child list",
+      "derivationTrace": "Strategy: save the next node before splicing, then connect the child tail to it",
+      "inputExample": "1->2->3->null with child [4->null] at 1",
+      "description": "Without saving the next chain, nodes 2 and 3 would be lost after the child 4.",
+      "testCriteria": "The order is 1, 4, 2, 3: the saved chain 2, 3 follows the child tail.",
+      "patterns": [
+        "flatten-list",
+        "splice-child"
+      ]
+    }
+  ]
+}

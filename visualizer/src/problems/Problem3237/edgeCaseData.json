@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3237",
+  "number": "3237",
+  "approaches": [
+    { "id": "main", "name": "Move the activated window to the front", "isMain": true }
+  ],
+  "tags": ["Front Window", "Repeated Activation", "Single Window", "Last Window"],
+  "cases": [
+    {
+      "id": "strat-front-no-change",
+      "title": "Activating the front window changes nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Front Window",
+      "derivationTrace": "Strategy: the activated window is already first, so moving it to the front keeps the order",
+      "inputExample": "{\"windows\":3,\"activations\":[1,1,1]}",
+      "description": "Repeatedly activating the window that starts at the front leaves the switcher order unchanged.",
+      "testCriteria": "The order after each step must remain identical to the starting order.",
+      "patterns": ["move-to-front", "no-op-update"]
+    },
+    {
+      "id": "strat-last-window",
+      "title": "The last window comes forward and the rest keep order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last Window",
+      "derivationTrace": "Strategy: moving the last item to the front must shift the others back without reordering them",
+      "inputExample": "{\"windows\":4,\"activations\":[4,2]}",
+      "description": "Activating the window at the back moves it to the front, then a middle window moves forward.",
+      "testCriteria": "The relative order of the windows not activated must be kept after each move.",
+      "patterns": ["move-to-front", "relative-order"]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Repeated activations of the same non-front window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Activation",
+      "derivationTrace": "Strategy: after the first move the window is at the front, so later moves of it should match the front case",
+      "inputExample": "{\"windows\":5,\"activations\":[3,3,5]}",
+      "description": "The same window is activated twice in a row, so the second activation should do nothing beyond the first.",
+      "testCriteria": "The solver's final order must match one move of 3 followed by one move of 5.",
+      "patterns": ["move-to-front", "idempotent-update"]
+    },
+    {
+      "id": "req-single-window",
+      "title": "One window and no activations",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Window",
+      "derivationTrace": "Requirement: windows can be 1 and activations can be empty",
+      "inputExample": "{\"windows\":1,\"activations\":[]}",
+      "description": "The smallest case has a single window and no moves, so the output is the starting order.",
+      "testCriteria": "The result must be the single window in its starting position.",
+      "patterns": ["move-to-front", "bound-check"]
+    }
+  ]
+}

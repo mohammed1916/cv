@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1588",
+  "number": "1588",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count subarrays containing each element",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Negative values",
+    "Mixed signs",
+    "Even length"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: arr can hold one value",
+      "inputExample": "{\"arr\":[7]}",
+      "description": "The only odd-length subarray is the value itself.",
+      "testCriteria": "The answer must be 7.",
+      "patterns": [
+        "contribution-count"
+      ]
+    },
+    {
+      "id": "req-neg",
+      "title": "All negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: values may be negative",
+      "inputExample": "{\"arr\":[-3,-1,-4]}",
+      "description": "Every contribution is negative, so the total must keep the sign.",
+      "testCriteria": "The answer must match the direct sum of odd-length subarrays.",
+      "patterns": [
+        "contribution-count"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Mixed signs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed signs",
+      "derivationTrace": "Strategy: each element contributes by how many odd-length subarrays contain it",
+      "inputExample": "{\"arr\":[2,-1,4,0,3]}",
+      "description": "Positive and negative contributions partly cancel, so each one is counted separately.",
+      "testCriteria": "The trace must show each element and its count.",
+      "patterns": [
+        "contribution-count",
+        "parity-count"
+      ]
+    },
+    {
+      "id": "str-even",
+      "title": "Even-length array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even length",
+      "derivationTrace": "Strategy: the count depends on the start and end positions",
+      "inputExample": "{\"arr\":[1,2,3,4]}",
+      "description": "Left and right choices both matter, so the count changes at each position.",
+      "testCriteria": "The trace must show the start and end counts for each element.",
+      "patterns": [
+        "contribution-count",
+        "parity-count"
+      ]
+    }
+  ]
+}

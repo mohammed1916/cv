@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1675",
+  "number": "1675",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Even-ize then halve the largest in a max heap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Odd values",
+    "Powers of two",
+    "Heap order"
+  ],
+  "cases": [
+    {
+      "id": "req-all-odd",
+      "title": "Every value starts odd",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd values",
+      "derivationTrace": "Each odd value is doubled once at the start, so all values are even",
+      "inputExample": "{\"nums\":[1,3,5]}",
+      "description": "The initial doubling step applies to every value, so the solver must handle a fully odd array.",
+      "testCriteria": "The answer must reflect the doubled values as the starting range.",
+      "patterns": [
+        "even-normalise",
+        "all-odd"
+      ]
+    },
+    {
+      "id": "req-powers-of-two",
+      "title": "Values that are already powers of two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Powers of two",
+      "derivationTrace": "A value that cannot be halved further stops the loop for that element",
+      "inputExample": "{\"nums\":[4,8]}",
+      "description": "Both values are powers of two after the step, so the halving loop must not keep touching them.",
+      "testCriteria": "The solver must stop once no element can be halved and report the spread between them.",
+      "patterns": [
+        "halving-stop",
+        "power-of-two"
+      ]
+    },
+    {
+      "id": "strat-heap-order",
+      "title": "Largest value must be halved first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heap order",
+      "derivationTrace": "The max heap must return the current largest value, not the first value",
+      "inputExample": "{\"nums\":[10,3,20,7]}",
+      "description": "Mixed magnitudes make the order of halving matter, because halving the wrong value leaves a wider range.",
+      "testCriteria": "The answer must show the largest value being halved at each step and the running minimum updated as values drop.",
+      "patterns": [
+        "max-heap",
+        "halve-largest"
+      ]
+    }
+  ]
+}

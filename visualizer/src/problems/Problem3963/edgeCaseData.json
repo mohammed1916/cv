@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3963",
+  "number": "3963",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mask the grid to one corridor and count right-down paths",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Thin",
+    "Square"
+  ],
+  "cases": [
+    {
+      "id": "req-1x1",
+      "title": "One cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: rows and cols can both be 1, so the top-left cell is also the bottom-right cell",
+      "inputExample": "{\"rows\":1,\"cols\":1}",
+      "description": "The smallest grid has exactly one cell that is open.",
+      "testCriteria": "The grid must be a single open cell with one path.",
+      "patterns": [
+        "path-count-mask"
+      ]
+    },
+    {
+      "id": "req-thin",
+      "title": "Single row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Thin",
+      "derivationTrace": "Requirement: rows can be 1, so the only corridor is the top row",
+      "inputExample": "{\"rows\":1,\"cols\":5}",
+      "description": "Every cell is on the top row, so the path is forced.",
+      "testCriteria": "The grid must have every cell open with exactly one route.",
+      "patterns": [
+        "path-count-mask",
+        "thin-grid"
+      ]
+    },
+    {
+      "id": "str-square",
+      "title": "Square grid corridor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Square",
+      "derivationTrace": "Strategy: opening the top row and right column leaves exactly one right-down route",
+      "inputExample": "{\"rows\":4,\"cols\":4}",
+      "description": "Walls fill everything else, so the count of routes from the top-left is one.",
+      "testCriteria": "The count of routes must be one, and walls must be outside the corridor.",
+      "patterns": [
+        "path-count-mask",
+        "dp-count"
+      ]
+    }
+  ]
+}

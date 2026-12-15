@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3205",
+  "number": "3205",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dynamic programming on best score ending at each index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Index",
+    "Zero Values",
+    "Rising Values"
+  ],
+  "cases": [
+    {
+      "id": "req-single-index",
+      "title": "One index only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Index",
+      "derivationTrace": "Requirement: with one index there are no hops, so the score is zero",
+      "inputExample": "[9]",
+      "description": "There is no hop to score.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": [
+        "dp-best-ending-at",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "req-zero-values",
+      "title": "Every value zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Values",
+      "derivationTrace": "Requirement: a zero value multiplies every hop by zero",
+      "inputExample": "[0,0,0]",
+      "description": "All hop scores vanish.",
+      "testCriteria": "The solver must return zero for all-zero input.",
+      "patterns": [
+        "dp-best-ending-at",
+        "zero-cost-check"
+      ]
+    },
+    {
+      "id": "strat-prefix-best",
+      "title": "Rising values favour a late jump",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rising Values",
+      "derivationTrace": "Strategy: best[j] keeps the largest score that ends at j, so a large final value rewards the longest hop",
+      "inputExample": "[2,1,4,3,6]",
+      "description": "Rising values tests that the solver considers jumping from early indices, not only the previous one.",
+      "testCriteria": "The answer must come from the best earlier index for each position.",
+      "patterns": [
+        "dp-best-ending-at",
+        "max-over-prefix"
+      ]
+    }
+  ]
+}

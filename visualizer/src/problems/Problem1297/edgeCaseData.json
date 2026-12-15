@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1297",
+  "number": "1297",
+  "approaches": [
+    { "id": "main", "name": "Sliding window with a counter", "isMain": true }
+  ],
+  "tags": ["Single letter", "Length bounds", "Overlapping", "Distinct limit"],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "A string of one repeated letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: the string may use one letter only, so every window is the same substring",
+      "inputExample": "{\"s\":\"aaaa\",\"maxLetters\":1,\"minSize\":1,\"maxSize\":4}",
+      "description": "All windows of the chosen length match, so the count of the one substring is the total number of windows.",
+      "testCriteria": "The same substring is counted at each position, and the best count grows by one each time.",
+      "patterns": ["sliding-window", "fixed-length-window", "substring-count"]
+    },
+    {
+      "id": "req-too-short",
+      "title": "The string is shorter than the window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length bounds",
+      "derivationTrace": "Requirement: the string can be shorter than the required length, so no window ever completes",
+      "inputExample": "{\"s\":\"ab\",\"maxLetters\":1,\"minSize\":3,\"maxSize\":3}",
+      "description": "Two letters cannot form a window of length three, so nothing is counted.",
+      "testCriteria": "Every position is skipped as too short, and the best count stays at zero.",
+      "patterns": ["sliding-window", "length-guard"]
+    },
+    {
+      "id": "strat-overlapping-windows",
+      "title": "Overlapping repeats are each counted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlapping",
+      "derivationTrace": "Strategy: windows slide one position at a time, so an occurrence that overlaps another is still a separate count",
+      "inputExample": "{\"s\":\"abcabcabc\",\"maxLetters\":3,\"minSize\":3,\"maxSize\":5}",
+      "description": "The text abc appears at three positions, and each one is counted even though they are close together.",
+      "testCriteria": "The substring abc is counted at every window that equals it, and the best count reflects the total of those windows.",
+      "patterns": ["sliding-window", "substring-count", "overlap"]
+    },
+    {
+      "id": "strat-distinct-limit",
+      "title": "Every window has too many distinct letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct limit",
+      "derivationTrace": "Strategy: a window with more distinct letters than allowed is skipped, even if its text repeats",
+      "inputExample": "{\"s\":\"abcdab\",\"maxLetters\":2,\"minSize\":3,\"maxSize\":3}",
+      "description": "Each length-three window here has three different letters, so the two-letter limit rejects all of them.",
+      "testCriteria": "Each window is marked as having too many distinct letters and skipped, and the best count stays at zero.",
+      "patterns": ["sliding-window", "letter-frequency", "distinct-limit"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem980",
+  "number": "980",
+  "approaches": [
+    { "id": "main", "name": "Backtracking with visited marks", "isMain": true }
+  ],
+  "tags": ["Missed square", "Obstacle block", "Adjacent start and end", "Corridor"],
+  "cases": [
+    {
+      "id": "req-missed",
+      "title": "A walk that skips an empty square does not count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missed square",
+      "derivationTrace": "Requirement: a valid walk must cover every empty square, so a route that ends early is rejected",
+      "inputExample": "{\"grid\":[[1,0],[0,2]]}",
+      "description": "Both routes from the start to the end leave one empty square uncovered, so no walk is complete.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": ["grid-backtracking", "visited-marks", "full-coverage"]
+    },
+    {
+      "id": "strat-obstacle",
+      "title": "An obstacle splits the board",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Obstacle block",
+      "derivationTrace": "Strategy: obstacle cells are never entered, so the backtracking must treat them as walls",
+      "inputExample": "{\"grid\":[[1,0,0],[0,-1,0],[0,0,2]]}",
+      "description": "The centre obstacle forces every route around the edge, which limits the number of complete walks.",
+      "testCriteria": "The answer must match a brute-force count of walks that cover all empty squares and never enter the obstacle.",
+      "patterns": ["grid-backtracking", "visited-marks", "obstacle-walls"]
+    },
+    {
+      "id": "strat-adjacent",
+      "title": "Start and end touch with nothing between",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent start and end",
+      "derivationTrace": "Strategy: with no empty squares, the walk is the single step from start to end",
+      "inputExample": "{\"grid\":[[1,2]]}",
+      "description": "There are no empty squares to cover, so the only walk is the one step between the two cells.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": ["grid-backtracking", "visited-marks"]
+    },
+    {
+      "id": "req-corridor",
+      "title": "A single corridor has one walk",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Corridor",
+      "derivationTrace": "Requirement: the grid may be one row, and then the only moves are left and right",
+      "inputExample": "{\"grid\":[[1,0,0,2]]}",
+      "description": "Each square in the row has at most two neighbours, so the walk is forced.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": ["grid-backtracking", "visited-marks"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1023",
+  "number": "1023",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-pointer subsequence check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact Match",
+    "Uppercase Extra",
+    "Short Query",
+    "Lowercase Gaps"
+  ],
+  "cases": [
+    {
+      "id": "req-exact",
+      "title": "Query equals the pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Match",
+      "derivationTrace": "Requirement: inserting no lowercase letters is allowed, so an identical query must match",
+      "inputExample": "{\"queries\":[\"Pattern\"],\"pattern\":\"Pattern\"}",
+      "description": "Each pattern letter is matched in order and no extra letters remain.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "two-pointer",
+        "exact-match"
+      ]
+    },
+    {
+      "id": "req-extra-upper",
+      "title": "Extra capital letter blocks a match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uppercase Extra",
+      "derivationTrace": "Requirement: an inserted letter must be lowercase, so an extra capital makes the match fail",
+      "inputExample": "{\"queries\":[\"PatternX\"],\"pattern\":\"Pattern\"}",
+      "description": "All pattern letters are found, but the trailing capital cannot be inserted.",
+      "testCriteria": "The answer must be false, and the visual must show the capital letter as the reason.",
+      "patterns": [
+        "two-pointer",
+        "uppercase-reject"
+      ]
+    },
+    {
+      "id": "req-short",
+      "title": "Query shorter than the pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short Query",
+      "derivationTrace": "Requirement: the pointer over the pattern must reach its end, so a short query fails",
+      "inputExample": "{\"queries\":[\"Pat\"],\"pattern\":\"Pattern\"}",
+      "description": "The query runs out before the pattern is finished.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "two-pointer",
+        "pattern-end"
+      ]
+    },
+    {
+      "id": "str-gaps",
+      "title": "Lowercase gaps between matched letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lowercase Gaps",
+      "derivationTrace": "Strategy: the pattern pointer advances on a match and skips lowercase letters that are not needed",
+      "inputExample": "{\"queries\":[\"BrowserHeaderLoad\"],\"pattern\":\"BHL\"}",
+      "description": "Each capital in the pattern is found in order, with lowercase letters between them.",
+      "testCriteria": "The visual must advance the pattern pointer on each match and leave the lowercase letters unmatched.",
+      "patterns": [
+        "two-pointer",
+        "subsequence-match"
+      ]
+    }
+  ]
+}

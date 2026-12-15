@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1722",
+  "number": "1722",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group positions by swaps, count unmatched",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No swaps",
+    "Transitive groups",
+    "Repeated values",
+    "Identical"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "No allowed swaps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No swaps",
+      "derivationTrace": "Requirement: with no allowed swaps every position is its own group, so the distance is plain Hamming distance",
+      "inputExample": "{\"source\":[1,2,3],\"target\":[1,3,2],\"allowedSwaps\":[]}",
+      "description": "Each position stands alone, so mismatches count directly.",
+      "testCriteria": "The distance must be the number of positions where source and target differ.",
+      "patterns": [
+        "union-find",
+        "hamming-count"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Chain of swaps joins three positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Transitive groups",
+      "derivationTrace": "Strategy: swaps a to b and b to c join all three positions into one group even without a direct a to c swap",
+      "inputExample": "{\"source\":[1,2,3],\"target\":[3,1,2],\"allowedSwaps\":[[0,1],[1,2]]}",
+      "description": "The chain links every position, so the group can be rearranged freely.",
+      "testCriteria": "The distance must reach zero because the group values can be permuted into the target.",
+      "patterns": [
+        "union-find",
+        "transitive-groups"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Repeated values inside a group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Strategy: the group match must use value counts, so a repeated value is matched only as often as it appears",
+      "inputExample": "{\"source\":[1,1,2],\"target\":[1,2,2],\"allowedSwaps\":[[0,1]]}",
+      "description": "The group {0,1} holds two ones, and the target needs only one of them there.",
+      "testCriteria": "The distance must count the unmatched entry once, not twice.",
+      "patterns": [
+        "union-find",
+        "multiset-match"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Source already equals target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical",
+      "derivationTrace": "Requirement: when the two arrays match the distance is zero whatever the swaps are",
+      "inputExample": "{\"source\":[4,5,6],\"target\":[4,5,6],\"allowedSwaps\":[[0,2]]}",
+      "description": "Nothing needs to move, so the result is zero.",
+      "testCriteria": "The solver must report that nothing needs to move, so the distance is the baseline value for this input.",
+      "patterns": [
+        "union-find",
+        "identity-check"
+      ]
+    }
+  ]
+}

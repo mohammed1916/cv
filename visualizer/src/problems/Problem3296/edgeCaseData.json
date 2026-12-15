@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3296",
+  "number": "3296",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on total time",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single worker",
+    "Equal workers",
+    "Mixed speeds"
+  ],
+  "cases": [
+    {
+      "id": "req-height-one",
+      "title": "Mountain of height 1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single worker",
+      "derivationTrace": "One layer costs one worker time, and the fastest worker should be chosen",
+      "inputExample": "{\"mountainHeight\":1,\"workerTimes\":[5,3]}",
+      "description": "The minimum is a single worker time, which checks the lower end of the search range.",
+      "testCriteria": "The answer equals the smallest worker time.",
+      "patterns": [
+        "binary-search-answer",
+        "triangular-cost"
+      ]
+    },
+    {
+      "id": "req-one-worker",
+      "title": "One worker on a tall mountain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single worker",
+      "derivationTrace": "With one worker, every layer count is forced by the triangular cost",
+      "inputExample": "{\"mountainHeight\":12,\"workerTimes\":[8]}",
+      "description": "The triangular cost of removing x layers is tested at its largest allowed height.",
+      "testCriteria": "The answer follows the triangular cost formula for one worker.",
+      "patterns": [
+        "triangular-cost",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "strat-mixed-speeds",
+      "title": "Fast and slow workers with unequal shares",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed speeds",
+      "derivationTrace": "The probe must split layers across workers of different speeds",
+      "inputExample": "{\"mountainHeight\":7,\"workerTimes\":[1,8,8,3]}",
+      "description": "A slow worker can still contribute layers, so the probe must sum each worker's capacity.",
+      "testCriteria": "The search lands on the smallest time at which the total layer count reaches the height.",
+      "patterns": [
+        "binary-search-answer",
+        "capacity-sum"
+      ]
+    },
+    {
+      "id": "strat-equal-workers",
+      "title": "Several identical workers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal workers",
+      "derivationTrace": "Identical workers should split the work evenly, and the search should not drift",
+      "inputExample": "{\"mountainHeight\":10,\"workerTimes\":[2,2,2,2]}",
+      "description": "Equal capacities give many ties in the probe.",
+      "testCriteria": "The answer is the same whichever identical worker takes the extra layer.",
+      "patterns": [
+        "binary-search-answer",
+        "capacity-sum"
+      ]
+    }
+  ]
+}

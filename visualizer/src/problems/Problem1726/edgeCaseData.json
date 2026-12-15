@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1726",
+  "number": "1726",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count equal-product pairs of pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Equal products",
+    "No match",
+    "Triple group"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One number gives no pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a pair needs two different numbers, so one value cannot form a tuple",
+      "inputExample": "[7]",
+      "description": "A single value cannot form any pair of distinct positions.",
+      "testCriteria": "The solver must report no tuples, since a single value has no pair.",
+      "patterns": [
+        "pair-products",
+        "combinations"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "All products differ",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No match",
+      "derivationTrace": "Strategy: when every product is unique, no two pairs can match",
+      "inputExample": "[2,3,5]",
+      "description": "The three products are all different, so no tuple exists.",
+      "testCriteria": "The solver must report no tuples because every product is unique.",
+      "patterns": [
+        "pair-products",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Two pairs share a product",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal products",
+      "derivationTrace": "Strategy: two pairs with equal products give eight ordered tuples",
+      "inputExample": "[2,3,4,6]",
+      "description": "Two and six, and three and four, both multiply to twelve.",
+      "testCriteria": "The check is that each ordered arrangement of the two equal-product pairs is counted, giving the eight-fold multiplier.",
+      "patterns": [
+        "pair-products",
+        "tuple-multiplier"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Three pairs share a product",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Triple group",
+      "derivationTrace": "Strategy: a product shared by three pairs contributes the combination count of those pairs",
+      "inputExample": "[1,2,3,4,6,12]",
+      "description": "Three different pairs all multiply to twelve, so the count must combine all of them.",
+      "testCriteria": "The check is that the three pair combinations are each multiplied by the eight-fold factor.",
+      "patterns": [
+        "pair-products",
+        "combinations"
+      ]
+    }
+  ]
+}

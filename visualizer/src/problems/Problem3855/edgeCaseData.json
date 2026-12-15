@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3855",
+  "number": "3855",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit-position closed form",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single digit",
+    "Zero digit",
+    "Full range",
+    "Large k"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit-1",
+      "title": "A range holding one digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: l equals r, so every position has exactly one digit choice",
+      "inputExample": "{\"l\":7,\"r\":7,\"k\":1}",
+      "description": "With one allowed digit, the sum is that digit alone, which checks the closed form at its smallest size.",
+      "testCriteria": "The trace shows the digit count as one and the digit sum equal to that digit.",
+      "patterns": [
+        "closed-form",
+        "digit-counting"
+      ]
+    },
+    {
+      "id": "str-zero-digit-2",
+      "title": "Only the zero digit is allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero digit",
+      "derivationTrace": "Strategy: digit sum times way count is zero when every digit is zero",
+      "inputExample": "{\"l\":0,\"r\":0,\"k\":5}",
+      "description": "With only zero allowed, every number contributes nothing, so the closed form must return zero.",
+      "testCriteria": "The trace shows the digit sum as zero and the final result as zero.",
+      "patterns": [
+        "closed-form",
+        "digit-counting"
+      ]
+    },
+    {
+      "id": "req-full-range-3",
+      "title": "Every digit allowed with k of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full range",
+      "derivationTrace": "Requirement: k equals one, so the count is just the digit sum",
+      "inputExample": "{\"l\":0,\"r\":9,\"k\":1}",
+      "description": "The full digit range with a single position is the smallest nontrivial case of the place-value formula.",
+      "testCriteria": "The trace shows the place-value total as one and the result equal to the digit sum.",
+      "patterns": [
+        "closed-form",
+        "digit-counting"
+      ]
+    },
+    {
+      "id": "req-large-k-4",
+      "title": "The maximum k needs modular reduction",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large k",
+      "derivationTrace": "Requirement: k can be 60, so the powers exceed the modulus and must be reduced",
+      "inputExample": "{\"l\":0,\"r\":9,\"k\":60}",
+      "description": "With sixty positions the raw powers grow far past the modulus, so every multiplication must reduce modulo the prime.",
+      "testCriteria": "The trace shows each intermediate value reduced modulo 1000000007.",
+      "patterns": [
+        "closed-form",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem115",
+  "number": "115",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-dimensional prefix DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Base",
+    "Bounds",
+    "Counting"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Equal strings have one way",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base",
+      "derivationTrace": "Constraint: both strings may have the same content",
+      "inputExample": "{\"s\":\"abc\",\"t\":\"abc\"}",
+      "description": "Only one subsequence of s equals t, so the count is 1.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "base-case",
+        "dp-2d-table"
+      ]
+    },
+    {
+      "id": "req-too-long",
+      "title": "A longer target has zero ways",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Constraint: t can be longer than s",
+      "inputExample": "{\"s\":\"ab\",\"t\":\"abc\"}",
+      "description": "No subsequence of s can spell a longer string.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "impossible-state",
+        "dp-2d-table"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Repeated letters create many ways",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Counting",
+      "derivationTrace": "dp[i][j] adds the skip transition and the match transition when characters are equal",
+      "inputExample": "{\"s\":\"aaaa\",\"t\":\"aa\"}",
+      "description": "Every pair of positions with equal letters is a separate way.",
+      "testCriteria": "The answer is 6.",
+      "patterns": [
+        "dp-2d-table",
+        "skip-or-match"
+      ]
+    },
+    {
+      "id": "req-length-limit",
+      "title": "Long strings need the visual limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Visual limit: each string has at most 30 characters in this trace",
+      "inputExample": "{\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"t\":\"a\"}",
+      "description": "The trace only supports up to 30 characters per string, so the input must be checked before the table is built.",
+      "testCriteria": "Inputs longer than 30 characters are rejected with a limit message.",
+      "patterns": [
+        "input-validation"
+      ]
+    }
+  ]
+}

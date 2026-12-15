@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1707",
+  "number": "1707",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary trie with minimum per node",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Limit below all",
+    "Single value",
+    "Zero values",
+    "Equal limit",
+    "Max bit pattern"
+  ],
+  "cases": [
+    {
+      "id": "req-limit-below",
+      "title": "Every value exceeds the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit below all",
+      "derivationTrace": "Requirement: every value exceeds the limit",
+      "inputExample": "{\"nums\":[3,7,12],\"queries\":[[5,2]]}",
+      "description": "When no value is at most the limit, the query has no valid answer.",
+      "testCriteria": "The answer must be minus one and the trace must show the root minimum failing the limit.",
+      "patterns": [
+        "trie-min-prune"
+      ]
+    },
+    {
+      "id": "strategy-bit-pattern",
+      "title": "Best bits chosen with a limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Max bit pattern",
+      "derivationTrace": "Strategy: best bits chosen with a limit",
+      "inputExample": "{\"nums\":[0,8,15],\"queries\":[[7,8],[7,20]]}",
+      "description": "At each bit the trie prefers the opposite bit only when a branch still has a value under the limit.",
+      "testCriteria": "The trace must show each bit decision and the branch skipped because its minimum exceeds the limit.",
+      "patterns": [
+        "bitwise-trie",
+        "trie-min-prune"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "One value in the array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: one value in the array",
+      "inputExample": "{\"nums\":[9],\"queries\":[[9,9]]}",
+      "description": "With one value, the only possible answer is that value xor the query.",
+      "testCriteria": "The answer must equal the single value xor the query, and the trace must show one path.",
+      "patterns": [
+        "bitwise-trie"
+      ]
+    },
+    {
+      "id": "strategy-equal-limit",
+      "title": "Element equal to the limit is allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal limit",
+      "derivationTrace": "Strategy: element equal to the limit is allowed",
+      "inputExample": "{\"nums\":[4,12,16],\"queries\":[[4,12],[30,16]]}",
+      "description": "The limit is inclusive, so an element equal to the limit must stay usable, which checks the comparison.",
+      "testCriteria": "The trace must show an element exactly at the limit being accepted.",
+      "patterns": [
+        "trie-min-prune"
+      ]
+    },
+    {
+      "id": "req-zero-values",
+      "title": "Zeros and a zero limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero values",
+      "derivationTrace": "Requirement: zeros and a zero limit",
+      "inputExample": "{\"nums\":[0,0],\"queries\":[[0,0],[3,0]]}",
+      "description": "Zero values test the smallest bit patterns and a zero limit, where only zero values qualify.",
+      "testCriteria": "The visual must show only zero values as candidates.",
+      "patterns": [
+        "bitwise-trie"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1175",
+  "number": "1175",
+  "approaches": [
+    { "id": "main", "name": "Count primes then factorials", "isMain": true }
+  ],
+  "tags": ["Small n", "Modulus", "Prime Positions"],
+  "cases": [
+    {
+      "id": "req-n-one",
+      "title": "No primes at n equal one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small n",
+      "derivationTrace": "Requirement: 1 is not prime, so the prime count is zero and the arrangement count is the factorial of the non-prime count",
+      "inputExample": "1",
+      "description": "The smallest range has no prime values, so only the non-prime factor is left.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["prime-sieve", "factorial-product"]
+    },
+    {
+      "id": "req-two-prime",
+      "title": "The smallest prime",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small n",
+      "derivationTrace": "Requirement: 2 is prime, so the first position must hold a prime value",
+      "inputExample": "2",
+      "description": "With n equal two there is one prime and no non-primes, so the prime must sit at position two and the product is 1! times 0!.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["prime-sieve", "factorial-product"]
+    },
+    {
+      "id": "strat-modulus-product",
+      "title": "Large n must be reduced at every multiplication",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulus",
+      "derivationTrace": "Strategy: multiply the two factorials under the modulus and reduce after each step to avoid overflow",
+      "inputExample": "100",
+      "description": "Large n creates huge intermediate products, so the modulus must be applied during the multiplication.",
+      "testCriteria": "The answer is the product of the two factorials modulo 1000000007, with no overflow.",
+      "patterns": ["modular-arithmetic", "prime-sieve"]
+    }
+  ]
+}

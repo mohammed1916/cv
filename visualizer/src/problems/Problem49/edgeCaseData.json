@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem49",
+  "number": "49",
+  "approaches": [
+    { "id": "main", "name": "Sorted-letter key", "isMain": true }
+  ],
+  "tags": ["Empty Word", "Repeats", "Anagrams"],
+  "cases": [
+    {
+      "id": "req-empty-word",
+      "title": "An empty word forms its own group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Word",
+      "derivationTrace": "Requirement: words may have length zero, so the empty key must be a valid map key",
+      "inputExample": "[\"\", \"a\"]",
+      "description": "The empty word has an empty sorted key. It must not merge with any non-empty word.",
+      "testCriteria": "Two groups are returned: one holding the empty word and one holding the single letter.",
+      "patterns": ["hash-map-grouping", "sorted-letter-key"]
+    },
+    {
+      "id": "req-no-anagrams",
+      "title": "Words with different letter sets stay apart",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Anagrams",
+      "derivationTrace": "Requirement: groups are only formed by anagrams, so unrelated words must each get a group",
+      "inputExample": "[\"abc\", \"def\", \"ghi\"]",
+      "description": "No two words share a sorted key, so every word ends up alone in its own group.",
+      "testCriteria": "Three single-word groups, in the input order.",
+      "patterns": ["hash-map-grouping", "sorted-letter-key"]
+    },
+    {
+      "id": "strat-letter-collisions",
+      "title": "Shuffled spellings collide on one key",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Anagrams",
+      "derivationTrace": "Sorting the letters maps every permutation of a word to one key, so the map must join all of them",
+      "inputExample": "[\"listen\", \"google\", \"silent\", \"enlist\", \"gogole\"]",
+      "description": "Several arrangements of the same letters must land in one group, while a word with different letters stays separate.",
+      "testCriteria": "The four arrangements of the same letters appear together in one group, and the other word forms its own group.",
+      "patterns": ["hash-map-grouping", "sorted-letter-key"]
+    },
+    {
+      "id": "strat-letter-counts",
+      "title": "Counts matter, not just which letters appear",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "A key built from distinct letters would merge words with different letter counts, so the key must keep every copy",
+      "inputExample": "[\"aa\", \"a\", \"aa\"]",
+      "description": "The word with one a has a different key from the words with two a letters, even though both use only the letter a.",
+      "testCriteria": "The two identical words share one group, and the single-letter word stays in its own group.",
+      "patterns": ["hash-map-grouping", "sorted-letter-key"]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3502",
+  "number": "3502",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running minimum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single position",
+    "Rising costs",
+    "Falling costs",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single position",
+      "derivationTrace": "Requirement: with one position the only reachable cost is its own cost",
+      "inputExample": "{\"cost\":[4]}",
+      "description": "The running minimum of one value is that value, so the output is one number.",
+      "testCriteria": "The solver should return the single cost.",
+      "patterns": [
+        "running-min"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Equal costs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal values must not change the running minimum",
+      "inputExample": "{\"cost\":[3,3,3]}",
+      "description": "Ties test that the minimum does not drift when no smaller value appears.",
+      "testCriteria": "The solver should show the same minimum for every position.",
+      "patterns": [
+        "running-min"
+      ]
+    },
+    {
+      "id": "str-fall",
+      "title": "Costs fall to the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Falling costs",
+      "derivationTrace": "Strategy: each position takes the cheapest value seen so far, so falling costs update every step",
+      "inputExample": "{\"cost\":[9,6,4,1]}",
+      "description": "Each new value is smaller than the last, so the running minimum changes at every position.",
+      "testCriteria": "The solver should show the minimum updating each step.",
+      "patterns": [
+        "running-min",
+        "prefix-minimum"
+      ]
+    },
+    {
+      "id": "str-rise",
+      "title": "Costs rise after a low point",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rising costs",
+      "derivationTrace": "Strategy: once a low value appears, later higher values keep the same minimum",
+      "inputExample": "{\"cost\":[2,5,3,7,1,8]}",
+      "description": "A dip followed by rises checks that the minimum is held, not recomputed from the current value.",
+      "testCriteria": "The solver should hold the minimum after the dip.",
+      "patterns": [
+        "running-min",
+        "prefix-minimum"
+      ]
+    }
+  ]
+}

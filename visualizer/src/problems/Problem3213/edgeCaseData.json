@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3213",
+  "number": "3213",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Forward minimum-cost DP over prefixes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unreachable",
+    "Reuse",
+    "Choice",
+    "Skip"
+  ],
+  "cases": [
+    {
+      "id": "req-unreachable",
+      "title": "A missing letter makes the answer -1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: if no word set covers a letter, the target cannot be built",
+      "inputExample": "{\"target\":\"abc\",\"words\":[\"ab\"],\"costs\":[1]}",
+      "description": "The c can never be produced, so the function must return the sentinel.",
+      "testCriteria": "The final best value should stay infinite and the result should be -1.",
+      "patterns": [
+        "forward-dp",
+        "unreachable-sentinel"
+      ]
+    },
+    {
+      "id": "req-reuse",
+      "title": "Words can repeat",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reuse",
+      "derivationTrace": "Requirement: a word may be used any number of times",
+      "inputExample": "{\"target\":\"aaaa\",\"words\":[\"a\"],\"costs\":[3]}",
+      "description": "Four uses of the cheap word each add its cost, so the cost is 12.",
+      "testCriteria": "The best value should grow by 3 at each position.",
+      "patterns": [
+        "forward-dp"
+      ]
+    },
+    {
+      "id": "str-two-short",
+      "title": "Two cheap words beat one long word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Choice",
+      "derivationTrace": "Strategy: compare the long word with a two-step split at each prefix",
+      "inputExample": "{\"target\":\"xyz\",\"words\":[\"xy\",\"yz\",\"xyz\"],\"costs\":[2,2,5]}",
+      "description": "Splitting costs 4 while the long word costs 5, so the DP must prefer the split.",
+      "testCriteria": "The best cost after position 3 should keep the smaller value found through the two short words.",
+      "patterns": [
+        "forward-dp",
+        "min-choice"
+      ]
+    },
+    {
+      "id": "req-skip-dead-prefix",
+      "title": "Dead prefixes are skipped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Skip",
+      "derivationTrace": "Requirement: a prefix that cannot be reached should not update later prefixes",
+      "inputExample": "{\"target\":\"bab\",\"words\":[\"ba\"],\"costs\":[1]}",
+      "description": "Position 0 can reach index 2, but index 1 is never reached, so it must be skipped.",
+      "testCriteria": "The skip frame should appear for the unreachable position and the result should be -1.",
+      "patterns": [
+        "forward-dp",
+        "unreachable-sentinel"
+      ]
+    }
+  ]
+}

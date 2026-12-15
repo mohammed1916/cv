@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem760",
+  "number": "760",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Map each value to its positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Single",
+    "Negative"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a single element still needs its index in the second list",
+      "inputExample": "[[5],[5]]",
+      "description": "Both lists hold one value at the same place.",
+      "testCriteria": "The mapping is [0].",
+      "patterns": [
+        "hash-index-map"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: repeated values must each receive a distinct index",
+      "inputExample": "[[1,1],[1,1]]",
+      "description": "Two copies of one value must map to two different positions.",
+      "testCriteria": "The mapping contains 0 and 1 without repeating an index.",
+      "patterns": [
+        "hash-index-map"
+      ]
+    },
+    {
+      "id": "str-main-occurrence-order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: a value's positions are consumed in order, so the first occurrence is used first",
+      "inputExample": "[[2,2,3],[3,2,2]]",
+      "description": "The value 2 appears twice in the second list, and the first request must take the earlier position.",
+      "testCriteria": "The mapping uses the earlier index of 2 before the later one.",
+      "patterns": [
+        "hash-index-map"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: values can be negative, so the map must not assume non-negative keys",
+      "inputExample": "[[-1,0],[0,-1]]",
+      "description": "Negative values are looked up the same way as positive values.",
+      "testCriteria": "The mapping is correct for negative keys.",
+      "patterns": [
+        "hash-index-map"
+      ]
+    }
+  ]
+}

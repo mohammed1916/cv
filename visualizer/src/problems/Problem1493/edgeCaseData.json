@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1493",
+  "number": "1493",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with one zero allowed",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All ones",
+    "All zeros",
+    "Two zeros",
+    "Alternating"
+  ],
+  "cases": [
+    {
+      "id": "req-ones",
+      "title": "No zero forces one deletion",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All ones",
+      "derivationTrace": "Requirement: one element must be deleted even when there is no zero",
+      "inputExample": "{\"nums\":[1,1,1,1]}",
+      "description": "The deletion must remove a 1, so the longest run is one shorter than the array.",
+      "testCriteria": "The answer is the array length minus one.",
+      "patterns": [
+        "sliding-window",
+        "one-deletion"
+      ]
+    },
+    {
+      "id": "req-zeros",
+      "title": "Only zeros leave nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All zeros",
+      "derivationTrace": "Requirement: the window cannot contain any 1s to count",
+      "inputExample": "{\"nums\":[0,0]}",
+      "description": "Deleting one zero leaves a single zero, which has no 1s.",
+      "testCriteria": "Returns 0.",
+      "patterns": [
+        "sliding-window",
+        "empty-window"
+      ]
+    },
+    {
+      "id": "str-two",
+      "title": "Window must shrink past a second zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two zeros",
+      "derivationTrace": "The window expands past the first zero and contracts when the second one enters",
+      "inputExample": "{\"nums\":[0,1,1,0,1,1,1]}",
+      "description": "Two zeros bound the best window; deleting the one inside it gives the longest run.",
+      "testCriteria": "The reported length is the longest window with at most one zero, minus one.",
+      "patterns": [
+        "sliding-window",
+        "zero-budget"
+      ]
+    },
+    {
+      "id": "str-alt",
+      "title": "Alternating values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Each zero splits the array, so the window keeps resetting between zeros",
+      "inputExample": "{\"nums\":[1,0,1,0,1]}",
+      "description": "Every zero breaks a run, and the best run straddles one zero.",
+      "testCriteria": "The answer is the best run length across the two zeros, not the total number of ones.",
+      "patterns": [
+        "sliding-window",
+        "zero-budget"
+      ]
+    }
+  ]
+}

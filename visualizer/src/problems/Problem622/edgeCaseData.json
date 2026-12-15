@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem622",
+  "number": "622",
+  "approaches": [
+    { "id": "main", "name": "Ring buffer with head and size", "isMain": true }
+  ],
+  "tags": ["Full queue", "Empty queue", "Wraparound", "Value limits"],
+  "cases": [
+    {
+      "id": "req-single-slot",
+      "title": "A one-slot ring is full after one enqueue",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full queue",
+      "derivationTrace": "Requirement: capacity k can be 1, so the first enqueue must make the queue full",
+      "inputExample": "{\"k\":1,\"ops\":[[\"enQueue\",8],[\"isFull\"],[\"enQueue\",3],[\"Rear\"]]}",
+      "description": "The second enqueue must be rejected because the single slot is taken.",
+      "testCriteria": "The rejected enqueue reports false and Rear still returns 8.",
+      "patterns": ["ring-buffer", "boundary-size"]
+    },
+    {
+      "id": "strat-wraparound",
+      "title": "Tail wraps past the end of the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wraparound",
+      "derivationTrace": "Strategy: the tail is (head + size) mod k, so after dequeues the new values must wrap to the start",
+      "inputExample": "{\"k\":4,\"ops\":[[\"enQueue\",7],[\"enQueue\",3],[\"enQueue\",9],[\"deQueue\"],[\"enQueue\",5],[\"enQueue\",2],[\"Front\"],[\"Rear\"]]}",
+      "description": "After one dequeue, later enqueues reuse the freed front slot and continue past the array's end.",
+      "testCriteria": "Front returns 3 and Rear returns 2, so the wrap is correct.",
+      "patterns": ["ring-buffer", "modular-index"]
+    },
+    {
+      "id": "strat-drain-empty",
+      "title": "Draining the queue makes empty reads safe",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty queue",
+      "derivationTrace": "Strategy: size reaches zero after the last dequeue, and reads on an empty queue must use the empty branch",
+      "inputExample": "{\"k\":3,\"ops\":[[\"enQueue\",6],[\"deQueue\"],[\"deQueue\"],[\"isEmpty\"],[\"Front\"]]}",
+      "description": "The second dequeue fails on an empty queue, and the following reads must report emptiness.",
+      "testCriteria": "The second dequeue returns false, isEmpty returns true, and Front returns -1.",
+      "patterns": ["ring-buffer", "empty-check"]
+    },
+    {
+      "id": "strat-value-limits",
+      "title": "Extreme values are stored unchanged",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Value limits",
+      "derivationTrace": "Strategy: the buffer stores raw values, so both ends of the allowed range must round-trip",
+      "inputExample": "{\"k\":2,\"ops\":[[\"enQueue\",-1000],[\"enQueue\",999],[\"Rear\"],[\"Front\"],[\"isFull\"]]}",
+      "description": "The smallest and a near-largest value are stored and read back without any change.",
+      "testCriteria": "Rear returns 999, Front returns -1000, and the queue reports full.",
+      "patterns": ["ring-buffer", "value-round-trip"]
+    }
+  ]
+}

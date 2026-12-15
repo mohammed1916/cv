@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem127",
+  "number": "127",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bucketed BFS layers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Reachability",
+    "Start",
+    "Buckets",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-unreachable",
+      "title": "An unreachable end gives zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reachability",
+      "derivationTrace": "Requirement: return 0 when no transformation sequence exists",
+      "inputExample": "{\"beginWord\":\"cat\",\"endWord\":\"dog\",\"wordList\":[\"cot\"]}",
+      "description": "The end word is not reached through allowed one-letter changes.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "unreachable",
+        "bfs-layers"
+      ]
+    },
+    {
+      "id": "req-start-in-list",
+      "title": "The start word does not need to be in the list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start",
+      "derivationTrace": "Requirement: beginWord is not required to be in wordList",
+      "inputExample": "{\"beginWord\":\"cat\",\"endWord\":\"cot\",\"wordList\":[\"cot\"]}",
+      "description": "The start word is added to the search, so a single change to the end word is enough.",
+      "testCriteria": "The answer is 2.",
+      "patterns": [
+        "start-not-in-list",
+        "bfs-layers"
+      ]
+    },
+    {
+      "id": "strat-buckets",
+      "title": "Wildcard buckets find neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Buckets",
+      "derivationTrace": "Words that share a wildcard pattern such as d*t are linked through a bucket map",
+      "inputExample": "{\"beginWord\":\"map\",\"endWord\":\"pin\",\"wordList\":[\"mip\",\"pip\",\"pin\",\"pop\"]}",
+      "description": "Bucket lookups avoid comparing every word with every other word.",
+      "testCriteria": "The shortest chain has 4 words, so the answer is 4.",
+      "patterns": [
+        "bucket-neighbours",
+        "bfs-layers"
+      ]
+    },
+    {
+      "id": "req-set-size",
+      "title": "Words must be distinct and short",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Constraint: at most 10 distinct words of 1 to 4 letters in this trace",
+      "inputExample": "{\"beginWord\":\"ab\",\"endWord\":\"ac\",\"wordList\":[\"ac\",\"ac\"]}",
+      "description": "Repeated words break the distinct-word contract.",
+      "testCriteria": "The parser rejects the duplicate word.",
+      "patterns": [
+        "input-validation"
+      ]
+    }
+  ]
+}

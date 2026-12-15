@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem158",
+  "number": "158",
+  "approaches": [
+    { "id": "main", "name": "Cache the leftovers of read4", "isMain": true }
+  ],
+  "tags": ["Leftovers", "Zero Call", "End of File", "Cache"],
+  "cases": [
+    {
+      "id": "req-leftover-reuse",
+      "title": "A later call uses characters left from an earlier chunk",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leftovers",
+      "derivationTrace": "Requirement: read may be called repeatedly, so characters from a four-char chunk must survive between calls",
+      "inputExample": "{\"file\":\"abcdefg\",\"calls\":[1,2,4]}",
+      "description": "The first call takes one character from a four-character chunk, so the next call must start with the three that remain.",
+      "testCriteria": "The three calls return \"a\", then \"bc\", then \"defg\".",
+      "patterns": ["leftover-cache"]
+    },
+    {
+      "id": "req-zero-call",
+      "title": "A call asking for zero characters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Call",
+      "derivationTrace": "Requirement: each call can request zero characters, which must not consume the cache",
+      "inputExample": "{\"file\":\"abcd\",\"calls\":[0,4]}",
+      "description": "A zero request must return nothing and leave the cached chunk untouched for the next call.",
+      "testCriteria": "The first call returns an empty string and the second returns \"abcd\".",
+      "patterns": ["leftover-cache"]
+    },
+    {
+      "id": "req-end-mid-run",
+      "title": "The file ends partway through the calls",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "End of File",
+      "derivationTrace": "Requirement: a call can ask for more than what remains, so the answer must stop at the file end",
+      "inputExample": "{\"file\":\"xyz\",\"calls\":[2,5]}",
+      "description": "After the first call, only one character remains, so the second call must return it and stop.",
+      "testCriteria": "The first call returns \"xy\" and the second returns \"z\".",
+      "patterns": ["leftover-cache", "end-of-file"]
+    },
+    {
+      "id": "str-repeated-small-calls",
+      "title": "Repeated calls drain the cache in pieces",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cache",
+      "derivationTrace": "Strategy: each call drains the cache first, and reads a new chunk only when the cache is empty",
+      "inputExample": "{\"file\":\"cachedrun\",\"calls\":[3,3,3,3]}",
+      "description": "Four calls of three characters need more than two read4 chunks, and each chunk must be split across calls.",
+      "testCriteria": "The four results concatenate to the nine characters of the file, and the final call returns a short or empty string once the file is exhausted.",
+      "patterns": ["leftover-cache"]
+    }
+  ]
+}

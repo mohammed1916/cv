@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem764",
+  "number": "764",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Expand arms from each centre",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty grid",
+    "All mines",
+    "Centre mine",
+    "Mines"
+  ],
+  "cases": [
+    {
+      "id": "req-no-mines",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty grid",
+      "derivationTrace": "Requirement: with no mines the best plus is limited only by the grid edge",
+      "inputExample": "[3,[]]",
+      "description": "Every cell is available, so the centre order is the largest that fits.",
+      "testCriteria": "The result is 2 for the centre cell of the 3 by 3 grid.",
+      "patterns": [
+        "grid-expansion"
+      ]
+    },
+    {
+      "id": "req-all-mined",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All mines",
+      "derivationTrace": "Requirement: when every cell is a mine no plus can exist",
+      "inputExample": "[1,[[0,0]]]",
+      "description": "The only cell is blocked, so no centre is available.",
+      "testCriteria": "The result is 0.",
+      "patterns": [
+        "grid-expansion"
+      ]
+    },
+    {
+      "id": "str-main-centre-mine",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Centre mine",
+      "derivationTrace": "Strategy: a mine at the centre removes that cell as a candidate, so neighbours are considered",
+      "inputExample": "[5,[[2,2]]]",
+      "description": "The centre is blocked and the best order must come from another cell.",
+      "testCriteria": "The result is the order of a cell next to the mine.",
+      "patterns": [
+        "grid-expansion"
+      ]
+    },
+    {
+      "id": "str-main-arm-stop",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mines",
+      "derivationTrace": "Strategy: an arm stops at the first mine in one direction, limiting the whole plus",
+      "inputExample": "[4,[[1,1]]]",
+      "description": "A single mine on one arm shortens the plus even when the other arms are free.",
+      "testCriteria": "The order equals the shortest arm reach from the chosen centre.",
+      "patterns": [
+        "grid-expansion",
+        "early-stop"
+      ]
+    }
+  ]
+}

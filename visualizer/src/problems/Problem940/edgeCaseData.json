@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem940",
+  "number": "940",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Distinct subsequence count by ending-letter replacement",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeated letter",
+    "Distinct letters",
+    "Alternating repeats"
+  ],
+  "cases": [
+    {
+      "id": "str-replace",
+      "title": "A repeated letter replaces its old ending contribution",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letter",
+      "derivationTrace": "Appending the letter again replaces the earlier count for that letter rather than adding it.",
+      "inputExample": "\"aa\"",
+      "description": "Shows the ending-letter total being overwritten.",
+      "testCriteria": "Result counts one distinct subsequence per length.",
+      "patterns": [
+        "dp-ending-letter",
+        "dedupe-by-last"
+      ]
+    },
+    {
+      "id": "req-distinct",
+      "title": "Distinct letters generate every nonempty selection",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct letters",
+      "derivationTrace": "With no repeats every nonempty selection is distinct.",
+      "inputExample": "\"abc\"",
+      "description": "Checks the running total grows by the doubling rule.",
+      "testCriteria": "Result equals the number of nonempty selections.",
+      "patterns": [
+        "dp-ending-letter"
+      ]
+    },
+    {
+      "id": "str-alternating",
+      "title": "Alternating repeats overlap across letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating repeats",
+      "derivationTrace": "Different letters can produce the same text, so each letter must be deduplicated against its last occurrence.",
+      "inputExample": "\"abab\"",
+      "description": "Shows the subtraction of old contributions across letters.",
+      "testCriteria": "Result has no duplicate texts counted.",
+      "patterns": [
+        "dp-ending-letter",
+        "dedupe-by-last"
+      ]
+    }
+  ]
+}

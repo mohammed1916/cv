@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem248",
+  "number": "248",
+  "approaches": [
+    { "id": "length-then-bounds", "name": "Generate by length and check the bounds", "isMain": true },
+    { "id": "scan-range", "name": "Scan every integer in the range", "isMain": false }
+  ],
+  "tags": ["Equal Bounds", "Length Span", "Bounds Inside Length", "Zero Bound"],
+  "cases": [
+    {
+      "id": "req-equal-bounds",
+      "title": "Equal bounds count one number or none",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Bounds",
+      "derivationTrace": "Requirement: the range is inclusive, so when low equals high the count is 1 or 0 depending on that number",
+      "inputExample": "8, 8",
+      "description": "The number 8 looks the same after a turn, so the range holds exactly one valid number.",
+      "testCriteria": "The solver returns 1.",
+      "patterns": ["bounded-count"]
+    },
+    {
+      "id": "strat-length-span",
+      "title": "Bounds with different digit counts span several lengths",
+      "origin": "strategy",
+      "approach": "length-then-bounds",
+      "tag": "Length Span",
+      "derivationTrace": "Strategy: lengths strictly between the bound lengths count in full, while the end lengths need the bounds",
+      "inputExample": "50, 150",
+      "description": "The range covers two-digit and three-digit values. The three-digit values inside the range must all be counted, and the two-digit values must be cut at 50.",
+      "testCriteria": "The solver's count equals the count from the scan approach for the same bounds.",
+      "patterns": ["bounded-count", "length-layers"]
+    },
+    {
+      "id": "strat-bounds-inside-length",
+      "title": "Both bounds sit inside one length",
+      "origin": "strategy",
+      "approach": "length-then-bounds",
+      "tag": "Bounds Inside Length",
+      "derivationTrace": "Strategy: when both bounds share a length, the bound check must apply on both sides",
+      "inputExample": "69, 96",
+      "description": "Both bounds have two digits. Only the strobogrammatic two-digit values between them count.",
+      "testCriteria": "The solver's count matches the count from the scan approach.",
+      "patterns": ["bounded-count"]
+    },
+    {
+      "id": "strat-zero-bound",
+      "title": "A zero lower bound includes the single digit zero",
+      "origin": "strategy",
+      "approach": "length-then-bounds",
+      "tag": "Zero Bound",
+      "derivationTrace": "Strategy: the single digit zero is a valid value, so a range starting at 0 must count it",
+      "inputExample": "0, 9",
+      "description": "The one-digit values inside this range are the centre-rotation digits, and 0 is allowed as the single number.",
+      "testCriteria": "The solver's count matches the count from the scan approach.",
+      "patterns": ["bounded-count"]
+    },
+    {
+      "id": "strat-scan-alt",
+      "title": "The scan agrees across a wide range",
+      "origin": "strategy",
+      "approach": "scan-range",
+      "tag": "Length Span",
+      "derivationTrace": "Strategy: scanning every integer is the reference for ranges that cross several lengths",
+      "inputExample": "1, 100",
+      "description": "The scan visits every value in the range, so it checks the length-based count across lengths one and two and three.",
+      "testCriteria": "The scan approach returns the same count as the length-based approach.",
+      "patterns": ["direct-range-scan"]
+    }
+  ]
+}

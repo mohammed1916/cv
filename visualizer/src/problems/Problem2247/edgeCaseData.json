@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2247",
+  "number": "2247",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bitmask DP over visited city sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parallel",
+    "Negative",
+    "NoTrip",
+    "Simple-path"
+  ],
+  "cases": [
+    {
+      "id": "req-negative-cost",
+      "title": "Negative highway cost",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Negative",
+      "derivationTrace": "Requirement: highway costs can be negative, so the best trip may still be negative",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1,-4]],\"k\":1}",
+      "description": "The only trip has one highway, and its cost is negative.",
+      "testCriteria": "The answer must be the negative cost of that highway, not zero.",
+      "patterns": [
+        "bitmask-dp",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "req-parallel-highway",
+      "title": "Two highways between the same cities",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Parallel",
+      "derivationTrace": "Requirement: parallel highways between two cities can exist, so only the best one should count",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1,3],[1,0,9]],\"k\":1}",
+      "description": "Two highways join the same pair, and the more expensive one should be used.",
+      "testCriteria": "The trace must keep the larger cost for the pair, and the answer must use it.",
+      "patterns": [
+        "bitmask-dp",
+        "parallel-edge-max"
+      ]
+    },
+    {
+      "id": "req-no-trip",
+      "title": "Not enough cities for k highways",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "NoTrip",
+      "derivationTrace": "Requirement: a trip with k highways visits k plus one distinct cities joined in order",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,4]],\"k\":2}",
+      "description": "Only one highway exists, so no trip with two highways can visit three cities.",
+      "testCriteria": "The solver must return the no-trip value, and the trace should show no full-size mask reaching an end.",
+      "patterns": [
+        "bitmask-dp",
+        "no-answer"
+      ]
+    },
+    {
+      "id": "strat-simple-path-only",
+      "title": "Revisiting a city is not allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Simple-path",
+      "derivationTrace": "Strategy: each city may be visited at most once, so the DP only extends to unvisited cities",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,2],[1,2,3],[2,0,50]],\"k\":2}",
+      "description": "A trip around the triangle would need a repeated city, so only simple paths of three cities count.",
+      "testCriteria": "The trace must show extensions only to unvisited cities, and the best total must come from a simple path.",
+      "patterns": [
+        "bitmask-dp",
+        "simple-path-check"
+      ]
+    }
+  ]
+}

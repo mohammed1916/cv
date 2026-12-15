@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem684",
+  "number": "684",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-Find in input order",
+      "isMain": true
+    },
+    {
+      "id": "remove-check",
+      "name": "Remove and check",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Minimum size",
+    "Cycle closes late",
+    "Duplicate edge",
+    "Long cycle"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Smallest graph with an extra edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: at least three edges are given, so the smallest cycle is a triangle",
+      "inputExample": "[[1,3],[2,3],[1,2]]",
+      "description": "The last edge closes the triangle, so it is the redundant one.",
+      "testCriteria": "The solver returns [1,2].",
+      "patterns": [
+        "union-find-input-order",
+        "cycle-detection"
+      ]
+    },
+    {
+      "id": "str-late",
+      "title": "The cycle closes after a long detour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle closes late",
+      "derivationTrace": "Strategy: the first edge that joins two already-connected nodes is the answer, even if it appears late",
+      "inputExample": "[[2,4],[1,3],[1,2],[3,4]]",
+      "description": "The fourth edge joins 3 and 4, which were already connected through 1 and 2.",
+      "testCriteria": "The solver returns [3,4].",
+      "patterns": [
+        "union-find-input-order",
+        "cycle-detection"
+      ]
+    },
+    {
+      "id": "str-dup",
+      "title": "A repeated edge is the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate edge",
+      "derivationTrace": "Strategy: a repeated pair is a cycle of length two, and the later copy is the redundant one",
+      "inputExample": "[[1,2],[1,2],[2,3]]",
+      "description": "The second copy of 1 to 2 finds both endpoints already joined.",
+      "testCriteria": "The solver returns the second [1,2].",
+      "patterns": [
+        "union-find-input-order",
+        "cycle-detection"
+      ]
+    },
+    {
+      "id": "str-long",
+      "title": "A long cycle has one closing edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long cycle",
+      "derivationTrace": "Strategy: the closing edge of a long cycle is the one that finds an existing connection",
+      "inputExample": "[[1,2],[2,3],[3,4],[4,5],[1,5]]",
+      "description": "Only the last edge connects two already-connected nodes.",
+      "testCriteria": "The solver returns [1,5].",
+      "patterns": [
+        "union-find-input-order",
+        "cycle-detection"
+      ]
+    },
+    {
+      "id": "alt-remove",
+      "title": "Removing from the last edge finds the duplicate",
+      "origin": "strategy",
+      "approach": "remove-check",
+      "tag": "Duplicate edge",
+      "derivationTrace": "Alternative: removing each edge from the last one and checking connectivity should also find the later duplicate",
+      "inputExample": "[[1,2],[1,2],[2,3]]",
+      "description": "Removing the later [1,2] leaves a connected graph; removing [2,3] does not.",
+      "testCriteria": "The alternative returns the second [1,2], which matches the main approach.",
+      "patterns": [
+        "remove-and-check",
+        "connectivity-check"
+      ]
+    }
+  ]
+}

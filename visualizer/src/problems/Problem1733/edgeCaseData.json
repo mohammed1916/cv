@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1733",
+  "number": "1733",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Needy friendships, then best language",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shared language",
+    "No shared language",
+    "Teaching choice"
+  ],
+  "cases": [
+    {
+      "id": "req-all-shared",
+      "title": "Every friendship already shares a language",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared language",
+      "derivationTrace": "Requirement: if every pair already talks, no one needs teaching",
+      "inputExample": "{\"n\":2,\"languages\":[[1],[1,2]],\"friendships\":[[1,2]]}",
+      "description": "The only friendship shares language 1, so the set of needy users is empty.",
+      "testCriteria": "The answer is 0 teachings.",
+      "patterns": [
+        "pair-check",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-no-friendships",
+      "title": "No friendships at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared language",
+      "derivationTrace": "Requirement: an empty friendship list needs no teaching",
+      "inputExample": "{\"n\":2,\"languages\":[[1],[2]],\"friendships\":[]}",
+      "description": "With no friendship pairs, there is no conversation to fix.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "pair-check",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "main-greedy-language",
+      "title": "Choose the language that covers the most needy users",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Teaching choice",
+      "derivationTrace": "Strategy: collect needy users, then count how many of them know each language",
+      "inputExample": "{\"n\":3,\"languages\":[[1],[2],[1,3]],\"friendships\":[[1,2],[2,3]]}",
+      "description": "Users 1, 2 and 3 all fail a pair. Language 1 covers two of them, so teaching the other user is enough.",
+      "testCriteria": "The answer is 1 and the trace shows the count for each language.",
+      "patterns": [
+        "greedy-choice",
+        "set-cover"
+      ]
+    },
+    {
+      "id": "req-shared-user",
+      "title": "One user fails several pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No shared language",
+      "derivationTrace": "Requirement: a user is counted once even when several friendships fail",
+      "inputExample": "{\"n\":3,\"languages\":[[2],[1],[3]],\"friendships\":[[1,2],[1,3]]}",
+      "description": "User 1 fails both pairs but is only one needy user. Each language covers at most one of the three users.",
+      "testCriteria": "The needy set has three users and the answer is 2.",
+      "patterns": [
+        "pair-check",
+        "set-cover"
+      ]
+    }
+  ]
+}

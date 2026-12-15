@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem457",
+  "number": "457",
+  "approaches": [
+    { "id": "main", "name": "Fast and slow pointers from each start", "isMain": true },
+    { "id": "restricted-walk", "name": "Restricted walk with a visited set", "isMain": false }
+  ],
+  "tags": ["Self-loop", "Direction", "Cycle", "Short cycle"],
+  "cases": [
+    {
+      "id": "req-self-loop",
+      "title": "A step that lands on the same index is not a loop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self-loop",
+      "derivationTrace": "Requirement: a cycle must have length greater than one, so a move that returns to the same index is rejected",
+      "inputExample": "1,2",
+      "description": "From index 0 the step is +1 to index 1. From index 1 the step +2 wraps back to index 1 in a two-element array, which is a self-loop.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["floyd-cycle", "cycle-validity"]
+    },
+    {
+      "id": "req-direction",
+      "title": "A direction change breaks the cycle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Direction",
+      "derivationTrace": "Requirement: all moves in a cycle must share one direction, so a step that changes sign is invalid",
+      "inputExample": "-1,2",
+      "description": "The step from index 0 goes left, but the value at index 1 is positive, so the walk cannot continue in the same direction.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["floyd-cycle", "cycle-validity"]
+    },
+    {
+      "id": "str-cycle",
+      "title": "A cycle that goes all the way around is found",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: fast and slow pointers must meet on a valid cycle, and the cycle here covers every index",
+      "inputExample": "1,1,1,1",
+      "description": "Every step is +1, so the walk goes 0, 1, 2, 3 and back to 0. The two pointers should meet after entering the cycle.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["floyd-cycle", "cycle-validity"]
+    },
+    {
+      "id": "alt-short-cycle",
+      "title": "A short cycle inside a longer array is accepted",
+      "origin": "strategy",
+      "approach": "restricted-walk",
+      "tag": "Short cycle",
+      "derivationTrace": "Alternative restricted walk: a visited-set walk must stop on the first repeat and accept only cycles of length two or more",
+      "inputExample": "2,2,2,-6",
+      "description": "The walk from index 0 goes 0, 2, 0. Both values involved are positive, so the two-step cycle is valid even though the last value is negative.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["visited-set-walk", "cycle-validity"]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3275",
+  "number": "3275",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bounded max-heap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Fewer Than K",
+    "Ties",
+    "Negative Coordinates",
+    "Eviction"
+  ],
+  "cases": [
+    {
+      "id": "req-fewer-than-k",
+      "title": "Fewer than k obstacles so far",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fewer Than K",
+      "derivationTrace": "Requirement: the k-th nearest is undefined until k obstacles exist",
+      "inputExample": "{\"queries\":[[1,2]],\"k\":3}",
+      "description": "The answer stays unset until the heap holds k distances.",
+      "testCriteria": "The visual must show the answer as undefined while the heap is not full.",
+      "patterns": [
+        "bounded-max-heap"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal distances from different points",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: two points at the same distance both count toward the k distances",
+      "inputExample": "{\"queries\":[[2,0],[0,-2],[1,1]],\"k\":2}",
+      "description": "Equal distances test whether the heap treats both points as separate entries.",
+      "testCriteria": "The visual must show both tied points occupying heap slots.",
+      "patterns": [
+        "bounded-max-heap"
+      ]
+    },
+    {
+      "id": "strat-evict",
+      "title": "Evict the largest when full",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Eviction",
+      "derivationTrace": "Strategy: a new obstacle that is closer than the current largest replaces it",
+      "inputExample": "{\"queries\":[[3,3],[1,0],[0,1],[-4,0]],\"k\":2}",
+      "description": "Later, closer obstacles push out earlier, farther ones.",
+      "testCriteria": "The visual must show the eviction of the largest distance when the heap is full.",
+      "patterns": [
+        "bounded-max-heap"
+      ]
+    },
+    {
+      "id": "strat-negative",
+      "title": "Negative coordinates use distance, not sign",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Coordinates",
+      "derivationTrace": "Strategy: distance from the origin ignores the sign of each coordinate",
+      "inputExample": "{\"queries\":[[-5,-5],[-1,2],[4,0]],\"k\":1}",
+      "description": "Negative points must be measured by their distance, not their position.",
+      "testCriteria": "The visual must show distances computed from absolute coordinates.",
+      "patterns": [
+        "bounded-max-heap"
+      ]
+    }
+  ]
+}

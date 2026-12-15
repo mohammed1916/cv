@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2230",
+  "number": "2230",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter rows by interval and threshold, then deduplicate users",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Interval",
+    "Threshold",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-inclusive-ends",
+      "title": "Interval ends count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Interval",
+      "derivationTrace": "Requirement: the interval includes both start and end, so boundary timestamps qualify",
+      "inputExample": "{\"purchases\":[[1,10,50],[2,11,50]],\"start\":10,\"end\":10,\"minAmount\":50}",
+      "description": "A purchase exactly at the start of the interval is in range; the next timestamp is outside.",
+      "testCriteria": "User 1 must be listed and user 2 must not, showing the closed interval on both sides.",
+      "patterns": [
+        "closed-interval",
+        "filter-then-collect"
+      ]
+    },
+    {
+      "id": "req-threshold-equal",
+      "title": "Amount equal to the threshold",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: amounts compare with at least minAmount, so equality qualifies",
+      "inputExample": "{\"purchases\":[[3,5,20],[3,6,19]],\"start\":1,\"end\":9,\"minAmount\":20}",
+      "description": "User 3 has one purchase exactly at the threshold and one just below it.",
+      "testCriteria": "The qualifying row alone must make user 3 eligible; the below-threshold row must not change the result.",
+      "patterns": [
+        "threshold-filter"
+      ]
+    },
+    {
+      "id": "strat-repeat-user",
+      "title": "Repeated qualifying purchases",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: a user with several qualifying rows must be reported once",
+      "inputExample": "{\"purchases\":[[4,2,30],[4,3,40],[4,4,5]],\"start\":1,\"end\":5,\"minAmount\":30}",
+      "description": "User 4 qualifies twice, and a third row is too small to matter.",
+      "testCriteria": "The output must list user 4 once; the trace should show the repeat being skipped.",
+      "patterns": [
+        "deduplicate-keys",
+        "filter-then-collect"
+      ]
+    },
+    {
+      "id": "strat-outside-only",
+      "title": "Large purchase outside the interval",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interval",
+      "derivationTrace": "Strategy: the amount test is applied only to rows already inside the interval",
+      "inputExample": "{\"purchases\":[[5,20,90],[6,7,1]],\"start\":1,\"end\":10,\"minAmount\":50}",
+      "description": "User 5 has a large purchase after the interval, so it must not count.",
+      "testCriteria": "Neither user should be eligible; the trace must show the outside row as skipped.",
+      "patterns": [
+        "filter-then-collect"
+      ]
+    }
+  ]
+}

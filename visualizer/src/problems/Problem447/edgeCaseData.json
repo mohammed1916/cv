@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem447",
+  "number": "447",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group by squared distance per pivot",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Too few",
+    "Symmetric",
+    "Extremes",
+    "Equal distance"
+  ],
+  "cases": [
+    {
+      "id": "req-too-few",
+      "title": "Two points",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too few",
+      "derivationTrace": "Requirement: a boomerang needs three distinct points",
+      "inputExample": "[[0,0],[1,0]]",
+      "description": "With two points there is no third point to compare distances with.",
+      "testCriteria": "The count is zero.",
+      "patterns": [
+        "pivot-distance-groups"
+      ]
+    },
+    {
+      "id": "req-symmetric",
+      "title": "Pivot in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Symmetric",
+      "derivationTrace": "Requirement: the pivot may be equally far from two points on opposite sides",
+      "inputExample": "[[0,0],[1,0],[-1,0]]",
+      "description": "The pivot at the origin sees both outer points at the same distance.",
+      "testCriteria": "The count includes both orders of the two outer points.",
+      "patterns": [
+        "pivot-distance-groups"
+      ]
+    },
+    {
+      "id": "req-extremes",
+      "title": "Coordinates at the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Extremes",
+      "derivationTrace": "Requirement: coordinates reach the 10000 limit, so squared distances are large",
+      "inputExample": "[[0,0],[10000,10000],[-10000,-10000]]",
+      "description": "Large squared distances must be grouped exactly.",
+      "testCriteria": "The count is zero because the pivot distances differ.",
+      "patterns": [
+        "pivot-distance-groups",
+        "large-input"
+      ]
+    },
+    {
+      "id": "str-equal-distance-group",
+      "title": "Several points at one squared distance",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal distance",
+      "derivationTrace": "Strategy: a group of equal squared distances contributes ordered pairs for each new member",
+      "inputExample": "[[0,0],[3,4],[4,3],[-3,-4],[-4,-3]]",
+      "description": "The four points lie at the same distance from the origin, so their group size controls the count.",
+      "testCriteria": "The count is the number of ordered pairs from that group of four around the origin pivot.",
+      "patterns": [
+        "pivot-distance-groups",
+        "group-pair-count"
+      ]
+    }
+  ]
+}

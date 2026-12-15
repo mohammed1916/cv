@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3798",
+  "number": "3798",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan from the right for the last 2",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No two",
+    "Trailing ones",
+    "Single digit"
+  ],
+  "cases": [
+    {
+      "id": "req-no-two",
+      "title": "No digit 2 at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No two",
+      "derivationTrace": "Requirement: an even number needs a final 2, so a string without any 2 gives no answer",
+      "inputExample": "{\"s\":\"1111\"}",
+      "description": "Without a 2 there is no even ending, so the result must be the empty answer.",
+      "testCriteria": "The solver must return the empty result.",
+      "patterns": [
+        "suffix-scan",
+        "no-answer"
+      ]
+    },
+    {
+      "id": "req-trailing-ones",
+      "title": "Ones after the last 2 are dropped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trailing ones",
+      "derivationTrace": "Requirement: the prefix must end exactly at the last 2, so trailing ones are removed",
+      "inputExample": "{\"s\":\"21212111\"}",
+      "description": "The string has several 2s, and only the prefix through the last one is kept.",
+      "testCriteria": "The result must end at the last digit 2 and drop everything after it.",
+      "patterns": [
+        "suffix-scan",
+        "prefix-cut"
+      ]
+    },
+    {
+      "id": "req-single-two",
+      "title": "Only a single 2",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: the shortest valid answer is the single digit 2",
+      "inputExample": "{\"s\":\"12\"}",
+      "description": "The answer is the prefix ending at the only 2, which here is the whole string.",
+      "testCriteria": "The solver must keep the 2 and return it as the answer.",
+      "patterns": [
+        "suffix-scan",
+        "prefix-cut"
+      ]
+    }
+  ]
+}

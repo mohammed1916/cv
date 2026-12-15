@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1270",
+  "number": "1270",
+  "approaches": [
+    { "id": "main", "name": "Recursive report walk", "isMain": true }
+  ],
+  "tags": ["Hierarchy", "Exclusion", "Empty result"],
+  "cases": [
+    {
+      "id": "req-deep-chain",
+      "title": "Indirect reports sit several levels down",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hierarchy",
+      "derivationTrace": "Requirement: a report can have their own reports, so the answer is every employee below the top, not only direct reports",
+      "inputExample": "{\"employees\":[{\"employee_id\":1,\"manager_id\":null},{\"employee_id\":5,\"manager_id\":1},{\"employee_id\":9,\"manager_id\":5},{\"employee_id\":12,\"manager_id\":9}]}",
+      "description": "A three-level chain below employee 1 means the two deeper employees must appear, not just the direct report.",
+      "testCriteria": "The result lists employees 5, 9 and 12, and excludes employee 1.",
+      "patterns": ["recursive-cte", "tree-walk"]
+    },
+    {
+      "id": "req-no-reports",
+      "title": "Nobody reports to the top",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty result",
+      "derivationTrace": "Requirement: the walk starts from employees whose manager is 1, and that set may be empty",
+      "inputExample": "{\"employees\":[{\"employee_id\":1,\"manager_id\":null},{\"employee_id\":2,\"manager_id\":null}]}",
+      "description": "The starting set is empty, so the walk never runs and no rows are reported.",
+      "testCriteria": "The result is empty.",
+      "patterns": ["empty-walk", "recursive-cte"]
+    },
+    {
+      "id": "strat-anchor-has-manager",
+      "title": "The top employee can have a manager too",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exclusion",
+      "derivationTrace": "Strategy: the walk is anchored on employee 1 and filters that anchor out of the final select",
+      "inputExample": "{\"employees\":[{\"employee_id\":4,\"manager_id\":null},{\"employee_id\":1,\"manager_id\":4},{\"employee_id\":6,\"manager_id\":1}]}",
+      "description": "Employee 1 reports to someone else here, so the filter that removes employee 1 from the answer is what keeps it out.",
+      "testCriteria": "The result is exactly employee 6, with no row for employee 1.",
+      "patterns": ["exclude-anchor", "recursive-cte"]
+    }
+  ]
+}

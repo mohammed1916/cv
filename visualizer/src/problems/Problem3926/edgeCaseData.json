@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3926",
+  "number": "3926",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Split joined text into words and count query matches",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Chunk boundary",
+    "Hyphen joiner",
+    "Adjacent separators",
+    "Missing query"
+  ],
+  "cases": [
+    {
+      "id": "req-chunk-boundary",
+      "title": "A word spans two chunks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chunk boundary",
+      "derivationTrace": "Requirement: a word spans two chunks",
+      "inputExample": "{\"chunks\":[\"hel\",\"lo-wo\",\"rld\"],\"queries\":[\"hello-world\"]}",
+      "description": "The chunks are joined before splitting, so a word that crosses a chunk boundary must still be counted as one word.",
+      "testCriteria": "The query must find one match even though the characters come from different chunks.",
+      "patterns": [
+        "chunk-joining",
+        "word-split"
+      ]
+    },
+    {
+      "id": "strat-hyphen-chain",
+      "title": "A hyphen joins two runs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Hyphen joiner",
+      "derivationTrace": "Strategy: a hyphen joins two runs",
+      "inputExample": "{\"chunks\":[\"a-b-\",\"c\"],\"queries\":[\"a-b\"]}",
+      "description": "Hyphens between letters are part of the word, so the whole run is one word and the shorter query is not a whole-word match.",
+      "testCriteria": "The count for the shorter query must be zero.",
+      "patterns": [
+        "hyphen-rule",
+        "whole-word-match"
+      ]
+    },
+    {
+      "id": "strat-hyphen-edge",
+      "title": "A hyphen at the start of a word breaks it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Hyphen joiner",
+      "derivationTrace": "Strategy: a hyphen at the start of a word breaks it",
+      "inputExample": "{\"chunks\":[\"cat-\",\"dog\"],\"queries\":[\"cat\",\"dog\"]}",
+      "description": "The hyphen touches letters on both sides, so it joins the two words into one and neither single word is counted.",
+      "testCriteria": "Both queries must report zero because the joined token is different.",
+      "patterns": [
+        "hyphen-rule"
+      ]
+    },
+    {
+      "id": "req-adjacent-separators",
+      "title": "Repeated spaces separate words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent separators",
+      "derivationTrace": "Requirement: repeated spaces separate words",
+      "inputExample": "{\"chunks\":[\"go go  go\"],\"queries\":[\"go\",\"stop\"]}",
+      "description": "Runs of spaces count as one separator per gap, so each standalone go counts once and the missing word stays zero.",
+      "testCriteria": "The go query must match three times and stop must match zero times.",
+      "patterns": [
+        "separator-run",
+        "count-table"
+      ]
+    },
+    {
+      "id": "req-missing-query",
+      "title": "Query not present in the text",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing query",
+      "derivationTrace": "Requirement: query not present in the text",
+      "inputExample": "{\"chunks\":[\"tea pot\"],\"queries\":[\"coffee\"]}",
+      "description": "A query absent from the text is answered with zero rather than an error.",
+      "testCriteria": "The answer for the absent word must be zero.",
+      "patterns": [
+        "default-zero"
+      ]
+    }
+  ]
+}

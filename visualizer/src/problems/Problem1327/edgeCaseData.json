@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1327",
+  "number": "1327",
+  "approaches": [
+    { "id": "main", "name": "Filter February, join, group, threshold", "isMain": true }
+  ],
+  "tags": ["Date edges", "Exact threshold", "No matches"],
+  "cases": [
+    {
+      "id": "req-date-edges",
+      "title": "Orders just outside February are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Date edges",
+      "derivationTrace": "Requirement: only orders dated inside February count, so January 31 and March 1 must both be excluded",
+      "inputExample": "{\"Products\":[{\"product_id\":1,\"product_name\":\"Lamp\"},{\"product_id\":2,\"product_name\":\"Desk\"}],\"Orders\":[{\"product_id\":1,\"order_date\":\"2020-02-01\",\"unit\":60},{\"product_id\":1,\"order_date\":\"2020-02-29\",\"unit\":40},{\"product_id\":2,\"order_date\":\"2020-03-01\",\"unit\":200},{\"product_id\":2,\"order_date\":\"2020-01-31\",\"unit\":150}]}",
+      "description": "The February filter must include both ends of the month, including the leap day, and reject the days beside them.",
+      "testCriteria": "Only Lamp is returned, with 100 units from the 1st and 29th of February. Desk is absent because its orders fall outside February.",
+      "patterns": ["filter-date-range", "join-group-threshold"]
+    },
+    {
+      "id": "req-exact-threshold",
+      "title": "A total exactly at the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact threshold",
+      "derivationTrace": "Requirement: the threshold is inclusive, so a total equal to the threshold is listed",
+      "inputExample": "{\"Products\":[{\"product_id\":5,\"product_name\":\"Pen\"},{\"product_id\":6,\"product_name\":\"Ink\"}],\"Orders\":[{\"product_id\":5,\"order_date\":\"2020-02-10\",\"unit\":99},{\"product_id\":6,\"order_date\":\"2020-02-11\",\"unit\":100}]}",
+      "description": "Pen is one unit below the threshold and Ink is exactly on it, which checks the comparison direction.",
+      "testCriteria": "Only Ink is returned, with 100 units.",
+      "patterns": ["join-group-threshold", "inclusive-boundary"]
+    },
+    {
+      "id": "req-no-february-orders",
+      "title": "No orders in the month",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No matches",
+      "derivationTrace": "Requirement: when no order falls in February, the result is empty",
+      "inputExample": "{\"Products\":[{\"product_id\":7,\"product_name\":\"Mug\"}],\"Orders\":[{\"product_id\":7,\"order_date\":\"2020-04-05\",\"unit\":500}]}",
+      "description": "A large order in April must not be counted for the February report.",
+      "testCriteria": "The result has no rows.",
+      "patterns": ["filter-date-range", "empty-result"]
+    },
+    {
+      "id": "strat-filter-before-group",
+      "title": "Filter by date before grouping",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Date edges",
+      "derivationTrace": "Strategy: the date filter runs before the join and grouping, so out-of-month orders never enter a total",
+      "inputExample": "{\"Products\":[{\"product_id\":3,\"product_name\":\"Chair\"}],\"Orders\":[{\"product_id\":3,\"order_date\":\"2020-02-15\",\"unit\":70},{\"product_id\":3,\"order_date\":\"2020-03-02\",\"unit\":70}]}",
+      "description": "Two equal orders, one in February and one in March, show that only the February order counts toward the total.",
+      "testCriteria": "Chair has 70 units, below the threshold, so the result is empty.",
+      "patterns": ["filter-date-range", "filter-before-group"]
+    }
+  ]
+}

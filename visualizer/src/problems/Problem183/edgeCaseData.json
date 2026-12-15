@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem183",
+  "number": "183",
+  "approaches": [
+    { "id": "main", "name": "Left join with an IS NULL filter", "isMain": true },
+    { "id": "set-of-ids", "name": "Set of ordered customer ids", "isMain": false }
+  ],
+  "tags": ["No Orders", "All Ordered", "Repeat Orders", "Empty Orders"],
+  "cases": [
+    {
+      "id": "req-no-orders",
+      "title": "An empty Orders table keeps every customer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Orders",
+      "derivationTrace": "Requirement: a customer who never ordered is a row with no order, so with no orders every customer qualifies",
+      "inputExample": "{\"customers\":[{\"id\":1,\"name\":\"Mira\"},{\"id\":2,\"name\":\"Tom\"}],\"orders\":[]}",
+      "description": "Neither customer has an order row, so the IS NULL filter keeps both.",
+      "testCriteria": "The result must list Mira and Tom.",
+      "patterns": ["anti-join", "null-filter"]
+    },
+    {
+      "id": "req-all-ordered",
+      "title": "Every customer has an order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Ordered",
+      "derivationTrace": "Requirement: the answer is the customers with no matching order, so a fully covered table gives nothing",
+      "inputExample": "{\"customers\":[{\"id\":1,\"name\":\"Ola\"}],\"orders\":[{\"id\":10,\"customerId\":1}]}",
+      "description": "The only customer has a matching order, so the joined order side is not null and the row is dropped.",
+      "testCriteria": "The result must be empty.",
+      "patterns": ["anti-join", "null-filter"]
+    },
+    {
+      "id": "strat-main-repeat-orders",
+      "title": "Several orders for one customer do not repeat the absence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeat Orders",
+      "derivationTrace": "Strategy: the left join can produce several rows for one customer, and the filter must check the joined order side",
+      "inputExample": "{\"customers\":[{\"id\":3,\"name\":\"Ari\"},{\"id\":4,\"name\":\"Bo\"}],\"orders\":[{\"id\":20,\"customerId\":3},{\"id\":21,\"customerId\":3}]}",
+      "description": "Ari has two orders, so the join gives two matching rows and no null row. Bo has none and must be the only name.",
+      "testCriteria": "The result must contain only Bo, with Ari excluded.",
+      "patterns": ["anti-join", "null-filter", "one-to-many"]
+    },
+    {
+      "id": "strat-set-orphan-order",
+      "title": "An order for an unknown customer is ignored",
+      "origin": "strategy",
+      "approach": "set-of-ids",
+      "tag": "No Orders",
+      "derivationTrace": "Strategy: the set holds customerId values from Orders, and an id that matches no customer changes nothing",
+      "inputExample": "{\"customers\":[{\"id\":5,\"name\":\"Kai\"}],\"orders\":[{\"id\":30,\"customerId\":8}]}",
+      "description": "Kai has no order, and the order points at customer 8, which does not exist. Kai must still be reported.",
+      "testCriteria": "The result must contain Kai.",
+      "patterns": ["anti-join", "set-membership"]
+    }
+  ]
+}

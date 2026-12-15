@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem863",
+  "number": "863",
+  "approaches": [
+    { "id": "main", "name": "Record parent links, then BFS from the target", "isMain": true }
+  ],
+  "tags": ["Zero distance", "Parent climbing", "Target leaf"],
+  "cases": [
+    {
+      "id": "req-zero-distance",
+      "title": "Distance zero is the target itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero distance",
+      "derivationTrace": "Requirement: k can be 0, and the only node at distance 0 is the target",
+      "inputExample": "{\"tree\":[1,2,3],\"target\":2,\"k\":0}",
+      "description": "The BFS should stop at the start node and report only the target.",
+      "testCriteria": "The answer is [2].",
+      "patterns": ["parent-map", "bfs-levels"]
+    },
+    {
+      "id": "strat-climb-to-parent",
+      "title": "Reaching a node through its parent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parent climbing",
+      "derivationTrace": "Strategy: the parent map lets the BFS move upward, so nodes on the far side of the target are reachable",
+      "inputExample": "{\"tree\":[6,2,8,0,4],\"target\":2,\"k\":2}",
+      "description": "From node 2, the parent 6 is one step away and its other child 8 is two steps away. Children 0 and 4 are at distance one.",
+      "testCriteria": "The answer is [8]. Without the parent map, 8 would not be found.",
+      "patterns": ["parent-map", "bfs-levels"]
+    },
+    {
+      "id": "req-target-leaf-short-reach",
+      "title": "Target leaf with no nodes far enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target leaf",
+      "derivationTrace": "Requirement: k can exceed the tree height, so the result may be empty",
+      "inputExample": "{\"tree\":[1,null,2],\"target\":2,\"k\":5}",
+      "description": "The target is a leaf in a short chain. No node lies five steps away.",
+      "testCriteria": "The answer is an empty list.",
+      "patterns": ["parent-map", "bfs-levels"]
+    }
+  ]
+}

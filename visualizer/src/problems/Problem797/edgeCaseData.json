@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem797",
+  "number": "797",
+  "approaches": [
+    { "id": "main", "name": "DFS with backtracking", "isMain": true },
+    { "id": "bfs-paths", "name": "BFS carrying paths", "isMain": false }
+  ],
+  "tags": ["Target", "Dead ends", "Multiple routes"],
+  "cases": [
+    {
+      "id": "req-single-edge",
+      "title": "The smallest graph has one route",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target",
+      "derivationTrace": "Requirement: the graph has at least two nodes, so the source and target are always different",
+      "inputExample": "[[1],[]]",
+      "description": "Node 0 has one edge straight to the target node.",
+      "testCriteria": "The solver must report exactly one path, from the source to the target.",
+      "patterns": ["single-edge", "path-copy"]
+    },
+    {
+      "id": "req-dead-end-branch",
+      "title": "A branch that never reaches the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dead ends",
+      "derivationTrace": "Requirement: only paths that end at the target count, so branches that stop elsewhere must produce nothing",
+      "inputExample": "[[1,2],[],[]]",
+      "description": "Node 1 has no outgoing edges and is not the target, so the walk through it must end without a saved path.",
+      "testCriteria": "The solver must save only the route that reaches the target, not the one that dead-ends.",
+      "patterns": ["dead-end-pruning"]
+    },
+    {
+      "id": "req-two-middle-routes",
+      "title": "Two routes meet at the same final node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Multiple routes",
+      "derivationTrace": "Requirement: every distinct route to the target must be listed, even when routes share the final node",
+      "inputExample": "[[1,2],[3],[3],[]]",
+      "description": "Two different middle nodes both lead to the same target, which gives two separate answers.",
+      "testCriteria": "The solver must list both routes through the two middle nodes.",
+      "patterns": ["branching-paths"]
+    },
+    {
+      "id": "strategy-copy-on-save",
+      "title": "A saved path is copied, not shared",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple routes",
+      "derivationTrace": "Strategy: the path array keeps changing during backtracking, so each saved route must be a snapshot",
+      "inputExample": "[[4,3,1],[2],[3],[4],[]]",
+      "description": "Several routes reach the target at different depths, so the shared path array changes many times between saves.",
+      "testCriteria": "The solver must store each route as it was at the moment it reached the target, so earlier results are not altered later.",
+      "patterns": ["copy-on-save", "backtrack-restore"]
+    },
+    {
+      "id": "strategy-bfs-direct-and-long",
+      "title": "Queued partial paths keep both short and long routes",
+      "origin": "strategy",
+      "approach": "bfs-paths",
+      "tag": "Target",
+      "derivationTrace": "Strategy: breadth-first search queues every partial path, so a direct edge and a longer route both appear",
+      "inputExample": "[[2,1],[2],[]]",
+      "description": "A direct edge reaches the target immediately, while a second route passes through another node first.",
+      "testCriteria": "The solver must emit both paths, the shorter one and the longer one, from the queue.",
+      "patterns": ["partial-path-queue", "branching-paths"]
+    }
+  ]
+}

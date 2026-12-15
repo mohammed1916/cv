@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3327",
+  "number": "3327",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive child-concatenation palindrome check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Chain",
+    "Star",
+    "Deep Subtree"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a single node is its own string, which is a palindrome of length one",
+      "inputExample": "{\"parent\":[-1],\"s\":\"a\"}",
+      "description": "The smallest tree.",
+      "testCriteria": "The only node must be reported as a palindrome.",
+      "patterns": [
+        "tree-string-build",
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-chain",
+      "title": "Chain of nodes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: each node string includes its child string, so a chain builds one long string",
+      "inputExample": "{\"parent\":[-1,0,1],\"s\":\"aba\"}",
+      "description": "A path where each node has one child.",
+      "testCriteria": "The trace must show how each node string is built from its child.",
+      "patterns": [
+        "tree-string-build",
+        "palindrome-check"
+      ]
+    },
+    {
+      "id": "str-star",
+      "title": "Star with two leaves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "Strategy: children are concatenated in order, so leaf order changes the root string",
+      "inputExample": "{\"parent\":[-1,0,0],\"s\":\"aab\"}",
+      "description": "A root with two leaves that have different letters.",
+      "testCriteria": "The root string must reflect the child order.",
+      "patterns": [
+        "tree-string-build",
+        "child-order"
+      ]
+    },
+    {
+      "id": "str-deep",
+      "title": "Deeper unbalanced tree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep Subtree",
+      "derivationTrace": "Strategy: a deep subtree produces a long intermediate string that must be checked at every level",
+      "inputExample": "{\"parent\":[-1,0,0,2,2,2],\"s\":\"abcbaa\"}",
+      "description": "A tree with a branch that adds depth on one side.",
+      "testCriteria": "Each node must show its built string and palindrome result.",
+      "patterns": [
+        "tree-string-build",
+        "palindrome-check"
+      ]
+    }
+  ]
+}

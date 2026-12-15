@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3897",
+  "number": "3897",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Exchange-ratio sort of binary segments",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Segment",
+    "Zero Ones",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One segment needs no reordering",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Segment",
+      "derivationTrace": "Requirement: with one segment the order is fixed",
+      "inputExample": "{\"nums1\":[3],\"nums0\":[2]}",
+      "description": "The only segment is joined alone, so the total is its own value.",
+      "testCriteria": "The trace must show a single join with no comparison.",
+      "patterns": [
+        "segment-ordering",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-zero-ones",
+      "title": "Segments with no ones are only zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Ones",
+      "derivationTrace": "Requirement: a segment with zero ones has value zero but still contributes length",
+      "inputExample": "{\"nums1\":[0,2],\"nums0\":[3,0]}",
+      "description": "A zero-only segment shifts later bits without adding value.",
+      "testCriteria": "The length of the zero-only segment must still shift the running total.",
+      "patterns": [
+        "segment-ordering",
+        "length-shift"
+      ]
+    },
+    {
+      "id": "strat-exchange",
+      "title": "Sort by the exchange comparison",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: order two segments by comparing value times the other length term, which avoids division",
+      "inputExample": "{\"nums1\":[1,2,1],\"nums0\":[1,0,3]}",
+      "description": "Different segments trade value against length, so the order depends on the pair.",
+      "testCriteria": "The trace must show the comparison that places each segment, and the final join must use the sorted order.",
+      "patterns": [
+        "segment-ordering",
+        "exchange-argument"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal ratio segments",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when two segments compare equal, either order gives the same total",
+      "inputExample": "{\"nums1\":[1,1],\"nums0\":[1,1]}",
+      "description": "Identical segments must not change the answer depending on which is first.",
+      "testCriteria": "Both orders must produce the same result shown in the trace.",
+      "patterns": [
+        "segment-ordering",
+        "tie-stability"
+      ]
+    }
+  ]
+}

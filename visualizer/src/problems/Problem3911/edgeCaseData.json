@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3911",
+  "number": "3911",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk each subarray and shift the running answer past removed evens",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Subarray",
+    "Evens",
+    "Shift",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-outside-range",
+      "title": "Evens outside the query range do not count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Subarray",
+      "derivationTrace": "Requirement: evens outside the query range do not count",
+      "inputExample": "{\"nums\":[3,4,5,6],\"queries\":[[2,3,1]]}",
+      "description": "Only the subarray from index 2 onward is scanned, so the even values before it must not move the answer.",
+      "testCriteria": "The trace must scan only indices in the query and never apply a removal from outside it.",
+      "patterns": [
+        "range-restriction"
+      ]
+    },
+    {
+      "id": "strat-shift-chain",
+      "title": "A run of removals moves the answer step by step",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shift",
+      "derivationTrace": "Strategy: a run of removals moves the answer step by step",
+      "inputExample": "{\"nums\":[2,4,6,7,8],\"queries\":[[0,4,1]]}",
+      "description": "Each removed even sits exactly at the running answer, so each one pushes the answer up by two and the next one is tested again.",
+      "testCriteria": "The trace must show a chain of consecutive shifts, with the running value updated after each removal.",
+      "patterns": [
+        "running-answer-shift",
+        "sorted-scan"
+      ]
+    },
+    {
+      "id": "strat-above-answer",
+      "title": "A removed even above the running answer is ignored",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: a removed even above the running answer is ignored",
+      "inputExample": "{\"nums\":[1,2,5,8],\"queries\":[[0,3,2]]}",
+      "description": "A removed even that lies above the current running answer cannot block it, so the trace should show the scan passing it without any change.",
+      "testCriteria": "The frame for that value must say the removal changes nothing.",
+      "patterns": [
+        "running-answer-shift",
+        "bound-check"
+      ]
+    },
+    {
+      "id": "req-independent-queries",
+      "title": "Queries do not share state",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Subarray",
+      "derivationTrace": "Requirement: queries do not share state",
+      "inputExample": "{\"nums\":[2,4,6],\"queries\":[[0,2,1],[1,2,1]]}",
+      "description": "Two queries over overlapping ranges must each start from their own k, so the second answer cannot inherit the first query running value.",
+      "testCriteria": "Each answer in the output must be produced from a fresh start at 2k.",
+      "patterns": [
+        "independent-queries"
+      ]
+    }
+  ]
+}

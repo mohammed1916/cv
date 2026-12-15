@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2486",
+  "number": "2486",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy two-pointer match",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already subsequence",
+    "No shared letters",
+    "Early match",
+    "Single char"
+  ],
+  "cases": [
+    {
+      "id": "req-already",
+      "title": "Target already fits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already subsequence",
+      "derivationTrace": "Requirement: t can already be a subsequence of s",
+      "inputExample": "{\"s\":\"abcde\",\"t\":\"ace\"}",
+      "description": "Every letter of t appears in s in order, so no characters are appended.",
+      "testCriteria": "The pointer for t reaches its end and nothing is added.",
+      "patterns": [
+        "two-pointers",
+        "greedy-match"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No shared letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No shared letters",
+      "derivationTrace": "Requirement: t can share no letters with s",
+      "inputExample": "{\"s\":\"abc\",\"t\":\"xyz\"}",
+      "description": "The pointer for t never advances, so all of t must be appended.",
+      "testCriteria": "The whole target is counted as missing.",
+      "patterns": [
+        "two-pointers",
+        "greedy-match"
+      ]
+    },
+    {
+      "id": "req-early",
+      "title": "Early matches use up s",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Early match",
+      "derivationTrace": "Requirement: the greedy choice matches each letter at its first occurrence",
+      "inputExample": "{\"s\":\"aabbc\",\"t\":\"abc\"}",
+      "description": "Matching the first a, b and c in order leaves nothing unmatched, which tests that the pointer does not skip ahead.",
+      "testCriteria": "The pointer for t advances on the first possible match.",
+      "patterns": [
+        "greedy-match",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "strat-single",
+      "title": "Single character target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single char",
+      "derivationTrace": "Strategy: a one-character t is either found in s or appended",
+      "inputExample": "{\"s\":\"z\",\"t\":\"a\"}",
+      "description": "The smallest target checks the case where the only character is missing.",
+      "testCriteria": "The answer counts the one missing character.",
+      "patterns": [
+        "two-pointers",
+        "greedy-match"
+      ]
+    }
+  ]
+}

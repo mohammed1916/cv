@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2998",
+  "number": "2998",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first search outward from x with the four allowed moves",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same Start",
+    "Division Path",
+    "Long Walk"
+  ],
+  "cases": [
+    {
+      "id": "req-same",
+      "title": "x equals y",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Start",
+      "inputExample": "{\"x\":9,\"y\":9}",
+      "description": "When the two numbers are already equal, no operations are needed.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "bfs-shortest"
+      ]
+    },
+    {
+      "id": "strat-div",
+      "title": "Reaching y by division",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Division Path",
+      "inputExample": "{\"x\":121,\"y\":1}",
+      "description": "Dividing by 11 twice reaches 1 in fewer steps than subtracting one at a time, so the search must allow the division moves.",
+      "testCriteria": "The answer must be 2 and must come from the division moves.",
+      "patterns": [
+        "bfs-shortest",
+        "state-graph"
+      ]
+    },
+    {
+      "id": "req-walk",
+      "title": "A long walk with small steps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long Walk",
+      "inputExample": "{\"x\":1,\"y\":200}",
+      "description": "Growing from 1 to a larger target needs many increment operations, so the search explores many levels.",
+      "testCriteria": "The answer must be a finite number of steps that matches the breadth-first level, not a depth-first path.",
+      "patterns": [
+        "bfs-shortest"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem817",
+  "number": "817",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count run ends",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Whole List",
+    "Gaps"
+  ],
+  "cases": [
+    {
+      "id": "req-whole-list",
+      "title": "Every node in the set forms one component",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole List",
+      "derivationTrace": "Requirement: a list whose values are all in the set is a single component",
+      "inputExample": "{\"head\":[0,1,2],\"nums\":[0,1,2]}",
+      "description": "The set covers the whole list, so there is one run.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "run-end-count",
+        "whole-list"
+      ]
+    },
+    {
+      "id": "req-single-member",
+      "title": "One member node is one component",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a single matching node counts as one component",
+      "inputExample": "{\"head\":[5,9,3],\"nums\":[3]}",
+      "description": "Only the last node is in the set.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "run-end-count",
+        "single-node"
+      ]
+    },
+    {
+      "id": "str-gap-runs",
+      "title": "Gaps split the components",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gaps",
+      "derivationTrace": "Strategy: count nodes whose next node is outside the set",
+      "inputExample": "{\"head\":[0,1,2,3,4],\"nums\":[0,2,4]}",
+      "description": "The set alternates with missing values, creating three separate runs.",
+      "testCriteria": "The answer must be 3.",
+      "patterns": [
+        "run-end-count",
+        "gap-split"
+      ]
+    },
+    {
+      "id": "req-nonadjacent",
+      "title": "Non-adjacent values are separate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gaps",
+      "derivationTrace": "Requirement: two set members that are not adjacent in the list are not in the same component",
+      "inputExample": "{\"head\":[7,1,8],\"nums\":[7,8]}",
+      "description": "Seven and eight sit at the two ends with a non-member between them.",
+      "testCriteria": "The answer must be 2.",
+      "patterns": [
+        "run-end-count",
+        "gap-split"
+      ]
+    }
+  ]
+}

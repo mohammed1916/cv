@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2895",
+  "number": "2895",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy pairing of largest tasks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single processor",
+    "Ties",
+    "Zero start"
+  ],
+  "cases": [
+    {
+      "id": "req-single-processor",
+      "title": "One processor takes all four tasks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single processor",
+      "derivationTrace": "Requirement: with one processor, the four tasks are all assigned to it, so the finish time is its start plus the longest task",
+      "inputExample": "{\"processorTime\":[8],\"tasks\":[2,3,5,9]}",
+      "description": "The only processor must run every task it is given, so the largest task alone sets the end.",
+      "testCriteria": "The trace assigns the four tasks to the one processor and reports the largest one as the finishing constraint.",
+      "patterns": [
+        "greedy-choice",
+        "single-processor"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal processor times make the matching arbitrary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: two processors free at the same time must both be considered, and the larger task block goes to the one chosen first",
+      "inputExample": "{\"processorTime\":[4,4],\"tasks\":[1,1,1,1,9,9,9,9]}",
+      "description": "Both processors start together, so the choice between them does not change the result, but the grouping of tasks does.",
+      "testCriteria": "The trace pairs the largest group of tasks with the earliest processor, and the second processor takes the next largest group.",
+      "patterns": [
+        "greedy-choice",
+        "ties"
+      ]
+    },
+    {
+      "id": "strat-zero-start",
+      "title": "A processor free at time zero starts immediately",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero start",
+      "derivationTrace": "Strategy: the start time is the processor time, so a zero start makes the task durations decide the finish time alone",
+      "inputExample": "{\"processorTime\":[0,3],\"tasks\":[2,6,1,8,4,4,4,4]}",
+      "description": "A zero start is valid and should not be treated as unavailable.",
+      "testCriteria": "The trace starts the first processor at zero and shows its finish equal to the largest assigned task.",
+      "patterns": [
+        "greedy-choice",
+        "zero-start"
+      ]
+    }
+  ]
+}

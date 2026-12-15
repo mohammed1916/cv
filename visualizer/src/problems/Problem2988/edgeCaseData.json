@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2988",
+  "number": "2988",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count staff then filter managers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Department",
+    "Tied Departments",
+    "No Manager",
+    "Count All Staff"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One department with one manager",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Department",
+      "derivationTrace": "Requirement: the smallest table still needs the department count and the manager filter.",
+      "inputExample": "{\"Employees\":[{\"emp_id\":1,\"emp_name\":\"Ana\",\"dep_id\":9,\"position\":\"Manager\"},{\"emp_id\":2,\"emp_name\":\"Ben\",\"dep_id\":9,\"position\":\"Engineer\"}]}",
+      "description": "There is one department, so it is the largest, and its manager is the only row to return.",
+      "testCriteria": "The output must list the single manager with the department id.",
+      "patterns": [
+        "headcount",
+        "single-group"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Two largest departments tie",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tied Departments",
+      "derivationTrace": "Requirement: ties at the maximum count must all be kept.",
+      "inputExample": "{\"Employees\":[{\"emp_id\":1,\"emp_name\":\"Ana\",\"dep_id\":1,\"position\":\"Manager\"},{\"emp_id\":2,\"emp_name\":\"Ben\",\"dep_id\":1,\"position\":\"Engineer\"},{\"emp_id\":3,\"emp_name\":\"Cy\",\"dep_id\":2,\"position\":\"Manager\"},{\"emp_id\":4,\"emp_name\":\"Di\",\"dep_id\":2,\"position\":\"Analyst\"}]}",
+      "description": "Both departments have two staff, so both are largest and both managers must be returned.",
+      "testCriteria": "Both managers must appear, ordered by employee id.",
+      "patterns": [
+        "headcount",
+        "tie-keep"
+      ]
+    },
+    {
+      "id": "str-no-manager",
+      "title": "Largest department has no manager",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Manager",
+      "derivationTrace": "Strategy: the largest department is chosen first, then managers are filtered inside it.",
+      "inputExample": "{\"Employees\":[{\"emp_id\":1,\"emp_name\":\"Ana\",\"dep_id\":1,\"position\":\"Engineer\"},{\"emp_id\":2,\"emp_name\":\"Ben\",\"dep_id\":1,\"position\":\"Analyst\"},{\"emp_id\":3,\"emp_name\":\"Cy\",\"dep_id\":2,\"position\":\"Manager\"}]}",
+      "description": "The largest department has no manager row, so it contributes nothing even though it is the largest.",
+      "testCriteria": "The output must not include the manager of the smaller department.",
+      "patterns": [
+        "headcount",
+        "filter-after-largest"
+      ]
+    },
+    {
+      "id": "str-count-all",
+      "title": "Count includes non-managers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Count All Staff",
+      "derivationTrace": "Strategy: the count uses every row, so a department with more managers is not automatically the largest.",
+      "inputExample": "{\"Employees\":[{\"emp_id\":1,\"emp_name\":\"Ana\",\"dep_id\":3,\"position\":\"Engineer\"},{\"emp_id\":2,\"emp_name\":\"Ben\",\"dep_id\":3,\"position\":\"Analyst\"},{\"emp_id\":3,\"emp_name\":\"Cy\",\"dep_id\":3,\"position\":\"Engineer\"},{\"emp_id\":4,\"emp_name\":\"Di\",\"dep_id\":4,\"position\":\"Manager\"},{\"emp_id\":5,\"emp_name\":\"Ed\",\"dep_id\":4,\"position\":\"Manager\"}]}",
+      "description": "Department size counts every employee, not only managers, so the larger department has no manager needed for the largest test.",
+      "testCriteria": "The largest department must be chosen by total staff, and the answer must be the managers of that department only.",
+      "patterns": [
+        "headcount",
+        "count-all-rows"
+      ]
+    }
+  ]
+}

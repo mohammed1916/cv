@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem134",
+  "number": "134",
+  "approaches": [
+    {
+      "id": "greedy",
+      "name": "Greedy running balance",
+      "isMain": true
+    },
+    {
+      "id": "try",
+      "name": "Try each start",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single station",
+    "Impossible total",
+    "Exact zero margin",
+    "Reset after failure"
+  ],
+  "cases": [
+    {
+      "id": "req-single-ok",
+      "title": "One station with enough fuel",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single station",
+      "derivationTrace": "Requirement: one station with enough fuel",
+      "inputExample": "{\"gas\": [5], \"cost\": [4]}",
+      "description": "With one station, the start is the only choice and the trip either works or it does not.",
+      "testCriteria": "The answer must be the single index, because the fuel covers the cost.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "Total fuel below total cost",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible total",
+      "derivationTrace": "Requirement: total fuel below total cost",
+      "inputExample": "{\"gas\": [1,2], \"cost\": [2,2]}",
+      "description": "The circuit cannot be completed from any start, since the total gas is smaller than the total cost.",
+      "testCriteria": "The answer must signal that no start works.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-exact",
+      "title": "Total fuel exactly equals total cost",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact zero margin",
+      "derivationTrace": "Requirement: total fuel exactly equals total cost",
+      "inputExample": "{\"gas\": [3,1,1], \"cost\": [1,2,2]}",
+      "description": "Gas and cost balance to zero overall, so every running balance must stay non-negative for a valid start to exist.",
+      "testCriteria": "The solver must accept a zero final margin and not reject the trip.",
+      "patterns": [
+        "greedy-choice",
+        "running-balance"
+      ]
+    },
+    {
+      "id": "strat-reset",
+      "title": "A failure moves the start past the failed run",
+      "origin": "strategy",
+      "approach": "greedy",
+      "tag": "Reset after failure",
+      "derivationTrace": "Strategy: if the balance dips below zero, restart from the next station and carry the rest forward",
+      "inputExample": "{\"gas\": [1,2,5], \"cost\": [3,1,2]}",
+      "description": "Starting at station zero runs out of fuel at once. Every station before the failure is also ruled out.",
+      "testCriteria": "The answer must be the station after the failure, which is index one here.",
+      "patterns": [
+        "greedy-choice",
+        "running-balance"
+      ]
+    },
+    {
+      "id": "strat-scan",
+      "title": "Many starts fail late",
+      "origin": "strategy",
+      "approach": "try",
+      "tag": "Reset after failure",
+      "derivationTrace": "Strategy: simulate the circuit from every start and stop at the first that never goes negative",
+      "inputExample": "{\"gas\": [3,0,0,4], \"cost\": [1,2,1,3]}",
+      "description": "Each early start runs out of fuel only near the end of the loop, so a brute-force check repeats long simulations.",
+      "testCriteria": "The check from each start must correctly report the one start that finishes the loop, without accepting a start that fails on the last station.",
+      "patterns": [
+        "brute-force-simulation"
+      ]
+    }
+  ]
+}

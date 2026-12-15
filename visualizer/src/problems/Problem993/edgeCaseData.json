@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem993",
+  "number": "993",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first walk recording depth and parent",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Depth Mismatch",
+    "Same Parent",
+    "Cousins",
+    "Root"
+  ],
+  "cases": [
+    {
+      "id": "req-depth-mismatch",
+      "title": "Two values at different depths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Depth Mismatch",
+      "derivationTrace": "Requirement: cousins must share a depth, so a pair at different depths fails",
+      "inputExample": "{\"arr\":[5,3,8,null,4],\"x\":4,\"y\":8}",
+      "description": "The value 4 sits two levels down and 8 sits one level down, so the walk must reject the pair on depth alone.",
+      "testCriteria": "The answer must be false because the depths differ, even though the parents differ too.",
+      "patterns": [
+        "bfs-level-order",
+        "depth-parent"
+      ]
+    },
+    {
+      "id": "strat-same-parent",
+      "title": "Siblings share a parent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same Parent",
+      "derivationTrace": "Strategy: the walk records each parent, so siblings with the same depth but one parent must be rejected",
+      "inputExample": "{\"arr\":[1,2,3],\"x\":2,\"y\":3}",
+      "description": "Both values sit at depth one under the same root, so their recorded parents are equal.",
+      "testCriteria": "The answer must be false, because cousins need different parents.",
+      "patterns": [
+        "bfs-level-order",
+        "depth-parent"
+      ]
+    },
+    {
+      "id": "strat-true-cousins",
+      "title": "Cousins under different subtrees",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cousins",
+      "derivationTrace": "Strategy: a match needs equal depth and different parents, which only appears when the two values sit in separate subtrees",
+      "inputExample": "{\"arr\":[7,4,9,2,null,null,6],\"x\":2,\"y\":6}",
+      "description": "The values 2 and 6 are both at depth two, but they hang under different parents, 4 and 9.",
+      "testCriteria": "The answer must be true, found only after both values have been recorded with their depth and parent.",
+      "patterns": [
+        "bfs-level-order",
+        "depth-parent"
+      ]
+    },
+    {
+      "id": "req-root-and-child",
+      "title": "Root compared with a child",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root",
+      "derivationTrace": "Requirement: the root has depth zero, so it can never be a cousin of its own child",
+      "inputExample": "{\"arr\":[10,20],\"x\":10,\"y\":20}",
+      "description": "The root and its child differ in depth, so the answer must be false without checking parents.",
+      "testCriteria": "The answer must be false, and the root must not be treated as having a parent.",
+      "patterns": [
+        "bfs-level-order",
+        "depth-parent"
+      ]
+    }
+  ]
+}

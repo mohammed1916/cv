@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem64",
+  "number": "64",
+  "approaches": [
+    { "id": "main", "name": "Cheapest-predecessor table", "isMain": true }
+  ],
+  "tags": ["Single Cell", "Single Row", "Zero Cost", "Detour"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A grid with one cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: the grid can be 1 by 1, so the only route is that cell's own cost",
+      "inputExample": "{\"grid\": [[5]]}",
+      "description": "The route starts and ends on the same cell, so its cost is just that cell.",
+      "testCriteria": "The answer is 5.",
+      "patterns": ["grid-dp", "cheapest-predecessor"]
+    },
+    {
+      "id": "req-single-row",
+      "title": "One row forces every cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: with one row, only right moves exist, so every cell is on the only route",
+      "inputExample": "{\"grid\": [[2, 9, 1]]}",
+      "description": "There is no choice to make, so the cost is the sum of all cells in the row.",
+      "testCriteria": "The answer is the sum of the row.",
+      "patterns": ["grid-dp", "cheapest-predecessor"]
+    },
+    {
+      "id": "req-zero-costs",
+      "title": "Every cell is free",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Cost",
+      "derivationTrace": "Requirement: costs are non-negative, so zero is a valid cost and must not be mistaken for unvisited",
+      "inputExample": "{\"grid\": [[0, 0], [0, 0]]}",
+      "description": "A table that uses zero to mean unfilled would misread a real zero cost, so filled cells must be tracked separately from their values.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["grid-dp", "cheapest-predecessor"]
+    },
+    {
+      "id": "strat-detour",
+      "title": "The cheaper neighbour is not the right first step",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Detour",
+      "derivationTrace": "Each cell keeps only the cheaper of the cell above and to its left, so a cheap detour can beat an expensive straight path",
+      "inputExample": "{\"grid\": [[1, 9, 9], [1, 1, 9], [9, 1, 1]]}",
+      "description": "The cheapest route drops down before going right, even though the top row looks tempting. The table must pick the cheaper predecessor at each cell.",
+      "testCriteria": "The answer matches the solver, and the trace shows the route passing through the cheap middle column.",
+      "patterns": ["grid-dp", "cheapest-predecessor"]
+    }
+  ]
+}

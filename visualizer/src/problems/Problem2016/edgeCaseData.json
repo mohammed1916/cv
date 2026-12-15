@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2016",
+  "number": "2016",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running minimum scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Strictly Decreasing",
+    "Equal Values",
+    "Late Minimum"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Strictly decreasing list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Strictly Decreasing",
+      "derivationTrace": "Requirement: there may be no increasing pair at all",
+      "inputExample": "[9,7,4,2]",
+      "description": "Every later value is smaller than every earlier one, so no valid pair exists.",
+      "testCriteria": "The solver must report the no-pair result.",
+      "patterns": [
+        "running-minimum",
+        "no-valid-pair"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Values",
+      "derivationTrace": "Requirement: equal values do not count as increasing",
+      "inputExample": "[3,3,3]",
+      "description": "The values are equal, so the strict increase is never reached.",
+      "testCriteria": "Equal values must not be counted as an increase.",
+      "patterns": [
+        "running-minimum",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Minimum changes late",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late Minimum",
+      "derivationTrace": "Strategy: the running minimum must update after a good pair is found",
+      "inputExample": "[5,9,1,8,2,12]",
+      "description": "The best difference appears after the minimum drops in the middle of the list.",
+      "testCriteria": "The running minimum must update when a smaller value appears and keep the best difference found so far.",
+      "patterns": [
+        "running-minimum",
+        "best-so-far"
+      ]
+    }
+  ]
+}

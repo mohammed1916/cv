@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3007",
+  "number": "3007",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the answer with a per-bit closed-form count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Bit Step",
+    "Large Step",
+    "Small Budget"
+  ],
+  "cases": [
+    {
+      "id": "req-budget-small",
+      "title": "Budget just covers one set bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small Budget",
+      "inputExample": "{\"k\":1,\"x\":1}",
+      "description": "With k equal to 1 and x equal to 1, the number 1 costs exactly 1 while the number 2 brings the total to 2, so the search must stop at the boundary.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "binary-search-answer",
+        "bit-price-count"
+      ]
+    },
+    {
+      "id": "strat-step",
+      "title": "Only every x-th bit is priced",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Step",
+      "inputExample": "{\"k\":9,\"x\":3}",
+      "description": "Only bit positions that are multiples of x contribute to price, so the formula must skip the others.",
+      "testCriteria": "The solver must return the largest number whose price sum is at most 9 using the x-th bit rule.",
+      "patterns": [
+        "binary-search-answer",
+        "bit-price-count"
+      ]
+    },
+    {
+      "id": "req-single-step",
+      "title": "Every bit is priced",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Bit Step",
+      "inputExample": "{\"k\":20,\"x\":1}",
+      "description": "With x equal to 1 every bit position is priced, so the total grows fastest.",
+      "testCriteria": "The answer must match the largest number whose total bit count is at most 20.",
+      "patterns": [
+        "binary-search-answer",
+        "bit-price-count"
+      ]
+    }
+  ]
+}

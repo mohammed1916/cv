@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2701",
+  "number": "2701",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Gaps and islands with window functions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Gap in dates",
+    "Exact run length",
+    "Equal amounts",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "strat-gap",
+      "title": "A gap in dates starts a new run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap in dates",
+      "derivationTrace": "Strategy: a change of more than one day between neighbours starts a new island",
+      "inputExample": "{\"Transactions\":[{\"transaction_id\":1,\"customer_id\":1,\"transaction_date\":\"2024-01-01\",\"amount\":10},{\"transaction_id\":2,\"customer_id\":1,\"transaction_date\":\"2024-01-02\",\"amount\":20},{\"transaction_id\":3,\"customer_id\":1,\"transaction_date\":\"2024-01-04\",\"amount\":30},{\"transaction_id\":4,\"customer_id\":1,\"transaction_date\":\"2024-01-05\",\"amount\":40},{\"transaction_id\":5,\"customer_id\":1,\"transaction_date\":\"2024-01-06\",\"amount\":50}]}",
+      "description": "Amounts keep rising, but the missing day on the 3rd splits the run in two.",
+      "testCriteria": "The trace shows the run starting at the 4th and continuing through the 6th as the qualifying run.",
+      "patterns": [
+        "gaps-and-islands",
+        "window-lag"
+      ]
+    },
+    {
+      "id": "req-exact-three",
+      "title": "Run of exactly three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact run length",
+      "derivationTrace": "Requirement: three consecutive days is the shortest run that counts",
+      "inputExample": "{\"Transactions\":[{\"transaction_id\":1,\"customer_id\":2,\"transaction_date\":\"2024-02-01\",\"amount\":5},{\"transaction_id\":2,\"customer_id\":2,\"transaction_date\":\"2024-02-02\",\"amount\":6},{\"transaction_id\":3,\"customer_id\":2,\"transaction_date\":\"2024-02-03\",\"amount\":7}]}",
+      "description": "Three consecutive rising days is the smallest run that qualifies.",
+      "testCriteria": "The run is kept with its start and end dates.",
+      "patterns": [
+        "gaps-and-islands",
+        "run-length-filter"
+      ]
+    },
+    {
+      "id": "req-equal-amount",
+      "title": "Repeated amount breaks the run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal amounts",
+      "derivationTrace": "Requirement: the amounts must rise strictly, so an equal pair ends a run",
+      "inputExample": "{\"Transactions\":[{\"transaction_id\":1,\"customer_id\":3,\"transaction_date\":\"2024-03-01\",\"amount\":5},{\"transaction_id\":2,\"customer_id\":3,\"transaction_date\":\"2024-03-02\",\"amount\":5},{\"transaction_id\":3,\"customer_id\":3,\"transaction_date\":\"2024-03-03\",\"amount\":6},{\"transaction_id\":4,\"customer_id\":3,\"transaction_date\":\"2024-03-04\",\"amount\":7}]}",
+      "description": "The first two days have equal amounts, so only the last three days can form a qualifying run.",
+      "testCriteria": "The run begins after the equal pair, and the equal pair is not reported.",
+      "patterns": [
+        "gaps-and-islands",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "req-unordered",
+      "title": "Rows arrive out of date order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: the rows may not be sorted, so the window must order by date first",
+      "inputExample": "{\"Transactions\":[{\"transaction_id\":1,\"customer_id\":4,\"transaction_date\":\"2024-04-03\",\"amount\":30},{\"transaction_id\":2,\"customer_id\":4,\"transaction_date\":\"2024-04-01\",\"amount\":10},{\"transaction_id\":3,\"customer_id\":4,\"transaction_date\":\"2024-04-02\",\"amount\":20}]}",
+      "description": "The input order is reversed, but once sorted by date the three days rise and form a run.",
+      "testCriteria": "The trace sorts the rows by date before comparing neighbours.",
+      "patterns": [
+        "window-lag",
+        "sort-before-compare"
+      ]
+    }
+  ]
+}

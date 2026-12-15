@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2458",
+  "number": "2458",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Remove each queried subtree using the best height through the parent",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Root removal",
+    "Chain",
+    "Leaf removal"
+  ],
+  "cases": [
+    {
+      "id": "req-remove-root",
+      "title": "Removing the root leaves no height",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root removal",
+      "derivationTrace": "Requirement: removing the root removes the whole tree",
+      "inputExample": "{\"root\":[1,2,3,4,null,null,5],\"queries\":[1,4]}",
+      "description": "With the root removed nothing remains, so its answer is zero.",
+      "testCriteria": "The solver must return zero for the root query.",
+      "patterns": [
+        "subtree-removal",
+        "root-case"
+      ]
+    },
+    {
+      "id": "req-skewed-chain",
+      "title": "Removing a middle node in a chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chain",
+      "derivationTrace": "Requirement: in a chain, removing one node cuts all nodes below it",
+      "inputExample": "{\"root\":[1,null,2,null,3],\"queries\":[2,3]}",
+      "description": "In a single chain the height after removal depends on how much of the chain above the removed node remains.",
+      "testCriteria": "Each query must be answered from the remaining top part.",
+      "patterns": [
+        "subtree-removal",
+        "height-above"
+      ]
+    },
+    {
+      "id": "strat-leaf-no-change",
+      "title": "A shallow leaf may not change the height",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leaf removal",
+      "derivationTrace": "Strategy: the best height through the parent should be used when a leaf is removed from a deeper branch",
+      "inputExample": "{\"root\":[1,2,3,4,5],\"queries\":[4,3]}",
+      "description": "Removing one leaf may leave the height unchanged because another branch is equally deep; the solver must not lower the answer.",
+      "testCriteria": "The answer must keep the other branch height.",
+      "patterns": [
+        "subtree-removal",
+        "height-above"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2846",
+  "number": "2846",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tree path frequency of the most common weight",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Path",
+    "Weights",
+    "LCA"
+  ],
+  "cases": [
+    {
+      "id": "req-same-node",
+      "title": "Query from a node to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Path",
+      "derivationTrace": "Requirement: a query can start and end at the same node",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1,3]],\"queries\":[[0,0]]}",
+      "description": "The path has no edges, so no edge needs changing.",
+      "testCriteria": "The cost must be zero, and the empty path must not produce an invalid maximum.",
+      "patterns": [
+        "tree-path-query",
+        "empty-path"
+      ]
+    },
+    {
+      "id": "s-tie-weights",
+      "title": "Two weights tie on the path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Weights",
+      "derivationTrace": "Strategy: when counts tie, either weight leaves the same number of changes",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,1],[1,2,2]],\"queries\":[[0,2]]}",
+      "description": "The path has one edge of each weight, so only one change is needed whichever weight is kept.",
+      "testCriteria": "The cost is the path length minus the top count.",
+      "patterns": [
+        "tree-path-query",
+        "frequency-majority"
+      ]
+    },
+    {
+      "id": "s-majority",
+      "title": "Most common weight is kept",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Weights",
+      "derivationTrace": "Strategy: keep the most frequent weight and change every other edge",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,5],[1,2,5],[2,3,7]],\"queries\":[[0,3]]}",
+      "description": "Two edges share weight five and one has weight seven, so one change is enough.",
+      "testCriteria": "Only the seven-weight edge is counted as a change.",
+      "patterns": [
+        "tree-path-query",
+        "frequency-majority"
+      ]
+    },
+    {
+      "id": "s-lca-direction",
+      "title": "Path crosses the root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "LCA",
+      "derivationTrace": "Strategy: the path climbs from both endpoints to their common ancestor and both halves must be counted",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,2],[0,2,2],[2,3,4]],\"queries\":[[1,3]]}",
+      "description": "The path from one leaf to another passes through the root, so weights from both sides must be combined.",
+      "testCriteria": "Both sides of the path are included in the count.",
+      "patterns": [
+        "tree-path-query",
+        "lca"
+      ]
+    }
+  ]
+}

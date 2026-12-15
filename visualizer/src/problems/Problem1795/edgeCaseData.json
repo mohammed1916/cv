@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1795",
+  "number": "1795",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Unpivot with null skip",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Null price",
+    "Single store",
+    "Shared price"
+  ],
+  "cases": [
+    {
+      "id": "req-null-all",
+      "title": "Product with no prices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null price",
+      "derivationTrace": "Requirement: a store with a null price produces no row",
+      "inputExample": "[{\"product_id\":1,\"store1\":null,\"store2\":null,\"store3\":null}]",
+      "description": "The product has no stored price, so the unpivoted result is empty for it.",
+      "testCriteria": "No row is returned for product 1.",
+      "patterns": [
+        "unpivot",
+        "null-skip"
+      ]
+    },
+    {
+      "id": "req-one-store",
+      "title": "Price in one store only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single store",
+      "derivationTrace": "Requirement: each non-null store becomes its own row",
+      "inputExample": "[{\"product_id\":3,\"store1\":null,\"store2\":40,\"store3\":null}]",
+      "description": "Only store2 has a price, so one row is produced.",
+      "testCriteria": "One row with store2 and price 40.",
+      "patterns": [
+        "unpivot",
+        "null-skip"
+      ]
+    },
+    {
+      "id": "strat-shared",
+      "title": "Equal prices stay in separate rows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared price",
+      "derivationTrace": "Strategy: unpivot keys on product and store, so equal prices must not merge",
+      "inputExample": "[{\"product_id\":2,\"store1\":15,\"store2\":15,\"store3\":null}]",
+      "description": "Two stores charge the same amount, and both must appear.",
+      "testCriteria": "Two rows for product 2 with the same price in different stores.",
+      "patterns": [
+        "unpivot"
+      ]
+    }
+  ]
+}

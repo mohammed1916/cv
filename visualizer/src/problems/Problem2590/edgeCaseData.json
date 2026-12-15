@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2590",
+  "number": "2590",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-user list filtered and sorted on read",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Isolation",
+    "Ties",
+    "Tag filter",
+    "Repeat completion"
+  ],
+  "cases": [
+    {
+      "id": "req-isolation",
+      "title": "Users do not see each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolation",
+      "derivationTrace": "Requirement: each user keeps a separate list, so ids from one user never change another",
+      "inputExample": "{\"ops\":[[\"add\",1,\"a\",3,[]],[\"add\",2,\"b\",1,[]],[\"complete\",2,1],[\"list\",1]]}",
+      "description": "A completion aimed at user 2 with an id that belongs to user 1 must leave user 1 untouched.",
+      "testCriteria": "User 1 must still list the task as unfinished.",
+      "patterns": [
+        "per-key-store"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal due dates fall back to id order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: listing is by due date, and tasks with the same due date keep creation order",
+      "inputExample": "{\"ops\":[[\"add\",1,\"x\",4,[\"t\"]],[\"add\",1,\"y\",4,[\"t\"]],[\"list\",1]]}",
+      "description": "Two tasks with the same due date must come out in the order they were added.",
+      "testCriteria": "The list must keep the earlier id first.",
+      "patterns": [
+        "sorted-by-due",
+        "per-key-store"
+      ]
+    },
+    {
+      "id": "strat-tag",
+      "title": "Tag filter applies after completion",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tag filter",
+      "derivationTrace": "Strategy: filter by tag only among unfinished tasks, so completed ones disappear from the tag view",
+      "inputExample": "{\"ops\":[[\"add\",3,\"p\",2,[\"home\"]],[\"add\",3,\"q\",1,[\"home\",\"urgent\"]],[\"complete\",3,2],[\"tag\",3,\"home\"]]}",
+      "description": "The tag query runs after one task has been completed, so only the remaining tagged task should appear.",
+      "testCriteria": "The tag result must exclude the completed task.",
+      "patterns": [
+        "tag-filter",
+        "sorted-by-due"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Repeated and unknown completions do nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat completion",
+      "derivationTrace": "Requirement: completing a finished or unknown id is harmless",
+      "inputExample": "{\"ops\":[[\"add\",1,\"z\",2,[]],[\"complete\",1,1],[\"complete\",1,1],[\"complete\",1,9],[\"list\",1]]}",
+      "description": "Repeated and invalid completions should not change the list.",
+      "testCriteria": "The remaining list must be the same as after the first completion.",
+      "patterns": [
+        "per-key-store"
+      ]
+    }
+  ]
+}

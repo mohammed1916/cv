@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2621",
+  "number": "2621",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Schedule each timer and resolve in completion order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero delay",
+    "Ties",
+    "Unsorted"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-delay",
+      "title": "Zero delay",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero delay",
+      "derivationTrace": "Requirement: a duration of zero must still resolve",
+      "inputExample": "{\"durations\":[0]}",
+      "description": "A zero delay resolves immediately, in the same schedule step.",
+      "testCriteria": "The visual must show the value resolved at time zero.",
+      "patterns": [
+        "timer-schedule"
+      ]
+    },
+    {
+      "id": "str-equal-durations",
+      "title": "Equal durations",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: timers that finish at the same time keep their input order",
+      "inputExample": "{\"durations\":[5,5,5]}",
+      "description": "The resolution order must keep the input order for ties.",
+      "testCriteria": "The solver must show stable order for equal completion times.",
+      "patterns": [
+        "timer-schedule",
+        "stable-order"
+      ]
+    },
+    {
+      "id": "str-unsorted",
+      "title": "Unsorted durations",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted",
+      "derivationTrace": "Strategy: completion order must follow the duration values, not their positions",
+      "inputExample": "{\"durations\":[300,10,120,10]}",
+      "description": "The timers resolve by completion time, so later inputs can finish first.",
+      "testCriteria": "The solver must show resolution by time, not by array position.",
+      "patterns": [
+        "timer-schedule",
+        "sort-by-time"
+      ]
+    }
+  ]
+}

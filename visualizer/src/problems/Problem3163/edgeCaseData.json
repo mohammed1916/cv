@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3163",
+  "number": "3163",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left-to-right run scan with a nine cap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Run Split",
+    "Single Letter",
+    "Mixed Runs"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One letter word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: a one-letter word is one run of count one",
+      "inputExample": "{\"word\":\"q\"}",
+      "description": "The minimal run checks the count and the letter output.",
+      "testCriteria": "The output must be the count one followed by the letter.",
+      "patterns": [
+        "run-length",
+        "edge-length"
+      ]
+    },
+    {
+      "id": "req-nine",
+      "title": "Run exactly nine long",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Run Split",
+      "derivationTrace": "Requirement: nine is the largest count written in one group",
+      "inputExample": "{\"word\":\"aaaaaaaaa\"}",
+      "description": "Exactly nine repeats must stay one group.",
+      "testCriteria": "The output must be a single group with count nine.",
+      "patterns": [
+        "run-length",
+        "count-cap"
+      ]
+    },
+    {
+      "id": "main-split",
+      "title": "Run longer than nine splits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run Split",
+      "derivationTrace": "Strategy: a run of ten or more is written as several groups of at most nine",
+      "inputExample": "{\"word\":\"bbbbbbbbbbbbbbbbbbb\"}",
+      "description": "A long run must be cut at the cap, so the trace shows the split point.",
+      "testCriteria": "The output must split the run into groups each capped at nine.",
+      "patterns": [
+        "run-length",
+        "count-cap"
+      ]
+    },
+    {
+      "id": "main-mixed",
+      "title": "Mixed short and long runs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Runs",
+      "derivationTrace": "Strategy: runs change letter and reset the count",
+      "inputExample": "{\"word\":\"aabbbcccccccccccd\"}",
+      "description": "Several runs of different lengths show the reset between letters.",
+      "testCriteria": "Each run must be written independently, with the cap applied per run.",
+      "patterns": [
+        "run-length",
+        "run-reset"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem349",
+  "number": "349",
+  "approaches": [
+    { "id": "main", "name": "Hash set membership", "isMain": true }
+  ],
+  "tags": ["Duplicates", "Disjoint", "Zero"],
+  "cases": [
+    {
+      "id": "req-repeats-collapse",
+      "title": "Repeats on both sides still give one answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the result holds distinct values, so repeated matches must be reported once",
+      "inputExample": "{\"nums1\":[4,4,4,9],\"nums2\":[9,9,4,4]}",
+      "description": "Both arrays repeat the shared values. The answer should list each shared value once, not once per occurrence.",
+      "testCriteria": "The answer contains 4 and 9 exactly once each.",
+      "patterns": ["hash-set-membership", "deduplicate-result"]
+    },
+    {
+      "id": "req-disjoint",
+      "title": "No shared value gives an empty answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint",
+      "derivationTrace": "Requirement: the answer is the intersection, which can be empty",
+      "inputExample": "{\"nums1\":[0,1],\"nums2\":[1000]}",
+      "description": "The two arrays share nothing, so the scan should never record a match.",
+      "testCriteria": "The answer is an empty list.",
+      "patterns": ["hash-set-membership"]
+    },
+    {
+      "id": "req-zero-value",
+      "title": "Zero is an ordinary value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: values range from 0 to 1000, so 0 must be treated like any other key",
+      "inputExample": "{\"nums1\":[0,0,7],\"nums2\":[0]}",
+      "description": "A zero value must be stored and matched like other values, not skipped as a falsy placeholder.",
+      "testCriteria": "The answer is the single value 0.",
+      "patterns": ["hash-set-membership"]
+    },
+    {
+      "id": "strat-set-ignores-repeat-in-second",
+      "title": "A repeated value in the second array is recorded once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the result is a set, so a second match for the same value must not add a new entry",
+      "inputExample": "{\"nums1\":[5,5,5,5,5,5],\"nums2\":[5,6,5]}",
+      "description": "The first array holds only one distinct value, and the second array matches it twice. The result should still have a single entry.",
+      "testCriteria": "The answer is the single value 5, not two copies.",
+      "patterns": ["hash-set-membership", "deduplicate-result"]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3733",
+  "number": "3733",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Test each total time with feasibility checks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shared period",
+    "Shared blocking",
+    "Joint capacity",
+    "Bounds",
+    "Coprime"
+  ],
+  "cases": [
+    {
+      "id": "req-equal-periods",
+      "title": "Both drones have the same period",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared period",
+      "derivationTrace": "Requirement: the two periods can be equal, so both drones are blocked at the same hours",
+      "inputExample": "{\"d\":[3,3],\"r\":[2,2]}",
+      "description": "Both drones share every blocked hour, so each one has the same free hours.",
+      "testCriteria": "The solver must check both drones separately, even when their periods match.",
+      "patterns": [
+        "feasibility-scan",
+        "period-counting"
+      ]
+    },
+    {
+      "id": "req-shared-lcm",
+      "title": "Blocking hours overlap at the least common multiple",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared blocking",
+      "derivationTrace": "Requirement: both drones are blocked together at multiples of the least common multiple",
+      "inputExample": "{\"d\":[2,2],\"r\":[2,3]}",
+      "description": "Hours that both drones are blocked at repeat with the least common multiple, and this has to reduce the joint free hours.",
+      "testCriteria": "The solver must use the joint blocking count, not only the individual ones.",
+      "patterns": [
+        "lcm-period",
+        "feasibility-scan"
+      ]
+    },
+    {
+      "id": "strat-joint-capacity",
+      "title": "Joint hours decide the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Joint capacity",
+      "derivationTrace": "Strategy: the sum of required deliveries must fit into the hours where at least one drone is free",
+      "inputExample": "{\"d\":[4,4],\"r\":[2,3]}",
+      "description": "Each drone can fit its own deliveries, but the combined requirement may still exceed the hours with a free drone.",
+      "testCriteria": "The solver must reject a total time that satisfies each drone alone but fails the joint check.",
+      "patterns": [
+        "hall-condition",
+        "feasibility-scan"
+      ]
+    },
+    {
+      "id": "req-bounds-values",
+      "title": "Extreme delivery and period values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: each delivery count is from 1 to 20 and each period from 2 to 10",
+      "inputExample": "{\"d\":[1,20],\"r\":[10,2]}",
+      "description": "One drone has a single delivery and the other has many, which tests a wide mismatch.",
+      "testCriteria": "The result must respect each drone limit as well as the joint limit.",
+      "patterns": [
+        "bounds",
+        "feasibility-scan"
+      ]
+    },
+    {
+      "id": "req-coprime-periods",
+      "title": "Coprime periods",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Coprime",
+      "derivationTrace": "Requirement: when the periods share no factor, the joint blocking period is their product",
+      "inputExample": "{\"d\":[5,5],\"r\":[3,4]}",
+      "description": "Coprime periods overlap rarely, so the joint free count grows quickly.",
+      "testCriteria": "The solver must use the product as the joint period and not a smaller shared period.",
+      "patterns": [
+        "lcm-period",
+        "coprime-periods"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2917",
+  "number": "2917",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-bit count compared against k",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bits",
+    "Threshold",
+    "Zero Values"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "k equal to one keeps every set bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: a bit needs at least one number that has it, so the result is the OR of all values",
+      "inputExample": "{\"nums\":[5,2,0],\"k\":1}",
+      "description": "Any bit set in at least one value survives the threshold.",
+      "testCriteria": "The trace keeps every bit that appears anywhere in the array.",
+      "patterns": [
+        "bit-count-threshold"
+      ]
+    },
+    {
+      "id": "req-k-length",
+      "title": "k equal to length keeps only shared bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: a bit needs every number to have it, so the result is the AND of all values",
+      "inputExample": "{\"nums\":[7,6,5],\"k\":3}",
+      "description": "Only bits present in all three values survive.",
+      "testCriteria": "The trace drops any bit missing from one value.",
+      "patterns": [
+        "bit-count-threshold"
+      ]
+    },
+    {
+      "id": "str-exactly-short",
+      "title": "A bit shared by k minus one numbers is excluded",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: the count per bit is compared with k, so a count one below k must be rejected",
+      "inputExample": "{\"nums\":[3,1,6,7],\"k\":3}",
+      "description": "Bit two appears in only two values, one short of k, so it must be left out of the result.",
+      "testCriteria": "The trace shows bit two with a count of two and excludes it.",
+      "patterns": [
+        "bit-count-threshold"
+      ]
+    },
+    {
+      "id": "str-all-zero",
+      "title": "All zeros give zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Values",
+      "derivationTrace": "Strategy: when every value is zero, no bit reaches a count of one",
+      "inputExample": "{\"nums\":[0,0,0],\"k\":2}",
+      "description": "No bit is set in any value, so the result stays zero.",
+      "testCriteria": "The trace finds no bit with a positive count.",
+      "patterns": [
+        "bit-count-threshold",
+        "zero-base"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem981",
+  "number": "981",
+  "approaches": [
+    { "id": "main", "name": "Per-key sorted lists with binary search", "isMain": true }
+  ],
+  "tags": ["Missing key", "Before first timestamp", "Exact and later times", "Separate keys"],
+  "cases": [
+    {
+      "id": "req-missing-key",
+      "title": "A lookup on an unknown key",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing key",
+      "derivationTrace": "Requirement: a get may name a key that was never set, so the store must answer for an absent key",
+      "inputExample": "[[\"get\",\"ab\",5]]",
+      "description": "No value was ever stored under this key, so there is no history to search.",
+      "testCriteria": "The answer must be the empty result the solver uses for an absent key, with no error.",
+      "patterns": ["time-versioned-map", "binary-search-lookup"]
+    },
+    {
+      "id": "strat-early",
+      "title": "A lookup before the first timestamp",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Before first timestamp",
+      "derivationTrace": "Strategy: the binary search finds the last entry at or before the time, and there is none when the time is earlier than every entry",
+      "inputExample": "[[\"set\",\"k\",\"v\",5],[\"get\",\"k\",3]]",
+      "description": "The key exists, but its first write happened after the requested time, so the answer must be empty.",
+      "testCriteria": "The answer must be the empty result, not the value v.",
+      "patterns": ["time-versioned-map", "binary-search-lookup"]
+    },
+    {
+      "id": "strat-exact",
+      "title": "Exact and later timestamps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact and later times",
+      "derivationTrace": "Strategy: a lookup at an exact stored timestamp returns that value, and a later timestamp returns the latest value before it",
+      "inputExample": "[[\"set\",\"a\",\"x\",1],[\"set\",\"a\",\"y\",4],[\"get\",\"a\",3],[\"get\",\"a\",4],[\"get\",\"a\",9]]",
+      "description": "Three lookups cover the gap between two writes, the exact write time, and a time after the last write.",
+      "testCriteria": "The answers must be x for time 3, y for time 4, and y for time 9.",
+      "patterns": ["time-versioned-map", "binary-search-lookup", "floor-search"]
+    },
+    {
+      "id": "strat-separate",
+      "title": "Keys keep separate histories",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Separate keys",
+      "derivationTrace": "Strategy: each key owns its own sorted list, so a write to one key must not affect a lookup on another",
+      "inputExample": "[[\"set\",\"p\",\"q\",2],[\"set\",\"r\",\"s\",3],[\"get\",\"p\",9],[\"get\",\"r\",2]]",
+      "description": "The second key's write happens at a later time, so a lookup on it at time 2 must not see its value.",
+      "testCriteria": "The answer for p at time 9 must be q, and the answer for r at time 2 must be the empty result.",
+      "patterns": ["time-versioned-map", "binary-search-lookup"]
+    }
+  ]
+}

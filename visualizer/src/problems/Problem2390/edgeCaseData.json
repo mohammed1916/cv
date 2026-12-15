@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2390",
+  "number": "2390",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack of letters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Consecutive Stars",
+    "Alternating",
+    "No Stars"
+  ],
+  "cases": [
+    {
+      "id": "req-always-letter",
+      "title": "Each star has a letter to its left",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Stars",
+      "derivationTrace": "Requirement: the input is valid only when every star has an unmatched letter before it",
+      "inputExample": "{\"s\":\"ab*c\"}",
+      "description": "The only letter to the left of the star is b, so the stack has something to pop.",
+      "testCriteria": "The result keeps a and c and removes b.",
+      "patterns": [
+        "input-validity",
+        "stack-pop"
+      ]
+    },
+    {
+      "id": "str-run",
+      "title": "A run of stars pops in order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Consecutive Stars",
+      "derivationTrace": "Strategy: consecutive stars each pop one letter from the top of the stack",
+      "inputExample": "{\"s\":\"abc***d*\"}",
+      "description": "Three stars in a row remove the three most recent letters, and a later star removes one more.",
+      "testCriteria": "Pops come from the top of the stack, nearest letter first.",
+      "patterns": [
+        "stack-pop",
+        "lifo"
+      ]
+    },
+    {
+      "id": "str-alt",
+      "title": "Stars alternate with letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: each star should remove only the letter directly before it, which keeps the stack shallow",
+      "inputExample": "{\"s\":\"xa*yb*zc*\"}",
+      "description": "Every star pops exactly the letter before it, leaving the other letters in place.",
+      "testCriteria": "The final string keeps the letters that no star reaches.",
+      "patterns": [
+        "stack-pop",
+        "lifo"
+      ]
+    }
+  ]
+}

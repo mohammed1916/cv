@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1204",
+  "number": "1204",
+  "approaches": [
+    { "id": "main", "name": "Running weight sum", "isMain": true }
+  ],
+  "tags": ["Single Person", "Exact Limit", "Turn Order", "Overflow Stop"],
+  "cases": [
+    {
+      "id": "req-nobody-fits",
+      "title": "The first person can already be too heavy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Person",
+      "derivationTrace": "Requirement: if the first boarder overflows the limit, no last person exists and the result is empty",
+      "inputExample": "{\"queue\":[{\"person_id\":1,\"person_name\":\"Solo\",\"weight\":1200,\"turn\":1}]}",
+      "description": "A single heavy person sets the running total above the limit at once. The result must show the empty case rather than a fabricated name.",
+      "testCriteria": "The result is empty, with no person named in the output.",
+      "patterns": ["running-sum", "empty-result"]
+    },
+    {
+      "id": "req-exact-limit",
+      "title": "A total exactly on the limit still counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Limit",
+      "derivationTrace": "Requirement: the limit is inclusive, so a running total of exactly 1000 is allowed",
+      "inputExample": "{\"queue\":[{\"person_id\":1,\"person_name\":\"Ada\",\"weight\":400,\"turn\":1},{\"person_id\":2,\"person_name\":\"Bo\",\"weight\":600,\"turn\":2}]}",
+      "description": "The two weights add to exactly the limit. A strict comparison would wrongly stop before Bo.",
+      "testCriteria": "Bo is the last person on board, since the total equals the limit and does not exceed it.",
+      "patterns": ["running-sum", "inclusive-limit"]
+    },
+    {
+      "id": "req-turn-order",
+      "title": "Boarding follows the turn number, not the listed order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Turn Order",
+      "derivationTrace": "Requirement: the queue is processed by turn, so the list order in the input must not decide who boards first",
+      "inputExample": "{\"queue\":[{\"person_id\":3,\"person_name\":\"Cy\",\"weight\":300,\"turn\":3},{\"person_id\":1,\"person_name\":\"Ann\",\"weight\":500,\"turn\":1},{\"person_id\":2,\"person_name\":\"Ben\",\"weight\":400,\"turn\":2}]}",
+      "description": "Listed first, Cy would board first. By turn order, Ann and Ben board before Cy, and Cy overflows the limit.",
+      "testCriteria": "The last person on board is Ben, the turn-2 boarder. Using list order gives a different answer.",
+      "patterns": ["running-sum", "sort-by-key"]
+    },
+    {
+      "id": "strat-overflow-stop",
+      "title": "The first overflow ends the boarding",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overflow Stop",
+      "derivationTrace": "Strategy: the running total is checked in turn order, and the scan stops at the first person whose addition passes the limit",
+      "inputExample": "{\"queue\":[{\"person_id\":1,\"person_name\":\"P1\",\"weight\":250,\"turn\":1},{\"person_id\":2,\"person_name\":\"P2\",\"weight\":250,\"turn\":2},{\"person_id\":3,\"person_name\":\"P3\",\"weight\":250,\"turn\":3},{\"person_id\":4,\"person_name\":\"P4\",\"weight\":250,\"turn\":4},{\"person_id\":5,\"person_name\":\"P5\",\"weight\":300,\"turn\":5}]}",
+      "description": "Four persons reach exactly 1000, and the fifth would push the total over. The last boarder is the fourth person.",
+      "testCriteria": "The result is P4. The scan must not continue past the overflow to a lighter later person.",
+      "patterns": ["running-sum", "overflow-stop"]
+    }
+  ]
+}

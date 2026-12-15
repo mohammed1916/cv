@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2716",
+  "number": "2716",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Distinct letter count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One Letter",
+    "All Distinct",
+    "Repeated Letters"
+  ],
+  "cases": [
+    {
+      "id": "req-one-letter",
+      "title": "A single repeated letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Letters",
+      "derivationTrace": "Requirement: a string of one repeated letter can shrink to one letter",
+      "inputExample": "{\"s\":\"aaaa\"}",
+      "description": "Every copy of the same letter collapses to one.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "distinct-count",
+        "collapse-copies"
+      ]
+    },
+    {
+      "id": "req-all-distinct",
+      "title": "No letter repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Distinct",
+      "derivationTrace": "Requirement: when every letter is different, nothing can be removed",
+      "inputExample": "{\"s\":\"qwerty\"}",
+      "description": "Each letter already appears once, so the length stays the same.",
+      "testCriteria": "The answer must equal the string length.",
+      "patterns": [
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Mixed repeats keep one copy each",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Letters",
+      "derivationTrace": "Strategy: keep the first sighting of each letter in a set and count the set size",
+      "inputExample": "{\"s\":\"banana\"}",
+      "description": "Three distinct letters remain after collapsing repeats.",
+      "testCriteria": "The trace must count each letter once when it first appears.",
+      "patterns": [
+        "distinct-count",
+        "hash-set"
+      ]
+    }
+  ]
+}

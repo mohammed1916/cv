@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3174",
+  "number": "3174",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack of letters where each digit pops the top",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Digits",
+    "Stack",
+    "Empty result"
+  ],
+  "cases": [
+    {
+      "id": "req-no-digits",
+      "title": "A string with no digits is unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digits",
+      "derivationTrace": "Requirement: digits are the only removal operation, so a letters-only string is kept whole",
+      "inputExample": "\"abc\"",
+      "description": "Without digits no letter is removed, which checks the baseline.",
+      "testCriteria": "The output must equal the input.",
+      "patterns": [
+        "no-operation-baseline"
+      ]
+    },
+    {
+      "id": "strat-digit-pops",
+      "title": "A digit removes the nearest letter to its left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digits",
+      "derivationTrace": "Strategy: a digit pops the top of the letter stack, which is the nearest letter to its left",
+      "inputExample": "\"a1b2c3\"",
+      "description": "Each digit removes the letter just before it, so the letters alternate with removals.",
+      "testCriteria": "The solver must show each pop and why the top is the nearest letter.",
+      "patterns": [
+        "stack-removal"
+      ]
+    },
+    {
+      "id": "strat-chain-pops",
+      "title": "A digit can remove a letter that was kept earlier",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digits",
+      "derivationTrace": "Strategy: the stack keeps letters in order, so a later digit can still reach letters pushed earlier",
+      "inputExample": "\"ab9c1\"",
+      "description": "The 9 removes the b, and the 1 then removes the c, leaving only the a.",
+      "testCriteria": "The solver must show the second digit reaching past a removed letter to the next one left.",
+      "patterns": [
+        "stack-removal",
+        "consecutive-operations"
+      ]
+    },
+    {
+      "id": "strat-empty",
+      "title": "Every letter is removed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty result",
+      "derivationTrace": "Strategy: a digit after one letter leaves the stack empty, so the answer is the empty string",
+      "inputExample": "\"z0\"",
+      "description": "A single letter followed by its digit leaves nothing, which tests the empty output path.",
+      "testCriteria": "The answer must be the empty string.",
+      "patterns": [
+        "stack-removal",
+        "empty-result"
+      ]
+    }
+  ]
+}

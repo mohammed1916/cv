@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2325",
+  "number": "2325",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash table from key letters to plain letters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Mapping",
+    "Spaces",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-spaces",
+      "title": "Spaces pass through unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Spaces",
+      "derivationTrace": "Requirement: a space in the message stays a space",
+      "inputExample": "{\"key\":\"the quick brown fox jumps over a lazy dog\",\"message\":\"a b c\"}",
+      "description": "Only letters are substituted, so the space positions remain.",
+      "testCriteria": "Returns a string with the same spaces.",
+      "patterns": [
+        "key-hash-map"
+      ]
+    },
+    {
+      "id": "req-first-occurrence",
+      "title": "Repeated key letters keep the first mapping",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: the first time a key letter appears, it fixes its plain letter",
+      "inputExample": "{\"key\":\"zyxwvutsrqponmlkjihgfedcba\",\"message\":\"zz\"}",
+      "description": "The reversed key maps z to a, and repeats must not remap it.",
+      "testCriteria": "Returns \"aa\".",
+      "patterns": [
+        "key-hash-map"
+      ]
+    },
+    {
+      "id": "strat-map",
+      "title": "Build the mapping before translating",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mapping",
+      "derivationTrace": "Strategy: scan the key once to fill a hash table, then translate the message in one pass",
+      "inputExample": "{\"key\":\"eljuxhpwnyrdgtqkviszcfmabo\",\"message\":\"hello world\"}",
+      "description": "Every message letter must look up its plain letter in the table built from the key.",
+      "testCriteria": "Returns the translated message with spaces kept.",
+      "patterns": [
+        "key-hash-map",
+        "single-pass"
+      ]
+    }
+  ]
+}

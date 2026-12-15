@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem18",
+  "number": "18",
+  "approaches": [
+    { "id": "main", "name": "Sort, two fixed values, and two pointers", "isMain": true }
+  ],
+  "tags": ["Fewer than four", "Duplicates", "Negative values", "Large sums"],
+  "cases": [
+    {
+      "id": "req-fewer-than-four",
+      "title": "Fewer than four values gives no quadruplet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fewer than four",
+      "derivationTrace": "Requirement: the array may be shorter than four values, so a quadruplet may not exist",
+      "inputExample": "{\"nums\":[1,2,3],\"target\":6}",
+      "description": "Three values can sum to the target, but the problem asks for four, so the answer is empty.",
+      "testCriteria": "The trace reports no quadruplet and never fixes a second value.",
+      "patterns": ["sorted-two-pointers", "size-guard"]
+    },
+    {
+      "id": "strategy-duplicate-zeros",
+      "title": "A repeated quadruplet is listed once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: skip repeated values at both fixed positions after sorting",
+      "inputExample": "{\"nums\":[0,0,0,0,5],\"target\":0}",
+      "description": "Repeated zeros would produce the same quadruplet several times without the skip rule.",
+      "testCriteria": "The zero quadruplet is shown once and the repeated fixed positions are skipped.",
+      "patterns": ["sorted-two-pointers", "duplicate-skip"]
+    },
+    {
+      "id": "strategy-negative-values",
+      "title": "Negative members still reach the target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: the pair sum moves the pointers, whatever the signs of the values",
+      "inputExample": "{\"nums\":[-3,-1,0,2,4,5],\"target\":0}",
+      "description": "The matching quadruplet mixes negative and positive values, so pointer direction must follow the sum.",
+      "testCriteria": "The pointers move according to the comparison with the target, and the quadruplet with negative members is found.",
+      "patterns": ["sorted-two-pointers", "sum-direction"]
+    },
+    {
+      "id": "strategy-large-sums",
+      "title": "Sums beyond 32 bits are compared exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large sums",
+      "derivationTrace": "Strategy: four values near one billion can add past the 32-bit range",
+      "inputExample": "{\"nums\":[1000000000,1000000000,1000000000,-1000000000],\"target\":2000000000}",
+      "description": "The partial sums exceed the signed 32-bit range, which is a common overflow trap in other languages.",
+      "testCriteria": "The trace compares the exact sums against the target and reports the quadruplet.",
+      "patterns": ["sorted-two-pointers", "large-value-compare"]
+    }
+  ]
+}

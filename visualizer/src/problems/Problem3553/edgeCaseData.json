@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3553",
+  "number": "3553",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tree distances with lowest common ancestor",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeated node",
+    "Branch point",
+    "Collinear",
+    "LCA depth"
+  ],
+  "cases": [
+    {
+      "id": "req-repeat",
+      "title": "A repeated node in the query",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated node",
+      "derivationTrace": "Requirement: query nodes need not be distinct",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,2],[1,2,3]],\"queries\":[[0,0,2]]}",
+      "description": "Two of the three nodes coincide, so one pairwise distance is zero.",
+      "testCriteria": "The formula still gives the path cost between the distinct nodes.",
+      "patterns": [
+        "degenerate-query",
+        "pairwise-distance"
+      ]
+    },
+    {
+      "id": "req-star",
+      "title": "Three leaves meet at a centre",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Branch point",
+      "derivationTrace": "Requirement: the cheapest joint subgraph may branch",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,1],[0,2,2],[0,3,3]],\"queries\":[[1,2,3]]}",
+      "description": "The three leaves join through the centre node, which is a branch point.",
+      "testCriteria": "The answer reflects the shared centre, not three separate paths.",
+      "patterns": [
+        "branch-point",
+        "tree-median"
+      ]
+    },
+    {
+      "id": "req-line",
+      "title": "Query nodes lie on one line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Collinear",
+      "derivationTrace": "Requirement: nodes can lie on the same path",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,4],[1,2,1],[2,3,2]],\"queries\":[[0,2,3]]}",
+      "description": "The three nodes sit along one path, so one distance is the sum of the others.",
+      "testCriteria": "The formula still combines the three distances correctly.",
+      "patterns": [
+        "collinear-query",
+        "pairwise-distance"
+      ]
+    },
+    {
+      "id": "str-lca",
+      "title": "Distances need the common ancestor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "LCA depth",
+      "derivationTrace": "Strategy: each distance is depth sum minus twice the depth of the common ancestor",
+      "inputExample": "{\"n\":5,\"edges\":[[0,1,2],[1,2,1],[0,3,5],[3,4,1]],\"queries\":[[2,4,1]]}",
+      "description": "The two branches meet only at the root, so the ancestor used in the distance lies at the top.",
+      "testCriteria": "Distances are computed through the lowest common ancestor, not by a direct search.",
+      "patterns": [
+        "lca",
+        "tree-distance"
+      ]
+    }
+  ]
+}

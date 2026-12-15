@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1481",
+  "number": "1481",
+  "approaches": [
+    { "id": "main", "name": "Remove rarest values first", "isMain": true }
+  ],
+  "tags": ["No removals", "Remove all", "Equal counts", "Smallest groups"],
+  "cases": [
+    {
+      "id": "req-no-removals",
+      "title": "Zero removals keeps every distinct value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No removals",
+      "derivationTrace": "Requirement: k may be zero, and then the answer is the number of distinct values already present",
+      "inputExample": "{\"arr\":[4,4,1],\"k\":0}",
+      "description": "Nothing may be removed. The array has two distinct values, four and one, so the answer is the count of those.",
+      "testCriteria": "The result is 2.",
+      "patterns": ["frequency-count", "no-op"]
+    },
+    {
+      "id": "req-remove-everything",
+      "title": "Removing every item leaves no distinct values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Remove all",
+      "derivationTrace": "Requirement: k may equal the array length, so every value can be removed",
+      "inputExample": "{\"arr\":[2,2,3],\"k\":3}",
+      "description": "Three removals clear the whole array. The count of distinct values left must be zero, not one.",
+      "testCriteria": "The result is 0.",
+      "patterns": ["frequency-count", "full-removal"]
+    },
+    {
+      "id": "req-equal-counts",
+      "title": "Groups of equal size cannot be partly removed for benefit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal counts",
+      "derivationTrace": "Requirement: removing part of a value's occurrences does not reduce distinct count; only removing all of them does",
+      "inputExample": "{\"arr\":[1,1,2,2,3,3],\"k\":3}",
+      "description": "Each value appears twice. Removing one whole value uses two removals, and the single leftover removal only trims another value, which still stays present.",
+      "testCriteria": "The result is 2.",
+      "patterns": ["frequency-count", "partial-group"]
+    },
+    {
+      "id": "strat-smallest-groups",
+      "title": "The smallest whole groups are removed first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Smallest groups",
+      "derivationTrace": "Strategy: sort the counts and remove whole groups from the smallest, stopping when the next group does not fit",
+      "inputExample": "{\"arr\":[5,7,7,9,9,9,-1,-1,-1,-1],\"k\":4}",
+      "description": "The counts are one, two, three and four. Removing the value with count one and then the value with count two uses exactly four removals. The group of three does not fit in the remaining budget.",
+      "testCriteria": "The result is 2, with the values nine and negative one remaining.",
+      "patterns": ["frequency-count", "greedy-smallest-group"]
+    }
+  ]
+}

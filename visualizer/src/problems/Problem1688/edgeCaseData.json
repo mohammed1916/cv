@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1688",
+  "number": "1688",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Round-by-round halving with a bye",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single team",
+    "Odd count",
+    "Upper limit"
+  ],
+  "cases": [
+    {
+      "id": "req-single-team",
+      "title": "One team and no rounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single team",
+      "derivationTrace": "With one team there is already a winner, so no matches are played",
+      "inputExample": "1",
+      "description": "The smallest input must return zero matches without running a round.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "round-loop",
+        "minimal-input"
+      ]
+    },
+    {
+      "id": "req-one-match",
+      "title": "Two teams, one match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single team",
+      "derivationTrace": "Two teams play one final match",
+      "inputExample": "2",
+      "description": "The first round removes one team, which is the smallest non-trivial case.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "round-loop",
+        "single-match"
+      ]
+    },
+    {
+      "id": "strat-odd-bye",
+      "title": "Odd team count gives a bye",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd count",
+      "derivationTrace": "When the team count is odd, one team advances without playing, so the next round size rounds up",
+      "inputExample": "7",
+      "description": "Odd counts test that the bye team advances and the match count still equals teams minus one.",
+      "testCriteria": "The answer must be six, with each round showing a bye when the count is odd.",
+      "patterns": [
+        "round-loop",
+        "bye-rule"
+      ]
+    },
+    {
+      "id": "req-upper-limit",
+      "title": "Largest accepted team count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper limit",
+      "derivationTrace": "The largest legal input runs the most rounds",
+      "inputExample": "200",
+      "description": "The largest n checks that the round loop still ends with exactly one winner.",
+      "testCriteria": "The answer must equal the team count minus one.",
+      "patterns": [
+        "round-loop",
+        "upper-bound"
+      ]
+    }
+  ]
+}

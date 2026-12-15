@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3425",
+  "number": "3425",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Outward path walk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest tree",
+    "Repeated value on path",
+    "Equal length paths",
+    "Star tree",
+    "Equal values"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Two-node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest tree",
+      "derivationTrace": "Requirement: the tree must have n minus one edges and two nodes here",
+      "inputExample": "{\"nums\":[2,3],\"edges\":[[0,1,1]]}",
+      "description": "Only one path exists, so the walk is trivial.",
+      "testCriteria": "The answer must be the single edge path.",
+      "patterns": [
+        "tree-walk",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Walk stops at a repeated value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated value on path",
+      "derivationTrace": "Strategy: a path cannot extend past a node whose value is already on the path",
+      "inputExample": "{\"nums\":[1,2,1,3],\"edges\":[[0,1,2],[1,2,3],[2,3,1]]}",
+      "description": "Node 2 repeats the value of node 0, so the walk must stop before extending that way.",
+      "testCriteria": "The walk must stop at the repeat and not revisit a value.",
+      "patterns": [
+        "tree-walk",
+        "hash-set-path"
+      ]
+    },
+    {
+      "id": "strat-star-tie",
+      "title": "Equal length paths from the centre",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal length paths",
+      "derivationTrace": "Strategy: ties in length are broken by fewer nodes",
+      "inputExample": "{\"nums\":[0,1,2,3],\"edges\":[[0,1,2],[0,2,2],[0,3,2]]}",
+      "description": "Several paths have the same weighted length, and the node count decides the best.",
+      "testCriteria": "The returned pair must follow the length then node-count rule.",
+      "patterns": [
+        "tree-walk",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "strat-star-values",
+      "title": "All values equal on a star",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: equal values stop every walk after a single node",
+      "inputExample": "{\"nums\":[0,0,0,0,0],\"edges\":[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]}",
+      "description": "Every walk immediately repeats a value, so only single-node paths are valid.",
+      "testCriteria": "The result must be the single-node path.",
+      "patterns": [
+        "tree-walk",
+        "hash-set-path"
+      ]
+    }
+  ]
+}

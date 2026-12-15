@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1622",
+  "number": "1622",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Lazy affine transform with modular inverse",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Order",
+    "Out of range",
+    "Modulus wrap",
+    "Mixed ops"
+  ],
+  "cases": [
+    {
+      "id": "strat-op-order",
+      "title": "Add then multiply differs from multiply then add",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the global transform is applied in operation order, so add-then-multiply and multiply-then-add give different values",
+      "inputExample": "{\"ops\":[[\"append\",4],[\"addAll\",2],[\"multAll\",3],[\"getIndex\",0]]}",
+      "description": "The same two operations in the opposite order are a useful contrast.",
+      "testCriteria": "The solver must apply the offset and multiplier in the order given.",
+      "patterns": [
+        "lazy-transform",
+        "operation-order"
+      ]
+    },
+    {
+      "id": "strat-reverse-order",
+      "title": "Multiply first, then add",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: reversing the order changes the stored inverse transform",
+      "inputExample": "{\"ops\":[[\"append\",4],[\"multAll\",3],[\"addAll\",2],[\"getIndex\",0]]}",
+      "description": "Reversing the previous case shows the transform is not commutative.",
+      "testCriteria": "The answer must differ from the previous case for the same input values.",
+      "patterns": [
+        "lazy-transform",
+        "operation-order"
+      ]
+    },
+    {
+      "id": "req-index-out",
+      "title": "Read past the last element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Out of range",
+      "derivationTrace": "Requirement: an index with no stored value must be handled by the solver and not read a stale value",
+      "inputExample": "{\"ops\":[[\"append\",5],[\"getIndex\",3]]}",
+      "description": "Asking for an index beyond the sequence checks the bounds handling.",
+      "testCriteria": "The solver must show its defined out-of-range result and not an old value.",
+      "patterns": [
+        "lazy-transform",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "req-modulus-wrap",
+      "title": "Large values wrap modulo the prime",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulus wrap",
+      "derivationTrace": "Requirement: values and results are kept modulo 1000000007, so large multiplication must wrap",
+      "inputExample": "{\"ops\":[[\"append\",1000000006],[\"multAll\",1000],[\"multAll\",1000],[\"getIndex\",0]]}",
+      "description": "Repeated large multiplication forces modular reduction at each step.",
+      "testCriteria": "The answer must be reduced modulo the prime, not show an unreduced product.",
+      "patterns": [
+        "lazy-transform",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

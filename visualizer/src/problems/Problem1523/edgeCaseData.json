@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1523",
+  "number": "1523",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Formula",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Odd endpoints",
+    "Even endpoints",
+    "Large range"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Range of one even number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: an interval holding one value counts that value only if it is odd",
+      "inputExample": "{\"low\":6,\"high\":6}",
+      "description": "The only candidate is even, so the count is zero.",
+      "testCriteria": "The solver returns zero.",
+      "patterns": [
+        "odd-count-formula",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-odd-ends",
+      "title": "Both endpoints odd",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd endpoints",
+      "derivationTrace": "Requirement: with odd endpoints, the count includes both ends",
+      "inputExample": "{\"low\":11,\"high\":20}",
+      "description": "Both ends are odd, so the formula must include the low end and the high end without double counting.",
+      "testCriteria": "The solver result counts odd values from 11 through 20 inclusive.",
+      "patterns": [
+        "odd-count-formula",
+        "boundary-inclusion"
+      ]
+    },
+    {
+      "id": "req-even-ends",
+      "title": "Both endpoints even",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Even endpoints",
+      "derivationTrace": "Requirement: with even endpoints, the odd values lie strictly between",
+      "inputExample": "{\"low\":4,\"high\":14}",
+      "description": "Both endpoints are even, so the formula must not count them.",
+      "testCriteria": "The solver result counts only the odd values inside the range.",
+      "patterns": [
+        "odd-count-formula",
+        "boundary-inclusion"
+      ]
+    },
+    {
+      "id": "strategy-large-range",
+      "title": "The formula avoids scanning values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large range",
+      "derivationTrace": "Strategy: the count below a value comes from one division, so a huge range costs the same as a small one",
+      "inputExample": "{\"low\":1,\"high\":1000000000}",
+      "description": "Scanning a billion values is not allowed, so the answer must come from integer arithmetic.",
+      "testCriteria": "The solver returns the count using only the two divisions.",
+      "patterns": [
+        "odd-count-formula",
+        "constant-time"
+      ]
+    }
+  ]
+}

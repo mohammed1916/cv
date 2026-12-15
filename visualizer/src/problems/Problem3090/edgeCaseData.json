@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3090",
+  "number": "3090",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with per-letter counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short",
+    "Repeats",
+    "Window"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One letter string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short",
+      "derivationTrace": "Requirement: s has at least one character",
+      "inputExample": "{\"s\":\"a\"}",
+      "description": "The shortest allowed input is a single letter, so the window must be that letter.",
+      "testCriteria": "The answer is the length of the only possible window.",
+      "patterns": [
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "strat-shrink",
+      "title": "Third copy forces a shrink",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Approach: grow right, shrink left when a count exceeds 2",
+      "inputExample": "{\"s\":\"aaa\"}",
+      "description": "Three identical letters break the rule at the third copy, so the left edge must move once.",
+      "testCriteria": "The window shrinks from the left until the letter count is back to two.",
+      "patterns": [
+        "sliding-window",
+        "shrink-on-violation"
+      ]
+    },
+    {
+      "id": "strat-middle",
+      "title": "Shrink from the middle of a mixed string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window",
+      "derivationTrace": "Approach: same window with a counter per letter",
+      "inputExample": "{\"s\":\"ababcbbca\"}",
+      "description": "A repeated letter in the middle makes the left edge jump past its first occurrence.",
+      "testCriteria": "The widest window found must avoid having any letter three times.",
+      "patterns": [
+        "sliding-window",
+        "letter-counts"
+      ]
+    },
+    {
+      "id": "req-all-distinct",
+      "title": "No letter repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: limit is a count of two, so distinct letters never trigger it",
+      "inputExample": "{\"s\":\"abcdef\"}",
+      "description": "When every letter is distinct, the whole string is valid and the window never shrinks.",
+      "testCriteria": "The whole string is the widest window.",
+      "patterns": [
+        "sliding-window"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem261",
+  "number": "261",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find with edge count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Edge Count",
+    "Disconnected",
+    "Cycle Hidden"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One node and no edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a single node with no edges is a tree",
+      "inputExample": "[1,[]]",
+      "description": "There is nothing to connect, so the graph is trivially a tree.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "union-find",
+        "edge-count-check"
+      ]
+    },
+    {
+      "id": "req-count",
+      "title": "Too many edges is rejected at once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge Count",
+      "derivationTrace": "Requirement: a tree on n nodes has exactly n - 1 edges, so any other count fails immediately",
+      "inputExample": "[4,[[0,1],[1,2],[2,3],[0,3]]]",
+      "description": "Four edges on four nodes cannot be a tree, and the cycle should not be needed to reject it.",
+      "testCriteria": "The answer is false, and the edge count check is shown before any union step.",
+      "patterns": [
+        "edge-count-check"
+      ]
+    },
+    {
+      "id": "req-disconnected",
+      "title": "Too few edges leaves a gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disconnected",
+      "derivationTrace": "Requirement: connectedness needs enough edges, so two components cannot form a tree",
+      "inputExample": "[4,[[0,1],[2,3]]]",
+      "description": "The edge count is right for a tree on four nodes only if the graph is connected; here it is not.",
+      "testCriteria": "The answer is false because the two components never join.",
+      "patterns": [
+        "union-find",
+        "connectivity-check"
+      ]
+    },
+    {
+      "id": "strat-hidden",
+      "title": "A cycle can hide behind the right count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle Hidden",
+      "derivationTrace": "Strategy: the edge count alone is not enough, so a cycle in part of the graph must be caught by the union step",
+      "inputExample": "[5,[[0,1],[1,2],[2,0],[3,4]]]",
+      "description": "Four edges on five nodes matches the tree count, but a triangle sits in one part while the rest stays separate.",
+      "testCriteria": "The answer is false, which checks that the cycle is found during union even when the count passes.",
+      "patterns": [
+        "union-find",
+        "cycle-detection"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2490",
+  "number": "2490",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare neighbouring words",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Wrap Around",
+    "Single Word"
+  ],
+  "cases": [
+    {
+      "id": "req-wrap-fail",
+      "title": "Mismatch only at the wrap-around",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap Around",
+      "derivationTrace": "Requirement: the last word must link back to the first word, so the wrap pair is a separate check",
+      "inputExample": "{\"sentence\":\"ant tuna apple\"}",
+      "description": "Every inner link matches, but the last word ends in a letter that does not match the first word.",
+      "testCriteria": "The answer must be false even though all inner pairs pass.",
+      "patterns": [
+        "adjacent-pair-check",
+        "wrap-around"
+      ]
+    },
+    {
+      "id": "req-single-word",
+      "title": "One word links to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Word",
+      "derivationTrace": "Requirement: with one word, the first and last word are the same word",
+      "inputExample": "{\"sentence\":\"level\"}",
+      "description": "A single word must be checked against itself; the first and last letters decide the result.",
+      "testCriteria": "The answer must be true when the first and last letters of the lone word match.",
+      "patterns": [
+        "adjacent-pair-check",
+        "single-element"
+      ]
+    },
+    {
+      "id": "strat-single-mismatch",
+      "title": "Single word that fails",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Word",
+      "derivationTrace": "Strategy: a one-word sentence still runs the wrap comparison and must not return true by default",
+      "inputExample": "{\"sentence\":\"abc\"}",
+      "description": "Testing a single word that does not link to itself guards against an implementation that skips the wrap check for short input.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "adjacent-pair-check",
+        "single-element"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1405",
+  "number": "1405",
+  "approaches": [
+    { "id": "main", "name": "Greedy by remaining counts", "isMain": true }
+  ],
+  "tags": ["All Zero", "Two Letters", "Dominant Letter"],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "No letters available",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Zero",
+      "derivationTrace": "Requirement: the counts may all be zero, which gives the empty string",
+      "inputExample": "{\"a\":0,\"b\":0,\"c\":0}",
+      "description": "There is nothing to place, so the result is empty.",
+      "testCriteria": "The answer is the empty string, with length 0.",
+      "patterns": ["greedy-remaining-counts", "empty-output"]
+    },
+    {
+      "id": "req-two-letters",
+      "title": "Two letter kinds share the string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Letters",
+      "derivationTrace": "Requirement: a third letter kind may be absent, so the greedy must handle only two kinds",
+      "inputExample": "{\"a\":2,\"b\":2,\"c\":0}",
+      "description": "Only a and b are available, and each has two copies. The string must not contain three identical letters in a row.",
+      "testCriteria": "The length is 4 and no three identical letters appear in a row.",
+      "patterns": ["greedy-remaining-counts", "run-length-cap"]
+    },
+    {
+      "id": "strategy-dominant-letter",
+      "title": "A large count cannot all be used in one run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dominant Letter",
+      "derivationTrace": "Strategy: the run cap limits a to two in a row, so a single separator b allows at most four a letters",
+      "inputExample": "{\"a\":7,\"b\":1,\"c\":0}",
+      "description": "With only one b to separate runs, the best string is aabaa, which has length 5. Taking the largest remaining count without the cap gives an invalid string.",
+      "testCriteria": "The length is 5.",
+      "patterns": ["greedy-remaining-counts", "run-length-cap"]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3719",
+  "number": "3719",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Brute force over subarrays with distinct-value sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No odd values",
+    "Repeats",
+    "Single item"
+  ],
+  "cases": [
+    {
+      "id": "no-odd-values",
+      "title": "Every value is even",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No odd values",
+      "derivationTrace": "Requirement: a non-empty subarray with no odd values has zero odd distinct values, which cannot match a positive even count",
+      "inputExample": "{\"nums\":[2,4,6]}",
+      "description": "Any subarray has evens only, so no subarray can balance a positive count of evens against zero odds.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "brute-force-subarrays",
+        "distinct-set-check"
+      ]
+    },
+    {
+      "id": "repeats-ignored",
+      "title": "Repeated values count once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the balance uses distinct values, so repeats must not change the set sizes",
+      "inputExample": "{\"nums\":[2,2,3,3]}",
+      "description": "The whole array has one distinct even and one distinct odd, so it is balanced despite the repeats.",
+      "testCriteria": "The answer must be the full length.",
+      "patterns": [
+        "brute-force-subarrays",
+        "distinct-set-check"
+      ]
+    },
+    {
+      "id": "mixed-window",
+      "title": "Balanced subarray inside a longer array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: scan every start index and keep the longest window whose distinct counts match",
+      "inputExample": "{\"nums\":[1,2,3,4]}",
+      "description": "The full array has two distinct evens and two distinct odds, so it is balanced and sets the benchmark.",
+      "testCriteria": "The solver must report the full length here.",
+      "patterns": [
+        "brute-force-subarrays"
+      ]
+    },
+    {
+      "id": "single-item",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single item",
+      "derivationTrace": "Requirement: a single value has one kind of parity, so distinct counts cannot match",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "One element gives one odd and zero evens, so it is not balanced.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "edge-single-item",
+        "brute-force-subarrays"
+      ]
+    }
+  ]
+}

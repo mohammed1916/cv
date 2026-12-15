@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2858",
+  "number": "2858",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Root count then reroot across each edge",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Chain",
+    "Star from root",
+    "Star to root",
+    "Two nodes"
+  ],
+  "cases": [
+    {
+      "id": "str-chain",
+      "title": "Chain of directed edges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: moving the root along a chain changes the reversal count by exactly one per edge",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,2]]}",
+      "description": "Each edge points away from node zero. Moving the root across one edge flips only that edge.",
+      "testCriteria": "Checks that the rerooting update changes the count by one step.",
+      "patterns": [
+        "reroot-update",
+        "tree-dp"
+      ]
+    },
+    {
+      "id": "str-star-out",
+      "title": "Star with edges leaving the centre",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star from root",
+      "derivationTrace": "Strategy: when every edge leaves the root, the root reaches all nodes with no reversals",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[0,2],[0,3]]}",
+      "description": "The root sends edges to every other node. Only the original root matters.",
+      "testCriteria": "Expects zero for the root and the reroot path.",
+      "patterns": [
+        "reroot-update"
+      ]
+    },
+    {
+      "id": "str-star-in",
+      "title": "Star with edges entering the centre",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star to root",
+      "derivationTrace": "Strategy: when every edge points into the root, each leaf needs one reversal to reach the root",
+      "inputExample": "{\"n\":4,\"edges\":[[1,0],[2,0],[3,0]]}",
+      "description": "Each leaf must reverse one edge to reach the root, so the counts vary per node.",
+      "testCriteria": "Checks that each node count includes its own reversal.",
+      "patterns": [
+        "reroot-update",
+        "tree-dp"
+      ]
+    },
+    {
+      "id": "req-two-nodes",
+      "title": "Minimum tree with one edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two nodes",
+      "derivationTrace": "Requirement: with two nodes the reachability of each answer is fixed by one direction",
+      "inputExample": "{\"n\":2,\"edges\":[[1,0]]}",
+      "description": "The smallest tree. Its answers must match the single directed edge.",
+      "testCriteria": "Checks the base case of the reroot.",
+      "patterns": [
+        "tree-dp"
+      ]
+    }
+  ]
+}

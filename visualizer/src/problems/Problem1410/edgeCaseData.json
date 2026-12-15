@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1410",
+  "number": "1410",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single left-to-right scan with longest-match",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single pass",
+    "Unknown",
+    "Adjacent"
+  ],
+  "cases": [
+    {
+      "id": "strat-no-rescan",
+      "title": "Decoded output is not decoded again",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single pass",
+      "derivationTrace": "Strategy: each entity is replaced once while scanning, so output is never re-read",
+      "inputExample": "&amp;gt;",
+      "description": "Original: the ampersand in the output must not start a second replacement.",
+      "testCriteria": "The answer must be the literal text &gt; and not >.",
+      "patterns": [
+        "single-pass-scan",
+        "no-reprocessing"
+      ]
+    },
+    {
+      "id": "req-unknown-kept",
+      "title": "Unknown entities and bare ampersands stay",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unknown",
+      "derivationTrace": "Requirement: only the six listed entities change; everything else is copied",
+      "inputExample": "&copy; & 5 &lt 3",
+      "description": "Original: text that looks like an entity but is not in the list must be untouched.",
+      "testCriteria": "&copy; and the bare ampersand and the unterminated &lt must appear exactly as typed.",
+      "patterns": [
+        "literal-copy",
+        "longest-match"
+      ]
+    },
+    {
+      "id": "req-adjacent",
+      "title": "Two entities next to each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent",
+      "derivationTrace": "Requirement: consecutive entities must each be recognised without skipping the next",
+      "inputExample": "&quot;&apos;",
+      "description": "Original: a missed boundary would leave the second entity undecoded.",
+      "testCriteria": "Both replacements must appear in order with no characters left over.",
+      "patterns": [
+        "single-pass-scan"
+      ]
+    },
+    {
+      "id": "req-slash",
+      "title": "The frasl entity becomes a slash",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pass",
+      "derivationTrace": "Requirement: the slash entity is one of the six supported entities",
+      "inputExample": "a&frasl;b&amp;c",
+      "description": "Original: a mix of two supported entities checks that each is matched once.",
+      "testCriteria": "The output must contain a slash and an ampersand in their decoded positions.",
+      "patterns": [
+        "entity-table"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1804",
+  "number": "1804",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix counts on a trie",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty trie",
+    "Prefix erase",
+    "Reuse"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Queries on an empty trie",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty trie",
+      "derivationTrace": "Requirement: counts start at zero before any insert",
+      "inputExample": "{\"operations\":[[\"countWordsEqualTo\",\"apple\"],[\"countWordsStartingWith\",\"a\"]]}",
+      "description": "Both queries run before any insertion.",
+      "testCriteria": "Both counts are 0.",
+      "patterns": [
+        "trie-counts"
+      ]
+    },
+    {
+      "id": "strat-prefix",
+      "title": "Erasing a prefix keeps the longer word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix erase",
+      "derivationTrace": "Strategy: erase decrements only the terminal word count and the passing counts along its path",
+      "inputExample": "{\"operations\":[[\"insert\",\"app\"],[\"insert\",\"apple\"],[\"erase\",\"app\"],[\"countWordsStartingWith\",\"app\"]]}",
+      "description": "Erasing the shorter word must leave the longer word counted under the shared path.",
+      "testCriteria": "The prefix count still includes apple.",
+      "patterns": [
+        "trie-counts",
+        "shared-path"
+      ]
+    },
+    {
+      "id": "req-reuse",
+      "title": "Erase the last copy then reinsert",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reuse",
+      "derivationTrace": "Requirement: after the final erase the path is still valid for a new insert",
+      "inputExample": "{\"operations\":[[\"insert\",\"cat\"],[\"erase\",\"cat\"],[\"insert\",\"cat\"],[\"countWordsEqualTo\",\"cat\"]]}",
+      "description": "The path is kept in the trie after the count drops to zero.",
+      "testCriteria": "The exact count is 1 again.",
+      "patterns": [
+        "trie-counts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3512",
+  "number": "3512",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sum modulo k",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Divisible",
+    "Remainder",
+    "Trivial",
+    "Length"
+  ],
+  "cases": [
+    {
+      "id": "req-divisible",
+      "title": "Sum already divisible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisible",
+      "derivationTrace": "Requirement: the answer is zero when the sum is already a multiple of k",
+      "inputExample": "{\"nums\":[5,5],\"k\":5}",
+      "description": "The remainder is zero, so no decrements are needed.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "modulo-remainder"
+      ]
+    },
+    {
+      "id": "req-remainder",
+      "title": "Remainder is the decrement count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Remainder",
+      "derivationTrace": "Requirement: each decrement lowers the sum by one, so the remainder is the count",
+      "inputExample": "{\"nums\":[7,8,10],\"k\":4}",
+      "description": "The sum leaves a non-zero remainder, so the answer is that remainder.",
+      "testCriteria": "The answer must equal the sum modulo k.",
+      "patterns": [
+        "modulo-remainder"
+      ]
+    },
+    {
+      "id": "req-k-one",
+      "title": "Modulus one needs no work",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trivial",
+      "derivationTrace": "Requirement: every integer is divisible by one",
+      "inputExample": "{\"nums\":[9,4,2],\"k\":1}",
+      "description": "The remainder modulo one is always zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "modulo-remainder"
+      ]
+    },
+    {
+      "id": "str-single",
+      "title": "Single element carries the whole remainder",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length",
+      "derivationTrace": "Strategy: with one element the only decrement target is that element",
+      "inputExample": "{\"nums\":[2,3],\"k\":10}",
+      "description": "Two small values leave a remainder that must come from them together.",
+      "testCriteria": "The answer must be the sum modulo k, not a per-element count.",
+      "patterns": [
+        "modulo-remainder"
+      ]
+    }
+  ]
+}

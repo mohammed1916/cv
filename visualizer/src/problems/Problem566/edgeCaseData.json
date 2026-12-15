@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem566",
+  "number": "566",
+  "approaches": [
+    { "id": "main", "name": "Flatten then refill", "isMain": true }
+  ],
+  "tags": ["Impossible reshape", "Same shape", "Single row", "Row-major order"],
+  "cases": [
+    {
+      "id": "req-impossible",
+      "title": "Different cell counts keep the original",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible reshape",
+      "derivationTrace": "Requirement: the reshape is valid only when m times n equals r times c",
+      "inputExample": "{\"mat\":[[1,2],[3,4]],\"r\":1,\"c\":3}",
+      "description": "The matrix has four cells and the requested shape has three, so no reshape exists.",
+      "testCriteria": "The original matrix must be returned unchanged.",
+      "patterns": ["reshape-flatten", "size-check"]
+    },
+    {
+      "id": "req-same-shape",
+      "title": "Same shape returns the same cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same shape",
+      "derivationTrace": "Requirement: a reshape to the same dimensions must leave every cell where it was",
+      "inputExample": "{\"mat\":[[1,2],[3,4]],\"r\":2,\"c\":2}",
+      "description": "Flattening and refilling a square matrix into its own shape is the identity.",
+      "testCriteria": "Every cell of the output matches the input cell at the same position.",
+      "patterns": ["reshape-flatten", "identity-case"]
+    },
+    {
+      "id": "req-single-row",
+      "title": "A single row is split into rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: the source can be one row, and the target must still fill its rows in order",
+      "inputExample": "{\"mat\":[[1,2,3,4]],\"r\":2,\"c\":2}",
+      "description": "A single long row must be cut into equal rows, keeping the order of the values.",
+      "testCriteria": "The first output row holds the first two values and the second output row the next two.",
+      "patterns": ["reshape-flatten", "row-major"]
+    },
+    {
+      "id": "strat-main-order",
+      "title": "The fill follows row-major order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Row-major order",
+      "derivationTrace": "Strategy: the flat list is read row by row and filled into the target row by row",
+      "inputExample": "{\"mat\":[[1,2,3],[4,5,6]],\"r\":3,\"c\":2}",
+      "description": "The source has two rows of three and the target has three rows of two, so a column-first fill would put values in the wrong cells.",
+      "testCriteria": "The output must be read in row-major order, so the value after 3 in the flat list goes to the start of the second output row.",
+      "patterns": ["reshape-flatten", "row-major"]
+    }
+  ]
+}

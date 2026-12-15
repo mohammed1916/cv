@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1981",
+  "number": "1981",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reachable sums set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Row",
+    "Closest Sum",
+    "Repeated Values"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One row to choose from",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: the matrix may have one row",
+      "inputExample": "{\"mat\":[[5,9,2]],\"target\":4}",
+      "description": "With one row, the reachable sums are just the row values, and the answer is the closest one to the target.",
+      "testCriteria": "The answer must be the distance from the closest single value.",
+      "patterns": [
+        "reachable-sums",
+        "single-row"
+      ]
+    },
+    {
+      "id": "strat-exact-hit",
+      "title": "Exact hit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Closest Sum",
+      "derivationTrace": "Strategy: a reachable sum equal to the target gives distance zero",
+      "inputExample": "{\"mat\":[[2,7],[1,8]],\"target\":10}",
+      "description": "Choosing two and eight reaches the target exactly, so the best distance is zero.",
+      "testCriteria": "The answer must report zero when a sum equals the target.",
+      "patterns": [
+        "reachable-sums",
+        "exact-match"
+      ]
+    },
+    {
+      "id": "strat-overshoot",
+      "title": "Every sum overshoots",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Closest Sum",
+      "derivationTrace": "Strategy: when all reachable sums are above the target, the smallest one is best",
+      "inputExample": "{\"mat\":[[9,10],[9,10]],\"target\":1}",
+      "description": "The smallest reachable sum is already far above the target, so the distance is measured from that minimum.",
+      "testCriteria": "The solver must keep the overshoot distance rather than returning zero.",
+      "patterns": [
+        "reachable-sums",
+        "overshoot"
+      ]
+    },
+    {
+      "id": "strat-repeats",
+      "title": "Repeated values in a row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Values",
+      "derivationTrace": "Strategy: duplicate values add no new reachable sums",
+      "inputExample": "{\"mat\":[[3,3],[3,3]],\"target\":5}",
+      "description": "Repeated entries in each row collapse to one set element, and the closest sum is six.",
+      "testCriteria": "The set must not grow from repeated values, and the distance must be one.",
+      "patterns": [
+        "reachable-sums",
+        "set-deduplication"
+      ]
+    }
+  ]
+}

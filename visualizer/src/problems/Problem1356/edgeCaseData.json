@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1356",
+  "number": "1356",
+  "approaches": [
+    { "id": "popcount-comparator-sort", "name": "Popcount comparator sort", "isMain": true }
+  ],
+  "tags": ["Equal counts", "Zero", "Duplicates", "Mixed counts"],
+  "cases": [
+    {
+      "id": "req-equal-popcount",
+      "title": "All values share one bit count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal counts",
+      "derivationTrace": "Requirement: values with the same number of one-bits are ordered by value, so the secondary key decides everything",
+      "inputExample": "[6,3,5]",
+      "description": "Each value has exactly two one-bits, so the order must fall back to numeric order.",
+      "testCriteria": "The output must be [3,5,6].",
+      "patterns": ["comparator-sort", "popcount"]
+    },
+    {
+      "id": "req-zero-value",
+      "title": "Zero has no one-bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero has a bit count of zero, so it sorts before every positive value",
+      "inputExample": "[7,0,1]",
+      "description": "Zero is the only value with no one-bits and must come first.",
+      "testCriteria": "The output must be [0,1,7].",
+      "patterns": ["comparator-sort", "popcount"]
+    },
+    {
+      "id": "str-popcount-main",
+      "title": "Mixed bit counts with a wide spread",
+      "origin": "strategy",
+      "approach": "popcount-comparator-sort",
+      "tag": "Mixed counts",
+      "derivationTrace": "Strategy: the comparator first compares the one-bit counts, then the values",
+      "inputExample": "[8,3,7,0,15]",
+      "description": "The counts run from zero to four, so the comparator must order the groups before looking at values.",
+      "testCriteria": "The output must be [0,8,3,7,15].",
+      "patterns": ["comparator-sort", "popcount"]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Duplicate values stay together",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: repeated values have the same key, so they must stay adjacent",
+      "inputExample": "[5,5,1]",
+      "description": "The two fives share a bit count and must appear next to each other after the single one-bit value.",
+      "testCriteria": "The output must be [1,5,5].",
+      "patterns": ["comparator-sort", "popcount"]
+    }
+  ]
+}

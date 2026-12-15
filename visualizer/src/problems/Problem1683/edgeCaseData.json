@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1683",
+  "number": "1683",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter rows by length in the query",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Order",
+    "Length"
+  ],
+  "cases": [
+    {
+      "id": "req-boundary-15",
+      "title": "Exactly fifteen characters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "The rule is strictly longer than fifteen, so a fifteen-character tweet is excluded",
+      "inputExample": "{\"Tweets\":[{\"tweet_id\":1,\"content\":\"abcdefghijklmno\"}]}",
+      "description": "The content has exactly fifteen characters, which is the boundary the query must not include.",
+      "testCriteria": "The output must be empty.",
+      "patterns": [
+        "length-boundary",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "req-boundary-16",
+      "title": "Sixteen characters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Sixteen characters is the first length that passes the filter",
+      "inputExample": "{\"Tweets\":[{\"tweet_id\":2,\"content\":\"abcdefghijklmnop\"}]}",
+      "description": "The one-character step past the boundary must be included.",
+      "testCriteria": "The output must list tweet 2.",
+      "patterns": [
+        "length-boundary",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "strat-id-order",
+      "title": "Ids returned in ascending order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "The query sorts the kept ids, so input order must not reach the output",
+      "inputExample": "{\"Tweets\":[{\"tweet_id\":9,\"content\":\"a long tweet that goes past fifteen\"},{\"tweet_id\":3,\"content\":\"short\"},{\"tweet_id\":5,\"content\":\"another long tweet with text\"}]}",
+      "description": "Mixed row order and both kept and dropped rows check that the filter and the sort are both applied.",
+      "testCriteria": "The output must list the kept ids in ascending order and omit the short tweet.",
+      "patterns": [
+        "filter-then-sort",
+        "row-order"
+      ]
+    }
+  ]
+}

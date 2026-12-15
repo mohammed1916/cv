@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4026",
+  "number": "4026",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy earliest and latest scans",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Subsequence",
+    "Gaps",
+    "Edge sizes"
+  ],
+  "cases": [
+    {
+      "id": "req-single-worker",
+      "title": "One worker and a longer station string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge sizes",
+      "derivationTrace": "Requirement: one worker can use any matching station",
+      "inputExample": "{\"workers\":\"a\",\"stations\":\"ba\"}",
+      "description": "The smallest worker list, with a station string that starts with another letter.",
+      "testCriteria": "The worker must be placed at the matching station.",
+      "patterns": [
+        "subsequence-match"
+      ]
+    },
+    {
+      "id": "str-earliest-latest",
+      "title": "Place workers as early and as late as possible",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gaps",
+      "derivationTrace": "Strategy: compute earliest positions from the left and latest positions from the right, then measure the gaps",
+      "inputExample": "{\"workers\":\"ace\",\"stations\":\"abcdefg\"}",
+      "description": "Extra stations give each worker a range of valid positions.",
+      "testCriteria": "The trace must show the earliest and latest positions and the widest gap.",
+      "patterns": [
+        "subsequence-match",
+        "earliest-latest-scan"
+      ]
+    },
+    {
+      "id": "req-repeated-letters",
+      "title": "Repeated letters in both strings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Subsequence",
+      "derivationTrace": "Requirement: each station can serve only one worker",
+      "inputExample": "{\"workers\":\"aa\",\"stations\":\"aaaa\"}",
+      "description": "Two workers with the same letter need two separate stations.",
+      "testCriteria": "The placements must use different stations.",
+      "patterns": [
+        "subsequence-match"
+      ]
+    },
+    {
+      "id": "req-tight-fit",
+      "title": "Exactly as many stations as workers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Subsequence",
+      "derivationTrace": "Requirement: with equal lengths there is no slack",
+      "inputExample": "{\"workers\":\"abc\",\"stations\":\"abc\"}",
+      "description": "Every station is used, so the earliest and latest placements coincide.",
+      "testCriteria": "The gap measure must reflect a zero-width placement.",
+      "patterns": [
+        "subsequence-match",
+        "boundary-value"
+      ]
+    }
+  ]
+}

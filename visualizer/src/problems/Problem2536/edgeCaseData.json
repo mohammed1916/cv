@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2536",
+  "number": "2536",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "2D difference array with prefix sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Overlap",
+    "Full grid",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: n can be one",
+      "inputExample": "{\"n\":1,\"queries\":[[0,0,0,0]]}",
+      "description": "The grid is a single cell and the query covers it, so the four corner updates all land on one position.",
+      "testCriteria": "The result must show one increment on the only cell.",
+      "patterns": [
+        "difference-array",
+        "prefix-sum-2d"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Overlapping rectangles",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: queries can overlap",
+      "inputExample": "{\"n\":3,\"queries\":[[0,0,2,2],[1,1,1,1]]}",
+      "description": "A small query sits inside a larger one, so the centre cell must receive both increments.",
+      "testCriteria": "The centre cell must be incremented twice.",
+      "patterns": [
+        "difference-array",
+        "prefix-sum-2d"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Whole grid is covered",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full grid",
+      "derivationTrace": "Requirement: queries can span the full grid",
+      "inputExample": "{\"n\":4,\"queries\":[[0,0,3,3]]}",
+      "description": "One query covers every cell, so the four corners of the difference grid sit at the outer edge.",
+      "testCriteria": "Every cell must receive exactly one increment.",
+      "patterns": [
+        "difference-array",
+        "prefix-sum-2d"
+      ]
+    },
+    {
+      "id": "str-4",
+      "title": "Rectangle touching the last row and column",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the difference grid needs one extra row and column at the bottom right",
+      "inputExample": "{\"n\":2,\"queries\":[[0,1,1,1],[1,0,1,0]]}",
+      "description": "A query ends on the last row or column, so the corner that falls outside the grid must be handled without an index error.",
+      "testCriteria": "The solver must not add to positions outside the grid.",
+      "patterns": [
+        "difference-array",
+        "edge-index"
+      ]
+    }
+  ]
+}

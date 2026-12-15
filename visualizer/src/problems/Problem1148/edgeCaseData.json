@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1148",
+  "number": "1148",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join and group in SQL",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No self views",
+    "Repeated author",
+    "Id order",
+    "Single view"
+  ],
+  "cases": [
+    {
+      "id": "req-no-self",
+      "title": "No author views their own article",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No self views",
+      "derivationTrace": "Requirement: when every viewer differs from the author, the result is empty",
+      "inputExample": "{\"views\":[{\"article_id\":1,\"author_id\":2,\"viewer_id\":3,\"view_date\":\"2020-01-01\"}]}",
+      "description": "The only view is by someone else, so no author qualifies.",
+      "testCriteria": "The visual must show the row filtered out and an empty result.",
+      "patterns": [
+        "sql-filter-distinct",
+        "self-join-filter"
+      ]
+    },
+    {
+      "id": "strat-repeated-author",
+      "title": "Author with several self views",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated author",
+      "derivationTrace": "Strategy: the distinct step keeps one row per author",
+      "inputExample": "{\"views\":[{\"article_id\":9,\"author_id\":9,\"viewer_id\":9,\"view_date\":\"2020-02-10\"},{\"article_id\":10,\"author_id\":9,\"viewer_id\":9,\"view_date\":\"2020-02-11\"}]}",
+      "description": "The same author appears twice in the filtered rows and must be listed once.",
+      "testCriteria": "The visual must show the repeats collapsed to one author.",
+      "patterns": [
+        "sql-filter-distinct",
+        "distinct-rows"
+      ]
+    },
+    {
+      "id": "strat-id-order",
+      "title": "Output sorted by id",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Id order",
+      "derivationTrace": "Strategy: the final ordering by author id must hold after the distinct step",
+      "inputExample": "{\"views\":[{\"article_id\":4,\"author_id\":8,\"viewer_id\":8,\"view_date\":\"2020-03-01\"},{\"article_id\":5,\"author_id\":2,\"viewer_id\":2,\"view_date\":\"2020-03-02\"},{\"article_id\":6,\"author_id\":5,\"viewer_id\":5,\"view_date\":\"2020-03-03\"}]}",
+      "description": "Three authors appear in an order that is not sorted, and the output must be sorted.",
+      "testCriteria": "The visual must show the final ordered list.",
+      "patterns": [
+        "sql-filter-distinct",
+        "ordered-output"
+      ]
+    },
+    {
+      "id": "req-single-view",
+      "title": "One self view",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single view",
+      "derivationTrace": "Requirement: one qualifying row gives one author",
+      "inputExample": "{\"views\":[{\"article_id\":7,\"author_id\":4,\"viewer_id\":4,\"view_date\":\"2020-01-15\"}]}",
+      "description": "The only row qualifies, so the output has one author.",
+      "testCriteria": "The visual must show one row through the filter.",
+      "patterns": [
+        "sql-filter-distinct",
+        "self-join-filter"
+      ]
+    }
+  ]
+}

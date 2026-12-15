@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem697",
+  "number": "697",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "First and last index map",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties in degree",
+    "Single value",
+    "Repeated pattern",
+    "All distinct"
+  ],
+  "cases": [
+    {
+      "id": "req-tie",
+      "title": "Two values share the top frequency",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties in degree",
+      "derivationTrace": "Requirement: a tie for degree is resolved by the shorter span",
+      "inputExample": "[1,2,2,3,1]",
+      "description": "Values 1 and 2 both appear twice, but their spans differ.",
+      "testCriteria": "The answer must be the shorter span of the two.",
+      "patterns": [
+        "frequency-degree",
+        "first-last-index"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: one element is its own shortest slice",
+      "inputExample": "[7]",
+      "description": "The degree is one and the span is one.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "first-last-index"
+      ]
+    },
+    {
+      "id": "strat-count-wins",
+      "title": "A higher count beats a shorter span",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated pattern",
+      "derivationTrace": "Strategy: the degree is decided by count first, so a wider span can still win",
+      "inputExample": "[1,1,2,1,2,2,2]",
+      "description": "The value 2 has the top count even though its span is longer than the span of 1.",
+      "testCriteria": "The answer must use the span of value 2, not the shorter span of 1.",
+      "patterns": [
+        "frequency-degree",
+        "first-last-index"
+      ]
+    },
+    {
+      "id": "req-distinct",
+      "title": "Every value is distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All distinct",
+      "derivationTrace": "Requirement: when all counts are one, any single element is shortest",
+      "inputExample": "[4,9,2,8]",
+      "description": "Every value has degree one and span one.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "frequency-degree"
+      ]
+    }
+  ]
+}

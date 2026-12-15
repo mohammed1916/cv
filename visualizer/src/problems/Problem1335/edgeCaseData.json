@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1335",
+  "number": "1335",
+  "approaches": [
+    { "id": "main", "name": "Layered DP over days and job prefixes", "isMain": true }
+  ],
+  "tags": ["Too Few Jobs", "One Day", "One Job Per Day", "Split Point", "Zero Difficulty"],
+  "cases": [
+    {
+      "id": "req-too-few-jobs",
+      "title": "Fewer jobs than days",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too Few Jobs",
+      "derivationTrace": "Requirement: every day needs at least one job, so fewer jobs than days is impossible",
+      "inputExample": "{\"jobDifficulty\":[4,2],\"d\":3}",
+      "description": "Two jobs cannot fill three nonempty days, so there is no valid schedule.",
+      "testCriteria": "The result is -1 and the table is not built.",
+      "patterns": ["feasibility-check", "boundary-size"]
+    },
+    {
+      "id": "req-one-day",
+      "title": "A single day takes every job",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One Day",
+      "derivationTrace": "Requirement: with one day the only split is the whole list, so the cost is the hardest job",
+      "inputExample": "{\"jobDifficulty\":[3,9,1],\"d\":1}",
+      "description": "All three jobs fall on one day, so the total difficulty equals the largest single value.",
+      "testCriteria": "The result is 9, which is the maximum of the list.",
+      "patterns": ["boundary-size", "max-per-block"]
+    },
+    {
+      "id": "req-one-job-per-day",
+      "title": "Exactly one job per day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One Job Per Day",
+      "derivationTrace": "Requirement: when the number of jobs equals the number of days, each day holds exactly one job",
+      "inputExample": "{\"jobDifficulty\":[5,1,8],\"d\":3}",
+      "description": "The only valid split gives each day one job, so the answer is the sum of all difficulties.",
+      "testCriteria": "The result is 14.",
+      "patterns": ["boundary-size", "forced-split"]
+    },
+    {
+      "id": "strategy-split-point",
+      "title": "The best cut is not at the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split Point",
+      "derivationTrace": "Strategy: each cell tries every earlier split point and keeps the cheapest, so the table must consider cuts that are uneven",
+      "inputExample": "{\"jobDifficulty\":[6,2,9,1,4],\"d\":2}",
+      "description": "A cut after the first two jobs costs more than a cut after three, because the hard job at position three then sits on the first day and the easier tail goes to the second.",
+      "testCriteria": "The answer comes from the cheapest split over all valid cut points, not from an even split.",
+      "patterns": ["layered-dp", "split-point-scan"]
+    },
+    {
+      "id": "req-zero-difficulty",
+      "title": "Zero difficulty jobs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Difficulty",
+      "derivationTrace": "Requirement: difficulty can be zero, so a day of only zero jobs costs nothing",
+      "inputExample": "{\"jobDifficulty\":[0,0,0,0],\"d\":2}",
+      "description": "Every job costs nothing, so any valid split is free.",
+      "testCriteria": "The result is 0, and the zero base cell is not confused with an unreachable one.",
+      "patterns": ["zero-cost", "unreachable-cell"]
+    }
+  ]
+}

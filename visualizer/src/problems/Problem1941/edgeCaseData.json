@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1941",
+  "number": "1941",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count letters then compare",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Equal counts",
+    "Near miss"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "A single letter trivially has equal counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: with one distinct letter, all counts are equal",
+      "inputExample": "a",
+      "description": "The shortest possible string.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "count-compare"
+      ]
+    },
+    {
+      "id": "str-equal",
+      "title": "Several letters with identical counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal counts",
+      "derivationTrace": "Strategy: compare each count against the first one found",
+      "inputExample": "aabbcc",
+      "description": "All counts match, which tests the positive path.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "count-compare"
+      ]
+    },
+    {
+      "id": "str-near",
+      "title": "One letter occurs one extra time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Near miss",
+      "derivationTrace": "Strategy: a single differing count must fail the check",
+      "inputExample": "abbcc",
+      "description": "The letter a occurs once while b and c occur twice.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "count-compare",
+        "near-miss"
+      ]
+    }
+  ]
+}

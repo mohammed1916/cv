@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem857",
+  "number": "857",
+  "approaches": [
+    { "id": "main", "name": "Sort by wage ratio with a max-heap of qualities", "isMain": true }
+  ],
+  "tags": ["Exact k", "Eviction", "Ratio order"],
+  "cases": [
+    {
+      "id": "req-single-worker",
+      "title": "Hiring one worker",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact k",
+      "derivationTrace": "Requirement: k can be 1, and the group is then the one worker paid at their own ratio",
+      "inputExample": "{\"quality\":[7],\"wage\":[5],\"k\":1}",
+      "description": "With k equal to 1, the cost is that worker's wage, because the ratio is applied to their own quality.",
+      "testCriteria": "The answer is 5.",
+      "patterns": ["ratio-sort", "heap-group"]
+    },
+    {
+      "id": "strat-evict-largest",
+      "title": "Dropping the highest quality when the group overflows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Eviction",
+      "derivationTrace": "Strategy: the group's pay rate is set by the largest wage-to-quality ratio, so a heap evicts the largest quality once it has k plus one workers",
+      "inputExample": "{\"quality\":[10,20,5],\"wage\":[70,50,30],\"k\":2}",
+      "description": "The third worker is processed after two others and pushes the group past k. Removing the largest quality gives a cheaper group.",
+      "testCriteria": "The answer is 105, the cost of the group that keeps qualities 10 and 5.",
+      "patterns": ["ratio-sort", "heap-group", "eviction"]
+    },
+    {
+      "id": "req-ratio-order",
+      "title": "Workers with different pay rates",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ratio order",
+      "derivationTrace": "Requirement: each worker must be paid at least their wage-to-quality ratio, so the order of ratios controls which worker sets the rate",
+      "inputExample": "{\"quality\":[4,4],\"wage\":[8,6],\"k\":2}",
+      "description": "Both workers have the same quality, so the group must be paid at the higher wage-to-quality ratio, which applies to both.",
+      "testCriteria": "The answer is 16: the larger ratio 2 times the total quality 8.",
+      "patterns": ["ratio-sort", "heap-group"]
+    }
+  ]
+}

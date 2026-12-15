@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3849",
+  "number": "3849",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy bit pairing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Counts",
+    "Exhausted bit",
+    "Equal length"
+  ],
+  "cases": [
+    {
+      "id": "req-counts-1",
+      "title": "Only one bit value is available in t",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counts",
+      "derivationTrace": "Requirement: t supplies a fixed count of 0s and 1s, so the choices run out",
+      "inputExample": "{\"s\":\"0000\",\"t\":\"1111\"}",
+      "description": "Every position of s wants a 1 from t, and t has only ones, so each step is forced by the supply counts.",
+      "testCriteria": "The trace shows the ones count dropping at each position and the result bits all taking the forced value.",
+      "patterns": [
+        "greedy-choice",
+        "count-supply"
+      ]
+    },
+    {
+      "id": "str-exhausted-bit-2",
+      "title": "The preferred bit runs out midway",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exhausted bit",
+      "derivationTrace": "Strategy: take the wanted bit when available, otherwise the other bit",
+      "inputExample": "{\"s\":\"01\",\"t\":\"00\"}",
+      "description": "The first position wants a 1 but t has none left, so the fallback 0 is used and the next position is forced.",
+      "testCriteria": "The trace shows the fallback branch being chosen once the wanted supply reaches zero.",
+      "patterns": [
+        "greedy-choice",
+        "count-supply"
+      ]
+    },
+    {
+      "id": "req-equal-length-3",
+      "title": "Single-character strings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal length",
+      "derivationTrace": "Requirement: s and t have the same length, down to length one",
+      "inputExample": "{\"s\":\"1\",\"t\":\"0\"}",
+      "description": "The smallest legal size checks that the bookkeeping works with one position and one supply bit.",
+      "testCriteria": "The trace has one position frame and the result is a one-character string.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    }
+  ]
+}

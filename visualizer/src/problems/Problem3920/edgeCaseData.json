@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3920",
+  "number": "3920",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best fixed-point count per survivor length",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Index match",
+    "Zero values",
+    "Duplicates",
+    "Empty survivors"
+  ],
+  "cases": [
+    {
+      "id": "req-all-deleted",
+      "title": "Deleting everything scores zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty survivors",
+      "derivationTrace": "Requirement: deleting everything scores zero",
+      "inputExample": "[7]",
+      "description": "If every value is deleted, the survivor array is empty and no index can match, so the best count is zero.",
+      "testCriteria": "The best stored count must come from the zero-survivor state.",
+      "patterns": [
+        "zero-survivor-base"
+      ]
+    },
+    {
+      "id": "strat-zero-at-front",
+      "title": "A zero can match at index zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero values",
+      "derivationTrace": "Strategy: a zero can match at index zero",
+      "inputExample": "[0,1,2]",
+      "description": "Value zero can only match the first survivor position, so it should be kept first to earn the point.",
+      "testCriteria": "The trace must show the gain on the transition that places zero at index zero.",
+      "patterns": [
+        "index-landing",
+        "dp-survivor-count"
+      ]
+    },
+    {
+      "id": "strat-duplicate-values",
+      "title": "Duplicates compete for one landing spot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: duplicates compete for one landing spot",
+      "inputExample": "[0,0,0]",
+      "description": "Repeated values all want the same landing index, but only one survivor can occupy it at a time.",
+      "testCriteria": "The best count must reflect that only one duplicate can earn the match.",
+      "patterns": [
+        "index-landing",
+        "duplicate-competition"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "Values above the reachable positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Index match",
+      "derivationTrace": "Requirement: values above the reachable positions",
+      "inputExample": "[5,6,7]",
+      "description": "Each value is larger than any possible survivor index, so no transition can earn a point and deletions decide the answer.",
+      "testCriteria": "Every transition should add zero gain, and the final answer should be zero.",
+      "patterns": [
+        "index-landing"
+      ]
+    },
+    {
+      "id": "req-selective-deletion",
+      "title": "Deletion chooses the best subsequence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Index match",
+      "derivationTrace": "Requirement: deletion chooses the best subsequence",
+      "inputExample": "[3,1,0,2]",
+      "description": "Keeping every value would not be best, so the solver must compare keeping and deleting at each step.",
+      "testCriteria": "The trace must show at least one value being deleted to improve the count.",
+      "patterns": [
+        "subsequence-choice",
+        "dp-survivor-count"
+      ]
+    }
+  ]
+}

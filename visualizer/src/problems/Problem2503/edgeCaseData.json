@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2503",
+  "number": "2503",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Min heap region growth",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Start Blocked",
+    "Pocket",
+    "Increasing Queries"
+  ],
+  "cases": [
+    {
+      "id": "req-start-blocked",
+      "title": "Query at or below the start value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start Blocked",
+      "derivationTrace": "Requirement: a query must be strictly greater than a cell value to enter it, so a high start cell blocks the region",
+      "inputExample": "{\"grid\":[[3,1],[2,2]],\"queries\":[2,4]}",
+      "description": "With the start value at three, the smallest query cannot enter, so its count must be zero.",
+      "testCriteria": "The query below the start value must score zero points.",
+      "patterns": [
+        "min-heap-growth",
+        "strict-threshold"
+      ]
+    },
+    {
+      "id": "strat-pocket",
+      "title": "Pocket reached late",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pocket",
+      "derivationTrace": "Strategy: a low pocket can only join once a higher query unlocks its border",
+      "inputExample": "{\"grid\":[[1,2],[3,9]],\"queries\":[2,4,10]}",
+      "description": "Growing in increasing query order must keep the frontier heap between queries, so the answer grows in steps.",
+      "testCriteria": "The answers must increase with the queries and include the pocket only once unlocked.",
+      "patterns": [
+        "min-heap-growth",
+        "frontier"
+      ]
+    },
+    {
+      "id": "req-increasing-order",
+      "title": "Queries not sorted in input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Increasing Queries",
+      "derivationTrace": "Requirement: answers are reported for the input order, while growth must follow sorted query values",
+      "inputExample": "{\"grid\":[[0,4],[5,1]],\"queries\":[9,2]}",
+      "description": "The query order in the input differs from the growth order, so the result must be mapped back to each query.",
+      "testCriteria": "Each answer must match its own query position.",
+      "patterns": [
+        "min-heap-growth",
+        "query-mapping"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2421",
+  "number": "2421",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find merging by ascending maximum value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Uniform Values",
+    "Blocked Path",
+    "Hub"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node-tree",
+      "title": "One node and no edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a single node has n - 1 = 0 edges and one path from itself to itself",
+      "inputExample": "{\"vals\":[1],\"edges\":[]}",
+      "description": "The only path is the trivial path from the node to itself.",
+      "testCriteria": "The count must be one.",
+      "patterns": [
+        "union-find-by-value",
+        "trivial-path"
+      ]
+    },
+    {
+      "id": "str-uniform-values",
+      "title": "Every node has the same value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uniform Values",
+      "derivationTrace": "Strategy: equal endpoint values are always allowed, so every pair in a connected tree counts",
+      "inputExample": "{\"vals\":[2,2,2],\"edges\":[[0,1],[1,2]]}",
+      "description": "All paths between any two nodes are good.",
+      "testCriteria": "The count must include all pairs plus the single-node paths.",
+      "patterns": [
+        "union-find-by-value",
+        "merge-by-max-value"
+      ]
+    },
+    {
+      "id": "str-blocked-path",
+      "title": "A larger value blocks the path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocked Path",
+      "derivationTrace": "Strategy: a path between equal ends is blocked when it passes through a larger value",
+      "inputExample": "{\"vals\":[1,3,1],\"edges\":[[0,1],[1,2]]}",
+      "description": "The two equal ends are separated by a larger middle value.",
+      "testCriteria": "The solver must not count the path between the two ends.",
+      "patterns": [
+        "union-find-by-value",
+        "merge-by-max-value"
+      ]
+    },
+    {
+      "id": "req-hub-tree",
+      "title": "A hub node with mixed values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hub",
+      "derivationTrace": "Requirement: paths through a hub are good only when both ends match the hub value or are below it",
+      "inputExample": "{\"vals\":[2,0,2,2],\"edges\":[[0,1],[1,2],[2,3]]}",
+      "description": "The equal-value nodes on either side of a lower node are joined only after the lower value is processed.",
+      "testCriteria": "The solver must join groups in ascending order of their maximum edge value.",
+      "patterns": [
+        "union-find-by-value",
+        "hub-structure"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2361",
+  "number": "2361",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track the cheapest cost on each line",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single stop",
+    "Switch cost",
+    "Free return",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single-stop",
+      "title": "Only one stop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single stop",
+      "derivationTrace": "Requirement: the lists can have one stop",
+      "inputExample": "{\"regular\":[3],\"express\":[1],\"expressCost\":5}",
+      "description": "Original case: the cheapest answer on the start line alone.",
+      "testCriteria": "The solver must return the cheaper line cost at the only stop.",
+      "patterns": [
+        "two-line-dp"
+      ]
+    },
+    {
+      "id": "str-free-return",
+      "title": "Returning from express to regular costs nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Free return",
+      "derivationTrace": "Strategy: switching back is free, so an express stretch can be left without a fee",
+      "inputExample": "{\"regular\":[2,9,2],\"express\":[1,1,1],\"expressCost\":4}",
+      "description": "Original case: the express line is cheap in the middle stop only.",
+      "testCriteria": "The solver must use the free return rule when the express line is better.",
+      "patterns": [
+        "two-line-dp",
+        "switch-cost"
+      ]
+    },
+    {
+      "id": "str-expensive-express",
+      "title": "An expensive switch is never worth it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Switch cost",
+      "derivationTrace": "Strategy: the fee is charged only on entering express, so a high fee can keep the regular line",
+      "inputExample": "{\"regular\":[1,1,1],\"express\":[50,50,50],\"expressCost\":40}",
+      "description": "Original case: express costs are high and the switch fee is also high.",
+      "testCriteria": "The solver must stay on the regular line throughout.",
+      "patterns": [
+        "two-line-dp",
+        "switch-cost"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal line costs at a stop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: both lines can have equal costs",
+      "inputExample": "{\"regular\":[4,4],\"express\":[4,4],\"expressCost\":1}",
+      "description": "Original case: the cheapest value is shared by both lines.",
+      "testCriteria": "The solver must return the common minimum without double counting.",
+      "patterns": [
+        "two-line-dp"
+      ]
+    }
+  ]
+}

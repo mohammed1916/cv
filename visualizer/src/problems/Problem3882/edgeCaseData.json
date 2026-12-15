@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3882",
+  "number": "3882",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Set of reachable XOR values per cell",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Single row",
+    "Partial XOR trap",
+    "Zeros",
+    "Cancelling values"
+  ],
+  "cases": [
+    {
+      "id": "single-cell",
+      "title": "One cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the only path is the start cell itself",
+      "inputExample": "{\"grid\":[[7]]}",
+      "description": "The answer is the one value.",
+      "testCriteria": "The result must be that value.",
+      "patterns": [
+        "xor-path-set",
+        "single-path"
+      ]
+    },
+    {
+      "id": "single-row",
+      "title": "One row grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: with one row, the only moves go right",
+      "inputExample": "{\"grid\":[[1,2,3]]}",
+      "description": "There is exactly one path through the row.",
+      "testCriteria": "The XOR of the whole row must be returned.",
+      "patterns": [
+        "xor-path-set",
+        "single-path"
+      ]
+    },
+    {
+      "id": "partial-xor-trap",
+      "title": "Smaller partial XOR is not always better",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial XOR trap",
+      "derivationTrace": "Strategy: keeping only the minimum at each cell loses the path with the best final XOR",
+      "inputExample": "{\"grid\":[[1,2],[3,0]]}",
+      "description": "Choosing the smaller partial XOR early can make the final XOR larger.",
+      "testCriteria": "The solver must keep every reachable XOR value, not just the minimum.",
+      "patterns": [
+        "xor-path-set",
+        "no-greedy-min"
+      ]
+    },
+    {
+      "id": "all-zeros",
+      "title": "All cells zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero XOR everywhere gives a single reachable value",
+      "inputExample": "{\"grid\":[[0,0],[0,0]]}",
+      "description": "Every path XORs to zero.",
+      "testCriteria": "The set of reachable values must contain only zero.",
+      "patterns": [
+        "xor-path-set",
+        "zero-values"
+      ]
+    },
+    {
+      "id": "cancelling-values",
+      "title": "Equal values cancel on a path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cancelling values",
+      "derivationTrace": "Strategy: two equal values on one path cancel, so duplicates can reduce the result",
+      "inputExample": "{\"grid\":[[5,5],[5,5]]}",
+      "description": "Paths that pass two equal cells cancel them out.",
+      "testCriteria": "The set update must apply XOR with each cell correctly.",
+      "patterns": [
+        "xor-path-set",
+        "cancellation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3500",
+  "number": "3500",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Layered DP over subarray count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One subarray",
+    "Each element alone",
+    "Cost weighting",
+    "Cost length"
+  ],
+  "cases": [
+    {
+      "id": "req-one-piece",
+      "title": "Keep the array whole",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One subarray",
+      "derivationTrace": "Requirement: a single subarray is always allowed, so the one-piece cost is a valid candidate",
+      "inputExample": "{\"nums\":[2,1,3],\"cost\":[1,4,2],\"k\":1}",
+      "description": "With k set to one, splitting into one piece is the only choice of count, so the formula is checked directly.",
+      "testCriteria": "The solver should compute the single-piece cost from prefix sums.",
+      "patterns": [
+        "prefix-sum",
+        "single-piece"
+      ]
+    },
+    {
+      "id": "req-each-alone",
+      "title": "Each element is its own subarray",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Each element alone",
+      "derivationTrace": "Requirement: the most pieces the array can have is its length, so every element alone is a boundary",
+      "inputExample": "{\"nums\":[1,2,3],\"cost\":[1,1,1],\"k\":2}",
+      "description": "The largest split must be considered, since the layer index grows with each piece.",
+      "testCriteria": "The solver should show the layers up to the full length.",
+      "patterns": [
+        "layered-dp"
+      ]
+    },
+    {
+      "id": "str-k-weight",
+      "title": "Large k increases the index charge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cost weighting",
+      "derivationTrace": "Strategy: the charge for piece i grows with k times i, so later pieces are costly and the optimum shifts",
+      "inputExample": "{\"nums\":[4,1,5],\"cost\":[2,2,3],\"k\":5}",
+      "description": "A large k penalises later pieces heavily, which tests the layer term.",
+      "testCriteria": "The solver should show the k times i term changing the chosen split.",
+      "patterns": [
+        "layered-dp",
+        "index-penalty"
+      ]
+    },
+    {
+      "id": "str-cost-len",
+      "title": "Cost values with mixed sizes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cost length",
+      "derivationTrace": "Strategy: the cost of each piece scales with the cost total inside it, so mixed cost values test the product",
+      "inputExample": "{\"nums\":[3,3,6,1],\"cost\":[1,5,2,4],\"k\":1}",
+      "description": "The product of the prefix term and the cost span makes small and large costs interact.",
+      "testCriteria": "The solver should show the product for each candidate piece.",
+      "patterns": [
+        "layered-dp",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

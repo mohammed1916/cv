@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1960",
+  "number": "1960",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Manacher radii with prefix and suffix best",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum length",
+    "Overlap trap",
+    "Two blocks",
+    "Single letters"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "Shortest allowed string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: two single letters are the smallest pair of odd palindromes",
+      "inputExample": "ab",
+      "description": "Each single letter is an odd palindrome of length one.",
+      "testCriteria": "Solver must return one.",
+      "patterns": [
+        "manacher",
+        "edge-value"
+      ]
+    },
+    {
+      "id": "req-overlap-trap",
+      "title": "Repeated letters tempt overlap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap trap",
+      "derivationTrace": "Requirement: the two palindromes must not overlap, so the longest odd palindrome cannot be used twice",
+      "inputExample": "aaaa",
+      "description": "Every centre can extend far, but the two choices must be separated.",
+      "testCriteria": "Solver must not reuse overlapping positions.",
+      "patterns": [
+        "manacher",
+        "non-overlap"
+      ]
+    },
+    {
+      "id": "strat-two-blocks",
+      "title": "Best pair split by a cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two blocks",
+      "derivationTrace": "Strategy: prefix and suffix best arrays find the best palindrome on each side of a cut",
+      "inputExample": "aabbaxxyyx",
+      "description": "Two separate palindromic regions sit either side of a cut point.",
+      "testCriteria": "Solver must combine the best prefix and suffix.",
+      "patterns": [
+        "manacher",
+        "prefix-suffix-best"
+      ]
+    },
+    {
+      "id": "req-single-letters-only",
+      "title": "No palindrome longer than one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letters",
+      "derivationTrace": "Requirement: with no repeated neighbours, each palindrome has length one",
+      "inputExample": "abcdef",
+      "description": "Only single letters are palindromes.",
+      "testCriteria": "Solver must return the product of two ones.",
+      "patterns": [
+        "manacher",
+        "edge-value"
+      ]
+    }
+  ]
+}

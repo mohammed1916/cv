@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3239",
+  "number": "3239",
+  "approaches": [
+    { "id": "main", "name": "Count mirror mismatches by row and by column", "isMain": true }
+  ],
+  "tags": ["Single Cell", "Odd Centre", "Uniform Grid", "Direction Tie"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one-cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: the grid can be 1 by 1, so every half-range loop is empty",
+      "inputExample": "{\"grid\":[[1]]}",
+      "description": "A single cell is its own mirror, so no flips are needed in either direction.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": ["mirror-pairs", "bound-check"]
+    },
+    {
+      "id": "strat-odd-centre",
+      "title": "The centre column and row are never paired",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Centre",
+      "derivationTrace": "Strategy: with an odd width, the middle column mirrors itself, so only pairs from the left half are compared",
+      "inputExample": "{\"grid\":[[1,0,1],[0,1,0],[1,1,1]]}",
+      "description": "The middle column of a three-wide grid mirrors onto itself and must not add a flip.",
+      "testCriteria": "The solver must compare only the pair of columns on either side of the centre.",
+      "patterns": ["mirror-pairs", "odd-centre"]
+    },
+    {
+      "id": "strat-uniform",
+      "title": "A uniform grid needs no flips",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uniform Grid",
+      "derivationTrace": "Strategy: when every cell has the same value, all mirror pairs match in both directions",
+      "inputExample": "{\"grid\":[[0,0,0,0],[0,0,0,0]]}",
+      "description": "Every mirror pair already matches, so both direction totals are zero.",
+      "testCriteria": "The answer must be zero for both row and column counting.",
+      "patterns": ["mirror-pairs", "uniform-input"]
+    },
+    {
+      "id": "strat-direction-tie",
+      "title": "Row and column costs are equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Direction Tie",
+      "derivationTrace": "Strategy: the answer is the cheaper of two totals, so a tie must return the common value",
+      "inputExample": "{\"grid\":[[1,0],[0,1]]}",
+      "description": "Both the row pass and the column pass find the same number of mismatched pairs.",
+      "testCriteria": "The result must equal either total, and both totals must be shown as equal.",
+      "patterns": ["mirror-pairs", "min-of-two-directions"]
+    }
+  ]
+}

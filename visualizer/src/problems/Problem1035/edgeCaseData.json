@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1035",
+  "number": "1035",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Longest common subsequence table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal",
+    "Size",
+    "Repeats",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-disjoint",
+      "title": "No shared values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal",
+      "derivationTrace": "Requirement: the two arrays share no value",
+      "inputExample": "[[1,2,3],[4,5]]",
+      "description": "Without a shared value there is no pair to connect, so no line can be drawn.",
+      "testCriteria": "The reported count is zero.",
+      "patterns": [
+        "lcs-table"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single-element arrays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Requirement: the smallest arrays have one position each",
+      "inputExample": "[[7],[7]]",
+      "description": "One line is possible exactly when the two single values match.",
+      "testCriteria": "The count is one only because the two values are equal; the solver must report the match.",
+      "patterns": [
+        "lcs-table"
+      ]
+    },
+    {
+      "id": "str-repeats",
+      "title": "Repeated values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: repeated values can match more than once",
+      "inputExample": "[[2,2,1],[2,1,2]]",
+      "description": "Equal values may pair several times, but the pairs must respect order on both sides. The table must not count equal values that would cross.",
+      "testCriteria": "The answer is the longest in-order matching, not the number of equal values.",
+      "patterns": [
+        "lcs-table",
+        "order-respect"
+      ]
+    },
+    {
+      "id": "str-order",
+      "title": "Order changes the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: reordering one array changes which pairs fit",
+      "inputExample": "[[1,4,2],[2,4,1]]",
+      "description": "The same values can connect differently depending on their order. A line from an earlier value must not cross a line from a later one.",
+      "testCriteria": "The answer must respect the order in both arrays, so the solver's count must match the order it reads.",
+      "patterns": [
+        "lcs-table"
+      ]
+    }
+  ]
+}

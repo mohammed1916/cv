@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3145",
+  "number": "3145",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Exponent blocks with binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single index",
+    "Long range",
+    "Modulus one",
+    "Block boundary",
+    "Exponent sum"
+  ],
+  "cases": [
+    {
+      "id": "req-single-index",
+      "title": "Single index range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single index",
+      "derivationTrace": "Requirement: from and to can be equal",
+      "inputExample": "{\"queries\":[[3,3,7]]}",
+      "description": "The product is a single power of two, so the answer is that power reduced by the modulus.",
+      "testCriteria": "The solver should show one element and its exponent.",
+      "patterns": [
+        "exponent-block-sum"
+      ]
+    },
+    {
+      "id": "req-long-range",
+      "title": "Long range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long range",
+      "derivationTrace": "Requirement: ranges can reach index 300",
+      "inputExample": "{\"queries\":[[0,300,1000]]}",
+      "description": "A long range spans several exponent blocks, which is where the block formula pays off.",
+      "testCriteria": "The solver should combine block sums rather than multiply each element.",
+      "patterns": [
+        "exponent-block-sum",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-modulus-one",
+      "title": "Modulus of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulus one",
+      "derivationTrace": "Requirement: the modulus can be 1",
+      "inputExample": "{\"queries\":[[2,6,1]]}",
+      "description": "Any value reduced by one is zero, so the answer must be zero.",
+      "testCriteria": "The result should be zero.",
+      "patterns": [
+        "exponent-block-sum"
+      ]
+    },
+    {
+      "id": "req-block-boundary",
+      "title": "Range crosses a block boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Block boundary",
+      "derivationTrace": "Requirement: a range can start and end in different exponent blocks",
+      "inputExample": "{\"queries\":[[1,5,100]]}",
+      "description": "The range crosses the boundary between two blocks of exponents.",
+      "testCriteria": "The trace should show the partial blocks at each end.",
+      "patterns": [
+        "exponent-block-sum"
+      ]
+    },
+    {
+      "id": "strat-exponent-sum",
+      "title": "Exponent sum then power",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exponent sum",
+      "derivationTrace": "Strategy: sum the exponents for the range, then raise two to that sum modulo the query modulus",
+      "inputExample": "{\"queries\":[[4,9,13],[0,2,50]]}",
+      "description": "Two queries show the exponent sum for different ranges and their moduli.",
+      "testCriteria": "The trace should show the exponent sum before the final power.",
+      "patterns": [
+        "exponent-block-sum",
+        "modular-power"
+      ]
+    }
+  ]
+}

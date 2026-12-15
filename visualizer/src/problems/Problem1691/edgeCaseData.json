@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1691",
+  "number": "1691",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted sides then chain DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single box",
+    "Rotation",
+    "Equal boxes",
+    "Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-single-box",
+      "title": "One box has only its own height",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single box",
+      "derivationTrace": "Requirement: one box has only its own height",
+      "inputExample": "[[3,1,2]]",
+      "description": "A single box can use its largest side as height after sorting its sides.",
+      "testCriteria": "The solver must pick the largest side of the one box as the answer.",
+      "patterns": [
+        "sorted-sides"
+      ]
+    },
+    {
+      "id": "strategy-rotation",
+      "title": "Rotations decide which side is height",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rotation",
+      "derivationTrace": "Strategy: rotations decide which side is height",
+      "inputExample": "[[4,9,2],[3,5,7]]",
+      "description": "Sorting each box before comparing removes the need to test every rotation, so the test checks that sorting is applied first.",
+      "testCriteria": "The trace must show each box with its sides sorted before any comparison.",
+      "patterns": [
+        "sorted-sides",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-equal-boxes",
+      "title": "Identical boxes compare as equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal boxes",
+      "derivationTrace": "Requirement: identical boxes compare as equal",
+      "inputExample": "[[5,5,5],[5,5,5]]",
+      "description": "Two equal boxes fit under the same comparison rule, so the stack depends on how the solver treats equal sides.",
+      "testCriteria": "The answer must follow the solver comparison rule, and the visual must state whether equal sides count as a fit.",
+      "patterns": [
+        "chain-dp",
+        "sorted-sides"
+      ]
+    },
+    {
+      "id": "strategy-dead-end",
+      "title": "A tall box that cannot sit on others",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: a tall box that cannot sit on others",
+      "inputExample": "[[1,1,100],[2,2,2],[3,3,3],[1,50,1]]",
+      "description": "Some boxes can only be placed alone, so the chain table must keep the best prefix instead of always stacking.",
+      "testCriteria": "The answer must come from the best chain, and the trace must show a skipped box.",
+      "patterns": [
+        "chain-dp",
+        "sorted-sides"
+      ]
+    },
+    {
+      "id": "req-unordered-sides",
+      "title": "Sides listed in any order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rotation",
+      "derivationTrace": "Requirement: sides listed in any order",
+      "inputExample": "[[100,1,1],[1,100,1]]",
+      "description": "The same box can be listed with its sides in any order, so the solver must not depend on input order.",
+      "testCriteria": "The visual must show both boxes sorted to the same side order before the chain is built.",
+      "patterns": [
+        "sorted-sides"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3091",
+  "number": "3091",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each base value, then count copies",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small",
+    "Square",
+    "Boundary",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "Target already reached",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small",
+      "derivationTrace": "Requirement: the start value is 1",
+      "inputExample": "1",
+      "description": "The array starts as [1], so k equal to 1 needs no operations at all.",
+      "testCriteria": "The result is zero operations.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-square",
+      "title": "Exact square target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Square",
+      "derivationTrace": "Requirement: the best base is close to sqrt(k)",
+      "inputExample": "36",
+      "description": "A perfect square lets one base value and the same number of copies hit k exactly.",
+      "testCriteria": "The best plan uses a base near the square root with no extra overshoot.",
+      "patterns": [
+        "sqrt-bound",
+        "enumeration"
+      ]
+    },
+    {
+      "id": "strat-above-square",
+      "title": "Just above a square",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Approach: cost for base x is (x - 1) plus copies minus 1",
+      "inputExample": "37",
+      "description": "A value just above a square forces the ceiling of the division, so one extra copy is needed.",
+      "testCriteria": "The cost must include the rounded-up copy count.",
+      "patterns": [
+        "ceiling-division",
+        "enumeration"
+      ]
+    },
+    {
+      "id": "req-max",
+      "title": "Largest allowed target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large",
+      "derivationTrace": "Requirement: k can be as large as 200 in this view",
+      "inputExample": "200",
+      "description": "The top of the allowed range checks that the scan over bases stays correct at its end.",
+      "testCriteria": "The chosen base and copy count must together reach 200.",
+      "patterns": [
+        "sqrt-bound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3149",
+  "number": "3149",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bitmask DP over visited positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest Size",
+    "Tie Break",
+    "Two Elements"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Smallest allowed cycle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest Size",
+      "derivationTrace": "Requirement: nums holds each index once, so two entries is the lower limit",
+      "inputExample": "{\"nums\":[1,0]}",
+      "description": "The shortest cycle still has to close back to the start. Checks that the wrap-around term is counted.",
+      "testCriteria": "The solver must report a cost that includes both the forward step and the closing step.",
+      "patterns": [
+        "bitmask-dp",
+        "cycle-closing"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Equal costs need the smallest arrangement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie Break",
+      "derivationTrace": "Requirement: the statement asks for the smallest arrangement among cheapest cycles",
+      "inputExample": "{\"nums\":[0,1,2,3]}",
+      "description": "Several arrangements can share the same cheapest cost. The tie rule decides which one is shown.",
+      "testCriteria": "The chosen order must be the lexicographically smallest among the cheapest cycles.",
+      "patterns": [
+        "greedy-choice",
+        "tie-breaking"
+      ]
+    },
+    {
+      "id": "main-memo",
+      "title": "Revisiting the same mask and last value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Elements",
+      "derivationTrace": "Strategy: memoise on (visited mask, last value) so each state is solved once",
+      "inputExample": "{\"nums\":[2,0,1,3]}",
+      "description": "Different prefixes reach the same visited set and last index. The memo should reuse them rather than re-explore.",
+      "testCriteria": "The answer must match a brute-force check of all cycles for this small input, and the memo key must include the last value.",
+      "patterns": [
+        "bitmask-dp",
+        "memoisation"
+      ]
+    },
+    {
+      "id": "main-fixed-start",
+      "title": "Start fixed at position zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Smallest Size",
+      "derivationTrace": "Strategy: the cycle is anchored at index 0, so only the rest is permuted",
+      "inputExample": "{\"nums\":[3,1,0,2,4]}",
+      "description": "Rotations of the same cycle are equivalent. Fixing index 0 removes duplicates from the search.",
+      "testCriteria": "The solver must not produce a rotated copy of the same cycle as a separate answer.",
+      "patterns": [
+        "cycle-rotation",
+        "bitmask-dp"
+      ]
+    }
+  ]
+}

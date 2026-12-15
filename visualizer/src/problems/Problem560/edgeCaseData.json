@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem560",
+  "number": "560",
+  "approaches": [
+    { "id": "main", "name": "Prefix sums with a hash map", "isMain": true }
+  ],
+  "tags": ["Single element", "Negative numbers", "Zero sum", "Repeated prefix"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element can match on its own",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a subarray can be a single number, so a one-element array can already match",
+      "inputExample": "{\"nums\":[5],\"k\":5}",
+      "description": "The only subarray is the element itself, and the prefix sum before it is the empty sum 0.",
+      "testCriteria": "The count must include the one-element subarray, which needs the initial prefix 0 in the lookup table.",
+      "patterns": ["prefix-sum", "hash-count"]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative numbers break a sliding window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative numbers",
+      "derivationTrace": "Requirement: values can be negative, so a longer window can have a smaller sum and no window rule applies",
+      "inputExample": "{\"nums\":[2,-1,3],\"k\":2}",
+      "description": "A subarray that ends after a negative value can match a target that an earlier, shorter subarray already passed.",
+      "testCriteria": "The count must include subarrays whose running sum drops before rising to k, which a plain window would miss.",
+      "patterns": ["prefix-sum", "hash-count"]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zeros create many matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero sum",
+      "derivationTrace": "Requirement: k can be 0, so every run of zeros contributes several subarrays",
+      "inputExample": "{\"nums\":[0,0,1],\"k\":0}",
+      "description": "Adjacent zeros make several distinct subarrays with sum 0, and each must be counted separately.",
+      "testCriteria": "Each zero-sum subarray must be counted once, including overlapping ones inside a run of zeros.",
+      "patterns": ["prefix-sum", "hash-count"]
+    },
+    {
+      "id": "strat-main-repeat",
+      "title": "A repeated prefix counts every earlier match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated prefix",
+      "derivationTrace": "Strategy: the hash map stores how many times each prefix has appeared, so repeats add to the count",
+      "inputExample": "{\"nums\":[1,-1,1,-1],\"k\":0}",
+      "description": "The prefix sums return to 0 and 1 several times, so the same prefix value is matched more than once.",
+      "testCriteria": "Repeated prefix values must add their full counts, not only the first occurrence.",
+      "patterns": ["prefix-sum", "hash-count"]
+    }
+  ]
+}

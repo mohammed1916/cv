@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1638",
+  "number": "1638",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate aligned substrings with one mismatch",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identical",
+    "Single Letter",
+    "Mismatch Chain",
+    "Shared Letters"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: length-one substrings differ in exactly one place when their letters differ",
+      "inputExample": "{\"s\":\"a\",\"t\":\"b\"}",
+      "description": "Only one pair of single letters exists and it differs once.",
+      "testCriteria": "The answer counts that one pair.",
+      "patterns": [
+        "single-char-pairs"
+      ]
+    },
+    {
+      "id": "req-identical",
+      "title": "Identical strings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical",
+      "derivationTrace": "Requirement: equal strings have no pair that differs in exactly one place",
+      "inputExample": "{\"s\":\"aa\",\"t\":\"aa\"}",
+      "description": "Every aligned pair matches completely.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "no-mismatch-pairs"
+      ]
+    },
+    {
+      "id": "str-shared",
+      "title": "Shared letters with one difference",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Letters",
+      "derivationTrace": "Strategy: shared letters must be aligned at each position, and only exact one-position mismatches are counted",
+      "inputExample": "{\"s\":\"ab\",\"t\":\"ac\"}",
+      "description": "The first letters match and the second letters differ.",
+      "testCriteria": "The solver counts only substring pairs with exactly one differing position.",
+      "patterns": [
+        "aligned-substrings",
+        "exactly-one-mismatch"
+      ]
+    },
+    {
+      "id": "str-chain",
+      "title": "Mismatches across several lengths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mismatch Chain",
+      "derivationTrace": "Strategy: each length is checked separately, so longer substrings can add their own single-mismatch pairs",
+      "inputExample": "{\"s\":\"abab\",\"t\":\"baba\"}",
+      "description": "Alternating strings create several single-mismatch pairs at different lengths.",
+      "testCriteria": "Pairs are counted once per substring length and start, not once per string.",
+      "patterns": [
+        "aligned-substrings",
+        "enumerate-lengths"
+      ]
+    }
+  ]
+}

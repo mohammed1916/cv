@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3738",
+  "number": "3738",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left and right non-decreasing run lengths joined at one position",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already sorted",
+    "Decreasing",
+    "Join runs",
+    "Single element",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-already-sorted",
+      "title": "Already sorted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already sorted",
+      "derivationTrace": "Requirement: the array may need no change at all",
+      "inputExample": "[1,2,3,4]",
+      "description": "The best answer is the full array, so the replacement adds nothing.",
+      "testCriteria": "The solver must return the full length.",
+      "patterns": [
+        "run-length-dp",
+        "boundary-sorted"
+      ]
+    },
+    {
+      "id": "req-decreasing",
+      "title": "Strictly decreasing values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Decreasing",
+      "derivationTrace": "Requirement: no two neighbours are in order, so each run has length one",
+      "inputExample": "[5,4,3,2]",
+      "description": "Each run is a single value, and one replacement only extends a run by one.",
+      "testCriteria": "The solver must return a length of two.",
+      "patterns": [
+        "run-length-dp",
+        "single-replacement"
+      ]
+    },
+    {
+      "id": "strat-join-runs",
+      "title": "Join a left run and a right run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Join runs",
+      "derivationTrace": "Strategy: a replacement can bridge a left run and a right run when the outer neighbours are in order",
+      "inputExample": "[1,5,2,3,4]",
+      "description": "Changing the value in the middle connects the run to the left with the run to the right.",
+      "testCriteria": "The solver must find the joined length, not only the best single-side extension.",
+      "patterns": [
+        "neighbour-bridge",
+        "run-length-dp"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: at least one element exists",
+      "inputExample": "[9]",
+      "description": "A single element is already non-decreasing.",
+      "testCriteria": "The solver must return one.",
+      "patterns": [
+        "run-length-dp",
+        "boundary-single"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Equal neighbours and a drop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: equal neighbours are allowed in a non-decreasing run",
+      "inputExample": "[3,3,1,3]",
+      "description": "Equal values extend runs, and the drop at position two can be repaired by one replacement.",
+      "testCriteria": "The solver must treat equal neighbours as in order.",
+      "patterns": [
+        "run-length-dp",
+        "neighbour-bridge"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1539",
+  "number": "1539",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on missing counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Start",
+    "Tail",
+    "Gap",
+    "Binary search"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-before-first",
+      "title": "Missing values before the first element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start",
+      "derivationTrace": "Requirement: positive integers start at 1",
+      "inputExample": "{\"arr\":[5,6],\"k\":2}",
+      "description": "Positive integers below the first element are all missing, so the kth one may come before the array starts.",
+      "testCriteria": "The visual should show the missing numbers 1 through 4 and the second one, 2, as the answer.",
+      "patterns": [
+        "missing-count-search"
+      ]
+    },
+    {
+      "id": "req-beyond-array",
+      "title": "The answer lies after the last element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tail",
+      "derivationTrace": "Requirement: k can be larger than the number of gaps",
+      "inputExample": "{\"arr\":[1,2,3],\"k\":4}",
+      "description": "No value is missing inside the array, so the answer continues past the end.",
+      "testCriteria": "The visual should show the answer after 3 and the count of values added beyond the end.",
+      "patterns": [
+        "missing-count-search",
+        "tail-extension"
+      ]
+    },
+    {
+      "id": "strat-gap-boundary",
+      "title": "The search finds the first gap that reaches k",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: count missing values before each index",
+      "inputExample": "{\"arr\":[2,3,7],\"k\":2}",
+      "description": "The number of missing values before each index is non-decreasing, so binary search finds the first index where it reaches k.",
+      "testCriteria": "The visual should show the missing count at each index and stop at the first index where it reaches the target.",
+      "patterns": [
+        "missing-count-search",
+        "monotonic-count"
+      ]
+    },
+    {
+      "id": "strat-single-element",
+      "title": "A single element array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start",
+      "derivationTrace": "Strategy: the count formula works at the boundary",
+      "inputExample": "{\"arr\":[2],\"k\":1}",
+      "description": "With one element the missing count before it is one, so the first missing value is found immediately.",
+      "testCriteria": "The answer should be 1 and the search should end without a second probe.",
+      "patterns": [
+        "missing-count-search"
+      ]
+    },
+    {
+      "id": "strat-dense-prefix",
+      "title": "A dense prefix has no gaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: the missing count stays zero until the end",
+      "inputExample": "{\"arr\":[1,2,3,4,5],\"k\":3}",
+      "description": "When the array holds every value from one onward, the answer lies entirely after the array.",
+      "testCriteria": "The visual should show zero missing values inside the array and the answer beyond it.",
+      "patterns": [
+        "missing-count-search",
+        "tail-extension"
+      ]
+    }
+  ]
+}

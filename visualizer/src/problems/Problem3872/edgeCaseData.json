@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3872",
+  "number": "3872",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate windows and test a single removal",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Constant run",
+    "Short windows",
+    "Removed position",
+    "Descending"
+  ],
+  "cases": [
+    {
+      "id": "constant-values",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Constant run",
+      "derivationTrace": "Requirement: a flat array already has a common step of zero",
+      "inputExample": "{\"nums\":[5,5,5,5]}",
+      "description": "Every window is already arithmetic, so the whole array counts.",
+      "testCriteria": "The answer must reflect the full length with a zero step.",
+      "patterns": [
+        "sliding-window-check",
+        "common-step"
+      ]
+    },
+    {
+      "id": "short-window-always",
+      "title": "Windows of three always pass",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Short windows",
+      "derivationTrace": "Strategy: any three values can be fixed by removing the one that breaks the step",
+      "inputExample": "{\"nums\":[1,50,2,90,4,7]}",
+      "description": "Short windows are accepted without testing, so the solver must not reject them early.",
+      "testCriteria": "Windows of length two and three must be marked as fixable.",
+      "patterns": [
+        "short-window-rule",
+        "enumerate-windows"
+      ]
+    },
+    {
+      "id": "middle-removal",
+      "title": "The removed value sits in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Removed position",
+      "derivationTrace": "Strategy: the solver tries each position as the removed one, so a middle removal must be found",
+      "inputExample": "{\"nums\":[1,2,3,50,5,6,7]}",
+      "description": "The outlier is inside the window, not at an end, so only a middle removal works.",
+      "testCriteria": "The window that skips the outlier must be found.",
+      "patterns": [
+        "remove-one-position",
+        "enumerate-windows"
+      ]
+    },
+    {
+      "id": "descending-step",
+      "title": "Descending step with an outlier",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Descending",
+      "derivationTrace": "Strategy: a negative common step must be accepted, not only increasing sequences",
+      "inputExample": "{\"nums\":[15,12,9,6,30,1]}",
+      "description": "A decreasing run is broken by a single large value, so the step must be negative.",
+      "testCriteria": "The step check must allow negative differences.",
+      "patterns": [
+        "common-step",
+        "remove-one-position"
+      ]
+    }
+  ]
+}

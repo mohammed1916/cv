@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3413",
+  "number": "3413",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Candidate window starts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single bag",
+    "Adjacent bags",
+    "Window spans a gap",
+    "Window past the bags",
+    "Edge aligned"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One bag and a window of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bag",
+      "derivationTrace": "Requirement: one bag with the smallest window",
+      "inputExample": "{\"bags\":[[1,1,5]],\"k\":1}",
+      "description": "The only useful window covers the single position, so the candidate list is small.",
+      "testCriteria": "The answer must come from the one bag, with no overlap check against others.",
+      "patterns": [
+        "candidate-boundary"
+      ]
+    },
+    {
+      "id": "strat-edge-aligned",
+      "title": "Windows aligned to bag edges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edge aligned",
+      "derivationTrace": "Strategy: totals change only where a window edge crosses a bag edge",
+      "inputExample": "{\"bags\":[[1,3,2],[4,6,5]],\"k\":3}",
+      "description": "Two adjacent bags, and the window starts that matter are at the edges around them.",
+      "testCriteria": "The candidate starts must include the edge-derived values, and the best total must come from one of them.",
+      "patterns": [
+        "candidate-boundary",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-gap",
+      "title": "A window spanning an empty gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window spans a gap",
+      "derivationTrace": "Strategy: a window can cover bags with empty positions between them",
+      "inputExample": "{\"bags\":[[2,2,20],[10,12,1]],\"k\":9}",
+      "description": "The window must cover a large bag and an empty stretch, and the best window may skip the small bag.",
+      "testCriteria": "Windows that cover the gap must be counted without assuming bags are contiguous.",
+      "patterns": [
+        "candidate-boundary",
+        "interval-overlap"
+      ]
+    },
+    {
+      "id": "strat-past-bags",
+      "title": "Window extends past the bags",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window past the bags",
+      "derivationTrace": "Strategy: candidate starts can be before position one, so windows may hang off the edge",
+      "inputExample": "{\"bags\":[[5,9,3]],\"k\":60}",
+      "description": "The window is wider than the whole bag range, so start values below one are valid candidates.",
+      "testCriteria": "Negative or zero window starts must be handled and still count the overlapping bag once.",
+      "patterns": [
+        "candidate-boundary",
+        "bounds"
+      ]
+    }
+  ]
+}

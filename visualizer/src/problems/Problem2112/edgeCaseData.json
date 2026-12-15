@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2112",
+  "number": "2112",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-sided traffic count with ties kept",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Arrival only",
+    "Self loop",
+    "Combine"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Two airports share the top total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: both airports reach the same total, so both rows must be kept",
+      "inputExample": "{\"Flights\":[{\"departure_airport\":4,\"arrival_airport\":9,\"flights_count\":6},{\"departure_airport\":9,\"arrival_airport\":4,\"flights_count\":3}]}",
+      "description": "Both airports reach the same total, so both rows must be kept.",
+      "testCriteria": "The output must list both airport ids in ascending order.",
+      "patterns": [
+        "tie-keep",
+        "group-sum"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Airport seen only as a destination",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Arrival only",
+      "derivationTrace": "Requirement: airport 5 never departs, so its total comes entirely from arrivals",
+      "inputExample": "{\"Flights\":[{\"departure_airport\":2,\"arrival_airport\":5,\"flights_count\":8},{\"departure_airport\":3,\"arrival_airport\":5,\"flights_count\":1}]}",
+      "description": "Airport 5 never departs, so its total comes entirely from arrivals.",
+      "testCriteria": "The arrival-only airport must appear with its arrival sum.",
+      "patterns": [
+        "union-count"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Flight back to the same airport",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self loop",
+      "derivationTrace": "Requirement: a self loop is one flight counted on both sides, so it adds twice to the same airport",
+      "inputExample": "{\"Flights\":[{\"departure_airport\":6,\"arrival_airport\":6,\"flights_count\":4},{\"departure_airport\":6,\"arrival_airport\":1,\"flights_count\":5}]}",
+      "description": "A self loop is one flight counted on both sides, so it adds twice to the same airport.",
+      "testCriteria": "The total for airport 6 must include the loop twice, not once.",
+      "patterns": [
+        "union-count"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Smallest traffic table",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Combine",
+      "derivationTrace": "Strategy: the main approach union of departures and arrivals, then rank",
+      "inputExample": "{\"Flights\":[{\"departure_airport\":8,\"arrival_airport\":2,\"flights_count\":1}]}",
+      "description": "With one row, the departure and arrival halves must combine into one winner per airport.",
+      "testCriteria": "The result must contain both airports, because they tie at the same total.",
+      "patterns": [
+        "union-count",
+        "tie-keep"
+      ]
+    }
+  ]
+}

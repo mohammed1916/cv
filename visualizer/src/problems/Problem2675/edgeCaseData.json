@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2675",
+  "number": "2675",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union of keys, one row per object",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing",
+    "Index",
+    "Nesting"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-key",
+      "title": "Keys that appear only in some objects",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing",
+      "derivationTrace": "Requirement: a key absent from an object leaves an empty cell in that row",
+      "inputExample": "{\"rows\":[{\"a\":1,\"b\":2},{\"a\":3},{\"c\":4}]}",
+      "description": "Columns come from the union of keys, so most rows will have gaps.",
+      "testCriteria": "The visualization shows empty cells where a row lacks a key.",
+      "patterns": [
+        "key-union",
+        "sparse-cells"
+      ]
+    },
+    {
+      "id": "strat-array-row",
+      "title": "Arrays used as rows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Index",
+      "derivationTrace": "Strategy: array rows use their indices as column keys",
+      "inputExample": "{\"rows\":[[10,20,30],[40]]}",
+      "description": "The index is the key, so the shorter array leaves the later columns empty.",
+      "testCriteria": "The visualization shows index-based column headers and the gap in the short row.",
+      "patterns": [
+        "key-union",
+        "index-keys"
+      ]
+    },
+    {
+      "id": "req-nested",
+      "title": "A value that is itself an object",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nesting",
+      "derivationTrace": "Requirement: nested objects are flattened to the depth limit shown in the visualization",
+      "inputExample": "{\"rows\":[{\"x\":{\"y\":1}},{\"x\":{\"y\":2,\"z\":3}}]}",
+      "description": "Nested keys are reached through the parent key and must still line up across rows.",
+      "testCriteria": "The visualization shows nested keys in the header and their values under them.",
+      "patterns": [
+        "key-union",
+        "nested-flatten"
+      ]
+    }
+  ]
+}

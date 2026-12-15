@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4050",
+  "number": "4050",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best day counts for each score total",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Totals",
+    "Triangular",
+    "Skips"
+  ],
+  "cases": [
+    {
+      "id": "req-one-point",
+      "title": "A single point needs one day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Totals",
+      "derivationTrace": "Requirement: the smallest target is one point, reachable by one scoring day with no skip before it",
+      "inputExample": "1",
+      "description": "The smallest target stays at the base case and must not add an extra skipped day.",
+      "testCriteria": "Answer reflects a single scoring run with no preceding skip.",
+      "patterns": [
+        "greedy-choice",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-triangular-total",
+      "title": "Exact triangular total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Triangular",
+      "derivationTrace": "Requirement: a run of length L scores 1+2+...+L, so a triangular total should come from one run",
+      "inputExample": "15",
+      "description": "Fifteen is the sum of a run of five days, which is a natural single-run target.",
+      "testCriteria": "Solver should show that one run of consecutive scoring days explains the total.",
+      "patterns": [
+        "triangular-runs",
+        "run-length"
+      ]
+    },
+    {
+      "id": "str-two-runs",
+      "title": "Two runs are needed around a skip",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skips",
+      "derivationTrace": "Strategy: each extra run costs one skipped day, so a total that is not one triangular number needs two or more runs",
+      "inputExample": "8",
+      "description": "Eight is not triangular, so the table must combine a run with a second run separated by a skip.",
+      "testCriteria": "Solver shows the skipped day between runs and that the total is built from a sum of run scores.",
+      "patterns": [
+        "triangular-runs",
+        "skip-cost"
+      ]
+    },
+    {
+      "id": "req-upper-bound",
+      "title": "Largest allowed target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Totals",
+      "derivationTrace": "Requirement: targets go up to sixty, the edge of the table",
+      "inputExample": "60",
+      "description": "The largest target sits at the table boundary, so the tabulation must reach it without overflow.",
+      "testCriteria": "Answer is produced for the last entry with the table fully filled.",
+      "patterns": [
+        "table-fill",
+        "bounds"
+      ]
+    }
+  ]
+}

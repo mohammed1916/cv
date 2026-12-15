@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem493",
+  "number": "493",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Merge sort pair counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Merge sort",
+    "Counting pairs",
+    "Negatives",
+    "Merge step"
+  ],
+  "cases": [
+    {
+      "id": "req-equal-values",
+      "title": "Equal values never qualify",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counting pairs",
+      "derivationTrace": "Requirement: a pair counts only when the left value is more than twice the right value",
+      "inputExample": "[5,5]",
+      "description": "Equal values never satisfy the doubled comparison, so the count must stay at zero.",
+      "testCriteria": "The count is zero and the merge does not add any pair.",
+      "patterns": [
+        "merge-count",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "req-negative-doubles",
+      "title": "Negative values with doubled bounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: the doubled bound moves in the opposite direction for negative numbers",
+      "inputExample": "[-3,-1,-2]",
+      "description": "Doubling a negative value makes it smaller, so pairs among negatives behave differently.",
+      "testCriteria": "The trace counts exactly the pairs that satisfy the doubled comparison with negative values.",
+      "patterns": [
+        "merge-count",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "req-exact-double",
+      "title": "Exact double is not counted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counting pairs",
+      "derivationTrace": "Requirement: the comparison is strict, so equality with twice the value is excluded",
+      "inputExample": "[2,1]",
+      "description": "Two is not greater than two times one, so this pair must be rejected.",
+      "testCriteria": "The count is zero, which shows the boundary is strict.",
+      "patterns": [
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "str-right-before-merge",
+      "title": "Count before merging",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Merge step",
+      "derivationTrace": "Strategy: each left value is compared with sorted right values before the two halves merge",
+      "inputExample": "[1,3,2,3,1]",
+      "description": "The counting pass must see both halves in sorted order, so the count happens before the merge writes the combined run.",
+      "testCriteria": "The merged output is sorted and the count matches a direct pairwise check.",
+      "patterns": [
+        "merge-count",
+        "two-pointers"
+      ]
+    }
+  ]
+}

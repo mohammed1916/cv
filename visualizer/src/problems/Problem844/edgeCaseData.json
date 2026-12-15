@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem844",
+  "number": "844",
+  "approaches": [
+    { "id": "main", "name": "Two pointers from the end", "isMain": true },
+    { "id": "stack-build", "name": "Stack build", "isMain": false }
+  ],
+  "tags": ["Empty result", "Double marker", "Mismatch length"],
+  "cases": [
+    {
+      "id": "req-all-erased",
+      "title": "Both strings erase to nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty result",
+      "derivationTrace": "Requirement: # is allowed, so a string can end up empty",
+      "inputExample": "{\"s\":\"a##\",\"t\":\"#b#\"}",
+      "description": "Each string's letters are removed by the markers, leaving nothing to compare.",
+      "testCriteria": "The result is true, since both final texts are empty.",
+      "patterns": ["two-pointers", "empty-after-erase"]
+    },
+    {
+      "id": "strat-nearest-erase",
+      "title": "A marker erases the nearest survivor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Double marker",
+      "derivationTrace": "Strategy: a marker removes the nearest character to its left that has not already been removed",
+      "inputExample": "{\"s\":\"xy#z\",\"t\":\"xz\"}",
+      "description": "The marker erases the y, leaving xz on the left side as well as the right.",
+      "testCriteria": "The result is true, and the trace must show the marker erasing y, not x.",
+      "patterns": ["two-pointers", "skip-count"]
+    },
+    {
+      "id": "strat-consecutive-markers",
+      "title": "Consecutive markers count down",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Double marker",
+      "derivationTrace": "Strategy: the pending count from each marker carries across erased letters until it reaches zero",
+      "inputExample": "{\"s\":\"a#b##c\",\"t\":\"c\"}",
+      "description": "Two markers in a row erase two earlier characters, so the scan must keep skipping left past erased letters.",
+      "testCriteria": "The result is true. The trace must show the pending count dropping across the erased letters before c is compared.",
+      "patterns": ["two-pointers", "skip-count"]
+    },
+    {
+      "id": "strat-length-mismatch",
+      "title": "One string keeps an extra letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mismatch length",
+      "derivationTrace": "Strategy: when one pointer still has a surviving character and the other does not, the strings differ",
+      "inputExample": "{\"s\":\"abc\",\"t\":\"ab\"}",
+      "description": "No marker is present, so the lengths decide the comparison.",
+      "testCriteria": "The result is false. The trace must stop at the length check, not compare letters.",
+      "patterns": ["two-pointers", "length-mismatch"]
+    },
+    {
+      "id": "alt-stack-match",
+      "title": "Stack build agrees with the scan",
+      "origin": "strategy",
+      "approach": "stack-build",
+      "tag": "Double marker",
+      "derivationTrace": "Strategy (stack alternative): each string is built forward with a stack, then the two results are compared",
+      "inputExample": "{\"s\":\"ab#c\",\"t\":\"ad#c\"}",
+      "description": "Both strings reduce to ac after their markers, even though they differ before the marker.",
+      "testCriteria": "The result is true, matching the two-pointer approach on the same input.",
+      "patterns": ["stack-simulation", "skip-count"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3778",
+  "number": "3778",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two layer Dijkstra with one waived edge",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Edge",
+    "Max Edge On Route",
+    "Tied Maximum",
+    "Long Direct Edge"
+  ],
+  "cases": [
+    {
+      "id": "req-single-edge",
+      "title": "Only one edge exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Edge",
+      "derivationTrace": "The only edge is the maximum and can be waived",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1,5]]}",
+      "description": "The smallest graph has one edge, which is the maximum by default.",
+      "testCriteria": "The answer must reflect waiving that single edge.",
+      "patterns": [
+        "minimum-input",
+        "waived-edge"
+      ]
+    },
+    {
+      "id": "strat-route",
+      "title": "The heaviest edge lies on the best route",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Max Edge On Route",
+      "derivationTrace": "Waiving the heavy edge is only useful if it is on the route",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,10],[1,2,1],[0,2,3]]}",
+      "description": "The two-layer search must consider waiving the heavy edge on one route and not on the other.",
+      "testCriteria": "The answer must be the cheaper of the routes that may skip one maximum edge.",
+      "patterns": [
+        "dijkstra-two-layers",
+        "waived-edge"
+      ]
+    },
+    {
+      "id": "req-tied",
+      "title": "Two edges share the maximum weight",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tied Maximum",
+      "derivationTrace": "Any one of the tied maximum edges may be waived",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,4],[1,3,4],[0,2,1],[2,3,2]]}",
+      "description": "The definition refers to one maximum edge, so ties need a clear rule.",
+      "testCriteria": "The solver must treat the excluded edge as one of the maximum edges, not require a unique one.",
+      "patterns": [
+        "tie-break",
+        "waived-edge"
+      ]
+    },
+    {
+      "id": "req-long-direct",
+      "title": "A long direct edge is the only heavy one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long Direct Edge",
+      "derivationTrace": "Waiving the long edge changes which route is shortest",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,2],[1,2,9],[2,3,2],[0,3,20]]}",
+      "description": "The maximum edge sits on the direct route, so skipping it can matter.",
+      "testCriteria": "The result must compare the route that uses the waived edge with the detour.",
+      "patterns": [
+        "dijkstra-two-layers",
+        "detour-compare"
+      ]
+    }
+  ]
+}

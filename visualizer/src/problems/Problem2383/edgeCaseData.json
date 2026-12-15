@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2383",
+  "number": "2383",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy sum of needs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already Strong",
+    "Single Opponent",
+    "Order Matters",
+    "Energy Cost"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Already strong enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Strong",
+      "derivationTrace": "When the starting stats beat every opponent, no training is needed and the answer is zero.",
+      "inputExample": "{\"initial_energy\":10,\"initial_experience\":10,\"energy\":[2,3],\"experience\":[4,5]}",
+      "description": "The result should show no extra hours.",
+      "testCriteria": "No training",
+      "patterns": [
+        "greedy-sum",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "One opponent needs experience only",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Opponent",
+      "derivationTrace": "The only gap is experience, so the energy spent is the fixed total of all opponents’ energy and the experience gap is the rest.",
+      "inputExample": "{\"initial_energy\":5,\"initial_experience\":2,\"energy\":[3],\"experience\":[9]}",
+      "description": "The trace should separate the fixed energy cost from the experience shortfall.",
+      "testCriteria": "One gap",
+      "patterns": [
+        "greedy-sum",
+        "shortfall-tracking"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Experience gained before a later opponent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order Matters",
+      "derivationTrace": "Experience gained to beat one opponent stays for the next, so the order in which the shortfall is counted matters.",
+      "inputExample": "{\"initial_energy\":4,\"initial_experience\":3,\"energy\":[1,2],\"experience\":[5,2]}",
+      "description": "The solver should add experience in running order and carry the gained amount forward.",
+      "testCriteria": "Carried gain",
+      "patterns": [
+        "greedy-sum",
+        "running-total"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Energy is paid once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Energy Cost",
+      "derivationTrace": "The energy needed to beat all opponents is added up front, so each opponent should not add its own energy cost again.",
+      "inputExample": "{\"initial_energy\":1,\"initial_experience\":1,\"energy\":[6,4,3],\"experience\":[1,1,1]}",
+      "description": "The trace should show a single energy total and the experience gap as the only moving part.",
+      "testCriteria": "One payment",
+      "patterns": [
+        "greedy-sum",
+        "running-total"
+      ]
+    }
+  ]
+}

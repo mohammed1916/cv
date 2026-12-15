@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "NextGreaterBasics",
+  "number": "B14",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Resolve a waiting stack",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Stack",
+    "Monotonic Stack",
+    "Unresolved",
+    "Duplicates",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "strat-resolve",
+      "title": "A larger value resolves waiting entries",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Monotonic Stack",
+      "derivationTrace": "Strategy: a new larger value pops and answers every smaller waiting index",
+      "inputExample": "{\"nums\":[4,2,7,3,5]}",
+      "description": "Stack entries wait until the first strictly larger value to their right arrives.",
+      "testCriteria": "Each pop assigns the incoming value as that position's answer; positions still on the stack at the end stay unresolved.",
+      "patterns": [
+        "monotonic-stack",
+        "resolve-on-pop"
+      ]
+    },
+    {
+      "id": "strat-equal-not-greater",
+      "title": "Equal value does not resolve a waiting entry",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the pop condition is strictly greater",
+      "inputExample": "{\"nums\":[3,3,4]}",
+      "description": "An equal value is not a valid answer, so the earlier copy keeps waiting.",
+      "testCriteria": "The first 3 is resolved only when 4 arrives, not by the second 3.",
+      "patterns": [
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "req-decreasing",
+      "title": "Strictly decreasing input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unresolved",
+      "derivationTrace": "Requirement: a value with no later larger value has no answer",
+      "inputExample": "{\"nums\":[9,6,2]}",
+      "description": "Nothing to the right is larger than any value.",
+      "testCriteria": "Every position stays waiting until the end and the visual shows no answers.",
+      "patterns": [
+        "no-answer"
+      ]
+    },
+    {
+      "id": "req-increasing",
+      "title": "Increasing input resolves each position at once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Monotonic Stack",
+      "derivationTrace": "Requirement: each new value answers the previous one",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "Each value is the first larger value for its predecessor.",
+      "testCriteria": "Only the final position remains unresolved.",
+      "patterns": [
+        "chain-resolution"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: no positions means no answers",
+      "inputExample": "{\"nums\":[]}",
+      "description": "The stack and output are both empty.",
+      "testCriteria": "The visual shows an empty result without errors.",
+      "patterns": [
+        "empty-input"
+      ]
+    }
+  ]
+}

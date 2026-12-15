@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3245",
+  "number": "3245",
+  "approaches": [
+    { "id": "main", "name": "Runs of differing neighbours around the circle", "isMain": true }
+  ],
+  "tags": ["Wraparound", "Uniform Circle", "Flip Update", "Full Alternation"],
+  "cases": [
+    {
+      "id": "strat-wraparound",
+      "title": "A run that crosses the array end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wraparound",
+      "derivationTrace": "Strategy: the last tile is neighbour of the first, so a run of differing pairs can wrap past index zero",
+      "inputExample": "{\"colors\":[1,1,0,1,0],\"queries\":[[1,3]]}",
+      "description": "The alternating stretch starts near the end of the list and continues across the seam back to the start.",
+      "testCriteria": "The solver must include the pair between the last and first tile when counting runs.",
+      "patterns": ["circular-runs", "wraparound"]
+    },
+    {
+      "id": "strat-uniform",
+      "title": "A uniform circle has no alternating window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uniform Circle",
+      "derivationTrace": "Strategy: when all neighbours are equal, no adjacent pair differs, so no window of size three or more qualifies",
+      "inputExample": "{\"colors\":[0,0,0,0],\"queries\":[[1,3],[1,4]]}",
+      "description": "Every tile matches its neighbours, so the answer is zero for each window size.",
+      "testCriteria": "Both answers must be zero.",
+      "patterns": ["circular-runs", "empty-result"]
+    },
+    {
+      "id": "strat-flip-update",
+      "title": "A flip changes two neighbouring pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flip Update",
+      "derivationTrace": "Strategy: changing one tile changes whether it differs from both neighbours, so only two pairs need updating",
+      "inputExample": "{\"colors\":[0,1,0,1,0,0],\"queries\":[[1,4],[2,3,1],[1,4]]}",
+      "description": "After a single tile changes colour, the answer for the same window size must move accordingly.",
+      "testCriteria": "The second answer must reflect the flipped tile in the windows that now include it.",
+      "patterns": ["circular-runs", "point-update"]
+    },
+    {
+      "id": "strat-full-alternation",
+      "title": "A fully alternating circle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Alternation",
+      "derivationTrace": "Strategy: when every neighbouring pair differs, the whole circle is one run and every start is valid",
+      "inputExample": "{\"colors\":[0,1,0,1],\"queries\":[[1,3]]}",
+      "description": "Every neighbouring pair differs, so each window of the required size starts a group.",
+      "testCriteria": "The count must equal the circle length for this window size.",
+      "patterns": ["circular-runs", "full-cycle"]
+    }
+  ]
+}

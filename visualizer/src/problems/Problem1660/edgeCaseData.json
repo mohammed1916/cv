@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1660",
+  "number": "1660",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Level-order duplicate scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leaf Pair",
+    "Last Level",
+    "Cross Branch"
+  ],
+  "cases": [
+    {
+      "id": "req-sibling-pair",
+      "title": "Defect joins two siblings on the same level",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaf Pair",
+      "derivationTrace": "Requirement: the bad right pointer must point to a node on the same depth and to its right",
+      "inputExample": "{\"root\":[1,2,3],\"bad\":[2,3]}",
+      "description": "The defect sits at depth one, joining node 2 to node 3.",
+      "testCriteria": "The defective node 2 must be detached and the tree rebuilt from the level scan.",
+      "patterns": [
+        "bfs-level-scan",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-last-level",
+      "title": "Defect on the bottom row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last Level",
+      "derivationTrace": "Requirement: the pair can live on the last level, where no children exist to fix",
+      "inputExample": "{\"root\":[8,3,5,1,4,null,9],\"bad\":[4,9]}",
+      "description": "The defect is on the deepest row, which is a common place for pointer mistakes.",
+      "testCriteria": "The answer must remove the wrong link without disturbing the other branch.",
+      "patterns": [
+        "bfs-level-scan",
+        "tree-pointer-fix"
+      ]
+    },
+    {
+      "id": "st-cross-branch",
+      "title": "Pointer crosses between subtrees",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cross Branch",
+      "derivationTrace": "Strategy: the first right pointer that lands on a node already at its depth is the defect",
+      "inputExample": "{\"root\":[8,3,5,1,4,null,9],\"bad\":[1,4]}",
+      "description": "Node 1 incorrectly points right to node 4 across the middle of the level.",
+      "testCriteria": "The scan must catch the first offending pointer in level order.",
+      "patterns": [
+        "bfs-level-scan",
+        "tree-pointer-fix"
+      ]
+    },
+    {
+      "id": "st-full-tree",
+      "title": "Full tree with a sibling defect",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cross Branch",
+      "derivationTrace": "Strategy: in a full tree, the defect is the right child of an inner node that points to its sibling",
+      "inputExample": "{\"root\":[1,2,3,4,5,6,7],\"bad\":[4,5]}",
+      "description": "Node 4 points right to 5, which is a sibling within the same level.",
+      "testCriteria": "Only the defective link may be removed; all other nodes must remain attached.",
+      "patterns": [
+        "bfs-level-scan",
+        "tree-pointer-fix"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem173",
+  "number": "173",
+  "approaches": [
+    { "id": "main", "name": "Controlled in-order stack", "isMain": true }
+  ],
+  "tags": ["Single Node", "Left Chain", "Right Chain", "Zero Key"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A single node is the whole sequence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: the tree may have one node, so the iterator must return that value and then report no more",
+      "inputExample": "[7]",
+      "description": "The root has no children. One next call returns the value and the stack must be empty afterwards.",
+      "testCriteria": "The sequence must be the one value, and hasNext must be false after it is returned.",
+      "patterns": ["inorder-iterator", "stack-spine"]
+    },
+    {
+      "id": "req-left-chain",
+      "title": "A left-leaning tree is pushed fully at the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Left Chain",
+      "derivationTrace": "Requirement: the smallest value sits at the bottom of a left spine, so the constructor must push the whole spine",
+      "inputExample": "[5,4,null,3]",
+      "description": "Every node in this chain is a left child, so the initial push holds all of them before the first next call.",
+      "testCriteria": "The stack after initialisation must contain the full left spine, with the smallest value on top.",
+      "patterns": ["inorder-iterator", "stack-spine"]
+    },
+    {
+      "id": "req-right-chain",
+      "title": "A right-leaning chain pops one node at a time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Right Chain",
+      "derivationTrace": "Requirement: each popped node may have a right subtree whose left spine must be pushed before the next value",
+      "inputExample": "[2,null,6,null,null,null,9]",
+      "description": "Each node has only a right child, so every next call pops one node and pushes the spine of the next right child.",
+      "testCriteria": "Each next call must push the spine of the popped node's right child and return values in ascending order.",
+      "patterns": ["inorder-iterator", "right-subtree-push"]
+    },
+    {
+      "id": "strat-main-zero-key",
+      "title": "Zero is a valid key at the smallest bound",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Key",
+      "derivationTrace": "Strategy: the stack compares keys only by order, so a zero key at the lower bound must be returned first",
+      "inputExample": "[0,null,1]",
+      "description": "The zero key is the smallest value and sits at the root with a right child. It must be the first value returned.",
+      "testCriteria": "The first next call must return 0 and the second must return 1.",
+      "patterns": ["inorder-iterator", "sign-bounds"]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2965",
+  "number": "2965",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Frequency count over 1 to n squared",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest grid",
+    "Repeat in corners",
+    "Repeat away from missing",
+    "Adjacent duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest-grid",
+      "title": "Smallest grid with a repeat",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest grid",
+      "derivationTrace": "Requirement: the grid is at least two by two, so the values run from one to four",
+      "inputExample": "{\"grid\":[[1,1],[3,4]]}",
+      "description": "The value one appears twice and two is missing.",
+      "testCriteria": "The solver must report the repeated and the missing value.",
+      "patterns": [
+        "frequency-count",
+        "missing-value"
+      ]
+    },
+    {
+      "id": "req-repeat-corner",
+      "title": "Repeat in the corners",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat in corners",
+      "derivationTrace": "Requirement: the repeated value may sit anywhere in the grid",
+      "inputExample": "{\"grid\":[[4,2],[3,4]]}",
+      "description": "The value four appears at two opposite corners, and one is missing.",
+      "testCriteria": "The solver must find the repeated value wherever it sits.",
+      "patterns": [
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "str-counting-pass",
+      "title": "Repeat and missing far apart",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeat away from missing",
+      "derivationTrace": "Strategy: a single counting pass finds both values without sorting",
+      "inputExample": "{\"grid\":[[9,1,7],[8,9,2],[3,4,6]]}",
+      "description": "The value nine repeats and five is missing, with positions spread across the grid.",
+      "testCriteria": "The solver must count every value once and report the two it finds.",
+      "patterns": [
+        "frequency-count",
+        "single-pass"
+      ]
+    },
+    {
+      "id": "req-adjacent-duplicates",
+      "title": "Duplicate next to its match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent duplicates",
+      "derivationTrace": "Requirement: the duplicate may sit beside its twin in the grid",
+      "inputExample": "{\"grid\":[[2,1],[1,4]]}",
+      "description": "The value one appears twice side by side, and three is missing.",
+      "testCriteria": "The solver must report one as repeated and three as missing.",
+      "patterns": [
+        "frequency-count",
+        "missing-value"
+      ]
+    }
+  ]
+}

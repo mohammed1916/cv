@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1696",
+  "number": "1696",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic deque over DP scores",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window length one",
+    "Negative values",
+    "Large jump",
+    "Window reset"
+  ],
+  "cases": [
+    {
+      "id": "req-window-one",
+      "title": "Window length one forces each step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window length one",
+      "derivationTrace": "Requirement: window length one forces each step",
+      "inputExample": "{\"nums\":[2,-1,5,3],\"k\":1}",
+      "description": "When k is one, each position can only be reached from the previous one, so the deque always holds one index.",
+      "testCriteria": "The trace must show the deque holding only the previous index at each step.",
+      "patterns": [
+        "monotonic-deque"
+      ]
+    },
+    {
+      "id": "strategy-negatives",
+      "title": "Negative scores beside a good route",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: negative scores beside a good route",
+      "inputExample": "{\"nums\":[-5,-2,-7,4,-1],\"k\":2}",
+      "description": "Negative values test that the deque keeps the best score even when every entry in the window is negative.",
+      "testCriteria": "The answer must come from the deque front, and the trace must show a negative best entry.",
+      "patterns": [
+        "monotonic-deque",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-large-jump",
+      "title": "Window spans the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large jump",
+      "derivationTrace": "Requirement: window spans the whole array",
+      "inputExample": "{\"nums\":[5,-9,-9,6,1,1],\"k\":5}",
+      "description": "A large window lets the path jump from the start directly to the far end, which checks the front pointer.",
+      "testCriteria": "The visual must show the path from the first index to the last using a wide jump.",
+      "patterns": [
+        "monotonic-deque"
+      ]
+    },
+    {
+      "id": "strategy-stale-front",
+      "title": "Expired index leaves the front",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window reset",
+      "derivationTrace": "Strategy: expired index leaves the front",
+      "inputExample": "{\"nums\":[10,-4,-4,3,-6,2],\"k\":2}",
+      "description": "An index older than k must be removed from the front before its score is reused.",
+      "testCriteria": "The trace must show an expired index removed before it is read.",
+      "patterns": [
+        "monotonic-deque",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-single-element",
+      "title": "One element is the whole path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window length one",
+      "derivationTrace": "Requirement: one element is the whole path",
+      "inputExample": "{\"nums\":[8],\"k\":1}",
+      "description": "With one position the path is just the start, so the answer is that element.",
+      "testCriteria": "The solver must return the only element and the visual must show no jump.",
+      "patterns": [
+        "monotonic-deque"
+      ]
+    }
+  ]
+}

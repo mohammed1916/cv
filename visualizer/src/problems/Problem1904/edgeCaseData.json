@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1904",
+  "number": "1904",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count quarter-hour slots from clock arithmetic",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Midnight",
+    "Boundary",
+    "Same time",
+    "Quarter"
+  ],
+  "cases": [
+    {
+      "id": "req-midnight",
+      "title": "Logout after midnight",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Midnight",
+      "derivationTrace": "Requirement: the logout time can be earlier on the clock than the login time",
+      "inputExample": "{\"login_time\":\"23:50\",\"logout_time\":\"00:10\"}",
+      "description": "The session crosses midnight, so the solver must add a day before comparing times.",
+      "testCriteria": "The solver must not return a negative or unbounded count when the clock wraps.",
+      "patterns": [
+        "midnight-wrap"
+      ]
+    },
+    {
+      "id": "req-exact-boundary",
+      "title": "Login and logout on quarter marks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: a round that starts at login and ends exactly at logout is complete",
+      "inputExample": "{\"login_time\":\"09:00\",\"logout_time\":\"09:15\"}",
+      "description": "The first round starts on the login mark and ends on the logout mark, so it counts once.",
+      "testCriteria": "Exactly one full round must be counted.",
+      "patterns": [
+        "exact-boundary"
+      ]
+    },
+    {
+      "id": "req-same-time",
+      "title": "Login and logout at the same time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same time",
+      "derivationTrace": "Requirement: a zero-length session has no time for a round",
+      "inputExample": "{\"login_time\":\"12:00\",\"logout_time\":\"12:00\"}",
+      "description": "A session with no length cannot contain a full round, so the answer must be zero.",
+      "testCriteria": "The result must be zero with no slots.",
+      "patterns": [
+        "zero-length"
+      ]
+    },
+    {
+      "id": "main-ceiling-quarter",
+      "title": "Start in the middle of a round",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Quarter",
+      "derivationTrace": "Strategy: the first full round begins at the next quarter hour after login",
+      "inputExample": "{\"login_time\":\"09:31\",\"logout_time\":\"11:46\"}",
+      "description": "Login falls between quarter marks, so the first counted round starts at the next quarter and the last must finish before logout.",
+      "testCriteria": "The round count must skip the partial first quarter and stop before the final partial one.",
+      "patterns": [
+        "ceiling-to-quarter",
+        "partial-round"
+      ]
+    }
+  ]
+}

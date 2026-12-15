@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3348",
+  "number": "3348",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Factor exponents and greedy digits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Trivial",
+    "No zeros",
+    "Impossible",
+    "Exponent fill"
+  ],
+  "cases": [
+    {
+      "id": "req-trivial",
+      "title": "Target one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trivial",
+      "derivationTrace": "Requirement: t equal to one divides every product, so the number itself is the answer",
+      "inputExample": "{\"num\":\"1\",\"t\":1}",
+      "description": "No factor needs to be supplied, so no digit has to change.",
+      "testCriteria": "The trace must show no factor work and the answer equal to the smallest valid number.",
+      "patterns": [
+        "factor-exponents"
+      ]
+    },
+    {
+      "id": "req-no-zeros",
+      "title": "Zero digit must be replaced",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No zeros",
+      "derivationTrace": "Requirement: the answer may not contain a zero digit, so a zero in the input forces a change",
+      "inputExample": "{\"num\":\"10\",\"t\":1}",
+      "description": "The first digit can be kept, but the zero must become a nonzero digit in the answer.",
+      "testCriteria": "The trace must show the zero replaced and the answer containing only digits one to nine.",
+      "patterns": [
+        "greedy-digits",
+        "no-zero-digit"
+      ]
+    },
+    {
+      "id": "str-impossible",
+      "title": "Prime factor outside the allowed digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Impossible",
+      "derivationTrace": "Strategy: a prime factor other than two, three, five or seven cannot appear in any digit product",
+      "inputExample": "{\"num\":\"1\",\"t\":11}",
+      "description": "Digits one to nine only contribute primes two, three, five and seven, so eleven is unreachable.",
+      "testCriteria": "The trace must show the factor check failing and the answer be the no-solution result.",
+      "patterns": [
+        "factor-exponents",
+        "impossible-state"
+      ]
+    },
+    {
+      "id": "str-exponent-fill",
+      "title": "Exponents spread across digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exponent fill",
+      "derivationTrace": "Strategy: a large power of two needs several digits with a factor of two, placed greedily from the right",
+      "inputExample": "{\"num\":\"99\",\"t\":64}",
+      "description": "The input digits contribute no two, so the answer must add digits whose products supply the exponent.",
+      "testCriteria": "The trace must show the remaining exponents decreasing as digits are chosen and the final product divisible by t.",
+      "patterns": [
+        "factor-exponents",
+        "greedy-digits"
+      ]
+    },
+    {
+      "id": "str-length-growth",
+      "title": "Answer longer than the input",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exponent fill",
+      "derivationTrace": "Strategy: when the input cannot be completed in its own length, the answer grows by extra digits",
+      "inputExample": "{\"num\":\"999999\",\"t\":7}",
+      "description": "The input already has a factor-free product, so the answer may need a digit with the needed factor appended.",
+      "testCriteria": "The trace must show the length increasing and the new digits chosen greedily.",
+      "patterns": [
+        "greedy-digits",
+        "length-growth"
+      ]
+    }
+  ]
+}

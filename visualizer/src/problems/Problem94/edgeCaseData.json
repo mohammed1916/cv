@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem94",
+  "number": "94",
+  "approaches": [
+    { "id": "iterative-stack", "name": "Iterative stack", "isMain": true }
+  ],
+  "tags": ["Empty tree", "Single node", "Skewed", "Stack"],
+  "cases": [
+    {
+      "id": "req-empty-tree",
+      "title": "No node gives an empty result",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty tree",
+      "derivationTrace": "Requirement: the tree may have zero nodes",
+      "inputExample": "[]",
+      "description": "With no root the loop never starts, so the stack must never be used.",
+      "testCriteria": "The result is an empty list.",
+      "patterns": ["empty-input", "inorder-stack"]
+    },
+    {
+      "id": "req-single-node",
+      "title": "One node is visited once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a tree may hold a single node with no children",
+      "inputExample": "[7]",
+      "description": "The root has no left or right child, so the push and pop happen once each.",
+      "testCriteria": "The single value is returned once and nothing extra is recorded.",
+      "patterns": ["single-node", "inorder-stack"]
+    },
+    {
+      "id": "req-left-chain",
+      "title": "A long left chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Skewed",
+      "derivationTrace": "Requirement: a tree can be a single path, so the stack may hold every node before the first pop",
+      "inputExample": "[4,3,null,2,null,1]",
+      "description": "The walk pushes the whole left chain, then pops from the deepest node upward.",
+      "testCriteria": "All chain nodes are pushed before the first pop, and the values come out in ascending order.",
+      "patterns": ["left-chain-push", "inorder-stack"]
+    },
+    {
+      "id": "strat-right-after-pop",
+      "title": "Move right after each pop",
+      "origin": "strategy",
+      "approach": "iterative-stack",
+      "tag": "Stack",
+      "derivationTrace": "Strategy: after a node is popped and recorded, its right subtree is the next place to go",
+      "inputExample": "[2,1,3,null,null,null,4]",
+      "description": "The right child of 3 holds 4. The walk must reach it after 3 is recorded and before returning to 2's ancestors.",
+      "testCriteria": "The value at the right child appears after its parent and before any ancestor that is still on the stack.",
+      "patterns": ["inorder-stack", "right-after-pop"]
+    }
+  ]
+}

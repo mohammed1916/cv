@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3659",
+  "number": "3659",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count each value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal Groups",
+    "Repeats",
+    "Tight Fit",
+    "Exact Fit"
+  ],
+  "cases": [
+    {
+      "id": "req-length",
+      "title": "Length not divisible by k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Groups",
+      "derivationTrace": "Requirement: groups must all be the same size",
+      "inputExample": "{\"nums\":[1,2,3,4,5],\"k\":2}",
+      "description": "When the length is not a multiple of k the split is impossible before any counting.",
+      "testCriteria": "The solver must reject on the length check.",
+      "patterns": [
+        "group-count",
+        "length-check"
+      ]
+    },
+    {
+      "id": "req-k-one",
+      "title": "Groups of one always distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tight Fit",
+      "derivationTrace": "Requirement: k can be one",
+      "inputExample": "{\"nums\":[7,7,8],\"k\":1}",
+      "description": "With groups of size one a repeated value can never clash inside a group.",
+      "testCriteria": "The solver must accept, since no group can repeat a value.",
+      "patterns": [
+        "group-count",
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "str-repeats",
+      "title": "Value appears more than group count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: a value occurring more often than the number of groups cannot be spread",
+      "inputExample": "{\"nums\":[5,5,5,1],\"k\":2}",
+      "description": "Three copies of one value cannot fit into two groups without a repeat.",
+      "testCriteria": "The solver must reject because the count of 5 exceeds the group count.",
+      "patterns": [
+        "group-count",
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "str-exact",
+      "title": "Each value fills groups exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Fit",
+      "derivationTrace": "Strategy: a value whose count equals the group count must occupy each group once",
+      "inputExample": "{\"nums\":[4,4,9,9],\"k\":2}",
+      "description": "The counts match the group count exactly, so the distribution is tight.",
+      "testCriteria": "The solver must accept and show one value per group.",
+      "patterns": [
+        "group-count",
+        "frequency-count"
+      ]
+    }
+  ]
+}

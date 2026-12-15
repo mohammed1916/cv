@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3002",
+  "number": "3002",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Keep values unique to each array first, then fill spare slots with shared values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Disjoint Arrays",
+    "All Shared",
+    "Duplicates Inside"
+  ],
+  "cases": [
+    {
+      "id": "req-disjoint",
+      "title": "No value appears in both arrays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint Arrays",
+      "inputExample": "{\"nums1\":[1,2,3,4],\"nums2\":[5,6,7,8]}",
+      "description": "Every value is unique to its array, so the removal budget keeps only the best unique values.",
+      "testCriteria": "The answer must be 4 because every value can be kept.",
+      "patterns": [
+        "greedy-unique-first",
+        "set-size"
+      ]
+    },
+    {
+      "id": "strat-shared",
+      "title": "Everything is shared",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Shared",
+      "inputExample": "{\"nums1\":[1,1,2,2],\"nums2\":[1,1,2,2]}",
+      "description": "Each value appears in both arrays, so each kept value comes from the shared pool.",
+      "testCriteria": "The answer must be 2 and must not double count shared values.",
+      "patterns": [
+        "greedy-unique-first",
+        "set-size"
+      ]
+    },
+    {
+      "id": "req-dup",
+      "title": "Repeats inside one array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates Inside",
+      "inputExample": "{\"nums1\":[1,1,2,3],\"nums2\":[4,4,5,6]}",
+      "description": "Repeated values inside one array count once in the set, so duplicates do not add capacity.",
+      "testCriteria": "The answer must be 4.",
+      "patterns": [
+        "greedy-unique-first",
+        "set-size"
+      ]
+    }
+  ]
+}

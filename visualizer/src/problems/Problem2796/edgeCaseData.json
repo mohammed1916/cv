@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2796",
+  "number": "2796",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Append in a loop",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Times",
+    "Empty Text",
+    "Single Copy"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-times",
+      "title": "Zero repeats give an empty string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Times",
+      "derivationTrace": "Requirement: times may be 0",
+      "inputExample": "{\"str\":\"ab\",\"times\":0}",
+      "description": "The loop body never runs, so the result stays empty.",
+      "testCriteria": "The result is the empty string.",
+      "patterns": [
+        "loop-count-boundary"
+      ]
+    },
+    {
+      "id": "req-empty-text",
+      "title": "Empty text repeated is still empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Text",
+      "derivationTrace": "Requirement: str may be the empty string",
+      "inputExample": "{\"str\":\"\",\"times\":5}",
+      "description": "Appending nothing five times leaves nothing.",
+      "testCriteria": "The result is the empty string.",
+      "patterns": [
+        "empty-input"
+      ]
+    },
+    {
+      "id": "strat-single-copy",
+      "title": "One repeat returns one copy",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Copy",
+      "derivationTrace": "Strategy: the loop runs once, so the result equals the input text",
+      "inputExample": "{\"str\":\"xy\",\"times\":1}",
+      "description": "A single pass appends the text once and returns it unchanged.",
+      "testCriteria": "The result equals str exactly.",
+      "patterns": [
+        "loop-count-boundary",
+        "string-append"
+      ]
+    }
+  ]
+}

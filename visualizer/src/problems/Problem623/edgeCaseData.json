@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem623",
+  "number": "623",
+  "approaches": [
+    { "id": "main", "name": "Recursive insert at depth", "isMain": true }
+  ],
+  "tags": ["Depth one", "Deepest row", "Missing branch", "Value limits"],
+  "cases": [
+    {
+      "id": "req-depth-one",
+      "title": "Depth one adds a new root above the tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Depth one",
+      "derivationTrace": "Requirement: depth 1 is allowed, and it places the new row above the original root",
+      "inputExample": "{\"root\":[4,2],\"v\":1,\"d\":1}",
+      "description": "The new node becomes the root and the old tree hangs below it on the left.",
+      "testCriteria": "The result has the new value at the root and the old root as its left child.",
+      "patterns": ["tree-recursion", "boundary-depth"]
+    },
+    {
+      "id": "strat-deepest-row",
+      "title": "A row placed just below the leaves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deepest row",
+      "derivationTrace": "Strategy: recursion stops one level above depth d, so d can equal the height plus one",
+      "inputExample": "{\"root\":[6,1,null],\"v\":9,\"d\":3}",
+      "description": "The new row is placed below the deepest existing node, so the new nodes attach as leaves under the nodes at depth two.",
+      "testCriteria": "The new value appears as a child of the node at depth two and nowhere higher.",
+      "patterns": ["tree-recursion", "depth-target"]
+    },
+    {
+      "id": "strat-missing-branch",
+      "title": "Missing children still get new nodes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing branch",
+      "derivationTrace": "Strategy: each node at depth d-1 gets a new left and right node, even when its old children are null",
+      "inputExample": "{\"root\":[2,null,3],\"v\":7,\"d\":2}",
+      "description": "The root has no left child, but a new row at depth two must still create both sides.",
+      "testCriteria": "Both new nodes hold 7, and the old right subtree moves under the new right node.",
+      "patterns": ["tree-recursion", "null-children"]
+    },
+    {
+      "id": "strat-negative-value",
+      "title": "Negative values are inserted as given",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Value limits",
+      "derivationTrace": "Strategy: the inserted value is copied directly, so negative values must keep their sign",
+      "inputExample": "{\"root\":[-1,0,0],\"v\":-5,\"d\":2}",
+      "description": "A negative value is added to a tree with negative and zero nodes, and the value must not be changed.",
+      "testCriteria": "Each new node at depth two holds -5.",
+      "patterns": ["tree-recursion", "value-round-trip"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1018",
+  "number": "1018",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rolling remainder mod five",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Bit",
+    "Leading Zeros",
+    "Long Input",
+    "Remainder Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-single-zero",
+      "title": "Single zero bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Bit",
+      "derivationTrace": "Requirement: the shortest prefix is one bit, so the answer has one entry",
+      "inputExample": "{\"nums\":[0]}",
+      "description": "The value zero is divisible by five, so the single entry is true.",
+      "testCriteria": "The answer must be one true value.",
+      "patterns": [
+        "rolling-remainder",
+        "prefix-answer"
+      ]
+    },
+    {
+      "id": "req-leading",
+      "title": "Leading zeros do not change the remainder",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading Zeros",
+      "derivationTrace": "Requirement: a leading zero doubles zero, so the remainder is unchanged until a one appears",
+      "inputExample": "{\"nums\":[0,0,1,0,1]}",
+      "description": "The prefixes keep remainder zero until the first one, then move to the value of the bits read so far.",
+      "testCriteria": "The visual must show the remainder stay at zero through the leading zeros.",
+      "patterns": [
+        "rolling-remainder",
+        "prefix-answer"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "Long input keeps the remainder small",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long Input",
+      "derivationTrace": "Requirement: the input can have many bits, so the state must stay within the five residues",
+      "inputExample": "{\"nums\":[1,1,0,0,1,1,0,1,0,1,1,1,1,0,0,0,1,0,1,0,0,1,1,0]}",
+      "description": "Twenty-four bits can produce large prefix values, but only the remainder modulo five is kept.",
+      "testCriteria": "The visual must show a remainder between zero and four at every step.",
+      "patterns": [
+        "rolling-remainder",
+        "bounded-state"
+      ]
+    },
+    {
+      "id": "str-remainder",
+      "title": "Remainder returns to zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder Zero",
+      "derivationTrace": "Strategy: after each bit the remainder is doubled, added to the bit, and reduced modulo five",
+      "inputExample": "{\"nums\":[1,0,1]}",
+      "description": "The prefixes are one, two and five, so only the last prefix is divisible by five.",
+      "testCriteria": "The visual must show the remainder becoming zero on the last prefix only.",
+      "patterns": [
+        "rolling-remainder",
+        "modular-update"
+      ]
+    }
+  ]
+}

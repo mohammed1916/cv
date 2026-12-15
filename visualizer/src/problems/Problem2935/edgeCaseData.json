@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2935",
+  "number": "2935",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted window with a counted binary trie",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Window",
+    "Trie",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "req-equal-pair",
+      "title": "Equal values form a strong pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Two equal values have zero difference, so they pair with each other",
+      "inputExample": "[3,3]",
+      "description": "Checks that the trie counts a duplicate value so one copy can partner with another.",
+      "testCriteria": "Solver returns the XOR of the equal pair, which is zero.",
+      "patterns": [
+        "trie-xor",
+        "duplicates"
+      ]
+    },
+    {
+      "id": "strat-window-drop",
+      "title": "Values outside the window are removed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window",
+      "derivationTrace": "When the newest value doubles the oldest, the oldest must leave the trie",
+      "inputExample": "[1,2,3,5,100]",
+      "description": "Forces the window to remove small values as the scan moves right.",
+      "testCriteria": "Solver answers only with values still inside the window.",
+      "patterns": [
+        "sliding-window",
+        "trie-remove"
+      ]
+    },
+    {
+      "id": "strat-count-decrement",
+      "title": "Trie node count reaches zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trie",
+      "derivationTrace": "A value appearing twice should leave a branch only after both copies are removed",
+      "inputExample": "[4,6,12,12,7]",
+      "description": "Tests that counts are decremented rather than deleting a shared branch too early.",
+      "testCriteria": "Solver keeps the remaining copy of 12 available for XOR queries.",
+      "patterns": [
+        "trie-xor",
+        "counted-node"
+      ]
+    },
+    {
+      "id": "req-power-values",
+      "title": "Values spread across bit lengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large",
+      "derivationTrace": "Powers of two use distinct high bits, so each query should find the largest XOR bit by bit",
+      "inputExample": "[1,2,4,8,16,32,64,128]",
+      "description": "Tests the bit-by-bit greedy query across many bit levels.",
+      "testCriteria": "Solver returns the best strong-pair XOR for this set.",
+      "patterns": [
+        "trie-xor",
+        "bit-greedy"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3252",
+  "number": "3252",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Points, shared positions, then three tiers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single team",
+    "Equal points",
+    "Tie at boundary",
+    "Uneven split",
+    "Name order"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One team is its own table",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single team",
+      "derivationTrace": "Requirement: a single team has position 1 and falls in Tier 1",
+      "inputExample": "{\"TeamStats\":[{\"team_id\":1,\"team_name\":\"Solo\",\"matches_played\":0,\"wins\":0,\"draws\":0,\"losses\":0}]}",
+      "description": "The smallest table, with a cut line computed from one team.",
+      "testCriteria": "One row should appear with position 1 and Tier 1.",
+      "patterns": [
+        "rank-min",
+        "tier-cut"
+      ]
+    },
+    {
+      "id": "str-equal",
+      "title": "Equal points share a position and sort by name",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal points",
+      "derivationTrace": "Strategy: two teams each have 4 points, so both take the same position and the name breaks the sort",
+      "inputExample": "{\"TeamStats\":[{\"team_id\":1,\"team_name\":\"Zulu\",\"matches_played\":2,\"wins\":0,\"draws\":4,\"losses\":0},{\"team_id\":2,\"team_name\":\"Alpha\",\"matches_played\":2,\"wins\":0,\"draws\":4,\"losses\":0}]}",
+      "description": "Equal points must produce equal positions, and the listing order must use the name as the second key.",
+      "testCriteria": "Both rows should show the same position, and Alpha should come before Zulu in the listing.",
+      "patterns": [
+        "rank-min",
+        "name-tie-break"
+      ]
+    },
+    {
+      "id": "str-boundary",
+      "title": "A shared position on a tier cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie at boundary",
+      "derivationTrace": "Strategy: three teams share position 2, and the cut for Tier 1 is at position 2",
+      "inputExample": "{\"TeamStats\":[{\"team_id\":1,\"team_name\":\"Alpha\",\"matches_played\":4,\"wins\":3,\"draws\":1,\"losses\":0},{\"team_id\":2,\"team_name\":\"Bravo\",\"matches_played\":3,\"wins\":3,\"draws\":0,\"losses\":0},{\"team_id\":3,\"team_name\":\"Charlie\",\"matches_played\":5,\"wins\":2,\"draws\":3,\"losses\":0},{\"team_id\":4,\"team_name\":\"Delta\",\"matches_played\":3,\"wins\":3,\"draws\":0,\"losses\":0},{\"team_id\":5,\"team_name\":\"Echo\",\"matches_played\":2,\"wins\":1,\"draws\":0,\"losses\":1},{\"team_id\":6,\"team_name\":\"Foxtrot\",\"matches_played\":2,\"wins\":0,\"draws\":0,\"losses\":2}]}",
+      "description": "Shared positions decide the tier, so the boundary team must not be split by its order in the input.",
+      "testCriteria": "Bravo, Charlie and Delta should land in the same tier because they share a position on the cut.",
+      "patterns": [
+        "rank-min",
+        "tier-cut"
+      ]
+    },
+    {
+      "id": "str-uneven",
+      "title": "Four teams split unevenly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uneven split",
+      "derivationTrace": "Strategy: four teams give cut lines at positions 2 and 3, so the tiers are sized 2, 1 and 1",
+      "inputExample": "{\"TeamStats\":[{\"team_id\":1,\"team_name\":\"Hotel\",\"matches_played\":3,\"wins\":3,\"draws\":0,\"losses\":0},{\"team_id\":2,\"team_name\":\"India\",\"matches_played\":3,\"wins\":2,\"draws\":0,\"losses\":1},{\"team_id\":3,\"team_name\":\"Juliet\",\"matches_played\":3,\"wins\":1,\"draws\":0,\"losses\":2},{\"team_id\":4,\"team_name\":\"Kilo\",\"matches_played\":3,\"wins\":0,\"draws\":0,\"losses\":3}]}",
+      "description": "The cut lines use rounding up, which changes the tier sizes for teams not divisible by three.",
+      "testCriteria": "The trace should show the two cut values and the four tier labels.",
+      "patterns": [
+        "tier-cut",
+        "rank-min"
+      ]
+    },
+    {
+      "id": "req-names",
+      "title": "Unique points still sort by points first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Name order",
+      "derivationTrace": "Requirement: the listing is highest points first, so a lower-named team with fewer points must come after",
+      "inputExample": "{\"TeamStats\":[{\"team_id\":1,\"team_name\":\"Aardvark\",\"matches_played\":1,\"wins\":0,\"draws\":0,\"losses\":1},{\"team_id\":2,\"team_name\":\"Zebra\",\"matches_played\":1,\"wins\":1,\"draws\":0,\"losses\":0}]}",
+      "description": "Points, not the name, decide the order when points differ.",
+      "testCriteria": "Zebra should appear before Aardvark because it has more points.",
+      "patterns": [
+        "sort-keys",
+        "rank-min"
+      ]
+    }
+  ]
+}

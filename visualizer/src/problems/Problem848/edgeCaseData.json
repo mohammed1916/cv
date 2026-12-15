@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem848",
+  "number": "848",
+  "approaches": [
+    { "id": "main", "name": "Suffix sums of shifts", "isMain": true }
+  ],
+  "tags": ["Zero shift", "Wrap-around", "Large shifts", "Suffix"],
+  "cases": [
+    {
+      "id": "req-zero-shifts",
+      "title": "No rotation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero shift",
+      "derivationTrace": "Requirement: a shift can be 0, so the suffix total stays zero",
+      "inputExample": "{\"s\":\"abc\",\"shifts\":[0,0,0]}",
+      "description": "Every letter keeps its place because every suffix sum is zero.",
+      "testCriteria": "The output equals the input, abc.",
+      "patterns": ["suffix-sum", "boundary-minimum"]
+    },
+    {
+      "id": "req-wrap",
+      "title": "Letters wrap past z",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap-around",
+      "derivationTrace": "Requirement: a rotation past z returns to a",
+      "inputExample": "{\"s\":\"xyz\",\"shifts\":[1,1,1]}",
+      "description": "Each suffix total pushes the letters past z back to the start of the alphabet.",
+      "testCriteria": "The output is aaa. Each letter must wrap using the mod-26 step.",
+      "patterns": ["modular-arithmetic", "suffix-sum"]
+    },
+    {
+      "id": "strat-large-shift",
+      "title": "Shifts far above 26",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large shifts",
+      "derivationTrace": "Strategy: the running total is reduced mod 26 at every step, so large values never grow",
+      "inputExample": "{\"s\":\"abc\",\"shifts\":[1000000000,1000000000,1000000000]}",
+      "description": "Each shift is a multiple of 26 plus some remainder, so the reduction matters at every position.",
+      "testCriteria": "The output must match the result of reducing each suffix total mod 26. The trace must never show a total of 26 or more.",
+      "patterns": ["modular-arithmetic", "suffix-sum"]
+    },
+    {
+      "id": "strat-suffix-totals",
+      "title": "Growing suffix totals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Suffix",
+      "derivationTrace": "Strategy: letter i moves by the sum of shifts from i to the end",
+      "inputExample": "{\"s\":\"aaaa\",\"shifts\":[1,2,3,4]}",
+      "description": "Each letter's total is the sum of its own shift and every shift after it, so the first letter moves the most.",
+      "testCriteria": "The output is kjhe. The trace must show totals 4, 7, 9 and 10 from right to left.",
+      "patterns": ["suffix-sum", "right-to-left-scan"]
+    }
+  ]
+}

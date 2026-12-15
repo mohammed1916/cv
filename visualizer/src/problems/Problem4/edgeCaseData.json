@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4",
+  "number": "4",
+  "approaches": [
+    { "id": "main", "name": "Binary search on the partition of the shorter array", "isMain": true }
+  ],
+  "tags": ["Empty", "Odd total", "Separated", "Bounds", "Duplicates"],
+  "cases": [
+    {
+      "id": "req-one-empty",
+      "title": "One array is empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: either array may be empty, and the median then comes from the other array alone.",
+      "inputExample": "\"\\n1,2,3\"",
+      "description": "The first line is an empty array, so the search has nothing to cut in the first array.",
+      "testCriteria": "The median is the middle of 1, 2, 3, which is 2.",
+      "patterns": ["binary-search-partition", "empty-array"]
+    },
+    {
+      "id": "req-odd-total",
+      "title": "Odd combined length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd total",
+      "derivationTrace": "Requirement: the median of an odd count is one element, not an average.",
+      "inputExample": "\"1,3\\n2\"",
+      "description": "Three values combined give one middle value after sorting.",
+      "testCriteria": "The median is 2, with no averaging.",
+      "patterns": ["binary-search-partition"]
+    },
+    {
+      "id": "req-separated",
+      "title": "Every value of one array is smaller",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Separated",
+      "derivationTrace": "Requirement: the arrays can be entirely ordered against each other, so the cut falls at an array end.",
+      "inputExample": "\"1,2\\n3,4\"",
+      "description": "The valid cut takes the whole first array on the left, which tests the sentinel values at the array boundary.",
+      "testCriteria": "The median is 2.5, the average of 2 and 3.",
+      "patterns": ["binary-search-partition", "sentinel-bounds"]
+    },
+    {
+      "id": "strat-shorter-search",
+      "title": "The longer array is given first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: the arrays are swapped so the binary search runs over the shorter one.",
+      "inputExample": "\"1,2,3,4,5\\n6\"",
+      "description": "The first array is longer, so the solver must swap before the search. Without the swap the search would be over the wrong range.",
+      "testCriteria": "The median is 3.5, the average of 3 and 4 in the combined sorted values 1 to 6; the search runs over the single-element array.",
+      "patterns": ["binary-search-partition", "search-shorter-array"]
+    },
+    {
+      "id": "req-duplicates-across",
+      "title": "Equal values in both arrays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the arrays are sorted but may share values, so a valid cut must accept equal neighbours.",
+      "inputExample": "\"2,2\\n2,2\"",
+      "description": "Every value is equal, so any cut is valid and the comparisons must use the non-strict form.",
+      "testCriteria": "The median is 2.",
+      "patterns": ["binary-search-partition"]
+    }
+  ]
+}

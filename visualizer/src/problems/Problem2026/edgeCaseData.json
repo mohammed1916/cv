@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2026",
+  "number": "2026",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Ratio filter on rated problems",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Votes",
+    "Strict Threshold",
+    "Sort Order"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "No votes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Votes",
+      "derivationTrace": "Requirement: a problem with zero likes and zero dislikes has no percentage",
+      "inputExample": "{\"Problems\":[{\"problem_id\":9,\"likes\":0,\"dislikes\":0},{\"problem_id\":3,\"likes\":1,\"dislikes\":0}]}",
+      "description": "One problem has no votes at all, so it must not be divided by zero.",
+      "testCriteria": "The unrated problem must be excluded and the rated problem handled normally.",
+      "patterns": [
+        "ratio-filter",
+        "divide-by-zero-guard"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Exactly 60 percent is excluded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Strict Threshold",
+      "derivationTrace": "Requirement: the threshold is strict, so a like percentage of exactly 60 does not qualify",
+      "inputExample": "{\"Problems\":[{\"problem_id\":4,\"likes\":3,\"dislikes\":2},{\"problem_id\":5,\"likes\":1,\"dislikes\":1}]}",
+      "description": "The first problem is exactly on the threshold, while the second is clearly below it.",
+      "testCriteria": "The exactly-60 row must be excluded and the lower row kept.",
+      "patterns": [
+        "ratio-filter",
+        "strict-threshold"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Output sorted by id",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sort Order",
+      "derivationTrace": "Strategy: the output must be sorted by problem id, not by input order",
+      "inputExample": "{\"Problems\":[{\"problem_id\":12,\"likes\":1,\"dislikes\":9},{\"problem_id\":2,\"likes\":2,\"dislikes\":8},{\"problem_id\":7,\"likes\":5,\"dislikes\":5}]}",
+      "description": "Several problems qualify, and they appear in the input out of id order.",
+      "testCriteria": "The qualifying ids must be listed in ascending order.",
+      "patterns": [
+        "ratio-filter",
+        "sort-by-key"
+      ]
+    }
+  ]
+}

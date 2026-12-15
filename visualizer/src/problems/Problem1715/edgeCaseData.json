@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1715",
+  "number": "1715",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left join chests, then sum totals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing chest",
+    "Shared chest",
+    "Null key",
+    "Zero counts"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Box without a chest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null key",
+      "derivationTrace": "Requirement: chest_id can be null, and the join must keep such boxes",
+      "inputExample": "{\"Boxes\":[{\"box_id\":1,\"chest_id\":null,\"apple_count\":3,\"orange_count\":0}],\"Chests\":[]}",
+      "description": "A box with no chest keeps only its own fruit, and the left join must not drop it.",
+      "testCriteria": "The apple total must equal the box own apples and the orange total its own oranges.",
+      "patterns": [
+        "left-join",
+        "null-key"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Two boxes point to one chest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared chest",
+      "derivationTrace": "Strategy: each joined row adds the chest, so a shared chest is counted once per box that references it",
+      "inputExample": "{\"Boxes\":[{\"box_id\":1,\"chest_id\":5,\"apple_count\":1,\"orange_count\":0},{\"box_id\":2,\"chest_id\":5,\"apple_count\":0,\"orange_count\":2}],\"Chests\":[{\"chest_id\":5,\"apple_count\":4,\"orange_count\":2}]}",
+      "description": "Both boxes share the same chest, so the chest contents appear in both joined rows.",
+      "testCriteria": "The totals must reflect the chest contents being added once for each box that refers to it, as the join produces.",
+      "patterns": [
+        "left-join",
+        "shared-reference"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Box refers to an absent chest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing chest",
+      "derivationTrace": "Requirement: a chest_id with no matching chest row should behave as no chest",
+      "inputExample": "{\"Boxes\":[{\"box_id\":4,\"chest_id\":9,\"apple_count\":2,\"orange_count\":6}],\"Chests\":[{\"chest_id\":1,\"apple_count\":8,\"orange_count\":8}]}",
+      "description": "The referenced chest does not exist, so the left join yields nothing to add.",
+      "testCriteria": "The totals must be the box own counts only, with the unrelated chest ignored.",
+      "patterns": [
+        "left-join",
+        "missing-match"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Empty box contributes nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero counts",
+      "derivationTrace": "Strategy: zero counts must not change the sums even when a chest is attached",
+      "inputExample": "{\"Boxes\":[{\"box_id\":1,\"chest_id\":2,\"apple_count\":0,\"orange_count\":0},{\"box_id\":2,\"chest_id\":null,\"apple_count\":5,\"orange_count\":1}],\"Chests\":[{\"chest_id\":2,\"apple_count\":3,\"orange_count\":0}]}",
+      "description": "One box is empty but has a chest, and the chest supplies the only apples for that box.",
+      "testCriteria": "The apple total must include the chest apples while the orange total stays at the single box oranges.",
+      "patterns": [
+        "left-join",
+        "coalesce-zero"
+      ]
+    }
+  ]
+}

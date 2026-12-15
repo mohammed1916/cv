@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2299",
+  "number": "2299",
+  "approaches": [
+    { "id": "main", "name": "Ordered rule checks with a single scan", "isMain": true }
+  ],
+  "tags": ["Length boundary", "Character classes", "Adjacent repeat", "Special characters"],
+  "cases": [
+    {
+      "id": "req-length-boundary",
+      "title": "Exactly the minimum length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length boundary",
+      "derivationTrace": "Requirement: the password must be at least eight characters, so a length of exactly eight is the boundary",
+      "inputExample": "{\"password\":\"Ab1!cdef\"}",
+      "description": "Eight characters that satisfy every other rule should pass, showing the length check is inclusive.",
+      "testCriteria": "The length rule passes at exactly the minimum, and the trace shows each class rule being checked.",
+      "patterns": ["rule-checklist", "boundary-inclusion"]
+    },
+    {
+      "id": "req-short-and-rich",
+      "title": "Every class present but too short",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length boundary",
+      "derivationTrace": "Requirement: all character classes can be present and the password is still weak when it is short",
+      "inputExample": "{\"password\":\"Ab1!c\"}",
+      "description": "The password has lowercase, uppercase, a digit and a special character, but only five characters.",
+      "testCriteria": "The trace shows the length rule as the first failing check, so later rules are not used to decide the result.",
+      "patterns": ["rule-checklist", "first-failure-wins"]
+    },
+    {
+      "id": "strat-adjacent",
+      "title": "A repeat that is not next to its twin",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent repeat",
+      "derivationTrace": "Strategy: the adjacency rule compares each character with the next one only, so non-adjacent repeats must not be flagged",
+      "inputExample": "{\"password\":\"Ab1!aXyz\"}",
+      "description": "The letter a appears twice but never next to itself, so the adjacency rule must pass.",
+      "testCriteria": "The trace shows the adjacency scan completing without a failure.",
+      "patterns": ["rule-checklist", "adjacent-pair-scan"]
+    },
+    {
+      "id": "strat-run",
+      "title": "A run of identical characters in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent repeat",
+      "derivationTrace": "Strategy: the adjacency scan stops at the first equal neighbour, so a run must fail on its first pair",
+      "inputExample": "{\"password\":\"Ab1!cdd9\"}",
+      "description": "The double d is adjacent, so the password is weak even though every class and the length are satisfied.",
+      "testCriteria": "The trace points at the adjacent pair as the failing rule rather than any class check.",
+      "patterns": ["rule-checklist", "adjacent-pair-scan", "first-failure-wins"]
+    },
+    {
+      "id": "strat-symbols",
+      "title": "Only printable symbols count as special characters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Special characters",
+      "derivationTrace": "Strategy: the special class is a fixed set of printable symbols, so a letter or digit must not count as special",
+      "inputExample": "{\"password\":\"Abcdefg1\"}",
+      "description": "The password has upper, lower and digit characters but no symbol from the special set.",
+      "testCriteria": "The trace shows the special-character check finding no match and that check being the failing rule.",
+      "patterns": ["rule-checklist", "character-class-membership"]
+    }
+  ]
+}

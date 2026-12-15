@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4035",
+  "number": "4035",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each removal once with prefix gcd",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short",
+    "Equal",
+    "Removal",
+    "Gcd"
+  ],
+  "cases": [
+    {
+      "id": "req-two-values",
+      "title": "Two values give one split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short",
+      "derivationTrace": "Requirement: the array has at least two values",
+      "inputExample": "[6,12]",
+      "description": "With two values there is one possible split point, the smallest case.",
+      "testCriteria": "Solver scores the single split correctly.",
+      "patterns": [
+        "prefix-gcd"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "Equal values share a gcd everywhere",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal",
+      "derivationTrace": "Requirement: values may repeat",
+      "inputExample": "[4,4,4,4]",
+      "description": "Every split has equal gcds on both sides, so the score is maximal for the array.",
+      "testCriteria": "Shows every split counted as valid.",
+      "patterns": [
+        "prefix-gcd"
+      ]
+    },
+    {
+      "id": "req-removal-helps",
+      "title": "Removing one value fixes a split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Removal",
+      "derivationTrace": "Requirement: one element may be dropped before splitting",
+      "inputExample": "[2,4,3,9]",
+      "description": "The original gcds do not match at useful splits, but dropping one value changes them.",
+      "testCriteria": "Compares the removal candidates against the no-removal candidate.",
+      "patterns": [
+        "enumerate-removals",
+        "prefix-gcd"
+      ]
+    },
+    {
+      "id": "strat-keep-none",
+      "title": "No removal is a candidate too",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Removal",
+      "derivationTrace": "Strategy: the no-removal option is scored and compared with every single removal",
+      "inputExample": "[3,6,9,12,1]",
+      "description": "Dropping nothing can beat every single removal, so it must stay in the comparison.",
+      "testCriteria": "The no-removal candidate appears in the comparison alongside each removal.",
+      "patterns": [
+        "enumerate-removals",
+        "prefix-gcd"
+      ]
+    }
+  ]
+}

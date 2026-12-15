@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2635",
+  "number": "2635",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Map each element with its index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Sign",
+    "Index"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty input gives empty output",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: no elements means no transform calls",
+      "inputExample": "{\"arr\":[],\"fn\":\"square\"}",
+      "description": "An array with nothing in it.",
+      "testCriteria": "The output must be empty and no compute steps may appear.",
+      "patterns": [
+        "empty-input"
+      ]
+    },
+    {
+      "id": "req-sign",
+      "title": "Negative values under index-based transforms",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sign",
+      "derivationTrace": "Requirement: the transform must handle negative values and zero index-free math",
+      "inputExample": "{\"arr\":[-3,0,-99],\"fn\":\"plusIndex\"}",
+      "description": "Negative and zero values combined with the index.",
+      "testCriteria": "Each output must show the value plus its index, including negative totals.",
+      "patterns": [
+        "sign-handling",
+        "index-transform"
+      ]
+    },
+    {
+      "id": "strategy-index",
+      "title": "Repeated values still get their own index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Index",
+      "derivationTrace": "Strategy: the index is passed along with each value, so equal values can still map differently",
+      "inputExample": "{\"arr\":[4,4,4],\"fn\":\"twicePlusIndex\"}",
+      "description": "The same value three times, so only the index changes the outcome.",
+      "testCriteria": "Each output must differ by the index, and the output length must match the input length.",
+      "patterns": [
+        "index-passing",
+        "output-length"
+      ]
+    }
+  ]
+}

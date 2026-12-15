@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3617",
+  "number": "3617",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Window-function spiral check (SQL draft)",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Base Only",
+    "Streak",
+    "Order",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-base",
+      "title": "Exactly the base length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base Only",
+      "derivationTrace": "Requirement: three sessions form the base, so a student with three sessions reports length three",
+      "inputExample": "{\"min_length\":3,\"sessions\":[{\"session_id\":1,\"student_id\":1,\"study_date\":\"2024-05-01\",\"subject\":\"Art\"},{\"session_id\":2,\"student_id\":1,\"study_date\":\"2024-05-02\",\"subject\":\"Law\"},{\"session_id\":3,\"student_id\":1,\"study_date\":\"2024-05-03\",\"subject\":\"Music\"}]}",
+      "description": "With no repeat after the base, the spiral length equals the three base sessions.",
+      "testCriteria": "The student is reported only because the length meets the threshold of three.",
+      "patterns": [
+        "window-function",
+        "lag-compare"
+      ]
+    },
+    {
+      "id": "main-streak",
+      "title": "Repeat extends the spiral",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Streak",
+      "derivationTrace": "Strategy: a session equal to the one three earlier extends the run",
+      "inputExample": "{\"min_length\":4,\"sessions\":[{\"session_id\":1,\"student_id\":1,\"study_date\":\"2024-05-01\",\"subject\":\"Art\"},{\"session_id\":2,\"student_id\":1,\"study_date\":\"2024-05-02\",\"subject\":\"Law\"},{\"session_id\":3,\"student_id\":1,\"study_date\":\"2024-05-03\",\"subject\":\"Music\"},{\"session_id\":4,\"student_id\":1,\"study_date\":\"2024-05-04\",\"subject\":\"Art\"}]}",
+      "description": "The fourth session repeats the first subject, so the spiral is one longer than the base.",
+      "testCriteria": "The spiral is reported at length four.",
+      "patterns": [
+        "window-function",
+        "lag-compare"
+      ]
+    },
+    {
+      "id": "main-order",
+      "title": "Rows out of date order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the spiral must be read in study date order, not in the order rows were stored",
+      "inputExample": "{\"min_length\":3,\"sessions\":[{\"session_id\":3,\"student_id\":2,\"study_date\":\"2024-06-03\",\"subject\":\"Music\"},{\"session_id\":1,\"student_id\":2,\"study_date\":\"2024-06-01\",\"subject\":\"Art\"},{\"session_id\":2,\"student_id\":2,\"study_date\":\"2024-06-02\",\"subject\":\"Law\"}]}",
+      "description": "Storage order is scrambled on purpose; the window must sort by date first.",
+      "testCriteria": "The student is reported with the base length after the rows are put in date order.",
+      "patterns": [
+        "window-function",
+        "order-by-date"
+      ]
+    },
+    {
+      "id": "main-ties",
+      "title": "Two students with the same spiral",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: equal spiral lengths both qualify and both must appear",
+      "inputExample": "{\"min_length\":3,\"sessions\":[{\"session_id\":1,\"student_id\":1,\"study_date\":\"2024-07-01\",\"subject\":\"Art\"},{\"session_id\":2,\"student_id\":1,\"study_date\":\"2024-07-02\",\"subject\":\"Law\"},{\"session_id\":3,\"student_id\":1,\"study_date\":\"2024-07-03\",\"subject\":\"Music\"},{\"session_id\":4,\"student_id\":2,\"study_date\":\"2024-07-01\",\"subject\":\"Law\"},{\"session_id\":5,\"student_id\":2,\"study_date\":\"2024-07-02\",\"subject\":\"Music\"},{\"session_id\":6,\"student_id\":2,\"study_date\":\"2024-07-03\",\"subject\":\"Art\"}]}",
+      "description": "Two students have the same length, so the report should not drop one of them.",
+      "testCriteria": "Both students appear once each.",
+      "patterns": [
+        "window-function",
+        "group-by-student"
+      ]
+    }
+  ]
+}

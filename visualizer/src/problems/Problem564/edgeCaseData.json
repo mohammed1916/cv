@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem564",
+  "number": "564",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mirror and neighbour candidates",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small numbers",
+    "Ties",
+    "Boundaries",
+    "Mirror"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "One-digit inputs have no mirrored half",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small numbers",
+      "derivationTrace": "Requirement: a single digit has no left half to mirror, so candidates come from neighbours",
+      "description": "With a single digit, the mirror step degenerates, so the nearest different palindrome must come from neighbouring values.",
+      "testCriteria": "The answer must be a different palindrome. Check that the visual does not treat the input itself as a candidate.",
+      "patterns": [
+        "small-input-neighbours"
+      ],
+      "inputExample": "\"2\""
+    },
+    {
+      "id": "req-tie-pair",
+      "title": "Two palindromes can be equally distant",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when distances tie, the smaller palindrome wins",
+      "description": "The input sits exactly between two palindromes at the same distance on either side.",
+      "testCriteria": "Both candidates have equal distance. The visual must choose the smaller one and not the larger.",
+      "patterns": [
+        "tie-break-smaller"
+      ],
+      "inputExample": "\"100\""
+    },
+    {
+      "id": "str-all-nines",
+      "title": "All-nines input crosses a digit length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundaries",
+      "derivationTrace": "Strategy: the all-nines boundary needs a candidate with one more digit",
+      "description": "Mirroring the left half of an all-nines number lands on the number itself, so the next length up must be checked.",
+      "testCriteria": "The visual should show a candidate with one extra digit competing with the lower neighbour.",
+      "patterns": [
+        "digit-length-boundary"
+      ],
+      "inputExample": "\"999\""
+    },
+    {
+      "id": "str-one-zero-one",
+      "title": "Power-of-ten input needs the all-nines candidate below",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundaries",
+      "derivationTrace": "Strategy: a power of ten has a special lower neighbour with one fewer digit",
+      "description": "The closest palindrome below a power of ten has one fewer digit and consists of nines.",
+      "testCriteria": "The visual should include the all-nines candidate below the input and compare it with the mirror candidates.",
+      "patterns": [
+        "all-nines-candidate"
+      ],
+      "inputExample": "\"1000\""
+    },
+    {
+      "id": "str-mirror-neighbours",
+      "title": "Mirror changes and neighbours both matter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mirror",
+      "derivationTrace": "Strategy: test the mirrored half and its immediate neighbours",
+      "description": "The mirror of the left half may be above or below the input, so the adjacent half values must also be compared.",
+      "testCriteria": "The visual should show the mirrored candidate and the half-value neighbours, then the closest one by exact distance.",
+      "patterns": [
+        "mirror-and-neighbours"
+      ],
+      "inputExample": "\"4567\""
+    }
+  ]
+}

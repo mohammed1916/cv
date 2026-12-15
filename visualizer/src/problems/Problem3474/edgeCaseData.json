@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3474",
+  "number": "3474",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy fill of forced letters with a fallback letter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All F",
+    "Clash",
+    "Single char",
+    "Only T"
+  ],
+  "cases": [
+    {
+      "id": "req-allf",
+      "title": "No T forces anything",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All F",
+      "derivationTrace": "Requirement: with only F constraints the word starts as all a and must change where it equals str2",
+      "inputExample": "{\"str1\":\"FF\",\"str2\":\"ab\"}",
+      "description": "Without forced letters, every F window that matches must be broken with a b.",
+      "testCriteria": "The result must differ from str2 in each F window.",
+      "patterns": [
+        "greedy-fill",
+        "constraint-repair"
+      ]
+    },
+    {
+      "id": "str-clash",
+      "title": "Two T windows demand different letters at one position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Clash",
+      "derivationTrace": "Strategy: a fixed position that already holds a different letter must return an empty answer",
+      "inputExample": "{\"str1\":\"TT\",\"str2\":\"ab\"}",
+      "description": "The second T window needs position 1 to be a, but the first already fixed it to b.",
+      "testCriteria": "The solver must report no valid word, not overwrite the fixed letter.",
+      "patterns": [
+        "greedy-fill",
+        "conflict-detect"
+      ]
+    },
+    {
+      "id": "req-one-char",
+      "title": "One-letter pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single char",
+      "derivationTrace": "Requirement: str2 of length one makes every window a single position",
+      "inputExample": "{\"str1\":\"FTF\",\"str2\":\"a\"}",
+      "description": "The window size is one, so each position can be forced or changed directly.",
+      "testCriteria": "The result must make the F positions differ from a while honoring the T position.",
+      "patterns": [
+        "greedy-fill"
+      ]
+    },
+    {
+      "id": "str-only-t",
+      "title": "Forced windows overlap and agree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Only T",
+      "derivationTrace": "Strategy: a T window that overlaps a previous forced window must not conflict when the letters agree",
+      "inputExample": "{\"str1\":\"TF\",\"str2\":\"ab\"}",
+      "description": "The first forced window fixes the first two positions; the F window then checks the shifted slice.",
+      "testCriteria": "The output must satisfy both windows with no extra change.",
+      "patterns": [
+        "greedy-fill",
+        "forced-letters"
+      ]
+    }
+  ]
+}

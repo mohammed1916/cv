@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1237",
+  "number": "1237",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers on the oracle",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Solution",
+    "Single Pair",
+    "Many Pairs",
+    "Diagonal Match"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No positive pair gives the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Solution",
+      "derivationTrace": "Requirement: positive integers cannot sum to 1",
+      "inputExample": "{\"z\":1,\"operation\":\"sum\"}",
+      "description": "The smallest sum of two positive integers is 2.",
+      "testCriteria": "The answer is an empty list.",
+      "patterns": [
+        "monotonic-oracle"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "Only one pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Pair",
+      "derivationTrace": "Requirement: with z = 1 the product rule gives exactly one pair",
+      "inputExample": "{\"z\":1,\"operation\":\"product\"}",
+      "description": "Both arguments must be 1.",
+      "testCriteria": "The answer is [[1, 1]].",
+      "patterns": [
+        "monotonic-oracle"
+      ]
+    },
+    {
+      "id": "strat-many",
+      "title": "Pointers walk many pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Many Pairs",
+      "derivationTrace": "Each oracle answer moves one pointer, so the walk reports every divisor pair",
+      "inputExample": "{\"z\":12,\"operation\":\"product\"}",
+      "description": "The product target has several factor pairs, in both orders.",
+      "testCriteria": "The answer lists every factor pair of 12 as ordered pairs.",
+      "patterns": [
+        "two-pointers",
+        "monotonic-oracle"
+      ]
+    },
+    {
+      "id": "strat-diag",
+      "title": "Sum target along a diagonal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal Match",
+      "derivationTrace": "The sum rule gives a diagonal of matches, which the pointers walk in one pass",
+      "inputExample": "{\"z\":5,\"operation\":\"sum\"}",
+      "description": "Each pair with the right sum lies on one anti-diagonal.",
+      "testCriteria": "The answer lists the four ordered pairs that add to 5.",
+      "patterns": [
+        "two-pointers",
+        "monotonic-oracle"
+      ]
+    }
+  ]
+}

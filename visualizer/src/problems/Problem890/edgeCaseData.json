@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem890",
+  "number": "890",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare letter-to-letter mappings both ways",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeats",
+    "Bijection",
+    "Length"
+  ],
+  "cases": [
+    {
+      "id": "str-one-way-insufficient",
+      "title": "A one-way map misses a collision",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bijection",
+      "derivationTrace": "Strategy: the mapping must be one-to-one, so a repeated pattern letter cannot map to two different word letters",
+      "inputExample": "{\"words\":[\"abc\"],\"pattern\":\"xyy\"}",
+      "description": "The pattern repeats a letter but the word uses different letters at those positions.",
+      "testCriteria": "The word must be rejected because a single pattern letter maps to two word letters.",
+      "patterns": [
+        "two-way-map",
+        "bijection-check"
+      ]
+    },
+    {
+      "id": "str-collapse",
+      "title": "Two pattern letters collapse",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bijection",
+      "derivationTrace": "Strategy: a second direction check catches two pattern letters landing on one word letter",
+      "inputExample": "{\"words\":[\"aab\"],\"pattern\":\"xyz\"}",
+      "description": "Distinct pattern letters must not share a word letter.",
+      "testCriteria": "The word must be rejected even though the one-way map from pattern to word looks consistent.",
+      "patterns": [
+        "two-way-map"
+      ]
+    },
+    {
+      "id": "req-distinct-positions",
+      "title": "All positions distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: a pattern with no repeats only matches words with no repeats",
+      "inputExample": "{\"words\":[\"def\"],\"pattern\":\"abc\"}",
+      "description": "Distinct pattern letters paired with distinct word letters form a valid mapping.",
+      "testCriteria": "The word must be accepted.",
+      "patterns": [
+        "distinct-positions"
+      ]
+    },
+    {
+      "id": "req-repeated-single",
+      "title": "Word with one repeated letter only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: a repeated word letter cannot match a pattern with distinct letters",
+      "inputExample": "{\"words\":[\"zzz\"],\"pattern\":\"abc\"}",
+      "description": "Three distinct pattern letters cannot all map to the same word letter.",
+      "testCriteria": "The word must be rejected.",
+      "patterns": [
+        "repeated-letter"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2761",
+  "number": "2761",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Test each smaller addend",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small n",
+    "Odd target",
+    "Even target",
+    "Large target"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest-target",
+      "title": "Smallest target has no prime split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small n",
+      "derivationTrace": "Requirement: the target is an integer from 1 to 1000",
+      "inputExample": "{\"n\":2}",
+      "description": "The smallest prime pair sums to four, so a target of two has no pair. The loop must return an empty list without error.",
+      "testCriteria": "The trace must show the search range being empty or every candidate failing.",
+      "patterns": [
+        "prime-pairs",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "strat-odd-target",
+      "title": "Odd target forces the prime two",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd target",
+      "derivationTrace": "Strategy: odd targets need one even prime, which is two",
+      "inputExample": "{\"n\":9}",
+      "description": "The sum of two odd primes is even, so an odd target must use the prime two as one addend. This input has only one valid pair, which shows the parity shortcut.",
+      "testCriteria": "The trace must show the only accepted pair containing two and the other addend being prime.",
+      "patterns": [
+        "prime-pairs",
+        "parity-argument"
+      ]
+    },
+    {
+      "id": "strat-equal-halves",
+      "title": "Equal halves are counted once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even target",
+      "derivationTrace": "Strategy: testing x up to half of n includes x equal to n divided by two",
+      "inputExample": "{\"n\":10}",
+      "description": "When the two addends are equal, the pair must still be counted once and not twice. The example includes the midpoint split.",
+      "testCriteria": "The trace must show each unordered pair listed once with the smaller value first, including the equal split.",
+      "patterns": [
+        "prime-pairs",
+        "unordered-pairs"
+      ]
+    },
+    {
+      "id": "req-large-target",
+      "title": "Largest allowed target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large target",
+      "derivationTrace": "Requirement: the target can be as large as 1000",
+      "inputExample": "{\"n\":1000}",
+      "description": "The largest target needs a prime test for many values, so the search range matters. It checks that the solver keeps the output ordered and complete.",
+      "testCriteria": "The trace must show the search covering all x up to half of n and each accepted pair being checked for both members.",
+      "patterns": [
+        "prime-pairs",
+        "bounded-search"
+      ]
+    }
+  ]
+}

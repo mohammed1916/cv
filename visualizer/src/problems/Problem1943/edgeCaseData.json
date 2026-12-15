@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1943",
+  "number": "1943",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sweep endpoints with running sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Gaps",
+    "Overlap",
+    "Touching"
+  ],
+  "cases": [
+    {
+      "id": "req-gap",
+      "title": "A gap between segments is unpainted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gaps",
+      "derivationTrace": "Requirement: where no segment covers the line, nothing is reported",
+      "inputExample": "[[1,3,4],[5,7,6]]",
+      "description": "Between two disjoint segments there is no paint.",
+      "testCriteria": "Only the two painted parts are reported.",
+      "patterns": [
+        "sweep-line",
+        "gap"
+      ]
+    },
+    {
+      "id": "str-touching",
+      "title": "Segments that touch at one endpoint",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Touching",
+      "derivationTrace": "Strategy: at a shared endpoint the mixed sum changes exactly once",
+      "inputExample": "[[1,3,1],[3,6,2]]",
+      "description": "The boundary point must not produce an empty or duplicate region.",
+      "testCriteria": "The output splits cleanly at the shared point.",
+      "patterns": [
+        "sweep-line",
+        "breakpoint"
+      ]
+    },
+    {
+      "id": "str-nested",
+      "title": "A segment fully inside another",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: the running sum adds the inner colour over its span and removes it afterwards",
+      "inputExample": "[[1,10,2],[3,5,4]]",
+      "description": "Nested intervals must add and then subtract the inner colour.",
+      "testCriteria": "The inner span reports the mixed sum, and the outer parts keep only their own colour.",
+      "patterns": [
+        "sweep-line",
+        "running-sum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem716",
+  "number": "716",
+  "approaches": [
+    { "id": "main", "name": "Stack with ordered backup", "isMain": true }
+  ],
+  "tags": ["Ties", "Empty after pops", "Top versus max"],
+  "cases": [
+    {
+      "id": "req-equal-maxima",
+      "title": "Two copies of the largest value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when values tie for the largest, popMax removes the most recent one",
+      "inputExample": "[[\"push\",2],[\"push\",9],[\"push\",9],[\"popMax\",null],[\"peekMax\",null]]",
+      "description": "Two 9s sit in the stack, and the later one must be the one removed by popMax.",
+      "testCriteria": "After popMax, peekMax still reports 9 because the earlier copy remains in the stack.",
+      "patterns": ["stack-backup", "tie-break-recent"]
+    },
+    {
+      "id": "req-top-versus-max",
+      "title": "Top and maximum can differ",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Top versus max",
+      "derivationTrace": "Requirement: top reads the newest value while peekMax reads the largest, so they must not be treated as the same",
+      "inputExample": "[[\"push\",-3],[\"push\",5],[\"top\",null],[\"peekMax\",null],[\"pop\",null],[\"peekMax\",null]]",
+      "description": "The newest value is the largest here, then a pop reveals that the maximum has changed to the older, smaller value.",
+      "testCriteria": "The first top and peekMax both return 5, and after pop the peekMax returns -3.",
+      "patterns": ["stack-backup", "tie-break-recent"]
+    },
+    {
+      "id": "str-empty-then-refill",
+      "title": "Emptying the stack and pushing again",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty after pops",
+      "derivationTrace": "Strategy: the ordered backup must stay in step with the stack, so an emptied stack must accept a fresh push cleanly",
+      "inputExample": "[[\"push\",6],[\"pop\",null],[\"push\",-1],[\"popMax\",null]]",
+      "description": "The stack is emptied and then refilled with a negative value, which is the only value the stack holds for popMax.",
+      "testCriteria": "The pop returns 6, and popMax then returns -1, showing that the old value left no trace in the backup.",
+      "patterns": ["stack-backup", "ordered-backup"]
+    }
+  ]
+}

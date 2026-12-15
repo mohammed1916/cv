@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2558",
+  "number": "2558",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Max heap with integer square root",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Fixed point",
+    "Rounding",
+    "Repeated richest",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-fixed-point",
+      "title": "Pile that cannot shrink",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fixed point",
+      "derivationTrace": "Requirement: a pile of 1 stays 1 after its square root",
+      "inputExample": "{\"gifts\":[1],\"k\":1}",
+      "description": "The integer square root of 1 is 1, so nothing changes.",
+      "testCriteria": "The total must remain the original value.",
+      "patterns": [
+        "heap-max"
+      ]
+    },
+    {
+      "id": "req-rounding",
+      "title": "Square root rounds down",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rounding",
+      "derivationTrace": "Requirement: the square root is taken as an integer",
+      "inputExample": "{\"gifts\":[2,3],\"k\":1}",
+      "description": "The richest pile 3 shrinks to 1, which tests rounding down.",
+      "testCriteria": "The solver must use integer square root, not a fractional value.",
+      "patterns": [
+        "heap-max",
+        "integer-math"
+      ]
+    },
+    {
+      "id": "main-repeat",
+      "title": "Same pile is richest again",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated richest",
+      "derivationTrace": "Strategy: after a reduction, re-heapify so the same pile can be chosen again",
+      "inputExample": "{\"gifts\":[100,99,4],\"k\":3}",
+      "description": "The pile of 100 keeps being the richest for two steps.",
+      "testCriteria": "The heap must reflect the new value before the next choice.",
+      "patterns": [
+        "heap-max"
+      ]
+    },
+    {
+      "id": "main-ties",
+      "title": "Equal piles",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when piles tie, either pile can be reduced without changing the total",
+      "inputExample": "{\"gifts\":[5,5,5],\"k\":2}",
+      "description": "Tied maxima must not cause a different final sum.",
+      "testCriteria": "The final sum must match regardless of which tied pile was chosen.",
+      "patterns": [
+        "heap-max"
+      ]
+    }
+  ]
+}

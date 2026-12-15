@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2290",
+  "number": "2290",
+  "approaches": [
+    { "id": "main", "name": "0-1 BFS with a deque", "isMain": true }
+  ],
+  "tags": ["Corner", "Wall", "Detour", "Single cell"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "Start and goal are the same cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the grid is at least one cell, and the top-left and bottom-right cells must be empty, so a 1x1 grid is legal",
+      "inputExample": "[[0]]",
+      "description": "The start already equals the target, so no obstacle needs to be removed.",
+      "testCriteria": "The search ends before expanding any neighbour, and no obstacle cell is ever counted as removed.",
+      "patterns": ["grid-bfs", "zero-one-bfs"]
+    },
+    {
+      "id": "req-corners",
+      "title": "Empty corners with a solid wall between them",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wall",
+      "derivationTrace": "Requirement: both corners are empty, so the only way across may be blocked by obstacles",
+      "inputExample": "[[0,1,0],[1,1,0],[0,1,0]]",
+      "description": "A vertical wall of obstacles separates the two columns, so every route has to remove at least one cell from it.",
+      "testCriteria": "The solver's answer must equal the fewest wall cells on any route, and the trace shows a cost-1 edge being taken.",
+      "patterns": ["grid-bfs", "zero-one-bfs", "shortest-path-weights"]
+    },
+    {
+      "id": "strat-deque",
+      "title": "A cheap detour beats a shorter route through obstacles",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Detour",
+      "derivationTrace": "Strategy: the deque keeps cost-0 moves at the front, so a longer empty path must be explored before a shorter path that costs one removal",
+      "inputExample": "[[0,1,1,0],[0,0,0,1],[1,1,0,0],[0,0,0,0]]",
+      "description": "The direct route crosses two obstacles, while a longer empty route around them costs nothing.",
+      "testCriteria": "The trace shows the search following empty cells before touching any obstacle, and the reported cost reflects that.",
+      "patterns": ["zero-one-bfs", "deque-front-insert"]
+    },
+    {
+      "id": "strat-revisit",
+      "title": "A cell reached cheaply first must not be relaxed again at a higher cost",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Detour",
+      "derivationTrace": "Strategy: the best known cost per cell is kept, so a later, more expensive arrival is discarded",
+      "inputExample": "[[0,0,1],[1,0,1],[1,0,0]]",
+      "description": "Two routes reach the same middle cell at different costs; only the cheaper one should keep expanding.",
+      "testCriteria": "The trace records the cell once at its lowest cost, and the reported answer uses that lower value.",
+      "patterns": ["zero-one-bfs", "relaxation-check"]
+    }
+  ]
+}

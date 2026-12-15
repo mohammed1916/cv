@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2192",
+  "number": "2192",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Propagate ancestor sets in topological order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No edges",
+    "Diamond",
+    "Chain",
+    "Source nodes"
+  ],
+  "cases": [
+    {
+      "id": "req-no-edges",
+      "title": "No edges means no ancestors",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No edges",
+      "derivationTrace": "Requirement: with no edges, no node has a parent",
+      "inputExample": "{\"n\":3,\"edges\":[]}",
+      "description": "Every node is isolated, so every ancestor list is empty.",
+      "testCriteria": "Every node must report an empty ancestor list.",
+      "patterns": [
+        "topological-order",
+        "ancestor-sets"
+      ]
+    },
+    {
+      "id": "strat-diamond",
+      "title": "Two paths reach the same node",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diamond",
+      "derivationTrace": "Strategy: a node reached by two paths must not list an ancestor twice",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[0,2],[1,3],[2,3]]}",
+      "description": "Node three is reached through two intermediate nodes, and both paths start at node zero.",
+      "testCriteria": "Node three must list each of its ancestors once, in ascending order.",
+      "patterns": [
+        "ancestor-sets",
+        "set-union"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "Ancestors carry through intermediate nodes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: an ancestor must reach distant descendants through every intermediate node",
+      "inputExample": "{\"n\":4,\"edges\":[[2,3],[1,2],[0,1]]}",
+      "description": "The edges are listed out of order, and only the last node has a direct parent. Its ancestors come from the whole chain.",
+      "testCriteria": "Node three must include all of the earlier chain nodes, not just its direct parent.",
+      "patterns": [
+        "topological-order",
+        "ancestor-sets"
+      ]
+    },
+    {
+      "id": "req-sources",
+      "title": "Sources and isolated nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Source nodes",
+      "derivationTrace": "Requirement: a node without incoming edges has no ancestors",
+      "inputExample": "{\"n\":3,\"edges\":[[2,0]]}",
+      "description": "Node two is a source, node zero is its only child, and node one is isolated.",
+      "testCriteria": "Node zero must list node two. Node one and node two must have empty lists.",
+      "patterns": [
+        "topological-order",
+        "source-nodes"
+      ]
+    }
+  ]
+}

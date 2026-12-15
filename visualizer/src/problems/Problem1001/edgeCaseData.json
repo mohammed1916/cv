@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1001",
+  "number": "1001",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash counters per line",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Lamps",
+    "Diagonal",
+    "Switch Off",
+    "Corner Query"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-lamps",
+      "title": "No lamp is lit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Lamps",
+      "derivationTrace": "Requirement: lamps may be an empty list, so every query must answer 0",
+      "inputExample": "{\"n\":4,\"lamps\":[],\"queries\":[[2,2]]}",
+      "description": "The counters are all zero, so the query checks find nothing lit.",
+      "testCriteria": "The answer must be [0].",
+      "patterns": [
+        "hash-counter",
+        "line-lookup"
+      ]
+    },
+    {
+      "id": "strat-diagonal-light",
+      "title": "Lamp lights a cell on its diagonal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal",
+      "derivationTrace": "Strategy: the diagonal counter r - c is shared by all cells on one diagonal, so a lamp lights that whole diagonal",
+      "inputExample": "{\"n\":5,\"lamps\":[[0,0]],\"queries\":[[2,2],[0,4]]}",
+      "description": "The first query lies on the diagonal of the lamp, while the second lies on the same row.",
+      "testCriteria": "The answer must light the diagonal and the row, showing that one lamp serves several lines.",
+      "patterns": [
+        "hash-counter",
+        "line-lookup"
+      ]
+    },
+    {
+      "id": "strat-switch-off-block",
+      "title": "Switching off the 3 by 3 block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Switch Off",
+      "derivationTrace": "Strategy: a query switches off every lamp in its 3 by 3 neighbourhood, so a repeated query must see fewer lamps",
+      "inputExample": "{\"n\":3,\"lamps\":[[1,0],[0,2]],\"queries\":[[1,1],[1,1],[0,0]]}",
+      "description": "The first query finds the row lamp and then clears the block, so the repeat query finds nothing on the same row.",
+      "testCriteria": "The answer must show the first query lit and the second query dark, with the lamp set and counters updated together.",
+      "patterns": [
+        "hash-counter",
+        "line-lookup"
+      ]
+    },
+    {
+      "id": "req-corner-query",
+      "title": "Query at a corner that uses a diagonal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Corner Query",
+      "derivationTrace": "Requirement: queries can sit on the grid border, where the 3 by 3 block is clipped",
+      "inputExample": "{\"n\":2,\"lamps\":[[1,1]],\"queries\":[[0,0]]}",
+      "description": "The corner query lies on the diagonal of the lamp, and its block includes only in-grid cells.",
+      "testCriteria": "The answer must be [1], and the clipped block must not look outside the grid.",
+      "patterns": [
+        "hash-counter",
+        "line-lookup"
+      ]
+    }
+  ]
+}

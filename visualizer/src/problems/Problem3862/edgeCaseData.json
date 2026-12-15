@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3862",
+  "number": "3862",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sum against capped suffix product",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Capped product",
+    "Match in middle",
+    "No balance"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element-1",
+      "title": "Only one index with an empty right side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: with one element, the left sum is zero and the empty right product is one",
+      "inputExample": "{\"nums\":[2]}",
+      "description": "The only index has nothing on either side that could balance it, so the search fails.",
+      "testCriteria": "The trace shows the comparison of zero against one and the sentinel result.",
+      "patterns": [
+        "prefix-sum",
+        "suffix-product"
+      ]
+    },
+    {
+      "id": "str-match-in-middle-2",
+      "title": "The left sum equals a right product in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Match in middle",
+      "derivationTrace": "Strategy: compare the running left sum with the right product at each index",
+      "inputExample": "{\"nums\":[2,1,2]}",
+      "description": "At the middle index the left sum equals the product of the elements to its right, which is the first balance point.",
+      "testCriteria": "The trace shows the balance found at the middle index and not earlier.",
+      "patterns": [
+        "prefix-sum",
+        "suffix-product"
+      ]
+    },
+    {
+      "id": "str-capped-product-3",
+      "title": "Products grow beyond the total and must be capped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Capped product",
+      "derivationTrace": "Strategy: any product above total plus one cannot equal a sum up to total, so it is capped",
+      "inputExample": "{\"nums\":[1000,1000,1000,1000,1000]}",
+      "description": "Right-side products grow quickly, so they are capped at the total plus one to keep the values small without changing comparisons.",
+      "testCriteria": "The trace shows the capped values and no overflow in the suffix products.",
+      "patterns": [
+        "prefix-sum",
+        "suffix-product",
+        "cap-overflow"
+      ]
+    },
+    {
+      "id": "req-no-balance-4",
+      "title": "No index balances the two sides",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No balance",
+      "derivationTrace": "Requirement: some arrays have no index where the left sum matches the right product",
+      "inputExample": "{\"nums\":[1,1,2]}",
+      "description": "No position balances the left sum against the right product, so the search must scan to the end and report the sentinel.",
+      "testCriteria": "The trace shows every index rejected and the sentinel returned.",
+      "patterns": [
+        "prefix-sum",
+        "suffix-product"
+      ]
+    }
+  ]
+}

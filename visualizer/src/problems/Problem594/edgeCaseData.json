@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem594",
+  "number": "594",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Frequency map with neighbour pairing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No pair",
+    "Negatives",
+    "Counts",
+    "Gap"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "All values equal gives no harmonious pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No pair",
+      "derivationTrace": "Requirement: the largest and smallest must differ by exactly one",
+      "inputExample": "[5,5,5]",
+      "description": "Original case: one distinct value only, so no subsequence can span a difference of one.",
+      "testCriteria": "Result is 0.",
+      "patterns": [
+        "no-pair-zero"
+      ]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative values pair the same way",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: values may be negative, and the difference is still one",
+      "inputExample": "[-1,-1,0,0,0]",
+      "description": "Original case: a pair of values below zero paired with a larger group.",
+      "testCriteria": "Result is 5.",
+      "patterns": [
+        "negative-values"
+      ]
+    },
+    {
+      "id": "strat-counts",
+      "title": "Pairing uses the count of each neighbour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Counts",
+      "derivationTrace": "Strategy: for each value v, the candidate length is count(v) plus count(v+1), with only v and v+1 used",
+      "inputExample": "[4,4,4,5,6]",
+      "description": "Original case: the value 4 occurs three times and 5 once, so the pair gives four elements. The value 6 has no neighbour 7 and must not add in.",
+      "testCriteria": "Result is 4.",
+      "patterns": [
+        "frequency-map",
+        "neighbour-pair"
+      ]
+    },
+    {
+      "id": "req-large-gap",
+      "title": "Values far apart form no pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap",
+      "derivationTrace": "Requirement: a difference of two or more cannot be harmonious",
+      "inputExample": "[10,30,50]",
+      "description": "Original case: distinct values that are all at least ten apart.",
+      "testCriteria": "Result is 0.",
+      "patterns": [
+        "gap-rejection"
+      ]
+    }
+  ]
+}

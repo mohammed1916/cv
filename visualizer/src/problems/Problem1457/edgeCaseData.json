@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1457",
+  "number": "1457",
+  "approaches": [
+    { "id": "main", "name": "DFS with a parity mask", "isMain": true }
+  ],
+  "tags": ["Single node", "Missing child", "No palindrome", "Parity bits"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A tree with only a root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the root is a leaf when the tree has one node, so its path is checked on its own",
+      "inputExample": "{\"values\":[5]}",
+      "description": "The only root-to-leaf path has one digit, which always has at most one odd count.",
+      "testCriteria": "The output is 1.",
+      "patterns": ["tree-path-walk", "parity-mask"]
+    },
+    {
+      "id": "req-missing-child",
+      "title": "A null child is not a path end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing child",
+      "derivationTrace": "Requirement: a path ends at a leaf, which has no children; an absent child must not be treated as a leaf",
+      "inputExample": "{\"values\":[2,null,2]}",
+      "description": "The root has only a right child. The path from the root to that child is the only path, and it contains the digit two twice.",
+      "testCriteria": "The output is 1, and the solver does not count the missing left side as a path.",
+      "patterns": ["tree-path-walk", "null-child"]
+    },
+    {
+      "id": "req-no-palindrome",
+      "title": "Two different leaf digits cannot both be odd",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No palindrome",
+      "derivationTrace": "Requirement: a path can be rearranged into a palindrome only when at most one digit appears an odd number of times",
+      "inputExample": "{\"values\":[1,2,3]}",
+      "description": "Each root-to-leaf path has two different single digits, so both digits have odd counts and neither path qualifies.",
+      "testCriteria": "The output is 0.",
+      "patterns": ["parity-mask"]
+    },
+    {
+      "id": "strat-parity-bits",
+      "title": "Parity toggles as the path goes down",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity bits",
+      "derivationTrace": "Strategy: each digit flips one bit in a mask on the way down; a leaf passes when the mask has at most one bit set",
+      "inputExample": "{\"values\":[1,2,3,1,null,null,4]}",
+      "description": "A digit that appears twice on a path cancels its own bit, so the mask must be toggled, not just increased, on each step.",
+      "testCriteria": "The output counts exactly the leaves whose path mask has zero or one bit set.",
+      "patterns": ["parity-mask", "tree-path-walk"]
+    }
+  ]
+}

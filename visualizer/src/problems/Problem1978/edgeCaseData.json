@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1978",
+  "number": "1978",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Anti-join on manager id",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Salary Cutoff",
+    "Missing Manager",
+    "Null Manager"
+  ],
+  "cases": [
+    {
+      "id": "req-null-manager",
+      "title": "No manager recorded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null Manager",
+      "derivationTrace": "Requirement: a manager reference may be null",
+      "inputExample": "{\"employees\":[[1,\"Mira\",null,20000],[2,\"Tomas\",1,20000]]}",
+      "description": "A low-paid employee with no manager reference is not a case of a missing manager, so it is excluded.",
+      "testCriteria": "Only employees with a stored manager id may appear in the result.",
+      "patterns": [
+        "null-handling",
+        "anti-join"
+      ]
+    },
+    {
+      "id": "req-salary-boundary",
+      "title": "Salary exactly at the cutoff",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Salary Cutoff",
+      "derivationTrace": "Requirement: the salary condition is strictly below 30000",
+      "inputExample": "{\"employees\":[[3,\"Ilse\",9,30000],[9,\"Jo\",null,50000]]}",
+      "description": "The salary equals the cutoff, so the employee is excluded even though the manager is missing.",
+      "testCriteria": "The boundary value 30000 must be excluded.",
+      "patterns": [
+        "strict-inequality",
+        "anti-join"
+      ]
+    },
+    {
+      "id": "strat-manager-gone",
+      "title": "Manager has left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing Manager",
+      "derivationTrace": "Strategy: keep employees whose manager id is absent from the employee list",
+      "inputExample": "{\"employees\":[[4,\"Ravi\",99,12000],[5,\"Lena\",4,15000],[6,\"Omar\",5,25000]]}",
+      "description": "Ravi reports to an id that no longer appears in the table, so Ravi is included.",
+      "testCriteria": "The result must contain the employee whose manager is missing and exclude the others.",
+      "patterns": [
+        "anti-join",
+        "membership-check"
+      ]
+    },
+    {
+      "id": "strat-manager-present",
+      "title": "Manager still employed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing Manager",
+      "derivationTrace": "Strategy: a low salary with a present manager does not qualify",
+      "inputExample": "{\"employees\":[[7,\"Sana\",8,10000],[8,\"Yusuf\",null,90000]]}",
+      "description": "Sana earns below the cutoff but her manager is still in the table, so she is not returned.",
+      "testCriteria": "The membership check must succeed for the present manager and exclude that row.",
+      "patterns": [
+        "anti-join",
+        "membership-check"
+      ]
+    }
+  ]
+}

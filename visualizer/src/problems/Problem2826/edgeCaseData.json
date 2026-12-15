@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2826",
+  "number": "2826",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Longest non-decreasing run by DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Order",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value needs no deletion",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a one-element array is already sorted",
+      "inputExample": "{\"nums\":[2]}",
+      "description": "With one entry there is nothing to delete.",
+      "testCriteria": "Solver should return zero deletions.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-reverse-order",
+      "title": "Fully reversed groups",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: the input can be in the worst order for the three values",
+      "inputExample": "{\"nums\":[3,3,2,2,1,1]}",
+      "description": "The longest valid run keeps one group only, so most entries must be deleted.",
+      "testCriteria": "Solver should keep the largest single-value group and delete the rest.",
+      "patterns": [
+        "longest-run",
+        "reverse-order"
+      ]
+    },
+    {
+      "id": "strat-interleaved",
+      "title": "Interleaved values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the DP must allow a later value to extend a run only when it does not decrease",
+      "inputExample": "{\"nums\":[1,3,2,3,1,2,3]}",
+      "description": "Values repeat and interleave, so the best subsequence must skip some entries while keeping order.",
+      "testCriteria": "Solver should return the minimum deletions for the longest non-decreasing subsequence.",
+      "patterns": [
+        "dp-run",
+        "subsequence"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3995",
+  "number": "3995",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix DP over rule windows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already equal",
+    "No rule",
+    "Wildcard",
+    "Disjoint windows"
+  ],
+  "cases": [
+    {
+      "id": "req-already-equal",
+      "title": "Source already matches target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already equal",
+      "derivationTrace": "With no rules, equal strings cost nothing",
+      "inputExample": "{\"source\":\"ab\",\"target\":\"ab\",\"rules\":[]}",
+      "description": "Matching positions can be skipped at no cost.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "no-op"
+      ]
+    },
+    {
+      "id": "req-no-rule",
+      "title": "Mismatch with no rule",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No rule",
+      "derivationTrace": "A mismatch with no rule cannot be fixed",
+      "inputExample": "{\"source\":\"ab\",\"target\":\"ba\",\"rules\":[]}",
+      "description": "With no rule, the DP cannot reach the end position.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "impossible"
+      ]
+    },
+    {
+      "id": "req-wildcard",
+      "title": "A wildcard in the pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wildcard",
+      "derivationTrace": "The wildcard matches any letter and adds its own cost",
+      "inputExample": "{\"source\":\"abc\",\"target\":\"xyz\",\"rules\":[{\"pattern\":\"a*c\",\"replacement\":\"xyz\",\"cost\":3}]}",
+      "description": "The wildcard must match the middle letter, and its count is added to the cost.",
+      "testCriteria": "The answer must include the rule cost plus one for the wildcard.",
+      "patterns": [
+        "wildcard-match"
+      ]
+    },
+    {
+      "id": "str-disjoint",
+      "title": "Two disjoint windows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Disjoint windows",
+      "derivationTrace": "Windows cannot overlap, so the DP must choose one split of the string",
+      "inputExample": "{\"source\":\"abab\",\"target\":\"cdcd\",\"rules\":[{\"pattern\":\"ab\",\"replacement\":\"cd\",\"cost\":2},{\"pattern\":\"b*\",\"replacement\":\"dc\",\"cost\":1}]}",
+      "description": "The DP must choose windows one after another, comparing the cheap and the expensive rule.",
+      "testCriteria": "The answer must be the cheapest disjoint cover.",
+      "patterns": [
+        "prefix-dp",
+        "window-choice"
+      ]
+    }
+  ]
+}

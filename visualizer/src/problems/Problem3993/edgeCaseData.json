@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3993",
+  "number": "3993",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Climb-and-drop from each first direction",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length one",
+    "Length two",
+    "Unit step",
+    "Climb and drop",
+    "Maximum"
+  ],
+  "cases": [
+    {
+      "id": "req-length-one",
+      "title": "Length one keeps the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length one",
+      "derivationTrace": "A sequence of length one is only the start value",
+      "inputExample": "{\"start\":7,\"n\":1,\"m\":3}",
+      "description": "Without any steps, the largest value is the start itself.",
+      "testCriteria": "The answer must equal the start.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-length-two",
+      "title": "Choosing the first direction",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length two",
+      "derivationTrace": "Going up first and going down first give different peaks",
+      "inputExample": "{\"start\":5,\"n\":2,\"m\":4}",
+      "description": "Both first directions must be compared, since the up-first peak is higher here.",
+      "testCriteria": "The answer must be the higher of the two first moves.",
+      "patterns": [
+        "two-branches"
+      ]
+    },
+    {
+      "id": "req-unit-step",
+      "title": "Unit upward step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unit step",
+      "derivationTrace": "With m equal to one, each up move adds only one",
+      "inputExample": "{\"start\":1,\"n\":12,\"m\":1}",
+      "description": "The smallest step makes the zigzag grow slowly, which checks the drop bookkeeping.",
+      "testCriteria": "The answer must match the climb-and-drop rule with unit steps.",
+      "patterns": [
+        "unit-step"
+      ]
+    },
+    {
+      "id": "str-climb-drop",
+      "title": "Mixed climb and drop",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Climb and drop",
+      "derivationTrace": "Each up move adds m and each down move subtracts one",
+      "inputExample": "{\"start\":10,\"n\":6,\"m\":3}",
+      "description": "The main approach tracks the running value at each step and keeps the highest one.",
+      "testCriteria": "The answer must be the highest value reached across both first directions.",
+      "patterns": [
+        "simulation",
+        "running-max"
+      ]
+    },
+    {
+      "id": "req-maximum",
+      "title": "Largest parameters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum",
+      "derivationTrace": "The largest parameters push the value up quickly",
+      "inputExample": "{\"start\":50,\"n\":12,\"m\":20}",
+      "description": "The top of each range checks that the running value is not capped too early.",
+      "testCriteria": "The answer must match the highest reachable value at the largest parameters.",
+      "patterns": [
+        "upper-bounds"
+      ]
+    }
+  ]
+}

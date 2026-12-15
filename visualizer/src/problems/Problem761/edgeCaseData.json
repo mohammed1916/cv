@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem761",
+  "number": "761",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive decomposition of primitive blocks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single pair",
+    "Concatenation",
+    "Nested",
+    "Sorting"
+  ],
+  "cases": [
+    {
+      "id": "req-single-pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pair",
+      "derivationTrace": "Requirement: the shortest special string is a single primitive pair",
+      "inputExample": "[\"10\"]",
+      "description": "The string is already primitive and cannot be split further.",
+      "testCriteria": "The result is the same string.",
+      "patterns": [
+        "recursion-decomposition"
+      ]
+    },
+    {
+      "id": "str-main-two-blocks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Concatenation",
+      "derivationTrace": "Strategy: a concatenation of primitives is split at each return to zero and sorted descending",
+      "inputExample": "[\"1010\"]",
+      "description": "Two equal primitives are separate blocks and must stay in order.",
+      "testCriteria": "The result is 1010 in descending order.",
+      "patterns": [
+        "recursion-decomposition",
+        "sorting"
+      ]
+    },
+    {
+      "id": "str-main-nested-inner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: the interior of each primitive is recursively rearranged before wrapping",
+      "inputExample": "[\"111000\"]",
+      "description": "A primitive wrapped around a nested inner block must be rebuilt from its interior.",
+      "testCriteria": "The result is 111000 with the interior processed.",
+      "patterns": [
+        "recursion-decomposition"
+      ]
+    },
+    {
+      "id": "str-main-sort-pieces",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorting",
+      "derivationTrace": "Strategy: pieces are sorted in descending order so the largest prefix comes first",
+      "inputExample": "[\"11011000\"]",
+      "description": "Two primitives in different order must be rearranged to the largest arrangement.",
+      "testCriteria": "The output places the larger primitive first.",
+      "patterns": [
+        "recursion-decomposition",
+        "sorting"
+      ]
+    }
+  ]
+}

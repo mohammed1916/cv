@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1382",
+  "number": "1382",
+  "approaches": [
+    { "id": "rebuild-sorted", "name": "Rebuild from sorted values", "isMain": true }
+  ],
+  "tags": ["Single Node", "Skewed Chain", "Two Values", "Odd Count"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A single node stays a single node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a one-value range has one middle, which is that value, with no children",
+      "inputExample": "{\"root\":[12]}",
+      "description": "The base case of the build range must return one node and stop.",
+      "testCriteria": "The returned level order contains only that one value.",
+      "patterns": ["balanced-rebuild", "midpoint-build"]
+    },
+    {
+      "id": "req-skewed",
+      "title": "A right-leaning chain becomes balanced",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Skewed Chain",
+      "derivationTrace": "Requirement: the input is a valid BST, so its inorder walk is sorted and a chain's values can be re-split at their midpoints",
+      "inputExample": "{\"root\":[1,null,2,null,3,null,4,null,5]}",
+      "description": "Each node has only a right child, so the height is as large as the node count. The rebuilt tree must have a much smaller height.",
+      "testCriteria": "The output keeps all five values in sorted inorder, and the root is the middle value.",
+      "patterns": ["balanced-rebuild", "inorder-sorted"]
+    },
+    {
+      "id": "str-two-values",
+      "title": "Two values, the midpoint choice matters",
+      "origin": "strategy",
+      "approach": "rebuild-sorted",
+      "tag": "Two Values",
+      "derivationTrace": "Strategy: with an even count, the midpoint index rounds one way, so the root must follow the same rounding rule as the solver",
+      "inputExample": "{\"root\":[2,1]}",
+      "description": "Two values have two valid balanced shapes. The solver's rounding decides which one is returned, and the output must be consistent with that rule.",
+      "testCriteria": "The returned tree contains both values, with the root equal to the midpoint chosen by the solver's rule.",
+      "patterns": ["balanced-rebuild", "midpoint-build"]
+    },
+    {
+      "id": "str-odd-count",
+      "title": "An odd count has one exact middle",
+      "origin": "strategy",
+      "approach": "rebuild-sorted",
+      "tag": "Odd Count",
+      "derivationTrace": "Strategy: with an odd count the middle index is exact, so the root must be the central sorted value and both sides must have equal size",
+      "inputExample": "{\"root\":[5,3,8,2,4,7,9]}",
+      "description": "A balanced input with seven values is already valid. Rebuilding it must keep the same sorted set and place the central value at the root.",
+      "testCriteria": "The root equals the middle value of the sorted list, and the left and right subtrees hold the same number of values.",
+      "patterns": ["balanced-rebuild", "midpoint-build"]
+    }
+  ]
+}

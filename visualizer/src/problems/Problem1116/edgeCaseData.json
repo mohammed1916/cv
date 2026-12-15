@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1116",
+  "number": "1116",
+  "approaches": [
+    { "id": "main", "name": "Zero handoff with semaphores", "isMain": true }
+  ],
+  "tags": ["Single Number", "Parity", "Last Number"],
+  "cases": [
+    {
+      "id": "req-single-number",
+      "title": "The smallest n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Number",
+      "derivationTrace": "Requirement: n can be 1, so zero must print once and then the single number thread must print",
+      "inputExample": "{\"n\":1}",
+      "description": "With n equal to 1 there is one zero and one number. The number thread must wait for zero's release before printing.",
+      "testCriteria": "The printed text is 01.",
+      "patterns": ["zero-handoff", "parity-routing"]
+    },
+    {
+      "id": "req-parity-mix",
+      "title": "Odd and even numbers alternate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: odd numbers and even numbers are printed by different threads, and zero comes before each",
+      "inputExample": "{\"n\":5}",
+      "description": "The sequence mixes odd and even numbers. Each number must be routed to the thread for its parity, and zero must come before every number.",
+      "testCriteria": "The printed text is 0102030405 with each number printed by the thread for its parity.",
+      "patterns": ["zero-handoff", "parity-routing"]
+    },
+    {
+      "id": "strat-last-even",
+      "title": "The sequence ends on an even number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last Number",
+      "derivationTrace": "Strategy: zero releases the even thread on even indices, so the last release goes to even",
+      "inputExample": "{\"n\":4}",
+      "description": "The final number is even. The even thread must be released last, and the program must not wait for a release that never comes.",
+      "testCriteria": "The printed text is 01020304 and all threads finish.",
+      "patterns": ["zero-handoff", "parity-routing"]
+    }
+  ]
+}

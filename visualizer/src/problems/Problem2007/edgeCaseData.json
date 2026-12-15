@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2007",
+  "number": "2007",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and match smallest with its double",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorting",
+    "Hash Map",
+    "Greedy",
+    "Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-odd-length",
+      "title": "Odd length array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: a doubled array has even length, so an odd length has no answer",
+      "inputExample": "{\"changed\":[1,2,3]}",
+      "description": "Odd length rules out a perfect pairing before any counting starts.",
+      "testCriteria": "The answer is empty.",
+      "patterns": [
+        "parity-check",
+        "no-solution-sentinel"
+      ]
+    },
+    {
+      "id": "req-zero-pairs",
+      "title": "Zeros as originals and doubles",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero doubled is still zero, so zeros pair with each other",
+      "inputExample": "[0,0]",
+      "description": "Two zeros form one original and its double.",
+      "testCriteria": "The original array contains one zero.",
+      "patterns": [
+        "zero-pairing",
+        "count-matching"
+      ]
+    },
+    {
+      "id": "main-greedy-smallest",
+      "title": "Smallest value must be an original",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy",
+      "derivationTrace": "Strategy: the smallest remaining value must be an original, so it is matched with its double first",
+      "inputExample": "[5,10,2,4,1,2]",
+      "description": "The smallest value 1 forces a match with a 2, which then changes which values remain.",
+      "testCriteria": "The visual must show each match and the originals collected so far.",
+      "patterns": [
+        "greedy-smallest-first",
+        "count-matching"
+      ]
+    },
+    {
+      "id": "req-missing-double",
+      "title": "A value has no double",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hash Map",
+      "derivationTrace": "Requirement: if any value has no partner double then no original array exists",
+      "inputExample": "[6,2,2,1]",
+      "description": "Value 2 needs a 4, which is absent, so the pairing fails.",
+      "testCriteria": "The answer is empty.",
+      "patterns": [
+        "count-matching",
+        "no-solution-sentinel"
+      ]
+    }
+  ]
+}

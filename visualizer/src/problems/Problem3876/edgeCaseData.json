@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3876",
+  "number": "3876",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare smallest odd and smallest even",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One parity only",
+    "Smallest comparison"
+  ],
+  "cases": [
+    {
+      "id": "only-odd",
+      "title": "Only odd values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One parity only",
+      "derivationTrace": "Requirement: when one parity class is empty, the comparison has nothing to test",
+      "inputExample": "{\"nums1\":[9,15]}",
+      "description": "No even value exists, so the early exit applies.",
+      "testCriteria": "The solver must return the early result without comparing minima.",
+      "patterns": [
+        "early-exit",
+        "parity-classes"
+      ]
+    },
+    {
+      "id": "odd-minimum-smaller",
+      "title": "Smallest odd is below smallest even",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Smallest comparison",
+      "derivationTrace": "Strategy: the order of the two minima decides which construction is valid",
+      "inputExample": "{\"nums1\":[3,10,12]}",
+      "description": "The smallest odd value sits below the smallest even value.",
+      "testCriteria": "The branch that compares the odd minimum first must be taken.",
+      "patterns": [
+        "min-comparison",
+        "parity-classes"
+      ]
+    },
+    {
+      "id": "even-minimum-smaller",
+      "title": "Smallest even is below smallest odd",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Smallest comparison",
+      "derivationTrace": "Strategy: the opposite ordering takes the other branch",
+      "inputExample": "{\"nums1\":[10,4,7]}",
+      "description": "The smallest even value sits below the smallest odd value.",
+      "testCriteria": "The branch for the even minimum must be taken.",
+      "patterns": [
+        "min-comparison",
+        "parity-classes"
+      ]
+    },
+    {
+      "id": "single-value",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One parity only",
+      "derivationTrace": "Requirement: a single value has one parity class, so the early exit applies",
+      "inputExample": "{\"nums1\":[6]}",
+      "description": "A single even value cannot be compared with anything.",
+      "testCriteria": "The result must match the early-exit answer.",
+      "patterns": [
+        "early-exit",
+        "empty-case"
+      ]
+    }
+  ]
+}

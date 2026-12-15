@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2382",
+  "number": "2382",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reverse union-find",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Reverse Order",
+    "Merge Neighbours",
+    "Largest Removed First"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "The only element is removed first, so the answer list has a single entry.",
+      "inputExample": "{\"nums\":[7],\"remove_queries\":[0]}",
+      "description": "The output should be the value of the one segment at that moment.",
+      "testCriteria": "Minimal input",
+      "patterns": [
+        "reverse-union-find",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Largest value removed first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Largest Removed First",
+      "derivationTrace": "Removing the biggest value first breaks the best segment early, so the earlier answers depend on the later restores.",
+      "inputExample": "{\"nums\":[2,9,4],\"remove_queries\":[1,0,2]}",
+      "description": "The reverse pass should restore values from last removal to first and keep the best segment after each step.",
+      "testCriteria": "Early break",
+      "patterns": [
+        "reverse-union-find",
+        "reverse-order"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Restore merges two segments",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Merge Neighbours",
+      "derivationTrace": "When a restored value sits between two active neighbours, their sums join into one segment.",
+      "inputExample": "{\"nums\":[3,1,4,1,5],\"remove_queries\":[1,3,0,2,4]}",
+      "description": "The trace should show the union step adding both neighbouring sums into a single root.",
+      "testCriteria": "Two-side merge",
+      "patterns": [
+        "reverse-union-find",
+        "segment-merge"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Equal values in different segments",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reverse Order",
+      "derivationTrace": "Two segments can have the same sum, and the answer must still track the maximum, not the count of segments.",
+      "inputExample": "{\"nums\":[5,5,5],\"remove_queries\":[1,0,2]}",
+      "description": "The solver should report the best sum without double counting.",
+      "testCriteria": "Equal sums",
+      "patterns": [
+        "reverse-union-find",
+        "max-tracking"
+      ]
+    }
+  ]
+}

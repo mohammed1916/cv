@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1536",
+  "number": "1536",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bubble suitable rows upward",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Trailing zeros",
+    "Adjacent swaps",
+    "Impossible",
+    "Greedy"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one-by-one grid needs no swap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trailing zeros",
+      "derivationTrace": "Requirement: row i needs at least n - 1 - i trailing zeros",
+      "inputExample": "{\"grid\":[[1]]}",
+      "description": "The only row needs zero trailing zeros, so it already satisfies the requirement.",
+      "testCriteria": "The answer should be 0 and the visual should show nothing to move.",
+      "patterns": [
+        "trailing-zero-requirement"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "A row with too few zeros blocks every arrangement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: a feasible arrangement must exist",
+      "inputExample": "{\"grid\":[[1,1],[1,1]]}",
+      "description": "Neither row has any trailing zeros, but the top row needs at least one, so no ordering can work.",
+      "testCriteria": "The answer should be -1 and the visual should say no candidate row exists.",
+      "patterns": [
+        "trailing-zero-requirement",
+        "impossible-check"
+      ]
+    },
+    {
+      "id": "strat-already-ordered",
+      "title": "A grid that already qualifies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trailing zeros",
+      "derivationTrace": "Strategy: scan top to bottom and check each row",
+      "inputExample": "{\"grid\":[[0,0,1],[0,1,0],[1,0,0]]}",
+      "description": "Each row already has enough trailing zeros for its position, so the scan should find no swap.",
+      "testCriteria": "The answer should be 0.",
+      "patterns": [
+        "trailing-zero-requirement"
+      ]
+    },
+    {
+      "id": "strat-one-bubble",
+      "title": "One adjacent swap moves a row up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent swaps",
+      "derivationTrace": "Strategy: bring the nearest suitable row up by adjacent swaps",
+      "inputExample": "{\"grid\":[[1,1,0],[1,0,0],[1,1,1]]}",
+      "description": "The top row has one trailing zero but needs two, so the suitable row below is bubbled up one position.",
+      "testCriteria": "The visual should show one adjacent swap and a count of one.",
+      "patterns": [
+        "bubble-adjacent-swap",
+        "trailing-zero-requirement"
+      ]
+    },
+    {
+      "id": "strat-far-candidate",
+      "title": "The nearest suitable row is not always the first below",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy",
+      "derivationTrace": "Strategy: take the closest sufficient row",
+      "inputExample": "{\"grid\":[[1,1,0,0],[1,1,1,0],[1,0,0,0],[0,0,0,0]]}",
+      "description": "The scan must pick the first row below with enough trailing zeros, and each swap costs one step.",
+      "testCriteria": "The visual should show the candidate moving up past the rows it skips.",
+      "patterns": [
+        "bubble-adjacent-swap",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

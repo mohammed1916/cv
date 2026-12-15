@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1900",
+  "number": "1900",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Knockout search over free winner choices",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ends",
+    "Odd",
+    "Ties",
+    "Limits"
+  ],
+  "cases": [
+    {
+      "id": "req-single-round",
+      "title": "Only one round exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: with two players there is exactly one round",
+      "inputExample": "{\"n\":2,\"first\":1,\"second\":2}",
+      "description": "The smallest tournament forces the two tracked players together in round one, so both answers must be 1.",
+      "testCriteria": "Both the earliest and latest round must be 1.",
+      "patterns": [
+        "single-round"
+      ]
+    },
+    {
+      "id": "req-odd-bye",
+      "title": "Odd field with a player who advances without a match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd",
+      "derivationTrace": "Requirement: with an odd number of players, the middle player advances without playing",
+      "inputExample": "{\"n\":5,\"first\":1,\"second\":3}",
+      "description": "An odd field creates a bye in the middle, which changes how many rounds the tracked players need.",
+      "testCriteria": "The solver must treat the bye correctly and not count it as a played match.",
+      "patterns": [
+        "odd-bye"
+      ]
+    },
+    {
+      "id": "main-outer-ends",
+      "title": "Tracked players at both ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ends",
+      "derivationTrace": "Strategy: the outermost pairs are fixed, so tracked players at the ends must win every match to meet",
+      "inputExample": "{\"n\":8,\"first\":1,\"second\":8}",
+      "description": "Pairing from both ends keeps these players apart until the final, so the search should report a late meeting.",
+      "testCriteria": "The earliest and latest rounds must both reflect the forced path from the ends.",
+      "patterns": [
+        "outer-pairs",
+        "forced-path"
+      ]
+    },
+    {
+      "id": "main-adjacent-middle",
+      "title": "Neighbours in the middle with a free choice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: a free pair lets the solver choose either winner, so the earliest and latest rounds can differ",
+      "inputExample": "{\"n\":6,\"first\":3,\"second\":4}",
+      "description": "Players in the middle may meet early if the other pairs are arranged, so the free winner choices change the earliest and latest answers.",
+      "testCriteria": "The solver must explore the free winner patterns and report the earliest and latest rounds separately.",
+      "patterns": [
+        "free-winner-choice",
+        "earliest-latest"
+      ]
+    }
+  ]
+}

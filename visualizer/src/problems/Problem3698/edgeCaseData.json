@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3698",
+  "number": "3698",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each cut",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No cut",
+    "Plateau",
+    "Peak"
+  ],
+  "cases": [
+    {
+      "id": "two",
+      "title": "Two values give one cut",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Peak",
+      "derivationTrace": "Requirement: with two values the only cut leaves one value on each side",
+      "inputExample": "[3,1]",
+      "description": "The left part rises trivially and the right part falls trivially, so the single cut is valid.",
+      "testCriteria": "The solver considers one cut and returns its difference.",
+      "patterns": [
+        "cut-scan"
+      ]
+    },
+    {
+      "id": "plateau",
+      "title": "A plateau blocks every cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Plateau",
+      "derivationTrace": "Strategy: equal neighbours break both the strict rise and the strict fall",
+      "inputExample": "[2,2,1]",
+      "description": "Any cut includes the equal pair on one side, so no cut is valid.",
+      "testCriteria": "The trace marks every cut invalid and the answer is the no-cut value.",
+      "patterns": [
+        "cut-scan",
+        "strict-monotone"
+      ]
+    },
+    {
+      "id": "peak",
+      "title": "Several cuts reach a strict peak",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Peak",
+      "derivationTrace": "Strategy: a strict peak can be split at more than one place",
+      "inputExample": "[1,3,5,4,2]",
+      "description": "The array rises then falls. A cut is valid only when the left part ends at or before the peak and the right part starts at or after the peak.",
+      "testCriteria": "The trace checks each cut and keeps the smallest valid difference.",
+      "patterns": [
+        "cut-scan",
+        "strict-monotone"
+      ]
+    }
+  ]
+}

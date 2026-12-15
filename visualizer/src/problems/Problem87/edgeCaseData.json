@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem87",
+  "number": "87",
+  "approaches": [
+    { "id": "main", "name": "Memoised recursive split", "isMain": true }
+  ],
+  "tags": ["Single letter", "Letter counts", "Swap halves", "Memo reuse"],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "Single letter pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: strings can have length one",
+      "inputExample": "{\"s1\":\"a\",\"s2\":\"a\"}",
+      "description": "There is no split point, so the answer comes from direct equality.",
+      "testCriteria": "Reports a scramble when the letters match.",
+      "patterns": ["scramble-recursion", "base-equality"]
+    },
+    {
+      "id": "req-letter-counts",
+      "title": "Different letter counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Letter counts",
+      "derivationTrace": "Requirement: two strings of equal length can still use different letters",
+      "inputExample": "{\"s1\":\"abc\",\"s2\":\"abd\"}",
+      "description": "The sorted letters differ, so no split is tried and the answer is false.",
+      "testCriteria": "Rejects the pair before recursing.",
+      "patterns": ["scramble-recursion", "anagram-prune"]
+    },
+    {
+      "id": "req-swap-halves",
+      "title": "Halves swapped at the top level",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Swap halves",
+      "derivationTrace": "Requirement: a scramble can swap the two halves of the whole string",
+      "inputExample": "{\"s1\":\"abcd\",\"s2\":\"cdab\"}",
+      "description": "The second string is the first with its halves exchanged, which the swapped orientation must find.",
+      "testCriteria": "Finds the top-level split in the swapped orientation.",
+      "patterns": ["scramble-recursion", "swapped-orientation"]
+    },
+    {
+      "id": "strat-memo-reuse",
+      "title": "Repeated substring pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Memo reuse",
+      "derivationTrace": "Strategy: the same pair of substrings can be reached by different split points",
+      "inputExample": "{\"s1\":\"aabbcc\",\"s2\":\"ccbbaa\"}",
+      "description": "Many split points lead to the same substring pair, so the memo table must return the stored answer.",
+      "testCriteria": "A repeated pair returns the stored answer without recomputing.",
+      "patterns": ["scramble-recursion", "memoised-pair"]
+    }
+  ]
+}

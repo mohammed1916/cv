@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1935",
+  "number": "1935",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Letter scan per word",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Broken keys",
+    "Word boundaries",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-no-broken",
+      "title": "No broken keys leaves every word typeable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Broken keys",
+      "derivationTrace": "Requirement: an empty broken set is allowed and blocks nothing",
+      "inputExample": "{\"text\":\"alpha beta\",\"broken\":\"\"}",
+      "description": "The broken list may be empty, so every word should pass the scan.",
+      "testCriteria": "Every word is counted as typeable.",
+      "patterns": [
+        "empty-set"
+      ]
+    },
+    {
+      "id": "str-word-end",
+      "title": "A broken letter at the end of a word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Word boundaries",
+      "derivationTrace": "Strategy: each word is checked letter by letter, including its last letter",
+      "inputExample": "{\"text\":\"ab cd\",\"broken\":\"b\"}",
+      "description": "The broken letter is the last character of the first word, a common off-by-one case.",
+      "testCriteria": "The first word is blocked and the second is not.",
+      "patterns": [
+        "letter-scan",
+        "word-split"
+      ]
+    },
+    {
+      "id": "str-repeat-letter",
+      "title": "A broken letter repeated inside a word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: one broken letter is enough to block a word, however often it repeats",
+      "inputExample": "{\"text\":\"aaa bbb ccc\",\"broken\":\"a\"}",
+      "description": "Repeats of the broken letter should not be counted separately.",
+      "testCriteria": "Only words without the broken letter are counted.",
+      "patterns": [
+        "letter-scan"
+      ]
+    }
+  ]
+}

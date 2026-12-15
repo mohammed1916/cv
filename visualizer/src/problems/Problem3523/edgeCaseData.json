@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3523",
+  "number": "3523",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack of segment maxima",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorted",
+    "Drop",
+    "Cascade",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "req-sorted",
+      "title": "Already non-decreasing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted",
+      "derivationTrace": "Requirement: a sorted array keeps every element as its own segment",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "No merge is needed, so the stack keeps every value.",
+      "testCriteria": "The answer must be the array length.",
+      "patterns": [
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a single value is one segment",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "The stack has one entry and no comparison happens.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "req-drop",
+      "title": "Single drop merges two segments",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Drop",
+      "derivationTrace": "Requirement: a drop must merge into one segment whose maximum covers both",
+      "inputExample": "{\"nums\":[5,2,3]}",
+      "description": "The second value is below the first, so the pair must merge.",
+      "testCriteria": "The merge must keep the larger value as the segment maximum.",
+      "patterns": [
+        "monotonic-stack",
+        "segment-merge"
+      ]
+    },
+    {
+      "id": "str-cascade",
+      "title": "Merge cascades down the stack",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cascade",
+      "derivationTrace": "Strategy: a large value can absorb several earlier segments in one step",
+      "inputExample": "{\"nums\":[5,1,4,3,6]}",
+      "description": "A later value merges with more than one previous segment.",
+      "testCriteria": "The stack must pop each dominated segment before pushing.",
+      "patterns": [
+        "monotonic-stack",
+        "segment-merge"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2556",
+  "number": "2556",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "One route then single-cell cut test",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Blocked start",
+    "Two routes",
+    "Bottleneck"
+  ],
+  "cases": [
+    {
+      "id": "req-two-cells",
+      "title": "Two cells with nothing between them",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the grid can be 1 by 2",
+      "inputExample": "{\"grid\":[[1,1]]}",
+      "description": "The start and end are adjacent, so there is no interior cell to flip.",
+      "testCriteria": "The solver must report that the path cannot be disconnected.",
+      "patterns": [
+        "bfs-shortest-path"
+      ]
+    },
+    {
+      "id": "req-blocked",
+      "title": "Start already disconnected",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked start",
+      "derivationTrace": "Requirement: the start and end can be unreachable",
+      "inputExample": "{\"grid\":[[1,0],[0,1]]}",
+      "description": "No route of ones exists between the corners.",
+      "testCriteria": "The answer must report that the grid is already disconnected.",
+      "patterns": [
+        "bfs-shortest-path"
+      ]
+    },
+    {
+      "id": "main-two-routes",
+      "title": "Two independent routes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two routes",
+      "derivationTrace": "Strategy: a 2 by 2 block of ones has no single cut cell",
+      "inputExample": "{\"grid\":[[1,1],[1,1]]}",
+      "description": "Flipping any one cell leaves another route.",
+      "testCriteria": "The solver must test interior cells of the found route and find no cut.",
+      "patterns": [
+        "bfs-shortest-path",
+        "cut-test"
+      ]
+    },
+    {
+      "id": "main-bottleneck",
+      "title": "One corridor through the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bottleneck",
+      "derivationTrace": "Strategy: a single cell on the only route cuts the connection",
+      "inputExample": "{\"grid\":[[1,1,0],[0,1,0],[0,1,1]]}",
+      "description": "The route passes through a single centre cell, so flipping it disconnects.",
+      "testCriteria": "The solver must find a cell on the route whose removal disconnects the corners.",
+      "patterns": [
+        "bfs-shortest-path",
+        "cut-test"
+      ]
+    }
+  ]
+}

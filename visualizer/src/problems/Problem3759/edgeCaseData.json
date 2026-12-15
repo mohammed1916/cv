@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3759",
+  "number": "3759",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairwise comparison count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Threshold",
+    "Ties",
+    "Maximum",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-k-zero",
+      "title": "A threshold of zero counts every element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: k can be zero, so the greater-count test always passes",
+      "inputExample": "{\"nums\":[4,4,1],\"k\":0}",
+      "description": "Every element has at least zero greater values, so every element qualifies.",
+      "testCriteria": "The count frames should show every element qualifying.",
+      "patterns": [
+        "pairwise-count",
+        "threshold-test"
+      ]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "Equal values are not greater",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: greater means strictly greater",
+      "inputExample": "{\"nums\":[2,2,2],\"k\":1}",
+      "description": "No element has a strictly greater value, so the strict comparison must reject all matches.",
+      "testCriteria": "Every compare frame should report not greater, and the total should stay at zero.",
+      "patterns": [
+        "strict-comparison",
+        "pairwise-count"
+      ]
+    },
+    {
+      "id": "strat-maximum-never-counts",
+      "title": "The maximum fails any positive threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Maximum",
+      "derivationTrace": "Strategy: the largest value has no strictly greater element, so it fails when k is at least one",
+      "inputExample": "{\"nums\":[5,1,9,3],\"k\":1}",
+      "description": "The pairwise loop finds no greater value for the maximum, and the threshold test rejects it.",
+      "testCriteria": "The maximum should be absent from the count while other values can qualify.",
+      "patterns": [
+        "pairwise-count",
+        "threshold-test"
+      ]
+    },
+    {
+      "id": "req-threshold-equals-length",
+      "title": "The threshold equals the array length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: k can be as large as the number of elements",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":2}",
+      "description": "Only an element with two strictly greater values can qualify, which tests the boundary of the threshold comparison.",
+      "testCriteria": "The check frames should compare the greater count with k using greater than or equal.",
+      "patterns": [
+        "threshold-test",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "req-single-element",
+      "title": "One element has no greater values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the array can have a single element",
+      "inputExample": "{\"nums\":[8],\"k\":1}",
+      "description": "The pairwise loop finds nothing, so the single element is rejected for any positive threshold.",
+      "testCriteria": "The result should be zero.",
+      "patterns": [
+        "edge-length",
+        "pairwise-count"
+      ]
+    }
+  ]
+}

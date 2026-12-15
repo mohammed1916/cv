@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem731",
+  "number": "731",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Doubled-span list",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Triple booking",
+    "Touching ends",
+    "Partial overlap",
+    "Single booking"
+  ],
+  "cases": [
+    {
+      "id": "req-triple",
+      "title": "A third layer is refused",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Triple booking",
+      "derivationTrace": "Requirement: a time may be booked at most twice",
+      "inputExample": "[[0,10],[5,15],[8,12]]",
+      "description": "Original case: the third booking lands inside a span that already has two bookings.",
+      "testCriteria": "The solver must refuse the third booking because it overlaps the doubled span.",
+      "patterns": [
+        "doubled-span",
+        "interval-overlap"
+      ]
+    },
+    {
+      "id": "req-touch",
+      "title": "Touching bookings make no double span",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching ends",
+      "derivationTrace": "Requirement: shared endpoints do not overlap",
+      "inputExample": "[[0,4],[4,8],[8,12]]",
+      "description": "Original case: each booking touches the next at one point, so no span is ever booked twice.",
+      "testCriteria": "All three bookings must be accepted and the doubled list must stay empty.",
+      "patterns": [
+        "doubled-span",
+        "touching-ends"
+      ]
+    },
+    {
+      "id": "strat-overlaps",
+      "title": "A new booking records several overlaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial overlap",
+      "derivationTrace": "Strategy: each overlap with an earlier booking becomes a doubled span, which can then block later bookings",
+      "inputExample": "[[1,5],[3,9],[7,12],[2,8]]",
+      "description": "Original case: one booking overlaps two stored bookings, and the later one lands in one of the newly doubled spans.",
+      "testCriteria": "The trace must record every overlap from the new booking and then refuse the final booking.",
+      "patterns": [
+        "doubled-span",
+        "sweep-overlap"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One booking",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single booking",
+      "derivationTrace": "Requirement: an empty calendar accepts any valid booking",
+      "inputExample": "[[20,21]]",
+      "description": "Original case: the first booking never overlaps anything.",
+      "testCriteria": "The result must be accepted with no doubled span.",
+      "patterns": [
+        "doubled-span",
+        "boundary-check"
+      ]
+    }
+  ]
+}

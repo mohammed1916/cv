@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2330",
+  "number": "2330",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers counting mismatched mirror pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Pointers",
+    "Odd Length",
+    "Mismatch Count"
+  ],
+  "cases": [
+    {
+      "id": "req-single-char",
+      "title": "A single character has no mirror pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd Length",
+      "derivationTrace": "Requirement: length 1 means the middle is the only position and nothing can disagree",
+      "inputExample": "\"q\"",
+      "description": "The smallest legal string has no pairs to compare, so the count should start and stay at zero.",
+      "testCriteria": "The solver should report zero mismatched pairs and not compare the middle character with itself.",
+      "patterns": [
+        "two-pointers",
+        "boundary-cross"
+      ]
+    },
+    {
+      "id": "req-two-mismatch",
+      "title": "Exactly two disagreeing pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mismatch Count",
+      "derivationTrace": "Requirement: the limit is two changes, so a count of two sits on the boundary of what can be repaired",
+      "inputExample": "\"abcd\"",
+      "description": "Two mirror pairs disagree here: a versus d and b versus c. This is the largest count the description allows.",
+      "testCriteria": "The solver should count two mismatched pairs, with left and right pointers meeting in the middle.",
+      "patterns": [
+        "two-pointers",
+        "mismatch-count"
+      ]
+    },
+    {
+      "id": "strat-odd-middle",
+      "title": "Odd length with a free middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Length",
+      "derivationTrace": "Strategy: the pointers stop before the middle, so an odd middle never adds to the count",
+      "inputExample": "\"abzba\"",
+      "description": "The middle letter z has no partner. A correct pointer stop keeps it out of the mismatch total, even though it is unlike its neighbours.",
+      "testCriteria": "The mismatch count should be zero, showing the middle is skipped rather than compared.",
+      "patterns": [
+        "two-pointers",
+        "odd-middle"
+      ]
+    },
+    {
+      "id": "strat-three-mismatch",
+      "title": "Three disagreeing pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mismatch Count",
+      "derivationTrace": "Strategy: stop once the count is clearly beyond what can be repaired, or keep counting to the end",
+      "inputExample": "\"abcdef\"",
+      "description": "Three pairs disagree, which is one more than the description allows. The count must not stop early at two.",
+      "testCriteria": "The solver should report three mismatched pairs, showing it keeps scanning past the second mismatch.",
+      "patterns": [
+        "two-pointers",
+        "early-exit-check"
+      ]
+    }
+  ]
+}

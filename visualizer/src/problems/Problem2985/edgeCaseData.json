@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2985",
+  "number": "2985",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Weighted average",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Items",
+    "Single Size",
+    "Mixed Weights",
+    "Rounding"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero item count contributes nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Items",
+      "derivationTrace": "Requirement: item_count can be zero, so the total orders must still include those rows.",
+      "inputExample": "{\"Orders\":[{\"item_count\":0,\"order_occurrences\":4},{\"item_count\":3,\"order_occurrences\":1}]}",
+      "description": "A size of zero still adds its occurrences to the order total, which changes the mean.",
+      "testCriteria": "The orders must count in the denominator even when the item count is zero.",
+      "patterns": [
+        "weighted-mean",
+        "zero-weight"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One compressed row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Size",
+      "derivationTrace": "Requirement: the smallest input is one row.",
+      "inputExample": "{\"Orders\":[{\"item_count\":5,\"order_occurrences\":3}]}",
+      "description": "With one row, the weighted mean equals its item count.",
+      "testCriteria": "The output must equal the single item count, rounded to two decimals.",
+      "patterns": [
+        "weighted-mean",
+        "single-row"
+      ]
+    },
+    {
+      "id": "str-weight",
+      "title": "Heavy row dominates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Weights",
+      "derivationTrace": "Strategy: the weighted sum and the total order count are both needed, so the plain row average is the wrong answer to avoid.",
+      "inputExample": "{\"Orders\":[{\"item_count\":2,\"order_occurrences\":10},{\"item_count\":7,\"order_occurrences\":1}]}",
+      "description": "A plain average of the two sizes would be far from the weighted one, since the first size occurs ten times.",
+      "testCriteria": "The result must weight each size by its occurrences rather than averaging the rows.",
+      "patterns": [
+        "weighted-mean",
+        "weight-by-count"
+      ]
+    },
+    {
+      "id": "str-round",
+      "title": "Rounding to two decimals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: the division must happen after the sums, and rounding is the last step.",
+      "inputExample": "{\"Orders\":[{\"item_count\":1,\"order_occurrences\":3},{\"item_count\":2,\"order_occurrences\":3},{\"item_count\":2,\"order_occurrences\":1}]}",
+      "description": "The quotient does not divide evenly, so the rounding step decides the displayed value.",
+      "testCriteria": "The result must be rounded to two decimal places in the same way as the SQL and Python steps.",
+      "patterns": [
+        "weighted-mean",
+        "rounding"
+      ]
+    }
+  ]
+}

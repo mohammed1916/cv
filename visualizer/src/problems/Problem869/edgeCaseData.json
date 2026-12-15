@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem869",
+  "number": "869",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit-count signature comparison",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Digit counts",
+    "Leading zero",
+    "Single digit",
+    "Large input"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "Single digit power",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: a one-digit number that is a power of two is accepted",
+      "inputExample": "{\"n\":8}",
+      "description": "A single digit already forms a power of two.",
+      "testCriteria": "The check reports that the digits can form a power of two.",
+      "patterns": [
+        "single-digit"
+      ]
+    },
+    {
+      "id": "strat-leading-zero",
+      "title": "Zero cannot lead",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading zero",
+      "derivationTrace": "A rearrangement starting with zero is not a valid number",
+      "inputExample": "{\"n\":10}",
+      "description": "The digits could only form a power of two if a zero were placed first.",
+      "testCriteria": "The check does not accept a match that works only with a leading zero.",
+      "patterns": [
+        "leading-zero-guard"
+      ]
+    },
+    {
+      "id": "strat-digit-signature",
+      "title": "Compare digit counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit counts",
+      "derivationTrace": "Matching digit multisets are checked against each power of two",
+      "inputExample": "{\"n\":46}",
+      "description": "Some powers of two share a digit multiset with the input.",
+      "testCriteria": "The check compares digit counts rather than enumerating every permutation, and reports a match when one exists.",
+      "patterns": [
+        "digit-signature",
+        "multiset-compare"
+      ]
+    },
+    {
+      "id": "req-large-zeros",
+      "title": "Large value with many zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large input",
+      "derivationTrace": "Requirement: large inputs must run without overflow or excess work",
+      "inputExample": "{\"n\":1000000000}",
+      "description": "A big number whose digits are mostly zeros.",
+      "testCriteria": "The check finishes and returns a definite answer for the large input.",
+      "patterns": [
+        "large-input"
+      ]
+    }
+  ]
+}

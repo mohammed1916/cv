@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3822",
+  "number": "3822",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track orders by id and filter active orders at query time",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty level",
+    "Cancelled order",
+    "Price change",
+    "Side split"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-level",
+      "title": "Query a price with no orders",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty level",
+      "derivationTrace": "Requirement: an empty result is a valid answer",
+      "inputExample": "{\"ops\":[[\"getOrdersAtPrice\",\"buy\",5]]}",
+      "description": "No order has been added, so the level is empty.",
+      "testCriteria": "The answer must be an empty list.",
+      "patterns": [
+        "empty-result"
+      ]
+    },
+    {
+      "id": "strategy-cancel-hides",
+      "title": "Cancelled order leaves the query result",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cancelled order",
+      "derivationTrace": "Strategy: cancellation marks the order inactive instead of deleting it",
+      "inputExample": "{\"ops\":[[\"addOrder\",1,\"buy\",5],[\"addOrder\",2,\"buy\",5],[\"cancelOrder\",1],[\"getOrdersAtPrice\",\"buy\",5]]}",
+      "description": "One of two orders at the same level is cancelled before the query.",
+      "testCriteria": "The cancelled order must not appear, while the active order still does.",
+      "patterns": [
+        "soft-delete",
+        "filter-on-query"
+      ]
+    },
+    {
+      "id": "strategy-modify-moves",
+      "title": "Price change moves an order between levels",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Price change",
+      "derivationTrace": "Strategy: modifyOrder rewrites the stored price of an active order",
+      "inputExample": "{\"ops\":[[\"addOrder\",3,\"sell\",7],[\"modifyOrder\",3,9],[\"getOrdersAtPrice\",\"sell\",7],[\"getOrdersAtPrice\",\"sell\",9]]}",
+      "description": "The order leaves one price level and enters another.",
+      "testCriteria": "The old level must become empty and the new level must include the order.",
+      "patterns": [
+        "state-update"
+      ]
+    },
+    {
+      "id": "strategy-side-split",
+      "title": "Same price on opposite sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Side split",
+      "derivationTrace": "Strategy: the filter checks side and price together",
+      "inputExample": "{\"ops\":[[\"addOrder\",4,\"buy\",6],[\"addOrder\",5,\"sell\",6],[\"getOrdersAtPrice\",\"buy\",6]]}",
+      "description": "Two orders share a price but belong to opposite sides.",
+      "testCriteria": "The query must return only the requested side.",
+      "patterns": [
+        "multi-key-filter"
+      ]
+    }
+  ]
+}

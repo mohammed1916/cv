@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem678",
+  "number": "678",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Range of open brackets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Only wildcards",
+    "Too many opens",
+    "Star closes",
+    "Close before open"
+  ],
+  "cases": [
+    {
+      "id": "req-stars",
+      "title": "Wildcards alone can be empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Only wildcards",
+      "derivationTrace": "Requirement: each star may become an empty string",
+      "inputExample": "\"***\"",
+      "description": "Choosing empty for every star gives a valid empty sequence.",
+      "testCriteria": "The solver answers true.",
+      "patterns": [
+        "open-count-range"
+      ]
+    },
+    {
+      "id": "req-opens",
+      "title": "Too few stars cannot close enough brackets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too many opens",
+      "derivationTrace": "Requirement: each star can close at most one open bracket",
+      "inputExample": "\"((((*\"",
+      "description": "Four opens need four closings, but the single star can close only one.",
+      "testCriteria": "The solver answers false.",
+      "patterns": [
+        "open-count-range",
+        "balance-bounds"
+      ]
+    },
+    {
+      "id": "str-star-closes",
+      "title": "A star closes the bracket it follows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star closes",
+      "derivationTrace": "Strategy: the star can act as a closing bracket and the lower bound must stay at zero or above",
+      "inputExample": "\"(*)\"",
+      "description": "The open bracket is matched by the closing bracket, and the star can stay empty.",
+      "testCriteria": "The solver answers true.",
+      "patterns": [
+        "open-count-range",
+        "balance-bounds"
+      ]
+    },
+    {
+      "id": "str-order",
+      "title": "A close before any open is a failure",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Close before open",
+      "derivationTrace": "Strategy: the range of possible open counts must not allow a negative count, so order matters",
+      "inputExample": "\")*(\"",
+      "description": "The leading closing bracket has no open to match, and the trailing open cannot be closed by the star.",
+      "testCriteria": "The solver answers false.",
+      "patterns": [
+        "open-count-range",
+        "balance-bounds"
+      ]
+    }
+  ]
+}

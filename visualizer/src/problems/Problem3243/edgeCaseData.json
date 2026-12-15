@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3243",
+  "number": "3243",
+  "approaches": [
+    { "id": "main", "name": "Breadth-first search after each road", "isMain": true }
+  ],
+  "tags": ["Direct Shortcut", "No Improvement", "Stacked Roads", "Last City"],
+  "cases": [
+    {
+      "id": "strat-direct-shortcut",
+      "title": "A road from the start to the last city",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Direct Shortcut",
+      "derivationTrace": "Strategy: a road from city zero to city n minus one gives distance one, so the BFS must find it at once",
+      "inputExample": "{\"n\":4,\"queries\":[[0,3]]}",
+      "description": "The first added road connects the endpoints directly, which should collapse the path to one step.",
+      "testCriteria": "The answer after the single query must be one.",
+      "patterns": ["bfs-after-update", "shortcut"]
+    },
+    {
+      "id": "strat-no-improvement",
+      "title": "A road that does not shorten the path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Improvement",
+      "derivationTrace": "Strategy: a new road that spans a short distance on the chain may leave the shortest path unchanged",
+      "inputExample": "{\"n\":5,\"queries\":[[0,2],[1,3]]}",
+      "description": "The second road starts at city one, which the shortest path reaches only after its first step, so the best distance to the last city does not drop.",
+      "testCriteria": "Each answer must be the BFS distance on the current graph, even when it does not change.",
+      "patterns": ["bfs-after-update", "monotone-answers"]
+    },
+    {
+      "id": "strat-stacked",
+      "title": "Several roads that stack into a longer shortcut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stacked Roads",
+      "derivationTrace": "Strategy: each new road can start from a city reached by an earlier road, so the answers must follow the whole chain of updates",
+      "inputExample": "{\"n\":6,\"queries\":[[0,2],[2,4],[3,5]]}",
+      "description": "Three roads chain together, and each query must include the effect of all earlier roads.",
+      "testCriteria": "The final answer must reflect the whole chain of roads, not only the latest one.",
+      "patterns": ["bfs-after-update", "stacked-updates"]
+    },
+    {
+      "id": "req-smallest-n",
+      "title": "The smallest city count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last City",
+      "derivationTrace": "Requirement: n is at least three, and the roads must not repeat the chain edge from u to u plus one",
+      "inputExample": "{\"n\":3,\"queries\":[[0,2]]}",
+      "description": "With three cities, the only allowed extra road is the shortcut from city zero to city two.",
+      "testCriteria": "The answer must be one after the shortcut.",
+      "patterns": ["bfs-after-update", "bound-check"]
+    }
+  ]
+}

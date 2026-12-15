@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1898",
+  "number": "1898",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on removable count with subsequence check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Monotone Check",
+    "Zero Removable",
+    "Repeated Letters"
+  ],
+  "cases": [
+    {
+      "id": "strat-binary-removal",
+      "title": "Search the count of removals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Monotone Check",
+      "derivationTrace": "Strategy: the feasibility of removing k positions is monotone, so binary search applies",
+      "inputExample": "{\"s\":\"abcacb\",\"p\":\"ab\",\"removable\":[3,1,0,2]}",
+      "description": "The visual crosses out the first k removable positions and runs a two-pointer subsequence check. The search narrows toward the largest feasible count.",
+      "testCriteria": "The solver must return the largest feasible count, and removing a larger count must never be accepted when a smaller one fails.",
+      "patterns": [
+        "binary-search-answer",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-no-subsequence",
+      "title": "The pattern is not a subsequence at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Removable",
+      "derivationTrace": "Requirement: if p is not a subsequence even with no removals, the answer is zero",
+      "inputExample": "{\"s\":\"xyz\",\"p\":\"zx\",\"removable\":[0]}",
+      "description": "The visual shows the subsequence check failing before any removal is applied.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "impossible-target"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "Single letter pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Letters",
+      "derivationTrace": "Requirement: repeated letters in s require the check to choose which occurrence to keep",
+      "inputExample": "{\"s\":\"aaaa\",\"p\":\"a\",\"removable\":[0,1,2]}",
+      "description": "Repeated letters make many removals possible while keeping one match. The visual should show the removal boundary moving through identical characters.",
+      "testCriteria": "The answer must respect the leftmost removals and still keep one matching letter.",
+      "patterns": [
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-all-removable",
+      "title": "Every removal is allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Removable",
+      "derivationTrace": "Requirement: when the pattern is unaffected by all removals, the maximum equals the number of removable positions",
+      "inputExample": "{\"s\":\"abcde\",\"p\":\"ace\",\"removable\":[1,3]}",
+      "description": "If the removed positions do not hit the matched letters, the full removable set can be used.",
+      "testCriteria": "The answer must equal the size of the removable list.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1291",
+  "number": "1291",
+  "approaches": [
+    { "id": "main", "name": "Enumerate sequential windows", "isMain": true }
+  ],
+  "tags": ["Empty result", "Digit count", "Single value", "Range edges"],
+  "cases": [
+    {
+      "id": "req-empty-range",
+      "title": "A range with no sequential digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty result",
+      "derivationTrace": "Requirement: the range may contain no qualifying number, and the answer must then be empty",
+      "inputExample": "{\"low\":10,\"high\":11}",
+      "description": "Both values in this two-number range have digits that do not step up by one, so every candidate is rejected.",
+      "testCriteria": "Every candidate is skipped and the final answer is an empty list.",
+      "patterns": ["digit-run-enumeration", "range-filter"]
+    },
+    {
+      "id": "req-digit-boundary",
+      "title": "The range crosses a digit-count boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digit count",
+      "derivationTrace": "Requirement: low and high can have different digit counts, so several lengths must be tried",
+      "inputExample": "{\"low\":98,\"high\":123}",
+      "description": "The range starts with two digits and ends with three, so the search has to move from length two to length three.",
+      "testCriteria": "The length loop starts at the digit count of low and continues to the digit count of high, and the answer can hold numbers of different lengths.",
+      "patterns": ["digit-run-enumeration", "digit-length-loop"]
+    },
+    {
+      "id": "req-single-value",
+      "title": "A range holding one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: low may equal high, so the range can hold exactly one candidate",
+      "inputExample": "{\"low\":3456,\"high\":3456}",
+      "description": "The only value in the range is itself a run of consecutive digits, so it must be kept.",
+      "testCriteria": "Exactly one candidate lands inside the range and is kept, and no other value is added.",
+      "patterns": ["range-filter", "bound-check"]
+    },
+    {
+      "id": "strat-upper-bound",
+      "title": "A candidate equal to high is kept",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range edges",
+      "derivationTrace": "Strategy: each built value is compared with both bounds, and the high bound is inclusive",
+      "inputExample": "{\"low\":1000,\"high\":1234}",
+      "description": "The value 1234 is exactly the high bound and has consecutive digits, so the inclusive comparison decides whether it appears.",
+      "testCriteria": "The candidate equal to high is kept, and candidates above high are marked as skipped.",
+      "patterns": ["bound-check", "range-filter"]
+    },
+    {
+      "id": "strat-start-too-high",
+      "title": "Runs that start too low are all rejected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit count",
+      "derivationTrace": "Strategy: for a fixed length, runs start at small digits, so a range of large numbers may reject every run of that length",
+      "inputExample": "{\"low\":70000,\"high\":89000}",
+      "description": "Five-digit runs start at 1 through 5, and all of them are below the range, so the whole length is skipped by the bound check.",
+      "testCriteria": "Every five-digit candidate is marked below the range, and the answer stays empty.",
+      "patterns": ["digit-run-enumeration", "bound-check"]
+    }
+  ]
+}

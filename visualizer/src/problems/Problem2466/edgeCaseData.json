@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2466",
+  "number": "2466",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Length DP that adds zero or one blocks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single length",
+    "Equal blocks",
+    "Range"
+  ],
+  "cases": [
+    {
+      "id": "req-single-length",
+      "title": "Low equals high",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single length",
+      "derivationTrace": "Requirement: when low and high are equal, only one length is counted",
+      "inputExample": "{\"low\":3,\"high\":3,\"zero\":1,\"one\":1}",
+      "description": "Only strings of length three count; the DP should sum just that length.",
+      "testCriteria": "The solver must not add extra lengths.",
+      "patterns": [
+        "length-dp",
+        "range-sum"
+      ]
+    },
+    {
+      "id": "req-equal-blocks",
+      "title": "Equal block sizes double the paths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal blocks",
+      "derivationTrace": "Requirement: when zero and one are equal, the two append choices can produce equal counts",
+      "inputExample": "{\"low\":2,\"high\":4,\"zero\":2,\"one\":2}",
+      "description": "Both block types have the same length, so counts for each length mirror one another.",
+      "testCriteria": "The count must include both block choices at each length.",
+      "patterns": [
+        "length-dp",
+        "block-choice"
+      ]
+    },
+    {
+      "id": "strat-range-count",
+      "title": "Summing a range of lengths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range",
+      "derivationTrace": "Strategy: the answer is the sum of DP values from low to high",
+      "inputExample": "{\"low\":1,\"high\":5,\"zero\":2,\"one\":3}",
+      "description": "Several lengths are counted; the test confirms each length is added once.",
+      "testCriteria": "The total must be the sum over the requested lengths.",
+      "patterns": [
+        "length-dp",
+        "range-sum"
+      ]
+    }
+  ]
+}

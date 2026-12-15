@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3143",
+  "number": "3143",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Ring-by-ring distinct letters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single point",
+    "Clashing letters",
+    "Ring group",
+    "Stop early"
+  ],
+  "cases": [
+    {
+      "id": "req-single-point",
+      "title": "One point",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single point",
+      "derivationTrace": "Requirement: points can list one pair",
+      "inputExample": "{\"points\":[[0,0]],\"s\":\"a\"}",
+      "description": "The single point lies at distance zero and its letter is distinct, so it counts.",
+      "testCriteria": "The answer should be one.",
+      "patterns": [
+        "ring-expansion"
+      ]
+    },
+    {
+      "id": "req-clashing-letters",
+      "title": "Same letter on one ring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Clashing letters",
+      "derivationTrace": "Requirement: letters inside the square must be distinct",
+      "inputExample": "{\"points\":[[1,0],[0,1]],\"s\":\"aa\"}",
+      "description": "Both points sit on the same ring and share a letter, so the ring cannot be added.",
+      "testCriteria": "The answer should be zero.",
+      "patterns": [
+        "ring-expansion",
+        "letter-clash"
+      ]
+    },
+    {
+      "id": "req-ring-group",
+      "title": "Several points on one ring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ring group",
+      "derivationTrace": "Requirement: points at equal distance are added together or not at all",
+      "inputExample": "{\"points\":[[1,0],[0,-1],[1,1]],\"s\":\"abc\"}",
+      "description": "All three points share distance one, and their letters are distinct.",
+      "testCriteria": "The ring should be added as a group.",
+      "patterns": [
+        "ring-expansion"
+      ]
+    },
+    {
+      "id": "strat-stop-early",
+      "title": "Stop at the first clashing ring",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stop early",
+      "derivationTrace": "Strategy: once a ring clashes, later rings are not checked",
+      "inputExample": "{\"points\":[[3,0],[1,0],[0,2]],\"s\":\"abb\"}",
+      "description": "The third ring repeats a letter, so the scan stops after the second ring.",
+      "testCriteria": "The trace should show the scan stopping at the clashing ring.",
+      "patterns": [
+        "ring-expansion",
+        "early-exit"
+      ]
+    }
+  ]
+}

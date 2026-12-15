@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3156",
+  "number": "3156",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Merge overlapping intervals per employee",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Touching Intervals",
+    "Single Task",
+    "Peak Overlap"
+  ],
+  "cases": [
+    {
+      "id": "req-touch",
+      "title": "Tasks that touch but do not overlap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching Intervals",
+      "derivationTrace": "Requirement: intervals are half-open, so one ending where the next starts does not overlap",
+      "inputExample": "{\"Tasks\":[{\"task_id\":1,\"employee_id\":7,\"start_time\":0,\"end_time\":60},{\"task_id\":2,\"employee_id\":7,\"start_time\":60,\"end_time\":120}]}",
+      "description": "The boundary value decides whether the time is counted twice.",
+      "testCriteria": "Merged duration must equal the total without double counting, and the shared instant must not count as overlap.",
+      "patterns": [
+        "interval-merge",
+        "half-open"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Employee with one task",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Task",
+      "derivationTrace": "Requirement: a single interval merges to itself",
+      "inputExample": "{\"Tasks\":[{\"task_id\":3,\"employee_id\":4,\"start_time\":100,\"end_time\":250}]}",
+      "description": "The minimal group checks the merge state when no neighbour exists.",
+      "testCriteria": "The duration is the interval length and peak concurrency is one.",
+      "patterns": [
+        "interval-merge",
+        "single-group"
+      ]
+    },
+    {
+      "id": "main-nested",
+      "title": "A task nested inside another",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Peak Overlap",
+      "derivationTrace": "Strategy: nested intervals do not extend the merged span but do add concurrency",
+      "inputExample": "{\"Tasks\":[{\"task_id\":5,\"employee_id\":2,\"start_time\":0,\"end_time\":300},{\"task_id\":6,\"employee_id\":2,\"start_time\":100,\"end_time\":150}]}",
+      "description": "The inner task adds no merged time but raises the number of concurrent tasks.",
+      "testCriteria": "Merged time must not double count the inner task, and the peak must show two tasks.",
+      "patterns": [
+        "interval-merge",
+        "nested-intervals"
+      ]
+    },
+    {
+      "id": "main-chain",
+      "title": "A chain of overlapping tasks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Peak Overlap",
+      "derivationTrace": "Strategy: each sweep event updates the running count, so chained overlaps raise the peak step by step",
+      "inputExample": "{\"Tasks\":[{\"task_id\":8,\"employee_id\":9,\"start_time\":0,\"end_time\":50},{\"task_id\":9,\"employee_id\":9,\"start_time\":40,\"end_time\":90},{\"task_id\":10,\"employee_id\":9,\"start_time\":80,\"end_time\":120}]}",
+      "description": "Three tasks overlap in pairs but not all at once, so the peak is not the total number of tasks.",
+      "testCriteria": "The peak must be the most tasks running at one moment, not the count of tasks.",
+      "patterns": [
+        "sweep-events",
+        "peak-overlap"
+      ]
+    }
+  ]
+}

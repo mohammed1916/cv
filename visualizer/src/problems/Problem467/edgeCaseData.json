@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem467",
+  "number": "467",
+  "approaches": [
+    { "id": "main", "name": "Best run per ending letter", "isMain": true }
+  ],
+  "tags": ["Single", "Wrap", "Repeats", "Restart"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One letter gives one substring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the string can have length one, and its only substring is that letter",
+      "inputExample": "a",
+      "description": "The only substring is a single letter that is part of the wraparound base.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["best-run-per-letter"]
+    },
+    {
+      "id": "req-wrap",
+      "title": "The wrap from z to a counts as a consecutive step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap",
+      "derivationTrace": "Requirement: the base string runs a to z and then repeats, so z followed by a is a valid consecutive pair",
+      "inputExample": "zab",
+      "description": "Each single letter, the pairs za and ab, and the whole string zab all appear in the wraparound base, giving six distinct substrings.",
+      "testCriteria": "The answer is 6.",
+      "patterns": ["best-run-per-letter", "wrap-consecutive"]
+    },
+    {
+      "id": "req-repeats",
+      "title": "Repeated letters are counted once per distinct substring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: substrings are counted as distinct strings, so a repeated letter run must not be counted once per position",
+      "inputExample": "aaa",
+      "description": "The distinct substrings are a, aa and aaa.",
+      "testCriteria": "The answer is 3.",
+      "patterns": ["best-run-per-letter"]
+    },
+    {
+      "id": "str-restart",
+      "title": "A break in the run restarts the count for that letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Restart",
+      "derivationTrace": "Strategy: each ending letter keeps its longest run, so a run broken by a non-consecutive letter must start over",
+      "inputExample": "abcdba",
+      "description": "The run abcd gives the longest runs ending in a, b, c and d, but the later b and a start new runs, so the best run ending in b stays at two.",
+      "testCriteria": "The answer is 10, which is the sum of the best runs for a, b, c and d.",
+      "patterns": ["best-run-per-letter", "wrap-consecutive"]
+    }
+  ]
+}

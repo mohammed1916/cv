@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem66",
+  "number": "66",
+  "approaches": [
+    { "id": "main", "name": "Carry from the right", "isMain": true }
+  ],
+  "tags": ["All Nines", "Single Zero", "Carry Stops", "No Carry"],
+  "cases": [
+    {
+      "id": "req-all-nines",
+      "title": "Every digit is 9",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Nines",
+      "derivationTrace": "Requirement: the carry can pass through every digit, so the result gains a new leading digit",
+      "inputExample": "[9, 9, 9]",
+      "description": "Each 9 becomes 0 and passes the carry left, and nothing absorbs it, so a leading 1 must be added.",
+      "testCriteria": "The output has one more digit than the input, and its first digit is 1.",
+      "patterns": ["carry-from-right", "trailing-nines"]
+    },
+    {
+      "id": "req-single-zero",
+      "title": "The smallest number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Zero",
+      "derivationTrace": "Requirement: the input can be the single digit 0, which has no leading-zero problem",
+      "inputExample": "[0]",
+      "description": "The only digit is below 9, so it absorbs the +1 and the scan stops at once.",
+      "testCriteria": "The output is [1].",
+      "patterns": ["carry-from-right"]
+    },
+    {
+      "id": "strat-carry-stops",
+      "title": "A carry that stops at a middle digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry Stops",
+      "derivationTrace": "Scanning from the right, the first digit below 9 takes the +1, and every digit to its right becomes 0",
+      "inputExample": "[1, 2, 9]",
+      "description": "The trailing 9 turns to 0 and the carry stops at the 2, so the length must not change.",
+      "testCriteria": "The output has the same length as the input, with the 9 turned to 0 and the 2 turned to 3.",
+      "patterns": ["carry-from-right", "trailing-nines"]
+    },
+    {
+      "id": "strat-no-carry",
+      "title": "The last digit absorbs the one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Carry",
+      "derivationTrace": "If the last digit is below 9, the scan stops at once and no other digit changes",
+      "inputExample": "[4, 3, 2, 1]",
+      "description": "Only the last digit changes, and no carry is generated.",
+      "testCriteria": "Only the final digit changes, and the length is unchanged.",
+      "patterns": ["carry-from-right"]
+    }
+  ]
+}

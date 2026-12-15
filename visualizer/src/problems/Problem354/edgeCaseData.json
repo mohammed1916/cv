@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem354",
+  "number": "354",
+  "approaches": [
+    { "id": "main", "name": "Sort and longest increasing subsequence", "isMain": true }
+  ],
+  "tags": ["Equal widths", "Equal heights", "Chain", "Sort order"],
+  "cases": [
+    {
+      "id": "req-equal-widths",
+      "title": "Envelopes with the same width cannot nest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal widths",
+      "derivationTrace": "Requirement: an envelope fits only when both width and height are strictly smaller",
+      "inputExample": "[[2,3],[2,5],[2,4]]",
+      "description": "All three envelopes share width two, so none can sit inside another even though their heights differ.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["sort-then-lis", "strict-chain"]
+    },
+    {
+      "id": "req-equal-heights",
+      "title": "Envelopes with the same height cannot nest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal heights",
+      "derivationTrace": "Requirement: strictness applies to height as well, so equal heights break a chain",
+      "inputExample": "[[1,1],[2,1],[3,1]]",
+      "description": "The widths increase but every height is one. No envelope can fit inside the next one.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["strict-chain"]
+    },
+    {
+      "id": "req-long-chain",
+      "title": "A chain must skip envelopes that do not fit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chain",
+      "derivationTrace": "Requirement: the answer is the longest sequence where each envelope is strictly smaller in both dimensions",
+      "inputExample": "[[4,5],[4,6],[6,7],[2,3],[1,1]]",
+      "description": "Several envelopes sit in the way. The chain 1 by 1, 2 by 3, 4 by 5, 6 by 7 is the longest. The envelopes 4 by 5 and 4 by 6 share a width, so only one of them can join a chain.",
+      "testCriteria": "The answer is 4.",
+      "patterns": ["sort-then-lis", "strict-chain"]
+    },
+    {
+      "id": "strat-sort-tiebreak",
+      "title": "Sorting by descending height stops equal widths from chaining",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sort order",
+      "derivationTrace": "Strategy: sort width ascending and height descending, so equal widths cannot form an increasing height run",
+      "inputExample": "[[5,4],[6,4],[6,7],[2,3]]",
+      "description": "Two envelopes have width six. Without the descending tie-break, heights four and seven would look like a chain.",
+      "testCriteria": "The answer is 3: the chain 2 by 3, 5 by 4, 6 by 7.",
+      "patterns": ["sort-then-lis", "tails-binary-search"]
+    }
+  ]
+}

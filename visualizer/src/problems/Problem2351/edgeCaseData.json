@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2351",
+  "number": "2351",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Set of letters seen so far",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Early repeat",
+    "Late repeat",
+    "Earliest second copy",
+    "Minimum size"
+  ],
+  "cases": [
+    {
+      "id": "str-earliest-second",
+      "title": "The earliest second copy wins, not the earliest first letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Earliest second copy",
+      "derivationTrace": "Strategy: the first letter found already in the set is the one whose second copy comes first",
+      "inputExample": "{\"s\":\"abba\"}",
+      "description": "Original case: a is seen first, but b completes its second copy sooner.",
+      "testCriteria": "The answer must be the letter whose second copy appears first, not the letter with the earliest first copy.",
+      "patterns": [
+        "sliding-set-scan",
+        "first-repeat"
+      ]
+    },
+    {
+      "id": "req-min-size",
+      "title": "The shortest allowed string has one repeat",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: the string has at least two letters, so a repeat is the only possibility",
+      "inputExample": "{\"s\":\"aa\"}",
+      "description": "Original case: two identical letters.",
+      "testCriteria": "The solver must return the repeated letter.",
+      "patterns": [
+        "first-repeat"
+      ]
+    },
+    {
+      "id": "str-late-repeat",
+      "title": "A repeat that appears late in the string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late repeat",
+      "derivationTrace": "Strategy: the scan keeps going until the first duplicate is reached, even after many distinct letters",
+      "inputExample": "{\"s\":\"pqrsptq\"}",
+      "description": "Original case: p repeats at index 4 and q repeats at index 6.",
+      "testCriteria": "The answer must be the letter whose repeat comes first, which is not the letter repeated last.",
+      "patterns": [
+        "sliding-set-scan",
+        "first-repeat"
+      ]
+    },
+    {
+      "id": "req-all-same",
+      "title": "Every letter is the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Early repeat",
+      "derivationTrace": "Requirement: the string may consist of one letter repeated",
+      "inputExample": "{\"s\":\"mmmmm\"}",
+      "description": "Original case: the repeat is found at the second position.",
+      "testCriteria": "The solver must return the repeated letter, found at the second position.",
+      "patterns": [
+        "first-repeat"
+      ]
+    }
+  ]
+}

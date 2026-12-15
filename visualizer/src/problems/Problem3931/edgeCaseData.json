@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3931",
+  "number": "3931",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan adjacent digit pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shortest Input",
+    "Repeats",
+    "Mixed Digits"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Shortest legal string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shortest Input",
+      "derivationTrace": "Requirement: at least two digits, so there is at least one adjacent pair",
+      "inputExample": "10",
+      "description": "The only adjacent pair is one step, which checks that the scan handles a single comparison.",
+      "testCriteria": "The result must come from exactly one pair.",
+      "patterns": [
+        "adjacent-pairs"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Equal neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: repeated digits produce zero differences",
+      "inputExample": "0000",
+      "description": "Every adjacent difference is zero, so the check must not flag equal neighbours as different.",
+      "testCriteria": "The solver must treat equal neighbours consistently.",
+      "patterns": [
+        "adjacent-pairs"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Alternating large gaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Digits",
+      "derivationTrace": "Strategy: the scan compares each digit with the one after it",
+      "inputExample": "9090",
+      "description": "The scan must compare every neighbouring pair, including large jumps in both directions.",
+      "testCriteria": "Each pair must be checked, with the result based on the pair rule rather than the first pair.",
+      "patterns": [
+        "adjacent-pairs",
+        "linear-scan"
+      ]
+    }
+  ]
+}

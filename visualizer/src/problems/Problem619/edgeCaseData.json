@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem619",
+  "number": "619",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count groups then take maximum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Singleton",
+    "Duplicates",
+    "Empty result",
+    "Maximum"
+  ],
+  "cases": [
+    {
+      "id": "req-all-duplicated",
+      "title": "Every value repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty result",
+      "derivationTrace": "Requirement: with no singleton, the output must still be one row",
+      "inputExample": "{\"number\":[{\"num\":5},{\"num\":5}]}",
+      "description": "No value occurs exactly once.",
+      "testCriteria": "A single row with a null result, not an empty result set.",
+      "patterns": [
+        "null-when-none"
+      ]
+    },
+    {
+      "id": "strat-large-duplicate",
+      "title": "Largest value is ineligible",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Groups are counted before the maximum is chosen",
+      "inputExample": "{\"number\":[{\"num\":1000},{\"num\":1000},{\"num\":7},{\"num\":2}]}",
+      "description": "The largest value occurs twice, so it must be skipped even though it is biggest.",
+      "testCriteria": "The answer is the largest value that occurs exactly once, not the largest value overall.",
+      "patterns": [
+        "count-then-max",
+        "group-counts"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "One row, negative value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum",
+      "derivationTrace": "Requirement: a single value that occurs once is the answer",
+      "inputExample": "{\"number\":[{\"num\":-4}]}",
+      "description": "The only row is a negative value.",
+      "testCriteria": "The negative value is returned as the answer.",
+      "patterns": [
+        "single-row"
+      ]
+    }
+  ]
+}

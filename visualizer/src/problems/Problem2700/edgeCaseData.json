@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2700",
+  "number": "2700",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive pairwise walk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Nested array",
+    "Null vs zero",
+    "Array vs object",
+    "Equal"
+  ],
+  "cases": [
+    {
+      "id": "req-nested-array",
+      "title": "Difference inside an array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested array",
+      "derivationTrace": "Requirement: differences can sit deep inside arrays and objects",
+      "inputExample": "{\"obj1\":{\"a\":1,\"b\":{\"c\":[1,2]}},\"obj2\":{\"a\":1,\"b\":{\"c\":[1,3]}}}",
+      "description": "Only one value inside a nested array differs, and the report must point to that position.",
+      "testCriteria": "The reported difference names the nested path and the two values at it.",
+      "patterns": [
+        "recursive-diff"
+      ]
+    },
+    {
+      "id": "req-null-zero",
+      "title": "Null is not zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null vs zero",
+      "derivationTrace": "Requirement: null and 0 are different values, and a key present in only one object is a difference",
+      "inputExample": "{\"obj1\":{\"x\":null},\"obj2\":{\"x\":0,\"y\":1}}",
+      "description": "null and 0 compare as different, and y exists only on the second side.",
+      "testCriteria": "Both differences are reported: x changes from null to 0, and y is added.",
+      "patterns": [
+        "recursive-diff",
+        "type-mismatch"
+      ]
+    },
+    {
+      "id": "strat-type",
+      "title": "Array and object with the same keys",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Array vs object",
+      "derivationTrace": "Strategy: compare kinds before comparing contents so that matching keys do not hide a type change",
+      "inputExample": "{\"obj1\":[1,2,3],\"obj2\":{\"0\":1}}",
+      "description": "Both sides have the key 0, but one is an array and the other is an object, so the walk must not treat them as the same kind.",
+      "testCriteria": "The trace shows the kind mismatch rather than a key-by-key match.",
+      "patterns": [
+        "recursive-diff",
+        "type-mismatch"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Deep equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal",
+      "derivationTrace": "Requirement: deeply equal input should produce no difference",
+      "inputExample": "{\"obj1\":{\"k\":[{\"v\":1}]},\"obj2\":{\"k\":[{\"v\":1}]}}",
+      "description": "Every nested value matches, so the difference result should be empty.",
+      "testCriteria": "No difference is reported and the walk visits each nested value once.",
+      "patterns": [
+        "recursive-diff",
+        "no-op-case"
+      ]
+    }
+  ]
+}

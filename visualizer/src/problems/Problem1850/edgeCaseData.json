@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1850",
+  "number": "1850",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Next arrangement, then nearest-digit swaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Greedy",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-repeats",
+      "title": "Repeated digits do not create extra targets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: num may contain repeated digits, so the nearest matching digit may be ambiguous",
+      "inputExample": "{\"num\":\"1002\",\"k\":1}",
+      "description": "Two zeros in the number. The solver must pick the nearest matching zero, not a later one.",
+      "testCriteria": "The swap count matches the nearest-digit rule for each position; repeated digits are not double counted.",
+      "patterns": [
+        "next-permutation",
+        "duplicate-values"
+      ]
+    },
+    {
+      "id": "req-bound",
+      "title": "Smallest valid k with a single step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: k starts at 1, so the first next arrangement is the smallest allowed case",
+      "inputExample": "{\"num\":\"1342\",\"k\":1}",
+      "description": "The shortest path through the algorithm: one advance, then the swap count.",
+      "testCriteria": "The trace shows exactly one advance frame before the swap phase.",
+      "patterns": [
+        "next-permutation",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "strat-greedy",
+      "title": "Nearest digit beats a farther equal digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy",
+      "derivationTrace": "Strategy: for each position, move the nearest equal digit forward, which the greedy step relies on",
+      "inputExample": "{\"num\":\"5201\",\"k\":2}",
+      "description": "A digit appears several places later. Moving the nearest copy first avoids extra swaps.",
+      "testCriteria": "Each position uses the closest matching digit at or after it; the total equals the sum of those distances.",
+      "patterns": [
+        "greedy-choice",
+        "adjacent-swaps"
+      ]
+    },
+    {
+      "id": "strat-reject",
+      "title": "Too few arrangements are rejected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the parser probes k steps ahead, so a descending number has no further arrangement",
+      "inputExample": "{\"num\":\"21\",\"k\":1}",
+      "description": "The number is already the largest arrangement of its digits, so there is nothing above it.",
+      "testCriteria": "The solver reports an error about too few arrangements instead of returning a number.",
+      "patterns": [
+        "next-permutation",
+        "input-validation"
+      ]
+    }
+  ]
+}

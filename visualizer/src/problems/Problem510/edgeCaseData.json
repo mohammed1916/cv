@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem510",
+  "number": "510",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Successor from right subtree or ancestor climb",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "BST",
+    "Parent Pointer",
+    "Successor",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "strat-right-subtree",
+      "title": "Successor is the leftmost node of the right subtree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tree",
+      "derivationTrace": "Strategy: if a right subtree exists, descend left inside it",
+      "inputExample": "{\"tree\":[5,3,8,2,4,7,9],\"target\":3}",
+      "description": "Node 3 has a right subtree, and the next larger value is its smallest member.",
+      "testCriteria": "The highlighted successor comes from inside the right subtree, reached by walking left.",
+      "patterns": [
+        "leftmost-of-right"
+      ]
+    },
+    {
+      "id": "strat-climb-left",
+      "title": "Climb to the first ancestor reached from its left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parent Pointer",
+      "derivationTrace": "Strategy: with no right subtree, climb until a left-child link is crossed",
+      "inputExample": "{\"tree\":[5,3,8,2,4,7,9],\"target\":4}",
+      "description": "Node 4 has no right subtree, so its successor is above it.",
+      "testCriteria": "The upward walk stops at the first ancestor reached through a left child.",
+      "patterns": [
+        "parent-climb"
+      ]
+    },
+    {
+      "id": "strat-climb-past-right",
+      "title": "Climb past a right-child ancestor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parent Pointer",
+      "derivationTrace": "Strategy: right-child links are skipped while climbing",
+      "inputExample": "{\"tree\":[4,2,8,1,3,6,9,null,null,5,7],\"target\":7}",
+      "description": "Node 7 is a right child, so the climb must pass through its parent before the successor is found.",
+      "testCriteria": "The visual climbs past the right-child link and selects the ancestor reached from the left.",
+      "patterns": [
+        "parent-climb",
+        "skip-right-links"
+      ]
+    },
+    {
+      "id": "req-maximum",
+      "title": "Maximum has no successor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the largest value has no next larger node",
+      "inputExample": "{\"tree\":[5,3,8,2,4,7,9],\"target\":9}",
+      "description": "Climbing reaches the root without finding a left-child link.",
+      "testCriteria": "The visual reports no successor rather than selecting a node.",
+      "patterns": [
+        "no-successor"
+      ]
+    },
+    {
+      "id": "req-single-node",
+      "title": "Single node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: a lone node has neither a right subtree nor a parent",
+      "inputExample": "{\"tree\":[1],\"target\":1}",
+      "description": "There is nothing to climb to and nothing to descend into.",
+      "testCriteria": "The result is no successor.",
+      "patterns": [
+        "trivial-tree"
+      ]
+    }
+  ]
+}

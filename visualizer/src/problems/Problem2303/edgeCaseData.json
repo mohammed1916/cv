@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2303",
+  "number": "2303",
+  "approaches": [
+    { "id": "main", "name": "Bracket slices summed in order", "isMain": true }
+  ],
+  "tags": ["Zero income", "Exact boundary", "Above top bracket", "Single bracket"],
+  "cases": [
+    {
+      "id": "req-zero-income",
+      "title": "No income means no tax",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero income",
+      "derivationTrace": "Requirement: income can be zero, and every bracket slice is then empty",
+      "inputExample": "{\"brackets\":[[5,20],[10,30]],\"income\":0}",
+      "description": "With nothing earned, no bracket contributes a slice.",
+      "testCriteria": "The trace shows each bracket slice as empty, so no bracket contributes.",
+      "patterns": ["bracket-slices", "boundary-zero"]
+    },
+    {
+      "id": "req-exact-boundary",
+      "title": "Income ends exactly on a bracket's upper bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact boundary",
+      "derivationTrace": "Requirement: each bracket's slice runs up to its upper bound, so income equal to a bound closes that bracket exactly",
+      "inputExample": "{\"brackets\":[[3,50],[7,10]],\"income\":3}",
+      "description": "The income sits exactly on the first bound, so the first bracket is full and the next bracket gets nothing.",
+      "testCriteria": "The trace shows the first slice filled to its full width and the second slice empty.",
+      "patterns": ["bracket-slices", "inclusive-boundary"]
+    },
+    {
+      "id": "strat-slice",
+      "title": "Income spans several brackets",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact boundary",
+      "derivationTrace": "Strategy: each bracket is charged only for the part of income inside its own range, so the slices must be subtracted cumulatively",
+      "inputExample": "{\"brackets\":[[10,40],[30,60]],\"income\":20}",
+      "description": "Income crosses the first bound, so the first bracket is charged up to its bound and the second bracket only for the remainder.",
+      "testCriteria": "The trace shows two slices with the second slice starting at the first upper bound, not at zero.",
+      "patterns": ["bracket-slices", "cumulative-slices"]
+    },
+    {
+      "id": "strat-above-top",
+      "title": "Income above the last upper bound",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Above top bracket",
+      "derivationTrace": "Strategy: the solver accepts income only up to the last upper bound, so the final slice must end exactly at that bound with every earlier bracket full",
+      "inputExample": "{\"brackets\":[[10,40],[30,60]],\"income\":30}",
+      "description": "Income reaches the highest listed bound, so every bracket is filled to its full width and the last slice ends on the boundary.",
+      "testCriteria": "The trace shows both slices at full width and no slice beyond the last upper bound.",
+      "patterns": ["bracket-slices", "full-width-slices"]
+    }
+  ]
+}

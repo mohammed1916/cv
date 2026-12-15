@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1115",
+  "number": "1115",
+  "approaches": [
+    { "id": "main", "name": "Alternating locks", "isMain": true }
+  ],
+  "tags": ["Single Round", "Permit Start", "Round Count"],
+  "cases": [
+    {
+      "id": "req-single-round",
+      "title": "Only one round",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Round",
+      "derivationTrace": "Requirement: n can be 1, so one foo and one bar must still alternate correctly",
+      "inputExample": "{\"n\":1}",
+      "description": "With one round, foo must print first and bar must print second, then both threads finish with no leftover permit.",
+      "testCriteria": "The printed text is foobar, and both permits end in the state that lets both threads exit.",
+      "patterns": ["alternating-locks", "handoff"]
+    },
+    {
+      "id": "strat-permit-start",
+      "title": "Bar cannot start before foo",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Permit Start",
+      "derivationTrace": "Strategy: the foo permit starts available and the bar permit starts empty",
+      "inputExample": "{\"n\":3}",
+      "description": "The bar thread may start first in real time. Its permit is empty, so it must block until foo has released it.",
+      "testCriteria": "bar never prints before the first foo; the first printed word is foo.",
+      "patterns": ["alternating-locks", "handoff"]
+    },
+    {
+      "id": "req-round-count",
+      "title": "A longer run of rounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Round Count",
+      "derivationTrace": "Requirement: the count can reach 1000, so the handoff must repeat exactly n times",
+      "inputExample": "{\"n\":12}",
+      "description": "Over many rounds the handoff must not drift. Each foo must be followed by one bar, and the loop must end after the last pair.",
+      "testCriteria": "The printed text has exactly 12 copies of foo and bar, alternating, with no extra letters.",
+      "patterns": ["alternating-locks", "round-count"]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3088",
+  "number": "3088",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy letters with a feasibility check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Odd length",
+    "Single letter",
+    "Mirror pairs"
+  ],
+  "cases": [
+    {
+      "id": "req-odd",
+      "title": "Odd length has no mirrored pairing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd length",
+      "derivationTrace": "Requirement: an odd-length string has a middle position with no mirror partner",
+      "inputExample": "abc",
+      "description": "The solver reports the impossible result before any filling.",
+      "testCriteria": "The answer must be the impossible sentinel for odd lengths.",
+      "patterns": [
+        "parity-check",
+        "feasibility-check"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "Two identical letters must mirror each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: in an even string, a letter cannot be placed mirrored against itself",
+      "inputExample": "aa",
+      "description": "The only arrangement pairs a letter with itself, so no valid answer exists.",
+      "testCriteria": "The answer must be the impossible sentinel when every letter is the same.",
+      "patterns": [
+        "mirror-pair-constraint",
+        "feasibility-check"
+      ]
+    },
+    {
+      "id": "strat-mirror",
+      "title": "Smallest letter that still allows completion",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mirror pairs",
+      "derivationTrace": "Strategy: at each position choose the smallest letter that still lets the remaining letters complete valid mirror pairs",
+      "inputExample": "aabbcc",
+      "description": "Greedy choice is safe only because a feasibility check guards each step.",
+      "testCriteria": "The result must be the smallest valid arrangement, and each fill must keep completion possible.",
+      "patterns": [
+        "lexicographic-greedy-feasibility",
+        "feasibility-check"
+      ]
+    },
+    {
+      "id": "req-repeated",
+      "title": "Repeated letters must split across mirror positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mirror pairs",
+      "derivationTrace": "Requirement: each letter with even count can fill mirror pairs, but a mirror position may not reuse the same letter",
+      "inputExample": "aabb",
+      "description": "A small case where the feasibility check decides between two letters.",
+      "testCriteria": "The arrangement must keep each mirrored pair with different letters.",
+      "patterns": [
+        "mirror-pair-constraint",
+        "feasibility-check"
+      ]
+    }
+  ]
+}

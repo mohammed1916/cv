@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem633",
+  "number": "633",
+  "approaches": [
+    { "id": "main", "name": "Two pointers on square roots", "isMain": true }
+  ],
+  "tags": ["Zero", "Equal Roots", "Impossible", "Upper Bound"],
+  "cases": [
+    {
+      "id": "req-zero-target",
+      "title": "Zero is zero squared plus zero squared",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero is a valid target, and 0 is itself a perfect square",
+      "inputExample": "0",
+      "description": "The smallest possible target can be written with both pointers on zero.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["base-case", "two-pointers"]
+    },
+    {
+      "id": "req-equal-roots",
+      "title": "Both pointers can start on the same root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Roots",
+      "derivationTrace": "Requirement: the two squares may be equal, so the search must accept a pointer pair that meets",
+      "inputExample": "2",
+      "description": "Two is one squared plus one squared. The pointers begin at zero and the upper root, and only meet at one.",
+      "testCriteria": "The answer is true, which requires the loop condition to include equality.",
+      "patterns": ["two-pointers", "equal-pair"]
+    },
+    {
+      "id": "req-no-representation",
+      "title": "A target with no pair of squares",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: some targets cannot be split into two squares, and the search must report that",
+      "inputExample": "3",
+      "description": "Three is not the sum of two perfect squares, so the pointers must run until they cross.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["two-pointers", "impossible-state"]
+    },
+    {
+      "id": "strategy-pointers-cross",
+      "title": "The pointers cross before a pair is found",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Upper Bound",
+      "derivationTrace": "Strategy: the right pointer starts at the square root of the target and moves left as the sum is too large",
+      "inputExample": "10",
+      "description": "Ten is one plus nine. The right pointer must step down from four to three before the sum matches.",
+      "testCriteria": "The answer is true, and the right pointer must never start above the floor of the square root of the target.",
+      "patterns": ["two-pointers", "square-root-bound"]
+    },
+    {
+      "id": "strategy-large-target-no-pair",
+      "title": "A large target that is three mod four",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Upper Bound",
+      "derivationTrace": "Strategy: the largest allowed target needs the full pointer walk, so the loop bounds must hold at the limit",
+      "inputExample": "2147483647",
+      "description": "This value is a large prime-like target that is congruent to three modulo four, so no pair exists, and the search covers the whole range of roots.",
+      "testCriteria": "The answer is false and the loop must not overflow when the sum is formed.",
+      "patterns": ["two-pointers", "overflow-guard"]
+    }
+  ]
+}

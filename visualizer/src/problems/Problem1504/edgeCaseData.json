@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1504",
+  "number": "1504",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Histogram per row",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Full grid",
+    "Empty grid",
+    "Mixed rows"
+  ],
+  "cases": [
+    {
+      "id": "req-cell",
+      "title": "One cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the matrix can be one cell, which counts as a submatrix when it holds a 1",
+      "inputExample": "[[1]]",
+      "description": "The only submatrix is the cell itself.",
+      "testCriteria": "Returns 1.",
+      "patterns": [
+        "histogram-per-row",
+        "minimum-grid"
+      ]
+    },
+    {
+      "id": "str-full",
+      "title": "Full grid of ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full grid",
+      "derivationTrace": "Each row's histogram is full height, so the count sums every rectangle from every bottom row",
+      "inputExample": "[[1,1],[1,1]]",
+      "description": "Every rectangle of ones contributes once from its bottom row.",
+      "testCriteria": "Returns the total number of rectangles of ones in a 2 by 2 grid.",
+      "patterns": [
+        "histogram-per-row",
+        "rectangle-count"
+      ]
+    },
+    {
+      "id": "str-zero",
+      "title": "No ones at all",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty grid",
+      "derivationTrace": "Every histogram is zero, so no rectangles can be counted",
+      "inputExample": "[[0,0],[0,0]]",
+      "description": "Column heights stay at zero.",
+      "testCriteria": "Returns 0.",
+      "patterns": [
+        "histogram-per-row",
+        "zero-heights"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Mixed rows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed rows",
+      "derivationTrace": "A zero in a middle row breaks the height of one column but not the others",
+      "inputExample": "[[1,1,1],[0,1,1]]",
+      "description": "Column 0 resets to zero in row 1, while columns 1 and 2 keep growing.",
+      "testCriteria": "Counts only the rectangles in the surviving columns of row 1.",
+      "patterns": [
+        "histogram-per-row",
+        "height-reset"
+      ]
+    }
+  ]
+}

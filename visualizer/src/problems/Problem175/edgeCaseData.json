@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem175",
+  "number": "175",
+  "approaches": [
+    { "id": "main", "name": "LEFT JOIN", "isMain": true }
+  ],
+  "tags": ["No Address", "Many Addresses", "Null Fill", "Empty Table"],
+  "cases": [
+    {
+      "id": "req-no-address",
+      "title": "A person with no address still appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Address",
+      "derivationTrace": "Requirement: the report keeps every person, so an unmatched person must produce a row with empty address fields",
+      "inputExample": "{\"person\":[{\"personId\":1,\"firstName\":\"Ada\",\"lastName\":\"Lovelace\"}],\"address\":[]}",
+      "description": "The person table has one row and the address table is empty. The output must keep that person with null city and state.",
+      "testCriteria": "The result must contain one row for the person, with city and state null.",
+      "patterns": ["left-join", "null-fill"]
+    },
+    {
+      "id": "req-many-addresses",
+      "title": "One person with two addresses gives two rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Many Addresses",
+      "derivationTrace": "Requirement: each matching address is a separate output row, so a person can repeat",
+      "inputExample": "{\"person\":[{\"personId\":4,\"firstName\":\"Ivo\",\"lastName\":\"Marsh\"}],\"address\":[{\"addressId\":10,\"personId\":4,\"city\":\"Pune\",\"state\":\"MH\"},{\"addressId\":11,\"personId\":4,\"city\":\"Nagpur\",\"state\":\"MH\"}]}",
+      "description": "Both address rows match the same person, so the join must emit the name twice with each city.",
+      "testCriteria": "The result must have two rows for Ivo, one for each address, in address table order.",
+      "patterns": ["left-join", "one-to-many"]
+    },
+    {
+      "id": "strat-main-orphan",
+      "title": "An address with no person is ignored",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Null Fill",
+      "derivationTrace": "Strategy: the LEFT JOIN drives from Person, so an address whose personId matches nobody never appears",
+      "inputExample": "{\"person\":[{\"personId\":2,\"firstName\":\"Rana\",\"lastName\":\"Dey\"}],\"address\":[{\"addressId\":3,\"personId\":9,\"city\":\"Kochi\",\"state\":\"KL\"}]}",
+      "description": "Person 2 has no address, so it gets a null row. The address for person 9 has no matching person and must not appear in the output.",
+      "testCriteria": "The result must contain only Rana with null city and state, and no row for the Kochi address.",
+      "patterns": ["left-join", "null-fill", "orphan-rows"]
+    },
+    {
+      "id": "req-empty-person",
+      "title": "An empty person table gives an empty result",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Table",
+      "derivationTrace": "Requirement: the left side defines the output rows, so with no people the result is empty even when addresses exist",
+      "inputExample": "{\"person\":[],\"address\":[{\"addressId\":1,\"personId\":1,\"city\":\"Oslo\",\"state\":\"NO\"}]}",
+      "description": "There are no people to drive the join, so the orphan address must not create any row.",
+      "testCriteria": "The result must be empty.",
+      "patterns": ["left-join", "orphan-rows"]
+    }
+  ]
+}

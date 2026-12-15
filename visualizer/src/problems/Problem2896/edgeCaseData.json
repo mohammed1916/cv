@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2896",
+  "number": "2896",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Carry DP over positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identical",
+    "Cheap adjacent",
+    "Carry",
+    "Expensive pair"
+  ],
+  "cases": [
+    {
+      "id": "req-identical",
+      "title": "Equal strings need no operations",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical",
+      "derivationTrace": "Requirement: when the strings already match the cost is zero whatever x is",
+      "inputExample": "{\"s1\":\"0101\",\"s2\":\"0101\",\"x\":3}",
+      "description": "Nothing to fix, so the answer is zero and no transitions should look expensive.",
+      "testCriteria": "The trace keeps zero cost at every position and never opens a flip.",
+      "patterns": [
+        "carry-dp",
+        "no-op"
+      ]
+    },
+    {
+      "id": "req-cheap-adjacent",
+      "title": "Adjacent flips beat a pair flip when x is large",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cheap adjacent",
+      "derivationTrace": "Requirement: an adjacent pair flip costs one, so a large x should make the adjacent path win",
+      "inputExample": "{\"s1\":\"1100\",\"s2\":\"0011\",\"x\":9}",
+      "description": "Two mismatched blocks can be fixed by adjacent flips at a lower cost than one non-adjacent flip.",
+      "testCriteria": "The trace chooses adjacent flips rather than the expensive pair flip.",
+      "patterns": [
+        "carry-dp",
+        "cost-comparison"
+      ]
+    },
+    {
+      "id": "strat-carry",
+      "title": "A pending flip carries into the next position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry",
+      "derivationTrace": "Strategy: track whether a flip started at the previous position is still open, using 0 or 1 as the carry",
+      "inputExample": "{\"s1\":\"1010\",\"s2\":\"0101\",\"x\":3}",
+      "description": "Every mismatch depends on the one before it, so the carry state decides whether the next mismatch is cheap.",
+      "testCriteria": "The trace shows the two carry states at each position and the chosen predecessor.",
+      "patterns": [
+        "carry-dp",
+        "state-machine"
+      ]
+    },
+    {
+      "id": "strat-expensive-pair",
+      "title": "A pair flip is chosen when it is cheaper",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Expensive pair",
+      "derivationTrace": "Strategy: compare the pair flip cost x against the cost of adjacent flips for the same mismatches",
+      "inputExample": "{\"s1\":\"10\",\"s2\":\"01\",\"x\":1}",
+      "description": "With x equal to one, the pair flip and the adjacent path tie, which tests the tie-break in the transition.",
+      "testCriteria": "The trace records a pair flip whose cost is x and a second path with equal cost.",
+      "patterns": [
+        "carry-dp",
+        "tie-break"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+folder | written | skipped (reason)
+Problem669 | written | -
+Problem670 | written | -
+Problem671 | written | -
+Problem672 | written | -
+Problem673 | written | -
+Problem674 | written | -
+Problem675 | written | -
+Problem676 | written | -
+Problem677 | written | -
+Problem678 | written | -
+Problem679 | written | -
+Problem680 | written | -
+Problem681 | written | -
+Problem682 | written | -
+Problem683 | written | -
+Problem684 | written | -
+Problem685 | written | -
+Problem686 | written | -
+Problem687 | written | -
+Problem688 | written | -

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2779",
+  "number": "2779",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and slide a spread window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Radius",
+    "Duplicates",
+    "Wide Spread",
+    "Single Element"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "One value",
+      "inputExample": "{\"nums\":[9],\"k\":5}",
+      "description": "A single value forms a window of size one whatever k is.",
+      "testCriteria": "The answer must be 1 with no shrinking.",
+      "patterns": [
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "req-k-zero",
+      "title": "No movement allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Radius",
+      "derivationTrace": "No movement allowed",
+      "inputExample": "{\"nums\":[4,4,1,7],\"k\":0}",
+      "description": "With k equal to zero, only equal values can share a window.",
+      "testCriteria": "The window must include equal values only.",
+      "patterns": [
+        "sort-and-window"
+      ]
+    },
+    {
+      "id": "strat-dupes",
+      "title": "Many equal values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Many equal values",
+      "inputExample": "{\"nums\":[2,2,2,9,9],\"k\":0}",
+      "description": "Repeated values stay in one window, so the count of duplicates matters.",
+      "testCriteria": "The trace must count every duplicate in the best window.",
+      "patterns": [
+        "sort-and-window",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-cluster",
+      "title": "Spread at the allowed limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wide Spread",
+      "derivationTrace": "Spread at the allowed limit",
+      "inputExample": "{\"nums\":[1,9,4,6,20],\"k\":3}",
+      "description": "The window is allowed to reach a spread of exactly two k, so the left edge must not move too early.",
+      "testCriteria": "The window must include values whose spread equals two k.",
+      "patterns": [
+        "sort-and-window",
+        "sliding-window"
+      ]
+    }
+  ]
+}

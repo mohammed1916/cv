@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3233",
+  "number": "3233",
+  "approaches": [
+    { "id": "main", "name": "Count prime squares in range", "isMain": true }
+  ],
+  "tags": ["Prime Square", "Range Edge", "Empty Special Set", "Single Number"],
+  "cases": [
+    {
+      "id": "strat-prime-square-edge",
+      "title": "A prime square sitting on the lower bound",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range Edge",
+      "derivationTrace": "Strategy: a special number is p squared with p prime, so a square exactly equal to l must still be counted",
+      "inputExample": "{\"l\":4,\"r\":9}",
+      "description": "The range starts exactly at a prime square and includes the next one, so the boundary must be inclusive.",
+      "testCriteria": "The solver must include both squares in the special count and report the rest as not special.",
+      "patterns": ["prime-square", "inclusive-bounds"]
+    },
+    {
+      "id": "strat-no-squares",
+      "title": "A range with no prime squares",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty Special Set",
+      "derivationTrace": "Strategy: when the range sits between two squares, the special count is zero and every number is not special",
+      "inputExample": "{\"l\":10,\"r\":15}",
+      "description": "No prime square falls between 10 and 15, so the whole range is not special.",
+      "testCriteria": "The answer must equal the full range size with no subtraction.",
+      "patterns": ["prime-square", "range-count"]
+    },
+    {
+      "id": "strat-composite-square",
+      "title": "A square of a composite does not count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prime Square",
+      "derivationTrace": "Strategy: 36 is a square but has more than three divisors, so the prime test must reject it",
+      "inputExample": "{\"l\":30,\"r\":40}",
+      "description": "The range holds a perfect square whose root is composite, which must not be counted.",
+      "testCriteria": "The solver must skip the composite root and report that the only square in range is not special.",
+      "patterns": ["prime-square", "prime-test"]
+    },
+    {
+      "id": "req-single",
+      "title": "A single-number range at the minimum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Number",
+      "derivationTrace": "Requirement: l and r can both be one, which is the smallest legal range",
+      "inputExample": "{\"l\":1,\"r\":1}",
+      "description": "The range holds only one, which has one divisor and is not special.",
+      "testCriteria": "The answer must be one, showing that a value with a single divisor is not special.",
+      "patterns": ["range-count", "bound-check"]
+    }
+  ]
+}

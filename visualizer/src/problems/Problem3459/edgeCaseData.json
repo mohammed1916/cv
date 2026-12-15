@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3459",
+  "number": "3459",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Memoized walk with one turn",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "No Start",
+    "Turn Budget",
+    "Sequence Break"
+  ],
+  "cases": [
+    {
+      "id": "req-no-start",
+      "title": "No cell holds 1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Start",
+      "derivationTrace": "Requirement: a segment must begin at a cell holding 1",
+      "inputExample": "{\"grid\":[[0,2],[2,0]]}",
+      "description": "Only zeros and twos exist, so no segment can start.",
+      "testCriteria": "Answer must be zero.",
+      "patterns": [
+        "start-cell"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: a lone 1 is a segment of length one",
+      "inputExample": "{\"grid\":[[1]]}",
+      "description": "With no room to move, the only segment is the start cell.",
+      "testCriteria": "Answer must be one.",
+      "patterns": [
+        "minimal-input"
+      ]
+    },
+    {
+      "id": "strat-turn",
+      "title": "Segment needs the one allowed turn",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Turn Budget",
+      "derivationTrace": "Strategy: the walk may turn clockwise at most once, and the memo tracks whether the turn is still available",
+      "inputExample": "{\"grid\":[[1,2,0],[0,2,0],[2,0,2]]}",
+      "description": "A correct answer depends on taking the turn at the right cell rather than before.",
+      "testCriteria": "Answer must allow exactly one clockwise turn.",
+      "patterns": [
+        "memo-state",
+        "turn-budget"
+      ]
+    },
+    {
+      "id": "req-sequence",
+      "title": "Sequence breaks early",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sequence Break",
+      "derivationTrace": "Requirement: the values must follow 1, 2, 0, 2, 0 in order",
+      "inputExample": "{\"grid\":[[1,2,1,0]]}",
+      "description": "A one-row grid has no diagonals, so the sequence can never extend.",
+      "testCriteria": "Answer must return the length of the valid prefix only.",
+      "patterns": [
+        "sequence-match"
+      ]
+    }
+  ]
+}

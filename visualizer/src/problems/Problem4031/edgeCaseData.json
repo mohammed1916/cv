@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4031",
+  "number": "4031",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort then walk gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Duplicates",
+    "Range"
+  ],
+  "cases": [
+    {
+      "id": "req-full-coverage",
+      "title": "Every integer present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: lower and upper are inclusive, so full coverage must report nothing missing",
+      "inputExample": "{\"nums\":[1,2,3],\"lower\":1,\"upper\":3}",
+      "description": "All integers in the inclusive range appear, so no gap should be reported.",
+      "testCriteria": "Shows no missing range.",
+      "patterns": [
+        "sorted-gap-walk"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Repeated values do not create gaps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the input may repeat values",
+      "inputExample": "{\"nums\":[5,5,5,9],\"lower\":1,\"upper\":10}",
+      "description": "Repeats of a present value must not split a gap into empty pieces.",
+      "testCriteria": "Gaps are computed from distinct present values only.",
+      "patterns": [
+        "sorted-gap-walk",
+        "dedupe"
+      ]
+    },
+    {
+      "id": "req-edge-bounds",
+      "title": "Gaps at both ends of the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: missing values can sit before the first present value and after the last",
+      "inputExample": "{\"nums\":[30],\"lower\":28,\"upper\":33}",
+      "description": "The only present value is in the middle, so the gap runs to both bounds.",
+      "testCriteria": "Reports the lead-in and trailing gaps, each bounded by lower and upper.",
+      "patterns": [
+        "sorted-gap-walk",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "req-outside",
+      "title": "Values outside the range are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range",
+      "derivationTrace": "Requirement: nums may contain values outside [lower, upper]",
+      "inputExample": "{\"nums\":[2,99],\"lower\":1,\"upper\":5}",
+      "description": "Present values outside the window must not hide missing values inside it.",
+      "testCriteria": "Only the in-range value affects gaps.",
+      "patterns": [
+        "sorted-gap-walk"
+      ]
+    },
+    {
+      "id": "strat-merge-run",
+      "title": "Consecutive misses merge into one range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: after sorting, walk the gaps and merge consecutive missing integers",
+      "inputExample": "{\"nums\":[10,11,13],\"lower\":8,\"upper\":14}",
+      "description": "Some misses are single integers and some are runs; the output must keep them distinct.",
+      "testCriteria": "Merged ranges and single-value ranges are shown distinctly.",
+      "patterns": [
+        "sorted-gap-walk",
+        "range-merge"
+      ]
+    }
+  ]
+}

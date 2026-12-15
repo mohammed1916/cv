@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1293",
+  "number": "1293",
+  "approaches": [
+    { "id": "main", "name": "Breadth-first on (cell, removals)", "isMain": true }
+  ],
+  "tags": ["Start equals goal", "No budget", "Detour", "Unreachable"],
+  "cases": [
+    {
+      "id": "req-start-is-goal",
+      "title": "A one-cell grid is already at the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start equals goal",
+      "derivationTrace": "Requirement: the start and the target can be the same cell when the grid is 1 by 1",
+      "inputExample": "{\"grid\":[[0]],\"k\":4}",
+      "description": "The first state popped is already the bottom-right cell, so no neighbour is expanded.",
+      "testCriteria": "The first popped state is the target, and the answer is reported without any neighbour being queued.",
+      "patterns": ["bfs-state-space", "base-case"]
+    },
+    {
+      "id": "req-no-budget",
+      "title": "No removals and every neighbour blocked",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No budget",
+      "derivationTrace": "Requirement: k may be 0, so only obstacle-free moves are allowed",
+      "inputExample": "{\"grid\":[[0,1],[1,0]],\"k\":0}",
+      "description": "Both moves out of the start hit an obstacle, and no removal is allowed to open one.",
+      "testCriteria": "The queue never gains a second state that is within budget, and the trace reports the no-route result.",
+      "patterns": ["bfs-state-space", "obstacle-budget"]
+    },
+    {
+      "id": "strat-detour-with-removal",
+      "title": "A state with more removals is kept beside a cheaper one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Detour",
+      "derivationTrace": "Strategy: the visited key includes the removal count, so the same cell can be reached with different budgets",
+      "inputExample": "{\"grid\":[[0,1,0],[0,1,0],[0,0,0]],\"k\":1}",
+      "description": "The short route removes the obstacle in the top row. Without the removal count in the key, the search could drop that route after a costlier visit.",
+      "testCriteria": "Cell (0, 2) appears with one removal used, and the shortest route found uses that state.",
+      "patterns": ["bfs-state-space", "obstacle-budget", "layered-shortest-path"]
+    },
+    {
+      "id": "strat-unreachable",
+      "title": "The budget is one removal short",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unreachable",
+      "derivationTrace": "Strategy: when every state within budget is expanded and the target is never reached, the queue empties and the answer is the no-route value",
+      "inputExample": "{\"grid\":[[0,1,1],[1,1,0],[1,1,0]],\"k\":1}",
+      "description": "Reaching the bottom-right cell needs at least two removals, so a budget of one must exhaust the queue.",
+      "testCriteria": "The queue empties with no arrival at the bottom-right cell, and the done frame reports the no-route value.",
+      "patterns": ["bfs-state-space", "queue-exhaustion"]
+    }
+  ]
+}

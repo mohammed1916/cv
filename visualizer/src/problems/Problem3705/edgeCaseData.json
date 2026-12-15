@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3705",
+  "number": "3705",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter, count, threshold",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Threshold",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "edge",
+      "title": "Hours at the window edges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the window includes hour 18 and excludes hour 20",
+      "inputExample": "{\"orders\":[[1,1,18],[2,1,19],[3,1,20],[4,1,17]]}",
+      "description": "Hour 20 is outside the window and hour 17 is outside, so customer one has two counted orders.",
+      "testCriteria": "The trace excludes the hour 20 and 17 rows from the count.",
+      "patterns": [
+        "filter-count",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "threshold",
+      "title": "Exactly at the threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: a count of exactly three qualifies, a count of two does not",
+      "inputExample": "{\"orders\":[[1,2,18],[2,2,18],[3,2,19],[4,3,18],[5,3,19]]}",
+      "description": "Customer two reaches three and customer three stays at two.",
+      "testCriteria": "The result keeps only customer two.",
+      "patterns": [
+        "filter-count",
+        "threshold-check"
+      ]
+    },
+    {
+      "id": "empty",
+      "title": "No orders at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: an empty order list gives an empty result",
+      "inputExample": "{\"orders\":[]}",
+      "description": "Nothing is counted, so no customer can qualify.",
+      "testCriteria": "The result is an empty list.",
+      "patterns": [
+        "filter-count"
+      ]
+    }
+  ]
+}

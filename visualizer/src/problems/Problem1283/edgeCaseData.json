@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1283",
+  "number": "1283",
+  "approaches": [
+    { "id": "main", "name": "Binary search on divisor", "isMain": true }
+  ],
+  "tags": ["Lower bound", "Threshold", "Monotone sum"],
+  "cases": [
+    {
+      "id": "req-threshold-equals-length",
+      "title": "A threshold equal to the length forces the maximum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: each quotient is at least one, so a threshold equal to the length allows only quotients of one",
+      "inputExample": "{\"nums\":[1,2,5,9],\"threshold\":4}",
+      "description": "Every quotient must be exactly one, so the divisor has to be at least the largest value.",
+      "testCriteria": "The answer is 9.",
+      "patterns": ["binary-search-answer", "threshold-check"]
+    },
+    {
+      "id": "req-small-divisor-fits",
+      "title": "A generous threshold accepts divisor one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lower bound",
+      "derivationTrace": "Requirement: the search starts at one, so if one already fits the search must return one",
+      "inputExample": "{\"nums\":[2,3],\"threshold\":10}",
+      "description": "With divisor one the sum is five, which is well inside the threshold.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["binary-search-answer", "lower-bound"]
+    },
+    {
+      "id": "strat-monotone-sum",
+      "title": "Larger divisors never raise the sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Monotone sum",
+      "derivationTrace": "Strategy: the sum of rounded quotients is nonincreasing in the divisor, so the first feasible value is the answer",
+      "inputExample": "{\"nums\":[10,20,30],\"threshold\":6}",
+      "description": "Divisor nine gives a sum of nine, which is too large, while divisor ten gives exactly six.",
+      "testCriteria": "The answer is 10.",
+      "patterns": ["binary-search-answer", "monotone-predicate"]
+    }
+  ]
+}

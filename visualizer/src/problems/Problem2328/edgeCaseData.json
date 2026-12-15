@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2328",
+  "number": "2328",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Memoized count of increasing paths from each cell",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Memo",
+    "Strictly increasing",
+    "Grid"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Grid",
+      "derivationTrace": "Requirement: a single cell is one path on its own",
+      "inputExample": "{\"grid\":[[5]]}",
+      "description": "Only the cell itself counts.",
+      "testCriteria": "Returns 1.",
+      "patterns": [
+        "grid-memo-dfs"
+      ]
+    },
+    {
+      "id": "req-equal-neighbours",
+      "title": "Equal neighbours do not extend a path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Strictly increasing",
+      "derivationTrace": "Requirement: strictly increasing forbids steps between equal values",
+      "inputExample": "{\"grid\":[[3,3],[3,3]]}",
+      "description": "Every cell is its own path because no step is strictly larger.",
+      "testCriteria": "Returns 4.",
+      "patterns": [
+        "grid-memo-dfs",
+        "strict-step"
+      ]
+    },
+    {
+      "id": "strat-memo",
+      "title": "Memo reuse across start cells",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Memo",
+      "derivationTrace": "Strategy: each cell caches its path count, so reaching it again costs nothing",
+      "inputExample": "{\"grid\":[[1,2,3],[6,5,4]]}",
+      "description": "Several start cells reach the same downhill cells, which the memo must reuse.",
+      "testCriteria": "Returns the total number of strictly increasing paths over all start cells.",
+      "patterns": [
+        "grid-memo-dfs",
+        "memoized-count"
+      ]
+    }
+  ]
+}

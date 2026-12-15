@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem898",
+  "number": "898",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Keep OR values that end at each index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Repeats",
+    "Bit powers"
+  ],
+  "cases": [
+    {
+      "id": "req-only-zeros",
+      "title": "Only zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero-valued subarrays all OR to zero",
+      "inputExample": "[0,0,0]",
+      "description": "Every subarray gives the same value, so only one distinct result exists.",
+      "testCriteria": "The visual must show a single distinct OR value.",
+      "patterns": [
+        "single-value-set"
+      ]
+    },
+    {
+      "id": "str-equal-merge",
+      "title": "Equal values merge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: a repeated OR state from a different ending index is stored once",
+      "inputExample": "[2,2,2]",
+      "description": "Several endings produce the same OR value, which should merge rather than multiply.",
+      "testCriteria": "The state set must not grow when a repeated value arrives.",
+      "patterns": [
+        "set-merge",
+        "ending-states"
+      ]
+    },
+    {
+      "id": "str-bit-powers",
+      "title": "Disjoint bit powers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bit powers",
+      "derivationTrace": "Strategy: each new power of two creates a fresh OR value for every prior ending",
+      "inputExample": "[1,2,4]",
+      "description": "Non-overlapping bits make every subarray OR distinct.",
+      "testCriteria": "The visual must grow the distinct set at each step.",
+      "patterns": [
+        "ending-states"
+      ]
+    },
+    {
+      "id": "str-saturation",
+      "title": "OR saturates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bit powers",
+      "derivationTrace": "Strategy: once all bits are set, extending the subarray no longer changes the state",
+      "inputExample": "[1,2,3,4]",
+      "description": "The number of distinct states stops growing when later values add no new bits.",
+      "testCriteria": "The visual must show the state set becoming stable after saturation.",
+      "patterns": [
+        "ending-states",
+        "bit-saturation"
+      ]
+    }
+  ]
+}

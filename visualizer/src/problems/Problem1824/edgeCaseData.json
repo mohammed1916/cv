@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1824",
+  "number": "1824",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Lane dynamic programming by position",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Blocked lane",
+    "Lane choice",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-no-obstacles",
+      "title": "Open road needs no sideways move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lane choice",
+      "derivationTrace": "Requirement: starting lane is valid when nothing blocks it",
+      "inputExample": "{\"obstacles\":[0,0,0,0],\"start\":2}",
+      "description": "A road with no blockers should keep the starting lane throughout.",
+      "testCriteria": "The reported jump count is zero because no side change is required.",
+      "patterns": [
+        "lane-dp"
+      ]
+    },
+    {
+      "id": "main-forced-switch",
+      "title": "Blocked lane forces a switch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocked lane",
+      "derivationTrace": "Strategy: invalidate the blocked lane before transitions at that position",
+      "inputExample": "{\"obstacles\":[0,2,0,0,0],\"start\":2}",
+      "description": "The current lane is blocked at a position, so a side move is the only way forward.",
+      "testCriteria": "The solver must record a sideways jump and must not land on the blocked lane.",
+      "patterns": [
+        "lane-dp",
+        "blocked-state"
+      ]
+    },
+    {
+      "id": "main-equal-lanes",
+      "title": "Two open lanes with equal cost",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: keep the best count per lane when two transitions tie",
+      "inputExample": "{\"obstacles\":[0,3,0,1,0],\"start\":1}",
+      "description": "Two destinations reach the same count, so the tie must not change the minimum.",
+      "testCriteria": "The final minimum is the same whichever tied lane is kept as the representative.",
+      "patterns": [
+        "lane-dp",
+        "tie-handling"
+      ]
+    }
+  ]
+}

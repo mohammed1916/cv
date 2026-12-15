@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3389",
+  "number": "3389",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each target size with a letter-by-letter carry",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Letter",
+    "Length Limit",
+    "Carry Forward",
+    "Target Range"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "Only one letter present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: with one distinct letter there is no pair of letters to disagree",
+      "inputExample": "\"zzzz\"",
+      "description": "A word made of one repeated letter already has equal frequencies among the letters that appear, so no change should be needed.",
+      "testCriteria": "The frequency table shows one nonzero entry and the reported cost is the one the solver computes for an already balanced word.",
+      "patterns": [
+        "count-table",
+        "already-satisfied"
+      ]
+    },
+    {
+      "id": "req-alphabet",
+      "title": "Every letter used once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Limit",
+      "derivationTrace": "Requirement: the target size can never exceed the word length, and the alphabet has 26 slots",
+      "inputExample": "\"abcdefghijklmnopqrstuvwxyz\"",
+      "description": "All 26 letters appear once, so each target size is tested but the candidate costs stay small.",
+      "testCriteria": "The target loop stops at the word length and the trace shows the 26 letter steps for each target.",
+      "patterns": [
+        "target-enumeration",
+        "bounded-search"
+      ]
+    },
+    {
+      "id": "strat-carry",
+      "title": "Surplus is forwarded to the next letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry Forward",
+      "derivationTrace": "Strategy: a letter with too many occurrences can pass the surplus to a later letter instead of changing itself",
+      "inputExample": "\"mmmmmmqqa\"",
+      "description": "A heavy first letter next to light letters forces the carry to forward some amount. The DP stores the cheapest cost for each forwarded amount.",
+      "testCriteria": "The carry map holds one entry per forwarded amount and the trace shows a forward move being chosen over a keep.",
+      "patterns": [
+        "carry-dp",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-target",
+      "title": "Best target across all sizes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Target Range",
+      "derivationTrace": "Strategy: the answer is the minimum over every target size, not the first size that works",
+      "inputExample": "\"xxyyyzzzz\"",
+      "description": "Different target sizes give different costs, so the best value must be carried forward as the loop runs.",
+      "testCriteria": "The best value changes only when a strictly smaller cost appears, and the trace shows that update.",
+      "patterns": [
+        "target-enumeration",
+        "min-over-candidates"
+      ]
+    }
+  ]
+}

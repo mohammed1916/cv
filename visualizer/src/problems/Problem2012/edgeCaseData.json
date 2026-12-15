@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2012",
+  "number": "2012",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix maximum and suffix minimum scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum Length",
+    "Equal Neighbours",
+    "Strict Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Shortest allowed list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Length",
+      "derivationTrace": "Requirement: only the middle index has both neighbours",
+      "inputExample": "[1,2,3]",
+      "description": "Three values leave exactly one index that can be scored.",
+      "testCriteria": "Only the middle index may be scored, so the result depends on that single index.",
+      "patterns": [
+        "prefix-suffix",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Equal neighbours break strict order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Neighbours",
+      "derivationTrace": "Strategy: the middle score needs strictly increasing neighbours",
+      "inputExample": "[5,1,5,7,7]",
+      "description": "Neighbouring values are equal in places, so some middle indexes do not qualify for the middle score.",
+      "testCriteria": "Equal neighbours must not satisfy the strict neighbour check.",
+      "patterns": [
+        "prefix-suffix",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Strictly increasing array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strict Ordering",
+      "derivationTrace": "Strategy: every interior index can be the largest on its prefix and suffix",
+      "inputExample": "[2,4,6,8,10]",
+      "description": "Every interior index dominates its prefix and suffix, which exercises the strongest branch of the scoring.",
+      "testCriteria": "The solver must score every interior index using the prefix and suffix maxima and minima.",
+      "patterns": [
+        "prefix-suffix",
+        "running-extremes"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3012",
+  "number": "3012",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Smallest value and count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Modulo",
+    "Count",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "non-multiple",
+      "title": "A value that is not a multiple of the smallest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo",
+      "derivationTrace": "Strategy: a remainder below the smallest value can be written back, which collapses the array to one value",
+      "inputExample": "[9,4,6]",
+      "description": "Smallest is 4 and 9 modulo 4 leaves 1, so the reduction can finish in a single step.",
+      "testCriteria": "The solver must return the one-element result as soon as the non-multiple is found.",
+      "patterns": [
+        "modulo-reduction",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "odd-count",
+      "title": "Odd number of copies of the smallest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Count",
+      "derivationTrace": "Strategy: when all values are multiples of the minimum, the copies of the minimum pair up and the leftover one remains",
+      "inputExample": "[3,3,3,6,9]",
+      "description": "Three copies of the smallest value give a rounded-up half.",
+      "testCriteria": "The result must use the rounding rule for an odd count of the minimum.",
+      "patterns": [
+        "modulo-reduction",
+        "count-halving"
+      ]
+    },
+    {
+      "id": "unique-minimum",
+      "title": "Minimum appears once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Count",
+      "derivationTrace": "Strategy: with one copy of the smallest value, the rounded-up half is one",
+      "inputExample": "[2,4,8]",
+      "description": "Every value is a multiple of the single smallest value.",
+      "testCriteria": "The count must equal one, showing the minimum cannot pair up.",
+      "patterns": [
+        "count-halving"
+      ]
+    },
+    {
+      "id": "single-element",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the array may be a single value",
+      "inputExample": "[7]",
+      "description": "With one value the length is already minimal.",
+      "testCriteria": "The solver must return the length one without a pairing step.",
+      "patterns": [
+        "boundary-length"
+      ]
+    }
+  ]
+}

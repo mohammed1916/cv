@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2752",
+  "number": "2752",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Gaps and islands with ROW_NUMBER",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicate days",
+    "Gap",
+    "Tie",
+    "Empty table"
+  ],
+  "cases": [
+    {
+      "id": "req-tied-customers",
+      "title": "Two customers share the longest streak",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie",
+      "derivationTrace": "Requirement: the output lists every customer tied for the greatest run",
+      "inputExample": "{\"transactions\":[{\"customer_id\":4,\"transaction_date\":\"2027-05-01\"},{\"customer_id\":4,\"transaction_date\":\"2027-05-02\"},{\"customer_id\":9,\"transaction_date\":\"2027-06-10\"},{\"customer_id\":9,\"transaction_date\":\"2027-06-11\"}]}",
+      "description": "Both customers have the same best run, so the output must keep every customer with that length and order them by id. It is a check on the final filter and the ordering.",
+      "testCriteria": "The walkthrough must show the maximum run kept for both customers and the final result containing both rows sorted by customer id.",
+      "patterns": [
+        "gaps-and-islands",
+        "sql-window"
+      ]
+    },
+    {
+      "id": "strat-duplicate-days",
+      "title": "Several transactions on one day count once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate days",
+      "derivationTrace": "Strategy: the day list must be distinct before the row numbers are assigned",
+      "inputExample": "{\"transactions\":[{\"customer_id\":3,\"transaction_date\":\"2027-07-01\"},{\"customer_id\":3,\"transaction_date\":\"2027-07-01\"},{\"customer_id\":3,\"transaction_date\":\"2027-07-01\"},{\"customer_id\":3,\"transaction_date\":\"2027-07-02\"}]}",
+      "description": "Three transactions on one date are still one active day. Without de-duplication the streak length is inflated. The example tests the DISTINCT step.",
+      "testCriteria": "The walkthrough must show the duplicate rows collapsing to one day before numbering, so the streak is two days and not four.",
+      "patterns": [
+        "gaps-and-islands",
+        "sql-window",
+        "dedupe-before-window"
+      ]
+    },
+    {
+      "id": "strat-gap-breaks",
+      "title": "A missing day starts a new streak",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: the key changes whenever consecutive days stop being consecutive",
+      "inputExample": "{\"transactions\":[{\"customer_id\":5,\"transaction_date\":\"2027-08-01\"},{\"customer_id\":5,\"transaction_date\":\"2027-08-02\"},{\"customer_id\":5,\"transaction_date\":\"2027-08-04\"},{\"customer_id\":5,\"transaction_date\":\"2027-08-05\"},{\"customer_id\":5,\"transaction_date\":\"2027-08-06\"}]}",
+      "description": "Two separate runs exist here: a short one before the gap and a longer one after it. The island key must change exactly at the gap.",
+      "testCriteria": "The walkthrough must show that the subtraction of the row number gives one key before the gap and a new key after it, so the longer run is chosen.",
+      "patterns": [
+        "gaps-and-islands",
+        "sql-window"
+      ]
+    },
+    {
+      "id": "req-empty-table",
+      "title": "No transactions at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty table",
+      "derivationTrace": "Requirement: the query must handle an input with no transactions",
+      "inputExample": "{\"transactions\":[]}",
+      "description": "With no rows there are no customers, so the result must be empty rather than an error or a row with a null customer. Input fields are customer_id and transaction_date only.",
+      "testCriteria": "The walkthrough must explain that the maximum over an empty set produces no rows and the result is empty.",
+      "patterns": [
+        "gaps-and-islands",
+        "empty-input"
+      ]
+    }
+  ]
+}

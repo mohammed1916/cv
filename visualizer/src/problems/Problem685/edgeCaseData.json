@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem685",
+  "number": "685",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union find with parent check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two parents, no cycle",
+    "Cycle only",
+    "Two parents and a cycle",
+    "Second parent is the answer"
+  ],
+  "cases": [
+    {
+      "id": "req-two-parents",
+      "title": "Two parents with no cycle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two parents, no cycle",
+      "derivationTrace": "Requirement: a node with two parents and no cycle means removing the later of its two edges",
+      "inputExample": "[[2,1],[3,1],[2,4],[4,3]]",
+      "description": "Node 1 has two parents, and the rest is a tree rooted at 2 once the later edge is removed.",
+      "testCriteria": "The solver removes [3,1], the later of the two parent edges.",
+      "patterns": [
+        "parent-conflict",
+        "union-find-cycle"
+      ]
+    },
+    {
+      "id": "req-cycle",
+      "title": "A cycle with no two-parent node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle only",
+      "derivationTrace": "Requirement: when every node has one parent, the edge that closes the cycle is removed",
+      "inputExample": "[[1,2],[2,3],[3,1],[1,4]]",
+      "description": "Each node has one parent, and the edge closing the loop 1-2-3 is the redundant one.",
+      "testCriteria": "The solver removes [3,1].",
+      "patterns": [
+        "parent-conflict",
+        "union-find-cycle"
+      ]
+    },
+    {
+      "id": "str-both",
+      "title": "A cycle through the second parent edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two parents and a cycle",
+      "derivationTrace": "Strategy: when a cycle exists and a node has two parents, the first parent edge must be dropped",
+      "inputExample": "[[2,3],[4,3],[3,1],[1,2]]",
+      "description": "Node 3 has parents 2 and 4; keeping the first parent breaks the cycle through 1, so [2,3] is removed.",
+      "testCriteria": "The solver removes [2,3].",
+      "patterns": [
+        "parent-conflict",
+        "union-find-cycle"
+      ]
+    },
+    {
+      "id": "str-second",
+      "title": "The later parent edge closes the cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Second parent is the answer",
+      "derivationTrace": "Strategy: when the cycle is formed by the second parent edge, that second edge is removed",
+      "inputExample": "[[1,2],[2,3],[3,4],[4,2],[1,5]]",
+      "description": "Node 2 has parents 1 and 4; the loop 2-3-4 is closed by the second parent edge.",
+      "testCriteria": "The solver removes [4,2].",
+      "patterns": [
+        "parent-conflict",
+        "union-find-cycle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem836",
+  "number": "836",
+  "approaches": [
+    { "id": "main", "name": "Strict interval checks", "isMain": true }
+  ],
+  "tags": ["Touching", "Containment", "Disjoint"],
+  "cases": [
+    {
+      "id": "req-shared-edge",
+      "title": "Rectangles share only an edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching",
+      "derivationTrace": "Requirement: overlap needs positive area, so a shared boundary does not count",
+      "inputExample": "{\"rec1\":[0,0,2,2],\"rec2\":[2,0,4,2]}",
+      "description": "The two rectangles meet along x = 2 and have zero overlapping width.",
+      "testCriteria": "The result is false. The strict comparison on the x axis must be the reason.",
+      "patterns": ["strict-interval", "touching-boundary"]
+    },
+    {
+      "id": "strat-contained",
+      "title": "One rectangle inside another",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Containment",
+      "derivationTrace": "Strategy: each axis test is satisfied when one interval sits inside the other",
+      "inputExample": "{\"rec1\":[-5,-5,5,5],\"rec2\":[-1,-1,1,1]}",
+      "description": "The small rectangle lies fully inside the large one, so both axis tests pass.",
+      "testCriteria": "The result is true, showing containment counts as overlap.",
+      "patterns": ["strict-interval", "containment"]
+    },
+    {
+      "id": "req-corner",
+      "title": "Rectangles touch at a corner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching",
+      "derivationTrace": "Requirement: a single shared point has zero area",
+      "inputExample": "{\"rec1\":[0,0,1,1],\"rec2\":[1,1,2,2]}",
+      "description": "The only common point is the corner (1, 1).",
+      "testCriteria": "The result is false, since both axes touch without overlapping.",
+      "patterns": ["strict-interval", "touching-boundary"]
+    },
+    {
+      "id": "strat-one-axis",
+      "title": "Overlap on x only",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Disjoint",
+      "derivationTrace": "Strategy: both axes must overlap, so one failing axis is enough to reject",
+      "inputExample": "{\"rec1\":[0,0,3,1],\"rec2\":[1,2,4,5]}",
+      "description": "The x ranges overlap but the y ranges do not, so the rectangles are separate.",
+      "testCriteria": "The result is false. The x test passes while the y test fails.",
+      "patterns": ["strict-interval", "axis-separation"]
+    },
+    {
+      "id": "req-extreme",
+      "title": "Coordinates at the limits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Containment",
+      "derivationTrace": "Requirement: coordinates range from -1000 to 1000, so limit values must compare correctly",
+      "inputExample": "{\"rec1\":[-1000,-1000,-999,-999],\"rec2\":[-1000,-1000,1000,1000]}",
+      "description": "A minimum-size rectangle sits in the corner of a rectangle that spans the full range.",
+      "testCriteria": "The result is true, with no overflow or sign error at the extremes.",
+      "patterns": ["strict-interval", "containment"]
+    }
+  ]
+}

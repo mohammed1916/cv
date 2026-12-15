@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1065",
+  "number": "1065",
+  "approaches": [
+    { "id": "main", "name": "Check each start and word", "isMain": true }
+  ],
+  "tags": ["No match", "Overlapping matches", "Duplicate words", "Sorted output"],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No word appears in the text",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: when no word is a substring of the text, the list of pairs is empty",
+      "inputExample": "{\"text\":\"xyz\",\"words\":[\"ab\"]}",
+      "description": "The only word never appears, so no span is recorded.",
+      "testCriteria": "The result is an empty list.",
+      "patterns": ["substring-spans", "empty-result"]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "Overlapping spans from different words",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlapping matches",
+      "derivationTrace": "Strategy: each start is checked against each word separately, so overlapping spans must all be recorded",
+      "inputExample": "{\"text\":\"aaa\",\"words\":[\"aa\",\"a\"]}",
+      "description": "The letter a matches at three starts, and aa matches at two starts. Every span is kept.",
+      "testCriteria": "The result is [0,0], [0,1], [1,1], [1,2], [2,2].",
+      "patterns": ["substring-spans", "overlap-allowed"]
+    },
+    {
+      "id": "strat-duplicate",
+      "title": "A repeated word adds each span once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate words",
+      "derivationTrace": "Strategy: the same word listed twice must not produce duplicate pairs",
+      "inputExample": "{\"text\":\"abab\",\"words\":[\"ab\",\"ab\"]}",
+      "description": "The word ab is listed twice, but each span is recorded only once.",
+      "testCriteria": "The result is [0,1] and [2,3].",
+      "patterns": ["substring-spans", "dedupe-pairs"]
+    },
+    {
+      "id": "req-sorted",
+      "title": "Output is sorted by start then end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted output",
+      "derivationTrace": "Requirement: the pairs are returned sorted, so a later-found span with an earlier start must move up",
+      "inputExample": "{\"text\":\"bcab\",\"words\":[\"cab\",\"b\"]}",
+      "description": "The word cab is found first, but it starts after the b at index 0, so the sort must place b first.",
+      "testCriteria": "The result is [0,0], [1,3], [3,3].",
+      "patterns": ["substring-spans", "sort-by-start-end"]
+    }
+  ]
+}

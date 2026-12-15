@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4013",
+  "number": "4013",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted prefix scores",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ratio",
+    "Prefix scores",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "A single value gives one prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ratio",
+      "derivationTrace": "Requirement: with one element there is only one subarray to test",
+      "inputExample": "{\"nums\":[1],\"a\":1,\"b\":1}",
+      "description": "The smallest input, which checks the base of the prefix scores.",
+      "testCriteria": "The solver must test the single subarray and report the correct count without extra prefixes.",
+      "patterns": [
+        "prefix-scores"
+      ]
+    },
+    {
+      "id": "req-large-values",
+      "title": "Large values push products past safe integers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: a and b and the values can reach one billion, so products can exceed double precision",
+      "inputExample": "{\"nums\":[1000000000,999999999,1],\"a\":1000000000,\"b\":1}",
+      "description": "Large operands make b times the even count and a times the odd count very large.",
+      "testCriteria": "The solver must compare the scores exactly; a rounded comparison would give a different count.",
+      "patterns": [
+        "prefix-scores",
+        "large-integer-care"
+      ]
+    },
+    {
+      "id": "str-sorted-scores",
+      "title": "Count earlier scores in sorted order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix scores",
+      "derivationTrace": "Strategy: keep the prefix scores sorted so each new prefix counts the earlier ones that qualify",
+      "inputExample": "{\"nums\":[2,3,4,5,6],\"a\":1,\"b\":2}",
+      "description": "Mixed parity values so the prefix scores move up and down.",
+      "testCriteria": "The trace must show the prefix scores in order and the lower bound used for each prefix.",
+      "patterns": [
+        "prefix-scores",
+        "sorted-search"
+      ]
+    },
+    {
+      "id": "req-equal-ratio",
+      "title": "Every subarray hits the bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ratio",
+      "derivationTrace": "Requirement: equal ratios count under the at-most rule",
+      "inputExample": "{\"nums\":[4,4,4],\"a\":2,\"b\":1}",
+      "description": "All values are even, so the ratio test is decided by the bound alone.",
+      "testCriteria": "The count must include every subarray that meets the bound with equality.",
+      "patterns": [
+        "boundary-value",
+        "prefix-scores"
+      ]
+    }
+  ]
+}

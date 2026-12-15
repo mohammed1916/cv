@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3898",
+  "number": "3898",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row sum of adjacency matrix",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Isolated Vertex",
+    "Star Graph",
+    "Single Vertex"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One vertex with no edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Vertex",
+      "derivationTrace": "Requirement: a 1 by 1 matrix must have a zero diagonal, so the degree is zero",
+      "inputExample": "{\"matrix\":[[0]]}",
+      "description": "The smallest graph has one vertex and no self-loop.",
+      "testCriteria": "The single degree must be zero.",
+      "patterns": [
+        "row-sum",
+        "degree-count"
+      ]
+    },
+    {
+      "id": "req-isolated",
+      "title": "Isolated vertex among connected ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated Vertex",
+      "derivationTrace": "Requirement: a row of zeros gives degree zero even when others have edges",
+      "inputExample": "{\"matrix\":[[0,1,0],[1,0,0],[0,0,0]]}",
+      "description": "The third vertex has an all-zero row.",
+      "testCriteria": "The third degree must be zero while the first two are one.",
+      "patterns": [
+        "row-sum",
+        "degree-count"
+      ]
+    },
+    {
+      "id": "strat-star",
+      "title": "Hub versus leaves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star Graph",
+      "derivationTrace": "Strategy: count ones in each row; the hub row sums to the number of leaves",
+      "inputExample": "{\"matrix\":[[0,1,1,1],[1,0,0,0],[1,0,0,0],[1,0,0,0]]}",
+      "description": "The hub has a high count while leaves each have one, testing that rows are read, not columns.",
+      "testCriteria": "The hub degree must equal the leaf count and leaves must each report one.",
+      "patterns": [
+        "row-sum",
+        "degree-count"
+      ]
+    }
+  ]
+}

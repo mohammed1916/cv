@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3326",
+  "number": "3326",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Right-to-left greedy with smallest prime factor",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Sorted",
+    "Reverse",
+    "Large Values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: one value has nothing to compare, so no division is needed",
+      "inputExample": "{\"nums\":[1]}",
+      "description": "The shortest input.",
+      "testCriteria": "The count must be zero.",
+      "patterns": [
+        "right-to-left-scan",
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-sorted",
+      "title": "Already non-decreasing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted",
+      "derivationTrace": "Strategy: the scan should not divide any value when the array is already in order",
+      "inputExample": "{\"nums\":[2,3,5]}",
+      "description": "Values that already satisfy the order.",
+      "testCriteria": "The count must be zero and the trace must show each comparison passing.",
+      "patterns": [
+        "right-to-left-scan",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-reverse",
+      "title": "Reverse order needs division",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reverse",
+      "derivationTrace": "Strategy: a larger value before a smaller one may be reduced to its smallest prime factor",
+      "inputExample": "{\"nums\":[6,4]}",
+      "description": "Two values where the first must shrink to fit before the second.",
+      "testCriteria": "The solver must show the division and the resulting value.",
+      "patterns": [
+        "right-to-left-scan",
+        "smallest-prime-factor"
+      ]
+    },
+    {
+      "id": "str-large",
+      "title": "Large value near the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Values",
+      "derivationTrace": "Strategy: the smallest prime factor of a large value must be found without trial beyond its square root",
+      "inputExample": "{\"nums\":[1000000,999983]}",
+      "description": "A very large value next to a prime.",
+      "testCriteria": "The solver must show the factor search and either a valid answer or a clear no-solution result.",
+      "patterns": [
+        "right-to-left-scan",
+        "smallest-prime-factor"
+      ]
+    }
+  ]
+}

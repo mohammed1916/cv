@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem140",
+  "number": "140",
+  "approaches": [
+    {
+      "id": "memo",
+      "name": "Memoized backtracking",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single word",
+    "No sentence",
+    "Repeated words",
+    "Shared suffix"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "The string is one dictionary word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: the string is one dictionary word",
+      "inputExample": "{\"s\": \"pen\", \"wordDict\": [\"pen\"]}",
+      "description": "There is exactly one way to write the sentence.",
+      "testCriteria": "The output must be the single sentence pen.",
+      "patterns": [
+        "memo-suffix-sentences"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No complete sentence exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No sentence",
+      "derivationTrace": "Requirement: no complete sentence exists",
+      "inputExample": "{\"s\": \"dogcat\", \"wordDict\": [\"dog\",\"cats\"]}",
+      "description": "Dog matches at the start, but the remaining cat has no dictionary word.",
+      "testCriteria": "The output must be empty, not a partial sentence.",
+      "patterns": [
+        "memo-suffix-sentences"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Overlapping words make several sentences",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated words",
+      "derivationTrace": "Requirement: overlapping words make several sentences",
+      "inputExample": "{\"s\": \"aaa\", \"wordDict\": [\"a\",\"aa\"]}",
+      "description": "The same letters can be split into different word sequences.",
+      "testCriteria": "Every distinct sentence must appear once, including splits that use aa.",
+      "patterns": [
+        "memo-suffix-sentences"
+      ]
+    },
+    {
+      "id": "strat-suffix",
+      "title": "The shared ending is reused",
+      "origin": "strategy",
+      "approach": "memo",
+      "tag": "Shared suffix",
+      "derivationTrace": "Strategy: memoise the list of sentences for each suffix start index",
+      "inputExample": "{\"s\": \"bookkeeper\", \"wordDict\": [\"book\",\"keep\",\"keeper\",\"er\"]}",
+      "description": "The suffix er appears under two different prefixes, so its sentences should be computed once.",
+      "testCriteria": "Both sentences must appear: book keeper and book keep er. The suffix results must not be recomputed differently.",
+      "patterns": [
+        "memo-suffix-sentences"
+      ]
+    }
+  ]
+}

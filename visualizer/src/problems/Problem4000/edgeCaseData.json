@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4000",
+  "number": "4000",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy digit fill",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero sum",
+    "Impossible",
+    "Full digits",
+    "Greedy leading digit",
+    "Single digit"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-sum",
+      "title": "Digit sum of zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero sum",
+      "derivationTrace": "Every digit must be zero, so the result is zero",
+      "inputExample": "{\"n\":3,\"s\":0}",
+      "description": "The smallest sum forces every position to zero.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "zero-sum"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "Sum above nine times the length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Two digits can reach at most 18",
+      "inputExample": "{\"n\":2,\"s\":19}",
+      "description": "The sum is larger than any number of that length can carry.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "impossible-check"
+      ]
+    },
+    {
+      "id": "req-full-digits",
+      "title": "Sum equal to the maximum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full digits",
+      "derivationTrace": "Every position takes the largest digit the budget allows",
+      "inputExample": "{\"n\":3,\"s\":27}",
+      "description": "The top sum forces the largest digit everywhere.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "maximum-fill"
+      ]
+    },
+    {
+      "id": "str-leading-digit",
+      "title": "Leading digit choice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy leading digit",
+      "derivationTrace": "The first position takes the largest digit that leaves a feasible rest",
+      "inputExample": "{\"n\":4,\"s\":10}",
+      "description": "Placing the largest digit first is safe only when the remaining sum can still be placed.",
+      "testCriteria": "The answer must be the largest number with four digits summing to ten.",
+      "patterns": [
+        "greedy-choice",
+        "remaining-budget"
+      ]
+    },
+    {
+      "id": "req-single-digit",
+      "title": "One digit only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "With one position, the digit is the sum itself",
+      "inputExample": "{\"n\":1,\"s\":9}",
+      "description": "The single position takes the whole sum.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "base-case"
+      ]
+    }
+  ]
+}

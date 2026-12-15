@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3739",
+  "number": "3739",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix balance with earlier smaller prefixes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Absent target",
+    "All target",
+    "Balance",
+    "Single element",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-absent-target",
+      "title": "Target never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absent target",
+      "derivationTrace": "Requirement: the target may not occur, so no balance can rise above its start",
+      "inputExample": "{\"nums\":[0,1,2],\"target\":3}",
+      "description": "No position adds +1, so every balance falls below its start.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": [
+        "prefix-balance",
+        "majority-counting"
+      ]
+    },
+    {
+      "id": "req-all-target",
+      "title": "Every value is the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All target",
+      "derivationTrace": "Requirement: every subarray is a strict majority when all values match",
+      "inputExample": "{\"nums\":[3,3,3,3],\"target\":3}",
+      "description": "Every subarray is a strict majority, so all subarrays count.",
+      "testCriteria": "The solver must count every subarray.",
+      "patterns": [
+        "prefix-balance",
+        "majority-counting"
+      ]
+    },
+    {
+      "id": "strat-balance-dip",
+      "title": "Balance dips and recovers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Balance",
+      "derivationTrace": "Strategy: count earlier prefixes with a smaller balance than the current prefix",
+      "inputExample": "{\"nums\":[1,0,0,1,1],\"target\":1}",
+      "description": "The balance walk dips below zero and recovers, which tests the earlier-prefix comparison.",
+      "testCriteria": "The solver must count windows that dip and recover.",
+      "patterns": [
+        "prefix-balance",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-single-element",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: one element equal to the target is a strict majority",
+      "inputExample": "{\"nums\":[2],\"target\":2}",
+      "description": "The one-element subarray is the whole array.",
+      "testCriteria": "The solver must count it.",
+      "patterns": [
+        "prefix-balance",
+        "boundary-single"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Equal counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: a tie is not a strict majority",
+      "inputExample": "{\"nums\":[0,1,1,0],\"target\":1}",
+      "description": "Windows with equal counts must be excluded.",
+      "testCriteria": "The solver must use a strict comparison.",
+      "patterns": [
+        "prefix-balance",
+        "strict-inequality"
+      ]
+    }
+  ]
+}

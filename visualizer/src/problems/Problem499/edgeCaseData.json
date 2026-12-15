@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem499",
+  "number": "499",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra with path tie-break",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shortest distance",
+    "Tie-breaking",
+    "Hole stop"
+  ],
+  "cases": [
+    {
+      "id": "req-hole-mid-roll",
+      "title": "Hole is passed mid-roll",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hole stop",
+      "derivationTrace": "Requirement: the ball falls into the hole when it passes over it",
+      "inputExample": "{\"maze\":[[0,0,0,0,0]],\"ball\":[0,0],\"hole\":[0,2]}",
+      "description": "Unlike the plain stop rule, rolling over the hole ends the roll there.",
+      "testCriteria": "The distance is two with the single move to the right, and the hole ends the roll.",
+      "patterns": [
+        "dijkstra",
+        "hole-stop"
+      ]
+    },
+    {
+      "id": "str-tie-smaller-path",
+      "title": "Equal distances choose the smaller path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie-breaking",
+      "derivationTrace": "Strategy: the heap orders by distance then by path string, so ties resolve to the lexicographically smaller route",
+      "inputExample": "{\"maze\":[[0,0,0],[0,0,0],[0,0,0]],\"ball\":[0,0],\"hole\":[2,2]}",
+      "description": "Going down then right and right then down both reach the hole with the same distance, so the string comparison must decide.",
+      "testCriteria": "The reported path is the smaller one, and the distance is four.",
+      "patterns": [
+        "dijkstra",
+        "path-tie-break"
+      ]
+    },
+    {
+      "id": "req-start-on-hole",
+      "title": "Ball starts on the hole",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hole stop",
+      "derivationTrace": "Requirement: the start cell can already be the hole",
+      "inputExample": "{\"maze\":[[0,0]],\"ball\":[0,1],\"hole\":[0,1]}",
+      "description": "The ball is already in the hole, so no movement is needed.",
+      "testCriteria": "The distance is zero and the path is empty.",
+      "patterns": [
+        "dijkstra",
+        "early-exit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1886",
+  "number": "1886",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rotate one quarter turn and compare cell by cell",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Rotation",
+    "Identity",
+    "Single cell"
+  ],
+  "cases": [
+    {
+      "id": "strat-one-turn",
+      "title": "A single quarter turn is enough",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rotation",
+      "derivationTrace": "Strategy: rotate the grid once per step and compare after each step",
+      "inputExample": "{\"grid\":[[0,1],[1,0]],\"target\":[[1,0],[0,1]]}",
+      "description": "The visual rotates the square grid one quarter turn at a time. A match after one turn should stop the sweep early.",
+      "testCriteria": "The solver must report a match at the first quarter turn and must not keep rotating after it.",
+      "patterns": [
+        "rotate-compare"
+      ]
+    },
+    {
+      "id": "strat-no-turn",
+      "title": "Matching without any rotation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Identity",
+      "derivationTrace": "Strategy: test zero turns first so an already-equal grid is accepted",
+      "inputExample": "{\"grid\":[[1,2],[3,4]],\"target\":[[1,2],[3,4]]}",
+      "description": "The zero-turn state is the starting grid. The visual should show the comparison succeeding before any rotation is shown.",
+      "testCriteria": "The result must be a match without relying on a later turn.",
+      "patterns": [
+        "rotate-compare"
+      ]
+    },
+    {
+      "id": "req-two-turns",
+      "title": "Only a half turn matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rotation",
+      "derivationTrace": "Requirement: the target may equal the grid after two quarter turns but not after one or three",
+      "inputExample": "{\"grid\":[[1,2],[3,4]],\"target\":[[4,3],[2,1]]}",
+      "description": "A half turn reverses the grid's order in both directions. The visual should show the mismatch after one turn and the match after two.",
+      "testCriteria": "The solver must check every quarter turn and accept the half turn.",
+      "patterns": [
+        "rotate-compare"
+      ]
+    },
+    {
+      "id": "req-one-cell",
+      "title": "A single cell always matches itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a 1 by 1 grid is unchanged by every rotation",
+      "inputExample": "{\"grid\":[[7]],\"target\":[[7]]}",
+      "description": "The smallest square has no movement, which tests that the rotation formula does not shift cells outside the grid.",
+      "testCriteria": "The answer must be a match with no out-of-range cell access.",
+      "patterns": [
+        "boundary-size"
+      ]
+    }
+  ]
+}

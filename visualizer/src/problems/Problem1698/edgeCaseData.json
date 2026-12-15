@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1698",
+  "number": "1698",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted suffixes with LCP subtraction",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Repeated letter",
+    "Shared prefixes",
+    "Distinct letters"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter gives one substring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: one letter gives one substring",
+      "inputExample": "\"q\"",
+      "description": "The only nonempty substring is the letter itself.",
+      "testCriteria": "The answer must be one and the trace must show one suffix.",
+      "patterns": [
+        "sorted-suffixes"
+      ]
+    },
+    {
+      "id": "strategy-repeated-letter",
+      "title": "Repeats share every prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letter",
+      "derivationTrace": "Strategy: repeats share every prefix",
+      "inputExample": "\"aaaa\"",
+      "description": "Every suffix is a prefix of a longer one, so the LCP subtraction removes each repeat.",
+      "testCriteria": "The trace must show each repeated substring counted once.",
+      "patterns": [
+        "sorted-suffixes",
+        "lcp-subtract"
+      ]
+    },
+    {
+      "id": "strategy-shared-prefix",
+      "title": "Suffixes share a prefix in sorted order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared prefixes",
+      "derivationTrace": "Strategy: suffixes share a prefix in sorted order",
+      "inputExample": "\"abcab\"",
+      "description": "Neighbouring sorted suffixes share a prefix, so the subtraction of the common length must be applied correctly.",
+      "testCriteria": "The trace must show the common-prefix length subtracted between sorted neighbours.",
+      "patterns": [
+        "sorted-suffixes",
+        "lcp-subtract"
+      ]
+    },
+    {
+      "id": "req-distinct-letters",
+      "title": "No letter repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct letters",
+      "derivationTrace": "Requirement: no letter repeats",
+      "inputExample": "\"xyz\"",
+      "description": "When letters are all different, no suffixes share a prefix and no subtraction happens.",
+      "testCriteria": "The visual must show zero shared prefix lengths.",
+      "patterns": [
+        "sorted-suffixes"
+      ]
+    },
+    {
+      "id": "req-length-cap",
+      "title": "Sixteen characters at the cap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared prefixes",
+      "derivationTrace": "Requirement: sixteen characters at the cap",
+      "inputExample": "\"abababababababab\"",
+      "description": "The longest string creates many shared prefixes, so it checks the sorting and the subtraction across many neighbours.",
+      "testCriteria": "The answer must be consistent with the sum of suffix lengths minus the shared prefixes shown in the trace.",
+      "patterns": [
+        "sorted-suffixes",
+        "lcp-subtract"
+      ]
+    }
+  ]
+}

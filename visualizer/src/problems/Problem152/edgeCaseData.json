@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem152",
+  "number": "152",
+  "approaches": [
+    { "id": "main", "name": "Track max and min together", "isMain": true }
+  ],
+  "tags": ["Single", "Negatives", "Zero", "Sign"],
+  "cases": [
+    {
+      "id": "req-single-negative",
+      "title": "A single negative value is the answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the subarray may be one element, and the answer can be negative",
+      "inputExample": "[-3]",
+      "description": "The only subarray is the element itself, so the answer must be that negative value.",
+      "testCriteria": "The answer is -3.",
+      "patterns": ["running-max-min"]
+    },
+    {
+      "id": "req-two-negatives",
+      "title": "Two negatives multiply to a positive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: products of negative values can be the largest",
+      "inputExample": "[-2,-3]",
+      "description": "The whole array has a positive product because the two negative values cancel out.",
+      "testCriteria": "The answer is 6.",
+      "patterns": ["running-max-min", "sign-flip"]
+    },
+    {
+      "id": "req-zero-reset",
+      "title": "A zero breaks the run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: a zero makes every product that crosses it zero",
+      "inputExample": "[2,0,-3,4]",
+      "description": "Products that include the zero collapse to zero, so the best answer restarts after it.",
+      "testCriteria": "The answer is 4, the lone element after the zero.",
+      "patterns": ["running-max-min", "reset-on-zero"]
+    },
+    {
+      "id": "str-min-becomes-max",
+      "title": "The smallest product flips to the largest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sign",
+      "derivationTrace": "Strategy: a negative value must swap the running max and min before the update",
+      "inputExample": "[-2,3,-4]",
+      "description": "The running minimum at the second index is -6, and multiplying by -4 turns it into the best product of 24.",
+      "testCriteria": "The answer is 24, which needs the minimum candidate to be kept.",
+      "patterns": ["running-max-min", "sign-flip"]
+    }
+  ]
+}

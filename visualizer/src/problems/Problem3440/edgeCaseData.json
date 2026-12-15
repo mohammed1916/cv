@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3440",
+  "number": "3440",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Remove and reinsert each meeting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two meetings",
+    "Long meeting",
+    "Exact fit",
+    "Neighbour merge"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Two meetings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two meetings",
+      "derivationTrace": "Requirement: with two meetings there is one meeting to lift and one place to put it",
+      "inputExample": "{\"eventTime\":10,\"startTime\":[2,7],\"endTime\":[4,9]}",
+      "description": "Lifting either meeting leaves one fixed meeting, so the choice is which gap to use.",
+      "testCriteria": "The visual must show both lift choices and the gaps they leave.",
+      "patterns": [
+        "lift-and-place",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "Meeting too long for any gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long meeting",
+      "derivationTrace": "Requirement: a meeting can be placed only in a gap at least as long as itself",
+      "inputExample": "{\"eventTime\":12,\"startTime\":[1,8],\"endTime\":[6,10]}",
+      "description": "The first meeting is longer than the gap after it could hold, so placement options are limited.",
+      "testCriteria": "The visual must show a rejected gap that is too short for the meeting.",
+      "patterns": [
+        "lift-and-place",
+        "fit-check"
+      ]
+    },
+    {
+      "id": "strat-exact",
+      "title": "Meeting fits a gap exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact fit",
+      "derivationTrace": "Strategy: a gap equal to the meeting length is a valid place and leaves nothing behind",
+      "inputExample": "{\"eventTime\":12,\"startTime\":[0,3,9],\"endTime\":[2,5,11]}",
+      "description": "The middle meeting has the same length as one gap. The visual must show the exact fit and the remaining free stretches.",
+      "testCriteria": "The visual must show the placement and the leftover longest stretch.",
+      "patterns": [
+        "lift-and-place",
+        "fit-check"
+      ]
+    },
+    {
+      "id": "strat-neighbour",
+      "title": "Lift merges neighbour gaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Neighbour merge",
+      "derivationTrace": "Strategy: removing a meeting merges the gaps on both sides of it before placement is tried",
+      "inputExample": "{\"eventTime\":30,\"startTime\":[5,12,20],\"endTime\":[9,15,25]}",
+      "description": "Lifting the middle meeting joins the two neighbouring gaps. The visual must show the joined gap as a candidate.",
+      "testCriteria": "The visual must show the merged gap appear after the lift.",
+      "patterns": [
+        "lift-and-place",
+        "free-gaps"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1906",
+  "number": "1906",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-value prefix counts with sorted values per query",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Single",
+    "Range",
+    "Limits"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value-range",
+      "title": "Range with only one distinct value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a query range may contain only one distinct value",
+      "inputExample": "{\"nums\":[5,9,5],\"queries\":[[0,0],[0,2]]}",
+      "description": "A one-element query has no pair of distinct values, so the solver must use its own no-pair rule and not compare a value with itself.",
+      "testCriteria": "The single-element query must follow the solver rule for no distinct pair.",
+      "patterns": [
+        "single-value-range",
+        "no-pair-rule"
+      ]
+    },
+    {
+      "id": "req-all-duplicates",
+      "title": "Range made only of repeated values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: repeated equal values must not create a zero difference answer by accident",
+      "inputExample": "{\"nums\":[4,4,4,7],\"queries\":[[0,2]]}",
+      "description": "The range contains only one distinct value, so the answer should not use a difference between equal values.",
+      "testCriteria": "The solver must not return zero for equal values; it should use its no-pair rule.",
+      "patterns": [
+        "all-equal-range"
+      ]
+    },
+    {
+      "id": "main-sorted-neighbours",
+      "title": "Smallest gap is between sorted neighbours, not array neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range",
+      "derivationTrace": "Strategy: after sorting the distinct values in a range, the best gap is between two sorted neighbours",
+      "inputExample": "{\"nums\":[10,1,9,2,8],\"queries\":[[0,4],[1,3]]}",
+      "description": "The closest values in sorted order are not adjacent in the original array, so the prefix counts must be used to list the values in each range.",
+      "testCriteria": "The answer must use sorted neighbours for each query, not the gap between adjacent array entries.",
+      "patterns": [
+        "sorted-neighbour-gap",
+        "prefix-counts"
+      ]
+    },
+    {
+      "id": "main-value-bounds",
+      "title": "Smallest and largest allowed values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limits",
+      "derivationTrace": "Strategy: the prefix table is indexed by value, so the lowest and highest values must be covered",
+      "inputExample": "{\"nums\":[1,100,50,1],\"queries\":[[0,3]]}",
+      "description": "The count table must include value 1 and value 100 so the sorted list for the full range is complete.",
+      "testCriteria": "The full-range query must include both extremes in the sorted distinct list.",
+      "patterns": [
+        "value-bounds"
+      ]
+    }
+  ]
+}

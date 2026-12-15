@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1020",
+  "number": "1020",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Flood from the border sea",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Border Land",
+    "All Sea",
+    "Enclosed Pocket"
+  ],
+  "cases": [
+    {
+      "id": "req-border",
+      "title": "All land on the border",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Border Land",
+      "derivationTrace": "Requirement: land on the edge can walk off the grid, so it never counts as an enclave",
+      "inputExample": "{\"grid\":[[1,1],[1,1]]}",
+      "description": "Every land cell touches the edge, so nothing is enclosed.",
+      "testCriteria": "The answer must be zero, showing that edge land is marked before the count.",
+      "patterns": [
+        "flood-from-border",
+        "edge-seed"
+      ]
+    },
+    {
+      "id": "req-sea",
+      "title": "No land at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Sea",
+      "derivationTrace": "Requirement: an all-sea grid has no land cells to count",
+      "inputExample": "{\"grid\":[[0,0,0]]}",
+      "description": "A grid with only water has no enclaves.",
+      "testCriteria": "The answer must be zero and the visual must not invent land.",
+      "patterns": [
+        "flood-from-border",
+        "empty-case"
+      ]
+    },
+    {
+      "id": "str-pocket",
+      "title": "Inner land cut off by sea",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Enclosed Pocket",
+      "derivationTrace": "Strategy: the queue starts only from border land, so land not reached is an enclave",
+      "inputExample": "{\"grid\":[[0,0,0,0],[0,1,1,0],[0,1,0,0],[0,0,0,0]]}",
+      "description": "The inner land block is never reached from the edge and is counted as enclosed.",
+      "testCriteria": "The visual must show the reached border region and the unreached interior cells being counted.",
+      "patterns": [
+        "flood-from-border",
+        "reachability"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3192",
+  "number": "3192",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track the running flip parity",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity State",
+    "Alternating",
+    "Chained Flips"
+  ],
+  "cases": [
+    {
+      "id": "req-uniform-ones",
+      "title": "All ones with nothing to flip",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity State",
+      "derivationTrace": "Requirement: with no zero present the running flip parity never has to change",
+      "inputExample": "[1,1,1]",
+      "description": "The flip count stays zero throughout.",
+      "testCriteria": "The solver must report zero operations.",
+      "patterns": [
+        "running-parity",
+        "zero-cost-check"
+      ]
+    },
+    {
+      "id": "strat-alternating",
+      "title": "Alternating values each force a flip",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: a flip toggles the effective value of every later position, so alternating input toggles the parity every step",
+      "inputExample": "[0,1,0,1,0]",
+      "description": "Each value depends on the parity of earlier flips, which the test exposes by alternating the raw values.",
+      "testCriteria": "The answer must come from the parity count, not from a per-value flip of the raw array.",
+      "patterns": [
+        "running-parity",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-long-run",
+      "title": "One long run of zeros after a flip",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chained Flips",
+      "derivationTrace": "Strategy: one flip covers a stretch only if the parity keeps the zeros effective",
+      "inputExample": "[1,0,0,0,1,0]",
+      "description": "A single run of zeros tests whether the solver flips again once the first flip has changed the parity.",
+      "testCriteria": "The solver must count flips per parity change instead of per zero.",
+      "patterns": [
+        "running-parity",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-single-zero",
+      "title": "Single zero at the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity State",
+      "derivationTrace": "Requirement: the smallest case with one zero must still get exactly one flip",
+      "inputExample": "[1,1,0]",
+      "description": "One zero triggers one flip at the position where it is read.",
+      "testCriteria": "The solver must handle a zero at the boundary.",
+      "patterns": [
+        "boundary-index"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2767",
+  "number": "2767",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shortest-piece DP over prefixes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leading zero",
+    "Whole string",
+    "No cover",
+    "Power of five"
+  ],
+  "cases": [
+    {
+      "id": "strat-leading-zero",
+      "title": "Leading zero is not allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading zero",
+      "derivationTrace": "Strategy: each piece must begin with a one, so zero starts are excluded",
+      "inputExample": "{\"s\":\"1010101\"}",
+      "description": "A piece that starts with zero is not a valid beautiful piece, even if its value is a power of five. The example includes zeros that must be split away from the pieces.",
+      "testCriteria": "The trace must show the zero starts rejected and the cut placed before the zero.",
+      "patterns": [
+        "prefix-dp",
+        "leading-zero-check"
+      ]
+    },
+    {
+      "id": "req-whole-string",
+      "title": "Whole string is one piece",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole string",
+      "derivationTrace": "Requirement: a piece is a binary substring with no leading zero that is a power of five",
+      "inputExample": "{\"s\":\"11001\"}",
+      "description": "The whole string reads as a single binary number that is a power of five, so one piece is enough. It checks the case with no cut.",
+      "testCriteria": "The trace must show the full-length piece accepted in one step.",
+      "patterns": [
+        "prefix-dp"
+      ]
+    },
+    {
+      "id": "strat-no-cover",
+      "title": "No valid cover exists",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No cover",
+      "derivationTrace": "Strategy: a DP table entry stays unset when no piece ends there",
+      "inputExample": "{\"s\":\"1000\"}",
+      "description": "Some strings cannot be fully split into beautiful pieces. The DP must mark the final position unreachable and report that instead of inventing a count.",
+      "testCriteria": "The trace must show the final entry never becoming reachable and the no-answer result being produced.",
+      "patterns": [
+        "prefix-dp",
+        "unreachable-state"
+      ]
+    },
+    {
+      "id": "req-single-one",
+      "title": "Single one character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Power of five",
+      "derivationTrace": "Requirement: one is an accepted power of five",
+      "inputExample": "{\"s\":\"1\"}",
+      "description": "The value one is a power of five, the zeroth power, so the single character is a beautiful piece. It checks the smallest power.",
+      "testCriteria": "The trace must show one piece covering the whole string.",
+      "patterns": [
+        "prefix-dp",
+        "power-of-five-check"
+      ]
+    }
+  ]
+}

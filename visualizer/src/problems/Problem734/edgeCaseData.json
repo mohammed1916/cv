@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem734",
+  "number": "734",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair set lookup",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length mismatch",
+    "No chaining",
+    "Symmetric pairs",
+    "Equal words"
+  ],
+  "cases": [
+    {
+      "id": "req-length",
+      "title": "Different lengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length mismatch",
+      "derivationTrace": "Requirement: the sentences must have the same number of words",
+      "inputExample": "{\"s1\":[\"red\",\"car\"],\"s2\":[\"red\",\"car\",\"fast\"],\"pairs\":[]}",
+      "description": "Original case: the word lists differ in length.",
+      "testCriteria": "The answer must be false before any position is compared.",
+      "patterns": [
+        "pair-set",
+        "length-check"
+      ]
+    },
+    {
+      "id": "req-chain",
+      "title": "Similarity does not chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No chaining",
+      "derivationTrace": "Requirement: a pair is similar only if listed directly",
+      "inputExample": "{\"s1\":[\"red\"],\"s2\":[\"blue\"],\"pairs\":[[\"red\",\"pink\"],[\"pink\",\"blue\"]]}",
+      "description": "Original case: two listed pairs link the words only through a middle word.",
+      "testCriteria": "The answer must be false because red and blue are not listed together.",
+      "patterns": [
+        "pair-set",
+        "no-chaining"
+      ]
+    },
+    {
+      "id": "req-symmetric",
+      "title": "Pairs work in both orders",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Symmetric pairs",
+      "derivationTrace": "Requirement: a listed pair is similar in either direction",
+      "inputExample": "{\"s1\":[\"cat\"],\"s2\":[\"dog\"],\"pairs\":[[\"dog\",\"cat\"]]}",
+      "description": "Original case: the listed pair is reversed relative to the positions.",
+      "testCriteria": "The answer must be true because both orders are stored.",
+      "patterns": [
+        "pair-set",
+        "symmetric-pairs"
+      ]
+    },
+    {
+      "id": "strat-lookup",
+      "title": "Equal words skip the lookup",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal words",
+      "derivationTrace": "Strategy: equal words match first, and only unequal words check the stored pair set",
+      "inputExample": "{\"s1\":[\"sun\",\"moon\"],\"s2\":[\"sun\",\"star\"],\"pairs\":[[\"moon\",\"star\"]]}",
+      "description": "Original case: one matching position and one position that needs a listed pair.",
+      "testCriteria": "The trace must show the equal word matching without a lookup and the listed pair matching the second position.",
+      "patterns": [
+        "pair-set",
+        "hash-lookup"
+      ]
+    }
+  ]
+}

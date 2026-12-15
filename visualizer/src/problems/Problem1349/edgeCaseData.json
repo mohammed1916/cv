@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1349",
+  "number": "1349",
+  "approaches": [
+    { "id": "row-bitmask-dp", "name": "Row bitmask DP", "isMain": true }
+  ],
+  "tags": ["Broken seats", "Single column", "Diagonal clash", "Two rows"],
+  "cases": [
+    {
+      "id": "req-all-broken",
+      "title": "No working seat means no students",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Broken seats",
+      "derivationTrace": "Requirement: '#' marks a broken seat, so a row with no '.' offers no seating choice",
+      "inputExample": "{\"seats\":[\"##\",\"##\"]}",
+      "description": "Every seat is broken, so the only valid seating in every row is the empty one.",
+      "testCriteria": "The solver must return 0.",
+      "patterns": ["bitmask-row-dp", "broken-cells"]
+    },
+    {
+      "id": "req-single-column",
+      "title": "One column has no diagonal clash between rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single column",
+      "derivationTrace": "Requirement: a student is blocked only from the two diagonal neighbours in the row above, and a one-column hall has none",
+      "inputExample": "{\"seats\":[\".\",\".\",\".\"]}",
+      "description": "With a single column, the only neighbours of a seat in the row above are outside the hall, so every row can be filled.",
+      "testCriteria": "The solver must return 3.",
+      "patterns": ["bitmask-row-dp", "diagonal-conflict"]
+    },
+    {
+      "id": "str-diagonal-pair",
+      "title": "A diagonal pair forces one seat to move",
+      "origin": "strategy",
+      "approach": "row-bitmask-dp",
+      "tag": "Diagonal clash",
+      "derivationTrace": "Strategy: each row's seating is a mask, and the transition checks it against the mask of the row above",
+      "inputExample": "{\"seats\":[\"..\",\"..\"]}",
+      "description": "In a two-by-two hall, a student in one row blocks the diagonal seat in the next row, but a column-aligned seat stays allowed.",
+      "testCriteria": "The solver must return 2, which shows the transition rejects diagonal neighbours and still accepts a straight-down pair.",
+      "patterns": ["bitmask-row-dp", "diagonal-conflict"]
+    },
+    {
+      "id": "str-broken-mix",
+      "title": "Broken seats must not be counted as working seats",
+      "origin": "strategy",
+      "approach": "row-bitmask-dp",
+      "tag": "Broken seats",
+      "derivationTrace": "Strategy: masks may use only working seats, so the candidate masks of each row are filtered before the transition",
+      "inputExample": "{\"seats\":[\".#.#\",\"#.#.\"]}",
+      "description": "Each row has two working seats, but the diagonal clashes between the rows make four students impossible.",
+      "testCriteria": "The solver must return 2, not the 4 that a count of all working seats would give.",
+      "patterns": ["bitmask-row-dp", "broken-cells", "diagonal-conflict"]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2263",
+  "number": "2263",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two orientation DPs over original values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Both orientations",
+    "Negative values"
+  ],
+  "cases": [
+    {
+      "id": "req-one-value",
+      "title": "Single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: one element is already sorted in both orientations",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "The answer should be zero because no operation is needed.",
+      "testCriteria": "The visual should show zero cost for both orientations.",
+      "patterns": [
+        "dp-over-values"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: targets can be negative, so the candidate set must include them",
+      "inputExample": "{\"nums\":[-3,-1,-2]}",
+      "description": "Negative candidates test that the sort of candidate values is numeric.",
+      "testCriteria": "The visual should show the candidate list in numeric order including negatives.",
+      "patterns": [
+        "candidate-values"
+      ]
+    },
+    {
+      "id": "strat-two-orient",
+      "title": "Run the DP once per orientation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both orientations",
+      "derivationTrace": "Strategy: run the DP once for non-decreasing and once for non-increasing, then keep the cheaper cost",
+      "inputExample": "{\"nums\":[4,1,4,2]}",
+      "description": "A sequence that is cheaper in one orientation tests that both runs are compared.",
+      "testCriteria": "The visual should show both DP tables and the chosen cheaper orientation.",
+      "patterns": [
+        "dp-over-values",
+        "prefix-minimum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2844",
+  "number": "2844",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate the endings 00, 25, 50 and 75",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Divisibility",
+    "Deletion",
+    "Enumeration"
+  ],
+  "cases": [
+    {
+      "id": "req-single-zero",
+      "title": "The number is a single zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Deletion",
+      "derivationTrace": "Requirement: num can be the single digit zero, which is already divisible by 25",
+      "inputExample": "{\"num\":\"0\"}",
+      "description": "Zero is divisible by 25 and needs no deletion.",
+      "testCriteria": "Result is zero.",
+      "patterns": [
+        "suffix-divisibility"
+      ]
+    },
+    {
+      "id": "s-zero-only",
+      "title": "Only zeros can end the number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divisibility",
+      "derivationTrace": "Strategy: a 00 ending needs two zeros, so the zero rule and the pair rule must be compared",
+      "inputExample": "{\"num\":\"1020\"}",
+      "description": "Keeping two zeros at the end is cheaper than keeping a single zero, so the pair ending gives the answer.",
+      "testCriteria": "The answer must show the 00 ending cost.",
+      "patterns": [
+        "suffix-divisibility",
+        "enumerate-endings"
+      ]
+    },
+    {
+      "id": "s-pair-25",
+      "title": "A 25 ending formed from earlier digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Enumeration",
+      "derivationTrace": "Strategy: a two-digit suffix must be built from a digit before the final 5",
+      "inputExample": "{\"num\":\"2245\"}",
+      "description": "The last 5 pairs with an earlier 2 to make 25, and the digits between them are deleted.",
+      "testCriteria": "The trace must show the 25 ending found.",
+      "patterns": [
+        "suffix-divisibility",
+        "enumerate-endings"
+      ]
+    },
+    {
+      "id": "s-no-pair",
+      "title": "No divisible ending exists",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deletion",
+      "derivationTrace": "Strategy: when no pair appears the only fallback is deleting every digit",
+      "inputExample": "{\"num\":\"1111\"}",
+      "description": "No zero or five appears, so no ending can be built and the whole number must go.",
+      "testCriteria": "The answer equals the digit count.",
+      "patterns": [
+        "suffix-divisibility"
+      ]
+    }
+  ]
+}

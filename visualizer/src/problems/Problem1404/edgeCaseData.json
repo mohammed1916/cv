@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1404",
+  "number": "1404",
+  "approaches": [
+    { "id": "main", "name": "Right-to-left carry scan", "isMain": true }
+  ],
+  "tags": ["Single Bit", "Carry Chain", "Power Of Two"],
+  "cases": [
+    {
+      "id": "req-single-bit",
+      "title": "The string is already one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Bit",
+      "derivationTrace": "Requirement: the string may be just 1, which needs zero steps",
+      "inputExample": "\"1\"",
+      "description": "The value is already the target, so the step count is zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["binary-carry-scan", "base-case"]
+    },
+    {
+      "id": "strategy-carry-chain",
+      "title": "A carry ripples through several ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry Chain",
+      "derivationTrace": "Strategy: the right-to-left scan carries 1 into the next bit whenever an odd step adds one",
+      "inputExample": "\"1011\"",
+      "description": "The value 11 is odd, so it becomes 12 and then halves through 6 and 3. The scan must count the carry-driven addition at the right end.",
+      "testCriteria": "The answer is 6.",
+      "patterns": ["binary-carry-scan", "carry-propagation"]
+    },
+    {
+      "id": "strategy-all-ones",
+      "title": "A run of ones creates a long carry",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry Chain",
+      "derivationTrace": "Strategy: every one-bit in a run becomes a carry, so the final carry adds one more step",
+      "inputExample": "\"1111\"",
+      "description": "The value 15 is odd, so one step gives 16, which is a power of two that takes four halvings.",
+      "testCriteria": "The answer is 5.",
+      "patterns": ["binary-carry-scan", "carry-propagation"]
+    },
+    {
+      "id": "strategy-power-of-two",
+      "title": "A power of two only needs halvings",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power Of Two",
+      "derivationTrace": "Strategy: a single one followed by zeros never triggers an add-one step",
+      "inputExample": "\"10000\"",
+      "description": "The value 16 halves four times with no odd step, so the scan should count only the halving operations.",
+      "testCriteria": "The answer is 4.",
+      "patterns": ["binary-carry-scan", "halving-only"]
+    }
+  ]
+}

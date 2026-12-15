@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3660",
+  "number": "3660",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BFS over jumps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Index",
+    "Plateau",
+    "Reachability",
+    "Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Index",
+      "derivationTrace": "Requirement: the array may have one value",
+      "inputExample": "{\"nums\":[9]}",
+      "description": "With no jumps possible, the only reachable value is the starting value.",
+      "testCriteria": "The solver must report the starting value.",
+      "patterns": [
+        "bfs-reachability",
+        "neighbour-jump"
+      ]
+    },
+    {
+      "id": "req-plateau",
+      "title": "Equal values block jumps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Plateau",
+      "derivationTrace": "Requirement: jumps need strictly smaller or larger values",
+      "inputExample": "{\"nums\":[4,4,4]}",
+      "description": "Equal neighbours fail both strict tests, so the search cannot move.",
+      "testCriteria": "The solver must not jump between equal values.",
+      "patterns": [
+        "bfs-reachability",
+        "neighbour-jump"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Mixed values reach a larger value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reachability",
+      "derivationTrace": "Strategy: a right jump to a smaller value and a left jump to a larger value can both be needed",
+      "inputExample": "{\"nums\":[1,5,3]}",
+      "description": "The search must combine both jump directions to find the largest reachable value.",
+      "testCriteria": "The solver must show the reachable set from each index.",
+      "patterns": [
+        "bfs-reachability",
+        "neighbour-jump"
+      ]
+    },
+    {
+      "id": "str-chain",
+      "title": "Chain of decreasing values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: a decreasing run lets each index reach values to its right",
+      "inputExample": "{\"nums\":[5,4,3,2]}",
+      "description": "A monotone chain tests how far a single direction of jumps reaches.",
+      "testCriteria": "The solver must show the chain of reachable indices.",
+      "patterns": [
+        "bfs-reachability",
+        "monotone-chain"
+      ]
+    }
+  ]
+}

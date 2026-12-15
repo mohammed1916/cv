@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1640",
+  "number": "1640",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Match each target start to a piece",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Piece",
+    "Reordered Pieces",
+    "Whole Pieces",
+    "Missing Start"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single piece",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Piece",
+      "derivationTrace": "Requirement: one piece must match the whole array exactly",
+      "inputExample": "{\"arr\":[4],\"pieces\":[[4]]}",
+      "description": "The only piece is the whole target.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "trivial-base"
+      ]
+    },
+    {
+      "id": "str-reorder",
+      "title": "Pieces appear out of order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reordered Pieces",
+      "derivationTrace": "Strategy: pieces may be placed in any order, so each start value looks up its own piece",
+      "inputExample": "{\"arr\":[7,2,9],\"pieces\":[[9],[7,2]]}",
+      "description": "The second piece must come first to match the target.",
+      "testCriteria": "The solver reorders pieces by their start values.",
+      "patterns": [
+        "hash-lookup-start",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-whole",
+      "title": "Piece is split by another value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Whole Pieces",
+      "derivationTrace": "Strategy: a piece must stay contiguous, so an interrupting value makes the match fail",
+      "inputExample": "{\"arr\":[3,1,4],\"pieces\":[[1],[3,4]]}",
+      "description": "Value four sits between the three and the four of the second piece.",
+      "testCriteria": "The answer is false because the piece cannot be split.",
+      "patterns": [
+        "contiguous-match",
+        "hash-lookup-start"
+      ]
+    },
+    {
+      "id": "str-missing",
+      "title": "A piece value is absent from target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing Start",
+      "derivationTrace": "Strategy: a piece whose start value is not in the target can never be placed",
+      "inputExample": "{\"arr\":[5,6,7],\"pieces\":[[7],[8,9]]}",
+      "description": "Piece eight never appears in the target array.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "hash-lookup-start",
+        "missing-key"
+      ]
+    }
+  ]
+}

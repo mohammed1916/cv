@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem219",
+  "number": "219",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero distance",
+    "Boundary distance",
+    "Too far",
+    "Expired value"
+  ],
+  "cases": [
+    {
+      "id": "req-k-zero",
+      "title": "k of zero allows no pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero distance",
+      "derivationTrace": "Requirement: two different indices must be at distance at least one",
+      "inputExample": "[1,1] k=0",
+      "description": "The equal values sit at indices one apart, which is more than zero.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "sliding-window",
+        "edge-k-zero"
+      ]
+    },
+    {
+      "id": "req-exact-k",
+      "title": "Distance exactly k counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary distance",
+      "derivationTrace": "Requirement: the condition is at most k, inclusive",
+      "inputExample": "[1,2,3,1] k=3",
+      "description": "The two 1s sit exactly k apart.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "sliding-window",
+        "inclusive-boundary"
+      ]
+    },
+    {
+      "id": "req-too-far",
+      "title": "Distance k plus one does not count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too far",
+      "derivationTrace": "Requirement: a repeat farther apart than k is not a duplicate for this problem",
+      "inputExample": "[1,2,3,1] k=2",
+      "description": "The two 1s are three apart, one more than k.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "sliding-window",
+        "inclusive-boundary"
+      ]
+    },
+    {
+      "id": "main-expired",
+      "title": "A value leaves the window before its repeat",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Expired value",
+      "derivationTrace": "Strategy: remove the index that falls outside the last k positions",
+      "inputExample": "[1,2,1,3,4,1] k=2",
+      "description": "The first 1 is too far from the last 1, so it must be removed from the set before the last comparison.",
+      "testCriteria": "The trace shows the earlier index removed, and the answer is false.",
+      "patterns": [
+        "sliding-window",
+        "hash-set-membership"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2839",
+  "number": "2839",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare sorted letters in even and odd lanes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity",
+    "Swaps",
+    "Multisets"
+  ],
+  "cases": [
+    {
+      "id": "req-same",
+      "title": "Identical strings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: the two strings may already match",
+      "inputExample": "{\"s1\":\"mnop\",\"s2\":\"mnop\"}",
+      "description": "No swap is needed, and the lanes still compare equal.",
+      "testCriteria": "Result is true.",
+      "patterns": [
+        "parity-lanes"
+      ]
+    },
+    {
+      "id": "s-cross-lane",
+      "title": "Letters cannot cross parity lanes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: swaps two apart keep each letter in its even or odd lane",
+      "inputExample": "{\"s1\":\"wxyz\",\"s2\":\"xwzy\"}",
+      "description": "Both strings hold the same letters overall, but w and y sit in the even lane of s1 while s2 keeps them in the odd lane, so the answer is false.",
+      "testCriteria": "The trace must show a lane mismatch.",
+      "patterns": [
+        "parity-lanes",
+        "lane-compare"
+      ]
+    },
+    {
+      "id": "s-multiset",
+      "title": "Same letters in the wrong counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multisets",
+      "derivationTrace": "Strategy: each lane must match as a multiset, not only overall",
+      "inputExample": "{\"s1\":\"abab\",\"s2\":\"baba\"}",
+      "description": "Both strings have two a and two b, but the even lane of s1 holds only a while s2 holds only b.",
+      "testCriteria": "Result is false despite equal overall letter counts.",
+      "patterns": [
+        "parity-lanes",
+        "sorted-multiset"
+      ]
+    },
+    {
+      "id": "s-lane-sort",
+      "title": "Lanes match after sorting",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Swaps",
+      "derivationTrace": "Strategy: sorting each lane removes the order within the lane",
+      "inputExample": "{\"s1\":\"dcba\",\"s2\":\"bdca\"}",
+      "description": "Within each lane the letters are a permutation of each other, so sorting makes them equal and the answer is true.",
+      "testCriteria": "Result is true with lane order ignored.",
+      "patterns": [
+        "parity-lanes",
+        "sorted-multiset"
+      ]
+    }
+  ]
+}

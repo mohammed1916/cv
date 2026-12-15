@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3721",
+  "number": "3721",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Brute force over subarrays with distinct-value sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No odd values",
+    "Repeats",
+    "Single item"
+  ],
+  "cases": [
+    {
+      "id": "no-odd-values",
+      "title": "Every value is even",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No odd values",
+      "derivationTrace": "Requirement: without odd values no subarray can have matching distinct counts",
+      "inputExample": "{\"nums\":[2,4,6,8]}",
+      "description": "Every window has zero odd values, so the balance never holds for a non-empty window.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "brute-force-subarrays",
+        "distinct-set-check"
+      ]
+    },
+    {
+      "id": "repeats-ignored",
+      "title": "Repeated values count once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: distinct counts, not raw lengths, decide the balance",
+      "inputExample": "{\"nums\":[2,2,3,3,3]}",
+      "description": "The leading part has one distinct even and one distinct odd, so a window ending early is balanced.",
+      "testCriteria": "The solver must return the longest window, not the window that is merely longest by raw count.",
+      "patterns": [
+        "brute-force-subarrays",
+        "distinct-set-check"
+      ]
+    },
+    {
+      "id": "mixed-values",
+      "title": "Mixed parities across the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: each start index tracks distinct evens and odds as the end index grows",
+      "inputExample": "{\"nums\":[1,2,3,4,5,6]}",
+      "description": "The array has three distinct evens and three distinct odds in full, so the entire array is the benchmark.",
+      "testCriteria": "The solver must recognise the full array as the longest balanced subarray.",
+      "patterns": [
+        "brute-force-subarrays"
+      ]
+    },
+    {
+      "id": "single-item",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single item",
+      "derivationTrace": "Requirement: one value has one parity and cannot balance",
+      "inputExample": "{\"nums\":[9]}",
+      "description": "One odd value and zero evens is never balanced.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "edge-single-item",
+        "brute-force-subarrays"
+      ]
+    }
+  ]
+}

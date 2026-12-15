@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem686",
+  "number": "686",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Repeat until long enough",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Inside one copy",
+    "Missing letter",
+    "Crosses copy boundary",
+    "Many copies"
+  ],
+  "cases": [
+    {
+      "id": "req-inside",
+      "title": "The target fits in one copy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Inside one copy",
+      "derivationTrace": "Requirement: one copy is the minimum number of copies, so the answer can be one",
+      "inputExample": "{\"a\":\"abc\",\"b\":\"b\"}",
+      "description": "The target is already a substring of the first copy.",
+      "testCriteria": "The solver returns 1.",
+      "patterns": [
+        "repeat-until-long",
+        "substring-search"
+      ]
+    },
+    {
+      "id": "req-missing",
+      "title": "A missing letter makes it impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing letter",
+      "derivationTrace": "Requirement: if a letter of the target never appears in the source, no number of copies helps",
+      "inputExample": "{\"a\":\"ab\",\"b\":\"cd\"}",
+      "description": "The letters c and d never appear in the repeated source.",
+      "testCriteria": "The solver returns -1.",
+      "patterns": [
+        "repeat-until-long",
+        "substring-search"
+      ]
+    },
+    {
+      "id": "str-boundary",
+      "title": "A match crosses the copy boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Crosses copy boundary",
+      "derivationTrace": "Strategy: the target can start near the end of one copy and finish in the next, so the check must use joined copies",
+      "inputExample": "{\"a\":\"xy\",\"b\":\"yxy\"}",
+      "description": "The target spans the join of two copies, so one copy is not enough.",
+      "testCriteria": "The solver returns 2.",
+      "patterns": [
+        "repeat-until-long",
+        "substring-search"
+      ]
+    },
+    {
+      "id": "str-many",
+      "title": "The target needs many copies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Many copies",
+      "derivationTrace": "Strategy: the number of copies grows with the target length over the source length",
+      "inputExample": "{\"a\":\"ab\",\"b\":\"ababab\"}",
+      "description": "The target is three repetitions of the source, so the solver must add copies until it fits.",
+      "testCriteria": "The solver returns 3.",
+      "patterns": [
+        "repeat-until-long",
+        "substring-search"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3282",
+  "number": "3282",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running maximum per position",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Elements",
+    "Decreasing",
+    "Single Peak",
+    "Equal Values"
+  ],
+  "cases": [
+    {
+      "id": "req-two-elements",
+      "title": "Only two positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Elements",
+      "derivationTrace": "Requirement: the array has at least two positions, so one jump is the smallest case",
+      "inputExample": "{\"nums\":[4,9]}",
+      "description": "A single pay of the first value is the whole score.",
+      "testCriteria": "The visual must show the first position paying its own value.",
+      "patterns": [
+        "prefix-max"
+      ]
+    },
+    {
+      "id": "req-decreasing",
+      "title": "Values only fall",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Decreasing",
+      "derivationTrace": "Requirement: when values fall, the running maximum never changes",
+      "inputExample": "{\"nums\":[9,5,2,1]}",
+      "description": "The first value is paid at every position.",
+      "testCriteria": "The visual must show the running maximum staying fixed.",
+      "patterns": [
+        "prefix-max"
+      ]
+    },
+    {
+      "id": "strat-running-max",
+      "title": "A later peak raises every later payment",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Peak",
+      "derivationTrace": "Strategy: the running maximum rises at a peak and stays higher afterward",
+      "inputExample": "{\"nums\":[3,1,7,2,5,4]}",
+      "description": "A single peak in the middle shows the step up in the running maximum.",
+      "testCriteria": "The visual must show the running maximum changing only at the peak.",
+      "patterns": [
+        "prefix-max"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal values never change the maximum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Values",
+      "derivationTrace": "Strategy: equal neighbours keep the running maximum at the same value",
+      "inputExample": "{\"nums\":[6,6,6,6]}",
+      "description": "Equal values are the flat case of the running maximum.",
+      "testCriteria": "The visual must show a constant payment at every position.",
+      "patterns": [
+        "prefix-max"
+      ]
+    }
+  ]
+}

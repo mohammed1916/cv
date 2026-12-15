@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2696",
+  "number": "2696",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack with AB and CD removal",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Cascade",
+    "Alternating",
+    "No match",
+    "Overlap"
+  ],
+  "cases": [
+    {
+      "id": "strat-cascade",
+      "title": "A removal reveals a new pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cascade",
+      "derivationTrace": "Strategy: after each pop the new top must be checked again for a removable pair",
+      "inputExample": "{\"s\":\"ACDB\"}",
+      "description": "Removing CD exposes AB next to it, which is removed in turn, so one pass must recheck the top after every pop.",
+      "testCriteria": "The trace shows both removals and the final stack is empty.",
+      "patterns": [
+        "stack-reduction",
+        "cascading-removal"
+      ]
+    },
+    {
+      "id": "req-alternating",
+      "title": "Every adjacent pair is removable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Alternating",
+      "derivationTrace": "Requirement: removal can happen many times in one string",
+      "inputExample": "{\"s\":\"ABABAB\"}",
+      "description": "Each pair of letters forms AB, so the stack keeps popping as the string is read.",
+      "testCriteria": "The final length reflects every removal and does not depend on any single pair.",
+      "patterns": [
+        "stack-reduction"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No removable pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: the answer can equal the original length",
+      "inputExample": "{\"s\":\"ADBC\"}",
+      "description": "No adjacent pair forms AB or CD in this order, so the stack never pops.",
+      "testCriteria": "Nothing is removed and the trace never pops the stack.",
+      "patterns": [
+        "stack-reduction",
+        "no-op-case"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Pair that starts after a letter that stays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: a pair is only removed when its two letters are adjacent on the stack",
+      "inputExample": "{\"s\":\"BAB\"}",
+      "description": "The first B is not part of any removable pair, while the A and the last B form AB.",
+      "testCriteria": "Only the A and the following B are removed, and the first B remains.",
+      "patterns": [
+        "stack-reduction",
+        "adjacency-check"
+      ]
+    }
+  ]
+}

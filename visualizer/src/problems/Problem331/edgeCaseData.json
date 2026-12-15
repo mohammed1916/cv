@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem331",
+  "number": "331",
+  "approaches": [
+    { "id": "main", "name": "Slot counting", "isMain": true }
+  ],
+  "tags": ["Single null", "Missing slot", "Too many tokens", "Nested"],
+  "cases": [
+    {
+      "id": "req-single-null",
+      "title": "A lone null marker is a complete tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single null",
+      "derivationTrace": "Requirement: the root slot is filled by the first token, and a null token needs no children",
+      "inputExample": "#",
+      "description": "One null token fills the single root slot and opens nothing.",
+      "testCriteria": "The solver returns true with zero slots left.",
+      "patterns": ["slot-counting", "base-case"]
+    },
+    {
+      "id": "req-missing-slot",
+      "title": "An open slot at the end makes the serialization invalid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing slot",
+      "derivationTrace": "Requirement: every non-null token opens two slots, so a leftover slot means an unfinished tree",
+      "inputExample": "1,#",
+      "description": "The root opens two slots, and only one of them is filled, so the tree is incomplete.",
+      "testCriteria": "The solver returns false because a slot remains open at the end.",
+      "patterns": ["slot-counting", "leftover-slots"]
+    },
+    {
+      "id": "req-too-many",
+      "title": "A token after all slots are filled is invalid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too many tokens",
+      "derivationTrace": "Requirement: each token must fill an open slot, so a token with no slot left must fail",
+      "inputExample": "1,#,#,#",
+      "description": "The last null token has no empty slot to fill.",
+      "testCriteria": "The solver returns false at the token that finds no free slot.",
+      "patterns": ["slot-counting", "early-exit"]
+    },
+    {
+      "id": "strat-nested",
+      "title": "A nested right child opens slots deeper in the scan",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: each non-null token adds one net slot, so a later node must be counted as it appears",
+      "inputExample": "1,#,2,#,#",
+      "description": "The second non-null token appears after an earlier null, so the count must track it in order.",
+      "testCriteria": "The solver returns true, and the trace shows the slot count going up and down correctly.",
+      "patterns": ["slot-counting", "preorder-scan"]
+    }
+  ]
+}

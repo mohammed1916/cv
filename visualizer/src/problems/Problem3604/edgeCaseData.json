@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3604",
+  "number": "3604",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Earliest-arrival Dijkstra on time-windowed edges",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero window",
+    "Closed",
+    "Wait",
+    "Unreachable"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-width-window",
+      "title": "A window that opens for one instant",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero window",
+      "derivationTrace": "Requirement: an edge with start equal to end can be used only at that exact second",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1,0,0]]}",
+      "description": "The start node leaves at time zero, which is exactly the one open second for this edge.",
+      "testCriteria": "The arrival at the destination must be one second after departing at the window instant.",
+      "patterns": [
+        "single-second-crossing"
+      ]
+    },
+    {
+      "id": "req-window-missed",
+      "title": "The next edge closes before arrival",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Closed",
+      "derivationTrace": "Requirement: arriving after an edge closes means that edge cannot be used",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,0,0],[1,2,0,0]]}",
+      "description": "The first crossing arrives at time one, but the second edge is open only at time zero, so it cannot be used.",
+      "testCriteria": "The search must find no valid departure from the middle node and must report the destination as unreachable.",
+      "patterns": [
+        "missed-window"
+      ]
+    },
+    {
+      "id": "strat-wait-until-open",
+      "title": "Waiting at a node for a later window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wait",
+      "derivationTrace": "Strategy: when an edge opens later, the search waits at the node and departs at the window start",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,0,0],[1,2,4,6]]}",
+      "description": "The second edge opens at time four, so the traveller waits at node one and departs at four, arriving at five.",
+      "testCriteria": "The departure time shown must equal the later of the arrival time and the window start.",
+      "patterns": [
+        "wait-until-open"
+      ]
+    },
+    {
+      "id": "strat-directed-only",
+      "title": "Edges are one way",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unreachable",
+      "derivationTrace": "Strategy: edges are directed, so an edge pointing toward the start does not help the search",
+      "inputExample": "{\"n\":2,\"edges\":[[1,0,0,5]]}",
+      "description": "The only edge leads from the destination back to the start, so the search cannot leave the start at all.",
+      "testCriteria": "The visualization must show no relaxation from the start and the result must be the unreachable value.",
+      "patterns": [
+        "directed-only"
+      ]
+    }
+  ]
+}

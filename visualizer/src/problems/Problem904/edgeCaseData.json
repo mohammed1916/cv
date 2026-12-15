@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem904",
+  "number": "904",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with a two-type counter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One type",
+    "Three types",
+    "Exactly two"
+  ],
+  "cases": [
+    {
+      "id": "req-one-type",
+      "title": "Only one fruit type",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One type",
+      "derivationTrace": "Requirement: a single type means the whole row qualifies",
+      "inputExample": "{\"fruits\":[3,3,3,3]}",
+      "description": "No window ever needs to shrink.",
+      "testCriteria": "The window must cover the full row.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "str-third-type",
+      "title": "A third type forces a shrink",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Three types",
+      "derivationTrace": "Strategy: after a third type enters, the left edge moves until one type leaves the counter",
+      "inputExample": "{\"fruits\":[1,2,1,3,2]}",
+      "description": "The window cannot hold three types, so the leftmost fruit is discarded until a type disappears.",
+      "testCriteria": "The visual must shrink from the left at the moment the third type appears and the counter must never show three types.",
+      "patterns": [
+        "sliding-window",
+        "type-counter"
+      ]
+    },
+    {
+      "id": "req-every-type-differs",
+      "title": "Every fruit type differs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Three types",
+      "derivationTrace": "Requirement: with all values different the window can hold at most two positions",
+      "inputExample": "{\"fruits\":[4,5,6,7]}",
+      "description": "Each new fruit forces the window to shrink to the last two positions.",
+      "testCriteria": "The visual must show a window of size two at every step.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "str-exactly-two",
+      "title": "Exactly two types",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exactly two",
+      "derivationTrace": "Strategy: a window that already has two types grows right without shrinking",
+      "inputExample": "{\"fruits\":[0,1,0,1,1]}",
+      "description": "Two types are always allowed, so the window extends across the full alternating run.",
+      "testCriteria": "The visual must keep the window whole and show no left-edge movement.",
+      "patterns": [
+        "sliding-window",
+        "type-counter"
+      ]
+    }
+  ]
+}

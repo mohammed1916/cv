@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem694",
+  "number": "694",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Flood fill with normalised shape keys",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Translated copies",
+    "Mirror image",
+    "Single cells",
+    "No land"
+  ],
+  "cases": [
+    {
+      "id": "req-translated",
+      "title": "The same shape at two positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Translated copies",
+      "derivationTrace": "Requirement: a moved copy of an island is the same shape",
+      "inputExample": "[\"11000\",\"00000\",\"00011\"]",
+      "description": "Two horizontal pairs share a shape, so only one distinct shape should be counted.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "flood-fill",
+        "shape-signature"
+      ]
+    },
+    {
+      "id": "strat-mirror",
+      "title": "A mirror image is a different shape here",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mirror image",
+      "derivationTrace": "Strategy: the key uses offsets, so only translation is removed and mirroring creates a different key",
+      "inputExample": "[\"11000\",\"10000\",\"00011\",\"00001\"]",
+      "description": "The first island is an L with a cell below the left end, and the second is the same size but with the extra cell on the other side.",
+      "testCriteria": "The answer must be 2, because the two shapes differ.",
+      "patterns": [
+        "flood-fill",
+        "shape-signature"
+      ]
+    },
+    {
+      "id": "req-singles",
+      "title": "Single land cells all share one shape",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cells",
+      "derivationTrace": "Requirement: a one-cell island has the same shape wherever it sits",
+      "inputExample": "[\"1010\",\"0000\",\"1010\"]",
+      "description": "Every island here is one cell, so their normalised keys are identical.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "flood-fill",
+        "normalise-offset"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No land at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No land",
+      "derivationTrace": "Requirement: the grid can be all water",
+      "inputExample": "[\"000\",\"000\"]",
+      "description": "No island starts a search, so no shape is recorded.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "flood-fill"
+      ]
+    }
+  ]
+}

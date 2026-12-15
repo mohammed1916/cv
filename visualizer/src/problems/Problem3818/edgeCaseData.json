@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3818",
+  "number": "3818",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan backward for the longest strictly increasing suffix",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Already increasing",
+    "Equal neighbours",
+    "Negative values"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "Array of one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: nothing needs removal",
+      "inputExample": "[5]",
+      "description": "With one value the suffix is already increasing.",
+      "testCriteria": "The removal count must be zero.",
+      "patterns": [
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-already-sorted",
+      "title": "Already strictly increasing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already increasing",
+      "derivationTrace": "Requirement: no prefix needs to go",
+      "inputExample": "[-3,-1,0,4]",
+      "description": "The whole array is strictly increasing.",
+      "testCriteria": "The result must be zero, and the backward scan should stop at the first index.",
+      "patterns": [
+        "early-exit"
+      ]
+    },
+    {
+      "id": "strategy-equal-neighbours",
+      "title": "Equal values break the suffix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal neighbours",
+      "derivationTrace": "Strategy: the backward scan requires a strict step, so an equal pair ends the suffix",
+      "inputExample": "[4,4,5,6]",
+      "description": "The equal pair at the start cannot be part of the increasing suffix.",
+      "testCriteria": "The solver must stop exactly at the equal pair and not count it as increasing.",
+      "patterns": [
+        "strict-inequality",
+        "suffix-scan"
+      ]
+    },
+    {
+      "id": "strategy-negative-scan",
+      "title": "Negative values in the suffix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: comparisons work on signed values, so negatives are ordered normally",
+      "inputExample": "[9,-5,-2,7,8]",
+      "description": "The increasing run crosses from negative to positive values before the first drop.",
+      "testCriteria": "The scan must treat negatives as ordinary numbers and stop where the order first fails.",
+      "patterns": [
+        "suffix-scan",
+        "signed-compare"
+      ]
+    }
+  ]
+}

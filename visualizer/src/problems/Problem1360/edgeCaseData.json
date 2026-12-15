@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1360",
+  "number": "1360",
+  "approaches": [
+    { "id": "day-number-conversion", "name": "Day-number conversion", "isMain": true }
+  ],
+  "tags": ["Same day", "Order", "Leap year", "Century"],
+  "cases": [
+    {
+      "id": "req-same-day",
+      "title": "The same date twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same day",
+      "derivationTrace": "Requirement: a difference of a date with itself is zero",
+      "inputExample": "{\"first\":\"2099-12-31\",\"second\":\"2099-12-31\"}",
+      "description": "Both inputs name the same calendar day.",
+      "testCriteria": "The solver must return 0.",
+      "patterns": ["day-number", "absolute-difference"]
+    },
+    {
+      "id": "req-reversed-order",
+      "title": "Dates given out of order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: the answer is the number of days between the dates whichever comes first",
+      "inputExample": "{\"first\":\"2001-03-01\",\"second\":\"2001-02-01\"}",
+      "description": "The later date is given first, so the subtraction must take the absolute value.",
+      "testCriteria": "The solver must return 28, since 2001 is not a leap year.",
+      "patterns": ["day-number", "absolute-difference"]
+    },
+    {
+      "id": "str-leap-day",
+      "title": "A leap day inside the range",
+      "origin": "strategy",
+      "approach": "day-number-conversion",
+      "tag": "Leap year",
+      "derivationTrace": "Strategy: convert each date to a day count that adds the 29th of February in leap years",
+      "inputExample": "{\"first\":\"2000-02-28\",\"second\":\"2000-03-01\"}",
+      "description": "The year 2000 is a leap year, so the day after February 28 is February 29.",
+      "testCriteria": "The solver must return 2.",
+      "patterns": ["day-number", "leap-year"]
+    },
+    {
+      "id": "str-century",
+      "title": "A century year that is not a leap year",
+      "origin": "strategy",
+      "approach": "day-number-conversion",
+      "tag": "Century",
+      "derivationTrace": "Strategy: the leap rule must exclude years divisible by 100 unless they are divisible by 400",
+      "inputExample": "{\"first\":\"1900-02-28\",\"second\":\"1900-03-01\"}",
+      "description": "The year 1900 has no February 29, so the two dates are one day apart.",
+      "testCriteria": "The solver must return 1, which fails if the leap rule only checks divisibility by four.",
+      "patterns": ["day-number", "leap-year"]
+    }
+  ]
+}

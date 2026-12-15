@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem274",
+  "number": "274",
+  "approaches": [
+    { "id": "main", "name": "Sort, then scan", "isMain": true }
+  ],
+  "tags": ["All zero", "Single paper", "Repeated counts", "Counts above paper count", "Unsorted input"],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "No paper has any citation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All zero",
+      "derivationTrace": "Requirement: every paper can have zero citations, and the h-index is then zero",
+      "inputExample": "[0,0,0,0]",
+      "description": "The scan must not report a positive h when no paper reaches even one citation.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": ["sort-then-scan"]
+    },
+    {
+      "id": "req-single-paper",
+      "title": "One paper with many citations",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single paper",
+      "derivationTrace": "Requirement: the list can have length one, so h is limited to one",
+      "inputExample": "[1000]",
+      "description": "A single paper can give an h of at most one, however many citations it has.",
+      "testCriteria": "The answer must be 1, not the citation count.",
+      "patterns": ["sort-then-scan"]
+    },
+    {
+      "id": "req-repeated-counts",
+      "title": "Several papers with the same count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated counts",
+      "derivationTrace": "Requirement: equal citation counts all count toward the same threshold",
+      "inputExample": "[7,7,7,2,2]",
+      "description": "Three papers share the top count, so a threshold can be met by several papers at once.",
+      "testCriteria": "The solver must count every paper that reaches the threshold, including the repeated ones.",
+      "patterns": ["sort-then-scan"]
+    },
+    {
+      "id": "str-counts-above-n",
+      "title": "Citation counts larger than the paper count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Counts above paper count",
+      "derivationTrace": "Strategy: after sorting, the rank can never exceed the number of papers, so the scan stops at n",
+      "inputExample": "[50,60,70]",
+      "description": "Every paper is cited far more than the number of papers, so the answer is capped by the list length.",
+      "testCriteria": "The answer must be 3, the number of papers, not a count taken from a citation value.",
+      "patterns": ["sort-then-scan", "cap-at-length"]
+    },
+    {
+      "id": "str-unsorted-input",
+      "title": "Input is not in any order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted input",
+      "derivationTrace": "Strategy: the scan is only valid after the descending sort, so the input order must not matter",
+      "inputExample": "[2,9,4,1,7]",
+      "description": "The values are scrambled, so the answer depends entirely on sorting before the scan.",
+      "testCriteria": "The solver must return the same answer as for the sorted list, proving that the sort happened first.",
+      "patterns": ["sort-then-scan"]
+    }
+  ]
+}

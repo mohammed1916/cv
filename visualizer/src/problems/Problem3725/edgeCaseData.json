@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3725",
+  "number": "3725",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mobius inversion over divisors",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single entry",
+    "Common factor",
+    "Coprime rows",
+    "Ones"
+  ],
+  "cases": [
+    {
+      "id": "single-entry",
+      "title": "One row with one entry",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single entry",
+      "derivationTrace": "Requirement: one pick from one entry always has gcd equal to that entry",
+      "inputExample": "{\"mat\":[[1]]}",
+      "description": "The only choice has gcd one, so the count should be one.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "mobius-inversion",
+        "divisor-counts"
+      ]
+    },
+    {
+      "id": "common-factor",
+      "title": "Every entry shares a factor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Common factor",
+      "derivationTrace": "Strategy: count the picks divisible by each d, then combine with the Mobius values",
+      "inputExample": "{\"mat\":[[2,4],[6,8]]}",
+      "description": "All entries are even, so the d equal to two alone must be subtracted out.",
+      "testCriteria": "The solver must remove the shared factor correctly by inversion.",
+      "patterns": [
+        "mobius-inversion",
+        "divisor-counts"
+      ]
+    },
+    {
+      "id": "coprime-rows",
+      "title": "Rows with no common factor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Coprime rows",
+      "derivationTrace": "Strategy: when no shared divisor exists, most picks already have gcd one",
+      "inputExample": "{\"mat\":[[2,3],[5,7]]}",
+      "description": "The values are pairwise coprime across rows, so the inversion should keep most combinations.",
+      "testCriteria": "The solver must count the combinations whose gcd is one.",
+      "patterns": [
+        "mobius-inversion",
+        "divisor-counts"
+      ]
+    },
+    {
+      "id": "ones",
+      "title": "Repeated ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ones",
+      "derivationTrace": "Requirement: a one divides everything, so picks containing one are always coprime",
+      "inputExample": "{\"mat\":[[1,1],[1,1]]}",
+      "description": "Every pick has gcd one, which tests the d equal to one path.",
+      "testCriteria": "The answer must count every combination.",
+      "patterns": [
+        "mobius-inversion",
+        "edge-unit-value"
+      ]
+    }
+  ]
+}

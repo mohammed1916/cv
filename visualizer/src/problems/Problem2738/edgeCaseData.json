@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2738",
+  "number": "2738",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Split files into words, then count matches",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Word boundary",
+    "Start of file",
+    "Repeated in file",
+    "Empty table"
+  ],
+  "cases": [
+    {
+      "id": "req-boundary",
+      "title": "A word joined to punctuation is not a match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Word boundary",
+      "derivationTrace": "Requirement: a target counts only as a separate word with a space on each side",
+      "inputExample": "{\"files\": [{\"file_name\": \"p.txt\", \"content\": \"bulls, bear.\"}]}",
+      "description": "The file has the target letters only as part of a longer token.",
+      "testCriteria": "The trace must show no match for the file and a count of zero.",
+      "patterns": [
+        "word-boundary"
+      ]
+    },
+    {
+      "id": "req-start",
+      "title": "A word at the start of a file",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start of file",
+      "derivationTrace": "Requirement: the leading position has no space before it, which the rule treats as no match",
+      "inputExample": "{\"files\": [{\"file_name\": \"q.txt\", \"content\": \"bull ran off.\"}]}",
+      "description": "The target opens the file, so the space-on-both-sides rule excludes it.",
+      "testCriteria": "The trace must show the file rejected by the boundary check.",
+      "patterns": [
+        "word-boundary"
+      ]
+    },
+    {
+      "id": "strategy-repeat",
+      "title": "A word repeated in one file counts once per file",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated in file",
+      "derivationTrace": "Strategy: the join produces one row per file, so repeats inside a file do not add rows",
+      "inputExample": "{\"files\": [{\"file_name\": \"r.txt\", \"content\": \"bear and bear again\"}, {\"file_name\": \"s.txt\", \"content\": \"bear\"}]}",
+      "description": "Two files mention the target, so the count reflects files rather than occurrences.",
+      "testCriteria": "The answer must count each file that matches once.",
+      "patterns": [
+        "group-count"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "An empty file list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty table",
+      "derivationTrace": "Requirement: with no files the count rows are empty and every target has zero",
+      "inputExample": "{\"files\": []}",
+      "description": "No file rows exist, so the grouped counts are zero or missing.",
+      "testCriteria": "The answer must show zero for each target and no file rows.",
+      "patterns": [
+        "group-count"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem961",
+  "number": "961",
+  "approaches": [
+    { "id": "main", "name": "Tally until a half count", "isMain": true }
+  ],
+  "tags": ["Zero value", "Repeat early", "Repeat last", "Unique others"],
+  "cases": [
+    {
+      "id": "req-zero-value",
+      "title": "The repeated value is zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero value",
+      "derivationTrace": "Requirement: the repeated value can be any integer, including 0, so the tally must not treat 0 as missing",
+      "inputExample": "{\"nums\":[0,5,0,7]}",
+      "description": "Zero fills exactly half the slots, and the other two values are distinct.",
+      "testCriteria": "The solver must return 0.",
+      "patterns": ["tally-map", "zero-handling"]
+    },
+    {
+      "id": "req-repeat-early",
+      "title": "The repeated value appears in the first two slots",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat early",
+      "derivationTrace": "Requirement: the answer can be found before the array is fully scanned",
+      "inputExample": "{\"nums\":[6,6,2,4]}",
+      "description": "The second slot already gives the repeated value its half count, so the search can stop there.",
+      "testCriteria": "The solver must return 6 and the trace must stop before the last two values are read.",
+      "patterns": ["tally-map", "early-exit"]
+    },
+    {
+      "id": "req-repeat-last",
+      "title": "The repeated value is only confirmed at the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat last",
+      "derivationTrace": "Requirement: a half count may only be reached on the final slot, so the check must run on every value",
+      "inputExample": "{\"nums\":[1,2,3,8,3,3]}",
+      "description": "The value 3 appears three times, but its last copy is at the end of the array. Its count only reaches the target then.",
+      "testCriteria": "The solver must return 3, and the tally must reach the half count on the last slot.",
+      "patterns": ["tally-map", "frequency-threshold"]
+    }
+  ]
+}

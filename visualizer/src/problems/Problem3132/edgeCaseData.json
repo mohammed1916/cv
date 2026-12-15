@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3132",
+  "number": "3132",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Remove a pair, then compare sorted rests",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Duplicates",
+    "Negative",
+    "No match"
+  ],
+  "cases": [
+    {
+      "id": "req-single-left",
+      "title": "One value remains after removing two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: nums1 has length 3 and nums2 has length 1",
+      "inputExample": "{\"nums1\":[1,5,9],\"nums2\":[6]}",
+      "description": "After removing two values one value is left, and any single value lines up with a shift, so the smallest candidate across all pairs is the answer.",
+      "testCriteria": "The solver must compare every pair removal and keep the smallest valid shift.",
+      "patterns": [
+        "pair-enumeration"
+      ]
+    },
+    {
+      "id": "req-negative-shift",
+      "title": "Negative shift after removing two values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: values range from -100 to 100 and the shift can be negative",
+      "inputExample": "{\"nums1\":[-10,-4,0,6],\"nums2\":[-7,-1]}",
+      "description": "Removing the two largest values leaves a pair that needs a shift of plus three to match nums2.",
+      "testCriteria": "The answer should come from the pair whose removal leaves the matching rest.",
+      "patterns": [
+        "pair-enumeration",
+        "sorted-compare"
+      ]
+    },
+    {
+      "id": "req-duplicate-values",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: repeated values may make many pairs look the same",
+      "inputExample": "{\"nums1\":[5,5,5,5,5],\"nums2\":[5,5,5]}",
+      "description": "Every removal leaves the same rest, so the duplicates test whether the solver handles identical candidates cleanly.",
+      "testCriteria": "The solver should return a shift of zero without recounting identical removals as different answers.",
+      "patterns": [
+        "pair-enumeration"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No pair works",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: the problem guarantees one answer, so this input is outside the guarantee and must show a clear no-answer state",
+      "inputExample": "{\"nums1\":[1,2,4,8],\"nums2\":[3,50]}",
+      "description": "No pair of removals leaves two values that differ from nums2 by one common shift, so the solver should show no answer.",
+      "testCriteria": "The visualization should show the no-answer state rather than a number.",
+      "patterns": [
+        "pair-enumeration"
+      ]
+    },
+    {
+      "id": "strat-sorted-rest",
+      "title": "Sorting the rest before comparing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length",
+      "derivationTrace": "Strategy: the rest is sorted before it is compared with the sorted nums2",
+      "inputExample": "{\"nums1\":[9,3,7,1],\"nums2\":[2,8]}",
+      "description": "Unsorted input forces the rest to be sorted, so the comparison order follows the target.",
+      "testCriteria": "The trace should show the sorted rest for each pair.",
+      "patterns": [
+        "sorted-compare"
+      ]
+    }
+  ]
+}

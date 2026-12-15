@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem642",
+  "number": "642",
+  "approaches": [
+    { "id": "main", "name": "Trie with hot ranking", "isMain": true }
+  ],
+  "tags": ["Ties", "Top Three", "Save Sentence", "Prefix Miss"],
+  "cases": [
+    {
+      "id": "req-tie-break",
+      "title": "Equal counts fall back to alphabetical order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when two sentences have the same count, the ranking must be deterministic",
+      "inputExample": "{\"sentences\":[\"ab\",\"aa\"],\"times\":[2,2],\"typed\":\"a\"}",
+      "description": "Both sentences have count two and share the prefix a. The order between them must follow plain ASCII ordering.",
+      "testCriteria": "The suggestions must list aa before ab.",
+      "patterns": ["trie-prefix-ranking", "tie-handling"]
+    },
+    {
+      "id": "req-only-three-shown",
+      "title": "At most three suggestions appear",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Top Three",
+      "derivationTrace": "Requirement: the system returns at most three hot sentences for each prefix",
+      "inputExample": "{\"sentences\":[\"bat\",\"bag\",\"bad\",\"bar\"],\"times\":[4,3,2,1],\"typed\":\"b\"}",
+      "description": "Four sentences share the prefix b, but only the three with the highest counts may be suggested.",
+      "testCriteria": "The suggestions must be bat, bag and bad, in that order.",
+      "patterns": ["top-k", "trie-prefix-ranking"]
+    },
+    {
+      "id": "strategy-save-on-hash",
+      "title": "A hash saves the typed sentence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Save Sentence",
+      "derivationTrace": "Strategy: on a hash the typed buffer is added to the trie with count one, or its count rises if it already exists",
+      "inputExample": "{\"sentences\":[\"ca\"],\"times\":[1],\"typed\":\"ca#\"}",
+      "description": "The text typed before the hash already exists once. Saving it must raise its count and reset the buffer for the next session.",
+      "testCriteria": "The count for ca rises to 2, and the buffer is empty after the hash.",
+      "patterns": ["trie-insert", "count-update"]
+    },
+    {
+      "id": "strategy-prefix-miss-stays-empty",
+      "title": "No match stays empty until a hash",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix Miss",
+      "derivationTrace": "Strategy: once the prefix has no trie node, every later character must also yield no suggestions",
+      "inputExample": "{\"sentences\":[\"ab\"],\"times\":[1],\"typed\":\"zq\"}",
+      "description": "The first character leaves the trie with no match. Typing more characters cannot bring suggestions back.",
+      "testCriteria": "The suggestion list after z and after zq must both be empty.",
+      "patterns": ["trie-prefix-ranking", "dead-end-state"]
+    }
+  ]
+}

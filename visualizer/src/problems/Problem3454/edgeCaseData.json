@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3454",
+  "number": "3454",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Strip sweep with union width",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overlap Union",
+    "Single Strip",
+    "Shared Edges",
+    "Split Strips"
+  ],
+  "cases": [
+    {
+      "id": "req-overlap-union",
+      "title": "Overlapping widths count once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap Union",
+      "derivationTrace": "Requirement: within one strip, shared horizontal width must be counted once",
+      "inputExample": "{\"squares\":[[0,0,4],[2,0,4]]}",
+      "description": "Two squares cover the same x-range in a strip, so the union is narrower than the sum.",
+      "testCriteria": "Answer must use union width per strip.",
+      "patterns": [
+        "union-of-intervals",
+        "strip-sweep"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One square, one strip",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Strip",
+      "derivationTrace": "Requirement: a single square gives a single strip of constant width",
+      "inputExample": "{\"squares\":[[1,1,3]]}",
+      "description": "The split is simply proportional along the only square.",
+      "testCriteria": "Answer must equal the half-height point of that square.",
+      "patterns": [
+        "strip-sweep"
+      ]
+    },
+    {
+      "id": "req-shared-edge",
+      "title": "Squares touch along a horizontal edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared Edges",
+      "derivationTrace": "Requirement: a shared edge creates a boundary without adding area",
+      "inputExample": "{\"squares\":[[0,0,2],[3,2,2]]}",
+      "description": "The upper square starts exactly where the lower one ends.",
+      "testCriteria": "Answer must not invent a strip of positive height at the shared edge.",
+      "patterns": [
+        "edge-events"
+      ]
+    },
+    {
+      "id": "strat-edges",
+      "title": "Strips split at every edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split Strips",
+      "derivationTrace": "Strategy: edges from all squares define the strips, and each strip keeps a constant width",
+      "inputExample": "{\"squares\":[[0,0,5],[1,2,1],[6,1,3]]}",
+      "description": "Each horizontal edge introduces a boundary, so the strips are the gaps between sorted edges.",
+      "testCriteria": "Answer must sum area strip by strip and interpolate inside the crossing strip.",
+      "patterns": [
+        "strip-sweep",
+        "edge-events",
+        "interpolation"
+      ]
+    }
+  ]
+}

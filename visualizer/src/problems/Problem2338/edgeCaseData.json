@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2338",
+  "number": "2338",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Divisor chains with binomial repeats",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Single Value",
+    "Repeat Placement"
+  ],
+  "cases": [
+    {
+      "id": "req-length-one",
+      "title": "Length one array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: with n equal to one, every value from 1 to max_value is a valid array",
+      "inputExample": "{\"n\":1,\"max_value\":5}",
+      "description": "The only arrangement is a single value, so each choice counts once.",
+      "testCriteria": "The count should equal max_value, with no chain or repeat placement needed.",
+      "patterns": [
+        "divisor-chain",
+        "length-one"
+      ]
+    },
+    {
+      "id": "req-max-value-one",
+      "title": "Only the value one is allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: with max_value one, the only possible array is all ones",
+      "inputExample": "{\"n\":4,\"max_value\":1}",
+      "description": "Every element must be one, so exactly one array exists.",
+      "testCriteria": "The answer should be one.",
+      "patterns": [
+        "divisor-chain",
+        "single-value"
+      ]
+    },
+    {
+      "id": "strat-repeat-placement",
+      "title": "Repeats spread across the length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeat Placement",
+      "derivationTrace": "Strategy: a divisor chain of k distinct values can be stretched by choosing where the repeats go",
+      "inputExample": "{\"n\":3,\"max_value\":4}",
+      "description": "A chain such as 1 then 2 must be spread across three positions, so the number of ways to place the repeat slots matters.",
+      "testCriteria": "The count should include stretched chains as well as the shortest ones, which the binomial factor handles.",
+      "patterns": [
+        "divisor-chain",
+        "binomial-placement"
+      ]
+    }
+  ]
+}

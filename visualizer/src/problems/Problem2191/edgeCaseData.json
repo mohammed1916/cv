@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2191",
+  "number": "2191",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mapped value with stable index sort",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Equal mapped values",
+    "Single number"
+  ],
+  "cases": [
+    {
+      "id": "strat-zero-map",
+      "title": "Zero maps through the mapping",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: zero has no digits, so it must use the mapping value of zero itself",
+      "inputExample": "{\"mapping\":[5,6,7,8,9,0,1,2,3,4],\"nums\":[0,1,10]}",
+      "description": "Zero has no digits to replace in a plain digit loop. The solver must use the mapped value of zero, which here differs from zero.",
+      "testCriteria": "The sort key for zero must be the mapping of zero, so zero is not automatically the smallest value.",
+      "patterns": [
+        "digit-mapping",
+        "sort-by-key"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "Every number maps to the same value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal mapped values",
+      "derivationTrace": "Requirement: equal sort keys must keep the input order",
+      "inputExample": "{\"mapping\":[3,3,3,3,3,3,3,3,3,3],\"nums\":[7,2,9,2]}",
+      "description": "Every digit maps to three, so all mapped values tie and only the original order remains.",
+      "testCriteria": "The output must keep the input order exactly, including the repeated two.",
+      "patterns": [
+        "stable-sort",
+        "digit-mapping"
+      ]
+    },
+    {
+      "id": "strat-stable-tie",
+      "title": "A number ties with a different number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal mapped values",
+      "derivationTrace": "Strategy: the index is the tie breaker, so equal keys keep their original positions",
+      "inputExample": "{\"mapping\":[1,0,2,3,4,5,6,7,8,9],\"nums\":[10,1,0]}",
+      "description": "The number ten and the number zero both map to one. The earlier number must stay earlier after the sort.",
+      "testCriteria": "Ties between different numbers must follow original position, using the index as a secondary key.",
+      "patterns": [
+        "stable-sort",
+        "sort-by-key"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single number still goes through the mapping",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single number",
+      "derivationTrace": "Requirement: a one-element list still needs its digits mapped",
+      "inputExample": "{\"mapping\":[0,1,2,3,4,5,6,7,8,9],\"nums\":[42]}",
+      "description": "With one number there is nothing to compare, but its mapped value is still computed.",
+      "testCriteria": "The output must contain the single number unchanged.",
+      "patterns": [
+        "digit-mapping",
+        "single-element"
+      ]
+    }
+  ]
+}

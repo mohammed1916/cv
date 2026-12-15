@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3304",
+  "number": "3304",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Double the word until k fits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Power of two",
+    "Boundary",
+    "Small k"
+  ],
+  "cases": [
+    {
+      "id": "req-first",
+      "title": "k is 1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small k",
+      "derivationTrace": "The first character is the only one needed",
+      "inputExample": "{\"k\":1}",
+      "description": "The loop should not grow the word at all.",
+      "testCriteria": "The solver reads the first character position without expanding.",
+      "patterns": [
+        "doubling-expansion",
+        "index-readout"
+      ]
+    },
+    {
+      "id": "strat-power-two",
+      "title": "k sits exactly on a doubling boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power of two",
+      "derivationTrace": "When k equals a length reached by doubling, the last character of that block is read",
+      "inputExample": "{\"k\":256}",
+      "description": "A power-of-two k tests whether the loop stops at the right length.",
+      "testCriteria": "The character read is the last one of the doubled block.",
+      "patterns": [
+        "doubling-expansion",
+        "boundary-readout"
+      ]
+    },
+    {
+      "id": "strat-just-past",
+      "title": "k one past a doubling boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Crossing one boundary forces the next expansion",
+      "inputExample": "{\"k\":257}",
+      "description": "The word must grow past 256 characters before position 257 exists.",
+      "testCriteria": "The character read comes from the newly appended half.",
+      "patterns": [
+        "doubling-expansion",
+        "boundary-readout"
+      ]
+    }
+  ]
+}

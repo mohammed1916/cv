@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem392",
+  "number": "392",
+  "approaches": [
+    { "id": "main", "name": "Two pointers", "isMain": true }
+  ],
+  "tags": ["Empty", "Order", "Repeats", "Missing"],
+  "cases": [
+    {
+      "id": "req-empty-s",
+      "title": "An empty s is always a subsequence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: s may have length 0",
+      "inputExample": "\\nxyz",
+      "description": "No character of s needs matching, so the pointer is already at the end.",
+      "testCriteria": "The answer is true for any t.",
+      "patterns": ["two-pointers"]
+    },
+    {
+      "id": "strat-order",
+      "title": "Letters must appear in order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the s pointer advances only on a match, so out-of-order letters cannot all be matched",
+      "inputExample": "aec\\nabcde",
+      "description": "The letters a, e and c all occur in t, but e comes after c in t, so c is never matched after e.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["two-pointers"]
+    },
+    {
+      "id": "strat-repeated",
+      "title": "Each letter of t is used once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: one match consumes one character of t, so two equal letters of s need two letters of t",
+      "inputExample": "aa\\nab",
+      "description": "s needs two a characters but t has only one.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["two-pointers"]
+    },
+    {
+      "id": "req-missing-tail",
+      "title": "The last letter of s must still be found",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing",
+      "derivationTrace": "Requirement: every character of s must be matched, including the last",
+      "inputExample": "abcd\\nabc",
+      "description": "The first three letters match, but the fourth letter of s has no counterpart in t.",
+      "testCriteria": "The answer is false, which requires checking the pointer after the walk ends.",
+      "patterns": ["two-pointers"]
+    }
+  ]
+}

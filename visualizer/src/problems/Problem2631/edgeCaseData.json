@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2631",
+  "number": "2631",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single pass that appends each item to its bucket",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Order",
+    "Single",
+    "Case",
+    "Prototype names"
+  ],
+  "cases": [
+    {
+      "id": "req-order",
+      "title": "Original order is kept inside each group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: each group keeps items in their input order",
+      "inputExample": "{\"items\":[{\"id\":3,\"kind\":\"x\"},{\"id\":1,\"kind\":\"y\"},{\"id\":8,\"kind\":\"x\"}],\"key\":\"kind\"}",
+      "description": "Two items share one key with another item between them.",
+      "testCriteria": "Within the shared group the ids must stay in the order they were read.",
+      "patterns": [
+        "group-by-key",
+        "stable-order"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single item makes one group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: one item produces exactly one bucket",
+      "inputExample": "{\"items\":[{\"id\":5,\"tag\":\"solo\"}],\"key\":\"tag\"}",
+      "description": "The smallest non-empty input.",
+      "testCriteria": "The result must hold one group with one id, and the trace must show a single new-group step.",
+      "patterns": [
+        "single-item"
+      ]
+    },
+    {
+      "id": "req-case",
+      "title": "Keys differing by case are different groups",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Case",
+      "derivationTrace": "Requirement: keys are compared as exact strings",
+      "inputExample": "{\"items\":[{\"id\":1,\"color\":\"Red\"},{\"id\":2,\"color\":\"red\"}],\"key\":\"color\"}",
+      "description": "Two values that look the same to a reader but differ in capitalization.",
+      "testCriteria": "Two separate groups must appear, one for each spelling.",
+      "patterns": [
+        "string-key-equality"
+      ]
+    },
+    {
+      "id": "strategy-prototype",
+      "title": "Names that exist on every object",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prototype names",
+      "derivationTrace": "Strategy: groups live in a plain object, so a membership test that climbs the prototype chain can mistake a built-in name for an existing group",
+      "inputExample": "{\"items\":[{\"id\":1,\"label\":\"constructor\"},{\"id\":2,\"label\":\"toString\"}],\"key\":\"label\"}",
+      "description": "Group names that match built-in property names of plain objects.",
+      "testCriteria": "Each name must get its own fresh bucket holding only its own id; no built-in value may be appended to.",
+      "patterns": [
+        "prototype-key-safety",
+        "own-property-check"
+      ]
+    }
+  ]
+}

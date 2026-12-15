@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3677",
+  "number": "3677",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary palindrome count up to n",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "One",
+    "Power Boundary",
+    "Large Bound",
+    "Palindromic Bits"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: n = 0 is in range and has no positive palindromes below it",
+      "inputExample": "0",
+      "description": "The lowest value tests the empty-range path.",
+      "testCriteria": "The trace reports the zero-range result.",
+      "patterns": [
+        "zero-input"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "Smallest positive bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One",
+      "derivationTrace": "Requirement: n = 1 includes the single bit value 1",
+      "inputExample": "1",
+      "description": "Tests the one-bit palindrome.",
+      "testCriteria": "The trace counts the single bit value.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-main-power-edge",
+      "title": "Bound just below a power of two",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power Boundary",
+      "derivationTrace": "Strategy: the binary length changes at powers of two, so the bound just under one is a boundary",
+      "inputExample": "15",
+      "description": "Checks that lengths up to the bound are counted without including the next length.",
+      "testCriteria": "The trace stops at the bound and counts only palindromes up to it.",
+      "patterns": [
+        "bit-length-boundary"
+      ]
+    },
+    {
+      "id": "req-large-bound",
+      "title": "Largest allowed bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Bound",
+      "derivationTrace": "Requirement: the bound can reach 10^15, so intermediate values must stay exact",
+      "inputExample": "1000000000000000",
+      "description": "Large values test exact integer arithmetic for bit-length counts.",
+      "testCriteria": "The trace stays exact at the top of the range.",
+      "patterns": [
+        "large-integer"
+      ]
+    }
+  ]
+}

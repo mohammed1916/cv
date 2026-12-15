@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3254",
+  "number": "3254",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Check each window for a consecutive rising run",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element windows",
+    "Whole array window",
+    "Broken run",
+    "Equal neighbours",
+    "Mixed windows"
+  ],
+  "cases": [
+    {
+      "id": "req-k1",
+      "title": "Windows of one element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element windows",
+      "derivationTrace": "Requirement: k equals 1, so every window is a single value and always forms a run",
+      "inputExample": "{\"nums\":[3,9,4],\"k\":1}",
+      "description": "With k of 1 no pair of neighbours is checked.",
+      "testCriteria": "Each window should report its own value as the power.",
+      "patterns": [
+        "sliding-window",
+        "consecutive-run"
+      ]
+    },
+    {
+      "id": "req-all",
+      "title": "One window covers the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole array window",
+      "derivationTrace": "Requirement: k equals the length, so there is exactly one window",
+      "inputExample": "{\"nums\":[1,2,3,4],\"k\":4}",
+      "description": "The single window is the full run.",
+      "testCriteria": "The trace should show one check and report the last value.",
+      "patterns": [
+        "sliding-window",
+        "consecutive-run"
+      ]
+    },
+    {
+      "id": "str-gap",
+      "title": "A gap breaks every window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Broken run",
+      "derivationTrace": "Strategy: slide a window of length k, and check that each step rises by exactly one",
+      "inputExample": "{\"nums\":[1,3,2,4],\"k\":2}",
+      "description": "No adjacent pair here rises by exactly one, so every window reports the failure marker.",
+      "testCriteria": "Each window should be marked as failing, with no maximum taken.",
+      "patterns": [
+        "sliding-window",
+        "consecutive-run"
+      ]
+    },
+    {
+      "id": "str-equal",
+      "title": "Equal neighbours are not a run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal neighbours",
+      "derivationTrace": "Strategy: slide a window of length k, and check that each step rises by exactly one",
+      "inputExample": "{\"nums\":[2,2,3],\"k\":2}",
+      "description": "A repeated value rises by zero, which is not one step, so the window fails even though it is sorted.",
+      "testCriteria": "The first window must fail on the equal pair, and the second window should pass.",
+      "patterns": [
+        "sliding-window",
+        "consecutive-run"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Some windows pass and some fail",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed windows",
+      "derivationTrace": "Strategy: slide a window of length k, and check that each step rises by exactly one",
+      "inputExample": "{\"nums\":[5,6,7,2,3,4,8],\"k\":3}",
+      "description": "Runs appear at different places, so the results alternate between a maximum and the failure marker.",
+      "testCriteria": "The trace should show which windows pass and which element is reported for each.",
+      "patterns": [
+        "sliding-window",
+        "consecutive-run"
+      ]
+    }
+  ]
+}

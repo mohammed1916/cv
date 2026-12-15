@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3466",
+  "number": "3466",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Lane dynamic programming with switch budget",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Mile",
+    "Negative Values",
+    "Switch Budget",
+    "Lane Start"
+  ],
+  "cases": [
+    {
+      "id": "req-single-mile",
+      "title": "One mile",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Mile",
+      "derivationTrace": "Requirement: a route may consist of a single mile",
+      "inputExample": "{\"lanes\":[[-3],[5]]}",
+      "description": "The route starts in lane one, so the answer is the value there.",
+      "testCriteria": "Answer must use the lane-one value at the only mile.",
+      "patterns": [
+        "single-element",
+        "lane-dp"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Every value is negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Values",
+      "derivationTrace": "Requirement: a route may still be required to collect values",
+      "inputExample": "{\"lanes\":[[-1,-2],[-4,-3]]}",
+      "description": "The best route may still be the least negative total.",
+      "testCriteria": "Answer must return the greatest total, which is negative.",
+      "patterns": [
+        "negative-values",
+        "lane-dp"
+      ]
+    },
+    {
+      "id": "strat-switch",
+      "title": "Switch budget limits lane changes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Switch Budget",
+      "derivationTrace": "Strategy: dp tracks how many of the two switches have been used",
+      "inputExample": "{\"lanes\":[[1,9,1,9],[9,1,9,1]]}",
+      "description": "Alternating lanes would need more switches than allowed, so the budget decides the answer.",
+      "testCriteria": "Answer must respect at most two switches.",
+      "patterns": [
+        "lane-dp",
+        "switch-budget"
+      ]
+    },
+    {
+      "id": "req-lane-start",
+      "title": "Starting lane is fixed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lane Start",
+      "derivationTrace": "Requirement: the route begins in lane one with no switches used",
+      "inputExample": "{\"lanes\":[[-5,-5,9],[9,-5,-5]]}",
+      "description": "A route cannot start in the other lane for free.",
+      "testCriteria": "Answer must start from lane one.",
+      "patterns": [
+        "lane-dp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem825",
+  "number": "825",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count by age",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Age Band",
+    "Same Age",
+    "Single Person"
+  ],
+  "cases": [
+    {
+      "id": "req-single-person",
+      "title": "One person makes no request",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Person",
+      "derivationTrace": "Requirement: a request needs two people",
+      "inputExample": "[30]",
+      "description": "There is no partner.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "age-band-count",
+        "single-person"
+      ]
+    },
+    {
+      "id": "req-same-age",
+      "title": "Same-age people qualify",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Age",
+      "derivationTrace": "Requirement: a request is allowed when the target age exceeds half the sender age plus seven",
+      "inputExample": "[16,16,16]",
+      "description": "Equal ages qualify because sixteen exceeds 0.5 times sixteen plus seven.",
+      "testCriteria": "The answer must be 6.",
+      "patterns": [
+        "age-band-count",
+        "same-age-pairs"
+      ]
+    },
+    {
+      "id": "str-prefix-window",
+      "title": "Prefix sums count each age band",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Age Band",
+      "derivationTrace": "Strategy: prefix counts over ages give the valid partner count for each sender age",
+      "inputExample": "[5,12,20,33,120]",
+      "description": "Several age bands overlap, and each sender's window is a contiguous range.",
+      "testCriteria": "The answer must match a direct pairwise count.",
+      "patterns": [
+        "prefix-sum",
+        "age-band-count"
+      ]
+    },
+    {
+      "id": "req-age-boundary",
+      "title": "The boundary age is excluded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Age Band",
+      "derivationTrace": "Requirement: the inequality is strict, so the exact threshold does not qualify",
+      "inputExample": "[14,15]",
+      "description": "Fourteen is not above the threshold for fifteen, but fifteen is above fourteen's threshold only by strict comparison.",
+      "testCriteria": "The answer must follow the strict inequality exactly.",
+      "patterns": [
+        "age-band-count",
+        "boundary-age"
+      ]
+    }
+  ]
+}

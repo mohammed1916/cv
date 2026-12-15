@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2158",
+  "number": "2158",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Skip pointers over painted days",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overlap",
+    "Full cover",
+    "Adjacent",
+    "Repeat"
+  ],
+  "cases": [
+    {
+      "id": "req-full-repeat",
+      "title": "Same interval painted twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat",
+      "derivationTrace": "Requirement: a second identical plan adds nothing new",
+      "inputExample": "[[0,5],[0,5]]",
+      "description": "The second day covers only already painted positions, so the new-paint count must reflect that.",
+      "testCriteria": "The second identical plan must report no new paint.",
+      "patterns": [
+        "skip-pointer",
+        "interval-paint"
+      ]
+    },
+    {
+      "id": "main-overlap",
+      "title": "Partial overlap counts only the new part",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: each plan paints only unmarked positions, found by skipping painted runs",
+      "inputExample": "[[1,4],[3,8]]",
+      "description": "The second plan overlaps the first in the segment from three to four. Only the uncovered part should count.",
+      "testCriteria": "Only the part of the second plan that was not already painted must be counted.",
+      "patterns": [
+        "skip-pointer",
+        "interval-paint"
+      ]
+    },
+    {
+      "id": "main-adjacent",
+      "title": "Touching intervals do not overlap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent",
+      "derivationTrace": "Strategy: an interval ending at a point and another starting there share no unit of paint",
+      "inputExample": "[[0,3],[3,6]]",
+      "description": "The first plan ends where the second begins. The pointer should move to the next position without double counting.",
+      "testCriteria": "Intervals that only touch must not share any painted unit.",
+      "patterns": [
+        "skip-pointer",
+        "interval-paint"
+      ]
+    },
+    {
+      "id": "main-full",
+      "title": "Plan covers the whole range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full cover",
+      "derivationTrace": "Strategy: a long plan spanning every previous painted run must jump over all of them to find the new total",
+      "inputExample": "[[0,2],[5,7],[0,60]]",
+      "description": "A long final plan fills the gaps. The skip pointers should avoid rescanning earlier painted runs.",
+      "testCriteria": "The long final plan must count only the gaps that were not painted before.",
+      "patterns": [
+        "skip-pointer",
+        "interval-paint"
+      ]
+    }
+  ]
+}

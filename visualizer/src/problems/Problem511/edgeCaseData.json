@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem511",
+  "number": "511",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "First row per player partition",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Partition",
+    "Ordering",
+    "Empty input"
+  ],
+  "cases": [
+    {
+      "id": "req-single-login",
+      "title": "Player with one login",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Partition",
+      "derivationTrace": "Requirement: each player id may appear only once in the activity, so a partition can hold a single row",
+      "inputExample": "[{\"player_id\":4,\"device_id\":2,\"event_date\":\"2026-03-01\",\"games_played\":5}]",
+      "description": "A group with a single row must return that row as its first login, with no ordering step needed.",
+      "testCriteria": "The solver returns one result row whose first_login is the only event_date given.",
+      "patterns": [
+        "partition-first-row"
+      ]
+    },
+    {
+      "id": "req-unsorted",
+      "title": "Latest row listed first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordering",
+      "derivationTrace": "Requirement: input order is arbitrary, so the earliest date may appear after later dates",
+      "inputExample": "[{\"player_id\":9,\"device_id\":1,\"event_date\":\"2026-05-10\",\"games_played\":3},{\"player_id\":9,\"device_id\":1,\"event_date\":\"2026-02-02\",\"games_played\":7}]",
+      "description": "The earlier date sits second in the input. The solver must sort the group rather than take the first listed row.",
+      "testCriteria": "The first_login value is the earlier date, not the first input row date.",
+      "patterns": [
+        "partition-first-row",
+        "sort-within-group"
+      ]
+    },
+    {
+      "id": "strat-multi-player",
+      "title": "Several players interleaved",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partition",
+      "derivationTrace": "Strategy: groups are built by player_id, so rows of different players can be interleaved in the input",
+      "inputExample": "[{\"player_id\":2,\"device_id\":8,\"event_date\":\"2026-01-04\",\"games_played\":1},{\"player_id\":1,\"device_id\":3,\"event_date\":\"2026-01-09\",\"games_played\":2},{\"player_id\":2,\"device_id\":8,\"event_date\":\"2026-01-02\",\"games_played\":4}]",
+      "description": "Rows of two players alternate. Each player must keep only its own earliest row, and the result is sorted by player_id.",
+      "testCriteria": "The result has one row per player, ordered by player_id, with the earliest date for each.",
+      "patterns": [
+        "partition-first-row"
+      ]
+    },
+    {
+      "id": "strat-empty",
+      "title": "Empty activity list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty input",
+      "derivationTrace": "Strategy: the grouping loop runs zero times, so the result must be an empty list",
+      "inputExample": "[]",
+      "description": "With no rows there are no groups. The solver should return an empty result without error.",
+      "testCriteria": "The solver returns an empty list and its trace reaches the done phase.",
+      "patterns": [
+        "partition-first-row",
+        "empty-input"
+      ]
+    }
+  ]
+}

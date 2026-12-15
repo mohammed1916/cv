@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem418",
+  "number": "418",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy row fill with a word pointer",
+      "isMain": true
+    },
+    {
+      "id": "jump-table",
+      "name": "Per-row jump table",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Exact fit",
+    "Wrap",
+    "Narrow screen",
+    "Repeat sentence"
+  ],
+  "cases": [
+    {
+      "id": "req-exact",
+      "title": "Word exactly fills the width",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact fit",
+      "derivationTrace": "Requirement: a word whose length equals the width still fits on its own row",
+      "inputExample": "{\"sentence\":[\"abc\"],\"rows\":2,\"cols\":3}",
+      "description": "The word takes the whole row, and the next row must start on the same word again.",
+      "testCriteria": "The visual must show one word per row with no leftover space.",
+      "patterns": [
+        "exact-width"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Sentence repeats across rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat sentence",
+      "derivationTrace": "Requirement: when the sentence ends mid-row, the next sentence begins at the first word",
+      "inputExample": "{\"sentence\":[\"ab\",\"c\"],\"rows\":5,\"cols\":4}",
+      "description": "The sentence restarts after its last word, and each restart counts as one full sentence.",
+      "testCriteria": "The visual must show the word pointer returning to the first word after the last.",
+      "patterns": [
+        "word-pointer",
+        "sentence-restart"
+      ]
+    },
+    {
+      "id": "st-wrap",
+      "title": "Pointer carries over sentence boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap",
+      "derivationTrace": "The word pointer must continue into the next row without restarting the sentence",
+      "inputExample": "{\"sentence\":[\"ab\",\"cd\",\"e\"],\"rows\":3,\"cols\":5}",
+      "description": "The word that starts a row should be the one after the last placed word.",
+      "testCriteria": "The visual must show the pointer resuming at the word after the last placed one.",
+      "patterns": [
+        "word-pointer",
+        "wrap-count"
+      ]
+    },
+    {
+      "id": "st-narrow",
+      "title": "One word per row on a narrow screen",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Narrow screen",
+      "derivationTrace": "When a second word would not fit beside the first, the row holds only one word",
+      "inputExample": "{\"sentence\":[\"aaa\",\"bb\"],\"rows\":2,\"cols\":3}",
+      "description": "The long word fills the row, so the next word must start a new one.",
+      "testCriteria": "The visual must show a row closed after one word because the next word does not fit.",
+      "patterns": [
+        "greedy-row-fill"
+      ]
+    },
+    {
+      "id": "st-jump",
+      "title": "Jump table agrees with the greedy fill",
+      "origin": "strategy",
+      "approach": "jump-table",
+      "tag": "Repeat sentence",
+      "derivationTrace": "Precomputed row jumps must match the greedy fill across repeated sentences",
+      "inputExample": "{\"sentence\":[\"ab\",\"c\"],\"rows\":5,\"cols\":4}",
+      "description": "The jump table records where each row begins, and sentence restarts must be counted the same way.",
+      "testCriteria": "The visual must show the jump table giving the same starting word for each row.",
+      "patterns": [
+        "jump-table"
+      ]
+    }
+  ]
+}

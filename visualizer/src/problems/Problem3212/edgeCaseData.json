@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3212",
+  "number": "3212",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix-count corner rectangles",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Zero",
+    "Balance",
+    "Single",
+    "Prefix"
+  ],
+  "cases": [
+    {
+      "id": "req-no-x",
+      "title": "No X anywhere",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: a qualifying submatrix needs at least one X",
+      "inputExample": "{\"grid\":[\"..\",\"..\"]}",
+      "description": "Without any X, every corner fails the at-least-one-X rule.",
+      "testCriteria": "The result should be zero and no cell should be counted.",
+      "patterns": [
+        "prefix-count-2d"
+      ]
+    },
+    {
+      "id": "req-only-y-corner",
+      "title": "Y-only corner does not count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: equal counts are not enough, the X count must be at least one",
+      "inputExample": "{\"grid\":[\"Y.\",\"YY\"]}",
+      "description": "The rectangle from the top-left with only Y cells has equal zero counts but fails the X rule.",
+      "testCriteria": "The corner with equal zero counts should be shown as not counted.",
+      "patterns": [
+        "prefix-count-2d",
+        "zero-count-rule"
+      ]
+    },
+    {
+      "id": "str-balanced-row",
+      "title": "Balanced pair in one row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Balance",
+      "derivationTrace": "Strategy: the corner rectangle XY has one X and one Y, so it counts",
+      "inputExample": "{\"grid\":[\"XY\"]}",
+      "description": "A single row where the top-left rectangle is balanced exercises the cx equals cy check directly.",
+      "testCriteria": "The rectangle ending at column 1 should count, and the difference table should show zero there.",
+      "patterns": [
+        "prefix-count-2d"
+      ]
+    },
+    {
+      "id": "req-single-cell",
+      "title": "One cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the grid can be one cell, so the only rectangle is that cell",
+      "inputExample": "{\"grid\":[\"X\"]}",
+      "description": "The only corner has one X and zero Y, so it is not balanced.",
+      "testCriteria": "The result should be zero.",
+      "patterns": [
+        "prefix-count-2d"
+      ]
+    },
+    {
+      "id": "str-cancel-rows",
+      "title": "Cancellation across rows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix",
+      "derivationTrace": "Strategy: prefix counts subtract overlap, so rows that cancel must be handled by inclusion-exclusion",
+      "inputExample": "{\"grid\":[\"XY\",\"YX\"]}",
+      "description": "The rectangle that includes the whole grid has equal X and Y counts, which the prefix formula must find.",
+      "testCriteria": "The bottom-right corner should be counted and the inclusion-exclusion frame should show the overlap removed once.",
+      "patterns": [
+        "prefix-count-2d",
+        "inclusion-exclusion"
+      ]
+    }
+  ]
+}

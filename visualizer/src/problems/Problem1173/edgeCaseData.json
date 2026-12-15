@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1173",
+  "number": "1173",
+  "approaches": [
+    { "id": "main", "name": "Count matching dates", "isMain": true }
+  ],
+  "tags": ["Empty Table", "Rounding", "Date Equality"],
+  "cases": [
+    {
+      "id": "req-empty-table",
+      "title": "No deliveries at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Table",
+      "derivationTrace": "Requirement: the percentage divides by the number of deliveries, so an empty table needs its own result",
+      "inputExample": "{\"deliveries\":[]}",
+      "description": "With no rows there is no total to divide by, so the query has no percentage to report.",
+      "testCriteria": "The solver reports no percentage rather than dividing by zero.",
+      "patterns": ["empty-input", "division-guard"]
+    },
+    {
+      "id": "req-rounding",
+      "title": "A share that needs rounding",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rounding",
+      "derivationTrace": "Requirement: the percentage is rounded to two decimals, so a one-in-three share must be visible",
+      "inputExample": "{\"deliveries\":[{\"delivery_id\":1,\"customer_id\":4,\"order_date\":\"2021-03-01\",\"customer_pref_delivery_date\":\"2021-03-01\"},{\"delivery_id\":2,\"customer_id\":5,\"order_date\":\"2021-03-02\",\"customer_pref_delivery_date\":\"2021-03-09\"},{\"delivery_id\":3,\"customer_id\":6,\"order_date\":\"2021-03-03\",\"customer_pref_delivery_date\":\"2021-03-12\"}]}",
+      "description": "One match in three rows produces a repeating decimal that must be rounded.",
+      "testCriteria": "The reported share is 33.33.",
+      "patterns": ["rounding", "ratio-aggregation"]
+    },
+    {
+      "id": "strat-date-equality",
+      "title": "Equal dates compare as dates, not as text",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Date Equality",
+      "derivationTrace": "Strategy: count each row where the two date columns are equal, so the comparison must treat the same day as equal",
+      "inputExample": "{\"deliveries\":[{\"delivery_id\":7,\"customer_id\":8,\"order_date\":\"2022-07-09\",\"customer_pref_delivery_date\":\"2022-07-09\"},{\"delivery_id\":8,\"customer_id\":9,\"order_date\":\"2022-07-10\",\"customer_pref_delivery_date\":\"2022-07-11\"}]}",
+      "description": "Only the first row has matching dates, so exactly one delivery is immediate.",
+      "testCriteria": "The result counts one immediate delivery out of two.",
+      "patterns": ["conditional-count", "date-equality"]
+    }
+  ]
+}

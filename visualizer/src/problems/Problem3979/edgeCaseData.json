@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3979",
+  "number": "3979",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix maximum with fixed gap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum gap",
+    "Pair boundary",
+    "Equal values",
+    "Descending values"
+  ],
+  "cases": [
+    {
+      "id": "req-min-gap",
+      "title": "Smallest allowed gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum gap",
+      "derivationTrace": "Requirement: the two positions must be at least k apart, and k can be one",
+      "inputExample": "{\"nums\":[5,1,8],\"k\":1}",
+      "description": "Adjacent pairs are allowed, so every pair of positions is a candidate.",
+      "testCriteria": "Solver must include pairs one step apart.",
+      "patterns": [
+        "prefix-max",
+        "gap-constraint"
+      ]
+    },
+    {
+      "id": "req-boundary",
+      "title": "Only one pair fits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pair boundary",
+      "derivationTrace": "Requirement: k can equal length minus one, leaving only the first and last positions",
+      "inputExample": "{\"nums\":[2,9,1,7],\"k\":3}",
+      "description": "The only valid pair is the first and last values.",
+      "testCriteria": "Solver must return that single sum.",
+      "patterns": [
+        "prefix-max",
+        "gap-constraint"
+      ]
+    },
+    {
+      "id": "main-equal",
+      "title": "Equal values across the gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: several candidate pairs have the same sum",
+      "inputExample": "{\"nums\":[9,9,1,1],\"k\":2}",
+      "description": "Multiple pairs tie, so the prefix maximum must not lose the best value.",
+      "testCriteria": "Check the sum against the reference scan.",
+      "patterns": [
+        "prefix-max",
+        "linear-scan"
+      ]
+    },
+    {
+      "id": "req-descending",
+      "title": "Values decrease",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Descending values",
+      "derivationTrace": "Requirement: the best left partner may be an early large value",
+      "inputExample": "{\"nums\":[6,5,4,3],\"k\":1}",
+      "description": "The best partner stays at the first position as the right end moves.",
+      "testCriteria": "Solver must keep the earliest large prefix value.",
+      "patterns": [
+        "prefix-max",
+        "linear-scan"
+      ]
+    }
+  ]
+}

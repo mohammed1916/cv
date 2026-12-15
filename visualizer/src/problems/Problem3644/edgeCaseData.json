@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3644",
+  "number": "3644",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Largest k by candidate search over arrangements",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorted input",
+    "Forbidden swap",
+    "Cycle",
+    "Single element"
+  ],
+  "cases": [
+    {
+      "id": "req-sorted",
+      "title": "Already sorted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted input",
+      "derivationTrace": "Requirement: a sorted permutation needs no swap",
+      "inputExample": "{\"nums\":[0,1,2,3]}",
+      "description": "Already sorted input.",
+      "testCriteria": "The answer must be the maximum candidate k reported by the solver for a sorted input.",
+      "patterns": [
+        "sorted-check"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: one value is trivially sorted",
+      "inputExample": "{\"nums\":[0]}",
+      "description": "Length one is always sorted.",
+      "testCriteria": "The answer must match the sorted case.",
+      "patterns": [
+        "sorted-check"
+      ]
+    },
+    {
+      "id": "strat-blocked",
+      "title": "Pair swap blocked by AND",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forbidden swap",
+      "derivationTrace": "Strategy: a swap is only allowed when the pair AND equals the candidate k",
+      "inputExample": "{\"nums\":[2,1,0]}",
+      "description": "Some pairs cannot trade under the candidate k, so the search must reject them.",
+      "testCriteria": "The solver must not allow a trade whose AND differs from k.",
+      "patterns": [
+        "arrangement-search",
+        "and-constraint"
+      ]
+    },
+    {
+      "id": "strat-cycle",
+      "title": "Three-element cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: the arrangement must pass through an intermediate state",
+      "inputExample": "{\"nums\":[1,2,0]}",
+      "description": "A cycle of three values needs at least two trades.",
+      "testCriteria": "The search must reach sorted order through the intermediate arrangement.",
+      "patterns": [
+        "arrangement-search"
+      ]
+    }
+  ]
+}

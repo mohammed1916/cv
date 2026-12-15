@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1167",
+  "number": "1167",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Min-heap, joining the two smallest sticks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single stick",
+    "Equal lengths",
+    "Greedy merge",
+    "Heap order"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One stick costs nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single stick",
+      "derivationTrace": "Requirement: no join is needed when there is only one stick",
+      "inputExample": "{\"sticks\":[9]}",
+      "description": "A single stick.",
+      "testCriteria": "The total cost must be zero.",
+      "patterns": [
+        "heap-two-smallest",
+        "edge-single"
+      ]
+    },
+    {
+      "id": "str-greedy",
+      "title": "Combined stick is joined again",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy merge",
+      "derivationTrace": "Strategy: the stick made by a join goes back into the heap and can be the smallest next time",
+      "inputExample": "{\"sticks\":[5,1,2]}",
+      "description": "The first join makes a stick that is then the smallest candidate again.",
+      "testCriteria": "The total must come from joining one and two first, then the result with five. Joining five first would cost more.",
+      "patterns": [
+        "heap-two-smallest",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "All sticks equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal lengths",
+      "derivationTrace": "Requirement: when lengths tie, the order of equal sticks must not change the total",
+      "inputExample": "{\"sticks\":[4,4,4,4]}",
+      "description": "Four equal sticks.",
+      "testCriteria": "The total must match the sum of the joins in a balanced pairing.",
+      "patterns": [
+        "heap-two-smallest",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "str-heap-order",
+      "title": "Heap always yields the minimum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heap order",
+      "derivationTrace": "Strategy: the heap order means the two smallest values are always removed, even when a larger stick was added earlier",
+      "inputExample": "{\"sticks\":[8,3,6,2]}",
+      "description": "Several joins where the newest combined stick is not the largest.",
+      "testCriteria": "Each step must remove the two smallest current sticks, which tests the heap ordering.",
+      "patterns": [
+        "heap-two-smallest",
+        "min-heap-order"
+      ]
+    }
+  ]
+}

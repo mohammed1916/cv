@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3648",
+  "number": "3648",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Independent row and column bands",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Zero radius",
+    "Rectangular grid",
+    "Sensor exceeds grid"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "One-cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a 1 by 1 grid needs one sensor",
+      "inputExample": "{\"n\":1,\"m\":1,\"k\":0}",
+      "description": "The smallest grid.",
+      "testCriteria": "The count must be one.",
+      "patterns": [
+        "band-cover"
+      ]
+    },
+    {
+      "id": "strat-zero-radius",
+      "title": "Zero radius covers one cell each",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero radius",
+      "derivationTrace": "Strategy: a radius of zero makes each band one row or column tall",
+      "inputExample": "{\"n\":3,\"m\":4,\"k\":0}",
+      "description": "Every cell needs its own sensor.",
+      "testCriteria": "The count must equal the number of cells.",
+      "patterns": [
+        "band-cover"
+      ]
+    },
+    {
+      "id": "strat-rectangular",
+      "title": "Rectangular grid with an uneven fit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rectangular grid",
+      "derivationTrace": "Strategy: rows and columns are counted separately with different band counts",
+      "inputExample": "{\"n\":5,\"m\":2,\"k\":1}",
+      "description": "Five rows need two bands of height three.",
+      "testCriteria": "Row and column counts must be multiplied correctly.",
+      "patterns": [
+        "band-cover",
+        "separable-count"
+      ]
+    },
+    {
+      "id": "strat-exceeds",
+      "title": "Sensor block larger than the grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sensor exceeds grid",
+      "derivationTrace": "Strategy: a single block can cover the whole grid",
+      "inputExample": "{\"n\":4,\"m\":4,\"k\":9}",
+      "description": "The block side is larger than both grid sides.",
+      "testCriteria": "The count must be one.",
+      "patterns": [
+        "band-cover"
+      ]
+    }
+  ]
+}

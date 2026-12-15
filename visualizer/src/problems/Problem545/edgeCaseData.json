@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem545",
+  "number": "545",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Root, left edge, leaves, right edge",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Leaves",
+    "Right edge",
+    "Left edge"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A single node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the root is included once",
+      "inputExample": "1",
+      "description": "The root is also the only leaf, so it must appear once.",
+      "testCriteria": "The output is [1].",
+      "patterns": [
+        "boundary-walk"
+      ]
+    },
+    {
+      "id": "req-leaf-root",
+      "title": "A root with one leaf child",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaves",
+      "derivationTrace": "Requirement: leaves appear once, left to right",
+      "inputExample": "1,null,2",
+      "description": "The leaf is not repeated on the right edge, so the boundary has the root then the leaf.",
+      "testCriteria": "The output is [1,2].",
+      "patterns": [
+        "boundary-walk"
+      ]
+    },
+    {
+      "id": "strat-right-edge",
+      "title": "Right edge read bottom-up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Right edge",
+      "derivationTrace": "Strategy: root, left edge, leaves, then right edge in reverse",
+      "inputExample": "1,null,2,3,4",
+      "description": "The right boundary is read from the bottom, after the leaves, excluding leaves.",
+      "testCriteria": "The output is [1,3,4,2].",
+      "patterns": [
+        "boundary-walk",
+        "right-edge-reversed"
+      ]
+    },
+    {
+      "id": "strat-left-edge",
+      "title": "Left edge read top-down",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Left edge",
+      "derivationTrace": "Strategy: follow left children, excluding leaves",
+      "inputExample": "1,2,null,3",
+      "description": "The left boundary runs from the root down through internal nodes only.",
+      "testCriteria": "The output is [1,2,3].",
+      "patterns": [
+        "boundary-walk",
+        "left-edge-forward"
+      ]
+    }
+  ]
+}

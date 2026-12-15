@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1819",
+  "number": "1819",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Presence set and divisor check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Duplicates",
+    "Divisor check",
+    "Cap"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "A single value is its own gcd",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a one-element subsequence has gcd equal to that element",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "The only value is prime and large enough that no other divisor candidate fits.",
+      "testCriteria": "The count must reflect only the value itself as a subsequence gcd.",
+      "patterns": [
+        "divisor-enumeration",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Repeated equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: repeated values do not add new gcd values",
+      "inputExample": "{\"nums\":[9,9,9]}",
+      "description": "The presence set holds one copy of 9, and the repeats must not change the candidate check.",
+      "testCriteria": "The answer must match the distinct-value interpretation of the input.",
+      "patterns": [
+        "presence-set",
+        "divisor-enumeration"
+      ]
+    },
+    {
+      "id": "strat-divisor-check",
+      "title": "Multiples must give exactly the candidate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divisor check",
+      "derivationTrace": "Strategy: a candidate g is counted only when the gcd of present multiples equals g, not a multiple of g",
+      "inputExample": "{\"nums\":[4,6]}",
+      "description": "Candidate 2 works because the gcd of 4 and 6 is 2, while candidate 1 gives gcd 2 and must fail.",
+      "testCriteria": "The solver must reject candidates whose multiples give a larger common divisor.",
+      "patterns": [
+        "divisor-enumeration",
+        "gcd-exact-match"
+      ]
+    },
+    {
+      "id": "strat-value-cap",
+      "title": "Largest value sets the candidate range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cap",
+      "derivationTrace": "Strategy: candidates only need to run up to the largest value, so the top value must be included",
+      "inputExample": "{\"nums\":[30,29]}",
+      "description": "The largest allowed value appears with a value that shares no factor with it.",
+      "testCriteria": "The candidate loop must reach the largest value, and the answer must not miss the top value.",
+      "patterns": [
+        "divisor-enumeration",
+        "range-bound"
+      ]
+    }
+  ]
+}

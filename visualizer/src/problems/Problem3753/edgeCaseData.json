@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3753",
+  "number": "3753",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit DP with completion counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Range",
+    "Leading zeros",
+    "Turns",
+    "Plateaus",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-lower-bound-one",
+      "title": "The lower bound of one subtracts the prefix up to zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range",
+      "derivationTrace": "Requirement: the answer is the prefix up to num2 minus the prefix up to num1 minus one",
+      "inputExample": "{\"num1\":1,\"num2\":1000}",
+      "description": "When num1 is one, the subtracted prefix is up to zero, which has no waviness, so the whole range counts.",
+      "testCriteria": "The lower prefix frame should report a zero value.",
+      "patterns": [
+        "prefix-subtraction",
+        "digit-dp"
+      ]
+    },
+    {
+      "id": "strat-leading-zeros",
+      "title": "Leading zeros are not digits of the number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading zeros",
+      "derivationTrace": "Strategy: the started flag keeps zeros before the first nonzero digit out of the step comparison",
+      "inputExample": "{\"num1\":1,\"num2\":1000}",
+      "description": "A short number inside a longer bound must not treat its padding zeros as digits, or it would gain spurious turns.",
+      "testCriteria": "The digit DP should keep started false across leading zeros, and the value should match the brute-force total for the same range.",
+      "patterns": [
+        "leading-zero-state",
+        "digit-dp"
+      ]
+    },
+    {
+      "id": "strat-turn-needs-direction-change",
+      "title": "Monotone runs add no turns",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Turns",
+      "derivationTrace": "Strategy: a turn is counted only when the step sign reverses the last nonzero sign",
+      "inputExample": "{\"num1\":120,\"num2\":123}",
+      "description": "Numbers like 120 change direction once, while 123 never changes direction. The DP must count the reversal, not every step.",
+      "testCriteria": "The turn term should add completions only where the sign flips.",
+      "patterns": [
+        "turn-state",
+        "digit-dp"
+      ]
+    },
+    {
+      "id": "strat-plateau-boundary",
+      "title": "Equal neighbours reset the sign to zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Plateaus",
+      "derivationTrace": "Strategy: a zero step sign does not count as a turn in either direction",
+      "inputExample": "{\"num1\":110,\"num2\":112}",
+      "description": "A plateau followed by a rise must not be counted as a turn, because the flat step carries no direction.",
+      "testCriteria": "The results should agree with the direct digit scan on the same range.",
+      "patterns": [
+        "plateau-state",
+        "digit-dp"
+      ]
+    },
+    {
+      "id": "req-upper-limit",
+      "title": "A single value at the upper limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: num2 can be as large as one million",
+      "inputExample": "{\"num1\":1000000,\"num2\":1000000}",
+      "description": "The digit DP runs on seven digits and must handle the full-length tight path.",
+      "testCriteria": "The range should reduce to the difference of two prefix values that differ by exactly the one number.",
+      "patterns": [
+        "tight-bound",
+        "boundary-value"
+      ]
+    }
+  ]
+}

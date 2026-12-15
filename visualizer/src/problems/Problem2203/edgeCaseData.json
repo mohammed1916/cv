@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2203",
+  "number": "2203",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sum shortest paths to a shared meeting point",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unreachable",
+    "Shared route",
+    "Direction",
+    "Source equals destination"
+  ],
+  "cases": [
+    {
+      "id": "req-unreachable",
+      "title": "One source has no route to the destination",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: both sources must reach the destination, so a source with no edges blocks the answer",
+      "inputExample": "{\"n\":3,\"edges\":[[0,2,1]],\"src1\":0,\"src2\":1,\"dest\":2}",
+      "description": "Source one reaches the destination directly, but source two has no outgoing edges at all.",
+      "testCriteria": "The solver must report that no such subgraph exists.",
+      "patterns": [
+        "shortest-path",
+        "unreachable-check"
+      ]
+    },
+    {
+      "id": "strat-shared-route",
+      "title": "Both sources share a tail",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared route",
+      "derivationTrace": "Strategy: the best meeting point is where the two routes merge before the destination",
+      "inputExample": "{\"n\":4,\"edges\":[[0,2,1],[1,2,2],[2,3,4]],\"src1\":0,\"src2\":1,\"dest\":3}",
+      "description": "Both sources travel through node two, then share the final edge to the destination. The shared edge should be counted once in the meeting-point total.",
+      "testCriteria": "The meeting point must be node two, with the shared tail counted once in the total.",
+      "patterns": [
+        "shortest-path",
+        "meeting-point"
+      ]
+    },
+    {
+      "id": "strat-direction",
+      "title": "Edges work only in their given direction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Direction",
+      "derivationTrace": "Strategy: distances to the destination use the reversed graph, but the chosen edges keep their direction",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,2],[2,1,5]],\"src1\":0,\"src2\":2,\"dest\":1}",
+      "description": "Both sources reach the destination through their own forward edges. Reversing an edge in the answer would be wrong.",
+      "testCriteria": "The total must use each forward edge in its given direction, with no reversed edge in the chosen set.",
+      "patterns": [
+        "shortest-path",
+        "direction-check"
+      ]
+    },
+    {
+      "id": "strat-source-is-dest",
+      "title": "A source already at the destination",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Source equals destination",
+      "derivationTrace": "Strategy: a source at the destination has zero distance to it",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,4],[1,2,1]],\"src1\":1,\"src2\":0,\"dest\":1}",
+      "description": "The first source is the destination itself, so only the second source contributes a path cost.",
+      "testCriteria": "The source equal to the destination must contribute zero, and only the other source path adds cost.",
+      "patterns": [
+        "shortest-path",
+        "boundary-zero"
+      ]
+    }
+  ]
+}

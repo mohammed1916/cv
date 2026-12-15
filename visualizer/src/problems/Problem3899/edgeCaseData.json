@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3899",
+  "number": "3899",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Law of cosines on sorted sides",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Degenerate",
+    "Equilateral",
+    "Right Angle"
+  ],
+  "cases": [
+    {
+      "id": "req-degenerate",
+      "title": "Sides that cannot form a triangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Degenerate",
+      "derivationTrace": "Requirement: positive area needs the sum of the two shorter sides to exceed the longest",
+      "inputExample": "[1,2,3]",
+      "description": "Two short sides exactly match the third, which gives zero area.",
+      "testCriteria": "The solver must report no positive-area triangle and must not compute angles.",
+      "patterns": [
+        "triangle-validity",
+        "sorted-sides"
+      ]
+    },
+    {
+      "id": "req-equilateral",
+      "title": "All sides equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equilateral",
+      "derivationTrace": "Requirement: equal sides give equal angles",
+      "inputExample": "[5,5,5]",
+      "description": "Every opposite angle is the same.",
+      "testCriteria": "The three angles must match and sum to a straight-line total of 180 degrees.",
+      "patterns": [
+        "law-of-cosines",
+        "symmetric-case"
+      ]
+    },
+    {
+      "id": "strat-cosine",
+      "title": "Sort then apply the law of cosines",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Right Angle",
+      "derivationTrace": "Strategy: sort the sides so the largest opposite angle is reported last, then use the cosine formula",
+      "inputExample": "[5,3,4]",
+      "description": "Unsorted input must still map each side to its opposite vertex.",
+      "testCriteria": "The output must follow the sorted order from the trace, and the right angle must appear as the largest angle.",
+      "patterns": [
+        "law-of-cosines",
+        "sorted-sides"
+      ]
+    },
+    {
+      "id": "req-thin",
+      "title": "A very thin positive-area triangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Degenerate",
+      "derivationTrace": "Requirement: a sum just above the longest side still yields a valid triangle",
+      "inputExample": "[2,3,4]",
+      "description": "The sum of two sides only barely exceeds the third.",
+      "testCriteria": "The trace must mark the triangle as valid and keep all angles positive.",
+      "patterns": [
+        "triangle-validity",
+        "numeric-precision"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1770",
+  "number": "1770",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backward fill over operation and left count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Endpoints",
+    "Zero Multiplier",
+    "Full Use"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "One multiplier forces a choice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Endpoints",
+      "derivationTrace": "A single operation compares the two endpoint products, so the table must pick the larger one.",
+      "inputExample": "{\"nums\":[3,1,2],\"multipliers\":[2]}",
+      "description": "The result equals the larger of the two single-operation products, and the trace shows the chosen endpoint removed.",
+      "testCriteria": [
+        "dp-table",
+        "endpoint-choice"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "All multipliers are zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Multiplier",
+      "derivationTrace": "Every product is zero, so the left and right choices tie in value while the table still has to fill.",
+      "inputExample": "{\"nums\":[5,-4,7],\"multipliers\":[0,0]}",
+      "description": "The total score is zero no matter which endpoints are taken, and the table completes.",
+      "testCriteria": [
+        "dp-table",
+        "zero-product"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Every element is used",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Use",
+      "derivationTrace": "When the multiplier count equals the array length, the final state must consume the whole array, so the left count ranges from zero to the full count.",
+      "inputExample": "{\"nums\":[-2,8,-5,4],\"multipliers\":[1,-3,2,6]}",
+      "description": "The final state reached by the answer leaves no elements, and the left count covers every value from zero to the multiplier count.",
+      "testCriteria": [
+        "dp-table",
+        "left-count-state"
+      ]
+    }
+  ]
+}

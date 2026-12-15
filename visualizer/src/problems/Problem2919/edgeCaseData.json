@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2919",
+  "number": "2919",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Small DP over triple windows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Windows",
+    "Already Large",
+    "Overlap"
+  ],
+  "cases": [
+    {
+      "id": "req-already-large",
+      "title": "Values already at k need no work",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Large",
+      "derivationTrace": "Requirement: each window of three already has a value at least k, so no increment is needed",
+      "inputExample": "{\"nums\":[5,6,7],\"k\":5}",
+      "description": "The single window already has a value of at least five.",
+      "testCriteria": "The trace shows zero increments.",
+      "patterns": [
+        "window-dp",
+        "zero-base"
+      ]
+    },
+    {
+      "id": "str-shared-position",
+      "title": "One raise can cover overlapping windows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: windows of three overlap, so raising a shared position can satisfy several windows at once",
+      "inputExample": "{\"nums\":[0,0,0,0,0],\"k\":1}",
+      "description": "Raising the middle position covers the windows that include it, so the DP must weigh overlapping choices.",
+      "testCriteria": "The trace shows a raise that serves more than one window.",
+      "patterns": [
+        "window-dp",
+        "overlap-choice"
+      ]
+    },
+    {
+      "id": "str-window-choice",
+      "title": "The cheapest position differs by window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Windows",
+      "derivationTrace": "Strategy: each window chooses which of its positions to raise, and the choice affects later windows",
+      "inputExample": "{\"nums\":[3,0,1,4,0,0],\"k\":5}",
+      "description": "Different windows favour different positions, so a greedy pick per window can miss the best total.",
+      "testCriteria": "The trace compares at least two positions for one window before fixing the choice.",
+      "patterns": [
+        "window-dp",
+        "overlap-choice"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem9",
+  "number": "9",
+  "approaches": [
+    { "id": "main", "name": "Reverse the right half", "isMain": true }
+  ],
+  "tags": ["Negative", "Trailing zero", "Even length", "Odd length", "Mismatch"],
+  "cases": [
+    {
+      "id": "req-negative",
+      "title": "A negative value is never a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: x is a signed 32-bit integer, so negative inputs are allowed and must be decided",
+      "inputExample": "-2002",
+      "description": "The minus sign has no partner at the other end, so the digits can never mirror each other.",
+      "testCriteria": "The trace stops at the sign check, returns false, and never starts building rev.",
+      "patterns": ["sign-check"]
+    },
+    {
+      "id": "req-trailing-zero",
+      "title": "A trailing zero rules out a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trailing zero",
+      "derivationTrace": "Requirement: any integer may end in zero, and a reversed number cannot start with zero",
+      "inputExample": "1230",
+      "description": "Reversing the digits would put a leading zero in front, which breaks the comparison.",
+      "testCriteria": "The trailing-zero check fires before any digit is moved, and the answer is false.",
+      "patterns": ["trailing-zero-guard"]
+    },
+    {
+      "id": "strategy-even-length",
+      "title": "Even-length palindromes meet exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even length",
+      "derivationTrace": "Strategy: move digits until x is no longer larger than rev, then compare for equality",
+      "inputExample": "2002",
+      "description": "With an even digit count, the loop stops with x and rev holding the same number of digits.",
+      "testCriteria": "The final compare shows x equal to rev and the answer is true.",
+      "patterns": ["reverse-half", "even-length-compare"]
+    },
+    {
+      "id": "strategy-odd-length",
+      "title": "The middle digit is dropped for odd lengths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd length",
+      "derivationTrace": "Strategy: with an odd count, rev holds one extra middle digit, so compare rev div 10",
+      "inputExample": "12021",
+      "description": "The middle digit ends up in rev alone, so dividing rev by ten lines the two halves up.",
+      "testCriteria": "The compare step matches through rev div 10 only, and the answer is true.",
+      "patterns": ["reverse-half", "odd-length-compare"]
+    },
+    {
+      "id": "strategy-mismatch",
+      "title": "Close digits still fail the compare",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mismatch",
+      "derivationTrace": "Strategy: both compare tests must fail for the answer to be false",
+      "inputExample": "1231",
+      "description": "The outer digits differ by one, so neither the even nor the odd comparison holds.",
+      "testCriteria": "Both x = rev and x = rev div 10 are shown as false, and the answer is false.",
+      "patterns": ["reverse-half", "mismatch-check"]
+    }
+  ]
+}

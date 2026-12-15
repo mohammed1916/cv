@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3905",
+  "number": "3905",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simultaneous multi-source BFS",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Source",
+    "Colour Tie",
+    "Dense Sources",
+    "Farthest Cell"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One source fills the grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Source",
+      "derivationTrace": "Requirement: with one source every reachable cell takes its colour",
+      "inputExample": "{\"n\":2,\"m\":2,\"sources\":[[0,0,4]]}",
+      "description": "The smallest useful grid with a single seed.",
+      "testCriteria": "Every reachable cell must show the source colour, checked against the trace frames.",
+      "patterns": [
+        "multi-source-bfs",
+        "single-source"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Two sources reach a cell at the same step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Colour Tie",
+      "derivationTrace": "Requirement: when two waves arrive together the larger colour wins",
+      "inputExample": "{\"n\":1,\"m\":3,\"sources\":[[0,0,2],[0,2,9]]}",
+      "description": "The middle cell is equidistant from both sources.",
+      "testCriteria": "The middle cell must take the larger colour, shown in the trace.",
+      "patterns": [
+        "multi-source-bfs",
+        "tie-break-max"
+      ]
+    },
+    {
+      "id": "strat-waves",
+      "title": "Expand all sources level by level",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dense Sources",
+      "derivationTrace": "Strategy: expand every source in the same BFS round so arrival times are compared fairly",
+      "inputExample": "{\"n\":3,\"m\":4,\"sources\":[[0,0,1],[2,3,5],[1,1,7]]}",
+      "description": "Several seeds compete across the grid, so a sequential fill would be wrong.",
+      "testCriteria": "The trace must advance all waves in lockstep and the arrival times must match the frames.",
+      "patterns": [
+        "multi-source-bfs",
+        "level-synchronous"
+      ]
+    },
+    {
+      "id": "req-far",
+      "title": "The farthest corner is reached last",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Farthest Cell",
+      "derivationTrace": "Requirement: arrival time is the step count from the nearest source, so the far corner appears in the final wave",
+      "inputExample": "{\"n\":2,\"m\":3,\"sources\":[[0,0,3]]}",
+      "description": "With one source in a corner, the opposite corner needs the most steps.",
+      "testCriteria": "The far corner must appear only in the last wave, and the trace frame count must match the farthest distance.",
+      "patterns": [
+        "multi-source-bfs",
+        "arrival-time"
+      ]
+    }
+  ]
+}

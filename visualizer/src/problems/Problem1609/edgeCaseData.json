@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1609",
+  "number": "1609",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Level-order BFS parity and order check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity",
+    "Order",
+    "Equal values",
+    "Single node"
+  ],
+  "cases": [
+    {
+      "id": "req-root-parity",
+      "title": "A lone odd root breaks the rule at level 0",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: level 0 is even, so its value must be odd; a single node tests that rule alone",
+      "inputExample": "[2]",
+      "description": "A tree with only an even root is the smallest input that fails the parity rule.",
+      "testCriteria": "The answer must be false because the root sits on an even level and has an even value.",
+      "patterns": [
+        "parity-rule",
+        "level-order-check"
+      ]
+    },
+    {
+      "id": "strat-level-order",
+      "title": "Order check breaks at a deeper level",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: scan each level left to right and compare neighbours inside that level",
+      "inputExample": "[1,10,4,3,null,2,null]",
+      "description": "The root and first level pass, but the second level has an even value where an odd one is required.",
+      "testCriteria": "The solver must report the failure on the deeper level, not only at the root.",
+      "patterns": [
+        "level-order-check",
+        "parity-rule"
+      ]
+    },
+    {
+      "id": "strat-equal-neighbours",
+      "title": "Equal neighbours violate strict order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: the level rule is strictly increasing, so equal neighbours must be rejected",
+      "inputExample": "[1,10,4,3,null,3,null]",
+      "description": "Two odd values in one even level are equal, which the strict rule forbids.",
+      "testCriteria": "The solver must reject the pair even though both values follow the parity rule.",
+      "patterns": [
+        "level-order-check",
+        "strict-order"
+      ]
+    },
+    {
+      "id": "req-null-gaps",
+      "title": "Null gaps must not hide a level",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: null entries occupy positions in the level-order array, so a gap still counts as a level position",
+      "inputExample": "[2,null,4,null,null,3]",
+      "description": "Missing children leave holes in the array; the walk must still place the later nodes on the right levels.",
+      "testCriteria": "The solver must place nodes by level, not by their index among non-null entries.",
+      "patterns": [
+        "level-order-check",
+        "null-gaps"
+      ]
+    }
+  ]
+}

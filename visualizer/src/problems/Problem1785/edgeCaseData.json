@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1785",
+  "number": "1785",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Signed gap with bounded appends",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact Sum",
+    "Exact Multiple",
+    "Remainder"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "The sum already matches the goal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Sum",
+      "derivationTrace": "The signed gap is zero, so no value needs to be appended.",
+      "inputExample": "{\"nums\":[3,4],\"limit\":2,\"goal\":7}",
+      "description": "The count is zero.",
+      "testCriteria": [
+        "gap-closing",
+        "bounded-steps"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "The gap divides evenly by the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Multiple",
+      "derivationTrace": "Each appended value closes exactly the limit, so the count is the gap divided by the limit.",
+      "inputExample": "{\"nums\":[0],\"limit\":5,\"goal\":-15}",
+      "description": "The count equals the gap divided by the limit and every appended value has the limit magnitude.",
+      "testCriteria": [
+        "gap-closing",
+        "bounded-steps"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "The last append is smaller than the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Remainder",
+      "derivationTrace": "When the gap is not a multiple of the limit, a final smaller value closes the remainder and the sign must be kept.",
+      "inputExample": "{\"nums\":[1],\"limit\":4,\"goal\":10}",
+      "description": "The count rounds up and the final appended value is smaller in magnitude than the limit with the gap sign.",
+      "testCriteria": [
+        "gap-closing",
+        "remainder-step"
+      ]
+    }
+  ]
+}

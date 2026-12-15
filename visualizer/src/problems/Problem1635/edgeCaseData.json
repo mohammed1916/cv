@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1635",
+  "number": "1635",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive month list joined to rides",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Month",
+    "Year Boundary",
+    "Join Dates",
+    "Distinct Drivers"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-months",
+      "title": "Months with no activity",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Month",
+      "derivationTrace": "Requirement: the month list is generated, so months with no matching rows still appear",
+      "inputExample": "{\"Drivers\":[{\"driver_id\":1,\"join_date\":\"2020-03-10\"}],\"Rides\":[{\"ride_id\":1,\"user_id\":4,\"requested_at\":\"2020-05-02\"}],\"AcceptedRides\":[]}",
+      "description": "Some months have drivers or rides but no accepted rides at all.",
+      "testCriteria": "Each generated month is reported, with zero where nothing matches.",
+      "patterns": [
+        "recursive-month-list",
+        "left-join-default"
+      ]
+    },
+    {
+      "id": "str-year-boundary",
+      "title": "Dates at the year edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Year Boundary",
+      "derivationTrace": "Strategy: the month window must include the final month of the year and exclude outside dates",
+      "inputExample": "{\"Drivers\":[{\"driver_id\":1,\"join_date\":\"2019-12-31\"},{\"driver_id\":2,\"join_date\":\"2020-12-01\"}],\"Rides\":[{\"ride_id\":9,\"user_id\":3,\"requested_at\":\"2020-12-31\"}],\"AcceptedRides\":[{\"ride_id\":9,\"driver_id\":2,\"ride_distance\":12,\"ride_duration\":7}]}",
+      "description": "One driver joined the previous year and one ride falls on the last day of the year.",
+      "testCriteria": "The final month is counted and the earlier join is treated as already present.",
+      "patterns": [
+        "date-window",
+        "year-boundary"
+      ]
+    },
+    {
+      "id": "str-late-join",
+      "title": "Driver joins after a ride",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Join Dates",
+      "derivationTrace": "Strategy: a driver counts only from the month of joining, so an early accepted ride cannot use that driver",
+      "inputExample": "{\"Drivers\":[{\"driver_id\":5,\"join_date\":\"2020-06-15\"}],\"Rides\":[{\"ride_id\":20,\"user_id\":1,\"requested_at\":\"2020-02-10\"},{\"ride_id\":21,\"user_id\":2,\"requested_at\":\"2020-08-10\"}],\"AcceptedRides\":[{\"ride_id\":20,\"driver_id\":5,\"ride_distance\":3,\"ride_duration\":2}]}",
+      "description": "The accepted ride for driver five is in February, before that driver joined in June.",
+      "testCriteria": "The February row must not count that driver.",
+      "patterns": [
+        "date-window",
+        "join-month-filter"
+      ]
+    },
+    {
+      "id": "str-distinct",
+      "title": "One driver, two accepted rides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct Drivers",
+      "derivationTrace": "Strategy: a driver accepting several rides in one month is counted once for that month",
+      "inputExample": "{\"Drivers\":[{\"driver_id\":1,\"join_date\":\"2020-01-03\"},{\"driver_id\":2,\"join_date\":\"2020-01-20\"}],\"Rides\":[{\"ride_id\":1,\"user_id\":1,\"requested_at\":\"2020-01-05\"},{\"ride_id\":2,\"user_id\":2,\"requested_at\":\"2020-01-09\"}],\"AcceptedRides\":[{\"ride_id\":1,\"driver_id\":1,\"ride_distance\":5,\"ride_duration\":4},{\"ride_id\":2,\"driver_id\":1,\"ride_distance\":6,\"ride_duration\":5}]}",
+      "description": "Driver one accepts both January rides, so the driver count must not be doubled.",
+      "testCriteria": "January counts distinct drivers rather than accepted rows.",
+      "patterns": [
+        "distinct-count",
+        "group-by-aggregate"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3777",
+  "number": "3777",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count equal neighbours per query",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Flip Updates",
+    "Empty Range",
+    "Uniform String",
+    "Permanent Flips"
+  ],
+  "cases": [
+    {
+      "id": "strat-flip",
+      "title": "A flip changes a later range answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flip Updates",
+      "derivationTrace": "The update must be visible to the next range query",
+      "inputExample": "{\"s\":\"ABAB\",\"queries\":[[1,1],[2,0,3]]}",
+      "description": "Each query must see the string as updated by earlier flips.",
+      "testCriteria": "The range answer must be computed from the current characters.",
+      "patterns": [
+        "online-updates",
+        "current-state"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Range with a single position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Range",
+      "derivationTrace": "The range has no adjacent pair inside it",
+      "inputExample": "{\"s\":\"AB\",\"queries\":[[2,1,1]]}",
+      "description": "A range of one index has no neighbours to compare.",
+      "testCriteria": "The answer for a one-position range must be the empty count.",
+      "patterns": [
+        "boundary-range"
+      ]
+    },
+    {
+      "id": "req-uniform",
+      "title": "Every neighbour is equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform String",
+      "derivationTrace": "Each adjacent pair is equal",
+      "inputExample": "{\"s\":\"AAAA\",\"queries\":[[2,0,3]]}",
+      "description": "A constant string exercises the case where every pair counts.",
+      "testCriteria": "The count must equal the number of adjacent pairs in the range.",
+      "patterns": [
+        "pair-counting"
+      ]
+    },
+    {
+      "id": "req-double-flip",
+      "title": "A position is flipped twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Permanent Flips",
+      "derivationTrace": "Two flips at the same position restore the original value",
+      "inputExample": "{\"s\":\"AB\",\"queries\":[[1,0],[1,0],[2,0,1]]}",
+      "description": "Repeated flips must accumulate, not reset.",
+      "testCriteria": "The state after two flips must match the original string.",
+      "patterns": [
+        "online-updates",
+        "toggle-state"
+      ]
+    }
+  ]
+}

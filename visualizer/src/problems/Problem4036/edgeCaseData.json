@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4036",
+  "number": "4036",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy largest-block split",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Power",
+    "Remainder",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single-count",
+      "title": "One count, no split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: at least one count is given",
+      "inputExample": "{\"nums\":[1]}",
+      "description": "The smallest count has only one block choice.",
+      "testCriteria": "Shows one block and the trace finishes immediately.",
+      "patterns": [
+        "greedy-block-split"
+      ]
+    },
+    {
+      "id": "req-power-two",
+      "title": "Exact power of two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Power",
+      "derivationTrace": "Requirement: blocks are powers of two",
+      "inputExample": "{\"nums\":[8]}",
+      "description": "The count is exactly one large block, so no remainder remains.",
+      "testCriteria": "Splits the count into blocks with no remainder.",
+      "patterns": [
+        "greedy-block-split",
+        "power-of-two"
+      ]
+    },
+    {
+      "id": "req-max-count",
+      "title": "Largest count with a companion",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: counts go up to 100000000",
+      "inputExample": "{\"nums\":[100000000,1]}",
+      "description": "A very large count next to a small one checks the largest block size and the greedy order.",
+      "testCriteria": "Large count is split from the biggest block down and the small count is handled after.",
+      "patterns": [
+        "greedy-block-split"
+      ]
+    },
+    {
+      "id": "strat-largest-first",
+      "title": "Largest block chosen first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder",
+      "derivationTrace": "Strategy: take the largest available block from the current count before smaller ones",
+      "inputExample": "{\"nums\":[6,2,1]}",
+      "description": "Each count leaves a remainder that the next smaller block must cover, so the order of blocks matters.",
+      "testCriteria": "Each step shows the largest block taken and the remainder carried forward.",
+      "patterns": [
+        "greedy-block-split",
+        "remainder-carry"
+      ]
+    }
+  ]
+}

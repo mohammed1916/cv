@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem714",
+  "number": "714",
+  "approaches": [
+    { "id": "main", "name": "Hold or cash state DP", "isMain": true }
+  ],
+  "tags": ["Fee larger than gains", "Single day", "Falling prices", "Zero fee"],
+  "cases": [
+    {
+      "id": "req-single-day",
+      "title": "Only one price day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single day",
+      "derivationTrace": "Requirement: a sale needs a later day, so a single price offers no profit",
+      "inputExample": "{\"prices\":[9],\"fee\":2}",
+      "description": "There is nothing to sell after buying on the only day.",
+      "testCriteria": "No profit is reported, and the result is not negative.",
+      "patterns": ["two-state-dp", "boundary-values"]
+    },
+    {
+      "id": "req-zero-fee",
+      "title": "A zero fee removes the cost of trading",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero fee",
+      "derivationTrace": "Requirement: the fee is subtracted from each sale, so with a fee of zero the gain is the plain price difference",
+      "inputExample": "{\"prices\":[3,1,6],\"fee\":0}",
+      "description": "The best trade buys at the low and sells at the high with no cost deducted.",
+      "testCriteria": "The profit reflects the full rise from the low to the high price, with no fee deducted.",
+      "patterns": ["two-state-dp", "greedy-choice"]
+    },
+    {
+      "id": "str-fee-blocks-trade",
+      "title": "A small rise that does not cover the fee",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fee larger than gains",
+      "derivationTrace": "Strategy: the sell option is hold plus price minus fee, so a rise smaller than the fee must leave the cash state unchanged",
+      "inputExample": "{\"prices\":[5,6,5],\"fee\":3}",
+      "description": "The price rises by one, which does not cover a fee of three.",
+      "testCriteria": "The result must show no sale, because no sale beats staying in cash.",
+      "patterns": ["two-state-dp", "greedy-choice"]
+    },
+    {
+      "id": "str-falling-prices",
+      "title": "Prices only fall",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Falling prices",
+      "derivationTrace": "Strategy: buying from cash on a falling price never beats keeping cash, so the cash state should never rise",
+      "inputExample": "{\"prices\":[8,6,4,2],\"fee\":1}",
+      "description": "Every day is cheaper than the one before, so holding any share only loses value.",
+      "testCriteria": "The result must show no profit from any trade.",
+      "patterns": ["two-state-dp", "greedy-choice"]
+    }
+  ]
+}

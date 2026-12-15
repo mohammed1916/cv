@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem486",
+  "number": "486",
+  "approaches": [
+    { "id": "main", "name": "Interval recursion with memo", "isMain": true }
+  ],
+  "tags": ["Single number", "Tie", "Two ends", "Limits"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One number left for player one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single number",
+      "derivationTrace": "Requirement: an array of length one is taken entirely by player one",
+      "inputExample": "[5]",
+      "description": "Player one moves first and has the only number, so the lead is its value.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["minimax", "interval-dp"]
+    },
+    {
+      "id": "req-tie",
+      "title": "A tie counts as a win",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie",
+      "derivationTrace": "Requirement: player one wins when the gain is zero or more",
+      "inputExample": "[1,1]",
+      "description": "Both players collect one point, so the scores are equal.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["minimax", "tie-rule"]
+    },
+    {
+      "id": "strat-no-greedy",
+      "title": "Taking the larger end can lose",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two ends",
+      "derivationTrace": "Strategy: the interval recursion must compare both ends after the opponent's best reply",
+      "inputExample": "[3,9,1,2]",
+      "description": "Taking the 3 first looks safe, but the best line for player one starts with the 2 and wins.",
+      "testCriteria": "The answer is true, which a greedy larger-end choice would miss.",
+      "patterns": ["minimax", "interval-dp", "memo-interval"]
+    },
+    {
+      "id": "req-negative",
+      "title": "A negative value is refused",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: each number is from 0 to 10^7",
+      "inputExample": "[1,-1]",
+      "description": "Negative values are outside the allowed range of scores.",
+      "testCriteria": "The input is rejected with the range message.",
+      "patterns": ["input-validation"]
+    }
+  ]
+}

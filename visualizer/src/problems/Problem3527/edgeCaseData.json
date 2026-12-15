@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3527",
+  "number": "3527",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-day seen set and tally",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeat",
+    "Tie",
+    "Single day",
+    "Across days"
+  ],
+  "cases": [
+    {
+      "id": "req-repeat",
+      "title": "Repeat inside one day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat",
+      "derivationTrace": "Requirement: an answer counts once per day, however often it repeats",
+      "inputExample": "{\"responses\":[[\"red\",\"red\",\"blue\"]]}",
+      "description": "The repeated answer must not gain extra counts for one day.",
+      "testCriteria": "The repeated answer counts once.",
+      "patterns": [
+        "per-day-distinct"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Tie goes to the alphabetically first answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie",
+      "derivationTrace": "Requirement: equal day counts are broken alphabetically",
+      "inputExample": "{\"responses\":[[\"zeta\",\"alpha\"],[\"alpha\",\"zeta\"]]}",
+      "description": "Both answers appear on the same number of days, so the tie rule decides.",
+      "testCriteria": "The answer must be the alphabetically earlier word.",
+      "patterns": [
+        "tie-break-alphabetic"
+      ]
+    },
+    {
+      "id": "req-single-day",
+      "title": "One day only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single day",
+      "derivationTrace": "Requirement: with one day, the best answer is the first distinct answer with the top count",
+      "inputExample": "{\"responses\":[[\"moon\",\"sun\",\"sun\"]]}",
+      "description": "Only one day contributes, so counts are all one and the tie rule applies.",
+      "testCriteria": "The answer must follow the alphabetical tie rule.",
+      "patterns": [
+        "per-day-distinct",
+        "tie-break-alphabetic"
+      ]
+    },
+    {
+      "id": "str-across-days",
+      "title": "Days outweigh repeats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Across days",
+      "derivationTrace": "Strategy: an answer on many days beats one repeated many times on a single day",
+      "inputExample": "{\"responses\":[[\"ash\",\"ash\",\"ash\",\"ash\"],[\"oak\"],[\"oak\"]]}",
+      "description": "Repetition on one day must not outrank appearing on several days.",
+      "testCriteria": "The answer must be the one given on the most days.",
+      "patterns": [
+        "per-day-distinct"
+      ]
+    }
+  ]
+}

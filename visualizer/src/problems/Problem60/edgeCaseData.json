@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem60",
+  "number": "60",
+  "approaches": [
+    { "id": "main", "name": "Factorial blocks", "isMain": true }
+  ],
+  "tags": ["First Rank", "Last Rank", "Block Edge", "Single Digit"],
+  "cases": [
+    {
+      "id": "req-first-rank",
+      "title": "The first arrangement is ascending",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First Rank",
+      "derivationTrace": "Requirement: k starts at 1, so the first arrangement in lexicographic order must come out",
+      "inputExample": "{\"n\": 4, \"k\": 1}",
+      "description": "Every block index is zero, so each digit is the smallest remaining digit.",
+      "testCriteria": "The answer is the digits in ascending order.",
+      "patterns": ["factorial-number-system", "remove-from-pool"]
+    },
+    {
+      "id": "req-last-rank",
+      "title": "The last arrangement is descending",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last Rank",
+      "derivationTrace": "Requirement: k can equal n!, the largest rank",
+      "inputExample": "{\"n\": 4, \"k\": 24}",
+      "description": "Every block index is at its maximum, so each digit is the largest remaining digit.",
+      "testCriteria": "The answer is the digits in descending order.",
+      "patterns": ["factorial-number-system", "remove-from-pool"]
+    },
+    {
+      "id": "strat-block-edge",
+      "title": "A rank on the boundary between blocks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Block Edge",
+      "derivationTrace": "Each leading digit owns a block of (n-1)! ranks, so a rank exactly at a block edge tests the zero-based index",
+      "inputExample": "{\"n\": 3, \"k\": 3}",
+      "description": "With n = 3 each leading digit owns two ranks, so rank 3 is the first rank of the second block. Zero-based, k - 1 = 2 divided by the block size 2 gives block index 1.",
+      "testCriteria": "The first digit is the second smallest candidate, and the remainder selects the first arrangement of the rest of the pool. The answer must match the solver's own output.",
+      "patterns": ["factorial-number-system", "block-index"]
+    },
+    {
+      "id": "strat-single-digit",
+      "title": "A single digit leaves no choice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Digit",
+      "derivationTrace": "With n = 1 the only block has size 0! = 1, so the index is always zero",
+      "inputExample": "{\"n\": 1, \"k\": 1}",
+      "description": "The only digit is picked from a pool of one, and the factorial of zero keeps the block size at one.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["factorial-number-system", "remove-from-pool"]
+    }
+  ]
+}

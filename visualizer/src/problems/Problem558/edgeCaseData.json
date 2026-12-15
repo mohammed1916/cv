@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem558",
+  "number": "558",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive quad-tree merge",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leaves",
+    "Short circuit",
+    "Reuse",
+    "Collapse"
+  ],
+  "cases": [
+    {
+      "id": "req-both-false",
+      "title": "Two empty images collapse to one leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaves",
+      "derivationTrace": "Requirement: compressed output must be minimal, so equal leaves merge",
+      "description": "Both inputs are a single false region, so the combined image should be represented by one false leaf rather than four children.",
+      "testCriteria": "The result must be one leaf with value false and no children.",
+      "patterns": [
+        "leaf-collapse"
+      ],
+      "inputExample": "{\"grid1\":[[0,0],[0,0]],\"grid2\":[[0,0],[0,0]]}"
+    },
+    {
+      "id": "str-true-short",
+      "title": "A true leaf ends the recursion early",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Short circuit",
+      "derivationTrace": "Strategy: a true leaf in either tree makes its region true without looking deeper",
+      "description": "The top-left quadrant is solid true in the first image, so the second image's detail inside that quadrant does not matter.",
+      "testCriteria": "The visual should mark that quadrant true immediately and must not descend into the second image's children for it.",
+      "patterns": [
+        "short-circuit-true"
+      ],
+      "inputExample": "{\"grid1\":[[1,1,0,0],[1,1,0,0],[0,0,0,0],[0,0,0,0]],\"grid2\":[[0,1,0,1],[1,0,1,0],[0,1,1,0],[1,0,0,1]]}"
+    },
+    {
+      "id": "str-false-reuse",
+      "title": "A false leaf reuses the other subtree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reuse",
+      "derivationTrace": "Strategy: when one side is a false leaf, the answer is the other side unchanged",
+      "description": "One quadrant is entirely false in the first image, so the second image's mixed structure should pass through without change.",
+      "testCriteria": "The visual should reuse the second quadrant subtree as-is and show no recombination work for that quadrant.",
+      "patterns": [
+        "false-passthrough"
+      ],
+      "inputExample": "{\"grid1\":[[0,0,1,1],[0,0,1,1],[0,0,0,0],[0,0,0,0]],\"grid2\":[[1,0,0,0],[0,0,0,0],[0,0,1,0],[0,0,0,1]]}"
+    },
+    {
+      "id": "str-collapse-equal",
+      "title": "Four equal results merge back into one leaf",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Collapse",
+      "derivationTrace": "Strategy: after combining, identical leaf children are replaced by a single leaf",
+      "description": "Each quadrant mixes two different sub-patterns; the OR may still produce four identical true leaves that must collapse.",
+      "testCriteria": "After combining a quadrant, the visual should show whether its four children merged into one leaf or stayed split.",
+      "patterns": [
+        "collapse-equal-leaves"
+      ],
+      "inputExample": "{\"grid1\":[[1,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],\"grid2\":[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,1]]}"
+    },
+    {
+      "id": "req-single-cell",
+      "title": "A one-cell grid is already a leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaves",
+      "derivationTrace": "Requirement: the smallest grid is a single leaf with no subdivision",
+      "description": "The smallest possible image cannot be subdivided, so the merge is a single comparison of two leaves.",
+      "testCriteria": "The result should be one true leaf, with no recursive comparisons beyond the root.",
+      "patterns": [
+        "base-case"
+      ],
+      "inputExample": "{\"grid1\":[[1]],\"grid2\":[[0]]}"
+    }
+  ]
+}

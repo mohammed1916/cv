@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2296",
+  "number": "2296",
+  "approaches": [
+    { "id": "main", "name": "Left and right text stacks", "isMain": true }
+  ],
+  "tags": ["Cursor at edge", "Over-delete", "Insert then move", "Empty text"],
+  "cases": [
+    {
+      "id": "req-cursor-start",
+      "title": "Moving left at the start of the text",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cursor at edge",
+      "derivationTrace": "Requirement: the cursor cannot go before the first character, so a left move with nothing to its left must stop",
+      "inputExample": "{\"operations\":[[\"cursorLeft\",3],[\"addText\",\"ab\"]]}",
+      "description": "The cursor starts at the beginning of an empty document, so the left moves have nothing to cross.",
+      "testCriteria": "The inserted text lands at the start, and the trace shows the left stack staying empty while the moves run.",
+      "patterns": ["two-stacks-cursor", "boundary-clamp"]
+    },
+    {
+      "id": "req-over-delete",
+      "title": "Deleting more characters than exist",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Over-delete",
+      "derivationTrace": "Requirement: a delete count can exceed the text to the left of the cursor, so the removal must stop at the start",
+      "inputExample": "{\"operations\":[[\"addText\",\"abc\"],[\"deleteText\",10]]}",
+      "description": "The delete asks for ten characters but only three exist to the left of the cursor.",
+      "testCriteria": "The text left of the cursor is emptied without error, and the trace shows the removal count being clamped.",
+      "patterns": ["two-stacks-cursor", "boundary-clamp"]
+    },
+    {
+      "id": "strat-move-then-type",
+      "title": "Typing after the cursor has moved back",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Insert then move",
+      "derivationTrace": "Strategy: the cursor splits the text into two stacks, so a move transfers characters between them before the next insert",
+      "inputExample": "{\"operations\":[[\"addText\",\"xy\"],[\"cursorLeft\",1],[\"deleteText\",2],[\"cursorRight\",4]]}",
+      "description": "Moving left shifts a character to the right-hand stack, so the later delete and the final right move must use the updated stacks.",
+      "testCriteria": "The trace shows characters moving between the two stacks on each cursor step and the final text matches the stack contents.",
+      "patterns": ["two-stacks-cursor", "stack-transfer"]
+    },
+    {
+      "id": "strat-empty",
+      "title": "Every operation on an empty document",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty text",
+      "derivationTrace": "Strategy: both stacks begin empty, so deletes and moves on an empty document must not touch missing entries",
+      "inputExample": "{\"operations\":[[\"deleteText\",1],[\"cursorRight\",2],[\"cursorLeft\",1]]}",
+      "description": "No character exists yet, so each operation runs against two empty stacks.",
+      "testCriteria": "The document stays empty throughout and the trace shows no stack pop on an empty stack.",
+      "patterns": ["two-stacks-cursor", "empty-state"]
+    }
+  ]
+}

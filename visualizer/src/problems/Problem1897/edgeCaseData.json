@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1897",
+  "number": "1897",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Letter tally divisible by word count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Divisibility",
+    "Single Word",
+    "Empty Counts"
+  ],
+  "cases": [
+    {
+      "id": "strat-tally-divisible",
+      "title": "Every letter count divides evenly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divisibility",
+      "derivationTrace": "Strategy: tally each letter across all words and test divisibility by the word count",
+      "inputExample": "{\"words\":[\"abc\",\"bca\",\"cab\"]}",
+      "description": "The visual shows a tally for each letter. Each letter's total should divide evenly across the words.",
+      "testCriteria": "The answer must be true, and the solver must not move characters between letters.",
+      "patterns": [
+        "letter-tally",
+        "divisibility"
+      ]
+    },
+    {
+      "id": "strat-one-missing",
+      "title": "One letter count does not divide",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divisibility",
+      "derivationTrace": "Strategy: a single indivisible letter count rules out equal words",
+      "inputExample": "{\"words\":[\"aa\",\"b\"]}",
+      "description": "The visual shows that one letter's total cannot split evenly between two words.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "letter-tally",
+        "divisibility"
+      ]
+    },
+    {
+      "id": "req-one-word",
+      "title": "A single word is always equal to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Word",
+      "derivationTrace": "Requirement: with one word no redistribution is needed",
+      "inputExample": "{\"words\":[\"xyz\"]}",
+      "description": "The tally divides by one for every letter, so the visual should show an immediate yes.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "boundary-size"
+      ]
+    },
+    {
+      "id": "req-empty-letter",
+      "title": "Letters that never appear",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Counts",
+      "derivationTrace": "Requirement: a letter with count zero divides by any word count",
+      "inputExample": "{\"words\":[\"q\",\"q\"]}",
+      "description": "Only one letter appears. Letters with zero occurrences should not block the answer.",
+      "testCriteria": "The solver must handle absent letters without error and return true when the present counts split.",
+      "patterns": [
+        "letter-tally"
+      ]
+    }
+  ]
+}

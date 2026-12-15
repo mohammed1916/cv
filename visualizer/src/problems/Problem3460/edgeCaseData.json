@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3460",
+  "number": "3460",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shared prefix, then try each gap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Full Match",
+    "Empty Shared",
+    "Gap Resume",
+    "Single Letter"
+  ],
+  "cases": [
+    {
+      "id": "req-no-shared",
+      "title": "No shared first letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Shared",
+      "derivationTrace": "Requirement: when the strings differ at the start, no prefix exists to extend",
+      "inputExample": "{\"first\":\"abc\",\"second\":\"xyz\"}",
+      "description": "The shared prefix is empty, so the answer depends only on whether removal helps.",
+      "testCriteria": "Answer must be zero.",
+      "patterns": [
+        "prefix-scan"
+      ]
+    },
+    {
+      "id": "req-full",
+      "title": "Identical strings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Match",
+      "derivationTrace": "Requirement: when the strings match completely, removal is not needed",
+      "inputExample": "{\"first\":\"aaaa\",\"second\":\"aaaa\"}",
+      "description": "The whole first string is already the common prefix.",
+      "testCriteria": "Answer must equal the full length.",
+      "patterns": [
+        "prefix-scan"
+      ]
+    },
+    {
+      "id": "strat-gap",
+      "title": "Gap then resume matching",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap Resume",
+      "derivationTrace": "Strategy: deleting one letter in the prefix lets the comparison resume beyond the gap",
+      "inputExample": "{\"first\":\"abcxdef\",\"second\":\"abcdef\"}",
+      "description": "Removing the x lets the rest of the string match the second string.",
+      "testCriteria": "Answer must count letters after the removed gap.",
+      "patterns": [
+        "remove-one-gap",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: a one-letter string can be reduced to empty",
+      "inputExample": "{\"first\":\"a\",\"second\":\"b\"}",
+      "description": "Removing the only letter gives an empty prefix.",
+      "testCriteria": "Answer must be zero.",
+      "patterns": [
+        "minimal-input"
+      ]
+    }
+  ]
+}

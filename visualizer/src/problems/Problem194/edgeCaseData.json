@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem194",
+  "number": "194",
+  "approaches": [
+    { "id": "main", "name": "Column-major collection", "isMain": true }
+  ],
+  "tags": ["Single Row", "Single Column", "Ragged Rows", "Rectangular"],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One row becomes one field per line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: the transpose of a one-row table has one output line for each column",
+      "inputExample": "red green blue",
+      "description": "The column walk visits one cell per column. Each output line contains exactly one value.",
+      "testCriteria": "The trace produces three output lines, each holding one field from the single row.",
+      "patterns": ["transpose-columns", "boundary-shape"]
+    },
+    {
+      "id": "req-single-column",
+      "title": "One column becomes one line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Column",
+      "derivationTrace": "Requirement: a table with one field per row transposes into a single line holding all rows in order",
+      "inputExample": "7\n3\n9",
+      "description": "The only output line joins the values from top to bottom with single spaces.",
+      "testCriteria": "There is one output line, and it reads the three values in their input order separated by one space.",
+      "patterns": ["transpose-columns", "boundary-shape"]
+    },
+    {
+      "id": "strat-rectangular",
+      "title": "Every row must contribute to every column",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rectangular",
+      "derivationTrace": "Strategy: the column walk assumes each row has the same width; a shorter row would leave a gap",
+      "inputExample": "a b c\nd e f",
+      "description": "A 2 by 3 table. Each output line must gather the same column from every row, so the walk goes down the rows once per column.",
+      "testCriteria": "The output has three lines, with the values a d, b e and c f in that order.",
+      "patterns": ["transpose-columns", "row-column-walk"]
+    },
+    {
+      "id": "strat-ragged",
+      "title": "Uneven rows are not a valid table",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ragged Rows",
+      "derivationTrace": "Strategy: the collection needs one field per row for each column, so a missing field has no defined position",
+      "inputExample": "1 2 3\n4 5",
+      "description": "The second row has one field fewer than the first. The solver must refuse the table rather than print a shorter output line.",
+      "testCriteria": "The parser reports the mismatch and no transposed lines are produced.",
+      "patterns": ["transpose-columns", "input-validation"]
+    }
+  ]
+}

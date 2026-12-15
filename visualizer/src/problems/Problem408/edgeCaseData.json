@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem408",
+  "number": "408",
+  "approaches": [
+    { "id": "main", "name": "Two pointers", "isMain": true }
+  ],
+  "tags": ["Leading zero", "Skip then match", "Too long", "Mismatch"],
+  "cases": [
+    {
+      "id": "req-leading-zero",
+      "title": "A skip count may not start with zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading zero",
+      "derivationTrace": "Requirement: a digit run in the abbreviation that starts with 0 is invalid",
+      "inputExample": "pumpkin\\np05k",
+      "description": "The skip count 05 starts with zero, so the abbreviation is rejected even though its length would fit.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["two-pointers", "skip-count-parse"]
+    },
+    {
+      "id": "strat-skip-then-match",
+      "title": "A skip followed by a letter and another skip",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skip then match",
+      "derivationTrace": "Strategy: each digit run moves the word pointer, and each letter must match the word at that pointer",
+      "inputExample": "hello\\n2l1o",
+      "description": "Skip he, match the l at index 2, skip one more letter, and match the final o.",
+      "testCriteria": "The answer is true, and the word pointer ends exactly at the end of the word.",
+      "patterns": ["two-pointers", "skip-count-parse"]
+    },
+    {
+      "id": "strat-too-long",
+      "title": "A skip count beyond the word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Too long",
+      "derivationTrace": "Strategy: after skipping, the word pointer must still be inside the word",
+      "inputExample": "ab\\n3",
+      "description": "Skipping three letters from a two-letter word moves past the end.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["two-pointers", "skip-count-parse"]
+    },
+    {
+      "id": "req-mismatch",
+      "title": "A letter that does not match the word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mismatch",
+      "derivationTrace": "Requirement: each abbreviation letter must equal the word letter at the same point",
+      "inputExample": "cat\\nc1x",
+      "description": "After skipping t, the abbreviation letter x does not match the end of the word.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["two-pointers", "skip-count-parse"]
+    }
+  ]
+}

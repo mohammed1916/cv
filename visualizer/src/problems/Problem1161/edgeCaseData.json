@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1161",
+  "number": "1161",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Level-order walk summing each level",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Ties",
+    "Negative values",
+    "Missing child"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a tree with one node has one level, which is the answer",
+      "inputExample": "{\"values\":[5]}",
+      "description": "A root with no children.",
+      "testCriteria": "The answer must be level one.",
+      "patterns": [
+        "bfs-levels",
+        "edge-single-node"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Equal sums choose the smaller level",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when two levels tie for the largest sum, the smaller level number is returned",
+      "inputExample": "{\"values\":[0,5,-5]}",
+      "description": "Level one sums to zero and level two sums to zero.",
+      "testCriteria": "The answer must be level one.",
+      "patterns": [
+        "bfs-levels",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "str-negative",
+      "title": "All sums are negative",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: the first level is still the starting best, so a negative level sum is compared correctly",
+      "inputExample": "{\"values\":[-1,-2,-3,-4,-5]}",
+      "description": "Every level sum is negative, and the top level has the least negative total.",
+      "testCriteria": "The answer must be level one, which confirms the first level is kept as the starting best.",
+      "patterns": [
+        "bfs-levels",
+        "negative-compare"
+      ]
+    },
+    {
+      "id": "req-missing-child",
+      "title": "Null children are skipped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing child",
+      "derivationTrace": "Requirement: null entries mean a missing child, so the walk must not create nodes for them",
+      "inputExample": "{\"values\":[4,null,-2,-4]}",
+      "description": "The root has no left child, and the right child has one left child.",
+      "testCriteria": "The answer must be level three, with a sum of minus four.",
+      "patterns": [
+        "bfs-levels",
+        "null-children"
+      ]
+    }
+  ]
+}

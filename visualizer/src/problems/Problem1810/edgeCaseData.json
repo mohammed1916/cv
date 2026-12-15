@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1810",
+  "number": "1810",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Explore, then Dijkstra",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Start",
+    "Walls",
+    "Costs"
+  ],
+  "cases": [
+    {
+      "id": "req-target-is-start",
+      "title": "The target is the start cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start",
+      "derivationTrace": "Requirement: the robot begins at (0, 0), so a target there is a legal input",
+      "inputExample": "{\"grid\":[[4,1],[1,2]],\"target\":[0,0]}",
+      "description": "No step is needed to reach the target.",
+      "testCriteria": "The answer must be the cost of the zero-length trip, and the start digit must not be added.",
+      "patterns": [
+        "start-cost-free"
+      ]
+    },
+    {
+      "id": "req-sealed-target",
+      "title": "Target sealed by walls",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Walls",
+      "derivationTrace": "Requirement: a wall cell can never be entered, so a target with no open route must be reported as unreachable",
+      "inputExample": "{\"grid\":[[1,0],[0,1]],\"target\":[1,1]}",
+      "description": "Both neighbours of the target are walls.",
+      "testCriteria": "The result must signal that the target cannot be reached.",
+      "patterns": [
+        "dfs-exploration",
+        "unreachable-target"
+      ]
+    },
+    {
+      "id": "strat-entry-cost",
+      "title": "Cost counts when entering, not when leaving",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Costs",
+      "derivationTrace": "Strategy: Dijkstra stores the digit of the cell being entered, so the route costs must follow entry costs",
+      "inputExample": "{\"grid\":[[9,1],[2,3]],\"target\":[1,1]}",
+      "description": "Two routes reach the bottom-right cell with different entry digits. Only the entered digits build each route cost.",
+      "testCriteria": "The solver must pick the cheaper entry-based route and not count the start digit.",
+      "patterns": [
+        "dijkstra",
+        "entry-cost"
+      ]
+    },
+    {
+      "id": "strat-hidden-pocket",
+      "title": "Reachable pocket is found only by exploring",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Walls",
+      "derivationTrace": "Strategy: the robot must first map the reachable region, so a pocket that needs a detour must still be sensed",
+      "inputExample": "{\"grid\":[[1,1,0],[0,1,0],[1,1,1]],\"target\":[2,2]}",
+      "description": "The route to the target winds around a wall column; the search has to map the detour before it can run the cost search.",
+      "testCriteria": "The answer must come from the detour, which shows the exploration phase covered the reachable region.",
+      "patterns": [
+        "dfs-exploration",
+        "dijkstra",
+        "hidden-grid"
+      ]
+    }
+  ]
+}

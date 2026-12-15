@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1690",
+  "number": "1690",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval DP over remaining stones",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single stone",
+    "Two stones",
+    "Symmetric",
+    "Interval"
+  ],
+  "cases": [
+    {
+      "id": "req-single-stone",
+      "title": "A single stone ends the game at once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single stone",
+      "derivationTrace": "Requirement: a single stone ends the game at once",
+      "inputExample": "[7]",
+      "description": "With one stone no move is possible, so the difference of scores is fixed at zero.",
+      "testCriteria": "The solver must return the no-move answer and the table must have a single entry.",
+      "patterns": [
+        "interval-dp"
+      ]
+    },
+    {
+      "id": "req-two-stones",
+      "title": "Two stones leave one forced choice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two stones",
+      "derivationTrace": "Requirement: two stones leave one forced choice",
+      "inputExample": "[5,9]",
+      "description": "The first player removes one end and keeps the other, so the difference is decided by one comparison.",
+      "testCriteria": "The visual must show a single interval and the answer must follow from removing either end.",
+      "patterns": [
+        "interval-dp"
+      ]
+    },
+    {
+      "id": "strategy-heavy-middle",
+      "title": "A large middle stone changes removal order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interval",
+      "derivationTrace": "Strategy: a large middle stone changes removal order",
+      "inputExample": "[1,1,1,100,1]",
+      "description": "The interval table must compare removing each end when a large stone sits inside, which tests the recurrence beyond the ends.",
+      "testCriteria": "The answer must come from the interval table, and the trace must show the two options for the widest interval.",
+      "patterns": [
+        "interval-dp",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strategy-symmetric-ties",
+      "title": "Equal stones give a tie-heavy table",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Symmetric",
+      "derivationTrace": "Strategy: equal stones give a tie-heavy table",
+      "inputExample": "[3,3,3,3]",
+      "description": "With identical values, many choices tie, so the table tests that the maximum is taken without favouring either side.",
+      "testCriteria": "The answer must match the solver output and the visual must show repeated equal sub-results.",
+      "patterns": [
+        "interval-dp",
+        "tie-breaking"
+      ]
+    },
+    {
+      "id": "req-maximum-length",
+      "title": "Sixteen stones at the visual cap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Interval",
+      "derivationTrace": "Requirement: sixteen stones at the visual cap",
+      "inputExample": "[100,1,100,1,100,1,100,1,100,1,100,1,100,1,100,1]",
+      "description": "The longest allowed input creates the largest table, so it checks that the table fills every interval.",
+      "testCriteria": "The visual must fill the whole interval table and the answer must be consistent with the table corner.",
+      "patterns": [
+        "interval-dp"
+      ]
+    }
+  ]
+}

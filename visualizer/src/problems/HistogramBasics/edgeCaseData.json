@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "HistogramBasics",
+  "number": "B8",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack of bar starts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Stack",
+    "Monotonic Stack",
+    "Zero",
+    "Rectangle",
+    "Equal Heights",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "strat-valley",
+      "title": "A shorter bar closes taller rectangles",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Monotonic Stack",
+      "derivationTrace": "Strategy: popping a taller bar fixes its width",
+      "inputExample": "{\"heights\":[2,5,6,1,4,4]}",
+      "description": "A lower bar cannot extend the taller rectangles on the stack, so they close at that point.",
+      "testCriteria": "Each popped bar's width is measured from its recorded start to the current position.",
+      "patterns": [
+        "monotonic-stack",
+        "close-on-pop"
+      ]
+    },
+    {
+      "id": "strat-equal-run",
+      "title": "Equal heights extend one rectangle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Heights",
+      "derivationTrace": "Strategy: equal bars do not close the earlier rectangle",
+      "inputExample": "{\"heights\":[3,3,3]}",
+      "description": "Equal heights can continue the same rectangle, so nothing is popped early.",
+      "testCriteria": "The final rectangle spans every equal bar and is reported once.",
+      "patterns": [
+        "equal-run"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero bar separates runs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: a zero height cannot be part of a positive rectangle",
+      "inputExample": "{\"heights\":[2,0,2]}",
+      "description": "The zero bar must split the histogram into independent runs.",
+      "testCriteria": "No rectangle spans across the zero; the visual closes the left run before the zero.",
+      "patterns": [
+        "zero-separator"
+      ]
+    },
+    {
+      "id": "req-open-end",
+      "title": "Rectangles still open at the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rectangle",
+      "derivationTrace": "Requirement: a rising histogram has no closing bar after the last index",
+      "inputExample": "{\"heights\":[1,2,3]}",
+      "description": "Every bar remains on the stack until the end of the array.",
+      "testCriteria": "Remaining rectangles are closed at the array length, and no width exceeds the number of bars.",
+      "patterns": [
+        "end-sentinel"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty histogram",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: no bars means no rectangle",
+      "inputExample": "{\"heights\":[]}",
+      "description": "With no bars, the stack and the answer both remain empty.",
+      "testCriteria": "The visual shows no rectangle and does not invent a bar.",
+      "patterns": [
+        "empty-input"
+      ]
+    }
+  ]
+}

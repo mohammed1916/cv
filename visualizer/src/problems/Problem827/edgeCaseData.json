@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem827",
+  "number": "827",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Label islands then merge",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All Ones",
+    "All Zeros",
+    "Merge"
+  ],
+  "cases": [
+    {
+      "id": "req-all-zeros",
+      "title": "An all-zero grid becomes one island",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Zeros",
+      "derivationTrace": "Requirement: flipping the only zero gives an island of size one",
+      "inputExample": "[[0]]",
+      "description": "The single cell is the only candidate.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "island-label",
+        "flip-zero"
+      ]
+    },
+    {
+      "id": "req-all-ones",
+      "title": "A full grid stays full",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Ones",
+      "derivationTrace": "Requirement: when no zero exists, the answer is the whole grid",
+      "inputExample": "[[1,1],[1,1]]",
+      "description": "No flip is needed, so the answer is the area.",
+      "testCriteria": "The answer must be 4.",
+      "patterns": [
+        "island-label",
+        "full-grid"
+      ]
+    },
+    {
+      "id": "str-merge-neighbours",
+      "title": "Merge the neighbouring islands",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Merge",
+      "derivationTrace": "Strategy: a zero cell's value is one plus the sizes of the distinct islands it touches",
+      "inputExample": "[[1,0,1],[0,0,0],[1,0,0]]",
+      "description": "The centre zero-cell borders two islands of size one.",
+      "testCriteria": "The answer must be 3.",
+      "patterns": [
+        "island-label",
+        "distinct-neighbour-islands"
+      ]
+    },
+    {
+      "id": "req-shared-island",
+      "title": "A shared island is counted once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Merge",
+      "derivationTrace": "Requirement: an island that touches the flipped cell twice counts once",
+      "inputExample": "[[1,1],[0,1]]",
+      "description": "The zero touches the same island from above and from the right.",
+      "testCriteria": "The answer must be 4, not 5.",
+      "patterns": [
+        "island-label",
+        "dedupe-neighbour-labels"
+      ]
+    }
+  ]
+}

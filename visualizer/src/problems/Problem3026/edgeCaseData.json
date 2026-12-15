@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3026",
+  "number": "3026",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums with best start per value",
+      "isMain": true
+    },
+    {
+      "id": "brute-force",
+      "name": "Brute force subarrays"
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Negatives",
+    "Two targets",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "no-pair-fits",
+      "title": "No value differs by k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the answer needs a start whose value differs by exactly k, so it may not exist",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":10}",
+      "description": "No pair of values is ten apart.",
+      "testCriteria": "The result must report zero, not a negative sum.",
+      "patterns": [
+        "prefix-sum",
+        "empty-state"
+      ]
+    },
+    {
+      "id": "negative-values",
+      "title": "Negative values and sums",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Strategy: prefix sums can fall, so the lowest earlier prefix is not always the first one",
+      "inputExample": "{\"nums\":[-3,-1,-4,2],\"k\":3}",
+      "description": "Negative numbers make the best start depend on the running minimum.",
+      "testCriteria": "The solver must keep the lowest prefix for each value.",
+      "patterns": [
+        "prefix-sum",
+        "hash-map-best-start"
+      ]
+    },
+    {
+      "id": "two-targets",
+      "title": "Both value minus k and value plus k exist",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two targets",
+      "derivationTrace": "Strategy: a value can pair with a start on either side of it",
+      "inputExample": "{\"nums\":[0,3,6],\"k\":3}",
+      "description": "The end value can match an earlier start that is lower or higher by k.",
+      "testCriteria": "The solver must check both targets for each end.",
+      "patterns": [
+        "prefix-sum",
+        "hash-map-best-start"
+      ]
+    },
+    {
+      "id": "brute-check",
+      "title": "Brute force finds the same best",
+      "origin": "strategy",
+      "approach": "brute-force",
+      "tag": "Repeats",
+      "derivationTrace": "Alternative: enumerating all subarrays must match the prefix approach",
+      "inputExample": "{\"nums\":[2,5,2,5,8],\"k\":3}",
+      "description": "Repeated values reuse a value key, and the brute method checks every subarray directly.",
+      "testCriteria": "The brute-force approach must agree with the prefix method.",
+      "patterns": [
+        "brute-force-subarrays",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3810",
+  "number": "3810",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Overwrite every run of the first mismatched value until nums equals target",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already matched",
+    "Single value",
+    "Repeats",
+    "Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-already-equal",
+      "title": "Arrays already match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already matched",
+      "derivationTrace": "Requirement: zero operations is a valid count",
+      "inputExample": "{\"nums\":[2,3,2],\"target\":[2,3,2]}",
+      "description": "No position differs, so the loop should stop before any operation.",
+      "testCriteria": "The count is zero and no frame shows an update.",
+      "patterns": [
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-single-position",
+      "title": "Single position that must change",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the smallest array length",
+      "inputExample": "{\"nums\":[1],\"target\":[4]}",
+      "description": "With one entry, the only value must be replaced directly.",
+      "testCriteria": "Exactly one operation is needed and the single index is updated to its target.",
+      "patterns": [
+        "single-element"
+      ]
+    },
+    {
+      "id": "strategy-spread-run",
+      "title": "One value repeated at distant positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: one operation rewrites every index holding the chosen value",
+      "inputExample": "{\"nums\":[1,2,1,2],\"target\":[3,2,4,2]}",
+      "description": "The same value sits at two mismatched positions that are not adjacent, so one operation can fix both.",
+      "testCriteria": "The solver must update every index that holds the chosen value in a single operation.",
+      "patterns": [
+        "group-update",
+        "value-run"
+      ]
+    },
+    {
+      "id": "strategy-chain-reaction",
+      "title": "An update exposes new mismatches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: after each operation the mismatch set is recomputed from scratch",
+      "inputExample": "{\"nums\":[1,2,3,4],\"target\":[2,3,4,1]}",
+      "description": "Each operation fixes one value but turns a neighbouring index into a new mismatch, so several rounds are needed.",
+      "testCriteria": "The trace must recompute the mismatch list after each round and count every round.",
+      "patterns": [
+        "recompute-state",
+        "cascade"
+      ]
+    }
+  ]
+}

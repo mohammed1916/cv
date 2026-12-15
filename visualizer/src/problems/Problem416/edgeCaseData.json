@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem416",
+  "number": "416",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "0/1 knapsack over sums",
+      "isMain": true
+    },
+    {
+      "id": "subset-enumeration",
+      "name": "Subset enumeration",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Odd total",
+    "Reachability",
+    "Single value",
+    "Small check"
+  ],
+  "cases": [
+    {
+      "id": "req-odd",
+      "title": "Odd total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd total",
+      "derivationTrace": "Requirement: two equal halves need an even total",
+      "inputExample": "\"[1,2,4]\"",
+      "description": "An odd total cannot split into two equal integer halves, so the answer is decided at once.",
+      "testCriteria": "The visual must show the parity check ending the search before any sums are tried.",
+      "patterns": [
+        "parity-short-circuit"
+      ]
+    },
+    {
+      "id": "st-reach",
+      "title": "Half sum is reachable",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reachability",
+      "derivationTrace": "The knapsack must mark the half total as reachable only through distinct items",
+      "inputExample": "\"[2,2,4,4,6]\"",
+      "description": "Several items combine to reach the half total, and each item may be used once.",
+      "testCriteria": "The visual must show the half-total cell becoming reachable through items used once each.",
+      "patterns": [
+        "subset-sum-dp",
+        "zero-one-knapsack"
+      ]
+    },
+    {
+      "id": "st-single",
+      "title": "One value cannot be split",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single value",
+      "derivationTrace": "A single item has no partner, so no split exists",
+      "inputExample": "\"[100]\"",
+      "description": "With one number the two halves cannot both be non-empty and equal.",
+      "testCriteria": "The solver must report no partition, and the visual must show no half total reached.",
+      "patterns": [
+        "unreachable-half"
+      ]
+    },
+    {
+      "id": "st-enum",
+      "title": "Exhaustive check on a small set",
+      "origin": "strategy",
+      "approach": "subset-enumeration",
+      "tag": "Small check",
+      "derivationTrace": "The enumeration approach is exact, so it must agree with the knapsack on small inputs",
+      "inputExample": "\"[3,1,1,2,2,1]\"",
+      "description": "A small array lets every subset be listed and compared with the half total.",
+      "testCriteria": "The visual must enumerate subsets and reach the same decision as the main approach.",
+      "patterns": [
+        "exhaustive-check"
+      ]
+    }
+  ]
+}

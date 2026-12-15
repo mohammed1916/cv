@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem311",
+  "number": "311",
+  "approaches": [
+    { "id": "skip-zeros", "name": "Skip zeros while accumulating", "isMain": true },
+    { "id": "plain-triple-loop", "name": "Plain triple loop", "isMain": false }
+  ],
+  "tags": ["Zero Matrix", "Single Entry", "Non-square", "Cancellation"],
+  "cases": [
+    {
+      "id": "req-zero-matrix",
+      "title": "An all-zero input gives an all-zero result",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Matrix",
+      "derivationTrace": "Requirement: most entries are zero, so a fully zero matrix is a valid sparse input",
+      "inputExample": "{\"mat1\": [[0, 0], [0, 0]], \"mat2\": [[5, -1], [2, 3]]}",
+      "description": "Every product is skipped, so the result must still have the right shape and be all zeros.",
+      "testCriteria": "The result is a 2 by 2 matrix of zeros and no product is accumulated.",
+      "patterns": ["skip-zero-entries"]
+    },
+    {
+      "id": "req-non-square-shape",
+      "title": "Rectangular inputs produce a shaped result",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Non-square",
+      "derivationTrace": "Requirement: mat1 is m by k and mat2 is k by n, so the result is m by n for any sizes",
+      "inputExample": "{\"mat1\": [[1, 0, 2]], \"mat2\": [[3], [0], [-4]]}",
+      "description": "A row times a column collapses to a single cell, which checks the row and column bookkeeping.",
+      "testCriteria": "The result is a single cell, and the inner index runs over all three shared positions.",
+      "patterns": ["row-accumulate"]
+    },
+    {
+      "id": "strat-single-entry-row",
+      "title": "One non-zero entry drives a whole row",
+      "origin": "strategy",
+      "approach": "skip-zeros",
+      "tag": "Single Entry",
+      "derivationTrace": "Strategy: each non-zero entry of mat1 adds one scaled row of mat2, and zero entries skip the row entirely",
+      "inputExample": "{\"mat1\": [[0, 7], [0, 0]], \"mat2\": [[1, 2], [3, 4]]}",
+      "description": "Only one entry in the first matrix is non-zero, so only one row of the result can change.",
+      "testCriteria": "Only the first result row is non-zero, and it equals 7 times the second row of mat2.",
+      "patterns": ["skip-zero-entries", "row-accumulate"]
+    },
+    {
+      "id": "strat-cancelling-products",
+      "title": "Non-zero products can cancel",
+      "origin": "strategy",
+      "approach": "skip-zeros",
+      "tag": "Cancellation",
+      "derivationTrace": "Strategy: skipping zeros must not skip non-zero products that happen to sum to zero",
+      "inputExample": "{\"mat1\": [[2, -2]], \"mat2\": [[4], [4]]}",
+      "description": "Both products are non-zero but add to zero, so the accumulator must keep the cancelled value rather than dropping the cell.",
+      "testCriteria": "The single result cell is zero, and the trace shows two non-zero products added into it.",
+      "patterns": ["skip-zero-entries", "accumulate-into-cell"]
+    },
+    {
+      "id": "strat-dense-triple-loop",
+      "title": "A dense row needs the plain dot product",
+      "origin": "strategy",
+      "approach": "plain-triple-loop",
+      "tag": "Non-square",
+      "derivationTrace": "Strategy: the baseline computes every cell as a dot product, so zero entries still take part",
+      "inputExample": "{\"mat1\": [[2, 0, 1]], \"mat2\": [[1, 0], [5, 5], [3, 0]]}",
+      "description": "The middle zero in the row contributes nothing, but the dot product still visits it. The result must match the skip method.",
+      "testCriteria": "The result is a single row of two cells that matches the skip-zeros answer for the same matrices.",
+      "patterns": ["triple-loop-oracle", "row-accumulate"]
+    }
+  ]
+}

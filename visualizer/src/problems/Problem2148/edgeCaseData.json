@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2148",
+  "number": "2148",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bounds scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All equal",
+    "Single extreme",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Equal values have no strictly smaller or larger neighbour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All equal",
+      "derivationTrace": "Requirement: a value must have some strictly smaller and some strictly larger element",
+      "inputExample": "[4,4,4]",
+      "description": "Every value equals both bounds, so nothing qualifies.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "min-max-bounds"
+      ]
+    },
+    {
+      "id": "req-duplicate-extremes",
+      "title": "Repeated minimums never qualify",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the minimum and maximum values are excluded even when they repeat",
+      "inputExample": "[-1,0,0,5,5]",
+      "description": "Duplicates of the extremes stay excluded, while the middle value counts.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "min-max-bounds"
+      ]
+    },
+    {
+      "id": "str-single",
+      "title": "A single middle value is counted once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single extreme",
+      "derivationTrace": "Strategy: the check uses strict comparison against both bounds, so one unique interior value counts",
+      "inputExample": "[9,1,4,1]",
+      "description": "Only one value sits strictly between the bounds, which checks the strict inequality.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "min-max-bounds",
+        "strict-comparison"
+      ]
+    }
+  ]
+}

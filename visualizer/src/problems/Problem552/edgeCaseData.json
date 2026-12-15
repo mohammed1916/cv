@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem552",
+  "number": "552",
+  "approaches": [
+    { "id": "main", "name": "Dynamic programming on (absences, trailing lates)", "isMain": true }
+  ],
+  "tags": ["Boundary n", "Absence limit", "Late run"],
+  "cases": [
+    {
+      "id": "req-one-day",
+      "title": "A one-day record can be any symbol",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary n",
+      "derivationTrace": "Requirement: the length can be 1, so the base state must cover every single symbol",
+      "inputExample": "1",
+      "description": "With one day there is no earlier state to combine with, so the base table alone must produce the answer.",
+      "testCriteria": "All three single-symbol records must be counted, so the base state has to feed each symbol transition.",
+      "patterns": ["state-dp", "base-case"]
+    },
+    {
+      "id": "req-two-absences",
+      "title": "The second absence is not allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absence limit",
+      "derivationTrace": "Requirement: fewer than two absences, so an absence is allowed only while the count is zero",
+      "inputExample": "2",
+      "description": "Two days can hold two absences, which tests whether the count stops growing at the limit.",
+      "testCriteria": "The two-absence record AA must be excluded, and the one-absence records must still be counted.",
+      "patterns": ["state-dp", "absence-count"]
+    },
+    {
+      "id": "req-late-limit",
+      "title": "Two lates are fine, three are not",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Late run",
+      "derivationTrace": "Requirement: no three consecutive lates, so the late run stops growing at two",
+      "inputExample": "3",
+      "description": "At length three, the record LLL is the only forbidden late pattern, and it sits exactly at the run limit.",
+      "testCriteria": "A late run of two must still extend, and a third late in a row must be refused.",
+      "patterns": ["state-dp", "late-run"]
+    },
+    {
+      "id": "strat-main-mixed",
+      "title": "Absences and lates interact",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Absence limit",
+      "derivationTrace": "Strategy: each state pairs the absence count with the late run, so both limits must be enforced together",
+      "inputExample": "6",
+      "description": "A longer record can place one absence between late runs, which only works if the absence transition resets the late run.",
+      "testCriteria": "A record such as LLAPLL must be counted, so the absence transition has to reset the late run as well as spend the absence.",
+      "patterns": ["state-dp", "late-run", "absence-count"]
+    }
+  ]
+}

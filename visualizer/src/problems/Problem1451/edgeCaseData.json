@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1451",
+  "number": "1451",
+  "approaches": [
+    { "id": "main", "name": "Stable sort by length", "isMain": true }
+  ],
+  "tags": ["Ties keep order", "Single word", "Capitalisation"],
+  "cases": [
+    {
+      "id": "req-ties",
+      "title": "Words of equal length keep their original order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties keep order",
+      "derivationTrace": "Requirement: words are ordered by length, and equal lengths keep their original relative order",
+      "inputExample": "Oak ash elm tree",
+      "description": "Three three-letter words come before a four-letter word. The three short words must stay in the order they first appeared.",
+      "testCriteria": "The short words keep their original order, and the longer word moves to the end.",
+      "patterns": ["stable-sort", "string-normalisation"]
+    },
+    {
+      "id": "req-single",
+      "title": "A single word only needs its capital letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: the sentence may be one word, and the first letter must still be capitalised",
+      "inputExample": "Kettle",
+      "description": "Nothing needs sorting here, but the output must still begin with a capital letter and keep the rest of the word in lower case.",
+      "testCriteria": "The output is the word with its first letter capitalised and the rest lowercase.",
+      "patterns": ["string-normalisation"]
+    },
+    {
+      "id": "strat-capital",
+      "title": "The capital moves to whichever word lands first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Capitalisation",
+      "derivationTrace": "Strategy: sort the lowercased words, then capitalise only the first word after sorting",
+      "inputExample": "Tall orchids bloom beside gardens",
+      "description": "The original first word is not the shortest, so after sorting the capital letter must be applied to the new first word, not the old one.",
+      "testCriteria": "The output starts with the shortest word, capitalised, and no other word carries a capital letter.",
+      "patterns": ["stable-sort", "string-normalisation"]
+    }
+  ]
+}

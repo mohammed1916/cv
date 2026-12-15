@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2078",
+  "number": "2078",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare every house with both ends",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same Colour Ends",
+    "Middle Difference",
+    "Adjacent Pair",
+    "Endpoint Anchor"
+  ],
+  "cases": [
+    {
+      "id": "req-adjacent-pair",
+      "title": "Only two adjacent houses differ",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent Pair",
+      "derivationTrace": "Requirement: at least two colours appear, and they can be neighbours",
+      "inputExample": "{\"colors\":[1,1,2]}",
+      "description": "The smallest valid answer is a distance of one, from two adjacent differing houses.",
+      "testCriteria": "The answer must be the true greatest distance, which here is the pair at the end.",
+      "patterns": [
+        "endpoint-anchor",
+        "max-distance"
+      ]
+    },
+    {
+      "id": "str-same-ends",
+      "title": "Ends share a colour, so the other end is used",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same Colour Ends",
+      "derivationTrace": "Strategy: if the first and last colours match, the far answer comes from comparing against one end",
+      "inputExample": "{\"colors\":[4,7,4,4,9]}",
+      "description": "The farthest differing house from the first house is not the same as from the last house, so both endpoints must be compared.",
+      "testCriteria": "The answer must be the greater of the distances from the two endpoints to a differing house.",
+      "patterns": [
+        "endpoint-anchor",
+        "max-distance"
+      ]
+    },
+    {
+      "id": "str-middle-difference",
+      "title": "The differing pair is not at either end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle Difference",
+      "derivationTrace": "Strategy: a middle house can only lengthen a distance by pairing with an endpoint",
+      "inputExample": "{\"colors\":[2,2,5,2,2]}",
+      "description": "A single odd house in the middle is the only colour change, so the answer must come from that house against an endpoint.",
+      "testCriteria": "The answer must use the middle house paired with the farther endpoint.",
+      "patterns": [
+        "endpoint-anchor",
+        "scan-compare"
+      ]
+    },
+    {
+      "id": "str-descending",
+      "title": "Colours change near the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same Colour Ends",
+      "derivationTrace": "Strategy: scanning from the end recovers the greatest distance",
+      "inputExample": "{\"colors\":[3,6,3,3,3,3]}",
+      "description": "A change near the start makes the far pair start at the first house, which a scan from the right must still find.",
+      "testCriteria": "The greatest distance must pair the first house with the last differing house.",
+      "patterns": [
+        "endpoint-anchor",
+        "scan-compare"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1932",
+  "number": "1932",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Attach leaves by root value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "Leaves",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single tree needs no merge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaves",
+      "derivationTrace": "Requirement: with one tree there is nothing to attach",
+      "inputExample": "{\"trees\":[{\"value\":2,\"left\":null,\"right\":null}]}",
+      "description": "The result is the tree itself when no attachment is needed.",
+      "testCriteria": "The merged in-order values equal the tree's own values.",
+      "patterns": [
+        "no-merge"
+      ]
+    },
+    {
+      "id": "str-order-break",
+      "title": "An attachment that breaks value order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: after attaching, the in-order values must rise strictly",
+      "inputExample": "{\"trees\":[{\"value\":5,\"left\":{\"value\":2,\"left\":null,\"right\":null},\"right\":null},{\"value\":2,\"left\":null,\"right\":null}]}",
+      "description": "A leaf that is replaced by a tree with the same value leaves a duplicate in the order check.",
+      "testCriteria": "The solver reports that the merge fails the strict order check.",
+      "patterns": [
+        "leaf-attach",
+        "order-check"
+      ]
+    },
+    {
+      "id": "str-chain",
+      "title": "A chain that must attach in sequence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leaves",
+      "derivationTrace": "Strategy: the attachment order follows the leaves, so the tree whose root is never a leaf is the start",
+      "inputExample": "{\"trees\":[{\"value\":3,\"left\":{\"value\":1,\"left\":null,\"right\":null},\"right\":{\"value\":4,\"left\":null,\"right\":null}},{\"value\":1,\"left\":null,\"right\":null},{\"value\":4,\"left\":null,\"right\":null}]}",
+      "description": "Two trees attach to leaves of the first, so the root choice matters.",
+      "testCriteria": "The solver picks the correct root and produces the in-order result.",
+      "patterns": [
+        "leaf-attach",
+        "root-selection"
+      ]
+    }
+  ]
+}

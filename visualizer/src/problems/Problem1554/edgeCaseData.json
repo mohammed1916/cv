@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1554",
+  "number": "1554",
+  "approaches": [
+    { "id": "main", "name": "Wildcard key collisions", "isMain": true }
+  ],
+  "tags": ["Length one", "No match", "Position matters", "Repeated letters"],
+  "cases": [
+    {
+      "id": "req-length-one",
+      "title": "Single-letter words can still differ in one position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length one",
+      "derivationTrace": "Requirement: words are 1 to 8 letters long, so the masked key of a one-letter word is just a star",
+      "inputExample": "[\"a\", \"b\"]",
+      "description": "Two distinct one-letter words differ in their only position, so the key with that position masked is identical for both.",
+      "testCriteria": "The answer is true and the collision is found when the second word is processed.",
+      "patterns": ["wildcard-key", "hash-set-collision"]
+    },
+    {
+      "id": "strat-no-match",
+      "title": "No pair shares a masked key",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No match",
+      "derivationTrace": "If no two words collide on any masked key, the set never reports a repeat and the answer is false",
+      "inputExample": "[\"abc\", \"xyz\", \"pqr\"]",
+      "description": "Every word differs from every other word in at least two positions, so no masked key repeats.",
+      "testCriteria": "Every word is inserted without a hit, and the final answer is false.",
+      "patterns": ["wildcard-key", "hash-set-collision"]
+    },
+    {
+      "id": "strat-position-matters",
+      "title": "Same letters in a different order are not a match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Position matters",
+      "derivationTrace": "The key keeps the other letters in place, so a swapped pair does not collide on any mask",
+      "inputExample": "[\"ab\", \"ba\"]",
+      "description": "The two words share both letters but differ in two positions. Masking one position still leaves a mismatch in the other.",
+      "testCriteria": "No key repeats, so the answer is false.",
+      "patterns": ["wildcard-key", "position-sensitive-key"]
+    },
+    {
+      "id": "strat-repeated-letters",
+      "title": "Repeated letters create a shared key",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Masking the last position of two words with the same prefix gives the same key",
+      "inputExample": "[\"aaa\", \"aab\", \"baa\"]",
+      "description": "The first two words agree in their first two letters, so masking the third position makes them equal. The key format must keep the mask position distinct.",
+      "testCriteria": "The collision on the shared prefix is reported, and the answer is true.",
+      "patterns": ["wildcard-key", "hash-set-collision"]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3928",
+  "number": "3928",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shortest paths from each start in empty and loaded modes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Disconnected shop",
+    "Multiplier",
+    "Start shop",
+    "Single road"
+  ],
+  "cases": [
+    {
+      "id": "req-no-roads",
+      "title": "Shops with no roads",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disconnected shop",
+      "derivationTrace": "Requirement: shops with no roads",
+      "inputExample": "{\"prices\":[5,3],\"roads\":[]}",
+      "description": "Without roads only the shop where the trip starts can be bought from, so each start must use its own price.",
+      "testCriteria": "The answer must come from the cheapest start shop price alone.",
+      "patterns": [
+        "isolated-shop"
+      ]
+    },
+    {
+      "id": "strat-loaded-multiplier",
+      "title": "Loaded roads cost more",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiplier",
+      "derivationTrace": "Strategy: loaded roads cost more",
+      "inputExample": "{\"prices\":[1,100,2],\"roads\":[[0,1,1,50],[1,2,3,1]]}",
+      "description": "Going out empty uses the base cost, but the return trip carries the purchase and multiplies the road cost.",
+      "testCriteria": "The loaded search must use cost times multiplier and the empty search must use cost alone.",
+      "patterns": [
+        "loaded-edge-weight",
+        "two-mode-search"
+      ]
+    },
+    {
+      "id": "strat-single-road",
+      "title": "One road between two shops",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single road",
+      "derivationTrace": "Strategy: one road between two shops",
+      "inputExample": "{\"prices\":[4,4],\"roads\":[[0,1,7,2]]}",
+      "description": "With a single road, each start can buy only at itself or at the other shop, and the costs for the two directions differ.",
+      "testCriteria": "The trace must show both start shops and both purchase candidates.",
+      "patterns": [
+        "two-mode-search",
+        "candidate-pricing"
+      ]
+    }
+  ]
+}

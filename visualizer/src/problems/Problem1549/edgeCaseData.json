@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1549",
+  "number": "1549",
+  "approaches": [
+    { "id": "main", "name": "Correlated newest-date filter", "isMain": true }
+  ],
+  "tags": ["Ties", "Missing product", "Single order"],
+  "cases": [
+    {
+      "id": "strat-tie-date",
+      "title": "Two orders share the newest date",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "The solver keeps every row equal to the group maximum, so a tie must keep both rows",
+      "inputExample": "{\"orders\":[{\"order_id\":1,\"order_date\":\"2024-01-05\",\"product_id\":10},{\"order_id\":2,\"order_date\":\"2024-03-02\",\"product_id\":10},{\"order_id\":3,\"order_date\":\"2024-03-02\",\"product_id\":10}],\"products\":[{\"product_id\":10,\"product_name\":\"Lamp\"}]}",
+      "description": "When the newest date is shared, the filter should keep every order on that date rather than picking one.",
+      "testCriteria": "Both orders dated the newest day appear in the result, and the older order does not.",
+      "patterns": ["latest-per-group", "correlated-max", "ties-kept"]
+    },
+    {
+      "id": "strat-missing-product",
+      "title": "An order points to no listed product",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing product",
+      "derivationTrace": "The join to Products is an inner join, so unmatched product ids drop out before the grouping",
+      "inputExample": "{\"orders\":[{\"order_id\":7,\"order_date\":\"2023-07-14\",\"product_id\":21},{\"order_id\":8,\"order_date\":\"2023-08-01\",\"product_id\":99}],\"products\":[{\"product_id\":21,\"product_name\":\"Kettle\"}]}",
+      "description": "An order whose product id is absent from the product list has no name to report, so the inner join leaves it out of the answer.",
+      "testCriteria": "The result lists only the order for product 21. Order 8 does not appear and does not raise an error.",
+      "patterns": ["inner-join-filter", "latest-per-group"]
+    },
+    {
+      "id": "req-single-order",
+      "title": "A product with one order is its own newest order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single order",
+      "derivationTrace": "Requirement: each product group must report its newest order, and a group of one is valid",
+      "inputExample": "{\"orders\":[{\"order_id\":4,\"order_date\":\"2022-11-30\",\"product_id\":5}],\"products\":[{\"product_id\":5,\"product_name\":\"Notebook\"}]}",
+      "description": "A group with a single row has no competition for the newest date, so that row must still appear.",
+      "testCriteria": "The only order is returned with its product name.",
+      "patterns": ["latest-per-group"]
+    },
+    {
+      "id": "strat-name-order",
+      "title": "Result rows follow name, then product and order id",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "The final sort uses product name first, so identical dates across products must be ordered by name",
+      "inputExample": "{\"orders\":[{\"order_id\":12,\"order_date\":\"2024-05-09\",\"product_id\":2},{\"order_id\":11,\"order_date\":\"2024-05-09\",\"product_id\":1}],\"products\":[{\"product_id\":1,\"product_name\":\"Mug\"},{\"product_id\":2,\"product_name\":\"Bowl\"}]}",
+      "description": "Two products can share a newest date. The output order should come from the product name, not from the order in which the rows were read.",
+      "testCriteria": "The Bowl row appears before the Mug row even though its order id is larger.",
+      "patterns": ["latest-per-group", "sort-after-filter"]
+    }
+  ]
+}

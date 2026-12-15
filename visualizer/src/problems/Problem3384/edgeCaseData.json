@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3384",
+  "number": "3384",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Score each pass by team and half",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Opponent pass",
+    "Empty group",
+    "Sorting"
+  ],
+  "cases": [
+    {
+      "id": "req-halftime-boundary",
+      "title": "A pass at 45:00 belongs to the first half",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: passes up to 45:00 count towards the first half",
+      "inputExample": "{\"teams\":[{\"player_id\":1,\"team_name\":\"Home\"},{\"player_id\":2,\"team_name\":\"Home\"},{\"player_id\":3,\"team_name\":\"Away\"}],\"passes\":[{\"pass_from\":1,\"time_stamp\":\"45:00\",\"pass_to\":2},{\"pass_from\":2,\"time_stamp\":\"45:01\",\"pass_to\":1}]}",
+      "description": "The same pattern straddles the half boundary, which is where an off-by-one error would show.",
+      "testCriteria": "The pass at 45:00 is counted in half 1 and the pass at 45:01 in half 2.",
+      "patterns": [
+        "half-boundary"
+      ]
+    },
+    {
+      "id": "str-opponent-pass",
+      "title": "A pass to the other side subtracts one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Opponent pass",
+      "derivationTrace": "Strategy: the score is +1 for a pass within the team and -1 for a pass across teams",
+      "inputExample": "{\"teams\":[{\"player_id\":1,\"team_name\":\"Home\"},{\"player_id\":2,\"team_name\":\"Away\"}],\"passes\":[{\"pass_from\":1,\"time_stamp\":\"10:00\",\"pass_to\":2}]}",
+      "description": "A single cross-team pass gives the sending team a negative score for that half.",
+      "testCriteria": "The sending team gets -1 for its half, and the report is grouped by team and half.",
+      "patterns": [
+        "pass-score-sign",
+        "group-by-team-half"
+      ]
+    },
+    {
+      "id": "str-empty-group",
+      "title": "A team with no passes in a half has no row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty group",
+      "derivationTrace": "Strategy: a group is created only when a pass is added to it",
+      "inputExample": "{\"teams\":[{\"player_id\":1,\"team_name\":\"Home\"},{\"player_id\":2,\"team_name\":\"Away\"}],\"passes\":[{\"pass_from\":1,\"time_stamp\":\"20:00\",\"pass_to\":1}]}",
+      "description": "Only the sender side is scored, so the other team and the second half do not appear in the report.",
+      "testCriteria": "No row is produced for a team and half with no pass in it.",
+      "patterns": [
+        "group-by-team-half"
+      ]
+    },
+    {
+      "id": "req-sort-order",
+      "title": "Rows sorted by team then half",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorting",
+      "derivationTrace": "Requirement: the report orders by team name, then by half",
+      "inputExample": "{\"teams\":[{\"player_id\":1,\"team_name\":\"Zeta\"},{\"player_id\":2,\"team_name\":\"Alpha\"}],\"passes\":[{\"pass_from\":1,\"time_stamp\":\"50:00\",\"pass_to\":2},{\"pass_from\":2,\"time_stamp\":\"05:00\",\"pass_to\":1}]}",
+      "description": "Two teams with passes in both halves test the final ordering.",
+      "testCriteria": "Rows are ordered by team name first, then half number.",
+      "patterns": [
+        "sort-by-key"
+      ]
+    }
+  ]
+}

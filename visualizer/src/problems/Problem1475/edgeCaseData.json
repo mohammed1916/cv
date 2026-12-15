@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1475",
+  "number": "1475",
+  "approaches": [
+    { "id": "main", "name": "Monotonic stack", "isMain": true }
+  ],
+  "tags": ["Discounts", "Equal prices", "Single item", "Stack pops"],
+  "cases": [
+    {
+      "id": "req-no-later-discount",
+      "title": "A price with no later price at or below it gets no discount",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Discounts",
+      "derivationTrace": "Requirement: the discount is the next price that is equal or lower; if none exists, the price stays as it is",
+      "inputExample": "[2,9,4,6]",
+      "description": "Some prices find a discount later in the list and some do not. Two has no lower or equal price after it, so it keeps its full value. Nine takes the four that follows it, while four and six find nothing lower after them.",
+      "testCriteria": "The final prices are [2, 5, 4, 6]: two stays two, nine becomes five, and four and six keep their values.",
+      "patterns": ["next-lower-or-equal", "no-discount"]
+    },
+    {
+      "id": "req-equal-price",
+      "title": "An equal later price counts as the discount",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal prices",
+      "derivationTrace": "Requirement: the discount target is equal or lower, so a matching price qualifies",
+      "inputExample": "[5,5]",
+      "description": "The first five is discounted by the second five, which is equal to it. The second five has nothing after it and keeps its price.",
+      "testCriteria": "The result is [0, 5].",
+      "patterns": ["next-lower-or-equal", "equal-value"]
+    },
+    {
+      "id": "req-single-item",
+      "title": "A single price has no discount",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single item",
+      "derivationTrace": "Requirement: with no later price there is nothing to match",
+      "inputExample": "[8]",
+      "description": "The only item has no following price, so the stack keeps it and no discount is applied.",
+      "testCriteria": "The result is [8].",
+      "patterns": ["monotonic-stack", "minimum-size"]
+    },
+    {
+      "id": "strat-stack-pops",
+      "title": "One small price pops several waiting prices",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stack pops",
+      "derivationTrace": "Strategy: each arriving price pops every waiting price that it can discount, not only the last one",
+      "inputExample": "[3,8,9,6]",
+      "description": "Prices eight and nine both wait for a lower price while three waits with nothing lower after it. The later six is lower than nine and eight, so it must pop both waiting entries in turn, while three stays on the stack untouched.",
+      "testCriteria": "The final prices are [3, 2, 3, 6]: eight gets a discount of six, nine gets a discount of six, and three and six keep their values.",
+      "patterns": ["monotonic-stack", "multi-pop"]
+    }
+  ]
+}

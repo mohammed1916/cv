@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem892",
+  "number": "892",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count exposed faces column by column",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cube",
+    "Shared walls",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cube",
+      "title": "One block exposes every face",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cube",
+      "derivationTrace": "Requirement: a single unit cube has no neighbours to hide any face",
+      "inputExample": "[[1]]",
+      "description": "With no adjacent stack, all six faces remain exposed.",
+      "testCriteria": "The visual must show all six faces of the lone block counted as exposed.",
+      "patterns": [
+        "isolated-cell"
+      ]
+    },
+    {
+      "id": "str-shared-wall",
+      "title": "Two adjacent towers share a wall",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared walls",
+      "derivationTrace": "Strategy: a boundary between neighbouring stacks hides two faces, one per cube",
+      "inputExample": "[[1,1]]",
+      "description": "The wall between the two columns is hidden on both sides.",
+      "testCriteria": "The visual must subtract the shared boundary from the exposed total once for each side.",
+      "patterns": [
+        "neighbour-subtraction"
+      ]
+    },
+    {
+      "id": "req-empty-surface",
+      "title": "No blocks at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: a grid of zeros has no cubes and therefore no faces",
+      "inputExample": "[[0,0],[0,0]]",
+      "description": "Nothing exists to expose.",
+      "testCriteria": "The total exposed surface must show zero and no column should contribute.",
+      "patterns": [
+        "empty-grid"
+      ]
+    },
+    {
+      "id": "str-tall-column",
+      "title": "Tall tower with empty neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared walls",
+      "derivationTrace": "Strategy: the side walls of a tall column stay exposed when neighbours are empty",
+      "inputExample": "[[3,0],[0,0]]",
+      "description": "A tall stack is only hidden where it touches another stack.",
+      "testCriteria": "The side and top faces of the tower must be counted and no hidden faces subtracted.",
+      "patterns": [
+        "column-height"
+      ]
+    }
+  ]
+}

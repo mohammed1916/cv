@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2025",
+  "number": "2025",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums and a change at one index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All Zero",
+    "Negative Values",
+    "Repeated Sums"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Zero change on equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Zero",
+      "derivationTrace": "Requirement: the values can all be zero, so every split has equal sums",
+      "inputExample": "{\"nums\":[0,0,0],\"k\":0}",
+      "description": "Every split is balanced, so the question is how many pivots can work without a change.",
+      "testCriteria": "The count must treat every valid pivot position correctly.",
+      "patterns": [
+        "prefix-sum",
+        "pivot-count"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Negative values and a negative change",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Values",
+      "derivationTrace": "Requirement: k can be negative and the values can be negative",
+      "inputExample": "{\"nums\":[2,-1,2],\"k\":-3}",
+      "description": "The change value is negative, which can move the pivot balance in either direction.",
+      "testCriteria": "The solver must handle negative change values.",
+      "patterns": [
+        "prefix-sum",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Repeated pivot sums",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Sums",
+      "derivationTrace": "Strategy: many pivots can share the same difference, so the counting table must track repeats",
+      "inputExample": "{\"nums\":[1,-1,1,-1],\"k\":1}",
+      "description": "Several pivot positions produce the same difference, so a single change at one index can be counted in more than one way.",
+      "testCriteria": "The count must include every matching pivot, including repeated differences.",
+      "patterns": [
+        "prefix-sum",
+        "hash-count"
+      ]
+    }
+  ]
+}

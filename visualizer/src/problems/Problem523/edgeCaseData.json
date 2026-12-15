@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem523",
+  "number": "523",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix remainder map, first index kept",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length two",
+    "Zero modulus",
+    "Too short",
+    "Repeated remainder"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-pair",
+      "title": "Two zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length two",
+      "derivationTrace": "Requirement: the subarray must have length at least 2, and a pair of zeros has sum 0",
+      "inputExample": "{\"nums\":[0,0],\"k\":0}",
+      "description": "The shortest valid subarray is the pair itself. Sum 0 is divisible by any k, including 0 under the rule used here.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "prefix-remainder",
+        "min-length-two"
+      ]
+    },
+    {
+      "id": "strat-zero-modulus",
+      "title": "Zero modulus needs the raw sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero modulus",
+      "derivationTrace": "Strategy: when k is 0 the solver keeps the raw prefix sum, because remainder by zero is undefined",
+      "inputExample": "{\"nums\":[1,0,2],\"k\":0}",
+      "description": "The raw prefix sums do not repeat here, so the solver must not treat a repeated non-zero sum as a multiple of 0.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "prefix-remainder",
+        "zero-modulus"
+      ]
+    },
+    {
+      "id": "strat-too-short",
+      "title": "Repeat found too close",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Too short",
+      "derivationTrace": "Strategy: a repeated remainder one index apart gives length 1 and must be rejected",
+      "inputExample": "{\"nums\":[5,3],\"k\":5}",
+      "description": "The first element alone is divisible by 5, but a subarray of length 1 is not allowed. The solver must keep looking, and no longer subarray exists here.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "prefix-remainder",
+        "min-length-two"
+      ]
+    },
+    {
+      "id": "strat-first-index",
+      "title": "Keep the earliest index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated remainder",
+      "derivationTrace": "Strategy: keeping the first index of each remainder gives the longest bracketed subarray",
+      "inputExample": "{\"nums\":[5,0,5],\"k\":5}",
+      "description": "The remainder 0 is first seen before the array starts, and the later repeat gives a valid length-2 window.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "prefix-remainder",
+        "first-index-kept"
+      ]
+    }
+  ]
+}

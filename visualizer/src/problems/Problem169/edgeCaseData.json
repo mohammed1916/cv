@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem169",
+  "number": "169",
+  "approaches": [
+    { "id": "main", "name": "Boyer-Moore vote", "isMain": true },
+    { "id": "hash-count", "name": "Hash count", "isMain": false }
+  ],
+  "tags": ["Candidate", "Vote Cancel", "Single Value"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element is its own majority",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: the value must appear more than n/2 times, and with n = 1 the only value qualifies",
+      "inputExample": "[9]",
+      "description": "With one element the candidate is set on the first read and nothing cancels it. The answer must be that single value, not a default.",
+      "testCriteria": "The returned candidate equals the only value in the array.",
+      "patterns": ["vote-cancel", "greedy-choice"]
+    },
+    {
+      "id": "req-late-majority",
+      "title": "The majority arrives after an early pair cancels",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Candidate",
+      "derivationTrace": "Requirement: a value needs a strict majority of votes, so a run of mixed values must not hide a late majority",
+      "inputExample": "[1,2,3,3,3,3,3]",
+      "description": "The first two values cancel each other, so the candidate must be re-adopted later when the count reaches zero. The majority value only appears near the end.",
+      "testCriteria": "The solver must re-adopt a candidate after the count falls to zero and return the late majority value.",
+      "patterns": ["boyer-moore-vote", "candidate-reset"]
+    },
+    {
+      "id": "strat-main-reset",
+      "title": "The count returns to zero in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Vote Cancel",
+      "derivationTrace": "Strategy: the vote count is reset to zero by mixed values, so the candidate changes during the scan",
+      "inputExample": "[4,4,5,5,4,4,4]",
+      "description": "Two matching votes are cancelled by two other values, so the count hits zero before the final run. The candidate must be taken again from the next value.",
+      "testCriteria": "The trace must show the count reaching zero and a new candidate being adopted before the answer is fixed.",
+      "patterns": ["boyer-moore-vote", "candidate-reset"]
+    },
+    {
+      "id": "strat-main-limits",
+      "title": "Negative extreme values at the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Value",
+      "derivationTrace": "Strategy: the candidate can be the smallest allowed value, so sign and bound handling must not break the vote",
+      "inputExample": "[-100,-100,7,-100,-100]",
+      "description": "The majority is the lowest allowed value. Votes must still cancel correctly when the candidate is negative.",
+      "testCriteria": "The answer must be -100 and the count shown in the trace must never be negative when the candidate is kept.",
+      "patterns": ["boyer-moore-vote", "sign-bounds"]
+    },
+    {
+      "id": "strat-hash-count",
+      "title": "Counting every value finds the same majority",
+      "origin": "strategy",
+      "approach": "hash-count",
+      "tag": "Candidate",
+      "derivationTrace": "Strategy: the hash count approach needs a full count per distinct value, so the majority must be the entry above n/2",
+      "inputExample": "[6,8,6,8,6]",
+      "description": "The alternative counts every value. The entry for 6 must be the one above half of the length.",
+      "testCriteria": "The count for the majority value must exceed half the length, and the answer must match the main approach.",
+      "patterns": ["hash-count", "frequency-map"]
+    }
+  ]
+}

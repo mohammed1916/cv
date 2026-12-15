@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3303",
+  "number": "3303",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Slide the pattern and stop at the second mismatch",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One mismatch",
+    "Impossible",
+    "Short pattern"
+  ],
+  "cases": [
+    {
+      "id": "strat-one-mismatch",
+      "title": "A window matches except for its last letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One mismatch",
+      "derivationTrace": "The first window with one changed letter is the answer, not an exact match",
+      "inputExample": "{\"s\":\"xyzabd\",\"pattern\":\"abc\"}",
+      "description": "The window must allow a single mismatch and stop counting at the second one.",
+      "testCriteria": "The solver returns the start of the first window with at most one mismatch.",
+      "patterns": [
+        "sliding-pattern",
+        "mismatch-budget"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "Every window has two or more mismatches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "If no window fits within one mismatch, the answer is the no-cover sentinel",
+      "inputExample": "{\"s\":\"aaaaaa\",\"pattern\":\"bb\"}",
+      "description": "Each window differs in both letters, so the scan must finish without a match.",
+      "testCriteria": "The solver reports the no-match sentinel.",
+      "patterns": [
+        "sliding-pattern",
+        "impossible-sentinel"
+      ]
+    },
+    {
+      "id": "strat-length-one",
+      "title": "A one-letter pattern always has at most one mismatch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Short pattern",
+      "derivationTrace": "With length 1 every window is within budget, so the first start is the answer",
+      "inputExample": "{\"s\":\"qzqz\",\"pattern\":\"b\"}",
+      "description": "Tests the smallest pattern length, where the budget is never exceeded.",
+      "testCriteria": "The reported start is the first window, since any single letter fits the budget.",
+      "patterns": [
+        "sliding-pattern",
+        "mismatch-budget"
+      ]
+    }
+  ]
+}

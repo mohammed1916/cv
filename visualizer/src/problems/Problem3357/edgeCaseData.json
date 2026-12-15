@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3357",
+  "number": "3357",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pick one fill pair, then check each gap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All Missing",
+    "Single Known",
+    "Gap Choice",
+    "Adjacent Missing",
+    "Equal Known"
+  ],
+  "cases": [
+    {
+      "id": "all-missing",
+      "title": "Every entry is missing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Missing",
+      "derivationTrace": "No known value exists to set the spread",
+      "inputExample": "{\"nums\":[-1,-1]}",
+      "description": "Any fill pair works, so the answer depends only on the choice.",
+      "testCriteria": "The solver must return a valid minimum without reading a known value.",
+      "patterns": [
+        "fill-pair",
+        "bounds"
+      ]
+    },
+    {
+      "id": "single-known",
+      "title": "One known value between gaps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Known",
+      "derivationTrace": "One known value with missing values on both sides",
+      "inputExample": "{\"nums\":[-1,7,-1]}",
+      "description": "Both gaps copy the same known value.",
+      "testCriteria": "The solver must handle a single known value as the only anchor.",
+      "patterns": [
+        "fill-pair",
+        "bounds"
+      ]
+    },
+    {
+      "id": "gap-choice",
+      "title": "Gap choice matters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap Choice",
+      "derivationTrace": "Known values 1, 10 and 2 with one missing value between each pair",
+      "inputExample": "{\"nums\":[1,-1,10,-1,2]}",
+      "description": "Each missing value can take either fill value, which changes the largest difference.",
+      "testCriteria": "The solver must choose fills for each gap to lower the maximum difference.",
+      "patterns": [
+        "fill-pair",
+        "gap-choice"
+      ]
+    },
+    {
+      "id": "adjacent-missing",
+      "title": "Adjacent missing entries",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent Missing",
+      "derivationTrace": "Two missing values next to each other",
+      "inputExample": "{\"nums\":[3,-1,-1,9]}",
+      "description": "The two gaps must be filled consistently with their neighbours.",
+      "testCriteria": "The solver must check the difference between the two filled entries too.",
+      "patterns": [
+        "fill-pair",
+        "adjacent-gaps"
+      ]
+    },
+    {
+      "id": "equal-known",
+      "title": "Known values are equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Known",
+      "derivationTrace": "Equal known values around a missing value",
+      "inputExample": "{\"nums\":[6,6,-1,6]}",
+      "description": "Equal neighbours force zero difference on one side.",
+      "testCriteria": "The solver must not invent a spread where the known values are equal.",
+      "patterns": [
+        "fill-pair"
+      ]
+    }
+  ]
+}

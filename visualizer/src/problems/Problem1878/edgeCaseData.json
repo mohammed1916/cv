@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1878",
+  "number": "1878",
+  "approaches": [
+    {
+      "id": "skip-count-dp",
+      "name": "Skip-count DP with rounding to whole hours",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Rounding",
+    "Impossible"
+  ],
+  "cases": [
+    {
+      "id": "req-last-road-no-rest",
+      "title": "The last road never rests",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the final road ends at the meeting, so no rounding applies to it",
+      "inputExample": "{\"dist\":[2,3],\"speed\":2,\"hours_before\":3}",
+      "description": "The last road must not round up to a whole hour, because the meeting time is the raw arrival time.",
+      "testCriteria": "The answer must use the unrounded arrival time on the final road when comparing with the limit.",
+      "patterns": [
+        "boundary-round",
+        "dp-skip-count"
+      ]
+    },
+    {
+      "id": "req-exact-limit",
+      "title": "Arrival exactly on the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: arriving at exactly hours_before counts as on time",
+      "inputExample": "{\"dist\":[1,1],\"speed\":1,\"hours_before\":2}",
+      "description": "The comparison is inclusive, so an arrival equal to the budget must be accepted.",
+      "testCriteria": "The solver must return zero skips when the total time equals the budget exactly.",
+      "patterns": [
+        "inclusive-bound",
+        "dp-skip-count"
+      ]
+    },
+    {
+      "id": "str-rest-rounds-up",
+      "title": "Resting costs time that skipping avoids",
+      "origin": "strategy",
+      "approach": "skip-count-dp",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: each rest rounds the clock up, so keep both the rested and the skipped branch per skip count",
+      "inputExample": "{\"dist\":[3,3,3],\"speed\":2,\"hours_before\":4}",
+      "description": "Resting on one road can push the clock past a whole hour while skipping keeps a smaller value, so both branches must be kept.",
+      "testCriteria": "The DP must keep the smaller time for each skip count and return the fewest skips that fit the budget.",
+      "patterns": [
+        "dp-skip-count",
+        "rounding"
+      ]
+    },
+    {
+      "id": "str-impossible",
+      "title": "No skip count fits the budget",
+      "origin": "strategy",
+      "approach": "skip-count-dp",
+      "tag": "Impossible",
+      "derivationTrace": "Strategy: when no finite time is within the limit, the function must fall through to the -1 result",
+      "inputExample": "{\"dist\":[9,9],\"speed\":1,\"hours_before\":1}",
+      "description": "Even with every optional rest skipped, the roads are too long for the budget.",
+      "testCriteria": "The solver must return -1 and the trace must end without a selected skip count.",
+      "patterns": [
+        "impossible-result",
+        "dp-skip-count"
+      ]
+    }
+  ]
+}

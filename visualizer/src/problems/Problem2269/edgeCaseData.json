@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2269",
+  "number": "2269",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding substring check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Zero",
+    "Sliding",
+    "Divisor"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "One digit at a time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: k can be 1, so every window is a single digit",
+      "inputExample": "{\"num\":7,\"k\":1}",
+      "description": "Each window is one digit, so the count depends only on which digits divide the number.",
+      "testCriteria": "The solver counts only nonzero digits that divide num.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-whole",
+      "title": "The window can cover every digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: k can equal the number of digits, leaving one window",
+      "inputExample": "{\"num\":240,\"k\":3}",
+      "description": "With k equal to the length, there is exactly one window and it is the number itself.",
+      "testCriteria": "The answer is either 0 or 1 and matches whether num divides itself.",
+      "patterns": [
+        "sliding-window",
+        "bound-substitution"
+      ]
+    },
+    {
+      "id": "req-zero-window",
+      "title": "A window with leading zeros is zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: windows can start with 0, and a zero value is not a nonzero divisor",
+      "inputExample": "{\"num\":1001,\"k\":2}",
+      "description": "Windows such as 00 read as the value 0 and must not be counted, even though they are substrings.",
+      "testCriteria": "Zero windows are excluded from the count.",
+      "patterns": [
+        "zero-guard",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-slide",
+      "title": "Each window read as a number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sliding",
+      "derivationTrace": "Strategy: slide the k-digit window and test each value against num",
+      "inputExample": "{\"num\":430043,\"k\":2}",
+      "description": "Several windows of the same length share digits with their neighbours, so each one must be tested on its own value.",
+      "testCriteria": "Each window is checked once and the count includes only nonzero divisors.",
+      "patterns": [
+        "sliding-window",
+        "divisor-check"
+      ]
+    }
+  ]
+}

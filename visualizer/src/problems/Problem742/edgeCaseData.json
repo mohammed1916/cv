@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem742",
+  "number": "742",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BFS over parent-linked graph",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Target is a leaf",
+    "Root only",
+    "Parent link",
+    "Missing children"
+  ],
+  "cases": [
+    {
+      "id": "req-root-leaf",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root only",
+      "derivationTrace": "Requirement: a tree with one node has that node as its only leaf",
+      "inputExample": "{\"arr\":[7],\"k\":7}",
+      "description": "Original case: the target is the root and also a leaf.",
+      "testCriteria": "The answer must be the target itself with no search steps.",
+      "patterns": [
+        "bfs-tree",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-parent",
+      "title": "The parent link is an edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parent link",
+      "derivationTrace": "Strategy: the breadth-first search treats the parent as a neighbour, so a leaf above the target can be closer than a child",
+      "inputExample": "{\"arr\":[9,4,12,null,null,11],\"k\":12}",
+      "description": "Original case: the target has one leaf child and a leaf reached only through its parent.",
+      "testCriteria": "The trace must show the search reaching the child leaf first, not the leaf on the other side of the root.",
+      "patterns": [
+        "bfs-tree",
+        "parent-edges"
+      ]
+    },
+    {
+      "id": "req-missing",
+      "title": "Entries after a missing parent are not placed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing children",
+      "derivationTrace": "Requirement: the level-order array only places children of present nodes",
+      "inputExample": "{\"arr\":[1,null,2,3],\"k\":1}",
+      "description": "Original case: the entry after a null has no parent, so it is not part of the tree.",
+      "testCriteria": "The answer must not use the unplaced value.",
+      "patterns": [
+        "bfs-tree",
+        "level-order-input"
+      ]
+    },
+    {
+      "id": "req-bad-target",
+      "title": "Target not in the tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing children",
+      "derivationTrace": "Requirement: k must be a node value in the tree",
+      "inputExample": "{\"arr\":[1,2],\"k\":5}",
+      "description": "Original case: the target does not appear in the tree.",
+      "testCriteria": "The input must be rejected with the k-must-be-a-node message.",
+      "patterns": [
+        "bfs-tree",
+        "input-validation"
+      ]
+    }
+  ]
+}

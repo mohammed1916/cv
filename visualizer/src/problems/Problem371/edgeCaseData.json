@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem371",
+  "number": "371",
+  "approaches": [
+    { "id": "main", "name": "XOR for sum, AND for carry", "isMain": true }
+  ],
+  "tags": ["Negative", "Carry Chain", "Zero", "Range Edge"],
+  "cases": [
+    {
+      "id": "req-negative-operand",
+      "title": "One operand is negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: a and b can be negative within the stated range",
+      "inputExample": "[-7,3]",
+      "description": "Two's complement bits must add correctly when one operand has its sign bit set.",
+      "testCriteria": "The returned value equals a + b for the negative input, with the sign handled by the bit operations.",
+      "patterns": ["bit-manipulation", "two-complement"]
+    },
+    {
+      "id": "req-carry-chain",
+      "title": "A carry travels across several bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Carry Chain",
+      "derivationTrace": "Requirement: the sum of two integers can need many carry rounds, not just one",
+      "inputExample": "[15,1]",
+      "description": "Adding one to a run of 1 bits makes the carry pass every bit of the run before it stops.",
+      "testCriteria": "The returned value is the sum, and the loop runs more than one round before no carry remains.",
+      "patterns": ["bit-manipulation", "carry-shift"]
+    },
+    {
+      "id": "req-zero-operand",
+      "title": "A zero operand",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: either operand can be 0, which produces no carry at all",
+      "inputExample": "[0,-1000]",
+      "description": "When one value is 0 the AND is always 0, so the loop ends after one XOR.",
+      "testCriteria": "The result equals the other operand unchanged.",
+      "patterns": ["bit-manipulation", "early-exit"]
+    },
+    {
+      "id": "strat-carry-loop-end",
+      "title": "The carry loop must reach zero with opposite extremes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry Chain",
+      "derivationTrace": "Strategy: the loop repeats while the carry is nonzero, so the end condition must be reached for opposite-sign extremes",
+      "inputExample": "[-1000,1000]",
+      "description": "The two operands cancel, so the first XOR is large and the carries must die out before the loop can stop.",
+      "testCriteria": "The loop terminates and the returned value is 0.",
+      "patterns": ["bit-manipulation", "loop-termination"]
+    }
+  ]
+}

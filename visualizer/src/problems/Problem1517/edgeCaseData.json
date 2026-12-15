@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1517",
+  "number": "1517",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pattern test per mail",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Domain",
+    "Leading character",
+    "Allowed characters",
+    "Anchors"
+  ],
+  "cases": [
+    {
+      "id": "req-domain",
+      "title": "Only the exact domain qualifies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Domain",
+      "derivationTrace": "Requirement: the domain must be leetcode.com in lowercase, so similar domains are rejected",
+      "inputExample": "{\"Users\":[{\"user_id\":41,\"name\":\"Nia\",\"mail\":\"nia.k@leetcode.com\"},{\"user_id\":42,\"name\":\"Om\",\"mail\":\"om@leetcode.co\"},{\"user_id\":43,\"name\":\"Pa\",\"mail\":\"pa@LEETCODE.com\"}]}",
+      "description": "Two mails look close but differ in the domain, and the pattern must reject both.",
+      "testCriteria": "The result keeps only the first user.",
+      "patterns": [
+        "pattern-match",
+        "domain-check"
+      ]
+    },
+    {
+      "id": "req-leading",
+      "title": "The local part must start with a letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading character",
+      "derivationTrace": "Requirement: the first character before the at sign is a letter",
+      "inputExample": "{\"Users\":[{\"user_id\":51,\"name\":\"Qi\",\"mail\":\"9lives@leetcode.com\"},{\"user_id\":52,\"name\":\"Ro\",\"mail\":\"ro9@leetcode.com\"}]}",
+      "description": "A digit in the first position fails, while the same digit later is allowed.",
+      "testCriteria": "The solver rejects the first mail and keeps the second.",
+      "patterns": [
+        "pattern-match",
+        "leading-character"
+      ]
+    },
+    {
+      "id": "req-allowed",
+      "title": "Letters, digits, underscore, period and hyphen",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Allowed characters",
+      "derivationTrace": "Requirement: after the first letter, only letters, digits, underscore, period and hyphen are allowed",
+      "inputExample": "{\"Users\":[{\"user_id\":61,\"name\":\"Sy\",\"mail\":\"sy_x.9-a@leetcode.com\"},{\"user_id\":62,\"name\":\"Tu\",\"mail\":\"tu+x@leetcode.com\"}]}",
+      "description": "Each allowed symbol appears once, and a plus sign is a symbol outside the set.",
+      "testCriteria": "The solver keeps the first user and rejects the second because of the plus sign.",
+      "patterns": [
+        "pattern-match",
+        "character-class"
+      ]
+    },
+    {
+      "id": "strategy-anchors",
+      "title": "Anchors stop extra suffixes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Anchors",
+      "derivationTrace": "Strategy: the pattern is anchored at both ends, so text after the domain makes the match fail",
+      "inputExample": "{\"Users\":[{\"user_id\":71,\"name\":\"Uma\",\"mail\":\"uma@leetcode.com.evil\"},{\"user_id\":72,\"name\":\"Vic\",\"mail\":\"vic@leetcode.com\"}]}",
+      "description": "A valid domain followed by extra text must not match a search for the domain alone.",
+      "testCriteria": "The solver keeps only the exact address.",
+      "patterns": [
+        "pattern-match",
+        "anchored-match"
+      ]
+    }
+  ]
+}

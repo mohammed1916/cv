@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1522",
+  "number": "1522",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DFS returning depth",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Path",
+    "Through root",
+    "Deepest two branches"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One node has no edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a single node has no path between two nodes, so the diameter is zero",
+      "inputExample": "{\"children\":[[]]}",
+      "description": "With only the root, the longest path has no edges.",
+      "testCriteria": "The solver returns zero.",
+      "patterns": [
+        "tree-diameter",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-path",
+      "title": "The best path may avoid the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Path",
+      "derivationTrace": "Requirement: the diameter is any longest path, which need not start at the root",
+      "inputExample": "{\"children\":[[1],[2],[3],[]]}",
+      "description": "The tree is a chain rooted at one end, so the longest path runs the full length.",
+      "testCriteria": "The solver result equals the number of edges along the chain.",
+      "patterns": [
+        "tree-diameter",
+        "depth-recursion"
+      ]
+    },
+    {
+      "id": "req-through-root",
+      "title": "Two branches can meet at the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Through root",
+      "derivationTrace": "Requirement: the best path may pass through a node by joining its two deepest branches",
+      "inputExample": "{\"children\":[[1,3],[2],[],[4],[5],[]]}",
+      "description": "The root has two arms of different lengths, and the path between their far ends goes through the root.",
+      "testCriteria": "The solver result combines the two deepest branch depths at the root.",
+      "patterns": [
+        "tree-diameter",
+        "two-deepest"
+      ]
+    },
+    {
+      "id": "strategy-two-deepest",
+      "title": "Only the two tallest branches are combined",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deepest two branches",
+      "derivationTrace": "Strategy: at each node the candidate uses the two largest child depths, not every child",
+      "inputExample": "{\"children\":[[1,2,3],[4],[],[],[5],[]]}",
+      "description": "The root has three branches, and only two of them can form the longest path through it.",
+      "testCriteria": "The solver keeps the two largest depths and does not add the third.",
+      "patterns": [
+        "tree-diameter",
+        "depth-recursion"
+      ]
+    }
+  ]
+}

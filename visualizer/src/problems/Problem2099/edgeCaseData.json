@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2099",
+  "number": "2099",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Top k indices restored to order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tie breaking",
+    "Order preserved",
+    "k equals length",
+    "Negative values"
+  ],
+  "cases": [
+    {
+      "id": "req-k-equals-length",
+      "title": "Keep the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "k equals length",
+      "derivationTrace": "Requirement: a length-k subsequence of length k is the entire array",
+      "inputExample": "{\"nums\":[3,1,2],\"k\":3}",
+      "description": "Choosing all values keeps their original order.",
+      "testCriteria": "The result should equal the input in order.",
+      "patterns": [
+        "subsequence-order",
+        "top-k-indices"
+      ]
+    },
+    {
+      "id": "strategy-tie-values",
+      "title": "Equal values at the boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie breaking",
+      "derivationTrace": "Strategy: ties at the cutoff are broken by earlier index",
+      "inputExample": "{\"nums\":[5,2,5,2],\"k\":2}",
+      "description": "Two copies of five are both candidates, and the earlier one should be chosen first.",
+      "testCriteria": "The visual should pick the earlier index for the tied value and keep the sum maximal.",
+      "patterns": [
+        "tie-breaking",
+        "top-k-indices"
+      ]
+    },
+    {
+      "id": "strategy-order-restored",
+      "title": "Chosen values reordered to original positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order preserved",
+      "derivationTrace": "Strategy: sorting selected indices restores the required subsequence order",
+      "inputExample": "{\"nums\":[1,9,2,8,3],\"k\":3}",
+      "description": "The largest values appear out of order in the input, and the output must follow original positions.",
+      "testCriteria": "Check the output order matches the original sequence of the chosen values.",
+      "patterns": [
+        "subsequence-order",
+        "top-k-indices"
+      ]
+    },
+    {
+      "id": "strategy-negative-values",
+      "title": "Negative values still chosen when k forces them",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: selection by value still applies when every value is negative",
+      "inputExample": "{\"nums\":[-5,-1,-3],\"k\":2}",
+      "description": "The largest two values are the least negative, which must still be chosen.",
+      "testCriteria": "The result should be the two values closest to zero, in original order.",
+      "patterns": [
+        "top-k-indices",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "strategy-k-one",
+      "title": "Single largest value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order preserved",
+      "derivationTrace": "Strategy: with k one, the answer is the single maximum",
+      "inputExample": "{\"nums\":[4,7,7,1],\"k\":1}",
+      "description": "Only one value is kept, and with ties the earlier maximum should be chosen.",
+      "testCriteria": "The output should be the one value of maximum size, with the earlier index winning a tie.",
+      "patterns": [
+        "top-k-indices",
+        "tie-breaking"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2824",
+  "number": "2824",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted two pointers counting spans",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Negative",
+    "Pairs"
+  ],
+  "cases": [
+    {
+      "id": "req-no-pairs",
+      "title": "Every pair is too large",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pairs",
+      "derivationTrace": "Requirement: the count can be zero, so the scan must not return a stale value",
+      "inputExample": "{\"nums\":[5,6,7],\"target\":-10}",
+      "description": "All sums are above the target, so the right pointer should move until nothing remains.",
+      "testCriteria": "Solver should return zero.",
+      "patterns": [
+        "zero-count",
+        "pointer-walk"
+      ]
+    },
+    {
+      "id": "req-negative-target",
+      "title": "Negative target with negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: values and target can be negative, which changes which pairs are small",
+      "inputExample": "{\"nums\":[-4,-2,-1,0,3],\"target\":-2}",
+      "description": "Pairs of negative numbers can be the only valid choices, so the sign handling matters.",
+      "testCriteria": "Solver should count only the pairs that sum below the negative target.",
+      "patterns": [
+        "negative-values",
+        "sorted-pair"
+      ]
+    },
+    {
+      "id": "strat-duplicate-values",
+      "title": "Duplicate values still count by index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: when a valid left index is found, every index to its right counts, even when values repeat",
+      "inputExample": "{\"nums\":[1,1,1,1],\"target\":3}",
+      "description": "Repeated values create many index pairs, so the count must track indices not distinct values.",
+      "testCriteria": "Solver should count each index pair separately.",
+      "patterns": [
+        "index-count",
+        "duplicate-values"
+      ]
+    }
+  ]
+}

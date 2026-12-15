@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2757",
+  "number": "2757",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Generator with modular index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Negative jump",
+    "Large jump",
+    "Wrap around"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "Ring with one element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the array is treated as a ring, which must work for length one",
+      "inputExample": "{\"arr\":[6],\"steps\":[3,-2],\"startIndex\":0}",
+      "description": "The ring has one position, so every jump lands on the same value. It checks that the modular arithmetic still works when the length is one.",
+      "testCriteria": "The trace must show each yielded value as the same element.",
+      "patterns": [
+        "modular-index",
+        "generator"
+      ]
+    },
+    {
+      "id": "strat-negative-jump",
+      "title": "Backward jump past the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative jump",
+      "derivationTrace": "Strategy: a negative index must be mapped into the valid range",
+      "inputExample": "{\"arr\":[5,8,1,9],\"steps\":[-1,-3],\"startIndex\":0}",
+      "description": "A negative jump from the first position must wrap to the end of the array. The example checks that the index is normalised to a non-negative value.",
+      "testCriteria": "The trace must show the index wrapped back around the ring rather than becoming negative.",
+      "patterns": [
+        "modular-index",
+        "negative-wrap"
+      ]
+    },
+    {
+      "id": "strat-large-jump",
+      "title": "Jump longer than the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large jump",
+      "derivationTrace": "Strategy: the landing index is computed from the full jump at once",
+      "inputExample": "{\"arr\":[2,4,6],\"steps\":[7],\"startIndex\":1}",
+      "description": "A jump bigger than the length must wrap more than once. It shows the modulo step being applied to the total distance, not one lap at a time.",
+      "testCriteria": "The trace must show the landing index equal to the start plus the jump taken modulo the length.",
+      "patterns": [
+        "modular-index"
+      ]
+    },
+    {
+      "id": "req-start-last",
+      "title": "Start on the last index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap around",
+      "derivationTrace": "Requirement: the generator starts at startIndex, which may be any valid index",
+      "inputExample": "{\"arr\":[1,2,3,4],\"steps\":[1,1,1],\"startIndex\":3}",
+      "description": "Starting at the end, a positive jump must wrap back to the beginning. It checks the boundary between the last and first index.",
+      "testCriteria": "The trace must show the first positive move from the last index going to index zero.",
+      "patterns": [
+        "modular-index",
+        "boundary-wrap"
+      ]
+    }
+  ]
+}

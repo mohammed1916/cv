@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3867",
+  "number": "3867",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix gcd sorted pairing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Odd length",
+    "Prefix maximum",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value-1",
+      "title": "One value yields no pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a single prefix gcd leaves nothing to pair",
+      "inputExample": "{\"nums\":[6]}",
+      "description": "The only prefix value is unpaired, so the pairing loop never adds to the total.",
+      "testCriteria": "The trace shows the pairing loop skipped and the total left at zero.",
+      "patterns": [
+        "prefix-gcd",
+        "sort-then-pair"
+      ]
+    },
+    {
+      "id": "req-odd-length-2",
+      "title": "Odd count leaves the middle unpaired",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd length",
+      "derivationTrace": "Requirement: an odd number of prefix gcds means one value is left out",
+      "inputExample": "{\"nums\":[2,4,6]}",
+      "description": "Three prefix values pair two of them and leave the middle one out, which the trace must show.",
+      "testCriteria": "The trace shows the middle value skipped by the inward pairing.",
+      "patterns": [
+        "prefix-gcd",
+        "sort-then-pair",
+        "odd-middle"
+      ]
+    },
+    {
+      "id": "str-prefix-maximum-3",
+      "title": "A later larger value changes the prefix gcd",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix maximum",
+      "derivationTrace": "Strategy: each prefix gcd uses the running maximum up to that point",
+      "inputExample": "{\"nums\":[4,6,2,8]}",
+      "description": "The running maximum rises and changes what each gcd compares against, so the prefix values are not simply the input gcds.",
+      "testCriteria": "The trace shows the prefix maximum updated before each gcd is computed.",
+      "patterns": [
+        "prefix-gcd",
+        "sort-then-pair",
+        "running-max"
+      ]
+    },
+    {
+      "id": "req-large-values-4",
+      "title": "Values near the upper limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: values can reach one billion, so gcd must work on large integers",
+      "inputExample": "{\"nums\":[1000000000,999999999]}",
+      "description": "Two large consecutive-style values exercise the gcd loop on numbers far from small test values.",
+      "testCriteria": "The trace shows the gcd of each pair computed without overflow issues.",
+      "patterns": [
+        "prefix-gcd",
+        "sort-then-pair"
+      ]
+    }
+  ]
+}

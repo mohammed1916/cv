@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3201",
+  "number": "3201",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count parity classes and runs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "All Same Parity",
+    "Alternating Parity"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: a single value is a valid subsequence of length one",
+      "inputExample": "[4]",
+      "description": "Only one choice exists.",
+      "testCriteria": "The solver must return one.",
+      "patterns": [
+        "parity-classes",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "strat-all-same",
+      "title": "Every value has the same parity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Same Parity",
+      "derivationTrace": "Strategy: when all values share parity, the sum of each adjacent pair is even, so the whole array qualifies",
+      "inputExample": "[2,4,6,8]",
+      "description": "Uniform parity tests the even-class count.",
+      "testCriteria": "The answer must equal the length of the array.",
+      "patterns": [
+        "parity-classes",
+        "greedy-alternation"
+      ]
+    },
+    {
+      "id": "strat-alternating",
+      "title": "Parity alternates at every step",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating Parity",
+      "derivationTrace": "Strategy: a run of changing parity gives a subsequence with the same sum parity between neighbours",
+      "inputExample": "[1,2,3,4,5,6]",
+      "description": "Alternating parity tests the run count, which is the case where the parity classes are shortest.",
+      "testCriteria": "The solver must count the alternating run instead of only the larger parity class.",
+      "patterns": [
+        "parity-classes",
+        "greedy-alternation"
+      ]
+    }
+  ]
+}

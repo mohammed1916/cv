@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem637",
+  "number": "637",
+  "approaches": [
+    { "id": "main", "name": "Level-order BFS", "isMain": true }
+  ],
+  "tags": ["Single Node", "Null Children", "Negative Values", "Large Values"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A tree with only a root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: the tree has at least one node, and a lone root is a complete level",
+      "inputExample": "[9]",
+      "description": "The only level holds one value, so its average is that value.",
+      "testCriteria": "The answer is a single level with average 9.",
+      "patterns": ["level-order", "base-case"]
+    },
+    {
+      "id": "req-null-gaps",
+      "title": "Null slots do not count as nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null Children",
+      "derivationTrace": "Requirement: the array form marks missing children with null, which must not add to a level's count",
+      "inputExample": "[3,null,7,11,null,4]",
+      "description": "The root has no left child, so the null slot is skipped and the nodes below it are placed under the right side.",
+      "testCriteria": "The four levels must average to 3, 7, 11 and 4, and no null may be counted.",
+      "patterns": ["level-order", "null-handling"]
+    },
+    {
+      "id": "strategy-negative-levels",
+      "title": "Negative values average without sign errors",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Values",
+      "derivationTrace": "Strategy: each level is its sum divided by its count, which must keep the sign of the total",
+      "inputExample": "[1,-2,-3]",
+      "description": "The second level has two negative values. Its average must be negative and fractional, not rounded toward zero.",
+      "testCriteria": "The levels average to 1 and -2.5.",
+      "patterns": ["level-order", "average-per-level"]
+    },
+    {
+      "id": "strategy-large-sums",
+      "title": "Large values need a safe sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Values",
+      "derivationTrace": "Strategy: a level sum of two maximum 32-bit values exceeds 32-bit range before it is divided",
+      "inputExample": "[2147483647,2147483647,2147483647]",
+      "description": "Two nodes at the maximum value are summed before division, so the running total must not wrap or lose precision.",
+      "testCriteria": "Both levels must average to 2147483647.",
+      "patterns": ["level-order", "overflow-guard"]
+    }
+  ]
+}

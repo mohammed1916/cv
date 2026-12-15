@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2595",
+  "number": "2595",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan set bits by position",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest",
+    "Odd only",
+    "All set",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Smallest input with one bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: n is at least 1, so the single set bit sits at position 0",
+      "inputExample": "{\"n\":1}",
+      "description": "Only position zero is set.",
+      "testCriteria": "The count must put the single bit on the even side.",
+      "patterns": [
+        "bit-scan",
+        "parity-split"
+      ]
+    },
+    {
+      "id": "strat-odd",
+      "title": "Only an odd position is set",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd only",
+      "derivationTrace": "Strategy: each set bit is classified by its position parity, so an odd-only value exposes the odd counter",
+      "inputExample": "{\"n\":2}",
+      "description": "The binary form has one set bit at position one.",
+      "testCriteria": "The even count must be zero and the odd count one.",
+      "patterns": [
+        "bit-scan",
+        "parity-split"
+      ]
+    },
+    {
+      "id": "req-all",
+      "title": "All low bits set",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All set",
+      "derivationTrace": "Requirement: a run of set bits alternates parity, so the counts should be balanced",
+      "inputExample": "{\"n\":15}",
+      "description": "Four consecutive set bits alternate between even and odd positions.",
+      "testCriteria": "The two counts must be equal.",
+      "patterns": [
+        "bit-scan",
+        "parity-split"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Sparse high bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large",
+      "derivationTrace": "Requirement: the highest allowed n has sparse set bits spread over many positions",
+      "inputExample": "{\"n\":1000}",
+      "description": "A larger value with a mix of set bits at both parities.",
+      "testCriteria": "The solver must scan every bit up to the highest set position.",
+      "patterns": [
+        "bit-scan"
+      ]
+    }
+  ]
+}

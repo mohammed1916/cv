@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3469",
+  "number": "3469",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Memoized search over front and next index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short input",
+    "Ties",
+    "Peak in front",
+    "Odd length"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Two values finish at once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short input",
+      "derivationTrace": "Requirement: with two or fewer elements left, one removal takes them all",
+      "inputExample": "{\"nums\":[5,9]}",
+      "description": "The remaining sequence is already at the base size, so the answer is the larger value.",
+      "testCriteria": "The answer equals the larger of the two values, with no step choices.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-ties",
+      "title": "Equal values make every pair cost the same",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the memo key is (next, front), so equal values must still be compared by position",
+      "inputExample": "{\"nums\":[4,4,4,4]}",
+      "description": "Every choice costs the same at each step, which tests that the search does not prefer one index over another on a tie.",
+      "testCriteria": "The total must be the same for every leftover choice, and the memo must not merge states that differ in front.",
+      "patterns": [
+        "state-memo",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "req-peak",
+      "title": "A large value in the first three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Peak in front",
+      "derivationTrace": "Requirement: the leftover at the front can be any of the first three values, so a large value there is the trap",
+      "inputExample": "{\"nums\":[1,1000000,2,3,7]}",
+      "description": "The largest value can be kept or paid for; whichever it is, the pairs around it decide the total.",
+      "testCriteria": "The solver must allow the large value to stay in front and still price the remaining suffix.",
+      "patterns": [
+        "state-memo",
+        "front-carry"
+      ]
+    },
+    {
+      "id": "req-odd",
+      "title": "Odd length ends with one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd length",
+      "derivationTrace": "Requirement: an odd count leaves a single value that must be paid at the finish",
+      "inputExample": "{\"nums\":[3,8,2,9,1]}",
+      "description": "The last lone element has to be removed alone, so the finish rule matters.",
+      "testCriteria": "The finish branch must charge the lone element at its own value.",
+      "patterns": [
+        "base-case",
+        "finish-rule"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3013",
+  "number": "3013",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Window scan with sorted sums",
+      "isMain": true
+    },
+    {
+      "id": "two-heaps",
+      "name": "Two heaps sliding window"
+    }
+  ],
+  "tags": [
+    "Window",
+    "Short window",
+    "Duplicates",
+    "Heap"
+  ],
+  "cases": [
+    {
+      "id": "short-window",
+      "title": "Late start with too few later values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Short window",
+      "derivationTrace": "Strategy: a start near the end has fewer than k - 2 positions in its window and must be skipped",
+      "inputExample": "{\"nums\":[5,2,8,1,4],\"k\":4,\"dist\":2}",
+      "description": "The last start cannot collect enough cheap values, so only earlier starts count.",
+      "testCriteria": "The solver must skip starts whose window is too short, not treat them as cost zero.",
+      "patterns": [
+        "window-k-smallest",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "duplicate-costs",
+      "title": "Equal costs inside the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: repeated values in the window can be picked in any order and still give the same sum",
+      "inputExample": "{\"nums\":[3,3,3,3,3],\"k\":3,\"dist\":3}",
+      "description": "Every candidate sum is the same, so the best value must not depend on tie order.",
+      "testCriteria": "The best cost must be the same value however tied entries are ordered.",
+      "patterns": [
+        "window-k-smallest",
+        "tie-breaking"
+      ]
+    },
+    {
+      "id": "leaving-cheap",
+      "title": "Cheap value leaves the window",
+      "origin": "strategy",
+      "approach": "two-heaps",
+      "tag": "Window",
+      "derivationTrace": "Alternative: when the window slides, a cheap value that falls out must be removed from the chosen set",
+      "inputExample": "{\"nums\":[4,1,6,2,7,3,5],\"k\":4,\"dist\":3}",
+      "description": "The cheapest value at one start is no longer eligible at the next start.",
+      "testCriteria": "The heap-based approach must drop the expired value and still reach the same minimum as the window scan.",
+      "patterns": [
+        "two-heaps-window",
+        "sliding-window-eviction"
+      ]
+    }
+  ]
+}

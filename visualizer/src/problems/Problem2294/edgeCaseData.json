@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2294",
+  "number": "2294",
+  "approaches": [
+    { "id": "main", "name": "Sort, then greedy groups from each start", "isMain": true }
+  ],
+  "tags": ["Single value", "Zero spread", "Exact spread", "Duplicates"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value forms one group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the array holds at least one value, so the smallest input is a single group",
+      "inputExample": "{\"nums\":[5],\"k\":0}",
+      "description": "With one value there is no spread at all, so a single group is the only possible grouping regardless of k.",
+      "testCriteria": "The trace opens exactly one group and the reported count is the number of groups opened.",
+      "patterns": ["sort-then-group", "greedy-choice"]
+    },
+    {
+      "id": "strat-zero-k",
+      "title": "With k equal to zero only identical values share a group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero spread",
+      "derivationTrace": "Strategy: a new group starts whenever the value exceeds the group start by more than k, so k of zero forces equal values to group together",
+      "inputExample": "{\"nums\":[4,4,7,7,7,9],\"k\":0}",
+      "description": "Each distinct value must form its own group, so duplicates should stay together and different values should separate.",
+      "testCriteria": "The reported group count must match the number of distinct values, and no group mixes two different values.",
+      "patterns": ["sort-then-group", "greedy-choice", "duplicates"]
+    },
+    {
+      "id": "strat-exact-k",
+      "title": "A difference exactly equal to k stays in the group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact spread",
+      "derivationTrace": "Strategy: the test is strictly greater than k, so a value at exactly start plus k must still join the group",
+      "inputExample": "{\"nums\":[1,4,7,8],\"k\":3}",
+      "description": "The values 1, 4 and 7 differ from the group start by at most 3 and fit together; 8 starts a new group.",
+      "testCriteria": "The trace shows the boundary values 4 and 7 kept in the first group and 8 starting a new one.",
+      "patterns": ["sort-then-group", "boundary-inclusion"]
+    },
+    {
+      "id": "strat-unsorted",
+      "title": "Input order does not matter because the values are sorted first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: greedy grouping is only valid after sorting, so the trace must show the sorted order",
+      "inputExample": "{\"nums\":[20,3,15,6,11],\"k\":4}",
+      "description": "The values are out of order, and a solver that skips the sort would split groups at the wrong places.",
+      "testCriteria": "The trace shows a sorted copy before grouping, and the reported count agrees with grouping that sorted copy.",
+      "patterns": ["sort-then-group", "greedy-choice"]
+    }
+  ]
+}

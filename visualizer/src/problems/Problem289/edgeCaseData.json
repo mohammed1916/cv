@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem289",
+  "number": "289",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Separate next-generation grid",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Grid",
+    "Neighbours",
+    "Simultaneous Update",
+    "Birth and Death"
+  ],
+  "cases": [
+    {
+      "id": "req-corner",
+      "title": "req-corner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Grid",
+      "derivationTrace": "Requirement: a corner cell has only three in-bounds neighbours",
+      "inputExample": "[[1]]",
+      "description": "A one-cell board has no in-bounds neighbours, so the single live cell dies. It checks that neighbour lookups stay inside the board.",
+      "testCriteria": "The result is a single dead cell; the neighbour count for the only cell is 0.",
+      "patterns": [
+        "bounds-check",
+        "neighbour-count"
+      ]
+    },
+    {
+      "id": "strat-simultaneous",
+      "title": "strat-simultaneous",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Simultaneous Update",
+      "derivationTrace": "Strategy: every decision reads the untouched board",
+      "inputExample": "[[0,1,0],[0,1,0],[0,1,0]]",
+      "description": "A vertical bar of three live cells should flip to a horizontal bar. If cells were updated in place, the top or bottom cell would see a changed neighbour and the answer would differ.",
+      "testCriteria": "The middle row must become live and the top and bottom cells of the bar must die.",
+      "patterns": [
+        "separate-next-grid",
+        "simultaneous-update"
+      ]
+    },
+    {
+      "id": "strat-birth",
+      "title": "strat-birth",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Birth and Death",
+      "derivationTrace": "Strategy: a dead cell with exactly three live neighbours is born",
+      "inputExample": "[[1,1,0],[0,0,0],[0,0,1]]",
+      "description": "The centre cell is dead and has exactly three live neighbours, so it must be born. This tests the birth branch of the rules.",
+      "testCriteria": "The centre cell becomes live in the next generation.",
+      "patterns": [
+        "birth-rule",
+        "neighbour-count"
+      ]
+    },
+    {
+      "id": "strat-overcrowd",
+      "title": "strat-overcrowd",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Birth and Death",
+      "derivationTrace": "Strategy: a live cell with more than three neighbours dies",
+      "inputExample": "[[1,1,1],[1,1,1],[1,1,1]]",
+      "description": "The centre of a full board has eight live neighbours and must die, while the corners have three and survive. This covers both the overcrowding and the survival branches.",
+      "testCriteria": "The centre cell is dead next; each corner stays live.",
+      "patterns": [
+        "overcrowding-rule",
+        "survival-rule"
+      ]
+    }
+  ]
+}

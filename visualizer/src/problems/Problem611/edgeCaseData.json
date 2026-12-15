@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem611",
+  "number": "611",
+  "approaches": [
+    { "id": "main", "name": "Sort and two pointers", "isMain": true }
+  ],
+  "tags": ["Too few sticks", "Zeros", "Duplicates", "Greedy trap"],
+  "cases": [
+    {
+      "id": "req-too-few",
+      "title": "Fewer than three sticks cannot form a triangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too few sticks",
+      "derivationTrace": "Requirement: a triangle needs three sides, so a list with two values has no valid triple",
+      "inputExample": "[3,4]",
+      "description": "Two lengths exist, so no triple can be chosen at all.",
+      "testCriteria": "The solver returns zero.",
+      "patterns": ["boundary-size"]
+    },
+    {
+      "id": "req-zero-lengths",
+      "title": "Zero-length sticks never satisfy the strict inequality",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: lengths can be zero, and the sum of two zeros is not greater than the third zero",
+      "inputExample": "[0,0,0,5]",
+      "description": "Triples built from zeros fail the strict sum test, and a 5 cannot pair with two zeros either.",
+      "testCriteria": "The solver returns zero.",
+      "patterns": ["strict-inequality"]
+    },
+    {
+      "id": "strat-largest-fixed-scan",
+      "title": "Equal lengths all form triangles together",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: fixing the largest side and scanning with two pointers must count every equal-length combination",
+      "inputExample": "[2,2,2,2]",
+      "description": "All four sides are equal, so every choice of three forms a triangle.",
+      "testCriteria": "The solver's count equals the number of three-element combinations of the four equal sides.",
+      "patterns": ["two-pointers", "sorted-extremes"]
+    },
+    {
+      "id": "strat-pointer-advance",
+      "title": "A short side must be skipped, not counted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy trap",
+      "derivationTrace": "Strategy: when the two smallest candidates fail against the largest side, the left pointer must move right",
+      "inputExample": "[1,1,1,1000]",
+      "description": "The big side cannot be completed by the small sides, so every pointer move must rule out a candidate without miscounting.",
+      "testCriteria": "The solver returns zero, showing that the left pointer advances past short sides.",
+      "patterns": ["two-pointers", "sorted-extremes"]
+    }
+  ]
+}

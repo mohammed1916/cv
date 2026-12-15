@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem372",
+  "number": "372",
+  "approaches": [
+    { "id": "main", "name": "Digit-by-digit with modular shifts", "isMain": true }
+  ],
+  "tags": ["Zero Exponent", "Base Reduction", "Digit Loop"],
+  "cases": [
+    {
+      "id": "req-zero-exponent",
+      "title": "The exponent is zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Exponent",
+      "derivationTrace": "Requirement: the digit list can be just 0, which makes the exponent 0",
+      "inputExample": "{\"base\":5,\"digits\":[0]}",
+      "description": "Any nonzero base to the power 0 is 1, and the reduction must still produce 1 modulo 1337.",
+      "testCriteria": "The result is 1, not 0 and not the base.",
+      "patterns": ["modular-power", "zero-exponent"]
+    },
+    {
+      "id": "req-base-multiple",
+      "title": "The base is a multiple of the modulus",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base Reduction",
+      "derivationTrace": "Requirement: the base can be large, so it must be reduced modulo 1337 before powering",
+      "inputExample": "{\"base\":1337,\"digits\":[1,2]}",
+      "description": "The base reduces to 0, and any positive power of 0 stays 0 modulo 1337.",
+      "testCriteria": "The result is 0 even though the base itself is not 0.",
+      "patterns": ["modular-power", "base-reduction"]
+    },
+    {
+      "id": "req-long-exponent",
+      "title": "A long exponent crosses many digit positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digit Loop",
+      "derivationTrace": "Requirement: the exponent can have up to 2000 digits, so the loop must handle many positions",
+      "inputExample": "{\"base\":2,\"digits\":[1,2,3,4,5,6,7,8,9,0,1,2]}",
+      "description": "Every digit position contributes its own power of the base, so the whole digit list must be consumed.",
+      "testCriteria": "The result matches the power built from all twelve digit positions, and no digit is skipped.",
+      "patterns": ["digit-loop", "modular-power"]
+    },
+    {
+      "id": "strat-shift-power",
+      "title": "Shift the running power by ten for each digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit Loop",
+      "derivationTrace": "Strategy: each digit position needs the base raised to 10 to the position, so the running power must be raised to the tenth power between digits",
+      "inputExample": "{\"base\":3,\"digits\":[1,0]}",
+      "description": "The rightmost digit is 0 and the next one is 1, so the second position needs the base raised to the tenth power.",
+      "testCriteria": "The running power is raised to the tenth power before the digit 1 is applied, and it is not reset to the base.",
+      "patterns": ["digit-loop", "power-of-ten-shift"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3880",
+  "number": "3880",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Last index seen for each value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing partner",
+    "Adjacent pair",
+    "Zeros are skipped",
+    "Nearest partner"
+  ],
+  "cases": [
+    {
+      "id": "missing-partner",
+      "title": "Only one kind present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing partner",
+      "derivationTrace": "Requirement: a pair needs one 1 and one 2, so a missing kind has no answer",
+      "inputExample": "{\"nums\":[1,0,1,0]}",
+      "description": "Only 1 values appear, so no distance exists.",
+      "testCriteria": "The answer must be the missing-pair marker.",
+      "patterns": [
+        "last-seen-index",
+        "missing-case"
+      ]
+    },
+    {
+      "id": "adjacent-pair",
+      "title": "Adjacent 1 and 2",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent pair",
+      "derivationTrace": "Requirement: the smallest possible distance is one",
+      "inputExample": "{\"nums\":[1,2]}",
+      "description": "The two values sit next to each other.",
+      "testCriteria": "The distance must be one.",
+      "patterns": [
+        "last-seen-index",
+        "adjacent-check"
+      ]
+    },
+    {
+      "id": "zeros-skipped",
+      "title": "Zeros between a pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros are skipped",
+      "derivationTrace": "Strategy: zeros do not count as either kind, so the index gap spans them",
+      "inputExample": "{\"nums\":[1,0,0,2]}",
+      "description": "The 1 and the 2 are three positions apart with zeros in between.",
+      "testCriteria": "The zeros must not reset the last-seen index.",
+      "patterns": [
+        "last-seen-index",
+        "skip-neutral"
+      ]
+    },
+    {
+      "id": "nearest-partner",
+      "title": "Nearest partner is the latest one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nearest partner",
+      "derivationTrace": "Strategy: only the most recent index of the other kind can give the smallest gap",
+      "inputExample": "{\"nums\":[1,1,2,1,2]}",
+      "description": "Several 1 values come before the 2, so only the latest 1 matters for the minimum.",
+      "testCriteria": "The last-seen index must update on every matching value.",
+      "patterns": [
+        "last-seen-index",
+        "nearest-partner"
+      ]
+    }
+  ]
+}

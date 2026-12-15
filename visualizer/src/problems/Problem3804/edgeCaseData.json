@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3804",
+  "number": "3804",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Grow subarrays from each start",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Negative values",
+    "Single element"
+  ],
+  "cases": [
+    {
+      "id": "req-single-zero",
+      "title": "A single zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the smallest input is one value, and zero makes the sum equal an element",
+      "inputExample": "{\"nums\":[0]}",
+      "description": "The sum of one zero equals the zero element itself, so the subarray is centered.",
+      "testCriteria": "The solver must count the single centered subarray.",
+      "patterns": [
+        "growing-subarray",
+        "sum-membership"
+      ]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative values can cancel",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: values can be negative, so the running sum can move back toward an element",
+      "inputExample": "{\"nums\":[-3,1,2,-2]}",
+      "description": "Sums can fall after rising, so the membership test must run at every end index, not only the largest sums.",
+      "testCriteria": "The trace must check membership after each extension, including after negative values.",
+      "patterns": [
+        "growing-subarray",
+        "sum-membership"
+      ]
+    },
+    {
+      "id": "req-zeros-run",
+      "title": "A run of zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zeros make many subarrays satisfy the rule at once",
+      "inputExample": "{\"nums\":[0,0,0,0]}",
+      "description": "Every subarray sums to zero, and zero is an element, so each one qualifies.",
+      "testCriteria": "The count must include every subarray of zeros.",
+      "patterns": [
+        "growing-subarray",
+        "sum-membership"
+      ]
+    }
+  ]
+}

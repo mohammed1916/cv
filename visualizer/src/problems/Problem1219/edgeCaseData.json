@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1219",
+  "number": "1219",
+  "approaches": [
+    { "id": "main", "name": "Depth-first search with backtracking", "isMain": true }
+  ],
+  "tags": ["Zero cells", "Single cell", "Backtracking"],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "A grid with no gold at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero cells",
+      "derivationTrace": "Requirement: cell amounts can be 0, so a grid can hold nothing to collect",
+      "inputExample": "[[0,0],[0,0]]",
+      "description": "Every start cell is empty, so no path collects anything.",
+      "testCriteria": "The result must be 0.",
+      "patterns": ["dfs-backtracking", "empty-start"]
+    },
+    {
+      "id": "req-single-cell",
+      "title": "A single cell is its own path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the grid can be one cell, so the path is that cell alone",
+      "inputExample": "[[7]]",
+      "description": "The only path is the cell itself.",
+      "testCriteria": "The result must be 7.",
+      "patterns": ["dfs-backtracking"]
+    },
+    {
+      "id": "strat-zero-walls",
+      "title": "Zero cells act as walls between gold cells",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero cells",
+      "derivationTrace": "Strategy: the search only steps onto cells with gold, so a zero breaks the path",
+      "inputExample": "[[3,0,5]]",
+      "description": "The 3 and the 5 are separated by a zero, so they cannot be joined. The best path is the single larger cell.",
+      "testCriteria": "The result must be 5, and the search must not step onto the zero cell.",
+      "patterns": ["dfs-backtracking", "obstacle-cells"]
+    },
+    {
+      "id": "strat-release-cells",
+      "title": "Backtracking must free cells for other starts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backtracking",
+      "derivationTrace": "Strategy: a cell used on one path must be released before another start tries it",
+      "inputExample": "[[6,1],[1,6]]",
+      "description": "Two diagonal 6s can be collected through a 1 in between. Each start must see a clean grid.",
+      "testCriteria": "The result must be the best total over all starts, which must come from a path that releases its cells on return.",
+      "patterns": ["dfs-backtracking", "release-on-return"]
+    }
+  ]
+}

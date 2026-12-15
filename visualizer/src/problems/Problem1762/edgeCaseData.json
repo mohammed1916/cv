@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1762",
+  "number": "1762",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan from the ocean side with a running maximum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Array",
+    "Scan"
+  ],
+  "cases": [
+    {
+      "id": "req-last",
+      "title": "Only the last building sees the ocean",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Scan",
+      "derivationTrace": "Requirement: the rightmost building always sees the ocean",
+      "inputExample": "[2,1]",
+      "description": "No building to the right blocks the last position.",
+      "testCriteria": "The result must contain only the last index.",
+      "patterns": "right-to-left-scan"
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal heights block earlier buildings",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Scan",
+      "derivationTrace": "Strategy: a building must be strictly taller than the tallest seen on its right",
+      "inputExample": "[4,4,4]",
+      "description": "Equal heights do not give a view.",
+      "testCriteria": "The result must contain only the last building.",
+      "patterns": "right-to-left-scan"
+    },
+    {
+      "id": "req-all",
+      "title": "Every building sees the ocean",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Scan",
+      "derivationTrace": "Requirement: a strictly decreasing skyline is fully visible",
+      "inputExample": "[5,4,3]",
+      "description": "Each building is taller than all to its right.",
+      "testCriteria": "All indices must be reported in order.",
+      "patterns": "right-to-left-scan"
+    }
+  ]
+}

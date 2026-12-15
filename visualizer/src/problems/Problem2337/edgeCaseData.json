@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2337",
+  "number": "2337",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers over non-blank pieces",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Blank Only",
+    "Direction",
+    "Impossible"
+  ],
+  "cases": [
+    {
+      "id": "req-identical",
+      "title": "Identical strings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blank Only",
+      "derivationTrace": "Requirement: zero moves is allowed, so equal strings must succeed",
+      "inputExample": "{\"start\":\"_L_R_\",\"target\":\"_L_R_\"}",
+      "description": "Nothing needs to move, so the answer is yes.",
+      "testCriteria": "The answer should be true with no movement.",
+      "patterns": [
+        "two-pointers",
+        "zero-move"
+      ]
+    },
+    {
+      "id": "strat-left-only",
+      "title": "L moves left into blanks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Direction",
+      "derivationTrace": "Strategy: match pieces in order and check each L only moves left and each R only moves right",
+      "inputExample": "{\"start\":\"_L__R_\",\"target\":\"L___R_\"}",
+      "description": "The L must move one step left, which is allowed; the R stays in place. The pointers pair these pieces in order.",
+      "testCriteria": "The answer should be true, showing an L may move left through blanks.",
+      "patterns": [
+        "two-pointers",
+        "direction-check"
+      ]
+    },
+    {
+      "id": "strat-r-left-impossible",
+      "title": "R would have to move left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Impossible",
+      "derivationTrace": "Strategy: an R that needs to move left makes the target unreachable",
+      "inputExample": "{\"start\":\"_R\",\"target\":\"R_\"}",
+      "description": "The R must end up on the left, but R may only move right, so no sequence of moves works.",
+      "testCriteria": "The answer should be false.",
+      "patterns": [
+        "two-pointers",
+        "direction-check"
+      ]
+    }
+  ]
+}

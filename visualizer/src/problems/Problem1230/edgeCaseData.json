@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1230",
+  "number": "1230",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Coin-by-coin probability table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Heads",
+    "Certain Coins",
+    "All Heads",
+    "Mixed Count"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero heads needs every coin to land tails",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Heads",
+      "derivationTrace": "Requirement: target 0 means every coin shows tails",
+      "inputExample": "{\"prob\":[0.5,0.5],\"target\":0}",
+      "description": "Only one outcome counts, so the answer is a product of the tails chances.",
+      "testCriteria": "The probability is 0.25.",
+      "patterns": [
+        "dp-table",
+        "independent-events"
+      ]
+    },
+    {
+      "id": "req-certain",
+      "title": "Certain coins fix the count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Certain Coins",
+      "derivationTrace": "Requirement: probabilities of 0 and 1 leave no randomness",
+      "inputExample": "{\"prob\":[1,0,1],\"target\":2}",
+      "description": "Each coin is fixed, so the count is fixed too.",
+      "testCriteria": "The probability is 1.",
+      "patterns": [
+        "dp-table",
+        "independent-events"
+      ]
+    },
+    {
+      "id": "strat-all",
+      "title": "Every coin must show heads",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Heads",
+      "derivationTrace": "The table fills the count row by row, and the last cell is the product of all probabilities",
+      "inputExample": "{\"prob\":[0.2,0.9,0.4],\"target\":3}",
+      "description": "Only the top row of the table matters, which is the running product.",
+      "testCriteria": "The probability is 0.072.",
+      "patterns": [
+        "dp-table",
+        "prefix-product"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Tails keep the count while heads raise it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Count",
+      "derivationTrace": "A tail keeps the same count, so each new coin adds two paths to the table",
+      "inputExample": "{\"prob\":[0.6,0.5],\"target\":1}",
+      "description": "Exactly one head comes from either coin landing heads while the other lands tails.",
+      "testCriteria": "The probability is 0.5.",
+      "patterns": [
+        "dp-table"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3164",
+  "number": "3164",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group nums1 by value and sum divisible groups",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Group",
+    "Multiplier Limit",
+    "Repeated Values"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "No value of nums1 divisible by the divisor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Group",
+      "derivationTrace": "Requirement: when no group qualifies the answer is zero",
+      "inputExample": "{\"nums1\":[3,5],\"nums2\":[4],\"k\":1}",
+      "description": "Every nums2 divisor has no matching group, so the grouped sum is empty.",
+      "testCriteria": "The total must be zero.",
+      "patterns": [
+        "grouping",
+        "zero-count"
+      ]
+    },
+    {
+      "id": "req-k-max",
+      "title": "Largest allowed k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Multiplier Limit",
+      "derivationTrace": "Requirement: k can be four, which multiplies each nums2 value before the divisibility check",
+      "inputExample": "{\"nums1\":[8,16,24],\"nums2\":[2],\"k\":4}",
+      "description": "The product nums2 times k is large, so only some groups survive.",
+      "testCriteria": "The solver must use the scaled divisor for each group.",
+      "patterns": [
+        "grouping",
+        "multiplier"
+      ]
+    },
+    {
+      "id": "main-repeat",
+      "title": "Repeated nums1 values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Values",
+      "derivationTrace": "Strategy: equal nums1 values form one group whose size is multiplied in",
+      "inputExample": "{\"nums1\":[6,6,6,2],\"nums2\":[3,1],\"k\":1}",
+      "description": "Grouping collapses repeats into counts, so the trace should show the group size used.",
+      "testCriteria": "The result must equal the sum over groups, each weighted by its count.",
+      "patterns": [
+        "grouping",
+        "frequency-table"
+      ]
+    },
+    {
+      "id": "main-two-divisors",
+      "title": "Two nums2 values share groups",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiplier Limit",
+      "derivationTrace": "Strategy: a group can satisfy several nums2 values at once",
+      "inputExample": "{\"nums1\":[4,8,12,12],\"nums2\":[2,4],\"k\":1}",
+      "description": "One nums1 value can divide several nums2 products, so it contributes more than once.",
+      "testCriteria": "Each nums2 entry must be checked against all groups, with overlaps counted correctly.",
+      "patterns": [
+        "grouping",
+        "multi-match"
+      ]
+    }
+  ]
+}

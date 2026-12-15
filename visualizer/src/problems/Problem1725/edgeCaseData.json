@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1725",
+  "number": "1725",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count rectangles with the largest min side",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single rectangle",
+    "Ties",
+    "Squares",
+    "Large sides"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Only one rectangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single rectangle",
+      "derivationTrace": "Requirement: one rectangle gives one square side, so the count is one",
+      "inputExample": "[[3,7]]",
+      "description": "The largest square side is three, and only this rectangle reaches it.",
+      "testCriteria": "The check is that the single rectangle at the maximum side is the only one counted.",
+      "patterns": [
+        "min-side",
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Several rectangles tie for the best side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: two rectangles with the same smaller side must both be counted",
+      "inputExample": "[[5,8],[8,5],[4,9]]",
+      "description": "Two rectangles share the best side of five and one smaller side of four is ignored.",
+      "testCriteria": "The check is that both tied rectangles are counted and the smaller-side one is excluded.",
+      "patterns": [
+        "min-side",
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Square rectangle counts fully",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Squares",
+      "derivationTrace": "Strategy: a square has equal sides, so its min side is its full side length",
+      "inputExample": "[[6,6],[9,6]]",
+      "description": "Both rectangles give a side of six, and the square is one of them.",
+      "testCriteria": "The check is that the square side is counted as its own min side.",
+      "patterns": [
+        "min-side",
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Largest sides at the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large sides",
+      "derivationTrace": "Requirement: sides go up to 1000, so the best side may be the maximum",
+      "inputExample": "[[1000,1000],[999,1000]]",
+      "description": "The best side is 1000 from one rectangle, and the other only reaches 999.",
+      "testCriteria": "The check is that only the rectangle reaching the maximum side is counted.",
+      "patterns": [
+        "min-side",
+        "frequency-count"
+      ]
+    }
+  ]
+}

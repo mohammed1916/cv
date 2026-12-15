@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem185",
+  "number": "185",
+  "approaches": [
+    { "id": "main", "name": "DENSE_RANK window function", "isMain": true },
+    { "id": "distinct-top-values", "name": "Distinct top values per department", "isMain": false }
+  ],
+  "tags": ["Dense Ties", "Fourth Distinct", "Small Department", "Department Split"],
+  "cases": [
+    {
+      "id": "req-dense-tie",
+      "title": "A tie at the top pushes the list past three people",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dense Ties",
+      "derivationTrace": "Requirement: the top three are distinct salaries, so two employees sharing rank 1 both count and more than three rows can return",
+      "inputExample": "{\"employees\":[{\"id\":1,\"name\":\"Ann\",\"salary\":90,\"managerId\":null,\"departmentId\":1},{\"id\":2,\"name\":\"Bob\",\"salary\":90,\"managerId\":null,\"departmentId\":1},{\"id\":3,\"name\":\"Cy\",\"salary\":80,\"managerId\":null,\"departmentId\":1},{\"id\":4,\"name\":\"Dev\",\"salary\":70,\"managerId\":null,\"departmentId\":1},{\"id\":5,\"name\":\"Eli\",\"salary\":60,\"managerId\":null,\"departmentId\":1}],\"departments\":[{\"id\":1,\"name\":\"Ops\"}]}",
+      "description": "Ann and Bob share the top salary, Cy is the second distinct value and Dev the third. Eli is fourth and must be excluded.",
+      "testCriteria": "The result must contain Ann, Bob, Cy and Dev under Ops and must not contain Eli.",
+      "patterns": ["dense-rank", "tie-keep"]
+    },
+    {
+      "id": "req-fourth-distinct",
+      "title": "A fourth distinct salary is dropped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fourth Distinct",
+      "derivationTrace": "Requirement: only ranks one to three qualify, so the lowest of four distinct salaries must be excluded",
+      "inputExample": "{\"employees\":[{\"id\":1,\"name\":\"Fay\",\"salary\":50,\"managerId\":null,\"departmentId\":2},{\"id\":2,\"name\":\"Gus\",\"salary\":40,\"managerId\":null,\"departmentId\":2},{\"id\":3,\"name\":\"Hal\",\"salary\":30,\"managerId\":null,\"departmentId\":2},{\"id\":4,\"name\":\"Ivy\",\"salary\":20,\"managerId\":null,\"departmentId\":2}],\"departments\":[{\"id\":2,\"name\":\"Dev\"}]}",
+      "description": "Four distinct salaries exist in one department. The one at rank four must not appear.",
+      "testCriteria": "The result must contain Fay, Gus and Hal and must not contain Ivy.",
+      "patterns": ["dense-rank", "top-three-filter"]
+    },
+    {
+      "id": "strat-main-small-department",
+      "title": "A department with two employees",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Small Department",
+      "derivationTrace": "Strategy: a partition with fewer than three rows keeps all of its rows, since every rank is at most three",
+      "inputExample": "{\"employees\":[{\"id\":1,\"name\":\"Jo\",\"salary\":45,\"managerId\":null,\"departmentId\":3},{\"id\":2,\"name\":\"Kim\",\"salary\":35,\"managerId\":null,\"departmentId\":3}],\"departments\":[{\"id\":3,\"name\":\"Labs\"}]}",
+      "description": "Both employees sit inside rank three or better, so neither should be removed by the window filter.",
+      "testCriteria": "The result must contain Jo and Kim under Labs.",
+      "patterns": ["dense-rank", "partition-by"]
+    },
+    {
+      "id": "strat-distinct-split",
+      "title": "Distinct top values split by department",
+      "origin": "strategy",
+      "approach": "distinct-top-values",
+      "tag": "Department Split",
+      "derivationTrace": "Strategy: each department keeps its own three largest distinct salaries, and a repeated top value uses one slot",
+      "inputExample": "{\"employees\":[{\"id\":1,\"name\":\"Ray\",\"salary\":100,\"managerId\":null,\"departmentId\":1},{\"id\":2,\"name\":\"Sue\",\"salary\":100,\"managerId\":null,\"departmentId\":1},{\"id\":3,\"name\":\"Tim\",\"salary\":95,\"managerId\":null,\"departmentId\":1},{\"id\":4,\"name\":\"Uma\",\"salary\":95,\"managerId\":null,\"departmentId\":1},{\"id\":5,\"name\":\"Vic\",\"salary\":90,\"managerId\":null,\"departmentId\":1},{\"id\":6,\"name\":\"Wes\",\"salary\":80,\"managerId\":null,\"departmentId\":1},{\"id\":7,\"name\":\"Xan\",\"salary\":60,\"managerId\":null,\"departmentId\":2}],\"departments\":[{\"id\":1,\"name\":\"Ops\"},{\"id\":2,\"name\":\"Dev\"}]}",
+      "description": "Ops has six people, but its top three distinct salaries are 100, 95 and 90, so Wes is excluded. Dev has one person and keeps that person.",
+      "testCriteria": "The result must contain Ray, Sue, Tim, Uma and Vic under Ops, must not contain Wes, and must contain Xan under Dev.",
+      "patterns": ["distinct-top-k", "partition-by"]
+    }
+  ]
+}

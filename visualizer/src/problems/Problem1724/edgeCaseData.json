@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1724",
+  "number": "1724",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Minimum spanning forest, then max edge on path",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Disconnected",
+    "Limit boundary",
+    "Same node",
+    "Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Query across components",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disconnected",
+      "derivationTrace": "Requirement: two nodes in different components have no path at all",
+      "inputExample": "{\"n\":4,\"edgeList\":[[0,1,2]],\"queries\":[[0,3,5]]}",
+      "description": "Nodes 0 and 3 share no path, so no edge set can connect them.",
+      "testCriteria": "The solver must report that no path exists.",
+      "patterns": [
+        "minimum-spanning-forest",
+        "connectivity-check"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Limit equal to an edge length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limit boundary",
+      "derivationTrace": "Strategy: the teaching statement says edges must be shorter than the limit, so equal length must not qualify",
+      "inputExample": "{\"n\":3,\"edgeList\":[[0,1,4],[1,2,1]],\"queries\":[[0,2,4],[0,2,5]]}",
+      "description": "The same path is tested with a limit equal to its longest edge and with one larger.",
+      "testCriteria": "The two queries must differ in result, which makes the strict comparison visible.",
+      "patterns": [
+        "minimum-spanning-forest",
+        "strict-limit"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Query from a node to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same node",
+      "derivationTrace": "Requirement: a node reaches itself with no edges, so any positive limit qualifies",
+      "inputExample": "{\"n\":3,\"edgeList\":[[0,1,3]],\"queries\":[[2,2,1]]}",
+      "description": "The path has no edges at all.",
+      "testCriteria": "The solver must report that the node reaches itself.",
+      "patterns": [
+        "minimum-spanning-forest",
+        "empty-path"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Long chain of increasing edges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: the largest edge on a chain is the last one, so the walk must carry the maximum forward",
+      "inputExample": "{\"n\":6,\"edgeList\":[[0,1,1],[1,2,2],[2,3,3],[3,4,4],[4,5,5]],\"queries\":[[0,5,5],[0,5,6]]}",
+      "description": "The path from one end to the other has increasing edges, so only the largest one decides the answer.",
+      "testCriteria": "The two queries must differ in result, showing that only the largest edge matters.",
+      "patterns": [
+        "minimum-spanning-forest",
+        "path-maximum"
+      ]
+    }
+  ]
+}

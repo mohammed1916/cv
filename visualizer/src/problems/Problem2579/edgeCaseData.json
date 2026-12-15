@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2579",
+  "number": "2579",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sum the rings",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimal",
+    "Ring growth",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "req-minimal",
+      "title": "One minute colours only the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimal",
+      "derivationTrace": "Requirement: One minute colours only the start",
+      "inputExample": "{\"minutes\":1}",
+      "description": "At minute one only the starting cell is coloured.",
+      "testCriteria": "The count must be one.",
+      "patterns": [
+        "math-formula"
+      ]
+    },
+    {
+      "id": "strat-ring-growth",
+      "title": "Each minute adds a ring",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ring growth",
+      "derivationTrace": "Strategy: Each minute adds a ring",
+      "inputExample": "{\"minutes\":2}",
+      "description": "The second minute adds one ring around the centre, so the total must grow by the ring size.",
+      "testCriteria": "The count must include the ring added in minute two.",
+      "patterns": [
+        "math-formula",
+        "ring-sum"
+      ]
+    },
+    {
+      "id": "strat-large",
+      "title": "A long run of minutes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large",
+      "derivationTrace": "Strategy: A long run of minutes",
+      "inputExample": "{\"minutes\":200}",
+      "description": "Over many minutes the ring sizes grow linearly, so the total grows quadratically and must not be simulated naively.",
+      "testCriteria": "The total must match the closed-form growth rather than a cell-by-cell count.",
+      "patterns": [
+        "math-formula",
+        "ring-sum"
+      ]
+    }
+  ]
+}

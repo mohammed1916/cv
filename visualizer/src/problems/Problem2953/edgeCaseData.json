@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2953",
+  "number": "2953",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Adjacency split with window counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "k equals one",
+    "Adjacency break",
+    "Multiple letters",
+    "Window size",
+    "Max length"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "Each letter appears once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "k equals one",
+      "derivationTrace": "Requirement: with k = 1 every counted block has exactly one of each letter in its letter set",
+      "inputExample": "{\"word\":\"aa\",\"k\":1}",
+      "description": "Two equal adjacent letters can never give a complete block with k = 1.",
+      "testCriteria": "The solver must not count a block with a repeated letter when k is one.",
+      "patterns": [
+        "letter-count-window",
+        "exact-count"
+      ]
+    },
+    {
+      "id": "str-adjacency-break",
+      "title": "Large letter jump splits the word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacency break",
+      "derivationTrace": "Strategy: a jump of more than two between neighbours ends the current segment before counting",
+      "inputExample": "{\"word\":\"aadaa\",\"k\":2}",
+      "description": "The jump from a to d exceeds two, so the word must be split into independent pieces before the window counts.",
+      "testCriteria": "The solver must not count any block that spans the d.",
+      "patterns": [
+        "segment-split",
+        "adjacency-gap"
+      ]
+    },
+    {
+      "id": "req-multiple-letters",
+      "title": "Several letters with equal counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Multiple letters",
+      "derivationTrace": "Requirement: a complete block may contain several letters, each appearing exactly k times",
+      "inputExample": "{\"word\":\"abcabc\",\"k\":2}",
+      "description": "Each of a, b and c appears twice, and neighbours are within two letters of each other.",
+      "testCriteria": "The solver must count blocks that mix several letters.",
+      "patterns": [
+        "letter-count-window"
+      ]
+    },
+    {
+      "id": "str-window-size",
+      "title": "Window length is a multiple of k",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window size",
+      "derivationTrace": "Strategy: a complete window of d distinct letters has length d times k",
+      "inputExample": "{\"word\":\"aabbcc\",\"k\":2}",
+      "description": "Windows of length 6 and 4 can both be checked, but only windows whose length is distinct letters times k can succeed.",
+      "testCriteria": "The solver must test windows of every valid length and not stop at the first failure.",
+      "patterns": [
+        "sliding-window",
+        "window-length-multiple"
+      ]
+    },
+    {
+      "id": "req-max-length",
+      "title": "Longest word with a single letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Max length",
+      "derivationTrace": "Requirement: the word may have up to twenty letters, all equal in this case",
+      "inputExample": "{\"word\":\"bbbbbbbbbbbbbbbbbbbb\",\"k\":20}",
+      "description": "A twenty-letter run is the largest single block that can be complete.",
+      "testCriteria": "The solver must count the full-length block exactly once.",
+      "patterns": [
+        "sliding-window",
+        "bounded-input"
+      ]
+    }
+  ]
+}

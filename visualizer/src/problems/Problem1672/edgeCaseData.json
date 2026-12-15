@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1672",
+  "number": "1672",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sum each row and take the maximum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single customer",
+    "Ties",
+    "Row sum versus single value"
+  ],
+  "cases": [
+    {
+      "id": "req-single-account",
+      "title": "One customer with one account",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single customer",
+      "derivationTrace": "The smallest legal input has one row and one cell",
+      "inputExample": "[[7]]",
+      "description": "The maximum over one row is that row, so the solver must not need a second customer to return an answer.",
+      "testCriteria": "The answer must equal the only balance.",
+      "patterns": [
+        "row-sum",
+        "minimal-input"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Two customers with the same total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Equal totals leave no unique winner by value, so the solver returns the shared total",
+      "inputExample": "[[2,8],[5,5]]",
+      "description": "Both customers total ten, so the tie must not change the reported wealth.",
+      "testCriteria": "The reported wealth must be ten, the common total of the tied customers.",
+      "patterns": [
+        "tie-handling",
+        "row-sum"
+      ]
+    },
+    {
+      "id": "strat-row-not-cell",
+      "title": "Biggest total is not the biggest cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Row sum versus single value",
+      "derivationTrace": "Summing rows must beat choosing the single largest balance",
+      "inputExample": "[[90,0],[30,40,30]]",
+      "description": "The largest single balance is 90, but the second customer totals 100, so the strategy must add each row before comparing.",
+      "testCriteria": "The answer must be the second customer total, not the largest single balance.",
+      "patterns": [
+        "row-sum",
+        "max-of-sums"
+      ]
+    }
+  ]
+}

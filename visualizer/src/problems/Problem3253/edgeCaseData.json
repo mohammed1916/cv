@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3253",
+  "number": "3253",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cheapest prefix cost table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unreachable",
+    "Zero cost",
+    "Split versus whole",
+    "Repeats",
+    "Long word"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No word starts at the first letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: if no word matches any prefix of target, the table never reaches the end",
+      "inputExample": "{\"target\":\"abc\",\"words\":[\"x\"],\"costs\":[1]}",
+      "description": "A target that no word can build must show the end state as unreachable.",
+      "testCriteria": "The table should keep the end cell unreachable through the whole run.",
+      "patterns": [
+        "prefix-dp",
+        "unreachable-state"
+      ]
+    },
+    {
+      "id": "req-free",
+      "title": "Zero-cost words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero cost",
+      "derivationTrace": "Requirement: costs can be 0, so a free match must still update the table",
+      "inputExample": "{\"target\":\"aa\",\"words\":[\"a\"],\"costs\":[0]}",
+      "description": "A zero cost must still propagate from one prefix to the next.",
+      "testCriteria": "The final cell should show the zero total reached through two single-letter matches.",
+      "patterns": [
+        "prefix-dp",
+        "zero-cost-edge"
+      ]
+    },
+    {
+      "id": "str-split",
+      "title": "Two short words beat one long word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split versus whole",
+      "derivationTrace": "Strategy: the table can either take one 4-letter word or two 2-letter words, and the two-word route is cheaper",
+      "inputExample": "{\"target\":\"abcd\",\"words\":[\"ab\",\"cd\",\"abcd\"],\"costs\":[5,5,20]}",
+      "description": "The DP must compare routes that end at the same prefix length.",
+      "testCriteria": "The trace should show the cell for length 4 being updated from the length 2 cell.",
+      "patterns": [
+        "prefix-dp",
+        "min-cost-partition"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "The same word repeats at each position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the target is two copies of one word, so the same word is used twice",
+      "inputExample": "{\"target\":\"aaaa\",\"words\":[\"aa\"],\"costs\":[3]}",
+      "description": "Repeated matches show how one word can be reused at several start positions.",
+      "testCriteria": "The table should show the word applied at positions 0 and 2.",
+      "patterns": [
+        "prefix-dp",
+        "string-prefix-match"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "A word longer than the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long word",
+      "derivationTrace": "Requirement: a word that is longer than the target can never match",
+      "inputExample": "{\"target\":\"ab\",\"words\":[\"abc\"],\"costs\":[1]}",
+      "description": "A word longer than the remaining target must be skipped without an out-of-range match.",
+      "testCriteria": "The trace should reject the word and leave the end unreachable.",
+      "patterns": [
+        "string-prefix-match",
+        "unreachable-state"
+      ]
+    }
+  ]
+}

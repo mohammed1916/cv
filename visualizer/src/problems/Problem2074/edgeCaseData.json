@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2074",
+  "number": "2074",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group-by-group pointer reversal",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short Last Group",
+    "Odd Group",
+    "Even Group",
+    "Single Node"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A single node list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: the list can have one node",
+      "inputExample": "{\"head\":[9]}",
+      "description": "A one-node group has odd length and must stay unchanged.",
+      "testCriteria": "The output must be the same single value.",
+      "patterns": [
+        "group-length-parity",
+        "pointer-reversal"
+      ]
+    },
+    {
+      "id": "str-short-last",
+      "title": "A short last group uses its actual length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Short Last Group",
+      "derivationTrace": "Strategy: the final group is counted by its real nodes, not the requested size",
+      "inputExample": "{\"head\":[1,2,3,4,5,6,7]}",
+      "description": "The last group can be shorter than requested, so its parity must be checked from the nodes it really has.",
+      "testCriteria": "The tail group length decides whether it is reversed, and the test must show the decision is made from the actual count.",
+      "patterns": [
+        "group-length-parity",
+        "pointer-reversal"
+      ]
+    },
+    {
+      "id": "str-even-reversal",
+      "title": "Even groups reverse and odd groups stay",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even Group",
+      "derivationTrace": "Strategy: group sizes 1, 2, 3 alternate between kept and reversed",
+      "inputExample": "{\"head\":[1,2,3,4,5,6]}",
+      "description": "Group sizes grow each round, so the test must cover at least one odd group between even groups.",
+      "testCriteria": "Only groups with even actual length must have their pointers reversed, and the boundary links must still connect correctly.",
+      "patterns": [
+        "pointer-reversal",
+        "group-length-parity"
+      ]
+    },
+    {
+      "id": "str-boundary-links",
+      "title": "Reconnect the boundary nodes after a reversal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even Group",
+      "derivationTrace": "Strategy: the node before and the node after a reversed group must be relinked",
+      "inputExample": "{\"head\":[4,8,15,16]}",
+      "description": "A reversal that breaks the links on either side loses the rest of the list.",
+      "testCriteria": "The final list must contain every value exactly once and in the correct order after each reversed group.",
+      "patterns": [
+        "pointer-reversal",
+        "linked-list-relink"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2835",
+  "number": "2835",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Build the target bit by bit from the lowest bit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bits",
+    "Powers of two",
+    "Impossible"
+  ],
+  "cases": [
+    {
+      "id": "req-impossible-sum",
+      "title": "Total below the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: the target may exceed the sum of all elements",
+      "inputExample": "{\"nums\":[1,2],\"target\":5}",
+      "description": "Even taking every element cannot reach the target, so the answer must be the impossible value.",
+      "testCriteria": "Output is the impossible value without any split.",
+      "patterns": [
+        "bit-greedy"
+      ]
+    },
+    {
+      "id": "s-split",
+      "title": "A missing bit is created by splitting a larger power",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bits",
+      "derivationTrace": "Strategy: when bit 1 is needed but absent, split the smallest larger power down to it",
+      "inputExample": "{\"nums\":[8,1],\"target\":2}",
+      "description": "The target needs a 2 but only 8 and 1 exist, so the 8 is split down to 2 and the cost counts each split step.",
+      "testCriteria": "The trace must show a split and count its operations.",
+      "patterns": [
+        "bit-greedy",
+        "power-of-two-split"
+      ]
+    },
+    {
+      "id": "s-carry",
+      "title": "Leftover pairs carry upward",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Powers of two",
+      "derivationTrace": "Strategy: two spare 1s combine into a 2 that can serve a later bit",
+      "inputExample": "{\"nums\":[1,1,2,4],\"target\":4}",
+      "description": "Spare lower powers pair up at no cost and can cover a higher bit without any split.",
+      "testCriteria": "No operation is needed beyond selecting existing values.",
+      "patterns": [
+        "bit-greedy",
+        "carry-pairing"
+      ]
+    },
+    {
+      "id": "s-cascade",
+      "title": "Split cascades through several levels",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bits",
+      "derivationTrace": "Strategy: a missing low bit can force splits of a power that is two levels higher",
+      "inputExample": "{\"nums\":[4,4],\"target\":3}",
+      "description": "Bit 0 is missing, so a 4 is split into two 2s and then one 2 into 1s, which costs more than one step.",
+      "testCriteria": "The cost must reflect each level crossed.",
+      "patterns": [
+        "bit-greedy",
+        "power-of-two-split"
+      ]
+    }
+  ]
+}

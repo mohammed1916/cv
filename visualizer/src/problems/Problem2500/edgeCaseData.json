@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2500",
+  "number": "2500",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row maximum heaps per round",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Single Column",
+    "Single Row"
+  ],
+  "cases": [
+    {
+      "id": "req-tie-rows",
+      "title": "Tie inside a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal values in a row remove one of them per round",
+      "inputExample": "{\"grid\":[[5,5],[1,9]]}",
+      "description": "The tie in the first row must be handled, and the second round then removes the remaining five.",
+      "testCriteria": "The total must include the largest removed value for each round.",
+      "patterns": [
+        "row-max-heap",
+        "ties"
+      ]
+    },
+    {
+      "id": "strat-single-column",
+      "title": "Single column grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Column",
+      "derivationTrace": "Strategy: with one column, each row has one value, so every round removes one value per row",
+      "inputExample": "{\"grid\":[[7],[2],[9]]}",
+      "description": "Each row contributes its only value; the largest value is removed first.",
+      "testCriteria": "The total must be the sum of all values in the column.",
+      "patterns": [
+        "row-max-heap",
+        "single-column"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "Single row grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: with one row, rounds remove values in descending order",
+      "inputExample": "{\"grid\":[[4,8,1,8]]}",
+      "description": "Repeated maximums of the same row show how the total grows across rounds.",
+      "testCriteria": "The total must add the values in descending order.",
+      "patterns": [
+        "row-max-heap",
+        "sorted-removal"
+      ]
+    }
+  ]
+}

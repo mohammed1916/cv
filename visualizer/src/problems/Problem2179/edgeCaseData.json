@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2179",
+  "number": "2179",
+  "approaches": [
+    { "id": "main", "name": "Fenwick counts for each middle value", "isMain": true }
+  ],
+  "tags": ["Minimum Size", "Identity Order", "Reversed Order", "Middle Value"],
+  "cases": [
+    {
+      "id": "req-minimum-size",
+      "title": "The smallest length has at most one triple",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Size",
+      "derivationTrace": "Requirement: the arrays have length at least three, so the smallest case has exactly one possible triple",
+      "inputExample": "{\"nums1\":[0,1,2],\"nums2\":[0,1,2]}",
+      "description": "With three values there is one triple, and it is good when both arrays agree on the order.",
+      "testCriteria": "The solver must count exactly one triple and the trace must show a single middle value being checked.",
+      "patterns": ["fenwick-count", "minimum-size"]
+    },
+    {
+      "id": "req-identical-order",
+      "title": "Identical permutations make every triple good",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identity Order",
+      "derivationTrace": "Requirement: if both permutations place values in the same relative order, every ordered triple is good",
+      "inputExample": "{\"nums1\":[0,1,2,3],\"nums2\":[0,1,2,3]}",
+      "description": "The two permutations are identical, so the count equals the number of triples of four positions.",
+      "testCriteria": "The solver's result must match the count of all ordered triples for this length and the trace must show matching left and right counts.",
+      "patterns": ["fenwick-count", "order-matching"]
+    },
+    {
+      "id": "req-reversed-order",
+      "title": "Reversed order leaves no good triple",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reversed Order",
+      "derivationTrace": "Requirement: a good triple needs the same relative order in both permutations, so a full reversal breaks every triple",
+      "inputExample": "{\"nums1\":[0,1,2,3],\"nums2\":[3,2,1,0]}",
+      "description": "Every pair of values is in opposite order, so no triple keeps its relative order.",
+      "testCriteria": "The solver must report zero good triples and the trace must show no matching left and right counts.",
+      "patterns": ["fenwick-count", "order-reversal"]
+    },
+    {
+      "id": "strat-middle-value",
+      "title": "Each middle value splits its neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle Value",
+      "derivationTrace": "Strategy: for each middle value, the count is the number of left-side matches times right-side matches in the other permutation",
+      "inputExample": "{\"nums1\":[2,0,4,1,3],\"nums2\":[4,0,2,3,1]}",
+      "description": "The middle values have different numbers of matching neighbours on each side, so the product must be computed per value.",
+      "testCriteria": "The trace must show, for at least one middle value, the left and right counts and their product added to the total.",
+      "patterns": ["fenwick-count", "middle-value"]
+    }
+  ]
+}

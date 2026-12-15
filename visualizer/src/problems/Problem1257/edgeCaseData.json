@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1257",
+  "number": "1257",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Ancestor chain intersection",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "Ancestors",
+    "Lowest Common Ancestor",
+    "Same Region",
+    "Ancestor",
+    "Chain Intersection",
+    "Sibling Pair"
+  ],
+  "cases": [
+    {
+      "id": "req-same-region",
+      "title": "Both names are the same region",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Region",
+      "derivationTrace": "Requirement: a region contains itself",
+      "inputExample": "{\"regions\":[[\"Root\",\"A\",\"B\"],[\"A\",\"C\"]],\"region1\":\"C\",\"region2\":\"C\"}",
+      "description": "When both names are identical, the lowest shared region is that region itself.",
+      "testCriteria": "The solver returns the region itself.",
+      "patterns": [
+        "ancestor-chain",
+        "same-node"
+      ]
+    },
+    {
+      "id": "req-ancestor-pair",
+      "title": "One region contains the other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ancestor",
+      "derivationTrace": "Requirement: the answer must contain both regions",
+      "inputExample": "{\"regions\":[[\"Root\",\"A\",\"B\"],[\"A\",\"C\"]],\"region1\":\"Root\",\"region2\":\"C\"}",
+      "description": "The root contains the deeper region, so the answer is the higher of the two.",
+      "testCriteria": "The solver returns the ancestor, not the deeper region.",
+      "patterns": [
+        "ancestor-chain",
+        "ancestor-pair"
+      ]
+    },
+    {
+      "id": "str-cross-branch",
+      "title": "Two branches meet at the root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain Intersection",
+      "derivationTrace": "Strategy: mark one chain, then climb the other until it meets a marked region",
+      "inputExample": "{\"regions\":[[\"Root\",\"A\",\"B\"],[\"A\",\"C\",\"D\"],[\"B\",\"E\"]],\"region1\":\"C\",\"region2\":\"E\"}",
+      "description": "The two regions sit in different branches, so the chains from each one meet only at the root.",
+      "testCriteria": "The solver answer is the root, and the visual shows both climbing chains.",
+      "patterns": [
+        "ancestor-chain",
+        "chain-intersection"
+      ]
+    },
+    {
+      "id": "str-siblings",
+      "title": "Two siblings under one parent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sibling Pair",
+      "derivationTrace": "Strategy: the first marked ancestor of the second region is its parent",
+      "inputExample": "{\"regions\":[[\"Root\",\"A\",\"B\"],[\"A\",\"C\",\"D\"]],\"region1\":\"C\",\"region2\":\"D\"}",
+      "description": "Siblings share the parent directly, so the chain walk stops one level above them.",
+      "testCriteria": "The solver answer is the shared parent, not the root.",
+      "patterns": [
+        "ancestor-chain",
+        "chain-intersection"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1754",
+  "number": "1754",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare remaining suffixes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Greedy",
+    "String"
+  ],
+  "cases": [
+    {
+      "id": "req-prefix",
+      "title": "One suffix that is a prefix of the other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "String",
+      "derivationTrace": "Requirement: when one remainder prefixes the other, the longer remainder wins",
+      "inputExample": "[\"ab\",\"abc\"]",
+      "description": "The longer remainder decides the next character.",
+      "testCriteria": "The merge must take from the longer remainder.",
+      "patterns": "suffix-compare"
+    },
+    {
+      "id": "strat-greater-suffix",
+      "title": "Pick from the greater remaining suffix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "String",
+      "derivationTrace": "Strategy: compare full remaining suffixes to choose the next character",
+      "inputExample": "[\"cabc\",\"cbb\"]",
+      "description": "The first letters tie, so later differing letters decide.",
+      "testCriteria": "The visual must show the comparison that picks each character.",
+      "patterns": "suffix-compare"
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal words keep both copies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "String",
+      "derivationTrace": "Requirement: identical words still contribute every letter",
+      "inputExample": "[\"aa\",\"aa\"]",
+      "description": "Both inputs must be consumed fully.",
+      "testCriteria": "The output length must equal the sum of input lengths.",
+      "patterns": "suffix-compare"
+    }
+  ]
+}

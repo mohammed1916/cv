@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem157",
+  "number": "157",
+  "approaches": [
+    { "id": "main", "name": "Loop over read4 chunks", "isMain": true }
+  ],
+  "tags": ["Zero", "Short File", "Boundary", "Partial Chunk"],
+  "cases": [
+    {
+      "id": "req-zero-count",
+      "title": "Asking for zero characters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: n can be zero, so no read4 call is needed",
+      "inputExample": "{\"file\":\"abc\",\"n\":0}",
+      "description": "The answer must be empty and the file pointer must not move.",
+      "testCriteria": "The returned string is empty.",
+      "patterns": ["chunk-copy-min"]
+    },
+    {
+      "id": "req-short-file",
+      "title": "The file ends before n characters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short File",
+      "derivationTrace": "Requirement: the file can have fewer characters than n, so a short chunk must stop the loop",
+      "inputExample": "{\"file\":\"ab\",\"n\":4}",
+      "description": "The first read4 returns two characters, which is less than four, so the loop must stop without a further call.",
+      "testCriteria": "The answer is \"ab\".",
+      "patterns": ["chunk-copy-min", "end-of-file"]
+    },
+    {
+      "id": "req-exact-chunk",
+      "title": "n matches one full chunk",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: n equal to four lets one full read4 chunk satisfy the request",
+      "inputExample": "{\"file\":\"wxyz\",\"n\":4}",
+      "description": "A full chunk of four that exactly meets n must stop the loop even though the file might continue.",
+      "testCriteria": "The answer is \"wxyz\" and the loop does not run again.",
+      "patterns": ["chunk-copy-min"]
+    },
+    {
+      "id": "str-partial-chunk-copy",
+      "title": "Only the needed part of a chunk is copied",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial Chunk",
+      "derivationTrace": "Strategy: take min(chunk length, characters still needed) from each read4 result",
+      "inputExample": "{\"file\":\"loopback_seven\",\"n\":5}",
+      "description": "The second read4 returns four characters but only one is still needed, so copying the whole chunk would overshoot n.",
+      "testCriteria": "The answer has exactly five characters, the first five of the file.",
+      "patterns": ["chunk-copy-min"]
+    }
+  ]
+}

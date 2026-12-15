@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2803",
+  "number": "2803",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running product generator",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Reuse",
+    "Upper Bound"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero yields one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: n may be 0, and factorial of 0 is 1",
+      "inputExample": "{\"n\":0}",
+      "description": "The generator yields a single value before any loop runs.",
+      "testCriteria": "Exactly one value is produced.",
+      "patterns": [
+        "base-case",
+        "generator-yield"
+      ]
+    },
+    {
+      "id": "strat-reuse",
+      "title": "Each value reuses the previous one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reuse",
+      "derivationTrace": "Strategy: keep a running product and multiply by the next integer",
+      "inputExample": "{\"n\":5}",
+      "description": "Each yielded value is the previous one times the next index, not a fresh computation.",
+      "testCriteria": "The yielded sequence grows by one multiplication per step.",
+      "patterns": [
+        "running-product",
+        "generator-yield"
+      ]
+    },
+    {
+      "id": "req-upper",
+      "title": "Largest allowed n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper Bound",
+      "derivationTrace": "Requirement: the visualization caps n at 10",
+      "inputExample": "{\"n\":10}",
+      "description": "The last yielded value is the largest in the sequence.",
+      "testCriteria": "Yields ten values in total, ending at the tenth factorial.",
+      "patterns": [
+        "running-product",
+        "generator-yield"
+      ]
+    }
+  ]
+}

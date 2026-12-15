@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3428",
+  "number": "3428",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted extremes with binomial counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "k equals one",
+    "Equal values",
+    "Zero values",
+    "Mixed sizes"
+  ],
+  "cases": [
+    {
+      "id": "req-k1",
+      "title": "k equal to one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "k equals one",
+      "derivationTrace": "Requirement: subsequences of size at most one are single values",
+      "inputExample": "{\"nums\":[5,1,9],\"k\":1}",
+      "description": "Each value is both its own minimum and maximum, so the sum is twice the value.",
+      "testCriteria": "The sum must be computed from single-value subsequences only.",
+      "patterns": [
+        "binomial-count",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a one-element array has one subsequence",
+      "inputExample": "{\"nums\":[42],\"k\":1}",
+      "description": "The only subsequence has the same minimum and maximum.",
+      "testCriteria": "The total must be twice the value.",
+      "patterns": [
+        "binomial-count",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal values on every side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: equal values make many pairs contribute the same amount",
+      "inputExample": "{\"nums\":[3,3,3,3],\"k\":2}",
+      "description": "All pairs have the same sum, so the count is what matters.",
+      "testCriteria": "The answer must reflect the counted pairs and not double count.",
+      "patterns": [
+        "binomial-count",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-zero",
+      "title": "Zero values in the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero values",
+      "derivationTrace": "Strategy: zeros contribute nothing to the sums but change the sorted positions",
+      "inputExample": "{\"nums\":[0,99,50,0],\"k\":3}",
+      "description": "Two zeros sit at the low end, so the minimum choice is tied.",
+      "testCriteria": "The sorted positions with zeros must be counted correctly.",
+      "patterns": [
+        "binomial-count",
+        "sorting"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Mixed subsequence sizes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed sizes",
+      "derivationTrace": "Strategy: each size from one to k contributes its own binomial count",
+      "inputExample": "{\"nums\":[1,4,9,16,25],\"k\":4}",
+      "description": "Several subsequence sizes overlap, so the counts must be summed over sizes.",
+      "testCriteria": "The sum over sizes must respect the k cap.",
+      "patterns": [
+        "binomial-count",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

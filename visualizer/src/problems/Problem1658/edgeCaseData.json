@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1658",
+  "number": "1658",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Longest middle window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Solution",
+    "Whole Array",
+    "Both Ends"
+  ],
+  "cases": [
+    {
+      "id": "req-no-solution",
+      "title": "Target is larger than the whole array sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Solution",
+      "derivationTrace": "Requirement: the removed ends can total at most the array sum, so an x above the total is impossible",
+      "inputExample": "{\"nums\":[1,2,3],\"x\":100}",
+      "description": "The whole array sums to six, which cannot reduce to 100.",
+      "testCriteria": "The answer must be the impossible result.",
+      "patterns": [
+        "sliding-window",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-whole-array",
+      "title": "All elements must be removed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole Array",
+      "derivationTrace": "Requirement: when x equals the total, the middle block is empty and all values are removed",
+      "inputExample": "{\"nums\":[3,2,4],\"x\":9}",
+      "description": "The remaining middle must be empty, so every element is removed from the ends.",
+      "testCriteria": "The count must equal the array length.",
+      "patterns": [
+        "sliding-window",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "st-longest-middle",
+      "title": "Longest middle block wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both Ends",
+      "derivationTrace": "Strategy: find the longest middle window whose sum is total minus x, then remove everything else",
+      "inputExample": "{\"nums\":[1,1,4,2,3],\"x\":5}",
+      "description": "The total minus x defines a target middle sum, and the longest matching middle gives the fewest removals.",
+      "testCriteria": "The solver must maximise the middle length, not the removed prefix.",
+      "patterns": [
+        "sliding-window",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "st-long-ones",
+      "title": "Many small values at both ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both Ends",
+      "derivationTrace": "Strategy: a block of ones at the left end can be removed one at a time",
+      "inputExample": "{\"nums\":[1,1,1,1,9,1],\"x\":2}",
+      "description": "The two smallest removals come from the left end, and the middle must not contain the nine.",
+      "testCriteria": "The answer must reflect removing from the ends only.",
+      "patterns": [
+        "sliding-window",
+        "two-pointers"
+      ]
+    }
+  ]
+}

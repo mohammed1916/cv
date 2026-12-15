@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3082",
+  "number": "3082",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subset-sum DP with power weights",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small sum",
+    "No subset hits k",
+    "Repeated values",
+    "Large k"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single value equal to k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small sum",
+      "derivationTrace": "Requirement: the smallest input is one value, and k can equal it",
+      "inputExample": "{\"nums\":[1],\"k\":1}",
+      "description": "The one subset that hits k contributes its weight over the empty rest.",
+      "testCriteria": "The answer must reflect the single qualifying subset and its weight.",
+      "patterns": [
+        "minimum-size",
+        "subset-count-dp"
+      ]
+    },
+    {
+      "id": "req-unreachable",
+      "title": "No subset reaches k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No subset hits k",
+      "derivationTrace": "Requirement: if no subset sums to k, the answer is zero",
+      "inputExample": "{\"nums\":[1,1],\"k\":5}",
+      "description": "Shows the zero-contribution path when the target is unreachable.",
+      "testCriteria": "The total must be zero when no subset sums to k.",
+      "patterns": [
+        "unreachable-target",
+        "subset-count-dp"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Repeated values count as distinct elements",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Strategy: equal values at different indices are separate elements, so each subset is counted by its indices",
+      "inputExample": "{\"nums\":[2,2,3],\"k\":2}",
+      "description": "Two equal values give two different subsets with the same sum.",
+      "testCriteria": "Subsets that differ only in which equal value is chosen must both be counted.",
+      "patterns": [
+        "subset-count-dp",
+        "index-distinct-sets"
+      ]
+    },
+    {
+      "id": "req-full-target",
+      "title": "The whole set sums to k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large k",
+      "derivationTrace": "Requirement: k can be the total sum, so the full set is the only qualifying subset",
+      "inputExample": "{\"nums\":[1,2,3,4],\"k\":10}",
+      "description": "The full set is the only subset that hits the target.",
+      "testCriteria": "The answer must account for the single full set with an empty remainder.",
+      "patterns": [
+        "full-set-target",
+        "subset-count-dp"
+      ]
+    }
+  ]
+}

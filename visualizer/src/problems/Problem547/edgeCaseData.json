@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem547",
+  "number": "547",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find with path compression",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Merge",
+    "Singletons",
+    "Diagonal"
+  ],
+  "cases": [
+    {
+      "id": "req-one-city",
+      "title": "One city",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Diagonal",
+      "derivationTrace": "Requirement: the diagonal is always 1",
+      "inputExample": "[[1]]",
+      "description": "A single city is its own province.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "union-find"
+      ]
+    },
+    {
+      "id": "req-no-links",
+      "title": "Two cities with no link",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Singletons",
+      "derivationTrace": "Requirement: a province is a connected component",
+      "inputExample": "[[1,0],[0,1]]",
+      "description": "Each city with no link forms its own province.",
+      "testCriteria": "The answer is 2.",
+      "patterns": [
+        "union-find"
+      ]
+    },
+    {
+      "id": "strat-chain-merge",
+      "title": "A chain of links",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Merge",
+      "derivationTrace": "Strategy: each direct link merges two roots",
+      "inputExample": "[[1,1,0,0],[1,1,1,0],[0,1,1,0],[0,0,0,1]]",
+      "description": "The first three cities join through links, and the fourth stays separate.",
+      "testCriteria": "The answer is 2.",
+      "patterns": [
+        "union-find",
+        "path-compression"
+      ]
+    },
+    {
+      "id": "strat-skip-link",
+      "title": "A link across a gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Merge",
+      "derivationTrace": "Strategy: connectivity depends on links, not on list position",
+      "inputExample": "[[1,0,1],[0,1,0],[1,0,1]]",
+      "description": "Cities 0 and 2 join even though city 1 sits between them in the list.",
+      "testCriteria": "The answer is 2: the pair {0,2} and city 1 alone.",
+      "patterns": [
+        "union-find",
+        "root-merge"
+      ]
+    }
+  ]
+}

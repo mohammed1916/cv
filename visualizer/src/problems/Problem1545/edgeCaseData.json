@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1545",
+  "number": "1545",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Descend the recursive structure",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Recursion",
+    "Position mapping",
+    "Inversion",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-base-bit",
+      "title": "The first string is one bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Recursion",
+      "derivationTrace": "Requirement: n starts at 1",
+      "inputExample": "{\"n\":1,\"k\":1}",
+      "description": "The base string has one character, so the only position maps directly to it.",
+      "testCriteria": "The answer should be 0 with no recursion step.",
+      "patterns": [
+        "recursive-descent"
+      ]
+    },
+    {
+      "id": "req-largest-k",
+      "title": "The last position of the largest n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: k is between 1 and 2^n - 1",
+      "inputExample": "{\"n\":20,\"k\":1048575}",
+      "description": "The largest allowed string has 2^20 - 1 characters, so the final position must be reachable.",
+      "testCriteria": "The visual should show the descent reaching the last character.",
+      "patterns": [
+        "recursive-descent",
+        "position-bounds"
+      ]
+    },
+    {
+      "id": "strat-middle-position",
+      "title": "The centre is a fixed marker",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Recursion",
+      "derivationTrace": "Strategy: the middle of the string is the new bit",
+      "inputExample": "{\"n\":3,\"k\":4}",
+      "description": "The middle position of each string is the added marker bit, so the answer is known without descent.",
+      "testCriteria": "The visual should show the centre position as the marker and stop.",
+      "patterns": [
+        "recursive-descent",
+        "midpoint-marker"
+      ]
+    },
+    {
+      "id": "strat-mirror-half",
+      "title": "Right half mirrors the left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Recursion",
+      "derivationTrace": "Strategy: map a right-half position to its mirror",
+      "inputExample": "{\"n\":3,\"k\":7}",
+      "description": "A position in the right half maps back to the mirrored position in the left half, and the bit is inverted.",
+      "testCriteria": "The visual should trace the position back through the mirror and the inversion.",
+      "patterns": [
+        "recursive-descent",
+        "mirror-map"
+      ]
+    },
+    {
+      "id": "strat-double-inversion",
+      "title": "Inversions stack across levels",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Inversion",
+      "derivationTrace": "Strategy: track whether the bit is inverted",
+      "inputExample": "{\"n\":4,\"k\":11}",
+      "description": "Each time the position falls in the inverted half, the bit flips, so two levels can cancel or add an inversion.",
+      "testCriteria": "The visual should show each inversion as the descent passes through it.",
+      "patterns": [
+        "mirror-map",
+        "bit-inversion"
+      ]
+    }
+  ]
+}

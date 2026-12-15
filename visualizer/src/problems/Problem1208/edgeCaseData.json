@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1208",
+  "number": "1208",
+  "approaches": [
+    { "id": "main", "name": "Sliding window on cost", "isMain": true }
+  ],
+  "tags": ["Zero Budget", "Equal Strings", "Shrink Window", "Full Match"],
+  "cases": [
+    {
+      "id": "req-zero-budget",
+      "title": "A zero budget keeps only the exact matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Budget",
+      "derivationTrace": "Requirement: with no budget, only positions whose characters already match can be in the window",
+      "inputExample": "{\"s\":\"abc\",\"t\":\"abd\",\"maxCost\":0}",
+      "description": "The first two positions match at zero cost, and the third does not. The window must stop before the mismatch.",
+      "testCriteria": "The answer is the length of the matching prefix.",
+      "patterns": ["sliding-window", "budget-zero"]
+    },
+    {
+      "id": "req-equal-strings",
+      "title": "Identical strings cost nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Strings",
+      "derivationTrace": "Requirement: when s equals t every position costs zero, so the whole string fits any budget",
+      "inputExample": "{\"s\":\"xyz\",\"t\":\"xyz\",\"maxCost\":0}",
+      "description": "No character differs, so the full string is the window even with a zero budget.",
+      "testCriteria": "The answer is the full string length.",
+      "patterns": ["sliding-window", "full-window"]
+    },
+    {
+      "id": "req-shrink",
+      "title": "The window must shrink from the left when over budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shrink Window",
+      "derivationTrace": "Requirement: when the running cost exceeds the budget, the left edge moves right until the window is affordable again",
+      "inputExample": "{\"s\":\"abcd\",\"t\":\"bcda\",\"maxCost\":2}",
+      "description": "The last position costs three, which overflows any window that already holds the middle positions. The left edge must move past earlier costs.",
+      "testCriteria": "The answer is the longest affordable window. The trace must show shrinking at least once.",
+      "patterns": ["sliding-window", "shrink-left"]
+    },
+    {
+      "id": "strat-full-match",
+      "title": "A large budget covers the whole string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Match",
+      "derivationTrace": "Strategy: when the total cost is within the budget the window never shrinks, so the answer is the full length",
+      "inputExample": "{\"s\":\"aaaz\",\"t\":\"zzzz\",\"maxCost\":100}",
+      "description": "Three positions cost 25 each and the last costs nothing. The total of 75 fits within 100, so no shrinking occurs.",
+      "testCriteria": "The answer is the full string length, with no left-edge move.",
+      "patterns": ["sliding-window", "full-window"]
+    }
+  ]
+}

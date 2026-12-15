@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem702",
+  "number": "702",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Exponential probe then binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "First index",
+    "Missing value",
+    "Beyond the end",
+    "Last index"
+  ],
+  "cases": [
+    {
+      "id": "req-first",
+      "title": "The target is the first element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First index",
+      "derivationTrace": "Requirement: index 0 is a valid answer even though probing starts at 1",
+      "inputExample": "{\"arr\":[-5,0,4,9],\"target\":-5}",
+      "description": "The first probe already reads a value at or above the target, so the search range starts at index 0.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "exponential-search",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "req-gap",
+      "title": "The target sits between two values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing value",
+      "derivationTrace": "Requirement: a missing value must return -1",
+      "inputExample": "{\"arr\":[1,3,5,7,9],\"target\":6}",
+      "description": "The search narrows to a range with no matching value.",
+      "testCriteria": "The answer must be -1.",
+      "patterns": [
+        "exponential-search",
+        "not-found"
+      ]
+    },
+    {
+      "id": "strat-beyond",
+      "title": "A missing value past the probe range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Beyond the end",
+      "derivationTrace": "Strategy: the reader returns a large sentinel past the end, which must not be mistaken for a match",
+      "inputExample": "{\"arr\":[2,4,8,16,32,64,128,256],\"target\":200}",
+      "description": "Probing runs past the end, so the reader returns a large sentinel that is larger than the target.",
+      "testCriteria": "The answer must be -1 without reading an invalid index as a match.",
+      "patterns": [
+        "exponential-search",
+        "sentinel-value"
+      ]
+    },
+    {
+      "id": "strat-last",
+      "title": "The target is the last element",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last index",
+      "derivationTrace": "Strategy: the probe must reach the final index before the binary search runs",
+      "inputExample": "{\"arr\":[-10,-3,0,1,6,12],\"target\":12}",
+      "description": "Doubling reaches the last index only after several steps, then the binary search finishes the job.",
+      "testCriteria": "The answer must be the last index, 5.",
+      "patterns": [
+        "exponential-search",
+        "unknown-length-bound"
+      ]
+    }
+  ]
+}

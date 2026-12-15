@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4025",
+  "number": "4025",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single pass over arrivals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Waiting",
+    "Green window",
+    "Synchronized"
+  ],
+  "cases": [
+    {
+      "id": "req-all-lights-same",
+      "title": "Lights share the same green time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Synchronized",
+      "derivationTrace": "Requirement: lights may have identical timing",
+      "inputExample": "{\"period\":6,\"green\":[2,2,2],\"arrivals\":[7,8]}",
+      "description": "Three identical lights, so any car faces the same cycle.",
+      "testCriteria": "The solver must treat the three lights as one timing pattern.",
+      "patterns": [
+        "cycle-wait",
+        "synchronized-lights"
+      ]
+    },
+    {
+      "id": "str-green-window",
+      "title": "Find the longest green window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Green window",
+      "derivationTrace": "Strategy: find the longest window in which some light is green, then simulate each arrival",
+      "inputExample": "{\"period\":10,\"green\":[3,6],\"arrivals\":[1,5,9,12]}",
+      "description": "Arrivals spread through a cycle so some are green and others wait.",
+      "testCriteria": "The trace must show the window used for each arrival and its wait.",
+      "patterns": [
+        "cycle-wait",
+        "arrival-simulation"
+      ]
+    },
+    {
+      "id": "req-long-period",
+      "title": "A long cycle with a single light",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Waiting",
+      "derivationTrace": "Requirement: periods can reach one thousand and arrivals can be large",
+      "inputExample": "{\"period\":1000,\"green\":[1],\"arrivals\":[999,1000000000]}",
+      "description": "A single short green window in a long cycle, with a very late arrival.",
+      "testCriteria": "Waiting must be computed from the remainder, not by stepping through time.",
+      "patterns": [
+        "cycle-wait",
+        "large-integer-care"
+      ]
+    },
+    {
+      "id": "req-zero-wait",
+      "title": "Arrivals that need no wait",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Waiting",
+      "derivationTrace": "Requirement: a car that arrives in a green time waits zero",
+      "inputExample": "{\"period\":5,\"green\":[4],\"arrivals\":[1,2,3]}",
+      "description": "Every arrival falls in the green part of the cycle.",
+      "testCriteria": "The worst wait must be zero.",
+      "patterns": [
+        "cycle-wait",
+        "boundary-value"
+      ]
+    }
+  ]
+}

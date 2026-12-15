@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3948",
+  "number": "3948",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Build the answer from the front",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Zeros",
+    "Mixed Values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: the array can have one entry",
+      "inputExample": "[0]",
+      "description": "With one entry, the mex-based answer depends only on whether 0 is present.",
+      "testCriteria": "The answer must match the single value.",
+      "patterns": [
+        "greedy-choice",
+        "mex"
+      ]
+    },
+    {
+      "id": "req-zeros",
+      "title": "Repeated zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: repeated values are allowed",
+      "inputExample": "[0,0,0]",
+      "description": "Repeated values need the seen set to stop extending only when the target is covered.",
+      "testCriteria": "The answer must not extend past the needed values.",
+      "patterns": [
+        "greedy-choice",
+        "mex"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Mex grows with the prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Values",
+      "derivationTrace": "Strategy: the target mex is recomputed for each block",
+      "inputExample": "[1,0,2,0,3]",
+      "description": "The target changes as values are consumed, so the block boundaries must follow the seen set.",
+      "testCriteria": "The answer must follow each block correctly.",
+      "patterns": [
+        "greedy-choice",
+        "mex",
+        "hash-set"
+      ]
+    }
+  ]
+}

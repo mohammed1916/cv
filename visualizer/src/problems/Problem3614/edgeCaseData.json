@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3614",
+  "number": "3614",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Trace the k-th position backward",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Copy",
+    "Reverse",
+    "Empty Delete"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-delete",
+      "title": "Delete at the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Delete",
+      "derivationTrace": "Requirement: deleting from an empty prefix keeps the length at zero",
+      "inputExample": "{\"s\":\"*ab\",\"k\":0}",
+      "description": "A deletion that comes before any letter must not make the length negative.",
+      "testCriteria": "The length stays at zero until a letter appears.",
+      "patterns": [
+        "length-tracking",
+        "kth-character"
+      ]
+    },
+    {
+      "id": "main-copy",
+      "title": "Position inside a copied block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Copy",
+      "derivationTrace": "Strategy: a position past the first half of a copy maps back into the original",
+      "inputExample": "{\"s\":\"ab#c\",\"k\":3}",
+      "description": "The backward trace should map the position into the copied text rather than building it.",
+      "testCriteria": "The trace maps the position back through the copy and reaches a letter.",
+      "patterns": [
+        "length-tracking",
+        "kth-character",
+        "reverse-trace"
+      ]
+    },
+    {
+      "id": "main-reverse",
+      "title": "Reverse maps the index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reverse",
+      "derivationTrace": "Strategy: after a reversal the index is measured from the other end",
+      "inputExample": "{\"s\":\"a%b#\",\"k\":2}",
+      "description": "A reversal changes which side of the string a given index refers to.",
+      "testCriteria": "The trace shows the index mirrored through the reversal.",
+      "patterns": [
+        "length-tracking",
+        "kth-character",
+        "reverse-trace"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2674",
+  "number": "2674",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count the ring, cut at the middle, close each half",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Odd",
+    "Even"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Ring with one node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: a one-node ring is its own closed ring",
+      "inputExample": "{\"values\":[5]}",
+      "description": "With one node, splitting into halves leaves one side with nothing to cut from.",
+      "testCriteria": "The visualization shows how the single node is closed on itself.",
+      "patterns": [
+        "ring-count",
+        "boundary-single"
+      ]
+    },
+    {
+      "id": "strat-odd",
+      "title": "Odd number of nodes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd",
+      "derivationTrace": "Strategy: the first half takes the extra node when the count is odd",
+      "inputExample": "{\"values\":[1,2,3,4,5]}",
+      "description": "An odd count makes the halves unequal, so the walk to the middle must decide which side gets the extra node.",
+      "testCriteria": "The visualization shows where the cut lands for the odd count.",
+      "patterns": [
+        "pointer-walk",
+        "ring-split"
+      ]
+    },
+    {
+      "id": "strat-even",
+      "title": "Even number of nodes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even",
+      "derivationTrace": "Strategy: an even ring splits into two equal arcs",
+      "inputExample": "{\"values\":[10,20,30,40]}",
+      "description": "The middle sits exactly between two nodes, so both halves have equal size.",
+      "testCriteria": "The visualization shows two equal arcs each closed back to its own start.",
+      "patterns": [
+        "pointer-walk",
+        "ring-split"
+      ]
+    }
+  ]
+}

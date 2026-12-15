@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2259",
+  "number": "2259",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each removal and keep the largest",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeats",
+    "Leading digit",
+    "Zero digit"
+  ],
+  "cases": [
+    {
+      "id": "req-first-digit",
+      "title": "Removing a digit at the front",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading digit",
+      "derivationTrace": "Requirement: removing the first digit can make the number shorter and smaller",
+      "inputExample": "{\"number\":\"1212\",\"digit\":\"1\"}",
+      "description": "Two copies of the digit give two candidates, and their order matters.",
+      "testCriteria": "The visual should show each removal and compare the resulting strings.",
+      "patterns": [
+        "try-each"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Removing a zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero digit",
+      "derivationTrace": "Requirement: the digit can be 0 and the result may start with a nonzero digit",
+      "inputExample": "{\"number\":\"1020\",\"digit\":\"0\"}",
+      "description": "Removing a zero shifts later digits, which tests the string comparison.",
+      "testCriteria": "The visual should show the shifted result for each zero removal.",
+      "patterns": [
+        "try-each",
+        "string-compare"
+      ]
+    },
+    {
+      "id": "strat-compare",
+      "title": "Compare candidates as strings",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: build each candidate and keep the lexicographically largest string of equal-length digits",
+      "inputExample": "{\"number\":\"5555\",\"digit\":\"5\"}",
+      "description": "All digits are equal, so every candidate is the same and the answer is unchanged in value.",
+      "testCriteria": "The visual should show ties between candidates and keep one.",
+      "patterns": [
+        "try-each",
+        "string-compare"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2380",
+  "number": "2380",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate or track running count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Zeros",
+    "Single Zero",
+    "Ones Before",
+    "Block of Ones"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "No zeros at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Zeros",
+      "derivationTrace": "Without a zero there is nothing to move, so no time passes.",
+      "inputExample": "{\"s\":\"1111\"}",
+      "description": "The result should be zero for a string made only of ones.",
+      "testCriteria": "Nothing moves",
+      "patterns": [
+        "running-count",
+        "no-op"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "A single zero after ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Zero",
+      "derivationTrace": "One zero must cross every one before it, so its time depends on the number of ones ahead of it.",
+      "inputExample": "{\"s\":\"1001\"}",
+      "description": "The trace should show a running count of ones feeding the time for the zero.",
+      "testCriteria": "One zero",
+      "patterns": [
+        "running-count",
+        "ones-before"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Zero pushed through a block of ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Block of Ones",
+      "derivationTrace": "A zero behind a long block of ones waits while the block shifts, so the time grows with the block length.",
+      "inputExample": "{\"s\":\"1110\"}",
+      "description": "The solver must not simply count zeros; it should accumulate the displacement from the ones.",
+      "testCriteria": "Long block",
+      "patterns": [
+        "running-count",
+        "ones-before"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Several zeros competing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Block of Ones",
+      "derivationTrace": "Each later zero starts behind the earlier zeros, so its time is not only the number of ones it crosses.",
+      "inputExample": "{\"s\":\"01100\"}",
+      "description": "The trace should show a later zero taking the maximum of its own count and the previous zero’s time plus one.",
+      "testCriteria": "Queueing zeros",
+      "patterns": [
+        "running-count",
+        "queue-carry"
+      ]
+    }
+  ]
+}

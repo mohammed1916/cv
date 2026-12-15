@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1470",
+  "number": "1470",
+  "approaches": [
+    { "id": "main", "name": "Index interleave", "isMain": true }
+  ],
+  "tags": ["Size", "Duplicates", "Bounds", "Index offset"],
+  "cases": [
+    {
+      "id": "req-one-pair",
+      "title": "The smallest input is one pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Requirement: the input holds 2n values, and n can be 1",
+      "inputExample": "{\"nums\":[3,8],\"n\":1}",
+      "description": "With n equal to one, the first half is a single value and the second half is a single value. The output is those two values in the same order.",
+      "testCriteria": "The output is [3, 8].",
+      "patterns": ["interleave-index", "minimum-size"]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "Repeated values keep their order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: values may repeat, so the output must come from positions, not from value lookups",
+      "inputExample": "{\"nums\":[4,4,4,4,4,4],\"n\":3}",
+      "description": "Every value is four. A solution that searches for a value to place it would be ambiguous here. Position-based reading gives the same answer as the rule.",
+      "testCriteria": "The output has six entries, all equal to four, and its length is 2n.",
+      "patterns": ["interleave-index", "duplicate-values"]
+    },
+    {
+      "id": "req-value-bounds",
+      "title": "Extreme values are copied, not clipped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: values run from 1 to 1000, so both ends of the range must appear unchanged",
+      "inputExample": "{\"nums\":[1,1000,2,999],\"n\":2}",
+      "description": "The first half holds the minimum and the maximum, while the second half holds a small and a large value. Each one must appear in the output exactly as given, in alternating order.",
+      "testCriteria": "The output is [1, 2, 1000, 999], with the first half values alternating with the second half values.",
+      "patterns": ["interleave-index", "value-range"]
+    },
+    {
+      "id": "strat-offset-pairing",
+      "title": "The second-half index is offset by n",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Index offset",
+      "derivationTrace": "Strategy: the i-th x value is at index i and the i-th y value is at index n + i",
+      "inputExample": "{\"nums\":[5,9,1,6,2,8],\"n\":3}",
+      "description": "Here n is three, so a solution that reads the second half from index one instead of index three would pick wrong values. The example makes the offset visible in every round.",
+      "testCriteria": "The output is [5, 6, 9, 2, 1, 8].",
+      "patterns": ["interleave-index", "index-offset"]
+    }
+  ]
+}

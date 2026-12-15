@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem202",
+  "number": "202",
+  "approaches": [
+    { "id": "main", "name": "Seen set cycle detection", "isMain": true }
+  ],
+  "tags": ["Immediate Happy", "Cycle", "Large Input"],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "One is happy at once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Immediate Happy",
+      "derivationTrace": "Requirement: n = 1 is the stopping value, so no replacement step is needed",
+      "inputExample": "1",
+      "description": "The process already reaches 1. The seen set should not be needed for a single step.",
+      "testCriteria": "The answer is true, and the trace shows no replacement step before the check.",
+      "patterns": ["seen-set-cycle", "terminal-value"]
+    },
+    {
+      "id": "req-large",
+      "title": "The largest 32-bit input still shrinks quickly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Input",
+      "derivationTrace": "Requirement: n can be up to 2^31 - 1, but the digit-square sum of a ten-digit number is small",
+      "inputExample": "2147483647",
+      "description": "After one replacement the value is far below the input size, so the set stays small even for large n.",
+      "testCriteria": "The trace shows the first replacement collapsing the value to a two- or three-digit number.",
+      "patterns": ["seen-set-cycle", "digit-sum-shrink"]
+    },
+    {
+      "id": "strat-cycle",
+      "title": "A repeated value proves the answer is false",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: the sequence is deterministic, so seeing any value twice means it will repeat forever",
+      "inputExample": "4",
+      "description": "The unhappy sequence starting at 4 enters a loop of eight values. The set must catch the first repeat, which is 4 itself.",
+      "testCriteria": "The trace records each value, detects the repeat of 4, and returns false.",
+      "patterns": ["seen-set-cycle", "repeat-detection"]
+    },
+    {
+      "id": "strat-happy-chain",
+      "title": "A happy chain reaches one without repeating",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: the set must not report a cycle for a chain that reaches 1 before any value repeats",
+      "inputExample": "7",
+      "description": "The chain from 7 passes through several values and ends at 1. Each value is new when it is seen.",
+      "testCriteria": "The trace adds each value once, reaches 1, and returns true with no repeat.",
+      "patterns": ["seen-set-cycle", "terminal-value"]
+    }
+  ]
+}

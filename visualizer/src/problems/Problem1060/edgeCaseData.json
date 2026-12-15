@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1060",
+  "number": "1060",
+  "approaches": [
+    { "id": "main", "name": "Binary search on missing counts", "isMain": true }
+  ],
+  "tags": ["First gap", "Past the end", "Single element", "Exact count"],
+  "cases": [
+    {
+      "id": "req-first-gap",
+      "title": "The first missing number is inside the array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First gap",
+      "derivationTrace": "Requirement: k can be 1, so the first missing value may sit before the last element",
+      "inputExample": "{\"nums\":[1,2,4],\"k\":1}",
+      "description": "The gap at 3 lies between two present values, so the answer comes from inside the array.",
+      "testCriteria": "The answer is 3.",
+      "patterns": ["binary-search-answer", "missing-count-boundary"]
+    },
+    {
+      "id": "req-past-end",
+      "title": "The answer lies beyond the last element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Past the end",
+      "derivationTrace": "Requirement: k can exceed the missing values inside the array, so the answer extends past nums end",
+      "inputExample": "{\"nums\":[4,7,9],\"k\":10}",
+      "description": "Only three gaps lie inside the array, so the tenth missing number must be found by adding k minus those gaps to the last element.",
+      "testCriteria": "The answer is 16.",
+      "patterns": ["binary-search-answer", "extend-past-end"]
+    },
+    {
+      "id": "req-single",
+      "title": "One element has no gaps before it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the array may hold one value, so the missing count at index 0 is always zero",
+      "inputExample": "{\"nums\":[5],\"k\":2}",
+      "description": "With one value, every missing number lies above it, so the second one is 5 + 2.",
+      "testCriteria": "The answer is 7.",
+      "patterns": ["binary-search-answer", "edge-single-element"]
+    },
+    {
+      "id": "strat-exact",
+      "title": "Count lands exactly on a gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact count",
+      "derivationTrace": "Strategy: the search looks for the last index with fewer than k missing values, so a count equal to k must not stop too early",
+      "inputExample": "{\"nums\":[2,3,7,8],\"k\":3}",
+      "description": "Index 2 already has three missing values before it, so the answer is found from the index just before it.",
+      "testCriteria": "The answer is 6, the third missing number after 2.",
+      "patterns": ["binary-search-answer", "boundary-exact"]
+    }
+  ]
+}

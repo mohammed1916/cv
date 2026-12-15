@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem655",
+  "number": "655",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Height-indexed grid placement",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "Matrix",
+    "Layout",
+    "Grid"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Single node grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Layout",
+      "derivationTrace": "Requirement: height zero gives one row and one column",
+      "inputExample": "[9]",
+      "description": "A single node fills the only cell.",
+      "testCriteria": "The grid is one row and one column holding the value.",
+      "patterns": [
+        "grid-layout"
+      ]
+    },
+    {
+      "id": "req-one-child-chain",
+      "title": "Chain with a left-only child",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Layout",
+      "derivationTrace": "Requirement: missing right children still reserve columns",
+      "inputExample": "[4, 2, null, 1]",
+      "description": "The empty right side still takes half the range, so the grid stays wide.",
+      "testCriteria": "The grid has 3 rows and 7 columns, and the node 1 sits under the left branch.",
+      "patterns": [
+        "grid-layout",
+        "range-split"
+      ]
+    },
+    {
+      "id": "strat-middle-column",
+      "title": "Centred column per level",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Layout",
+      "derivationTrace": "Strategy: a node's column is the middle of its range, and children split that range in half",
+      "inputExample": "[1, 2, 3, null, 4]",
+      "description": "Columns are fixed by the range, not by how many nodes sit on the row.",
+      "testCriteria": "Each node appears at the column produced by the range split in algorithm.js.",
+      "patterns": [
+        "range-split",
+        "grid-layout"
+      ]
+    }
+  ]
+}

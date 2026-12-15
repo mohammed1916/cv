@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2067",
+  "number": "2067",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fixed window per distinct-letter count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window length",
+    "Absent letters",
+    "Frequency tally",
+    "Too long"
+  ],
+  "cases": [
+    {
+      "id": "req-count-one",
+      "title": "Count of one means each letter appears once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window length",
+      "derivationTrace": "Requirement: each present character must occur exactly count times",
+      "inputExample": "{\"s\":\"xyzxy\",\"count\":1}",
+      "description": "With count one, only substrings with all distinct present letters qualify.",
+      "testCriteria": "The result should include only windows whose letters are unique, and the visual should reject any repeated letter.",
+      "patterns": [
+        "frequency-equality",
+        "distinct-letters"
+      ]
+    },
+    {
+      "id": "strategy-fixed-length",
+      "title": "Window length is distinct letters times count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window length",
+      "derivationTrace": "Strategy: a valid substring with d distinct letters has length d*count",
+      "inputExample": "{\"s\":\"aaabbb\",\"count\":3}",
+      "description": "Only windows of length three and six can qualify with two distinct letters at count three.",
+      "testCriteria": "Check that the solver considers both window lengths and reports matches only where each letter appears three times.",
+      "patterns": [
+        "sliding-window",
+        "fixed-length-window"
+      ]
+    },
+    {
+      "id": "strategy-absent-letters",
+      "title": "Absent letters are ignored",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Absent letters",
+      "derivationTrace": "Strategy: only letters present in the substring count toward equality",
+      "inputExample": "{\"s\":\"aabb\",\"count\":2}",
+      "description": "Letters that never appear should not force a window to fail.",
+      "testCriteria": "The visual should not count missing alphabet letters; the answer must reflect only present letters.",
+      "patterns": [
+        "present-letters-only",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-count-too-large",
+      "title": "Count larger than the string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too long",
+      "derivationTrace": "Requirement: every present letter must occur count times, so a long count can be unreachable",
+      "inputExample": "{\"s\":\"abc\",\"count\":5}",
+      "description": "No substring can contain five copies of a letter inside a three-character string.",
+      "testCriteria": "The result should be zero, and the visual should show no window length that fits.",
+      "patterns": [
+        "frequency-equality",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "strategy-tally-transitions",
+      "title": "Tally of letters at count changes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Frequency tally",
+      "derivationTrace": "Strategy: track how many letter frequencies equal count while the window slides",
+      "inputExample": "{\"s\":\"abab\",\"count\":2}",
+      "description": "Adding and removing a letter should move the tally of frequencies equal to count in both directions.",
+      "testCriteria": "Check the tally rises and falls exactly at the window edges that change a letter's count to or from count.",
+      "patterns": [
+        "frequency-tally",
+        "sliding-window"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1070",
+  "number": "1070",
+  "approaches": [
+    { "id": "main", "name": "Earliest year per product, then keep matching sales", "isMain": true }
+  ],
+  "tags": ["First year", "Multiple sales", "Later years"],
+  "cases": [
+    {
+      "id": "req-later-years",
+      "title": "Sales after the first year are dropped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Later years",
+      "derivationTrace": "Requirement: only sales made in each product's first sale year are kept",
+      "inputExample": "{\"Sales\": [{\"sale_id\": 1, \"product_id\": 4, \"year\": 2018, \"quantity\": 2, \"price\": 9}, {\"sale_id\": 2, \"product_id\": 4, \"year\": 2019, \"quantity\": 7, \"price\": 9}, {\"sale_id\": 3, \"product_id\": 4, \"year\": 2020, \"quantity\": 1, \"price\": 9}]}",
+      "description": "Product 4 sells in three years. Only the 2018 sale belongs in the answer.",
+      "testCriteria": "Only the sale with sale_id 1 is returned for product 4.",
+      "patterns": ["earliest-per-group", "filter-by-group-minimum"]
+    },
+    {
+      "id": "strat-same-year",
+      "title": "Two sales in the first year both stay",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple sales",
+      "derivationTrace": "Strategy: the filter compares each row's year with the product's minimum year, so ties in that year are all kept",
+      "inputExample": "{\"Sales\": [{\"sale_id\": 5, \"product_id\": 8, \"year\": 2015, \"quantity\": 3, \"price\": 2}, {\"sale_id\": 6, \"product_id\": 8, \"year\": 2015, \"quantity\": 4, \"price\": 2}, {\"sale_id\": 7, \"product_id\": 8, \"year\": 2016, \"quantity\": 9, \"price\": 2}]}",
+      "description": "Product 8 has two sales in 2015, its first year. A solver that keeps only one row per product would drop one of them.",
+      "testCriteria": "Both sale_id 5 and sale_id 6 appear in the output; sale_id 7 does not.",
+      "patterns": ["earliest-per-group", "filter-by-group-minimum"]
+    },
+    {
+      "id": "req-single-product",
+      "title": "A product sold in one year keeps every row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First year",
+      "derivationTrace": "Requirement: when the only year is the first year, the whole product history is returned",
+      "inputExample": "{\"Sales\": [{\"sale_id\": 10, \"product_id\": 2, \"year\": 2022, \"quantity\": 1, \"price\": 1}, {\"sale_id\": 11, \"product_id\": 6, \"year\": 2021, \"quantity\": 5, \"price\": 3}]}",
+      "description": "Each product here has one sale. The minimum year equals the only year, so both rows survive.",
+      "testCriteria": "Both rows appear in the output, one for each product.",
+      "patterns": ["earliest-per-group"]
+    }
+  ]
+}

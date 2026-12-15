@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1224",
+  "number": "1224",
+  "approaches": [
+    { "id": "main", "name": "Count of counts tracked along the prefix", "isMain": true }
+  ],
+  "tags": ["Single element", "All unique", "All equal", "Prefix"],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One element leaves an empty array, which counts as fair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the array can have one element, and removing it leaves nothing to be unequal",
+      "inputExample": "[1]",
+      "description": "The prefix of length one is fair after removing its only element.",
+      "testCriteria": "The result must be 1.",
+      "patterns": ["count-of-counts", "base-case"]
+    },
+    {
+      "id": "req-all-unique",
+      "title": "All values unique",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All unique",
+      "derivationTrace": "Requirement: every value can appear once, so every frequency is one",
+      "inputExample": "[1,2,3]",
+      "description": "Each value has frequency one, so removing any element keeps the counts equal.",
+      "testCriteria": "The result must be 3, the full length.",
+      "patterns": ["count-of-counts", "all-unique"]
+    },
+    {
+      "id": "strat-prefix-decides",
+      "title": "The longest fair prefix can end before the array does",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix",
+      "derivationTrace": "Strategy: the answer is the longest prefix that works, so each prefix must be checked as it grows",
+      "inputExample": "[1,1,2,2,2,3]",
+      "description": "The whole array cannot be made fair by one removal, but an earlier prefix can.",
+      "testCriteria": "The result must be the length of the longest qualifying prefix as computed by algorithm.js, which is less than 6.",
+      "patterns": ["count-of-counts", "prefix-scan"]
+    },
+    {
+      "id": "strat-all-equal",
+      "title": "Equal values that need one removal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All equal",
+      "derivationTrace": "Strategy: removing one element from a run of equal values leaves a run that is still equal",
+      "inputExample": "[4,4,4,4]",
+      "description": "Every element is the same value, so any removal keeps the array fair.",
+      "testCriteria": "The result must be 4.",
+      "patterns": ["count-of-counts", "single-value"]
+    }
+  ]
+}

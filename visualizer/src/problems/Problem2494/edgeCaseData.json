@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2494",
+  "number": "2494",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "SQL window running max",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Touching Ranges",
+    "Nested Ranges",
+    "Hall Partition"
+  ],
+  "cases": [
+    {
+      "id": "req-touching",
+      "title": "Touching ranges stay apart",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching Ranges",
+      "derivationTrace": "Requirement: this teaching model merges only shared days, so an end-to-start touch is a new group",
+      "inputExample": "{\"HallEvents\":[{\"hall_id\":1,\"start_day\":1,\"end_day\":2},{\"hall_id\":1,\"start_day\":3,\"end_day\":5}]}",
+      "description": "The second range starts the day after the first ends, so the flag must start a new group.",
+      "testCriteria": "Two output rows must appear for the hall.",
+      "patterns": [
+        "running-max-group",
+        "inclusive-ranges"
+      ]
+    },
+    {
+      "id": "strat-nested",
+      "title": "Nested range does not reset the group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested Ranges",
+      "derivationTrace": "Strategy: the running furthest end must stay at the larger value when a short range sits inside a long one",
+      "inputExample": "{\"HallEvents\":[{\"hall_id\":2,\"start_day\":1,\"end_day\":10},{\"hall_id\":2,\"start_day\":3,\"end_day\":4},{\"hall_id\":2,\"start_day\":11,\"end_day\":12}]}",
+      "description": "The short middle range must not lower the furthest end, so the third range is the only one that starts a new group.",
+      "testCriteria": "One collapsed row must cover days one to ten, and the last range is its own row.",
+      "patterns": [
+        "running-max-group",
+        "nested-ranges"
+      ]
+    },
+    {
+      "id": "req-hall-split",
+      "title": "Same days in two halls",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hall Partition",
+      "derivationTrace": "Requirement: groups never cross halls, so identical days in different halls stay separate",
+      "inputExample": "{\"HallEvents\":[{\"hall_id\":1,\"start_day\":4,\"end_day\":6},{\"hall_id\":2,\"start_day\":4,\"end_day\":6}]}",
+      "description": "Identical day ranges in two halls test that the partition key is applied before the running maximum.",
+      "testCriteria": "Each hall must return its own merged row.",
+      "patterns": [
+        "partition-by-key",
+        "running-max-group"
+      ]
+    }
+  ]
+}

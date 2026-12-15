@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3339",
+  "number": "3339",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Parity and good-pair DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "No good pairs",
+    "All pairs good",
+    "Impossible count"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: with n equal to one there are no adjacent pairs, so the good-pair count must be zero",
+      "inputExample": "{\"n\":1,\"m\":3,\"k\":0}",
+      "description": "The DP starts with no pairs and must not invent a transition.",
+      "testCriteria": "The answer must follow from the starting state alone; the trace should show no transition step.",
+      "patterns": [
+        "pair-count-dp"
+      ]
+    },
+    {
+      "id": "req-no-good",
+      "title": "No good pairs required",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No good pairs",
+      "derivationTrace": "Requirement: k equal to zero forces every adjacent pair to be non-good",
+      "inputExample": "{\"n\":4,\"m\":2,\"k\":0}",
+      "description": "With only two values, some arrays avoid good pairs and the DP must keep those states.",
+      "testCriteria": "The trace must show states carried forward only when the adjacent pair is not good.",
+      "patterns": [
+        "pair-count-dp",
+        "state-carry"
+      ]
+    },
+    {
+      "id": "str-all-good",
+      "title": "Every pair must be good",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All pairs good",
+      "derivationTrace": "Strategy: one allowed value makes every adjacent pair good, so only the maximum k is reachable",
+      "inputExample": "{\"n\":3,\"m\":1,\"k\":2}",
+      "description": "With a single value every adjacent pair is the same, which is the extreme of the good-pair count.",
+      "testCriteria": "The trace must show the count reaching k equal to n minus one and nothing else.",
+      "patterns": [
+        "pair-count-dp",
+        "extreme-count"
+      ]
+    },
+    {
+      "id": "str-impossible",
+      "title": "Count below the forced pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Impossible count",
+      "derivationTrace": "Strategy: a single value forces n minus one good pairs, so a smaller k has no arrays",
+      "inputExample": "{\"n\":3,\"m\":1,\"k\":1}",
+      "description": "The DP should find no path that ends with exactly one good pair.",
+      "testCriteria": "The answer must be zero and the trace should show the state table empty at the last step.",
+      "patterns": [
+        "pair-count-dp",
+        "impossible-state"
+      ]
+    }
+  ]
+}

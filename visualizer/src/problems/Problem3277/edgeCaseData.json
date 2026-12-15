@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3277",
+  "number": "3277",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval table of XOR scores",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Zero Values",
+    "Query Edge",
+    "Overlapping Queries"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "A single element is its own score",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: a one-element range has no pairs, so its score is the element",
+      "inputExample": "{\"nums\":[5],\"queries\":[[0,0]]}",
+      "description": "The base of the interval table.",
+      "testCriteria": "The visual must show the element and its score as the same value.",
+      "patterns": [
+        "interval-dp",
+        "range-query"
+      ]
+    },
+    {
+      "id": "req-zero-values",
+      "title": "All zero values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Values",
+      "derivationTrace": "Requirement: zeros XOR to zero, so every score collapses",
+      "inputExample": "{\"nums\":[0,0,0],\"queries\":[[0,2],[1,1]]}",
+      "description": "Zero values check that the table does not carry spurious bits.",
+      "testCriteria": "The visual must show zero scores propagating through the table.",
+      "patterns": [
+        "interval-dp"
+      ]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "Overlapping queries share a table",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlapping Queries",
+      "derivationTrace": "Strategy: the table is built once, so overlapping query ranges reuse the same entries",
+      "inputExample": "{\"nums\":[2,7,4,1],\"queries\":[[0,3],[1,2],[0,1]]}",
+      "description": "Nested ranges show the table being reused.",
+      "testCriteria": "The visual must show a query reading an entry that was already built.",
+      "patterns": [
+        "interval-dp",
+        "range-query"
+      ]
+    },
+    {
+      "id": "strat-query-edge",
+      "title": "Queries at the edges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Query Edge",
+      "derivationTrace": "Strategy: a query that starts at 0 or ends at the last index uses the outermost table entries",
+      "inputExample": "{\"nums\":[3,6,5,1,8],\"queries\":[[2,4],[0,4]]}",
+      "description": "Edge queries test the boundary of the table.",
+      "testCriteria": "The visual must show the full-array query reading the last table entry.",
+      "patterns": [
+        "interval-dp",
+        "range-query"
+      ]
+    }
+  ]
+}

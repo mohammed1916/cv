@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem676",
+  "number": "676",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Wildcard buckets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact match",
+    "Length mismatch",
+    "Two letters differ",
+    "Duplicate words"
+  ],
+  "cases": [
+    {
+      "id": "req-same",
+      "title": "The same word is not a match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact match",
+      "derivationTrace": "Requirement: exactly one letter must change, so zero changes fails",
+      "inputExample": "{\"words\":[\"hello\"],\"queries\":[\"hello\"]}",
+      "description": "The query equals a stored word, so no single change is made.",
+      "testCriteria": "The solver answers false for the query.",
+      "patterns": [
+        "wildcard-buckets",
+        "exactly-one-edit"
+      ]
+    },
+    {
+      "id": "req-length",
+      "title": "Different lengths never match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length mismatch",
+      "derivationTrace": "Requirement: a single-letter change keeps the length",
+      "inputExample": "{\"words\":[\"cat\"],\"queries\":[\"cats\",\"ca\"]}",
+      "description": "Both queries have a different length, so neither can be one change away.",
+      "testCriteria": "The solver answers false for both queries.",
+      "patterns": [
+        "wildcard-buckets",
+        "exactly-one-edit"
+      ]
+    },
+    {
+      "id": "str-two",
+      "title": "Two differing letters fail",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two letters differ",
+      "derivationTrace": "Strategy: a wildcard lookup must reject words that differ in two places",
+      "inputExample": "{\"words\":[\"abc\"],\"queries\":[\"abd\",\"axd\"]}",
+      "description": "The first query differs in one place; the second differs in two places.",
+      "testCriteria": "The solver answers true for the first query and false for the second.",
+      "patterns": [
+        "wildcard-buckets",
+        "exactly-one-edit"
+      ]
+    },
+    {
+      "id": "str-dupes",
+      "title": "Duplicate stored words do not change the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate words",
+      "derivationTrace": "Strategy: a bucket can hold the same word twice, and the lookup must still ignore the exact match",
+      "inputExample": "{\"words\":[\"cart\",\"cart\"],\"queries\":[\"cart\",\"cort\"]}",
+      "description": "The exact query fails, while the one-letter variant succeeds even with duplicates stored.",
+      "testCriteria": "The solver answers false for cart and true for cort.",
+      "patterns": [
+        "wildcard-buckets",
+        "exactly-one-edit"
+      ]
+    }
+  ]
+}

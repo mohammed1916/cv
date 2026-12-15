@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2900",
+  "number": "2900",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count run starts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All same group",
+    "Alternating",
+    "Single word",
+    "Runs"
+  ],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "One word is one subsequence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: a single word forms a valid subsequence of length one",
+      "inputExample": "{\"words\":[\"ab\"],\"groups\":[0]}",
+      "description": "The smallest input still has to return the word itself.",
+      "testCriteria": "The trace returns the one word as the chosen subsequence.",
+      "patterns": [
+        "greedy-choice",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-all-same-group",
+      "title": "A single group run yields one word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All same group",
+      "derivationTrace": "Requirement: adjacent words in the same group cannot both be taken, so one run gives one choice",
+      "inputExample": "{\"words\":[\"ab\",\"cd\",\"ef\"],\"groups\":[1,1,1]}",
+      "description": "Every adjacent pair shares a group, so only one word can be kept.",
+      "testCriteria": "The trace keeps the first word and skips the rest because each one repeats the group of the word before.",
+      "patterns": [
+        "greedy-choice",
+        "run-start"
+      ]
+    },
+    {
+      "id": "strat-alternating",
+      "title": "Alternating groups keep every word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: a new run starts whenever the group changes, so an alternating sequence keeps every word",
+      "inputExample": "{\"words\":[\"a\",\"b\",\"c\"],\"groups\":[0,1,0]}",
+      "description": "Each group differs from its neighbour, so each word begins a new run.",
+      "testCriteria": "The trace keeps all three words, one per run.",
+      "patterns": [
+        "greedy-choice",
+        "run-start"
+      ]
+    },
+    {
+      "id": "strat-mixed-runs",
+      "title": "Only the first word of each run is taken",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Runs",
+      "derivationTrace": "Strategy: take the first word from each run of equal groups and skip the rest of the run",
+      "inputExample": "{\"words\":[\"x\",\"y\",\"z\",\"w\"],\"groups\":[0,0,1,1]}",
+      "description": "Two runs of length two should give exactly two chosen words, the first of each run.",
+      "testCriteria": "The trace shows two run starts and two skipped words.",
+      "patterns": [
+        "greedy-choice",
+        "run-start"
+      ]
+    }
+  ]
+}

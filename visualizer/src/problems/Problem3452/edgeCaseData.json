@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3452",
+  "number": "3452",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare with k-step partners",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing Partner",
+    "Equal Values",
+    "Distant Partners",
+    "Shortest Array"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-partner",
+      "title": "Edge index with one partner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Partner",
+      "derivationTrace": "Requirement: a partner outside the array does not block the index",
+      "inputExample": "{\"nums\":[5,1,9],\"k\":1}",
+      "description": "Index 0 has no left partner, so only the right side is compared.",
+      "testCriteria": "Answer must treat a missing partner as satisfied.",
+      "patterns": [
+        "boundary-partner",
+        "neighbour-compare"
+      ]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "Equal values do not beat each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Values",
+      "derivationTrace": "Requirement: beating is strict, so equal partners disqualify",
+      "inputExample": "{\"nums\":[4,4,4,4],\"k\":2}",
+      "description": "Every index has a partner with the same value, so none qualifies under a strict comparison.",
+      "testCriteria": "Answer must return zero for a flat array.",
+      "patterns": [
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "strat-distant",
+      "title": "Partners far apart",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distant Partners",
+      "derivationTrace": "Strategy: the comparison uses positions k away, not adjacent positions",
+      "inputExample": "{\"nums\":[3,8,2,7,1,6],\"k\":3}",
+      "description": "Only the distance k matters, so the interleaved values are compared in two separate chains.",
+      "testCriteria": "Answer must respect the step size k in both directions.",
+      "patterns": [
+        "step-offset",
+        "neighbour-compare"
+      ]
+    },
+    {
+      "id": "req-shortest",
+      "title": "Smallest legal array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shortest Array",
+      "derivationTrace": "Requirement: the length is at least two, so one partner always exists",
+      "inputExample": "{\"nums\":[2,1],\"k\":1}",
+      "description": "The two-element case checks that both indices are judged against each other.",
+      "testCriteria": "Answer must sum only the qualifying value.",
+      "patterns": [
+        "minimal-input"
+      ]
+    }
+  ]
+}

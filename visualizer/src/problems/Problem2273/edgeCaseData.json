@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2273",
+  "number": "2273",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted-letter signature",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single word",
+    "Adjacent only",
+    "Non-adjacent",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "One word stays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: the list can contain a single word",
+      "inputExample": "{\"words\":[\"zz\"]}",
+      "description": "With no neighbour, nothing is removed.",
+      "testCriteria": "The output keeps the one word.",
+      "patterns": [
+        "sorted-signature"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "A chain of anagrams collapses",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent only",
+      "derivationTrace": "Strategy: compare each word only with the last kept word",
+      "inputExample": "{\"words\":[\"abc\",\"bca\",\"cab\",\"bac\",\"dd\"]}",
+      "description": "Every word in the anagram run is compared with the same kept word, so the run collapses to its first word.",
+      "testCriteria": "Only the first word of the run survives.",
+      "patterns": [
+        "sorted-signature",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-non-adjacent",
+      "title": "Anagrams that are not adjacent stay",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Non-adjacent",
+      "derivationTrace": "Strategy: an anagram separated by a different word is kept",
+      "inputExample": "{\"words\":[\"ab\",\"cd\",\"ba\"]}",
+      "description": "The second ab-type word is not adjacent to the first after cd is kept, so it stays.",
+      "testCriteria": "Only adjacent anagrams are removed.",
+      "patterns": [
+        "sorted-signature"
+      ]
+    },
+    {
+      "id": "req-repeats",
+      "title": "Repeated letters change the signature",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: letter counts matter, not just the set of letters",
+      "inputExample": "{\"words\":[\"aab\",\"aba\",\"abb\"]}",
+      "description": "Two words share letters but not counts, so the second word is an anagram and the third is not.",
+      "testCriteria": "Counts decide the signature.",
+      "patterns": [
+        "sorted-signature"
+      ]
+    }
+  ]
+}

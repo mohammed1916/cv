@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2478",
+  "number": "2478",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix cut DP table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Too short",
+    "Ending digits",
+    "Single piece",
+    "Length boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "String too short for the pieces",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too short",
+      "derivationTrace": "Requirement: each piece must have a minimum length",
+      "inputExample": "{\"s\":\"1234\",\"k\":2,\"min_length\":3}",
+      "description": "Two pieces of length three need six digits, so the table must end with no valid split.",
+      "testCriteria": "The table shows no reachable state at the last position.",
+      "patterns": [
+        "length-constraint",
+        "dp-table"
+      ]
+    },
+    {
+      "id": "strat-ending",
+      "title": "Each piece must end on a non-prime digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ending digits",
+      "derivationTrace": "Strategy: a cut is valid only after a non-prime digit",
+      "inputExample": "{\"s\":\"2325\",\"k\":2,\"min_length\":1}",
+      "description": "Cut points depend on the last digit of each piece, so the prime-end rule decides which splits are legal.",
+      "testCriteria": "Only cut positions after a non-prime digit appear in the table.",
+      "patterns": [
+        "cut-validity",
+        "dp-table"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One piece must cover the whole string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single piece",
+      "derivationTrace": "Requirement: k can be one",
+      "inputExample": "{\"s\":\"2357\",\"k\":1,\"min_length\":1}",
+      "description": "The whole string must both start with a prime and end on a non-prime, which the last digit blocks.",
+      "testCriteria": "The result reflects the start and end rule for the entire string.",
+      "patterns": [
+        "single-piece-check"
+      ]
+    },
+    {
+      "id": "req-boundary",
+      "title": "Length exactly at the minimum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length boundary",
+      "derivationTrace": "Requirement: a piece of exactly min_length is allowed",
+      "inputExample": "{\"s\":\"2353\",\"k\":2,\"min_length\":2}",
+      "description": "Both pieces sit exactly on the minimum length, so an off-by-one in the length check would change the result.",
+      "testCriteria": "The table accepts the boundary length.",
+      "patterns": [
+        "length-constraint",
+        "off-by-one"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem763",
+  "number": "763",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cut at the furthest last occurrence",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Repeat",
+    "Distinct",
+    "Extension"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: one letter makes one part",
+      "inputExample": "\"a\"",
+      "description": "A single character is its own part.",
+      "testCriteria": "The result is [1].",
+      "patterns": [
+        "greedy-partition"
+      ]
+    },
+    {
+      "id": "req-repeat-run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat",
+      "derivationTrace": "Requirement: repeated letters must stay in one part",
+      "inputExample": "\"aaa\"",
+      "description": "All occurrences of the letter sit in one segment.",
+      "testCriteria": "The result is [3].",
+      "patterns": [
+        "greedy-partition"
+      ]
+    },
+    {
+      "id": "str-main-distinct",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct",
+      "derivationTrace": "Strategy: each letter that occurs once can close its own part immediately",
+      "inputExample": "\"abc\"",
+      "description": "Every letter has its last index at its own position.",
+      "testCriteria": "The result has three parts of size 1.",
+      "patterns": [
+        "greedy-partition"
+      ]
+    },
+    {
+      "id": "str-main-extension",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extension",
+      "derivationTrace": "Strategy: a later letter can extend the current part beyond the first apparent cut",
+      "inputExample": "\"abacbdcef\"",
+      "description": "The letter a reaches further than its first cut, so the window must keep growing.",
+      "testCriteria": "The parts reflect extending the window until every letter inside it is complete.",
+      "patterns": [
+        "greedy-partition",
+        "last-index"
+      ]
+    }
+  ]
+}

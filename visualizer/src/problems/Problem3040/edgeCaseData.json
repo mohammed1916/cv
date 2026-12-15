@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3040",
+  "number": "3040",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Memoized interval search for each of three scores",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum Length",
+    "Three Score Candidates",
+    "Ends Pair",
+    "Repeated Values",
+    "Score Mismatch"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "Exactly two numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Length",
+      "derivationTrace": "Requirement: the smallest array allows one operation",
+      "inputExample": "[3,4]",
+      "description": "One removal from the front is the only possibility.",
+      "testCriteria": "The solver must return one.",
+      "patterns": [
+        "memoized-interval",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-three-scores",
+      "title": "The first operation chooses one of three scores",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Three Score Candidates",
+      "derivationTrace": "Strategy: the best total must start from one of three target sums",
+      "inputExample": "[1,2,3,4,3,2,1]",
+      "description": "The front, back and end-to-end pairs each suggest a different score.",
+      "testCriteria": "The solver must try each candidate score and keep the best.",
+      "patterns": [
+        "memoized-interval",
+        "target-enumeration"
+      ]
+    },
+    {
+      "id": "str-ends",
+      "title": "Removal from the two ends only",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ends Pair",
+      "derivationTrace": "Strategy: a pair made from the two ends uses the interval shrink on both sides",
+      "inputExample": "[2,8,5,5,8,2]",
+      "description": "The matching score comes from the two ends.",
+      "testCriteria": "The solver must consider the end-pair removal branch.",
+      "patterns": [
+        "memoized-interval",
+        "two-ends"
+      ]
+    },
+    {
+      "id": "str-repeated",
+      "title": "Repeated values make every pair match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Values",
+      "derivationTrace": "Strategy: equal values share one score, so the memo table fills quickly",
+      "inputExample": "[4,4,4,4,4]",
+      "description": "Every adjacent pair sums to the same value.",
+      "testCriteria": "The solver must count the maximum number of removals for the shared score.",
+      "patterns": [
+        "memoized-interval",
+        "repeated-values"
+      ]
+    },
+    {
+      "id": "str-mismatch",
+      "title": "Candidate scores that match only partly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Score Mismatch",
+      "derivationTrace": "Strategy: a candidate that fits only one end gives a short run",
+      "inputExample": "[1,20,3,18,5]",
+      "description": "The three candidate scores fit different pairs, so most branches stop early.",
+      "testCriteria": "The solver must report the best of the candidates rather than the first.",
+      "patterns": [
+        "memoized-interval",
+        "target-enumeration"
+      ]
+    }
+  ]
+}

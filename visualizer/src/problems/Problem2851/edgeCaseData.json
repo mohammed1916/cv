@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2851",
+  "number": "2851",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rotation class counting with a two-state recurrence",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same start",
+    "No rotation",
+    "Periodic",
+    "Shortest",
+    "Long run"
+  ],
+  "cases": [
+    {
+      "id": "req-same-start",
+      "title": "Start already equals target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same start",
+      "derivationTrace": "Requirement: a sequence must actually change the string, so the same string with one operation needs the right count",
+      "inputExample": "{\"s\":\"abcd\",\"t\":\"abcd\",\"k\":1}",
+      "description": "The string already matches the target but one operation is forced. The count of ways to end on the target must reflect that.",
+      "testCriteria": "Checks that the ways-to-target recurrence starts from one when s equals t.",
+      "patterns": [
+        "two-state-recurrence"
+      ]
+    },
+    {
+      "id": "req-no-rotation",
+      "title": "Target is not a rotation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No rotation",
+      "derivationTrace": "Requirement: if t is not any rotation of s, the count of rotations is zero and no sequence can succeed",
+      "inputExample": "{\"s\":\"abcab\",\"t\":\"zzzzz\",\"k\":3}",
+      "description": "Lengths match but letters differ, so no operation sequence reaches the target.",
+      "testCriteria": "Expects zero.",
+      "patterns": [
+        "rotation-count"
+      ]
+    },
+    {
+      "id": "str-periodic",
+      "title": "Periodic string has several matching rotations",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Periodic",
+      "derivationTrace": "Strategy: a periodic string matches its target at more than one rotation, so p exceeds one and the recurrence must count each",
+      "inputExample": "{\"s\":\"abab\",\"t\":\"abab\",\"k\":2}",
+      "description": "Two different shifts give the same string. The count of rotations that reach the target is larger than one.",
+      "testCriteria": "Checks that p counts every rotation that matches, not just the first.",
+      "patterns": [
+        "rotation-count",
+        "two-state-recurrence"
+      ]
+    },
+    {
+      "id": "str-shortest",
+      "title": "Length two with a single swap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shortest",
+      "derivationTrace": "Strategy: with n equal to two, the rotation set is tiny, so the recurrence is checked by hand",
+      "inputExample": "{\"s\":\"ab\",\"t\":\"ba\",\"k\":1}",
+      "description": "Only one shift turns the pair into its partner, so a single operation should succeed exactly once.",
+      "testCriteria": "Checks the smallest length, where n minus one is one.",
+      "patterns": [
+        "rotation-count"
+      ]
+    },
+    {
+      "id": "str-long-run",
+      "title": "Longest allowed sequence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long run",
+      "derivationTrace": "Strategy: repeated multiplication by n minus one can overflow without a modulus, so a long k tests the modular step",
+      "inputExample": "{\"s\":\"abcdef\",\"t\":\"defabc\",\"k\":8}",
+      "description": "Eight operations on a six-letter string exercise the repeated update for the total number of sequences.",
+      "testCriteria": "Checks that the modular update keeps the value in range.",
+      "patterns": [
+        "two-state-recurrence",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

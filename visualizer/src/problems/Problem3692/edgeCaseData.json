@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3692",
+  "number": "3692",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group letters by count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Ties",
+    "Frequency"
+  ],
+  "cases": [
+    {
+      "id": "one",
+      "title": "A single letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the shortest string still forms one frequency group",
+      "inputExample": "\"a\"",
+      "description": "One letter with one count is the only group, so it must be returned.",
+      "testCriteria": "The answer is that letter.",
+      "patterns": [
+        "frequency-groups"
+      ]
+    },
+    {
+      "id": "tie",
+      "title": "Equal group sizes break toward the larger frequency",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when two groups have the same size, the larger frequency must win",
+      "inputExample": "\"aabbcd\"",
+      "description": "Two letters appear twice and two letters appear once, so both groups have size two and the frequency-two group must win the tie.",
+      "testCriteria": "The trace handles the tie branch and returns the letters sorted.",
+      "patterns": [
+        "frequency-groups"
+      ]
+    },
+    {
+      "id": "wide",
+      "title": "A larger group beats a higher frequency",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Frequency",
+      "derivationTrace": "Strategy: group size is compared before the frequency value",
+      "inputExample": "\"aaabbbcc\"",
+      "description": "Frequency three has two letters and frequency two has one, so the group of size two wins over the higher singleton.",
+      "testCriteria": "The solver returns the two letters with frequency three.",
+      "patterns": [
+        "frequency-groups"
+      ]
+    }
+  ]
+}

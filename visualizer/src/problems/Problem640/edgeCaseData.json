@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem640",
+  "number": "640",
+  "approaches": [
+    { "id": "main", "name": "Collect coefficients", "isMain": true }
+  ],
+  "tags": ["No Solution", "Infinite Solutions", "Signs", "Both Sides"],
+  "cases": [
+    {
+      "id": "req-no-solution",
+      "title": "Matching x terms with different constants",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Solution",
+      "derivationTrace": "Requirement: when the x coefficients cancel but the constants differ, the equation has no root",
+      "inputExample": "\"x+2=x+5\"",
+      "description": "The x terms cancel on both sides, leaving 2 equal to 5, which is never true.",
+      "testCriteria": "The solver must report that no solution exists.",
+      "patterns": ["linear-equation", "impossible-state"]
+    },
+    {
+      "id": "req-infinite-solutions",
+      "title": "Identical sides hold for every x",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Infinite Solutions",
+      "derivationTrace": "Requirement: when both the coefficient and the constant cancel, any x satisfies the equation",
+      "inputExample": "\"2x=2x\"",
+      "description": "Both sides are the same expression, so every value of x works.",
+      "testCriteria": "The solver must report infinitely many solutions.",
+      "patterns": ["linear-equation", "degenerate-case"]
+    },
+    {
+      "id": "strategy-negative-coefficient",
+      "title": "A negative leading x flips the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Signs",
+      "derivationTrace": "Strategy: moving everything to one side keeps the sign of the x coefficient, so the division must keep it too",
+      "inputExample": "\"-x=-3\"",
+      "description": "The coefficient of x is negative and the constant is negative. Dividing both by the coefficient must give a positive answer.",
+      "testCriteria": "The answer is x = 3.",
+      "patterns": ["linear-equation", "sign-handling"]
+    },
+    {
+      "id": "strategy-x-on-both-sides",
+      "title": "Terms on both sides combine before solving",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both Sides",
+      "derivationTrace": "Strategy: each side is reduced to a coefficient and a constant, then the right side is subtracted from the left",
+      "inputExample": "\"3x-4+2=x+x+7\"",
+      "description": "The left side has three x and a constant of minus two. The right side has two x and a constant of seven. The x terms and constants must be subtracted across the equals sign.",
+      "testCriteria": "The answer is x = 9.",
+      "patterns": ["linear-equation", "collect-terms"]
+    }
+  ]
+}

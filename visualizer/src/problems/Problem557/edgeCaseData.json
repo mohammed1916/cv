@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem557",
+  "number": "557",
+  "approaches": [
+    { "id": "main", "name": "Split, reverse, join", "isMain": true }
+  ],
+  "tags": ["Single word", "Spaces kept", "Punctuation", "Word length"],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "One word reverses in place",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: a sentence can be one word with no separator",
+      "inputExample": "a",
+      "description": "A single letter reversed is itself, and the join must not add a separator.",
+      "testCriteria": "The output is the same single letter, with no added spaces.",
+      "patterns": ["string-reverse", "split-join"]
+    },
+    {
+      "id": "req-spaces",
+      "title": "Spaces stay where they were",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Spaces kept",
+      "derivationTrace": "Requirement: only the letters inside each word change, so the separators keep their positions",
+      "inputExample": "ab c",
+      "description": "Three words with two separators tests that the join uses the same count of spaces.",
+      "testCriteria": "The output has the same length and the same number of spaces, with each word reversed.",
+      "patterns": ["string-reverse", "split-join"]
+    },
+    {
+      "id": "req-punctuation",
+      "title": "Symbols move with their word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Punctuation",
+      "derivationTrace": "Requirement: every character of a word is reversed, not only the letters",
+      "inputExample": "a1 b2!",
+      "description": "Digits and exclamation marks are part of their word, so they are reversed with it.",
+      "testCriteria": "The output must place the punctuation at the front of each reversed word.",
+      "patterns": ["string-reverse", "split-join"]
+    },
+    {
+      "id": "strat-main-lengths",
+      "title": "Words of different lengths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Word length",
+      "derivationTrace": "Strategy: each piece from the split is reversed on its own, whatever its length",
+      "inputExample": "ab cdef gh",
+      "description": "Mixed word lengths check that the reversal of one word does not leak into the next one.",
+      "testCriteria": "Each word must be reversed using its own boundaries, so the lengths of the words in the output match the input.",
+      "patterns": ["string-reverse", "split-join"]
+    }
+  ]
+}

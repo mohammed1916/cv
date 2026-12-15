@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem944",
+  "number": "944",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Column-wise adjacent order check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorted columns",
+    "Single row",
+    "Equal letters"
+  ],
+  "cases": [
+    {
+      "id": "str-descent",
+      "title": "One descending row pair removes a column",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal letters",
+      "derivationTrace": "A single descending adjacent pair in a column proves it must be deleted.",
+      "inputExample": "[\"ca\",\"bb\",\"ac\"]",
+      "description": "Highlights the failing pair in a column.",
+      "testCriteria": "Count of deletions matches the columns with a descent.",
+      "patterns": [
+        "column-check",
+        "adjacent-pairs"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "One row means every column is sorted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "With one row there are no adjacent pairs to compare.",
+      "inputExample": "[\"zyx\"]",
+      "description": "Confirms the count is zero.",
+      "testCriteria": "Result is zero.",
+      "patterns": [
+        "column-check"
+      ]
+    },
+    {
+      "id": "req-sorted",
+      "title": "All sorted columns need no deletion",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted columns",
+      "derivationTrace": "Every column is non-decreasing from top to bottom.",
+      "inputExample": "[\"abc\",\"bce\",\"cef\"]",
+      "description": "Checks the visual keeps every column.",
+      "testCriteria": "Result is zero.",
+      "patterns": [
+        "column-check"
+      ]
+    }
+  ]
+}

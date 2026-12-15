@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3918",
+  "number": "3918",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reverse digits, take the range, and trial-division prime sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Digit reversal",
+    "Trailing zeros",
+    "Single digit",
+    "Range order",
+    "Upper bound"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "Single digit reverses to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: single digit reverses to itself",
+      "inputExample": "{\"n\":7}",
+      "description": "The reverse equals the number, so the range is a single value and the answer depends only on whether that value is prime.",
+      "testCriteria": "The range must collapse to one value in the trace.",
+      "patterns": [
+        "digit-reversal",
+        "degenerate-range"
+      ]
+    },
+    {
+      "id": "strat-trailing-zero",
+      "title": "Trailing zero disappears when reversed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trailing zeros",
+      "derivationTrace": "Strategy: trailing zero disappears when reversed",
+      "inputExample": "{\"n\":30}",
+      "description": "Reversing drops the leading zero, so the reverse is smaller and the range runs from the reversed value up to the original.",
+      "testCriteria": "The range endpoints must be ordered correctly after the reversal.",
+      "patterns": [
+        "digit-reversal",
+        "range-order"
+      ]
+    },
+    {
+      "id": "strat-reverse-larger",
+      "title": "Reverse is the upper bound",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range order",
+      "derivationTrace": "Strategy: reverse is the upper bound",
+      "inputExample": "{\"n\":13}",
+      "description": "The reversed number is larger, so the lower bound comes from the original and the upper bound from the reversed value.",
+      "testCriteria": "The trace must set low and high from the min and max of the two values.",
+      "patterns": [
+        "range-order"
+      ]
+    },
+    {
+      "id": "req-one-has-no-primes",
+      "title": "Range with no primes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: range with no primes",
+      "inputExample": "{\"n\":1}",
+      "description": "The range covers only one, which is not prime, so the sum is zero.",
+      "testCriteria": "The trace must scan one value and add nothing.",
+      "patterns": [
+        "no-prime-range"
+      ]
+    },
+    {
+      "id": "req-upper-bound",
+      "title": "Largest allowed input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper bound",
+      "derivationTrace": "Requirement: largest allowed input",
+      "inputExample": "{\"n\":1000}",
+      "description": "The reverse of a number ending in zeros drops those zeros, giving a very small partner, so the range spans nearly the whole limit.",
+      "testCriteria": "The trace must cover the full range without exceeding the input limit.",
+      "patterns": [
+        "prime-sieve-scale",
+        "range-order"
+      ]
+    }
+  ]
+}

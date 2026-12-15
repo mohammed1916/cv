@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3010",
+  "number": "3010",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fix first value then two smallest",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Minimum",
+    "Fixed first"
+  ],
+  "cases": [
+    {
+      "id": "tie-values",
+      "title": "Equal candidates for the two picks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when later values tie, the chosen starts are any two of the tied positions, and the total does not change",
+      "inputExample": "[9,4,4,4]",
+      "description": "Three equal values after the first compete for two slots.",
+      "testCriteria": "The total must equal the first value plus the two smallest later values, regardless of which tied position is chosen.",
+      "patterns": [
+        "two-smallest",
+        "tie-breaking"
+      ]
+    },
+    {
+      "id": "big-first",
+      "title": "Large first value cannot be avoided",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fixed first",
+      "derivationTrace": "Strategy: the first element is always paid, so a large first value must not be dropped from the total",
+      "inputExample": "[50,1,50]",
+      "description": "The first position is fixed in the cost, even when it is the largest number.",
+      "testCriteria": "The solver must add the first value even though the greedy choice would otherwise prefer smaller values.",
+      "patterns": [
+        "fixed-first-element",
+        "two-smallest"
+      ]
+    },
+    {
+      "id": "minimal-length",
+      "title": "Exactly three values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: three subarrays need three values, one per subarray",
+      "inputExample": "[1,2,3]",
+      "description": "With the shortest allowed array, every value is forced into its own subarray.",
+      "testCriteria": "The result must show all three values used with no choice left.",
+      "patterns": [
+        "boundary-length",
+        "fixed-first-element"
+      ]
+    }
+  ]
+}

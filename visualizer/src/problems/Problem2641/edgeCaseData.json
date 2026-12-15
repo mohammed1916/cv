@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2641",
+  "number": "2641",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Level totals minus sibling groups",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Shared parent",
+    "Null gaps"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the root has no cousins, so its replacement is the empty sum",
+      "inputExample": "{\"root\":[5]}",
+      "description": "A tree with only the root.",
+      "testCriteria": "The root must become the value required for no cousins, shown in one step.",
+      "patterns": [
+        "single-node-tree"
+      ]
+    },
+    {
+      "id": "req-shared",
+      "title": "Children of the root share a group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared parent",
+      "derivationTrace": "Requirement: siblings with one parent form one group that is removed from the level total",
+      "inputExample": "{\"root\":[1,2,3]}",
+      "description": "Two children under the same parent and nothing deeper.",
+      "testCriteria": "Both children must be grouped under the root and get the level total minus their own group.",
+      "patterns": [
+        "sibling-group",
+        "level-total"
+      ]
+    },
+    {
+      "id": "req-null-gaps",
+      "title": "Nulls leave gaps that change the level",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null gaps",
+      "derivationTrace": "Requirement: null slots mean missing children, so a level can have fewer nodes than the one above doubled",
+      "inputExample": "{\"root\":[1,2,3,4,null,null,5]}",
+      "description": "A tree where one node has a child and its sibling has only a right child, with null slots between them.",
+      "testCriteria": "The level-two nodes must be grouped by their actual parents, not by slot position.",
+      "patterns": [
+        "null-slots",
+        "level-order-decoding"
+      ]
+    },
+    {
+      "id": "strategy-shared-parent",
+      "title": "Cousins across different parents",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared parent",
+      "derivationTrace": "Strategy: the level total is compared against the group of each node, so cousins under different parents keep their values",
+      "inputExample": "{\"root\":[7,3,4,null,null,6,8]}",
+      "description": "Two sibling pairs on one level under different parents.",
+      "testCriteria": "Each node must use its own sibling group, and the visual must show the total of the level and the group removed.",
+      "patterns": [
+        "cousin-groups",
+        "parent-grouping"
+      ]
+    }
+  ]
+}

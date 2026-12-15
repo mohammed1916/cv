@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2125",
+  "number": "2125",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count across consecutive nonempty rows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty row between",
+    "All empty",
+    "Single row",
+    "Adjacent rows"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Empty row does not break the chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty row between",
+      "derivationTrace": "Requirement: an empty row between two active rows must not stop beams from being counted across it",
+      "inputExample": "[\"11\",\"00\",\"11\"]",
+      "description": "An empty row between two active rows must not stop beams from being counted across it.",
+      "testCriteria": "The total must be four, counted between the two non-empty rows.",
+      "patterns": [
+        "consecutive-nonempty"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "No devices anywhere",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All empty",
+      "derivationTrace": "Requirement: with no devices, no pair of rows can contribute a beam",
+      "inputExample": "[\"000\",\"000\"]",
+      "description": "With no devices, no pair of rows can contribute a beam.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "consecutive-nonempty"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Only one row has devices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: a single active row has no earlier row to pair with",
+      "inputExample": "[\"101\"]",
+      "description": "A single active row has no earlier row to pair with.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "consecutive-nonempty"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Three active rows in sequence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent rows",
+      "derivationTrace": "Strategy: the main approach multiply device counts for each pair of rows",
+      "inputExample": "[\"1\",\"1\",\"1\"]",
+      "description": "The main approach multiplies each adjacent pair of device counts, so each pair must be counted once.",
+      "testCriteria": "The trace must show two pairs, each contributing one beam.",
+      "patterns": [
+        "consecutive-nonempty",
+        "pair-product"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem779",
+  "number": "779",
+  "approaches": [
+    { "id": "main", "name": "Trace to parent and flip on second child", "isMain": true }
+  ],
+  "tags": ["Base Row", "Last Position", "Second Child Flip", "Deep Row"],
+  "cases": [
+    {
+      "id": "req-base",
+      "title": "The first row has one symbol",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base Row",
+      "derivationTrace": "Requirement: row one is the single symbol 0",
+      "inputExample": "{\"n\":1,\"k\":1}",
+      "description": "There is no parent to follow, so the answer is the base symbol.",
+      "testCriteria": "The solver must return 0 without recursing.",
+      "patterns": ["recursive-parent", "base-case"]
+    },
+    {
+      "id": "req-last",
+      "title": "The last position of a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last Position",
+      "derivationTrace": "Requirement: k can be as large as 2 to the power n minus 1, the final position of row n",
+      "inputExample": "{\"n\":4,\"k\":8}",
+      "description": "The final position's parent is the last cell of the row above, and its position is a second child.",
+      "testCriteria": "The solver must correctly follow the chain of parents to the top row.",
+      "patterns": ["recursive-parent", "parity-flip"]
+    },
+    {
+      "id": "strat-second",
+      "title": "A second child flips the parent symbol",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Second Child Flip",
+      "derivationTrace": "Strategy: each row is built from the row above, where 0 gives 01 and 1 gives 10, so the position's parity decides whether to flip",
+      "inputExample": "{\"n\":4,\"k\":5}",
+      "description": "Position 5 of row 4 is a first child whose parent is position 3 of row 3, so the answer depends on that parent's symbol and on whether the child is first or second.",
+      "testCriteria": "The solver must return the symbol produced by the parent-plus-flip rule, checked against the row-by-row construction.",
+      "patterns": ["recursive-parent", "parity-flip"]
+    },
+    {
+      "id": "strat-deep",
+      "title": "A deep row with many parent steps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep Row",
+      "derivationTrace": "Strategy: the recursion depth equals n, so each level halves k at most once",
+      "inputExample": "{\"n\":10,\"k\":300}",
+      "description": "Walking up ten rows halves the position each time, so the recursion is short but exercises several flips.",
+      "testCriteria": "The solver must finish within n recursive steps and return a single symbol.",
+      "patterns": ["recursive-parent", "logarithmic-depth"]
+    }
+  ]
+}

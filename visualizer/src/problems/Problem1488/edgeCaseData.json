@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1488",
+  "number": "1488",
+  "approaches": [
+    { "id": "main", "name": "Sorted dry days with binary search", "isMain": true }
+  ],
+  "tags": ["Dry days", "Impossible", "Single rain", "Earliest dry day"],
+  "cases": [
+    {
+      "id": "req-only-dry-days",
+      "title": "Days with no rain need no lake to be dried",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dry days",
+      "derivationTrace": "Requirement: every dry day gets a value, and with no rain at all any choice is valid",
+      "inputExample": "{\"rains\":[0,0]}",
+      "description": "Two dry days and no rain. No flood can happen, so the plan is valid and each dry day takes the default value.",
+      "testCriteria": "The output is [1, 1].",
+      "patterns": ["dry-day-assignment", "no-flood"]
+    },
+    {
+      "id": "req-no-dry-day-between",
+      "title": "Two rains on one lake with no dry day between them is impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: a lake that rains again must have been dried on a dry day after its previous rain; if none exists the plan fails",
+      "inputExample": "{\"rains\":[1,1]}",
+      "description": "Lake one rains on two consecutive days, and there is no dry day between them to drain it. The plan must fail.",
+      "testCriteria": "The output is an empty list.",
+      "patterns": ["dry-day-assignment", "impossible-plan"]
+    },
+    {
+      "id": "req-single-rain",
+      "title": "A single rain day is marked and needs no dry day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single rain",
+      "derivationTrace": "Requirement: a rain day gets the marker -1 in the output, and a lake that rains once never needs drying",
+      "inputExample": "{\"rains\":[3]}",
+      "description": "The only day has rain on lake three. Nothing floods, and the rain day is reported with the marker.",
+      "testCriteria": "The output is [-1].",
+      "patterns": ["dry-day-assignment", "rain-marker"]
+    },
+    {
+      "id": "strat-earliest-dry",
+      "title": "A lake takes the first dry day after its last rain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Earliest dry day",
+      "derivationTrace": "Strategy: for each rain, binary search the sorted dry days for the earliest one after the lake's previous rain",
+      "inputExample": "{\"rains\":[1,0,2,0,1]}",
+      "description": "Lake one rains on day zero and again on day four, so one dry day in between must be used for it. Lake two never floods again. Choosing the earliest available dry day keeps the later one free.",
+      "testCriteria": "The output is [-1, 1, -1, 1, -1], where day one is assigned to lake one.",
+      "patterns": ["dry-day-assignment", "binary-search-next"]
+    }
+  ]
+}

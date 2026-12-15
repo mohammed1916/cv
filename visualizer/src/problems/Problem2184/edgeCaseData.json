@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2184",
+  "number": "2184",
+  "approaches": [
+    { "id": "main", "name": "Row bitmasks with seam-compatibility transitions", "isMain": true }
+  ],
+  "tags": ["Single Row", "Full-Width Brick", "Forced Seam", "Compatible Rows"],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One row has no seam constraint",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: the height can be one, so no adjacent row exists to conflict with",
+      "inputExample": "{\"height\":1,\"width\":4,\"bricks\":[1,2]}",
+      "description": "Only one row is built, so every arrangement of the bricks is allowed and the count is the number of row patterns.",
+      "testCriteria": "The solver must count the single-row arrangements and the trace must show no seam comparison.",
+      "patterns": ["row-bitmask", "no-transition"]
+    },
+    {
+      "id": "req-full-width",
+      "title": "A full-width brick has no seams",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full-Width Brick",
+      "derivationTrace": "Requirement: when a brick spans the whole width, the row has no interior seam, so any stacking is valid",
+      "inputExample": "{\"height\":3,\"width\":5,\"bricks\":[5]}",
+      "description": "Every row is one full brick with no seams, so no two rows can conflict.",
+      "testCriteria": "The solver must report one way and the trace must show no seam positions recorded.",
+      "patterns": ["row-bitmask", "no-seams"]
+    },
+    {
+      "id": "strat-forced-seam",
+      "title": "Narrow bricks force seams in every row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forced Seam",
+      "derivationTrace": "Strategy: with only width-one bricks every interior position is a seam, so consecutive rows always clash",
+      "inputExample": "{\"height\":2,\"width\":3,\"bricks\":[1]}",
+      "description": "Every row has seams at the same interior positions, so two stacked rows always share a seam.",
+      "testCriteria": "The solver must report zero walls and the trace must show a seam conflict between the two rows.",
+      "patterns": ["row-bitmask", "seam-conflict"]
+    },
+    {
+      "id": "strat-compatible-rows",
+      "title": "Some row pairs share no seam",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Compatible Rows",
+      "derivationTrace": "Strategy: the transition count uses the seam sets of each pair of consecutive rows, so only compatible pairs carry the DP forward",
+      "inputExample": "{\"height\":2,\"width\":4,\"bricks\":[1,2]}",
+      "description": "Some row patterns have seams at different positions, so only those pairs contribute to the total.",
+      "testCriteria": "The trace must list the seam sets of the two rows and show the transition counted only when they do not overlap.",
+      "patterns": ["row-bitmask", "transition-count"]
+    }
+  ]
+}

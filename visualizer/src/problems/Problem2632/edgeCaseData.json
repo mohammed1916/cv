@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2632",
+  "number": "2632",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Collect arguments until the count is reached",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overshoot",
+    "Empty calls",
+    "Zero result",
+    "Stop after fire"
+  ],
+  "cases": [
+    {
+      "id": "req-overshoot",
+      "title": "One call can overshoot the arity",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overshoot",
+      "derivationTrace": "Requirement: the function fires as soon as the collected count reaches arity, even inside a call with extra arguments",
+      "inputExample": "{\"arity\":3,\"calls\":[[1,2],[3,4],[5]]}",
+      "description": "The arity is reached partway through a call that brings more arguments than needed.",
+      "testCriteria": "The collected list must include every argument from the firing call, and fn must run only once.",
+      "patterns": [
+        "arity-threshold",
+        "overshoot"
+      ]
+    },
+    {
+      "id": "req-empty-calls",
+      "title": "Empty calls only wait",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty calls",
+      "derivationTrace": "Requirement: calling with no arguments adds nothing and must not fire early",
+      "inputExample": "{\"arity\":2,\"calls\":[[],[7],[]]}",
+      "description": "Empty calls surround a single real argument.",
+      "testCriteria": "The empty calls must show a wait state; the function must not fire until the count reaches arity.",
+      "patterns": [
+        "empty-argument-call",
+        "wait-state"
+      ]
+    },
+    {
+      "id": "req-zero-result",
+      "title": "A zero sum still counts as fired",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero result",
+      "derivationTrace": "Requirement: the done check must not confuse a real zero with the not-yet-fired marker",
+      "inputExample": "{\"arity\":1,\"calls\":[[0]]}",
+      "description": "The only value collected is zero and the arity is one.",
+      "testCriteria": "The visual must show the function firing with result zero, not staying in a wait state.",
+      "patterns": [
+        "falsy-result",
+        "sentinel-value"
+      ]
+    },
+    {
+      "id": "strategy-stop",
+      "title": "Later calls are ignored after firing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stop after fire",
+      "derivationTrace": "Strategy: the loop stops as soon as the result is set, so calls after the firing call are never read",
+      "inputExample": "{\"arity\":2,\"calls\":[[1],[1],[2]]}",
+      "description": "A third call exists but the second call already reaches the arity.",
+      "testCriteria": "The trace must end at the firing call and must not collect the third list.",
+      "patterns": [
+        "early-exit",
+        "closure-state"
+      ]
+    }
+  ]
+}

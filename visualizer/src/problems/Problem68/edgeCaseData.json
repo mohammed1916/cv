@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem68",
+  "number": "68",
+  "approaches": [
+    { "id": "main", "name": "Greedy packing, then justify each line", "isMain": true }
+  ],
+  "tags": ["Single Word Line", "Last Line", "Uneven Gaps"],
+  "cases": [
+    {
+      "id": "req-word-fills-width",
+      "title": "A word exactly as wide as the line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Word Line",
+      "derivationTrace": "Requirement: a word can be as long as maxWidth, which leaves no room for anything else on its line",
+      "inputExample": "{\"words\": [\"alpha\", \"b\", \"gamma\"], \"maxWidth\": 5}",
+      "description": "The first word fills the line, so the next word starts a new line. A one-word line is left-justified and padded on the right.",
+      "testCriteria": "Each word sits on its own line, and no line is wider than 5 characters.",
+      "patterns": ["greedy-packing", "single-word-line"]
+    },
+    {
+      "id": "req-last-line",
+      "title": "The last line is left-justified",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last Line",
+      "derivationTrace": "Requirement: the final line is left-justified even when it has several words",
+      "inputExample": "{\"words\": [\"aa\", \"bb\", \"cc\"], \"maxWidth\": 10}",
+      "description": "All three words fit on one line, which is also the last line, so the spare spaces go on the right rather than into the gaps.",
+      "testCriteria": "The single line has single spaces between words and pads the right side to width 10.",
+      "patterns": ["greedy-packing", "last-line-left"]
+    },
+    {
+      "id": "strat-uneven-gaps",
+      "title": "Spare spaces go to the leftmost gaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uneven Gaps",
+      "derivationTrace": "After greedy packing, the spare spaces are split across gaps, and any remainder goes to the leftmost gaps",
+      "inputExample": "{\"words\": [\"a\", \"bb\", \"c\", \"dd\", \"ee\"], \"maxWidth\": 10}",
+      "description": "The first line holds four words with three gaps and one spare space. That space must go to the leftmost gap, and the second line is the last line, so it is left-justified.",
+      "testCriteria": "The first line is exactly 10 characters with the extra space in the leftmost gap, and the last line is left-justified.",
+      "patterns": ["greedy-packing", "gap-distribution", "last-line-left"]
+    }
+  ]
+}

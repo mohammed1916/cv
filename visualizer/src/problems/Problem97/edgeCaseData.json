@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem97",
+  "number": "97",
+  "approaches": [
+    { "id": "reachability-2d", "name": "2D reachability DP", "isMain": true }
+  ],
+  "tags": ["Length check", "Empty input", "Two routes", "Mismatch"],
+  "cases": [
+    {
+      "id": "req-length-mismatch",
+      "title": "The lengths must add up",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length check",
+      "derivationTrace": "Requirement: s3 must use exactly the letters of s1 and s2, so len(s1) + len(s2) must equal len(s3)",
+      "inputExample": "{\"s1\": \"ab\", \"s2\": \"c\", \"s3\": \"abcd\"}",
+      "description": "The lengths differ by one, so no interleaving can exist and no table is needed.",
+      "testCriteria": "The answer is false, and the solver returns before it fills any cell.",
+      "patterns": ["length-check", "early-return"]
+    },
+    {
+      "id": "req-empty-first",
+      "title": "One string is empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty input",
+      "derivationTrace": "Requirement: s1 may be empty, in which case s3 must equal s2 exactly",
+      "inputExample": "{\"s1\": \"\", \"s2\": \"xy\", \"s3\": \"xy\"}",
+      "description": "With s1 empty only the first row of the table is used.",
+      "testCriteria": "The answer depends only on whether s2 equals s3, and the column loop does not run.",
+      "patterns": ["empty-input", "single-row-table"]
+    },
+    {
+      "id": "strat-two-routes",
+      "title": "A cell reached two ways",
+      "origin": "strategy",
+      "approach": "reachability-2d",
+      "tag": "Two routes",
+      "derivationTrace": "Strategy: a cell can be reached from above and from the left when both letters match, so both routes must be checked",
+      "inputExample": "{\"s1\": \"ab\", \"s2\": \"ab\", \"s3\": \"aabb\"}",
+      "description": "Several cells here have both neighbours matching the same letter, so the OR of the two routes matters.",
+      "testCriteria": "A cell is true when either route works, even if the other route is false.",
+      "patterns": ["two-route-reachability", "2d-dp"]
+    },
+    {
+      "id": "req-first-letter-blocks",
+      "title": "The first letter blocks every route",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mismatch",
+      "derivationTrace": "Requirement: the first letter of s3 must come from the first letter of s1 or s2",
+      "inputExample": "{\"s1\": \"xy\", \"s2\": \"z\", \"s3\": \"yxz\"}",
+      "description": "The first letters x and z do not match the first letter y of s3, so every path fails at the start.",
+      "testCriteria": "The answer is false, and no later cell is reported as true.",
+      "patterns": ["mismatch-start", "2d-dp"]
+    }
+  ]
+}

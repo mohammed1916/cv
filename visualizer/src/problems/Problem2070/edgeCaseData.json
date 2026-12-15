@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2070",
+  "number": "2070",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Price sweep with original query order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Budget Ties",
+    "Original Order",
+    "Empty Answer",
+    "Inclusive Budget"
+  ],
+  "cases": [
+    {
+      "id": "req-no-affordable",
+      "title": "Every budget is below every price",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Answer",
+      "derivationTrace": "Requirement: a budget may be smaller than all items",
+      "inputExample": "{\"items\":[[7,4],[9,6]],\"queries\":[3,6]}",
+      "description": "When nothing is affordable, the answer for that budget is the neutral value of zero.",
+      "testCriteria": "Both answers must be zero, because no item has a price at or below either budget.",
+      "patterns": [
+        "empty-prefix",
+        "sorted-sweep"
+      ]
+    },
+    {
+      "id": "str-inclusive",
+      "title": "A budget equal to a price includes that item",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Inclusive Budget",
+      "derivationTrace": "Strategy: the sweep adds items with price less than or equal to the query",
+      "inputExample": "{\"items\":[[5,3],[8,9]],\"queries\":[5,8,4]}",
+      "description": "The boundary price must be admitted at exactly its own budget value.",
+      "testCriteria": "The budget 5 includes the item priced 5, the budget 8 includes both items, and 4 includes none.",
+      "patterns": [
+        "sorted-sweep",
+        "boundary-inclusive"
+      ]
+    },
+    {
+      "id": "str-duplicate-price",
+      "title": "Equal prices keep only the best beauty",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Budget Ties",
+      "derivationTrace": "Strategy: several items at one price must update the running maximum",
+      "inputExample": "{\"items\":[[6,2],[6,10],[6,4]],\"queries\":[6]}",
+      "description": "Items with the same price arrive in arbitrary order, so the running maximum must not depend on that order.",
+      "testCriteria": "The answer for budget 6 must be the greatest beauty among the three equal-priced items.",
+      "patterns": [
+        "running-maximum",
+        "sorted-sweep"
+      ]
+    },
+    {
+      "id": "str-original-order",
+      "title": "Answers return in query order, not sorted order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Original Order",
+      "derivationTrace": "Strategy: queries are sorted, then answers are written back by original index",
+      "inputExample": "{\"items\":[[2,1],[4,7]],\"queries\":[10,1,3]}",
+      "description": "Sorting the budgets must not reorder the answers the caller receives.",
+      "testCriteria": "The answers must align with the input order 10, 1, 3, giving the values for those exact budgets.",
+      "patterns": [
+        "original-index",
+        "sorted-sweep"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1206",
+  "number": "1206",
+  "approaches": [
+    { "id": "main", "name": "Layered linked list", "isMain": true }
+  ],
+  "tags": ["Empty Search", "Duplicate Add", "Erase Missing", "Lane Shrink"],
+  "cases": [
+    {
+      "id": "req-empty-search",
+      "title": "Searching an empty skiplist finds nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Search",
+      "derivationTrace": "Requirement: a fresh skiplist has no values, so every search returns false and erase is a no-op",
+      "inputExample": "{\"operations\":[\"search\",\"erase\"],\"args\":[5,5]}",
+      "description": "The top lane is empty and the search must fall through to the bottom without error.",
+      "testCriteria": "The search result is false and the erase changes nothing.",
+      "patterns": ["skiplist-search", "empty-structure"]
+    },
+    {
+      "id": "req-duplicate-add",
+      "title": "Two copies need two erases",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate Add",
+      "derivationTrace": "Requirement: the skiplist stores a multiset, so erase removes one copy and a value may still be found afterwards",
+      "inputExample": "{\"operations\":[\"add\",\"add\",\"search\",\"erase\",\"search\"],\"args\":[7,7,7,7,7]}",
+      "description": "After two adds, one erase still leaves a copy, so the second search remains true.",
+      "testCriteria": "The first search is true, and the search after one erase is still true.",
+      "patterns": ["skiplist-search", "duplicate-values"]
+    },
+    {
+      "id": "req-erase-missing",
+      "title": "Erasing a missing value does nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Erase Missing",
+      "derivationTrace": "Requirement: erasing a value that is not present returns without changing the list",
+      "inputExample": "{\"operations\":[\"add\",\"erase\",\"erase\",\"search\"],\"args\":[3,3,3,3]}",
+      "description": "The second erase has no copy to remove. The final search must not find a ghost value.",
+      "testCriteria": "The final search returns false, and no lane is left pointing at a removed node.",
+      "patterns": ["skiplist-erase", "missing-value"]
+    },
+    {
+      "id": "strat-lane-shrink",
+      "title": "Erasing the tall values shrinks the top lanes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lane Shrink",
+      "derivationTrace": "Strategy: after removing nodes from the top lanes, the highest lane may become empty, so the level must drop down",
+      "inputExample": "{\"operations\":[\"add\",\"add\",\"add\",\"add\",\"add\",\"erase\",\"erase\",\"erase\",\"erase\",\"search\"],\"args\":[10,20,30,40,50,10,20,30,40,50]}",
+      "description": "Five values are added, four are erased, and the last one remains. The lanes should shrink to match what is left.",
+      "testCriteria": "The final search for 50 returns true, and the trace shows the top lane emptied after the erases.",
+      "patterns": ["skiplist-erase", "level-shrink"]
+    }
+  ]
+}

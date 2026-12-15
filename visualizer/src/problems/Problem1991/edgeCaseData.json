@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1991",
+  "number": "1991",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Total sum with running left sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prefix Sum",
+    "Single Element",
+    "Leftmost",
+    "Negatives"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "Single element array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: with one value both sides are empty, so both sums are zero",
+      "inputExample": "[7]",
+      "description": "The only index has no elements on either side.",
+      "testCriteria": "Index 0 is the answer because both side sums are zero.",
+      "patterns": [
+        "prefix-sum",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "req-no-balance",
+      "title": "No index balances the sides",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leftmost",
+      "derivationTrace": "Requirement: when no index has equal sides the answer is -1",
+      "inputExample": "[1,2,3]",
+      "description": "Positive values that grow to the right never balance.",
+      "testCriteria": "The answer is -1 and the visual shows every comparison failing.",
+      "patterns": [
+        "prefix-sum",
+        "no-solution-sentinel"
+      ]
+    },
+    {
+      "id": "req-negative-values",
+      "title": "Negative values create a balance point",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: values can be negative, so the left sum can move up and down",
+      "inputExample": "[4,-1,3,-2,4,1]",
+      "description": "Negative numbers mean the running sum is not monotone, so the balance can appear in the middle.",
+      "testCriteria": "The solver must not stop early just because the left sum decreased.",
+      "patterns": [
+        "prefix-sum",
+        "signed-running-sum"
+      ]
+    },
+    {
+      "id": "main-leftmost-wins",
+      "title": "Several balance points, leftmost wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leftmost",
+      "derivationTrace": "Strategy: the scan returns the first equal pair, so repeated balances must not overwrite the answer",
+      "inputExample": "[1,0,1,0,1,0,1]",
+      "description": "More than one index balances the sides, which tests the early return.",
+      "testCriteria": "The answer must be the first balanced index, not a later one.",
+      "patterns": [
+        "prefix-sum",
+        "first-match"
+      ]
+    }
+  ]
+}

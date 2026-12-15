@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3937",
+  "number": "3937",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Residue cost table for each pair of residues",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Equal Values",
+    "Large Values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Only one value with a large k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: nums can have length 1 while k can be 12",
+      "inputExample": "{\"nums\":[5],\"k\":12}",
+      "description": "With one value, the residue pair choice still matters because the value must take a residue distinct from another index.",
+      "testCriteria": "The answer must follow the cost table for one element.",
+      "patterns": [
+        "residue-cost-table"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Values",
+      "derivationTrace": "Requirement: repeated values give equal gaps",
+      "inputExample": "{\"nums\":[10,10,10],\"k\":2}",
+      "description": "Equal values give the same gap for every index, so the answer depends only on parity counts.",
+      "testCriteria": "The solver must handle identical gaps across indices.",
+      "patterns": [
+        "residue-cost-table"
+      ]
+    },
+    {
+      "id": "str-large",
+      "title": "Large values with a small modulus",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Values",
+      "derivationTrace": "Strategy: gaps are computed from values up to 1e9",
+      "inputExample": "{\"nums\":[1000000000,1,999999999],\"k\":3}",
+      "description": "Gaps to the nearest residue class must be computed correctly for very large values.",
+      "testCriteria": "The solver must compute gaps without overflow or wrong modular distance.",
+      "patterns": [
+        "residue-cost-table",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

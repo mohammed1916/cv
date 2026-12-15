@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3717",
+  "number": "3717",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dynamic programming over reachable values by cost",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single item",
+    "Already beautiful",
+    "Raise chain",
+    "Values only grow"
+  ],
+  "cases": [
+    {
+      "id": "single-item",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single item",
+      "derivationTrace": "Requirement: a list of one element has no later element to fix",
+      "inputExample": "[7]",
+      "description": "With no pair to check, no operation is needed.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "edge-single-item"
+      ]
+    },
+    {
+      "id": "already-beautiful",
+      "title": "Each value is already a multiple of the previous one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already beautiful",
+      "derivationTrace": "Strategy: a reachable value set keeps the cost of zero for each element that already works",
+      "inputExample": "[2,4,8]",
+      "description": "Each element is a multiple of the one before it, so the cheapest chain costs nothing.",
+      "testCriteria": "The solver must return zero without raising any element.",
+      "patterns": [
+        "dp-reachable-values",
+        "prefix-chain"
+      ]
+    },
+    {
+      "id": "raise-chain",
+      "title": "Several values must be raised to fit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Raise chain",
+      "derivationTrace": "Strategy: raise each later value to the cheapest multiple of the previous chain value",
+      "inputExample": "[3,5,7]",
+      "description": "No later value divides evenly into the earlier one without a raise, so the reachable set has to carry several candidate costs.",
+      "testCriteria": "The solver must choose a cheapest chain with at least one raise.",
+      "patterns": [
+        "dp-reachable-values",
+        "cost-accumulation"
+      ]
+    },
+    {
+      "id": "values-only-grow",
+      "title": "A large value followed by a small one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Values only grow",
+      "derivationTrace": "Requirement: operations only increase a value, so a small later value must climb to fit a large earlier one",
+      "inputExample": "[20,1]",
+      "description": "The second element must become a multiple of 20 by increasing, so the cost is the gap that must be climbed.",
+      "testCriteria": "The answer must equal the climb from 1 up to a valid multiple, not a decrease.",
+      "patterns": [
+        "dp-reachable-values",
+        "increase-only"
+      ]
+    }
+  ]
+}

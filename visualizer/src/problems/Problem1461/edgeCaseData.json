@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1461",
+  "number": "1461",
+  "approaches": [
+    { "id": "main", "name": "Sliding window into a set", "isMain": true }
+  ],
+  "tags": ["Too short", "Both bits", "Missing code", "Repeated windows"],
+  "cases": [
+    {
+      "id": "req-too-short",
+      "title": "Too few windows to contain every code",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too short",
+      "derivationTrace": "Requirement: there must be at least 2^k windows of length k, or the answer is false immediately",
+      "inputExample": "{\"s\":\"0110\",\"k\":2}",
+      "description": "Four codes of length two are needed, but the string has only three windows, so the answer is false before any scan.",
+      "testCriteria": "The output is false.",
+      "patterns": ["substring-window", "early-exit"]
+    },
+    {
+      "id": "req-both-bits",
+      "title": "Length one needs both bit values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Both bits",
+      "derivationTrace": "Requirement: with k equal to one, the string must contain both a zero and a one",
+      "inputExample": "{\"s\":\"0011\",\"k\":1}",
+      "description": "Both symbols appear, so the length-one codes are complete.",
+      "testCriteria": "The output is true.",
+      "patterns": ["substring-window"]
+    },
+    {
+      "id": "req-missing-code",
+      "title": "Enough windows but one code never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing code",
+      "derivationTrace": "Requirement: every one of the 2^k codes must appear as a substring, not only the right count of windows",
+      "inputExample": "{\"s\":\"00110011\",\"k\":3}",
+      "description": "There are six windows, which is fewer than the eight codes needed, and several codes never appear. The answer must be false.",
+      "testCriteria": "The output is false.",
+      "patterns": ["substring-window", "set-coverage"]
+    },
+    {
+      "id": "strat-repeated-windows",
+      "title": "Repeated windows do not add to the count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated windows",
+      "derivationTrace": "Strategy: the set stores distinct windows, so the scan must compare set size, not the number of windows seen",
+      "inputExample": "{\"s\":\"0000\",\"k\":2}",
+      "description": "Three windows are all the same code. The set size stays at one, so it must not be treated as complete.",
+      "testCriteria": "The output is false.",
+      "patterns": ["set-coverage", "substring-window"]
+    }
+  ]
+}

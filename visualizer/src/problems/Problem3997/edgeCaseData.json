@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3997",
+  "number": "3997",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bottom-up subtree maxima",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Child larger",
+    "Ties",
+    "Complete tree"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A single node is dominant",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "The lone node is its own subtree maximum",
+      "inputExample": "[4]",
+      "description": "The only node always equals its own subtree maximum.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "leaf-only"
+      ]
+    },
+    {
+      "id": "req-child-larger",
+      "title": "A child larger than its parent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Child larger",
+      "derivationTrace": "The root is not dominant because its left child is larger",
+      "inputExample": "[1,2]",
+      "description": "The parent is not dominant, but the larger leaf is.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "child-max"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal values everywhere",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Equal values make every node dominant",
+      "inputExample": "[5,5,5]",
+      "description": "A tie with the subtree maximum still counts as dominant.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "ties"
+      ]
+    },
+    {
+      "id": "str-complete-tree",
+      "title": "A complete level-order tree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Complete tree",
+      "derivationTrace": "The bottom-up pass needs each subtree maximum before its parent",
+      "inputExample": "[7,2,9,1,8,3,4]",
+      "description": "The main approach computes maxima from the leaves upward on a complete tree.",
+      "testCriteria": "The count must match the number of nodes equal to their subtree maximum.",
+      "patterns": [
+        "bottom-up-dp",
+        "subtree-max"
+      ]
+    }
+  ]
+}

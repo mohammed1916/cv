@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem958",
+  "number": "958",
+  "approaches": [
+    { "id": "main", "name": "Level order with a null flag", "isMain": true }
+  ],
+  "tags": ["Single node", "Gap", "Last level", "Missing right"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A lone root is complete",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a tree with one node has every level full up to the root, so it is complete",
+      "inputExample": "[7]",
+      "description": "There is only one position in the tree and it is filled.",
+      "testCriteria": "The solver must return true.",
+      "patterns": ["bfs-level-order", "base-case"]
+    },
+    {
+      "id": "req-gap",
+      "title": "A real node after a missing child",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap",
+      "derivationTrace": "Requirement: once a missing child appears in level order, no real node may follow it",
+      "inputExample": "[1,null,2]",
+      "description": "The root has no left child but has a right child. The right child sits after a gap, so the tree is not complete.",
+      "testCriteria": "The solver must return false.",
+      "patterns": ["bfs-level-order", "null-sentinel"]
+    },
+    {
+      "id": "req-last-level-filled-left",
+      "title": "A partly filled last level filled from the left",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last level",
+      "derivationTrace": "Requirement: the last level may be partly filled, but its nodes must sit as far left as possible",
+      "inputExample": "[5,3,8,1,2]",
+      "description": "The bottom level has two nodes under the left node of the middle level, and nothing to their right is needed. Every position before them is filled.",
+      "testCriteria": "The solver must return true, because the missing positions are all on the right of the last level.",
+      "patterns": ["bfs-level-order", "complete-tree-check"]
+    },
+    {
+      "id": "strat-main-null-first",
+      "title": "A null seen before a real node",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing right",
+      "derivationTrace": "Strategy: after the first null is dequeued, any real node dequeued later means the tree is not complete",
+      "inputExample": "[2,1,null,null,3]",
+      "description": "The node 1 has no left child and a right child 3 deeper down. The queue reaches a null before 3, so the flag must reject the tree.",
+      "testCriteria": "The solver must return false, and the trace must show the null flag set before the real node is dequeued.",
+      "patterns": ["bfs-level-order", "null-sentinel"]
+    }
+  ]
+}

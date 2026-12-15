@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem105",
+  "number": "105",
+  "approaches": [
+    { "id": "recursive-split", "name": "Recursive split on the root", "isMain": true }
+  ],
+  "tags": ["Single node", "One-sided", "Split point", "Values"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "One value rebuilds one node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: each traversal may hold a single value",
+      "inputExample": "{\"preorder\": [9], \"inorder\": [9]}",
+      "description": "The root is the only value, and both child slices are empty.",
+      "testCriteria": "The result is one node with no children.",
+      "patterns": ["single-node", "empty-slice"]
+    },
+    {
+      "id": "req-left-chain",
+      "title": "Every node has only a left child",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One-sided",
+      "derivationTrace": "Requirement: a tree may be a single left path, where the inorder split puts everything on one side",
+      "inputExample": "{\"preorder\": [3, 2, 1], \"inorder\": [1, 2, 3]}",
+      "description": "The root is last in inorder, so the right slice is empty at every level.",
+      "testCriteria": "Each node's right child is empty, and the left chain matches both traversals.",
+      "patterns": ["one-sided-tree", "empty-slice"]
+    },
+    {
+      "id": "strat-split-point",
+      "title": "Slice both arrays at the same root",
+      "origin": "strategy",
+      "approach": "recursive-split",
+      "tag": "Split point",
+      "derivationTrace": "Strategy: the left preorder slice has the same length as the inorder values before the root, so both must be cut at the same place",
+      "inputExample": "{\"preorder\": [4, 2, 1, 3, 6, 5], \"inorder\": [1, 2, 3, 4, 5, 6]}",
+      "description": "The root 4 has three values on its left and two on its right, so the preorder slices must split as 3 and 2.",
+      "testCriteria": "The left subtree uses exactly the preorder values after the root that belong to the left inorder side, and the same holds for the right.",
+      "patterns": ["recursive-split", "split-point"]
+    },
+    {
+      "id": "req-signed-values",
+      "title": "Zero and negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Values",
+      "derivationTrace": "Requirement: values are integers, so zero and negatives must be located the same way as positive values",
+      "inputExample": "{\"preorder\": [0, -1, 1], \"inorder\": [-1, 0, 1]}",
+      "description": "A lookup that treats 0 as missing would fail to find the root here.",
+      "testCriteria": "The root 0 is found at its inorder position and the rebuilt tree matches both traversals.",
+      "patterns": ["value-lookup", "recursive-split"]
+    }
+  ]
+}

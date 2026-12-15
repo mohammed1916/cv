@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3046",
+  "number": "3046",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count each value and reject any value seen more than twice",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum Length",
+    "Triple Value",
+    "All Distinct",
+    "Paired Values"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "Smallest even length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Length",
+      "derivationTrace": "Requirement: two numbers is the smallest allowed input",
+      "inputExample": "[1,1]",
+      "description": "A value appears twice, so one copy goes in each half.",
+      "testCriteria": "The solver must return true.",
+      "patterns": [
+        "counting-check",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-triple",
+      "title": "A value appears three times",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Triple Value",
+      "derivationTrace": "Strategy: a count above two fails at once",
+      "inputExample": "[1,1,1,2]",
+      "description": "Three copies cannot fit in two distinct halves.",
+      "testCriteria": "The solver must return false.",
+      "patterns": [
+        "counting-check",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "str-distinct",
+      "title": "All values distinct",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Distinct",
+      "derivationTrace": "Strategy: every count is one, so the check passes",
+      "inputExample": "[1,2,3,4,5,6]",
+      "description": "No value repeats, so each half can take any split.",
+      "testCriteria": "The solver must return true.",
+      "patterns": [
+        "counting-check"
+      ]
+    },
+    {
+      "id": "str-paired",
+      "title": "Every value appears exactly twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Paired Values",
+      "derivationTrace": "Strategy: a pair of copies splits evenly",
+      "inputExample": "[6,6,5,5,4,4,3,3]",
+      "description": "Each value has one copy for each half.",
+      "testCriteria": "The solver must return true.",
+      "patterns": [
+        "counting-check",
+        "pairing"
+      ]
+    }
+  ]
+}

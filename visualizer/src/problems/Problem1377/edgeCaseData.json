@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1377",
+  "number": "1377",
+  "approaches": [
+    { "id": "bfs-split", "name": "Breadth-first probability split", "isMain": true }
+  ],
+  "tags": ["Start Vertex", "Too Early", "Stays On Leaf", "Even Split"],
+  "cases": [
+    {
+      "id": "req-start-vertex",
+      "title": "Target is the start at time zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start Vertex",
+      "derivationTrace": "Requirement: at time zero the frog is at vertex 1 with probability one, so the target value is one only when it is vertex 1",
+      "inputExample": "{\"n\":3,\"t\":0,\"target\":1,\"edges\":[[1,2],[1,3]]}",
+      "description": "The depth and time match at the very first vertex, so the probability is kept with no splitting.",
+      "testCriteria": "The answer is the full starting probability, because no split has happened yet.",
+      "patterns": ["tree-probability", "depth-time-check"]
+    },
+    {
+      "id": "req-too-early",
+      "title": "Target is deeper than the time allows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too Early",
+      "derivationTrace": "Requirement: the frog cannot reach a vertex before its depth in the tree, so a deeper target at time zero has probability zero",
+      "inputExample": "{\"n\":3,\"t\":0,\"target\":2,\"edges\":[[1,2],[1,3]]}",
+      "description": "Vertex 2 is one step from the start but the time is zero, so the frog has not moved yet.",
+      "testCriteria": "The answer is zero, since the target is not reached in time.",
+      "patterns": ["tree-probability", "depth-time-check"]
+    },
+    {
+      "id": "req-stays-on-leaf",
+      "title": "A leaf keeps the frog after it arrives",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stays On Leaf",
+      "derivationTrace": "Requirement: once the frog is on a vertex with no unvisited children, it cannot move, so the probability holds until time t",
+      "inputExample": "{\"n\":3,\"t\":2,\"target\":2,\"edges\":[[1,2],[1,3]]}",
+      "description": "Vertex 2 is a leaf reached at time one. The frog stays there for the rest of the time, so the probability must not drop to zero.",
+      "testCriteria": "The answer keeps the probability the frog had when it arrived at the leaf, unchanged until time t.",
+      "patterns": ["tree-probability", "leaf-stay"]
+    },
+    {
+      "id": "str-even-split",
+      "title": "Three children share the probability equally",
+      "origin": "strategy",
+      "approach": "bfs-split",
+      "tag": "Even Split",
+      "derivationTrace": "Strategy: each vertex divides its probability by the number of unvisited children before queueing them",
+      "inputExample": "{\"n\":4,\"t\":1,\"target\":2,\"edges\":[[1,2],[1,3],[1,4]]}",
+      "description": "The root has three children, so each child receives one third of the probability. The split must use the count of unvisited children, not the total degree.",
+      "testCriteria": "The answer is the root probability divided by the number of unvisited children of the root, taken from the solver.",
+      "patterns": ["tree-probability", "even-split"]
+    }
+  ]
+}

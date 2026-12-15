@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3302",
+  "number": "3302",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Precomputed bounds, then greedy earliest picks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Impossible",
+    "One change",
+    "Exact match"
+  ],
+  "cases": [
+    {
+      "id": "req-impossible",
+      "title": "A letter of word2 is absent from word1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Without that letter there is no valid index set, so the answer is empty",
+      "inputExample": "{\"word1\":\"abc\",\"word2\":\"ad\"}",
+      "description": "Tests the empty-result branch before any greedy picks.",
+      "testCriteria": "The solver signals that no valid index sequence exists.",
+      "patterns": [
+        "bounds-precompute",
+        "impossible-empty"
+      ]
+    },
+    {
+      "id": "strat-one-change",
+      "title": "A single allowed change moves a pick",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One change",
+      "derivationTrace": "The greedy must know when spending the one change is the earliest valid choice",
+      "inputExample": "{\"word1\":\"abcb\",\"word2\":\"abd\"}",
+      "description": "The last letter of word2 only matches after one mismatch is allowed.",
+      "testCriteria": "The returned indices are increasing and use at most one mismatch.",
+      "patterns": [
+        "bounds-precompute",
+        "greedy-earliest"
+      ]
+    },
+    {
+      "id": "strat-exact-only",
+      "title": "The pattern matches exactly with no change needed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact match",
+      "derivationTrace": "When exact matches are possible, the greedy should not waste the change",
+      "inputExample": "{\"word1\":\"ababab\",\"word2\":\"bab\"}",
+      "description": "Exact matches exist early, so spending the change would be a wrong choice.",
+      "testCriteria": "The indices are the earliest exact matches.",
+      "patterns": [
+        "bounds-precompute",
+        "greedy-earliest"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3190",
+  "number": "3190",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Each number pays one move unless already divisible by three",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Remainder",
+    "Already Divisible",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-divisible",
+      "title": "Every value already divisible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Divisible",
+      "derivationTrace": "Requirement: a value that is already a multiple of three needs no change",
+      "inputExample": "[3,6,9,30]",
+      "description": "Each value has remainder zero, so the total cost must stay at zero.",
+      "testCriteria": "The solver must return no operations for an all-multiple input.",
+      "patterns": [
+        "modular-classification",
+        "per-element-cost"
+      ]
+    },
+    {
+      "id": "req-remainder-two",
+      "title": "Values one short of a multiple",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Remainder",
+      "derivationTrace": "Requirement: a value with remainder two is one step from the next multiple, and so is a value with remainder one",
+      "inputExample": "[2,5,8,11]",
+      "description": "Every entry has a nonzero remainder, so each one should cost exactly one step.",
+      "testCriteria": "The answer must count each nonzero remainder once rather than adding the remainder size.",
+      "patterns": [
+        "modular-classification",
+        "per-element-cost"
+      ]
+    },
+    {
+      "id": "strat-count-nonzero",
+      "title": "Mixed remainders counted one by one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: classify each number by remainder and add one per number that is not a multiple",
+      "inputExample": "[7,9,10,12,1]",
+      "description": "The input mixes multiples with non-multiples, so the test checks that the greedy per-element count skips the right ones.",
+      "testCriteria": "The answer must count only the entries whose remainder is nonzero.",
+      "patterns": [
+        "greedy-choice",
+        "modular-classification"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "Single value at the lower limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Remainder",
+      "derivationTrace": "Requirement: the shortest array has one element, and one is not a multiple of three",
+      "inputExample": "[1]",
+      "description": "A single non-multiple still costs one step.",
+      "testCriteria": "The solver must handle a one-element array.",
+      "patterns": [
+        "boundary-index"
+      ]
+    }
+  ]
+}

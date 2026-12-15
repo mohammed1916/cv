@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3630",
+  "number": "3630",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reachable state set over three bins",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Empty bin",
+    "Bit overlap",
+    "Repeated values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value goes into one bin",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: with one value, two bins stay empty",
+      "inputExample": "[5]",
+      "description": "A single value must land in one of the three bins and the other two stay empty.",
+      "testCriteria": "The answer must treat the empty bins as contributing nothing, not as zero-valued AND terms.",
+      "patterns": [
+        "state-set"
+      ]
+    },
+    {
+      "id": "strat-empty-b",
+      "title": "Bin B stays empty",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty bin",
+      "derivationTrace": "Strategy: the state uses -1 for an empty B so that an empty AND is not confused with a value",
+      "inputExample": "[1,2]",
+      "description": "Values are at least 1, so a real AND can never be zero here; the empty marker must still be handled.",
+      "testCriteria": "The solver must keep an empty B distinct from any real AND value while building states.",
+      "patterns": [
+        "state-set",
+        "sentinel-state"
+      ]
+    },
+    {
+      "id": "strat-bit-overlap",
+      "title": "AND of several values drops bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bit overlap",
+      "derivationTrace": "Strategy: placing more values into B keeps only shared bits",
+      "inputExample": "[6,3,5]",
+      "description": "Adding values into B shrinks the AND quickly, so the choice between bins is a real trade-off.",
+      "testCriteria": "The reported best total must reflect the reduced AND when B receives several values.",
+      "patterns": [
+        "bitmask-dp",
+        "state-set"
+      ]
+    },
+    {
+      "id": "req-repeats",
+      "title": "Equal values in every position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated values",
+      "derivationTrace": "Requirement: repeated values can produce identical states that should merge",
+      "inputExample": "[4,4,4,4]",
+      "description": "Duplicate states should collapse, so the state count does not grow with the number of equal values.",
+      "testCriteria": "The state count shown must stay small, and the final total must be correct.",
+      "patterns": [
+        "state-set",
+        "state-dedup"
+      ]
+    }
+  ]
+}

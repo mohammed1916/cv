@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3537",
+  "number": "3537",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive quadrant fill",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Base case",
+    "Quadrant order",
+    "Size"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-size",
+      "title": "Smallest size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base case",
+      "derivationTrace": "Requirement: n can be zero, which gives a one-cell grid",
+      "inputExample": "{\"n\":0}",
+      "description": "The whole grid is one cell.",
+      "testCriteria": "The grid has one value.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-one-level",
+      "title": "One split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Requirement: n equal one gives a two-by-two grid",
+      "inputExample": "{\"n\":1}",
+      "description": "The grid splits once into four single cells.",
+      "testCriteria": "Each quadrant receives one value in order.",
+      "patterns": [
+        "split-once"
+      ]
+    },
+    {
+      "id": "strat-quadrant-order",
+      "title": "Quadrant order matters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Quadrant order",
+      "derivationTrace": "Quadrants receive blocks in a fixed order, so the offsets must follow the recursion",
+      "inputExample": "{\"n\":2}",
+      "description": "Each block size is the square of the half-size, so offsets must be exact.",
+      "testCriteria": "The four quadrants are filled without overlap.",
+      "patterns": [
+        "recursive-quadrants",
+        "block-offsets"
+      ]
+    },
+    {
+      "id": "strat-largest-shown",
+      "title": "Largest shown grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Size",
+      "derivationTrace": "Deep recursion repeats the same rule at every level",
+      "inputExample": "{\"n\":4}",
+      "description": "The recursion reaches many small squares, which tests whether each level uses the right offset.",
+      "testCriteria": "Adjacent blocks differ by the expected block size.",
+      "patterns": [
+        "recursive-quadrants",
+        "deep-recursion"
+      ]
+    }
+  ]
+}

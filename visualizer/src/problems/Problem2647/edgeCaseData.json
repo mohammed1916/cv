@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2647",
+  "number": "2647",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Four-step seed cycle with a sweep until stable",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest",
+    "Small figure",
+    "Cycle",
+    "Limit"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "Single triangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: with n equal to one, the whole figure is one unit triangle",
+      "inputExample": "{\"n\":1}",
+      "description": "The smallest figure.",
+      "testCriteria": "The answer must be the single seed and the trace must show it already red.",
+      "patterns": [
+        "trivial-figure"
+      ]
+    },
+    {
+      "id": "req-small",
+      "title": "Two rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small figure",
+      "derivationTrace": "Requirement: a figure with two rows has the neighbour rule at its boundary",
+      "inputExample": "{\"n\":2}",
+      "description": "The next figure size, where the corner triangles touch fewer neighbours.",
+      "testCriteria": "The seeds must make every triangle turn red and the sweeps must stop once nothing changes.",
+      "patterns": [
+        "boundary-neighbours"
+      ]
+    },
+    {
+      "id": "strategy-cycle",
+      "title": "Four-step cycle of seeds",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: seeds are placed per row in a repeating four-step pattern, then sweeps propagate the red colour",
+      "inputExample": "{\"n\":5}",
+      "description": "A figure tall enough for the cycle to wrap at least once.",
+      "testCriteria": "The visual must show each row seeded by its cycle step and then the sweeps spreading red until stable.",
+      "patterns": [
+        "seed-cycle",
+        "sweep-propagation"
+      ]
+    },
+    {
+      "id": "req-limit",
+      "title": "Largest allowed figure",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit",
+      "derivationTrace": "Requirement: the visualization accepts n up to twelve",
+      "inputExample": "{\"n\":12}",
+      "description": "The largest size the visual accepts.",
+      "testCriteria": "The trace must still finish and the sweeps must stop without changes after the figure is red.",
+      "patterns": [
+        "max-size"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4003",
+  "number": "4003",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra over cell and parity states",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest grid",
+    "Zero penalty",
+    "Penalty pressure",
+    "Alternating turns",
+    "Single row"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest-grid",
+      "title": "Smallest grid with two cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest grid",
+      "derivationTrace": "The start and the end are the only cells, so one move is needed",
+      "inputExample": "{\"m\":1,\"n\":2,\"penalty\":[[0,0]]}",
+      "description": "The smallest allowed grid checks the start and end handling.",
+      "testCriteria": "The answer must match the single-move cost.",
+      "patterns": [
+        "minimum-grid"
+      ]
+    },
+    {
+      "id": "req-zero-penalty",
+      "title": "No penalties at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero penalty",
+      "derivationTrace": "With zero penalties, only the entry costs matter",
+      "inputExample": "{\"m\":2,\"n\":2,\"penalty\":[[0,0],[0,0]]}",
+      "description": "The penalty term disappears, so the answer is just the cheapest route.",
+      "testCriteria": "The answer must match the Dijkstra result with zero penalties.",
+      "patterns": [
+        "no-penalty"
+      ]
+    },
+    {
+      "id": "req-penalty-pressure",
+      "title": "Large penalties on the direct path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Penalty pressure",
+      "derivationTrace": "The large penalties force a route that avoids them",
+      "inputExample": "{\"m\":2,\"n\":3,\"penalty\":[[100000,0,5],[7,100000,1]]}",
+      "description": "Large penalties make the cheap-looking path expensive.",
+      "testCriteria": "The answer must avoid the large penalty cells where possible.",
+      "patterns": [
+        "penalty-avoidance"
+      ]
+    },
+    {
+      "id": "str-alternating",
+      "title": "Alternating penalties on a three by three grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating turns",
+      "derivationTrace": "Breaking the alternating direction rule costs a penalty at each turn",
+      "inputExample": "{\"m\":3,\"n\":3,\"penalty\":[[0,5,0],[5,0,5],[0,5,0]]}",
+      "description": "The parity state records whether the next action should be odd or even, so each switch is priced.",
+      "testCriteria": "The answer must match the Dijkstra result over cell and parity states.",
+      "patterns": [
+        "dijkstra",
+        "parity-state"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "A single row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "A single row has no vertical moves",
+      "inputExample": "{\"m\":1,\"n\":4,\"penalty\":[[3,1,4,1]]}",
+      "description": "With one row, every move is horizontal, which tests the parity rule in a line.",
+      "testCriteria": "The answer must match the one-row Dijkstra result.",
+      "patterns": [
+        "one-dimensional"
+      ]
+    }
+  ]
+}

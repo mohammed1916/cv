@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem463",
+  "number": "463",
+  "approaches": [
+    { "id": "main", "name": "Count sides per land cell", "isMain": true }
+  ],
+  "tags": ["No land", "Single cell", "Line", "Hole"],
+  "cases": [
+    {
+      "id": "req-no-land",
+      "title": "A grid with no land has no perimeter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No land",
+      "derivationTrace": "Requirement: the grid can be all water, so there is no land cell to contribute sides",
+      "inputExample": "[[0,0],[0,0]]",
+      "description": "Every cell is water, so no side is counted.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["grid-neighbour-count"]
+    },
+    {
+      "id": "req-single",
+      "title": "One land cell has four sides",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the smallest island is one cell, and that cell contributes all four sides",
+      "inputExample": "[[1]]",
+      "description": "Nothing is shared with a neighbour, so all four sides count.",
+      "testCriteria": "The answer is 4.",
+      "patterns": ["grid-neighbour-count"]
+    },
+    {
+      "id": "req-line",
+      "title": "Shared edges between neighbours are removed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Line",
+      "derivationTrace": "Requirement: a land neighbour removes the side it shares, so a row of cells loses the interior edges",
+      "inputExample": "[[1,1,1]]",
+      "description": "Three cells in a row have twelve sides in total, and the two shared edges remove four of them.",
+      "testCriteria": "The answer is 8.",
+      "patterns": ["grid-neighbour-count"]
+    },
+    {
+      "id": "str-hole",
+      "title": "A hole inside the island still counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Hole",
+      "derivationTrace": "Strategy: each land cell counts its own sides and subtracts only shared land edges, so an interior water cell adds its boundary to the total",
+      "inputExample": "[[1,1,1],[1,0,1],[1,1,1]]",
+      "description": "The outer ring gives the outer boundary, and the water cell in the middle adds its four edges as part of the perimeter.",
+      "testCriteria": "The answer is 16.",
+      "patterns": ["grid-neighbour-count"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem706",
+  "number": "706",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Chained buckets of key-value pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overwrite",
+    "Missing get",
+    "Same bucket",
+    "Absent remove"
+  ],
+  "cases": [
+    {
+      "id": "strat-overwrite",
+      "title": "A put on an existing key updates in place",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overwrite",
+      "derivationTrace": "Strategy: put on a found key must replace the value, not add a second pair",
+      "inputExample": "[[\"put\",1,10],[\"put\",1,7],[\"get\",1]]",
+      "description": "The second put must change the stored value in the same chain entry.",
+      "testCriteria": "The get must return the newest value.",
+      "patterns": [
+        "hash-buckets",
+        "key-value-update"
+      ]
+    },
+    {
+      "id": "req-missing",
+      "title": "A get on a missing key",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing get",
+      "derivationTrace": "Requirement: the answer for a missing key is -1",
+      "inputExample": "[[\"get\",4],[\"put\",4,2],[\"get\",4]]",
+      "description": "The first get happens before the key exists.",
+      "testCriteria": "The first answer must be -1 and the second must be the stored value.",
+      "patterns": [
+        "hash-buckets",
+        "missing-key"
+      ]
+    },
+    {
+      "id": "strat-same",
+      "title": "Keys in one bucket keep their own values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same bucket",
+      "derivationTrace": "Strategy: chained pairs must be found by key, not by bucket alone",
+      "inputExample": "[[\"put\",1,10],[\"put\",11,20],[\"get\",1],[\"remove\",11],[\"get\",11],[\"get\",1]]",
+      "description": "Keys 1 and 11 share bucket 1, so the chain must be searched by key.",
+      "testCriteria": "The results must be 10, -1 and 10.",
+      "patterns": [
+        "hash-buckets",
+        "chaining"
+      ]
+    },
+    {
+      "id": "req-absent",
+      "title": "Remove on an absent key",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absent remove",
+      "derivationTrace": "Requirement: remove of a missing key must not change the map",
+      "inputExample": "[[\"remove\",9],[\"get\",9]]",
+      "description": "The key was never stored.",
+      "testCriteria": "The get must return -1.",
+      "patterns": [
+        "hash-buckets",
+        "missing-key"
+      ]
+    }
+  ]
+}

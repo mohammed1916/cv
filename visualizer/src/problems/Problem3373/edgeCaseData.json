@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3373",
+  "number": "3373",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-colour parity classes, then the larger bridge class",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity",
+    "Single node",
+    "Bipartite"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node-both",
+      "title": "Single-node trees on both sides",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: both trees may have one node, with no edges at all",
+      "inputExample": "{\"edges1\":[],\"edges2\":[]}",
+      "description": "With no edges each tree has one colour class, so the parity split must still start from node 0.",
+      "testCriteria": "Each tree contributes its one node, and the bridge uses the larger of the two parity classes.",
+      "patterns": [
+        "parity-colouring"
+      ]
+    },
+    {
+      "id": "str-path-parity",
+      "title": "A path alternates colours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: a path splits its nodes into alternating depth parities, so both classes can be uneven by one",
+      "inputExample": "{\"edges1\":[[0,1],[1,2],[2,3],[3,4]],\"edges2\":[[0,1],[1,2]],\"k\":0}",
+      "description": "Consecutive nodes on a path always differ in parity, which the solver uses to count reachable nodes.",
+      "testCriteria": "Node counts per colour class match the path alternation.",
+      "patterns": [
+        "parity-colouring",
+        "bipartite-split"
+      ]
+    },
+    {
+      "id": "req-star-tree",
+      "title": "A star puts most nodes in one class",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bipartite",
+      "derivationTrace": "Requirement: a star has its centre in one class and all leaves in the other",
+      "inputExample": "{\"edges1\":[[0,1],[0,2],[0,3]],\"edges2\":[[0,1],[0,2],[0,3],[0,4]]}",
+      "description": "A star stresses the choice of the larger class for the bridge.",
+      "testCriteria": "The bridge value equals the leaf count of the larger class in tree 2.",
+      "patterns": [
+        "parity-colouring",
+        "bridge-choice"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3906",
+  "number": "3906",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit DP over the route chain",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Range Start",
+    "Chain Order",
+    "Non-decreasing Route"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A range with one number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: when l equals r the count is zero or one",
+      "inputExample": "{\"l\":\"0\",\"r\":\"0\",\"directions\":\"DDDRRR\"}",
+      "description": "The range collapses to one candidate.",
+      "testCriteria": "The count must be the test of that one number, shown in the trace.",
+      "patterns": [
+        "digit-dp",
+        "range-difference"
+      ]
+    },
+    {
+      "id": "req-zero-start",
+      "title": "The range starts at zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range Start",
+      "derivationTrace": "Requirement: the lower bound zero is a valid value and uses the count(l minus one) branch carefully",
+      "inputExample": "{\"l\":\"0\",\"r\":\"999\",\"directions\":\"RDRDRD\"}",
+      "description": "Subtracting one from zero must not break the difference formula.",
+      "testCriteria": "The solver must handle the zero lower bound without a negative count.",
+      "patterns": [
+        "digit-dp",
+        "range-difference"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "Route order defines the chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain Order",
+      "derivationTrace": "Strategy: the route visits cells in a fixed order, so the chain of positions decides which digits must be non-decreasing",
+      "inputExample": "{\"l\":\"1000\",\"r\":\"99999\",\"directions\":\"DRDRDR\"}",
+      "description": "Different direction strings select different digit positions as the chain.",
+      "testCriteria": "The trace must show the seven chain indices for this route and the constraint on them.",
+      "patterns": [
+        "digit-dp",
+        "chain-constraint"
+      ]
+    },
+    {
+      "id": "req-decreasing",
+      "title": "A route that forces a decrease",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Non-decreasing Route",
+      "derivationTrace": "Requirement: the chain digits must never decrease, so a smaller later chain digit must be rejected",
+      "inputExample": "{\"l\":\"0\",\"r\":\"9999999999999999\",\"directions\":\"DDDRRR\"}",
+      "description": "The full 16-digit range includes values that break the chain order.",
+      "testCriteria": "The rejected states must appear in the trace with the skip message.",
+      "patterns": [
+        "digit-dp",
+        "monotone-constraint"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem376",
+  "number": "376",
+  "approaches": [
+    { "id": "main", "name": "Up and down counters", "isMain": true }
+  ],
+  "tags": ["Single", "Flat", "Monotone", "Alternating"],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "A single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the list can hold one number, so there are no differences at all",
+      "inputExample": "[5]",
+      "description": "A subsequence of one element has no differences, but it still counts as a wiggle of length one.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["up-down-counters", "single-element"]
+    },
+    {
+      "id": "req-flat-values",
+      "title": "All values are equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flat",
+      "derivationTrace": "Requirement: zero differences do not count as a rise or a fall",
+      "inputExample": "[7,7,7,7]",
+      "description": "Every difference is zero, so no direction ever begins and the wiggle cannot grow past one element.",
+      "testCriteria": "The answer is 1, not the list length.",
+      "patterns": ["up-down-counters", "zero-difference-skip"]
+    },
+    {
+      "id": "req-monotone-values",
+      "title": "A strictly rising list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Monotone",
+      "derivationTrace": "Requirement: differences must alternate in sign, so a run that never turns cannot grow beyond two",
+      "inputExample": "[1,2,3,4,5]",
+      "description": "All differences are positive, so only the first and the last element can be kept.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["up-down-counters", "monotone-run"]
+    },
+    {
+      "id": "strat-flip-after-plateau",
+      "title": "A flip after a plateau",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: the up and down counters ignore zero differences, so the direction change is compared with the last nonzero step",
+      "inputExample": "[1,5,5,2,8]",
+      "description": "The equal pair 5 and 5 must not reset the direction, and the fall from 5 to 2 is the next real turn.",
+      "testCriteria": "The plateau is skipped, the fall and the rise that follow each extend the wiggle, and the visual marks only the extending indices.",
+      "patterns": ["up-down-counters", "zero-difference-skip"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1371",
+  "number": "1371",
+  "approaches": [
+    { "id": "parity-mask-map", "name": "Parity mask prefix map", "isMain": true }
+  ],
+  "tags": ["No Vowels", "Single Vowel", "Mask Repeats", "Full Reset"],
+  "cases": [
+    {
+      "id": "req-no-vowels",
+      "title": "No vowels at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Vowels",
+      "derivationTrace": "Requirement: with no vowels every count is zero, which is even, so the whole string qualifies",
+      "inputExample": "{\"s\":\"xyzbcd\"}",
+      "description": "The mask never changes, so the answer is the full length. This checks the first-occurrence entry for mask zero is kept.",
+      "testCriteria": "The answer equals the length of the input.",
+      "patterns": ["prefix-parity", "bitmask-state"]
+    },
+    {
+      "id": "req-single-vowel",
+      "title": "A single vowel blocks every substring that includes it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Vowel",
+      "derivationTrace": "Requirement: one vowel flips one bit, so any window containing it has an odd count of that vowel",
+      "inputExample": "{\"s\":\"u\"}",
+      "description": "The only candidate substrings contain the vowel once, which is odd, so no non-empty answer exists.",
+      "testCriteria": "The answer must be the zero-length case, so no non-empty window is reported.",
+      "patterns": ["prefix-parity", "bitmask-state"]
+    },
+    {
+      "id": "str-mask-repeats",
+      "title": "A repeated mask gives the longest window",
+      "origin": "strategy",
+      "approach": "parity-mask-map",
+      "tag": "Mask Repeats",
+      "derivationTrace": "Strategy: the first index for each 5-bit mask is stored, so a later repeat of that mask measures an even-count window",
+      "inputExample": "{\"s\":\"ouiaaeiou\"}",
+      "description": "Several prefix masks repeat in the middle of the string. The longest gap between equal masks is the answer, not the first repeat found.",
+      "testCriteria": "The answer is the distance between the earliest and latest matching prefix masks that give the largest span.",
+      "patterns": ["prefix-parity", "first-occurrence-map"]
+    },
+    {
+      "id": "str-full-reset",
+      "title": "The mask returns to zero after the whole string",
+      "origin": "strategy",
+      "approach": "parity-mask-map",
+      "tag": "Full Reset",
+      "derivationTrace": "Strategy: a mask equal to the starting zero mask at the end means the whole string is a valid window",
+      "inputExample": "{\"s\":\"uuxuu\"}",
+      "description": "Two vowels of the same kind, repeated, return the mask to zero at the end. The zero entry must give the full span, not a shorter one.",
+      "testCriteria": "The answer covers the whole input string.",
+      "patterns": ["prefix-parity", "first-occurrence-map"]
+    }
+  ]
+}

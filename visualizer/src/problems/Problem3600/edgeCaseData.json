@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3600",
+  "number": "3600",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Descending stability candidates checked by Kruskal with upgrades",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Mandatory",
+    "Disconnected",
+    "Doubled strength",
+    "Upgrade budget"
+  ],
+  "cases": [
+    {
+      "id": "req-mandatory-cycle",
+      "title": "Mandatory edges form a cycle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mandatory",
+      "derivationTrace": "Requirement: mandatory edges must be part of the tree, so a cycle among them makes every candidate infeasible",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,5,1],[1,2,5,1],[0,2,5,1]],\"k\":0}",
+      "description": "Three mandatory edges on three nodes always close a loop, so no spanning tree can contain all of them.",
+      "testCriteria": "The check must reject every candidate and the answer must be the infeasible value.",
+      "patterns": [
+        "mandatory-cycle-infeasible"
+      ]
+    },
+    {
+      "id": "req-disconnected",
+      "title": "Too few edges to span the graph",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disconnected",
+      "derivationTrace": "Requirement: a spanning tree needs n minus one edges, so a sparse input cannot connect node 2",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,5,0]],\"k\":1}",
+      "description": "Node 2 has no edge at all, so no candidate can connect the graph.",
+      "testCriteria": "The feasibility check must fail on component count and the visualization must show node 2 left alone.",
+      "patterns": [
+        "connectivity-check"
+      ]
+    },
+    {
+      "id": "strat-upgrade-doubles",
+      "title": "An upgrade doubles the strength for the threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Doubled strength",
+      "derivationTrace": "Strategy: an optional edge with one upgrade behaves as if its strength were doubled",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1,3,0]],\"k\":1}",
+      "description": "Candidate six is reachable only because one upgrade doubles the strength three to six, and the budget allows it.",
+      "testCriteria": "The chosen answer must be the doubled strength and the trace must show one upgrade spent.",
+      "patterns": [
+        "upgrade-doubles-strength"
+      ]
+    },
+    {
+      "id": "strat-zero-budget",
+      "title": "With no upgrades the strength itself is the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Upgrade budget",
+      "derivationTrace": "Strategy: with a budget of zero, only candidates reached by the raw strength remain feasible",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1,3,0]],\"k\":0}",
+      "description": "The same edge that was enough with one upgrade is not enough now, so the answer falls back to the raw strength.",
+      "testCriteria": "The visualization must show the doubled candidate rejected for lack of budget.",
+      "patterns": [
+        "budget-threshold"
+      ]
+    }
+  ]
+}

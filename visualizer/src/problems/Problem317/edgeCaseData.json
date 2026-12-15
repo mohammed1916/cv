@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem317",
+  "number": "317",
+  "approaches": [
+    { "id": "bfs-from-every-building", "name": "BFS from every building", "isMain": true }
+  ],
+  "tags": ["Single Building", "Two Buildings", "Obstacle", "No Valid Cell"],
+  "cases": [
+    {
+      "id": "req-single-building",
+      "title": "One building and one empty cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Building",
+      "derivationTrace": "Requirement: at least one building must exist, and the smallest case has one building and one reachable empty cell",
+      "inputExample": "{\"grid\": [[0, 1]]}",
+      "description": "The only empty cell is one step from the building, so the total distance is one.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["multi-source-bfs"]
+    },
+    {
+      "id": "req-no-valid-cell",
+      "title": "An obstacle can leave no common cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Valid Cell",
+      "derivationTrace": "Requirement: an obstacle can separate buildings, so no empty cell may be reachable from all of them",
+      "inputExample": "{\"grid\": [[1, 2, 0, 1]]}",
+      "description": "The left building is walled off by the obstacle, so no empty cell is reachable from both buildings.",
+      "testCriteria": "The answer is -1.",
+      "patterns": ["obstacle-blocking", "reach-count-filter"]
+    },
+    {
+      "id": "strat-two-buildings",
+      "title": "Both buildings must reach the chosen cell",
+      "origin": "strategy",
+      "approach": "bfs-from-every-building",
+      "tag": "Two Buildings",
+      "derivationTrace": "Strategy: each building's BFS adds to the cell total, and a cell counts only when every building reached it",
+      "inputExample": "{\"grid\": [[1, 0, 0, 1]]}",
+      "description": "Both empty cells are reachable from both buildings, so the choice comes from the total distance alone.",
+      "testCriteria": "The answer is the smaller total of the two empty cells, and both buildings contribute to it.",
+      "patterns": ["multi-source-bfs", "reach-count-filter"]
+    },
+    {
+      "id": "strat-obstacle-detour",
+      "title": "The walk detours around an obstacle",
+      "origin": "strategy",
+      "approach": "bfs-from-every-building",
+      "tag": "Obstacle",
+      "derivationTrace": "Strategy: BFS must go around obstacles, so distances are the shortest detour over empty land",
+      "inputExample": "{\"grid\": [[1, 0, 2, 0], [0, 0, 0, 0], [0, 2, 0, 1]]}",
+      "description": "The direct path from the top-left building is blocked, so the distance must go through the middle row.",
+      "testCriteria": "The distances used for the top-left building are the detoured lengths, not the straight-line counts.",
+      "patterns": ["obstacle-blocking", "multi-source-bfs"]
+    }
+  ]
+}

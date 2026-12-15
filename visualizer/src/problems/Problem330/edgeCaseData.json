@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem330",
+  "number": "330",
+  "approaches": [
+    { "id": "main", "name": "Greedy patching of the first gap", "isMain": true }
+  ],
+  "tags": ["Covered", "Gap at one", "Doubling", "Small target"],
+  "cases": [
+    {
+      "id": "req-covered",
+      "title": "A sorted list that already covers the target needs no patch",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Covered",
+      "derivationTrace": "Requirement: if every value up to n is reachable, the answer is zero",
+      "inputExample": "{\"nums\":[1,2,3],\"n\":6}",
+      "description": "The prefix 1 to 3 covers every sum up to 6, so no extra value is required.",
+      "testCriteria": "The solver returns 0 and records no patch.",
+      "patterns": ["greedy-cover", "prefix-coverage"]
+    },
+    {
+      "id": "req-gap-at-one",
+      "title": "A list that starts too large needs a patch of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap at one",
+      "derivationTrace": "Requirement: the value 1 must be reachable, so if no value is 1 a patch is needed",
+      "inputExample": "{\"nums\":[5],\"n\":3}",
+      "description": "Nothing in the list can make 1, so the first patch has to be 1.",
+      "testCriteria": "The solver adds the patch 1 first, and the covered prefix grows from there.",
+      "patterns": ["greedy-choice", "prefix-coverage"]
+    },
+    {
+      "id": "req-small-target",
+      "title": "A small target can be met by one patch alone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small target",
+      "derivationTrace": "Requirement: only values up to n matter, so a large list value beyond n does not help",
+      "inputExample": "{\"nums\":[10000],\"n\":1}",
+      "description": "The only needed sum is 1, so a single patch of 1 is enough and the large value is ignored.",
+      "testCriteria": "The solver returns 1.",
+      "patterns": ["greedy-choice", "binary-search-answer-bound"]
+    },
+    {
+      "id": "strat-doubling",
+      "title": "Each patch doubles the covered prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Doubling",
+      "derivationTrace": "Strategy: when miss is not in nums, patching miss doubles the prefix, so patches grow by powers of two",
+      "inputExample": "{\"nums\":[2,4],\"n\":20}",
+      "description": "The gaps force a run of patches whose values double, which shows why the count stays small.",
+      "testCriteria": "The solver returns the number of doubling patches, and the trace shows miss doubling after each patch.",
+      "patterns": ["greedy-choice", "doubling-prefix"]
+    }
+  ]
+}

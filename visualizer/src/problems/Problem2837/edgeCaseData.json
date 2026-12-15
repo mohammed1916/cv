@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2837",
+  "number": "2837",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left join rides onto users, then sum distances",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Join",
+    "Null handling",
+    "Aggregation"
+  ],
+  "cases": [
+    {
+      "id": "req-no-rides",
+      "title": "A user with no rides still appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null handling",
+      "derivationTrace": "Requirement: every user row must appear even without a match",
+      "inputExample": "{\"users\":[{\"user_id\":10,\"name\":\"Dana\"}],\"rides\":[]}",
+      "description": "The only user has no rides, so the left join produces a row with no distance, which must show as zero.",
+      "testCriteria": "One row with traveled distance zero.",
+      "patterns": [
+        "left-join",
+        "coalesce-sum"
+      ]
+    },
+    {
+      "id": "s-zero-distance",
+      "title": "Zero-distance rides still count as rides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Aggregation",
+      "derivationTrace": "Strategy: a zero distance is a real match, not a missing one",
+      "inputExample": "{\"users\":[{\"user_id\":2,\"name\":\"Eli\"}],\"rides\":[{\"ride_id\":7,\"user_id\":2,\"distance\":0}]}",
+      "description": "The ride exists but adds nothing, so the sum is zero through a match rather than a missing value.",
+      "testCriteria": "The total is zero and the row still exists.",
+      "patterns": [
+        "left-join",
+        "coalesce-sum"
+      ]
+    },
+    {
+      "id": "s-many-rides",
+      "title": "Several rides for one user are summed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Aggregation",
+      "derivationTrace": "Strategy: group by user before summing so each ride adds into one total",
+      "inputExample": "{\"users\":[{\"user_id\":5,\"name\":\"Fay\"},{\"user_id\":1,\"name\":\"Gus\"}],\"rides\":[{\"ride_id\":1,\"user_id\":5,\"distance\":30},{\"ride_id\":2,\"user_id\":5,\"distance\":12},{\"ride_id\":3,\"user_id\":1,\"distance\":9}]}",
+      "description": "User 5 has two rides that must combine, and the output is ordered by user id rather than by input order.",
+      "testCriteria": "Rows are sorted by user id with the summed totals.",
+      "patterns": [
+        "left-join",
+        "group-aggregate"
+      ]
+    },
+    {
+      "id": "req-unsorted-ids",
+      "title": "User ids arrive out of order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Join",
+      "derivationTrace": "Requirement: the output order is by user id even when input is not",
+      "inputExample": "{\"users\":[{\"user_id\":30,\"name\":\"Hal\"},{\"user_id\":4,\"name\":\"Ivy\"}],\"rides\":[{\"ride_id\":8,\"user_id\":30,\"distance\":15}]}",
+      "description": "The join must keep both users and sort the result, which exposes any reliance on input order.",
+      "testCriteria": "User 4 appears first with zero and user 30 second with 15.",
+      "patterns": [
+        "left-join",
+        "ordering"
+      ]
+    }
+  ]
+}

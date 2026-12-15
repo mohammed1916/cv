@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3956",
+  "number": "3956",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix-sum DP over subarray counts and allowed lengths",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Infeasible",
+    "Length",
+    "Negative"
+  ],
+  "cases": [
+    {
+      "id": "req-infeasible",
+      "title": "Too few positions for the lengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Infeasible",
+      "derivationTrace": "Requirement: m disjoint windows of length at least l may not fit in n positions",
+      "inputExample": "{\"nums\":[1,2,3],\"m\":2,\"l\":2,\"r\":2}",
+      "description": "Two disjoint windows of length two need four positions, but the array has three.",
+      "testCriteria": "The output must show that no valid selection exists, not a silent wrong total.",
+      "patterns": [
+        "infeasible-state",
+        "prefix-sum-dp"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "All values negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: values range down to -20, so a non-empty window can have a negative sum",
+      "inputExample": "{\"nums\":[-4,-1,-6,-2],\"m\":1,\"l\":1,\"r\":4}",
+      "description": "The best single window is the least negative one, and it must still be chosen.",
+      "testCriteria": "The solver must pick a window even when every sum is negative.",
+      "patterns": [
+        "prefix-sum-dp",
+        "max-window"
+      ]
+    },
+    {
+      "id": "str-len",
+      "title": "Length bounds restrict extension",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length",
+      "derivationTrace": "Strategy: each new subarray is tried for every length from l to r ending at the current index",
+      "inputExample": "{\"nums\":[3,-1,4,-2,5],\"m\":2,\"l\":1,\"r\":2}",
+      "description": "Restricting lengths to one or two changes which windows are candidates.",
+      "testCriteria": "Each selected window must have a length within the allowed range.",
+      "patterns": [
+        "prefix-sum-dp",
+        "length-bounds"
+      ]
+    }
+  ]
+}

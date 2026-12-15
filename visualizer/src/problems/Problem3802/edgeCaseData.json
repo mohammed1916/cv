@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3802",
+  "number": "3802",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate the split point",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tight limits",
+    "Single sheet",
+    "Symmetric limits"
+  ],
+  "cases": [
+    {
+      "id": "req-two-sheets",
+      "title": "Two sheets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tight limits",
+      "derivationTrace": "Requirement: the smallest n is 2, so only one split point exists",
+      "inputExample": "{\"n\":2,\"limitA\":1,\"limitB\":1}",
+      "description": "With two sheets the only split gives one sheet per colour.",
+      "testCriteria": "The count must reflect only the orders that respect both limits.",
+      "patterns": [
+        "split-enumeration",
+        "limit-check"
+      ]
+    },
+    {
+      "id": "req-no-fit",
+      "title": "Limits cannot cover n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tight limits",
+      "derivationTrace": "Requirement: the two limits may add up to less than n, so no painting fits",
+      "inputExample": "{\"n\":6,\"limitA\":2,\"limitB\":2}",
+      "description": "Two colours with limit 2 each cannot cover six sheets, so no split can satisfy both limits.",
+      "testCriteria": "The result must be 0.",
+      "patterns": [
+        "split-enumeration",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "req-full-limit",
+      "title": "A limit equal to n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Symmetric limits",
+      "derivationTrace": "Requirement: a limit can be as large as n, so one colour can cover every sheet alone",
+      "inputExample": "{\"n\":5,\"limitA\":5,\"limitB\":5}",
+      "description": "When both limits equal n, every split is allowed in both orders.",
+      "testCriteria": "The solver must count every split point in both colour orders.",
+      "patterns": [
+        "split-enumeration",
+        "limit-check"
+      ]
+    }
+  ]
+}

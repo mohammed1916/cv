@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1758",
+  "number": "1758",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two alternating targets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "String",
+    "Parity"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single bit is already alternating",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: one character matches one of the two targets",
+      "inputExample": "\"0\"",
+      "description": "Zero flips are needed for a length-one string.",
+      "testCriteria": "The result must be zero.",
+      "patterns": "alternating-targets"
+    },
+    {
+      "id": "strat-tie",
+      "title": "Even length ties both targets",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: compare mismatch counts for both start letters",
+      "inputExample": "\"0101\"",
+      "description": "Both start letters produce mismatch counts that sum to the length.",
+      "testCriteria": "The visual must show both counts and the minimum.",
+      "patterns": "alternating-targets"
+    },
+    {
+      "id": "strat-already",
+      "title": "Already alternating string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: one target has zero mismatches",
+      "inputExample": "\"1010\"",
+      "description": "One target matches every position exactly.",
+      "testCriteria": "The result must be zero.",
+      "patterns": "alternating-targets"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4058",
+  "number": "4058",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Alternating prefix with best left end",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Signs",
+    "Rotation",
+    "Prefix"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "Single element has no gain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Signs",
+      "derivationTrace": "Requirement: a one-element segment rotated onto itself leaves the pulse unchanged",
+      "inputExample": "[5]",
+      "description": "The only segment is trivial; the visual should show no positive gain.",
+      "testCriteria": "Answer equals the plain alternating sum.",
+      "patterns": [
+        "alternating-sign",
+        "edge-single"
+      ]
+    },
+    {
+      "id": "str-best-left-end",
+      "title": "Best left end for each right end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rotation",
+      "derivationTrace": "Strategy: the gain depends only on the two ends, so track the best left end while scanning right",
+      "inputExample": "[4,-2,7,-1,3]",
+      "description": "Each right end can reuse the best earlier left end from a running maximum.",
+      "testCriteria": "Visual shows the running best and which left end it came from.",
+      "patterns": [
+        "prefix-sum",
+        "running-best",
+        "two-end-gain"
+      ]
+    },
+    {
+      "id": "req-all-negative",
+      "title": "All negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Signs",
+      "derivationTrace": "Requirement: rotation can still help when every value is negative, so the best gain may be the least harmful move",
+      "inputExample": "[-6,-3,-9,-1]",
+      "description": "The pulse is negative everywhere; the solver must still pick a segment rather than returning zero by default.",
+      "testCriteria": "Answer reflects the best rotation under negative values.",
+      "patterns": [
+        "alternating-sign",
+        "negatives"
+      ]
+    },
+    {
+      "id": "req-large-magnitude",
+      "title": "Large magnitudes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rotation",
+      "derivationTrace": "Requirement: values reach a billion in magnitude, so the gain arithmetic must stay exact",
+      "inputExample": "[1000000000,-1000000000,999999999,-1]",
+      "description": "Large opposite-sign values make the gain as large as possible; the arithmetic should remain exact.",
+      "testCriteria": "Answer uses exact integer gains at these magnitudes.",
+      "patterns": [
+        "prefix-sum",
+        "large-values"
+      ]
+    }
+  ]
+}

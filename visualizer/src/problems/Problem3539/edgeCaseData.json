@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3539",
+  "number": "3539",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit DP over bit positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single copy",
+    "Carry",
+    "Full set"
+  ],
+  "cases": [
+    {
+      "id": "req-single-copy",
+      "title": "One index, one copy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single copy",
+      "derivationTrace": "Requirement: m and k can both be one",
+      "inputExample": "{\"m\":1,\"k\":1,\"nums\":[1]}",
+      "description": "The only sequence uses the single index once.",
+      "testCriteria": "The answer is the product of the one value.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-carry",
+      "title": "Carry into a higher bit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry",
+      "derivationTrace": "Two copies of 1 combine into a carry to the next bit",
+      "inputExample": "{\"m\":3,\"k\":1,\"nums\":[2,5]}",
+      "description": "The carry must move to the next bit before counting set bits.",
+      "testCriteria": "The carry handling produces the correct set-bit total.",
+      "patterns": [
+        "carry-state",
+        "digit-dp"
+      ]
+    },
+    {
+      "id": "strat-full-set",
+      "title": "Every index used",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full set",
+      "derivationTrace": "All indices must appear in every counted sequence",
+      "inputExample": "{\"m\":2,\"k\":2,\"nums\":[3,7]}",
+      "description": "Only sequences using every index are kept.",
+      "testCriteria": "The answer keeps only the full sequences.",
+      "patterns": [
+        "digit-dp",
+        "full-set"
+      ]
+    },
+    {
+      "id": "strat-many-carries",
+      "title": "Several carries",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry",
+      "derivationTrace": "Repeated carries stack across several bit positions",
+      "inputExample": "{\"m\":4,\"k\":1,\"nums\":[9,4,1]}",
+      "description": "A large number of copies at low bits pushes carries upward.",
+      "testCriteria": "The DP tracks all carry states.",
+      "patterns": [
+        "carry-state",
+        "digit-dp"
+      ]
+    }
+  ]
+}

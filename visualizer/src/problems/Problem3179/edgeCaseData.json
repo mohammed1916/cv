@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3179",
+  "number": "3179",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Each second becomes prefix sums in place",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prefix sum",
+    "Single position",
+    "Large values",
+    "Mod"
+  ],
+  "cases": [
+    {
+      "id": "req-n-one",
+      "title": "One position stays constant",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single position",
+      "derivationTrace": "Requirement: n can be 1, and a single position has no earlier values to add",
+      "inputExample": "{\"n\":1,\"k\":30}",
+      "description": "With one position every second leaves the value unchanged.",
+      "testCriteria": "The answer must be 1 and the solver must explain why no sum changes it.",
+      "patterns": [
+        "prefix-sum",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-first-second",
+      "title": "The first second creates running totals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix sum",
+      "derivationTrace": "Strategy: after one second each position holds the count of ones up to it",
+      "inputExample": "{\"n\":2,\"k\":1}",
+      "description": "One second is enough to show how the running totals appear.",
+      "testCriteria": "The solver must show both positions after one update.",
+      "patterns": [
+        "prefix-sum",
+        "in-place-update"
+      ]
+    },
+    {
+      "id": "strat-in-place-order",
+      "title": "Updating in place must read earlier values first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix sum",
+      "derivationTrace": "Strategy: each position uses its earlier neighbours from the same second, so the update order matters",
+      "inputExample": "{\"n\":5,\"k\":4}",
+      "description": "A longer array after several seconds shows why reading the already-updated prefix would give a wrong answer.",
+      "testCriteria": "The solver must show the values for each second and the updated order.",
+      "patterns": [
+        "prefix-sum",
+        "in-place-update"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Large values use the modulus",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mod",
+      "derivationTrace": "Requirement: the answer can grow quickly, so the result must be reduced modulo 1000000007",
+      "inputExample": "{\"n\":30,\"k\":30}",
+      "description": "The largest supported input grows large enough that the modulus is needed.",
+      "testCriteria": "The answer must be reduced modulo 1000000007.",
+      "patterns": [
+        "prefix-sum",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

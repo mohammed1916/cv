@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1153",
+  "number": "1153",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Consistent letter map with a spare-letter check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identity",
+    "Mapping conflict",
+    "Cycle",
+    "Merging letters"
+  ],
+  "cases": [
+    {
+      "id": "req-identity",
+      "title": "Equal strings need no operations",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identity",
+      "derivationTrace": "Requirement: when str1 already equals str2, zero operations are needed",
+      "inputExample": "{\"str1\":\"abc\",\"str2\":\"abc\"}",
+      "description": "The two strings match exactly.",
+      "testCriteria": "The answer must be true without any mapping work.",
+      "patterns": [
+        "early-exit",
+        "letter-map"
+      ]
+    },
+    {
+      "id": "req-conflict",
+      "title": "One letter needs two targets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mapping conflict",
+      "derivationTrace": "Requirement: each letter of str1 must always become the same letter of str2, so a letter with two targets is impossible",
+      "inputExample": "{\"str1\":\"aab\",\"str2\":\"xyz\"}",
+      "description": "The letter a must become x in one position and y in another.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "letter-map",
+        "conflict-check"
+      ]
+    },
+    {
+      "id": "str-cycle",
+      "title": "Cycle of letters needs a spare letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: a three-letter rotation can only be broken into single steps if an unused letter exists in str2 as a temporary",
+      "inputExample": "{\"str1\":\"abc\",\"str2\":\"bca\"}",
+      "description": "Each letter moves to the next one, which forms a cycle. Str2 uses only three of the twenty-six letters, so a spare letter exists.",
+      "testCriteria": "The answer must be true, which confirms the spare-letter check does not reject a cycle while spares remain.",
+      "patterns": [
+        "letter-map",
+        "cycle-with-spare"
+      ]
+    },
+    {
+      "id": "req-merge",
+      "title": "Several letters may map to one target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Merging letters",
+      "derivationTrace": "Requirement: the mapping is from str1 letters to str2 letters, so many-to-one is allowed",
+      "inputExample": "{\"str1\":\"abc\",\"str2\":\"ddd\"}",
+      "description": "Three different letters all become d. No letter has two different targets.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "letter-map",
+        "many-to-one"
+      ]
+    }
+  ]
+}

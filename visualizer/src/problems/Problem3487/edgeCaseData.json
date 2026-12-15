@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3487",
+  "number": "3487",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Keep each positive distinct value once",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All negative",
+    "Zero",
+    "Duplicates",
+    "Mixed signs"
+  ],
+  "cases": [
+    {
+      "id": "req-allneg",
+      "title": "All negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All negative",
+      "derivationTrace": "Requirement: with no positive value the best subarray is the largest single value",
+      "inputExample": "[-3,-1,-7]",
+      "description": "The total of positives is zero, so the fallback to the maximum applies.",
+      "testCriteria": "The result must be the sentinel value for a negative-only input.",
+      "patterns": [
+        "fallback-max",
+        "positive-set"
+      ]
+    },
+    {
+      "id": "str-zero",
+      "title": "Only zeros",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: zero is not positive, so the set is empty and the fallback runs",
+      "inputExample": "[0,0]",
+      "description": "The positive filter removes both entries.",
+      "testCriteria": "The result must reflect the empty positive set.",
+      "patterns": [
+        "fallback-max"
+      ]
+    },
+    {
+      "id": "req-dup",
+      "title": "Repeated positive values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: each distinct value is counted once",
+      "inputExample": "[2,2,3,3,-1]",
+      "description": "Repeats must be ignored after the first use.",
+      "testCriteria": "The result must count each distinct positive once.",
+      "patterns": [
+        "positive-set",
+        "distinct-sum"
+      ]
+    },
+    {
+      "id": "req-mixed",
+      "title": "Mixed signs with a repeated positive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed signs",
+      "derivationTrace": "Requirement: negatives are dropped and each positive value counts once",
+      "inputExample": "[5,-2,4,-6,5]",
+      "description": "Two positives and one repeat.",
+      "testCriteria": "The result must count each distinct positive once.",
+      "patterns": [
+        "positive-set"
+      ]
+    }
+  ]
+}

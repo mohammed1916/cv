@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3934",
+  "number": "3934",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shortest unique subarray by enumeration",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Repeats",
+    "Unique Element"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element is its own unique subarray",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: a length 1 array has one subarray that occurs once",
+      "inputExample": "[5]",
+      "description": "The smallest answer is one element when that element is unique.",
+      "testCriteria": "The answer must be length 1 for a one-element array.",
+      "patterns": [
+        "enumeration"
+      ]
+    },
+    {
+      "id": "req-repeats",
+      "title": "No unique value at length 1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: repeated values mean a longer subarray is needed",
+      "inputExample": "[7,7,7]",
+      "description": "Every single value repeats, so the solver must look past length 1 or report that no unique subarray exists within the array.",
+      "testCriteria": "The result must follow the rule for when a unique subarray is absent.",
+      "patterns": [
+        "enumeration",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "str-mix",
+      "title": "Unique value hidden among repeats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unique Element",
+      "derivationTrace": "Strategy: count occurrences of each subarray by length",
+      "inputExample": "[1,2,1,2,3]",
+      "description": "The shortest unique subarray must be found by checking subarrays in increasing length and counting occurrences.",
+      "testCriteria": "The solver must return the shortest length where a subarray appears once.",
+      "patterns": [
+        "enumeration",
+        "hash-count"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem675",
+  "number": "675",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by height and BFS between trees",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unreachable tree",
+    "Height order",
+    "Tree at start",
+    "No trees"
+  ],
+  "cases": [
+    {
+      "id": "req-unreachable",
+      "title": "A walled-in tree makes cutting impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable tree",
+      "derivationTrace": "Requirement: every tree must be reached, so one unreachable tree gives an impossible result",
+      "inputExample": "[[1,0,3],[0,0,0],[2,0,1]]",
+      "description": "The walker starts in a corner with no open neighbour, so no tree can be reached.",
+      "testCriteria": "The solver returns -1.",
+      "patterns": [
+        "bfs-shortest-path",
+        "sort-then-walk"
+      ]
+    },
+    {
+      "id": "req-order",
+      "title": "Heights set the order, not positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Height order",
+      "derivationTrace": "Requirement: trees must be cut from the shortest to the tallest",
+      "inputExample": "[[1,1,1],[1,6,1],[1,1,4]]",
+      "description": "The walker must cut the height-4 tree before the height-6 tree even though the taller one is nearer.",
+      "testCriteria": "The solver returns the total steps of the 4 then 6 order.",
+      "patterns": [
+        "sort-then-walk",
+        "bfs-shortest-path"
+      ]
+    },
+    {
+      "id": "str-start-tree",
+      "title": "A tree at the start is cut without walking",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tree at start",
+      "derivationTrace": "Strategy: the start cell can hold a tree, which adds zero distance",
+      "inputExample": "[[5,1],[1,1]]",
+      "description": "The walker begins on the only tree, so the first leg has length zero.",
+      "testCriteria": "The solver returns 0.",
+      "patterns": [
+        "bfs-shortest-path",
+        "sort-then-walk"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No trees means no steps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No trees",
+      "derivationTrace": "Requirement: an empty set of trees is a valid cut sequence",
+      "inputExample": "[[1]]",
+      "description": "Nothing has to be cut, so no walking is needed.",
+      "testCriteria": "The solver returns 0.",
+      "patterns": [
+        "sort-then-walk"
+      ]
+    }
+  ]
+}

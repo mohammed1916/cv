@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3695",
+  "number": "3695",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find groups with even slots",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No swaps",
+    "Connected",
+    "Parity"
+  ],
+  "cases": [
+    {
+      "id": "none",
+      "title": "No swaps keep each index alone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No swaps",
+      "derivationTrace": "Requirement: with no swaps every index is its own group",
+      "inputExample": "{\"nums\":[5,2,8],\"swaps\":[]}",
+      "description": "Each group has one value at its fixed parity, so the answer is the plain alternating sum.",
+      "testCriteria": "The total equals the fixed even sum minus the odd sum.",
+      "patterns": [
+        "union-find",
+        "parity-slots"
+      ]
+    },
+    {
+      "id": "chain",
+      "title": "A chain joins every index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Connected",
+      "derivationTrace": "Strategy: one chain group can place its largest values on the even slots",
+      "inputExample": "{\"nums\":[1,9,3,4],\"swaps\":[[0,1],[1,2],[2,3]]}",
+      "description": "All indices share one group, so the largest values should fill even positions regardless of order.",
+      "testCriteria": "The trace shows one group and the even count matches the group size.",
+      "patterns": [
+        "union-find",
+        "parity-slots",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "parity",
+      "title": "Parity limits the groups",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: a swap between an even and odd index changes which values can be even",
+      "inputExample": "{\"nums\":[10,1,7,3],\"swaps\":[[0,3]]}",
+      "description": "Only one pair is joined, so the other indices keep their own parity count.",
+      "testCriteria": "The trace separates the joined pair from the singleton groups.",
+      "patterns": [
+        "union-find",
+        "parity-slots"
+      ]
+    }
+  ]
+}

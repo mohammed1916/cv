@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2432",
+  "number": "2432",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single pass keeping the longest duration",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Entry",
+    "Tie Break",
+    "Duration From Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-single-entry",
+      "title": "One log entry",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Entry",
+      "derivationTrace": "Requirement: with one log the only employee is the answer, and its duration starts at time zero",
+      "inputExample": "{\"n\":2,\"logs\":[[0,4]]}",
+      "description": "One employee works from time zero to the single leave time, so that employee must be returned.",
+      "testCriteria": "The answer must be the only id and the duration must be measured from zero.",
+      "patterns": [
+        "single-pass",
+        "longest-segment"
+      ]
+    },
+    {
+      "id": "main-tie",
+      "title": "Equal durations with a smaller later id",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Break",
+      "derivationTrace": "Strategy: when durations are equal, the smaller id wins even if it appears later in the logs",
+      "inputExample": "{\"n\":4,\"logs\":[[3,2],[1,4],[2,6]]}",
+      "description": "Three consecutive tasks last the same length, and the id that appears later is smaller.",
+      "testCriteria": "The answer must switch to the smaller id on a tie and must not keep the earlier larger id.",
+      "patterns": [
+        "single-pass",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "main-from-zero",
+      "title": "First duration counted from time zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duration From Zero",
+      "derivationTrace": "Strategy: the first task length is leave time minus zero, not minus the first log time",
+      "inputExample": "{\"n\":3,\"logs\":[[2,9],[0,10]]}",
+      "description": "The first employee has the longest task measured from zero, while the second task is short.",
+      "testCriteria": "The trace must show the first duration equal to its leave time and the answer must follow that duration.",
+      "patterns": [
+        "single-pass",
+        "longest-segment"
+      ]
+    }
+  ]
+}

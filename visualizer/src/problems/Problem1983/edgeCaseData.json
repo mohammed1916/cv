@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1983",
+  "number": "1983",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "First occurrence of running balance",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Match",
+    "All Equal",
+    "Equal Prefix"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "Balance never repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Match",
+      "derivationTrace": "Requirement: a single index may produce no equal range",
+      "inputExample": "{\"nums1\":[1],\"nums2\":[0]}",
+      "description": "The balance after one step is one and never returns to zero, so no interval of length one or more qualifies.",
+      "testCriteria": "The answer must reflect that no equal-sum range exists.",
+      "patterns": [
+        "running-balance",
+        "no-repeat"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "Arrays identical",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Equal",
+      "derivationTrace": "Requirement: the two arrays may be identical",
+      "inputExample": "{\"nums1\":[1,0,1],\"nums2\":[1,0,1]}",
+      "description": "Every difference is zero, so the balance stays at zero and the whole array is one equal range.",
+      "testCriteria": "The widest range must span every index.",
+      "patterns": [
+        "running-balance",
+        "constant-balance"
+      ]
+    },
+    {
+      "id": "strat-return-to-start",
+      "title": "Balance returns to zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Prefix",
+      "derivationTrace": "Strategy: a repeated balance value marks an equal-sum segment between the two boundaries",
+      "inputExample": "{\"nums1\":[1,0,0,1],\"nums2\":[0,1,0,0]}",
+      "description": "The balance returns to zero after two steps and later repeats one, so ranges starting at the front qualify.",
+      "testCriteria": "The solver must measure width from the first occurrence of each balance value.",
+      "patterns": [
+        "running-balance",
+        "first-occurrence"
+      ]
+    }
+  ]
+}

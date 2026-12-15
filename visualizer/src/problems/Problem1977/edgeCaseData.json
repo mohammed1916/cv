@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1977",
+  "number": "1977",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums over previous lengths",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leading Zero",
+    "Equal Length",
+    "Length Order"
+  ],
+  "cases": [
+    {
+      "id": "req-leading-zero",
+      "title": "Zero at the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading Zero",
+      "derivationTrace": "Requirement: no number may start with a leading zero",
+      "inputExample": "0505",
+      "description": "The first digit is zero, so no first number can be formed and the count is zero.",
+      "testCriteria": "The answer must be zero for a digit string that starts with 0.",
+      "patterns": [
+        "leading-zero-guard"
+      ]
+    },
+    {
+      "id": "strat-zero-inside",
+      "title": "Zero inside a piece",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading Zero",
+      "derivationTrace": "Strategy: a new piece may not begin on a zero",
+      "inputExample": "1003",
+      "description": "A piece cannot start at the zero, so only splits that keep zeros inside a piece survive.",
+      "testCriteria": "The DP must skip starts on zeros while still allowing zeros inside pieces.",
+      "patterns": [
+        "leading-zero-guard",
+        "dp-skip-start"
+      ]
+    },
+    {
+      "id": "strat-equal-length",
+      "title": "Equal-length comparison",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Length",
+      "derivationTrace": "Strategy: when both pieces have the same length, compare digit by digit",
+      "inputExample": "3131",
+      "description": "The two pieces 31 and 31 have equal value, so a non-decreasing split is allowed.",
+      "testCriteria": "The comparison must accept equal pieces and reject a smaller second piece.",
+      "patterns": [
+        "digit-comparison",
+        "equal-length-compare"
+      ]
+    },
+    {
+      "id": "strat-shorter-previous",
+      "title": "Shorter previous piece",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length Order",
+      "derivationTrace": "Strategy: a shorter piece without leading zeros is always smaller than a longer one",
+      "inputExample": "912",
+      "description": "The shorter earlier piece can always be accepted before a longer later piece without comparing digits.",
+      "testCriteria": "The solver must not compare digits when the previous piece is shorter.",
+      "patterns": [
+        "length-shortcut",
+        "prefix-sums"
+      ]
+    }
+  ]
+}

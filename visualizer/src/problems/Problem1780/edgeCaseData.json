@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1780",
+  "number": "1780",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Ternary digit check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Digit Two",
+    "Single Power",
+    "Minimum"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "A ternary digit of two appears",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit Two",
+      "derivationTrace": "The ternary form contains a digit two, which would need one power used twice, so the answer is rejected.",
+      "inputExample": "{\"n\":5}",
+      "description": "The result is false.",
+      "testCriteria": [
+        "base-conversion",
+        "digit-check"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "One large power of three",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Power",
+      "derivationTrace": "A single power written with one nonzero digit is a valid sum of distinct powers.",
+      "inputExample": "{\"n\":27}",
+      "description": "The result is true and the loop ends after the single nonzero digit.",
+      "testCriteria": [
+        "base-conversion",
+        "digit-check"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Smallest positive input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "The smallest positive value is one power of three, so the check should accept it.",
+      "inputExample": "{\"n\":1}",
+      "description": "The result is true.",
+      "testCriteria": [
+        "base-conversion",
+        "boundary"
+      ]
+    }
+  ]
+}

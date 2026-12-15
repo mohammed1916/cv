@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1455",
+  "number": "1455",
+  "approaches": [
+    { "id": "main", "name": "Word-by-word prefix test", "isMain": true }
+  ],
+  "tags": ["Whole word", "First match", "No match", "Inside a word"],
+  "cases": [
+    {
+      "id": "req-whole-word",
+      "title": "A word matches itself as a prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole word",
+      "derivationTrace": "Requirement: a word counts as having the search word as a prefix when it starts with it, including when they are equal",
+      "inputExample": "{\"sentence\":\"tea tea\",\"searchWord\":\"tea\"}",
+      "description": "The search word is an entire word in the sentence, so the first word is a match.",
+      "testCriteria": "The output is 1.",
+      "patterns": ["prefix-match"]
+    },
+    {
+      "id": "req-first-match",
+      "title": "The earliest matching word wins",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First match",
+      "derivationTrace": "Requirement: when several words qualify, the smallest one-based position is returned",
+      "inputExample": "{\"sentence\":\"bake baker bakery\",\"searchWord\":\"bak\"}",
+      "description": "Three words all start with the search word. Only the first position is returned.",
+      "testCriteria": "The output is 1, not the position of a later match.",
+      "patterns": ["prefix-match", "first-hit-stop"]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No word starts with the search word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: if no word qualifies, the answer is -1",
+      "inputExample": "{\"sentence\":\"cat dog\",\"searchWord\":\"bird\"}",
+      "description": "Neither word begins with the search word, so there is no position to return.",
+      "testCriteria": "The output is -1.",
+      "patterns": ["prefix-match"]
+    },
+    {
+      "id": "strat-inside-word",
+      "title": "A match inside a word does not count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Inside a word",
+      "derivationTrace": "Strategy: test each word's start only, so a substring in the middle of a word is ignored",
+      "inputExample": "{\"sentence\":\"cab bab abc\",\"searchWord\":\"ab\"}",
+      "description": "The first two words contain the letters ab in the middle, but only the third word begins with them.",
+      "testCriteria": "The output points at the word that begins with the search word, not at an earlier word that merely contains it.",
+      "patterns": ["prefix-match", "word-boundary"]
+    }
+  ]
+}

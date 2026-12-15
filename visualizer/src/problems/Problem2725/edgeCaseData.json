@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2725",
+  "number": "2725",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Timed calls until cancel",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Cancel At Zero",
+    "Period Longer Than Cancel",
+    "Tick Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-cancel-zero",
+      "title": "Cancel at time zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cancel At Zero",
+      "derivationTrace": "Requirement: the cancel time can be zero, which still allows the immediate call",
+      "inputExample": "{\"periodMs\":5,\"cancelMs\":0}",
+      "description": "The first call at time zero happens before the cancel is checked.",
+      "testCriteria": "The trace must show exactly one call at zero.",
+      "patterns": [
+        "interval-calls",
+        "immediate-call"
+      ]
+    },
+    {
+      "id": "req-long-period",
+      "title": "Period longer than the cancel time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Period Longer Than Cancel",
+      "derivationTrace": "Requirement: when the period exceeds the cancel time, only the immediate call happens",
+      "inputExample": "{\"periodMs\":300,\"cancelMs\":80}",
+      "description": "The second tick would fall after the cancel, so it never runs.",
+      "testCriteria": "The result must contain only the immediate call.",
+      "patterns": [
+        "interval-calls",
+        "stop-at-cancel"
+      ]
+    },
+    {
+      "id": "str-tick",
+      "title": "A tick lands exactly on the cancel time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tick Boundary",
+      "derivationTrace": "Strategy: a tick at the cancel moment is the boundary case, and the loop ends once time reaches the cancel time",
+      "inputExample": "{\"periodMs\":25,\"cancelMs\":75}",
+      "description": "Calls land at 0, 25 and 50; the tick at 75 is decided by the cancel check.",
+      "testCriteria": "The trace must show the boundary tick handled by the same rule every time.",
+      "patterns": [
+        "interval-calls",
+        "boundary-tick"
+      ]
+    }
+  ]
+}

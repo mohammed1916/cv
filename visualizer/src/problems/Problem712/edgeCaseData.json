@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem712",
+  "number": "712",
+  "approaches": [
+    { "id": "main", "name": "LCS-style DP", "isMain": true }
+  ],
+  "tags": ["Equal strings", "Disjoint letters", "Mixed overlap"],
+  "cases": [
+    {
+      "id": "req-identical",
+      "title": "Identical strings need no deletions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal strings",
+      "derivationTrace": "Requirement: the two strings must end up equal, so identical inputs should cost nothing to match",
+      "inputExample": "{\"s1\":\"lamp\",\"s2\":\"lamp\"}",
+      "description": "Both strings are the same, so every character pairs with its twin.",
+      "testCriteria": "The checks should show that the diagonal path pays no deletion cost, because every character pairs with its twin.",
+      "patterns": ["dp-table", "lcs-alignment"]
+    },
+    {
+      "id": "req-disjoint-letters",
+      "title": "No letter in common",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint letters",
+      "derivationTrace": "Requirement: with no shared letters every character must be deleted from one side or the other",
+      "inputExample": "{\"s1\":\"ab\",\"s2\":\"yz\"}",
+      "description": "The strings share nothing, so the cheapest result empties both strings.",
+      "testCriteria": "Every character of both strings is deleted, so the cost covers the character codes of both strings in full.",
+      "patterns": ["dp-table", "lcs-alignment"]
+    },
+    {
+      "id": "str-cheaper-side",
+      "title": "Choosing which side to delete",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed overlap",
+      "derivationTrace": "Strategy: when two characters differ, the cell takes the cheaper of deleting either one, so the character codes decide the path",
+      "inputExample": "{\"s1\":\"kitx\",\"s2\":\"sitz\"}",
+      "description": "The strings share the suffix it, but their first and last characters differ, so the table must compare the costs of removing each one.",
+      "testCriteria": "The answer covers the cheaper deletion at each mismatch: it removes k or s at the start and x or z at the end, using the lower character codes.",
+      "patterns": ["dp-table", "lcs-alignment"]
+    },
+    {
+      "id": "str-one-empty-side",
+      "title": "One string is a prefix of the other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed overlap",
+      "derivationTrace": "Strategy: the first row and column carry deletion totals, so a string that is a prefix needs only the extra tail deleted",
+      "inputExample": "{\"s1\":\"ca\",\"s2\":\"cab\"}",
+      "description": "The shorter string matches the start of the longer one, leaving only the tail to delete.",
+      "testCriteria": "The cost is the character code of the one extra letter at the end of the longer string, with no other deletion counted.",
+      "patterns": ["dp-table", "lcs-alignment"]
+    }
+  ]
+}

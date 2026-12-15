@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2765",
+  "number": "2765",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Expand alternating run from each start",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Flat run",
+    "Pattern restarts",
+    "Whole array",
+    "Rise by two"
+  ],
+  "cases": [
+    {
+      "id": "req-flat-run",
+      "title": "Equal neighbours break the pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flat run",
+      "derivationTrace": "Requirement: each step must change by exactly one",
+      "inputExample": "{\"nums\":[3,3,4]}",
+      "description": "Two equal neighbours cannot form a rise of one, so the run must stop before the flat step. It checks the start and break rules.",
+      "testCriteria": "The trace must show no alternating run longer than the first valid step.",
+      "patterns": [
+        "run-expansion",
+        "alternation-check"
+      ]
+    },
+    {
+      "id": "strat-restart",
+      "title": "Pattern restarts in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pattern restarts",
+      "derivationTrace": "Strategy: every position can begin a run, so the best run is compared across starts",
+      "inputExample": "{\"nums\":[5,6,5,6,7,8,9]}",
+      "description": "A later start can give a longer run than an earlier one. The solver must consider each start and not stop at the first run it finds.",
+      "testCriteria": "The trace must show the run restarting at a later index and the longest run kept.",
+      "patterns": [
+        "run-expansion",
+        "all-starts"
+      ]
+    },
+    {
+      "id": "req-whole-array",
+      "title": "Whole array alternates",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole array",
+      "derivationTrace": "Requirement: the answer can span the whole array",
+      "inputExample": "{\"nums\":[2,3,2,3,2]}",
+      "description": "The entire array fits the pattern, so the longest run covers every element. It checks the case with no break.",
+      "testCriteria": "The trace must show the run extended to the last index.",
+      "patterns": [
+        "run-expansion"
+      ]
+    },
+    {
+      "id": "strat-rise-two",
+      "title": "Rise by two is not allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rise by two",
+      "derivationTrace": "Strategy: the test uses the absolute difference, which must be exactly one",
+      "inputExample": "{\"nums\":[1,3,2,4]}",
+      "description": "A rise of two looks like a larger change, but it does not satisfy the rule of exactly one. The example shows the step size being checked.",
+      "testCriteria": "The trace must show the step rejected because its difference is not one.",
+      "patterns": [
+        "run-expansion",
+        "alternation-check"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2438",
+  "number": "2438",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Multiply slice of powers modulo 1e9+7",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Power",
+    "Full Range",
+    "Modulo"
+  ],
+  "cases": [
+    {
+      "id": "req-single-power",
+      "title": "One power only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Power",
+      "derivationTrace": "Requirement: when n is a power of two, the array of powers has one entry",
+      "inputExample": "{\"n\":1,\"queries\":[[0,0]]}",
+      "description": "The only power is one, so the single query returns that power.",
+      "testCriteria": "The answer must come from the single entry and the trace must not multiply anything else.",
+      "patterns": [
+        "power-slice",
+        "prefix-product"
+      ]
+    },
+    {
+      "id": "main-full-range",
+      "title": "Two powers with a range over both",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Range",
+      "derivationTrace": "Strategy: a query can cover several consecutive powers, so the product includes each in turn",
+      "inputExample": "{\"n\":10,\"queries\":[[0,1],[1,1]]}",
+      "description": "The binary form of ten gives two powers, and the two queries cover them separately and together.",
+      "testCriteria": "The trace must show each query multiplying its own slice and recording a product per query.",
+      "patterns": [
+        "power-slice",
+        "prefix-product"
+      ]
+    },
+    {
+      "id": "main-modulo",
+      "title": "Large product reduced at each step",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo",
+      "derivationTrace": "Strategy: the product grows fast, so the modulus is applied after each multiplication",
+      "inputExample": "{\"n\":1000,\"queries\":[[0,5]]}",
+      "description": "Six powers of two multiply to a number far beyond ordinary integers, so each multiplication must be reduced.",
+      "testCriteria": "The answer must be reduced modulo the stated value and the trace must show the reduction after each step.",
+      "patterns": [
+        "power-slice",
+        "modular-product"
+      ]
+    }
+  ]
+}

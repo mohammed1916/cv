@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem85",
+  "number": "85",
+  "approaches": [
+    { "id": "main", "name": "Row histograms with monotonic stack", "isMain": true }
+  ],
+  "tags": ["All zeros", "Single row", "All ones", "Height reset"],
+  "cases": [
+    {
+      "id": "req-all-zeros",
+      "title": "Grid of zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All zeros",
+      "derivationTrace": "Requirement: the grid can contain no ones",
+      "inputExample": "[[\"0\",\"0\"],[\"0\",\"0\"]]",
+      "description": "Every column height stays zero, so no rectangle of ones exists.",
+      "testCriteria": "Returns area zero.",
+      "patterns": ["row-histogram", "zero-area"]
+    },
+    {
+      "id": "req-single-row",
+      "title": "Single row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: the matrix can have one row, so heights are only 0 or 1",
+      "inputExample": "[[\"1\",\"0\",\"1\"]]",
+      "description": "The histogram sweep runs once, and the widest run of ones is the best rectangle.",
+      "testCriteria": "Returns the area of the widest run of ones.",
+      "patterns": ["row-histogram", "single-row"]
+    },
+    {
+      "id": "req-all-ones",
+      "title": "Grid of ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All ones",
+      "derivationTrace": "Requirement: the whole grid can be ones",
+      "inputExample": "[[\"1\",\"1\",\"1\"],[\"1\",\"1\",\"1\"]]",
+      "description": "The heights grow row by row, so the best rectangle is the full grid.",
+      "testCriteria": "Returns the full grid area.",
+      "patterns": ["row-histogram", "full-grid"]
+    },
+    {
+      "id": "strat-height-reset",
+      "title": "Zero resets a column height",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Height reset",
+      "derivationTrace": "Strategy: a 0 cell resets its column height so earlier rows do not count",
+      "inputExample": "[[\"1\",\"0\"],[\"1\",\"1\"],[\"0\",\"1\"]]",
+      "description": "A zero in the middle row breaks the column run, so the later heights start again from zero.",
+      "testCriteria": "A broken column does not contribute to a rectangle that spans the zero.",
+      "patterns": ["row-histogram", "height-reset"]
+    }
+  ]
+}

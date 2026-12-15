@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3202",
+  "number": "3202",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dynamic programming over residues modulo k",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Modulus One",
+    "Parity Match",
+    "Three Residues"
+  ],
+  "cases": [
+    {
+      "id": "req-modulus-one",
+      "title": "Modulus one makes every pair match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulus One",
+      "derivationTrace": "Requirement: every value is congruent to zero modulo one, so the whole array qualifies",
+      "inputExample": "{\"nums\":[1,2,3,4,5],\"k\":1}",
+      "description": "The modulus removes all constraints.",
+      "testCriteria": "The solver must return the full length.",
+      "patterns": [
+        "modular-residue-dp",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "strat-parity-two",
+      "title": "Modulus two reduces to parity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity Match",
+      "derivationTrace": "Strategy: with k equal to two, the residue DP must agree with the parity-class answer from the previous problem",
+      "inputExample": "{\"nums\":[1,3,5,2,4,6,7],\"k\":2}",
+      "description": "Comparing against parity makes the residue table easy to check.",
+      "testCriteria": "The residue DP must match the parity answer.",
+      "patterns": [
+        "modular-residue-dp",
+        "parity-classes"
+      ]
+    },
+    {
+      "id": "strat-three-residues",
+      "title": "Three residues in play",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Three Residues",
+      "derivationTrace": "Strategy: the table for each index and residue holds the best length, so each residue class needs its own chain",
+      "inputExample": "{\"nums\":[1,4,7,2,8,3],\"k\":3}",
+      "description": "Several residues interleave, which tests that the DP tracks every residue separately.",
+      "testCriteria": "The solver must keep one chain per residue and choose the longest.",
+      "patterns": [
+        "modular-residue-dp",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

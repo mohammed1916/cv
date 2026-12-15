@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1004",
+  "number": "1004",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with zero count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Budget Zero",
+    "Whole Array",
+    "Shrink",
+    "Budget Above Length"
+  ],
+  "cases": [
+    {
+      "id": "req-budget-zero",
+      "title": "No flips allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget Zero",
+      "derivationTrace": "Requirement: k can be 0, so the window may contain no zeros",
+      "inputExample": "{\"nums\":[1,1,0,1,1],\"k\":0}",
+      "description": "With no budget, the window stops at the zero, and the longest run of ones is the answer.",
+      "testCriteria": "The answer must equal the longest run of ones, which is shorter than the array.",
+      "patterns": [
+        "sliding-window",
+        "zero-budget"
+      ]
+    },
+    {
+      "id": "req-whole-array",
+      "title": "All zeros with enough budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole Array",
+      "derivationTrace": "Requirement: the budget can cover every zero in the array",
+      "inputExample": "{\"nums\":[0,0,0],\"k\":3}",
+      "description": "The zero count stays within k, so the window grows to the whole array.",
+      "testCriteria": "The answer must equal the full length of the array.",
+      "patterns": [
+        "sliding-window",
+        "zero-budget"
+      ]
+    },
+    {
+      "id": "strat-shrink",
+      "title": "Window shrinks when zeros exceed the budget",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shrink",
+      "derivationTrace": "Strategy: a window with more zeros than k must move its left edge until the zero count is back within budget",
+      "inputExample": "{\"nums\":[0,1,1,0,1,0,1,1],\"k\":2}",
+      "description": "The window extends past the third zero, so the left edge must move right to remove the first zero from the count.",
+      "testCriteria": "The answer must come from the widest window after every shrink, not from the last window.",
+      "patterns": [
+        "sliding-window",
+        "zero-budget"
+      ]
+    },
+    {
+      "id": "req-budget-above-length",
+      "title": "Budget larger than the array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget Above Length",
+      "derivationTrace": "Requirement: k can exceed the length of nums, and then the window covers everything",
+      "inputExample": "{\"nums\":[1,0],\"k\":5}",
+      "description": "Every zero fits within the budget, so the window never shrinks.",
+      "testCriteria": "The answer must equal the length of nums.",
+      "patterns": [
+        "sliding-window",
+        "zero-budget"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2127",
+  "number": "2127",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cycle and chain comparison",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Mutual pair",
+    "Long cycle",
+    "Chain tails",
+    "Two pairs"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Two people choose each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mutual pair",
+      "derivationTrace": "Requirement: two people who favour each other form a cycle of length two",
+      "inputExample": "{\"favorite\":[1,0]}",
+      "description": "Two people who favour each other form a cycle of length two.",
+      "testCriteria": "The answer must be two.",
+      "patterns": [
+        "cycle-length"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Four people in one ring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long cycle",
+      "derivationTrace": "Requirement: a ring of four can seat all four people, so the cycle itself is the answer",
+      "inputExample": "{\"favorite\":[1,2,3,0]}",
+      "description": "A ring of four can seat all four people, so the cycle itself is the answer.",
+      "testCriteria": "The answer must be four.",
+      "patterns": [
+        "cycle-length"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Tails leading into a mutual pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chain tails",
+      "derivationTrace": "Requirement: two people lead into a mutual pair, and the chain can be added to the pair when the cycle is short",
+      "inputExample": "{\"favorite\":[1,0,0,2]}",
+      "description": "Two people lead into a mutual pair, and the chain can be added to the pair when the cycle is short.",
+      "testCriteria": "The trace must show the leaf removal and the chain length added to the pair.",
+      "patterns": [
+        "leaf-peel",
+        "chain-attach"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Two separate mutual pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two pairs",
+      "derivationTrace": "Strategy: the main approach remove leaves, then compare the longest cycle with the best pair chains",
+      "inputExample": "{\"favorite\":[1,0,3,2]}",
+      "description": "Two disjoint pairs cannot share one table, so the solver must pick the best combination.",
+      "testCriteria": "The answer must be the sum of the pairs, and the trace must show both pairs.",
+      "patterns": [
+        "leaf-peel",
+        "cycle-length"
+      ]
+    }
+  ]
+}

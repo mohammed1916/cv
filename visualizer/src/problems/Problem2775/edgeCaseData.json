@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2775",
+  "number": "2775",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive rebuild of nested values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Nested Marker",
+    "Empty Container",
+    "Array Element"
+  ],
+  "cases": [
+    {
+      "id": "req-root",
+      "title": "Marker at the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested Marker",
+      "derivationTrace": "Marker at the root",
+      "inputExample": "{\"$undefined\":true}",
+      "description": "The whole input is the marker, so the result is a single null.",
+      "testCriteria": "The solver must return null at the top level.",
+      "patterns": [
+        "recursive-walk"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty object",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Container",
+      "derivationTrace": "Empty object",
+      "inputExample": "{}",
+      "description": "An empty object has no fields to replace, so the result should match the input.",
+      "testCriteria": "The solver must return an empty object without adding fields.",
+      "patterns": [
+        "recursive-walk"
+      ]
+    },
+    {
+      "id": "strat-array",
+      "title": "Markers inside arrays",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Array Element",
+      "derivationTrace": "Markers inside arrays",
+      "inputExample": "[{\"$undefined\":true},[{\"$undefined\":true}]]",
+      "description": "Arrays are walked element by element, including arrays nested inside arrays.",
+      "testCriteria": "Each marker in the array and in the inner array must become null.",
+      "patterns": [
+        "recursive-walk",
+        "array-map"
+      ]
+    },
+    {
+      "id": "strat-falsy",
+      "title": "Falsy values are kept",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested Marker",
+      "derivationTrace": "Falsy values are kept",
+      "inputExample": "{\"keep\":0,\"text\":\"\",\"gone\":{\"$undefined\":true}}",
+      "description": "Only the marker changes; zero and empty text are ordinary values and must stay.",
+      "testCriteria": "Zero and empty string must remain unchanged while the marker becomes null.",
+      "patterns": [
+        "recursive-walk",
+        "marker-replace"
+      ]
+    }
+  ]
+}

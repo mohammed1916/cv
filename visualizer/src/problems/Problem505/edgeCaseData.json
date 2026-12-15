@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem505",
+  "number": "505",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra over stopping cells",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shortest distance",
+    "Stopping cells",
+    "Passing over"
+  ],
+  "cases": [
+    {
+      "id": "req-passing-over",
+      "title": "Destination passed, not stopped at",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Passing over",
+      "derivationTrace": "Requirement: the ball must stop on the destination",
+      "inputExample": "{\"maze\":[[0,0,0]],\"start\":[0,0],\"destination\":[0,1]}",
+      "description": "The ball rolls to the far edge and never rests on the middle cell.",
+      "testCriteria": "The result is minus one because the destination is not a stop.",
+      "patterns": [
+        "stop-cells",
+        "dijkstra"
+      ]
+    },
+    {
+      "id": "req-start-is-goal",
+      "title": "Start is the destination",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stopping cells",
+      "derivationTrace": "Requirement: no roll is needed when the start equals the goal",
+      "inputExample": "{\"maze\":[[0,0]],\"start\":[0,1],\"destination\":[0,1]}",
+      "description": "The ball already rests on the goal.",
+      "testCriteria": "The distance is zero.",
+      "patterns": [
+        "dijkstra",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "str-cheapest-chain",
+      "title": "Cheapest chain of stops",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shortest distance",
+      "derivationTrace": "Strategy: the search finishes the closest unfinished stop each time and relaxes its rolls",
+      "inputExample": "{\"maze\":[[0,0,0],[0,1,0],[0,0,0]],\"start\":[0,0],\"destination\":[2,2]}",
+      "description": "A longer first roll can lead to a shorter total, so relaxing every roll from each finished stop matters.",
+      "testCriteria": "The reported distance equals the total of the empty cells on the cheapest stop chain.",
+      "patterns": [
+        "dijkstra",
+        "relax-roll"
+      ]
+    },
+    {
+      "id": "req-wall-blocks",
+      "title": "Wall blocks every roll",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stopping cells",
+      "derivationTrace": "Requirement: a wall in the way stops the roll early",
+      "inputExample": "{\"maze\":[[0,1,0]],\"start\":[0,0],\"destination\":[0,2]}",
+      "description": "The ball cannot pass the wall, so the destination is unreachable.",
+      "testCriteria": "The result is minus one.",
+      "patterns": [
+        "stop-cells",
+        "wall-stop"
+      ]
+    }
+  ]
+}

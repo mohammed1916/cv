@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3491",
+  "number": "3491",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit trie with end markers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prefix conflict",
+    "Duplicates",
+    "Single digit",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-identical",
+      "title": "Two identical numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: a number that repeats is a prefix of its own copy, so a duplicate is a conflict",
+      "inputExample": "{\"numbers\":[\"12\",\"12\"]}",
+      "description": "Identical entries end on the same trie node, which is exactly the prefix-conflict situation the rule describes.",
+      "testCriteria": "The solver should flag the second copy as a conflict in its trace.",
+      "patterns": [
+        "trie-end-marker",
+        "duplicate-check"
+      ]
+    },
+    {
+      "id": "req-single-digit",
+      "title": "Single-digit numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: numbers have one to ten digits, so a one-digit number can conflict with a longer one that starts with it",
+      "inputExample": "{\"numbers\":[\"7\",\"70\",\"8\"]}",
+      "description": "A short number that is a prefix of a later one must be reported, while an unrelated short number must not be.",
+      "testCriteria": "The solver should report a conflict for the longer number that passes through an ended node, and no conflict for the unrelated one.",
+      "patterns": [
+        "trie-end-marker"
+      ]
+    },
+    {
+      "id": "str-order",
+      "title": "Order changes which number is reported",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: insertion is one pass in input order, so the first owner of each node decides the conflict direction",
+      "inputExample": "{\"numbers\":[\"123\",\"12\",\"1234\"]}",
+      "description": "Inserting a longer number first and a shorter prefix later must still produce a conflict for the shorter one.",
+      "testCriteria": "The solver should show that the verdict depends on whether a node was already marked as an ending.",
+      "patterns": [
+        "trie-end-marker",
+        "insertion-order"
+      ]
+    },
+    {
+      "id": "str-branch",
+      "title": "Branches that share a digit path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix conflict",
+      "derivationTrace": "Strategy: numbers that diverge after a shared path must not be marked as conflicts",
+      "inputExample": "{\"numbers\":[\"1011\",\"1019\",\"10\"]}",
+      "description": "Two numbers share a long path and then split, so the shared nodes are not conflicts but the terminal one is.",
+      "testCriteria": "The solver should show that only the node where a number ends triggers the conflict.",
+      "patterns": [
+        "trie-shared-path"
+      ]
+    }
+  ]
+}

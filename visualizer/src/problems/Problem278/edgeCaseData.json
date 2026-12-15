@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem278",
+  "number": "278",
+  "approaches": [
+    { "id": "main", "name": "Binary search with lo, hi", "isMain": true }
+  ],
+  "tags": ["Single version", "First version bad", "Only last bad", "Overflow-safe middle", "Middle probe"],
+  "cases": [
+    {
+      "id": "req-single-version",
+      "title": "Only one version exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single version",
+      "derivationTrace": "Requirement: n can be 1, so the search range has one candidate",
+      "inputExample": "[1,1]",
+      "description": "The only version is the first bad one, so the search must not probe outside the range.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": ["binary-search-answer"]
+    },
+    {
+      "id": "req-first-bad-is-one",
+      "title": "Every version from the first is bad",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First version bad",
+      "derivationTrace": "Requirement: the first bad version can be the very first version",
+      "inputExample": "[12,1]",
+      "description": "Every probe returns bad, so the search must keep moving left until it reaches the boundary.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": ["binary-search-answer", "monotone-predicate"]
+    },
+    {
+      "id": "req-only-last-bad",
+      "title": "Only the final version is bad",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Only last bad",
+      "derivationTrace": "Requirement: the first bad version can be n itself",
+      "inputExample": "[12,12]",
+      "description": "Every earlier version is good, so the search must walk all the way to the right boundary.",
+      "testCriteria": "The answer must be 12.",
+      "patterns": ["binary-search-answer", "monotone-predicate"]
+    },
+    {
+      "id": "req-overflow-midpoint",
+      "title": "Large range where a naive midpoint overflows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overflow-safe middle",
+      "derivationTrace": "Requirement: n can be 2^31 - 1, so adding lo and hi in a 32-bit type would overflow",
+      "inputExample": "[2147483647,2000000000]",
+      "description": "The bad version sits near the top of the range, so the midpoint must be computed without overflow.",
+      "testCriteria": "The solver must return 2000000000 without the midpoint wrapping around.",
+      "patterns": ["binary-search-answer", "overflow-safe-midpoint"]
+    },
+    {
+      "id": "str-middle-probe",
+      "title": "A good probe removes the middle from the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle probe",
+      "derivationTrace": "Strategy: a bad probe keeps mid as a candidate, while a good probe removes it, so the two updates differ",
+      "inputExample": "[16,11]",
+      "description": "The probes must alternate between keeping and dropping the middle until the window closes.",
+      "testCriteria": "The answer must be 11, and the solver's window must shrink on every probe.",
+      "patterns": ["binary-search-answer", "monotone-predicate"]
+    }
+  ]
+}

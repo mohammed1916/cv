@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem906",
+  "number": "906",
+  "approaches": [
+    { "id": "main", "name": "Generate palindromic roots", "isMain": true }
+  ],
+  "tags": ["Empty", "Inclusive", "Roots"],
+  "cases": [
+    {
+      "id": "req-no-square",
+      "title": "A range with no squares gives zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the bounds may contain no perfect square at all",
+      "inputExample": "{\"left\":\"2\",\"right\":\"3\"}",
+      "description": "The only squares near this range are 1 and 4, neither of which is in [2, 3].",
+      "testCriteria": "The answer must be 0.",
+      "patterns": ["palindrome-root", "empty-range"]
+    },
+    {
+      "id": "req-inclusive-bounds",
+      "title": "Both bounds are included",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Inclusive",
+      "derivationTrace": "Requirement: left and right are inclusive, so a value equal to either bound must be counted",
+      "inputExample": "{\"left\":\"121\",\"right\":\"121\"}",
+      "description": "121 is 11 squared, its root 11 is a palindrome, and 121 is a palindrome, so it must count when the range is a single point.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": ["palindrome-root", "inclusive-bounds"]
+    },
+    {
+      "id": "strat-palindromic-root",
+      "title": "The root must be a palindrome as well",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Roots",
+      "derivationTrace": "Strategy: generate palindromic roots, square them, and test the square for being a palindrome",
+      "inputExample": "{\"left\":\"100\",\"right\":\"10000\"}",
+      "description": "Some palindromic squares in this range have non-palindromic roots, such as 26 squared, and those must be skipped even though the square itself is a palindrome.",
+      "testCriteria": "The count must match the palindromic squares whose roots are palindromes, as computed by algorithm.js, and 676 must not be counted.",
+      "patterns": ["palindrome-root", "generate-then-square"]
+    }
+  ]
+}

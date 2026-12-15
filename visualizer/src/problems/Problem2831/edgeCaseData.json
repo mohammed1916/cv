@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2831",
+  "number": "2831",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window over positions of each value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Gaps",
+    "Single value",
+    "Budget"
+  ],
+  "cases": [
+    {
+      "id": "req-all-equal",
+      "title": "Every element already equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: k may be 0 and the whole array may already match",
+      "inputExample": "{\"nums\":[4,4,4],\"k\":0}",
+      "description": "With k zero and identical values the whole array is the answer.",
+      "testCriteria": "The best length equals the array length.",
+      "patterns": [
+        "sliding-window",
+        "positions-per-value"
+      ]
+    },
+    {
+      "id": "s-gap-budget",
+      "title": "Deletion budget spent across gaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gaps",
+      "derivationTrace": "Strategy: for value 1, the window must pay for each non-1 element inside its span",
+      "inputExample": "{\"nums\":[1,2,1,1,2,1,1],\"k\":1}",
+      "description": "A single deletion can bridge one gap; the window that bridges it is longer than any window that cannot.",
+      "testCriteria": "The window must stop when a second gap would exceed the budget.",
+      "patterns": [
+        "sliding-window",
+        "positions-per-value"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Only one element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: length can be 1",
+      "inputExample": "{\"nums\":[3],\"k\":5}",
+      "description": "A single element is trivially an equal subarray.",
+      "testCriteria": "Result is 1.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "s-value-switch",
+      "title": "The best window belongs to a different value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single value",
+      "derivationTrace": "Strategy: compare the windows of every value, not only the first one seen",
+      "inputExample": "{\"nums\":[1,4,4,2,4,1,4,4,4],\"k\":2}",
+      "description": "The value 4 has the densest cluster, and the solver must move on from value 1 to find it.",
+      "testCriteria": "The chosen window must come from value 4.",
+      "patterns": [
+        "sliding-window",
+        "positions-per-value"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem543",
+  "number": "543",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Post-order depth with the best bend",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "Bends",
+    "Skewed"
+  ],
+  "cases": [
+    {
+      "id": "req-one-node",
+      "title": "A single node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree",
+      "derivationTrace": "Requirement: at least one node",
+      "inputExample": "[1]",
+      "description": "With one node there is no edge, so the diameter is zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "post-order-depth"
+      ]
+    },
+    {
+      "id": "req-skewed",
+      "title": "A left chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Skewed",
+      "derivationTrace": "Requirement: a path may have a single node",
+      "inputExample": "[1,2,null,3,null,4]",
+      "description": "A chain has no bend, so the diameter is the chain's length in edges.",
+      "testCriteria": "The answer is 3.",
+      "patterns": [
+        "post-order-depth"
+      ]
+    },
+    {
+      "id": "strat-bend-below-root",
+      "title": "The best path avoids the root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bends",
+      "derivationTrace": "Strategy: at each node, left depth plus right depth is a candidate",
+      "inputExample": "[1,2,3,4,5,null,null,6,7]",
+      "description": "The best bend must be checked at every node, not only the root.",
+      "testCriteria": "The answer is 4 edges, the path 6-4-2-1-3 that passes through the root; the code must test the bend at each node.",
+      "patterns": [
+        "post-order-depth",
+        "bend-at-every-node"
+      ]
+    }
+  ]
+}

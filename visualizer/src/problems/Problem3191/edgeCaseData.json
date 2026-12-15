@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3191",
+  "number": "3191",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan left to right with a window of three flips",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window Edge",
+    "Already Ones",
+    "Chained Flips",
+    "Impossible Tail"
+  ],
+  "cases": [
+    {
+      "id": "req-all-ones",
+      "title": "Already all ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Ones",
+      "derivationTrace": "Requirement: a flip is needed only when a zero is present",
+      "inputExample": "[1,1,1,1]",
+      "description": "No zero means the scan never opens a window.",
+      "testCriteria": "The solver must report zero operations.",
+      "patterns": [
+        "sliding-window-flip",
+        "zero-cost-check"
+      ]
+    },
+    {
+      "id": "strat-window-start",
+      "title": "Leading zeros force one window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window Edge",
+      "derivationTrace": "Strategy: when the scan meets a zero, flip the three-wide window that starts there",
+      "inputExample": "[0,0,0,1]",
+      "description": "The first window fixes three values at once, so the next position must be read from the updated array.",
+      "testCriteria": "The answer must count one operation and leave every value as one.",
+      "patterns": [
+        "sliding-window-flip",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "Overlapping windows chained",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chained Flips",
+      "derivationTrace": "Strategy: each new window overlaps the previous one, so the flips accumulate",
+      "inputExample": "[1,0,0,1,0,1]",
+      "description": "The scan has to flip several overlapping windows in sequence, which tests that later reads see earlier flips.",
+      "testCriteria": "The answer must match the number of windows that the greedy scan opens.",
+      "patterns": [
+        "sliding-window-flip",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-impossible-tail",
+      "title": "Zero stranded in the last two cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible Tail",
+      "derivationTrace": "Requirement: a window needs three cells, so a zero in the last two cells cannot be fixed",
+      "inputExample": "[1,1,0,1]",
+      "description": "The zero sits where no full window can start, so the solver must report impossibility.",
+      "testCriteria": "The solver must signal that the array cannot become all ones.",
+      "patterns": [
+        "sliding-window-flip",
+        "boundary-index"
+      ]
+    }
+  ]
+}

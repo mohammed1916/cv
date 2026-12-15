@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3204",
+  "number": "3204",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Aggregate bitwise AND and OR over the user rows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single User",
+    "All Bits",
+    "Zero Permissions"
+  ],
+  "cases": [
+    {
+      "id": "req-single-user",
+      "title": "One user row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single User",
+      "derivationTrace": "Requirement: a single user is both the AND and the OR of the column",
+      "inputExample": "{\"user_permissions\":[{\"user_id\":1,\"permissions\":6}]}",
+      "description": "Aggregating one row returns that row.",
+      "testCriteria": "The result must match the single value.",
+      "patterns": [
+        "sql-bitwise-aggregate",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "req-zero-permissions",
+      "title": "Every user has no permissions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Permissions",
+      "derivationTrace": "Requirement: zero is a valid permission value, so all-zero input must return zero for both aggregates",
+      "inputExample": "{\"user_permissions\":[{\"user_id\":1,\"permissions\":0},{\"user_id\":2,\"permissions\":0}]}",
+      "description": "Zero is the identity for OR and the absorbing value for AND.",
+      "testCriteria": "The solver must return zero, not an empty result.",
+      "patterns": [
+        "sql-bitwise-aggregate",
+        "zero-cost-check"
+      ]
+    },
+    {
+      "id": "strat-mixed-bits",
+      "title": "Overlapping permission bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Bits",
+      "derivationTrace": "Strategy: AND keeps only the bits shared by every user, OR keeps bits set by any user",
+      "inputExample": "{\"user_permissions\":[{\"user_id\":3,\"permissions\":12},{\"user_id\":1,\"permissions\":10},{\"user_id\":2,\"permissions\":14}]}",
+      "description": "Overlapping bit patterns test that the two aggregates are computed on the whole column.",
+      "testCriteria": "The AND and OR results must differ and must each come from every row.",
+      "patterns": [
+        "sql-bitwise-aggregate",
+        "bit-parity"
+      ]
+    }
+  ]
+}

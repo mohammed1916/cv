@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1336",
+  "number": "1336",
+  "approaches": [
+    { "id": "main", "name": "Count per visit, then histogram with generated buckets", "isMain": true }
+  ],
+  "tags": ["No Transactions", "Gap Buckets", "Date Match", "Many Transactions"],
+  "cases": [
+    {
+      "id": "req-no-transactions",
+      "title": "Visits with no transactions at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Transactions",
+      "derivationTrace": "Requirement: a visit may have no matching transaction, so the left join must keep it with a count of zero",
+      "inputExample": "{\"Visits\":[{\"user_id\":4,\"visit_date\":\"2021-03-01\"},{\"user_id\":5,\"visit_date\":\"2021-03-02\"}],\"Transactions\":[]}",
+      "description": "Both visits happened without any spending, so the histogram should show two visits in the zero bucket.",
+      "testCriteria": "The output has a zero bucket with a count of two and no other rows.",
+      "patterns": ["left-join", "zero-bucket"]
+    },
+    {
+      "id": "strategy-gap-buckets",
+      "title": "A count value that no visit has",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap Buckets",
+      "derivationTrace": "Strategy: the bucket list is generated from zero to the maximum, so a missing count such as one still appears with zero visits",
+      "inputExample": "{\"Visits\":[{\"user_id\":6,\"visit_date\":\"2021-04-01\"},{\"user_id\":7,\"visit_date\":\"2021-04-02\"}],\"Transactions\":[{\"user_id\":6,\"transaction_date\":\"2021-04-01\",\"amount\":12},{\"user_id\":6,\"transaction_date\":\"2021-04-01\",\"amount\":4},{\"user_id\":7,\"transaction_date\":\"2021-04-02\",\"amount\":8}]}",
+      "description": "The first visit has two transactions and the second has one, so count one has a visit but there is no visit with zero.",
+      "testCriteria": "The buckets for zero, one and two all appear, and the zero bucket shows zero visits when no visit has zero transactions.",
+      "patterns": ["generated-buckets", "left-join"]
+    },
+    {
+      "id": "strategy-date-must-match",
+      "title": "Same user on a different day does not count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Date Match",
+      "derivationTrace": "Strategy: the join key is user and date together, so a transaction on another day or for another user must not be attached to the visit",
+      "inputExample": "{\"Visits\":[{\"user_id\":8,\"visit_date\":\"2021-05-01\"}],\"Transactions\":[{\"user_id\":8,\"transaction_date\":\"2021-05-02\",\"amount\":20},{\"user_id\":9,\"transaction_date\":\"2021-05-01\",\"amount\":15}]}",
+      "description": "Neither transaction matches the visit on both user and date, so the visit still has zero transactions.",
+      "testCriteria": "The visit is counted in the zero bucket, and the amounts from the other day and other user are not added.",
+      "patterns": ["join-key", "left-join"]
+    },
+    {
+      "id": "req-many-transactions",
+      "title": "One visit with many transactions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Many Transactions",
+      "derivationTrace": "Requirement: a single visit can match several transactions, so the count must be per visit rather than per transaction",
+      "inputExample": "{\"Visits\":[{\"user_id\":10,\"visit_date\":\"2021-06-01\"}],\"Transactions\":[{\"user_id\":10,\"transaction_date\":\"2021-06-01\",\"amount\":1},{\"user_id\":10,\"transaction_date\":\"2021-06-01\",\"amount\":2},{\"user_id\":10,\"transaction_date\":\"2021-06-01\",\"amount\":3},{\"user_id\":10,\"transaction_date\":\"2021-06-01\",\"amount\":4}]}",
+      "description": "One visit matches four transactions, so it belongs in the four bucket and the buckets between zero and four still appear.",
+      "testCriteria": "The visit appears once in the bucket for four, and buckets zero through three show zero visits.",
+      "patterns": ["group-count", "generated-buckets"]
+    }
+  ]
+}

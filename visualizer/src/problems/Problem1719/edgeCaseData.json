@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1719",
+  "number": "1719",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Peel universal nodes layer by layer",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Disconnected",
+    "Ties",
+    "Single pair",
+    "Cycle"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One related pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pair",
+      "derivationTrace": "Requirement: a single pair is the smallest tree and has exactly one reconstruction",
+      "inputExample": "{\"pairs\":[[1,2]]}",
+      "description": "Two nodes joined by one edge form the only tree on these values.",
+      "testCriteria": "The solver must report exactly one reconstruction, since a single edge has one shape.",
+      "patterns": [
+        "tree-reconstruction",
+        "universal-node"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Two nodes share the same neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: after the centre is removed, two leaves have equal sets, so they can swap positions and double the count",
+      "inputExample": "{\"pairs\":[[1,2],[1,3]]}",
+      "description": "The leaves 2 and 3 are interchangeable under the centre 1, so the count doubles.",
+      "testCriteria": "The check is that the tie is counted in both orders, so the total is larger than a single ordering would give.",
+      "patterns": [
+        "tree-reconstruction",
+        "tie-doubling"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Two separate components",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disconnected",
+      "derivationTrace": "Requirement: a tree is connected, so two components with no shared link cannot be reconstructed",
+      "inputExample": "{\"pairs\":[[1,2],[3,4]]}",
+      "description": "No node relates to every other node, so there is no top of the tree.",
+      "testCriteria": "The solver must report no reconstruction, because no top node exists.",
+      "patterns": [
+        "tree-reconstruction",
+        "connectivity-check"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Pairs contain a cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: a cycle cannot be a tree, so the peeling must reject it",
+      "inputExample": "{\"pairs\":[[1,2],[2,3],[3,4],[1,4]]}",
+      "description": "Four nodes form a ring, which no tree can produce.",
+      "testCriteria": "The solver must report no reconstruction; any positive count would mean the peel accepted a cycle.",
+      "patterns": [
+        "tree-reconstruction",
+        "connectivity-check"
+      ]
+    }
+  ]
+}

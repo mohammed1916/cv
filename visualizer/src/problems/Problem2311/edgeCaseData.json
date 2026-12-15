@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2311",
+  "number": "2311",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Keep the longest suffix that fits under k",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Binary",
+    "Suffix",
+    "Zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-single-zero",
+      "title": "All zeros are free",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: a zero adds nothing to the value, so every zero counts",
+      "inputExample": "{\"s\":\"0000\",\"k\":1}",
+      "description": "No set bit appears, so all four zeros can be kept.",
+      "testCriteria": "Returns the length of the whole string because the value is zero.",
+      "patterns": [
+        "zeros-free-prefix"
+      ]
+    },
+    {
+      "id": "req-big-k",
+      "title": "A large k keeps the whole string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Suffix",
+      "derivationTrace": "Requirement: when k covers the full value, nothing is dropped",
+      "inputExample": "{\"s\":\"1011\",\"k\":100}",
+      "description": "The whole string fits, so the answer is its length.",
+      "testCriteria": "Returns 4 for this input.",
+      "patterns": [
+        "binary-suffix-fit"
+      ]
+    },
+    {
+      "id": "strat-trim",
+      "title": "Drop the leading one when the suffix overflows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Suffix",
+      "derivationTrace": "Strategy: scan from the right and stop adding a one once the value would pass k",
+      "inputExample": "{\"s\":\"1001101\",\"k\":5}",
+      "description": "The longest suffix that fits is the right-hand part, and zeros to the left are added afterwards.",
+      "testCriteria": "Returns the length after counting every zero to the left of the kept suffix.",
+      "patterns": [
+        "binary-suffix-fit",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

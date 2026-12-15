@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1712",
+  "number": "1712",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums with binary search on cut ranges",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Minimum length",
+    "Modulo",
+    "Mixed values"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Three elements leave one cut each",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: three non-empty subarrays need at least three elements, so the smallest input has one way",
+      "inputExample": "[1,1,1]",
+      "description": "With exactly three elements both cuts are forced into the only positions.",
+      "testCriteria": "The result must count the single valid split only.",
+      "patterns": [
+        "prefix-sum",
+        "cut-points"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Zeros widen the valid cut ranges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: runs of zeros make the lower and upper bounds of the middle cut move together, so a range search must count the whole run",
+      "inputExample": "[1,0,0,1]",
+      "description": "Zeros keep the prefix sum flat, so several middle cut positions are valid for the same left cut.",
+      "testCriteria": "The range for a fixed left cut must include every position in the zero run that keeps the order.",
+      "patterns": [
+        "prefix-sum",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "All zeros give a large count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulo",
+      "derivationTrace": "Requirement: the answer is returned modulo 1000000007, so large counts must be reduced",
+      "inputExample": "[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]",
+      "description": "Every split is valid when all values are zero, so the count grows quickly with length.",
+      "testCriteria": "The reported value must be the true count reduced modulo 1000000007.",
+      "patterns": [
+        "prefix-sum",
+        "modulo-count"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Order fails for some cuts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed values",
+      "derivationTrace": "Strategy: some left cuts have no valid middle cut, so the binary search must return an empty range",
+      "inputExample": "[2,0,0,5,1,1]",
+      "description": "The large value at index three forces some left cuts to have no valid middle range.",
+      "testCriteria": "The solver must skip left cuts with an empty range and not add a negative count.",
+      "patterns": [
+        "prefix-sum",
+        "binary-search-answer",
+        "empty-range"
+      ]
+    }
+  ]
+}

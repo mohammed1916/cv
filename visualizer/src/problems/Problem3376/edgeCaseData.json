@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3376",
+  "number": "3376",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subset DP over locks already broken",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ordering",
+    "Rounding",
+    "Single lock"
+  ],
+  "cases": [
+    {
+      "id": "req-single-lock",
+      "title": "One lock with a factor of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single lock",
+      "derivationTrace": "Requirement: a single lock is broken with the starting factor",
+      "inputExample": "{\"strength\":[7],\"x\":2}",
+      "description": "With one lock the only order is trivial, and the first factor is 1.",
+      "testCriteria": "The answer is the ceiling of the strength divided by 1.",
+      "patterns": [
+        "subset-dp"
+      ]
+    },
+    {
+      "id": "req-ceil-round",
+      "title": "Strength not divisible by the factor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rounding",
+      "derivationTrace": "Requirement: breaking a lock takes a ceiling of strength over the factor",
+      "inputExample": "{\"strength\":[5,6],\"x\":1}",
+      "description": "Rounding up matters when the division leaves a remainder.",
+      "testCriteria": "Each break time is rounded up, never down.",
+      "patterns": [
+        "ceil-division"
+      ]
+    },
+    {
+      "id": "str-order-matters",
+      "title": "Order changes the total time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: the factor grows with each broken lock, so the order decides which lock gets the large factor",
+      "inputExample": "{\"strength\":[10,2,6],\"x\":3}",
+      "description": "Breaking a strong lock late is cheaper because the factor is larger by then.",
+      "testCriteria": "The DP returns the minimum over orders, not the order that sorts by strength.",
+      "patterns": [
+        "subset-dp",
+        "order-dependence"
+      ]
+    }
+  ]
+}

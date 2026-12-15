@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4001",
+  "number": "4001",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-pointer merge with borrowing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shared",
+    "Missing before",
+    "Borrow later value",
+    "Extremes"
+  ],
+  "cases": [
+    {
+      "id": "req-shared",
+      "title": "Both series share a timestamp",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared",
+      "derivationTrace": "A shared timestamp uses both values directly",
+      "inputExample": "{\"series1\":[[1,5]],\"series2\":[[1,5]]}",
+      "description": "When both series have the same timestamp, no value needs borrowing.",
+      "testCriteria": "The output must keep the shared timestamp with both values.",
+      "patterns": [
+        "shared-stamp"
+      ]
+    },
+    {
+      "id": "req-missing-before",
+      "title": "A series starts later",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing before",
+      "derivationTrace": "The earlier timestamp has no value in the other series yet",
+      "inputExample": "{\"series1\":[[3,1]],\"series2\":[[1,8],[9,2]]}",
+      "description": "Timestamps before the first available value need an explicit rule.",
+      "testCriteria": "The output must match the borrowing rule for the early timestamps.",
+      "patterns": [
+        "leading-gap"
+      ]
+    },
+    {
+      "id": "str-borrow",
+      "title": "Borrowing a later value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Borrow later value",
+      "derivationTrace": "A missing value is taken from the next later timestamp in the other series",
+      "inputExample": "{\"series1\":[[1,5],[4,2]],\"series2\":[[2,3],[5,7]]}",
+      "description": "The merge walks both series and fills gaps from the next later point.",
+      "testCriteria": "The output must borrow from the next later timestamp, not an earlier one.",
+      "patterns": [
+        "two-pointers",
+        "next-later"
+      ]
+    },
+    {
+      "id": "req-extremes",
+      "title": "Largest timestamps and values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Extremes",
+      "derivationTrace": "Large timestamps and values stress the comparison",
+      "inputExample": "{\"series1\":[[1000000000,1000000000]],\"series2\":[[1,1]]}",
+      "description": "Extreme values confirm that the comparison does not overflow the expected range.",
+      "testCriteria": "The output must use the given large values unchanged.",
+      "patterns": [
+        "range-limits"
+      ]
+    }
+  ]
+}

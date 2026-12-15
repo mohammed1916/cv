@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2710",
+  "number": "2710",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan from the end",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Trailing Zeros",
+    "All Zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-zeros-only",
+      "title": "Digits that are all zeros after the first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trailing Zeros",
+      "derivationTrace": "Requirement: the string may end with a long run of zeros that must all be removed",
+      "inputExample": "{\"num\":\"1000\"}",
+      "description": "A run of several trailing zeros is cut in one pass from the end.",
+      "testCriteria": "The result must drop every trailing zero and keep the leading non-zero digit.",
+      "patterns": [
+        "scan-from-end",
+        "trailing-run"
+      ]
+    },
+    {
+      "id": "req-no-zero",
+      "title": "No trailing zero means nothing changes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trailing Zeros",
+      "derivationTrace": "Requirement: the scan must stop at the first non-zero digit from the end",
+      "inputExample": "{\"num\":\"7081\"}",
+      "description": "Zeros in the middle must stay; only the tail is removed.",
+      "testCriteria": "The solver must return the input unchanged when the last digit is not zero.",
+      "patterns": [
+        "scan-from-end",
+        "early-stop"
+      ]
+    },
+    {
+      "id": "str-middle",
+      "title": "Zeros in the middle survive",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trailing Zeros",
+      "derivationTrace": "Strategy: stop at the first non-zero digit from the right, so inner zeros are not touched",
+      "inputExample": "{\"num\":\"50305000\"}",
+      "description": "The leading zeros inside the number are kept, while the trailing run is removed.",
+      "testCriteria": "The trace must show the cut point and keep the inner zero between 5 and 3.",
+      "patterns": [
+        "scan-from-end",
+        "early-stop"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trailing Zeros",
+      "derivationTrace": "Requirement: the input may have length one, so the scan must handle a lone digit",
+      "inputExample": "{\"num\":\"5\"}",
+      "description": "A single non-zero digit has no trailing zeros to remove.",
+      "testCriteria": "The answer is the same digit.",
+      "patterns": [
+        "scan-from-end"
+      ]
+    }
+  ]
+}

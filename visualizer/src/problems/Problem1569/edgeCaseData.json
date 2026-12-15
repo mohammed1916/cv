@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1569",
+  "number": "1569",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Root then binomial interleave",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Size",
+    "Chain",
+    "Interleave"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value has no other order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Requirement: nums can hold a single distinct value",
+      "inputExample": "[7]",
+      "description": "With one value there is only one arrangement, which is the original tree, so no other reordering exists.",
+      "testCriteria": "The answer must be 0 and the trace must not count the original order.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "Two values only give one tree shape",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Requirement: the first value always fixes the root",
+      "inputExample": "[4,9]",
+      "description": "The only other order puts 9 first, which builds a different tree, so the count of valid reorders is 0.",
+      "testCriteria": "The solver must subtract the original arrangement and report 0.",
+      "patterns": [
+        "root-fixed",
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-chain",
+      "title": "Increasing values form one chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: a sorted array has an empty left side at every node",
+      "inputExample": "[1,2,3,4]",
+      "description": "Every node has only a right child, so no two sides can interleave and the count stays at 0.",
+      "testCriteria": "Trace must show the empty left side contributing a factor of 1 at each level.",
+      "patterns": [
+        "binomial-interleave",
+        "recursive-split"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Balanced split with interleaving",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interleave",
+      "derivationTrace": "Strategy: the two sides interleave freely, so their sizes choose the positions",
+      "inputExample": "[5,2,8,1,3,7,9]",
+      "description": "The left and right subtrees each contribute an ordering, and binomial coefficients count the merges.",
+      "testCriteria": "Trace must show the binomial factor for each split and the final result modulo 1000000007.",
+      "patterns": [
+        "binomial-interleave",
+        "recursive-split"
+      ]
+    }
+  ]
+}

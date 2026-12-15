@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1947",
+  "number": "1947",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try pairings with bitmask search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single pair",
+    "Ties",
+    "Assignment"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One student and one mentor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pair",
+      "derivationTrace": "Requirement: with one pair, the only assignment is that pair",
+      "inputExample": "{\"students\":[[1]],\"mentors\":[[0]]}",
+      "description": "The smallest case has one assignment.",
+      "testCriteria": "The total is the match count of that pair.",
+      "patterns": [
+        "assignment-search"
+      ]
+    },
+    {
+      "id": "str-complement",
+      "title": "Answers that are exact opposites",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Assignment",
+      "derivationTrace": "Strategy: the best pairing is not the naive order, so every assignment must be compared",
+      "inputExample": "{\"students\":[[1,0],[0,1]],\"mentors\":[[0,1],[1,0]]}",
+      "description": "Opposite answer patterns make the straight order look wrong.",
+      "testCriteria": "The search finds the pairing with the most matches.",
+      "patterns": [
+        "assignment-search",
+        "bitmask-dp"
+      ]
+    },
+    {
+      "id": "str-ties",
+      "title": "Several students with identical answers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: identical rows produce equal totals, so ties must not break the search",
+      "inputExample": "{\"students\":[[1,1],[1,1],[0,0]],\"mentors\":[[0,0],[1,1],[1,0]]}",
+      "description": "Duplicate student rows create many equal assignments.",
+      "testCriteria": "The best total is correct regardless of which tied assignment is found first.",
+      "patterns": [
+        "assignment-search",
+        "tie-handling"
+      ]
+    }
+  ]
+}

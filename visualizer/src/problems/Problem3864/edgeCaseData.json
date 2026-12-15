@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3864",
+  "number": "3864",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Halving recursion with flat cost",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero block",
+    "Odd length",
+    "Halving",
+    "Mixed block"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-block-1",
+      "title": "A block with no ones takes the flat cost",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero block",
+      "derivationTrace": "Requirement: a block with zero ones has its own charge, the flat cost",
+      "inputExample": "{\"s\":\"0000\",\"encCost\":2,\"flatCost\":5}",
+      "description": "Every position is zero, so the whole block is priced at the flat charge without splitting.",
+      "testCriteria": "The trace shows the flat charge at the top level and no halving needed.",
+      "patterns": [
+        "recursive-halving",
+        "memoized-subproblem"
+      ]
+    },
+    {
+      "id": "req-odd-length-2",
+      "title": "An odd length cannot be halved evenly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd length",
+      "derivationTrace": "Requirement: halving applies only to even lengths, so an odd block has one option",
+      "inputExample": "{\"s\":\"101\",\"encCost\":1,\"flatCost\":4}",
+      "description": "The three-character block has no even split, so the only choice is the cost of the whole block.",
+      "testCriteria": "The trace shows the block priced as a single piece.",
+      "patterns": [
+        "recursive-halving",
+        "memoized-subproblem"
+      ]
+    },
+    {
+      "id": "str-halving-3",
+      "title": "Splitting into halves beats the whole block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Halving",
+      "derivationTrace": "Strategy: take the cheaper of the block cost or the sum of its two halves",
+      "inputExample": "{\"s\":\"1111\",\"encCost\":1,\"flatCost\":10}",
+      "description": "A large flat charge makes splitting into halves the cheaper choice, and the halves are priced recursively.",
+      "testCriteria": "The trace shows the split branch chosen over the flat charge.",
+      "patterns": [
+        "recursive-halving",
+        "memoized-subproblem",
+        "min-of-split"
+      ]
+    },
+    {
+      "id": "str-mixed-block-4",
+      "title": "Halves with different ones counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed block",
+      "derivationTrace": "Strategy: each half is priced independently, so a block with ones and zeros splits into different costs",
+      "inputExample": "{\"s\":\"1100\",\"encCost\":3,\"flatCost\":2}",
+      "description": "The left half and right half have different counts, so their costs differ and the sum of the two can beat the whole.",
+      "testCriteria": "The trace shows the two halves priced separately and the memo reused where a half repeats.",
+      "patterns": [
+        "recursive-halving",
+        "memoized-subproblem",
+        "min-of-split"
+      ]
+    }
+  ]
+}

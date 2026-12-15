@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2785",
+  "number": "2785",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Collect, sort and write back",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Vowels",
+    "Single Vowel",
+    "Uppercase Mix"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No vowels present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Vowels",
+      "derivationTrace": "No vowels present",
+      "inputExample": "{\"s\":\"rhythm\"}",
+      "description": "With no vowels the sorted list is empty, so the string must come back unchanged.",
+      "testCriteria": "The output must equal the input.",
+      "patterns": [
+        "sort-and-write-back"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One vowel",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Vowel",
+      "derivationTrace": "One vowel",
+      "inputExample": "{\"s\":\"bcat\"}",
+      "description": "A single vowel has nothing to swap with, but it still must be written back in its position.",
+      "testCriteria": "The trace must write the lone vowel back to its own slot.",
+      "patterns": [
+        "sort-and-write-back"
+      ]
+    },
+    {
+      "id": "strat-case",
+      "title": "Uppercase vowels sort first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uppercase Mix",
+      "derivationTrace": "Uppercase vowels sort first",
+      "inputExample": "{\"s\":\"uOiA\"}",
+      "description": "Sorting by character code places uppercase letters before lowercase ones.",
+      "testCriteria": "The trace must show the uppercase vowels placed before the lowercase ones in the sorted list.",
+      "patterns": [
+        "sort-and-write-back",
+        "char-code-order"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Consonants stay put among vowels",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uppercase Mix",
+      "derivationTrace": "Consonants stay put among vowels",
+      "inputExample": "{\"s\":\"lEmOnADE\"}",
+      "description": "Vowels move between their positions while every consonant keeps its exact index.",
+      "testCriteria": "The consonant positions must be identical before and after the write-back.",
+      "patterns": [
+        "sort-and-write-back",
+        "char-code-order"
+      ]
+    }
+  ]
+}

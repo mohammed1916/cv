@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem365",
+  "number": "365",
+  "approaches": [
+    { "id": "main", "name": "GCD and divisibility", "isMain": true }
+  ],
+  "tags": ["Zero target", "Over capacity", "Common divisor", "Full capacity"],
+  "cases": [
+    {
+      "id": "req-zero-target",
+      "title": "A target of zero is always reachable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero target",
+      "derivationTrace": "Requirement: both jugs can be left empty, which measures zero litres",
+      "inputExample": "{\"a\":3,\"b\":5,\"z\":0}",
+      "description": "No pouring or filling is needed, so zero litres is always measurable.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["gcd-divisibility"]
+    },
+    {
+      "id": "req-over-capacity",
+      "title": "More than the total capacity cannot be held",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Over capacity",
+      "derivationTrace": "Requirement: the two jugs together hold at most a plus b litres, so a larger target is impossible",
+      "inputExample": "{\"a\":2,\"b\":3,\"z\":6}",
+      "description": "The target six is more than the combined capacity of two and three.",
+      "testCriteria": "The answer is false, even though six is a multiple of the gcd.",
+      "patterns": ["gcd-divisibility"]
+    },
+    {
+      "id": "req-common-divisor",
+      "title": "A target must be a multiple of the gcd",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Common divisor",
+      "derivationTrace": "Requirement: every fill, empty and pour keeps the amount a multiple of gcd(a, b)",
+      "inputExample": "{\"a\":4,\"b\":6,\"z\":3}",
+      "description": "The gcd of four and six is two, and three is not a multiple of two, so the target cannot be left in the jugs.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["gcd-divisibility", "bezout-identity"]
+    },
+    {
+      "id": "strat-full-capacity",
+      "title": "Filling both jugs reaches the total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full capacity",
+      "derivationTrace": "Strategy: the check uses the total capacity as the upper limit, which the full-jug state reaches exactly",
+      "inputExample": "{\"a\":7,\"b\":5,\"z\":12}",
+      "description": "Filling both jugs leaves exactly twelve litres. The upper limit is reached and must be accepted.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["gcd-divisibility", "bezout-identity"]
+    }
+  ]
+}

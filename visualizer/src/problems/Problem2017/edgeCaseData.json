@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2017",
+  "number": "2017",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums with switch column scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Columns",
+    "Zeros",
+    "Edge Switch"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Smallest grid width",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Columns",
+      "derivationTrace": "Requirement: the grid has at least two columns",
+      "inputExample": "[[1,2],[3,4]]",
+      "description": "With only two columns there is a single switch point choice.",
+      "testCriteria": "The result must consider both switch options in the two-column grid.",
+      "patterns": [
+        "prefix-sum",
+        "switch-point"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "All zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: values can be zero",
+      "inputExample": "[[0,0,0],[0,0,0]]",
+      "description": "Every cell is zero, so every path collects nothing.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "prefix-sum",
+        "zero-values"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Large values at the edges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edge Switch",
+      "derivationTrace": "Strategy: the best switch point is at an end column",
+      "inputExample": "[[100,0,0],[0,0,100]]",
+      "description": "The large values sit at the two ends, so the switch point has to be chosen at the edge.",
+      "testCriteria": "The solver must test switching at the first and last columns and pick the better total.",
+      "patterns": [
+        "prefix-sum",
+        "switch-point"
+      ]
+    }
+  ]
+}

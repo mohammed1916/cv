@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3962",
+  "number": "3962",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-window greedy swap of weakest inside for strongest outside",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Negative",
+    "Gain"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "No swaps allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: k can be 0, which reduces the task to a plain subarray maximum",
+      "inputExample": "{\"nums\":[-5,2,-1,8,-3],\"k\":0}",
+      "description": "With no swaps the best block is found without any exchange.",
+      "testCriteria": "The result must equal the best contiguous sum with no swaps.",
+      "patterns": [
+        "window-enumeration",
+        "no-swap"
+      ]
+    },
+    {
+      "id": "req-neg",
+      "title": "All values negative with swaps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: values may all be negative, so swapping in an outside value may still help",
+      "inputExample": "{\"nums\":[-9,-7,-8,-1],\"k\":2}",
+      "description": "Outside values can be stronger than the chosen block.",
+      "testCriteria": "The solver must consider swaps that bring a larger outside value inside.",
+      "patterns": [
+        "window-enumeration",
+        "greedy-swap"
+      ]
+    },
+    {
+      "id": "str-gain",
+      "title": "Swaps stop once they no longer gain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gain",
+      "derivationTrace": "Strategy: each swap is applied only while the outside value exceeds the inside value",
+      "inputExample": "{\"nums\":[1,-4,9,-2,3],\"k\":3}",
+      "description": "After the first useful swap, later ones may not help and must be skipped.",
+      "testCriteria": "The swap count must stop before k when no swap gains.",
+      "patterns": [
+        "greedy-swap",
+        "stop-when-no-gain"
+      ]
+    }
+  ]
+}

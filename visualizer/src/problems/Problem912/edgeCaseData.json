@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem912",
+  "number": "912",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Merge sort",
+      "isMain": true
+    },
+    {
+      "id": "quick",
+      "name": "Quick sort",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Negatives",
+    "Duplicates",
+    "Single element",
+    "Reverse order",
+    "Large range"
+  ],
+  "cases": [
+    {
+      "id": "req-negatives",
+      "title": "Negative duplicates keep their multiplicity",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: values can be negative and repeat, so the output must keep every copy in ascending order",
+      "inputExample": "[0,-7,-7,4]",
+      "description": "A mix of negative values, a repeated negative and a positive value.",
+      "testCriteria": "The result must be ascending and contain each value the same number of times as the input.",
+      "patterns": [
+        "comparison-sort",
+        "multiplicity-preserved"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single element is already sorted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a length of one must return the same array without recursion errors",
+      "inputExample": "[42]",
+      "description": "The smallest allowed input.",
+      "testCriteria": "The output must be [42] and the recursion must stop at the base case.",
+      "patterns": [
+        "comparison-sort",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-merge-reverse",
+      "title": "Reverse order forces the merge to take the right side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reverse order",
+      "derivationTrace": "Strategy: when the input is descending, every merge step takes from the right half until one side empties",
+      "inputExample": "[9,8,7,6,5,4]",
+      "description": "Strictly descending values, so each merge compares the front of both halves and keeps moving the smaller one.",
+      "testCriteria": "The merge step must copy the remaining elements of the non-empty half and return the array in ascending order.",
+      "patterns": [
+        "merge-sort-halves",
+        "comparison-sort"
+      ]
+    },
+    {
+      "id": "strat-quick-duplicates",
+      "title": "Quick sort with equal values",
+      "origin": "strategy",
+      "approach": "quick",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: partitioning around a pivot equal to many values must still terminate and keep every element",
+      "inputExample": "[3,3,3,3,1]",
+      "description": "A run of equal pivots next to a smaller value, which tests whether the partition keeps equal values on both sides correctly.",
+      "testCriteria": "The quick sort must finish and return [1,3,3,3,3]. The counts of each value must not change during partitioning.",
+      "patterns": [
+        "partition-pivot",
+        "multiplicity-preserved"
+      ]
+    },
+    {
+      "id": "req-large-range",
+      "title": "Values at the range limits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large range",
+      "derivationTrace": "Requirement: values can be far apart, so the sort must not rely on small value buckets",
+      "inputExample": "[50000,-50000,0]",
+      "description": "The extreme values allowed by a typical limit, mixed with zero.",
+      "testCriteria": "The output must be [-50000,0,50000]. Comparisons must not overflow or assume a small value range.",
+      "patterns": [
+        "comparison-sort",
+        "boundary-check"
+      ]
+    }
+  ]
+}

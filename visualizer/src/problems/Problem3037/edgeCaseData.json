@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3037",
+  "number": "3037",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "KMP failure table with one streamed state",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Bit",
+    "Border Fallback",
+    "Earliest Start",
+    "Whole Stream",
+    "Long Run Before Match"
+  ],
+  "cases": [
+    {
+      "id": "req-single-bit",
+      "title": "Pattern of one bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Bit",
+      "derivationTrace": "Requirement: the shortest pattern, where the failure table has one entry",
+      "inputExample": "{\"stream\":\"0010\",\"pattern\":\"1\"}",
+      "description": "The first matching bit is found after one state step.",
+      "testCriteria": "The solver must report the index of the first one bit.",
+      "patterns": [
+        "kmp-stream",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-border",
+      "title": "A mismatch falls back to a shorter border",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Border Fallback",
+      "derivationTrace": "Strategy: after a near match, the failure table restores a partial state without rereading bits",
+      "inputExample": "{\"stream\":\"1010111011\",\"pattern\":\"1011\"}",
+      "description": "The stream nearly matches the pattern twice before the real match.",
+      "testCriteria": "The solver must fall back through the failure table instead of restarting.",
+      "patterns": [
+        "kmp-stream",
+        "kmp-failure"
+      ]
+    },
+    {
+      "id": "str-earliest",
+      "title": "The first occurrence is returned",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Earliest Start",
+      "derivationTrace": "Strategy: the first time the state reaches the pattern length, the answer is fixed",
+      "inputExample": "{\"stream\":\"1001000\",\"pattern\":\"00\"}",
+      "description": "The pattern occurs at more than one place.",
+      "testCriteria": "The solver must return the earliest start index.",
+      "patterns": [
+        "kmp-stream",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-whole-stream",
+      "title": "Pattern equals the whole stream",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole Stream",
+      "derivationTrace": "Requirement: the stream can be exactly the pattern",
+      "inputExample": "{\"stream\":\"1101\",\"pattern\":\"1101\"}",
+      "description": "The only occurrence starts at index zero.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": [
+        "kmp-stream",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-long-run",
+      "title": "A long run before the match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long Run Before Match",
+      "derivationTrace": "Strategy: a run of matching bits pushes the state up, and a single mismatch brings it back",
+      "inputExample": "{\"stream\":\"1111110\",\"pattern\":\"110\"}",
+      "description": "The long prefix of ones makes the state climb before the match appears.",
+      "testCriteria": "The solver must track the state through the run and report the match position.",
+      "patterns": [
+        "kmp-stream",
+        "rolling-state"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3752",
+  "number": "3752",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy position fill with subset-sum feasibility",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Feasibility",
+    "Parity",
+    "Greedy",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-unreachable-target",
+      "title": "A target beyond the total magnitude is impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Feasibility",
+      "derivationTrace": "Requirement: the signed values can only reach totals between minus and plus the sum of 1 to n",
+      "inputExample": "{\"n\":3,\"target\":100}",
+      "description": "No choice of signs can reach a target larger than the sum of the absolute values, so the answer is the empty list.",
+      "testCriteria": "The trace should reach the empty phase at once and return an empty result.",
+      "patterns": [
+        "feasibility-check",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-parity-mismatch",
+      "title": "A target with the wrong parity has no signing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: flipping a sign changes the total by an even amount",
+      "inputExample": "{\"n\":3,\"target\":1}",
+      "description": "The sum of 1 to 3 is even, and an even amount of sign flips keeps parity, so an odd target cannot be reached.",
+      "testCriteria": "The feasibility check should fail on the parity condition and return the empty answer.",
+      "patterns": [
+        "parity-argument",
+        "feasibility-check"
+      ]
+    },
+    {
+      "id": "strat-smallest-first-sign",
+      "title": "The most negative candidate is tried first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy",
+      "derivationTrace": "Strategy: candidates are sorted by value, so a negative value at position zero is attempted first",
+      "inputExample": "{\"n\":4,\"target\":2}",
+      "description": "The first candidate at position zero is the most negative value. It should be kept only when the remaining values can still reach the rest of the target.",
+      "testCriteria": "Each try frame should show whether the rest is still feasible, and the kept value should be the first candidate that passes.",
+      "patterns": [
+        "greedy-choice",
+        "subset-sum-feasibility"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "One value is signed by the target alone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n can be 1, so the only candidate is plus or minus one",
+      "inputExample": "{\"n\":1,\"target\":-1}",
+      "description": "With one position there is exactly one candidate sign that matches the target, or none.",
+      "testCriteria": "The answer should be a single-element list when a sign matches, or empty otherwise.",
+      "patterns": [
+        "edge-length",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-full-sum-target",
+      "title": "The largest target uses every value positively",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the target can equal the full sum of 1 to n",
+      "inputExample": "{\"n\":10,\"target\":55}",
+      "description": "Only the all-positive arrangement reaches the maximum total, so every candidate except the positive ones must fail.",
+      "testCriteria": "The trace should keep positive values at every position and show failing negative tries.",
+      "patterns": [
+        "boundary-value",
+        "subset-sum-feasibility"
+      ]
+    }
+  ]
+}

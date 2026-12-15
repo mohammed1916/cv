@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3343",
+  "number": "3343",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit DP with inverse factorials",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeated digit",
+    "Odd total",
+    "Zeros",
+    "Duplicate digits"
+  ],
+  "cases": [
+    {
+      "id": "req-repeated",
+      "title": "Two identical digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated digit",
+      "derivationTrace": "Requirement: the only arrangement of identical digits counts once",
+      "inputExample": "{\"num\":\"11\"}",
+      "description": "Swapping identical digits gives the same permutation, so only one distinct permutation exists.",
+      "testCriteria": "The answer must count distinct permutations, not the two positions.",
+      "patterns": [
+        "digit-dp",
+        "distinct-permutations"
+      ]
+    },
+    {
+      "id": "req-odd-total",
+      "title": "Odd digit sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd total",
+      "derivationTrace": "Requirement: the two sides cannot have equal sums when the total is odd",
+      "inputExample": "{\"num\":\"123\"}",
+      "description": "The total digit sum is odd, so the even-position and odd-position sums cannot match.",
+      "testCriteria": "The answer must be zero and the trace should show the parity check stopping early.",
+      "patterns": [
+        "digit-dp",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "str-zeros",
+      "title": "Zeros in the digit string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: zeros have weight zero in the sums but still occupy positions",
+      "inputExample": "{\"num\":\"1100\"}",
+      "description": "Zeros change which positions are even, so they affect the split even though they add nothing.",
+      "testCriteria": "The trace must show zeros placed in both position classes.",
+      "patterns": [
+        "digit-dp",
+        "position-split"
+      ]
+    },
+    {
+      "id": "str-duplicates",
+      "title": "Repeated digits in both classes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate digits",
+      "derivationTrace": "Strategy: duplicate digits are divided by inverse factorials so that each distinct permutation is counted once",
+      "inputExample": "{\"num\":\"1122\"}",
+      "description": "Several digits repeat, so the count of arrangements is divided by the factorial of each repeat count.",
+      "testCriteria": "The trace must show the inverse factorial weights and the final count taken modulo the prime.",
+      "patterns": [
+        "digit-dp",
+        "distinct-permutations",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

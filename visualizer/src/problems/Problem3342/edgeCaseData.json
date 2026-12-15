@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3342",
+  "number": "3342",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra with alternating costs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Alternating cost",
+    "Wait at gate",
+    "Long path"
+  ],
+  "cases": [
+    {
+      "id": "str-alternating",
+      "title": "Two moves cost one then two",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating cost",
+      "derivationTrace": "Strategy: the first move costs one second and the next costs two, so a two-move route totals three",
+      "inputExample": "{\"move_time\":[[0,0],[0,0]]}",
+      "description": "Reaching the far corner takes two moves, and the costs alternate.",
+      "testCriteria": "The trace must show the state alternating between the one-second and two-second costs.",
+      "patterns": [
+        "shortest-path",
+        "alternating-state"
+      ]
+    },
+    {
+      "id": "req-wait-gate",
+      "title": "Late opening with alternating cost",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wait at gate",
+      "derivationTrace": "Requirement: the wait applies before the alternating step cost is added",
+      "inputExample": "{\"move_time\":[[0,9],[9,0]]}",
+      "description": "The state must hold both the room and the next step cost, since the wait and the cost interact.",
+      "testCriteria": "The trace must show the arrival time waiting for the opening and then adding the cost for the current step.",
+      "patterns": [
+        "shortest-path",
+        "waiting-cost",
+        "alternating-state"
+      ]
+    },
+    {
+      "id": "str-long-path",
+      "title": "Long route with many alternations",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long path",
+      "derivationTrace": "Strategy: a long open route accumulates alternating costs across many moves",
+      "inputExample": "{\"move_time\":[[0,0,0,0,0],[0,0,0,0,0]]}",
+      "description": "The far corner is several moves away, so the costs alternate many times.",
+      "testCriteria": "The trace must keep the parity of the move count in each state and reach the corner with the correct total.",
+      "patterns": [
+        "shortest-path",
+        "alternating-state"
+      ]
+    }
+  ]
+}

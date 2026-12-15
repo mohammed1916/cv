@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1933",
+  "number": "1933",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reachability over prefixes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Blocks",
+    "Length",
+    "Ones"
+  ],
+  "cases": [
+    {
+      "id": "req-length-one",
+      "title": "One digit cannot contain a length-two block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: blocks have length two or three, so a single digit is never decomposable",
+      "inputExample": "1",
+      "description": "The shortest string has no room for the required block.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "block-length"
+      ]
+    },
+    {
+      "id": "str-exactly-one",
+      "title": "Two length-two blocks in a row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocks",
+      "derivationTrace": "Strategy: exactly one length-two block is allowed in the decomposition",
+      "inputExample": "0011",
+      "description": "Two adjacent length-two blocks would violate the exactly-one rule even though each block is valid alone.",
+      "testCriteria": "The solver rejects the second length-two block.",
+      "patterns": [
+        "exactly-one-pair",
+        "reachability"
+      ]
+    },
+    {
+      "id": "str-triples",
+      "title": "Blocks of length three alone are not enough",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length",
+      "derivationTrace": "Strategy: a decomposition needs one length-two block, not only triples",
+      "inputExample": "111222",
+      "description": "Triples are valid blocks but the pattern has no length-two block to satisfy the exact count.",
+      "testCriteria": "The solver's reachability reports false for the full string.",
+      "patterns": [
+        "reachability",
+        "block-length"
+      ]
+    }
+  ]
+}

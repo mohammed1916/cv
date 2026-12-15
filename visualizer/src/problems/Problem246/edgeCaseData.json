@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem246",
+  "number": "246",
+  "approaches": [
+    { "id": "two-pointers", "name": "Two pointers from both ends", "isMain": true },
+    { "id": "rotated-string", "name": "Build the rotated string", "isMain": false }
+  ],
+  "tags": ["Middle Digit", "Invalid Rotation", "Mismatch Pair", "Single Digit"],
+  "cases": [
+    {
+      "id": "req-middle-digit",
+      "title": "A centre digit must rotate to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Middle Digit",
+      "derivationTrace": "Requirement: a digit in the centre of an odd-length number has no partner, so it must map to itself after rotation",
+      "inputExample": "818",
+      "description": "The outer pair 8 and 8 match, and the centre 1 rotates to itself. Only 0, 1 and 8 can sit in the centre.",
+      "testCriteria": "The solver returns true.",
+      "patterns": ["mirror-pairs"]
+    },
+    {
+      "id": "strat-invalid-digit",
+      "title": "A digit with no rotation fails at once",
+      "origin": "strategy",
+      "approach": "two-pointers",
+      "tag": "Invalid Rotation",
+      "derivationTrace": "Strategy: a digit such as 2 has no valid rotation, so the first pair check must reject it",
+      "inputExample": "25",
+      "description": "The left digit has no rotation, so the number cannot look the same after a turn.",
+      "testCriteria": "The solver returns false.",
+      "patterns": ["mirror-pairs"]
+    },
+    {
+      "id": "strat-mismatch-pair",
+      "title": "The outer pair fails after the inner pair was fine",
+      "origin": "strategy",
+      "approach": "two-pointers",
+      "tag": "Mismatch Pair",
+      "derivationTrace": "Strategy: the pairs are checked from the outside in, so a mismatch at the outside must stop the scan",
+      "inputExample": "1698",
+      "description": "The inner pair 6 and 9 is valid, but the outer pair 1 and 8 does not rotate into place.",
+      "testCriteria": "The solver returns false.",
+      "patterns": ["mirror-pairs"]
+    },
+    {
+      "id": "strat-single-zero",
+      "title": "The single digit zero",
+      "origin": "strategy",
+      "approach": "two-pointers",
+      "tag": "Single Digit",
+      "derivationTrace": "Strategy: a single centre digit is checked against itself, and 0 rotates to 0",
+      "inputExample": "0",
+      "description": "The number has one digit, so the only check is that the digit rotates to itself.",
+      "testCriteria": "The solver returns true.",
+      "patterns": ["mirror-pairs"]
+    },
+    {
+      "id": "strat-rotated-alt",
+      "title": "The rotated-string method agrees on a mirrored pair",
+      "origin": "strategy",
+      "approach": "rotated-string",
+      "tag": "Mismatch Pair",
+      "derivationTrace": "Strategy: building the rotated string is the reference for a mirror pair of 6 and 9",
+      "inputExample": "69",
+      "description": "Rotating 69 from the end gives 69 again, so the answer is true.",
+      "testCriteria": "The rotated-string approach returns true, matching the two-pointer approach.",
+      "patterns": ["rotated-string-compare"]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3774",
+  "number": "3774",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and compare the two ends",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Full Selection",
+    "Duplicates",
+    "Overlapping Groups",
+    "Single Value"
+  ],
+  "cases": [
+    {
+      "id": "req-full",
+      "title": "k equals the length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Selection",
+      "derivationTrace": "The two groups are the same set of numbers",
+      "inputExample": "{\"nums\":[7,2,9],\"k\":3}",
+      "description": "When k covers every value, the largest and smallest groups are identical.",
+      "testCriteria": "The answer must be the difference between identical sums.",
+      "patterns": [
+        "boundary-k",
+        "sorted-ends"
+      ]
+    },
+    {
+      "id": "req-dup",
+      "title": "Repeated extreme values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Several equal values sit at the ends of the sorted list",
+      "inputExample": "{\"nums\":[5,5,1,9],\"k\":1}",
+      "description": "Duplicates at the extremes must not confuse the ends.",
+      "testCriteria": "The answer must use the values at the sorted ends, even when they repeat.",
+      "patterns": [
+        "sorted-ends",
+        "duplicates"
+      ]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "The two groups overlap in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlapping Groups",
+      "derivationTrace": "k is more than half the length, so the same element is in both groups",
+      "inputExample": "{\"nums\":[4,10,1,8,2],\"k\":3}",
+      "description": "When k is large, a middle value is counted in both the smallest and the largest groups.",
+      "testCriteria": "The sums must allow the same element to appear in both groups.",
+      "patterns": [
+        "sorted-ends",
+        "overlap-counting"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "The only value is both the smallest and the largest",
+      "inputExample": "{\"nums\":[42],\"k\":1}",
+      "description": "The smallest possible list makes both groups the same single value.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "single-element"
+      ]
+    }
+  ]
+}

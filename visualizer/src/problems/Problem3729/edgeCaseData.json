@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3729",
+  "number": "3729",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group equal values into runs, count partial ends",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Runs",
+    "Partial ends",
+    "Duplicates",
+    "Divisor",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-run-long",
+      "title": "A long run of one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Runs",
+      "derivationTrace": "Requirement: the array is sorted, so equal values form one contiguous run",
+      "inputExample": "{\"nums\":[3,3,3,3,3],\"k\":5}",
+      "description": "Every subarray inside one run has the same value sequence, so only the lengths from 1 to the run size can be distinct shapes.",
+      "testCriteria": "The solver must count each length once and must not count the same shape at several start positions.",
+      "patterns": [
+        "run-length-groups",
+        "distinct-shapes"
+      ]
+    },
+    {
+      "id": "req-duplicate-shapes",
+      "title": "Equal shapes in different places",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: distinct means distinct value sequences, not distinct positions",
+      "inputExample": "{\"nums\":[4,4,4],\"k\":2}",
+      "description": "Two subarrays at different indices can hold the same values, and they must be counted once.",
+      "testCriteria": "The total must not grow with every position that holds the same run of values.",
+      "patterns": [
+        "distinct-shapes",
+        "run-length-groups"
+      ]
+    },
+    {
+      "id": "strat-partial-ends",
+      "title": "Partial ends around full middle runs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial ends",
+      "derivationTrace": "Strategy: fix a start run and an end run, take a partial length from each, and add the full runs between them as a fixed middle sum",
+      "inputExample": "{\"nums\":[1,2,2,6,6],\"k\":3}",
+      "description": "The middle sum is carried forward as runs are passed. Each pair of end runs checks every partial length combination.",
+      "testCriteria": "The answer must include shapes whose first and last runs are only partly used.",
+      "patterns": [
+        "partial-ends",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-divisor-one",
+      "title": "Every length divides by one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisor",
+      "derivationTrace": "Requirement: k can be 1, so every product is divisible",
+      "inputExample": "{\"nums\":[1,4,4,9],\"k\":1}",
+      "description": "When k is 1, every shape qualifies, so the answer depends only on counting distinct shapes.",
+      "testCriteria": "The solver must still avoid double counting repeated values.",
+      "patterns": [
+        "distinct-shapes",
+        "run-length-groups"
+      ]
+    },
+    {
+      "id": "req-large-values",
+      "title": "Large values and a large k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: values and k can reach 1000000000, so products exceed 32-bit range",
+      "inputExample": "{\"nums\":[1000000000,1000000000],\"k\":1000000000}",
+      "description": "Products of length and value can be far beyond small integer ranges.",
+      "testCriteria": "The modulo test must remain exact for the full value range.",
+      "patterns": [
+        "bounds",
+        "overflow-safe-arithmetic"
+      ]
+    }
+  ]
+}

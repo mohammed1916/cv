@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1920",
+  "number": "1920",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Direct lookup of each index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Cycle",
+    "Fixed point",
+    "Original reads"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A one-element permutation maps to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the smallest permutation has one index that points to itself",
+      "inputExample": "[0]",
+      "description": "With one element the only lookup is index zero, which returns zero.",
+      "testCriteria": "The output should match the input.",
+      "patterns": [
+        "direct-lookup"
+      ]
+    },
+    {
+      "id": "req-two-cycle",
+      "title": "A two-element cycle swaps the values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle",
+      "derivationTrace": "Requirement: a permutation can be made of cycles, and a two-cycle is the smallest one that moves values",
+      "inputExample": "[1,0]",
+      "description": "Each index points to the other, so the lookup reverses the array.",
+      "testCriteria": "The visual should show the two arrows crossing and the output swapped.",
+      "patterns": [
+        "direct-lookup",
+        "cycle-chain"
+      ]
+    },
+    {
+      "id": "str-reads-original",
+      "title": "Lookups read the original array, not the partly built answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Original reads",
+      "derivationTrace": "Strategy: the main approach indexes the unchanged input at every position",
+      "inputExample": "[5,0,1,2,3,4]",
+      "description": "If the answer were written into the input in place, later lookups would read a changed value.",
+      "testCriteria": "The trace should show every lookup reading from the untouched input array.",
+      "patterns": [
+        "direct-lookup",
+        "no-overwrite"
+      ]
+    },
+    {
+      "id": "req-fixed-points",
+      "title": "Fixed points stay in place",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fixed point",
+      "derivationTrace": "Requirement: a value that points to its own index is copied unchanged",
+      "inputExample": "[0,1,2,3]",
+      "description": "Every index points to itself, so each output value equals its index.",
+      "testCriteria": "The output should be identical to the input.",
+      "patterns": [
+        "direct-lookup",
+        "fixed-point"
+      ]
+    }
+  ]
+}

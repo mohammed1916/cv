@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem487",
+  "number": "487",
+  "approaches": [
+    { "id": "main", "name": "Sliding window with at most one zero", "isMain": true },
+    { "id": "try-each-zero", "name": "Try each zero", "isMain": false }
+  ],
+  "tags": ["No zeros", "Single zero", "Shrink", "Validation"],
+  "cases": [
+    {
+      "id": "req-no-zeros",
+      "title": "Nothing to flip",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No zeros",
+      "derivationTrace": "Requirement: the flip is optional, so an array of ones keeps its full length",
+      "inputExample": "{\"nums\":[1,1,1]}",
+      "description": "The whole array is already a run of ones, and the flip is not needed.",
+      "testCriteria": "The answer is 3.",
+      "patterns": ["sliding-window", "at-most-k-zeros"]
+    },
+    {
+      "id": "req-only-zeros",
+      "title": "Only zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single zero",
+      "derivationTrace": "Requirement: one flip can turn a single zero into a run of length one",
+      "inputExample": "{\"nums\":[0,0,0]}",
+      "description": "Only one zero may be flipped, so the longest run is one.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["sliding-window", "at-most-k-zeros"]
+    },
+    {
+      "id": "strat-shrink",
+      "title": "The window shrinks past the second zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shrink",
+      "derivationTrace": "Strategy: when a second zero enters the window, the left edge must move until only one zero remains",
+      "inputExample": "{\"nums\":[1,0,1,1,0,1]}",
+      "description": "The window grows across both zeros, then must drop the left part so that at most one flip is used.",
+      "testCriteria": "The answer is the longest window with at most one zero, which the solver and the try-each-zero check both give as 4.",
+      "patterns": ["sliding-window", "shrink-on-violation"]
+    },
+    {
+      "id": "alt-each-zero",
+      "title": "Flipping each zero in turn",
+      "origin": "strategy",
+      "approach": "try-each-zero",
+      "tag": "Single zero",
+      "derivationTrace": "Strategy: trying every zero as the flip gives an independent check of the window result",
+      "inputExample": "{\"nums\":[0,1,0,1,1]}",
+      "description": "Each zero, flipped in turn, produces a run; the best of those runs is the answer.",
+      "testCriteria": "The try-each-zero result matches the sliding-window result.",
+      "patterns": ["brute-force-check", "at-most-k-zeros"]
+    },
+    {
+      "id": "req-non-binary",
+      "title": "A value other than 0 or 1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Validation",
+      "derivationTrace": "Requirement: the array contains only 0 and 1",
+      "inputExample": "{\"nums\":[1,2]}",
+      "description": "The value 2 is neither a one nor a zero, so it cannot be flipped as a zero.",
+      "testCriteria": "The input is rejected with the 0-and-1 message.",
+      "patterns": ["input-validation"]
+    }
+  ]
+}

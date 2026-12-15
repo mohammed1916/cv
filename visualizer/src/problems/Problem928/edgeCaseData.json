@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem928",
+  "number": "928",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find with per-candidate exposure sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Connector removal",
+    "Shared exposure tie",
+    "Isolated source"
+  ],
+  "cases": [
+    {
+      "id": "str-connector",
+      "title": "Removing a connector saves clean nodes beyond it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Connector removal",
+      "derivationTrace": "The candidate is the only infected neighbour of a clean component, so its removal saves that component.",
+      "inputExample": "{\"infected\":[0,3],\"edges\":[[0,1],[1,2],[2,3]]}",
+      "description": "Shows the saved component being added to that candidate only.",
+      "testCriteria": "The candidate with the larger uniquely exposed total is chosen.",
+      "patterns": [
+        "union-find",
+        "exposure-sum"
+      ]
+    },
+    {
+      "id": "str-shared-exposure",
+      "title": "A component exposed to two infected nodes saves nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared exposure tie",
+      "derivationTrace": "A clean component with two infected neighbours is not saved by either removal alone.",
+      "inputExample": "{\"infected\":[0,4],\"edges\":[[0,1],[4,1]]}",
+      "description": "Checks that the shared group is not counted for either candidate.",
+      "testCriteria": "Neither candidate gains that component size.",
+      "patterns": [
+        "union-find",
+        "exposure-sum"
+      ]
+    },
+    {
+      "id": "req-isolated-source",
+      "title": "An isolated infected node saves nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated source",
+      "derivationTrace": "Removing an infected node with no clean neighbours changes no clean component.",
+      "inputExample": "{\"infected\":[0],\"edges\":[]}",
+      "description": "Confirms the visual reports a zero saved total.",
+      "testCriteria": "The reported saving is zero.",
+      "patterns": [
+        "union-find"
+      ]
+    }
+  ]
+}

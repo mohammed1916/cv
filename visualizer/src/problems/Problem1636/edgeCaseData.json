@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1636",
+  "number": "1636",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count, bucket by frequency, then sort",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Equal Counts",
+    "Negatives",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: a single element is already in its only valid order",
+      "inputExample": "[9]",
+      "description": "With one value there is nothing to reorder.",
+      "testCriteria": "The output is the same single value.",
+      "patterns": [
+        "trivial-base"
+      ]
+    },
+    {
+      "id": "str-equal-counts",
+      "title": "Equal frequencies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Counts",
+      "derivationTrace": "Strategy: values with equal frequency are ordered by value, larger first",
+      "inputExample": "[2,3,2,3]",
+      "description": "Both values appear twice, so the tie is broken by value in descending order.",
+      "testCriteria": "Larger value comes first inside the equal-count group.",
+      "patterns": [
+        "frequency-buckets",
+        "tie-break-descending"
+      ]
+    },
+    {
+      "id": "str-negatives",
+      "title": "Negative values with counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Strategy: negative values are ordered correctly by the same frequency and value rules",
+      "inputExample": "[-1,-1,0,2,2,2]",
+      "description": "The rarest value is zero, followed by the negative value with two copies and the larger value with three.",
+      "testCriteria": "Frequency decides first, and negative values never jump ahead of rarer positive values.",
+      "patterns": [
+        "frequency-buckets",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "req-unique",
+      "title": "All values distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when every count is one, the order is decided by value alone",
+      "inputExample": "[5,-100,100,0]",
+      "description": "Every count equals one, so only the value rule matters.",
+      "testCriteria": "The output is sorted by value in descending order.",
+      "patterns": [
+        "tie-break-descending"
+      ]
+    }
+  ]
+}

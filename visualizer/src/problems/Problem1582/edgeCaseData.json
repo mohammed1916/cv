@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1582",
+  "number": "1582",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row and column sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dense",
+    "Diagonal",
+    "Column clash",
+    "Single cell"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Single zero cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the matrix can be 1 by 1",
+      "inputExample": "[[0]]",
+      "description": "No cell has a one, so the count is 0.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "row-col-sum"
+      ]
+    },
+    {
+      "id": "req-dense",
+      "title": "All ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dense",
+      "derivationTrace": "Requirement: ones can fill every cell",
+      "inputExample": "[[1,1],[1,1]]",
+      "description": "Every row and column sum is two, so no one-cell is alone.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "row-col-sum"
+      ]
+    },
+    {
+      "id": "str-diag",
+      "title": "Diagonal ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal",
+      "derivationTrace": "Strategy: a one-cell is special when its row and column have no other one",
+      "inputExample": "[[1,0],[0,1]]",
+      "description": "Both one-cells are alone in their row and column.",
+      "testCriteria": "The answer must be 2.",
+      "patterns": [
+        "row-col-sum"
+      ]
+    },
+    {
+      "id": "str-clash",
+      "title": "Ones sharing a column",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Column clash",
+      "derivationTrace": "Strategy: a shared column removes the special status of its ones",
+      "inputExample": "[[1,0,0],[1,0,0],[0,0,1]]",
+      "description": "The first two ones share a column, so only the last one is special.",
+      "testCriteria": "The answer must be 1 and the trace must show the column count of 2.",
+      "patterns": [
+        "row-col-sum",
+        "shared-line-check"
+      ]
+    }
+  ]
+}

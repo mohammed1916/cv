@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1968",
+  "number": "1968",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort then interleave halves",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum length",
+    "Two values",
+    "Sorted input",
+    "Negatives and zero"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "Single value has no neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: with one element there is no interior position to test",
+      "inputExample": "[1]",
+      "description": "No neighbours exist.",
+      "testCriteria": "Solver must return the value unchanged.",
+      "patterns": [
+        "interleave-halves",
+        "edge-value"
+      ]
+    },
+    {
+      "id": "req-two-values",
+      "title": "Two values have no interior",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two values",
+      "derivationTrace": "Requirement: with two elements, no interior element exists",
+      "inputExample": "[3,5]",
+      "description": "No interior element to test.",
+      "testCriteria": "Solver must return a valid arrangement.",
+      "patterns": [
+        "interleave-halves",
+        "edge-value"
+      ]
+    },
+    {
+      "id": "strat-sorted-input",
+      "title": "Already sorted input",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted input",
+      "derivationTrace": "Strategy: sorting then interleaving the halves must still produce a valid arrangement",
+      "inputExample": "[1,2,3,4,5,6]",
+      "description": "The sort leaves the values in order, so interleaving must break the averages.",
+      "testCriteria": "Solver must interleave the halves.",
+      "patterns": [
+        "interleave-halves",
+        "sort-first"
+      ]
+    },
+    {
+      "id": "req-negatives-zero",
+      "title": "Negatives and zero mixed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives and zero",
+      "derivationTrace": "Requirement: the average test uses signed values, so zero and negatives are not special",
+      "inputExample": "[-4,-9,0,6]",
+      "description": "Mixed signs make averages cross zero.",
+      "testCriteria": "Solver must keep signed comparisons.",
+      "patterns": [
+        "interleave-halves",
+        "signed-values"
+      ]
+    }
+  ]
+}

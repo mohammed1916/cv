@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3782",
+  "number": "3782",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Alternating deletion from both ends",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Integer",
+    "Two Integers",
+    "Power Of Two",
+    "Alternating Ends"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "n is one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Integer",
+      "derivationTrace": "Nothing is deleted",
+      "inputExample": "{\"n\":1}",
+      "description": "The only integer remains immediately.",
+      "testCriteria": "The answer must be the only value, 1.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "n is two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Integers",
+      "derivationTrace": "One deletion leaves one integer",
+      "inputExample": "{\"n\":2}",
+      "description": "The smallest deletion round.",
+      "testCriteria": "The answer must be the surviving value after one round.",
+      "patterns": [
+        "base-case",
+        "one-round"
+      ]
+    },
+    {
+      "id": "req-power",
+      "title": "n is a power of two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Power Of Two",
+      "derivationTrace": "The pattern of survivors is cleanly halved",
+      "inputExample": "{\"n\":8}",
+      "description": "A power of two halves exactly each round.",
+      "testCriteria": "The answer must follow the halving pattern for the chosen direction.",
+      "patterns": [
+        "halving",
+        "boundary-size"
+      ]
+    },
+    {
+      "id": "strat-alt",
+      "title": "Alternating directions over a longer list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating Ends",
+      "derivationTrace": "Each round switches between left and right deletion",
+      "inputExample": "{\"n\":10}",
+      "description": "The strategy alternates the side of deletion, so the surviving position moves between ends.",
+      "testCriteria": "The answer must follow the alternation of left and right rounds.",
+      "patterns": [
+        "alternating-direction",
+        "index-mapping"
+      ]
+    }
+  ]
+}

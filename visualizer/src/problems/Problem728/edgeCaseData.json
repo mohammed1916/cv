@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem728",
+  "number": "728",
+  "approaches": [
+    { "id": "main", "name": "Digit check per number", "isMain": true }
+  ],
+  "tags": ["Zero digit", "Single digit", "Range boundary"],
+  "cases": [
+    {
+      "id": "req-zero-digit",
+      "title": "A number with a zero digit is rejected",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero digit",
+      "derivationTrace": "Requirement: a zero digit can never divide a number, so any number containing 0 is excluded",
+      "inputExample": "{\"left\":10,\"right\":12}",
+      "description": "The range includes a number with a zero digit next to numbers that may pass.",
+      "testCriteria": "The number with a zero digit is absent from the result, and the other numbers are judged on their digits.",
+      "patterns": ["digit-check", "boundary-values"]
+    },
+    {
+      "id": "req-single-number",
+      "title": "A range holding one number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: the range may have left equal to right, so the loop must still test that one number",
+      "inputExample": "{\"left\":7,\"right\":7}",
+      "description": "The range is a single number with one digit.",
+      "testCriteria": "The result depends only on whether seven is divisible by itself, so the number is either kept or not, consistent with the digit rule.",
+      "patterns": ["digit-check", "boundary-values"]
+    },
+    {
+      "id": "str-range-edge-rejects",
+      "title": "Rejections near the end of the range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range boundary",
+      "derivationTrace": "Strategy: each number is checked on its own, so a rejection near the end must not affect the kept numbers near the start",
+      "inputExample": "{\"left\":44,\"right\":52}",
+      "description": "Some numbers in the range have a digit that does not divide them, and others pass, which checks each number separately.",
+      "testCriteria": "Each number is kept or rejected by its own digits, and the kept numbers stay in increasing order.",
+      "patterns": ["digit-check", "range-scan"]
+    },
+    {
+      "id": "req-range-top-edge",
+      "title": "The top of the range with a rejected last number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range boundary",
+      "derivationTrace": "Requirement: the right bound is included, so the final number must be tested just like the others",
+      "inputExample": "{\"left\":128,\"right\":129}",
+      "description": "The range ends on a number whose digit check decides the result.",
+      "testCriteria": "The right bound is tested, and it is kept or rejected by the same digit rule as the others.",
+      "patterns": ["digit-check", "boundary-values"]
+    }
+  ]
+}

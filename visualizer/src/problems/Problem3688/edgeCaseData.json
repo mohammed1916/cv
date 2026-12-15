@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3688",
+  "number": "3688",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bitwise OR of even values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Evens",
+    "Single Even",
+    "All Odd",
+    "Mixed",
+    "Bit Range"
+  ],
+  "cases": [
+    {
+      "id": "req-no-evens",
+      "title": "No even values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Evens",
+      "derivationTrace": "Requirement: if all values are odd, the OR of evens is zero",
+      "inputExample": "{\"nums\":[1,3,5]}",
+      "description": "Empty-selection path.",
+      "testCriteria": "The trace reports zero.",
+      "patterns": [
+        "no-evens"
+      ]
+    },
+    {
+      "id": "str-main-single-even",
+      "title": "One even value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Even",
+      "derivationTrace": "Strategy: the OR of one value is that value",
+      "inputExample": "{\"nums\":[7,8,9]}",
+      "description": "Single selected value.",
+      "testCriteria": "The trace reports the single even value.",
+      "patterns": [
+        "single-selection"
+      ]
+    },
+    {
+      "id": "str-main-mixed",
+      "title": "Several evens with overlapping bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: overlapping bits merge in the OR",
+      "inputExample": "{\"nums\":[2,4,6,9]}",
+      "description": "Bits combine across selected values.",
+      "testCriteria": "The trace merges the even values bit by bit.",
+      "patterns": [
+        "bitwise-or"
+      ]
+    },
+    {
+      "id": "req-bit-range",
+      "title": "Top of the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bit Range",
+      "derivationTrace": "Requirement: values reach 100",
+      "inputExample": "{\"nums\":[100,64,2]}",
+      "description": "Upper bound.",
+      "testCriteria": "The trace keeps the high bits.",
+      "patterns": [
+        "bounds"
+      ]
+    }
+  ]
+}

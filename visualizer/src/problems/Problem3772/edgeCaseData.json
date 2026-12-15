@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3772",
+  "number": "3772",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best connected subgraph rooted at each node",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum Size",
+    "Negative Hub",
+    "Alternating Path",
+    "All Positive"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Two nodes, both not good",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Size",
+      "derivationTrace": "The smallest tree has one edge and two negative nodes",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1]],\"good\":[0,0]}",
+      "description": "The smallest legal tree, where every node lowers the score.",
+      "testCriteria": "The answer for each root must be the best score of a subgraph that includes that root.",
+      "patterns": [
+        "minimum-input",
+        "negative-only"
+      ]
+    },
+    {
+      "id": "req-hub",
+      "title": "A negative hub with positive leaves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Hub",
+      "derivationTrace": "The center is negative, but each leaf branch is worth taking alone when rooted at a leaf",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[0,2],[0,3]],\"good\":[0,1,1,1]}",
+      "description": "A negative center should not block a positive branch when the root is a leaf.",
+      "testCriteria": "Each root must reflect the choice to include or skip each child subtree.",
+      "patterns": [
+        "tree-dp",
+        "negative-hub"
+      ]
+    },
+    {
+      "id": "strat-alt",
+      "title": "Alternating good and bad nodes on a path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating Path",
+      "derivationTrace": "Each child subtree is kept only when its best connected score is positive",
+      "inputExample": "{\"n\":5,\"edges\":[[0,1],[1,2],[2,3],[3,4]],\"good\":[1,0,1,0,1]}",
+      "description": "The greedy rule decides, at each step along the path, whether to extend into the next subtree.",
+      "testCriteria": "The answer must use the rule that a child subtree is added only when its contribution is positive.",
+      "patterns": [
+        "tree-dp",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-all-good",
+      "title": "Every node is good",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Positive",
+      "derivationTrace": "Every node is worth taking, so the whole tree is the best choice",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,2]],\"good\":[1,1,1]}",
+      "description": "When every value is positive, the best subgraph from any root is the whole tree.",
+      "testCriteria": "Each root must return the total number of nodes.",
+      "patterns": [
+        "tree-dp",
+        "all-positive"
+      ]
+    }
+  ]
+}

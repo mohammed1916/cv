@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3921",
+  "number": "3921",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Token walk that stops at the tenth wicket",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Extras",
+    "Wicket limit",
+    "Single token",
+    "Partial innings"
+  ],
+  "cases": [
+    {
+      "id": "req-tenth-wicket-stop",
+      "title": "Tokens after the tenth wicket are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wicket limit",
+      "derivationTrace": "Requirement: tokens after the tenth wicket are ignored",
+      "inputExample": "[\"W\",\"W\",\"W\",\"W\",\"W\",\"W\",\"W\",\"W\",\"W\",\"W\",\"4\"]",
+      "description": "Ten wickets end the innings, so the trailing boundary must not add to the score.",
+      "testCriteria": "The trace must stop at the tenth wicket and report the trailing tokens as ignored.",
+      "patterns": [
+        "early-stop"
+      ]
+    },
+    {
+      "id": "strat-extras-count-one",
+      "title": "Extras add one run without a ball faced",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extras",
+      "derivationTrace": "Strategy: extras add one run without a ball faced",
+      "inputExample": "[\"WD\",\"NB\",\"1\",\"6\"]",
+      "description": "Each extra adds one run to the score while the rest of the scoring follows normal token rules.",
+      "testCriteria": "Extras must contribute exactly one each, and they must not increment the wicket counter.",
+      "patterns": [
+        "token-classification"
+      ]
+    },
+    {
+      "id": "req-single-token",
+      "title": "A single run token",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single token",
+      "derivationTrace": "Requirement: a single run token",
+      "inputExample": "[\"0\"]",
+      "description": "Zero runs leave the score unchanged, and the innings never reaches a wicket limit.",
+      "testCriteria": "The result must be zero runs and zero wickets.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-partial-innings",
+      "title": "Innings that never reach ten wickets",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial innings",
+      "derivationTrace": "Strategy: innings that never reach ten wickets",
+      "inputExample": "[\"4\",\"W\",\"WD\",\"W\",\"2\",\"W\",\"6\",\"W\",\"W\",\"1\",\"W\",\"0\"]",
+      "description": "Many tokens but fewer than ten wickets, so the reading runs to the end and every token counts.",
+      "testCriteria": "The trace must read every token and end with the total wicket count below ten.",
+      "patterns": [
+        "full-scan",
+        "token-classification"
+      ]
+    }
+  ]
+}

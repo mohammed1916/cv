@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3462",
+  "number": "3462",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row caps then global top k",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Limit",
+    "Zero Values",
+    "Oversized k",
+    "Limit Cap"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-limit",
+      "title": "A row allowed zero picks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Limit",
+      "derivationTrace": "Requirement: a row limit of zero contributes nothing",
+      "inputExample": "{\"grid\":[[9,8],[7,6]],\"limits\":[0,2],\"k\":2}",
+      "description": "The first row is excluded entirely, so only the second row may contribute.",
+      "testCriteria": "Answer must ignore the first row.",
+      "patterns": [
+        "row-cap",
+        "top-k"
+      ]
+    },
+    {
+      "id": "req-zero-values",
+      "title": "Zeros are not worth taking",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Values",
+      "derivationTrace": "Requirement: the total is taken only from positive values",
+      "inputExample": "{\"grid\":[[0,0],[0,5]],\"limits\":[2,2],\"k\":3}",
+      "description": "After the single five, the remaining picks would add nothing.",
+      "testCriteria": "Answer must not pad the total with zeros.",
+      "patterns": [
+        "positive-only"
+      ]
+    },
+    {
+      "id": "req-oversized-k",
+      "title": "k larger than the available picks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Oversized k",
+      "derivationTrace": "Requirement: k can exceed the number of usable values",
+      "inputExample": "{\"grid\":[[3,4],[1,2]],\"limits\":[1,1],\"k\":4}",
+      "description": "Only two picks are allowed in total by the row limits.",
+      "testCriteria": "Answer must stop at the number of permitted picks.",
+      "patterns": [
+        "row-cap"
+      ]
+    },
+    {
+      "id": "strat-cap",
+      "title": "Row caps cut the top values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limit Cap",
+      "derivationTrace": "Strategy: each row first keeps its best limits[i] values, then the global top k is chosen",
+      "inputExample": "{\"grid\":[[9,9,9],[8,8,8],[7,7,7]],\"limits\":[1,2,3],\"k\":4}",
+      "description": "The row caps decide which candidates reach the global sort.",
+      "testCriteria": "Answer must show the per-row cap before the global selection.",
+      "patterns": [
+        "row-cap",
+        "top-k",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

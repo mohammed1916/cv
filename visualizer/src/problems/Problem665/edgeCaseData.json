@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem665",
+  "number": "665",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single repair at first descent",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Array",
+    "Greedy",
+    "Repair"
+  ],
+  "cases": [
+    {
+      "id": "req-sorted-input",
+      "title": "Already sorted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repair",
+      "derivationTrace": "Requirement: zero changes is allowed",
+      "inputExample": "[1, 2, 2, 5]",
+      "description": "No descent exists, so no change is needed.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "greedy-choice",
+        "no-change"
+      ]
+    },
+    {
+      "id": "req-two-descents",
+      "title": "Two separate descents",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repair",
+      "derivationTrace": "Requirement: one change can fix only one descent",
+      "inputExample": "[4, 2, 1]",
+      "description": "Two independent problems cannot both be fixed with a single value change.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "greedy-choice",
+        "budget"
+      ]
+    },
+    {
+      "id": "strat-lower-or-raise",
+      "title": "Choose which side to change",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repair",
+      "derivationTrace": "Strategy: at the first descent, lower the left value or raise the right one, whichever keeps the earlier pair ordered",
+      "inputExample": "[3, 4, 2, 3]",
+      "description": "Neither single fix works in this case, so the choice must be checked against the earlier neighbour.",
+      "testCriteria": "The solver must reject the array, as algorithm.js does.",
+      "patterns": [
+        "greedy-choice",
+        "local-repair"
+      ]
+    }
+  ]
+}

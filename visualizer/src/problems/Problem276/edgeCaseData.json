@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem276",
+  "number": "276",
+  "approaches": [
+    { "id": "main", "name": "Two running counts", "isMain": true }
+  ],
+  "tags": ["One post", "One colour", "Two posts", "Two colours", "Many colours"],
+  "cases": [
+    {
+      "id": "req-one-post",
+      "title": "A single post",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One post",
+      "derivationTrace": "Requirement: with one post there is no adjacent pair, so the colour count is k",
+      "inputExample": "[1,5]",
+      "description": "No neighbouring rule applies yet, so every colour is available for the one post.",
+      "testCriteria": "The answer must equal k.",
+      "patterns": ["two-state-dp"]
+    },
+    {
+      "id": "req-one-colour",
+      "title": "Only one colour and three posts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One colour",
+      "derivationTrace": "Requirement: no three adjacent posts can all match, so one colour cannot cover three posts",
+      "inputExample": "[3,1]",
+      "description": "The rule forbids three in a row of the same colour, which rules out every arrangement here.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": ["two-state-dp", "forbidden-run"]
+    },
+    {
+      "id": "req-two-posts",
+      "title": "Two posts with no run rule yet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two posts",
+      "derivationTrace": "Requirement: two posts can match or differ, so the base case has two parts",
+      "inputExample": "[2,4]",
+      "description": "Both posts can share a colour, or take different colours, and each choice is counted.",
+      "testCriteria": "The answer must match the base-case count, k times k, as the algorithm defines it.",
+      "patterns": ["two-state-dp"]
+    },
+    {
+      "id": "str-two-colours",
+      "title": "Two colours make the rule bite quickly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two colours",
+      "derivationTrace": "Strategy: the same and different counts update from the previous totals, and k = 2 limits the different branch",
+      "inputExample": "[7,2]",
+      "description": "With only two colours, the number of differing choices is small, so the running counts must stay exact.",
+      "testCriteria": "The answer must follow the two running counts exactly, with no double counting between same and different.",
+      "patterns": ["two-state-dp"]
+    },
+    {
+      "id": "req-many-colours",
+      "title": "More colours than posts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Many colours",
+      "derivationTrace": "Requirement: k can be large, so the counts must stay exact without relying on small values",
+      "inputExample": "[5,9]",
+      "description": "Many colours make the different branch dominate, which tests the arithmetic rather than the small-case logic.",
+      "testCriteria": "The answer must match the running-count result for k = 9 and n = 5, derived from algorithm.js.",
+      "patterns": ["two-state-dp"]
+    }
+  ]
+}

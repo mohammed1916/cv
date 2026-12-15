@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1182",
+  "number": "1182",
+  "approaches": [
+    { "id": "main", "name": "Group by colour and binary search", "isMain": true }
+  ],
+  "tags": ["Missing Colour", "Exact Hit", "Edge Index"],
+  "cases": [
+    {
+      "id": "req-missing-colour",
+      "title": "A requested colour that never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Colour",
+      "derivationTrace": "Requirement: if the requested colour is absent, the answer for that query must be a sentinel rather than a position",
+      "inputExample": "{\"colors\":[1,1,1],\"queries\":[[0,2],[2,1]]}",
+      "description": "Colour 2 never appears, so the query has no nearest index to return.",
+      "testCriteria": "The answer for the colour-2 query is -1 and the colour-1 answer is the nearest index.",
+      "patterns": ["sentinel-result", "group-by-key"]
+    },
+    {
+      "id": "req-query-on-hit",
+      "title": "Query index already holds the colour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Hit",
+      "derivationTrace": "Requirement: distance zero is valid when the query index itself has the requested colour",
+      "inputExample": "{\"colors\":[4,2,4],\"queries\":[[1,2],[0,4]]}",
+      "description": "The query index is itself a hit, so the answer is that index with distance zero.",
+      "testCriteria": "The answer for query [1,2] is 1 and for query [0,4] is 0.",
+      "patterns": ["binary-search-boundary", "exact-match"]
+    },
+    {
+      "id": "strat-edge-search",
+      "title": "Queries at the ends of the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edge Index",
+      "derivationTrace": "Strategy: the binary search for each colour's sorted list must handle insertion points at both ends",
+      "inputExample": "{\"colors\":[3,1,3,1],\"queries\":[[0,3],[3,3],[1,1]]}",
+      "description": "A query at index zero or at the last index can be the only candidate on one side, so the search must not step outside the list.",
+      "testCriteria": "The answers are 0, 2, and 1, each the nearest index holding the requested colour.",
+      "patterns": ["binary-search-boundary", "edge-index"]
+    }
+  ]
+}

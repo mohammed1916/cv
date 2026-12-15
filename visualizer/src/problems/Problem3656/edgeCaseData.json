@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3656",
+  "number": "3656",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Erdos-Gallai check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Degree",
+    "Parity",
+    "Top Groups",
+    "Triangle"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Single vertex with degree zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Degree",
+      "derivationTrace": "Requirement: a degree can be zero",
+      "inputExample": "[0]",
+      "description": "One isolated vertex is a valid simple graph with no edges.",
+      "testCriteria": "The solver must accept the lone zero degree.",
+      "patterns": [
+        "degree-sequence",
+        "erdos-gallai"
+      ]
+    },
+    {
+      "id": "req-parity",
+      "title": "Odd degree sum fails",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: every edge adds two to the degree sum",
+      "inputExample": "[3,1,1]",
+      "description": "An odd total cannot come from edges, so the first test rejects the sequence.",
+      "testCriteria": "The solver must reject on the parity check before the group tests.",
+      "patterns": [
+        "degree-sequence",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "str-top-groups",
+      "title": "Top group is too large for the rest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Top Groups",
+      "derivationTrace": "Strategy: the two largest degrees need more partners than the rest can supply",
+      "inputExample": "[4,4,1,1]",
+      "description": "The sum is even but the top two vertices cannot both reach degree four with only two low-degree partners.",
+      "testCriteria": "The solver must show the top-k inequality failing at k equal to two.",
+      "patterns": [
+        "degree-sequence",
+        "erdos-gallai"
+      ]
+    },
+    {
+      "id": "str-triangle",
+      "title": "Triangle is graphical",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Triangle",
+      "derivationTrace": "Strategy: every vertex has degree two, which a three-cycle realises",
+      "inputExample": "[2,2,2]",
+      "description": "A small regular sequence checks that a valid group is accepted.",
+      "testCriteria": "The solver must accept the sequence.",
+      "patterns": [
+        "degree-sequence",
+        "erdos-gallai"
+      ]
+    }
+  ]
+}

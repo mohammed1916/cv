@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1137",
+  "number": "1137",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rolling three values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Base case",
+    "First sum",
+    "Upper bound"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero is a base case",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base case",
+      "derivationTrace": "Requirement: the sequence starts at zero, so index zero returns zero with no sums",
+      "inputExample": "{\"n\":0}",
+      "description": "The answer is the first stored value, and no window update should run.",
+      "testCriteria": "The visual must return zero without moving the window.",
+      "patterns": [
+        "rolling-window",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "Early terms equal one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base case",
+      "derivationTrace": "Requirement: the second and third terms are both one",
+      "inputExample": "{\"n\":2}",
+      "description": "Indices one and two use the initial window directly.",
+      "testCriteria": "The visual must show the initial window and return one.",
+      "patterns": [
+        "rolling-window",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-first-sum",
+      "title": "First computed term uses the whole window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First sum",
+      "derivationTrace": "Strategy: the first update adds all three starting values",
+      "inputExample": "{\"n\":3}",
+      "description": "The first step that sums the window should produce two.",
+      "testCriteria": "The visual must show the sum of the three starting values for index three.",
+      "patterns": [
+        "rolling-window",
+        "window-sum"
+      ]
+    },
+    {
+      "id": "req-upper",
+      "title": "Largest allowed index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper bound",
+      "derivationTrace": "Requirement: n is at most 37, which keeps the sums within the visual range",
+      "inputExample": "{\"n\":37}",
+      "description": "The window must slide many times without losing track of the last three terms.",
+      "testCriteria": "The visual should show the window sliding to the final index and the result.",
+      "patterns": [
+        "rolling-window",
+        "loop-bound"
+      ]
+    }
+  ]
+}

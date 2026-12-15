@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem923",
+  "number": "923",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Value counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "All equal",
+    "Too few",
+    "Zero target"
+  ],
+  "cases": [
+    {
+      "id": "strat-duplicates",
+      "title": "Repeated values use combination counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: when two equal values are used, the count is choose-two from their frequency, so duplicates must not be counted as distinct indices",
+      "inputExample": "{\"arr\":[1,1,2,2,3,3,4,4,5,5],\"target\":8}",
+      "description": "Several pairs of repeated values that can combine to the target in different ways.",
+      "testCriteria": "The count must follow the combination rule for equal values, and every triple counted must be a set of indices.",
+      "patterns": [
+        "value-count-combination",
+        "multiplicity-preserved"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All equal",
+      "derivationTrace": "Requirement: when every value is the same, the answer is choose-three of the frequency",
+      "inputExample": "{\"arr\":[2,2,2,2],\"target\":6}",
+      "description": "Four identical values whose triples all sum to the target.",
+      "testCriteria": "The output must equal the number of ways to choose three of the four indices, which is four.",
+      "patterns": [
+        "value-count-combination",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "req-too-few",
+      "title": "Too few values for a triple",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too few",
+      "derivationTrace": "Requirement: a triple needs three values, so fewer than three elements must give zero",
+      "inputExample": "{\"arr\":[1,2],\"target\":10}",
+      "description": "Only two values, so no triple exists.",
+      "testCriteria": "The output must be 0 and the solver must not read past the array.",
+      "patterns": [
+        "value-count-combination",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "req-zero-target",
+      "title": "A zero target with mixed zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero target",
+      "derivationTrace": "Requirement: zero is a valid value, so triples of zeros must be counted with the same rule",
+      "inputExample": "{\"arr\":[0,0,0,1,1],\"target\":0}",
+      "description": "Zeros and ones where only the all-zero triple reaches the target.",
+      "testCriteria": "The output must count only the valid zero triple, with no extra count from the ones.",
+      "patterns": [
+        "value-count-combination",
+        "boundary-check"
+      ]
+    }
+  ]
+}

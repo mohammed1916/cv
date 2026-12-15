@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem307",
+  "number": "307",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fenwick tree (binary indexed tree)",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Fenwick Tree",
+    "Point Update",
+    "Range Query"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "req-single",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range Query",
+      "derivationTrace": "Requirement: a one-element array is a range of size one",
+      "inputExample": "{\"nums\":[4],\"operations\":[{\"type\":\"sumRange\",\"left\":0,\"right\":0},{\"type\":\"update\",\"index\":0,\"value\":-1},{\"type\":\"sumRange\",\"left\":0,\"right\":0}]}",
+      "description": "The one-element case checks both the query and the update before any larger range is involved.",
+      "testCriteria": "The answers are 4 and then -1.",
+      "patterns": [
+        "boundary-check",
+        "point-update-range-query"
+      ]
+    },
+    {
+      "id": "strat-update-then-query",
+      "title": "strat-update-then-query",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Point Update",
+      "derivationTrace": "Strategy: a point update must change every prefix that covers the index",
+      "inputExample": "{\"nums\":[3,-2,5,1],\"operations\":[{\"type\":\"sumRange\",\"left\":0,\"right\":2},{\"type\":\"update\",\"index\":1,\"value\":4},{\"type\":\"sumRange\",\"left\":1,\"right\":3}]}",
+      "description": "The update changes one index that many Fenwick cells cover. A query after it must see the new value in every covering cell.",
+      "testCriteria": "The second answer reflects the updated value at index 1.",
+      "patterns": [
+        "fenwick-tree",
+        "point-update-range-query"
+      ]
+    },
+    {
+      "id": "strat-set-not-add",
+      "title": "strat-set-not-add",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Point Update",
+      "derivationTrace": "Strategy: update sets a value, so the stored delta is new minus old",
+      "inputExample": "{\"nums\":[2,2,2],\"operations\":[{\"type\":\"update\",\"index\":0,\"value\":-1},{\"type\":\"sumRange\",\"left\":0,\"right\":2}]}",
+      "description": "An update replaces the old value. Adding the new value without subtracting the old one would give the wrong total.",
+      "testCriteria": "The total after the update is 3.",
+      "patterns": [
+        "delta-from-old-value",
+        "fenwick-tree"
+      ]
+    },
+    {
+      "id": "strat-full-after-updates",
+      "title": "strat-full-after-updates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range Query",
+      "derivationTrace": "Strategy: the full range after several updates checks every covering cell",
+      "inputExample": "{\"nums\":[1,2,3,4,5],\"operations\":[{\"type\":\"update\",\"index\":4,\"value\":0},{\"type\":\"update\",\"index\":0,\"value\":10},{\"type\":\"sumRange\",\"left\":0,\"right\":4}]}",
+      "description": "Two updates touch different parts of the tree. A full-range query combines them all and catches a missed cell.",
+      "testCriteria": "The total reflects both updates.",
+      "patterns": [
+        "fenwick-tree",
+        "prefix-combine"
+      ]
+    }
+  ]
+}

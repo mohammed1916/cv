@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2971",
+  "number": "2971",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and check from the largest side",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Polygon",
+    "Large Values",
+    "Fallback Side",
+    "Equal Sides"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "Sides cannot form any polygon",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Polygon",
+      "derivationTrace": "Requirement: some inputs admit no polygon, so the answer needs an explicit sentinel path.",
+      "inputExample": "{\"nums\":[1,2,4]}",
+      "description": "Even the largest side is too long for the rest to close the shape, and every smaller choice fails as well.",
+      "testCriteria": "The solver must report the no-polygon sentinel after checking every candidate side.",
+      "patterns": [
+        "sorting",
+        "no-solution"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Large sides overflow 32-bit sums",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Values",
+      "derivationTrace": "Requirement: nums values go up to 10^9, so the running total can exceed 2^31.",
+      "inputExample": "{\"nums\":[1000000000,1000000000,1000000000]}",
+      "description": "Three equal large sides give a total well above the 32-bit integer range.",
+      "testCriteria": "The perimeter must be the full sum of all three sides, with no truncation in the running total.",
+      "patterns": [
+        "large-sum",
+        "sorting"
+      ]
+    },
+    {
+      "id": "str-drop",
+      "title": "Largest side is dropped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fallback Side",
+      "derivationTrace": "Strategy: after a failed check the total shrinks by the discarded side, so the next test uses the reduced total.",
+      "inputExample": "{\"nums\":[2,3,4,20,6]}",
+      "description": "The largest side fails the polygon test, so it is removed and the next largest is tested with the smaller total.",
+      "testCriteria": "The total must be reduced by the dropped side before testing the next candidate.",
+      "patterns": [
+        "sorting",
+        "running-total"
+      ]
+    },
+    {
+      "id": "str-equal",
+      "title": "Others sum exactly to the longest side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Sides",
+      "derivationTrace": "Strategy: the polygon condition is strict, so equality at the boundary is the case most likely to be mis-coded.",
+      "inputExample": "{\"nums\":[5,5,10]}",
+      "description": "The other sides add up to exactly the longest side. A strict polygon test must reject this degenerate shape.",
+      "testCriteria": "The comparison must be strict, so the equal boundary yields the no-polygon result.",
+      "patterns": [
+        "sorting",
+        "strict-comparison"
+      ]
+    }
+  ]
+}

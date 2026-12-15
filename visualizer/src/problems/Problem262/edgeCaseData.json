@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem262",
+  "number": "262",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter banned users then group by day",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Banned Party",
+    "Rounding",
+    "Empty Day"
+  ],
+  "cases": [
+    {
+      "id": "req-banned-client",
+      "title": "A banned client removes the trip",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Banned Party",
+      "derivationTrace": "Requirement: a trip is excluded when either its client or its driver is banned",
+      "inputExample": "[[{\"id\":1,\"client_id\":3,\"driver_id\":5,\"status\":\"cancelled_by_driver\",\"request_at\":\"2030-01-01\"}],[{\"users_id\":3,\"banned\":\"Yes\"},{\"users_id\":5,\"banned\":\"No\"}]]",
+      "description": "The only trip has a banned client, so it must not appear in any day total.",
+      "testCriteria": "The output has no row for that day.",
+      "patterns": [
+        "filter-then-group",
+        "anti-join"
+      ]
+    },
+    {
+      "id": "strat-driver",
+      "title": "A banned driver also removes the trip",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Banned Party",
+      "derivationTrace": "Strategy: the ban list is built first, then every trip is checked against both of its participants",
+      "inputExample": "[[{\"id\":1,\"client_id\":2,\"driver_id\":9,\"status\":\"completed\",\"request_at\":\"2030-02-01\"},{\"id\":2,\"client_id\":4,\"driver_id\":9,\"status\":\"cancelled_by_client\",\"request_at\":\"2030-02-01\"},{\"id\":3,\"client_id\":2,\"driver_id\":4,\"status\":\"completed\",\"request_at\":\"2030-02-01\"}],[{\"users_id\":9,\"banned\":\"Yes\"},{\"users_id\":2,\"banned\":\"No\"},{\"users_id\":4,\"banned\":\"No\"}]]",
+      "description": "A banned driver removes the first two trips, while the third trip stays because neither party is banned.",
+      "testCriteria": "Only the third trip is counted for that day.",
+      "patterns": [
+        "filter-then-group",
+        "anti-join"
+      ]
+    },
+    {
+      "id": "req-rounding",
+      "title": "Half-up rounding at the second decimal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rounding",
+      "derivationTrace": "Requirement: rates are rounded half-up to two decimals, so one cancellation in eight is 0.125 and rounds up",
+      "inputExample": "[[{\"id\":1,\"client_id\":10,\"driver_id\":20,\"status\":\"cancelled_by_client\",\"request_at\":\"2030-03-01\"},{\"id\":2,\"client_id\":11,\"driver_id\":21,\"status\":\"completed\",\"request_at\":\"2030-03-01\"},{\"id\":3,\"client_id\":12,\"driver_id\":22,\"status\":\"completed\",\"request_at\":\"2030-03-01\"},{\"id\":4,\"client_id\":13,\"driver_id\":23,\"status\":\"completed\",\"request_at\":\"2030-03-01\"},{\"id\":5,\"client_id\":14,\"driver_id\":24,\"status\":\"completed\",\"request_at\":\"2030-03-01\"},{\"id\":6,\"client_id\":15,\"driver_id\":25,\"status\":\"completed\",\"request_at\":\"2030-03-01\"},{\"id\":7,\"client_id\":16,\"driver_id\":26,\"status\":\"completed\",\"request_at\":\"2030-03-01\"},{\"id\":8,\"client_id\":17,\"driver_id\":27,\"status\":\"completed\",\"request_at\":\"2030-03-01\"}],[{\"users_id\":1,\"banned\":\"No\"}]]",
+      "description": "The day has eight trips and one cancellation, so the exact rate falls on a rounding boundary.",
+      "testCriteria": "The shown rate is the half-up value at two decimals, not a truncated one.",
+      "patterns": [
+        "rate-rounding",
+        "group-by-day"
+      ]
+    }
+  ]
+}

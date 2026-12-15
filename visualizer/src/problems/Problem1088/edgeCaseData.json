@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1088",
+  "number": "1088",
+  "approaches": [
+    { "id": "main", "name": "Digit DFS with rotation check and pruning", "isMain": true }
+  ],
+  "tags": ["Self-rotating", "Pruning", "Zero digit"],
+  "cases": [
+    {
+      "id": "req-smallest-n",
+      "title": "The smallest allowed limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self-rotating",
+      "derivationTrace": "Requirement: only numbers from one to n are counted, so a limit of one has a single candidate",
+      "inputExample": "1",
+      "description": "The only candidate is one, which rotates to itself, so it is not confusing.",
+      "testCriteria": "The count is zero.",
+      "patterns": ["digit-dfs", "rotation-check"]
+    },
+    {
+      "id": "strat-zero-digit",
+      "title": "A zero in the middle of a rotated number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero digit",
+      "derivationTrace": "Strategy: zero rotates to zero, so a number like 10 rotates to a different value and counts",
+      "inputExample": "10",
+      "description": "The number 10 rotates to 01, which is 1. That is a different number, so it is confusing.",
+      "testCriteria": "The count includes 10 when the limit is ten.",
+      "patterns": ["digit-dfs", "rotation-check"]
+    },
+    {
+      "id": "strat-prune",
+      "title": "A branch that already exceeds the limit is cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pruning",
+      "derivationTrace": "Strategy: once a prefix extended by any digit is above n, every longer number from that branch is also above n",
+      "inputExample": "100",
+      "description": "Extending the search past three digits from a large prefix would only produce values above the limit.",
+      "testCriteria": "The search does not visit numbers beyond the limit, and the count matches a direct check of each value up to one hundred.",
+      "patterns": ["digit-dfs", "prune-over-limit"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3429",
+  "number": "3429",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair-state dynamic programming",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum size",
+    "Ties",
+    "Adjacency",
+    "Mirror symmetry"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Two houses only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: with n = 2 there are no inner pairs, so only the two end houses matter",
+      "inputExample": "{\"n\":2,\"cost\":[[1,2,3],[4,5,6]]}",
+      "description": "With two houses the whole plan is one mirror pair. The solver should show a single step with no inner transitions.",
+      "testCriteria": "The visual must show one pair choice with distinct colours on the two sides and no transition step.",
+      "patterns": [
+        "mirror-pairs",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Every cost is zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: costs can be equal, so only the colour-distinct rule separates choices",
+      "inputExample": "{\"n\":4,\"cost\":[[0,0,0],[0,0,0],[0,0,0],[0,0,0]]}",
+      "description": "All costs are zero, so the cost total carries no information. The colour rule must still hold on each pair.",
+      "testCriteria": "Every chosen pair must use two different colours, even though the cost shown is zero everywhere.",
+      "patterns": [
+        "mirror-pairs",
+        "zero-cost"
+      ]
+    },
+    {
+      "id": "strat-greedy-trap",
+      "title": "Cheapest colour repeats a neighbour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacency",
+      "derivationTrace": "Strategy: a DP over pairs must reject the cheapest colour when it matches the previous pair on one side",
+      "inputExample": "{\"n\":6,\"cost\":[[9,9,0],[9,9,9],[9,0,9],[9,9,9],[0,9,9],[9,9,9]]}",
+      "description": "The cheap cells pull the path toward repeated colours. The transition must fall back to the next option on the side that clashes.",
+      "testCriteria": "The visual must show a rejected transition where one side matches the previous pair, and the accepted second choice.",
+      "patterns": [
+        "pair-transition",
+        "greedy-trap"
+      ]
+    },
+    {
+      "id": "strat-asym-mirror",
+      "title": "Asymmetric mirror costs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mirror symmetry",
+      "derivationTrace": "Strategy: left and right houses of each pair read different rows, so the two sides must be indexed separately",
+      "inputExample": "{\"n\":4,\"cost\":[[1,4,9],[2,8,3],[7,1,5],[6,2,4]]}",
+      "description": "Each pair reads cost at the front row and the mirrored back row. Swapping the two sides would change the answer, so the visual must keep them apart.",
+      "testCriteria": "The visual must label which row each side reads for every pair step.",
+      "patterns": [
+        "mirror-pairs",
+        "pair-transition"
+      ]
+    }
+  ]
+}

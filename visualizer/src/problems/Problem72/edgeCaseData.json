@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem72",
+  "number": "72",
+  "approaches": [
+    { "id": "main", "name": "Bottom-up edit table", "isMain": true }
+  ],
+  "tags": ["Empty", "Identical", "Length gap", "Match", "Replace"],
+  "cases": [
+    {
+      "id": "req-empty-side",
+      "title": "One word is empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: either word can have length zero",
+      "inputExample": "{\"word1\":\"\",\"word2\":\"abc\"}",
+      "description": "The first row and column of the table are the only cells that matter, so every character must be inserted.",
+      "testCriteria": "The answer equals the length of the non-empty word.",
+      "patterns": ["base-row-column", "empty-string"]
+    },
+    {
+      "id": "req-identical",
+      "title": "Identical words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical",
+      "derivationTrace": "Requirement: the two words can be the same",
+      "inputExample": "{\"word1\":\"hydrant\",\"word2\":\"hydrant\"}",
+      "description": "Every diagonal step is a match, so no operation is counted.",
+      "testCriteria": "The answer is zero.",
+      "patterns": ["diagonal-match", "zero-cost"]
+    },
+    {
+      "id": "req-length-gap",
+      "title": "Only deletions are needed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length gap",
+      "derivationTrace": "Requirement: one word can be a subsequence of the other",
+      "inputExample": "{\"word1\":\"abcdefgh\",\"word2\":\"ab\"}",
+      "description": "The extra characters must each be deleted, and the cheapest path follows the first row or column.",
+      "testCriteria": "The answer equals the length difference.",
+      "patterns": ["base-row-column", "length-difference"]
+    },
+    {
+      "id": "strat-match-diagonal",
+      "title": "Last characters match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Match",
+      "derivationTrace": "Strategy: equal last characters reuse the diagonal cell without cost",
+      "inputExample": "{\"word1\":\"flute\",\"word2\":\"flame\"}",
+      "description": "The shared final letter should add nothing, so the diagonal cell is reused instead of the three-way minimum.",
+      "testCriteria": "The table cell for the final shared letter copies the diagonal value.",
+      "patterns": ["dp-two-string", "diagonal-match"]
+    },
+    {
+      "id": "strat-replace-cheapest",
+      "title": "Replace is the cheapest mismatch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Replace",
+      "derivationTrace": "Strategy: on a mismatch take the minimum of delete, insert and replace",
+      "inputExample": "{\"word1\":\"cat\",\"word2\":\"cut\"}",
+      "description": "One character differs in the same position, so the replace branch wins over delete plus insert.",
+      "testCriteria": "The answer is one, reached through the replace branch.",
+      "patterns": ["dp-two-string", "three-way-min"]
+    }
+  ]
+}

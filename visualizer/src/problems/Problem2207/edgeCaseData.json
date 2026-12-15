@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2207",
+  "number": "2207",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count pairs with the inserted letter at an end",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same letters",
+    "Absent pattern",
+    "Single character",
+    "End choice"
+  ],
+  "cases": [
+    {
+      "id": "req-same-letters",
+      "title": "Pattern repeats one letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same letters",
+      "derivationTrace": "Requirement: the two pattern letters may be the same",
+      "inputExample": "{\"text\":\"aaa\",\"pattern\":\"aa\"}",
+      "description": "Both pattern letters are a, so each pair must use two different positions.",
+      "testCriteria": "Pairs must use distinct positions, and an a must not pair with itself.",
+      "patterns": [
+        "pair-count",
+        "same-letter-pattern"
+      ]
+    },
+    {
+      "id": "strat-end-choice",
+      "title": "Insertion goes to the side that helps more",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "End choice",
+      "derivationTrace": "Strategy: the best inserted letter goes at the front or at the back, whichever side gives more pairs",
+      "inputExample": "{\"text\":\"bbaaa\",\"pattern\":\"ab\"}",
+      "description": "Inserting the first pattern letter at the front pairs with every second letter, and inserting the second at the back pairs with every first letter. The better side wins.",
+      "testCriteria": "The solver must choose the larger of the two end options, not a middle insertion.",
+      "patterns": [
+        "pair-count",
+        "end-insertion"
+      ]
+    },
+    {
+      "id": "req-absent-pattern",
+      "title": "Neither pattern letter appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absent pattern",
+      "derivationTrace": "Requirement: no existing letter can form a pair with an inserted one",
+      "inputExample": "{\"text\":\"xyz\",\"pattern\":\"ab\"}",
+      "description": "Neither a nor b is present, so inserting one letter cannot make a pair.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "pair-count",
+        "boundary-minimum"
+      ]
+    },
+    {
+      "id": "req-single-char",
+      "title": "One letter in the text",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single character",
+      "derivationTrace": "Requirement: a one-letter text can gain at most one pair from an insertion",
+      "inputExample": "{\"text\":\"b\",\"pattern\":\"ab\"}",
+      "description": "The text is a single b. Inserting an a before it creates one pair.",
+      "testCriteria": "The solver must find the one pair created by inserting the first pattern letter in front.",
+      "patterns": [
+        "pair-count",
+        "boundary-minimum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2162",
+  "number": "2162",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate minute and second splits and price each digit sequence",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Start digit",
+    "Overflow",
+    "Single digit"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-start",
+      "title": "Start finger already on the first digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start digit",
+      "derivationTrace": "Requirement: if the first digit is the starting digit, no move cost is paid for it",
+      "inputExample": "{\"startAt\":1,\"moveCost\":5,\"pushCost\":2,\"targetSeconds\":60}",
+      "description": "The first pressed digit matches the start, so only a push cost applies to it.",
+      "testCriteria": "The cost uses the reduced move charge for the matching first digit.",
+      "patterns": [
+        "enumerate-splits",
+        "cost-model"
+      ]
+    },
+    {
+      "id": "main-overflow",
+      "title": "Time that needs a minute field",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overflow",
+      "derivationTrace": "Strategy: a target above 99 seconds must be split into minutes and seconds, and only valid splits are priced",
+      "inputExample": "{\"startAt\":9,\"moveCost\":1,\"pushCost\":1,\"targetSeconds\":125}",
+      "description": "The target has to be read as two minutes and seconds. Several splits can represent it, and the cheapest one wins.",
+      "testCriteria": "The chosen split prices its digit sequence and the rest are ignored.",
+      "patterns": [
+        "enumerate-splits",
+        "cost-model"
+      ]
+    },
+    {
+      "id": "main-leading",
+      "title": "Leading zeros are pressed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single digit",
+      "derivationTrace": "Strategy: the digit sequence keeps its leading zeros, so short times still press several buttons",
+      "inputExample": "{\"startAt\":0,\"moveCost\":3,\"pushCost\":4,\"targetSeconds\":5}",
+      "description": "A short time has leading zeros in the minute field. Each zero is still a press with its own cost.",
+      "testCriteria": "Cost includes pushes for every displayed digit, not only the significant ones.",
+      "patterns": [
+        "enumerate-splits",
+        "cost-model"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem959",
+  "number": "959",
+  "approaches": [
+    { "id": "main", "name": "Disjoint set over triangles", "isMain": true }
+  ],
+  "tags": ["Empty cell", "Single cell", "Diagonal"],
+  "cases": [
+    {
+      "id": "req-empty-cell",
+      "title": "A blank cell is one open region",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty cell",
+      "derivationTrace": "Requirement: a space does not cut the cell, so its four triangles join into one region",
+      "inputExample": "{\"grid\":[\" \"]}",
+      "description": "A single blank cell has nothing dividing it, so the whole square is one region.",
+      "testCriteria": "The solver must return 1.",
+      "patterns": ["union-find", "cell-triangles"]
+    },
+    {
+      "id": "req-single-slash",
+      "title": "One slash splits a cell into two regions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a slash divides its cell along a diagonal, so the two halves are separate regions",
+      "inputExample": "{\"grid\":[\"/\"]}",
+      "description": "The slash cuts the square into an upper-left half and a lower-right half that never touch.",
+      "testCriteria": "The solver must return 2.",
+      "patterns": ["union-find", "cell-triangles"]
+    },
+    {
+      "id": "req-single-backslash",
+      "title": "A backslash splits the other diagonal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a backslash uses the other diagonal, so the grouping of triangles must change with it",
+      "inputExample": "{\"grid\":[\"\\\\\"]}",
+      "description": "The backslash divides the cell into an upper-right half and a lower-left half. The count is the same as a slash, but the triangles that join are different.",
+      "testCriteria": "The solver must return 2, showing that backslash cells are merged by the correct edges.",
+      "patterns": ["union-find", "cell-triangles"]
+    },
+    {
+      "id": "strat-main-diagonal",
+      "title": "A diagonal line of slashes across a larger grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal",
+      "derivationTrace": "Strategy: join each cell's triangles from its character, then join neighbouring triangles across shared edges",
+      "inputExample": "{\"grid\":[\"/  \",\"   \",\"  /\"]}",
+      "description": "Two slashes sit on opposite corners of a three by three grid. The line they form separates the open cells into two sides, and the solver must count both.",
+      "testCriteria": "The solver must count the regions on each side of the slash line, and the trace must show neighbouring triangles joined across cell edges.",
+      "patterns": ["union-find", "cell-triangles", "shared-edge-join"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1425",
+  "number": "1425",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic deque over the best sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All negative",
+    "Gap one",
+    "Gap too wide",
+    "Sliding maximum"
+  ],
+  "cases": [
+    {
+      "id": "req-all-negative",
+      "title": "Every value is negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All negative",
+      "derivationTrace": "Requirement: a nonempty subsequence is required, so the least negative single value can win",
+      "inputExample": "{\"nums\": [-3, -1, -2], \"k\": 2}",
+      "description": "Original: adding more negatives only lowers the total.",
+      "testCriteria": "The answer must be minus one.",
+      "patterns": [
+        "dp-window",
+        "edge-negative"
+      ]
+    },
+    {
+      "id": "req-gap-one",
+      "title": "Gap limit of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap one",
+      "derivationTrace": "Requirement: with k equal to one, consecutive picks must be neighbours",
+      "inputExample": "{\"nums\": [5, -2, 8], \"k\": 1}",
+      "description": "Original: skipping over the negative value is not allowed when k is one.",
+      "testCriteria": "The answer must come from neighbouring choices only.",
+      "patterns": [
+        "dp-window",
+        "sliding-window-maximum"
+      ]
+    },
+    {
+      "id": "req-gap-wide",
+      "title": "Negative run blocks a bridge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap too wide",
+      "derivationTrace": "Requirement: two negatives in a row make a distance of three too far for k equal to two",
+      "inputExample": "{\"nums\": [10, -100, -100, 20], \"k\": 2}",
+      "description": "Original: the best answer must avoid the wide gap.",
+      "testCriteria": "The answer must be twenty.",
+      "patterns": [
+        "dp-window",
+        "sliding-window-maximum"
+      ]
+    },
+    {
+      "id": "strat-monotone-deque",
+      "title": "Deque keeps the best candidate in range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sliding maximum",
+      "derivationTrace": "Strategy: keep indices with decreasing dp values in a deque and drop indices out of range",
+      "inputExample": "{\"nums\": [4, -1, 3, -2, 5], \"k\": 2}",
+      "description": "Original: the deque gives the best earlier sum in the allowed window in constant amortised time.",
+      "testCriteria": "The answer must match the best subsequence found by the windowed maximum.",
+      "patterns": [
+        "monotonic-deque",
+        "sliding-window-maximum"
+      ]
+    }
+  ]
+}

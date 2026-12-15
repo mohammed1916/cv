@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2630",
+  "number": "2630",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cache tree walked one argument at a time",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identity",
+    "Arity",
+    "Shared objects"
+  ],
+  "cases": [
+    {
+      "id": "req-identity",
+      "title": "Equal contents are different keys",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identity",
+      "derivationTrace": "Requirement: arguments match only by ===, so two objects with equal contents are different inputs",
+      "inputExample": "{\"fn\":\"merge\",\"objects\":{\"a\":{\"k\":1},\"b\":{\"k\":1}},\"calls\":[[\"@a\"],[\"@b\"],[\"@a\"]]}",
+      "description": "Two different objects with identical contents, then a repeat of the first object.",
+      "testCriteria": "The repeat of the same object must be a hit, while the equal-content object must start a new branch and run fn once.",
+      "patterns": [
+        "identity-equality",
+        "cache-hit"
+      ]
+    },
+    {
+      "id": "req-literal",
+      "title": "Literal objects are always new",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identity",
+      "derivationTrace": "Requirement: each literal object in a call is a fresh value, so it never matches an earlier call",
+      "inputExample": "{\"fn\":\"list\",\"calls\":[[{\"x\":1}],[{\"x\":1}]]}",
+      "description": "Two calls with the same literal shape written out twice; they are separate objects.",
+      "testCriteria": "Both calls must miss the cache because each literal is a brand-new object.",
+      "patterns": [
+        "literal-identity",
+        "cache-miss"
+      ]
+    },
+    {
+      "id": "strategy-arity",
+      "title": "Different argument counts are different keys",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Arity",
+      "derivationTrace": "Strategy: the cache tree is keyed by each argument in turn, so a shorter argument list stops at a different node",
+      "inputExample": "{\"fn\":\"add\",\"calls\":[[1],[1,1],[1]]}",
+      "description": "A call with one argument and a call with two arguments that start the same way, then a repeat of the first.",
+      "testCriteria": "The second call must not reuse the one-argument answer, and the final repeat must be a hit.",
+      "patterns": [
+        "cache-tree",
+        "arity-keying"
+      ]
+    },
+    {
+      "id": "req-empty-args",
+      "title": "Zero-argument calls share one slot",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Arity",
+      "derivationTrace": "Requirement: a call with no arguments is still a call and is cached like any other key",
+      "inputExample": "{\"fn\":\"list\",\"calls\":[[],[]]}",
+      "description": "Two calls with no arguments at all.",
+      "testCriteria": "The second call must be a hit on the root path, and fn must run only once.",
+      "patterns": [
+        "empty-argument-key",
+        "cache-hit"
+      ]
+    }
+  ]
+}

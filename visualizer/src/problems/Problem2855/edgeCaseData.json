@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2855",
+  "number": "2855",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single descent check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already sorted",
+    "Single element",
+    "Wrap point",
+    "Two descents",
+    "Last above first"
+  ],
+  "cases": [
+    {
+      "id": "req-sorted",
+      "title": "Already sorted needs no shift",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already sorted",
+      "derivationTrace": "Requirement: zero right shifts is valid when the array is already ascending",
+      "inputExample": "{\"nums\":[1,2,3,4]}",
+      "description": "No descent at all. The answer must be zero shifts.",
+      "testCriteria": "Expects zero.",
+      "patterns": [
+        "descent-count"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One element is always sorted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a one-element array has no descent and no wrap to check",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "A single value is trivially sorted, so the shift count is zero.",
+      "testCriteria": "Expects zero.",
+      "patterns": [
+        "descent-count"
+      ]
+    },
+    {
+      "id": "str-wrap-point",
+      "title": "One descent in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap point",
+      "derivationTrace": "Strategy: a single descent marks the rotation point, and the shift count is the distance from there to the end",
+      "inputExample": "{\"nums\":[4,6,1,2,3]}",
+      "description": "One descent from six to one. The tail after the descent must wrap to the front.",
+      "testCriteria": "Checks the shift count derived from the descent position.",
+      "patterns": [
+        "descent-count",
+        "rotation-point"
+      ]
+    },
+    {
+      "id": "str-two-descents",
+      "title": "Two descents cannot be a rotation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two descents",
+      "derivationTrace": "Strategy: more than one descent means no rotation can sort the array",
+      "inputExample": "{\"nums\":[2,1,4,3]}",
+      "description": "Two separate drops in order. Shifting cannot fix both.",
+      "testCriteria": "Expects an impossible result.",
+      "patterns": [
+        "descent-count"
+      ]
+    },
+    {
+      "id": "str-last-above",
+      "title": "One descent but last above first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last above first",
+      "derivationTrace": "Strategy: the wrap is only valid if the last value does not exceed the first",
+      "inputExample": "{\"nums\":[1,3,2]}",
+      "description": "There is one descent, yet the last value is larger than the first, so a rotation would break the order.",
+      "testCriteria": "Expects an impossible result.",
+      "patterns": [
+        "descent-count",
+        "rotation-point"
+      ]
+    }
+  ]
+}

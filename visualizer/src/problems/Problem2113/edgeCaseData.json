@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2113",
+  "number": "2113",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cycle-position indexing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Time zero",
+    "Cycle boundary",
+    "Single element",
+    "Long timeline"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Query at second zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Time zero",
+      "derivationTrace": "Requirement: at time zero the array has not been changed, so the answer is the original value at that index",
+      "inputExample": "{\"nums\":[12,7,30],\"queries\":[[0,2]]}",
+      "description": "At time zero the array has not been changed, so the answer is the original value at that index.",
+      "testCriteria": "The reported value must equal the untouched input at index 2.",
+      "patterns": [
+        "time-zero"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Index past the current length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle boundary",
+      "derivationTrace": "Requirement: some queries land after a removal step, so the index may point past the shortened array",
+      "inputExample": "{\"nums\":[5,9],\"queries\":[[3,1],[5,0]]}",
+      "description": "Some queries land after a removal step, so the index may point past the shortened array.",
+      "testCriteria": "The solver must follow the array state at each query time and not reuse an older state.",
+      "patterns": [
+        "cycle-position"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "One value repeatedly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a one-element array keeps cycling between states, which exposes off-by-one errors in the cycle length",
+      "inputExample": "{\"nums\":[42],\"queries\":[[1,0],[2,0]]}",
+      "description": "A one-element array keeps cycling between states, which exposes off-by-one errors in the cycle length.",
+      "testCriteria": "Each answer must come from the state at that second, with no index error.",
+      "patterns": [
+        "cycle-position"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Query at the largest time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long timeline",
+      "derivationTrace": "Strategy: the main approach find the element at a time within the repeating cycle",
+      "inputExample": "{\"nums\":[4,8,15,16],\"queries\":[[60,3],[59,0]]}",
+      "description": "The longest allowed time tests that the cycle is reduced by position rather than simulated for every step.",
+      "testCriteria": "Both answers must match the state the cycle reaches, and the trace must show the reduced position.",
+      "patterns": [
+        "cycle-position",
+        "modular-index"
+      ]
+    }
+  ]
+}

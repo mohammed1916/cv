@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem811",
+  "number": "811",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Suffix count map",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Suffixes",
+    "Counts"
+  ],
+  "cases": [
+    {
+      "id": "req-single-label",
+      "title": "A top-level domain gets its own count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Suffixes",
+      "derivationTrace": "Requirement: a one-label domain has only one suffix, itself",
+      "inputExample": "[\"5 com\"]",
+      "description": "With no dot there is no shorter suffix to add.",
+      "testCriteria": "The output must hold com with count 5 and nothing else.",
+      "patterns": [
+        "suffix-expansion",
+        "map-accumulate"
+      ]
+    },
+    {
+      "id": "req-repeated-domain",
+      "title": "Counts add across entries that share a suffix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counts",
+      "derivationTrace": "Requirement: a suffix may be reached from several entries and its counts must add",
+      "inputExample": "[\"2 a.b.c\",\"3 a.b\"]",
+      "description": "The suffix b.c and b are shared; counts must be summed across both entries.",
+      "testCriteria": "The map must hold a.b.c 2, b.c 2, c 2, a.b 5, b 5.",
+      "patterns": [
+        "map-accumulate",
+        "suffix-expansion"
+      ]
+    },
+    {
+      "id": "str-deep-suffixes",
+      "title": "Every suffix of a deep domain is credited",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Suffixes",
+      "derivationTrace": "Strategy: split at dots and add the count to each suffix",
+      "inputExample": "[\"9 x.y.z.w\"]",
+      "description": "Four labels give four suffixes, so four map keys each receive the full count.",
+      "testCriteria": "The output must credit all four suffixes with count 9.",
+      "patterns": [
+        "suffix-expansion",
+        "split-labels"
+      ]
+    },
+    {
+      "id": "req-large-count",
+      "title": "A six digit count is summed without losing digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counts",
+      "derivationTrace": "Requirement: counts go up to six digits, so the total must not be truncated",
+      "inputExample": "[\"999999 deep.mail.example.com\",\"1 example.com\"]",
+      "description": "The large count and a small addition appear on overlapping suffixes.",
+      "testCriteria": "example.com must total 1000000, not a truncated value.",
+      "patterns": [
+        "large-count-sum",
+        "map-accumulate"
+      ]
+    }
+  ]
+}

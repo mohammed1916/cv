@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3073",
+  "number": "3073",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best left and right neighbours of each middle",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Equal values",
+    "Gap"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "Three values is the only possible triplet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: one triplet needs three positions in order",
+      "inputExample": "[1,2,3]",
+      "description": "The smallest case where the middle position has one choice on each side.",
+      "testCriteria": "The answer must come from the single triplet, with the middle value between the outer values.",
+      "patterns": [
+        "minimum-size",
+        "middle-scan"
+      ]
+    },
+    {
+      "id": "req-no-triplet",
+      "title": "No increasing triplet returns the sentinel",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: a strictly decreasing input has no valid middle",
+      "inputExample": "[5,4,3,2,1]",
+      "description": "Shows the no-answer path that the visualization must report clearly.",
+      "testCriteria": "The result must be the sentinel the solver uses for no valid triplet, not a computed value.",
+      "patterns": [
+        "no-valid-answer",
+        "middle-scan"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal values do not form a strict triplet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: the increasing condition is strict on both sides of the middle",
+      "inputExample": "[2,2,2,3]",
+      "description": "Equal neighbours must not be used on either side.",
+      "testCriteria": "Equal values must not be accepted as left or right neighbours.",
+      "patterns": [
+        "strict-inequality",
+        "middle-scan"
+      ]
+    },
+    {
+      "id": "strat-gap",
+      "title": "The best triplet is not the largest values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: the score rewards a small middle with a large right side, so the best middle is not the biggest value",
+      "inputExample": "[9,1,6,3,8,5]",
+      "description": "A large middle value can have no usable left neighbour, so the best triplet uses a smaller middle.",
+      "testCriteria": "The solver must search every middle position and keep the best score among valid ones.",
+      "patterns": [
+        "best-neighbours",
+        "middle-scan"
+      ]
+    }
+  ]
+}

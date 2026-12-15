@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3395",
+  "number": "3395",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate pairs around each middle position",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short Array",
+    "Ties",
+    "Unique Mode",
+    "Modulo"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Array too short for five positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short Array",
+      "derivationTrace": "Requirement: a five-element subsequence needs five positions, so shorter arrays yield zero",
+      "inputExample": "[1, 2, 3, 4]",
+      "description": "With only four values no five-element subsequence exists.",
+      "testCriteria": "The loops never run and the total is zero.",
+      "patterns": [
+        "bounded-enumeration",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Ties with the middle value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: the middle value must appear strictly more often than every other value",
+      "inputExample": "[2, 2, 3, 3, 2, 3]",
+      "description": "Equal counts disqualify a subsequence, which is easy to get wrong when counting.",
+      "testCriteria": "The trace shows the tie being rejected.",
+      "patterns": [
+        "strict-comparison",
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "strat-count",
+      "title": "Frequency test per candidate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unique Mode",
+      "derivationTrace": "Strategy: each candidate is checked by counting values, which must exclude the middle value from the comparison",
+      "inputExample": "[1, 1, 1, 2, 2]",
+      "description": "A repeated value at the middle must still be compared correctly against the rest.",
+      "testCriteria": "The trace shows the middle count against the others for each candidate.",
+      "patterns": [
+        "frequency-count",
+        "unique-mode"
+      ]
+    },
+    {
+      "id": "strat-modulo",
+      "title": "Large total is reduced",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo",
+      "derivationTrace": "Strategy: the total grows with many combinations, so it is reduced modulo 1000000007 each time it changes",
+      "inputExample": "{\"nums\":[1,1,1,1,1,1,1,1,1,1]}",
+      "description": "Enumeration can exceed the modulus quickly, so the running total must be reduced at every addition.",
+      "testCriteria": "The total shown is reduced at every addition.",
+      "patterns": [
+        "modular-arithmetic",
+        "bounded-enumeration"
+      ]
+    }
+  ]
+}

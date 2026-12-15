@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2492",
+  "number": "2492",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Component minimum over reachable roads",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Walk Reuse",
+    "Bottleneck",
+    "Detour"
+  ],
+  "cases": [
+    {
+      "id": "req-detour-cheap",
+      "title": "Cheap edge reached by a detour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Detour",
+      "derivationTrace": "Requirement: the walk may repeat roads, so a dead-end road can still lower the minimum",
+      "inputExample": "{\"n\":4,\"roads\":[[1,2,5],[2,4,6],[2,3,1]]}",
+      "description": "The cheapest road is off the direct line, but a walk can go out and back to include it.",
+      "testCriteria": "The answer must reflect the cheapest road reachable in the component, not the shortest path.",
+      "patterns": [
+        "component-minimum",
+        "walk-revisit"
+      ]
+    },
+    {
+      "id": "strat-heavy-direct",
+      "title": "Heavy direct road is not the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bottleneck",
+      "derivationTrace": "Strategy: the component minimum is the answer, so a direct road with a larger weight must not decide it",
+      "inputExample": "{\"n\":4,\"roads\":[[1,4,7],[1,2,3],[2,4,5]]}",
+      "description": "A shortest-path mindset would pick the direct road; the component view picks the smallest road in the component.",
+      "testCriteria": "The answer must be the smallest road in the component containing one and n.",
+      "patterns": [
+        "component-minimum",
+        "union-find"
+      ]
+    },
+    {
+      "id": "req-min-edge-far",
+      "title": "Minimum at the far end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bottleneck",
+      "derivationTrace": "Requirement: the smallest weight can sit at the far end of the component",
+      "inputExample": "{\"n\":3,\"roads\":[[1,2,9],[2,3,2]]}",
+      "description": "Start and end sit on the ends of a chain, so the weight at the far end must be included.",
+      "testCriteria": "The answer must include roads on the far side of the chain.",
+      "patterns": [
+        "component-minimum",
+        "chain"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1321",
+  "number": "1321",
+  "approaches": [
+    { "id": "main", "name": "Daily totals with a seven-day window", "isMain": true }
+  ],
+  "tags": ["Too few days", "Same-day visits", "Exact seven days"],
+  "cases": [
+    {
+      "id": "req-too-few-days",
+      "title": "Six consecutive days produce no window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too few days",
+      "derivationTrace": "Requirement: a seven-day window needs seven days of data, so six days give no output row",
+      "inputExample": "{\"Customer\":[{\"visited_on\":\"2021-05-01\",\"amount\":3},{\"visited_on\":\"2021-05-02\",\"amount\":4},{\"visited_on\":\"2021-05-03\",\"amount\":5},{\"visited_on\":\"2021-05-04\",\"amount\":6},{\"visited_on\":\"2021-05-05\",\"amount\":7},{\"visited_on\":\"2021-05-06\",\"amount\":8}]}",
+      "description": "Six days of visits is one day short of the first full window, so the result must be empty.",
+      "testCriteria": "The result table has no rows.",
+      "patterns": ["rolling-window", "minimum-window"]
+    },
+    {
+      "id": "req-same-day-visits",
+      "title": "Two payment rows on one date",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same-day visits",
+      "derivationTrace": "Requirement: amounts are added per date first, so several rows on one date count as one day",
+      "inputExample": "{\"Customer\":[{\"visited_on\":\"2021-03-01\",\"amount\":1},{\"visited_on\":\"2021-03-02\",\"amount\":2},{\"visited_on\":\"2021-03-03\",\"amount\":3},{\"visited_on\":\"2021-03-03\",\"amount\":10},{\"visited_on\":\"2021-03-04\",\"amount\":4},{\"visited_on\":\"2021-03-05\",\"amount\":5},{\"visited_on\":\"2021-03-06\",\"amount\":6},{\"visited_on\":\"2021-03-07\",\"amount\":7}]}",
+      "description": "Two rows on 2021-03-03 must be summed into one day before the window is applied, so the window counts seven dates rather than eight rows.",
+      "testCriteria": "One output row exists for 2021-03-07, and its amount includes both rows from 2021-03-03.",
+      "patterns": ["rolling-window", "group-by-date-first"]
+    },
+    {
+      "id": "req-exact-seven",
+      "title": "Exactly seven days gives one row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact seven days",
+      "derivationTrace": "Requirement: the first window appears on the seventh date, and its average is the total divided by seven",
+      "inputExample": "{\"Customer\":[{\"visited_on\":\"2021-07-01\",\"amount\":7},{\"visited_on\":\"2021-07-02\",\"amount\":14},{\"visited_on\":\"2021-07-03\",\"amount\":21},{\"visited_on\":\"2021-07-04\",\"amount\":28},{\"visited_on\":\"2021-07-05\",\"amount\":35},{\"visited_on\":\"2021-07-06\",\"amount\":42},{\"visited_on\":\"2021-07-07\",\"amount\":49}]}",
+      "description": "Seven days exactly give one window, and the average is rounded to two decimals.",
+      "testCriteria": "One row for 2021-07-07 with the total 196 and the average 28.00.",
+      "patterns": ["rolling-window", "average-divide-by-seven"]
+    },
+    {
+      "id": "strat-window-sum",
+      "title": "Each window total uses the last seven grouped days",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact seven days",
+      "derivationTrace": "Strategy: the window sums consecutive grouped rows, so the first full window is the seventh grouped row",
+      "inputExample": "{\"Customer\":[{\"visited_on\":\"2021-08-01\",\"amount\":1},{\"visited_on\":\"2021-08-02\",\"amount\":2},{\"visited_on\":\"2021-08-03\",\"amount\":3},{\"visited_on\":\"2021-08-04\",\"amount\":4},{\"visited_on\":\"2021-08-05\",\"amount\":5},{\"visited_on\":\"2021-08-06\",\"amount\":6},{\"visited_on\":\"2021-08-07\",\"amount\":7},{\"visited_on\":\"2021-08-08\",\"amount\":8}]}",
+      "description": "Eight consecutive days produce two windows, which tests that each row slides by one day.",
+      "testCriteria": "Two output rows, for 2021-08-07 and 2021-08-08, with totals 28 and 35.",
+      "patterns": ["rolling-window", "sliding-total"]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2313",
+  "number": "2313",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cost to make each node false and true",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "Operators",
+    "Cost"
+  ],
+  "cases": [
+    {
+      "id": "req-leaf-only",
+      "title": "A single leaf already has the result",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree",
+      "derivationTrace": "Requirement: a one-node tree has no operator to flip",
+      "inputExample": "{\"root\":{\"val\":1},\"result\":true}",
+      "description": "The leaf already evaluates to true, so no flip is needed.",
+      "testCriteria": "Returns 0 flips.",
+      "patterns": [
+        "tree-cost-pair"
+      ]
+    },
+    {
+      "id": "req-not-chain",
+      "title": "A NOT chain only changes its leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree",
+      "derivationTrace": "Requirement: NOT has one child, so the cost passes straight through",
+      "inputExample": "{\"root\":{\"val\":5,\"left\":{\"val\":5,\"left\":{\"val\":0}}},\"result\":true}",
+      "description": "Two NOT operators cancel, and the leaf is the only node that can flip.",
+      "testCriteria": "Returns 1 when the leaf must flip, and 0 otherwise.",
+      "patterns": [
+        "tree-cost-pair",
+        "not-passthrough"
+      ]
+    },
+    {
+      "id": "strat-or-and",
+      "title": "Mixed OR and AND need the cheaper child",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Operators",
+      "derivationTrace": "Strategy: each node keeps a cost pair and combines child pairs bottom-up",
+      "inputExample": "{\"root\":{\"val\":3,\"left\":{\"val\":2,\"left\":{\"val\":1},\"right\":{\"val\":0}},\"right\":{\"val\":1}},\"result\":false}",
+      "description": "The AND and OR nodes must choose the cheaper child to satisfy each requested value.",
+      "testCriteria": "Returns the minimum leaf flips for the requested value at the root.",
+      "patterns": [
+        "tree-cost-pair",
+        "bottom-up-dp"
+      ]
+    }
+  ]
+}

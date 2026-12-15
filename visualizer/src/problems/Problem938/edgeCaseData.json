@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem938",
+  "number": "938",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BST traversal with range pruning",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Inclusive endpoints",
+    "No nodes in range",
+    "Exact match"
+  ],
+  "cases": [
+    {
+      "id": "str-prune",
+      "title": "Boundaries prune whole branches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Inclusive endpoints",
+      "derivationTrace": "Going left is only useful above the lower bound and going right only below the upper bound.",
+      "inputExample": "[10,5,15,3,7,null,18]",
+      "description": "Shows the skipped subtrees greyed out.",
+      "testCriteria": "Sum includes nodes equal to either bound and skips pruned branches.",
+      "patterns": [
+        "bst-pruning",
+        "range-sum"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Nothing in range gives zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No nodes in range",
+      "derivationTrace": "A range that misses every value sums to zero.",
+      "inputExample": "[4,2,6]",
+      "description": "Checks the visual adds nothing when every node is outside.",
+      "testCriteria": "Sum is zero.",
+      "patterns": [
+        "range-sum"
+      ]
+    },
+    {
+      "id": "str-exact",
+      "title": "A single exact match is added once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact match",
+      "derivationTrace": "Only one node equals the range, so it is counted once and no subtree is double added.",
+      "inputExample": "[5,3,8]",
+      "description": "Confirms the single-node count.",
+      "testCriteria": "Sum equals that node value.",
+      "patterns": [
+        "bst-pruning",
+        "range-sum"
+      ]
+    }
+  ]
+}

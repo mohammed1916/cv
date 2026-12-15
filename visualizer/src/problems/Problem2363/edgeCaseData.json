@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2363",
+  "number": "2363",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Map totals by value and sort",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shared value",
+    "Disjoint values",
+    "Sort order",
+    "Single item"
+  ],
+  "cases": [
+    {
+      "id": "str-shared",
+      "title": "A shared value adds both weights",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared value",
+      "derivationTrace": "Strategy: totals are keyed by value, so the same value in both lists is summed",
+      "inputExample": "{\"items1\":[[1,3],[2,4]],\"items2\":[[2,5],[3,1]]}",
+      "description": "Original case: value 2 appears in both lists.",
+      "testCriteria": "The merged weight for value 2 must be the sum of both weights.",
+      "patterns": [
+        "keyed-totals"
+      ]
+    },
+    {
+      "id": "req-disjoint",
+      "title": "Lists with no common value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint values",
+      "derivationTrace": "Requirement: the two lists may share nothing",
+      "inputExample": "{\"items1\":[[10,1]],\"items2\":[[20,2]]}",
+      "description": "Original case: no key is shared.",
+      "testCriteria": "The output must contain both items unchanged.",
+      "patterns": [
+        "keyed-totals"
+      ]
+    },
+    {
+      "id": "req-sort-order",
+      "title": "Input order is not the output order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sort order",
+      "derivationTrace": "Requirement: the output is in increasing value order",
+      "inputExample": "{\"items1\":[[9,1],[2,2]],\"items2\":[[5,3]]}",
+      "description": "Original case: values arrive out of order across lists.",
+      "testCriteria": "The result must be sorted by value.",
+      "patterns": [
+        "keyed-totals",
+        "sorted-output"
+      ]
+    },
+    {
+      "id": "req-single-item",
+      "title": "A single item in one list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single item",
+      "derivationTrace": "Requirement: each list has at least one item",
+      "inputExample": "{\"items1\":[[4,6]],\"items2\":[[4,1]]}",
+      "description": "Original case: the same single value appears once in each list.",
+      "testCriteria": "The result must have one entry with the summed weight.",
+      "patterns": [
+        "keyed-totals"
+      ]
+    }
+  ]
+}

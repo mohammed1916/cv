@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1024",
+  "number": "1024",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy furthest reach",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Gap",
+    "Start Missing",
+    "Exact Cover",
+    "Unnecessary Clips"
+  ],
+  "cases": [
+    {
+      "id": "req-gap",
+      "title": "Gap in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap",
+      "derivationTrace": "Requirement: the covered prefix must grow without a hole, so a gap between clips means no answer",
+      "inputExample": "{\"clips\":[[0,2],[3,4]],\"time\":5}",
+      "description": "The clip ending at two cannot reach the clip starting at three.",
+      "testCriteria": "The answer must be -1, and the visual must show the reach not advancing.",
+      "patterns": [
+        "greedy-reach",
+        "gap-detection"
+      ]
+    },
+    {
+      "id": "req-start",
+      "title": "No clip starts at zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start Missing",
+      "derivationTrace": "Requirement: the covered prefix starts at zero, so a clip must begin at zero or before",
+      "inputExample": "{\"clips\":[[1,5]],\"time\":3}",
+      "description": "The only clip starts after the required beginning.",
+      "testCriteria": "The answer must be -1.",
+      "patterns": [
+        "greedy-reach",
+        "gap-detection"
+      ]
+    },
+    {
+      "id": "req-exact",
+      "title": "Touching clips cover exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Cover",
+      "derivationTrace": "Requirement: a clip that ends exactly where the next begins still covers the boundary",
+      "inputExample": "{\"clips\":[[0,3],[3,5]],\"time\":5}",
+      "description": "The two clips meet at three, so together they cover the whole time range.",
+      "testCriteria": "The answer must be two clips.",
+      "patterns": [
+        "greedy-reach",
+        "boundary-touch"
+      ]
+    },
+    {
+      "id": "str-extra",
+      "title": "Extra clip is not used",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unnecessary Clips",
+      "derivationTrace": "Strategy: from the covered prefix, always take the clip that starts inside it and reaches furthest",
+      "inputExample": "{\"clips\":[[0,4],[2,8],[1,3],[7,10]],\"time\":9}",
+      "description": "The clip from one to three starts inside the prefix but does not reach as far as the one from zero to four or the one from two to eight.",
+      "testCriteria": "The visual must show the furthest reaching clip being chosen and the short clip skipped.",
+      "patterns": [
+        "greedy-reach",
+        "furthest-reach"
+      ]
+    }
+  ]
+}

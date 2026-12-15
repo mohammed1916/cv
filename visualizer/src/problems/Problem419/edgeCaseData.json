@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem419",
+  "number": "419",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "First-cell rule",
+      "isMain": true
+    },
+    {
+      "id": "flood-fill",
+      "name": "Flood fill",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Water",
+    "Single cell",
+    "Ship shape",
+    "Adjacency"
+  ],
+  "cases": [
+    {
+      "id": "req-water",
+      "title": "Board with no ships",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Water",
+      "derivationTrace": "Requirement: a board may be all water",
+      "inputExample": "[[\".\",\".\"],[\".\",\".\"]]",
+      "description": "With no X cells the count must be zero and no ship highlighted.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "empty-board"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "Single cell ship",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a ship of length one is valid",
+      "inputExample": "[[\"X\"]]",
+      "description": "A one-cell ship has no neighbours, so it is counted once.",
+      "testCriteria": "The result must be one.",
+      "patterns": [
+        "minimum-ship"
+      ]
+    },
+    {
+      "id": "st-vertical",
+      "title": "Vertical ship counted once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ship shape",
+      "derivationTrace": "Only the top cell of a vertical ship should satisfy the first-cell rule",
+      "inputExample": "[[\"X\"],[\"X\"],[\"X\"]]",
+      "description": "Lower cells have an X above them, so they must not be counted again.",
+      "testCriteria": "The visual must show only the top cell counted.",
+      "patterns": [
+        "first-cell-rule"
+      ]
+    },
+    {
+      "id": "st-mixed",
+      "title": "Mixed horizontal and vertical ships",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacency",
+      "derivationTrace": "Ships of different orientation should each be counted once",
+      "inputExample": "[[\"X\",\"X\",\".\",\"X\"],[\".\",\".\",\".\",\"X\"],[\".\",\"X\",\".\",\".\"]]",
+      "description": "A horizontal pair, a vertical pair and a single cell sit together on the same board.",
+      "testCriteria": "The visual must mark each ship once, using its top-left cell.",
+      "patterns": [
+        "first-cell-rule"
+      ]
+    },
+    {
+      "id": "st-flood",
+      "title": "Diagonal cells are separate ships",
+      "origin": "strategy",
+      "approach": "flood-fill",
+      "tag": "Single cell",
+      "derivationTrace": "Flood fill only follows horizontal and vertical neighbours, so diagonal X cells stay separate",
+      "inputExample": "[[\"X\",\".\",\"X\"],[\".\",\"X\",\".\"]]",
+      "description": "Diagonal neighbours do not connect, so each X is its own group.",
+      "testCriteria": "The visual must show each diagonal X as a separate group.",
+      "patterns": [
+        "flood-group"
+      ]
+    }
+  ]
+}

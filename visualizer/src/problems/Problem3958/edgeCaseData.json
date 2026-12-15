@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3958",
+  "number": "3958",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval-style DP over every split into two positive parts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest",
+    "Split",
+    "Largest"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Already a single one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: n can be 1, which needs no split at all",
+      "inputExample": "1",
+      "description": "The base case of the recurrence. No split is needed.",
+      "testCriteria": "The cost must be zero.",
+      "patterns": [
+        "split-dp",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-max",
+      "title": "Largest allowed total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest",
+      "derivationTrace": "Requirement: n goes up to 40, so the table has every smaller total",
+      "inputExample": "40",
+      "description": "The largest allowed input, which exercises every stored subproblem.",
+      "testCriteria": "The answer must equal the cheapest value from the recurrence over all splits.",
+      "patterns": [
+        "split-dp"
+      ]
+    },
+    {
+      "id": "str-two",
+      "title": "Even split against uneven split",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split",
+      "derivationTrace": "Strategy: try every a from 1 to x over 2 and keep the cheapest product plus both halves",
+      "inputExample": "6",
+      "description": "Splitting 6 evenly and unevenly gives different costs, so the minimum must be tracked.",
+      "testCriteria": "The chosen split must be the one with the lowest total cost.",
+      "patterns": [
+        "split-dp",
+        "min-over-splits"
+      ]
+    }
+  ]
+}

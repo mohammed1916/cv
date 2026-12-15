@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3025",
+  "number": "3025",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairs with empty rectangle check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Empty fence",
+    "Interior"
+  ],
+  "cases": [
+    {
+      "id": "edge-blocker",
+      "title": "Point on the fence edge blocks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: a point on the rectangle boundary counts as inside the fence",
+      "inputExample": "[[1,3],[3,1],[1,2]]",
+      "description": "The third point sits on the left edge of the rectangle formed by the first two.",
+      "testCriteria": "The pair must not be counted, because the boundary point blocks it.",
+      "patterns": [
+        "empty-rectangle",
+        "boundary-inclusion"
+      ]
+    },
+    {
+      "id": "no-valid-pair",
+      "title": "No upper-left and lower-right pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty fence",
+      "derivationTrace": "Strategy: when every point is up-right of every other, no pair qualifies",
+      "inputExample": "[[0,0],[1,1]]",
+      "description": "The second point is above and to the right of the first.",
+      "testCriteria": "The count must be zero.",
+      "patterns": [
+        "empty-rectangle"
+      ]
+    },
+    {
+      "id": "interior-blocker",
+      "title": "Interior point blocks the pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interior",
+      "derivationTrace": "Strategy: a point strictly inside the fence stops that pair",
+      "inputExample": "[[0,5],[5,0],[2,2]]",
+      "description": "The middle point lies inside the rectangle of the two outer points.",
+      "testCriteria": "The solver must check every other point against the rectangle.",
+      "patterns": [
+        "empty-rectangle"
+      ]
+    },
+    {
+      "id": "shared-column",
+      "title": "Points sharing a column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: distinct points may share an x or a y value",
+      "inputExample": "[[2,5],[2,1]]",
+      "description": "Two points on one vertical line form a degenerate fence.",
+      "testCriteria": "The solver must treat shared coordinates by the same inclusive rule.",
+      "patterns": [
+        "empty-rectangle",
+        "boundary-inclusion"
+      ]
+    }
+  ]
+}

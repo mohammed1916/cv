@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3197",
+  "number": "3197",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try every pair of cut lines and box the three regions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum Ones",
+    "Corner Ones",
+    "Line Split"
+  ],
+  "cases": [
+    {
+      "id": "req-three-ones",
+      "title": "Exactly three ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Ones",
+      "derivationTrace": "Requirement: three ones is the smallest allowed count, so each one may need its own box",
+      "inputExample": "[[1,0,0],[0,0,0],[0,0,1],[1,0,0]]",
+      "description": "Three separated ones can be isolated only if the cuts fall between them.",
+      "testCriteria": "The solver must produce a total area that respects the three-box limit.",
+      "patterns": [
+        "partition-into-boxes",
+        "bounding-box"
+      ]
+    },
+    {
+      "id": "strat-corner-split",
+      "title": "Ones spread to the corners",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corner Ones",
+      "derivationTrace": "Strategy: enumerate two horizontal or vertical cut lines and box each side",
+      "inputExample": "[[1,0,1],[0,0,0],[1,0,0]]",
+      "description": "Corners spread across the grid force the cuts to separate them.",
+      "testCriteria": "The answer must come from the cut positions that make three non-overlapping boxes.",
+      "patterns": [
+        "partition-into-boxes",
+        "bounding-box"
+      ]
+    },
+    {
+      "id": "strat-line-split",
+      "title": "A long line of ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Line Split",
+      "derivationTrace": "Strategy: a single line of ones is cut into pieces, one box per piece",
+      "inputExample": "[[1,1,1,1]]",
+      "description": "A straight run tests whether the cut positions along one axis are enumerated correctly.",
+      "testCriteria": "The solver must split the run without leaving a one uncovered.",
+      "patterns": [
+        "partition-into-boxes",
+        "boundary-index"
+      ]
+    }
+  ]
+}

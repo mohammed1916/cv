@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1318",
+  "number": "1318",
+  "approaches": [
+    { "id": "main", "name": "Bit by bit", "isMain": true }
+  ],
+  "tags": ["Already equal", "Both ones", "Zero bits"],
+  "cases": [
+    {
+      "id": "req-already-equal",
+      "title": "The OR already matches c",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already equal",
+      "derivationTrace": "Requirement: when a OR b equals c, no flip is needed",
+      "inputExample": "{\"a\":7,\"b\":7,\"c\":7}",
+      "description": "All three values match at every bit, so the bit-by-bit count must stay at zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["bit-by-bit", "no-change"]
+    },
+    {
+      "id": "req-both-ones-need-flips",
+      "title": "Two ones where c needs a zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Both ones",
+      "derivationTrace": "Requirement: if c has 0 at a bit, a and b must both be 0 there, so two ones cost two flips",
+      "inputExample": "{\"a\":1,\"b\":1,\"c\":0}",
+      "description": "The lowest bit has a one in both a and b, so both must be flipped to make the OR 0.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["bit-by-bit", "both-ones"]
+    },
+    {
+      "id": "req-mixed-positions",
+      "title": "Different bit positions need different flips",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero bits",
+      "derivationTrace": "Requirement: each bit position is independent, so the flips at each position add up",
+      "inputExample": "{\"a\":4,\"b\":1,\"c\":2}",
+      "description": "Three positions each need a different kind of change, so the count must add the separate costs.",
+      "testCriteria": "The answer is 3: one flip at bit 0, one at bit 1, and one at bit 2.",
+      "patterns": ["bit-by-bit", "position-independent"]
+    },
+    {
+      "id": "strat-scan-positions",
+      "title": "Scan every bit position up to the largest input",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero bits",
+      "derivationTrace": "Strategy: the scan covers all positions where any value has a set bit, so the high bits must also be checked",
+      "inputExample": "{\"a\":8,\"b\":3,\"c\":3}",
+      "description": "The one set bit in a at position three is far from the other values, which tests that the scan does not stop early.",
+      "testCriteria": "The answer is 1, from the flip of the high bit in a.",
+      "patterns": ["bit-by-bit", "scan-all-positions"]
+    }
+  ]
+}

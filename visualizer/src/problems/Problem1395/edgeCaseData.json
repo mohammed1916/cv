@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1395",
+  "number": "1395",
+  "approaches": [
+    { "id": "main", "name": "Middle soldier counting", "isMain": true }
+  ],
+  "tags": ["Too Few Soldiers", "Equal Ratings", "Middle Pivot", "Strictly Monotone"],
+  "cases": [
+    {
+      "id": "req-too-few",
+      "title": "Fewer than three soldiers cannot form a team",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too Few Soldiers",
+      "derivationTrace": "Requirement: a team needs three distinct positions",
+      "inputExample": "{\"rating\":[1,2]}",
+      "description": "Two soldiers exist, so no triple of indices is possible.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["middle-pivot", "triple-count"]
+    },
+    {
+      "id": "req-equal-ratings",
+      "title": "Equal ratings never form a team",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Ratings",
+      "derivationTrace": "Requirement: a team must be strictly increasing or strictly decreasing",
+      "inputExample": "{\"rating\":[2,2,2]}",
+      "description": "Three soldiers with the same rating form a triple, but it is neither strictly rising nor strictly falling.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["middle-pivot", "strict-comparison"]
+    },
+    {
+      "id": "strategy-middle-pivot",
+      "title": "Only the middle soldier's left and right counts matter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle Pivot",
+      "derivationTrace": "Strategy: fix the middle index, count smaller and larger values on each side, and multiply the matching counts",
+      "inputExample": "{\"rating\":[1,5,3,7]}",
+      "description": "Of the four possible triples, two are strictly monotone: 1,5,7 and 1,3,7. The triple 5,3,7 is neither rising nor falling and must not be counted.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["middle-pivot", "monotone-triples"]
+    },
+    {
+      "id": "strategy-descending",
+      "title": "A strictly falling run counts its triples from both sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strictly Monotone",
+      "derivationTrace": "Strategy: the decreasing case uses the larger-on-left and smaller-on-right counts",
+      "inputExample": "{\"rating\":[9,7,5]}",
+      "description": "Only one triple exists and it is strictly decreasing, so the decreasing branch must be counted.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["middle-pivot", "monotone-triples"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem165",
+  "number": "165",
+  "approaches": [
+    { "id": "main", "name": "Split and compare revision by revision", "isMain": true }
+  ],
+  "tags": ["Implied Zero", "Leading Zeros", "Numeric", "Equal After Zeros"],
+  "cases": [
+    {
+      "id": "req-trailing-zero-revision",
+      "title": "A missing revision counts as zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Implied Zero",
+      "derivationTrace": "Requirement: a missing revision is treated as zero, so 1.0 and 1 are equal",
+      "inputExample": "{\"version1\":\"1.0\",\"version2\":\"1\"}",
+      "description": "The second version has no second revision, which must be read as zero and compare equal.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["revision-compare"]
+    },
+    {
+      "id": "req-leading-zeros",
+      "title": "Leading zeros do not change the value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading Zeros",
+      "derivationTrace": "Requirement: revisions are compared as numbers, so 01 and 001 are the same",
+      "inputExample": "{\"version1\":\"1.01\",\"version2\":\"1.001\"}",
+      "description": "Both revisions have numeric value one, so the text length must not decide the answer.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["revision-compare"]
+    },
+    {
+      "id": "req-numeric-not-text",
+      "title": "Revisions compare as numbers, not text",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Numeric",
+      "derivationTrace": "Requirement: revision 10 is larger than revision 9, so a text comparison would be wrong",
+      "inputExample": "{\"version1\":\"1.9\",\"version2\":\"1.10\"}",
+      "description": "Textually 9 sorts after 10, but as revisions 10 is larger.",
+      "testCriteria": "The answer is -1 because version1 is smaller.",
+      "patterns": ["revision-compare"]
+    },
+    {
+      "id": "str-equal-after-zeros",
+      "title": "Extra trailing zero revisions are equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal After Zeros",
+      "derivationTrace": "Strategy: after the shorter list ends, each missing position counts as zero, so the first difference decides the result",
+      "inputExample": "{\"version1\":\"2.0.1\",\"version2\":\"2.0.1.0.0\"}",
+      "description": "Every revision agrees, and the longer version only adds zeros, so the comparison must stop at zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["revision-compare", "implicit-zero-padding"]
+    }
+  ]
+}

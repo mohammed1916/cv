@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3546",
+  "number": "3546",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums of rows and columns",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two cells",
+    "Single row",
+    "Single column",
+    "Odd total"
+  ],
+  "cases": [
+    {
+      "id": "req-two-cells",
+      "title": "Two cells in one grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two cells",
+      "derivationTrace": "Requirement: the smallest grid has two cells",
+      "inputExample": "{\"grid\":[[1,1]]}",
+      "description": "One cut separates the two cells.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "minimal-grid"
+      ]
+    },
+    {
+      "id": "strat-single-row",
+      "title": "Single row cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single row",
+      "derivationTrace": "A one-row grid can only be cut by columns",
+      "inputExample": "{\"grid\":[[1,2,3]]}",
+      "description": "The prefix sums over columns decide the cut.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "column-prefix"
+      ]
+    },
+    {
+      "id": "strat-single-column",
+      "title": "Single column cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single column",
+      "derivationTrace": "A one-column grid can only be cut by rows",
+      "inputExample": "{\"grid\":[[1],[2],[3]]}",
+      "description": "The prefix sums over rows decide the cut.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "row-prefix"
+      ]
+    },
+    {
+      "id": "strat-odd-total",
+      "title": "Odd total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd total",
+      "derivationTrace": "An odd total can never be split into two equal integer halves",
+      "inputExample": "{\"grid\":[[1,1],[1,2]]}",
+      "description": "No cut can split an odd total into equal integer sums.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "parity-check"
+      ]
+    }
+  ]
+}

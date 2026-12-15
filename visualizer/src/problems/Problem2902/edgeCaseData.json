@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2902",
+  "number": "2902",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bounded knapsack over sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Repeated values",
+    "Exact bound",
+    "Single value"
+  ],
+  "cases": [
+    {
+      "id": "req-zeros",
+      "title": "Zeros multiply the count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: each zero can be included or not, which multiplies the count by the number of zeros plus one",
+      "inputExample": "{\"nums\":[0,0,0],\"l\":0,\"r\":0}",
+      "description": "Zeros do not change the sum, so they act as a multiplier and not as a knapsack item.",
+      "testCriteria": "The trace shows the zeros folded into a multiplier and the count of sub-multisets with sum zero reported.",
+      "patterns": [
+        "bounded-knapsack",
+        "zero-multiplier"
+      ]
+    },
+    {
+      "id": "req-repeats",
+      "title": "Repeated values can be used up to their count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated values",
+      "derivationTrace": "Requirement: a value that appears three times may be taken zero to three times, not freely",
+      "inputExample": "{\"nums\":[2,2,2,3],\"l\":4,\"r\":6}",
+      "description": "The bounded count matters: taking the value four times would be invalid even though the sum would be in range.",
+      "testCriteria": "The trace uses the count limit for the repeated value and never builds a sum from four copies of it.",
+      "patterns": [
+        "bounded-knapsack",
+        "count-limit"
+      ]
+    },
+    {
+      "id": "strat-exact-bound",
+      "title": "The sum range includes both endpoints",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact bound",
+      "derivationTrace": "Strategy: sums are counted over the closed interval from l to r, so a sum equal to r or l must be included",
+      "inputExample": "{\"nums\":[1,4],\"l\":0,\"r\":5}",
+      "description": "The full total equals r, so the endpoint must count.",
+      "testCriteria": "The trace includes the sum that equals the upper bound in the result.",
+      "patterns": [
+        "bounded-knapsack",
+        "closed-interval"
+      ]
+    },
+    {
+      "id": "strat-single-value",
+      "title": "A single value above r contributes only the empty set",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single value",
+      "derivationTrace": "Strategy: when the only value is larger than r, only the empty sub-multiset is in range",
+      "inputExample": "{\"nums\":[9],\"l\":0,\"r\":3}",
+      "description": "Taking the value would overflow the bound, so the count should be just the empty choice.",
+      "testCriteria": "The trace shows the only nonempty choice rejected by the bound check.",
+      "patterns": [
+        "bounded-knapsack",
+        "overflow-check"
+      ]
+    }
+  ]
+}

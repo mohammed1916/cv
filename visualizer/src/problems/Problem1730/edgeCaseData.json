@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1730",
+  "number": "1730",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first search from the start cell",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Start cell",
+    "Walls",
+    "Shortest distance",
+    "Unreachable"
+  ],
+  "cases": [
+    {
+      "id": "req-no-food",
+      "title": "A grid with no food reachable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: when no food cell can be reached, the answer is -1",
+      "inputExample": "[\"*O\",\"OO\"]",
+      "description": "The grid has no food cell at all, so the search must end without a hit.",
+      "testCriteria": "The answer is -1 and the search explores until the queue is empty.",
+      "patterns": [
+        "bfs-shortest-path",
+        "unreachable-result"
+      ]
+    },
+    {
+      "id": "req-sealed-food",
+      "title": "Food sealed behind walls",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: X cells cannot be entered, so a sealed food cell is unreachable",
+      "inputExample": "[\"*XO\",\"XXO\",\"OO#\"]",
+      "description": "The start is boxed in by X cells, so the food cannot be reached even though it is in the grid.",
+      "testCriteria": "The answer is -1 because the search never leaves the start cell.",
+      "patterns": [
+        "bfs-shortest-path",
+        "walls-block"
+      ]
+    },
+    {
+      "id": "main-detour",
+      "title": "Nearest food needs a detour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shortest distance",
+      "derivationTrace": "Strategy: BFS by layers finds the shortest route around the X cell",
+      "inputExample": "[\"*XOO\",\"OXO#\",\"OOOO\"]",
+      "description": "The straight route is blocked, so the shortest path has to go down and around.",
+      "testCriteria": "The answer follows the BFS layers and is not a straight-line guess.",
+      "patterns": [
+        "bfs-shortest-path",
+        "layered-frontier"
+      ]
+    },
+    {
+      "id": "main-adjacent-food",
+      "title": "Food directly beside the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start cell",
+      "derivationTrace": "Strategy: the first neighbour popped from the queue at distance 1 is the answer",
+      "inputExample": "[\"*#\"]",
+      "description": "The food is one step away, so the search should stop after the first expansion.",
+      "testCriteria": "The answer is 1, and the start cell is not counted as food.",
+      "patterns": [
+        "bfs-shortest-path",
+        "start-cell"
+      ]
+    }
+  ]
+}

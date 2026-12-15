@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2715",
+  "number": "2715",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Timer with a cancel flag",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Immediate Cancel",
+    "Late Cancel",
+    "Never Cancelled"
+  ],
+  "cases": [
+    {
+      "id": "req-no-cancel",
+      "title": "Cancel is never called",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Never Cancelled",
+      "derivationTrace": "Requirement: the cancel moment can be absent, so the callback must fire on time",
+      "inputExample": "{\"delay\":40,\"cancelAt\":null}",
+      "description": "With no cancel, the callback runs once at its delay.",
+      "testCriteria": "The trace must show the callback firing at the delay.",
+      "patterns": [
+        "timer-cancel",
+        "no-cancel"
+      ]
+    },
+    {
+      "id": "req-cancel-first",
+      "title": "Cancel before the delay ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Immediate Cancel",
+      "derivationTrace": "Requirement: a cancel that lands before the delay must stop the callback",
+      "inputExample": "{\"delay\":100,\"cancelAt\":20}",
+      "description": "The cancel flag is set before the timer expires, so nothing fires.",
+      "testCriteria": "The trace must show the callback never running.",
+      "patterns": [
+        "timer-cancel",
+        "flag-before-fire"
+      ]
+    },
+    {
+      "id": "str-late-cancel",
+      "title": "Cancel after the callback already fired",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late Cancel",
+      "derivationTrace": "Strategy: the timer checks the flag only when it expires, so a late cancel has no effect on the past",
+      "inputExample": "{\"delay\":30,\"cancelAt\":90}",
+      "description": "The callback fires at 30, and the later cancel is ignored.",
+      "testCriteria": "The trace must show the firing before the cancel and no retroactive removal.",
+      "patterns": [
+        "timer-cancel",
+        "flag-at-expiry"
+      ]
+    }
+  ]
+}

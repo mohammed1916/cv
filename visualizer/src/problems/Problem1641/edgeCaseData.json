@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1641",
+  "number": "1641",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rolling row counts over vowel positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length One",
+    "Length Two",
+    "Upper Bound",
+    "Growth"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Length one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length One",
+      "derivationTrace": "Requirement: a string of length one can be any vowel",
+      "inputExample": "1",
+      "description": "Each of five vowels forms one string.",
+      "testCriteria": "The count is five.",
+      "patterns": [
+        "base-case",
+        "dp-rows"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "Length two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Two",
+      "derivationTrace": "Requirement: strings of length two must be non-decreasing in vowel order",
+      "inputExample": "2",
+      "description": "Pairs are counted by their last vowel.",
+      "testCriteria": "The count follows the non-decreasing rule.",
+      "patterns": [
+        "dp-rows",
+        "non-decreasing-sequence"
+      ]
+    },
+    {
+      "id": "req-upper",
+      "title": "Upper bound length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper Bound",
+      "derivationTrace": "Requirement: the length can reach fifty, so the count must not depend on a brute-force list",
+      "inputExample": "50",
+      "description": "The count grows quickly with length.",
+      "testCriteria": "The answer is computed by the rolling rows, not by listing strings.",
+      "patterns": [
+        "dp-rows",
+        "rolling-table"
+      ]
+    },
+    {
+      "id": "str-growth",
+      "title": "Middle length growth",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Growth",
+      "derivationTrace": "Strategy: each row is built from the previous row by prefix sums over the vowel order",
+      "inputExample": "7",
+      "description": "Each new row is a running total of the row before.",
+      "testCriteria": "The solver grows the count row by row.",
+      "patterns": [
+        "dp-rows",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

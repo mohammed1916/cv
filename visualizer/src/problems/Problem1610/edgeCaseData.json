@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1610",
+  "number": "1610",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Angle sort with a sliding window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Own location",
+    "Wrap-around",
+    "Zero view",
+    "Full circle"
+  ],
+  "cases": [
+    {
+      "id": "req-own-location",
+      "title": "A point at the viewer position is always visible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Own location",
+      "derivationTrace": "Requirement: a point on the location has no angle, so it is visible whatever the view angle",
+      "inputExample": "{\"points\":[[0,0],[1,0]],\"angle\":0,\"location\":[0,0]}",
+      "description": "A point that coincides with the viewer is a special case in the angle computation.",
+      "testCriteria": "The count must include the point at the location even when the view angle is zero.",
+      "patterns": [
+        "angle-sweep",
+        "special-case"
+      ]
+    },
+    {
+      "id": "strat-wrap-window",
+      "title": "Window crosses the 360 degree boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap-around",
+      "derivationTrace": "Strategy: after sorting angles, the sliding window must continue past the last angle back to the first",
+      "inputExample": "{\"points\":[[1,0],[0,-1],[-1,0]],\"angle\":180,\"location\":[0,0]}",
+      "description": "The sorted angles start and end far apart, so the best window wraps around the circle.",
+      "testCriteria": "The solver must join the end of the sorted list with its start and count the points that fit.",
+      "patterns": [
+        "angle-sweep",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-zero-view",
+      "title": "Zero view angle counts only one direction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero view",
+      "derivationTrace": "Strategy: a zero-width window still includes every point on the exact same ray",
+      "inputExample": "{\"points\":[[1,1],[2,2],[0,5]],\"angle\":0,\"location\":[0,0]}",
+      "description": "Two points lie on the same ray from the viewer, so they share one angle.",
+      "testCriteria": "The answer must count points on the same ray together and not treat them as separate directions.",
+      "patterns": [
+        "angle-sweep",
+        "equal-angles"
+      ]
+    },
+    {
+      "id": "req-full-circle",
+      "title": "A full circle sees every point",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full circle",
+      "derivationTrace": "Requirement: a 360 degree view covers every direction, so the answer is the total number of points",
+      "inputExample": "{\"points\":[[3,4],[-2,1],[0,-5]],\"angle\":360,\"location\":[1,1]}",
+      "description": "The widest allowed view is a boundary case for the sliding window.",
+      "testCriteria": "The result must equal the number of points, with the location point counted as visible when present.",
+      "patterns": [
+        "angle-sweep",
+        "boundary-case"
+      ]
+    }
+  ]
+}

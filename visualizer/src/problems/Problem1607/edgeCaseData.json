@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1607",
+  "number": "1607",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Anti-join with a NOT EXISTS subquery",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No orders",
+    "Qualifying sale",
+    "Multiple sales",
+    "Date boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-no-orders",
+      "title": "Seller with no orders at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No orders",
+      "derivationTrace": "Requirement: a seller with no orders has no qualifying sale and must be returned",
+      "inputExample": "{\"seller\":[{\"seller_id\":1,\"seller_name\":\"lin\"}],\"orders\":[]}",
+      "description": "With no orders, the NOT EXISTS check is always true for that seller.",
+      "testCriteria": "The seller must appear in the result.",
+      "patterns": [
+        "anti-join",
+        "not-exists"
+      ]
+    },
+    {
+      "id": "strat-date-boundary",
+      "title": "Sale outside the target year",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Date boundary",
+      "derivationTrace": "Strategy: the subquery restricts to sales in the target year, so a sale in another year must not exclude the seller",
+      "inputExample": "{\"seller\":[{\"seller_id\":2,\"seller_name\":\"mo\"}],\"orders\":[{\"order_id\":5,\"seller_id\":2,\"sale_date\":\"2019-12-31\"}]}",
+      "description": "The only sale falls just outside the year, so the seller remains idle.",
+      "testCriteria": "The seller must appear because no sale falls in the target year.",
+      "patterns": [
+        "anti-join",
+        "date-filter"
+      ]
+    },
+    {
+      "id": "strat-qualifying",
+      "title": "One qualifying sale excludes the seller",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Qualifying sale",
+      "derivationTrace": "Strategy: a single matching order is enough for NOT EXISTS to fail",
+      "inputExample": "{\"seller\":[{\"seller_id\":3,\"seller_name\":\"ng\"},{\"seller_id\":4,\"seller_name\":\"oz\"}],\"orders\":[{\"order_id\":9,\"seller_id\":3,\"sale_date\":\"2020-06-15\"}]}",
+      "description": "Seller 3 has a sale in the target year and must be removed, while seller 4 stays.",
+      "testCriteria": "Only seller 4 must appear.",
+      "patterns": [
+        "anti-join",
+        "not-exists"
+      ]
+    },
+    {
+      "id": "strat-many-sales",
+      "title": "Many sales for one seller",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple sales",
+      "derivationTrace": "Strategy: the presence check must be correct even when several orders belong to the seller",
+      "inputExample": "{\"seller\":[{\"seller_id\":6,\"seller_name\":\"pat\"}],\"orders\":[{\"order_id\":11,\"seller_id\":6,\"sale_date\":\"2021-01-02\"},{\"order_id\":12,\"seller_id\":6,\"sale_date\":\"2020-03-04\"},{\"order_id\":13,\"seller_id\":6,\"sale_date\":\"2020-08-09\"}]}",
+      "description": "Several orders exist, and one of them falls in the target year, so the seller must be excluded.",
+      "testCriteria": "The seller must not appear, regardless of how many orders exist.",
+      "patterns": [
+        "anti-join",
+        "not-exists"
+      ]
+    }
+  ]
+}

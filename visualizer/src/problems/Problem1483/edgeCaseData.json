@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1483",
+  "number": "1483",
+  "approaches": [
+    { "id": "main", "name": "Binary lifting", "isMain": true }
+  ],
+  "tags": ["Parent", "Beyond root", "Chain", "Bit jumps"],
+  "cases": [
+    {
+      "id": "req-direct-parent",
+      "title": "The first ancestor is the parent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parent",
+      "derivationTrace": "Requirement: k equal to one asks for the parent, which is the immediate ancestor",
+      "inputExample": "{\"parent\":[-1,0,0],\"queries\":[[2,1]]}",
+      "description": "Node two hangs directly under the root. Its first ancestor is the root, node zero.",
+      "testCriteria": "The result is 0.",
+      "patterns": ["binary-lifting", "single-jump"]
+    },
+    {
+      "id": "req-beyond-root",
+      "title": "Asking for more ancestors than exist returns -1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Beyond root",
+      "derivationTrace": "Requirement: when the requested ancestor does not exist, the answer is -1",
+      "inputExample": "{\"parent\":[-1,0,1],\"queries\":[[2,3]]}",
+      "description": "Node two has two ancestors, one and zero. The third ancestor does not exist, so the query must return the missing marker.",
+      "testCriteria": "The result is -1.",
+      "patterns": ["binary-lifting", "missing-ancestor"]
+    },
+    {
+      "id": "req-chain-depth",
+      "title": "Walking a long chain reaches the root exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chain",
+      "derivationTrace": "Requirement: a chain of parents tests the full depth, so the answer must follow every link",
+      "inputExample": "{\"parent\":[-1,0,1,2,3],\"queries\":[[4,4],[4,2]]}",
+      "description": "The tree is a single line from node four up to the root. Node four is four steps below the root, and two steps up it is node two.",
+      "testCriteria": "The results are 0 and 2.",
+      "patterns": ["binary-lifting", "chain-depth"]
+    },
+    {
+      "id": "strat-bit-jumps",
+      "title": "The bits of k pick which jumps to combine",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bit jumps",
+      "derivationTrace": "Strategy: each set bit of k applies one stored power-of-two jump, so k is split into jumps rather than walked one step at a time",
+      "inputExample": "{\"parent\":[-1,0,0,1,1,2,4,6],\"queries\":[[7,3],[5,1],[7,4]]}",
+      "description": "Node seven sits four steps below the root along one branch, and node five is a separate leaf two steps down. The queries use k values with different set bits, so jump tables of different sizes are combined.",
+      "testCriteria": "The results are 1, 2 and 0.",
+      "patterns": ["binary-lifting", "bit-decomposition"]
+    }
+  ]
+}

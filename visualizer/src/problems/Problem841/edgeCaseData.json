@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem841",
+  "number": "841",
+  "approaches": [
+    { "id": "main", "name": "Stack reachability", "isMain": true }
+  ],
+  "tags": ["Start room", "Locked room", "Cycle"],
+  "cases": [
+    {
+      "id": "req-sealed-start",
+      "title": "The start room holds no keys",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Locked room",
+      "derivationTrace": "Requirement: room 0 is the only starting point, so a keyless start leaves everything else closed",
+      "inputExample": "[[],[0]]",
+      "description": "Room 0 has no keys, so room 1 can never be opened.",
+      "testCriteria": "The result is false. Only room 0 is ever marked visited.",
+      "patterns": ["graph-reachability", "stack-traversal"]
+    },
+    {
+      "id": "req-two-rooms",
+      "title": "Two rooms in a chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start room",
+      "derivationTrace": "Requirement: n is at least 2, so the smallest valid map has one key to follow",
+      "inputExample": "[[1],[]]",
+      "description": "Room 0 opens room 1, and room 1 needs no key of its own.",
+      "testCriteria": "The result is true with exactly two rooms marked visited.",
+      "patterns": ["boundary-minimum", "stack-traversal"]
+    },
+    {
+      "id": "strat-cycle",
+      "title": "Keys that loop back",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: a visited room must not be pushed again, so a loop of keys still terminates",
+      "inputExample": "[[1],[2],[0]]",
+      "description": "Each room's key opens the next, and the last key points back to room 0.",
+      "testCriteria": "The result is true, and the trace never pushes a room that is already visited.",
+      "patterns": ["stack-traversal", "visited-set"]
+    },
+    {
+      "id": "strat-self-key",
+      "title": "A room holding its own number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: keys for visited rooms are ignored, including a room's key to itself",
+      "inputExample": "[[0,2],[],[1]]",
+      "description": "Room 0 lists itself, which is already open, and the path to room 1 goes through room 2.",
+      "testCriteria": "The result is true. The self-key must be ignored and room 1 must still be reached.",
+      "patterns": ["stack-traversal", "visited-set"]
+    }
+  ]
+}

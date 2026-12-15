@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1711",
+  "number": "1711",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash counts with power-of-two lookups",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Zero",
+    "Range limit",
+    "No match"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Equal values pair with each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: two meals with the same value form a pair if the value doubled is a power of two",
+      "inputExample": "[4,4,4]",
+      "description": "Three equal meals give three pairs, since each two of the same value sum to 8.",
+      "testCriteria": "The count must treat each index pair once, so repeated values are counted by combinations rather than once per value.",
+      "patterns": [
+        "hash-count-complement",
+        "pair-counting"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Zero pairs with powers of two",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: a zero value needs a partner equal to a power of two, and zero paired with zero is not a power",
+      "inputExample": "[0,0,1]",
+      "description": "Two zeros do not pair to a power of two, but each zero pairs with the one.",
+      "testCriteria": "The result must count the two zero-one pairs and not count the zero-zero pair.",
+      "patterns": [
+        "hash-count-complement",
+        "power-of-two-targets"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Largest allowed values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range limit",
+      "derivationTrace": "Requirement: values go up to 2^20, so the sum can reach 2^21 exactly",
+      "inputExample": "[1048576,1048576]",
+      "description": "Two maximum values sum to exactly 2^21, the largest power the lookup loop must reach.",
+      "testCriteria": "The solver must count this pair; a lookup range that stops early would miss it.",
+      "patterns": [
+        "power-of-two-targets",
+        "range-bounds"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "No sum is a power of two",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No match",
+      "derivationTrace": "Strategy: the lookup must return zero counts without adding anything",
+      "inputExample": "[3,6,11]",
+      "description": "Every pairwise sum of these values lies between two powers of two, so no pair qualifies.",
+      "testCriteria": "The solver must return a count with no pair added.",
+      "patterns": [
+        "hash-count-complement"
+      ]
+    }
+  ]
+}

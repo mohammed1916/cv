@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem533",
+  "number": "533",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row and column counts plus identical-row check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Target",
+    "Counts",
+    "Identical rows"
+  ],
+  "cases": [
+    {
+      "id": "req-n-one",
+      "title": "N equals one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target",
+      "derivationTrace": "Requirement: N is a positive integer",
+      "inputExample": "{\"picture\":[[\"B\",\"W\"],[\"W\",\"B\"]],\"N\":1}",
+      "description": "With N = 1 each black pixel is alone in its own row and column, and the identical-row rule is trivially met.",
+      "testCriteria": "The answer is 2: the two diagonal black pixels.",
+      "patterns": [
+        "line-count",
+        "target-count"
+      ]
+    },
+    {
+      "id": "req-n-too-large",
+      "title": "N larger than any line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target",
+      "derivationTrace": "Requirement: the count is compared with N, not with any fixed value",
+      "inputExample": "{\"picture\":[[\"B\",\"B\"]],\"N\":3}",
+      "description": "No row or column can hold three black pixels here, so nothing qualifies.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "target-count"
+      ]
+    },
+    {
+      "id": "strat-row-mismatch",
+      "title": "Count matches but rows differ",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Identical rows",
+      "derivationTrace": "Strategy: after the count test, compare each candidate column's rows with the candidate row",
+      "inputExample": "{\"picture\":[[\"B\",\"B\",\"W\"],[\"B\",\"W\",\"B\"]],\"N\":2}",
+      "description": "Pixel (0,0) has exactly N blacks in its row and column, but the rows that share its column are not identical.",
+      "testCriteria": "The answer is 0 because the identical-row rule rejects pixel (0,0).",
+      "patterns": [
+        "identical-rows",
+        "line-count"
+      ]
+    },
+    {
+      "id": "strat-identical-rows",
+      "title": "Identical rows keep the pixel",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Identical rows",
+      "derivationTrace": "Strategy: a qualifying pixel's column rows must all match its row",
+      "inputExample": "{\"picture\":[[\"B\",\"W\",\"B\"],[\"B\",\"W\",\"B\"],[\"W\",\"B\",\"W\"]],\"N\":2}",
+      "description": "The black pixels in the two identical rows of the picture meet both rules.",
+      "testCriteria": "The answer is 4: the four black pixels in columns 0 and 2.",
+      "patterns": [
+        "identical-rows",
+        "target-count"
+      ]
+    }
+  ]
+}

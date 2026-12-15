@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1456",
+  "number": "1456",
+  "approaches": [
+    { "id": "main", "name": "Fixed-size sliding window", "isMain": true }
+  ],
+  "tags": ["No vowels", "Window of one", "Drop outgoing"],
+  "cases": [
+    {
+      "id": "req-no-vowels",
+      "title": "A word with no vowels gives zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No vowels",
+      "derivationTrace": "Requirement: the count of vowels in the best window can be zero",
+      "inputExample": "{\"text\":\"rhythm\",\"k\":6}",
+      "description": "The only window is the whole string, and it has no vowels, so the answer must be zero rather than an invalid value.",
+      "testCriteria": "The output is 0.",
+      "patterns": ["fixed-window", "count-table"]
+    },
+    {
+      "id": "req-window-one",
+      "title": "A window of length one checks single letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window of one",
+      "derivationTrace": "Requirement: k can be as small as one, so the window holds a single character",
+      "inputExample": "{\"text\":\"bcdea\",\"k\":1}",
+      "description": "With k equal to one, the answer is 1 if any character is a vowel. The window update must still work when it removes and adds the same position.",
+      "testCriteria": "The output is 1.",
+      "patterns": ["fixed-window"]
+    },
+    {
+      "id": "strat-drop-outgoing",
+      "title": "Sliding must remove the letter that leaves the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Drop outgoing",
+      "derivationTrace": "Strategy: each step adds the new letter and removes the letter that falls out of the window",
+      "inputExample": "{\"text\":\"aabbbee\",\"k\":3}",
+      "description": "The window starts on two vowels and then loses them one at a time. If the outgoing letter is not removed from the count, the best value is overstated.",
+      "testCriteria": "The output is the largest vowel count across all windows of length three, and no window's count is carried forward after its vowel has left.",
+      "patterns": ["sliding-window", "fixed-window"]
+    }
+  ]
+}

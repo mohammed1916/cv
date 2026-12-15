@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3981",
+  "number": "3981",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count states of next free indices",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Both words used",
+    "Repeated letters",
+    "Single letter",
+    "Missing letter"
+  ],
+  "cases": [
+    {
+      "id": "req-missing",
+      "title": "Letter absent from both words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing letter",
+      "derivationTrace": "Requirement: the target can use a letter that neither word has",
+      "inputExample": "{\"word1\":\"a\",\"word2\":\"b\",\"target\":\"c\"}",
+      "description": "No way can match the target letter.",
+      "testCriteria": "Solver must return zero.",
+      "patterns": [
+        "state-count",
+        "dp-two-pointers"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single letter in both words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: both words can supply the one target letter",
+      "inputExample": "{\"word1\":\"a\",\"word2\":\"a\",\"target\":\"a\"}",
+      "description": "One choice in each word gives one distinct way that uses both words.",
+      "testCriteria": "Solver must count the single pairing.",
+      "patterns": [
+        "state-count",
+        "must-use-both"
+      ]
+    },
+    {
+      "id": "main-repeat",
+      "title": "Repeated letters in one word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: repeated letters give several next-index states that must be counted separately",
+      "inputExample": "{\"word1\":\"aa\",\"word2\":\"a\",\"target\":\"aa\"}",
+      "description": "Multiple index pairs produce the same target letters.",
+      "testCriteria": "Check the total against the reference count of distinct ways.",
+      "patterns": [
+        "state-count",
+        "dp-two-pointers"
+      ]
+    },
+    {
+      "id": "main-both",
+      "title": "Ways must use both words",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both words used",
+      "derivationTrace": "Strategy: only states where both words contributed count toward the answer",
+      "inputExample": "{\"word1\":\"ab\",\"word2\":\"ba\",\"target\":\"ab\"}",
+      "description": "Some states only use one word and must be excluded.",
+      "testCriteria": "Solver must exclude single-word states.",
+      "patterns": [
+        "state-count",
+        "must-use-both"
+      ]
+    }
+  ]
+}

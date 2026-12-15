@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1048",
+  "number": "1048",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DP by length with hash lookup",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Size",
+    "Unrelated",
+    "Repeats",
+    "Deletion"
+  ],
+  "cases": [
+    {
+      "id": "req-one-word",
+      "title": "One word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Requirement: a single word forms a chain of one",
+      "inputExample": "{\"words\":[\"solo\"]}",
+      "description": "There is nothing to link, so the longest chain has length one.",
+      "testCriteria": "The reported length is one.",
+      "patterns": [
+        "length-dp"
+      ]
+    },
+    {
+      "id": "req-unrelated",
+      "title": "No word is one letter away",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unrelated",
+      "derivationTrace": "Requirement: words that differ by more than one deletion do not link",
+      "inputExample": "{\"words\":[\"ab\",\"cd\",\"ef\"]}",
+      "description": "Each word is the same length and shares no shorter predecessor, so every word stands alone.",
+      "testCriteria": "The longest chain has length one.",
+      "patterns": [
+        "length-dp"
+      ]
+    },
+    {
+      "id": "str-duplicate",
+      "title": "Duplicate words",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: a repeated word must not extend itself",
+      "inputExample": "{\"words\":[\"a\",\"a\",\"ba\"]}",
+      "description": "The duplicate 'a' must not count as its own predecessor. The solver works on unique words.",
+      "testCriteria": "The duplicate does not add to the chain length.",
+      "patterns": [
+        "length-dp",
+        "dedupe"
+      ]
+    },
+    {
+      "id": "str-delete-any",
+      "title": "Deleting from the front or middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deletion",
+      "derivationTrace": "Strategy: every position must be tried for deletion",
+      "inputExample": "{\"words\":[\"x\",\"xy\",\"axy\",\"bxyz\"]}",
+      "description": "Here the predecessor of 'axy' is 'xy', obtained by deleting the front letter. Testing only the last letter would miss this link.",
+      "testCriteria": "A chain exists only when the solver tries deleting each position, not just the last.",
+      "patterns": [
+        "length-dp",
+        "deletion-scan"
+      ]
+    }
+  ]
+}

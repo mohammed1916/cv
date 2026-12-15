@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1057",
+  "number": "1057",
+  "approaches": [
+    { "id": "main", "name": "Sort all pairs, then greedy pick", "isMain": true }
+  ],
+  "tags": ["Single pair", "Tie on distance", "More bikes than workers", "Index tie-break"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One worker and one bike",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pair",
+      "derivationTrace": "Requirement: each worker gets a distinct bike, so a single pair is the whole assignment",
+      "inputExample": "{\"workers\":[[0,0]],\"bikes\":[[3,4]]}",
+      "description": "The only worker takes the only bike, at Manhattan distance 7.",
+      "testCriteria": "The answer is [0], the bike index for worker 0.",
+      "patterns": ["greedy-pair-pick", "edge-single-element"]
+    },
+    {
+      "id": "strat-tie",
+      "title": "A taken bike skips a later pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie on distance",
+      "derivationTrace": "Strategy: pairs are sorted by distance, then worker and bike index, so a shared distance must still respect the taken flags",
+      "inputExample": "{\"workers\":[[0,0],[1,0]],\"bikes\":[[2,0],[0,2]]}",
+      "description": "Worker 1 takes bike 0 at distance 1. Worker 0 then loses bike 0 at distance 2 and takes bike 1 at the same distance.",
+      "testCriteria": "The answer is [1,0].",
+      "patterns": ["greedy-pair-pick", "skip-taken"]
+    },
+    {
+      "id": "strat-extra",
+      "title": "Spare bikes stay unused",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "More bikes than workers",
+      "derivationTrace": "Strategy: the loop stops filling a worker once assigned, so unused bikes must not disturb the answer",
+      "inputExample": "{\"workers\":[[5,5]],\"bikes\":[[0,0],[4,5],[9,9]]}",
+      "description": "There are three bikes for one worker. Only the nearest bike, at distance 1, is assigned.",
+      "testCriteria": "The answer is [1].",
+      "patterns": ["greedy-pair-pick", "spare-resources"]
+    },
+    {
+      "id": "req-index-tie",
+      "title": "Identical points break ties by index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Index tie-break",
+      "derivationTrace": "Requirement: ties break by worker index, then bike index, so two equal workers must be ordered by position",
+      "inputExample": "{\"workers\":[[2,2],[2,2]],\"bikes\":[[2,3],[2,1]]}",
+      "description": "Both workers are equally close to both bikes. Worker 0 gets the lower-index bike first, and worker 1 takes the remaining one.",
+      "testCriteria": "The answer is [0,1].",
+      "patterns": ["greedy-pair-pick", "index-tie-break"]
+    }
+  ]
+}

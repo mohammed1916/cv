@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1731",
+  "number": "1731",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group reports by manager, then join names (SQL teaching)",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Rounding",
+    "Grouping",
+    "Self join",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-round-half-up",
+      "title": "Average age that ends in .5",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rounding",
+      "derivationTrace": "Requirement: round the average half up to a whole number",
+      "inputExample": "{\"Employees\":[{\"employee_id\":1,\"name\":\"Ada\",\"reports_to\":null,\"age\":50},{\"employee_id\":2,\"name\":\"Ben\",\"reports_to\":1,\"age\":30},{\"employee_id\":3,\"name\":\"Cy\",\"reports_to\":1,\"age\":31}]}",
+      "description": "The two reports average 30.5, which must round up to 31 rather than down to 30.",
+      "testCriteria": "Ada shows reports_count 2 and average_age 31.",
+      "patterns": [
+        "group-by-manager",
+        "round-half-up"
+      ]
+    },
+    {
+      "id": "req-no-reports",
+      "title": "A non-manager is left out",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Grouping",
+      "derivationTrace": "Requirement: only employees who have direct reports appear in the output",
+      "inputExample": "{\"Employees\":[{\"employee_id\":1,\"name\":\"Ada\",\"reports_to\":null,\"age\":50},{\"employee_id\":2,\"name\":\"Ben\",\"reports_to\":1,\"age\":30}]}",
+      "description": "Ben has no reports, so he must not appear. Only Ada is a manager.",
+      "testCriteria": "Only Ada appears, with reports_count 1 and average_age 30.",
+      "patterns": [
+        "group-by-manager",
+        "inner-join-filter"
+      ]
+    },
+    {
+      "id": "main-manager-is-report",
+      "title": "A manager who also reports to someone",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Self join",
+      "derivationTrace": "Strategy: join each employee to the manager row through reports_to, so an employee can be on both sides",
+      "inputExample": "{\"Employees\":[{\"employee_id\":1,\"name\":\"Ada\",\"reports_to\":null,\"age\":50},{\"employee_id\":2,\"name\":\"Ben\",\"reports_to\":1,\"age\":40},{\"employee_id\":3,\"name\":\"Cy\",\"reports_to\":2,\"age\":25}]}",
+      "description": "Ben is both a report of Ada and a manager of Cy. The self join must treat the two roles separately.",
+      "testCriteria": "Ada has one report averaging 40 and Ben has one report averaging 25.",
+      "patterns": [
+        "sql-self-join",
+        "group-by-manager"
+      ]
+    },
+    {
+      "id": "req-ordering",
+      "title": "Managers listed by id, not by appearance",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordering",
+      "derivationTrace": "Requirement: the result is ordered by manager employee_id",
+      "inputExample": "{\"Employees\":[{\"employee_id\":9,\"name\":\"Fay\",\"reports_to\":2,\"age\":30},{\"employee_id\":2,\"name\":\"Gus\",\"reports_to\":null,\"age\":55},{\"employee_id\":5,\"name\":\"Hal\",\"reports_to\":2,\"age\":35},{\"employee_id\":8,\"name\":\"Ivy\",\"reports_to\":9,\"age\":20}]}",
+      "description": "Manager 9 appears first in the input, but the output must list manager 2 first.",
+      "testCriteria": "Rows are ordered as 2 then 9. Manager 2 averages 32.5 over its reports and rounds up to 33.",
+      "patterns": [
+        "sql-group-by",
+        "sort-by-key"
+      ]
+    }
+  ]
+}

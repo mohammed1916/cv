@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1158",
+  "number": "1158",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left join with a conditional count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero rows",
+    "Year filter",
+    "Join key"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-orders",
+      "title": "User with no orders keeps a zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero rows",
+      "derivationTrace": "Requirement: every user is listed, so a user without orders must show a zero count",
+      "inputExample": "{\"users\":[{\"user_id\":1,\"join_date\":\"2018-04-01\",\"favorite_brand\":\"north\"}],\"orders\":[]}",
+      "description": "One user and no orders at all. The left join must keep the user.",
+      "testCriteria": "The output must list the user with a count of zero.",
+      "patterns": [
+        "sql-left-join",
+        "zero-fill"
+      ]
+    },
+    {
+      "id": "str-year-filter",
+      "title": "Orders from other years are excluded",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Year filter",
+      "derivationTrace": "Strategy: the year condition belongs in the join, so unmatched years leave the user at zero rather than dropping them",
+      "inputExample": "{\"users\":[{\"user_id\":2,\"join_date\":\"2019-01-02\",\"favorite_brand\":\"east\"}],\"orders\":[{\"order_id\":10,\"order_date\":\"2018-12-30\",\"item_id\":3,\"buyer_id\":2,\"seller_id\":7}]}",
+      "description": "The only order is from 2018. A filter placed after the join would remove the user entirely.",
+      "testCriteria": "The user must still appear with a count of zero.",
+      "patterns": [
+        "sql-left-join",
+        "join-condition-scope"
+      ]
+    },
+    {
+      "id": "req-join-key",
+      "title": "Only matching buyers are counted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Join key",
+      "derivationTrace": "Requirement: an order counts for the buyer named on it, not for the seller",
+      "inputExample": "{\"users\":[{\"user_id\":3,\"join_date\":\"2017-06-06\",\"favorite_brand\":\"west\"},{\"user_id\":4,\"join_date\":\"2017-07-07\",\"favorite_brand\":\"west\"}],\"orders\":[{\"order_id\":11,\"order_date\":\"2019-02-02\",\"item_id\":1,\"buyer_id\":4,\"seller_id\":3}]}",
+      "description": "User three sells an order that user four buys. Only user four should gain a count.",
+      "testCriteria": "User three must show zero and user four must show one.",
+      "patterns": [
+        "sql-left-join",
+        "key-direction"
+      ]
+    }
+  ]
+}

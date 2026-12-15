@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem539",
+  "number": "539",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort minutes and check the wrap gap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Wrap",
+    "Duplicates",
+    "Order",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-midnight-wrap",
+      "title": "The gap crosses midnight",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap",
+      "derivationTrace": "Requirement: the clock is 24 hours and circular",
+      "inputExample": "[\"23:59\",\"00:00\"]",
+      "description": "The two times are one minute apart when the day wraps around.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "circular-gap",
+        "sort-minutes"
+      ]
+    },
+    {
+      "id": "req-duplicate-times",
+      "title": "Two equal times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: time points can repeat",
+      "inputExample": "[\"01:00\",\"01:00\"]",
+      "description": "Equal times have a zero difference, which is the smallest possible answer.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "sort-minutes"
+      ]
+    },
+    {
+      "id": "strat-unsorted",
+      "title": "Unsorted input with a wrap gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: sort the minute values, then compare neighbours and the wrap gap",
+      "inputExample": "[\"12:00\",\"00:30\",\"23:50\",\"06:00\"]",
+      "description": "The input order is arbitrary, so the minutes must be sorted before adjacent gaps are read.",
+      "testCriteria": "The answer is 40: the wrap gap from 23:50 through midnight to 00:30.",
+      "patterns": [
+        "sort-minutes",
+        "circular-gap"
+      ]
+    },
+    {
+      "id": "req-far-apart",
+      "title": "Half a day apart",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the difference is the smaller of the two circular gaps",
+      "inputExample": "[\"00:00\",\"12:00\"]",
+      "description": "The two times are opposite on the clock, so both gaps are equal.",
+      "testCriteria": "The answer is 720.",
+      "patterns": [
+        "circular-gap"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2873",
+  "number": "2873",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track best prefix and difference",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum length",
+    "Descending run",
+    "Large products",
+    "Middle index"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "The shortest legal input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: three positions are the smallest case; the product must still be read in order",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "With three values there is one triplet, and its difference is not positive.",
+      "testCriteria": "The answer must stay at its starting value when no positive triplet exists.",
+      "patterns": [
+        "single-pass",
+        "prefix-max"
+      ]
+    },
+    {
+      "id": "strat-descending",
+      "title": "A strictly decreasing array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Descending run",
+      "derivationTrace": "Strategy: best difference comes from pairs where the earlier value is larger",
+      "inputExample": "{\"nums\":[9,7,4,2,1]}",
+      "description": "Every earlier value is larger, so the difference term is positive at every step.",
+      "testCriteria": "The answer must reflect the best prefix-difference combination, not just the largest number.",
+      "patterns": [
+        "single-pass",
+        "prefix-max"
+      ]
+    },
+    {
+      "id": "strat-large-products",
+      "title": "Products near the top of the range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large products",
+      "derivationTrace": "Strategy: the product of two large values must not overflow the sum",
+      "inputExample": "{\"nums\":[1000000,1,1000000]}",
+      "description": "The candidate product is about one trillion, far above 32-bit range.",
+      "testCriteria": "The output must be the exact product, with no integer wrap.",
+      "patterns": [
+        "single-pass",
+        "large-values"
+      ]
+    },
+    {
+      "id": "strat-middle-peak",
+      "title": "The peak is in the middle position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle index",
+      "derivationTrace": "Strategy: a peak mid-array makes the difference term the source of the best triplet",
+      "inputExample": "{\"nums\":[3,9,1,5,2]}",
+      "description": "Tests that the candidate is formed with the correct middle index and later value.",
+      "testCriteria": "The candidate must use the best earlier value and the later value in order.",
+      "patterns": [
+        "single-pass",
+        "prefix-max"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1721",
+  "number": "1721",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers from the front and back",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "k at end",
+    "k at front",
+    "Single node",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One node list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: with one node, the k-th node from the front and from the back are the same",
+      "inputExample": "{\"head\":[4],\"k\":1}",
+      "description": "Swapping a node with itself leaves the list unchanged.",
+      "testCriteria": "The output must equal the input list.",
+      "patterns": [
+        "two-pointers",
+        "self-swap"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Swap at the front and back of the list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "k at front",
+      "derivationTrace": "Strategy: when k is one, the first node is the head and the second pointer ends at the tail",
+      "inputExample": "{\"head\":[1,2,3,4],\"k\":1}",
+      "description": "The k-th node from the front is the head, and the k-th from the back is the last node.",
+      "testCriteria": "The first and last values must be exchanged.",
+      "patterns": [
+        "two-pointers",
+        "endpoint-swap"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Middle of an odd list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "k at end",
+      "derivationTrace": "Strategy: when k is the middle index of an odd-length list, the two positions coincide",
+      "inputExample": "{\"head\":[7,2,9,5,6],\"k\":3}",
+      "description": "In a five node list with k equal to three, both pointers sit on the same node.",
+      "testCriteria": "The list must be unchanged because the swap is with itself.",
+      "patterns": [
+        "two-pointers",
+        "middle-coincide"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Equal values at the swap points",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: values can repeat, so a value swap can look like no change even when the nodes differ",
+      "inputExample": "{\"head\":[3,8,3,8],\"k\":2}",
+      "description": "The two swapped nodes hold equal values, so the output matches the input even though the node swap happened.",
+      "testCriteria": "The output must match the input list values.",
+      "patterns": [
+        "two-pointers",
+        "value-swap"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem679",
+  "number": "679",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive pair combination",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sum already 24",
+    "Fractions in between",
+    "Both operand orders",
+    "No solution"
+  ],
+  "cases": [
+    {
+      "id": "req-sum",
+      "title": "Addition alone can make 24",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sum already 24",
+      "derivationTrace": "Requirement: the four cards may be combined with plus alone",
+      "inputExample": "[6,6,6,6]",
+      "description": "Adding all four cards gives 24.",
+      "testCriteria": "The solver answers true.",
+      "patterns": [
+        "pair-combination",
+        "expression-search"
+      ]
+    },
+    {
+      "id": "str-fraction",
+      "title": "A fraction must be formed in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fractions in between",
+      "derivationTrace": "Strategy: division can produce a non-integer intermediate that a later step needs",
+      "inputExample": "[8,3,8,3]",
+      "description": "One route forms 8 divided by a fraction, so the intermediate value is not whole.",
+      "testCriteria": "The solver answers true.",
+      "patterns": [
+        "pair-combination",
+        "expression-search"
+      ]
+    },
+    {
+      "id": "str-order",
+      "title": "Subtraction and division need both orders",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both operand orders",
+      "derivationTrace": "Strategy: for subtraction and division, the two orders of a pair give different values",
+      "inputExample": "[1,3,4,6]",
+      "description": "The route needs 1 minus 3 divided by 4 before dividing 6 by that value, so the reverse order is needed.",
+      "testCriteria": "The solver answers true.",
+      "patterns": [
+        "pair-combination",
+        "expression-search"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "Equal small cards can fail",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No solution",
+      "derivationTrace": "Requirement: the search must report false when no expression reaches 24",
+      "inputExample": "[1,1,1,1]",
+      "description": "The largest value any expression can reach from four ones is well below 24.",
+      "testCriteria": "The solver answers false.",
+      "patterns": [
+        "pair-combination",
+        "expression-search"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1391",
+  "number": "1391",
+  "approaches": [
+    { "id": "main", "name": "Breadth-first over cells", "isMain": true }
+  ],
+  "tags": ["Single Cell", "Open Sides", "Bend", "Dead End"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one-cell grid is already at the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: the start and the end can be the same cell",
+      "inputExample": "{\"grid\":[[2]]}",
+      "description": "The start and the finish are the same cell, so no street has to be followed at all.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["grid-search", "start-equals-goal"]
+    },
+    {
+      "id": "req-mismatched-opening",
+      "title": "A neighbour must open back toward the current cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Open Sides",
+      "derivationTrace": "Requirement: a move is valid only when both cells have matching openings",
+      "inputExample": "{\"grid\":[[2,1]]}",
+      "description": "The first street opens up and down, so it has no exit to the right, even though the next cell is a straight street. Checking only the current cell's exits is not enough.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["grid-search", "matching-openings"]
+    },
+    {
+      "id": "strategy-bend",
+      "title": "The path must turn a corner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bend",
+      "derivationTrace": "Strategy: the search must follow an exit in one direction and then check the reverse opening on the next cell",
+      "inputExample": "{\"grid\":[[1,3],[2,2]]}",
+      "description": "From the top-left cell the route goes right, then bends down into the bottom-right cell. Each step checks both the leaving side and the arriving side.",
+      "testCriteria": "The answer is true, reached through the bend.",
+      "patterns": ["grid-search", "matching-openings"]
+    },
+    {
+      "id": "strategy-dead-end",
+      "title": "A search that runs out of exits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dead End",
+      "derivationTrace": "Strategy: when the queue empties without reaching the goal, the answer must be false",
+      "inputExample": "{\"grid\":[[1,1],[1,1]]}",
+      "description": "Every street is a horizontal pipe, so the route stops at the right edge and never reaches the bottom row.",
+      "testCriteria": "The answer is false, and the search terminates without visiting cells outside the grid.",
+      "patterns": ["grid-search", "visited-set"]
+    }
+  ]
+}

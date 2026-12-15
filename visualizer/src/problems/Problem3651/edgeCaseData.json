@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3651",
+  "number": "3651",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Layered DP with teleports",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "No Teleport",
+    "Teleport",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "One cell is its own answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: the grid may be 1 by 1",
+      "inputExample": "{\"grid\":[[7]],\"k\":1}",
+      "description": "The start and the finish are the same cell, so the cost is only that cell value, if counted.",
+      "testCriteria": "The solver must handle a grid with no movement.",
+      "patterns": [
+        "grid-dp",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-no-teleport",
+      "title": "Zero teleports is plain right and down DP",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Teleport",
+      "derivationTrace": "Requirement: k can be zero",
+      "inputExample": "{\"grid\":[[1,3],[2,4]],\"k\":0}",
+      "description": "With no teleports the problem is the standard right and down path minimum.",
+      "testCriteria": "The solver must match a standard grid path minimum when k is zero.",
+      "patterns": [
+        "grid-dp",
+        "layered-dp"
+      ]
+    },
+    {
+      "id": "str-teleport",
+      "title": "Teleport to a smaller cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Teleport",
+      "derivationTrace": "Strategy: a teleport may jump to any cell not larger than the current one",
+      "inputExample": "{\"grid\":[[9,1],[1,9]],\"k\":1}",
+      "description": "The high-value corners make walking expensive, so a teleport to a small value cell changes the best path.",
+      "testCriteria": "The solver must show the teleport layer and use it when cheaper.",
+      "patterns": [
+        "layered-dp",
+        "teleport-jump"
+      ]
+    },
+    {
+      "id": "str-ties",
+      "title": "Equal values allow teleports",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: a cell of equal value is still a valid teleport target",
+      "inputExample": "{\"grid\":[[2,2],[2,2]],\"k\":2}",
+      "description": "Equal values test whether the no-larger rule includes the equal case.",
+      "testCriteria": "The solver must treat equal values as valid teleport targets.",
+      "patterns": [
+        "layered-dp",
+        "teleport-jump"
+      ]
+    }
+  ]
+}

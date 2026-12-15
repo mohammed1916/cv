@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1369",
+  "number": "1369",
+  "approaches": [
+    { "id": "window-ranking", "name": "Window ranking", "isMain": true },
+    { "id": "grouping-counts", "name": "Grouping with counts", "isMain": false }
+  ],
+  "tags": ["Single Row", "Two Rows", "Recency Order", "Many Rows"],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "A user with one activity keeps it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: a user with only one row has no second most recent row, so the fallback branch must return that row",
+      "inputExample": "{\"UserActivity\":[{\"username\":\"kai\",\"activity\":\"sailing\",\"startDate\":\"2026-03-04\",\"endDate\":\"2026-03-05\"}]}",
+      "description": "The answer must not be empty for a user whose only row exists. The total-count test is what keeps this row alive.",
+      "testCriteria": "The single row for the user appears in the output with its four original columns.",
+      "patterns": ["partition-single-row", "window-count-fallback"]
+    },
+    {
+      "id": "req-two-rows",
+      "title": "Two activities: the earlier one is the answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Rows",
+      "derivationTrace": "Requirement: with two rows, the newer start date is rank one and the older one is rank two",
+      "inputExample": "{\"UserActivity\":[{\"username\":\"lia\",\"activity\":\"painting\",\"startDate\":\"2026-02-01\",\"endDate\":\"2026-02-03\"},{\"username\":\"lia\",\"activity\":\"baking\",\"startDate\":\"2026-02-10\",\"endDate\":\"2026-02-11\"}]}",
+      "description": "Two rows are the smallest case where the rank-two filter removes something. The older row must survive and the newer one must not.",
+      "testCriteria": "Only the earlier start date is returned for this user.",
+      "patterns": ["partition-rank-two", "recency-order"]
+    },
+    {
+      "id": "str-latest-excluded",
+      "title": "The most recent row never leaks into the result",
+      "origin": "strategy",
+      "approach": "window-ranking",
+      "tag": "Recency Order",
+      "derivationTrace": "Strategy: the window ranking is ordered by start date descending, so the first rank must be filtered out by the rank-two condition",
+      "inputExample": "{\"UserActivity\":[{\"username\":\"omar\",\"activity\":\"chess\",\"startDate\":\"2026-01-01\",\"endDate\":\"2026-01-02\"},{\"username\":\"omar\",\"activity\":\"rowing\",\"startDate\":\"2026-01-05\",\"endDate\":\"2026-01-06\"},{\"username\":\"omar\",\"activity\":\"choir\",\"startDate\":\"2026-01-09\",\"endDate\":\"2026-01-10\"}]}",
+      "description": "With three rows the middle one is the expected answer. A sort in the wrong direction would return the oldest row instead.",
+      "testCriteria": "The returned activity is the middle one by start date, not the newest or the oldest.",
+      "patterns": ["window-ranking", "partition-rank-two"]
+    },
+    {
+      "id": "str-counts-many",
+      "title": "Several users with different row counts",
+      "origin": "strategy",
+      "approach": "grouping-counts",
+      "tag": "Many Rows",
+      "derivationTrace": "Strategy: the grouping approach needs the per-user count to decide between the single-row and two-or-more branches",
+      "inputExample": "{\"UserActivity\":[{\"username\":\"ivy\",\"activity\":\"hike\",\"startDate\":\"2026-06-01\",\"endDate\":\"2026-06-02\"},{\"username\":\"ivy\",\"activity\":\"kayak\",\"startDate\":\"2026-06-07\",\"endDate\":\"2026-06-08\"},{\"username\":\"ivy\",\"activity\":\"yoga\",\"startDate\":\"2026-06-12\",\"endDate\":\"2026-06-13\"},{\"username\":\"ben\",\"activity\":\"golf\",\"startDate\":\"2026-06-03\",\"endDate\":\"2026-06-04\"}]}",
+      "description": "One user has several rows and another has a single row in the same table. Both branches must run for their own user without affecting the other.",
+      "testCriteria": "The single-row user is returned on their own row, and the multi-row user returns only the second most recent row.",
+      "patterns": ["grouping-count", "partition-single-row"]
+    }
+  ]
+}

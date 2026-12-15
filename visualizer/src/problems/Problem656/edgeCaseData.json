@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem656",
+  "number": "656",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backward cheapest cost then forward walk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dynamic Programming",
+    "Path",
+    "Blocked Cells",
+    "Lexicographic"
+  ],
+  "cases": [
+    {
+      "id": "req-blocked-end",
+      "title": "Blocked last index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked Cells",
+      "derivationTrace": "Requirement: the final index must be reachable and not blocked",
+      "inputExample": "{\"coins\": [1, 2, -1], \"maxJump\": 2}",
+      "description": "The path cannot end on a blocked cell, so no answer exists.",
+      "testCriteria": "The solver returns an empty path.",
+      "patterns": [
+        "blocked-cells",
+        "no-path"
+      ]
+    },
+    {
+      "id": "req-gap-too-wide",
+      "title": "Blocked run longer than the jump",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked Cells",
+      "derivationTrace": "Requirement: a jump can skip blocked cells only within maxJump",
+      "inputExample": "{\"coins\": [1, -1, -1, 2], \"maxJump\": 2}",
+      "description": "Two blocked cells in a row stop a jump of length two.",
+      "testCriteria": "The solver reports no path.",
+      "patterns": [
+        "blocked-cells",
+        "no-path"
+      ]
+    },
+    {
+      "id": "strat-skip-blocked",
+      "title": "Blocked cells are skipped inside a jump",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocked Cells",
+      "derivationTrace": "Strategy: the backward pass ignores blocked cells and jumps over them",
+      "inputExample": "{\"coins\": [1, -1, 2, 3], \"maxJump\": 3}",
+      "description": "The cheapest route can leap past a blocked cell rather than stepping on it.",
+      "testCriteria": "The path must avoid index 1 and end at index 3, as the cost table in algorithm.js shows.",
+      "patterns": [
+        "dp-backward",
+        "blocked-cells"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3894",
+  "number": "3894",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Ordered boundary rule checks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundaries",
+    "Invalid Values",
+    "Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero selects the first rule only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the green rule is an exact equality, so zero is the only green value",
+      "inputExample": "0",
+      "description": "The lowest timer value sits on the first boundary.",
+      "testCriteria": "The output must be the first colour and no other rule may fire.",
+      "patterns": [
+        "ordered-rule-check",
+        "exact-boundary"
+      ]
+    },
+    {
+      "id": "req-exact-orange",
+      "title": "The single orange value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: orange is an exact match, so 30 is orange and not red",
+      "inputExample": "30",
+      "description": "Thirty is inside the red range boundary but the orange equality check wins.",
+      "testCriteria": "The solver must report orange; red must not be reported at 30.",
+      "patterns": [
+        "ordered-rule-check",
+        "exact-boundary"
+      ]
+    },
+    {
+      "id": "strat-red-edge",
+      "title": "Red starts one past orange and ends at 90",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundaries",
+      "derivationTrace": "Strategy: the red test is strictly above 30 and at most 90, so both ends are probed",
+      "inputExample": "90",
+      "description": "Tests whether the upper bound of the range is inclusive.",
+      "testCriteria": "The solver must report red at 90 and invalid at 91.",
+      "patterns": [
+        "ordered-rule-check",
+        "range-boundary"
+      ]
+    },
+    {
+      "id": "req-after-red",
+      "title": "Just past the last boundary is invalid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Invalid Values",
+      "derivationTrace": "Requirement: any value outside all three rules returns the invalid result",
+      "inputExample": "91",
+      "description": "The first value outside every range.",
+      "testCriteria": "The result must be Invalid, with no colour lit.",
+      "patterns": [
+        "ordered-rule-check",
+        "invalid-default"
+      ]
+    }
+  ]
+}

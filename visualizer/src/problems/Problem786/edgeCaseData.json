@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem786",
+  "number": "786",
+  "approaches": [
+    { "id": "main", "name": "Min-heap over fractions", "isMain": true }
+  ],
+  "tags": ["First Fraction", "Last Fraction", "Heap Pops", "Smallest Pair"],
+  "cases": [
+    {
+      "id": "req-first",
+      "title": "The smallest fraction is the first pop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First Fraction",
+      "derivationTrace": "Requirement: k can be 1, which asks for the smallest fraction in the set",
+      "inputExample": "{\"arr\":[1,2,3],\"k\":1}",
+      "description": "The smallest fraction has the smallest numerator over the largest denominator, which the heap reaches first.",
+      "testCriteria": "The solver must return the fraction 1 over 3.",
+      "patterns": ["min-heap-fractions", "first-pop"]
+    },
+    {
+      "id": "req-last",
+      "title": "The largest possible k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last Fraction",
+      "derivationTrace": "Requirement: k can be as large as the number of pairs, n(n-1)/2, which asks for the largest fraction below one",
+      "inputExample": "{\"arr\":[1,2,3],\"k\":3}",
+      "description": "With three values there are three fractions below one, and the last pop returns the largest of them.",
+      "testCriteria": "The solver must return the fraction 2 over 3.",
+      "patterns": ["min-heap-fractions", "pop-limit"]
+    },
+    {
+      "id": "strat-heap",
+      "title": "Each pop advances the numerator index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heap Pops",
+      "derivationTrace": "Strategy: after a fraction leaves the heap, the next candidate with the same denominator uses the next numerator",
+      "inputExample": "{\"arr\":[1,2,5,7],\"k\":4}",
+      "description": "Each denominator starts with its smallest numerator, and popping advances only the affected row, so the fourth pop depends on several rows.",
+      "testCriteria": "The solver must pop exactly k-1 times before returning the answer, and must not skip a valid numerator.",
+      "patterns": ["min-heap-fractions", "row-advance"]
+    },
+    {
+      "id": "strat-pair",
+      "title": "Only two values give one fraction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Smallest Pair",
+      "derivationTrace": "Strategy: with n equal to two, the heap starts with a single pair, so k must be one",
+      "inputExample": "{\"arr\":[1,11],\"k\":1}",
+      "description": "The only fraction is one over eleven, and the heap must return it without needing a second pop.",
+      "testCriteria": "The solver must return 1 over 11.",
+      "patterns": ["min-heap-fractions", "boundary-size"]
+    }
+  ]
+}

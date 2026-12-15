@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2944",
+  "number": "2944",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backward table of cheapest finishes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Overlap",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "req-single-fruit",
+      "title": "One fruit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "The only fruit must be bought at its price",
+      "inputExample": "{\"prices\":[7]}",
+      "description": "Checks the base case of the table.",
+      "testCriteria": "Solver returns the single price.",
+      "patterns": [
+        "backward-dp",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-cheap-later",
+      "title": "A cheap later fruit beats buying early",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Buying an earlier fruit covers a range, so a cheap fruit inside that range can be skipped",
+      "inputExample": "{\"prices\":[3,1,20,2]}",
+      "description": "Tests that the table chooses the cheaper overlapping purchase.",
+      "testCriteria": "Solver returns the minimum cost from the backward table.",
+      "patterns": [
+        "backward-dp",
+        "overlap-choice"
+      ]
+    },
+    {
+      "id": "req-uniform-prices",
+      "title": "Equal prices across a long list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large",
+      "derivationTrace": "Equal prices make the choice about how many fruits are free rather than which one to buy",
+      "inputExample": "{\"prices\":[5,5,5,5,5,5,5,5,5,5]}",
+      "description": "Checks the table on the largest allowed input.",
+      "testCriteria": "Solver returns the minimum over the uniform list.",
+      "patterns": [
+        "backward-dp",
+        "long-input"
+      ]
+    }
+  ]
+}

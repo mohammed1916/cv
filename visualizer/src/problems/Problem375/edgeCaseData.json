@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem375",
+  "number": "375",
+  "approaches": [
+    { "id": "main", "name": "Interval DP with minimax pivots", "isMain": true }
+  ],
+  "tags": ["Trivial", "Small Range", "Pivot Choice", "Boundary"],
+  "cases": [
+    {
+      "id": "req-n-one",
+      "title": "Only one number is possible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trivial",
+      "derivationTrace": "Requirement: n can be 1, so no wrong guess can ever happen",
+      "inputExample": "1",
+      "description": "With one candidate the first guess is always correct, so no money is spent.",
+      "testCriteria": "The answer is 0 and the table has a single committed interval.",
+      "patterns": ["interval-dp", "single-candidate"]
+    },
+    {
+      "id": "req-n-two",
+      "title": "Two candidates with one wrong guess",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small Range",
+      "derivationTrace": "Requirement: with two candidates the first guess is either right or costs the guessed value",
+      "inputExample": "2",
+      "description": "The only sensible pivot is one of the two values, and the wrong one is paid for.",
+      "testCriteria": "The answer is positive, and it comes from guessing the smaller value first, because a wrong guess there costs less than a wrong guess on the larger one.",
+      "patterns": ["interval-dp", "minimax"]
+    },
+    {
+      "id": "req-n-max",
+      "title": "The largest allowed range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: n can be 200, which needs the full interval table",
+      "inputExample": "200",
+      "description": "The table covers every sub-interval, so the solver must finish without the visual detail limit affecting the answer.",
+      "testCriteria": "The solver returns a finite positive answer, and the answer matches the solver without any trace limit.",
+      "patterns": ["interval-dp", "full-table"]
+    },
+    {
+      "id": "strat-pivot-not-middle",
+      "title": "The cheapest pivot is not the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pivot Choice",
+      "derivationTrace": "Strategy: each interval tries every pivot and keeps the one whose worst remaining side is cheapest",
+      "inputExample": "5",
+      "description": "Picking the middle value is tempting, but a skewed pivot can cost less once the expensive side is counted.",
+      "testCriteria": "The chosen pivot minimizes the pivot value plus the worse side, and the visual shows that choice rather than the midpoint.",
+      "patterns": ["interval-dp", "minimax", "pivot-selection"]
+    }
+  ]
+}

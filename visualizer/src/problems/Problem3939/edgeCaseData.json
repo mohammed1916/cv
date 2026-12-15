@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3939",
+  "number": "3939",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tree DP over remainders",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Chain",
+    "Modulus One"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: the tree may have one node",
+      "inputExample": "{\"parent\":[-1],\"nums\":[5],\"k\":1}",
+      "description": "With one node, the count is determined by whether the node can be chosen alone under the modulus.",
+      "testCriteria": "The solver must handle a tree with no children.",
+      "patterns": [
+        "tree-dp"
+      ]
+    },
+    {
+      "id": "req-modulus1",
+      "title": "Modulus one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulus One",
+      "derivationTrace": "Requirement: k can be 1, so every remainder is zero",
+      "inputExample": "{\"parent\":[-1,0,0],\"nums\":[1,2,3],\"k\":1}",
+      "description": "All sums share remainder 0, so the count reduces to counting valid subsets by structure alone.",
+      "testCriteria": "The answer must not be the count for a different modulus.",
+      "patterns": [
+        "tree-dp",
+        "modular-arithmetic"
+      ]
+    },
+    {
+      "id": "str-chain",
+      "title": "Chain forces adjacency checks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: a parent and child cannot both be picked",
+      "inputExample": "{\"parent\":[-1,0,1,2],\"nums\":[9,9,9,9],\"k\":3}",
+      "description": "In a chain every adjacent pair is a parent and child, so the non-adjacent constraint removes many subsets.",
+      "testCriteria": "The count must respect the adjacency rule along the whole chain.",
+      "patterns": [
+        "tree-dp",
+        "non-adjacent-subset"
+      ]
+    }
+  ]
+}

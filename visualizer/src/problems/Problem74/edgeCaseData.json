@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem74",
+  "number": "74",
+  "approaches": [
+    { "id": "main", "name": "Binary search over flat indices", "isMain": true }
+  ],
+  "tags": ["Single cell", "Row boundary", "Extremes", "Flat mapping"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "Matrix with one cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the matrix can be one row and one column",
+      "inputExample": "{\"matrix\":[[-5]],\"target\":3}",
+      "description": "The flat index space has one slot, so the search runs once and either matches or ends empty.",
+      "testCriteria": "Reports a miss when the only value differs from the target.",
+      "patterns": ["flat-index", "single-element"]
+    },
+    {
+      "id": "req-row-boundary",
+      "title": "Target at the start of a new row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Row boundary",
+      "derivationTrace": "Requirement: each row starts after the previous row ends, so the flat index crosses rows",
+      "inputExample": "{\"matrix\":[[1,3,5],[7,9,11]],\"target\":7}",
+      "description": "The target is the first value of the second row, where the index-to-row conversion changes.",
+      "testCriteria": "The row and column computed from the middle index match the target cell.",
+      "patterns": ["flat-index", "row-column-mapping"]
+    },
+    {
+      "id": "req-extremes",
+      "title": "Extreme values at the corners",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Extremes",
+      "derivationTrace": "Requirement: values reach both ends of the allowed range",
+      "inputExample": "{\"matrix\":[[-10000,-9000],[9000,10000]],\"target\":10000}",
+      "description": "The target is the last cell, so the search must keep moving right until the window closes on it.",
+      "testCriteria": "Finds the bottom-right corner value.",
+      "patterns": ["flat-index", "bound-movement"]
+    },
+    {
+      "id": "strat-gap-not-found",
+      "title": "Target falls in a gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flat mapping",
+      "derivationTrace": "Strategy: when the window empties without a match, the answer is false",
+      "inputExample": "{\"matrix\":[[2,4,6,8],[10,12,14,16],[18,20,22,24]],\"target\":13}",
+      "description": "The target sits between two sorted neighbours, so the search must shrink until the window is empty.",
+      "testCriteria": "Reports not found after the window closes.",
+      "patterns": ["flat-index", "not-found-empty-window"]
+    }
+  ]
+}

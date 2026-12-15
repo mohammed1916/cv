@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem203",
+  "number": "203",
+  "approaches": [
+    { "id": "main", "name": "Dummy head with prev pointer", "isMain": true }
+  ],
+  "tags": ["Head Removed", "Tail Removed", "Every Node Removed", "No Match", "Empty List"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "An empty list stays empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty List",
+      "derivationTrace": "Requirement: the head can be null, and then there is nothing to remove",
+      "inputExample": "[]\n4",
+      "description": "The dummy node points at nothing. The loop must not dereference a missing node.",
+      "testCriteria": "The returned head is null and the trace never reads a node value.",
+      "patterns": ["dummy-head", "empty-input"]
+    },
+    {
+      "id": "req-none-match",
+      "title": "No matching value leaves the list unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Match",
+      "derivationTrace": "Requirement: val may not appear in the list, and then every node is kept",
+      "inputExample": "[7, 2, 9]\n5",
+      "description": "Every node is compared and none matches. The prev pointer advances through the whole list.",
+      "testCriteria": "The returned list is 7, 2, 9 and every node is kept.",
+      "patterns": ["dummy-head", "no-match"]
+    },
+    {
+      "id": "strat-head-tail",
+      "title": "The first and last nodes can both be removed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Head Removed",
+      "derivationTrace": "Strategy: the dummy node lets the head use the same removal step as any other node",
+      "inputExample": "[5, 1, 5]\n5",
+      "description": "The head and the tail both equal val and must go. The dummy node is what makes removing the head safe.",
+      "testCriteria": "The returned list is just 1, and the trace shows the head removed without a special branch.",
+      "patterns": ["dummy-head", "head-removal"]
+    },
+    {
+      "id": "strat-all-removed",
+      "title": "Every node can match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Every Node Removed",
+      "derivationTrace": "Strategy: when every node matches, prev never advances and the dummy's next ends as null",
+      "inputExample": "[2, 2, 2]\n2",
+      "description": "All nodes are removed, so the new head must be null. This shows that the dummy's next pointer is updated, not only interior links.",
+      "testCriteria": "The returned head is null and the trace shows prev staying on the dummy.",
+      "patterns": ["dummy-head", "all-removed"]
+    }
+  ]
+}

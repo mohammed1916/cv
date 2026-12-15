@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2743",
+  "number": "2743",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with last-seen positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeat run",
+    "All distinct",
+    "Jump left",
+    "Stale last-seen"
+  ],
+  "cases": [
+    {
+      "id": "req-repeat",
+      "title": "A run of the same character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat run",
+      "derivationTrace": "Requirement: each substring of a repeated character has length one only",
+      "inputExample": "\"aaa\"",
+      "description": "Only one-character substrings are valid, so the count is the length.",
+      "testCriteria": "The trace must keep the window at a single position for every right end.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-distinct",
+      "title": "All characters differ",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All distinct",
+      "derivationTrace": "Requirement: when all characters differ every substring is valid",
+      "inputExample": "\"abc\"",
+      "description": "The window grows to the full string and every substring counts.",
+      "testCriteria": "The trace must show the window spanning the whole text.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strategy-jump",
+      "title": "The window start jumps left past a repeat",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Jump left",
+      "derivationTrace": "Strategy: the left edge moves one past the earlier copy of the repeated character",
+      "inputExample": "\"abba\"",
+      "description": "The second b forces the start to move past the first b.",
+      "testCriteria": "The trace must show the left edge moving forward.",
+      "patterns": [
+        "sliding-window",
+        "last-seen-index"
+      ]
+    },
+    {
+      "id": "strategy-stale",
+      "title": "A last-seen index that is already behind the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stale last-seen",
+      "derivationTrace": "Strategy: an old last-seen index before the left edge must not move the window",
+      "inputExample": "\"pqpqr\"",
+      "description": "The character q was seen earlier but outside the window, so the window does not change for it.",
+      "testCriteria": "The trace must ignore the stale position and keep the window.",
+      "patterns": [
+        "sliding-window",
+        "last-seen-index"
+      ]
+    }
+  ]
+}

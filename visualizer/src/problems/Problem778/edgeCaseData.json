@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem778",
+  "number": "778",
+  "approaches": [
+    { "id": "main", "name": "Binary search on time with BFS reachability", "isMain": true }
+  ],
+  "tags": ["Single Cell", "Start Is High", "Detour Needed", "Valley Crossing"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A one-cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: the grid may be 1 by 1, where start and destination are the same cell",
+      "inputExample": "[[0]]",
+      "description": "The start is already the destination, so the time needed is the cell's own height.",
+      "testCriteria": "The solver must return 0 and must not search for a path.",
+      "patterns": ["binary-search-answer", "grid-reachability"]
+    },
+    {
+      "id": "req-start-high",
+      "title": "The start cell itself is the bottleneck",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start Is High",
+      "derivationTrace": "Requirement: the water must have risen to the height of every cell entered, including the start",
+      "inputExample": "[[3,0],[1,2]]",
+      "description": "The start cell has height 3, so no time below 3 can make it reachable.",
+      "testCriteria": "The solver must return 3, not the smaller height of the other cells.",
+      "patterns": ["binary-search-answer", "grid-reachability"]
+    },
+    {
+      "id": "strat-detour",
+      "title": "A detour avoids a tall centre",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Detour Needed",
+      "derivationTrace": "Strategy: for a given time, the reachable region is found by BFS, so the search must test a threshold rather than a single path",
+      "inputExample": "[[0,2,1],[5,3,4],[6,7,8]]",
+      "description": "The direct route crosses high cells, so the answer depends on taking the low detour around them.",
+      "testCriteria": "The solver must return the smallest threshold at which a BFS reaches the bottom-right cell.",
+      "patterns": ["binary-search-answer", "bfs-reachability"]
+    },
+    {
+      "id": "strat-valley",
+      "title": "A path must cross a valley",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Valley Crossing",
+      "derivationTrace": "Strategy: the threshold is the maximum height along the best path, so a single high wall sets it",
+      "inputExample": "[[0,1,6],[2,8,3],[4,5,7]]",
+      "description": "The only low route passes through a cell of height 6 on the top row, and the other way round forces the 8.",
+      "testCriteria": "The solver must return the minimum possible maximum height along a path.",
+      "patterns": ["binary-search-answer", "bottleneck-path"]
+    }
+  ]
+}

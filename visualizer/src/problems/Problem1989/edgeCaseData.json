@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1989",
+  "number": "1989",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-pointer catch with a reach window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Greedy",
+    "Two Pointers",
+    "Window",
+    "Empty Input"
+  ],
+  "cases": [
+    {
+      "id": "req-no-runners",
+      "title": "Only catchers on the line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Input",
+      "derivationTrace": "Requirement: a catcher needs a runner to catch, so the count stays at zero",
+      "inputExample": "{\"team\":[1,1,1,1],\"dist\":2}",
+      "description": "Every position is a catcher, so no runner exists to be taken.",
+      "testCriteria": "The answer shows zero caught and no runner is marked.",
+      "patterns": [
+        "empty-candidates"
+      ]
+    },
+    {
+      "id": "req-long-reach",
+      "title": "Reach larger than the line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Greedy",
+      "derivationTrace": "Requirement: dist can be as large as the line, so one catcher covers every runner",
+      "inputExample": "{\"team\":[0,1,0,0,1,0,1,0],\"dist\":30}",
+      "description": "A reach wider than the whole line means the window is clipped at both ends.",
+      "testCriteria": "Clipping must keep the window inside the array; the count should not exceed the runner total.",
+      "patterns": [
+        "window-clipping",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "main-leftmost-target",
+      "title": "Leftmost reachable runner is taken first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy",
+      "derivationTrace": "Strategy: each catcher takes the leftmost runner in its window, so a far runner can survive",
+      "inputExample": "{\"team\":[1,0,1,0,0,1,0],\"dist\":2}",
+      "description": "The first catcher takes the nearest runner, which leaves a later catcher a different choice.",
+      "testCriteria": "The visual should show which runner is consumed and which remain for later catchers.",
+      "patterns": [
+        "greedy-choice",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-unreachable-runners",
+      "title": "Runners outside every window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window",
+      "derivationTrace": "Requirement: a runner farther than dist from every catcher can never be caught",
+      "inputExample": "{\"team\":[0,0,1,0,0,0,0,1,0],\"dist\":1}",
+      "description": "Some runners sit beyond the reach of any catcher and must be skipped without error.",
+      "testCriteria": "Skipped runners do not increase the count and do not block later catchers.",
+      "patterns": [
+        "skip-unreachable",
+        "two-pointers"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2174",
+  "number": "2174",
+  "approaches": [
+    { "id": "main", "name": "Breadth-first search over cleared-row and cleared-column states", "isMain": true }
+  ],
+  "tags": ["All Zero", "Single One", "Full Block", "Diagonal"],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "Nothing to clear",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Zero",
+      "derivationTrace": "Requirement: the grid can contain no ones, so no operation is needed",
+      "inputExample": "{\"grid\":[[0,0],[0,0]]}",
+      "description": "The grid is already clear, so the answer should be zero operations.",
+      "testCriteria": "The solver reports zero operations and the search does not expand any state.",
+      "patterns": ["bfs-levels", "start-is-goal"]
+    },
+    {
+      "id": "req-single-one",
+      "title": "One cell clears everything",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single One",
+      "derivationTrace": "Requirement: a single one can be removed by one operation on that cell",
+      "inputExample": "{\"grid\":[[0,0,0],[0,1,0],[0,0,0]]}",
+      "description": "Choosing the lone cell removes its row and column, which contains the only one.",
+      "testCriteria": "The solver reports one operation and the first search level must reach the cleared state.",
+      "patterns": ["bfs-levels", "single-target"]
+    },
+    {
+      "id": "strat-full-block",
+      "title": "A full block needs two operations",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Block",
+      "derivationTrace": "Strategy: one operation clears a row and a column, which leaves the opposite corner intact in a two by two block",
+      "inputExample": "{\"grid\":[[1,1],[1,1]]}",
+      "description": "After clearing one cell, one cell of the block remains, so a second operation is needed.",
+      "testCriteria": "The breadth-first levels must show the first level not finishing and the second level finishing the grid.",
+      "patterns": ["bfs-levels", "state-bitmask"]
+    },
+    {
+      "id": "strat-diagonal",
+      "title": "Diagonal ones are hard to share",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal",
+      "derivationTrace": "Strategy: each diagonal one lies in a different row and column, so one operation cannot clear two of them",
+      "inputExample": "{\"grid\":[[1,0,0],[0,1,0],[0,0,1]]}",
+      "description": "The three ones share no row or column, so each needs its own operation.",
+      "testCriteria": "The solver must report one operation per diagonal one, and the trace must show the cleared rows and columns growing per level.",
+      "patterns": ["bfs-levels", "state-bitmask"]
+    }
+  ]
+}

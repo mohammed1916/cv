@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "SegmentTreeBasics",
+  "number": "B6",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Segment tree range sums with point updates",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single position",
+    "Full range",
+    "Update"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Query a single position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single position",
+      "derivationTrace": "Requirement: an inclusive range of one index returns that value",
+      "inputExample": "{\"nums\":[4,8,1],\"query\":[1,1]}",
+      "description": "The result should be the value stored at that position.",
+      "testCriteria": "The answer equals the single stored value.",
+      "patterns": [
+        "range-query"
+      ]
+    },
+    {
+      "id": "req-update",
+      "title": "Update then query again",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Update",
+      "derivationTrace": "Requirement: a point assignment changes later range sums",
+      "inputExample": "{\"nums\":[1,2,3],\"assign\":[1,5],\"query\":[0,2]}",
+      "description": "The sums on the path should reflect the new value.",
+      "testCriteria": "The range sum changes by the difference at the updated position.",
+      "patterns": [
+        "point-update"
+      ]
+    },
+    {
+      "id": "st-full",
+      "title": "Whole array range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full range",
+      "derivationTrace": "Strategy: the root node covers the whole array",
+      "inputExample": "{\"nums\":[4,8,1],\"query\":[0,2]}",
+      "description": "The result should come from the root node.",
+      "testCriteria": "The answer equals the total of all values.",
+      "patterns": [
+        "segment-tree"
+      ]
+    }
+  ]
+}

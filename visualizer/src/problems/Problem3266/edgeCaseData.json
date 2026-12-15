@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3266",
+  "number": "3266",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Smallest value by heap, modulo arithmetic",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single operation",
+    "Multiplier one",
+    "Equal values",
+    "Large exponent",
+    "Single element"
+  ],
+  "cases": [
+    {
+      "id": "req-one-op",
+      "title": "A single operation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single operation",
+      "derivationTrace": "Requirement: k equals 1, so the modulus is applied once",
+      "inputExample": "{\"nums\":[2,5],\"k\":1,\"multiplier\":3}",
+      "description": "One step checks the smallest selection and the modulus together.",
+      "testCriteria": "The trace should show one multiplication and the modulus step.",
+      "patterns": [
+        "heap-smallest",
+        "modular-arithmetic"
+      ]
+    },
+    {
+      "id": "str-one",
+      "title": "A multiplier of one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiplier one",
+      "derivationTrace": "Strategy: multiplying by one leaves the array unchanged while the heap still runs",
+      "inputExample": "{\"nums\":[4,1,9],\"k\":5,\"multiplier\":1}",
+      "description": "The heap steps run but do not change the values.",
+      "testCriteria": "The trace should show the array unchanged at the end.",
+      "patterns": [
+        "heap-smallest",
+        "no-op-step"
+      ]
+    },
+    {
+      "id": "str-equal",
+      "title": "Equal values take turns",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: equal values rotate through the heap, so each gets one multiplication before any gets another",
+      "inputExample": "{\"nums\":[2,2,2],\"k\":6,\"multiplier\":3}",
+      "description": "Equal values share the work in a fixed order.",
+      "testCriteria": "The trace should show each index multiplied in turn.",
+      "patterns": [
+        "heap-smallest",
+        "round-robin"
+      ]
+    },
+    {
+      "id": "str-exp",
+      "title": "A large exponent with the modulus",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large exponent",
+      "derivationTrace": "Strategy: k is high enough that the value must be reduced modulo the prime many times",
+      "inputExample": "{\"nums\":[1],\"k\":30,\"multiplier\":5}",
+      "description": "The value grows past the modulus, so the trace must show reduction.",
+      "testCriteria": "The trace should show the modulus being applied rather than the raw product.",
+      "patterns": [
+        "modular-arithmetic",
+        "heap-smallest"
+      ]
+    },
+    {
+      "id": "req-single-el",
+      "title": "A single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: with one element the heap has one entry",
+      "inputExample": "{\"nums\":[9],\"k\":30,\"multiplier\":2}",
+      "description": "The one-element heap tests repeated modular multiplication.",
+      "testCriteria": "The trace should show the one value changing with each operation.",
+      "patterns": [
+        "heap-smallest",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

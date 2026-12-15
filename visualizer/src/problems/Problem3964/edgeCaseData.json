@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3964",
+  "number": "3964",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Leftmost unlit gap greedy with a bulb one step right",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Full",
+    "Gap",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No bulbs given",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: every lights value may be zero, so all positions need extra bulbs",
+      "inputExample": "{\"lights\":[0,0,0]}",
+      "description": "With no coverage, the greedy must place bulbs across the whole road.",
+      "testCriteria": "The answer must count every bulb that the greedy places.",
+      "patterns": [
+        "leftmost-gap-greedy"
+      ]
+    },
+    {
+      "id": "req-end",
+      "title": "Road of length one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: n can be 1, so the bulb placement must stay inside the road",
+      "inputExample": "{\"lights\":[0]}",
+      "description": "The placement uses the smaller of p plus one and n minus one.",
+      "testCriteria": "The bulb must not be placed outside the road.",
+      "patterns": [
+        "leftmost-gap-greedy",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "str-gap",
+      "title": "Far bulb leaves one gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: a bulb with reach two covers its neighbourhood, leaving one uncovered end",
+      "inputExample": "{\"lights\":[0,0,2,0,0,0]}",
+      "description": "The middle bulb covers a range, and the rightmost position is left in the dark.",
+      "testCriteria": "Exactly the uncovered positions must trigger extra placements.",
+      "patterns": [
+        "leftmost-gap-greedy",
+        "coverage-window"
+      ]
+    }
+  ]
+}

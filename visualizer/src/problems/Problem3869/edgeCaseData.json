@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3869",
+  "number": "3869",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit monotonicity or digit-sum test per number",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Monotone digits",
+    "Digit sum",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "range-crosses-digit-length",
+      "title": "Range crosses from one digit to two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: each value is tested on its own, so the digit count can change inside the range",
+      "inputExample": "{\"l\":9,\"r\":11}",
+      "description": "A single digit counts as good, and the range moves into two digit values right after it.",
+      "testCriteria": "The count must include the single digit 9 and then decide 10 and 11 separately.",
+      "patterns": [
+        "range-scan",
+        "digit-length-boundary"
+      ]
+    },
+    {
+      "id": "equal-adjacent-digits",
+      "title": "Equal neighbouring digits break monotone order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: a repeated digit fails strict monotone, so the digit-sum fallback must decide",
+      "inputExample": "{\"l\":110,\"r\":113}",
+      "description": "Digits like 110 have equal neighbours, so they are not monotone; only the digit sum can make them fancy.",
+      "testCriteria": "The solver must not treat equal neighbours as increasing or decreasing.",
+      "patterns": [
+        "strict-monotone-check",
+        "digit-sum-fallback"
+      ]
+    },
+    {
+      "id": "digit-sum-rescues",
+      "title": "Digit sum rescues a non-monotone number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit sum",
+      "derivationTrace": "Strategy: the fancy test is an OR, so a failing digit order still passes when the sum is good",
+      "inputExample": "{\"l\":18,\"r\":30}",
+      "description": "Values such as 19 or 28 may fail the monotone test but their digit sums land on a good number.",
+      "testCriteria": "Each value must be marked fancy or not by the OR of the two checks.",
+      "patterns": [
+        "or-of-checks",
+        "digit-sum-fallback"
+      ]
+    },
+    {
+      "id": "upper-bound-large",
+      "title": "Large values near the upper bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: r can be as large as 10^15, so the digit extraction must handle 15-digit numbers",
+      "inputExample": "{\"l\":999999999999990,\"r\":999999999999999}",
+      "description": "The range stays inside the allowed bound and every value has fifteen digits.",
+      "testCriteria": "Digit extraction and the digit sum must work on the full width of the value.",
+      "patterns": [
+        "large-value-digits",
+        "range-scan"
+      ]
+    }
+  ]
+}

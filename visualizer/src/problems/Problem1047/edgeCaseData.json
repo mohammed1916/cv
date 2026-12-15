@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1047",
+  "number": "1047",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack of kept letters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unchanged",
+    "Empty",
+    "Cascade",
+    "Run"
+  ],
+  "cases": [
+    {
+      "id": "req-no-pair",
+      "title": "No adjacent pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unchanged",
+      "derivationTrace": "Requirement: the string has no equal neighbours",
+      "inputExample": "\"abc\"",
+      "description": "No two neighbouring letters match, so nothing is removed.",
+      "testCriteria": "The string is returned unchanged.",
+      "patterns": [
+        "stack-reduce"
+      ]
+    },
+    {
+      "id": "req-all-cancel",
+      "title": "Everything cancels",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: every letter is paired off",
+      "inputExample": "\"aabb\"",
+      "description": "Each pair of equal neighbours cancels, and nothing remains.",
+      "testCriteria": "The output is the empty string.",
+      "patterns": [
+        "stack-reduce"
+      ]
+    },
+    {
+      "id": "str-cascade",
+      "title": "Removal triggers another removal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cascade",
+      "derivationTrace": "Strategy: a removal can bring equal letters together",
+      "inputExample": "\"xyyxzz\"",
+      "description": "Removing the middle pair makes the outer letters adjacent, which then cancel too. The stack top must be checked again after each removal.",
+      "testCriteria": "The output has no adjacent equal letters, and the cascade is fully handled.",
+      "patterns": [
+        "stack-reduce",
+        "cascade"
+      ]
+    },
+    {
+      "id": "str-odd-run",
+      "title": "Odd run of equal letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run",
+      "derivationTrace": "Strategy: an odd run leaves one letter",
+      "inputExample": "\"aaab\"",
+      "description": "Three equal letters in a row pair off into one left over, which then sits beside the next letter.",
+      "testCriteria": "The output keeps exactly one a before the b.",
+      "patterns": [
+        "stack-reduce"
+      ]
+    }
+  ]
+}

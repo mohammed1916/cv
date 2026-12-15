@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2795",
+  "number": "2795",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Results by original index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Completion Order",
+    "Ties",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "strat-completion-order",
+      "title": "Slow first task stays first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Completion Order",
+      "derivationTrace": "Strategy: results are stored by index, not in the order they finish",
+      "inputExample": "{\"tasks\":[{\"value\":\"slow\",\"delay\":30},{\"value\":\"fast\",\"delay\":5}]}",
+      "description": "The second task finishes first, but its result belongs in position 1.",
+      "testCriteria": "The output lists slow before fast, matching input order.",
+      "patterns": [
+        "results-by-index",
+        "completion-order"
+      ]
+    },
+    {
+      "id": "strat-equal-delays",
+      "title": "Equal delays still keep positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: with equal delays the finish order is arbitrary, so the index must carry the answer",
+      "inputExample": "{\"tasks\":[{\"value\":\"a\",\"delay\":10},{\"value\":\"b\",\"delay\":10},{\"value\":\"c\",\"delay\":10}]}",
+      "description": "All three finish at about the same time. Their order in the output must still match the input.",
+      "testCriteria": "The output is a, b, c regardless of the completion sequence.",
+      "patterns": [
+        "results-by-index"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "No tasks gives an empty result",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the task list may be empty",
+      "inputExample": "{\"tasks\":[]}",
+      "description": "Nothing is started and nothing is awaited.",
+      "testCriteria": "The result is an empty array.",
+      "patterns": [
+        "empty-input"
+      ]
+    }
+  ]
+}

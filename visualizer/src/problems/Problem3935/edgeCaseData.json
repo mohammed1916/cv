@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3935",
+  "number": "3935",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted insertion with exponent updates",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Start",
+    "Base One",
+    "Largest Element"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty starting array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Start",
+      "derivationTrace": "Requirement: nums may be empty",
+      "inputExample": "{\"nums\":[],\"p\":3,\"queries\":[[2,1]]}",
+      "description": "The first insert fills the whole array, so its only element is the k-th largest.",
+      "testCriteria": "Output must follow from the single inserted value.",
+      "patterns": [
+        "sorted-insert"
+      ]
+    },
+    {
+      "id": "req-base1",
+      "title": "Base one stays one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base One",
+      "derivationTrace": "Requirement: p can be 1, and 1 raised to any power is 1",
+      "inputExample": "{\"nums\":[1,2],\"p\":1,\"queries\":[[9,2],[0,1]]}",
+      "description": "Whatever the exponent is, the running value stays 1.",
+      "testCriteria": "Outputs must be 1 after every query.",
+      "patterns": [
+        "modular-power"
+      ]
+    },
+    {
+      "id": "str-largest",
+      "title": "k selects from the sorted array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Largest Element",
+      "derivationTrace": "Strategy: the k-th largest changes as values are inserted",
+      "inputExample": "{\"nums\":[4,8],\"p\":2,\"queries\":[[6,3],[1,2]]}",
+      "description": "Each insertion re-sorts the array so the k-th largest index is recomputed from the new size.",
+      "testCriteria": "The chosen exponent must match the updated sorted array after each query.",
+      "patterns": [
+        "sorted-insert",
+        "kth-largest"
+      ]
+    }
+  ]
+}

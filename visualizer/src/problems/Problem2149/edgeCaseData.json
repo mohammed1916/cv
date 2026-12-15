@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2149",
+  "number": "2149",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two write cursors, one per sign",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Signs",
+    "Order",
+    "Minimum",
+    "Magnitude"
+  ],
+  "cases": [
+    {
+      "id": "req-balance",
+      "title": "Signs must match in count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Signs",
+      "derivationTrace": "Requirement: each sign appears the same number of times, so both cursors finish exactly at the end",
+      "inputExample": "[5,-1,7,-9,2,-4]",
+      "description": "A balanced mix where positives and negatives alternate in an interleaved pattern. Checks that the two cursors land on the last slot together.",
+      "testCriteria": "Output alternates sign starting with the positive value, and each sign keeps its input order.",
+      "patterns": [
+        "two-pointers",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-min",
+      "title": "Smallest legal size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: the array has at least two values, one of each sign",
+      "inputExample": "[-8,8]",
+      "description": "The shortest legal input. One positive and one negative value must fill the first two slots in order.",
+      "testCriteria": "Output is the positive value followed by the negative value.",
+      "patterns": [
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "main-large",
+      "title": "Large magnitudes keep their relative order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Magnitude",
+      "derivationTrace": "Strategy: the cursors only compare sign, never magnitude, so large values must not be reordered",
+      "inputExample": "[-100000,100000,-1,1]",
+      "description": "Magnitudes far apart should not change which slot a value lands in. Only the sign decides the lane.",
+      "testCriteria": "Positives keep 100000 before 1, negatives keep -100000 before -1, with no swap driven by size.",
+      "patterns": [
+        "two-pointers",
+        "sign-split"
+      ]
+    },
+    {
+      "id": "main-neg-first",
+      "title": "Input starts with a negative value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Signs",
+      "derivationTrace": "Strategy: the negative cursor starts at slot 1, so a leading negative must not claim slot 0",
+      "inputExample": "[-3,4,-2,6]",
+      "description": "A negative first value should be placed in the odd slot while the first positive takes slot 0.",
+      "testCriteria": "Result begins with the first positive value even though a negative appears first in the input.",
+      "patterns": [
+        "sign-split",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

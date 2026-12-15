@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3873",
+  "number": "3873",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find over x and y labels",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single point",
+    "Shared label",
+    "Two components",
+    "Label namespaces"
+  ],
+  "cases": [
+    {
+      "id": "single-point",
+      "title": "One point only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single point",
+      "derivationTrace": "Requirement: with one point the answer is the group size plus the added point",
+      "inputExample": "{\"points\":[[0,0]]}",
+      "description": "The only group has one point, and the addition adds one more.",
+      "testCriteria": "The answer must be the size of the single group plus one.",
+      "patterns": [
+        "union-find-groups",
+        "component-size"
+      ]
+    },
+    {
+      "id": "shared-x-label",
+      "title": "Points share one x label",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared label",
+      "derivationTrace": "Strategy: points with the same x label are joined through that label",
+      "inputExample": "{\"points\":[[3,0],[3,1],[3,2]]}",
+      "description": "All points hang on one x label, so they form one group.",
+      "testCriteria": "The shared label must merge the points into a single component.",
+      "patterns": [
+        "union-find-groups",
+        "shared-label-join"
+      ]
+    },
+    {
+      "id": "label-bridge",
+      "title": "Two labels bridge two groups",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared label",
+      "derivationTrace": "Strategy: a y label can connect two x labels, chaining components together",
+      "inputExample": "{\"points\":[[1,2],[2,2],[2,5]]}",
+      "description": "The second point links x values 1 and 2 through the shared y label 2.",
+      "testCriteria": "The chain must become one component.",
+      "patterns": [
+        "union-find-groups",
+        "shared-label-join"
+      ]
+    },
+    {
+      "id": "two-components",
+      "title": "Two separate components",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two components",
+      "derivationTrace": "Strategy: the best answer adds the two largest groups plus one",
+      "inputExample": "{\"points\":[[0,0],[0,1],[5,5],[5,6],[5,7]]}",
+      "description": "Two disconnected groups exist, so the sizes of both feed the answer.",
+      "testCriteria": "The two largest group sizes must be added.",
+      "patterns": [
+        "component-size",
+        "top-two-sum"
+      ]
+    },
+    {
+      "id": "label-namespaces",
+      "title": "Same number used as x and y",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Label namespaces",
+      "derivationTrace": "Requirement: an x label and a y label with the same number are different labels",
+      "inputExample": "{\"points\":[[1,0],[0,1]]}",
+      "description": "x 1 and y 1 are different labels, so these two points do not join.",
+      "testCriteria": "Labels must be keyed separately so these points stay apart.",
+      "patterns": [
+        "label-namespace",
+        "union-find-groups"
+      ]
+    }
+  ]
+}

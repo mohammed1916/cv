@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem443",
+  "number": "443",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers in place",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Long run",
+    "Distinct",
+    "Multi-digit count"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the array may hold one entry",
+      "inputExample": "[\"z\"]",
+      "description": "One character with a run of one is written unchanged.",
+      "testCriteria": "The compressed length is one.",
+      "patterns": [
+        "two-pointer-compress"
+      ]
+    },
+    {
+      "id": "req-distinct",
+      "title": "No run longer than one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct",
+      "derivationTrace": "Requirement: when no character repeats, the count digits must not be written",
+      "inputExample": "[\"a\",\"b\",\"c\"]",
+      "description": "A run of one is not written with a count.",
+      "testCriteria": "The characters are unchanged.",
+      "patterns": [
+        "two-pointer-compress"
+      ]
+    },
+    {
+      "id": "req-long-run",
+      "title": "Long run of a single letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long run",
+      "derivationTrace": "Requirement: runs longer than one are written with their count",
+      "inputExample": "[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"b\"]",
+      "description": "The run of ten a characters is written as a and the digits of the count.",
+      "testCriteria": "The compressed prefix holds the a, the digits of ten, and then b.",
+      "patterns": [
+        "two-pointer-compress",
+        "run-scan"
+      ]
+    },
+    {
+      "id": "str-two-digit-count",
+      "title": "Count has more than one digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multi-digit count",
+      "derivationTrace": "Strategy: the count must be written as separate digit characters, which may be more than one",
+      "inputExample": "[\"c\",\"c\",\"c\",\"c\",\"c\",\"c\",\"c\",\"c\",\"c\",\"c\",\"c\",\"c\"]",
+      "description": "A count of twelve needs two output positions, so the write pointer must advance more than once.",
+      "testCriteria": "The compressed prefix is c followed by the two digits of twelve.",
+      "patterns": [
+        "two-pointer-compress",
+        "digit-write"
+      ]
+    }
+  ]
+}

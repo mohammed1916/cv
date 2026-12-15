@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3422",
+  "number": "3422",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Median window scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window of one",
+    "Even window",
+    "Repeated values",
+    "Full array",
+    "Odd window"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "Window of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window of one",
+      "derivationTrace": "Requirement: k equal to one makes every window already equal",
+      "inputExample": "{\"nums\":[4,1,7],\"k\":1}",
+      "description": "Each window holds a single value, so its cost is zero and the target is that value.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "median-target",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-even",
+      "title": "Even-length window target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even window",
+      "derivationTrace": "Strategy: the code uses the upper median index for even window sizes",
+      "inputExample": "{\"nums\":[1,9,2,8],\"k\":2}",
+      "description": "Two values in the window give two medians, and the upper one is chosen.",
+      "testCriteria": "The target must be the upper median of each window.",
+      "patterns": [
+        "median-target",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-repeated",
+      "title": "Repeated values in the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Strategy: duplicates affect the median index without changing the set",
+      "inputExample": "{\"nums\":[5,5,5,0,9],\"k\":3}",
+      "description": "A block of equal values dominates the median choice.",
+      "testCriteria": "The median index must still point into the sorted window correctly.",
+      "patterns": [
+        "median-target",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-full",
+      "title": "Window covers the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full array",
+      "derivationTrace": "Requirement: k equal to the length gives a single window",
+      "inputExample": "{\"nums\":[0,3,9,1,2],\"k\":5}",
+      "description": "Only one window exists, so the answer is the cost to the median of all values.",
+      "testCriteria": "The scan must produce one window and no out-of-range starts.",
+      "patterns": [
+        "median-target",
+        "bounds"
+      ]
+    }
+  ]
+}

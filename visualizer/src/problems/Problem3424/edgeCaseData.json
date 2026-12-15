@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3424",
+  "number": "3424",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted pairing or one split",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Zero split cost",
+    "Expensive split",
+    "Reordering helps",
+    "Already matching"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: one value each side has no pairing choice",
+      "inputExample": "{\"arr\":[3],\"brr\":[9],\"k\":0}",
+      "description": "With one pair the only cost is the direct gap, and a split adds nothing useful.",
+      "testCriteria": "The answer must be the single gap or the split cost, whichever is smaller.",
+      "patterns": [
+        "sorting-pairing",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-reorder",
+      "title": "Reordering removes the cost",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reordering helps",
+      "derivationTrace": "Strategy: sorting both arrays can align values that were out of order",
+      "inputExample": "{\"arr\":[1,5],\"brr\":[5,1],\"k\":0}",
+      "description": "A free split with zero cost lets the arrays align after sorting.",
+      "testCriteria": "The solver must choose the cheaper sorted pairing.",
+      "patterns": [
+        "sorting-pairing",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-expensive",
+      "title": "Split costs more than it saves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Expensive split",
+      "derivationTrace": "Strategy: a large k makes the single split worse than pairing directly",
+      "inputExample": "{\"arr\":[1,2,3],\"brr\":[9,1,7],\"k\":100}",
+      "description": "The split plus rearrangement costs more than the direct sorted pairing.",
+      "testCriteria": "The answer must come from the no-split pairing.",
+      "patterns": [
+        "sorting-pairing",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-match",
+      "title": "Already matching arrays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already matching",
+      "derivationTrace": "Requirement: equal arrays need no change at any k",
+      "inputExample": "{\"arr\":[4,8],\"brr\":[4,8],\"k\":1000}",
+      "description": "Every position already matches, so the cost is zero.",
+      "testCriteria": "The answer must be zero even with a large k.",
+      "patterns": [
+        "sorting-pairing",
+        "base-case"
+      ]
+    }
+  ]
+}

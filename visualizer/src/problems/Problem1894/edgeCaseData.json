@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1894",
+  "number": "1894",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sum modulo the total chalk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Full Cycle",
+    "Exact Remainder",
+    "Large Count"
+  ],
+  "cases": [
+    {
+      "id": "strat-modulo-remainder",
+      "title": "Reduce the chalk with a modulo",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Cycle",
+      "derivationTrace": "Strategy: the total of one full circle is removed, leaving a remainder to walk",
+      "inputExample": "{\"students\":[4,2,6],\"chalk\":50}",
+      "description": "The visual wraps the chalk around the circle. Full laps are removed first, then the prefix walk finds the first student who runs short.",
+      "testCriteria": "The solver must return the student index that runs out, after reducing the chalk by full laps.",
+      "patterns": [
+        "prefix-sum",
+        "modulo-reduction"
+      ]
+    },
+    {
+      "id": "req-exact-full-lap",
+      "title": "Chalk equals a full lap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Remainder",
+      "derivationTrace": "Requirement: when the remainder is exactly zero, the walk starts again from the first student",
+      "inputExample": "{\"students\":[3,3],\"chalk\":6}",
+      "description": "The chalk finishes exactly at the end of the lap, so the next student in the cycle is the first one.",
+      "testCriteria": "The answer must be the first student, not a student past the end.",
+      "patterns": [
+        "prefix-sum",
+        "boundary-remainder"
+      ]
+    },
+    {
+      "id": "req-large-count",
+      "title": "Very large chalk count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Count",
+      "derivationTrace": "Requirement: the chalk count can be far larger than the sum, so it must be reduced before the walk",
+      "inputExample": "{\"students\":[5,1],\"chalk\":1000000000}",
+      "description": "A huge count should be reduced quickly, not simulated one turn at a time.",
+      "testCriteria": "The solver must finish without iterating through every turn and must return the correct student index.",
+      "patterns": [
+        "prefix-sum",
+        "modulo-reduction"
+      ]
+    },
+    {
+      "id": "req-single-student",
+      "title": "One student",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Remainder",
+      "derivationTrace": "Requirement: with one student every lap is the same",
+      "inputExample": "{\"students\":[7],\"chalk\":20}",
+      "description": "The circle has one member, so the answer depends only on the remainder after full laps.",
+      "testCriteria": "The solver must return index zero whenever the chalk is positive and smaller than the number of chalk units needed.",
+      "patterns": [
+        "boundary-size"
+      ]
+    }
+  ]
+}

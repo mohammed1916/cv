@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1666",
+  "number": "1666",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reverse parent chain from leaf",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Root Is Leaf",
+    "Sibling Kept",
+    "Deep Leaf"
+  ],
+  "cases": [
+    {
+      "id": "req-root-leaf",
+      "title": "The leaf is the current root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root Is Leaf",
+      "derivationTrace": "Requirement: a single node tree already has the leaf at the root, so nothing changes",
+      "inputExample": "{\"root\":[5],\"leaf\":5}",
+      "description": "Rerooting at the root itself is a no-op.",
+      "testCriteria": "The output must equal the original single-node tree.",
+      "patterns": [
+        "tree-parent-walk",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-sibling-kept",
+      "title": "Off-path child stays attached",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sibling Kept",
+      "derivationTrace": "Requirement: when reversing a parent link, the other child must remain attached to its parent",
+      "inputExample": "{\"root\":[1,2,3],\"leaf\":2}",
+      "description": "Leaf 2 becomes the root, and its old parent keeps node 3 as a child.",
+      "testCriteria": "The output must keep node 3 in the tree.",
+      "patterns": [
+        "tree-parent-walk",
+        "pointer-reversal"
+      ]
+    },
+    {
+      "id": "st-deep-leaf",
+      "title": "Long parent chain to the new root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep Leaf",
+      "derivationTrace": "Strategy: reverse each parent link on the chain from the leaf up to the old root",
+      "inputExample": "{\"root\":[10,4,20,2,null,null,null,1],\"leaf\":1}",
+      "description": "Leaf 1 sits under 2, 4 and 10, so three reversals are needed to make it the root.",
+      "testCriteria": "Each link on the chain must be reversed, and the old root must end as a child.",
+      "patterns": [
+        "tree-parent-walk",
+        "pointer-reversal"
+      ]
+    },
+    {
+      "id": "st-side-subtree",
+      "title": "Side subtree moves with its parent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sibling Kept",
+      "derivationTrace": "Strategy: the off-path child of each chain node must attach to the same node after the reversal",
+      "inputExample": "{\"root\":[8,3,9,null,7],\"leaf\":7}",
+      "description": "Leaf 7 is under 3, which is under 8, and node 9 must stay attached to the old root side.",
+      "testCriteria": "The sibling subtree must not be lost or duplicated.",
+      "patterns": [
+        "tree-parent-walk",
+        "pointer-reversal"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3397",
+  "number": "3397",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted greedy assignment within the window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Range",
+    "Duplicates",
+    "Wide Range",
+    "Empty Input"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Input",
+      "derivationTrace": "Requirement: with no values the count of distinct results must be zero",
+      "inputExample": "{\"nums\":[],\"k\":3}",
+      "description": "An empty list has no values to move, so nothing can be counted.",
+      "testCriteria": "The loop does not run and the count is zero.",
+      "patterns": [
+        "greedy-choice",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "req-zero-k",
+      "title": "Zero allowed change",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Range",
+      "derivationTrace": "Requirement: k equal to zero means each value must stay put",
+      "inputExample": "{\"nums\":[4,4,7],\"k\":0}",
+      "description": "Duplicates cannot be separated when no change is allowed.",
+      "testCriteria": "The trace shows duplicates being rejected after the first.",
+      "patterns": [
+        "greedy-choice",
+        "no-slack"
+      ]
+    },
+    {
+      "id": "strat-sorted",
+      "title": "Sorting enables the greedy pick",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: after sorting, each value takes the smallest free slot in its window, so later values always have room",
+      "inputExample": "{\"nums\":[1,1,1,3],\"k\":1}",
+      "description": "Several equal values must spread into separate slots inside the window.",
+      "testCriteria": "The trace shows each value taking the next slot above the previous one.",
+      "patterns": [
+        "greedy-choice",
+        "sorted-sweep"
+      ]
+    },
+    {
+      "id": "strat-wide",
+      "title": "Wide range of values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wide Range",
+      "derivationTrace": "Strategy: a large k lets nearly every value be distinct, so the candidate must still respect the previous assignment",
+      "inputExample": "{\"nums\":[10,11,12],\"k\":100}",
+      "description": "Large windows overlap heavily, so the previous assignment must be checked each time.",
+      "testCriteria": "The trace shows the previous assignment limiting the candidate.",
+      "patterns": [
+        "greedy-choice",
+        "sorted-sweep"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2042",
+  "number": "2042",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Previous-number comparison",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal numbers",
+    "Out of order",
+    "Single number"
+  ],
+  "cases": [
+    {
+      "id": "str-equal",
+      "title": "Equal neighbouring numbers fail",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal numbers",
+      "derivationTrace": "Strict ordering means a repeat of the previous number is a rejection, not a tie",
+      "inputExample": "\"alpha 3 beta 3 gamma 9\"",
+      "description": "Two numeric tokens with the same value appear with words between them.",
+      "testCriteria": "The solver must report failure even though the values never decrease.",
+      "patterns": [
+        "adjacent-comparison",
+        "strict-order"
+      ]
+    },
+    {
+      "id": "str-drop",
+      "title": "A later smaller number is caught",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Out of order",
+      "derivationTrace": "The previous value must be carried across word tokens so a drop is detected later in the sentence",
+      "inputExample": "\"one 8 two 5 three 12\"",
+      "description": "A large number is followed by a smaller one after several words.",
+      "testCriteria": "The solver must fail on the drop and not only compare the first pair of numbers.",
+      "patterns": [
+        "adjacent-comparison"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A sentence with one number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single number",
+      "derivationTrace": "Nothing precedes the lone number, so no comparison is performed",
+      "inputExample": "\"only 42 here\"",
+      "description": "The sentence has one numeric token surrounded by words.",
+      "testCriteria": "The solver must return the success result.",
+      "patterns": [
+        "linear-scan"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3621",
+  "number": "3621",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count by popcount with binomial coefficients",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tiny",
+    "Powers of Two",
+    "Depth Zero",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "req-tiny",
+      "title": "Smallest range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tiny",
+      "derivationTrace": "Requirement: with n equal to one, only the value one is counted",
+      "inputExample": "{\"n\":1,\"k\":0}",
+      "description": "The smallest range checks the base of the depth definition.",
+      "testCriteria": "The count reflects only the value one.",
+      "patterns": [
+        "popcount-count",
+        "binomial-count"
+      ]
+    },
+    {
+      "id": "req-powers",
+      "title": "Powers of two in range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Powers of Two",
+      "derivationTrace": "Requirement: powers of two have popcount one, which changes their depth",
+      "inputExample": "{\"n\":16,\"k\":1}",
+      "description": "Powers of two form a simple family whose depth is fixed by the popcount rule.",
+      "testCriteria": "The count includes the powers of two that match depth one.",
+      "patterns": [
+        "popcount-count",
+        "binomial-count"
+      ]
+    },
+    {
+      "id": "main-large",
+      "title": "Very large range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large",
+      "derivationTrace": "Strategy: the count must use binomial terms rather than enumerating values",
+      "inputExample": "{\"n\":1000000000000000,\"k\":5}",
+      "description": "A brute-force scan is impossible at this size, so the bit-walk over n must be used.",
+      "testCriteria": "The trace shows binomial terms, not a per-number loop.",
+      "patterns": [
+        "popcount-count",
+        "binomial-count"
+      ]
+    },
+    {
+      "id": "main-depthzero",
+      "title": "Depth zero only the value one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Depth Zero",
+      "derivationTrace": "Strategy: k equal to zero should count only the value one",
+      "inputExample": "{\"n\":1000,\"k\":0}",
+      "description": "Depth zero is the base case of the recursive depth definition.",
+      "testCriteria": "The count is one because only the value one has depth zero.",
+      "patterns": [
+        "popcount-count"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3578",
+  "number": "3578",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix DP with a stopping gap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "k zero",
+    "Early stop",
+    "Single number",
+    "Repeated values"
+  ],
+  "cases": [
+    {
+      "id": "req-single-number",
+      "title": "One number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single number",
+      "derivationTrace": "Requirement: one number forms one part, and the max minus min is zero, so it is always allowed",
+      "inputExample": "{\"nums\":[7],\"k\":0}",
+      "description": "The smallest array, where the only partition is the whole array.",
+      "testCriteria": "The solver should count one partition.",
+      "patterns": [
+        "prefix-dp",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strategy-k-zero",
+      "title": "k equals zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "k zero",
+      "derivationTrace": "Strategy: with k = 0 a part may hold only equal values, so the scan must split on every change",
+      "inputExample": "{\"nums\":[3,5,5,2],\"k\":0}",
+      "description": "The strictest gap rule, where any difference between values blocks a part from containing both.",
+      "testCriteria": "The solver should count only partitions made of equal runs.",
+      "patterns": [
+        "prefix-dp",
+        "gap-window"
+      ]
+    },
+    {
+      "id": "strategy-early-stop",
+      "title": "Scan stops when the gap is too big",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early stop",
+      "derivationTrace": "Strategy: when the gap exceeds k while extending backward, no earlier start can be valid, so the loop breaks",
+      "inputExample": "{\"nums\":[1,5,2,8],\"k\":3}",
+      "description": "The gap grows quickly as the scan goes back, so most starts are discarded early.",
+      "testCriteria": "The solver should stop scanning backward at the first gap that exceeds k.",
+      "patterns": [
+        "prefix-dp",
+        "monotonic-window",
+        "early-break"
+      ]
+    },
+    {
+      "id": "strategy-repeated",
+      "title": "All values equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Strategy: repeated equal values have zero gap, so every partition shape is allowed",
+      "inputExample": "{\"nums\":[4,4,4,4],\"k\":0}",
+      "description": "Every value matches, so the gap rule never blocks a cut.",
+      "testCriteria": "The solver should count every composition of the four equal values.",
+      "patterns": [
+        "prefix-dp",
+        "gap-window"
+      ]
+    }
+  ]
+}

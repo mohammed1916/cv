@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1851",
+  "number": "1851",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort queries and a min-heap of active intervals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No covering interval",
+    "Nested intervals",
+    "Query order"
+  ],
+  "cases": [
+    {
+      "id": "req-no-cover",
+      "title": "Query outside every interval",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No covering interval",
+      "derivationTrace": "Requirement: a query may lie outside all intervals",
+      "inputExample": "{\"intervals\":[[2,4]],\"queries\":[7]}",
+      "description": "No interval contains the query point.",
+      "testCriteria": "The answer for that query is the sentinel for no cover, not a distance.",
+      "patterns": [
+        "sweep-line",
+        "heap-min-length"
+      ]
+    },
+    {
+      "id": "main-nested",
+      "title": "Nested intervals around one point",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested intervals",
+      "derivationTrace": "Strategy: among active intervals choose the shortest one",
+      "inputExample": "{\"intervals\":[[1,10],[3,4],[2,6]],\"queries\":[3]}",
+      "description": "The shortest interval among nested ones must win.",
+      "testCriteria": "The reported length equals the smallest interval containing the query.",
+      "patterns": [
+        "sweep-line",
+        "heap-min-length"
+      ]
+    },
+    {
+      "id": "main-query-order",
+      "title": "Unsorted queries",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Query order",
+      "derivationTrace": "Strategy: answers are stored back in original query order",
+      "inputExample": "{\"intervals\":[[1,3],[5,8]],\"queries\":[6,2,4]}",
+      "description": "Queries are processed in sorted order but returned as the input listed them.",
+      "testCriteria": "Each answer is placed at its original query index.",
+      "patterns": [
+        "sweep-line",
+        "index-mapping"
+      ]
+    }
+  ]
+}

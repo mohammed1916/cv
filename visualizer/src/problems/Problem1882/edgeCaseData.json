@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1882",
+  "number": "1882",
+  "approaches": [
+    {
+      "id": "event-server-pools",
+      "name": "Event-driven server pools with release before choose",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Queue",
+    "Ties",
+    "Release"
+  ],
+  "cases": [
+    {
+      "id": "req-weight-tie",
+      "title": "Equal weights break by server index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: among free servers with the same weight, the lowest index is chosen",
+      "inputExample": "{\"servers\":[2,2,2],\"tasks\":[3,1,1]}",
+      "description": "Several idle servers share the lowest weight, so only the index decides the winner.",
+      "testCriteria": "The first task must go to server index zero and the trace must show the tie resolved by index.",
+      "patterns": [
+        "tie-break-index",
+        "server-pool"
+      ]
+    },
+    {
+      "id": "req-all-busy-wait",
+      "title": "Every server is busy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Queue",
+      "derivationTrace": "Requirement: a task waits when no server is free and starts at the next release time",
+      "inputExample": "{\"servers\":[8],\"tasks\":[4,2,7]}",
+      "description": "A single server forces every later task to queue behind the one before it.",
+      "testCriteria": "Each task must start only after the previous one releases the server, and the trace must show the queued waits.",
+      "patterns": [
+        "queue-wait",
+        "server-pool"
+      ]
+    },
+    {
+      "id": "str-release-before-choose",
+      "title": "Simultaneous releases are seen together",
+      "origin": "strategy",
+      "approach": "event-server-pools",
+      "tag": "Release",
+      "derivationTrace": "Strategy: when all servers are busy, jump to the earliest finish and release every server finishing by then before choosing",
+      "inputExample": "{\"servers\":[3,1],\"tasks\":[4,3,1,2]}",
+      "description": "Two servers can finish at the same clock time, and both must be free before the next choice is made.",
+      "testCriteria": "The trace must release all servers finishing at the same time before assigning the next queued task.",
+      "patterns": [
+        "event-release",
+        "simultaneous-events"
+      ]
+    },
+    {
+      "id": "str-lighter-idle-server",
+      "title": "A lighter idle server wins over a heavier one",
+      "origin": "strategy",
+      "approach": "event-server-pools",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: idle servers compete by weight first, so a lighter server beats a lower index",
+      "inputExample": "{\"servers\":[7,2],\"tasks\":[1,1,1]}",
+      "description": "The lower-index server is heavier, so the task must go to the lighter server even though its index is higher.",
+      "testCriteria": "The first assignment must go to the server with weight 2, and the trace must show the weight comparison.",
+      "patterns": [
+        "weight-priority",
+        "server-pool"
+      ]
+    }
+  ]
+}

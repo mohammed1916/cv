@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem998",
+  "number": "998",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive insert along the right spine",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "New Root",
+    "Right Spine",
+    "Left Untouched"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Tree with one node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: arr can hold only the root, and a larger value must become the new root",
+      "inputExample": "{\"arr\":[5],\"val\":7}",
+      "description": "The new value is larger than the only node, so it becomes the root and the old root moves to its left.",
+      "testCriteria": "The answer must show 7 as the root with 5 as its left child.",
+      "patterns": [
+        "tree-right-spine",
+        "max-tree-insert"
+      ]
+    },
+    {
+      "id": "strat-new-root",
+      "title": "Appended value replaces the root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "New Root",
+      "derivationTrace": "Strategy: a value larger than the root cannot sit below it, so the whole old tree moves to the left of the new root",
+      "inputExample": "{\"arr\":[10,5,8,null,4],\"val\":12}",
+      "description": "The new value is above the existing root, so the old tree becomes the left subtree.",
+      "testCriteria": "The answer must show the new root with the old tree unchanged beneath its left child.",
+      "patterns": [
+        "tree-right-spine",
+        "max-tree-insert"
+      ]
+    },
+    {
+      "id": "strat-right-spine",
+      "title": "Value descends the right spine",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Right Spine",
+      "derivationTrace": "Strategy: a smaller value than the root goes right, and at each level it is compared again with the right child",
+      "inputExample": "{\"arr\":[10,5,8,null,4],\"val\":6}",
+      "description": "6 is below 10, so it goes right, then below 8, so it goes to the right of 8. The left subtree is not visited.",
+      "testCriteria": "The answer must place 6 as the right child of 8 and keep the left branch of 5 exactly as it was.",
+      "patterns": [
+        "tree-right-spine",
+        "max-tree-insert"
+      ]
+    },
+    {
+      "id": "req-left-untouched",
+      "title": "Smallest value at the end of the right spine",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Left Untouched",
+      "derivationTrace": "Requirement: the new value must go to the end of the right spine, so the left child of the root stays unchanged",
+      "inputExample": "{\"arr\":[9,4,null],\"val\":3}",
+      "description": "3 is below 9, so it goes to the right of 9, which is empty. The left child 4 is not modified.",
+      "testCriteria": "The answer must show 3 as the right child of 9 and 4 still as the left child.",
+      "patterns": [
+        "tree-right-spine",
+        "max-tree-insert"
+      ]
+    }
+  ]
+}

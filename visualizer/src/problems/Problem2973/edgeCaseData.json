@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2973",
+  "number": "2973",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DFS with top three values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small Subtree",
+    "Negative Costs",
+    "Two Negatives",
+    "Path Shape"
+  ],
+  "cases": [
+    {
+      "id": "req-small",
+      "title": "Subtrees with fewer than three nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small Subtree",
+      "derivationTrace": "Requirement: a valid tree can be as small as two nodes, which skips the triple rule entirely.",
+      "inputExample": "{\"edges\":[[0,1]],\"cost\":[4,-9]}",
+      "description": "Each subtree here has at most two nodes, so the small-subtree rule applies to every node.",
+      "testCriteria": "Every node should take the fewer-than-three rule without a triple-product check.",
+      "patterns": [
+        "tree-dfs",
+        "small-subtree"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "All costs negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Costs",
+      "derivationTrace": "Requirement: costs can be negative, so the best triple may be negative and must clamp to zero.",
+      "inputExample": "{\"edges\":[[0,1],[1,2],[2,3]],\"cost\":[-1,-2,-3,-4]}",
+      "description": "Triples of negative costs can give negative products, so the clamp at zero must apply in some subtrees.",
+      "testCriteria": "No node may show a negative coin count, and the clamp must be visible in the frames.",
+      "patterns": [
+        "clamp-zero",
+        "tree-dfs"
+      ]
+    },
+    {
+      "id": "str-negatives",
+      "title": "Two negative costs beat the top three",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Negatives",
+      "derivationTrace": "Strategy: the max of two candidate triples covers the case where two negatives cancel out.",
+      "inputExample": "{\"edges\":[[0,1],[0,2],[0,3],[0,4]],\"cost\":[-5,7,-3,9,2]}",
+      "description": "The best product can come from two negative values times the largest value, not only from the three largest values.",
+      "testCriteria": "The solver must consider both candidate products and keep the larger one.",
+      "patterns": [
+        "top-three-product",
+        "sign-pairs"
+      ]
+    },
+    {
+      "id": "str-path",
+      "title": "Path subtrees of different sizes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Path Shape",
+      "derivationTrace": "Strategy: the path shape makes the subtree size shrink by one per level, which tests the threshold.",
+      "inputExample": "{\"edges\":[[0,1],[1,2],[2,3],[3,4]],\"cost\":[2,6,-4,3,5]}",
+      "description": "On a path, subtrees shrink as the depth grows. Node counts change at each step, so the threshold of three nodes is crossed at a specific depth.",
+      "testCriteria": "Each node must use the rule for its own subtree size, and the subtree values must merge correctly from the bottom.",
+      "patterns": [
+        "post-order-dfs",
+        "subtree-merge"
+      ]
+    }
+  ]
+}

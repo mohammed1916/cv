@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3101",
+  "number": "3101",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Alternating run length ending at each index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Repeats",
+    "Zero-one switch",
+    "Long"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: subarrays of length one count",
+      "inputExample": "{\"nums\":[1]}",
+      "description": "A single element is an alternating subarray of length one.",
+      "testCriteria": "The count is 1.",
+      "patterns": [
+        "alternating-run"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Equal neighbours break runs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: adjacent values must differ",
+      "inputExample": "{\"nums\":[1,1,1]}",
+      "description": "Equal neighbours end an alternating run, so each index starts a new run.",
+      "testCriteria": "Only the single-element subarrays count.",
+      "patterns": [
+        "alternating-run"
+      ]
+    },
+    {
+      "id": "strat-switch",
+      "title": "Run length carries across switches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero-one switch",
+      "derivationTrace": "Approach: run length at i is run length at i-1 plus one when values alternate",
+      "inputExample": "{\"nums\":[0,1,0,1,1,0]}",
+      "description": "The run length at each index depends on the previous index, and resets exactly at the repeated 1.",
+      "testCriteria": "The total must add the run length at every index.",
+      "patterns": [
+        "alternating-run",
+        "dp-ending-at"
+      ]
+    },
+    {
+      "id": "req-long-alt",
+      "title": "Long alternating run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long",
+      "derivationTrace": "Requirement: arrays may be longer than a few values",
+      "inputExample": "{\"nums\":[0,1,0,1,0,1,0,1,0,1]}",
+      "description": "A long alternating array tests the cumulative count over many lengths.",
+      "testCriteria": "The total counts every alternating subarray in the run.",
+      "patterns": [
+        "alternating-run"
+      ]
+    }
+  ]
+}

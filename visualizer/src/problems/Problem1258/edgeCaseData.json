@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1258",
+  "number": "1258",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find and combinations",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Union-Find",
+    "Strings",
+    "Backtracking",
+    "Transitive",
+    "No Pairs",
+    "Combinations",
+    "Unrelated Word"
+  ],
+  "cases": [
+    {
+      "id": "req-transitive",
+      "title": "Synonymy chains through a middle word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Transitive",
+      "derivationTrace": "Requirement: groups are closed under the chained pairs",
+      "inputExample": "{\"synonyms\":[[\"a\",\"b\"],[\"b\",\"c\"]],\"text\":\"a\"}",
+      "description": "Synonymy is transitive, so a is a synonym of c through b even though no pair lists them directly.",
+      "testCriteria": "The results include every word in the chain, not only the pairs written in the input.",
+      "patterns": [
+        "union-find",
+        "transitive-closure"
+      ]
+    },
+    {
+      "id": "req-no-synonyms",
+      "title": "Text with no synonym pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Pairs",
+      "derivationTrace": "Requirement: an empty list is valid",
+      "inputExample": "{\"synonyms\":[],\"text\":\"x y\"}",
+      "description": "Without pairs, every word is alone in its group and the only sentence is the original.",
+      "testCriteria": "The single result is the original sentence.",
+      "patterns": [
+        "union-find",
+        "singleton-group"
+      ]
+    },
+    {
+      "id": "str-option-product",
+      "title": "Repeated word with two options",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Combinations",
+      "derivationTrace": "Strategy: enumerate one option per position and collect the joined sentences",
+      "inputExample": "{\"synonyms\":[[\"hi\",\"hello\"]],\"text\":\"hi there hi\"}",
+      "description": "Each position with a synonym multiplies the number of sentences, so this input has several combinations.",
+      "testCriteria": "The results are unique and sorted, and every position uses one member of its group.",
+      "patterns": [
+        "union-find",
+        "option-product"
+      ]
+    },
+    {
+      "id": "str-unrelated-word",
+      "title": "A word outside every group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unrelated Word",
+      "derivationTrace": "Strategy: a word with no group keeps its own single option",
+      "inputExample": "{\"synonyms\":[[\"big\",\"large\"]],\"text\":\"small big\"}",
+      "description": "Only the second word has synonyms, so the first position keeps its single option.",
+      "testCriteria": "The results differ only in the second word and the first word never changes.",
+      "patterns": [
+        "union-find",
+        "option-product"
+      ]
+    }
+  ]
+}

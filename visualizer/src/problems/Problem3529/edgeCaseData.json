@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3529",
+  "number": "3529",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "KMP scan across and down",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Wrap",
+    "Overlap",
+    "No match"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One-letter pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a pattern can be one letter long, so the failure table is empty",
+      "inputExample": "{\"grid\":[[\"a\",\"b\"],[\"b\",\"a\"]],\"pattern\":\"a\"}",
+      "description": "Every matching cell is covered by both readings, so the count is the number of cells holding that letter.",
+      "testCriteria": "The count equals the number of matching letters, with no double counting.",
+      "patterns": [
+        "single-character",
+        "kmp-scan"
+      ]
+    },
+    {
+      "id": "strat-wrap",
+      "title": "Match carried across a row break",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap",
+      "derivationTrace": "The across reading joins rows, so a match can start at the end of one row",
+      "inputExample": "{\"grid\":[[\"q\",\"a\"],[\"b\",\"r\"]],\"pattern\":\"ab\"}",
+      "description": "The across reading finds a match that crosses from row 0 into row 1, while the down reading does not, so the cells should not count.",
+      "testCriteria": "The solver must not count cells from a match that only one reading finds.",
+      "patterns": [
+        "row-major-reading",
+        "kmp-scan"
+      ]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "Overlapping matches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "A pattern with a border lets matches start at neighbouring positions",
+      "inputExample": "{\"grid\":[[\"a\",\"a\",\"a\"],[\"a\",\"a\",\"a\"]],\"pattern\":\"aa\"}",
+      "description": "Consecutive matches share cells, so the failure table must fall back to the border after each full match.",
+      "testCriteria": "Every start position of an overlapping match is found, and shared cells are counted once.",
+      "patterns": [
+        "kmp-failure-table",
+        "overlapping-matches"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "Letter absent from grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: the answer can be zero when the pattern never appears",
+      "inputExample": "{\"grid\":[[\"b\",\"c\"],[\"d\",\"e\"]],\"pattern\":\"a\"}",
+      "description": "Neither reading finds the pattern, so no marker is placed.",
+      "testCriteria": "The answer is zero and the sweep never turns positive.",
+      "patterns": [
+        "no-match"
+      ]
+    }
+  ]
+}

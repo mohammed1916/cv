@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2243",
+  "number": "2243",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Repeat digit-sum rounds in groups of k",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Rounds",
+    "Single",
+    "Remainder",
+    "Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-short-string",
+      "title": "Shorter than one group",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Single",
+      "derivationTrace": "Requirement: a string shorter than k still forms one group",
+      "inputExample": "{\"s\":\"7\",\"k\":2}",
+      "description": "A single digit forms one group, so one round produces its own value.",
+      "testCriteria": "The result must be the digit itself, and the trace must not read past the end.",
+      "patterns": [
+        "group-reduction"
+      ]
+    },
+    {
+      "id": "req-last-group-short",
+      "title": "Final group is shorter than k",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Remainder",
+      "derivationTrace": "Requirement: the grouping can leave a partial last group",
+      "inputExample": "{\"s\":\"12345\",\"k\":2}",
+      "description": "Five digits in pairs leave one digit in the final group.",
+      "testCriteria": "The trace must show the short last group being summed, with no padding.",
+      "patterns": [
+        "group-reduction",
+        "remainder-group"
+      ]
+    },
+    {
+      "id": "strat-repeated-rounds",
+      "title": "Several rounds shrink the string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounds",
+      "derivationTrace": "Strategy: each round replaces every group with its digit sum, and the process repeats",
+      "inputExample": "{\"s\":\"98765432109876\",\"k\":3}",
+      "description": "A long string takes several rounds before fewer than k digits remain.",
+      "testCriteria": "The trace must show each round replacing the groups, and the final string length must drop each round.",
+      "patterns": [
+        "group-reduction",
+        "repeat-until-short"
+      ]
+    },
+    {
+      "id": "req-leading-zeros",
+      "title": "Leading zeros in a group",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Requirement: a group can start with zeros, and those zeros still count as digits",
+      "inputExample": "{\"s\":\"00100\",\"k\":2}",
+      "description": "Zero-valued groups still produce digit sums, which affect the next round.",
+      "testCriteria": "The zero groups must be handled as ordinary digits, with no special case dropping them.",
+      "patterns": [
+        "group-reduction"
+      ]
+    }
+  ]
+}

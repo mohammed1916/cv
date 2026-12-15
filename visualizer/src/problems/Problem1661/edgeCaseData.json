@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1661",
+  "number": "1661",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair start and end per process",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Pair",
+    "Shared Process Id",
+    "Rounding"
+  ],
+  "cases": [
+    {
+      "id": "req-single-pair",
+      "title": "One process on one machine",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Pair",
+      "derivationTrace": "Requirement: each machine and process has one start and one end",
+      "inputExample": "{\"activity\":[{\"machine_id\":0,\"process_id\":0,\"activity_type\":\"start\",\"timestamp\":1},{\"machine_id\":0,\"process_id\":0,\"activity_type\":\"end\",\"timestamp\":4}]}",
+      "description": "A single start and end pair is the simplest valid input.",
+      "testCriteria": "The processing time is the end minus start for that one pair.",
+      "patterns": [
+        "hash-map-pairing",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-shared-process-id",
+      "title": "Same process id on two machines",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared Process Id",
+      "derivationTrace": "Requirement: pairs are matched by machine and process together, not by process id alone",
+      "inputExample": "{\"activity\":[{\"machine_id\":0,\"process_id\":0,\"activity_type\":\"start\",\"timestamp\":2},{\"machine_id\":1,\"process_id\":0,\"activity_type\":\"start\",\"timestamp\":3},{\"machine_id\":1,\"process_id\":0,\"activity_type\":\"end\",\"timestamp\":8},{\"machine_id\":0,\"process_id\":0,\"activity_type\":\"end\",\"timestamp\":5}]}",
+      "description": "Two machines use process 0 in interleaved order, so matching by process id alone would mix them.",
+      "testCriteria": "Each machine must be averaged on its own pair, not merged with the other machine.",
+      "patterns": [
+        "hash-map-pairing",
+        "key-composition"
+      ]
+    },
+    {
+      "id": "st-rounding",
+      "title": "Average needs three decimals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: average the durations per machine and round to three places",
+      "inputExample": "{\"activity\":[{\"machine_id\":0,\"process_id\":1,\"activity_type\":\"start\",\"timestamp\":0},{\"machine_id\":0,\"process_id\":1,\"activity_type\":\"end\",\"timestamp\":1},{\"machine_id\":0,\"process_id\":2,\"activity_type\":\"start\",\"timestamp\":3},{\"machine_id\":0,\"process_id\":2,\"activity_type\":\"end\",\"timestamp\":5},{\"machine_id\":0,\"process_id\":3,\"activity_type\":\"start\",\"timestamp\":6},{\"machine_id\":0,\"process_id\":3,\"activity_type\":\"end\",\"timestamp\":8}]}",
+      "description": "Durations 1, 2 and 2 average to a value that does not terminate in decimal.",
+      "testCriteria": "The reported average must be rounded to three decimal places, not truncated.",
+      "patterns": [
+        "aggregation",
+        "rounding"
+      ]
+    },
+    {
+      "id": "st-zero-length",
+      "title": "Start and end at the same timestamp",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Pair",
+      "derivationTrace": "Strategy: a pair with equal timestamps has zero processing time and still counts",
+      "inputExample": "{\"activity\":[{\"machine_id\":2,\"process_id\":5,\"activity_type\":\"start\",\"timestamp\":7},{\"machine_id\":2,\"process_id\":5,\"activity_type\":\"end\",\"timestamp\":7}]}",
+      "description": "A zero-length process must still be included in the average rather than dropped.",
+      "testCriteria": "The average for that machine must be zero, not missing.",
+      "patterns": [
+        "hash-map-pairing",
+        "boundary-case"
+      ]
+    }
+  ]
+}

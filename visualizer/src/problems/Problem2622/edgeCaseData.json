@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2622",
+  "number": "2622",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash map of expiry timestamps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Expiry boundary",
+    "Overwrite",
+    "Count"
+  ],
+  "cases": [
+    {
+      "id": "req-expiry-boundary",
+      "title": "Read exactly at expiry",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Expiry boundary",
+      "derivationTrace": "Requirement: a key stops being valid at its expiry time, so a read there must not return it",
+      "inputExample": "{\"ops\":[[0,\"set\",\"a\",1,5],[4,\"get\",\"a\"],[5,\"get\",\"a\"]]}",
+      "description": "The read one tick before expiry sees the value, and the read at the expiry moment does not.",
+      "testCriteria": "The visual must show the boundary read returning the missing result.",
+      "patterns": [
+        "expiry-check",
+        "timestamp-map"
+      ]
+    },
+    {
+      "id": "req-overwrite",
+      "title": "Overwriting a live key",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overwrite",
+      "derivationTrace": "Requirement: a second set replaces the value and resets its lifetime",
+      "inputExample": "{\"ops\":[[0,\"set\",\"k\",3,10],[2,\"set\",\"k\",8,10],[3,\"count\"]]}",
+      "description": "The second set must update both value and expiry time.",
+      "testCriteria": "The visual must show one live key after overwrite.",
+      "patterns": [
+        "timestamp-map",
+        "overwrite"
+      ]
+    },
+    {
+      "id": "str-count-after-expiry",
+      "title": "Count after some keys expire",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Count",
+      "derivationTrace": "Strategy: the count must include only keys still valid at the query time",
+      "inputExample": "{\"ops\":[[0,\"set\",\"x\",1,2],[1,\"set\",\"y\",2,5],[3,\"count\"]]}",
+      "description": "Expired keys are removed from the count, while live keys stay.",
+      "testCriteria": "The solver must show the count excluding expired keys.",
+      "patterns": [
+        "timestamp-map",
+        "lazy-expiry"
+      ]
+    }
+  ]
+}

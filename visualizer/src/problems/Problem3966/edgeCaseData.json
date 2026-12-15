@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3966",
+  "number": "3966",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit walk counting integers with adjacent digit gap at most k",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Gap",
+    "Leading"
+  ],
+  "cases": [
+    {
+      "id": "req-range",
+      "title": "Single value range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: l can equal r, so the subtraction must still give a count of zero or one",
+      "inputExample": "{\"l\":10,\"r\":10,\"k\":0}",
+      "description": "The range holds one value and the digit walk must handle it.",
+      "testCriteria": "The count must reflect only the value 10 in the range.",
+      "patterns": [
+        "digit-walk",
+        "range-difference"
+      ]
+    },
+    {
+      "id": "req-k0",
+      "title": "Zero gap allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap",
+      "derivationTrace": "Requirement: k can be 0, so neighbouring digits must match exactly",
+      "inputExample": "{\"l\":10,\"r\":200,\"k\":0}",
+      "description": "Only repeated-digit numbers survive when k is zero.",
+      "testCriteria": "The answer must count only numbers whose adjacent digits are equal.",
+      "patterns": [
+        "digit-walk",
+        "gap-limit"
+      ]
+    },
+    {
+      "id": "str-leading",
+      "title": "Range that crosses a digit length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading",
+      "derivationTrace": "Strategy: leading zeros do not start the number, so the started flag matters at each length",
+      "inputExample": "{\"l\":95,\"r\":1012,\"k\":1}",
+      "description": "The range includes two-digit and four-digit values, so the start rule is exercised.",
+      "testCriteria": "Numbers shorter than the bound must be counted without treating leading zeros as digits.",
+      "patterns": [
+        "digit-walk",
+        "leading-zero"
+      ]
+    }
+  ]
+}

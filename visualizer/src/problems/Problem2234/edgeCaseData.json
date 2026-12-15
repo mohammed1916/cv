@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2234",
+  "number": "2234",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort gardens, then binary search the partial-garden minimum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Threshold",
+    "Budget",
+    "Full",
+    "Partial"
+  ],
+  "cases": [
+    {
+      "id": "req-already-full",
+      "title": "Budget is not needed",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: some gardens may already reach the target, so their count must come first",
+      "inputExample": "{\"flowers\":[5,6,7],\"newFlowers\":4,\"target\":5,\"full\":10,\"partial\":2}",
+      "description": "Every garden already reaches the target, so the leftover budget cannot increase the score.",
+      "testCriteria": "The trace must show all gardens complete at the start and no spending needed.",
+      "patterns": [
+        "threshold-count",
+        "sorted-scan"
+      ]
+    },
+    {
+      "id": "req-no-budget-for-full",
+      "title": "Not enough to finish any garden",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Budget",
+      "derivationTrace": "Requirement: a garden needs enough flowers to reach the target before it counts as full",
+      "inputExample": "{\"flowers\":[1,2],\"newFlowers\":1,\"target\":4,\"full\":3,\"partial\":1}",
+      "description": "One new flower cannot complete either garden.",
+      "testCriteria": "The result is driven only by partial values, and the trace must show no garden reaches full.",
+      "patterns": [
+        "budget-limit"
+      ]
+    },
+    {
+      "id": "strat-partial-minimum",
+      "title": "Choose the weakest partial garden",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial",
+      "derivationTrace": "Strategy: after fixing which gardens are full, the lowest partial garden is raised as far as the budget allows",
+      "inputExample": "{\"flowers\":[1,1,8],\"newFlowers\":5,\"target\":4,\"full\":6,\"partial\":2}",
+      "description": "The smallest gardens determine how much budget the partial bonus can absorb.",
+      "testCriteria": "The trace must binary search the partial minimum and show the midpoint checks.",
+      "patterns": [
+        "binary-search-answer",
+        "sorted-scan"
+      ]
+    },
+    {
+      "id": "req-target-above-all",
+      "title": "Target above every garden",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: the target can be larger than all current flowers, so every garden starts incomplete",
+      "inputExample": "{\"flowers\":[2,3],\"newFlowers\":6,\"target\":20,\"full\":1,\"partial\":1}",
+      "description": "The budget must be split without any garden being complete at the start.",
+      "testCriteria": "The trace must not treat any garden as already complete, and the budget must stay non-negative.",
+      "patterns": [
+        "budget-limit",
+        "threshold-count"
+      ]
+    }
+  ]
+}

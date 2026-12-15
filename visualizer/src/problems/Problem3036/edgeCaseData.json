@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3036",
+  "number": "3036",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "KMP over the sign sequence",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Step",
+    "Overlapping Matches",
+    "Border Fallback",
+    "No Match"
+  ],
+  "cases": [
+    {
+      "id": "req-single-step",
+      "title": "Pattern of length one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Step",
+      "derivationTrace": "Requirement: the pattern can have one entry when nums has two or more values",
+      "inputExample": "{\"nums\":[2,2,3],\"pattern\":[0]}",
+      "description": "The first difference is zero, so one window matches.",
+      "testCriteria": "The solver must count windows whose single sign equals the pattern.",
+      "patterns": [
+        "sign-encoding",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-overlap",
+      "title": "Overlapping matches in an increasing run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlapping Matches",
+      "derivationTrace": "Strategy: after a full match, the failure table lets the next match start one position later",
+      "inputExample": "{\"nums\":[1,2,3,4],\"pattern\":[1,1]}",
+      "description": "Each pair of adjacent differences is an up-step, so matches overlap.",
+      "testCriteria": "The solver must count overlapping occurrences.",
+      "patterns": [
+        "kmp-failure",
+        "overlap"
+      ]
+    },
+    {
+      "id": "str-border",
+      "title": "Mismatch falls back through a border",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Border Fallback",
+      "derivationTrace": "Strategy: on a sign mismatch, the matched prefix length moves back through the failure table",
+      "inputExample": "{\"nums\":[0,1,2,3,3,4,5],\"pattern\":[1,1,0,1]}",
+      "description": "The scan first matches two up-steps, then fails, and must reuse the shared prefix.",
+      "testCriteria": "The solver must find the match without rescanning from an earlier start.",
+      "patterns": [
+        "kmp-failure",
+        "rolling-state"
+      ]
+    },
+    {
+      "id": "str-no-match",
+      "title": "Descending signs never match an up pattern",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Match",
+      "derivationTrace": "Strategy: when no sign sequence agrees, the loop ends with zero matches",
+      "inputExample": "{\"nums\":[5,4,3,2],\"pattern\":[1]}",
+      "description": "Every difference is down, so the up pattern never matches.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": [
+        "kmp-failure",
+        "sign-encoding"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1344",
+  "number": "1344",
+  "approaches": [
+    { "id": "main", "name": "Direct gap and its complement", "isMain": true }
+  ],
+  "tags": ["Overlap", "Quarter Turn", "Shorter Way Round", "Opposite"],
+  "cases": [
+    {
+      "id": "req-overlap-at-twelve",
+      "title": "Both hands at twelve",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: the time may be twelve o'clock exactly, where both hands point at zero degrees",
+      "inputExample": "12:00",
+      "description": "Both hands are at the top of the dial, so the angle is zero.",
+      "testCriteria": "The result is 0.",
+      "patterns": ["angle-wrap", "boundary-time"]
+    },
+    {
+      "id": "req-quarter-turn",
+      "title": "Three o'clock",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Quarter Turn",
+      "derivationTrace": "Requirement: the hour can be from one to twelve, so the hour hand must be converted from twelve to zero",
+      "inputExample": "3:00",
+      "description": "The hour hand is at ninety degrees and the minute hand is at the top.",
+      "testCriteria": "The result is 90.",
+      "patterns": ["hour-hand-angle", "boundary-time"]
+    },
+    {
+      "id": "strategy-shorter-way-round",
+      "title": "The shorter route goes the other way round",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shorter Way Round",
+      "derivationTrace": "Strategy: the direct gap can exceed half the dial, so the answer is the smaller of the gap and three hundred sixty minus the gap",
+      "inputExample": "9:00",
+      "description": "The hour hand sits at two hundred seventy degrees and the minute hand at the top, so the direct gap is long and the other way round is shorter.",
+      "testCriteria": "The result is 90, which is the complement of the direct gap of 270 degrees.",
+      "patterns": ["angle-wrap", "min-of-two-arcs"]
+    },
+    {
+      "id": "req-opposite-hands",
+      "title": "Hands exactly opposite",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Opposite",
+      "derivationTrace": "Requirement: the two arcs can be equal, which happens when the hands are exactly half a turn apart",
+      "inputExample": "6:00",
+      "description": "The hour hand is at one hundred eighty degrees and the minute hand is at the top, so the two arcs match.",
+      "testCriteria": "The result is 180.",
+      "patterns": ["angle-wrap", "boundary-time"]
+    }
+  ]
+}

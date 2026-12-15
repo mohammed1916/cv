@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2567",
+  "number": "2567",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted three-way trim",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Magnitude",
+    "Three candidates",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-three",
+      "title": "Three values can all be made equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: nums has at least three values",
+      "inputExample": "{\"nums\":[1,4,7]}",
+      "description": "Two changes can make all three values equal.",
+      "testCriteria": "The score must be zero.",
+      "patterns": [
+        "sorted-trim"
+      ]
+    },
+    {
+      "id": "req-magnitude",
+      "title": "Large magnitudes including negatives",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Magnitude",
+      "derivationTrace": "Requirement: values can be as large as 1e9 in absolute value",
+      "inputExample": "{\"nums\":[-1000000000,0,1000000000,5]}",
+      "description": "The sorted extremes differ widely.",
+      "testCriteria": "The answer must stay correct without overflow of the chosen range.",
+      "patterns": [
+        "sorted-trim"
+      ]
+    },
+    {
+      "id": "main-trim-low",
+      "title": "Best candidate trims the low side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Three candidates",
+      "derivationTrace": "Strategy: compare three ranges, changing the two lowest, the two highest, or one of each",
+      "inputExample": "{\"nums\":[9,1,20,3,6,11]}",
+      "description": "The best option may keep the high end and trim the low values.",
+      "testCriteria": "The solver must compare all three candidate ranges.",
+      "patterns": [
+        "sorted-trim",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "main-duplicates",
+      "title": "Duplicates create ties",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: repeated low values make some candidate ranges equal",
+      "inputExample": "{\"nums\":[2,2,2,9]}",
+      "description": "Several candidates tie, which should not change the best score.",
+      "testCriteria": "The result must be the same whichever tied candidate is chosen.",
+      "patterns": [
+        "sorted-trim"
+      ]
+    }
+  ]
+}

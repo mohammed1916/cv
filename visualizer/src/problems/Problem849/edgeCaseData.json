@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem849",
+  "number": "849",
+  "approaches": [
+    { "id": "main", "name": "Nearest seated neighbour per empty seat", "isMain": true }
+  ],
+  "tags": ["Bounds", "Gaps", "Minimum size"],
+  "cases": [
+    {
+      "id": "req-end-gap",
+      "title": "An empty run at the end has only one neighbour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: an empty seat may have a seated person on only one side, so the solver must ignore the missing side",
+      "inputExample": "[0,0,0,1]",
+      "description": "The leftmost seats have no seated person to their left. The best seat is the far end, whose only neighbour is three seats away.",
+      "testCriteria": "The answer is the distance from seat 0 to the single person, not Infinity or 0.",
+      "patterns": ["boundary-gap", "sorted-extremes"]
+    },
+    {
+      "id": "strat-even-gap",
+      "title": "A gap with two best seats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gaps",
+      "derivationTrace": "Strategy: each empty seat is scored by min(left distance, right distance); a wide interior gap should pick its middle",
+      "inputExample": "[1,0,0,1,0,0,0,0,1]",
+      "description": "Two seats share the widest interior gap. Their score is limited by the nearer person, so the answer is set by the middle of the gap.",
+      "testCriteria": "The answer is the middle-of-gap distance, not the full gap width.",
+      "patterns": ["nearest-neighbour-gap", "gap-midpoint"]
+    },
+    {
+      "id": "req-two-seats",
+      "title": "The smallest legal room",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: at least one empty and one taken seat, length 2",
+      "inputExample": "[0,1]",
+      "description": "With two seats there is exactly one empty seat, and it sits next to the only person.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["boundary-gap"]
+    },
+    {
+      "id": "strat-long-run",
+      "title": "One person at the far end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: the scan must keep the largest distance seen even when only the right neighbour exists for many seats",
+      "inputExample": "[0,0,0,0,0,0,1]",
+      "description": "Six empty seats lead up to one person. The first seat is the farthest from everyone.",
+      "testCriteria": "The answer is 6 and the chosen seat is seat 0.",
+      "patterns": ["boundary-gap", "running-maximum"]
+    }
+  ]
+}

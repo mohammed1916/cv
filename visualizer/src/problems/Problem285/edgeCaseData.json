@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem285",
+  "number": "285",
+  "approaches": [
+    { "id": "main", "name": "Walk from the root", "isMain": true }
+  ],
+  "tags": ["No successor", "Target missing", "Smallest value", "Right ancestor", "Single node"],
+  "cases": [
+    {
+      "id": "req-no-successor",
+      "title": "The target is the largest value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No successor",
+      "derivationTrace": "Requirement: a successor may not exist, so the answer can be null",
+      "inputExample": "[[5,3,8],8]",
+      "description": "No node is larger than the maximum, so the walk never records a candidate.",
+      "testCriteria": "The result must be null.",
+      "patterns": ["bst-successor-descent"]
+    },
+    {
+      "id": "req-target-missing",
+      "title": "The target is not a stored value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target missing",
+      "derivationTrace": "Requirement: the target is any integer, so it may sit between stored values",
+      "inputExample": "[[9,4,15,2,6],5]",
+      "description": "Five is absent, but the successor is still the smallest stored value above it.",
+      "testCriteria": "The result must be the smallest stored value greater than the target.",
+      "patterns": ["bst-successor-descent"]
+    },
+    {
+      "id": "req-smallest-value",
+      "title": "The target is the smallest value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest value",
+      "derivationTrace": "Requirement: the walk must go left when the node is larger than the target",
+      "inputExample": "[[6,2,9,1,4],1]",
+      "description": "The target is the leftmost node, so the successor sits at the other end of the left spine.",
+      "testCriteria": "The result must be the second smallest value in the tree.",
+      "patterns": ["bst-successor-descent"]
+    },
+    {
+      "id": "str-right-ancestor",
+      "title": "The successor is an ancestor, not a child",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Right ancestor",
+      "derivationTrace": "Strategy: the candidate is kept on the way down, so an ancestor can be the answer",
+      "inputExample": "[[20,10,30,5,15,25,35,12],15]",
+      "description": "The target has no right child in this tree, so its successor is a node higher up.",
+      "testCriteria": "The result must be the ancestor that the walk records, which is the smallest node larger than the target.",
+      "patterns": ["bst-successor-descent"]
+    },
+    {
+      "id": "req-single-node",
+      "title": "A tree with only the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the tree can hold one node, so there is no successor",
+      "inputExample": "[[4],4]",
+      "description": "The only node is the target, and nothing is larger.",
+      "testCriteria": "The result must be null.",
+      "patterns": ["bst-successor-descent"]
+    }
+  ]
+}

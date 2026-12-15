@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1428",
+  "number": "1428",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Staircase walk from the top right",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No one",
+    "First column",
+    "Single row",
+    "Staircase walk"
+  ],
+  "cases": [
+    {
+      "id": "req-no-one",
+      "title": "No one in the matrix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No one",
+      "derivationTrace": "Requirement: when no cell is one, the answer is minus one",
+      "inputExample": "[[0, 0], [0, 0]]",
+      "description": "Original: the walk never records a column.",
+      "testCriteria": "The answer must be minus one.",
+      "patterns": [
+        "staircase-walk",
+        "edge-no-match"
+      ]
+    },
+    {
+      "id": "req-first-column",
+      "title": "Ones in every row from the first column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First column",
+      "derivationTrace": "Requirement: the leftmost column can be the answer if every row starts with a one",
+      "inputExample": "[[1, 1], [1, 1]]",
+      "description": "Original: the walk keeps moving left until it reaches column zero.",
+      "testCriteria": "The answer must be column zero.",
+      "patterns": [
+        "staircase-walk",
+        "boundary-column"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "A single row with one at the right",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: in one row, the leftmost one is the answer",
+      "inputExample": "[[0, 0, 1]]",
+      "description": "Original: the walk moves left past zeros only while it sees ones.",
+      "testCriteria": "The answer must be column two.",
+      "patterns": [
+        "staircase-walk",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-staircase",
+      "title": "Walk left on one and down on zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Staircase walk",
+      "derivationTrace": "Strategy: from the top-right corner, a one moves left and a zero moves down",
+      "inputExample": "[[0, 0, 0, 1], [0, 1, 1, 1], [1, 1, 1, 1]]",
+      "description": "Original: the answer changes column each time the walk sees a one.",
+      "testCriteria": "The answer must be the leftmost column containing a one, found through the walk rather than a scan.",
+      "patterns": [
+        "staircase-walk",
+        "two-pointer-grid"
+      ]
+    }
+  ]
+}

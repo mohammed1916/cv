@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem574",
+  "number": "574",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count votes then join name",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single vote",
+    "Name not unique",
+    "Vote counts",
+    "Lookup"
+  ],
+  "cases": [
+    {
+      "id": "req-single-candidate",
+      "title": "One candidate with one vote",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single vote",
+      "derivationTrace": "Requirement: the only candidate with a vote is the winner",
+      "description": "With a single vote record, the winner is trivially that candidate and the join must return its name.",
+      "testCriteria": "The output must be the one candidate name. The visual should show one count group.",
+      "patterns": [
+        "single-group"
+      ],
+      "inputExample": "{\"candidate\":[{\"id\":1,\"name\":\"Ana\"}],\"vote\":[{\"id\":1}]}"
+    },
+    {
+      "id": "str-shared-name",
+      "title": "Two candidates share a name",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Name not unique",
+      "derivationTrace": "Strategy: count by ID, then return the name of the winning ID",
+      "description": "Names are labels, not keys. The winner must be selected by ID even when another candidate has the same display name.",
+      "testCriteria": "The visual should tally by ID and join only the winning ID to its name.",
+      "patterns": [
+        "key-not-label"
+      ],
+      "inputExample": "{\"candidate\":[{\"id\":1,\"name\":\"Ana\"},{\"id\":2,\"name\":\"Ana\"},{\"id\":3,\"name\":\"Bo\"}],\"vote\":[{\"id\":2},{\"id\":2},{\"id\":3}]}"
+    },
+    {
+      "id": "str-many-votes",
+      "title": "Large vote list is tallied before comparing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Vote counts",
+      "derivationTrace": "Strategy: finish every count before comparing candidates",
+      "description": "The winner is only known after the last vote is counted, so the visual should not declare a winner early.",
+      "testCriteria": "The visual should keep incrementing counts until all records are processed, then compare the completed totals.",
+      "patterns": [
+        "complete-then-compare"
+      ],
+      "inputExample": "{\"candidate\":[{\"id\":4,\"name\":\"Cy\"},{\"id\":7,\"name\":\"Di\"}],\"vote\":[{\"id\":4},{\"id\":7},{\"id\":7},{\"id\":4},{\"id\":7}]}"
+    },
+    {
+      "id": "str-zero-vote-candidate",
+      "title": "A candidate without votes is never the winner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lookup",
+      "derivationTrace": "Strategy: candidates missing from the vote table have no count",
+      "description": "Candidate one has no vote rows, so it must not appear as a counted group in the comparison.",
+      "testCriteria": "The visual should show candidate one absent from the tally and candidate two selected by its ID.",
+      "patterns": [
+        "absent-group"
+      ],
+      "inputExample": "{\"candidate\":[{\"id\":1,\"name\":\"Ed\"},{\"id\":2,\"name\":\"Fi\"}],\"vote\":[{\"id\":2}]}"
+    }
+  ]
+}

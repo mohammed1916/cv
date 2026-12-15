@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1157",
+  "number": "1157",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count each query range directly",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Full length threshold",
+    "No majority",
+    "Subrange",
+    "Query order"
+  ],
+  "cases": [
+    {
+      "id": "req-full-threshold",
+      "title": "Threshold equals the range length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full length threshold",
+      "derivationTrace": "Requirement: the threshold may equal the length of the range, which requires every value to match",
+      "inputExample": "{\"arr\":[4,4,4],\"queries\":[[0,2,3]]}",
+      "description": "Three equal values with a threshold of three.",
+      "testCriteria": "The answer must be the repeated value.",
+      "patterns": [
+        "range-count",
+        "threshold-bounds"
+      ]
+    },
+    {
+      "id": "req-no-majority",
+      "title": "No value reaches the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No majority",
+      "derivationTrace": "Requirement: when no value reaches the threshold, the answer is -1",
+      "inputExample": "{\"arr\":[1,2,3,4],\"queries\":[[0,3,3]]}",
+      "description": "Four distinct values and a threshold of three. Nothing reaches it.",
+      "testCriteria": "The answer must be -1.",
+      "patterns": [
+        "range-count",
+        "sentinel-result"
+      ]
+    },
+    {
+      "id": "str-subrange",
+      "title": "Values outside the range are ignored",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subrange",
+      "derivationTrace": "Strategy: count only the positions between left and right, so a value dominant outside the range must not leak in",
+      "inputExample": "{\"arr\":[5,1,5,5,2,5],\"queries\":[[1,3,2]]}",
+      "description": "The range holds one, five and five, and five is outside its ends on both sides.",
+      "testCriteria": "The answer must come from the inner range, not the whole array.",
+      "patterns": [
+        "range-count",
+        "subrange-scope"
+      ]
+    },
+    {
+      "id": "req-query-order",
+      "title": "Answers follow the query order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Query order",
+      "derivationTrace": "Requirement: each answer is returned in the position of its query",
+      "inputExample": "{\"arr\":[0,9,9,0,0],\"queries\":[[1,2,2],[0,4,3]]}",
+      "description": "Two queries over one array, asked in a fixed order.",
+      "testCriteria": "The answers must appear in the same order as the queries.",
+      "patterns": [
+        "query-order",
+        "range-count"
+      ]
+    }
+  ]
+}

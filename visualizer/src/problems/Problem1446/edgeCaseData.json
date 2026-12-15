@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1446",
+  "number": "1446",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "One pass with running count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Run resets",
+    "Whole string",
+    "Longest mid"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a one-letter string has a run of length one",
+      "inputExample": "\"a\"",
+      "description": "The only run is the letter itself.",
+      "testCriteria": "The answer is one.",
+      "patterns": [
+        "run-length"
+      ]
+    },
+    {
+      "id": "str-run-resets",
+      "title": "A change of letter resets the run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run resets",
+      "derivationTrace": "Strategy: a mismatch starts a new run at count one",
+      "inputExample": "\"aabbbcc\"",
+      "description": "Each change of letter must reset the running count.",
+      "testCriteria": "The answer is the length of the longest single-letter block.",
+      "patterns": [
+        "run-length",
+        "running-count"
+      ]
+    },
+    {
+      "id": "req-whole-string",
+      "title": "Whole string is one run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole string",
+      "derivationTrace": "Requirement: every letter can be the same",
+      "inputExample": "\"zzzz\"",
+      "description": "The running count never resets.",
+      "testCriteria": "The answer equals the string length.",
+      "patterns": [
+        "run-length"
+      ]
+    },
+    {
+      "id": "str-longest-mid",
+      "title": "Longest run is in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Longest mid",
+      "derivationTrace": "Strategy: the best length must be kept when the longest run ends before the string does",
+      "inputExample": "\"abccccd\"",
+      "description": "The best run finishes before the last letter, so it must be remembered.",
+      "testCriteria": "The answer is the length of the middle run.",
+      "patterns": [
+        "run-length",
+        "running-count"
+      ]
+    }
+  ]
+}

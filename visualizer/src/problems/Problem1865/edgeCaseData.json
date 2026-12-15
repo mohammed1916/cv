@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1865",
+  "number": "1865",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Frequency map with complement counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Updates",
+    "Zero Sum"
+  ],
+  "cases": [
+    {
+      "id": "strat-multiplicity",
+      "title": "Repeated first values each contribute",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Sum over complements for every first-array index",
+      "inputExample": "[[1,1],[2,2,3],[[\"count\",4],[\"count\",3]]]",
+      "description": "Duplicate values in the first array are separate indices, so each must add its complement count.",
+      "testCriteria": "Each repeated first-array value must contribute its own complement count, so the answer scales with multiplicity.",
+      "patterns": [
+        "hash-map-count"
+      ]
+    },
+    {
+      "id": "strat-update-old-removed",
+      "title": "An update removes the old frequency",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Updates",
+      "derivationTrace": "Remove old occurrence, then insert updated value",
+      "inputExample": "[[5],[1,2],[[\"count\",6],[\"add\",0,4],[\"count\",6]]]",
+      "description": "After an add, the old value of that second-array index must leave the frequency map.",
+      "testCriteria": "The second count must reflect the new value only; stale frequencies from before the update must not contribute.",
+      "patterns": [
+        "hash-map-count",
+        "frequency-update"
+      ]
+    },
+    {
+      "id": "req-no-complement",
+      "title": "A target with no complement returns zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Sum",
+      "derivationTrace": "Requirement: zero when no complement exists",
+      "inputExample": "[[7],[1],[[\"count\",100]]]",
+      "description": "No pair can reach the requested total, so the count should be empty.",
+      "testCriteria": "The reported count must be zero, not a stale or default value.",
+      "patterns": [
+        "hash-map-count"
+      ]
+    }
+  ]
+}

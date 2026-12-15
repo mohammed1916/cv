@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2599",
+  "number": "2599",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Min-heap of removed negatives",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already nonnegative",
+    "Repeated dips",
+    "Earlier negative",
+    "Exact zero"
+  ],
+  "cases": [
+    {
+      "id": "req-positive",
+      "title": "Prefix sums never dip",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already nonnegative",
+      "derivationTrace": "Requirement: when every prefix is already nonnegative, no move is needed",
+      "inputExample": "{\"nums\":[4,1,2]}",
+      "description": "All values are positive, so the running sum never falls below zero.",
+      "testCriteria": "The move count must be zero.",
+      "patterns": [
+        "running-sum",
+        "min-heap-removal"
+      ]
+    },
+    {
+      "id": "strat-heap",
+      "title": "Most negative value is moved first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated dips",
+      "derivationTrace": "Strategy: each time the running sum dips, the most negative value read so far is moved to the end",
+      "inputExample": "{\"nums\":[-1,-9,-2,15]}",
+      "description": "Several dips happen in a row, each fixed by pulling out the most negative value seen so far.",
+      "testCriteria": "The count must match repeated heap removals.",
+      "patterns": [
+        "running-sum",
+        "min-heap-removal"
+      ]
+    },
+    {
+      "id": "req-earlier",
+      "title": "Earlier negative fixed later",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Earlier negative",
+      "derivationTrace": "Requirement: a negative value that appeared earlier can be moved after a later positive has arrived",
+      "inputExample": "{\"nums\":[3,-5,1,-2,6]}",
+      "description": "A large negative appears early, and the sum recovers only after later positives arrive.",
+      "testCriteria": "The solver must remember earlier negatives.",
+      "patterns": [
+        "running-sum",
+        "min-heap-removal"
+      ]
+    },
+    {
+      "id": "req-zero-sum",
+      "title": "Prefix sum lands exactly on zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact zero",
+      "derivationTrace": "Requirement: zero is allowed, so a dip is only a dip below zero",
+      "inputExample": "{\"nums\":[5,-5]}",
+      "description": "The running sum reaches exactly zero, which is not a violation.",
+      "testCriteria": "The move count must be zero.",
+      "patterns": [
+        "running-sum"
+      ]
+    }
+  ]
+}

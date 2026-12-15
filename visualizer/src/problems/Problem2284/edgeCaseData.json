@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2284",
+  "number": "2284",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash map of totals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single message",
+    "Tie break",
+    "Repeated sender"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One message",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single message",
+      "derivationTrace": "Requirement: there can be one message",
+      "inputExample": "{\"messages\":[\"hi\"],\"senders\":[\"Ann\"]}",
+      "description": "The only sender has the largest total.",
+      "testCriteria": "The answer is that sender.",
+      "patterns": [
+        "hash-map-totals"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Totals tie",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie break",
+      "derivationTrace": "Requirement: two senders can have the same total",
+      "inputExample": "{\"messages\":[\"a b\",\"c d\"],\"senders\":[\"Bob\",\"Amy\"]}",
+      "description": "The tie rule chooses between equal totals, so the names must be compared as strings.",
+      "testCriteria": "The answer follows the tie rule.",
+      "patterns": [
+        "hash-map-totals",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "One sender repeats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated sender",
+      "derivationTrace": "Strategy: add every message to the sender total before comparing",
+      "inputExample": "{\"messages\":[\"x y z\",\"w\",\"p q\"],\"senders\":[\"Cal\",\"Dee\",\"Cal\"]}",
+      "description": "Totals must be accumulated before choosing the largest, not compared message by message.",
+      "testCriteria": "The sender with the summed total is returned.",
+      "patterns": [
+        "hash-map-totals"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1679",
+  "number": "1679",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and move two pointers inward",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Half value",
+    "No pair",
+    "Sorted scan"
+  ],
+  "cases": [
+    {
+      "id": "req-half-value",
+      "title": "Value equal to half of k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Half value",
+      "derivationTrace": "When the two values are equal, each element can only pair with another copy of the same value",
+      "inputExample": "{\"nums\":[3,3,3,3],\"k\":6}",
+      "description": "Four copies of three can form pairs only among themselves, so the pointers must count copies rather than reuse one.",
+      "testCriteria": "The answer must be two pairs, each element used at most once.",
+      "patterns": [
+        "pair-count",
+        "half-value"
+      ]
+    },
+    {
+      "id": "req-no-pair",
+      "title": "No pair reaches the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No pair",
+      "derivationTrace": "When no two values total k, the answer is zero",
+      "inputExample": "{\"nums\":[1,2],\"k\":10}",
+      "description": "The only possible sum is three, so the pointers must move until they cross without a match.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "two-pointers",
+        "no-match"
+      ]
+    },
+    {
+      "id": "strat-sorted-pointers",
+      "title": "Pointers meet after sorting",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted scan",
+      "derivationTrace": "Sorting exposes the pairs, and the left and right pointers move toward the middle",
+      "inputExample": "{\"nums\":[9,1,8,2,7,3],\"k\":10}",
+      "description": "Unsorted input hides the pairs, so the answer depends on sorting first and then moving the pointers.",
+      "testCriteria": "The answer must count each matching pair once and move the pointer that cannot make progress.",
+      "patterns": [
+        "sort-two-pointers",
+        "pair-count"
+      ]
+    }
+  ]
+}

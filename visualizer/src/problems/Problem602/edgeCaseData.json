@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem602",
+  "number": "602",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Degree count from both endpoints",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Both endpoints",
+    "Single friendship",
+    "Unique winner"
+  ],
+  "cases": [
+    {
+      "id": "req-single-friendship",
+      "title": "One accepted request makes two friends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single friendship",
+      "derivationTrace": "Requirement: an accepted request is a friendship at both endpoints",
+      "description": "One row contributes one friendship to each of two people, so both have the same degree.",
+      "testCriteria": "The visual should count the link for both people. The output count must be one.",
+      "patterns": [
+        "two-endpoints"
+      ],
+      "inputExample": "{\"request_accepted\":[{\"requester_id\":1,\"accepter_id\":2,\"accept_date\":\"2020-01-01\"}]}"
+    },
+    {
+      "id": "str-both-endpoints",
+      "title": "Requester and accepter both count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both endpoints",
+      "derivationTrace": "Strategy: each row increments both endpoint counts",
+      "description": "Person three appears on both sides of different rows, and every appearance is a friendship.",
+      "testCriteria": "The visual should count appearances as requester and accepter for person three together.",
+      "patterns": [
+        "degree-per-endpoint"
+      ],
+      "inputExample": "{\"request_accepted\":[{\"requester_id\":3,\"accepter_id\":4,\"accept_date\":\"2020-02-01\"},{\"requester_id\":3,\"accepter_id\":5,\"accept_date\":\"2020-02-02\"},{\"requester_id\":6,\"accepter_id\":3,\"accept_date\":\"2020-02-03\"}]}"
+    },
+    {
+      "id": "str-accepter-side",
+      "title": "Winner appears only as accepter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unique winner",
+      "derivationTrace": "Strategy: the winner is chosen from total degree, regardless of role",
+      "description": "Person nine has the most links but only as the accepter; a role-specific count would miss this.",
+      "testCriteria": "The visual should select person nine from the combined degree.",
+      "patterns": [
+        "combined-degree"
+      ],
+      "inputExample": "{\"request_accepted\":[{\"requester_id\":1,\"accepter_id\":9,\"accept_date\":\"2020-03-01\"},{\"requester_id\":2,\"accepter_id\":9,\"accept_date\":\"2020-03-02\"},{\"requester_id\":2,\"accepter_id\":7,\"accept_date\":\"2020-03-03\"}]}"
+    }
+  ]
+}

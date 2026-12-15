@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1859",
+  "number": "1859",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Direct slot placement by trailing digit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Reversed Input",
+    "Single Word",
+    "Joined Output"
+  ],
+  "cases": [
+    {
+      "id": "strat-direct-place",
+      "title": "Trailing digit chooses the output slot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reversed Input",
+      "derivationTrace": "Digit minus one gives the array index",
+      "inputExample": "\"lamp3 red1 blue2\"",
+      "description": "The tokens arrive out of order, and each one names its own slot through its final digit.",
+      "testCriteria": "Each word must land in the slot named by its trailing digit, so the output order must not follow the input order.",
+      "patterns": [
+        "direct-placement"
+      ]
+    },
+    {
+      "id": "req-reversed-order",
+      "title": "Fully reversed tokens restore order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reversed Input",
+      "derivationTrace": "Requirement: placement independent of input position",
+      "inputExample": "\"c3 b2 a1\"",
+      "description": "Every token is in the opposite position from its slot, which tests that placement ignores arrival order.",
+      "testCriteria": "The output must read in digit order, with the trailing digit removed from every word.",
+      "patterns": [
+        "direct-placement"
+      ]
+    },
+    {
+      "id": "req-single-token",
+      "title": "One token keeps only its word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Word",
+      "derivationTrace": "Requirement: output is the stripped words joined by single spaces",
+      "inputExample": "\"hello1\"",
+      "description": "With one token there is one slot, and the digit must be stripped without adding separators.",
+      "testCriteria": "The result must be the bare word with no trailing digit and no extra spaces.",
+      "patterns": [
+        "direct-placement"
+      ]
+    }
+  ]
+}

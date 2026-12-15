@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2355",
+  "number": "2355",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack with dynamic programming",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero shelf",
+    "Single shelf",
+    "Stack pops",
+    "Equal heights"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-shelf",
+      "title": "A shelf with no books splits the shelves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero shelf",
+      "derivationTrace": "Requirement: a shelf can hold zero books, and a positive count cannot be taken from it",
+      "inputExample": "{\"books\":[4,0,5]}",
+      "description": "Original case: the empty shelf sits between two non-empty shelves.",
+      "testCriteria": "The solver must not take books across the empty shelf.",
+      "patterns": [
+        "monotonic-stack",
+        "range-break"
+      ]
+    },
+    {
+      "id": "req-single-shelf",
+      "title": "One shelf limits the count to its size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single shelf",
+      "derivationTrace": "Requirement: a single contiguous range is one shelf",
+      "inputExample": "{\"books\":[7]}",
+      "description": "Original case: the answer is the shelf itself.",
+      "testCriteria": "The solver must cap the count at the shelf size.",
+      "patterns": [
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "str-stack-pops",
+      "title": "A tall shelf after a short one is limited by the pops",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stack pops",
+      "derivationTrace": "Strategy: when a shelf is shorter than the stack top, earlier shelves are capped and popped",
+      "inputExample": "{\"books\":[5,6,2,9,7]}",
+      "description": "Original case: a short shelf in the middle caps the counts behind it.",
+      "testCriteria": "The solver must cap earlier shelves when a shorter one appears.",
+      "patterns": [
+        "monotonic-stack",
+        "dp-cap"
+      ]
+    },
+    {
+      "id": "str-equal",
+      "title": "Equal heights still need strictly increasing counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal heights",
+      "derivationTrace": "Strategy: equal neighbours force counts that climb by at least one each step",
+      "inputExample": "{\"books\":[4,4,4]}",
+      "description": "Original case: three shelves of the same height.",
+      "testCriteria": "The solver must not give equal counts to shelves of the same height.",
+      "patterns": [
+        "monotonic-stack",
+        "strict-increase"
+      ]
+    }
+  ]
+}

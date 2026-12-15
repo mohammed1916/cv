@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3987",
+  "number": "3987",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Buy on demand with escalating price",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact fit",
+    "Single demand",
+    "Multiple refills",
+    "Refill boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-exact",
+      "title": "Demand exactly covered",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact fit",
+      "derivationTrace": "Requirement: a demand equal to the free units needs no purchase",
+      "inputExample": "{\"demands\":[3],\"k\":3}",
+      "description": "The free units cover the demand exactly.",
+      "testCriteria": "Solver must return zero cost.",
+      "patterns": [
+        "greedy-buy-on-demand"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One large demand",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single demand",
+      "derivationTrace": "Requirement: one demand can need several refills",
+      "inputExample": "{\"demands\":[10],\"k\":3}",
+      "description": "Each refill is more expensive than the last.",
+      "testCriteria": "Solver must add escalating refill prices.",
+      "patterns": [
+        "greedy-buy-on-demand",
+        "escalating-cost"
+      ]
+    },
+    {
+      "id": "main-multi",
+      "title": "Several refills",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple refills",
+      "derivationTrace": "Strategy: buy only when a demand cannot be covered, then keep the leftover",
+      "inputExample": "{\"demands\":[2,2,2],\"k\":3}",
+      "description": "A single purchase covers the later demands.",
+      "testCriteria": "Check the solver buys once at the right time.",
+      "patterns": [
+        "greedy-buy-on-demand"
+      ]
+    },
+    {
+      "id": "req-boundary",
+      "title": "Refill equals demand",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Refill boundary",
+      "derivationTrace": "Requirement: a refill can exactly cover the shortfall",
+      "inputExample": "{\"demands\":[4,4],\"k\":4}",
+      "description": "The second demand needs one refill, which is exactly enough.",
+      "testCriteria": "Solver must not buy an extra refill.",
+      "patterns": [
+        "greedy-buy-on-demand",
+        "escalating-cost"
+      ]
+    }
+  ]
+}

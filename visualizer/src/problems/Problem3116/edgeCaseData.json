@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3116",
+  "number": "3116",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the answer with inclusion-exclusion",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single coin",
+    "Shared factor",
+    "Edge k",
+    "Large lcm"
+  ],
+  "cases": [
+    {
+      "id": "req-single-coin",
+      "title": "One denomination",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single coin",
+      "derivationTrace": "Requirement: with one coin, the amounts are its multiples",
+      "inputExample": "{\"coins\":[3],\"k\":4}",
+      "description": "Only multiples of one denomination are possible, so the k-th amount is simply k times that coin.",
+      "testCriteria": "The answer must be the k-th multiple.",
+      "patterns": [
+        "binary-search-answer",
+        "inclusion-exclusion"
+      ]
+    },
+    {
+      "id": "req-shared",
+      "title": "Coins share a factor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared factor",
+      "derivationTrace": "Requirement: overlapping multiples must be counted once",
+      "inputExample": "{\"coins\":[4,6],\"k\":5}",
+      "description": "Multiples of both coins overlap at their lcm, so naive counting over-counts.",
+      "testCriteria": "The solver must subtract the overlap using the lcm.",
+      "patterns": [
+        "binary-search-answer",
+        "inclusion-exclusion",
+        "lcm-overlap"
+      ]
+    },
+    {
+      "id": "req-k-one",
+      "title": "k equals one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge k",
+      "derivationTrace": "Requirement: k can be one, so the smallest coin is the answer",
+      "inputExample": "{\"coins\":[7,5,9],\"k\":1}",
+      "description": "The smallest possible positive amount is the smallest denomination.",
+      "testCriteria": "The answer must be the smallest coin.",
+      "patterns": [
+        "binary-search-answer",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "str-bsearch",
+      "title": "Search the smallest amount with enough distinct multiples",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large lcm",
+      "derivationTrace": "Strategy: the count of distinct multiples up to a candidate is monotonic, so binary search finds the first candidate that reaches k",
+      "inputExample": "{\"coins\":[2,3,5],\"k\":12}",
+      "description": "The counting function never decreases as the candidate grows, which makes a search valid.",
+      "testCriteria": "The trace must show the candidate range narrowing with the count at each step.",
+      "patterns": [
+        "binary-search-answer",
+        "inclusion-exclusion"
+      ]
+    }
+  ]
+}

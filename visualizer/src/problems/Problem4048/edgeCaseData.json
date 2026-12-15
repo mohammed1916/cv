@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4048",
+  "number": "4048",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Position groups and gap check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Three",
+    "Gaps",
+    "Repeats",
+    "Length"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "Three equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Three",
+      "derivationTrace": "Requirement: at least three values are given",
+      "inputExample": "[5,5,5]",
+      "description": "Exactly three hits is the smallest meaningful count for the gap check.",
+      "testCriteria": "Shows the three positions and their gaps.",
+      "patterns": [
+        "position-groups",
+        "exact-count"
+      ]
+    },
+    {
+      "id": "req-unequal-gaps",
+      "title": "Three hits with unequal gaps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gaps",
+      "derivationTrace": "Requirement: the two gaps must match exactly",
+      "inputExample": "[2,2,9,2]",
+      "description": "Value 2 is hit three times with gaps that differ by one.",
+      "testCriteria": "Gap check rejects the value.",
+      "patterns": [
+        "position-groups",
+        "gap-check"
+      ]
+    },
+    {
+      "id": "req-two-hits",
+      "title": "Values with two hits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: only values with exactly three hits count",
+      "inputExample": "[4,6,4,6,9]",
+      "description": "Values 4 and 6 are hit twice and must not be counted.",
+      "testCriteria": "Two-hit values are excluded from the count.",
+      "patterns": [
+        "position-groups",
+        "exact-count"
+      ]
+    },
+    {
+      "id": "strat-four-hits",
+      "title": "Four hits is not three",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the count is exact, so a value with four hits must not be treated as three",
+      "inputExample": "[1,1,1,1,1]",
+      "description": "Four or more hits do not match the exactly-three rule even though they contain equal gaps.",
+      "testCriteria": "The four-hit value is excluded.",
+      "patterns": [
+        "position-groups",
+        "exact-count"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2816",
+  "number": "2816",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reverse-digit doubling with carry",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Carry",
+    "Zero",
+    "Length"
+  ],
+  "cases": [
+    {
+      "id": "req-all-nines",
+      "title": "Carry through every digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Carry",
+      "derivationTrace": "Requirement: digits up to nine can produce a carry at every position",
+      "inputExample": "{\"head\":[9,9,9,9]}",
+      "description": "Doubling 9999 pushes a carry through every node and adds a new leading digit.",
+      "testCriteria": "Solver should show each carry and end with the extra leading digit.",
+      "patterns": [
+        "carry-chain",
+        "extra-digit"
+      ]
+    },
+    {
+      "id": "req-single-zero",
+      "title": "The single digit zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: a single zero node is allowed as a special number",
+      "inputExample": "{\"head\":[0]}",
+      "description": "Doubling zero gives zero, so no carry is created.",
+      "testCriteria": "Solver should return a single digit zero.",
+      "patterns": [
+        "base-case",
+        "zero"
+      ]
+    },
+    {
+      "id": "strat-inner-zeros",
+      "title": "Zeros in the middle keep their place",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: reversing the output must keep inner zeros in place",
+      "inputExample": "{\"head\":[1,8,0,0]}",
+      "description": "Inner zeros double to zero but still occupy positions in the list, so the reversal step must keep them.",
+      "testCriteria": "Solver should keep inner zeros and read the digits back in order.",
+      "patterns": [
+        "reverse-digits",
+        "zero-digit"
+      ]
+    }
+  ]
+}

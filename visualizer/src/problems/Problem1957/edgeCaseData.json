@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1957",
+  "number": "1957",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy keep-two scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No change",
+    "Boundary run",
+    "Long runs",
+    "Run resets"
+  ],
+  "cases": [
+    {
+      "id": "req-already-fancy",
+      "title": "String is already fancy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No change",
+      "derivationTrace": "Requirement: when no run exceeds two, nothing is deleted",
+      "inputExample": "ab",
+      "description": "The string has no triple.",
+      "testCriteria": "Solver must return the same string.",
+      "patterns": [
+        "greedy-choice",
+        "no-op"
+      ]
+    },
+    {
+      "id": "req-boundary-run",
+      "title": "Run of exactly three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary run",
+      "derivationTrace": "Requirement: a run of three must lose one character",
+      "inputExample": "aaa",
+      "description": "The smallest violating run.",
+      "testCriteria": "Solver must keep two and drop one.",
+      "patterns": [
+        "greedy-choice",
+        "run-length"
+      ]
+    },
+    {
+      "id": "req-long-runs",
+      "title": "Several long runs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long runs",
+      "derivationTrace": "Requirement: every run is trimmed to two, independently of the others",
+      "inputExample": "aaaaabbc",
+      "description": "Two runs exceed the limit with different lengths.",
+      "testCriteria": "Solver must keep two from each run.",
+      "patterns": [
+        "greedy-choice",
+        "run-length"
+      ]
+    },
+    {
+      "id": "strat-run-reset",
+      "title": "Runs reset after a different letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run resets",
+      "derivationTrace": "Strategy: the scan counter must reset when the letter changes, so a short run after a long one is kept",
+      "inputExample": "aabbaab",
+      "description": "Runs of two are interleaved with single letters, so the counter must reset.",
+      "testCriteria": "Solver must keep runs of two intact.",
+      "patterns": [
+        "greedy-choice",
+        "run-counter"
+      ]
+    }
+  ]
+}

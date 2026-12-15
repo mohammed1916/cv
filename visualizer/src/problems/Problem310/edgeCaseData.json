@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem310",
+  "number": "310",
+  "approaches": [
+    { "id": "leaf-peeling", "name": "Leaf peeling", "isMain": true },
+    { "id": "bfs-from-each-node", "name": "BFS from every node", "isMain": false }
+  ],
+  "tags": ["Single Node", "Two Nodes", "Star", "Path", "Edge Order"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A lone node is its own centre",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: n can be 1, which means zero edges",
+      "inputExample": "{\"n\": 1, \"edges\": []}",
+      "description": "The only node is the root, and its height is zero.",
+      "testCriteria": "The answer contains node 0 and nothing else.",
+      "patterns": ["tree-centre"]
+    },
+    {
+      "id": "req-two-nodes",
+      "title": "Two nodes are both centres",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Nodes",
+      "derivationTrace": "Requirement: a tree with two nodes has one edge, and each end is a valid root",
+      "inputExample": "{\"n\": 2, \"edges\": [[0, 1]]}",
+      "description": "Either endpoint gives the same height, so both must be reported.",
+      "testCriteria": "The answer contains both nodes 0 and 1.",
+      "patterns": ["leaf-peeling", "tree-centre"]
+    },
+    {
+      "id": "strat-star-centre",
+      "title": "A star has one centre",
+      "origin": "strategy",
+      "approach": "leaf-peeling",
+      "tag": "Star",
+      "derivationTrace": "Strategy: peeling removes every leaf in the first layer, leaving only the hub",
+      "inputExample": "{\"n\": 5, \"edges\": [[0, 1], [0, 2], [0, 3], [0, 4]]}",
+      "description": "All outer nodes are leaves, so one layer removal leaves only the hub node.",
+      "testCriteria": "The answer is only the hub node, and the trace shows the leaf layer removed in a single step.",
+      "patterns": ["leaf-peeling", "tree-centre"]
+    },
+    {
+      "id": "strat-even-path-two-centres",
+      "title": "An even path has two middle nodes",
+      "origin": "strategy",
+      "approach": "leaf-peeling",
+      "tag": "Path",
+      "derivationTrace": "Strategy: peeling stops with two nodes left when the path has an even count of nodes",
+      "inputExample": "{\"n\": 6, \"edges\": [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]]}",
+      "description": "The two middle nodes of a six-node path both minimise height, so the loop must stop at two remaining nodes instead of one.",
+      "testCriteria": "The answer contains the two middle nodes, and the trace stops when two nodes remain.",
+      "patterns": ["leaf-peeling", "tree-centre"]
+    },
+    {
+      "id": "strat-bfs-unordered-edges",
+      "title": "Edges given in reverse order still form a path",
+      "origin": "strategy",
+      "approach": "bfs-from-each-node",
+      "tag": "Edge Order",
+      "derivationTrace": "Strategy: the BFS baseline measures from every root, so edge direction must not change distances",
+      "inputExample": "{\"n\": 4, \"edges\": [[1, 0], [1, 2], [3, 2]]}",
+      "description": "The same path is written with some edges reversed. A baseline that builds undirected adjacency lists should give the same centres as the peeling method.",
+      "testCriteria": "The answer contains nodes 1 and 2, matching the leaf-peeling answer for the same tree.",
+      "patterns": ["bfs-every-root", "tree-centre"]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3221",
+  "number": "3221",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Upper hull with binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Two",
+    "Hull pops",
+    "Ties",
+    "Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One element array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the array can have length one, so the score is the starting value",
+      "inputExample": "[5]",
+      "description": "No hop is made, so the hull holds only the starting line.",
+      "testCriteria": "The result should be zero with no query frames.",
+      "patterns": [
+        "convex-hull-trick"
+      ]
+    },
+    {
+      "id": "req-two-elements",
+      "title": "Two elements",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two",
+      "derivationTrace": "Requirement: the smallest hop query uses one earlier line",
+      "inputExample": "[3,1]",
+      "description": "The only candidate is the starting index, so the query is a single line.",
+      "testCriteria": "The first query should use the line from index zero.",
+      "patterns": [
+        "convex-hull-trick",
+        "line-query"
+      ]
+    },
+    {
+      "id": "str-hull-pops",
+      "title": "Later line removes earlier ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Hull pops",
+      "derivationTrace": "Strategy: a new line can make earlier hull lines useless",
+      "inputExample": "[4,1,9,2,7]",
+      "description": "The newest line dominates some earlier lines, so the upper hull must drop them.",
+      "testCriteria": "The hull should remove a line when the usefulness test fails and the answer should follow the hull.",
+      "patterns": [
+        "convex-hull-trick",
+        "monotone-slopes"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Repeated landing values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal values produce equal query points",
+      "inputExample": "[2,2,2,2]",
+      "description": "Repeated query values make the binary search comparison tie.",
+      "testCriteria": "The binary search should settle on a consistent line for each equal value.",
+      "patterns": [
+        "convex-hull-trick",
+        "binary-search-hull"
+      ]
+    },
+    {
+      "id": "req-zero-values",
+      "title": "Zero landing values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: a zero value is a legal query point",
+      "inputExample": "[0,0,0]",
+      "description": "Zero makes the multiplication terms vanish, so the answer depends only on index terms.",
+      "testCriteria": "The result should be the sum from index terms only.",
+      "patterns": [
+        "convex-hull-trick"
+      ]
+    }
+  ]
+}

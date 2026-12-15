@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1505",
+  "number": "1505",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy smallest reachable digit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero budget",
+    "Ample budget",
+    "Leading zeros",
+    "Already smallest"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "No swaps allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero budget",
+      "derivationTrace": "Requirement: k can be 0, so the number cannot change",
+      "inputExample": "{\"num\":\"0000\",\"k\":0}",
+      "description": "The budget is exhausted before any move.",
+      "testCriteria": "Returns the input unchanged.",
+      "patterns": [
+        "greedy-smallest-digit",
+        "zero-budget"
+      ]
+    },
+    {
+      "id": "str-single",
+      "title": "One swap moves a small digit forward",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading zeros",
+      "derivationTrace": "The smallest reachable digit within one swap is brought to the front, which can create a leading zero",
+      "inputExample": "{\"num\":\"9531\",\"k\":1}",
+      "description": "One adjacent swap can only bring the 5 forward from position 1 to position 0.",
+      "testCriteria": "Returns the string after the greedy choice, which may begin with a zero if one is reachable.",
+      "patterns": [
+        "greedy-smallest-digit",
+        "adjacent-swap"
+      ]
+    },
+    {
+      "id": "str-mid",
+      "title": "Budget runs out mid-number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero budget",
+      "derivationTrace": "The greedy step cannot always reach the smallest digit, so the later positions remain partly unsorted",
+      "inputExample": "{\"num\":\"3142\",\"k\":2}",
+      "description": "A budget of two can move the 1 forward but not the rest.",
+      "testCriteria": "Returns a string that is smaller than the input but not fully sorted.",
+      "patterns": [
+        "greedy-smallest-digit",
+        "budget-limited"
+      ]
+    },
+    {
+      "id": "str-ample",
+      "title": "Budget larger than needed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ample budget",
+      "derivationTrace": "When the budget covers every needed move, the result is the smallest arrangement",
+      "inputExample": "{\"num\":\"81\",\"k\":5}",
+      "description": "One swap is enough to reverse the two digits.",
+      "testCriteria": "Returns the smaller two-digit arrangement.",
+      "patterns": [
+        "greedy-smallest-digit",
+        "ample-budget"
+      ]
+    }
+  ]
+}

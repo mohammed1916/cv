@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1763",
+  "number": "1763",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Expand candidates and check letter pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "String",
+    "Enumeration"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No uppercase counterparts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Enumeration",
+      "derivationTrace": "Requirement: a string with no paired letters has no nice substring",
+      "inputExample": "\"abc\"",
+      "description": "No letter has its counterpart present.",
+      "testCriteria": "The result must be the empty string.",
+      "patterns": "substring-check"
+    },
+    {
+      "id": "req-entire",
+      "title": "Entire string is nice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Enumeration",
+      "derivationTrace": "Requirement: a string where every letter has both cases is itself the answer",
+      "inputExample": "\"aAbB\"",
+      "description": "The whole string is valid.",
+      "testCriteria": "The result must be the full string.",
+      "patterns": "substring-check"
+    },
+    {
+      "id": "strat-tie",
+      "title": "Equal best lengths keep the earlier start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Enumeration",
+      "derivationTrace": "Strategy: replace the best only on strict improvement",
+      "inputExample": "\"AbcabCBAb\"",
+      "description": "Two candidates may tie in length; the earlier one must win.",
+      "testCriteria": "The visual must show the earlier start being retained.",
+      "patterns": "longest-valid-window"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3265",
+  "number": "3265",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Each number mapped to its one-swap reachable forms",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No pairs",
+    "One swap",
+    "Identical values",
+    "Digit multiset"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "Two numbers with no match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No pairs",
+      "derivationTrace": "Requirement: with only two numbers, a pair is either valid or not",
+      "inputExample": "{\"nums\":[1,2]}",
+      "description": "The minimum input size, with no swap that makes them equal.",
+      "testCriteria": "The trace should show the pair being checked and rejected.",
+      "patterns": [
+        "pair-enumeration",
+        "one-swap-reach"
+      ]
+    },
+    {
+      "id": "str-one-swap",
+      "title": "One swap makes a match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One swap",
+      "derivationTrace": "Strategy: a single swap of two digits in 123 gives 213, so those two numbers pair",
+      "inputExample": "{\"nums\":[123,213,321]}",
+      "description": "Several pairs can match after one swap, so the trace must show which swap joins them.",
+      "testCriteria": "The trace should show the swapped digits for each matched pair.",
+      "patterns": [
+        "pair-enumeration",
+        "one-swap-reach"
+      ]
+    },
+    {
+      "id": "str-same",
+      "title": "Identical values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Identical values",
+      "derivationTrace": "Strategy: identical numbers match with zero swaps",
+      "inputExample": "{\"nums\":[55,55,505]}",
+      "description": "Zero swaps is a valid case, so the trace must include it.",
+      "testCriteria": "The trace should show a match with no swap needed.",
+      "patterns": [
+        "pair-enumeration",
+        "zero-swap"
+      ]
+    },
+    {
+      "id": "req-multiset",
+      "title": "Different digit multisets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digit multiset",
+      "derivationTrace": "Requirement: numbers with different digits can never match after swaps",
+      "inputExample": "{\"nums\":[1123,1224]}",
+      "description": "Swaps keep the same digits, so a different multiset cannot match.",
+      "testCriteria": "The trace should reject the pair without enumerating every swap.",
+      "patterns": [
+        "pair-enumeration",
+        "digit-multiset"
+      ]
+    }
+  ]
+}

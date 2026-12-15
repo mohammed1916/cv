@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3271",
+  "number": "3271",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Block sums modulo 26",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Block",
+    "Wrap Around",
+    "Maximum Block"
+  ],
+  "cases": [
+    {
+      "id": "req-single-block",
+      "title": "One block covers the whole string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Block",
+      "derivationTrace": "Requirement: k can equal the string length only when the length is a multiple of k, so one block is possible",
+      "inputExample": "{\"s\":\"abc\",\"k\":3}",
+      "description": "The whole string is a single block, so there is one hash letter to build.",
+      "testCriteria": "The visual must show one block summed and mapped to one letter.",
+      "patterns": [
+        "block-partition",
+        "modular-sum"
+      ]
+    },
+    {
+      "id": "strat-wrap",
+      "title": "Sums that pass 26 wrap around",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap Around",
+      "derivationTrace": "Strategy: the modulo step is the only place the letter changes, so a block sum above 25 must wrap",
+      "inputExample": "{\"s\":\"zzzzaa\",\"k\":2}",
+      "description": "Blocks of z have large sums, so the modulo wrap-around is visible.",
+      "testCriteria": "The visual must show the modulo step for each block, including the wrap.",
+      "patterns": [
+        "block-partition",
+        "modular-sum"
+      ]
+    },
+    {
+      "id": "strat-long-blocks",
+      "title": "Longest allowed blocks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Maximum Block",
+      "derivationTrace": "Strategy: the block size limits the sum, so the largest block size tests the summing loop",
+      "inputExample": "{\"s\":\"abcdefghijklmnopqrstuvwx\",\"k\":6}",
+      "description": "Long blocks show many additions before one letter is chosen.",
+      "testCriteria": "The solver must show each block summed in full before its letter is appended.",
+      "patterns": [
+        "block-partition",
+        "modular-sum"
+      ]
+    }
+  ]
+}

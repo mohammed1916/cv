@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2977",
+  "number": "2977",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Floyd-Warshall on unique strings plus prefix DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identity Pieces",
+    "Whole Rule",
+    "Split Pieces",
+    "Unreachable Piece"
+  ],
+  "cases": [
+    {
+      "id": "req-identity",
+      "title": "Equal pieces need no cost",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identity Pieces",
+      "derivationTrace": "Requirement: equal source and target pieces must cost zero even when a rule exists.",
+      "inputExample": "{\"source\":\"abab\",\"target\":\"abab\",\"original\":[\"ab\"],\"changed\":[\"ba\"],\"cost\":[3]}",
+      "description": "Source and target match, so every piece has zero cost and the rule is never needed.",
+      "testCriteria": "The result must be zero, with the piece cost for equal pieces used rather than a rule.",
+      "patterns": [
+        "identity-cost",
+        "prefix-dp"
+      ]
+    },
+    {
+      "id": "req-whole",
+      "title": "One rule covers the whole string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole Rule",
+      "derivationTrace": "Requirement: a single piece can span the whole string, so the DP must reach the end in one step.",
+      "inputExample": "{\"source\":\"cab\",\"target\":\"bca\",\"original\":[\"cab\"],\"changed\":[\"bca\"],\"cost\":[7]}",
+      "description": "The best plan converts the entire string in one piece using a single rule.",
+      "testCriteria": "The prefix DP must allow the whole string as one piece.",
+      "patterns": [
+        "prefix-dp",
+        "whole-piece"
+      ]
+    },
+    {
+      "id": "str-split",
+      "title": "Cut the string into two pieces",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split Pieces",
+      "derivationTrace": "Strategy: the DP chooses cut points, and splitting avoids paying for an unchanged tail.",
+      "inputExample": "{\"source\":\"abc\",\"target\":\"bac\",\"original\":[\"ab\"],\"changed\":[\"ba\"],\"cost\":[2]}",
+      "description": "Only the first two letters change, so the DP must cut before the last letter and pay for the first piece alone.",
+      "testCriteria": "The DP must consider a cut between positions and add the cost of the prefix piece.",
+      "patterns": [
+        "prefix-dp",
+        "piece-cut"
+      ]
+    },
+    {
+      "id": "str-unreachable",
+      "title": "A changed piece has no path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unreachable Piece",
+      "derivationTrace": "Strategy: one impossible piece makes every cut through it unreachable, so the sentinel must propagate.",
+      "inputExample": "{\"source\":\"ab\",\"target\":\"ac\",\"original\":[\"a\"],\"changed\":[\"b\"],\"cost\":[1]}",
+      "description": "The second piece must change from b to c, and no rule or chain gives that.",
+      "testCriteria": "The whole result must be the unreachable sentinel, even though another piece is cheap.",
+      "patterns": [
+        "prefix-dp",
+        "no-solution"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem24",
+  "number": "24",
+  "approaches": [
+    { "id": "main", "name": "Dummy head with pair relinking", "isMain": true }
+  ],
+  "tags": ["Empty list", "Single node", "Odd count", "Pairs"],
+  "cases": [
+    {
+      "id": "req-empty-list",
+      "title": "An empty list has no pair to swap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty list",
+      "derivationTrace": "Requirement: the list may have zero nodes",
+      "inputExample": "[]",
+      "description": "There is no node to start a pair, so the head stays empty.",
+      "testCriteria": "The visual returns the empty list without relinking anything.",
+      "patterns": ["pair-relink", "dummy-head"]
+    },
+    {
+      "id": "req-single-node",
+      "title": "A lone node has no partner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the list may contain one node, which cannot form a pair",
+      "inputExample": "[7]",
+      "description": "The only node stays in place because there is no second node to swap with.",
+      "testCriteria": "The trace checks for a second node, finds none, and leaves the head unchanged.",
+      "patterns": ["pair-relink", "boundary-check"]
+    },
+    {
+      "id": "strategy-odd-count",
+      "title": "The final node is left alone",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd count",
+      "derivationTrace": "Strategy: pairs are taken two nodes at a time, so an odd count leaves one node unpaired",
+      "inputExample": "[9,4,6]",
+      "description": "The first two nodes swap, and the last node has no partner to its right.",
+      "testCriteria": "The pair at the front is swapped and the unpaired final node keeps its place at the end.",
+      "patterns": ["pair-relink", "boundary-check"]
+    },
+    {
+      "id": "strategy-values-stay",
+      "title": "Only next links change",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs",
+      "derivationTrace": "Strategy: the swap must move the nodes themselves, never copy values between them",
+      "inputExample": "[0,100,50,25]",
+      "description": "Two pairs are swapped, and each value should stay attached to its own node.",
+      "testCriteria": "Each value is still reached from its original node, and the trace shows pointer changes rather than value changes.",
+      "patterns": ["pair-relink", "three-pointer-swap"]
+    }
+  ]
+}

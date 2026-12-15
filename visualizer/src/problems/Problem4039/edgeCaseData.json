@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4039",
+  "number": "4039",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Decode then modular exponent by squaring",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Decode",
+    "Modulo",
+    "Leading",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-width-one",
+      "title": "Width digit of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Decode",
+      "derivationTrace": "Requirement: the last digit is the width of x, and x and y are the two parts before it",
+      "inputExample": "[23451]",
+      "description": "The width digit splits the body into a single-digit base and a three-digit exponent.",
+      "testCriteria": "Decode shows x and y and the split by width.",
+      "patterns": [
+        "decode-split",
+        "modular-power"
+      ]
+    },
+    {
+      "id": "req-large-exponent",
+      "title": "Largest exponent in range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: y may be just below one billion",
+      "inputExample": "[99999999991]",
+      "description": "A nine-digit exponent forces the repeated squaring loop to run many times.",
+      "testCriteria": "Modular power uses repeated squaring and stays within the modulus.",
+      "patterns": [
+        "decode-split",
+        "modular-power"
+      ]
+    },
+    {
+      "id": "req-inner-zero",
+      "title": "Zero inside x is allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading",
+      "derivationTrace": "Requirement: only the first digit of x and y may not be zero",
+      "inputExample": "[1000124]",
+      "description": "The base has zeros after the first digit, which is allowed, and the width is four.",
+      "testCriteria": "Decode keeps the interior zeros in x.",
+      "patterns": [
+        "decode-split"
+      ]
+    },
+    {
+      "id": "strat-mixed-widths",
+      "title": "Mixed widths in one array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo",
+      "derivationTrace": "Strategy: decode each element independently, then sum the modular powers",
+      "inputExample": "[23451,1000124,99999999991]",
+      "description": "Each element has its own width, so the splits differ, and the big exponent must not overflow the sum.",
+      "testCriteria": "Each element decodes with its own split and the running sum is reduced modulo the prime.",
+      "patterns": [
+        "decode-split",
+        "modular-power",
+        "running-sum"
+      ]
+    }
+  ]
+}

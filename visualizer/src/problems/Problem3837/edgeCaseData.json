@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3837",
+  "number": "3837",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sweep right to left with delayed tally",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Delay Zero",
+    "Empty Region",
+    "Repeats",
+    "Delay Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-k",
+      "title": "Smallest delay",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Delay Zero",
+      "derivationTrace": "Requirement: k can be zero, so the delayed region starts right after the index",
+      "inputExample": "{\"nums\":[2,2,3],\"k\":0}",
+      "description": "The first index of a pair is the one that enters the tally, so k zero must not skip the immediate neighbour.",
+      "testCriteria": "Each index counts only values from the position right after it.",
+      "patterns": [
+        "sweep-delayed",
+        "delayed-tally"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Delay longer than the array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Region",
+      "derivationTrace": "Requirement: k can exceed n minus one, so no index has a delayed region",
+      "inputExample": "{\"nums\":[1,1,1],\"k\":5}",
+      "description": "The region is always empty, so every count is zero.",
+      "testCriteria": "The output is all zeros.",
+      "patterns": [
+        "sweep-delayed",
+        "empty-region"
+      ]
+    },
+    {
+      "id": "main-repeats",
+      "title": "Repeats in a long run of equal values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the tally grows as the sweep moves left, so repeated values accumulate",
+      "inputExample": "{\"nums\":[7,7,7,7],\"k\":1}",
+      "description": "Each index sees the equal values that lie far enough right.",
+      "testCriteria": "Counts should decrease toward the right side of the array.",
+      "patterns": [
+        "sweep-delayed",
+        "delayed-tally"
+      ]
+    },
+    {
+      "id": "req-boundary",
+      "title": "Two elements with the delay at the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Delay Boundary",
+      "derivationTrace": "Requirement: the last index can be exactly on the boundary of the delayed region",
+      "inputExample": "{\"nums\":[-3,4],\"k\":1}",
+      "description": "Index zero reaches index two, which is outside the array, so its count is zero.",
+      "testCriteria": "The boundary check j less than n must stop the tally from reading past the end.",
+      "patterns": [
+        "sweep-delayed",
+        "boundary-length"
+      ]
+    }
+  ]
+}

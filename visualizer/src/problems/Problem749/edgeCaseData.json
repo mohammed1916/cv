@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem749",
+  "number": "749",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Wall off the most threatening region",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Regions",
+    "Ties",
+    "Contained",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "req-single-region",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Regions",
+      "derivationTrace": "Requirement: every infected region must be walled off eventually, so a lone region still needs a count",
+      "inputExample": "[[0,1,0,0],[0,0,0,0]]",
+      "description": "One infected region with healthy space around it; the answer is its perimeter walls.",
+      "testCriteria": "The returned wall count matches the enclosure of the single region and the grid is treated as finished afterwards.",
+      "patterns": [
+        "flood-fill",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-no-threat",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the loop must stop when no healthy cell is threatened",
+      "inputExample": "[[1,1],[1,1]]",
+      "description": "Every cell is infected and nothing healthy is adjacent, so no walls are needed.",
+      "testCriteria": "The solver returns 0 without changing the grid.",
+      "patterns": [
+        "flood-fill",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "str-main-worst",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Regions",
+      "derivationTrace": "Strategy: the region that threatens the most healthy cells is walled first",
+      "inputExample": "[[0,1,0,1,0],[0,0,0,0,0],[0,1,0,0,0]]",
+      "description": "Two infected regions compete for the same healthy cells; the one with more threatened cells must be chosen.",
+      "testCriteria": "The total walls reflect choosing the larger-threat region on the first day, then letting the other spread.",
+      "patterns": [
+        "greedy-choice",
+        "flood-fill"
+      ]
+    },
+    {
+      "id": "str-main-contained",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Contained",
+      "derivationTrace": "Strategy: a contained region stops spreading, so its cells never threaten anything again",
+      "inputExample": "[[1,0,1],[0,0,0],[1,0,0]]",
+      "description": "After one region is walled, the healthy cells it would have reached must not be infected by it later.",
+      "testCriteria": "The contained region's cells are not counted as threats on later days.",
+      "patterns": [
+        "greedy-choice",
+        "state-marking"
+      ]
+    }
+  ]
+}

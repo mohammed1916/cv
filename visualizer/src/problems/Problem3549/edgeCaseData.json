@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3549",
+  "number": "3549",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairwise convolution accumulation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Length",
+    "Signs",
+    "Collision"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "A zero coefficient still takes a slot",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: coefficients range over -9 to 9, so zero is a legal term",
+      "inputExample": "{\"a\":[0],\"b\":[4,0,-3]}",
+      "description": "A zero term adds nothing, yet the output length still follows the two input lengths.",
+      "testCriteria": "Every degree of the output is present, including those that stay zero.",
+      "patterns": [
+        "zero-coefficient",
+        "length-rule"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Two single-term lists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: each list may hold one coefficient",
+      "inputExample": "{\"a\":[7],\"b\":[-2]}",
+      "description": "The product of two constants is a one-entry list.",
+      "testCriteria": "The result has exactly one coefficient, from degree zero.",
+      "patterns": [
+        "length-rule",
+        "constant-product"
+      ]
+    },
+    {
+      "id": "req-signs",
+      "title": "Negative coefficients can cancel",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Signs",
+      "derivationTrace": "Requirement: coefficients may be negative",
+      "inputExample": "{\"a\":[-9,9],\"b\":[-1,-1,9]}",
+      "description": "Contributions of opposite sign landing on one degree must net out correctly.",
+      "testCriteria": "Each degree equals the signed sum of all pairs that land there.",
+      "patterns": [
+        "sign-cancellation",
+        "accumulate-by-degree"
+      ]
+    },
+    {
+      "id": "str-collide",
+      "title": "Several pairs land on one degree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Collision",
+      "derivationTrace": "Strategy: the i + j bucket collects every pair with the same sum",
+      "inputExample": "{\"a\":[1,1],\"b\":[1,1]}",
+      "description": "Four pairs share only two degrees, so the middle degree must sum two contributions.",
+      "testCriteria": "The middle degree reflects both contributions instead of overwriting one.",
+      "patterns": [
+        "accumulate-by-degree",
+        "convolution"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1309",
+  "number": "1309",
+  "approaches": [
+    { "id": "main", "name": "Scan from the right", "isMain": true },
+    { "id": "lookahead", "name": "Forward scan with lookahead", "isMain": false }
+  ],
+  "tags": ["Hash marks", "Boundaries", "Single digits"],
+  "cases": [
+    {
+      "id": "req-hash-pair",
+      "title": "A hash closes a two-digit group at the very start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hash marks",
+      "derivationTrace": "Requirement: a # always closes a two-digit group from 10 to 26, so the group can begin at index 0",
+      "inputExample": "{\"s\":\"15#1\"}",
+      "description": "The leading pair has no digit before it, so a decoder that looks back must still stop cleanly at the string start.",
+      "testCriteria": "The pair 15# decodes to the letter for 15, and the trailing 1 decodes to its own letter, in order.",
+      "patterns": ["hash-pair-lookback", "reverse-decode"]
+    },
+    {
+      "id": "req-largest-pairs",
+      "title": "Two largest hash groups side by side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: a group ends at 26, the largest valid value, so the top of the range must decode",
+      "inputExample": "{\"s\":\"25#26#9\"}",
+      "description": "Back-to-back groups near the top of the range check that a decoder does not run past the end of one group into the next.",
+      "testCriteria": "Each group decodes to its own letter, and the single digit at the end is not merged with the group before it.",
+      "patterns": ["hash-pair-lookback", "boundary-values"]
+    },
+    {
+      "id": "req-singles-only",
+      "title": "A string with no hash marks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digits",
+      "derivationTrace": "Requirement: without a #, every digit from 1 to 9 is its own letter",
+      "inputExample": "1123",
+      "description": "Plain digits with no marks check that the single-digit path works when the hash path is never used.",
+      "testCriteria": "Each digit maps to one letter, giving four letters in the original order.",
+      "patterns": ["single-digit-decode"]
+    },
+    {
+      "id": "strat-right-scan",
+      "title": "Read the marks while scanning from the right",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Hash marks",
+      "derivationTrace": "Strategy: when a # is seen first from the right, the two digits before it belong together",
+      "inputExample": "{\"s\":\"10#10#\"}",
+      "description": "Scanning from the right means the # is met before its digits, so the two digits to its left must be taken as one step.",
+      "testCriteria": "Two identical groups both decode to the same letter, and the scan moves past both groups without decoding a stray digit.",
+      "patterns": ["reverse-decode", "hash-pair-lookback"]
+    }
+  ]
+}

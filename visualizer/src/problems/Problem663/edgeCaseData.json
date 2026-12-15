@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem663",
+  "number": "663",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bottom-up subtree sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "Subtree Sum",
+    "Partition"
+  ],
+  "cases": [
+    {
+      "id": "req-odd-total",
+      "title": "Odd total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Partition",
+      "derivationTrace": "Requirement: two equal halves need an even total",
+      "inputExample": "[5, 10, 10, null, null, 2, 4]",
+      "description": "With an odd total no cut can make two equal halves.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "parity-check"
+      ]
+    },
+    {
+      "id": "req-single-node",
+      "title": "Single node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Partition",
+      "derivationTrace": "Requirement: one node has no edge to cut",
+      "inputExample": "[0]",
+      "description": "Removing an edge needs two nodes, so no partition exists.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "edge-cut"
+      ]
+    },
+    {
+      "id": "strat-subtree-half",
+      "title": "Subtree equals half the total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subtree Sum",
+      "derivationTrace": "Strategy: a non-root subtree must sum to half the total",
+      "inputExample": "[4, 2, 3, null, null, 1, 2]",
+      "description": "The cut is the edge above the right subtree, which holds exactly half the total.",
+      "testCriteria": "The solver must find a non-root subtree sum equal to half the total, and report true.",
+      "patterns": [
+        "subtree-sum",
+        "edge-cut"
+      ]
+    }
+  ]
+}

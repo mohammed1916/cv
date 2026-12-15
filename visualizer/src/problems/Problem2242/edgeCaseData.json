@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2242",
+  "number": "2242",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Keep top neighbors per node and try each middle edge",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "NoSequence",
+    "TopNeighbors",
+    "Ties",
+    "Edges"
+  ],
+  "cases": [
+    {
+      "id": "req-no-four-node-sequence",
+      "title": "Too few edges for a sequence",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "NoSequence",
+      "derivationTrace": "Requirement: a sequence needs four distinct nodes joined by three edges",
+      "inputExample": "{\"scores\":[1,2,3,4],\"edges\":[[0,1]]}",
+      "description": "The graph has one edge, so no sequence of four connected nodes exists.",
+      "testCriteria": "The solver must return the no-sequence value, and the trace should show no candidate passes the edge check.",
+      "patterns": [
+        "edge-pair-check",
+        "no-answer"
+      ]
+    },
+    {
+      "id": "strat-top-three-neighbors",
+      "title": "Only the top neighbors matter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "TopNeighbors",
+      "derivationTrace": "Strategy: each node only needs its three highest scoring neighbors for the middle edge",
+      "inputExample": "{\"scores\":[10,1,20,30,5],\"edges\":[[0,1],[0,2],[0,3],[0,4],[2,3]]}",
+      "description": "Node zero has four neighbors, but only the highest scoring ones can form the best sequence.",
+      "testCriteria": "The trace must show the top-neighbor lists being used, and the answer must use only distinct nodes.",
+      "patterns": [
+        "top-k-neighbors",
+        "edge-pair-check"
+      ]
+    },
+    {
+      "id": "req-equal-scores-cycle",
+      "title": "Equal scores around a cycle",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Requirement: several nodes can share a score, so ties must not break the distinct-node rule",
+      "inputExample": "{\"scores\":[5,5,5,5],\"edges\":[[0,1],[1,2],[2,3],[3,0]]}",
+      "description": "Every node has the same score, so the sum depends only on the number of nodes in the sequence.",
+      "testCriteria": "The answer must count four distinct nodes, not repeat a node to reach the sum.",
+      "patterns": [
+        "edge-pair-check",
+        "distinct-nodes"
+      ]
+    },
+    {
+      "id": "req-reversed-edges",
+      "title": "Edges given in reverse direction",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Edges",
+      "derivationTrace": "Requirement: the graph is undirected, so edge direction in the input must not matter",
+      "inputExample": "{\"scores\":[1,2,3,4],\"edges\":[[3,2],[2,1],[1,0]]}",
+      "description": "The same path appears with each edge reversed, so the sequence must still be found.",
+      "testCriteria": "The solver's answer must match the undirected path, and the trace should treat each edge both ways.",
+      "patterns": [
+        "edge-pair-check",
+        "undirected-graph"
+      ]
+    }
+  ]
+}

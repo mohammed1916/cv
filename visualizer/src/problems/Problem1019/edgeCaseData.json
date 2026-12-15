@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1019",
+  "number": "1019",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic waiting stack",
+      "isMain": true
+    },
+    {
+      "id": "brute",
+      "name": "Direct forward scan",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Last Node",
+    "Descending",
+    "Equal Values",
+    "Scan Order"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single node has no later node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last Node",
+      "derivationTrace": "Requirement: the last node has nothing after it, so its answer is zero",
+      "inputExample": "[5]",
+      "description": "With one node, there is no later node to be larger.",
+      "testCriteria": "The answer must be a single zero.",
+      "patterns": [
+        "monotonic-stack",
+        "no-later-node"
+      ]
+    },
+    {
+      "id": "req-desc",
+      "title": "Descending values never find a larger node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Descending",
+      "derivationTrace": "Requirement: when every later value is smaller, no node waits for a larger value",
+      "inputExample": "[9,6,3,1]",
+      "description": "Each node is followed only by smaller values, so every answer stays zero.",
+      "testCriteria": "The visual must show the waiting stack growing and never popping.",
+      "patterns": [
+        "monotonic-stack",
+        "no-later-node"
+      ]
+    },
+    {
+      "id": "str-equal",
+      "title": "Equal values do not release a waiting node",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Values",
+      "derivationTrace": "Strategy: the stack pops only when a waiting value is strictly below the current value",
+      "inputExample": "[2,2,3]",
+      "description": "The first two nodes both wait, and only the strictly larger third value releases them.",
+      "testCriteria": "The visual must show the equal value staying on the stack until the strictly larger value arrives.",
+      "patterns": [
+        "monotonic-stack",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "str-scan",
+      "title": "Direct scan stops at the first strictly larger value",
+      "origin": "strategy",
+      "approach": "brute",
+      "tag": "Scan Order",
+      "derivationTrace": "Strategy: the direct scan checks later nodes in order and takes the first strictly larger value it meets",
+      "inputExample": "[1,3,2,5,4]",
+      "description": "The scan for the first node stops at three, not at five, so only the first larger value is used.",
+      "testCriteria": "The visual must show the scan stopping at the first larger node for each position.",
+      "patterns": [
+        "forward-scan",
+        "strict-comparison"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem789",
+  "number": "789",
+  "approaches": [
+    { "id": "main", "name": "Manhattan distance comparison", "isMain": true }
+  ],
+  "tags": ["Distance", "Ties", "Blocking"],
+  "cases": [
+    {
+      "id": "req-tie-blocks",
+      "title": "An equal distance still blocks you",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: you escape only if you arrive strictly first, so equal distances must count as a block",
+      "inputExample": "{\"ghosts\":[[2,0]],\"target\":[1,0]}",
+      "description": "The ghost and you are both one step from the target. The ghost can wait there, so the escape must fail.",
+      "testCriteria": "The solver must report that the escape is blocked, because the ghost's distance equals yours.",
+      "patterns": ["tie-blocks", "manhattan-distance"]
+    },
+    {
+      "id": "req-target-at-start",
+      "title": "A target at the start needs no moves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distance",
+      "derivationTrace": "Requirement: your distance is measured from the origin, so a target at the origin gives zero moves",
+      "inputExample": "{\"ghosts\":[[5,5]],\"target\":[0,0]}",
+      "description": "You are already on the target, so any ghost farther away than zero cannot reach it first.",
+      "testCriteria": "The solver must report a successful escape, since every ghost distance is above your zero moves.",
+      "patterns": ["zero-distance", "manhattan-distance"]
+    },
+    {
+      "id": "req-ghost-on-target",
+      "title": "A ghost standing on the target blocks you",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocking",
+      "derivationTrace": "Requirement: a ghost at distance zero from the target is always at least as early as you",
+      "inputExample": "{\"ghosts\":[[1,1]],\"target\":[1,1]}",
+      "description": "The ghost already sits on the target, so it can wait there no matter how far you must travel.",
+      "testCriteria": "The solver must report a blocked escape even though your own distance is nonzero.",
+      "patterns": ["ghost-on-target", "tie-blocks"]
+    },
+    {
+      "id": "req-negative-coordinates",
+      "title": "Negative coordinates use absolute differences",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distance",
+      "derivationTrace": "Requirement: coordinates may be negative, so distance must use absolute values on both axes",
+      "inputExample": "{\"ghosts\":[[-3,4]],\"target\":[-1,-2]}",
+      "description": "The target and the ghost are on different sides of the origin, so the sign of each axis difference must not be lost.",
+      "testCriteria": "The solver must compute the ghost distance from absolute axis differences and compare it with your distance.",
+      "patterns": ["manhattan-distance", "absolute-difference"]
+    },
+    {
+      "id": "strategy-first-blocker-stops",
+      "title": "The first blocking ghost ends the scan",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocking",
+      "derivationTrace": "Strategy: the loop stops at the first ghost that is not strictly farther, so later ghosts are never checked",
+      "inputExample": "{\"ghosts\":[[5,0],[0,1],[9,9]],\"target\":[2,2]}",
+      "description": "The first ghost is still farther than you, the second is close enough to block, and the third would not matter once the scan stops.",
+      "testCriteria": "The solver must pass the first ghost, block on the second, and never consider the third.",
+      "patterns": ["early-exit-scan", "manhattan-distance"]
+    }
+  ]
+}

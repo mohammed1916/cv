@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3505",
+  "number": "3505",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted window median with dp over windows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum size",
+    "Equal values",
+    "Negative values",
+    "Sliding median"
+  ],
+  "cases": [
+    {
+      "id": "req-min-size",
+      "title": "Smallest window size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: x is at least two, so a window always contains two or more values",
+      "inputExample": "{\"nums\":[4,1],\"x\":2,\"k\":1}",
+      "description": "The smallest window size tests the median calculation for two values.",
+      "testCriteria": "The solver should show the cost to level the pair to a common value.",
+      "patterns": [
+        "sorted-window-median"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: equal values need no operations, so the answer must be zero",
+      "inputExample": "{\"nums\":[5,5,5,5],\"x\":2,\"k\":2}",
+      "description": "Equal values are the zero-cost case, which checks the median step against sums.",
+      "testCriteria": "The solver should report zero operations.",
+      "patterns": [
+        "zero-cost-base"
+      ]
+    },
+    {
+      "id": "str-negative",
+      "title": "Negative values in the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: the median cost uses signed sums, so negative values must not be special-cased",
+      "inputExample": "{\"nums\":[-3,7,-1,4,2],\"x\":2,\"k\":2}",
+      "description": "Negative values change the sums but not the structure of the median cost.",
+      "testCriteria": "The solver should show the signed differences in the cost.",
+      "patterns": [
+        "sorted-window-median"
+      ]
+    },
+    {
+      "id": "str-slide",
+      "title": "Sliding median updates each window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sliding median",
+      "derivationTrace": "Strategy: each new window is inserted into a sorted list, so the median is read from positions in order",
+      "inputExample": "{\"nums\":[9,2,6,4,8],\"x\":3,\"k\":1}",
+      "description": "The window slides across the array, and each step updates the sorted order.",
+      "testCriteria": "The solver should show the insertion and the median for each window.",
+      "patterns": [
+        "sorted-insertion",
+        "sliding-median"
+      ]
+    }
+  ]
+}

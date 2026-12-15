@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem551",
+  "number": "551",
+  "approaches": [
+    { "id": "main", "name": "Day-by-day state DP", "isMain": true }
+  ],
+  "tags": ["Boundary n", "Absence limit", "Late run"],
+  "cases": [
+    {
+      "id": "req-one-day",
+      "title": "The shortest record has one symbol",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary n",
+      "derivationTrace": "Requirement: n can be 1, so the first day must already allow every symbol",
+      "inputExample": "1",
+      "description": "A one-day record has no streak to break, so each of the three symbols counts once.",
+      "testCriteria": "Every symbol must be counted, including the absence, because one absence is still within the limit.",
+      "patterns": ["state-dp", "day-transition"]
+    },
+    {
+      "id": "req-second-absence",
+      "title": "A second absence is blocked",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absence limit",
+      "derivationTrace": "Requirement: at most one absence is allowed in the whole record, not per streak",
+      "inputExample": "2",
+      "description": "Two days are long enough for two absences to be written, so the limit must hold across the whole record.",
+      "testCriteria": "Records with two absences must not be counted. The absence count must carry from day to day.",
+      "patterns": ["state-dp", "absence-count"]
+    },
+    {
+      "id": "req-three-lates",
+      "title": "Three lates in a row are rejected",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Late run",
+      "derivationTrace": "Requirement: three consecutive lates are forbidden, but two are fine",
+      "inputExample": "3",
+      "description": "A length of three is the first size where the late run can reach its limit and the third late must be blocked.",
+      "testCriteria": "The run LLL must be excluded while every other arrangement of length three that obeys the rules stays counted.",
+      "patterns": ["state-dp", "late-run"]
+    },
+    {
+      "id": "strat-main-reset",
+      "title": "Present and absent reset the late run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late run",
+      "derivationTrace": "Strategy: the DP state keeps the trailing late run, so a non-late symbol must reset it",
+      "inputExample": "5",
+      "description": "A record of five days allows patterns where lates are split by a present or an absence, and the reset is what makes those legal.",
+      "testCriteria": "After P or A the late count must return to zero. A solver that does not reset would reject valid records such as LLPLL.",
+      "patterns": ["state-dp", "late-run"]
+    }
+  ]
+}

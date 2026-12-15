@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2961",
+  "number": "2961",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-stage modular exponent check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Target zero",
+    "Modulus one",
+    "Exponent reduction",
+    "Multiple indices",
+    "Value limits"
+  ],
+  "cases": [
+    {
+      "id": "req-target-zero",
+      "title": "Target zero is reachable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target zero",
+      "derivationTrace": "Requirement: the target may be zero, and a zero result must still match",
+      "inputExample": "{\"variables\":[[2,3,4,5]],\"target\":0}",
+      "description": "The modular result may be zero, so the comparison must allow equality with zero.",
+      "testCriteria": "The solver must accept a match at target zero.",
+      "patterns": [
+        "modular-arithmetic",
+        "target-match"
+      ]
+    },
+    {
+      "id": "req-modulus-one",
+      "title": "Modulus of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulus one",
+      "derivationTrace": "Requirement: any value modulo one is zero, so a modulus of one matches a zero target",
+      "inputExample": "{\"variables\":[[1,1,1,1]],\"target\":0}",
+      "description": "Everything reduces to zero when the modulus is one.",
+      "testCriteria": "The solver must report the index for target zero.",
+      "patterns": [
+        "modular-arithmetic"
+      ]
+    },
+    {
+      "id": "str-exponent-reduction",
+      "title": "Inner power reduced before outer power",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exponent reduction",
+      "derivationTrace": "Strategy: the inner power is reduced modulo ten before the outer power is taken modulo m",
+      "inputExample": "{\"variables\":[[3,11,2,10]],\"target\":1}",
+      "description": "Taking the exponent modulo ten shortens the work and is the step the solver relies on.",
+      "testCriteria": "The solver must produce the same residue as the direct computation.",
+      "patterns": [
+        "modular-arithmetic",
+        "exponent-reduction"
+      ]
+    },
+    {
+      "id": "req-multiple-indices",
+      "title": "Several rows match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Multiple indices",
+      "derivationTrace": "Requirement: every index whose row matches must be reported in order",
+      "inputExample": "{\"variables\":[[2,1,1,3],[3,2,2,5],[1,4,4,7],[5,5,1,2],[4,1,2,4],[6,2,3,8]],\"target\":2}",
+      "description": "Several rows produce the same residue, so the list must keep them all.",
+      "testCriteria": "The solver must return all matching indices in increasing order.",
+      "patterns": [
+        "modular-arithmetic",
+        "index-list"
+      ]
+    },
+    {
+      "id": "req-value-limits",
+      "title": "Largest allowed values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Value limits",
+      "derivationTrace": "Requirement: each entry may be as large as one thousand, so intermediate powers must be reduced",
+      "inputExample": "{\"variables\":[[1000,1000,1000,1000]],\"target\":1000}",
+      "description": "The largest values force the solver to keep intermediate results small.",
+      "testCriteria": "The solver must avoid overflow and compare the residue with the target.",
+      "patterns": [
+        "modular-arithmetic",
+        "bounded-input"
+      ]
+    }
+  ]
+}

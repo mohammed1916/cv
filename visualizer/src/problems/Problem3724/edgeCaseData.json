@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3724",
+  "number": "3724",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted matching of the rest, with one copy operation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single pair",
+    "Negative values",
+    "Copy choice",
+    "Duplicate targets"
+  ],
+  "cases": [
+    {
+      "id": "single-pair",
+      "title": "One value to match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pair",
+      "derivationTrace": "Requirement: one source value and two targets need one cost choice",
+      "inputExample": "{\"nums1\":[1],\"nums2\":[1,5]}",
+      "description": "The source must be matched to one target, and the other target must be created.",
+      "testCriteria": "The answer must account for both the match and the leftover target.",
+      "patterns": [
+        "sorted-matching",
+        "copy-choice"
+      ]
+    },
+    {
+      "id": "negative-values",
+      "title": "Negative values in both arrays",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: absolute differences of sorted values give the cheapest pairing",
+      "inputExample": "{\"nums1\":[-3,2],\"nums2\":[0,-3,2]}",
+      "description": "Sorting keeps the negative values in order so pairing by position still minimises absolute differences.",
+      "testCriteria": "The solver must handle negative differences through absolute values.",
+      "patterns": [
+        "sorted-matching",
+        "absolute-difference"
+      ]
+    },
+    {
+      "id": "copy-choice",
+      "title": "Copying one value beats matching",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Copy choice",
+      "derivationTrace": "Strategy: the copy costs one operation plus the nearest value, which can be cheaper than matching",
+      "inputExample": "{\"nums1\":[10,20],\"nums2\":[1,2,3]}",
+      "description": "The sorted pairing is expensive here, so the copy branch for each target must be compared.",
+      "testCriteria": "The solver must compare the copy branch against the pure matching cost.",
+      "patterns": [
+        "sorted-matching",
+        "copy-choice"
+      ]
+    },
+    {
+      "id": "duplicate-targets",
+      "title": "Repeated target values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate targets",
+      "derivationTrace": "Requirement: repeated targets must each be matched or created",
+      "inputExample": "{\"nums1\":[4],\"nums2\":[4,4,9]}",
+      "description": "Two identical targets exist, so the solver cannot treat them as a single target.",
+      "testCriteria": "The answer must count each duplicate target separately.",
+      "patterns": [
+        "sorted-matching",
+        "duplicates"
+      ]
+    }
+  ]
+}

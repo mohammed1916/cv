@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem650",
+  "number": "650",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Divide by smallest factor",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Factors",
+    "Copy and paste",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest-input",
+      "title": "Smallest allowed count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: n can be 1, where no letter needs to be typed",
+      "inputExample": "1",
+      "description": "A count of one already has one letter, so no operations are needed.",
+      "testCriteria": "The solver returns zero and does not loop on a factor of one.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-prime",
+      "title": "Prime count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Factors",
+      "derivationTrace": "Requirement: a prime has no factor between 2 and itself",
+      "inputExample": "13",
+      "description": "Only one copy-and-paste group works for a prime, so the cost is the prime itself.",
+      "testCriteria": "The answer equals the prime value.",
+      "patterns": [
+        "factor-decomposition"
+      ]
+    },
+    {
+      "id": "strat-repeated-factor",
+      "title": "Repeated small factor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Factors",
+      "derivationTrace": "Strategy: divide out the smallest factor repeatedly and add the factors",
+      "inputExample": "16",
+      "description": "A power of two splits into several small factors, which can cost less than one big factor.",
+      "testCriteria": "The answer must equal the sum of the prime factors taken with multiplicity, from algorithm.js.",
+      "patterns": [
+        "factor-decomposition",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

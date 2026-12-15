@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem806",
+  "number": "806",
+  "approaches": [
+    { "id": "main", "name": "Greedy line filling", "isMain": true }
+  ],
+  "tags": ["Exact fit", "Wrap", "Single line"],
+  "cases": [
+    {
+      "id": "req-exact-fit",
+      "title": "Letters that exactly fill a line stay on it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact fit",
+      "derivationTrace": "Requirement: a line holds up to 100 pixels, so a total of exactly 100 must not start a new line",
+      "inputExample": "{\"widths\":[10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10],\"s\":\"abcdefghij\"}",
+      "description": "Ten letters of width ten use the whole line, with nothing left over.",
+      "testCriteria": "The solver must report one line with exactly 100 pixels used.",
+      "patterns": ["exact-fit-boundary"]
+    },
+    {
+      "id": "req-overflow-by-one",
+      "title": "One extra letter starts a second line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap",
+      "derivationTrace": "Requirement: the eleventh letter would exceed 100 pixels, so it must move to a new line",
+      "inputExample": "{\"widths\":[10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10],\"s\":\"abcdefghijk\"}",
+      "description": "The first ten letters fill the line exactly, and the eleventh has nowhere to go on it.",
+      "testCriteria": "The solver must report two lines, with the last line using ten pixels.",
+      "patterns": ["overflow-by-one", "exact-fit-boundary"]
+    },
+    {
+      "id": "req-single-line",
+      "title": "A short string stays on one line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single line",
+      "derivationTrace": "Requirement: when the total width is under 100, no wrap happens and the line count is one",
+      "inputExample": "{\"widths\":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],\"s\":\"a\"}",
+      "description": "A single narrow letter fits easily on the first line.",
+      "testCriteria": "The solver must report one line and a width of two pixels.",
+      "patterns": ["single-line"]
+    },
+    {
+      "id": "strategy-narrow-letter-still-wraps",
+      "title": "A narrow letter cannot squeeze past a full line",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap",
+      "derivationTrace": "Strategy: the greedy check compares used space with the line limit, so a narrow letter after a full line still wraps",
+      "inputExample": "{\"widths\":[2,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10],\"s\":\"bbbbbbbbbba\"}",
+      "description": "Ten wide letters fill the first line, and the narrow letter 'a' is too wide to fit beside them.",
+      "testCriteria": "The solver must start line two with the narrow letter, and report two lines with the last line using two pixels.",
+      "patterns": ["greedy-no-backtrack", "overflow-by-one"]
+    }
+  ]
+}

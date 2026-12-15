@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1689",
+  "number": "1689",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Largest digit sets the row count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single digit",
+    "Max digit",
+    "Long input",
+    "Digits"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "One digit is its own answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digits",
+      "derivationTrace": "Requirement: one digit is its own answer",
+      "inputExample": "7",
+      "description": "A one-digit number needs exactly that many rows, because every row contributes at most one to each digit.",
+      "testCriteria": "The solver must return the lone digit and the trace must show one row.",
+      "patterns": [
+        "digit-maximum"
+      ]
+    },
+    {
+      "id": "strategy-max-digit",
+      "title": "Only the largest digit matters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Max digit",
+      "derivationTrace": "Strategy: only the largest digit matters",
+      "inputExample": "9109",
+      "description": "Each row can lower a digit by at most one. Scanning for the largest digit gives the count without building rows.",
+      "testCriteria": "The answer must equal the largest digit, and the visual must mark the digit that set the count.",
+      "patterns": [
+        "greedy-choice",
+        "digit-scan"
+      ]
+    },
+    {
+      "id": "req-long-input",
+      "title": "Long input with mostly zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long input",
+      "derivationTrace": "Requirement: long input with mostly zeros",
+      "inputExample": "1000000000000000000000000001",
+      "description": "Up to 30 digits are allowed, so the solver must scan every digit rather than assume a short string.",
+      "testCriteria": "The solver must read the full string and ignore zeros when picking the maximum.",
+      "patterns": [
+        "digit-scan"
+      ]
+    },
+    {
+      "id": "strategy-equal-digits",
+      "title": "Equal digits repeat in every position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Max digit",
+      "derivationTrace": "Strategy: equal digits repeat in every position",
+      "inputExample": "2222",
+      "description": "When every digit is the same, the row count is that digit and each row stacks identically.",
+      "testCriteria": "The answer must match the repeated digit and the trace must show identical stacked rows.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    }
+  ]
+}

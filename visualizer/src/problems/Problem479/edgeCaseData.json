@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem479",
+  "number": "479",
+  "approaches": [
+    { "id": "main", "name": "Palindromes from the top", "isMain": true },
+    { "id": "factor-pairs-with-bounds", "name": "Factor pairs with bounds", "isMain": false }
+  ],
+  "tags": ["Small n", "Factors", "Palindrome", "Validation"],
+  "cases": [
+    {
+      "id": "req-one-digit",
+      "title": "One-digit factors",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small n",
+      "derivationTrace": "Requirement: n is at least 1, so the factors are single digits from 1 to 9",
+      "inputExample": "1",
+      "description": "With one-digit factors, the only products are at most 81, and the palindromes among them are easy to list by hand.",
+      "testCriteria": "The answer matches a hand-checked list of one-digit products.",
+      "patterns": ["palindrome-scan", "brute-force-check"]
+    },
+    {
+      "id": "req-two-digit",
+      "title": "Two-digit factors",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small n",
+      "derivationTrace": "Requirement: two-digit factors give palindromes of four digits",
+      "inputExample": "2",
+      "description": "The palindromes are four digits long, so the scan must start from the largest four-digit palindrome.",
+      "testCriteria": "The answer matches the factor-pair check, which finds the same largest palindrome.",
+      "patterns": ["palindrome-scan", "factor-search"]
+    },
+    {
+      "id": "strat-sqrt-stop",
+      "title": "The factor search stops at the square root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Factors",
+      "derivationTrace": "Strategy: once d squared drops below the palindrome, the smaller factor has already been covered",
+      "inputExample": "3",
+      "description": "A divisor below the square root pairs with one above it, so the search never needs to go lower.",
+      "testCriteria": "The search stops early, and the result is the same as the full pair check.",
+      "patterns": ["factor-search", "sqrt-bound"]
+    },
+    {
+      "id": "req-out-of-range",
+      "title": "A digit count above the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Validation",
+      "derivationTrace": "Visual rule: n must be between 1 and 8 so the search stays small",
+      "inputExample": "9",
+      "description": "Nine-digit factors give a search space too large for the visual.",
+      "testCriteria": "The input is rejected with the range message.",
+      "patterns": ["input-validation"]
+    }
+  ]
+}

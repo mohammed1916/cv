@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2080",
+  "number": "2080",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted occurrence positions with binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Absent Value",
+    "Single Index",
+    "Boundary Occurrence",
+    "Repeated Value"
+  ],
+  "cases": [
+    {
+      "id": "req-absent",
+      "title": "The value never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absent Value",
+      "derivationTrace": "Requirement: a queried value may be missing from the array",
+      "inputExample": "{\"arr\":[1,2,3],\"queries\":[[0,2,9]]}",
+      "description": "A value with no occurrences must give a frequency of zero.",
+      "testCriteria": "The answer must be zero and must not depend on a missing index.",
+      "patterns": [
+        "occurrence-index",
+        "binary-search-range"
+      ]
+    },
+    {
+      "id": "str-single-index",
+      "title": "A one-index range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Index",
+      "derivationTrace": "Strategy: left equals right, so the range contains exactly that position",
+      "inputExample": "{\"arr\":[4,4,7],\"queries\":[[1,1,4],[1,1,7]]}",
+      "description": "Single-index ranges test whether the boundaries are inclusive and handled correctly.",
+      "testCriteria": "The first query must count one occurrence and the second must count zero.",
+      "patterns": [
+        "occurrence-index",
+        "binary-search-range"
+      ]
+    },
+    {
+      "id": "str-boundary-occurrence",
+      "title": "Occurrences exactly at both ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary Occurrence",
+      "derivationTrace": "Strategy: two lower-bound and upper-bound searches must include both ends",
+      "inputExample": "{\"arr\":[5,2,5,5,3,5],\"queries\":[[0,5,5],[1,4,5]]}",
+      "description": "Occurrences at the left and right limits are exactly where an off-by-one error appears.",
+      "testCriteria": "Both boundary occurrences must be counted, and the middle-only query must exclude the ones outside it.",
+      "patterns": [
+        "occurrence-index",
+        "binary-search-range"
+      ]
+    },
+    {
+      "id": "str-repeated-value",
+      "title": "A value repeated across the whole array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Value",
+      "derivationTrace": "Strategy: a long run of one value is found by the same two searches",
+      "inputExample": "{\"arr\":[8,8,8,8,8],\"queries\":[[0,4,8],[2,3,8]]}",
+      "description": "A single value that fills the array checks that the index differences are correct for the full and partial ranges.",
+      "testCriteria": "The full range must count every position and the inner range must count only its own positions.",
+      "patterns": [
+        "occurrence-index",
+        "binary-search-range"
+      ]
+    }
+  ]
+}

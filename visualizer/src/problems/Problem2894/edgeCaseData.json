@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2894",
+  "number": "2894",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Closed-form sum difference",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No multiples",
+    "All multiples",
+    "Exact multiple"
+  ],
+  "cases": [
+    {
+      "id": "req-no-multiples",
+      "title": "The divisor is larger than n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No multiples",
+      "derivationTrace": "Requirement: when m exceeds n there are no multiples, so the difference is the full triangular sum",
+      "inputExample": "{\"n\":4,\"m\":9}",
+      "description": "Every number up to n is non-divisible, so the answer is just the total.",
+      "testCriteria": "The trace reports zero multiples and the difference equals the total sum of one through n.",
+      "patterns": [
+        "closed-form",
+        "arithmetic-series"
+      ]
+    },
+    {
+      "id": "req-all-multiples",
+      "title": "With m equal to one every number is a multiple",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All multiples",
+      "derivationTrace": "Requirement: m equal to one divides everything, so the non-divisible sum must be zero",
+      "inputExample": "{\"n\":7,\"m\":1}",
+      "description": "The formula should cancel to a negative total, showing the multiple side dominates.",
+      "testCriteria": "The trace shows every value counted as a multiple and the non-divisible part empty.",
+      "patterns": [
+        "closed-form",
+        "divisor-one"
+      ]
+    },
+    {
+      "id": "strat-exact-multiple",
+      "title": "The last multiple lands exactly on n",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact multiple",
+      "derivationTrace": "Strategy: count the multiples as the number of terms m, 2m, ..., km with km at most n",
+      "inputExample": "{\"n\":10,\"m\":10}",
+      "description": "The only multiple is n itself, so the count k must include the endpoint.",
+      "testCriteria": "The trace shows k computed as an integer quotient that includes n, and the sum of multiples is m times the triangular number of k.",
+      "patterns": [
+        "closed-form",
+        "floor-count"
+      ]
+    }
+  ]
+}

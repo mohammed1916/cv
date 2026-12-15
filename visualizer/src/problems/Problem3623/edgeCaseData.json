@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3623",
+  "number": "3623",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group points by height and pair the groups",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One Height",
+    "Two Heights",
+    "Mixed Counts"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "All points on one height",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One Height",
+      "derivationTrace": "Requirement: a trapezoid needs two different horizontal lines",
+      "inputExample": "[[0,0],[1,0],[2,0],[3,0]]",
+      "description": "With a single height there is no pair of horizontal sides, so the count is zero.",
+      "testCriteria": "The result is zero.",
+      "patterns": [
+        "group-by-key",
+        "pair-count-product"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "Two heights with two points each",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Heights",
+      "derivationTrace": "Requirement: exactly one pair of heights gives one trapezoid",
+      "inputExample": "[[0,0],[2,0],[0,3],[5,3]]",
+      "description": "This is the smallest case where two horizontal pairs pair with each other.",
+      "testCriteria": "The result is one trapezoid.",
+      "patterns": [
+        "group-by-key",
+        "pair-count-product"
+      ]
+    },
+    {
+      "id": "main-mixed",
+      "title": "Three heights with unequal counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Counts",
+      "derivationTrace": "Strategy: each pair of height groups contributes the product of their pair counts",
+      "inputExample": "[[0,0],[1,0],[0,2],[3,2],[4,2],[0,5],[7,5]]",
+      "description": "Heights with different numbers of points check that the pair products are summed correctly.",
+      "testCriteria": "The trace shows pairs per height and the product for each pair of heights.",
+      "patterns": [
+        "group-by-key",
+        "pair-count-product"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1447",
+  "number": "1447",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Check every pair",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No fractions",
+    "Smallest n",
+    "Reducible pairs",
+    "Growing n"
+  ],
+  "cases": [
+    {
+      "id": "req-no-fractions",
+      "title": "Denominator limit of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No fractions",
+      "derivationTrace": "Requirement: n can be one, leaving no fraction strictly between zero and one",
+      "inputExample": "1",
+      "description": "No denominator up to one gives a proper fraction.",
+      "testCriteria": "The list is empty.",
+      "patterns": [
+        "fraction-enumeration"
+      ]
+    },
+    {
+      "id": "req-smallest-n",
+      "title": "Smallest n with a fraction",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest n",
+      "derivationTrace": "Requirement: the first proper fraction appears at n equal to two",
+      "inputExample": "2",
+      "description": "Only one half is possible when the denominator is at most two.",
+      "testCriteria": "The list holds exactly one fraction.",
+      "patterns": [
+        "fraction-enumeration"
+      ]
+    },
+    {
+      "id": "str-reducible-pairs",
+      "title": "Reducible pairs are excluded",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reducible pairs",
+      "derivationTrace": "Strategy: keep only pairs with a greatest common divisor of one",
+      "inputExample": "4",
+      "description": "A pair like two over four shares a factor, so it must not appear as a separate fraction.",
+      "testCriteria": "The list excludes two over four but includes one over four.",
+      "patterns": [
+        "fraction-enumeration",
+        "gcd-filter"
+      ]
+    },
+    {
+      "id": "req-growing-n",
+      "title": "Larger denominator limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Growing n",
+      "derivationTrace": "Requirement: the output grows quickly with n",
+      "inputExample": "6",
+      "description": "Every proper numerator is paired with every denominator up to six.",
+      "testCriteria": "The list includes every reduced pair in that range.",
+      "patterns": [
+        "fraction-enumeration"
+      ]
+    }
+  ]
+}

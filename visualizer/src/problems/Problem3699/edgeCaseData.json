@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3699",
+  "number": "3699",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Up and down counts by last value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small",
+    "Range",
+    "Length"
+  ],
+  "cases": [
+    {
+      "id": "short",
+      "title": "The shortest allowed length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: n three is the smallest length where a zigzag step can repeat",
+      "inputExample": "{\"n\":3,\"l\":1,\"r\":2}",
+      "description": "Only two values are available, so the zigzag must alternate exactly.",
+      "testCriteria": "The solver counts the arrays using only the two values and reports the total modulo the limit.",
+      "patterns": [
+        "up-down-counts"
+      ]
+    },
+    {
+      "id": "tight",
+      "title": "Narrow value range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range",
+      "derivationTrace": "Requirement: when l and r are adjacent, each step has one choice",
+      "inputExample": "{\"n\":5,\"l\":6,\"r\":7}",
+      "description": "A two-value range leaves only one possible sequence pattern at each step.",
+      "testCriteria": "The up and down counts stay small and the final total matches the solver.",
+      "patterns": [
+        "up-down-counts"
+      ]
+    },
+    {
+      "id": "wide",
+      "title": "Full range with longer length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range",
+      "derivationTrace": "Strategy: the running sums over values must respect the modulo at every step",
+      "inputExample": "{\"n\":12,\"l\":1,\"r\":12}",
+      "description": "Long arrays over a wide range make the counts grow, so each prefix run must be reduced.",
+      "testCriteria": "The trace shows the running sums reduced at each extension.",
+      "patterns": [
+        "up-down-counts",
+        "prefix-sum",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

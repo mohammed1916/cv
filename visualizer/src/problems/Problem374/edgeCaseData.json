@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem374",
+  "number": "374",
+  "approaches": [
+    { "id": "main", "name": "Binary search on the range", "isMain": true }
+  ],
+  "tags": ["Single Option", "Boundary", "Large Range", "Midpoint"],
+  "cases": [
+    {
+      "id": "req-single-option",
+      "title": "Only one number is possible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Option",
+      "derivationTrace": "Requirement: n can be 1, so the range holds a single value",
+      "inputExample": "{\"n\":1,\"pick\":1}",
+      "description": "The first guess is the only candidate, so the search finishes immediately.",
+      "testCriteria": "The answer is returned after one oracle call with a correct response.",
+      "patterns": ["binary-search-answer", "single-candidate"]
+    },
+    {
+      "id": "req-pick-at-edge",
+      "title": "The picked number is the smallest value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the pick can be 1, so every too-high answer must narrow the right side toward the left edge",
+      "inputExample": "{\"n\":6,\"pick\":1}",
+      "description": "Every guess above the pick is too high, so the search keeps moving the right bound down to the left edge.",
+      "testCriteria": "Each too-high response shrinks the right bound, and the final answer is 1.",
+      "patterns": ["binary-search-answer", "boundary-convergence"]
+    },
+    {
+      "id": "req-large-range",
+      "title": "A range large enough to overflow a midpoint sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Range",
+      "derivationTrace": "Requirement: n can be as large as 2^31 - 1, so left plus right can exceed the 32-bit range",
+      "inputExample": "{\"n\":2000000000,\"pick\":1234567890}",
+      "description": "A large upper bound tests whether the midpoint is computed without overflowing 32-bit integers.",
+      "testCriteria": "The midpoint stays between the bounds at every step and the search finds the pick.",
+      "patterns": ["binary-search-answer", "midpoint-overflow-safe"]
+    },
+    {
+      "id": "strat-discard-mid",
+      "title": "A too-low answer removes the guess itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Midpoint",
+      "derivationTrace": "Strategy: a too-low answer must move the left bound past the guess, or the same guess repeats",
+      "inputExample": "{\"n\":9,\"pick\":7}",
+      "description": "The middle guess is below the pick, so the next range must exclude that guess to guarantee progress.",
+      "testCriteria": "After a too-low response the next guess is strictly greater than the previous guess.",
+      "patterns": ["binary-search-answer", "exclude-guess"]
+    }
+  ]
+}

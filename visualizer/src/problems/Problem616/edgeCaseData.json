@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem616",
+  "number": "616",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Coverage mask with merged tags",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overlap",
+    "Adjacency",
+    "No match",
+    "Repeated match"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "No dictionary word appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: an empty set of matches must leave the text unchanged",
+      "inputExample": "{\"text\":\"qwerty\",\"words\":[\"zz\"]}",
+      "description": "The text contains none of the words.",
+      "testCriteria": "The text is returned without any bold tags.",
+      "patterns": [
+        "no-match-passthrough"
+      ]
+    },
+    {
+      "id": "strat-overlap-merge",
+      "title": "Overlapping matches merge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Coverage mask marks the union of overlapping match ranges",
+      "inputExample": "{\"text\":\"aaabbcc\",\"words\":[\"aaab\",\"abbc\"]}",
+      "description": "Two matches share characters, so their combined range must be one bold span.",
+      "testCriteria": "Overlapping matches produce one opening and one closing tag around the union, with no nested or duplicated tags.",
+      "patterns": [
+        "coverage-mask",
+        "range-union"
+      ]
+    },
+    {
+      "id": "strat-touching-ranges",
+      "title": "Touching ranges merge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacency",
+      "derivationTrace": "Ranges that touch with no gap form one continuous mask run",
+      "inputExample": "{\"text\":\"xabcdy\",\"words\":[\"ab\",\"cd\"]}",
+      "description": "Two matches sit side by side with no character between them.",
+      "testCriteria": "The two matches become one bold span; no split tag appears between them.",
+      "patterns": [
+        "coverage-mask",
+        "adjacent-merge"
+      ]
+    },
+    {
+      "id": "req-repeated-occurrence",
+      "title": "Repeated occurrences of one word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated match",
+      "derivationTrace": "Requirement: every occurrence in the text must be covered",
+      "inputExample": "{\"text\":\"ononon\",\"words\":[\"on\",\"no\"]}",
+      "description": "Overlapping repeats of two words cover the whole string.",
+      "testCriteria": "Every occurrence is covered, including overlapping ones found at successive positions.",
+      "patterns": [
+        "all-occurrences"
+      ]
+    }
+  ]
+}

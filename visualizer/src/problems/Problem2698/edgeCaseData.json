@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2698",
+  "number": "2698",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit-split search for each square",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Lower bound",
+    "Zero digit",
+    "Upper bound",
+    "Split search"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Smallest input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lower bound",
+      "derivationTrace": "Requirement: n can be 1, so the first square is 1",
+      "inputExample": "{\"n\":1}",
+      "description": "Only the square 1 is checked, and it has a single digit.",
+      "testCriteria": "The trace checks one square and the total reflects only that case.",
+      "patterns": [
+        "bounds-check",
+        "digit-partition"
+      ]
+    },
+    {
+      "id": "req-zero-digit",
+      "title": "Square whose digits need several cuts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero digit",
+      "derivationTrace": "Requirement: zeros inside a square can form pieces of value zero",
+      "inputExample": "{\"n\":11}",
+      "description": "The square of 11 is 121, which has no zero, so the check is about the other digit splits.",
+      "testCriteria": "Each cut of the digit string is tried and the trace reports whether a split adds to the root.",
+      "patterns": [
+        "digit-partition",
+        "backtracking-split"
+      ]
+    },
+    {
+      "id": "req-upper",
+      "title": "Top of the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper bound",
+      "derivationTrace": "Requirement: the input goes to 100, so the loop covers squares up to 10000",
+      "inputExample": "{\"n\":100}",
+      "description": "The largest allowed n includes many squares with up to five digits.",
+      "testCriteria": "The loop reaches the largest square and the search for each square ends.",
+      "patterns": [
+        "bounds-check",
+        "digit-partition"
+      ]
+    },
+    {
+      "id": "strat-search",
+      "title": "Every cut is tried",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split search",
+      "derivationTrace": "Strategy: a recursive search tries each cut position and backtracks when the running sum is too large",
+      "inputExample": "{\"n\":36}",
+      "description": "Some squares pass only through a later cut, so the search must not stop at the first failing split.",
+      "testCriteria": "The trace shows the search trying different cut points for the same square.",
+      "patterns": [
+        "backtracking-split",
+        "digit-partition"
+      ]
+    }
+  ]
+}

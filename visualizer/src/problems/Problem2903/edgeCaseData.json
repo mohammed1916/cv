@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2903",
+  "number": "2903",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Brute force over index pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No pair",
+    "Same index",
+    "Strict thresholds"
+  ],
+  "cases": [
+    {
+      "id": "req-no-pair",
+      "title": "No pair meets both thresholds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No pair",
+      "derivationTrace": "Requirement: when every pair fails, the answer is the sentinel pair",
+      "inputExample": "{\"nums\":[1,2,3],\"indexDifference\":2,\"valueDifference\":5}",
+      "description": "The value gap never reaches the threshold within the allowed index gap.",
+      "testCriteria": "The trace checks every pair and reports no match.",
+      "patterns": [
+        "brute-force",
+        "sentinel"
+      ]
+    },
+    {
+      "id": "req-same-index",
+      "title": "Zero thresholds allow an index paired with itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same index",
+      "derivationTrace": "Requirement: with an index difference of zero the pair may be the same index, so the test must allow i equal to j",
+      "inputExample": "{\"nums\":[4,9],\"indexDifference\":0,\"valueDifference\":0}",
+      "description": "The smallest thresholds let the first index pair with itself.",
+      "testCriteria": "The trace shows the pair of the same index accepted because both gaps are zero.",
+      "patterns": [
+        "brute-force",
+        "degenerate-pair"
+      ]
+    },
+    {
+      "id": "strat-first-pair",
+      "title": "The first matching pair in scan order wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strict thresholds",
+      "derivationTrace": "Strategy: scan in order and return the first pair meeting both conditions, so later matches are ignored",
+      "inputExample": "{\"nums\":[10,1,20,2,30],\"indexDifference\":1,\"valueDifference\":15}",
+      "description": "Several pairs meet the thresholds, and the scan order decides which one is returned.",
+      "testCriteria": "The trace stops at the first pair that passes both checks.",
+      "patterns": [
+        "brute-force",
+        "scan-order"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3770",
+  "number": "3770",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running prime sums with a stop limit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Threshold",
+    "No Answer",
+    "Composite Sums"
+  ],
+  "cases": [
+    {
+      "id": "req-tiny",
+      "title": "The limit is below the first prime sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "The first running sum is 2, which is already at the limit",
+      "inputExample": "{\"n\":1}",
+      "description": "The smallest limit, where no running sum can qualify.",
+      "testCriteria": "The answer must be the no-answer value when no prime running sum fits under the limit.",
+      "patterns": [
+        "threshold-boundary",
+        "early-stop"
+      ]
+    },
+    {
+      "id": "req-exact-prime",
+      "title": "The limit equals a prime running sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "A running sum landing exactly on n counts as at most n",
+      "inputExample": "{\"n\":17}",
+      "description": "The limit is exactly a running sum that is prime.",
+      "testCriteria": "A running sum equal to n is allowed, so the boundary must be inclusive.",
+      "patterns": [
+        "threshold-boundary",
+        "inclusive-limit"
+      ]
+    },
+    {
+      "id": "strat-composite",
+      "title": "A composite running sum sits on the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Composite Sums",
+      "derivationTrace": "The running sum at the limit is composite, so the best value is an earlier prime sum",
+      "inputExample": "{\"n\":28}",
+      "description": "The strategy must skip composite running sums even when they fit under the limit.",
+      "testCriteria": "The best value is the largest prime running sum, not the largest running sum.",
+      "patterns": [
+        "prime-check",
+        "running-prefix"
+      ]
+    }
+  ]
+}

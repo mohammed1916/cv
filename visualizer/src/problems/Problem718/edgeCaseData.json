@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem718",
+  "number": "718",
+  "approaches": [
+    { "id": "main", "name": "Diagonal DP", "isMain": true }
+  ],
+  "tags": ["No overlap", "Full match", "Single element", "Repeated values"],
+  "cases": [
+    {
+      "id": "req-no-shared-value",
+      "title": "The arrays share no value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No overlap",
+      "derivationTrace": "Requirement: a common subarray must contain at least one shared value, so disjoint value sets give zero",
+      "inputExample": "{\"nums1\":[0,0,0],\"nums2\":[1,2]}",
+      "description": "Neither array contains a value found in the other.",
+      "testCriteria": "The run length must be zero, because no shared value exists.",
+      "patterns": ["dp-table", "diagonal-run"]
+    },
+    {
+      "id": "req-full-shorter-match",
+      "title": "The shorter array appears in full",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full match",
+      "derivationTrace": "Requirement: the common subarray can be as long as the shorter input, so a full match must be reported in full",
+      "inputExample": "{\"nums1\":[7,7],\"nums2\":[7,7,7]}",
+      "description": "The shorter array is a run of the same value, and it sits inside the longer one.",
+      "testCriteria": "The run length must equal the full length of the shorter array.",
+      "patterns": ["dp-table", "diagonal-run"]
+    },
+    {
+      "id": "str-break-on-mismatch",
+      "title": "Matches that are not contiguous",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Strategy: a mismatch resets the diagonal, so matching values separated by a difference must not add up",
+      "inputExample": "{\"nums1\":[4,5,4,6],\"nums2\":[5,4,5,6]}",
+      "description": "Values repeat in both arrays, but the matching runs are broken at different positions.",
+      "testCriteria": "The answer is the longest contiguous run, not the count of all matching pairs.",
+      "patterns": ["dp-table", "diagonal-run"]
+    },
+    {
+      "id": "req-single-pair",
+      "title": "Single element arrays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: each array can have length one, so the table must still give a run of one for an equal pair",
+      "inputExample": "{\"nums1\":[3],\"nums2\":[3]}",
+      "description": "The only possible match is the single pair of equal values.",
+      "testCriteria": "The run length must be one, the single matching pair.",
+      "patterns": ["dp-table", "diagonal-run"]
+    }
+  ]
+}

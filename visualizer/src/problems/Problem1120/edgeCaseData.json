@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1120",
+  "number": "1120",
+  "approaches": [
+    { "id": "main", "name": "Post-order sum and count", "isMain": true }
+  ],
+  "tags": ["Zero Values", "Skewed Chain", "Child Beats Root"],
+  "cases": [
+    {
+      "id": "req-zero-root",
+      "title": "A single node with value zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Values",
+      "derivationTrace": "Requirement: node values can be 0, so the average of a zero subtree is 0 and must still be compared",
+      "inputExample": "[0]",
+      "description": "The only subtree is the root with value zero. Its average is zero, and the answer must be that zero rather than a missing result.",
+      "testCriteria": "The maximum average is 0 and it comes from the root.",
+      "patterns": ["post-order", "subtree-average"]
+    },
+    {
+      "id": "req-large-leaf",
+      "title": "A large leaf beats zero-valued nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Values",
+      "derivationTrace": "Requirement: values run up to 100000, so one large leaf can dominate the maximum",
+      "inputExample": "[0,0,100000]",
+      "description": "The root and its left child average to zero. The right leaf alone has the largest average, so the result must be that leaf.",
+      "testCriteria": "The maximum average is 100000 and it comes from the right leaf.",
+      "patterns": ["post-order", "subtree-average"]
+    },
+    {
+      "id": "strat-skewed-chain",
+      "title": "A chain where each subtree is one node longer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skewed Chain",
+      "derivationTrace": "Strategy: post-order returns each subtree's total and count before the parent combines them",
+      "inputExample": "[4,null,9]",
+      "description": "The tree is a right-leaning chain of two nodes. Each subtree must return its own sum and count so the parent's average is computed from the child's totals.",
+      "testCriteria": "The subtree rooted at 9 gives average 9, which is the maximum.",
+      "patterns": ["post-order", "subtree-average"]
+    },
+    {
+      "id": "strat-child-beats-root",
+      "title": "A child subtree has a higher average than the root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Child Beats Root",
+      "derivationTrace": "Strategy: each subtree is compared with the best so far, not only the root",
+      "inputExample": "[5,6,1]",
+      "description": "The root averages 4 across three nodes, but its left child is a leaf of 6 and beats it. The best must be updated when a smaller subtree wins.",
+      "testCriteria": "The maximum average is 6 and it comes from the left child.",
+      "patterns": ["post-order", "subtree-average"]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2554",
+  "number": "2554",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy smallest allowed integers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Banned",
+    "Limit",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-no-ban",
+      "title": "Empty banned list and loose sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: banned can be empty and maxSum can be large",
+      "inputExample": "{\"banned\":[],\"n\":3,\"maxSum\":60}",
+      "description": "Nothing is blocked and the sum never binds, so the range bound decides.",
+      "testCriteria": "The solver must stop at n.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-all-banned",
+      "title": "Every candidate is banned",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Banned",
+      "derivationTrace": "Requirement: banned can cover the whole range",
+      "inputExample": "{\"banned\":[1,2,3],\"n\":3,\"maxSum\":6}",
+      "description": "No value is available to pick.",
+      "testCriteria": "The count must be zero.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "main-skip",
+      "title": "Skip a banned value and stop at the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limit",
+      "derivationTrace": "Strategy: take the smallest allowed value while the running total fits",
+      "inputExample": "{\"banned\":[2],\"n\":6,\"maxSum\":8}",
+      "description": "The banned value is skipped and a later value would overflow the sum.",
+      "testCriteria": "The solver must skip 2 and stop before the first value that overflows.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "main-duplicates",
+      "title": "Duplicate bans and a tight limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: repeated banned values must not change the set of blocked integers",
+      "inputExample": "{\"banned\":[5,5,6],\"n\":8,\"maxSum\":1}",
+      "description": "Only 1 fits within the limit, and repeated bans do nothing extra.",
+      "testCriteria": "The count must follow the unique blocked set.",
+      "patterns": [
+        "greedy-choice",
+        "set-membership"
+      ]
+    }
+  ]
+}

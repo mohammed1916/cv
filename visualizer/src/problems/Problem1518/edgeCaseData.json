@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1518",
+  "number": "1518",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Exchange simulation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No exchange",
+    "Carry over",
+    "Exact fit",
+    "Large count"
+  ],
+  "cases": [
+    {
+      "id": "req-below-rate",
+      "title": "Too few empties to trade",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No exchange",
+      "derivationTrace": "Requirement: an exchange needs at least the exchange rate of empties",
+      "inputExample": "{\"numBottles\":2,\"numExchange\":5}",
+      "description": "Two bottles drunk leave two empties, which is below the rate, so the loop never starts.",
+      "testCriteria": "The solver returns the number of bottles drunk at the start.",
+      "patterns": [
+        "exchange-simulation",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-carry",
+      "title": "Leftover empties keep counting",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Carry over",
+      "derivationTrace": "Requirement: after a trade the unused empties remain and join the next trade",
+      "inputExample": "{\"numBottles\":14,\"numExchange\":6}",
+      "description": "Trades leave a remainder of empties that must be carried into the next round.",
+      "testCriteria": "The solver result counts the carried empties in later rounds.",
+      "patterns": [
+        "exchange-simulation",
+        "carry-remainder"
+      ]
+    },
+    {
+      "id": "req-exact",
+      "title": "Empties divide evenly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact fit",
+      "derivationTrace": "Requirement: when the empties divide exactly, the trade leaves no remainder",
+      "inputExample": "{\"numBottles\":4,\"numExchange\":2}",
+      "description": "Each trade consumes all empties, so the remainder is zero at each step.",
+      "testCriteria": "The solver returns the number of bottles drunk through every exchange.",
+      "patterns": [
+        "exchange-simulation",
+        "exact-division"
+      ]
+    },
+    {
+      "id": "strategy-long-loop",
+      "title": "The loop runs many rounds",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large count",
+      "derivationTrace": "Strategy: each round reduces the empties, so the loop count stays small",
+      "inputExample": "{\"numBottles\":100,\"numExchange\":7}",
+      "description": "A large start with a moderate rate takes several rounds, each applying the same rule.",
+      "testCriteria": "The solver stops when empties fall below the rate and returns a total that matches the rule applied each round.",
+      "patterns": [
+        "exchange-simulation",
+        "loop-until-below"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3159",
+  "number": "3159",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Occurrence position lists per value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing Value",
+    "Repeated Query",
+    "Occurrence Beyond Count"
+  ],
+  "cases": [
+    {
+      "id": "req-missing",
+      "title": "Queried value never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Value",
+      "derivationTrace": "Requirement: x may be absent, so an occurrence list can be empty",
+      "inputExample": "{\"nums\":[1,2,3],\"queries\":[1,2],\"x\":9}",
+      "description": "The target absent from nums checks the missing-answer branch.",
+      "testCriteria": "Every query must receive the missing-answer result.",
+      "patterns": [
+        "position-list",
+        "missing-value"
+      ]
+    },
+    {
+      "id": "req-beyond",
+      "title": "Occurrence number beyond the count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Occurrence Beyond Count",
+      "derivationTrace": "Requirement: a query can ask for an occurrence that does not exist",
+      "inputExample": "{\"nums\":[5,1,5],\"queries\":[3,2],\"x\":5}",
+      "description": "Two occurrences exist, so a query for the third must not index past the list.",
+      "testCriteria": "The out-of-range query must get the missing-answer result.",
+      "patterns": [
+        "position-list",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "main-order",
+      "title": "Queries in mixed order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Query",
+      "derivationTrace": "Strategy: record positions in order once, then answer queries by index into that list",
+      "inputExample": "{\"nums\":[7,3,7,7,2,7],\"queries\":[4,1,2,4],\"x\":7}",
+      "description": "Repeated and unordered queries should all read the same stored list.",
+      "testCriteria": "The trace must read the stored positions and not rescan for each query.",
+      "patterns": [
+        "position-list",
+        "precomputed-index"
+      ]
+    },
+    {
+      "id": "main-one",
+      "title": "Single occurrence of x",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Query",
+      "derivationTrace": "Strategy: a list of length one answers only query one",
+      "inputExample": "{\"nums\":[4,8,6],\"queries\":[1,2],\"x\":8}",
+      "description": "The smallest non-empty list shows which query succeeds and which must fail.",
+      "testCriteria": "Query one returns its position and query two returns the missing result.",
+      "patterns": [
+        "position-list",
+        "single-hit"
+      ]
+    }
+  ]
+}

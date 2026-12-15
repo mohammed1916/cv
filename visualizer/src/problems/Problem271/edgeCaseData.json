@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem271",
+  "number": "271",
+  "approaches": [
+    { "id": "main", "name": "Length prefix", "isMain": true }
+  ],
+  "tags": ["Empty string", "Empty list", "Delimiter text", "Digit strings"],
+  "cases": [
+    {
+      "id": "req-empty-list",
+      "title": "No strings at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty list",
+      "derivationTrace": "Requirement: the input list may hold zero strings",
+      "inputExample": "[]",
+      "description": "Encoding nothing must still decode back to nothing.",
+      "testCriteria": "Decoding the encoded form must return an empty list.",
+      "patterns": ["length-prefix-encoding"]
+    },
+    {
+      "id": "req-empty-string",
+      "title": "A single empty string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty string",
+      "derivationTrace": "Requirement: an empty string is a valid member, distinct from an empty list",
+      "inputExample": "[\"\"]",
+      "description": "The encoded form has a length of zero for this item, so the decoder must not drop it.",
+      "testCriteria": "The round trip must return a list with exactly one empty string.",
+      "patterns": ["length-prefix-encoding"]
+    },
+    {
+      "id": "req-delimiter-inside",
+      "title": "The payload contains the separator character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Delimiter text",
+      "derivationTrace": "Requirement: any characters are allowed, including the separator used by the encoder",
+      "inputExample": "[\"a#3\",\"#\"]",
+      "description": "A naive split on the separator would misread these strings; the length tells the decoder where each one ends.",
+      "testCriteria": "The round trip must return both strings unchanged, with the hash marks preserved.",
+      "patterns": ["length-prefix-encoding"]
+    },
+    {
+      "id": "str-digit-payload",
+      "title": "Payload that looks like a length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit strings",
+      "derivationTrace": "Strategy: the decoder reads the length first, so digits inside a payload must not be read as a length",
+      "inputExample": "[\"007\",\"1234567890\"]",
+      "description": "Each payload is all digits, which would confuse a decoder that scans for digits without using the stored length.",
+      "testCriteria": "The decoder must return the two payloads intact, using the stored lengths 3 and 10.",
+      "patterns": ["length-prefix-encoding"]
+    }
+  ]
+}

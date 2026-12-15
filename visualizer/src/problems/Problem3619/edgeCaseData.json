@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3619",
+  "number": "3619",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Flood fill with per-island totals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "Diagonal",
+    "Divisible"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single cell island",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: a lone cell is an island whose total is its own value",
+      "inputExample": "{\"grid\":[[7]],\"k\":7}",
+      "description": "The smallest island checks that the total is taken from the single cell.",
+      "testCriteria": "One island is counted because its total is divisible by k.",
+      "patterns": [
+        "flood-fill",
+        "island-total"
+      ]
+    },
+    {
+      "id": "req-diagonal",
+      "title": "Diagonal cells are separate islands",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Diagonal",
+      "derivationTrace": "Requirement: islands connect only through shared sides, not corners",
+      "inputExample": "{\"grid\":[[5,1],[1,5]],\"k\":5}",
+      "description": "Two diagonal cells must not merge into one island.",
+      "testCriteria": "Two islands are reported and each total is checked separately.",
+      "patterns": [
+        "flood-fill",
+        "four-direction"
+      ]
+    },
+    {
+      "id": "main-total",
+      "title": "Combined total decides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divisible",
+      "derivationTrace": "Strategy: the island total, not the individual cell values, is tested for divisibility",
+      "inputExample": "{\"grid\":[[2,3,1],[4,6,9],[8,2,1]],\"k\":3}",
+      "description": "Each cell may fail the test while the combined total of the island passes, so totals must be accumulated before testing.",
+      "testCriteria": "The trace shows the running total and the divisibility result for each island.",
+      "patterns": [
+        "flood-fill",
+        "island-total"
+      ]
+    }
+  ]
+}

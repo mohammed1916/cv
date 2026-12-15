@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3080",
+  "number": "3080",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Re-sort unmarked values after each query",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero picks",
+    "Repeat mark",
+    "Tie by index"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-picks",
+      "title": "A query with k equal to zero only marks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero picks",
+      "derivationTrace": "Requirement: k can be zero, so the query marks one index and removes nothing else",
+      "inputExample": "{\"nums\":[5],\"queries\":[[0,0]]}",
+      "description": "Shows that the unmarked sum only drops by the marked value.",
+      "testCriteria": "The reported sum must be zero after the only element is marked.",
+      "patterns": [
+        "empty-selection",
+        "unmarked-sum"
+      ]
+    },
+    {
+      "id": "req-repeat-mark",
+      "title": "Marking the same index twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat mark",
+      "derivationTrace": "Requirement: a query can name an index already marked, which must change nothing for that index",
+      "inputExample": "{\"nums\":[3,3,3],\"queries\":[[1,1],[1,1],[0,5]]}",
+      "description": "The second mark on the same index must not subtract its value again.",
+      "testCriteria": "The unmarked sum after a repeated mark must equal the sum after the first mark.",
+      "patterns": [
+        "idempotent-mark",
+        "unmarked-sum"
+      ]
+    },
+    {
+      "id": "strat-tie-index",
+      "title": "Ties in value use the smaller index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie by index",
+      "derivationTrace": "Strategy: among equal unmarked values, the smaller index is marked first",
+      "inputExample": "{\"nums\":[2,2,1,2],\"queries\":[[2,2],[0,1]]}",
+      "description": "Equal values make the choice depend on index order, which must be applied consistently.",
+      "testCriteria": "The chosen indices must follow value first and index second.",
+      "patterns": [
+        "tie-break-index",
+        "sorted-selection"
+      ]
+    },
+    {
+      "id": "req-k-clamped",
+      "title": "A k larger than the unmarked count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero picks",
+      "derivationTrace": "Requirement: k can exceed the number of unmarked values, so only the available values are taken",
+      "inputExample": "{\"nums\":[4,1],\"queries\":[[0,9]]}",
+      "description": "Shows that the selection stops at the number of unmarked entries.",
+      "testCriteria": "The selection must not go past the unmarked entries.",
+      "patterns": [
+        "clamped-selection",
+        "unmarked-sum"
+      ]
+    }
+  ]
+}

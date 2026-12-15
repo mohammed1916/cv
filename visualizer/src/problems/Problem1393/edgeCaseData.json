@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1393",
+  "number": "1393",
+  "approaches": [
+    { "id": "main", "name": "Conditional aggregation", "isMain": true }
+  ],
+  "tags": ["Missing Side", "Sign Flip", "Zero Net", "Row Order"],
+  "cases": [
+    {
+      "id": "req-buy-only",
+      "title": "A stock with only purchases shows a loss",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Side",
+      "derivationTrace": "Requirement: a stock with no sale still appears in the result, and its purchases count as a loss",
+      "inputExample": "{\"Stocks\":[{\"stock_name\":\"Lamp\",\"operation\":\"Buy\",\"operation_day\":1,\"price\":30}]}",
+      "description": "There is no sale to pair with the purchase. The row must still be produced, and the sign must be negative.",
+      "testCriteria": "One row: Lamp with capital_gain_loss -30.",
+      "patterns": ["conditional-aggregation", "sign-flip"]
+    },
+    {
+      "id": "req-row-order",
+      "title": "The sale can appear before the purchase in the table",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Row Order",
+      "derivationTrace": "Requirement: the total does not depend on the order of the operation rows",
+      "inputExample": "{\"Stocks\":[{\"stock_name\":\"Kite\",\"operation\":\"Sell\",\"operation_day\":9,\"price\":50},{\"stock_name\":\"Kite\",\"operation\":\"Buy\",\"operation_day\":2,\"price\":20}]}",
+      "description": "The sale is listed first and has a later day number. The sum must still pair the two rows as a gain.",
+      "testCriteria": "One row: Kite with capital_gain_loss 30.",
+      "patterns": ["conditional-aggregation", "group-by-sum"]
+    },
+    {
+      "id": "strategy-zero-net",
+      "title": "A stock that breaks even stays in the output",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Net",
+      "derivationTrace": "Strategy: the group-by keeps every stock, so an exact cancellation must yield zero and not be dropped by a filter",
+      "inputExample": "{\"Stocks\":[{\"stock_name\":\"Oar\",\"operation\":\"Buy\",\"operation_day\":3,\"price\":10},{\"stock_name\":\"Oar\",\"operation\":\"Sell\",\"operation_day\":4,\"price\":10},{\"stock_name\":\"Mast\",\"operation\":\"Buy\",\"operation_day\":5,\"price\":7}]}",
+      "description": "Oar nets to exactly zero and Mast is a pure loss. A filter such as keeping only nonzero totals would hide Oar.",
+      "testCriteria": "Two rows: Mast -7 and Oar 0, with Oar still present.",
+      "patterns": ["conditional-aggregation", "group-by-sum"]
+    }
+  ]
+}

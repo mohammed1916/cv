@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1117",
+  "number": "1117",
+  "approaches": [
+    { "id": "main", "name": "Barrier counting with semaphores", "isMain": true }
+  ],
+  "tags": ["Single Molecule", "Interleaved", "Arrival Order"],
+  "cases": [
+    {
+      "id": "req-single-molecule",
+      "title": "One molecule with the smallest input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Molecule",
+      "derivationTrace": "Requirement: the input length is 3n with n at least 1, so one group of two H and one O is the minimum",
+      "inputExample": "{\"water\":\"HHO\"}",
+      "description": "The smallest valid input is a single molecule. The three threads must all wait at the barrier and then release together.",
+      "testCriteria": "The output contains one complete group of two hydrogens and one oxygen.",
+      "patterns": ["barrier", "group-release"]
+    },
+    {
+      "id": "req-interleaved",
+      "title": "Elements arrive interleaved",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Interleaved",
+      "derivationTrace": "Requirement: elements can arrive in any order, so an oxygen may sit between two groups of hydrogens",
+      "inputExample": "{\"water\":\"HOHHOH\"}",
+      "description": "Hydrogen and oxygen threads arrive mixed together. A hydrogen waiting for its group must not be released early, and the oxygen must wait for two hydrogens.",
+      "testCriteria": "Two molecules form, each with two hydrogens and one oxygen, and no thread prints before its group is complete.",
+      "patterns": ["barrier", "group-release"]
+    },
+    {
+      "id": "strat-oxygen-first",
+      "title": "The oxygen thread arrives before its hydrogens",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Arrival Order",
+      "derivationTrace": "Strategy: the oxygen permit is taken first, so the hydrogens must reserve their slots before the barrier opens",
+      "inputExample": "{\"water\":\"OHHHHO\"}",
+      "description": "The first thread is oxygen, followed by four hydrogens and a second oxygen. Early arrivals must hold their permits until the group forms.",
+      "testCriteria": "Each group of three prints together; the first oxygen waits for two hydrogens before it prints.",
+      "patterns": ["barrier", "group-release"]
+    }
+  ]
+}

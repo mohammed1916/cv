@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1407",
+  "number": "1407",
+  "approaches": [
+    { "id": "main", "name": "Left join and sum", "isMain": true }
+  ],
+  "tags": ["No Rides", "Ordering Ties", "Zero Fill"],
+  "cases": [
+    {
+      "id": "req-no-rides",
+      "title": "A user with no rides still appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Rides",
+      "derivationTrace": "Requirement: every user is listed, including users with no matching ride rows",
+      "inputExample": "{\"users\":[{\"id\":5,\"name\":\"Eve\"}],\"rides\":[]}",
+      "description": "A plain inner join would drop Eve entirely. The left join keeps her row.",
+      "testCriteria": "One row: Eve with travelled_distance 0.",
+      "patterns": ["left-join", "zero-fill"]
+    },
+    {
+      "id": "strategy-zero-fill",
+      "title": "Sum of no rides is zero, not missing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Fill",
+      "derivationTrace": "Strategy: the coalesce turns the null sum from a user without rides into zero",
+      "inputExample": "{\"users\":[{\"id\":1,\"name\":\"Ann\"},{\"id\":2,\"name\":\"Bob\"},{\"id\":3,\"name\":\"Cyd\"}],\"rides\":[{\"id\":1,\"user_id\":1,\"distance\":120},{\"id\":2,\"user_id\":1,\"distance\":80},{\"id\":3,\"user_id\":3,\"distance\":200}]}",
+      "description": "Bob has no rides, so his sum is null before the fill. The answer must show 0 instead of a blank.",
+      "testCriteria": "Bob appears with travelled_distance 0.",
+      "patterns": ["left-join", "zero-fill"]
+    },
+    {
+      "id": "req-ordering-ties",
+      "title": "Equal distances fall back to name order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordering Ties",
+      "derivationTrace": "Requirement: the result is sorted by distance descending and then by name ascending",
+      "inputExample": "{\"users\":[{\"id\":1,\"name\":\"Ann\"},{\"id\":2,\"name\":\"Bob\"},{\"id\":3,\"name\":\"Cyd\"}],\"rides\":[{\"id\":1,\"user_id\":1,\"distance\":120},{\"id\":2,\"user_id\":1,\"distance\":80},{\"id\":3,\"user_id\":3,\"distance\":200}]}",
+      "description": "Ann and Cyd both total 200, so Ann comes first alphabetically. Bob with 0 comes last.",
+      "testCriteria": "Order: Ann 200, Cyd 200, Bob 0.",
+      "patterns": ["left-join", "multi-key-sort"]
+    }
+  ]
+}

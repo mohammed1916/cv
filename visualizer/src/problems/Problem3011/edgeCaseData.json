@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3011",
+  "number": "3011",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Segment by set-bit count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Runs",
+    "Boundary",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "equal-run",
+      "title": "One run of equal set-bit counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Runs",
+      "derivationTrace": "Strategy: values inside one equal-bit-count run can be reordered freely, so the whole run is one block",
+      "inputExample": "[7,11,13,14]",
+      "description": "All four values have three set bits, so adjacent swaps can produce any order.",
+      "testCriteria": "The run must be treated as one block and the result must reflect that the block can be sorted.",
+      "patterns": [
+        "equal-key-runs",
+        "run-boundary-check"
+      ]
+    },
+    {
+      "id": "blocked-run",
+      "title": "A later run falls below an earlier run maximum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: a later run whose minimum is below the previous run maximum cannot be ordered",
+      "inputExample": "[8,3,2]",
+      "description": "The single-bit values sit on both sides of a two-bit value that they cannot pass.",
+      "testCriteria": "The solver must compare each run minimum with the running maximum of earlier runs and stop at the first conflict.",
+      "patterns": [
+        "equal-key-runs",
+        "run-boundary-check"
+      ]
+    },
+    {
+      "id": "single-value",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a single value is already in sorted order",
+      "inputExample": "[9]",
+      "description": "The shortest allowed array has no swap at all.",
+      "testCriteria": "The trace must end with a sorted result without comparing any neighbours.",
+      "patterns": [
+        "boundary-length"
+      ]
+    }
+  ]
+}

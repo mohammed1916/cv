@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2342",
+  "number": "2342",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Largest value per digit sum in a hash map",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Pair",
+    "Repeated Number",
+    "Large Values"
+  ],
+  "cases": [
+    {
+      "id": "req-no-equal-digit-sum",
+      "title": "No two numbers share a digit sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Pair",
+      "derivationTrace": "Requirement: the answer is minus one when no two numbers share a digit sum",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "Every number has a different digit sum, so no valid pair exists.",
+      "testCriteria": "The output should be the solver's no-pair result, and no pair should be invented from unrelated values.",
+      "patterns": [
+        "hash-map-best",
+        "no-candidate"
+      ]
+    },
+    {
+      "id": "strat-best-per-sum",
+      "title": "Best partner within a digit-sum group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Values",
+      "derivationTrace": "Strategy: keep the largest number for each digit sum, so each new number checks one stored partner",
+      "inputExample": "{\"nums\":[18,43,27,9]}",
+      "description": "Several values share digit sum nine, and the best pair is the two largest of that group, not the first two.",
+      "testCriteria": "The answer should be the sum of the two largest values in the digit-sum-nine group.",
+      "patterns": [
+        "hash-map-best",
+        "largest-per-key"
+      ]
+    },
+    {
+      "id": "req-same-number-twice",
+      "title": "Same number used twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Number",
+      "derivationTrace": "Requirement: two equal numbers form a pair when they are two different positions",
+      "inputExample": "{\"nums\":[100,10,1]}",
+      "description": "Three values share digit sum one, so the best pair picks two different positions with the largest values.",
+      "testCriteria": "The answer should be the sum of the two largest values in that group, with each value used once.",
+      "patterns": [
+        "hash-map-best",
+        "distinct-positions"
+      ]
+    }
+  ]
+}

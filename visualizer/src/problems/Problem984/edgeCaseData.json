@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem984",
+  "number": "984",
+  "approaches": [
+    { "id": "main", "name": "Greedy with a run check", "isMain": true }
+  ],
+  "tags": ["Single letter type", "Dominant letter", "Balanced counts", "Large counts"],
+  "cases": [
+    {
+      "id": "req-one-type",
+      "title": "Only one letter is available",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter type",
+      "derivationTrace": "Requirement: two of the three counts may be zero, so the string must be built from one letter alone",
+      "inputExample": "{\"a\":0,\"b\":0,\"c\":1}",
+      "description": "With only one letter type, the string can hold at most two copies before a third would break the rule, and here there is just one copy to use.",
+      "testCriteria": "The answer must be the single letter c, with length 1.",
+      "patterns": ["greedy-choice", "run-limit", "letter-counts"]
+    },
+    {
+      "id": "strat-dominant",
+      "title": "A dominant letter needs separators",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dominant letter",
+      "derivationTrace": "Strategy: when one count is much larger, the greedy step must insert the smaller letters between pairs of the dominant one",
+      "inputExample": "{\"a\":4,\"b\":1,\"c\":1}",
+      "description": "The letter a has more copies than the rest combined can separate in runs of two, so it must be spread out.",
+      "testCriteria": "The result must use all six letters, must not contain three equal letters in a row, and must have a length of 6.",
+      "patterns": ["greedy-choice", "run-limit", "letter-counts"]
+    },
+    {
+      "id": "strat-balanced",
+      "title": "Equal counts for every letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Balanced counts",
+      "derivationTrace": "Strategy: with equal counts the tie-break decides which letter starts, and the run check still applies",
+      "inputExample": "{\"a\":2,\"b\":2,\"c\":2}",
+      "description": "All three letters tie, so every step has several valid choices, and the answer is simply the full length.",
+      "testCriteria": "The result must use all six letters, with no three equal letters in a row.",
+      "patterns": ["greedy-choice", "run-limit", "letter-counts"]
+    },
+    {
+      "id": "strat-large",
+      "title": "Large counts with two letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large counts",
+      "derivationTrace": "Strategy: the greedy loop must keep alternating two letters for a long string without running out of the right letter",
+      "inputExample": "{\"a\":100,\"b\":100,\"c\":0}",
+      "description": "Two letters with equal large counts can alternate in pairs for the whole string, which tests the loop length.",
+      "testCriteria": "The result must have length 200 and must not contain three equal letters in a row.",
+      "patterns": ["greedy-choice", "run-limit", "letter-counts"]
+    }
+  ]
+}

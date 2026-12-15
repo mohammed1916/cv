@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2531",
+  "number": "2531",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Letter count swap check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Shared letter",
+    "Absent letter",
+    "Equal words"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One letter each side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: words of length one",
+      "inputExample": "{\"word1\":\"a\",\"word2\":\"b\"}",
+      "description": "Each word has one distinct letter, so a single swap must move both counts to one letter each.",
+      "testCriteria": "The check must answer from the letter counts only, without building a grid of swaps.",
+      "patterns": [
+        "letter-counts"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "Swap through a shared letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared letter",
+      "derivationTrace": "Strategy: evaluate each candidate swap through counts",
+      "inputExample": "{\"word1\":\"ab\",\"word2\":\"cc\"}",
+      "description": "Only one letter of word one can move into word two, so the check must compare the distinct count after that single exchange.",
+      "testCriteria": "The solver must test the exchange of each letter in word one against each letter in word two.",
+      "patterns": [
+        "letter-counts",
+        "pair-exchange"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Letter only in one word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absent letter",
+      "derivationTrace": "Requirement: a letter may be absent from the other word",
+      "inputExample": "{\"word1\":\"aa\",\"word2\":\"bb\"}",
+      "description": "Both words repeat one letter, so each swap leaves one side with one distinct letter and the other with a count change.",
+      "testCriteria": "The answer must come from the count of letters that appear once versus many times.",
+      "patterns": [
+        "letter-counts"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Identical words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal words",
+      "derivationTrace": "Requirement: the two words can be equal",
+      "inputExample": "{\"word1\":\"xyz\",\"word2\":\"xyz\"}",
+      "description": "Identical words already share the same counts, so the answer is decided by whether the swap keeps the counts equal.",
+      "testCriteria": "Result must match the state where the distinct counts are already equal.",
+      "patterns": [
+        "letter-counts"
+      ]
+    }
+  ]
+}

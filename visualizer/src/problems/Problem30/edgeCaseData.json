@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem30",
+  "number": "30",
+  "approaches": [
+    {
+      "id": "window-word-counts",
+      "name": "Window with word counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Rejection",
+    "Repeats",
+    "Windows",
+    "Length"
+  ],
+  "cases": [
+    {
+      "id": "req-no-word",
+      "title": "No word appears anywhere",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rejection",
+      "derivationTrace": "Requirement: every window must be a concatenation of the listed words; none of the words occurs in s",
+      "inputExample": "{\"s\":\"abcdefg\",\"words\":[\"xy\",\"zz\"]}",
+      "description": "No slice of s is a listed word, so every start position is rejected at its first slice.",
+      "testCriteria": "The answer is an empty list, and each start is rejected at its first slice.",
+      "patterns": [
+        "early-rejection",
+        "word-frequency-map"
+      ]
+    },
+    {
+      "id": "req-repeat-count",
+      "title": "A repeated word must appear that many times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: words are used in full and each listed copy counts separately",
+      "inputExample": "{\"s\":\"aaaa\",\"words\":[\"aa\",\"aa\"]}",
+      "description": "Two copies of the same word are required, so membership alone is not enough to accept a window.",
+      "testCriteria": "The answer reflects the listed counts: the window matches only if it contains two copies of the word.",
+      "patterns": [
+        "word-frequency-map"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Neighbouring matches share characters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Windows",
+      "derivationTrace": "Requirement: every start index is a candidate, so windows can overlap",
+      "inputExample": "{\"s\":\"aabbaa\",\"words\":[\"aa\",\"bb\"]}",
+      "description": "Candidate windows start at neighbouring positions and share characters, so each start must be tested on its own.",
+      "testCriteria": "Every valid start is listed, including starts whose windows overlap an earlier valid window.",
+      "patterns": [
+        "fixed-window"
+      ]
+    },
+    {
+      "id": "req-short-string",
+      "title": "The string is shorter than one window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: a window needs the total word length of characters, so a short s has no start",
+      "inputExample": "{\"s\":\"ab\",\"words\":[\"abc\"]}",
+      "description": "The window is longer than s, so there is no start position to test.",
+      "testCriteria": "The answer is an empty list and the scan never reads past the end of s.",
+      "patterns": [
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "strat-duplicate-window",
+      "title": "A duplicate word needs two slices",
+      "origin": "strategy",
+      "approach": "window-word-counts",
+      "tag": "Windows",
+      "derivationTrace": "Strategy: the window's slices are counted, so a duplicated word needs two matching slices",
+      "inputExample": "{\"s\":\"gogoab\",\"words\":[\"go\",\"go\"]}",
+      "description": "The listed word appears twice, so a window with a single occurrence of it must be rejected.",
+      "testCriteria": "The answer contains only starts whose window holds two matching slices, and the count check is shown on the rejected starts.",
+      "patterns": [
+        "fixed-window",
+        "word-frequency-map"
+      ]
+    }
+  ]
+}

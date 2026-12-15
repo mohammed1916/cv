@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3360",
+  "number": "3360",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate turns until a player cannot move",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum",
+    "Mid Range",
+    "Maximum"
+  ],
+  "cases": [
+    {
+      "id": "minimum-n",
+      "title": "Smallest n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "n is one, the smallest allowed value",
+      "inputExample": "{\"n\":1}",
+      "description": "The first move may already be impossible.",
+      "testCriteria": "The solver must return the result for the smallest start without an invalid move.",
+      "patterns": [
+        "turn-simulation",
+        "bounds"
+      ]
+    },
+    {
+      "id": "two-stones",
+      "title": "Two stones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "n is two, so the second move is the first that can fail",
+      "inputExample": "{\"n\":2}",
+      "description": "Small totals reach the stopping rule fast.",
+      "testCriteria": "The solver must stop at the first turn where the required amount is not available.",
+      "patterns": [
+        "turn-simulation"
+      ]
+    },
+    {
+      "id": "mid-range",
+      "title": "Middle start value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mid Range",
+      "derivationTrace": "n is seventeen, where several turns are played",
+      "inputExample": "{\"n\":17}",
+      "description": "The simulation has to apply the decreasing move each turn before it stops.",
+      "testCriteria": "The solver must track each turn and stop at the first failure.",
+      "patterns": [
+        "turn-simulation",
+        "decreasing-moves"
+      ]
+    },
+    {
+      "id": "maximum-n",
+      "title": "Largest n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum",
+      "derivationTrace": "n is fifty, the upper bound",
+      "inputExample": "{\"n\":50}",
+      "description": "The longest simulation the rules allow.",
+      "testCriteria": "The solver must handle the longest game without exceeding the bound.",
+      "patterns": [
+        "turn-simulation",
+        "bounds"
+      ]
+    }
+  ]
+}

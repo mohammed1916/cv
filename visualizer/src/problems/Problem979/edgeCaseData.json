@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem979",
+  "number": "979",
+  "approaches": [
+    { "id": "main", "name": "Post-order excess flow", "isMain": true }
+  ],
+  "tags": ["Balanced root", "Two empty children", "Surplus on one side", "Single node"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One node with one coin needs no moves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the coin total equals the node count, so a one-node tree must hold exactly one coin",
+      "inputExample": "[1]",
+      "description": "The single node already holds its one coin, so there is no surplus to move.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": ["tree-excess", "post-order-dp"]
+    },
+    {
+      "id": "strat-balanced",
+      "title": "Balanced root with a single coin each",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Balanced root",
+      "derivationTrace": "Strategy: a subtree whose coins equal its size has zero excess, so no edge carries coins through it",
+      "inputExample": "[1,1,1]",
+      "description": "Every node already holds one coin, so each edge's excess is zero and the walk should cost nothing.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": ["tree-excess", "post-order-dp"]
+    },
+    {
+      "id": "strat-two-empty",
+      "title": "Two empty children draw from the root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two empty children",
+      "derivationTrace": "Strategy: each empty child has excess minus one, so the edge above it carries one move",
+      "inputExample": "[3,0,0]",
+      "description": "The root holds three coins and both children are empty, so each child needs one coin from above.",
+      "testCriteria": "The answer must be 2.",
+      "patterns": ["tree-excess", "post-order-dp"]
+    },
+    {
+      "id": "strat-one-side",
+      "title": "Surplus lies on one side of the root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Surplus on one side",
+      "derivationTrace": "Strategy: the left child's subtree has two extra coins that must travel up, and the right child has one coin missing",
+      "inputExample": "[0,3,0]",
+      "description": "The left child holds three coins, and the root and right child hold none, so coins must travel across both edges.",
+      "testCriteria": "The answer must be 3.",
+      "patterns": ["tree-excess", "post-order-dp", "flow-on-edges"]
+    }
+  ]
+}

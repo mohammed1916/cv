@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem31",
+  "number": "31",
+  "approaches": [
+    {
+      "id": "pivot-successor-reverse",
+      "name": "Pivot, successor, reverse",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pivot",
+    "Duplicates",
+    "Wrap",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "req-wrap",
+      "title": "A descending list has no pivot",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap",
+      "derivationTrace": "Requirement: the largest arrangement wraps to the smallest",
+      "inputExample": "[5,4,3,2,1]",
+      "description": "Nothing is smaller than its right neighbour, so no pivot exists and the list must wrap around.",
+      "testCriteria": "The result is the ascending arrangement, and the visual reports that no pivot was found.",
+      "patterns": [
+        "wrap-around"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single value has one arrangement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: one element has no ascent to change",
+      "inputExample": "[7]",
+      "description": "With one value the list is already the only arrangement, so nothing should move.",
+      "testCriteria": "The array is unchanged, and no swap or reversal is reported.",
+      "patterns": [
+        "trivial-case"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Equal values are not larger than the pivot",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the successor must be strictly larger than the pivot",
+      "inputExample": "[2,2,3,1,1]",
+      "description": "Repeated values exist on both sides of the pivot, so the successor must be strictly greater, not merely equal.",
+      "testCriteria": "The successor is the rightmost value strictly greater than the pivot, and the tail is reversed after the swap.",
+      "patterns": [
+        "pivot-scan",
+        "successor-swap"
+      ]
+    },
+    {
+      "id": "strat-rightmost-ascent",
+      "title": "The rightmost ascent is the pivot",
+      "origin": "strategy",
+      "approach": "pivot-successor-reverse",
+      "tag": "Pivot",
+      "derivationTrace": "Strategy: scan from the right for the first position whose value is smaller than its right neighbour",
+      "inputExample": "[1,5,8,4,7,6,5,3,1]",
+      "description": "A larger ascent appears earlier in the list, but only the rightmost ascent defines the next arrangement.",
+      "testCriteria": "The pivot is the rightmost ascent, not the leftmost one, and the reversal covers only the descending tail.",
+      "patterns": [
+        "pivot-scan",
+        "suffix-reverse"
+      ]
+    }
+  ]
+}

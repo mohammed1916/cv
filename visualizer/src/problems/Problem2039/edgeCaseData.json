@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2039",
+  "number": "2039",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BFS distances then last resend",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Path length",
+    "Cycle",
+    "Patience"
+  ],
+  "cases": [
+    {
+      "id": "single-edge",
+      "title": "Two servers with fast patience",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Path length",
+      "derivationTrace": "With one hop, the reply returns after two seconds, so the last resend is the first send.",
+      "inputExample": "{\"edges\":[[0,1]],\"patience\":[0,1]}",
+      "description": "The message round trip finishes quickly.",
+      "testCriteria": "The answer must match the first round-trip finish time.",
+      "patterns": [
+        "bfs-distance",
+        "last-send"
+      ]
+    },
+    {
+      "id": "triangle-cycle",
+      "title": "Triangle with unit patience",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Cycles do not change the BFS distance, so the shortest route still sets the idle time.",
+      "inputExample": "{\"edges\":[[0,1],[1,2],[2,0]],\"patience\":[0,1,1]}",
+      "description": "Each server is one or two hops from server zero.",
+      "testCriteria": "The solver must keep BFS distances and ignore longer cycle paths.",
+      "patterns": [
+        "bfs-distance",
+        "cycle-ignore"
+      ]
+    },
+    {
+      "id": "long-path-large-patience",
+      "title": "Long path with large patience",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Patience",
+      "derivationTrace": "A long distance makes the final reply arrive late, so the last send uses a large multiple of patience.",
+      "inputExample": "{\"edges\":[[0,1],[1,2],[2,3]],\"patience\":[0,10,10,10]}",
+      "description": "The farthest server determines the idle time.",
+      "testCriteria": "The solver must use the multiple of patience just before the reply arrives.",
+      "patterns": [
+        "bfs-distance",
+        "last-send",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3456",
+  "number": "3456",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Window scan with boundary check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Run Too Long",
+    "Edge Of String",
+    "No Match",
+    "Exact Length"
+  ],
+  "cases": [
+    {
+      "id": "req-run-long",
+      "title": "Run longer than k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Run Too Long",
+      "derivationTrace": "Requirement: a block of exactly k letters must not extend into a longer run",
+      "inputExample": "{\"s\":\"aaaa\",\"k\":2}",
+      "description": "Every window of length two is uniform, but each one is inside a longer block.",
+      "testCriteria": "Answer must be false.",
+      "patterns": [
+        "run-boundary",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-edge",
+      "title": "Block at the start of the string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge Of String",
+      "derivationTrace": "Requirement: a block touching the string start only needs a right neighbour",
+      "inputExample": "{\"s\":\"aabbb\",\"k\":2}",
+      "description": "The first block has no left neighbour, which must not disqualify it.",
+      "testCriteria": "Answer must be true.",
+      "patterns": [
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No block of the right length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Match",
+      "derivationTrace": "Requirement: when every letter is distinct there is no block longer than one",
+      "inputExample": "{\"s\":\"abc\",\"k\":2}",
+      "description": "No window of length two is uniform.",
+      "testCriteria": "Answer must be false.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-exact-one",
+      "title": "Single-letter block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Length",
+      "derivationTrace": "Strategy: with k=1 the scan checks each letter against both neighbours",
+      "inputExample": "{\"s\":\"abcdd\",\"k\":1}",
+      "description": "The letter a is a block of length one with a different right neighbour.",
+      "testCriteria": "Answer must be true.",
+      "patterns": [
+        "run-boundary"
+      ]
+    }
+  ]
+}

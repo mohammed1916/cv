@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2956",
+  "number": "2956",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash set membership count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No overlap",
+    "Duplicates",
+    "Repeated single value",
+    "Full overlap",
+    "Value extremes"
+  ],
+  "cases": [
+    {
+      "id": "req-no-overlap",
+      "title": "Arrays share no values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No overlap",
+      "derivationTrace": "Requirement: when no value appears in both arrays, both counts are zero",
+      "inputExample": "{\"nums1\":[1,2],\"nums2\":[3,4]}",
+      "description": "The two arrays are disjoint, so every membership test fails.",
+      "testCriteria": "The solver must return zero for both counts.",
+      "patterns": [
+        "hash-set-membership"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Repeated entries counted per position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: each position in an array is counted separately, so duplicates add up",
+      "inputExample": "{\"nums1\":[2,2,3],\"nums2\":[2,5]}",
+      "description": "The value 2 appears twice in the first array and once in the second, so both positions of 2 in nums1 are counted.",
+      "testCriteria": "The solver must count each matching position, not each distinct value.",
+      "patterns": [
+        "hash-set-membership",
+        "duplicate-positions"
+      ]
+    },
+    {
+      "id": "str-single-value",
+      "title": "One value repeated in both arrays",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated single value",
+      "derivationTrace": "Strategy: a single shared value is counted once per position in the first array",
+      "inputExample": "{\"nums1\":[7,7,7],\"nums2\":[7]}",
+      "description": "Every position of nums1 matches, so the first count is the full length while the second is also full length.",
+      "testCriteria": "The solver must return the full length for both counts.",
+      "patterns": [
+        "hash-set-membership"
+      ]
+    },
+    {
+      "id": "req-full-overlap",
+      "title": "Same values in a different order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full overlap",
+      "derivationTrace": "Requirement: order does not matter for membership, so reordered equal sets give full counts",
+      "inputExample": "{\"nums1\":[1,2,3],\"nums2\":[3,2,1]}",
+      "description": "Both arrays hold the same values, so every position matches.",
+      "testCriteria": "The solver must return the full length for both arrays.",
+      "patterns": [
+        "hash-set-membership"
+      ]
+    },
+    {
+      "id": "req-value-extremes",
+      "title": "Smallest and largest allowed values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Value extremes",
+      "derivationTrace": "Requirement: values range from 1 to 50, so both ends of the range must be handled",
+      "inputExample": "{\"nums1\":[1,50],\"nums2\":[50,50]}",
+      "description": "The value 50 matches twice in the second array, while 1 has no match.",
+      "testCriteria": "The solver must handle the boundary values correctly.",
+      "patterns": [
+        "hash-set-membership",
+        "bounded-input"
+      ]
+    }
+  ]
+}

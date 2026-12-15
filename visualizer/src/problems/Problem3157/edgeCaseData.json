@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3157",
+  "number": "3157",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Level-order sweep with per-level sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Null Gaps",
+    "Negative Sums",
+    "Tie Level"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: one node is level one with its own value as the sum",
+      "inputExample": "[5]",
+      "description": "The minimal tree checks the root-only path through the sweep.",
+      "testCriteria": "The answer must be level one.",
+      "patterns": [
+        "level-sweep",
+        "edge-single"
+      ]
+    },
+    {
+      "id": "req-null-gap",
+      "title": "Missing children between nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null Gaps",
+      "derivationTrace": "Requirement: null entries mark absent children and must not shift the level",
+      "inputExample": "[1,null,2,3,null,4]",
+      "description": "Gaps in the serialized list must not move later nodes to the wrong level.",
+      "testCriteria": "Levels must be built from the parent-child structure, not from list position alone.",
+      "patterns": [
+        "level-sweep",
+        "serialization"
+      ]
+    },
+    {
+      "id": "main-negative",
+      "title": "Negative values lower a level sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Sums",
+      "derivationTrace": "Strategy: the minimum is taken over per-level sums, so a deeper negative level can win",
+      "inputExample": "[3,-4,-6,8,2]",
+      "description": "Sums can be negative. The sweep must compare totals, not individual values.",
+      "testCriteria": "The chosen level must be the one with the smallest total.",
+      "patterns": [
+        "level-sweep",
+        "min-over-levels"
+      ]
+    },
+    {
+      "id": "main-tie",
+      "title": "Two levels with the same minimum sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Level",
+      "derivationTrace": "Strategy: ties go to the smaller level number",
+      "inputExample": "[4,2,2,1,1,null,null]",
+      "description": "Two levels can match the smallest total. The earlier one must be chosen.",
+      "testCriteria": "The answer must be the earlier of the tied levels.",
+      "patterns": [
+        "level-sweep",
+        "tie-break"
+      ]
+    }
+  ]
+}

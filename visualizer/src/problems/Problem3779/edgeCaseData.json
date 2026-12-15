@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3779",
+  "number": "3779",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Drop three per round until no repeats",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "No Repeats",
+    "Block Removal",
+    "Short Tail"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "A single value cannot repeat",
+      "inputExample": "[7]",
+      "description": "The smallest array has no repeated value to remove.",
+      "testCriteria": "The count of operations must be zero.",
+      "patterns": [
+        "single-element",
+        "early-stop"
+      ]
+    },
+    {
+      "id": "req-distinct",
+      "title": "All values distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Repeats",
+      "derivationTrace": "The loop never starts",
+      "inputExample": "[1,2,3,4]",
+      "description": "When there is no repeated value, no operations happen.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "no-repeat-check"
+      ]
+    },
+    {
+      "id": "strat-block",
+      "title": "A repeated block is removed in one drop",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Block Removal",
+      "derivationTrace": "Dropping the first three values clears the repeats in the front",
+      "inputExample": "[4,4,4,4,5]",
+      "description": "The strategy removes three values at a time from the front, so a block of repeats can vanish in one step.",
+      "testCriteria": "The count must reflect that each operation removes exactly three leading values.",
+      "patterns": [
+        "drop-prefix-rounds",
+        "repeat-detection"
+      ]
+    },
+    {
+      "id": "req-short",
+      "title": "Fewer than three values remain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short Tail",
+      "derivationTrace": "When fewer than three values remain, the whole tail is dropped",
+      "inputExample": "[2,2]",
+      "description": "The final drop removes everything that is left.",
+      "testCriteria": "The count must include the final partial drop.",
+      "patterns": [
+        "drop-prefix-rounds",
+        "short-tail"
+      ]
+    }
+  ]
+}

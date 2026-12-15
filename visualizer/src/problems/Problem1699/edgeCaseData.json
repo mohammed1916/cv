@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1699",
+  "number": "1699",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Normalize each pair then group sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single call",
+    "Reversed pair",
+    "Self call",
+    "Repeated pair",
+    "Empty table"
+  ],
+  "cases": [
+    {
+      "id": "req-single-call",
+      "title": "One call makes one pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single call",
+      "derivationTrace": "Requirement: one call makes one pair",
+      "inputExample": "{\"Calls\":[{\"from_id\":2,\"to_id\":7,\"duration\":30}]}",
+      "description": "A single call produces one pair with a count of one and its duration.",
+      "testCriteria": "The result must show one pair with one call.",
+      "patterns": [
+        "pair-normalization"
+      ]
+    },
+    {
+      "id": "strategy-reversed-pair",
+      "title": "Both directions count as one pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reversed pair",
+      "derivationTrace": "Strategy: both directions count as one pair",
+      "inputExample": "{\"Calls\":[{\"from_id\":4,\"to_id\":1,\"duration\":10},{\"from_id\":1,\"to_id\":4,\"duration\":20}]}",
+      "description": "The normalization step orders the two ids, so a call in each direction lands in the same group.",
+      "testCriteria": "The trace must show both rows mapped to the same ordered pair.",
+      "patterns": [
+        "pair-normalization",
+        "group-sum"
+      ]
+    },
+    {
+      "id": "req-self-call",
+      "title": "A call to oneself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self call",
+      "derivationTrace": "Requirement: a call to oneself",
+      "inputExample": "{\"Calls\":[{\"from_id\":5,\"to_id\":5,\"duration\":8}]}",
+      "description": "The ordering rule must handle equal ids, which yields a pair with the same person twice.",
+      "testCriteria": "The visual must show the pair with both positions the same person.",
+      "patterns": [
+        "pair-normalization"
+      ]
+    },
+    {
+      "id": "strategy-repeated-pair",
+      "title": "Several calls add to one pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated pair",
+      "derivationTrace": "Strategy: several calls add to one pair",
+      "inputExample": "{\"Calls\":[{\"from_id\":2,\"to_id\":9,\"duration\":1},{\"from_id\":9,\"to_id\":2,\"duration\":2},{\"from_id\":2,\"to_id\":9,\"duration\":3}]}",
+      "description": "Counts and durations must accumulate across all rows for the same normalized pair.",
+      "testCriteria": "The answer must show one group whose count and total come from all three rows.",
+      "patterns": [
+        "group-sum"
+      ]
+    },
+    {
+      "id": "req-empty-table",
+      "title": "No calls at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty table",
+      "derivationTrace": "Requirement: no calls at all",
+      "inputExample": "{\"Calls\":[]}",
+      "description": "An empty table must produce no groups rather than an error.",
+      "testCriteria": "The visual must show an empty result without failure.",
+      "patterns": [
+        "group-sum"
+      ]
+    }
+  ]
+}

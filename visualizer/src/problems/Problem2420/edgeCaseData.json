@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2420",
+  "number": "2420",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Precompute non-increasing and non-decreasing run lengths",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary Index",
+    "Plateau",
+    "Increasing"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-k",
+      "title": "Smallest k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary Index",
+      "derivationTrace": "Requirement: k is at least one, so the check must look one step on each side",
+      "inputExample": "{\"nums\":[3,2,2,4,1,1],\"k\":1}",
+      "description": "Each candidate index needs one non-increasing neighbour before it and one non-decreasing neighbour after it.",
+      "testCriteria": "The solver must return only indices that satisfy the single-step checks.",
+      "patterns": [
+        "run-length-precompute",
+        "prefix-suffix-runs"
+      ]
+    },
+    {
+      "id": "str-strictly-increasing",
+      "title": "No index can qualify",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Increasing",
+      "derivationTrace": "Strategy: a strictly increasing array has no non-increasing run before an index, so the answer should be empty",
+      "inputExample": "{\"nums\":[1,2,3,4,5],\"k\":2}",
+      "description": "The left side can never be non-increasing for k steps.",
+      "testCriteria": "The solver must return no indices.",
+      "patterns": [
+        "run-length-precompute",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "req-plateau-equal-values",
+      "title": "Equal values count as both directions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Plateau",
+      "derivationTrace": "Requirement: non-increasing and non-decreasing both include equal neighbours",
+      "inputExample": "{\"nums\":[5,4,3,3,3,4,5],\"k\":3}",
+      "description": "A flat run satisfies both checks, so the boundary between the two runs can be a good index.",
+      "testCriteria": "The solver must treat equal neighbours as satisfying both runs.",
+      "patterns": [
+        "run-length-precompute",
+        "equal-neighbours"
+      ]
+    },
+    {
+      "id": "str-maximum-k",
+      "title": "Largest k leaves one candidate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary Index",
+      "derivationTrace": "Strategy: when 2k is close to n the scan range shrinks to a single middle index",
+      "inputExample": "{\"nums\":[1,2,3,2,1],\"k\":2}",
+      "description": "Only the centre can have k steps on both sides.",
+      "testCriteria": "The solver must test just the centre index and not go out of range.",
+      "patterns": [
+        "run-length-precompute",
+        "bounds-check"
+      ]
+    }
+  ]
+}

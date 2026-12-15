@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2453",
+  "number": "2453",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group by remainder, choose the largest group, return its smallest member",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Space one",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-space-one",
+      "title": "Space of one puts every value in one group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Space one",
+      "derivationTrace": "Requirement: any value modulo 1 is zero, so all targets share one remainder group",
+      "inputExample": "{\"nums\":[3,7,3,9],\"space\":1}",
+      "description": "The whole array is a single group, so the answer is its smallest member.",
+      "testCriteria": "The solver should return the minimum value in the full array.",
+      "patterns": [
+        "remainder-groups",
+        "smallest-member"
+      ]
+    },
+    {
+      "id": "req-tie-groups",
+      "title": "Equal group sizes are broken by the smaller member",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when two groups tie on size, the one with the smaller member wins",
+      "inputExample": "{\"nums\":[1,3,2,4],\"space\":2}",
+      "description": "Two remainder groups have the same size; the answer must come from the group whose smallest member is lower.",
+      "testCriteria": "The solver must compare the group minima when sizes tie.",
+      "patterns": [
+        "remainder-groups",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "strat-duplicates-count",
+      "title": "Duplicates increase group size",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: count each value occurrence, so repeated values push a group ahead",
+      "inputExample": "{\"nums\":[5,5,5,2,7],\"space\":3}",
+      "description": "Repeated values in one residue class make that class the largest group even though it has fewer distinct members.",
+      "testCriteria": "The result must reflect occurrence counts, not distinct counts.",
+      "patterns": [
+        "remainder-groups",
+        "hash-count"
+      ]
+    }
+  ]
+}

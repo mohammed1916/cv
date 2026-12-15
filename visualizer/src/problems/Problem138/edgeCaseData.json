@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem138",
+  "number": "138",
+  "approaches": [
+    {
+      "id": "map",
+      "name": "Hash map of copies",
+      "isMain": true
+    },
+    {
+      "id": "interleave",
+      "name": "Interleaved copies",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Self random",
+    "Forward random",
+    "Null random",
+    "Random cycle"
+  ],
+  "cases": [
+    {
+      "id": "req-single-null",
+      "title": "One node with a null random pointer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: one node with a null random pointer",
+      "inputExample": "{\"pairs\": [[5,null]]}",
+      "description": "The only node has no random target, so the copy must also have none.",
+      "testCriteria": "A single new node with the same value and a null random link.",
+      "patterns": [
+        "copy-node-links"
+      ]
+    },
+    {
+      "id": "req-self",
+      "title": "A random pointer to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self random",
+      "derivationTrace": "Requirement: a random pointer to itself",
+      "inputExample": "{\"pairs\": [[1,0]]}",
+      "description": "The random pointer points back to the same node.",
+      "testCriteria": "The copy must point its random link to itself, not to the original.",
+      "patterns": [
+        "copy-node-links"
+      ]
+    },
+    {
+      "id": "req-random-cycle",
+      "title": "Random pointers form a loop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Random cycle",
+      "derivationTrace": "Requirement: random pointers form a loop",
+      "inputExample": "{\"pairs\": [[3,null],[4,0],[5,1]]}",
+      "description": "Random links point backward along the list and form a chain of references.",
+      "testCriteria": "Each copy must link to the copy of its random target, with no link pointing at an original node.",
+      "patterns": [
+        "copy-node-links"
+      ]
+    },
+    {
+      "id": "strat-forward",
+      "title": "A random link points to a node not yet copied",
+      "origin": "strategy",
+      "approach": "map",
+      "tag": "Forward random",
+      "derivationTrace": "Strategy: keep a map from original to copy and create copies lazily",
+      "inputExample": "{\"pairs\": [[2,2],[9,0],[4,1]]}",
+      "description": "When the first copy is made, its random target may not exist yet.",
+      "testCriteria": "The map must create the target copy on demand, so the links point to the right copies.",
+      "patterns": [
+        "copy-map-of-originals"
+      ]
+    },
+    {
+      "id": "strat-interleave",
+      "title": "Interleaved copies with a null random",
+      "origin": "strategy",
+      "approach": "interleave",
+      "tag": "Null random",
+      "derivationTrace": "Strategy: insert each copy after its original, set random links, then split the list",
+      "inputExample": "{\"pairs\": [[6,1],[8,null],[3,0]]}",
+      "description": "The copies are inserted after their originals, so a random target is found next to its original.",
+      "testCriteria": "Random links are read from the original neighbour, and a null random stays null after the split.",
+      "patterns": [
+        "interleave-copies"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem312",
+  "number": "312",
+  "approaches": [
+    { "id": "interval-dp", "name": "Interval DP by last balloon", "isMain": true },
+    { "id": "recursion-over-remaining", "name": "Recursion over remaining balloons", "isMain": false }
+  ],
+  "tags": ["Single Balloon", "Zero Value", "Boundary", "Order", "Ties"],
+  "cases": [
+    {
+      "id": "req-single-balloon",
+      "title": "One balloon pays its value times the virtual neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Balloon",
+      "derivationTrace": "Requirement: n can be 1, so the only burst uses two virtual 1 neighbours",
+      "inputExample": "[7]",
+      "description": "Bursting the only balloon earns its value, since both sides are the padded 1.",
+      "testCriteria": "The answer is 7.",
+      "patterns": ["interval-dp", "boundary-padding"]
+    },
+    {
+      "id": "req-all-zero",
+      "title": "Zero values earn nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Value",
+      "derivationTrace": "Requirement: values can be 0, so every product can be 0",
+      "inputExample": "[0,0,0]",
+      "description": "Every burst multiplies by zero, so the total is zero whatever the order.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["interval-dp"]
+    },
+    {
+      "id": "strat-last-balloon-choice",
+      "title": "The last balloon inside an interval decides the split",
+      "origin": "strategy",
+      "approach": "interval-dp",
+      "tag": "Order",
+      "derivationTrace": "Strategy: dp over (l, r) tries every k as the last balloon, so the outside neighbours stay fixed",
+      "inputExample": "[3,1,5]",
+      "description": "Bursting the middle balloon first and bursting an end balloon first give different totals, so the choice of last balloon must be enumerated.",
+      "testCriteria": "The answer must come from the best last-balloon choice, not from bursting left to right.",
+      "patterns": ["interval-dp", "last-balloon-choice"]
+    },
+    {
+      "id": "strat-boundary-virtual-one",
+      "title": "Edge balloons use the virtual 1 on the outside",
+      "origin": "strategy",
+      "approach": "interval-dp",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: padding adds a 1 at each end, so a balloon at an edge still has two neighbours",
+      "inputExample": "[1,5]",
+      "description": "Bursting the 5 before the 1 leaves the 1 with a virtual neighbour, which changes the total. The padded boundary must be used in both products.",
+      "testCriteria": "The answer must count the virtual 1 next to each edge balloon.",
+      "patterns": ["interval-dp", "boundary-padding"]
+    },
+    {
+      "id": "strat-equal-values-memo",
+      "title": "Equal values must not share a memo entry",
+      "origin": "strategy",
+      "approach": "recursion-over-remaining",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: recursion over the remaining set needs a memo key that identifies the remaining balloons, not just their values",
+      "inputExample": "[9,9,9,9]",
+      "description": "Equal values in different positions have different neighbours, so a memo keyed only by value would give wrong answers.",
+      "testCriteria": "The recursion result matches the interval DP answer for this input.",
+      "patterns": ["memoised-recursion", "interval-dp"]
+    }
+  ]
+}

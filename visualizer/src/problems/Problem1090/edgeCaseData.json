@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1090",
+  "number": "1090",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by value with label caps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Label limit",
+    "Count limit",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-label-cap",
+      "title": "One label fills up before the list ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Label limit",
+      "derivationTrace": "Requirement: each label may be used at most use_limit times",
+      "inputExample": "{\"values\":[9,8,7,6],\"labels\":[1,1,2,2],\"num_wanted\":3,\"use_limit\":1}",
+      "description": "The second item with label 1 must be skipped even though it has a high value.",
+      "testCriteria": "Solver takes 9 and 7 and skips 8 and 6, returning 16 with only two items chosen.",
+      "patterns": [
+        "label-cap",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-count-stop",
+      "title": "The list has more items than num_wanted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Count limit",
+      "derivationTrace": "Requirement: stop after num_wanted picks, even when a valid item remains",
+      "inputExample": "{\"values\":[5,4,3],\"labels\":[1,2,3],\"num_wanted\":2,\"use_limit\":2}",
+      "description": "Every label has room, so the count limit alone decides when to stop.",
+      "testCriteria": "Solver stops after 5 and 4, ignoring 3 although its label is free.",
+      "patterns": [
+        "greedy-choice",
+        "early-stop"
+      ]
+    },
+    {
+      "id": "str-tied-values",
+      "title": "Equal values are split only by label",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: sort by value, and let the label cap block the second tied item",
+      "inputExample": "{\"values\":[2,2,2],\"labels\":[1,1,1],\"num_wanted\":2,\"use_limit\":1}",
+      "description": "Ties keep their input order, and the single label allows only one of them.",
+      "testCriteria": "Solver returns 2: one item is taken and the other two are skipped because label 1 is full.",
+      "patterns": [
+        "greedy-choice",
+        "sort-by-value"
+      ]
+    }
+  ]
+}

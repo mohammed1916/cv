@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1265",
+  "number": "1265",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack then unwind",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Linked List",
+    "Stack",
+    "Immutable Nodes",
+    "Access Rules",
+    "Value Types",
+    "Stack Order",
+    "Long Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One node only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Access Rules",
+      "derivationTrace": "Requirement: the list is immutable and can only be read through its methods",
+      "inputExample": "[5]",
+      "description": "With a single node, the traversal reads one node and the stack holds one value.",
+      "testCriteria": "The single value is printed once, and the program only uses the accessor methods.",
+      "patterns": [
+        "stack-unwind",
+        "accessor-only"
+      ]
+    },
+    {
+      "id": "req-negative-values",
+      "title": "Negative values in the list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Value Types",
+      "derivationTrace": "Requirement: node values are integers",
+      "inputExample": "[-3,0,8]",
+      "description": "Zero and negative values must print the same way as positive ones.",
+      "testCriteria": "The values print in reverse order with their sign preserved.",
+      "patterns": [
+        "stack-unwind",
+        "value-preservation"
+      ]
+    },
+    {
+      "id": "str-stack-order",
+      "title": "Stack order is the reverse of the walk",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stack Order",
+      "derivationTrace": "Strategy: push each node going forward, pop when printing",
+      "inputExample": "[4,9,2,7]",
+      "description": "The forward walk pushes four nodes, and the pops must come back in last-in order.",
+      "testCriteria": "The visual shows each push and pop, and the printed sequence is the reverse of the list.",
+      "patterns": [
+        "stack-unwind",
+        "lifo-order"
+      ]
+    },
+    {
+      "id": "str-long-chain",
+      "title": "Longest allowed chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long Chain",
+      "derivationTrace": "Strategy: the stack depth equals the number of nodes",
+      "inputExample": "[1,2,3,4,5,6,7,8,9,10,11,12]",
+      "description": "The longest allowed list fills the stack to its largest size.",
+      "testCriteria": "Every node is printed exactly once, and the stack empties at the end.",
+      "patterns": [
+        "stack-unwind",
+        "bounds-check"
+      ]
+    }
+  ]
+}

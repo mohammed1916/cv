@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3903",
+  "number": "3903",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Suffix minima and prefix maxima stable-index scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Singleton",
+    "Threshold",
+    "No passing index"
+  ],
+  "cases": [
+    {
+      "id": "req-singleton",
+      "title": "A singleton is stable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Singleton",
+      "derivationTrace": "Requirement: one element has zero instability",
+      "inputExample": "[7]",
+      "description": "The first index should pass with zero instability.",
+      "testCriteria": "The result is index zero.",
+      "patterns": [
+        "singleton"
+      ]
+    },
+    {
+      "id": "req-first-pass",
+      "title": "First passing index, not best",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: the first index within the threshold is returned, even if a later one is better",
+      "inputExample": "[5,1,9,2]",
+      "description": "The scan should stop at the earliest passing index.",
+      "testCriteria": "The returned index is the first passing one.",
+      "patterns": [
+        "first-pass"
+      ]
+    },
+    {
+      "id": "st-inclusive",
+      "title": "Inclusive threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: the check uses maximum minus suffix minimum at most k",
+      "inputExample": "{\"nums\":[3,1,4],\"k\":2}",
+      "description": "An equal score should pass.",
+      "testCriteria": "The index with score equal to k is returned.",
+      "patterns": [
+        "suffix-minimum",
+        "prefix-maximum"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No index passes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No passing index",
+      "derivationTrace": "Requirement: when every index fails the answer is -1",
+      "inputExample": "{\"nums\":[1,9,1],\"k\":0}",
+      "description": "The scan should finish and report the absent value.",
+      "testCriteria": "The result is -1.",
+      "patterns": [
+        "no-answer"
+      ]
+    }
+  ]
+}

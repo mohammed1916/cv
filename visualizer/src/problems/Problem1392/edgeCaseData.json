@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1392",
+  "number": "1392",
+  "approaches": [
+    { "id": "main", "name": "Prefix function", "isMain": true }
+  ],
+  "tags": ["No Border", "Repeats", "Border Chain", "Overlap"],
+  "cases": [
+    {
+      "id": "req-no-border",
+      "title": "No proper prefix matches a suffix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Border",
+      "derivationTrace": "Requirement: the prefix must be proper, so the answer may be the empty string",
+      "inputExample": "\"xyz\"",
+      "description": "All three letters differ, so no prefix of length one or two equals the matching suffix.",
+      "testCriteria": "The answer is the empty string.",
+      "patterns": ["prefix-function", "border-check"]
+    },
+    {
+      "id": "req-all-same",
+      "title": "A repeated letter gives the longest proper border",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: the prefix can be as long as the string minus one character",
+      "inputExample": "\"zzzzz\"",
+      "description": "Every proper prefix is also a suffix, so the longest choice is one letter shorter than the input.",
+      "testCriteria": "The answer is zzzz, with length 4.",
+      "patterns": ["prefix-function", "full-border"]
+    },
+    {
+      "id": "strategy-border-chain",
+      "title": "The border has to be found through a chain of fallbacks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Border Chain",
+      "derivationTrace": "Strategy: when a mismatch occurs, the prefix table moves to the previous border instead of restarting",
+      "inputExample": "\"abcabcab\"",
+      "description": "The match grows to abcab and then falls back through shorter borders when the next letter fails to extend it. A solver that restarts from zero would miss the long answer.",
+      "testCriteria": "The answer is abcab, with length 5.",
+      "patterns": ["prefix-function", "border-chain"]
+    },
+    {
+      "id": "strategy-overlap",
+      "title": "The border may overlap itself in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: the final table entry gives the border length, and that prefix can overlap the string's middle",
+      "inputExample": "\"aabaa\"",
+      "description": "The border aa appears at the start and the end, and the two copies overlap nothing in the middle beyond the letter b. The table value at the last index must be read, not the value at an earlier index.",
+      "testCriteria": "The answer is aa, with length 2.",
+      "patterns": ["prefix-function", "border-chain"]
+    }
+  ]
+}

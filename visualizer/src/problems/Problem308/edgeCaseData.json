@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem308",
+  "number": "308",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-dimensional Fenwick tree",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "2D Fenwick Tree",
+    "Point Update",
+    "Rectangle Sum"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "req-single",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rectangle Sum",
+      "derivationTrace": "Requirement: a one-cell matrix is a rectangle of one cell",
+      "inputExample": "{\"matrix\":[[5]],\"operations\":[{\"type\":\"sumRegion\",\"row1\":0,\"col1\":0,\"row2\":0,\"col2\":0},{\"type\":\"update\",\"row\":0,\"col\":0,\"value\":2},{\"type\":\"sumRegion\",\"row1\":0,\"col1\":0,\"row2\":0,\"col2\":0}]}",
+      "description": "The smallest case checks the query and the update together.",
+      "testCriteria": "The answers are 5 and then 2.",
+      "patterns": [
+        "boundary-check",
+        "point-update"
+      ]
+    },
+    {
+      "id": "strat-corner",
+      "title": "strat-corner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rectangle Sum",
+      "derivationTrace": "Strategy: a query from the top-left corner uses only one block of covering cells",
+      "inputExample": "{\"matrix\":[[1,4],[3,-2]],\"operations\":[{\"type\":\"sumRegion\",\"row1\":0,\"col1\":0,\"row2\":1,\"col2\":0}]}",
+      "description": "Corner queries are the simplest prefix case, and they confirm the indexing is one-based.",
+      "testCriteria": "The answer is 4.",
+      "patterns": [
+        "fenwick-2d",
+        "corner-prefix"
+      ]
+    },
+    {
+      "id": "strat-inclusion-exclusion",
+      "title": "strat-inclusion-exclusion",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rectangle Sum",
+      "derivationTrace": "Strategy: an interior rectangle is four corner prefix sums combined",
+      "inputExample": "{\"matrix\":[[1,4],[3,-2]],\"operations\":[{\"type\":\"sumRegion\",\"row1\":0,\"col1\":1,\"row2\":1,\"col2\":1}]}",
+      "description": "An interior rectangle needs four corner prefixes with inclusion-exclusion. A sign error in any of them gives a wrong total.",
+      "testCriteria": "The answer is the sum of column 1.",
+      "patterns": [
+        "inclusion-exclusion",
+        "fenwick-2d"
+      ]
+    },
+    {
+      "id": "strat-update-overlap",
+      "title": "strat-update-overlap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Point Update",
+      "derivationTrace": "Strategy: an update inside a queried rectangle changes its answer",
+      "inputExample": "{\"matrix\":[[1,2],[3,4]],\"operations\":[{\"type\":\"update\",\"row\":1,\"col\":1,\"value\":9},{\"type\":\"sumRegion\",\"row1\":0,\"col1\":0,\"row2\":1,\"col2\":1}]}",
+      "description": "The updated cell lies inside the later query. Every covering block must reflect the new value.",
+      "testCriteria": "The total includes the new value 9.",
+      "patterns": [
+        "point-update",
+        "fenwick-2d"
+      ]
+    }
+  ]
+}

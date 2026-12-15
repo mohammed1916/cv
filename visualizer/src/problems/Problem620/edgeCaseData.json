@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem620",
+  "number": "620",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter then rank by rating",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity filter",
+    "Text predicate",
+    "Ties",
+    "Sort by rating"
+  ],
+  "cases": [
+    {
+      "id": "req-even-id-rejected",
+      "title": "Even id is excluded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity filter",
+      "derivationTrace": "Requirement: only odd ids qualify, regardless of rating",
+      "inputExample": "{\"cinema\":[{\"id\":4,\"description\":\"thrilling\",\"rating\":9.5},{\"id\":7,\"description\":\"thrilling\",\"rating\":3}]}",
+      "description": "The even-id row has the higher rating but must not survive the filter.",
+      "testCriteria": "Only the odd-id row remains in the output.",
+      "patterns": [
+        "parity-filter"
+      ]
+    },
+    {
+      "id": "strat-filter-before-sort",
+      "title": "Filter before ranking",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Text predicate",
+      "derivationTrace": "Both predicates are applied before the rating sort",
+      "inputExample": "{\"cinema\":[{\"id\":1,\"description\":\"boring\",\"rating\":9.9},{\"id\":3,\"description\":\"quiet drama\",\"rating\":6},{\"id\":5,\"description\":\"boring\",\"rating\":1}]}",
+      "description": "A rejected row with the top rating must not reach the ranked output.",
+      "testCriteria": "Rows with the excluded description are removed first; the ranking is computed on the survivors only.",
+      "patterns": [
+        "filter-then-sort",
+        "predicate-order"
+      ]
+    },
+    {
+      "id": "req-rating-tie",
+      "title": "Equal ratings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: a tie in rating must not drop a qualifying row",
+      "inputExample": "{\"cinema\":[{\"id\":3,\"description\":\"a\",\"rating\":5.5},{\"id\":9,\"description\":\"b\",\"rating\":5.5}]}",
+      "description": "Two qualifying rows share the same rating.",
+      "testCriteria": "Both rows are present, and their order follows the tie rule the statement defines.",
+      "patterns": [
+        "tie-handling"
+      ]
+    }
+  ]
+}

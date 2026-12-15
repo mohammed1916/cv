@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2",
+  "number": "2",
+  "approaches": [
+    { "id": "main", "name": "Digit-by-digit with carry", "isMain": true }
+  ],
+  "tags": ["Carry", "Lengths", "Zero"],
+  "cases": [
+    {
+      "id": "req-carry-out",
+      "title": "A carry leaves the final column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Carry",
+      "derivationTrace": "Requirement: digits sum column by column, so a carry can survive past the last digit of both lists.",
+      "inputExample": "{\"l1\": [9, 9], \"l2\": [1]}",
+      "description": "The last column sums to ten, which leaves a new digit that no input list contains.",
+      "testCriteria": "The result has a new most significant digit created from the final carry.",
+      "patterns": ["carry-propagation"]
+    },
+    {
+      "id": "strat-carry-after-exhaustion",
+      "title": "Carry continues after both lists end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry",
+      "derivationTrace": "Strategy: the loop continues while a carry remains, even when both pointers have run out of digits.",
+      "inputExample": "{\"l1\": [1], \"l2\": [9, 9, 9]}",
+      "description": "After the short list ends, the carry keeps rippling through the long list and then creates one more digit.",
+      "testCriteria": "The loop does not stop when both lists are exhausted while a carry is still set; the result gains the extra leading 1.",
+      "patterns": ["carry-propagation", "loop-until-carry-clear"]
+    },
+    {
+      "id": "req-different-lengths",
+      "title": "Lists of different lengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lengths",
+      "derivationTrace": "Requirement: the two numbers may have different numbers of digits, so the shorter list must read as zero beyond its end.",
+      "inputExample": "{\"l1\": [2, 4, 3, 7], \"l2\": [5]}",
+      "description": "Only the first column has a second digit, so every later column adds a missing digit as zero.",
+      "testCriteria": "Each column after the first uses zero for the missing digit of the short list.",
+      "patterns": ["digit-by-digit", "missing-digit-as-zero"]
+    },
+    {
+      "id": "req-zero-result",
+      "title": "Two zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: a number may be zero, and the sum must still be a list with one digit.",
+      "inputExample": "{\"l1\": [0], \"l2\": [0]}",
+      "description": "The only column produces zero with no carry, so the result is a single zero digit.",
+      "testCriteria": "The result is one digit, 0, with no extra digit appended.",
+      "patterns": ["digit-by-digit"]
+    },
+    {
+      "id": "req-trailing-zeros",
+      "title": "Zeros at the high end of a list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: digits are stored least significant first, so trailing zeros are high-order digits that still count.",
+      "inputExample": "{\"l1\": [5, 0, 0], \"l2\": [5]}",
+      "description": "The zeros at the end of the first list are real digits and must still be read during the addition.",
+      "testCriteria": "The result keeps the high-order zeros and the carry from the first column.",
+      "patterns": ["digit-by-digit", "missing-digit-as-zero"]
+    }
+  ]
+}

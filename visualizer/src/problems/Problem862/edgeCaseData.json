@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem862",
+  "number": "862",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic deque over prefix sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Negative values",
+    "Monotonic deque",
+    "Single element",
+    "No answer"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One value meets the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a length-one window is the shortest possible",
+      "inputExample": "{\"values\":[5],\"target\":5}",
+      "description": "The only value equals the target.",
+      "testCriteria": "The answer is length one.",
+      "patterns": [
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-no-answer",
+      "title": "Target out of reach",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No answer",
+      "derivationTrace": "Requirement: if no window reaches the target, the answer is impossible",
+      "inputExample": "{\"values\":[1,-1,2],\"target\":10}",
+      "description": "The total of every window is below the target.",
+      "testCriteria": "The result signals that no valid subarray exists, using the impossibility rule in the statement.",
+      "patterns": [
+        "no-window"
+      ]
+    },
+    {
+      "id": "strat-negative-dip",
+      "title": "Shorter window after a dip",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Prefix differences find windows that start after a negative value",
+      "inputExample": "{\"values\":[3,-2,4,-1,5],\"target\":7}",
+      "description": "A plain sliding window cannot shrink past negative values safely.",
+      "testCriteria": "The shortest qualifying window is found even though it starts after a negative value.",
+      "patterns": [
+        "prefix-sum",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "strat-dominated-starts",
+      "title": "Drop dominated starts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Monotonic deque",
+      "derivationTrace": "Larger prefix sums at later starts are removed from the back",
+      "inputExample": "{\"values\":[2,-1,2,1],\"target\":3}",
+      "description": "Several candidate starts exist and some are worse than later ones.",
+      "testCriteria": "The candidate starts stay increasing in prefix sum and each shorter window is recorded once.",
+      "patterns": [
+        "monotonic-deque",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

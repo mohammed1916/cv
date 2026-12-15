@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2087",
+  "number": "2087",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotone route charging each crossing once",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same Cell",
+    "Same Column",
+    "Zero Cost",
+    "Mixed Route"
+  ],
+  "cases": [
+    {
+      "id": "req-start-is-home",
+      "title": "The robot starts at home",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Cell",
+      "derivationTrace": "Requirement: the start and home positions can coincide",
+      "inputExample": "{\"startPos\":[2,3],\"homePos\":[2,3],\"rowCosts\":[1,2,3],\"colCosts\":[4,5,6,7]}",
+      "description": "No movement is needed, so the cost must be zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "monotone-route",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "str-same-column",
+      "title": "Only rows change",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same Column",
+      "derivationTrace": "Strategy: when the columns match, only row entries are charged",
+      "inputExample": "{\"startPos\":[0,2],\"homePos\":[3,2],\"rowCosts\":[9,1,2,3],\"colCosts\":[0,0,0,0]}",
+      "description": "The column cost must not be charged when the robot never enters a new column.",
+      "testCriteria": "The answer must sum only the row entries crossed, with the start row not charged.",
+      "patterns": [
+        "monotone-route",
+        "crossing-cost"
+      ]
+    },
+    {
+      "id": "str-mixed-route",
+      "title": "Both directions cross their own cost lines",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Route",
+      "derivationTrace": "Strategy: a route toward home charges each row and column it enters once",
+      "inputExample": "{\"startPos\":[1,1],\"homePos\":[3,0],\"rowCosts\":[5,2,7,4],\"colCosts\":[3,6,8]}",
+      "description": "Rows and columns move in different directions, so the test must check that each entered line is charged.",
+      "testCriteria": "The total must add each newly entered row and column exactly once, including the home line.",
+      "patterns": [
+        "monotone-route",
+        "crossing-cost"
+      ]
+    },
+    {
+      "id": "str-zero-costs",
+      "title": "Zero costs make the route free",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Cost",
+      "derivationTrace": "Strategy: nonnegative entry costs can be zero",
+      "inputExample": "{\"startPos\":[0,0],\"homePos\":[2,2],\"rowCosts\":[0,0,0],\"colCosts\":[0,0,0]}",
+      "description": "Zero costs test that the answer does not add anything for the route length alone.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "monotone-route",
+        "zero-cost"
+      ]
+    }
+  ]
+}

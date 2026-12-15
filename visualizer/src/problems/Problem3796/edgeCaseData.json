@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3796",
+  "number": "3796",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Propagate caps forward and backward",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tight cap",
+    "Single restriction",
+    "Loose cap"
+  ],
+  "cases": [
+    {
+      "id": "req-one-restriction",
+      "title": "Only one restriction",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single restriction",
+      "derivationTrace": "Requirement: at least one restriction exists, so the caps must come from that single position",
+      "inputExample": "{\"n\":4,\"restrictions\":[[2,3]],\"diff\":[1,1,1]}",
+      "description": "One capped position limits its neighbours through the step sizes on both sides.",
+      "testCriteria": "The trace must show caps flowing outward from the single restricted position in both directions.",
+      "patterns": [
+        "cap-propagation",
+        "two-sweeps"
+      ]
+    },
+    {
+      "id": "req-tight-back",
+      "title": "A later cap lowers an earlier position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tight cap",
+      "derivationTrace": "Requirement: a restriction late in the sequence can force earlier values down",
+      "inputExample": "{\"n\":5,\"restrictions\":[[4,1]],\"diff\":[5,5,5,5]}",
+      "description": "The backward pass is needed because the last position limits everything before it.",
+      "testCriteria": "The backward sweep must lower the earlier caps, not only the later ones.",
+      "patterns": [
+        "cap-propagation",
+        "backward-pass"
+      ]
+    },
+    {
+      "id": "req-loose",
+      "title": "Restrictions far above reachable values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Loose cap",
+      "derivationTrace": "Requirement: a maxVal can be large, so the forward cap may be the binding one",
+      "inputExample": "{\"n\":3,\"restrictions\":[[2,1000]],\"diff\":[2,3]}",
+      "description": "The restriction is loose, so the reachable values from the start decide the answer.",
+      "testCriteria": "The result must follow the forward chain of step sizes, not the large maxVal.",
+      "patterns": [
+        "cap-propagation",
+        "two-sweeps"
+      ]
+    }
+  ]
+}

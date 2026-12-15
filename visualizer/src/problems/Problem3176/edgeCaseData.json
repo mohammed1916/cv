@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3176",
+  "number": "3176",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Table of best chain length by end index and changes used",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Changes",
+    "Single value",
+    "Zero changes",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-changes",
+      "title": "Zero changes allows only equal neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero changes",
+      "derivationTrace": "Requirement: k can be 0, so no neighbour pair may differ",
+      "inputExample": "{\"nums\":[1,2,1,2],\"k\":0}",
+      "description": "With no changes allowed the subsequence must be a run of one value.",
+      "testCriteria": "The answer must come from a single repeated value, and the solver must show the chosen run.",
+      "patterns": [
+        "dp-table",
+        "change-budget"
+      ]
+    },
+    {
+      "id": "strat-all-equal",
+      "title": "All values equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single value",
+      "derivationTrace": "Strategy: when every value is the same, the whole array is a good subsequence",
+      "inputExample": "{\"nums\":[1,1,1],\"k\":0}",
+      "description": "The best chain takes all elements, which tests that the table extends a chain with no change cost.",
+      "testCriteria": "The answer must equal the array length.",
+      "patterns": [
+        "dp-table",
+        "change-budget"
+      ]
+    },
+    {
+      "id": "strat-budget-used",
+      "title": "Spending the full change budget",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Changes",
+      "derivationTrace": "Strategy: with k changes available, a chain can switch values up to k times",
+      "inputExample": "{\"nums\":[1,2,3,4],\"k\":3}",
+      "description": "Every adjacent pair differs, so the answer depends on using the whole budget.",
+      "testCriteria": "The solver must show the change count reaching k for the chosen chain.",
+      "patterns": [
+        "dp-table",
+        "change-budget"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Mixed runs with one switch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: a single switch can join two runs, so the table must compare keeping a run with switching it",
+      "inputExample": "{\"nums\":[2,2,1,1,2],\"k\":1}",
+      "description": "Two runs with one switch test whether the table keeps the switch or the run.",
+      "testCriteria": "The solver must show which switch position is used.",
+      "patterns": [
+        "dp-table",
+        "change-budget"
+      ]
+    }
+  ]
+}

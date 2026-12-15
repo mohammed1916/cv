@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2152",
+  "number": "2152",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Memoised search over covered point sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Collinear",
+    "General position",
+    "Vertical",
+    "Small"
+  ],
+  "cases": [
+    {
+      "id": "req-line",
+      "title": "All points on one line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Collinear",
+      "derivationTrace": "Requirement: every point lies on one line, so a single line is enough",
+      "inputExample": "[[0,0],[1,1],[2,2],[5,5]]",
+      "description": "Points along a diagonal. Every pair defines the same line, so the search should find a cover of size one.",
+      "testCriteria": "All pairs define the same line, so the cover must use one line.",
+      "patterns": [
+        "collinear-lines",
+        "bitmask-cover"
+      ]
+    },
+    {
+      "id": "req-triangle",
+      "title": "Three points not on one line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "General position",
+      "derivationTrace": "Requirement: no line covers all three, so at least two lines are needed",
+      "inputExample": "[[0,0],[1,0],[0,1]]",
+      "description": "A right triangle. Any line covers at most two points, so the answer needs more than one line.",
+      "testCriteria": "No single line covers the three points, so the cover must use more than one line.",
+      "patterns": [
+        "collinear-lines",
+        "bitmask-cover"
+      ]
+    },
+    {
+      "id": "main-vertical",
+      "title": "Vertical line through several points",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Vertical",
+      "derivationTrace": "Strategy: candidate lines are built from pairs, so a vertical line through three points must be discovered as one mask",
+      "inputExample": "[[3,0],[3,5],[3,9],[1,2]]",
+      "description": "Three points share an x coordinate. The line through them covers a mask that the search should take in one step.",
+      "testCriteria": "The vertical line through three points must be found as one candidate, leaving one more line for the remaining point.",
+      "patterns": [
+        "collinear-lines",
+        "bitmask-cover"
+      ]
+    },
+    {
+      "id": "main-memo",
+      "title": "Repeated covered sets are reused",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Small",
+      "derivationTrace": "Strategy: different line orders can reach the same covered set, so results are memoised by that set",
+      "inputExample": "[[0,0],[1,2],[2,4],[3,0],[0,3]]",
+      "description": "Several overlapping lines lead to the same partial cover. The memo should prevent repeated work.",
+      "testCriteria": "Answer matches a direct count of the fewest lines, with the same covered sets reused.",
+      "patterns": [
+        "bitmask-cover",
+        "memoisation"
+      ]
+    }
+  ]
+}

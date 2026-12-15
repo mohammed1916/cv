@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2451",
+  "number": "2451",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Map each word to its difference pattern and find the unique key",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pattern",
+    "Uniqueness",
+    "Wraparound"
+  ],
+  "cases": [
+    {
+      "id": "req-unique-first",
+      "title": "The odd word can sit at the front",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniqueness",
+      "derivationTrace": "Requirement: exactly one pattern is unique, its position may be anywhere",
+      "inputExample": "{\"words\":[\"aa\",\"bb\",\"ac\"]}",
+      "description": "The first two words share the all-zero pattern; the unique answer is the last word.",
+      "testCriteria": "The solver must find the unique pattern regardless of its index.",
+      "patterns": [
+        "pattern-key",
+        "unique-lookup"
+      ]
+    },
+    {
+      "id": "req-wrap-letter",
+      "title": "Letter differences wrap around the alphabet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pattern",
+      "derivationTrace": "Requirement: differences are taken modulo 26 so z and a are adjacent",
+      "inputExample": "{\"words\":[\"zz\",\"ab\",\"cd\"]}",
+      "description": "Pattern values must be computed in a way that does not break when letters wrap; the unique word is at the front.",
+      "testCriteria": "The solver should produce keys that treat the difference as a value in a fixed range.",
+      "patterns": [
+        "pattern-key",
+        "modular-difference"
+      ]
+    },
+    {
+      "id": "strat-hash-count",
+      "title": "Counting keys needs a second pass to identify the odd one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uniqueness",
+      "derivationTrace": "Strategy: one pass builds counts, a second pass finds the key with count one",
+      "inputExample": "{\"words\":[\"abc\",\"bcd\",\"xyw\"]}",
+      "description": "Two words share a pattern and one does not; the lookup must return the word from the singleton key, not the first repeated one.",
+      "testCriteria": "The result must come from the count-one key.",
+      "patterns": [
+        "pattern-key",
+        "hash-count"
+      ]
+    }
+  ]
+}

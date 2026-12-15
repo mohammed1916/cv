@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3974",
+  "number": "3974",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort then greedy with decreasing factors",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Factor floor",
+    "k equals length",
+    "Duplicates",
+    "Single value"
+  ],
+  "cases": [
+    {
+      "id": "req-factor-floor",
+      "title": "Factor stops at one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Factor floor",
+      "derivationTrace": "Requirement: the multiplier cannot drop below one",
+      "inputExample": "{\"nums\":[5,1],\"k\":2,\"mul\":1}",
+      "description": "The second factor would be zero, so it is held at one.",
+      "testCriteria": "Solver must not apply a zero or negative factor.",
+      "patterns": [
+        "greedy-choice",
+        "factor-floor"
+      ]
+    },
+    {
+      "id": "req-k-all",
+      "title": "Select every element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "k equals length",
+      "derivationTrace": "Requirement: k can equal the number of values",
+      "inputExample": "{\"nums\":[2,7,3],\"k\":3,\"mul\":4}",
+      "description": "All values are selected, so the order of factors decides the total.",
+      "testCriteria": "Solver must sort before applying factors.",
+      "patterns": [
+        "greedy-choice",
+        "sort-then-pair"
+      ]
+    },
+    {
+      "id": "main-dup",
+      "title": "Equal values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: duplicated values give the same pairing outcome regardless of order",
+      "inputExample": "{\"nums\":[6,6,6],\"k\":2,\"mul\":3}",
+      "description": "Equal values make the sort tie-break irrelevant.",
+      "testCriteria": "Check the total against the reference greedy.",
+      "patterns": [
+        "greedy-choice",
+        "sort-then-pair"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: k can be one with a single value",
+      "inputExample": "{\"nums\":[20],\"k\":1,\"mul\":20}",
+      "description": "One value times the full multiplier.",
+      "testCriteria": "Solver must apply the largest factor to it.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    }
+  ]
+}

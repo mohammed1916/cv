@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1162",
+  "number": "1162",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Multi-source breadth-first wave",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No land",
+    "All land",
+    "Corner land"
+  ],
+  "cases": [
+    {
+      "id": "req-no-land",
+      "title": "Grid with no land",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No land",
+      "derivationTrace": "Requirement: without a land cell there is nothing to measure from, so the answer is -1",
+      "inputExample": "[[0,0],[0,0]]",
+      "description": "All water.",
+      "testCriteria": "The result must be -1.",
+      "patterns": [
+        "multi-source-bfs",
+        "sentinel-result"
+      ]
+    },
+    {
+      "id": "req-all-land",
+      "title": "Grid with no water",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All land",
+      "derivationTrace": "Requirement: without a water cell there is no distance to report, so the answer is -1",
+      "inputExample": "[[1,1],[1,1]]",
+      "description": "All land.",
+      "testCriteria": "The result must be -1.",
+      "patterns": [
+        "multi-source-bfs",
+        "sentinel-result"
+      ]
+    },
+    {
+      "id": "str-corner",
+      "title": "Single land cell in a corner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corner land",
+      "derivationTrace": "Strategy: the wave starts from the one land cell and the last reached cell has the largest step count",
+      "inputExample": "[[1,0,0],[0,0,0],[0,0,0]]",
+      "description": "One land cell at the top left of a three by three grid. The far corner is the farthest water.",
+      "testCriteria": "The result must be the number of steps to the far corner, because only four-way moves are allowed.",
+      "patterns": [
+        "multi-source-bfs",
+        "four-way-steps"
+      ]
+    }
+  ]
+}

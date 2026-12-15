@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem217",
+  "number": "217",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Signs",
+    "Late repeat",
+    "Extremes"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "A single value has no pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a duplicate needs two positions",
+      "inputExample": "[7]",
+      "description": "One element cannot repeat.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "hash-set-membership"
+      ]
+    },
+    {
+      "id": "req-signs",
+      "title": "Zero and sign differences",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Signs",
+      "derivationTrace": "Requirement: values compare by exact equality, so zero and -1 are different from 1",
+      "inputExample": "[0,-1,1]",
+      "description": "No two values are equal, even though they are close in magnitude.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "hash-set-membership",
+        "exact-equality"
+      ]
+    },
+    {
+      "id": "main-late",
+      "title": "The repeat is found at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late repeat",
+      "derivationTrace": "Strategy: the scan stops at the first value already in the set",
+      "inputExample": "[1,2,3,4,5,3]",
+      "description": "The duplicate appears only after several distinct values, so the scan must reach the last index.",
+      "testCriteria": "The answer is true, and the trace shows the early exit at the second occurrence of 3.",
+      "patterns": [
+        "hash-set-membership",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "main-extremes",
+      "title": "Boundary values are stored correctly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extremes",
+      "derivationTrace": "Strategy: set membership works for the largest and smallest allowed values",
+      "inputExample": "[1000000000,-1000000000,1000000000]",
+      "description": "The repeated value sits at the top of the allowed range, so the set must hold it without loss.",
+      "testCriteria": "The answer is true and the repeated boundary value is the one reported.",
+      "patterns": [
+        "hash-set-membership",
+        "early-exit"
+      ]
+    }
+  ]
+}

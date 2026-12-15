@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3238",
+  "number": "3238",
+  "approaches": [
+    { "id": "main", "name": "Count per player and colour", "isMain": true }
+  ],
+  "tags": ["Player Zero", "Duplicate Winner", "Exact Threshold", "No Winner"],
+  "cases": [
+    {
+      "id": "strat-player-zero",
+      "title": "Player zero wins on the first ball",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Player Zero",
+      "derivationTrace": "Strategy: player i needs i plus one balls of one colour, so player zero needs only one",
+      "inputExample": "{\"n\":2,\"pick\":[[0,3]]}",
+      "description": "The first player's threshold is one, so a single pick is enough.",
+      "testCriteria": "The solver must count player zero as a winner after one pick.",
+      "patterns": ["threshold-count", "per-key-counter"]
+    },
+    {
+      "id": "strat-duplicate-winner",
+      "title": "A player who wins twice is counted once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate Winner",
+      "derivationTrace": "Strategy: the answer counts distinct players, so later qualifying picks must not add to the total",
+      "inputExample": "{\"n\":3,\"pick\":[[0,1],[0,2],[2,4],[2,4],[2,4]]}",
+      "description": "Player zero wins on the first pick and player two wins after three picks of one colour; each player appears once in the answer.",
+      "testCriteria": "The result must count each winning player one time.",
+      "patterns": ["threshold-count", "distinct-set"]
+    },
+    {
+      "id": "strat-exact-threshold",
+      "title": "Reaching the threshold exactly is enough",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Threshold",
+      "derivationTrace": "Strategy: the condition is at least i plus one balls, so the pick that reaches it exactly must win",
+      "inputExample": "{\"n\":2,\"pick\":[[1,5],[1,5]]}",
+      "description": "Player one needs two of one colour, and the second pick of colour five meets that requirement exactly.",
+      "testCriteria": "The solver must include the exact-threshold pick and report one winner.",
+      "patterns": ["threshold-count", "boundary-check"]
+    },
+    {
+      "id": "req-no-winner",
+      "title": "Picks spread across colours with no winner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Winner",
+      "derivationTrace": "Requirement: picks can all be different colours, which keeps each count below the threshold",
+      "inputExample": "{\"n\":3,\"pick\":[[1,1],[1,2],[2,3]]}",
+      "description": "No player holds enough balls of one colour, so nobody wins.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": ["threshold-count", "empty-result"]
+    }
+  ]
+}

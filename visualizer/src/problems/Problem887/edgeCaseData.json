@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem887",
+  "number": "887",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count floors resolved by drop budget",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single egg",
+    "Two eggs",
+    "Budget"
+  ],
+  "cases": [
+    {
+      "id": "str-one-egg",
+      "title": "One egg forces sequential checks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single egg",
+      "derivationTrace": "Strategy: with one egg a break leaves no way to split the remaining range",
+      "inputExample": "{\"floors\":5,\"eggs\":1}",
+      "description": "With one egg the only safe plan is to test floors from the bottom upward.",
+      "testCriteria": "The visual must step one floor at a time and the worst case must equal the floor count.",
+      "patterns": [
+        "budget-table",
+        "single-egg-linear"
+      ]
+    },
+    {
+      "id": "str-two-eggs",
+      "title": "Two eggs grow the range in steps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two eggs",
+      "derivationTrace": "Strategy: each extra drop covers one more floor than the previous drop",
+      "inputExample": "{\"floors\":10,\"eggs\":2}",
+      "description": "Two eggs allow a staircase of test floors whose gaps shrink by one each time.",
+      "testCriteria": "The number of resolvable floors must increase by the drop index at every step, and the search must stop once the range covers the building.",
+      "patterns": [
+        "budget-table",
+        "triangular-growth"
+      ]
+    },
+    {
+      "id": "str-budget-covers",
+      "title": "Budget exceeds the building",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Budget",
+      "derivationTrace": "Strategy: once the budget covers every floor the answer stops changing",
+      "inputExample": "{\"floors\":6,\"eggs\":4}",
+      "description": "Extra eggs cannot lower the answer below the point where the whole building is already resolved.",
+      "testCriteria": "The reported drop count must stop increasing and the covered range must reach the full floor count.",
+      "patterns": [
+        "budget-table",
+        "early-stop"
+      ]
+    },
+    {
+      "id": "req-one-floor",
+      "title": "Only one floor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: a one-floor building has nothing to distinguish",
+      "inputExample": "{\"floors\":1,\"eggs\":3}",
+      "description": "The critical floor is already known when there is only one candidate.",
+      "testCriteria": "The visual must show the answer resolved with no drop needed beyond the trivial check.",
+      "patterns": [
+        "trivial-range"
+      ]
+    }
+  ]
+}

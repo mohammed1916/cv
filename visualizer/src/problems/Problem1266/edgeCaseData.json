@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1266",
+  "number": "1266",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Max of coordinate gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Geometry",
+    "Chebyshev Distance",
+    "Diagonal Moves",
+    "Single Point",
+    "Same Point",
+    "Diagonal Then Straight",
+    "Negative Coordinates"
+  ],
+  "cases": [
+    {
+      "id": "req-single-point",
+      "title": "One point only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Point",
+      "derivationTrace": "Requirement: a single point requires no moves",
+      "inputExample": "[[4,-2]]",
+      "description": "With one point there is no leg to travel, so no time is needed.",
+      "testCriteria": "The total time is zero.",
+      "patterns": [
+        "chebyshev-legs",
+        "empty-travel"
+      ]
+    },
+    {
+      "id": "req-repeated-point",
+      "title": "Same point visited twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Point",
+      "derivationTrace": "Requirement: the gap in both directions can be zero",
+      "inputExample": "[[1,1],[1,1]]",
+      "description": "A leg between identical points covers no distance.",
+      "testCriteria": "The total time is zero.",
+      "patterns": [
+        "chebyshev-legs",
+        "zero-distance"
+      ]
+    },
+    {
+      "id": "str-diagonal-then-straight",
+      "title": "Diagonal run followed by a straight run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal Then Straight",
+      "derivationTrace": "Strategy: a leg costs max(dx, dy)",
+      "inputExample": "[[1,1],[3,4],[-2,2]]",
+      "description": "Each leg costs the larger of its horizontal and vertical gaps, because diagonal moves cover both gaps at once.",
+      "testCriteria": "The visual splits each leg into a diagonal and straight part, and the total matches the sum of the leg costs.",
+      "patterns": [
+        "chebyshev-legs",
+        "diagonal-moves"
+      ]
+    },
+    {
+      "id": "str-negative-coords",
+      "title": "Crossing the origin with negative coordinates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Coordinates",
+      "derivationTrace": "Strategy: take absolute differences before taking the maximum",
+      "inputExample": "[[-5,-5],[5,-5]]",
+      "description": "Absolute values make negative coordinates behave like positive gaps.",
+      "testCriteria": "The horizontal gap is measured as a distance and the leg costs the expected number of seconds.",
+      "patterns": [
+        "chebyshev-legs",
+        "absolute-gap"
+      ]
+    }
+  ]
+}

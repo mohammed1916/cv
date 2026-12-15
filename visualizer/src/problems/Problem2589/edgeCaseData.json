@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2589",
+  "number": "2589",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Latest free seconds by deadline",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overlap",
+    "Reuse",
+    "Order",
+    "Full window"
+  ],
+  "cases": [
+    {
+      "id": "req-overlap",
+      "title": "Overlapping windows share on-seconds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: windows may overlap, so one on-second can satisfy several tasks",
+      "inputExample": "{\"tasks\":[[1,4,2],[2,6,2]]}",
+      "description": "Two tasks overlap in the middle; a second switched on inside the overlap should count for both.",
+      "testCriteria": "Count must show that shared seconds are not paid for twice.",
+      "patterns": [
+        "overlap-sharing",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-reuse",
+      "title": "A wide window reuses earlier seconds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reuse",
+      "derivationTrace": "Requirement: a task may already be covered by seconds chosen for earlier tasks",
+      "inputExample": "{\"tasks\":[[1,3,3],[2,2,1]]}",
+      "description": "The second task sits inside seconds already switched on, so it needs no new seconds.",
+      "testCriteria": "The solver must add no extra on-second for the inner task.",
+      "patterns": [
+        "overlap-sharing",
+        "sorted-deadline"
+      ]
+    },
+    {
+      "id": "strat-order",
+      "title": "Deadline ties change the processing order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: process by end time, then start time, so later tasks see earlier choices",
+      "inputExample": "{\"tasks\":[[3,5,2],[1,5,3],[4,4,1]]}",
+      "description": "Three tasks share the same end time; the order within the tie decides which seconds are already on.",
+      "testCriteria": "The answer must match the tie-broken processing order, not an arbitrary one.",
+      "patterns": [
+        "sorted-deadline",
+        "latest-slot"
+      ]
+    },
+    {
+      "id": "req-full",
+      "title": "Duration equals the window length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full window",
+      "derivationTrace": "Requirement: a duration can equal the whole interval, so every second is forced",
+      "inputExample": "{\"tasks\":[[2,4,3]]}",
+      "description": "A task that needs its entire window must switch on every second in it.",
+      "testCriteria": "The solver must switch on exactly the whole interval.",
+      "patterns": [
+        "latest-slot",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

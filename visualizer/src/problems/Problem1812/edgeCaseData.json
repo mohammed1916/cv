@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1812",
+  "number": "1812",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Parity of file plus rank",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Black Origin",
+    "Corner",
+    "Adjacent"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "The first corner is dark",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Black Origin",
+      "derivationTrace": "With the first square dark, zero offsets on both axes give an even sum and a dark result.",
+      "inputExample": "\"a1\"",
+      "description": "The result is false, meaning not white.",
+      "testCriteria": [
+        "parity-coloring"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "The opposite corner keeps the same color",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corner",
+      "derivationTrace": "Both axes advance by seven, so the parity stays even and the color matches the origin.",
+      "inputExample": "\"h8\"",
+      "description": "The result is false, matching the origin color.",
+      "testCriteria": [
+        "parity-coloring"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "A neighbouring square changes color",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent",
+      "derivationTrace": "Moving one file changes the parity by one, so the color must flip.",
+      "inputExample": "\"b1\"",
+      "description": "The result is true, meaning white.",
+      "testCriteria": [
+        "parity-coloring",
+        "adjacent-flip"
+      ]
+    }
+  ]
+}

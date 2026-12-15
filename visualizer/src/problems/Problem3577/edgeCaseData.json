@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3577",
+  "number": "3577",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count orders where computer 0 unlocks first",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tie at the start",
+    "Strict minimum",
+    "Minimum length",
+    "Zero not minimal"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "Two computers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: with two computers the only orders are two, so the count is small enough to check by hand",
+      "inputExample": "{\"complexity\":[1,2]}",
+      "description": "The smallest legal input, where computer 0 either is or is not the unique minimum.",
+      "testCriteria": "The solver should count the orders that start with computer 0 correctly.",
+      "patterns": [
+        "permutation-count",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strategy-strict-minimum",
+      "title": "Computer 0 is the strict minimum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strict minimum",
+      "derivationTrace": "Strategy: when computer 0 is strictly smallest, every order starting at 0 works, so the answer is a factorial",
+      "inputExample": "{\"complexity\":[1,4,2,3]}",
+      "description": "Computer 0 has the unique lowest complexity, so the remaining order is free.",
+      "testCriteria": "The solver should multiply the arrangements of the other computers.",
+      "patterns": [
+        "permutation-count",
+        "factorial-count"
+      ]
+    },
+    {
+      "id": "strategy-tie-at-zero",
+      "title": "Tie with computer 0",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie at the start",
+      "derivationTrace": "Strategy: an equal complexity elsewhere blocks computer 0 from unlocking others, so the answer is zero",
+      "inputExample": "{\"complexity\":[3,3,5]}",
+      "description": "Computer 0 matches another computer, so neither can be unlocked first.",
+      "testCriteria": "The solver should report zero because the strict condition fails.",
+      "patterns": [
+        "permutation-count",
+        "strict-compare"
+      ]
+    },
+    {
+      "id": "strategy-zero-not-min",
+      "title": "Computer 0 is not the smallest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero not minimal",
+      "derivationTrace": "Strategy: any computer smaller than 0 blocks the unlock order, so the count is zero",
+      "inputExample": "{\"complexity\":[9,1,2]}",
+      "description": "A smaller complexity elsewhere means computer 0 cannot open the rest first.",
+      "testCriteria": "The solver should return zero for this input.",
+      "patterns": [
+        "permutation-count",
+        "strict-compare"
+      ]
+    }
+  ]
+}

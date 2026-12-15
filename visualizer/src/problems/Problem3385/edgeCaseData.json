@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3385",
+  "number": "3385",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Assignment by alternating search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single lock",
+    "Ties",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-single-lock",
+      "title": "One lock takes the first slot",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single lock",
+      "derivationTrace": "Requirement: one lock can be processed at X = 1 with no conflict",
+      "inputExample": "{\"strength\":[9]}",
+      "description": "A single lock is the simplest assignment and checks the base cost.",
+      "testCriteria": "The cost is the strength rounded up at the first factor.",
+      "patterns": [
+        "assignment-cost-matrix"
+      ]
+    },
+    {
+      "id": "req-equal-strengths",
+      "title": "Equal strengths tie",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal strengths make several orders equally cheap",
+      "inputExample": "{\"strength\":[4,4,4]}",
+      "description": "Several slot choices have the same cost, which stresses the tie handling.",
+      "testCriteria": "The total does not depend on which equal lock takes which slot.",
+      "patterns": [
+        "assignment-cost-matrix",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "str-order-slots",
+      "title": "Matching the largest lock to a late slot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: the search assigns each lock to a slot that minimises its rounded-up cost, so order changes the result",
+      "inputExample": "{\"strength\":[12,3,7]}",
+      "description": "A large lock placed in a later slot divides by a larger X, which can reduce the total.",
+      "testCriteria": "The assignment total is minimal across the chosen slot pattern.",
+      "patterns": [
+        "assignment-cost-matrix",
+        "alternating-path"
+      ]
+    }
+  ]
+}

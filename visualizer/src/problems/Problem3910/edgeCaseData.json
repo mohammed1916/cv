@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3910",
+  "number": "3910",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subset enumeration with BFS connectivity check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Connectivity",
+    "Parity",
+    "Subsets"
+  ],
+  "cases": [
+    {
+      "id": "req-lone-node",
+      "title": "One even node is already a valid subgraph",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: one even node is already a valid subgraph",
+      "inputExample": "{\"nums\":[0],\"edges\":[]}",
+      "description": "A single selected node is trivially connected, and its sum of zero is even, so exactly one subgraph qualifies.",
+      "testCriteria": "The trace must count the one-node subset once and show no edge checks are needed.",
+      "patterns": [
+        "subset-enumeration",
+        "trivial-connectivity"
+      ]
+    },
+    {
+      "id": "req-split-subset",
+      "title": "Even sum but split apart",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Connectivity",
+      "derivationTrace": "Requirement: even sum but split apart",
+      "inputExample": "{\"nums\":[1,0,1],\"edges\":[[0,1],[1,2]]}",
+      "description": "Selecting only the two outer nodes gives an even sum, yet the middle node is excluded, so the two nodes are not connected inside the subset.",
+      "testCriteria": "The solver must reject that subset on connectivity, not on parity.",
+      "patterns": [
+        "induced-subgraph",
+        "bfs-connectivity"
+      ]
+    },
+    {
+      "id": "strat-odd-skip",
+      "title": "Odd subsets skip the search",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: odd subsets skip the search",
+      "inputExample": "{\"nums\":[1,1,1],\"edges\":[[0,1],[1,2]]}",
+      "description": "Every odd-sum subset should be rejected before any traversal starts, which the trace should make visible.",
+      "testCriteria": "The trace must mark odd subsets as rejected by parity without running a search from a seed.",
+      "patterns": [
+        "parity-filter",
+        "subset-enumeration"
+      ]
+    },
+    {
+      "id": "strat-path-through-selected",
+      "title": "Connected only through a selected middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Connectivity",
+      "derivationTrace": "Strategy: connected only through a selected middle",
+      "inputExample": "{\"nums\":[1,0,1,0],\"edges\":[[0,1],[1,2],[2,3]]}",
+      "description": "The subset of the first three nodes is connected along a path, so the traversal must follow the retained middle node to reach both ends.",
+      "testCriteria": "The traversal must visit every selected node and only traverse edges whose endpoints are both selected.",
+      "patterns": [
+        "bfs-connectivity",
+        "retained-edges"
+      ]
+    }
+  ]
+}

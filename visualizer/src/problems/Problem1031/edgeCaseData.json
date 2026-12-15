@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1031",
+  "number": "1031",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best windows on each side",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundaries",
+    "Order",
+    "Sweep",
+    "Values"
+  ],
+  "cases": [
+    {
+      "id": "req-exact-fit",
+      "title": "The two windows fill the array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: the two lengths together can equal the array length",
+      "inputExample": "{\"nums\":[2,5,1],\"first_len\":1,\"second_len\":2}",
+      "description": "When the two lengths add up to the whole array, only one pair of placements is possible.",
+      "testCriteria": "The answer is built from the only two windows that fit, and the windows do not overlap.",
+      "patterns": [
+        "window-sums",
+        "exact-fit"
+      ]
+    },
+    {
+      "id": "req-either-order",
+      "title": "Either window can come first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: the statement allows the longer window on either side",
+      "inputExample": "{\"nums\":[9,1,8,2,7],\"first_len\":2,\"second_len\":1}",
+      "description": "The first-length window may sit left or right of the second-length window, so both placements must be compared.",
+      "testCriteria": "The reported best combines windows from both placements where the better one applies.",
+      "patterns": [
+        "two-orders"
+      ]
+    },
+    {
+      "id": "str-running-best",
+      "title": "Keep the best earlier window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sweep",
+      "derivationTrace": "Strategy: sweep left to right with a running best",
+      "inputExample": "{\"nums\":[0,6,0,6,0,9],\"first_len\":2,\"second_len\":2}",
+      "description": "At each position the solver keeps the best window that ends before it. Without that running best, a pairing whose first window is far to the left would be missed.",
+      "testCriteria": "Removing the running-best update would miss at least one valid pairing; the answer must match the best pairing found by the sweep.",
+      "patterns": [
+        "prefix-best",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "str-zero",
+      "title": "All-zero values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Values",
+      "derivationTrace": "Strategy: zero sums still count as valid windows",
+      "inputExample": "{\"nums\":[0,0,0,0],\"first_len\":1,\"second_len\":3}",
+      "description": "Every window sums to zero, so the answer is zero. The solver must still return a number rather than a missing value.",
+      "testCriteria": "The reported result is zero and is not treated as a failure.",
+      "patterns": [
+        "zero-sums"
+      ]
+    }
+  ]
+}

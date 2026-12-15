@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2520",
+  "number": "2520",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Peel digits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single digit",
+    "Repeated digits",
+    "Non-divisor",
+    "Upper bound"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single digit number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: a one-digit number divides itself",
+      "inputExample": "{\"num\":7}",
+      "description": "The only digit is the number itself, so it counts once.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "digit-peeling",
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-repeated",
+      "title": "Repeated digits count each time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated digits",
+      "derivationTrace": "Strategy: every occurrence of a digit counts, not each distinct digit once",
+      "inputExample": "{\"num\":1111}",
+      "description": "Four copies of digit one each divide the number.",
+      "testCriteria": "The count must add one for each copy.",
+      "patterns": [
+        "digit-peeling",
+        "occurrence-count"
+      ]
+    },
+    {
+      "id": "str-non-divisor",
+      "title": "Digit that does not divide",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Non-divisor",
+      "derivationTrace": "Strategy: a digit only counts when the remainder is zero",
+      "inputExample": "{\"num\":13}",
+      "description": "Digit one divides thirteen, but digit three does not.",
+      "testCriteria": "The trace must show the remainder check failing for the digit three.",
+      "patterns": [
+        "digit-peeling",
+        "remainder-check"
+      ]
+    },
+    {
+      "id": "str-upper",
+      "title": "Large number near the upper limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Upper bound",
+      "derivationTrace": "Strategy: the loop runs once per digit, so a nine-digit number needs nine steps",
+      "inputExample": "{\"num\":999999999}",
+      "description": "Each digit is nine, and nine divides the number, so every digit counts.",
+      "testCriteria": "The loop must run nine times and report nine.",
+      "patterns": [
+        "digit-peeling",
+        "digit-count-bound"
+      ]
+    }
+  ]
+}

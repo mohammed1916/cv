@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1348",
+  "number": "1348",
+  "approaches": [
+    { "id": "main", "name": "Sorted time list with two binary searches per bucket", "isMain": true }
+  ],
+  "tags": ["Unknown Name", "Bucket Edges", "Duplicates", "Partial Bucket"],
+  "cases": [
+    {
+      "id": "req-unknown-name",
+      "title": "Query for a name never recorded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unknown Name",
+      "derivationTrace": "Requirement: a query may name a tweet that was never recorded, and every bucket in its range must read zero",
+      "inputExample": "{\"ops\":[[\"query\",\"minute\",\"zed\",0,59]]}",
+      "description": "No tweet has been recorded under this name, so the query has no times to count.",
+      "testCriteria": "The result for the query is a single zero bucket.",
+      "patterns": ["missing-key", "empty-bucket"]
+    },
+    {
+      "id": "strategy-bucket-edges",
+      "title": "Times on either side of a bucket boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bucket Edges",
+      "derivationTrace": "Strategy: each bucket covers a closed range of its length, so the boundary between two buckets must place each time in exactly one bucket",
+      "inputExample": "{\"ops\":[[\"record\",\"ab\",59],[\"record\",\"ab\",60],[\"query\",\"minute\",\"ab\",0,119]]}",
+      "description": "Time fifty-nine ends the first minute and time sixty starts the second, so each bucket should hold exactly one.",
+      "testCriteria": "The result is one count in the first bucket and one in the second.",
+      "patterns": ["bucket-boundary", "binary-search-range"]
+    },
+    {
+      "id": "strategy-duplicate-times",
+      "title": "Two tweets at the same time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the sorted list keeps duplicates, so the upper and lower bounds must count every copy of the same time",
+      "inputExample": "{\"ops\":[[\"record\",\"cd\",10],[\"record\",\"cd\",10],[\"query\",\"hour\",\"cd\",0,50]]}",
+      "description": "Two tweets share one timestamp, which should count twice in the bucket that contains it.",
+      "testCriteria": "The result is a single bucket with a count of two.",
+      "patterns": ["duplicate-values", "binary-search-range"]
+    },
+    {
+      "id": "req-partial-last-bucket",
+      "title": "Range shorter than one full bucket",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Partial Bucket",
+      "derivationTrace": "Requirement: the query range may end before the bucket would finish, so the last bucket is cut at the range end",
+      "inputExample": "{\"ops\":[[\"record\",\"ef\",100],[\"query\",\"hour\",\"ef\",0,100]]}",
+      "description": "The hour bucket would run past the query end, so the bucket must stop at one hundred.",
+      "testCriteria": "The result is a single bucket that includes the time one hundred.",
+      "patterns": ["partial-bucket", "range-clamp"]
+    }
+  ]
+}

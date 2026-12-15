@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2090",
+  "number": "2090",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window sum over radius",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Edge positions",
+    "Radius zero",
+    "Oversized radius",
+    "Floor division"
+  ],
+  "cases": [
+    {
+      "id": "req-edge-indices",
+      "title": "Edge positions lack a full neighborhood",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge positions",
+      "derivationTrace": "Requirement: a center needs k neighbors on both sides to be averaged",
+      "inputExample": "{\"nums\":[7,4,9,2],\"k\":1}",
+      "description": "The first and last positions cannot have a complete radius, so they stay unanswered.",
+      "testCriteria": "Those edge positions should show the unanswered marker, and only full windows should be averaged.",
+      "patterns": [
+        "full-window-only",
+        "sliding-window-sum"
+      ]
+    },
+    {
+      "id": "strategy-radius-zero",
+      "title": "Radius zero returns each value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Radius zero",
+      "derivationTrace": "Strategy: with k zero the window is just the center",
+      "inputExample": "{\"nums\":[3,8,5],\"k\":0}",
+      "description": "Each position's average is its own value.",
+      "testCriteria": "Every answer should equal the original value, and the visual should show single-element windows.",
+      "patterns": [
+        "sliding-window-sum",
+        "radius-zero"
+      ]
+    },
+    {
+      "id": "strategy-oversized-radius",
+      "title": "Radius too large for the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Oversized radius",
+      "derivationTrace": "Strategy: when 2k+1 exceeds length, no full window exists",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":2}",
+      "description": "No center has enough neighbors on both sides.",
+      "testCriteria": "Every answer should be the unanswered marker.",
+      "patterns": [
+        "full-window-only",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "strategy-floor-average",
+      "title": "Integer average truncates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Floor division",
+      "derivationTrace": "Strategy: the average is the window sum divided by the window size with integer truncation",
+      "inputExample": "{\"nums\":[1,2,4,9,3],\"k\":1}",
+      "description": "A window whose sum does not divide evenly should be truncated, not rounded.",
+      "testCriteria": "Check the reported average truncates toward zero for the full window.",
+      "patterns": [
+        "integer-average",
+        "sliding-window-sum"
+      ]
+    },
+    {
+      "id": "req-window-slides",
+      "title": "Window updates as center moves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge positions",
+      "derivationTrace": "Requirement: each answer must use the current neighborhood, so the window must move one step at a time",
+      "inputExample": "{\"nums\":[5,5,10,10,20,20],\"k\":1}",
+      "description": "Sliding the window should drop the outgoing value and add the incoming one.",
+      "testCriteria": "The averages should change at each step exactly by the replaced neighbors.",
+      "patterns": [
+        "sliding-window-sum",
+        "full-window-only"
+      ]
+    }
+  ]
+}

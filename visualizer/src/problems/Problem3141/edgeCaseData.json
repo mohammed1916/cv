@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3141",
+  "number": "3141",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairwise XOR popcount",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Mask",
+    "Duplicates",
+    "Full width",
+    "Self pair"
+  ],
+  "cases": [
+    {
+      "id": "req-single-number",
+      "title": "One number pairs with itself only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: nums can have length 1",
+      "inputExample": "{\"nums\":[6],\"m\":3}",
+      "description": "The only partner is the number itself, so the distance is zero.",
+      "testCriteria": "The answer should be zero.",
+      "patterns": [
+        "pairwise-xor-popcount"
+      ]
+    },
+    {
+      "id": "req-mask-cuts",
+      "title": "Width limits the compared bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mask",
+      "derivationTrace": "Requirement: only the lowest m bits count, and every value must fit in m bits",
+      "inputExample": "{\"nums\":[5,2],\"m\":3}",
+      "description": "Within three bits, five and two differ in every position, so the distance is the full width.",
+      "testCriteria": "The distance must never exceed m, and the solver must use the width given.",
+      "patterns": [
+        "pairwise-xor-popcount",
+        "bit-mask"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Repeated numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: equal numbers can appear more than once",
+      "inputExample": "{\"nums\":[4,4,4],\"m\":3}",
+      "description": "Identical values have no differing bits, so every answer is zero.",
+      "testCriteria": "The solver should not report a positive distance for repeats.",
+      "patterns": [
+        "pairwise-xor-popcount"
+      ]
+    },
+    {
+      "id": "req-full-width",
+      "title": "Every bit differs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full width",
+      "derivationTrace": "Requirement: m can be as large as the number range allows",
+      "inputExample": "{\"nums\":[0,255],\"m\":8}",
+      "description": "Zero and all-ones differ in every bit, which gives the largest count for this width.",
+      "testCriteria": "The answer for each number should reach the full width.",
+      "patterns": [
+        "pairwise-xor-popcount"
+      ]
+    },
+    {
+      "id": "strat-self-pair",
+      "title": "The number compared with itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Self pair",
+      "derivationTrace": "Strategy: the scan includes the same index, which gives a zero distance",
+      "inputExample": "{\"nums\":[1,2,3],\"m\":2}",
+      "description": "Self comparison is part of the loop, so it must not beat a real partner.",
+      "testCriteria": "The trace should show the self comparison producing zero.",
+      "patterns": [
+        "pairwise-xor-popcount"
+      ]
+    }
+  ]
+}

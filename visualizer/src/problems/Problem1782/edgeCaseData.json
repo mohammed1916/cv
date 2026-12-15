@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1782",
+  "number": "1782",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted degrees with two pointers and shared-edge correction",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum size",
+    "Duplicates",
+    "Threshold",
+    "Star"
+  ],
+  "cases": [
+    {
+      "id": "req-two-nodes",
+      "title": "Smallest graph with one pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: pairs use i less than j, so a node is never paired with itself",
+      "inputExample": "{\"n\":2,\"edges\":[[1,2]],\"queries\":[0,1,2]}",
+      "description": "Two nodes with one edge give exactly one pair. The solver must not count a node with itself.",
+      "testCriteria": "Each query must judge the single pair (1, 2) by its degree sum, with no self-pairs.",
+      "patterns": [
+        "pair-counting",
+        "degree-sum"
+      ]
+    },
+    {
+      "id": "strat-parallel-edges",
+      "title": "Parallel edges are subtracted once each",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "The shared-edge map counts the duplicate edge and removes the overcount",
+      "inputExample": "{\"n\":3,\"edges\":[[1,2],[1,2],[2,3]],\"queries\":[1,2,3]}",
+      "description": "Two edges join nodes 1 and 2. Their degree sum is overcounted, so the shared-edge correction must apply.",
+      "testCriteria": "Each qualifying pair must be corrected once for its shared-edge count.",
+      "patterns": [
+        "shared-edge-correction",
+        "degree-sum"
+      ]
+    },
+    {
+      "id": "strat-threshold-zero",
+      "title": "Lowest threshold counts every pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Query 0 is below every degree sum, so the scan counts all pairs before corrections",
+      "inputExample": "{\"n\":4,\"edges\":[[1,2],[2,3],[3,4]],\"queries\":[0]}",
+      "description": "The lowest query is below every degree sum, so the two-pointer scan must count every pair.",
+      "testCriteria": "With the threshold at its lowest, every pair must be counted before corrections.",
+      "patterns": [
+        "two-pointers",
+        "sorted-degrees"
+      ]
+    },
+    {
+      "id": "strat-star-hub",
+      "title": "Hub with many spokes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "One high degree node crosses several thresholds as the pointers move",
+      "inputExample": "{\"n\":5,\"edges\":[[1,2],[1,3],[1,4],[1,5]],\"queries\":[2,4,6]}",
+      "description": "A single hub gives one very large degree while the leaves stay small. The pointer movement must handle that jump.",
+      "testCriteria": "Queries on both sides of the hub degree must step the pointers correctly.",
+      "patterns": [
+        "two-pointers",
+        "sorted-degrees"
+      ]
+    },
+    {
+      "id": "strat-equal-not-above",
+      "title": "Sum equal to the query does not count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "The comparison is strict, so an equal sum is excluded",
+      "inputExample": "{\"n\":4,\"edges\":[[1,2],[3,4]],\"queries\":[2,1]}",
+      "description": "Pairs whose degree sum equals the query must not count, because the comparison is strict.",
+      "testCriteria": "Equal sums must be excluded for the query they match exactly.",
+      "patterns": [
+        "strict-threshold",
+        "two-pointers"
+      ]
+    }
+  ]
+}

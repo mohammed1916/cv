@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2046",
+  "number": "2046",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Move negatives to the head",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All negative",
+    "Nonnegative",
+    "Single node"
+  ],
+  "cases": [
+    {
+      "id": "str-reverse",
+      "title": "An all-negative list reverses",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All negative",
+      "derivationTrace": "Every later negative is moved in front of earlier nodes, so the whole list reverses order",
+      "inputExample": "[-7,-4,-1]",
+      "description": "Each node after the head is detached and prepended.",
+      "testCriteria": "The output must reverse the input order while keeping each node identity.",
+      "patterns": [
+        "linked-list-prepend"
+      ]
+    },
+    {
+      "id": "req-sorted",
+      "title": "A nonnegative list stays unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nonnegative",
+      "derivationTrace": "No node satisfies the move condition",
+      "inputExample": "[0,3,8,12]",
+      "description": "All values are nonnegative and already in order.",
+      "testCriteria": "The output must equal the input order.",
+      "patterns": [
+        "linked-list-scan"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One node needs no rewiring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Pointer updates have nothing to change in a one-node list",
+      "inputExample": "[-2]",
+      "description": "The list has a single negative value.",
+      "testCriteria": "The output must contain that one value.",
+      "patterns": [
+        "linked-list-scan"
+      ]
+    }
+  ]
+}

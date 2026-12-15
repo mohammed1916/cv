@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1931",
+  "number": "1931",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Column-to-column transitions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Rows",
+    "Columns",
+    "Adjacency"
+  ],
+  "cases": [
+    {
+      "id": "req-one-row",
+      "title": "One row has no vertical neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rows",
+      "derivationTrace": "Requirement: with one row, adjacent cells never share a column constraint",
+      "inputExample": "{\"m\":1,\"n\":4}",
+      "description": "Only horizontal independence remains, so the count depends on the colour choices alone.",
+      "testCriteria": "The count matches the number of colourings of a single column repeated across n steps.",
+      "patterns": [
+        "row-count-one"
+      ]
+    },
+    {
+      "id": "req-one-col",
+      "title": "A single column has no transitions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Columns",
+      "derivationTrace": "Requirement: one column means the starting pattern is the final pattern",
+      "inputExample": "{\"m\":3,\"n\":1}",
+      "description": "Only the starting column is counted, with no neighbour column to compare.",
+      "testCriteria": "The answer equals the number of valid single-column colourings.",
+      "patterns": [
+        "column-start"
+      ]
+    },
+    {
+      "id": "str-wide",
+      "title": "Long widths need the modulus",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Columns",
+      "derivationTrace": "Strategy: the running pattern counts grow fast, so the answer is reduced at each step",
+      "inputExample": "{\"m\":3,\"n\":5}",
+      "description": "A width where counts grow past the modulus checks that reduction happens during the transfer, not only at the end.",
+      "testCriteria": "The reported total is consistent with reducing each column step.",
+      "patterns": [
+        "column-transfer",
+        "modular-reduction"
+      ]
+    },
+    {
+      "id": "str-two-rows",
+      "title": "Two rows give the tightest adjacency",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacency",
+      "derivationTrace": "Strategy: each cell must differ from its neighbour above, so pairs of rows are the densest constraint",
+      "inputExample": "{\"m\":2,\"n\":2}",
+      "description": "Two rows make every vertical pair a constraint, which is easy to get wrong.",
+      "testCriteria": "Each pattern transfers only to patterns whose cells differ in every row.",
+      "patterns": [
+        "column-transfer"
+      ]
+    }
+  ]
+}

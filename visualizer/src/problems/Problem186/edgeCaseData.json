@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem186",
+  "number": "186",
+  "approaches": [
+    { "id": "main", "name": "Reverse all, then reverse each word", "isMain": true },
+    { "id": "copy-words", "name": "Copy the words into a new list", "isMain": false }
+  ],
+  "tags": ["Single Word", "Single Letter", "Two Words", "In Place"],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "One word stays the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Word",
+      "derivationTrace": "Requirement: with one word there is no order to change, so the reversal must restore the spelling",
+      "inputExample": "word",
+      "description": "Reversing the whole text turns the word backwards, and the word pass turns it back.",
+      "testCriteria": "The output must equal the input word.",
+      "patterns": ["two-pass-reverse", "single-segment"]
+    },
+    {
+      "id": "req-single-letters",
+      "title": "Single letters reverse their order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: each word can be one character, so the word pass must handle segments of length one",
+      "inputExample": "a b c",
+      "description": "Each word is one letter, so only the order of the words changes.",
+      "testCriteria": "The output must be c b a with single spaces kept.",
+      "patterns": ["two-pass-reverse", "word-boundary"]
+    },
+    {
+      "id": "strat-main-two-words",
+      "title": "Two words swap places",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Words",
+      "derivationTrace": "Strategy: after reversing all characters, each word must be reversed back so its spelling is restored",
+      "inputExample": "ab cd",
+      "description": "The first full reversal gives dc ba, and the word pass must restore each word to cd and ab.",
+      "testCriteria": "The output must be cd ab, and the trace must show a swap pass for each word.",
+      "patterns": ["two-pass-reverse", "in-place-swap"]
+    },
+    {
+      "id": "strat-copy-words",
+      "title": "Copying the words breaks the in-place rule",
+      "origin": "strategy",
+      "approach": "copy-words",
+      "tag": "In Place",
+      "derivationTrace": "Strategy: the copy approach gives the same words in reverse order, but it needs an extra list",
+      "inputExample": "hi there again",
+      "description": "The copy version splits the text into a new list. It is correct for the words, but it uses extra space that the in-place requirement forbids.",
+      "testCriteria": "The output must be again there hi, and the trace must note the extra list as the cost.",
+      "patterns": ["split-and-join", "extra-space"]
+    }
+  ]
+}

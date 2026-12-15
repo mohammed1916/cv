@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2827",
+  "number": "2827",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit DP over parity difference and remainder",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Bounds",
+    "Divisor"
+  ],
+  "cases": [
+    {
+      "id": "req-single-number",
+      "title": "Range with one number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: low can equal high, so the subtraction of counts must still work",
+      "inputExample": "{\"low\":10,\"high\":10,\"k\":1}",
+      "description": "A single number is counted by subtracting the count below it from the count up to it.",
+      "testCriteria": "Solver should return the count for that single number.",
+      "patterns": [
+        "range-subtraction",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-divisor-one",
+      "title": "Every number is divisible by one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisor",
+      "derivationTrace": "Requirement: k can be one, which removes the remainder condition",
+      "inputExample": "{\"low\":1,\"high\":20,\"k\":1}",
+      "description": "The divisibility check always passes, so only the digit balance matters.",
+      "testCriteria": "Solver should count the balanced numbers without any remainder restriction.",
+      "patterns": [
+        "remainder-trivial",
+        "digit-balance"
+      ]
+    },
+    {
+      "id": "strat-upper-bound",
+      "title": "Bound at the top of the range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: digit DP treats the tight prefix at the upper bound, so the top value must be counted correctly",
+      "inputExample": "{\"low\":9990,\"high\":10000,\"k\":3}",
+      "description": "The upper bound has a tight prefix, which tests the tight flag in the DP.",
+      "testCriteria": "Solver should count the valid numbers near the top bound.",
+      "patterns": [
+        "tight-bound",
+        "digit-dp"
+      ]
+    }
+  ]
+}

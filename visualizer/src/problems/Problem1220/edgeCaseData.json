@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1220",
+  "number": "1220",
+  "approaches": [
+    { "id": "main", "name": "Five-state dynamic programming by ending vowel", "isMain": true }
+  ],
+  "tags": ["Length one", "Modulo", "Transition rule"],
+  "cases": [
+    {
+      "id": "req-length-one",
+      "title": "Length one counts each vowel once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length one",
+      "derivationTrace": "Requirement: n can be 1, and each vowel alone is a valid string",
+      "inputExample": "{\"n\":1}",
+      "description": "There is one string per vowel and nothing else.",
+      "testCriteria": "The result must be 5.",
+      "patterns": ["state-dp", "base-case"]
+    },
+    {
+      "id": "strat-first-allowed-step",
+      "title": "Length two follows the transition rule",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Transition rule",
+      "derivationTrace": "Strategy: each ending vowel gathers counts only from the vowels allowed before it, so length two must respect that table",
+      "inputExample": "{\"n\":2}",
+      "description": "Not every pair of vowels is allowed, so the length-two total is smaller than 25.",
+      "testCriteria": "The solver's length-two total must match the transition table in algorithm.js, not the total of all 25 pairs.",
+      "patterns": ["state-dp", "transition-table"]
+    },
+    {
+      "id": "req-modulo-wrap",
+      "title": "A long length needs the modulo",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulo",
+      "derivationTrace": "Requirement: n can reach 200, so counts grow past the modulus",
+      "inputExample": "{\"n\":200}",
+      "description": "The counts must be reduced at each step, and the final answer must lie in the range 0 to the modulus minus one.",
+      "testCriteria": "The result must be below 1000000007, and each intermediate row must be reduced.",
+      "patterns": ["state-dp", "modulo-reduction"]
+    }
+  ]
+}

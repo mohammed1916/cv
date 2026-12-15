@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2684",
+  "number": "2684",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Column sweep recording reachable move counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Strict",
+    "Boundary",
+    "Edges"
+  ],
+  "cases": [
+    {
+      "id": "strat-equal-neighbour",
+      "title": "Neighbour with equal value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strict",
+      "derivationTrace": "Strategy: only a strictly larger neighbour in the next column counts as a move",
+      "inputExample": "{\"grid\":[[3,3],[4,3]]}",
+      "description": "Equal values must not be treated as a step, so the equal neighbour is skipped.",
+      "testCriteria": "The visualization shows the equal-valued cell not being reached by a move.",
+      "patterns": [
+        "column-sweep",
+        "strict-step"
+      ]
+    },
+    {
+      "id": "req-single-column",
+      "title": "Grid with one column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: with one column there is no next column to move into",
+      "inputExample": "{\"grid\":[[1],[2],[3]]}",
+      "description": "No moves are possible because the sweep has no column to step into.",
+      "testCriteria": "The visualization shows zero moves and no column transitions.",
+      "patterns": [
+        "column-sweep",
+        "boundary-single"
+      ]
+    },
+    {
+      "id": "req-row-edges",
+      "title": "Moves that would leave the grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edges",
+      "derivationTrace": "Requirement: rows at the top and bottom have fewer neighbours to check",
+      "inputExample": "{\"grid\":[[1,2,3],[5,4,6],[7,8,9]]}",
+      "description": "Edge rows must not look past the grid boundary when checking diagonals.",
+      "testCriteria": "The visualization shows only in-grid neighbours being compared.",
+      "patterns": [
+        "column-sweep",
+        "grid-edges"
+      ]
+    }
+  ]
+}

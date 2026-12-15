@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1735",
+  "number": "1735",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pascal table with stars and bars per prime",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero exponent",
+    "Single prime",
+    "Prime powers",
+    "Single slot"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "k equals one has no primes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero exponent",
+      "derivationTrace": "Requirement: product 1 means every slot is 1, so there is exactly one way",
+      "inputExample": "{\"queries\":[[4,1]]}",
+      "description": "k has no prime factors, so the product of the array is 1 and only the all-ones array works.",
+      "testCriteria": "The answer is 1 for this query.",
+      "patterns": [
+        "stars-and-bars",
+        "empty-factorisation"
+      ]
+    },
+    {
+      "id": "main-one-prime-power",
+      "title": "Single prime power spread over slots",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single prime",
+      "derivationTrace": "Strategy: a prime power e spreads over n slots in C(e+n-1, n-1) ways",
+      "inputExample": "{\"queries\":[[3,8]]}",
+      "description": "8 is 2 cubed, so the exponent 3 is split among three slots.",
+      "testCriteria": "The Pascal entry used is the one for C(e+n-1, n-1).",
+      "patterns": [
+        "stars-and-bars",
+        "pascal-table"
+      ]
+    },
+    {
+      "id": "main-two-primes",
+      "title": "Two primes multiply the counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prime powers",
+      "derivationTrace": "Strategy: primes do not interact, so multiply their counts",
+      "inputExample": "{\"queries\":[[2,12]]}",
+      "description": "12 is 2 squared times 3. Each prime is spread on its own, then the results multiply.",
+      "testCriteria": "The result is the product of the two Pascal entries.",
+      "patterns": [
+        "stars-and-bars",
+        "prime-independence"
+      ]
+    },
+    {
+      "id": "req-one-slot",
+      "title": "Only one slot holds every factor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single slot",
+      "derivationTrace": "Requirement: with n = 1 the whole k must go into one position",
+      "inputExample": "{\"queries\":[[1,19]]}",
+      "description": "A single slot gets the full prime power, so there is exactly one way.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "stars-and-bars"
+      ]
+    },
+    {
+      "id": "req-several-queries",
+      "title": "Several queries share one table",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prime powers",
+      "derivationTrace": "Requirement: each query is answered separately, in order",
+      "inputExample": "{\"queries\":[[6,16],[5,7]]}",
+      "description": "The Pascal table is built once and each query reads its own entries.",
+      "testCriteria": "Answers appear in query order.",
+      "patterns": [
+        "pascal-table",
+        "stars-and-bars"
+      ]
+    }
+  ]
+}

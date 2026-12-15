@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1408",
+  "number": "1408",
+  "approaches": [
+    { "id": "main", "name": "Pairwise substring check", "isMain": true }
+  ],
+  "tags": ["Substring Pair", "Two Words Inside", "No Match", "Single Word"],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "A single word has no other word to sit inside",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Word",
+      "derivationTrace": "Requirement: a word must be compared with a different word, so one entry gives an empty answer",
+      "inputExample": "[\"solo\"]",
+      "description": "The only word is compared with itself, which is not allowed, so nothing is returned.",
+      "testCriteria": "The answer is an empty list.",
+      "patterns": ["pairwise-containment", "self-exclusion"]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No word sits inside another",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Match",
+      "derivationTrace": "Requirement: when no containment exists, the output must be empty rather than the full list",
+      "inputExample": "[\"red\",\"blue\",\"green\"]",
+      "description": "Each word is a separate string with no substring relation to the others.",
+      "testCriteria": "The answer is an empty list.",
+      "patterns": ["pairwise-containment", "self-exclusion"]
+    },
+    {
+      "id": "strategy-single-letter-inside",
+      "title": "A short word found inside a longer one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Substring Pair",
+      "derivationTrace": "Strategy: each word is checked as a substring of every other word, so a one-letter word can qualify",
+      "inputExample": "[\"x\",\"xyz\",\"q\"]",
+      "description": "The letter x appears inside xyz, so it is returned. The letter q is not inside any other word.",
+      "testCriteria": "The answer is [\"x\"].",
+      "patterns": ["pairwise-containment", "substring-check"]
+    },
+    {
+      "id": "strategy-two-inside",
+      "title": "Two words are each contained in one longer word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Words Inside",
+      "derivationTrace": "Strategy: the inner loop breaks after the first container, and the outer loop keeps every contained word in input order",
+      "inputExample": "[\"ab\",\"abcd\",\"bc\"]",
+      "description": "ab and bc both sit inside abcd, and abcd itself is not contained in either of the other two words.",
+      "testCriteria": "The answer is [\"ab\",\"bc\"], in input order.",
+      "patterns": ["pairwise-containment", "substring-check"]
+    }
+  ]
+}

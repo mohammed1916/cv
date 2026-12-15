@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1970",
+  "number": "1970",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search with breadth-first crossing check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Edges",
+    "Connectivity",
+    "Search"
+  ],
+  "cases": [
+    {
+      "id": "req-single-column",
+      "title": "One column is a single route",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edges",
+      "derivationTrace": "Requirement: col can be 1, so the only route runs straight down",
+      "inputExample": "{\"row\":3,\"col\":1,\"cells\":[[2,1]]}",
+      "description": "A one-column grid has one route, so a flooded cell in the middle breaks the crossing at once.",
+      "testCriteria": "The trace must show the crossing failing as soon as the single route is blocked.",
+      "patterns": [
+        "single-route",
+        "boundary-column"
+      ]
+    },
+    {
+      "id": "req-diagonal-touch",
+      "title": "Corner contact is not connection",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Connectivity",
+      "derivationTrace": "Requirement: moves are between edge-sharing cells only",
+      "inputExample": "{\"row\":2,\"col\":2,\"cells\":[[1,2],[2,1]]}",
+      "description": "Land at (1,1) and (2,2) touches only at a corner, so no top-to-bottom path forms.",
+      "testCriteria": "The breadth-first search must not step diagonally between land cells.",
+      "patterns": [
+        "grid-bfs",
+        "four-neighbour-moves"
+      ]
+    },
+    {
+      "id": "strat-monotone",
+      "title": "Crossing that closes and stays closed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Search",
+      "derivationTrace": "Strategy: a crossing that exists on day k is only possible if it existed on day k - 1",
+      "inputExample": "{\"row\":3,\"col\":3,\"cells\":[[2,1],[2,2],[2,3],[1,3],[3,1]]}",
+      "description": "Flooding only removes land, so the crossing status can be searched by halving the day range.",
+      "testCriteria": "The binary search must converge on the last day where a crossing still exists.",
+      "patterns": [
+        "binary-search-answer",
+        "monotone-predicate"
+      ]
+    },
+    {
+      "id": "strat-full-grid",
+      "title": "Every cell floods in turn",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edges",
+      "derivationTrace": "Strategy: the search range must include the case where the last listed cell is the only blocker",
+      "inputExample": "{\"row\":2,\"col\":3,\"cells\":[[1,2],[2,2],[2,1],[1,1],[1,3],[2,3]]}",
+      "description": "When all cells eventually flood, the answer is the last day before the final cell closes the last path.",
+      "testCriteria": "The search range must handle the day where the crossing is last possible, not assume a crossing always exists.",
+      "patterns": [
+        "binary-search-answer",
+        "boundary-range"
+      ]
+    }
+  ]
+}

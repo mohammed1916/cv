@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2317",
+  "number": "2317",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "OR all numbers, since operations only clear bits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bits",
+    "Greedy",
+    "Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bits",
+      "derivationTrace": "Requirement: with one number, no other value is combined into it",
+      "inputExample": "{\"nums\":[9]}",
+      "description": "The result is the number itself.",
+      "testCriteria": "Returns 9.",
+      "patterns": [
+        "or-accumulate"
+      ]
+    },
+    {
+      "id": "req-zeros",
+      "title": "All zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero contributes no bits",
+      "inputExample": "{\"nums\":[0,0,0]}",
+      "description": "Every bit is absent, so the maximum XOR is zero.",
+      "testCriteria": "Returns 0.",
+      "patterns": [
+        "or-accumulate"
+      ]
+    },
+    {
+      "id": "strat-disjoint",
+      "title": "Overlapping bits are not doubled",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bits",
+      "derivationTrace": "Strategy: the OR keeps each bit once even when several values share it",
+      "inputExample": "{\"nums\":[1,2,5,8]}",
+      "description": "Bits set in more than one number must appear once in the answer, which XOR cannot give.",
+      "testCriteria": "Returns 15.",
+      "patterns": [
+        "or-accumulate",
+        "bit-union"
+      ]
+    }
+  ]
+}

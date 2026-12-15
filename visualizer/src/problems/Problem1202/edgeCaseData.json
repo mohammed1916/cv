@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1202",
+  "number": "1202",
+  "approaches": [
+    { "id": "main", "name": "Union-find and sorted groups", "isMain": true }
+  ],
+  "tags": ["No Pairs", "Isolated Index", "Chained Swaps", "Duplicate Letters"],
+  "cases": [
+    {
+      "id": "req-no-pairs",
+      "title": "With no allowed swaps the string stays the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Pairs",
+      "derivationTrace": "Requirement: every position is its own component, so each group has one letter and nothing moves",
+      "inputExample": "{\"s\":\"dcba\",\"pairs\":[]}",
+      "description": "Without pairs no swap is possible, so the answer is the original string.",
+      "testCriteria": "The output equals the input exactly.",
+      "patterns": ["union-find", "singleton-components"]
+    },
+    {
+      "id": "req-isolated",
+      "title": "Positions outside every pair keep their letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated Index",
+      "derivationTrace": "Requirement: only indices named in a pair can exchange letters, so the others are fixed",
+      "inputExample": "{\"s\":\"zyxw\",\"pairs\":[[1,2]]}",
+      "description": "Positions 0 and 3 are not in any pair and must keep their letters. The middle two letters may be reordered.",
+      "testCriteria": "Positions 0 and 3 keep z and w. Only the middle pair is sorted.",
+      "patterns": ["union-find", "component-sort"]
+    },
+    {
+      "id": "req-chain",
+      "title": "Swaps chain across components",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chained Swaps",
+      "derivationTrace": "Requirement: swaps are transitive, so pairs 0-3, 0-2 and 1-2 join all four positions into one component",
+      "inputExample": "{\"s\":\"dcab\",\"pairs\":[[0,3],[1,2],[0,2]]}",
+      "description": "No single pair connects all four positions, but the chain does. Every letter becomes reachable from every position.",
+      "testCriteria": "The output is the fully sorted string. A solver that only applies each pair once is wrong.",
+      "patterns": ["union-find", "transitive-components"]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Repeated letters keep their multiset within a group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate Letters",
+      "derivationTrace": "Strategy: sorting a group's letters preserves how many times each letter occurs, so duplicates must stay in the group",
+      "inputExample": "{\"s\":\"bbaa\",\"pairs\":[[0,1],[2,3],[1,2]]}",
+      "description": "Two letters of each kind form one component. The duplicate letters must all be placed, not collapsed.",
+      "testCriteria": "The output has two a and two b in sorted order. Missing or merged duplicates indicate a bug.",
+      "patterns": ["component-sort", "multiset-preservation"]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem603",
+  "number": "603",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Neighbour lookup on seat numbers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Isolated seat",
+    "Run of two",
+    "Taken neighbour",
+    "Adjacent rows"
+  ],
+  "cases": [
+    {
+      "id": "req-isolated-free",
+      "title": "An isolated free seat is excluded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated seat",
+      "derivationTrace": "Requirement: a free seat needs a free neighbour to qualify",
+      "description": "Seat one and seat three are free but neither has a free adjacent seat, so neither qualifies.",
+      "testCriteria": "The output must be empty. The visual should show each free seat failing its neighbour check.",
+      "patterns": [
+        "isolated"
+      ],
+      "inputExample": "{\"seats\":[{\"seat_id\":1,\"free\":1},{\"seat_id\":2,\"free\":0},{\"seat_id\":3,\"free\":1}]}"
+    },
+    {
+      "id": "req-run-of-two",
+      "title": "Two adjacent free seats both qualify",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Run of two",
+      "derivationTrace": "Requirement: a block of at least two consecutive free seats is enough",
+      "description": "Seats four and five are consecutive and free, forming the smallest qualifying block.",
+      "testCriteria": "Both seats four and five must be returned. The visual should show the pair highlighted.",
+      "patterns": [
+        "minimum-block"
+      ],
+      "inputExample": "{\"seats\":[{\"seat_id\":4,\"free\":1},{\"seat_id\":5,\"free\":1},{\"seat_id\":6,\"free\":0}]}"
+    },
+    {
+      "id": "str-unordered-rows",
+      "title": "Rows arrive out of seat order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent rows",
+      "derivationTrace": "Strategy: compare numeric seat IDs, not positions in the table",
+      "description": "Seats seven and eight are consecutive by number but appear far apart in the table, and seat two is not adjacent to either.",
+      "testCriteria": "The visual should pair seats seven and eight and exclude seat two, regardless of row order.",
+      "patterns": [
+        "numeric-neighbour"
+      ],
+      "inputExample": "{\"seats\":[{\"seat_id\":8,\"free\":1},{\"seat_id\":2,\"free\":1},{\"seat_id\":7,\"free\":1}]}"
+    },
+    {
+      "id": "str-taken-between",
+      "title": "A taken seat separates two free seats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Taken neighbour",
+      "derivationTrace": "Strategy: a taken seat ends the run on both sides",
+      "description": "Seat ten has no free neighbour because eleven is taken, while twelve and thirteen form the qualifying pair.",
+      "testCriteria": "The visual should exclude seat ten and include seats twelve and thirteen.",
+      "patterns": [
+        "run-break"
+      ],
+      "inputExample": "{\"seats\":[{\"seat_id\":10,\"free\":1},{\"seat_id\":11,\"free\":0},{\"seat_id\":12,\"free\":1},{\"seat_id\":13,\"free\":1}]}"
+    }
+  ]
+}

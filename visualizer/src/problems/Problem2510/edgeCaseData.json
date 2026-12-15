@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2510",
+  "number": "2510",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Balance set per cell",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Corner",
+    "Single cell",
+    "Odd length",
+    "Sign flip"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: one cell is both the start and the end, so its own balance must be zero",
+      "inputExample": "[[0]]",
+      "description": "With one cell the path has one value, so the balance is plus one and the answer is false.",
+      "testCriteria": "The visual must show one cell, one balance, and no zero at the corner.",
+      "patterns": [
+        "balance-set-dp",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-odd",
+      "title": "Path length is odd",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd length",
+      "derivationTrace": "Requirement: a path with an odd number of cells cannot split evenly into zeros and ones",
+      "inputExample": "[[0,0,0]]",
+      "description": "Three cells give an odd balance, so zero is unreachable on every path.",
+      "testCriteria": "The corner balance set must never contain zero.",
+      "patterns": [
+        "balance-set-dp",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "str-sign-flip",
+      "title": "Balance crosses through zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sign flip",
+      "derivationTrace": "Strategy: keep signed balances so a path can go above and below zero",
+      "inputExample": "[[0,1],[1,0]]",
+      "description": "Two different routes reach the corner with opposite signs, and only one of them balances.",
+      "testCriteria": "The trace must show the set holding both plus and minus values at the middle cells.",
+      "patterns": [
+        "balance-set-dp",
+        "signed-balance"
+      ]
+    },
+    {
+      "id": "str-merge-sets",
+      "title": "Two predecessors merge into one cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corner",
+      "derivationTrace": "Strategy: a cell takes the union of the sets from above and from the left",
+      "inputExample": "[[0,0,1],[1,1,0]]",
+      "description": "The cell in the second row combines balances from two different prefixes before the last step.",
+      "testCriteria": "The visual must show the union at the merge cell and not drop either source.",
+      "patterns": [
+        "balance-set-dp",
+        "set-union"
+      ]
+    }
+  ]
+}

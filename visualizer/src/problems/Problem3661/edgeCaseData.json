@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3661",
+  "number": "3661",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Clip bullets then two-state DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Robot",
+    "Wall Clipping",
+    "Robot Order",
+    "Two Sides"
+  ],
+  "cases": [
+    {
+      "id": "req-one-robot",
+      "title": "One robot, two directions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Robot",
+      "derivationTrace": "Requirement: at least one robot",
+      "inputExample": "{\"robots\":[5],\"distance\":[2],\"walls\":[2,9]}",
+      "description": "A single robot fires left or right, so the DP has only its own choices.",
+      "testCriteria": "The solver must choose the side with more walls destroyed.",
+      "patterns": [
+        "robot-dp",
+        "two-state-dp"
+      ]
+    },
+    {
+      "id": "req-between",
+      "title": "Wall between two robots",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wall Clipping",
+      "derivationTrace": "Requirement: a neighbouring robot can stop a bullet",
+      "inputExample": "{\"robots\":[10,20],\"distance\":[5,5],\"walls\":[12]}",
+      "description": "The wall between robots can be reached from either side, but neighbours clip the bullets.",
+      "testCriteria": "The solver must not let a bullet pass through the neighbouring robot.",
+      "patterns": [
+        "robot-dp",
+        "clip-neighbour"
+      ]
+    },
+    {
+      "id": "str-unsorted",
+      "title": "Robots given out of order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Robot Order",
+      "derivationTrace": "Strategy: robots must be sorted before clipping, so input order should not matter",
+      "inputExample": "{\"robots\":[15,4,8],\"distance\":[9,6,3],\"walls\":[2,6,11,14]}",
+      "description": "The same robots in a different order must give the same answer.",
+      "testCriteria": "The solver must sort the robots and show the sorted order.",
+      "patterns": [
+        "robot-dp",
+        "sort-first"
+      ]
+    },
+    {
+      "id": "str-two-state",
+      "title": "Each robot chooses a side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Sides",
+      "derivationTrace": "Strategy: each robot fires left or right, and neighbours interact through the DP state",
+      "inputExample": "{\"robots\":[4,12,30],\"distance\":[3,4,2],\"walls\":[1,6,9,13,20,29]}",
+      "description": "Three robots with overlapping reaches test the two-state transition between neighbours.",
+      "testCriteria": "The solver must show the chosen side for each robot.",
+      "patterns": [
+        "robot-dp",
+        "two-state-dp"
+      ]
+    }
+  ]
+}

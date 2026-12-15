@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2280",
+  "number": "2280",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare slopes by cross product",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single point",
+    "Collinear",
+    "Slope change",
+    "Unsorted input"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One point makes no segment",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single point",
+      "derivationTrace": "Requirement: the input can have one point",
+      "inputExample": "[[3,7]]",
+      "description": "No pair of points defines a segment, so the answer is zero.",
+      "testCriteria": "The result is 0.",
+      "patterns": [
+        "slope-compare"
+      ]
+    },
+    {
+      "id": "req-collinear",
+      "title": "Points on one line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Collinear",
+      "derivationTrace": "Requirement: many points can share one slope",
+      "inputExample": "[[1,1],[2,2],[3,3],[4,4]]",
+      "description": "Equal slopes share one segment, so the count stays at one line.",
+      "testCriteria": "The result is 1.",
+      "patterns": [
+        "slope-compare",
+        "cross-multiplication"
+      ]
+    },
+    {
+      "id": "strat-slope-change",
+      "title": "A slope change starts a new segment",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Slope change",
+      "derivationTrace": "Strategy: compare consecutive slopes with cross multiplication",
+      "inputExample": "[[1,4],[2,1],[3,2],[4,3]]",
+      "description": "The first step has a steep drop and the later steps share a slope, so there are two segments.",
+      "testCriteria": "The result counts each change of slope.",
+      "patterns": [
+        "slope-compare",
+        "cross-multiplication"
+      ]
+    },
+    {
+      "id": "req-unsorted",
+      "title": "Points given out of order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unsorted input",
+      "derivationTrace": "Requirement: points are not sorted by day",
+      "inputExample": "[[4,1],[1,3],[2,3]]",
+      "description": "The solver must sort by day before comparing slopes.",
+      "testCriteria": "Sorting happens first and the result is unchanged by input order.",
+      "patterns": [
+        "sort-then-scan"
+      ]
+    }
+  ]
+}

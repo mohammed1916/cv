@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1357",
+  "number": "1357",
+  "approaches": [
+    { "id": "order-counter", "name": "Order counter", "isMain": true }
+  ],
+  "tags": ["Full discount", "Nth customer", "No discount yet"],
+  "cases": [
+    {
+      "id": "req-before-nth",
+      "title": "Customers before the nth one pay full price",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No discount yet",
+      "derivationTrace": "Requirement: only every nth customer gets the discount, so a counter below n charges the normal total",
+      "inputExample": "{\"n\":3,\"discount\":50,\"products\":[1,2],\"prices\":[100,40],\"orders\":[{\"product\":[1],\"amount\":[1]},{\"product\":[2],\"amount\":[1]}]}",
+      "description": "Two customers come before the third, so neither receives any reduction.",
+      "testCriteria": "The totals must be 100 and 40.",
+      "patterns": ["counter", "percentage-discount"]
+    },
+    {
+      "id": "str-every-nth",
+      "title": "The discount lands on the second customer only",
+      "origin": "strategy",
+      "approach": "order-counter",
+      "tag": "Nth customer",
+      "derivationTrace": "Strategy: increment a counter per bill, apply the discount when the counter reaches n, then reset it",
+      "inputExample": "{\"n\":2,\"discount\":50,\"products\":[1,2],\"prices\":[100,40],\"orders\":[{\"product\":[1],\"amount\":[1]},{\"product\":[2],\"amount\":[2]},{\"product\":[1,2],\"amount\":[1,1]}]}",
+      "description": "The second bill is discounted, the third is not because the counter has reset, and the reset must not carry over.",
+      "testCriteria": "The totals must be 100, 40 and 140.",
+      "patterns": ["counter", "percentage-discount"]
+    },
+    {
+      "id": "req-full-discount",
+      "title": "A full discount makes the bill zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full discount",
+      "derivationTrace": "Requirement: the discount is a percentage from 0 to 100, so 100 removes the whole amount",
+      "inputExample": "{\"n\":1,\"discount\":100,\"products\":[3],\"prices\":[7],\"orders\":[{\"product\":[3],\"amount\":[2]}]}",
+      "description": "Every customer is discounted and the discount covers the whole bill.",
+      "testCriteria": "The total must be 0, with no negative or fractional value.",
+      "patterns": ["counter", "percentage-discount"]
+    }
+  ]
+}

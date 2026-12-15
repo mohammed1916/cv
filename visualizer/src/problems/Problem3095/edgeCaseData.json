@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3095",
+  "number": "3095",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate start index and grow the OR",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Zero",
+    "Threshold",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element meets the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: subarray can be one element",
+      "inputExample": "{\"nums\":[7],\"k\":7}",
+      "description": "The only element already equals k, so the shortest subarray has length one.",
+      "testCriteria": "The answer is the single element window.",
+      "patterns": [
+        "start-enumeration"
+      ]
+    },
+    {
+      "id": "req-unreachable",
+      "title": "Target never reached",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: report impossible cases",
+      "inputExample": "{\"nums\":[1,2,4],\"k\":8}",
+      "description": "The OR of the whole array is 7, which is below 8, so no subarray can reach the target.",
+      "testCriteria": "The answer must signal no valid subarray.",
+      "patterns": [
+        "no-answer"
+      ]
+    },
+    {
+      "id": "strat-zeros",
+      "title": "Zeros lengthen a window without changing the OR",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Approach: from each start, extend until OR reaches k",
+      "inputExample": "{\"nums\":[0,0,3,0,0],\"k\":3}",
+      "description": "Zero values do not change an OR, so they should not be counted as a shorter result.",
+      "testCriteria": "The shortest window is the one holding the 3.",
+      "patterns": [
+        "start-enumeration",
+        "or-grow"
+      ]
+    },
+    {
+      "id": "req-tie-length",
+      "title": "Equal-length windows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: any window of minimum length is acceptable",
+      "inputExample": "{\"nums\":[1,2,1,2],\"k\":3}",
+      "description": "Several windows reach the target at the same length, so the rule must keep a single shortest length.",
+      "testCriteria": "The shortest length is reported once.",
+      "patterns": [
+        "start-enumeration"
+      ]
+    }
+  ]
+}

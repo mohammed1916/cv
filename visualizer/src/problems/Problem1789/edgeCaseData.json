@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1789",
+  "number": "1789",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Keep flagged row or sole row",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single row",
+    "Several rows",
+    "Flag"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Sole department kept despite N flag",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: an employee with one row is kept whatever its flag says",
+      "inputExample": "[{\"employee_id\":7,\"department_id\":30,\"primary_flag\":\"N\"}]",
+      "description": "An employee with exactly one association must keep it even when the flag is N.",
+      "testCriteria": "The single N row for employee 7 appears in the result.",
+      "patterns": [
+        "count-one-group",
+        "filter-with-exception"
+      ]
+    },
+    {
+      "id": "req-several",
+      "title": "Several rows keep only the flagged one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Several rows",
+      "derivationTrace": "Requirement: when an employee has several rows, exactly one is flagged Y",
+      "inputExample": "[{\"employee_id\":2,\"department_id\":5,\"primary_flag\":\"N\"},{\"employee_id\":2,\"department_id\":8,\"primary_flag\":\"Y\"},{\"employee_id\":2,\"department_id\":9,\"primary_flag\":\"N\"}]",
+      "description": "Several associations for one employee: only the Y row survives.",
+      "testCriteria": "Only the department_id 8 row for employee 2 is returned.",
+      "patterns": [
+        "filter-with-exception",
+        "group-count"
+      ]
+    },
+    {
+      "id": "strat-count",
+      "title": "Count is taken per employee, not per row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flag",
+      "derivationTrace": "Strategy: count each employee group, then OR the flag test with count equal to one",
+      "inputExample": "[{\"employee_id\":4,\"department_id\":1,\"primary_flag\":\"Y\"},{\"employee_id\":5,\"department_id\":2,\"primary_flag\":\"N\"},{\"employee_id\":4,\"department_id\":3,\"primary_flag\":\"N\"}]",
+      "description": "Two employees sit side by side; the group count of employee 5 must not leak into employee 4.",
+      "testCriteria": "Employee 4 keeps only its Y row, and employee 5 is kept because it has one row.",
+      "patterns": [
+        "group-count",
+        "filter-with-exception"
+      ]
+    }
+  ]
+}

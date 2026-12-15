@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2287",
+  "number": "2287",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count letters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing letter",
+    "Exact fit",
+    "Repeats",
+    "Target longer"
+  ],
+  "cases": [
+    {
+      "id": "req-missing",
+      "title": "A needed letter is absent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing letter",
+      "derivationTrace": "Requirement: the target can use a letter that s lacks",
+      "inputExample": "{\"s\":\"abc\",\"target\":\"z\"}",
+      "description": "The available count for z is zero, so no copy can be made.",
+      "testCriteria": "The result is 0.",
+      "patterns": [
+        "letter-count",
+        "ratio-minimum"
+      ]
+    },
+    {
+      "id": "req-exact",
+      "title": "Exact fit with one copy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact fit",
+      "derivationTrace": "Requirement: s can contain exactly the letters of target",
+      "inputExample": "{\"s\":\"ab\",\"target\":\"ba\"}",
+      "description": "Every letter is available exactly once.",
+      "testCriteria": "The result is 1.",
+      "patterns": [
+        "letter-count"
+      ]
+    },
+    {
+      "id": "strat-min-ratio",
+      "title": "The scarcest letter limits copies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: take the minimum of available over needed for each letter",
+      "inputExample": "{\"s\":\"xxyyzzq\",\"target\":\"xyz\"}",
+      "description": "Each target letter gives a limit, and the smallest limit wins.",
+      "testCriteria": "The result equals the minimum ratio.",
+      "patterns": [
+        "letter-count",
+        "ratio-minimum"
+      ]
+    },
+    {
+      "id": "req-longer-target",
+      "title": "Target is longer than s",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target longer",
+      "derivationTrace": "Requirement: target can be longer than s",
+      "inputExample": "{\"s\":\"aa\",\"target\":\"aaa\"}",
+      "description": "Not enough letters exist for a single copy of the target.",
+      "testCriteria": "The result is 0.",
+      "patterns": [
+        "letter-count"
+      ]
+    }
+  ]
+}

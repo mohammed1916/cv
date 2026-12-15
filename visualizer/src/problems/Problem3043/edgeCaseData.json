@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3043",
+  "number": "3043",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix set lookup from longest to shortest",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Shared Prefix",
+    "Single Digit Share",
+    "Longest Among Many",
+    "Maximum Length",
+    "Nested Prefixes"
+  ],
+  "cases": [
+    {
+      "id": "req-no-share",
+      "title": "No shared prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Shared Prefix",
+      "derivationTrace": "Requirement: the answer can be zero when no first digit matches",
+      "inputExample": "{\"arr1\":[5],\"arr2\":[9]}",
+      "description": "The two numbers have no common leading digit.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": [
+        "prefix-set",
+        "zero-answer"
+      ]
+    },
+    {
+      "id": "str-single-digit",
+      "title": "Only the first digit is shared",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Digit Share",
+      "derivationTrace": "Strategy: the search from longest to shortest stops at length one",
+      "inputExample": "{\"arr1\":[1],\"arr2\":[15]}",
+      "description": "The only shared prefix has one digit.",
+      "testCriteria": "The solver must return one.",
+      "patterns": [
+        "prefix-set",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "str-longest",
+      "title": "Longest shared prefix among several numbers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Longest Among Many",
+      "derivationTrace": "Strategy: the best length is the maximum over all arr2 numbers",
+      "inputExample": "{\"arr1\":[1000,12],\"arr2\":[10010]}",
+      "description": "The arr2 number shares a longer prefix with one arr1 number than with the other.",
+      "testCriteria": "The solver must report the longest shared prefix.",
+      "patterns": [
+        "prefix-set",
+        "max-over-pairs"
+      ]
+    },
+    {
+      "id": "req-max-length",
+      "title": "Numbers with the largest length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum Length",
+      "derivationTrace": "Requirement: the largest allowed value has five digits",
+      "inputExample": "{\"arr1\":[99999],\"arr2\":[99999]}",
+      "description": "The two numbers match fully.",
+      "testCriteria": "The solver must return five.",
+      "patterns": [
+        "prefix-set",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-nested",
+      "title": "Nested prefix sets from arr1",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested Prefixes",
+      "derivationTrace": "Strategy: a longer arr1 number adds all of its shorter prefixes too",
+      "inputExample": "{\"arr1\":[10,100,1000],\"arr2\":[1000]}",
+      "description": "The prefixes of the shorter numbers are contained in the longest one.",
+      "testCriteria": "The solver must report the longest prefix that is present.",
+      "patterns": [
+        "prefix-set",
+        "nested-prefixes"
+      ]
+    }
+  ]
+}

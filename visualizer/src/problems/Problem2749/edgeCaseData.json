@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2749",
+  "number": "2749",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each operation count in order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Negative step",
+    "Bit count",
+    "Impossible"
+  ],
+  "cases": [
+    {
+      "id": "req-small-start",
+      "title": "Start already close to zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the count of operations is non-negative and starts at zero",
+      "inputExample": "{\"num1\":1,\"num2\":-1}",
+      "description": "The first operation count tried is zero, and a small starting value can finish after one or two steps. It checks that the loop starts at k = 0 and does not skip the first count.",
+      "testCriteria": "The answer must begin the search at zero and stop at the first count that satisfies both checks.",
+      "patterns": [
+        "bounded-count-search"
+      ]
+    },
+    {
+      "id": "req-negative-step",
+      "title": "Negative step makes the remainder grow",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative step",
+      "derivationTrace": "Requirement: num2 may be negative, so the sign of each step changes the direction",
+      "inputExample": "{\"num1\":5,\"num2\":-3}",
+      "description": "When num2 is negative, subtracting k times num2 adds to num1, so the remainder grows as k grows. The solver must not assume the remainder shrinks.",
+      "testCriteria": "The trace must show the remainder increasing with k and must test each count rather than stopping early when the value gets larger.",
+      "patterns": [
+        "sign-aware-step"
+      ]
+    },
+    {
+      "id": "strat-impossible",
+      "title": "No count ever works",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Impossible",
+      "derivationTrace": "Strategy: the search needs an explicit upper bound, so this case shows the exhausted loop",
+      "inputExample": "{\"num1\":2,\"num2\":4}",
+      "description": "Here the remainder falls below the operation count almost at once for every positive count, so no answer exists. This checks the failure branch and the bound on the search.",
+      "testCriteria": "The trace must reach the end of the search range and report that no count works, showing why each count is rejected.",
+      "patterns": [
+        "bounded-count-search",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "strat-bit-boundary",
+      "title": "Set-bit count equals the operation count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bit count",
+      "derivationTrace": "Strategy: the popcount test uses less-than-or-equal, so the equal case must pass",
+      "inputExample": "{\"num1\":7,\"num2\":0}",
+      "description": "With a zero step the remainder never changes, so the answer depends only on when the number of set bits fits inside the count. It exposes the boundary where the bit count and k are equal.",
+      "testCriteria": "The trace must show the bit count being compared with k at the boundary, and accept the count only when the remainder is at least k.",
+      "patterns": [
+        "popcount-check",
+        "bounded-count-search"
+      ]
+    }
+  ]
+}

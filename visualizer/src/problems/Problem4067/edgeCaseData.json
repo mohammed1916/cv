@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4067",
+  "number": "4067",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with a triple check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window",
+    "Pair Sums",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-single-no-triple",
+      "title": "Single element window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window",
+      "derivationTrace": "Requirement: one number cannot form any triple, so the window can always grow",
+      "inputExample": "{\"nums\":[9]}",
+      "description": "A single value is always allowed; the visual should show the window of length one.",
+      "testCriteria": "Answer is one.",
+      "patterns": [
+        "sliding-window",
+        "edge-single"
+      ]
+    },
+    {
+      "id": "str-sum-triple",
+      "title": "A value that equals a sum of two others",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair Sums",
+      "derivationTrace": "Strategy: when a new value equals the sum of two earlier values in the window, the window must shrink from the left",
+      "inputExample": "{\"nums\":[2,3,5,8]}",
+      "description": "Five is the sum of two and three, so the window cannot keep both; the visual should show the triple and the shrink.",
+      "testCriteria": "Visual highlights the triple check and the left removals.",
+      "patterns": [
+        "sliding-window",
+        "triple-check",
+        "shrink-left"
+      ]
+    },
+    {
+      "id": "req-duplicate-copies",
+      "title": "Duplicate values need two copies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: a value doubled into a sum needs two separate copies in the window",
+      "inputExample": "{\"nums\":[4,4,8,4]}",
+      "description": "Eight is the sum of two copies of four; the check must count copies correctly.",
+      "testCriteria": "Answer depends on how many copies remain in the window.",
+      "patterns": [
+        "sliding-window",
+        "duplicate-count"
+      ]
+    },
+    {
+      "id": "req-large-values",
+      "title": "Values up to 500",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window",
+      "derivationTrace": "Requirement: values stay small, so the window check can count sums directly without a large table",
+      "inputExample": "{\"nums\":[500,250,250,499]}",
+      "description": "Sums of two values can reach the top of the range; the visual should keep the check direct.",
+      "testCriteria": "Answer uses direct comparisons only.",
+      "patterns": [
+        "sliding-window",
+        "direct-check"
+      ]
+    }
+  ]
+}

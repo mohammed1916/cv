@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2955",
+  "number": "2955",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-letter prefix counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single position",
+    "No repeated letter",
+    "Repeated letter block",
+    "Interleaved letters",
+    "Full string"
+  ],
+  "cases": [
+    {
+      "id": "req-single-position",
+      "title": "Range of one position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single position",
+      "derivationTrace": "Requirement: a range of length one still counts its own substring",
+      "inputExample": "{\"s\":\"a\",\"queries\":[[0,0]]}",
+      "description": "The one substring has equal first and last letters, so it counts.",
+      "testCriteria": "The solver must return one for a single-character range.",
+      "patterns": [
+        "prefix-count",
+        "range-query"
+      ]
+    },
+    {
+      "id": "req-no-repeat",
+      "title": "Every letter appears once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No repeated letter",
+      "derivationTrace": "Requirement: if no letter repeats in the range, only single-letter substrings can match",
+      "inputExample": "{\"s\":\"abcab\",\"queries\":[[1,2]]}",
+      "description": "The range bc has no repeated letter, so only the two single letters qualify.",
+      "testCriteria": "The solver must count the single characters and nothing else.",
+      "patterns": [
+        "prefix-count",
+        "single-character-count"
+      ]
+    },
+    {
+      "id": "str-repeat-block",
+      "title": "Run of one repeated letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letter block",
+      "derivationTrace": "Strategy: a letter occurring c times gives c times c plus one over two same-end substrings",
+      "inputExample": "{\"s\":\"aaaa\",\"queries\":[[0,3],[1,2]]}",
+      "description": "The full range and the inner range both consist of the same letter, so the per-letter formula is exercised at two sizes.",
+      "testCriteria": "The solver must add the triangular count for each query.",
+      "patterns": [
+        "prefix-count",
+        "triangular-count"
+      ]
+    },
+    {
+      "id": "req-interleaved",
+      "title": "Alternating letters in a range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Interleaved letters",
+      "derivationTrace": "Requirement: the count for each letter comes from its own positions, so interleaved letters must be separated",
+      "inputExample": "{\"s\":\"abab\",\"queries\":[[0,3],[1,3]]}",
+      "description": "The two letters alternate, so each letter contributes separately to each query range.",
+      "testCriteria": "The solver must keep the counts for a and b apart across both queries.",
+      "patterns": [
+        "prefix-count",
+        "per-letter-count"
+      ]
+    },
+    {
+      "id": "req-full-string",
+      "title": "Query covers the whole word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full string",
+      "derivationTrace": "Requirement: a full-length query uses the maximum prefix index",
+      "inputExample": "{\"s\":\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\",\"queries\":[[0,29]]}",
+      "description": "A thirty-letter run of one letter tests the upper prefix bound.",
+      "testCriteria": "The solver must use the last prefix correctly for the full range.",
+      "patterns": [
+        "prefix-count",
+        "bounded-input"
+      ]
+    }
+  ]
+}

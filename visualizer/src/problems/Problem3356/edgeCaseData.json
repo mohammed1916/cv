@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3356",
+  "number": "3356",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try growing query prefixes with a supply array",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Start",
+    "Prefix Length",
+    "No Solution",
+    "Overlap"
+  ],
+  "cases": [
+    {
+      "id": "already-zero",
+      "title": "Zero array needs no queries",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Start",
+      "derivationTrace": "Every value is already zero",
+      "inputExample": "{\"nums\":[0,0],\"queries\":[[0,1,3]]}",
+      "description": "The first prefix, which is empty, already works.",
+      "testCriteria": "The solver must return zero queries.",
+      "patterns": [
+        "prefix-search",
+        "bounds"
+      ]
+    },
+    {
+      "id": "prefix-length",
+      "title": "The prefix grows one query at a time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix Length",
+      "derivationTrace": "Three queries of which the second is needed",
+      "inputExample": "{\"nums\":[2,1],\"queries\":[[0,0,1],[0,1,1],[1,1,2]]}",
+      "description": "Each new query adds supply, and the check runs again after each one.",
+      "testCriteria": "The solver must return the first prefix length where every position is covered.",
+      "patterns": [
+        "prefix-search",
+        "supply-array"
+      ]
+    },
+    {
+      "id": "impossible",
+      "title": "No number of queries works",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Solution",
+      "derivationTrace": "One query with too little value for the position",
+      "inputExample": "{\"nums\":[5],\"queries\":[[0,0,1]]}",
+      "description": "Supply can never reach the required value.",
+      "testCriteria": "The solver must return the sentinel for no solution.",
+      "patterns": [
+        "prefix-search",
+        "bounds"
+      ]
+    },
+    {
+      "id": "overlap",
+      "title": "Overlapping queries stack",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Two queries overlap on the middle position",
+      "inputExample": "{\"nums\":[3,0,3],\"queries\":[[0,2,1],[0,2,2],[0,2,2]]}",
+      "description": "Overlapping ranges share supply, so the first few queries may not be enough.",
+      "testCriteria": "The solver must add each overlapping query to the same positions.",
+      "patterns": [
+        "prefix-search",
+        "supply-array"
+      ]
+    }
+  ]
+}

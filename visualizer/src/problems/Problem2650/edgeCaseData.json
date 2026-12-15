@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2650",
+  "number": "2650",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Timed steps with a cancel signal at the pending yield",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Timing",
+    "Cancel",
+    "Boundary",
+    "Late cancel",
+    "Late"
+  ],
+  "cases": [
+    {
+      "id": "req-cancel-early",
+      "title": "Cancel before the first step finishes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cancel",
+      "derivationTrace": "Requirement: a cancel time can fall before any step completes",
+      "inputExample": "{\"steps\":[3,4,5],\"cancelAt\":2}",
+      "description": "The job is still in its first step when cancel arrives, so it never reaches a second step.",
+      "testCriteria": "The result is a rejection with the cancel reason and no later step is recorded.",
+      "patterns": [
+        "cancel-at-yield",
+        "early-cancel"
+      ]
+    },
+    {
+      "id": "req-cancel-boundary",
+      "title": "Cancel lands exactly on a finish time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the rule compares finish times with the cancel time, so equality needs a decision",
+      "inputExample": "{\"steps\":[2,2,2],\"cancelAt\":4}",
+      "description": "A step whose finish equals the cancel time is at the boundary; the trace must show which side it falls on.",
+      "testCriteria": "The trace follows the stated rule for equal times and names the step it used.",
+      "patterns": [
+        "cancel-at-yield",
+        "boundary-time"
+      ]
+    },
+    {
+      "id": "strat-late",
+      "title": "Cancel after the job ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late",
+      "derivationTrace": "Strategy: a cancel that arrives after the final step has no pending yield to interrupt",
+      "inputExample": "{\"steps\":[1,1,1,1,1,1,1,1],\"cancelAt\":1000}",
+      "description": "The job completes first, so cancel must not change the resolved value.",
+      "testCriteria": "The job resolves with its finish time and the cancel is reported as having no effect.",
+      "patterns": [
+        "cancel-at-yield",
+        "late-cancel"
+      ]
+    }
+  ]
+}

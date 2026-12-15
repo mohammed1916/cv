@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2372",
+  "number": "2372",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join and aggregate",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Default",
+    "Empty Group",
+    "Many Sales",
+    "No Customers"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "A salesperson with no customers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Group",
+      "derivationTrace": "The result must keep every salesperson even when the join finds nothing for them.",
+      "inputExample": "{\"Salesperson\":[{\"salesperson_id\":1,\"name\":\"Ana\"},{\"salesperson_id\":2,\"name\":\"Ben\"}],\"Customer\":[{\"customer_id\":10,\"salesperson_id\":1}],\"Sales\":[{\"sale_id\":100,\"customer_id\":10,\"price\":40}]}",
+      "description": "The output should include the salesperson with no customer rows, and the total should default to zero.",
+      "testCriteria": "Left side preserved",
+      "patterns": [
+        "sql-left-join",
+        "sql-coalesce"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Customers with no sales",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Default",
+      "derivationTrace": "A customer that never bought anything contributes nothing, but the salesperson must still appear in the result.",
+      "inputExample": "{\"Salesperson\":[{\"salesperson_id\":3,\"name\":\"Cara\"}],\"Customer\":[{\"customer_id\":20,\"salesperson_id\":3},{\"customer_id\":21,\"salesperson_id\":3}],\"Sales\":[{\"sale_id\":200,\"customer_id\":20,\"price\":15}]}",
+      "description": "The trace should show the sum coming only from the customer with a sale.",
+      "testCriteria": "Silent customer",
+      "patterns": [
+        "sql-left-join",
+        "sql-coalesce"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Several sales for one customer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Many Sales",
+      "derivationTrace": "Multiple sales rows for the same customer must add up, not replace each other.",
+      "inputExample": "{\"Salesperson\":[{\"salesperson_id\":4,\"name\":\"Dev\"}],\"Customer\":[{\"customer_id\":30,\"salesperson_id\":4}],\"Sales\":[{\"sale_id\":300,\"customer_id\":30,\"price\":10},{\"sale_id\":301,\"customer_id\":30,\"price\":25}]}",
+      "description": "The aggregate should accumulate every sale row linked to the customer.",
+      "testCriteria": "Repeated customer",
+      "patterns": [
+        "sql-aggregate",
+        "sql-join-fanout"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Sales from a customer of another salesperson",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Customers",
+      "derivationTrace": "A sale must be attributed through the customer table to the salesperson who owns that customer, not to any other salesperson in the file.",
+      "inputExample": "{\"Salesperson\":[{\"salesperson_id\":5,\"name\":\"Eli\"},{\"salesperson_id\":6,\"name\":\"Fay\"}],\"Customer\":[{\"customer_id\":40,\"salesperson_id\":6}],\"Sales\":[{\"sale_id\":400,\"customer_id\":40,\"price\":70}]}",
+      "description": "The total should appear under the owner of the customer, and the other salesperson should stay at zero.",
+      "testCriteria": "Ownership path",
+      "patterns": [
+        "sql-join-path",
+        "sql-left-join"
+      ]
+    }
+  ]
+}

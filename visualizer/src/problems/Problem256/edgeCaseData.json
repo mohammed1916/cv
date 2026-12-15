@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem256",
+  "number": "256",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rolling three-colour DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single House",
+    "Ties",
+    "Forced Switch",
+    "No Houses"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One house takes its cheapest colour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single House",
+      "derivationTrace": "Requirement: with one house there is no neighbour, so the answer is the smallest cost in its row",
+      "inputExample": "[[5,2,8]]",
+      "description": "No neighbour constrains the first house, so its cheapest colour is the whole answer.",
+      "testCriteria": "The total equals the smallest of the three costs.",
+      "patterns": [
+        "dp-rolling-row",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "No houses costs nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Houses",
+      "derivationTrace": "Requirement: an empty street needs no paint",
+      "inputExample": "[]",
+      "description": "With no houses the loop never starts and the total should be zero.",
+      "testCriteria": "The total is 0.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal costs keep the choice open",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when all costs tie, any valid colouring has the same total",
+      "inputExample": "[[1,1,1],[1,1,1]]",
+      "description": "Every colour is equally cheap, but adjacent houses must still differ, so the total is the sum of two cheapest adjacent choices.",
+      "testCriteria": "The total is the sum of one cost per house, with no adjacent houses sharing a colour.",
+      "patterns": [
+        "dp-rolling-row",
+        "neighbour-constraint"
+      ]
+    },
+    {
+      "id": "strat-switch",
+      "title": "The cheapest colour may need a switch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forced Switch",
+      "derivationTrace": "Strategy: each colour adds only the cheapest previous total among the other two colours",
+      "inputExample": "[[7,3,8],[6,2,9],[4,8,1]]",
+      "description": "The cheapest colour for the second house is blocked by the first house choice, so the DP has to use a different previous colour.",
+      "testCriteria": "The answer comes from a colouring where no two adjacent houses share a colour, and it is no larger than any valid alternative the DP considers.",
+      "patterns": [
+        "dp-rolling-row",
+        "neighbour-constraint"
+      ]
+    }
+  ]
+}

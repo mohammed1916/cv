@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4040",
+  "number": "4040",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subset-sum table with cheapest cost",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Cost",
+    "Sum",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-one-value",
+      "title": "Single value that already matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: at least one value is given",
+      "inputExample": "{\"nums\":[5],\"sum\":5}",
+      "description": "The only value already equals the target, so no operation should be needed.",
+      "testCriteria": "Zero operations are reported for the direct match.",
+      "patterns": [
+        "subset-sum-table"
+      ]
+    },
+    {
+      "id": "req-small-grows",
+      "title": "Small value doubled to a larger sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cost",
+      "derivationTrace": "Requirement: a value may be doubled and each doubling has a cost",
+      "inputExample": "{\"nums\":[1],\"sum\":5}",
+      "description": "A value far below the target must grow through several doublings before it can match.",
+      "testCriteria": "The table shows the cost path for each doubling step.",
+      "patterns": [
+        "subset-sum-table",
+        "cost-table"
+      ]
+    },
+    {
+      "id": "req-target-max",
+      "title": "Largest target with two values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the target can reach 5000 and values can reach 500",
+      "inputExample": "{\"nums\":[500,250],\"sum\":5000}",
+      "description": "Both values are at their maximum and the target is at its maximum, which checks the table size.",
+      "testCriteria": "Table covers the full target range without truncation.",
+      "patterns": [
+        "subset-sum-table"
+      ]
+    },
+    {
+      "id": "strat-tie-cost",
+      "title": "Same sum with different costs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sum",
+      "derivationTrace": "Strategy: two subsets can reach one sum; keep the cheaper cost",
+      "inputExample": "{\"nums\":[4,6,8],\"sum\":10}",
+      "description": "Several combinations reach the same sum at different costs, so the table must keep the minimum.",
+      "testCriteria": "The cheapest cost for the target is kept when two options tie on sum.",
+      "patterns": [
+        "subset-sum-table",
+        "keep-minimum-state"
+      ]
+    }
+  ]
+}

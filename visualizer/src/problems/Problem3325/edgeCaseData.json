@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3325",
+  "number": "3325",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-pointer count of qualifying ends",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Threshold",
+    "Distinct",
+    "Run"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single character string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: one character cannot reach k when k is above one, so the count depends on k",
+      "inputExample": "{\"s\":\"a\",\"k\":1}",
+      "description": "The shortest string.",
+      "testCriteria": "The count must include the single substring when k is one.",
+      "patterns": [
+        "frequency-window",
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-threshold",
+      "title": "Repeats reach the threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: once a letter reaches k occurrences from a start, every later end qualifies",
+      "inputExample": "{\"s\":\"aabb\",\"k\":2}",
+      "description": "A letter that reaches the threshold after a few positions.",
+      "testCriteria": "The trace must show the first qualifying end and the rest counted.",
+      "patterns": [
+        "frequency-window",
+        "monotone-end"
+      ]
+    },
+    {
+      "id": "str-distinct",
+      "title": "All letters distinct with k one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct",
+      "derivationTrace": "Strategy: with k one every substring qualifies, which checks the largest count",
+      "inputExample": "{\"s\":\"abcdef\",\"k\":1}",
+      "description": "No repeated letters, so every substring has a letter appearing once.",
+      "testCriteria": "The answer must equal all substrings of the string.",
+      "patterns": [
+        "frequency-window",
+        "full-count"
+      ]
+    },
+    {
+      "id": "str-run",
+      "title": "Long run of one letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run",
+      "derivationTrace": "Strategy: a long run needs fewer characters to reach the threshold from each start",
+      "inputExample": "{\"s\":\"aaaaaaaaaaaa\",\"k\":5}",
+      "description": "A repeated letter that makes the start-to-threshold distance short.",
+      "testCriteria": "The solver must show each start and the first end that qualifies.",
+      "patterns": [
+        "frequency-window",
+        "monotone-end"
+      ]
+    }
+  ]
+}

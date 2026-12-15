@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1007",
+  "number": "1007",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Test two candidate values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same Column",
+    "Two Candidates",
+    "Impossible",
+    "Bottom Side"
+  ],
+  "cases": [
+    {
+      "id": "req-same-column",
+      "title": "Both sides already match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Column",
+      "derivationTrace": "Requirement: a domino can already show the same value on both sides",
+      "inputExample": "{\"tops\":[3],\"bottoms\":[3]}",
+      "description": "The candidate 3 appears on both sides, so no rotation is needed.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "two-candidates",
+        "rotation-count"
+      ]
+    },
+    {
+      "id": "strat-two-candidates",
+      "title": "Only the first domino's values can work",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Candidates",
+      "derivationTrace": "Strategy: the target row must match the first domino on one side, so only its two values need checking",
+      "inputExample": "{\"tops\":[2,2,4],\"bottoms\":[4,2,2]}",
+      "description": "Candidate 4 fails at the middle domino, while candidate 2 needs one rotation in either row.",
+      "testCriteria": "The answer must be 1, from candidate 2.",
+      "patterns": [
+        "two-candidates",
+        "rotation-count"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "No value can cover every domino",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: a domino set may have no common value on either row",
+      "inputExample": "{\"tops\":[1,2],\"bottoms\":[3,4]}",
+      "description": "The first domino offers 1 and 3. Neither value is present on the second domino, so both candidates fail.",
+      "testCriteria": "The answer must be -1.",
+      "patterns": [
+        "two-candidates",
+        "rotation-count"
+      ]
+    },
+    {
+      "id": "strat-bottom-side",
+      "title": "The cheaper side is the bottom row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bottom Side",
+      "derivationTrace": "Strategy: for one candidate, counting rotations on the bottom row can be cheaper than counting on the top row",
+      "inputExample": "{\"tops\":[5,1,1],\"bottoms\":[1,5,5]}",
+      "description": "The candidate 5 needs fewer rotations on the bottom row than on the top row, so the minimum must come from the bottom count.",
+      "testCriteria": "The answer must use the smaller of the top and bottom counts for each valid candidate.",
+      "patterns": [
+        "two-candidates",
+        "rotation-count"
+      ]
+    }
+  ]
+}

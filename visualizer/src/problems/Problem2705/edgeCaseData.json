@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2705",
+  "number": "2705",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive filter of truthy entries",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Falsy values",
+    "Empty containers",
+    "Nesting"
+  ],
+  "cases": [
+    {
+      "id": "req-falsy-object",
+      "title": "Falsy values in an object",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Falsy values",
+      "derivationTrace": "Requirement: null, false, zero and empty string are removed wherever they appear",
+      "inputExample": "{\"a\":null,\"b\":0,\"c\":\"\",\"d\":{\"e\":false,\"f\":\"text\"}}",
+      "description": "Four falsy entries sit at different levels; only the truthy string should remain.",
+      "testCriteria": "The output keeps only the truthy string at the nested path.",
+      "patterns": [
+        "recursive-filter",
+        "falsy-values"
+      ]
+    },
+    {
+      "id": "req-empty-containers",
+      "title": "Empty containers stay",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty containers",
+      "derivationTrace": "Requirement: an empty object or array is kept even when its children were removed",
+      "inputExample": "{\"x\":{},\"y\":[],\"z\":[null,0]}",
+      "description": "The array in z loses every child, but the container itself is not removed.",
+      "testCriteria": "The empty containers remain in the output while their falsy children are gone.",
+      "patterns": [
+        "recursive-filter",
+        "empty-containers"
+      ]
+    },
+    {
+      "id": "req-nested-array",
+      "title": "Filtering inside arrays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nesting",
+      "derivationTrace": "Requirement: arrays are filtered as well as objects",
+      "inputExample": "{\"list\":[0,1,[null,[]],{}]}",
+      "description": "Array elements are checked one by one and nested empty containers remain.",
+      "testCriteria": "Truthy elements remain in order and nested empty containers are kept.",
+      "patterns": [
+        "recursive-filter"
+      ]
+    },
+    {
+      "id": "strat-depth",
+      "title": "Deep chain with one falsy leaf",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nesting",
+      "derivationTrace": "Strategy: the recursion walks to the bottom of a chain and filters only at the leaves",
+      "inputExample": "{\"a\":{\"b\":{\"c\":{\"e\":0,\"f\":1}}}}",
+      "description": "The recursion goes three levels down and only the leaf e is falsy.",
+      "testCriteria": "The trace follows the chain and removes only the zero leaf.",
+      "patterns": [
+        "recursive-filter",
+        "deep-recursion"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem596",
+  "number": "596",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count enrollments then apply cutoff",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exactly five",
+    "Below cutoff",
+    "Group first",
+    "Many students"
+  ],
+  "cases": [
+    {
+      "id": "req-exactly-five",
+      "title": "A class at exactly the cutoff",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exactly five",
+      "derivationTrace": "Requirement: the cutoff is at least five, so five enrollments qualify",
+      "description": "Five enrollment rows reach the threshold exactly, so the class must be reported.",
+      "testCriteria": "The class must appear in the output. The visual should show the count reaching the cutoff.",
+      "patterns": [
+        "inclusive-threshold"
+      ],
+      "inputExample": "{\"courses\":[{\"student\":\"A\",\"class\":\"Math\"},{\"student\":\"B\",\"class\":\"Math\"},{\"student\":\"C\",\"class\":\"Math\"},{\"student\":\"D\",\"class\":\"Math\"},{\"student\":\"E\",\"class\":\"Math\"}]}"
+    },
+    {
+      "id": "req-four-students",
+      "title": "A class one student short",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Below cutoff",
+      "derivationTrace": "Requirement: four enrollments do not meet the threshold",
+      "description": "A class with four distinct enrollments is one short of the cutoff and must not be reported.",
+      "testCriteria": "The output should not contain the class. The visual should show the count stopping below the threshold.",
+      "patterns": [
+        "near-miss"
+      ],
+      "inputExample": "{\"courses\":[{\"student\":\"A\",\"class\":\"Art\"},{\"student\":\"B\",\"class\":\"Art\"},{\"student\":\"C\",\"class\":\"Art\"},{\"student\":\"D\",\"class\":\"Art\"}]}"
+    },
+    {
+      "id": "str-count-before-filter",
+      "title": "Filter applies to completed groups",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Group first",
+      "derivationTrace": "Strategy: finish each class count before applying the cutoff",
+      "description": "A class is only known to qualify after all its rows are counted, so per-row filtering would be wrong.",
+      "testCriteria": "The visual should show each class count completing before the cutoff is compared.",
+      "patterns": [
+        "complete-then-filter"
+      ],
+      "inputExample": "{\"courses\":[{\"student\":\"A\",\"class\":\"Bio\"},{\"student\":\"B\",\"class\":\"Bio\"},{\"student\":\"C\",\"class\":\"Bio\"},{\"student\":\"D\",\"class\":\"Bio\"},{\"student\":\"E\",\"class\":\"Bio\"},{\"student\":\"A\",\"class\":\"Chem\"},{\"student\":\"B\",\"class\":\"Chem\"}]}"
+    },
+    {
+      "id": "str-many-students",
+      "title": "Large class among small ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Many students",
+      "derivationTrace": "Strategy: a big group is reported without changing the others",
+      "description": "The large class qualifies while the single-student class does not; both should be handled independently.",
+      "testCriteria": "The output should contain only the large class. The visual should show the other group remaining unselected.",
+      "patterns": [
+        "independent-groups"
+      ],
+      "inputExample": "{\"courses\":[{\"student\":\"A\",\"class\":\"Lab\"},{\"student\":\"B\",\"class\":\"Lab\"},{\"student\":\"C\",\"class\":\"Lab\"},{\"student\":\"D\",\"class\":\"Lab\"},{\"student\":\"E\",\"class\":\"Lab\"},{\"student\":\"F\",\"class\":\"Lab\"},{\"student\":\"G\",\"class\":\"Lab\"},{\"student\":\"A\",\"class\":\"Dev\"}]}"
+    }
+  ]
+}

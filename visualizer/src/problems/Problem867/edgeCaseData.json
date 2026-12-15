@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem867",
+  "number": "867",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Index swap transpose",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shape change",
+    "Square",
+    "Single row"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One row becomes one column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape change",
+      "derivationTrace": "Requirement: a row-shaped matrix turns into a column",
+      "inputExample": "{\"matrix\":[[7,8,9]]}",
+      "description": "The output has one column and the same order top to bottom.",
+      "testCriteria": "Each value keeps its order and the output shape is columns by rows.",
+      "patterns": [
+        "shape-swap"
+      ]
+    },
+    {
+      "id": "strat-rectangular",
+      "title": "Cell (r,c) to (c,r)",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shape change",
+      "derivationTrace": "Each source cell moves to its mirrored position",
+      "inputExample": "{\"matrix\":[[1,2,3,4],[5,6,7,8]]}",
+      "description": "A non-square grid changes shape as well as orientation.",
+      "testCriteria": "Every cell at (r, c) appears at (c, r) in the output and no value is lost.",
+      "patterns": [
+        "index-swap",
+        "rectangular"
+      ]
+    },
+    {
+      "id": "req-square",
+      "title": "Square matrix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Square",
+      "derivationTrace": "Requirement: dimensions stay equal while cells mirror across the diagonal",
+      "inputExample": "{\"matrix\":[[1,2],[3,4]]}",
+      "description": "Rows and columns have the same count.",
+      "testCriteria": "The shape is unchanged and cells on the diagonal stay in place while others swap.",
+      "patterns": [
+        "square-diagonal"
+      ]
+    },
+    {
+      "id": "req-single-cell",
+      "title": "Single cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Square",
+      "derivationTrace": "Requirement: the smallest matrix is unchanged by transposition",
+      "inputExample": "{\"matrix\":[[0]]}",
+      "description": "One cell maps to itself.",
+      "testCriteria": "The output is the same single cell.",
+      "patterns": [
+        "single-cell"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1592",
+  "number": "1592",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count spaces and redistribute evenly",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single word",
+    "No gaps",
+    "Leftover spaces",
+    "Leading spaces"
+  ],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "One word with surrounding spaces",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: with one word there are no gaps, so all spaces go to the end",
+      "inputExample": "  solo  ",
+      "description": "The only word has no gap to fill, so every space must be placed after it.",
+      "testCriteria": "The output must keep the word and put all the spaces at the end.",
+      "patterns": [
+        "space-count",
+        "single-pass-scan"
+      ]
+    },
+    {
+      "id": "req-no-spaces",
+      "title": "Word with no spaces",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No gaps",
+      "derivationTrace": "Requirement: zero spaces means zero leftover",
+      "inputExample": "abc",
+      "description": "Nothing is redistributed when the input has no spaces.",
+      "testCriteria": "The answer must equal the input.",
+      "patterns": [
+        "space-count",
+        "single-pass-scan"
+      ]
+    },
+    {
+      "id": "strat-leftover",
+      "title": "Uneven division leaves a remainder",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leftover spaces",
+      "derivationTrace": "Strategy: divide the total spaces by the number of gaps, then place the remainder at the end",
+      "inputExample": "a  b   c",
+      "description": "Five spaces across two gaps leave one space that cannot be shared evenly.",
+      "testCriteria": "Each gap must get the same count and the extra space must go to the end.",
+      "patterns": [
+        "space-count",
+        "integer-division"
+      ]
+    },
+    {
+      "id": "strat-leading",
+      "title": "Leading spaces counted into the total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading spaces",
+      "derivationTrace": "Strategy: spaces before the first word still belong to the total and must be redistributed",
+      "inputExample": "   x  y",
+      "description": "Leading spaces count toward the total even though they are not between words.",
+      "testCriteria": "The total must include the leading spaces, so the gap count is taken from the words only.",
+      "patterns": [
+        "space-count",
+        "integer-division"
+      ]
+    }
+  ]
+}

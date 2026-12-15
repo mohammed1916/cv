@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3833",
+  "number": "3833",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Suffix sum with integer comparison",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Equal Average",
+    "Leading Maximum",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element is never dominant",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: nothing lies after the only index",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "With no suffix there is no average to exceed, so the count is zero.",
+      "testCriteria": "The answer must be zero and the loop must not divide by an empty suffix.",
+      "patterns": [
+        "suffix-sum",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "main-equal",
+      "title": "Equal to the suffix average is not dominant",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Average",
+      "derivationTrace": "Strategy: strictly greater means an equal product must not count",
+      "inputExample": "{\"nums\":[2,2,2]}",
+      "description": "Each element equals the average of what follows, so the integer comparison must reject it.",
+      "testCriteria": "The strict comparison keeps every index out of the count.",
+      "patterns": [
+        "suffix-sum",
+        "integer-comparison"
+      ]
+    },
+    {
+      "id": "main-leading",
+      "title": "A large leading value dominates the rest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading Maximum",
+      "derivationTrace": "Strategy: the first index has the largest multiplier and the biggest value",
+      "inputExample": "{\"nums\":[30,1,1,1]}",
+      "description": "The first element is far above the average of the three values after it, while the middle ones are not.",
+      "testCriteria": "Exactly the leading index is counted.",
+      "patterns": [
+        "suffix-sum",
+        "integer-comparison"
+      ]
+    }
+  ]
+}

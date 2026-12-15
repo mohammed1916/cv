@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1674",
+  "number": "1674",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Difference array over target sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already matched",
+    "Limit one",
+    "Sum choice"
+  ],
+  "cases": [
+    {
+      "id": "req-already-matched",
+      "title": "Every pair already shares a sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already matched",
+      "derivationTrace": "If every mirrored pair already totals the same value, no move is needed",
+      "inputExample": "{\"nums\":[1,2,2,3],\"limit\":3}",
+      "description": "Both mirrored pairs total four, so the best target sum needs no changes.",
+      "testCriteria": "The answer must be zero moves.",
+      "patterns": [
+        "mirrored-pairs",
+        "zero-cost"
+      ]
+    },
+    {
+      "id": "req-limit-one",
+      "title": "Only the value one is allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit one",
+      "derivationTrace": "With limit one, every value is one and the only target sum is two",
+      "inputExample": "{\"nums\":[1,1],\"limit\":1}",
+      "description": "The smallest limit leaves a single possible target, so the solver must still count the trivially matched pair.",
+      "testCriteria": "The answer must be zero moves with no out-of-range target counted.",
+      "patterns": [
+        "boundary-limit",
+        "target-range"
+      ]
+    },
+    {
+      "id": "strat-sweep-target",
+      "title": "Best target sum is not the first one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sum choice",
+      "derivationTrace": "The difference array must sweep every target sum from two to twice the limit",
+      "inputExample": "{\"nums\":[1,4,3,2],\"limit\":4}",
+      "description": "The pairs total five and seven, so the best target sum is neither pair total, which tests the sweep.",
+      "testCriteria": "The answer must show the target sum with the lowest move count, not just the first or last sum tried.",
+      "patterns": [
+        "difference-array",
+        "sum-sweep"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3811",
+  "number": "3811",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix XOR dynamic program over cut points with alternating labels",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single block",
+    "Alternation",
+    "Zero values",
+    "No valid split"
+  ],
+  "cases": [
+    {
+      "id": "req-single-block",
+      "title": "One block equals one target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single block",
+      "derivationTrace": "Requirement: a single block is a valid partition",
+      "inputExample": "{\"nums\":[5],\"target1\":5,\"target2\":2}",
+      "description": "The only block has the first target value, so it is the sole partition.",
+      "testCriteria": "The table must credit the single block to the first target label.",
+      "patterns": [
+        "single-block"
+      ]
+    },
+    {
+      "id": "req-no-valid",
+      "title": "No partition matches either target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No valid split",
+      "derivationTrace": "Requirement: the count can be zero",
+      "inputExample": "{\"nums\":[7],\"target1\":1,\"target2\":2}",
+      "description": "The block value matches neither target, so no partition can be built.",
+      "testCriteria": "The final count is zero, with no label ever recorded.",
+      "patterns": [
+        "zero-count"
+      ]
+    },
+    {
+      "id": "strategy-zero-blocks",
+      "title": "Zeros make many cuts equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero values",
+      "derivationTrace": "Strategy: a zero block has XOR zero, so target value zero can be reached by many cuts",
+      "inputExample": "{\"nums\":[0,0,0],\"target1\":0,\"target2\":3}",
+      "description": "Every split of zeros has XOR zero, which exercises the many-cuts case.",
+      "testCriteria": "The solver must count every cut position that keeps the labels alternating.",
+      "patterns": [
+        "prefix-xor",
+        "cut-counting"
+      ]
+    },
+    {
+      "id": "strategy-forced-alternation",
+      "title": "Labels must alternate between blocks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternation",
+      "derivationTrace": "Strategy: the transition table only lets target1 follow target2 and vice versa",
+      "inputExample": "{\"nums\":[1,2,3,4],\"target1\":3,\"target2\":1}",
+      "description": "Some cut layouts produce a valid block sequence only when the labels strictly alternate.",
+      "testCriteria": "The count must reflect the alternation rule rather than all cut layouts.",
+      "patterns": [
+        "alternating-dp"
+      ]
+    }
+  ]
+}

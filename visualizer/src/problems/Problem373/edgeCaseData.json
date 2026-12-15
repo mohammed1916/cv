@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem373",
+  "number": "373",
+  "approaches": [
+    { "id": "main", "name": "Min-heap over row frontiers", "isMain": true }
+  ],
+  "tags": ["Short Arrays", "Negative", "Duplicates", "Heap Frontier"],
+  "cases": [
+    {
+      "id": "req-fewer-pairs-than-k",
+      "title": "Fewer pairs exist than k asks for",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short Arrays",
+      "derivationTrace": "Requirement: k can exceed the number of possible pairs, so the search must stop when the frontier empties",
+      "inputExample": "{\"nums1\":[1,2],\"nums2\":[3],\"k\":5}",
+      "description": "Only two pairs exist in total, so the answer cannot reach five pairs and the heap runs out first.",
+      "testCriteria": "Every available pair is returned once, and the search does not wait for more pairs.",
+      "patterns": ["heap-frontier", "early-stop"]
+    },
+    {
+      "id": "req-negative-sums",
+      "title": "Negative values change which pair is smallest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: values can be negative, so the largest first element is not automatically the largest sum",
+      "inputExample": "{\"nums1\":[-5,-1],\"nums2\":[-3,0],\"k\":3}",
+      "description": "The sums mix negative and nonnegative values, so the ordering comes only from comparing the sums themselves.",
+      "testCriteria": "The returned pairs are the three smallest sums in ascending order of sum, including negative ones.",
+      "patterns": ["heap-frontier", "sorted-merge"]
+    },
+    {
+      "id": "req-duplicate-values",
+      "title": "Equal values in both arrays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: sorted arrays can repeat values, and each position is a separate element",
+      "inputExample": "{\"nums1\":[2,2],\"nums2\":[1,1],\"k\":3}",
+      "description": "Several pairs share the same sum, and each index pair is a different pair even when the values match.",
+      "testCriteria": "Pairs with the same values but different indices are all eligible, so repeated sums can appear in the result.",
+      "patterns": ["heap-frontier", "index-pairs"]
+    },
+    {
+      "id": "strat-row-advance",
+      "title": "Only the popped row advances",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heap Frontier",
+      "derivationTrace": "Strategy: each nums1 row has one frontier column, and popping a pair must advance only that row",
+      "inputExample": "{\"nums1\":[1,4,9],\"nums2\":[2,3],\"k\":4}",
+      "description": "The frontier heap holds one candidate per row. Advancing every row would generate duplicate pairs.",
+      "testCriteria": "After each pop, only the row that produced the pair moves to its next column, and no pair appears twice.",
+      "patterns": ["heap-frontier", "no-duplicate-generation"]
+    }
+  ]
+}

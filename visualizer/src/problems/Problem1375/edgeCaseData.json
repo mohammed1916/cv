@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1375",
+  "number": "1375",
+  "approaches": [
+    { "id": "running-maximum", "name": "Track running maximum", "isMain": true }
+  ],
+  "tags": ["Identity Order", "Reverse Order", "Single Step", "Mixed Order"],
+  "cases": [
+    {
+      "id": "req-identity",
+      "title": "Flips arrive in order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identity Order",
+      "derivationTrace": "Requirement: when flip i is position i, the largest flipped position equals the step count after every step",
+      "inputExample": "{\"flips\":[1,2,3,4]}",
+      "description": "Every step produces a prefix of ones, so every step counts. This is the upper bound on the answer.",
+      "testCriteria": "The answer equals the number of flips.",
+      "patterns": ["running-max", "prefix-alignment"]
+    },
+    {
+      "id": "req-single",
+      "title": "One flip",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Step",
+      "derivationTrace": "Requirement: a single flip of position one already forms a prefix of length one",
+      "inputExample": "{\"flips\":[1]}",
+      "description": "The smallest input checks that the first step is compared against a running maximum that starts from zero.",
+      "testCriteria": "The answer must count the single step that aligns.",
+      "patterns": ["running-max", "prefix-alignment"]
+    },
+    {
+      "id": "req-reverse",
+      "title": "Flips arrive from the far end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reverse Order",
+      "derivationTrace": "Requirement: the running maximum is at least n only after the first flip at position n, so earlier steps cannot align",
+      "inputExample": "{\"flips\":[5,4,3,2,1]}",
+      "description": "The prefix is not complete until the last step. Only the final step should be counted.",
+      "testCriteria": "The answer must count only the final step, where the prefix first becomes complete.",
+      "patterns": ["running-max", "prefix-alignment"]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Alignment comes and goes",
+      "origin": "strategy",
+      "approach": "running-maximum",
+      "tag": "Mixed Order",
+      "derivationTrace": "Strategy: the running maximum is compared with the step number at every step, so an earlier high value can keep a later step from matching",
+      "inputExample": "{\"flips\":[3,1,2,5,4]}",
+      "description": "Some steps match and some do not. The check must use the highest value so far, not only the current flip.",
+      "testCriteria": "The answer counts only the steps where the highest flipped position equals the step number.",
+      "patterns": ["running-max", "prefix-alignment"]
+    }
+  ]
+}

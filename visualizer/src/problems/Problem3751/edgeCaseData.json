@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3751",
+  "number": "3751",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit-by-digit peak and valley count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Peaks",
+    "Plateaus",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-short-numbers",
+      "title": "Numbers with fewer than three digits have no interior digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: waviness only looks at interior positions, so short numbers contribute nothing",
+      "inputExample": "{\"num1\":1,\"num2\":99}",
+      "description": "Every number in this range has at most two digits, so the interior scan never runs for any of them.",
+      "testCriteria": "The running total should stay at zero for the whole range and no waviness frames should appear.",
+      "patterns": [
+        "interior-digits",
+        "digit-scan"
+      ]
+    },
+    {
+      "id": "strat-peak-and-valley",
+      "title": "A middle peak and a middle valley both count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Peaks",
+      "derivationTrace": "Strategy: a digit larger than both neighbours or smaller than both neighbours adds one",
+      "inputExample": "{\"num1\":120,\"num2\":130}",
+      "description": "The range includes numbers whose middle digit is a strict peak and others whose middle digit is a strict valley, so both branches of the test are used.",
+      "testCriteria": "Each counted number should appear in a waviness frame, and the total should equal the sum of their counts.",
+      "patterns": [
+        "interior-digits",
+        "local-extrema"
+      ]
+    },
+    {
+      "id": "strat-plateau-not-counted",
+      "title": "A flat step is not a peak or valley",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Plateaus",
+      "derivationTrace": "Strategy: equal neighbours fail both strict comparisons",
+      "inputExample": "{\"num1\":110,\"num2\":112}",
+      "description": "Numbers such as 110 have a middle digit equal to one neighbour, so strict comparison must reject them.",
+      "testCriteria": "No frame should count the plateau numbers in this range.",
+      "patterns": [
+        "strict-comparison",
+        "plateau"
+      ]
+    },
+    {
+      "id": "req-range-crosses-length",
+      "title": "A range that crosses from two digits to three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: num1 and num2 may have different digit counts",
+      "inputExample": "{\"num1\":98,\"num2\":102}",
+      "description": "The range moves from two-digit to three-digit numbers, so the digit array length changes inside one loop.",
+      "testCriteria": "Each number should be measured on its own digit string, with no digit carried over from the previous number.",
+      "patterns": [
+        "digit-scan",
+        "range-loop"
+      ]
+    },
+    {
+      "id": "req-single-number",
+      "title": "A range with one number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: num1 may equal num2",
+      "inputExample": "{\"num1\":5,\"num2\":5}",
+      "description": "The loop runs once. A one-digit number has no interior position.",
+      "testCriteria": "The result should be zero with a single start and done pair of frames.",
+      "patterns": [
+        "range-loop",
+        "edge-length"
+      ]
+    }
+  ]
+}

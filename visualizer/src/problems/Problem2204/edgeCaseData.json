@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2204",
+  "number": "2204",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Peel leaves, then BFS from the cycle",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Triangle",
+    "Cycle only",
+    "Tail depth",
+    "Two tails"
+  ],
+  "cases": [
+    {
+      "id": "req-triangle-pendant",
+      "title": "Triangle with one pendant vertex",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Triangle",
+      "derivationTrace": "Requirement: a connected graph with one cycle has its cycle vertices at distance zero",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[2,0],[2,3]]}",
+      "description": "A three-node cycle carries one extra vertex hanging off one cycle node.",
+      "testCriteria": "Cycle vertices must have distance zero, and the pendant vertex must have distance one.",
+      "patterns": [
+        "leaf-peeling",
+        "multi-source-bfs"
+      ]
+    },
+    {
+      "id": "req-cycle-only",
+      "title": "Every vertex lies on the cycle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle only",
+      "derivationTrace": "Requirement: when no tree branches exist, all distances are zero",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,2],[2,0]]}",
+      "description": "The graph is just a cycle, so no vertex is off it.",
+      "testCriteria": "Every distance must be zero.",
+      "patterns": [
+        "leaf-peeling",
+        "boundary-minimum"
+      ]
+    },
+    {
+      "id": "strat-long-tail",
+      "title": "A tail with depth grows step by step",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tail depth",
+      "derivationTrace": "Strategy: peeling leaves in order gives the tail vertices their distances from the far end inward",
+      "inputExample": "{\"n\":6,\"edges\":[[0,1],[1,2],[2,0],[2,3],[3,4],[4,5]]}",
+      "description": "A cycle has a long chain attached. The deepest vertex must be reached after the vertices nearer the cycle.",
+      "testCriteria": "The distances must increase by one along the chain, with the deepest vertex the furthest from the cycle.",
+      "patterns": [
+        "leaf-peeling",
+        "multi-source-bfs"
+      ]
+    },
+    {
+      "id": "strat-two-tails",
+      "title": "Two tails attach at different cycle nodes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two tails",
+      "derivationTrace": "Strategy: each tail is measured to its own attachment point on the cycle",
+      "inputExample": "{\"n\":7,\"edges\":[[0,1],[1,2],[2,3],[3,0],[0,4],[4,5],[2,6]]}",
+      "description": "A four-node cycle has one tail at node zero and another tail at node two. Each vertex must use its nearest cycle node.",
+      "testCriteria": "Each tail vertex must take the distance to its own attachment point, not to the other tail.",
+      "patterns": [
+        "leaf-peeling",
+        "multi-source-bfs"
+      ]
+    }
+  ]
+}

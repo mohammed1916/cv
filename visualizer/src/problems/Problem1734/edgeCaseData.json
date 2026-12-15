@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1734",
+  "number": "1734",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Total XOR and odd-position XOR",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Odd positions",
+    "Chain",
+    "Largest input"
+  ],
+  "cases": [
+    {
+      "id": "main-shortest",
+      "title": "Shortest odd-length permutation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: total XOR of 1 to n, then XOR the odd-position encoded values, then walk the chain",
+      "inputExample": "[1,2]",
+      "description": "The smallest odd n is 3, the shortest case that still uses the full formula.",
+      "testCriteria": "The rebuilt permutation matches every encoded step.",
+      "patterns": [
+        "xor-identity",
+        "chain-decode"
+      ]
+    },
+    {
+      "id": "main-odd-positions",
+      "title": "Odd positions set the first value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd positions",
+      "derivationTrace": "Strategy: XOR of encoded[1], encoded[3], ... gives perm[1] XOR ... XOR perm[n-1]",
+      "inputExample": "[6,7,4,2]",
+      "description": "The odd-position XOR recovers perm[0] once the total XOR of 1 to n is known. The chain then fills the rest.",
+      "testCriteria": "The first value is total XOR odd-position XOR, and the chain reaches the same permutation.",
+      "patterns": [
+        "xor-identity",
+        "odd-position-xor"
+      ]
+    },
+    {
+      "id": "main-descending-run",
+      "title": "Descending run in the chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: each next value is the previous value XOR its encoded value",
+      "inputExample": "[1,5,3,1]",
+      "description": "Values fall across the chain, so every XOR step is checked.",
+      "testCriteria": "The rebuilt permutation contains each value from 1 to n exactly once.",
+      "patterns": [
+        "chain-decode"
+      ]
+    },
+    {
+      "id": "main-mixed-seven",
+      "title": "Seven values with a mixed chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd positions",
+      "derivationTrace": "Strategy: the odd-position XOR is combined with the total XOR for n = 7",
+      "inputExample": "[6,5,2,5,1,7]",
+      "description": "A longer odd-length case where the odd-position values change direction several times.",
+      "testCriteria": "The first value and every chain step match a valid permutation of 1 to 7.",
+      "patterns": [
+        "xor-identity",
+        "odd-position-xor"
+      ]
+    },
+    {
+      "id": "req-largest-input",
+      "title": "Longest allowed encoded array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest input",
+      "derivationTrace": "Requirement: length 18 gives n = 19 and all encoded values fit in 1 to 31",
+      "inputExample": "[18,19,16,19,18,19,20,11,10,11,8,11,10,11,4,3,2,3]",
+      "description": "The largest visual case keeps every encoded value in range and exercises a long chain.",
+      "testCriteria": "The answer has 19 values, all from 1 to 19.",
+      "patterns": [
+        "xor-identity",
+        "chain-decode"
+      ]
+    }
+  ]
+}

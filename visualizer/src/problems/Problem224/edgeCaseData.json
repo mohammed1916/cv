@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem224",
+  "number": "224",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single pass with a stack of saved totals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unary minus",
+    "Nested parentheses",
+    "Unary after paren",
+    "Saved sign",
+    "Multi-digit"
+  ],
+  "cases": [
+    {
+      "id": "req-leading-minus",
+      "title": "A leading minus negates the first term",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unary minus",
+      "derivationTrace": "Requirement: the expression may begin with a minus sign",
+      "inputExample": "-2 + 5",
+      "description": "The first number is negative before any addition.",
+      "testCriteria": "The result is 3.",
+      "patterns": [
+        "expression-parsing",
+        "unary-minus"
+      ]
+    },
+    {
+      "id": "req-nested",
+      "title": "Nested parentheses flip signs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested parentheses",
+      "derivationTrace": "Requirement: parentheses can nest and each level can carry a sign",
+      "inputExample": "1 - (2 - (3 + 4))",
+      "description": "Each closing parenthesis must restore the outer total and sign.",
+      "testCriteria": "The result is 6.",
+      "patterns": [
+        "stack-saved-state",
+        "expression-parsing"
+      ]
+    },
+    {
+      "id": "req-unary-after-paren",
+      "title": "Minus right after an open parenthesis",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unary after paren",
+      "derivationTrace": "Requirement: a minus directly after an open parenthesis is unary",
+      "inputExample": "2 - (-3 + 1)",
+      "description": "The inner group begins with a negative number.",
+      "testCriteria": "The result is 4.",
+      "patterns": [
+        "expression-parsing",
+        "unary-minus"
+      ]
+    },
+    {
+      "id": "main-saved-sign",
+      "title": "A saved minus applies to the whole group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Saved sign",
+      "derivationTrace": "Strategy: on close, the saved sign multiplies the inner total, not only its first term",
+      "inputExample": "10 - (4 + 3) - 2",
+      "description": "The minus before the parenthesis must subtract both terms inside it.",
+      "testCriteria": "The result is 1. The trace shows the group total of 7 subtracted at once.",
+      "patterns": [
+        "stack-saved-state",
+        "expression-parsing"
+      ]
+    },
+    {
+      "id": "main-multi-digit",
+      "title": "Multi-digit numbers inside a group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multi-digit",
+      "derivationTrace": "Strategy: digits accumulate before an operator or parenthesis ends the number",
+      "inputExample": "120 + (30 - 5)",
+      "description": "The numbers have more than one digit, so the scanner must accumulate them before combining.",
+      "testCriteria": "The result is 145, and the trace shows 120, 30 and 5 read as whole numbers.",
+      "patterns": [
+        "expression-parsing",
+        "digit-accumulation"
+      ]
+    }
+  ]
+}

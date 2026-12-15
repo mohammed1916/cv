@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3589",
+  "number": "3589",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Grow each subarray from a fixed start and track its primes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Primes",
+    "Gap",
+    "Duplicates",
+    "Threshold"
+  ],
+  "cases": [
+    {
+      "id": "req-fewer-primes",
+      "title": "Fewer than two primes means no count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Primes",
+      "derivationTrace": "Requirement: a subarray counts only with two primes, so a prime-free array must give nothing",
+      "inputExample": "{\"nums\":[4,6,8,9,10,12],\"k\":5}",
+      "description": "Every value is composite or one, so no subarray can hold two primes and the answer stays at zero no matter how large k is.",
+      "testCriteria": "The solver must show no subarray passing the prime test and must not invent a pair.",
+      "patterns": [
+        "prime-filter",
+        "fewer-than-two"
+      ]
+    },
+    {
+      "id": "req-one-is-not-prime",
+      "title": "The value 1 is not a prime",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Primes",
+      "derivationTrace": "Requirement: the prime test must reject 1 even though it is the smallest allowed value",
+      "inputExample": "{\"nums\":[1,2,1,3],\"k\":1}",
+      "description": "The 1s sit between real primes; counting them as primes would add subarrays that the rule does not allow.",
+      "testCriteria": "Subarrays made only of 1s must not be counted, and the visualization must show 1 failing the prime check.",
+      "patterns": [
+        "prime-filter",
+        "non-prime-one"
+      ]
+    },
+    {
+      "id": "req-equal-primes",
+      "title": "Repeated primes have a gap of zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: two copies of the same prime give hi minus lo equal to zero, which passes any k",
+      "inputExample": "{\"nums\":[7,7,7],\"k\":0}",
+      "description": "Equal primes are the tightest possible pair, so even k of zero must accept them.",
+      "testCriteria": "Every subarray holding at least two 7s must be counted, including with k equal to zero.",
+      "patterns": [
+        "equal-values-gap-zero"
+      ]
+    },
+    {
+      "id": "strat-running-extremes",
+      "title": "Middle primes can set the extremes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: the running minimum and maximum must update as each new prime extends the window to the right",
+      "inputExample": "{\"nums\":[2,9,3,11,5],\"k\":3}",
+      "description": "The largest and smallest primes are not at the ends of the subarray, so the code must track them as it grows rather than reading the endpoints.",
+      "testCriteria": "The lo and hi values shown for each start must match the primes seen so far, and the final decision must use them.",
+      "patterns": [
+        "running-min-max"
+      ]
+    },
+    {
+      "id": "strat-gap-boundary",
+      "title": "A gap equal to k is allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: the comparison is hi minus lo at most k, so the boundary value must be included",
+      "inputExample": "{\"nums\":[5,8,11],\"k\":6}",
+      "description": "The only prime pair is 5 and 11, with a gap of exactly 6, and it must be counted; a larger input tightens it by one.",
+      "testCriteria": "The subarray [5,8,11] must count when k is 6, and the visualization must show the comparison as inclusive.",
+      "patterns": [
+        "boundary-inclusive"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3743",
+  "number": "3743",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try every cut start, then interval partition dynamic programme",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single arc",
+    "Maximum arcs",
+    "Start choice",
+    "Equal values",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "req-single-arc",
+      "title": "One arc covers the whole circle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single arc",
+      "derivationTrace": "Requirement: k can be one, so the whole circle becomes one line from the chosen start",
+      "inputExample": "{\"nums\":[5,1,4],\"k\":1}",
+      "description": "With one arc, the score is the range of the whole line from its start.",
+      "testCriteria": "The solver must compare every start for a single arc.",
+      "patterns": [
+        "cyclic-rotation",
+        "interval-partition-dp"
+      ]
+    },
+    {
+      "id": "req-maximum-arcs",
+      "title": "One arc per element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum arcs",
+      "derivationTrace": "Requirement: k can equal the length, so each value may be its own arc",
+      "inputExample": "{\"nums\":[2,9,4],\"k\":3}",
+      "description": "Single-element arcs have zero range, so the arcs add no score.",
+      "testCriteria": "The solver must handle every arc count up to the length.",
+      "patterns": [
+        "cyclic-rotation",
+        "interval-partition-dp"
+      ]
+    },
+    {
+      "id": "strat-start-choice",
+      "title": "Start position changes the score",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start choice",
+      "derivationTrace": "Strategy: a cut at one start can separate big values that a different start keeps together",
+      "inputExample": "{\"nums\":[1,9,2,8],\"k\":2}",
+      "description": "Different starts give different linear lines, so the approach must try each start.",
+      "testCriteria": "The solver must return the maximum over starts.",
+      "patterns": [
+        "cyclic-rotation",
+        "interval-partition-dp"
+      ]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "Equal values everywhere",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: equal values have zero range in every arc",
+      "inputExample": "{\"nums\":[6,6,6,6],\"k\":2}",
+      "description": "Every arc has range zero, so the total is zero.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": [
+        "cyclic-rotation",
+        "boundary-equal"
+      ]
+    },
+    {
+      "id": "strat-large-values",
+      "title": "Large ranges sum past 32 bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large values",
+      "derivationTrace": "Strategy: summed ranges can be large, so the total must stay exact",
+      "inputExample": "{\"nums\":[1000000000,1,1000000000,1],\"k\":2}",
+      "description": "Two arcs that each contain a big and a small value give a large total.",
+      "testCriteria": "The solver must keep the full sum exact.",
+      "patterns": [
+        "overflow-safe-arithmetic",
+        "interval-partition-dp"
+      ]
+    }
+  ]
+}

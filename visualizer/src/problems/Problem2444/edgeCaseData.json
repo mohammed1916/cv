@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2444",
+  "number": "2444",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track last bad, minimum and maximum positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal Bounds",
+    "Blocker",
+    "Missing Bound"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-bound",
+      "title": "Bound value never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Bound",
+      "derivationTrace": "Requirement: a subarray must contain both bounds, so an absent bound makes the answer zero",
+      "inputExample": "{\"nums\":[1,4,2],\"minK\":1,\"maxK\":5}",
+      "description": "The upper bound never appears, so no subarray can satisfy the rule.",
+      "testCriteria": "The answer must be zero and the trace must show the maximum position never set.",
+      "patterns": [
+        "sliding-window",
+        "bound-positions"
+      ]
+    },
+    {
+      "id": "main-blocker",
+      "title": "Out-of-range values cut the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocker",
+      "derivationTrace": "Strategy: a value outside the bounds resets the start of every valid subarray",
+      "inputExample": "{\"nums\":[2,1,5,3,4],\"minK\":2,\"maxK\":4}",
+      "description": "The one and the five are outside the range and split the array into parts that cannot cross them.",
+      "testCriteria": "The trace must show the blocker position moving forward at each outside value.",
+      "patterns": [
+        "sliding-window",
+        "bound-positions"
+      ]
+    },
+    {
+      "id": "main-equal-bounds",
+      "title": "Equal minimum and maximum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Bounds",
+      "derivationTrace": "Strategy: when the two bounds are the same value, a valid subarray contains only that value",
+      "inputExample": "{\"nums\":[3,3,3],\"minK\":3,\"maxK\":3}",
+      "description": "Every subarray of equal values satisfies both bounds at once.",
+      "testCriteria": "The trace must count every subarray of the repeated value and the bound positions must coincide.",
+      "patterns": [
+        "sliding-window",
+        "bound-positions"
+      ]
+    }
+  ]
+}

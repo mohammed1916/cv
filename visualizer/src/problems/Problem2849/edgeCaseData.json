@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2849",
+  "number": "2849",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Chebyshev distance check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same cell",
+    "Exact fit",
+    "Bounds",
+    "Diagonal"
+  ],
+  "cases": [
+    {
+      "id": "req-same-cell",
+      "title": "Start and finish coincide",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same cell",
+      "derivationTrace": "Requirement: the king must move when start equals finish, so a one-step budget cannot return to the same cell",
+      "inputExample": "{\"sx\":4,\"sy\":4,\"fx\":4,\"fy\":4,\"t\":1}",
+      "description": "The cell is the same, yet a move is mandatory. Only a time that is not exactly one leaves room for a move that comes back.",
+      "testCriteria": "Shows the same-cell branch and a false answer for t = 1; the solver should not fall through to the distance rule.",
+      "patterns": [
+        "same-cell-guard"
+      ]
+    },
+    {
+      "id": "str-diagonal-short",
+      "title": "Straight gap beyond the time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal",
+      "derivationTrace": "Strategy: the answer is max(dx, dy) <= t, so a long straight gap with a short budget must fail",
+      "inputExample": "{\"sx\":2,\"sy\":3,\"fx\":5,\"fy\":3,\"t\":2}",
+      "description": "The king needs three steps along one row, but only two are allowed. Diagonal moves do not help when dy is zero.",
+      "testCriteria": "Expects a false answer because dx exceeds t while dy is zero.",
+      "patterns": [
+        "chebyshev-bound"
+      ]
+    },
+    {
+      "id": "str-exact-fit",
+      "title": "Diagonal and straight mix exactly fits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact fit",
+      "derivationTrace": "Strategy: the larger axis gap sets the step count, so an exact match on that gap is reachable",
+      "inputExample": "{\"sx\":1,\"sy\":1,\"fx\":9,\"fy\":4,\"t\":8}",
+      "description": "The horizontal gap of eight matches the budget exactly while the vertical gap of three is absorbed by diagonal steps.",
+      "testCriteria": "Expects a true answer where max(dx, dy) equals t.",
+      "patterns": [
+        "chebyshev-bound",
+        "exact-boundary"
+      ]
+    },
+    {
+      "id": "req-large-gap",
+      "title": "Largest coordinates with zero budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: coordinates reach one billion, so the difference must not overflow the parser range",
+      "inputExample": "{\"sx\":1000000000,\"sy\":1,\"fx\":1,\"fy\":1000000000,\"t\":0}",
+      "description": "A far cell with no time at all. The difference is large but must still be compared as a plain number.",
+      "testCriteria": "Expects false because a distinct cell needs at least one step.",
+      "patterns": [
+        "bounds-check"
+      ]
+    }
+  ]
+}

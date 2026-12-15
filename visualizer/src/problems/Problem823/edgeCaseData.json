@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem823",
+  "number": "823",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted DP with division check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Product",
+    "Pairs",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "A single value is one tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: with one value the only tree is that single node",
+      "inputExample": "{\"arr\":[7]}",
+      "description": "No children are possible.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "sorted-dp",
+        "single-value"
+      ]
+    },
+    {
+      "id": "req-no-products",
+      "title": "No product means only single nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Product",
+      "derivationTrace": "Requirement: when no pair multiplies to a value in the set, each value is a tree on its own",
+      "inputExample": "{\"arr\":[2,3,5]}",
+      "description": "No value in the set is the product of two others.",
+      "testCriteria": "The answer must be 3.",
+      "patterns": [
+        "sorted-dp",
+        "division-check"
+      ]
+    },
+    {
+      "id": "str-child-pairs",
+      "title": "Pairs of children multiply to the root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs",
+      "derivationTrace": "Strategy: for each root, count ordered child pairs whose product is the root",
+      "inputExample": "{\"arr\":[2,4,8,16]}",
+      "description": "The root sixteen has child pairs from the earlier values, and the order of children matters.",
+      "testCriteria": "The answer must match a direct count over the root's child pairs.",
+      "patterns": [
+        "sorted-dp",
+        "pair-count"
+      ]
+    },
+    {
+      "id": "req-large-values",
+      "title": "Large values stay in bounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: values reach one billion, so the division check must avoid overflow",
+      "inputExample": "{\"arr\":[2,1000000000]}",
+      "description": "Half of a billion is not in the set, so neither large value forms a tree with the two.",
+      "testCriteria": "The answer must be 2.",
+      "patterns": [
+        "sorted-dp",
+        "bounds-check"
+      ]
+    }
+  ]
+}

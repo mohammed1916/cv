@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1893",
+  "number": "1893",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort intervals and sweep for uncovered gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Gap",
+    "Overlap",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "strat-sweep-gap",
+      "title": "A one-integer gap in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: after sorting, the sweep finds the first integer not covered by any earlier interval",
+      "inputExample": "{\"ranges\":[[1,3],[5,8]],\"left\":1,\"right\":8}",
+      "description": "The visual draws both intervals on a number line and highlights the uncovered integer 4 as the gap the sweep finds.",
+      "testCriteria": "The solver must report that the target range is not fully covered and must find the gap at the single missing integer.",
+      "patterns": [
+        "sorted-sweep",
+        "gap-detection"
+      ]
+    },
+    {
+      "id": "req-touching-ends",
+      "title": "Intervals that touch exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: each interval is inclusive, so adjacent integer ranges leave no gap",
+      "inputExample": "{\"ranges\":[[2,4],[5,7]],\"left\":2,\"right\":7}",
+      "description": "The two intervals meet at consecutive integers, so no integer between them is missing.",
+      "testCriteria": "The solver must report full coverage.",
+      "patterns": [
+        "sorted-sweep",
+        "boundary-inclusive"
+      ]
+    },
+    {
+      "id": "req-outside-target",
+      "title": "Intervals entirely outside the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap",
+      "derivationTrace": "Requirement: coverage only matters inside the target range",
+      "inputExample": "{\"ranges\":[[10,20]],\"left\":1,\"right\":5}",
+      "description": "No interval reaches the target range, so the first integer in the range is already uncovered.",
+      "testCriteria": "The solver must report not covered.",
+      "patterns": [
+        "gap-detection"
+      ]
+    },
+    {
+      "id": "strat-same-start",
+      "title": "Several intervals with the same start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: sorting by start keeps the furthest reach for overlapping starts",
+      "inputExample": "{\"ranges\":[[3,4],[3,9],[3,5]],\"left\":3,\"right\":9}",
+      "description": "Multiple intervals begin at the same integer. The visual should keep the furthest end while the sweep moves.",
+      "testCriteria": "The result must treat the range as fully covered because the longest interval reaches the right bound.",
+      "patterns": [
+        "sorted-sweep"
+      ]
+    }
+  ]
+}

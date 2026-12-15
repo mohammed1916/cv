@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2059",
+  "number": "2059",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first search with a bounded state space",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Direct goal",
+    "Parity",
+    "Start equals goal"
+  ],
+  "cases": [
+    {
+      "id": "str-direct",
+      "title": "An out-of-range goal can be reached directly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Direct goal",
+      "derivationTrace": "The target is checked as a generated value even when it lies outside the bounded state space",
+      "inputExample": "{\"nums\":[2,4],\"start\":1,\"goal\":12}",
+      "description": "A single operation lands exactly on a goal beyond the search bound.",
+      "testCriteria": "The answer must count that generated step.",
+      "patterns": [
+        "bfs-bounded-state",
+        "goal-check-on-generate"
+      ]
+    },
+    {
+      "id": "req-parity",
+      "title": "Parity can make the goal unreachable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Some operations preserve parity, so an odd goal from an even start has no path",
+      "inputExample": "{\"nums\":[2,4],\"start\":2,\"goal\":5}",
+      "description": "All operations keep the value even.",
+      "testCriteria": "The result must be the unreachable sentinel.",
+      "patterns": [
+        "parity-invariant"
+      ]
+    },
+    {
+      "id": "req-same",
+      "title": "The start already equals the goal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start equals goal",
+      "derivationTrace": "No operation is needed when the values match",
+      "inputExample": "{\"nums\":[3],\"start\":9,\"goal\":9}",
+      "description": "Start and goal are identical.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "bfs-bounded-state"
+      ]
+    }
+  ]
+}

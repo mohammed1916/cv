@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem144",
+  "number": "144",
+  "approaches": [
+    {
+      "id": "stack",
+      "name": "Explicit stack",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty tree",
+    "Single node",
+    "Right-leaning",
+    "Left-leaning",
+    "Mixed branches"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a single node tree",
+      "inputExample": "[5]",
+      "description": "The root has no children, so the traversal visits only the root.",
+      "testCriteria": "The output must contain exactly that one value.",
+      "patterns": [
+        "preorder-stack"
+      ]
+    },
+    {
+      "id": "req-right",
+      "title": "Only right children",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Right-leaning",
+      "derivationTrace": "Requirement: only right children",
+      "inputExample": "[1,null,2,null,3]",
+      "description": "Each node has only a right child, so the stack holds one right child at a time.",
+      "testCriteria": "The order must follow the chain from top to bottom.",
+      "patterns": [
+        "preorder-stack"
+      ]
+    },
+    {
+      "id": "req-left",
+      "title": "Only left children",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Left-leaning",
+      "derivationTrace": "Requirement: only left children",
+      "inputExample": "[4,3,null,2,null,1]",
+      "description": "Each node has only a left child, so the visit order runs straight down the left side.",
+      "testCriteria": "The order must start at the root and move down the left edges without skipping any node.",
+      "patterns": [
+        "preorder-stack"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Right child pushed before left child",
+      "origin": "strategy",
+      "approach": "stack",
+      "tag": "Mixed branches",
+      "derivationTrace": "Strategy: pop a node, record it, push right then left",
+      "inputExample": "[6,2,9,null,4,7,null]",
+      "description": "The stack pops the left child first only because the right child was pushed first.",
+      "testCriteria": "Each node must appear before its entire left subtree, and the left subtree before the right subtree.",
+      "patterns": [
+        "preorder-stack"
+      ]
+    }
+  ]
+}

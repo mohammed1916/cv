@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2066",
+  "number": "2066",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running sum per account over days",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Signed Amounts",
+    "Partitioning",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-early-withdrawal",
+      "title": "A withdrawal before any deposit goes negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Signed Amounts",
+      "derivationTrace": "Requirement: withdrawals subtract, so the balance can go below zero",
+      "inputExample": "{\"Transactions\":[{\"account_id\":1,\"day\":3,\"type\":\"Withdraw\",\"amount\":5},{\"account_id\":1,\"day\":4,\"type\":\"Deposit\",\"amount\":12}]}",
+      "description": "The first row is a withdrawal with no earlier deposit. The balance must go negative and the next deposit must add to that value.",
+      "testCriteria": "The first balance is negative. The second balance adds the deposit to the negative running value rather than restarting from zero.",
+      "patterns": [
+        "signed-running-sum"
+      ]
+    },
+    {
+      "id": "strat-partition",
+      "title": "Accounts keep separate running totals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partitioning",
+      "derivationTrace": "Strategy: the running sum is partitioned by account, so one account never adds to another",
+      "inputExample": "{\"Transactions\":[{\"account_id\":1,\"day\":1,\"type\":\"Deposit\",\"amount\":10},{\"account_id\":2,\"day\":1,\"type\":\"Deposit\",\"amount\":4},{\"account_id\":1,\"day\":2,\"type\":\"Withdraw\",\"amount\":3}]}",
+      "description": "Account 2 has a row on the same day as account 1. Its running total must start from its own history.",
+      "testCriteria": "Account 2 first balance does not include account 1 deposit. Account 1 day 2 balance builds only on its own rows.",
+      "patterns": [
+        "partitioned-running-sum"
+      ]
+    },
+    {
+      "id": "strat-day-order",
+      "title": "Input order is not time order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: the window is ordered by day inside each account, so the list order does not matter",
+      "inputExample": "{\"Transactions\":[{\"account_id\":7,\"day\":5,\"type\":\"Withdraw\",\"amount\":2},{\"account_id\":7,\"day\":2,\"type\":\"Deposit\",\"amount\":9}]}",
+      "description": "The later day is listed first. The earlier deposit must be applied before the withdrawal.",
+      "testCriteria": "Running totals follow day order: the day 2 balance is computed before the day 5 balance, whatever the input order.",
+      "patterns": [
+        "ordered-running-sum"
+      ]
+    },
+    {
+      "id": "req-zero-amount",
+      "title": "A zero amount still produces a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Signed Amounts",
+      "derivationTrace": "Requirement: every transaction produces a balance row, even when the amount is zero",
+      "inputExample": "{\"Transactions\":[{\"account_id\":9,\"day\":1,\"type\":\"Deposit\",\"amount\":0},{\"account_id\":9,\"day\":2,\"type\":\"Withdraw\",\"amount\":0}]}",
+      "description": "Zero-amount rows change nothing numerically, but they must still appear in the output.",
+      "testCriteria": "Both days appear in the result, and the balance is the same before and after each zero-amount row.",
+      "patterns": [
+        "signed-running-sum"
+      ]
+    }
+  ]
+}

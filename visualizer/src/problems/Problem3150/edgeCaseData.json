@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3150",
+  "number": "3150",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Length and mark counting filter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary Length",
+    "Mark Count",
+    "Empty Result"
+  ],
+  "cases": [
+    {
+      "id": "req-limit",
+      "title": "Length exactly at the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary Length",
+      "derivationTrace": "Requirement: the length rule is a strict greater-than, so a row at the limit stays",
+      "inputExample": "{\"Tweets\":[{\"tweet_id\":1,\"content\":\"abc\"}]}",
+      "description": "The filter should not flag text sitting exactly on the boundary.",
+      "testCriteria": "The row must not appear in the result when its length equals the limit and the mark counts are within range.",
+      "patterns": [
+        "boundary-filter",
+        "sql-where"
+      ]
+    },
+    {
+      "id": "req-marks",
+      "title": "Many marks but short text",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mark Count",
+      "derivationTrace": "Requirement: a mark-count rule is independent of total length",
+      "inputExample": "{\"Tweets\":[{\"tweet_id\":2,\"content\":\"#a#b#c#d\"}]}",
+      "description": "A short tweet can still break the hashtag limit.",
+      "testCriteria": "The row must be flagged because the hashtag count is above its limit.",
+      "patterns": [
+        "mark-counting",
+        "sql-where"
+      ]
+    },
+    {
+      "id": "main-none",
+      "title": "Every tweet is valid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty Result",
+      "derivationTrace": "Strategy: the three OR conditions all false returns an empty result",
+      "inputExample": "{\"Tweets\":[{\"tweet_id\":5,\"content\":\"hello\"},{\"tweet_id\":6,\"content\":\"world\"}]}",
+      "description": "An empty answer is a valid output and must be shown as such, not as an error.",
+      "testCriteria": "The visualization must show no rows and keep the sort step visible.",
+      "patterns": [
+        "empty-result",
+        "filter-or"
+      ]
+    },
+    {
+      "id": "main-sort",
+      "title": "Output ordering by identifier",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary Length",
+      "derivationTrace": "Strategy: the final ORDER BY sorts by tweet_id, not by input order",
+      "inputExample": "{\"Tweets\":[{\"tweet_id\":9,\"content\":\"#x#y#z#w\"},{\"tweet_id\":3,\"content\":\"@a@b@c@d\"}]}",
+      "description": "Input order is reversed on purpose so the sort step has visible effect.",
+      "testCriteria": "Flagged ids must appear in ascending order in the result.",
+      "patterns": [
+        "sort-output",
+        "mark-counting"
+      ]
+    }
+  ]
+}

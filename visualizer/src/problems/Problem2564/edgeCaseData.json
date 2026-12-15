@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2564",
+  "number": "2564",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shortest substring table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero target",
+    "No match",
+    "Shortest span",
+    "Long string"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-target",
+      "title": "Zero target from a single zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero target",
+      "derivationTrace": "Requirement: the xor target can be 0",
+      "inputExample": "{\"s\":\"0\",\"queries\":[[0,0]]}",
+      "description": "A lone zero digit gives the value 0.",
+      "testCriteria": "The answer must be the span of that zero.",
+      "patterns": [
+        "bit-manipulation",
+        "substring-table"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "Target not present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: some targets never appear as substrings",
+      "inputExample": "{\"s\":\"11\",\"queries\":[[0,2]]}",
+      "description": "The target 2 needs the binary substring 10, which is absent.",
+      "testCriteria": "The answer must be the not-found marker.",
+      "patterns": [
+        "bit-manipulation",
+        "substring-table"
+      ]
+    },
+    {
+      "id": "main-shortest",
+      "title": "Shortest and leftmost span wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shortest span",
+      "derivationTrace": "Strategy: keep the shortest span, then the leftmost, for each value",
+      "inputExample": "{\"s\":\"0110\",\"queries\":[[1,2],[0,0]]}",
+      "description": "A value can appear in several spans of different lengths.",
+      "testCriteria": "The solver must return the shortest span and break ties by position.",
+      "patterns": [
+        "bit-manipulation",
+        "substring-table"
+      ]
+    },
+    {
+      "id": "req-long-string",
+      "title": "Long string with small queries",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long string",
+      "derivationTrace": "Requirement: s can be 40 characters while queries stay small",
+      "inputExample": "{\"s\":\"1000000000000000000000000000000000000000\",\"queries\":[[1,0]]}",
+      "description": "Only the short values 0 and 1 are reachable from queries, even though the string is long.",
+      "testCriteria": "The solver must cap substring length and still find the value 1 at its first position.",
+      "patterns": [
+        "bit-manipulation",
+        "substring-table"
+      ]
+    }
+  ]
+}

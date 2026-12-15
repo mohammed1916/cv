@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1399",
+  "number": "1399",
+  "approaches": [
+    { "id": "main", "name": "Count by digit sum", "isMain": true }
+  ],
+  "tags": ["Single Number", "Single Largest", "All Tied", "Multiple Largest"],
+  "cases": [
+    {
+      "id": "req-single-number",
+      "title": "The smallest possible n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Number",
+      "derivationTrace": "Requirement: n can be 1, which leaves one group of size one",
+      "inputExample": "{\"n\":1}",
+      "description": "There is exactly one number, so one group exists and it is the largest.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["digit-sum-groups", "frequency-count"]
+    },
+    {
+      "id": "req-all-tied",
+      "title": "Every group has the same size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Tied",
+      "derivationTrace": "Requirement: when all digit sums are distinct, every group is the largest",
+      "inputExample": "{\"n\":9}",
+      "description": "The numbers 1 to 9 each have a different digit sum, so there are nine groups of size one.",
+      "testCriteria": "The answer is 9.",
+      "patterns": ["digit-sum-groups", "frequency-count"]
+    },
+    {
+      "id": "strategy-single-largest",
+      "title": "One group is strictly larger than the rest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Largest",
+      "derivationTrace": "Strategy: count the groups of each size and return the count of the top size only",
+      "inputExample": "{\"n\":10}",
+      "description": "The digit sum 1 holds 1 and 10, so that group has size two. The others have size one, so only one group is largest.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["digit-sum-groups", "largest-group-count"]
+    },
+    {
+      "id": "strategy-multiple-largest",
+      "title": "Several groups tie for the largest size",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple Largest",
+      "derivationTrace": "Strategy: the answer counts every group that reaches the maximum size, not just the first",
+      "inputExample": "{\"n\":19}",
+      "description": "Digit sums 1 through 9 each contain two numbers, while digit sum 10 contains one. Nine groups tie for the largest size.",
+      "testCriteria": "The answer is 9.",
+      "patterns": ["digit-sum-groups", "largest-group-count"]
+    }
+  ]
+}

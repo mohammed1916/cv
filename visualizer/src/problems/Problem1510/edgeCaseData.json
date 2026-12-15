@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1510",
+  "number": "1510",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Win table over stone counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Base case",
+    "Square moves",
+    "Win table",
+    "Large n"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "Three stones: only one square is usable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base case",
+      "derivationTrace": "Requirement: from n stones only squares not above n can be removed, so small n has few moves",
+      "inputExample": "3",
+      "description": "Only the move of removing one stone is possible, so the position depends on the position with two stones.",
+      "testCriteria": "The solver evaluates the single square 1 and returns a boolean for three stones.",
+      "patterns": [
+        "square-moves",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-square",
+      "title": "A square pile is an immediate win",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Square moves",
+      "derivationTrace": "Requirement: removing all stones of a square count leaves zero, which is a losing position for the opponent",
+      "inputExample": "49",
+      "description": "When n is itself a square, the player to move takes everything and wins at once.",
+      "testCriteria": "The solver marks the square count as a win in its table.",
+      "patterns": [
+        "square-moves",
+        "win-lose-state"
+      ]
+    },
+    {
+      "id": "strategy-table",
+      "title": "The table fills from zero upward",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Win table",
+      "derivationTrace": "Strategy: each count reads only smaller counts, so one upward pass gives the answer",
+      "inputExample": "37",
+      "description": "The table holds one win or lose flag for every count up to n, and each cell is decided from earlier cells.",
+      "testCriteria": "The answer for n equals the table cell for n after filling cells 0 to n in order.",
+      "patterns": [
+        "dp-table",
+        "win-lose-state"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "The largest allowed count still resolves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large n",
+      "derivationTrace": "Requirement: the visualizer caps n at 60, so every square move fits in the table",
+      "inputExample": "60",
+      "description": "The table stays small, and the early stop after a winning move keeps the scan short.",
+      "testCriteria": "The solver returns a boolean without reading past the table.",
+      "patterns": [
+        "square-moves",
+        "early-stop"
+      ]
+    }
+  ]
+}

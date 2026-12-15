@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem949",
+  "number": "949",
+  "approaches": [
+    { "id": "main", "name": "Try all orderings", "isMain": true }
+  ],
+  "tags": ["Hour limit", "Minute limit", "Zeros", "Ordering", "Empty result"],
+  "cases": [
+    {
+      "id": "req-hour-limit",
+      "title": "Hours must stay below 24",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hour limit",
+      "derivationTrace": "Requirement: the hour is two digits and must be below 24, so a pair such as 24 or 26 can never be used",
+      "inputExample": "[2,4,6,5]",
+      "description": "Two digits can only form an hour below 24 when the first digit is 0, 1 or 2 and the second keeps it below 24. With digits 2, 4, 6 and 5 no ordering gives a valid hour.",
+      "testCriteria": "The solver must return an empty string because no ordering reads as a valid HH:MM time.",
+      "patterns": ["digit-constraint", "validity-check"]
+    },
+    {
+      "id": "req-zero-time",
+      "title": "All zeros is a valid time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: 00:00 is a legal 24-hour time, so zero digits must not be treated as missing",
+      "inputExample": "[0,0,0,0]",
+      "description": "Every ordering is the same, and it reads as the earliest time of the day. This checks that zero digits are counted as real values.",
+      "testCriteria": "The solver must return 00:00 rather than an empty string.",
+      "patterns": ["digit-constraint", "zero-handling"]
+    },
+    {
+      "id": "req-minute-limit",
+      "title": "Minutes must stay below 60",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minute limit",
+      "derivationTrace": "Requirement: minutes are two digits below 60, so 63 and 66 must be rejected even when they are the largest digits",
+      "inputExample": "[1,6,6,3]",
+      "description": "Ordering the digits as 16:63 or 13:66 looks large but both break the minute rule. The best legal choice is 16:36.",
+      "testCriteria": "The solver must choose 16:36 and must not return a time whose minutes are 60 or more.",
+      "patterns": ["digit-constraint", "validity-check"]
+    },
+    {
+      "id": "strat-main-ordering",
+      "title": "The latest time is not the largest sorted digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: enumerate every ordering and keep the largest valid minute count, instead of sorting the digits",
+      "inputExample": "[9,1,3,2]",
+      "description": "Sorting the digits descending gives 93:21 which is invalid. Enumerating orderings finds 23:19, which is the latest valid time.",
+      "testCriteria": "The solver must return 23:19, showing that it compares all valid orderings rather than taking a sorted arrangement.",
+      "patterns": ["permutation-search", "maximum-tracking"]
+    }
+  ]
+}

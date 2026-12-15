@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem80",
+  "number": "80",
+  "approaches": [
+    { "id": "main", "name": "Two-pointer compaction", "isMain": true }
+  ],
+  "tags": ["Single", "Long run", "Negative values", "Third copy"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the array can have length one",
+      "inputExample": "[1]",
+      "description": "The first value is always kept, and the write position moves to one.",
+      "testCriteria": "Returns length one with the same value.",
+      "patterns": ["two-pointer-compaction", "single-element"]
+    },
+    {
+      "id": "req-long-run",
+      "title": "Long run of equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long run",
+      "derivationTrace": "Requirement: one value can repeat many times in a row",
+      "inputExample": "[4,4,4,4,4]",
+      "description": "Only two copies of the repeated value may be kept, so the scan must skip the rest of the run.",
+      "testCriteria": "Keeps exactly two copies and reports the count of the kept prefix.",
+      "patterns": ["two-pointer-compaction", "run-limit"]
+    },
+    {
+      "id": "req-negative-mixed",
+      "title": "Negative and positive values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: values can be negative and sorted across zero",
+      "inputExample": "[-7,-7,-3,-3,-3,0,5,5]",
+      "description": "The comparison with the value two slots back must work across the sign change.",
+      "testCriteria": "Kept values remain sorted and each value appears at most twice.",
+      "patterns": ["two-pointer-compaction", "sorted-input"]
+    },
+    {
+      "id": "strat-third-copy-skipped",
+      "title": "Third copy is skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Third copy",
+      "derivationTrace": "Strategy: a value equal to the one two slots back is a third copy and is not written",
+      "inputExample": "[2,2,2,3]",
+      "description": "The third two must be skipped, and the later three must still be compared against the accepted prefix, not against the skipped value.",
+      "testCriteria": "The write position does not advance on the third copy.",
+      "patterns": ["two-pointer-compaction", "compare-accepted-prefix"]
+    }
+  ]
+}

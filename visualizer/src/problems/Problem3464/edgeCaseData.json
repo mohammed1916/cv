@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3464",
+  "number": "3464",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search with greedy selection",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Points",
+    "Corner Points",
+    "Full Boundary",
+    "Distinct Candidates"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Two points only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Points",
+      "derivationTrace": "Requirement: with two points, the answer is their Manhattan distance",
+      "inputExample": "{\"side\":4,\"points\":[[0,0],[4,0]],\"k\":2}",
+      "description": "Only one pair exists, so the search returns its distance.",
+      "testCriteria": "Answer must equal the single pairwise distance.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-corners",
+      "title": "Square corners",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Corner Points",
+      "derivationTrace": "Requirement: the four corners are all on the boundary",
+      "inputExample": "{\"side\":5,\"points\":[[0,0],[5,0],[5,5],[0,5]],\"k\":4}",
+      "description": "Choosing all four corners gives the largest spread.",
+      "testCriteria": "Answer must select all corners when k equals four.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-full-boundary",
+      "title": "Choose a subset of boundary points",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Boundary",
+      "derivationTrace": "Requirement: k can be smaller than the number of points",
+      "inputExample": "{\"side\":6,\"points\":[[0,0],[3,0],[6,0],[6,6],[0,6],[0,3]],\"k\":3}",
+      "description": "The greedy check must pick a spread subset rather than all points.",
+      "testCriteria": "Answer must maximise the minimum pairwise distance among exactly k points.",
+      "patterns": [
+        "greedy-choice",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "strat-candidates",
+      "title": "Candidate distances are pairwise",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct Candidates",
+      "derivationTrace": "Strategy: the search space is the sorted set of pairwise distances",
+      "inputExample": "{\"side\":3,\"points\":[[0,0],[1,0],[3,2],[0,3]],\"k\":3}",
+      "description": "Duplicate distances are collapsed, so the search runs over distinct candidates.",
+      "testCriteria": "Answer must return a value that is one of the pairwise distances.",
+      "patterns": [
+        "binary-search-answer",
+        "candidate-set"
+      ]
+    }
+  ]
+}

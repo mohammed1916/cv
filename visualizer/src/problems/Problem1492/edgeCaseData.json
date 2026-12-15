@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1492",
+  "number": "1492",
+  "approaches": [
+    {
+      "id": "scan",
+      "name": "Divisor scan",
+      "isMain": true
+    },
+    {
+      "id": "paired",
+      "name": "Paired divisors up to sqrt(n)",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Small k",
+    "Perfect square",
+    "Too few divisors",
+    "Paired divisors"
+  ],
+  "cases": [
+    {
+      "id": "req-few",
+      "title": "k larger than the divisor count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too few divisors",
+      "derivationTrace": "Requirement: n may have fewer than k divisors, so the answer can be absent",
+      "inputExample": "{\"n\":30,\"k\":9}",
+      "description": "30 has eight divisors, so the ninth does not exist.",
+      "testCriteria": "The solver reports that no k-th factor exists, rather than returning a divisor.",
+      "patterns": [
+        "divisor-count",
+        "absent-answer"
+      ]
+    },
+    {
+      "id": "str-square",
+      "title": "Square root is the middle divisor",
+      "origin": "strategy",
+      "approach": "paired",
+      "tag": "Perfect square",
+      "derivationTrace": "A square has an odd divisor count; the square root pairs with itself",
+      "inputExample": "{\"n\":49,\"k\":2}",
+      "description": "The divisors are 1, 7, 49, so pairing from the root must not count 7 twice.",
+      "testCriteria": "Returns the second factor, 7, once.",
+      "patterns": [
+        "paired-divisors",
+        "sqrt-bound"
+      ]
+    },
+    {
+      "id": "str-scan",
+      "title": "Scan reaches a large divisor late",
+      "origin": "strategy",
+      "approach": "scan",
+      "tag": "Small k",
+      "derivationTrace": "Counting upward from 1 finds the k-th factor directly when k is small",
+      "inputExample": "{\"n\":28,\"k\":3}",
+      "description": "The factors of 28 in order are 1, 2, 4, 7, 14, 28, so the third is 4.",
+      "testCriteria": "Returns 4.",
+      "patterns": [
+        "divisor-scan",
+        "linear-count"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "n equals one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small k",
+      "derivationTrace": "Requirement: n can be 1, which has one divisor",
+      "inputExample": "{\"n\":1,\"k\":1}",
+      "description": "The only factor of 1 is 1 itself.",
+      "testCriteria": "Returns 1.",
+      "patterns": [
+        "divisor-scan",
+        "bound-substitution"
+      ]
+    }
+  ]
+}

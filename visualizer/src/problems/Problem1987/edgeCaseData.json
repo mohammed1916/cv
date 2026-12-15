@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1987",
+  "number": "1987",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two running counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Lone Zero",
+    "Leading Zero",
+    "Repeated Digits"
+  ],
+  "cases": [
+    {
+      "id": "req-all-zeros",
+      "title": "Only zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lone Zero",
+      "derivationTrace": "Requirement: the string may contain only zeros",
+      "inputExample": "{\"binary\":\"000\"}",
+      "description": "Only the single zero character can form a good subsequence, so the count is one.",
+      "testCriteria": "The answer must be one, not the number of zeros.",
+      "patterns": [
+        "running-counts",
+        "lone-zero"
+      ]
+    },
+    {
+      "id": "req-single-one",
+      "title": "Single one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading Zero",
+      "derivationTrace": "Requirement: a one with nothing before it is a good subsequence",
+      "inputExample": "{\"binary\":\"1\"}",
+      "description": "The single character one is a good subsequence and nothing else exists.",
+      "testCriteria": "The answer must be exactly one.",
+      "patterns": [
+        "running-counts",
+        "leading-one"
+      ]
+    },
+    {
+      "id": "strat-leading-zero",
+      "title": "Zero before the first one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading Zero",
+      "derivationTrace": "Strategy: a zero cannot start a longer good subsequence",
+      "inputExample": "{\"binary\":\"01\"}",
+      "description": "The leading zero can only stand alone, so it adds one subsequence and the one adds another.",
+      "testCriteria": "The count must not treat a zero followed by digits as a valid start.",
+      "patterns": [
+        "running-counts",
+        "leading-zero-guard"
+      ]
+    },
+    {
+      "id": "strat-repeated",
+      "title": "Repeated subsequences count once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Digits",
+      "derivationTrace": "Strategy: the same digit string from different positions is counted once",
+      "inputExample": "{\"binary\":\"10101\"}",
+      "description": "Many positions produce the same short strings, so the counts must merge duplicates.",
+      "testCriteria": "The answer must count each distinct string once.",
+      "patterns": [
+        "running-counts",
+        "distinct-subsequences"
+      ]
+    }
+  ]
+}

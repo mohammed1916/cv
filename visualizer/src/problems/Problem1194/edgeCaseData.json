@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1194",
+  "number": "1194",
+  "approaches": [
+    { "id": "main", "name": "Score then rank", "isMain": true }
+  ],
+  "tags": ["Zero Score", "Tie Break", "Summed Points"],
+  "cases": [
+    {
+      "id": "req-zero-points",
+      "title": "Players with no matches still take part",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Score",
+      "derivationTrace": "Requirement: every player starts at zero, so a player who never played is a valid candidate for the top of the group",
+      "inputExample": "{\"players\":[{\"player_id\":7,\"group_id\":1},{\"player_id\":3,\"group_id\":1}],\"matches\":[]}",
+      "description": "No match rows exist, yet the group still needs one winner.",
+      "testCriteria": "The group's winner comes from the tie at zero points, broken by the smaller player_id.",
+      "patterns": ["zero-baseline", "tie-break-smallest-id"]
+    },
+    {
+      "id": "req-tie-break",
+      "title": "Equal points go to the smaller id",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie Break",
+      "derivationTrace": "Requirement: when two players finish with the same points in a group, the one with the smaller player_id is kept",
+      "inputExample": "{\"players\":[{\"player_id\":5,\"group_id\":2},{\"player_id\":2,\"group_id\":2}],\"matches\":[{\"match_id\":1,\"first_player\":5,\"second_player\":2,\"first_score\":4,\"second_score\":4}]}",
+      "description": "Both players score four points in the single match. Their listing order in the input does not decide the winner.",
+      "testCriteria": "The winner is player 2, and player 5 must not be chosen merely because it appeared first.",
+      "patterns": ["tie-break-smallest-id", "group-winner"]
+    },
+    {
+      "id": "strat-summed",
+      "title": "Points from both sides of each match add up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Summed Points",
+      "derivationTrace": "Strategy: a player's points come from being the first or second player in every match, so the totals must combine both columns",
+      "inputExample": "{\"players\":[{\"player_id\":10,\"group_id\":1},{\"player_id\":20,\"group_id\":1},{\"player_id\":30,\"group_id\":2}],\"matches\":[{\"match_id\":1,\"first_player\":10,\"second_player\":20,\"first_score\":9,\"second_score\":2},{\"match_id\":2,\"first_player\":20,\"second_player\":10,\"first_score\":8,\"second_score\":3}]}",
+      "description": "Player 10 scores in both columns across two matches and ends above player 20, though player 20 has the single highest match score.",
+      "testCriteria": "Player 10 must be the group 1 winner with the combined total. A solver that reads only first_score or only the largest single match fails.",
+      "patterns": ["group-aggregation", "score-both-sides"]
+    }
+  ]
+}

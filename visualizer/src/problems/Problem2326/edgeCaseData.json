@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2326",
+  "number": "2326",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk rings clockwise from the outside in",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Matrix",
+    "Ring",
+    "Fill"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one by one grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ring",
+      "derivationTrace": "Requirement: a single cell takes the first list value",
+      "inputExample": "{\"m\":1,\"n\":1,\"head\":[8]}",
+      "description": "The only ring is the cell itself.",
+      "testCriteria": "Returns [[8]].",
+      "patterns": [
+        "spiral-ring-walk"
+      ]
+    },
+    {
+      "id": "req-short-list",
+      "title": "List shorter than the grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fill",
+      "derivationTrace": "Requirement: unfilled cells receive minus one",
+      "inputExample": "{\"m\":2,\"n\":3,\"head\":[1,2]}",
+      "description": "Only two values exist for six cells.",
+      "testCriteria": "Returns a grid with minus one in the four unfilled cells.",
+      "patterns": [
+        "spiral-ring-walk",
+        "sentinel-fill"
+      ]
+    },
+    {
+      "id": "strat-ring",
+      "title": "Ring boundaries shrink each lap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ring",
+      "derivationTrace": "Strategy: walk the top, right, bottom and left edges, then shrink all four bounds",
+      "inputExample": "{\"m\":3,\"n\":4,\"head\":[0,1,2,3,4,5,6,7,8,9,10,11]}",
+      "description": "A non-square grid needs the bounds to stop exactly at the centre.",
+      "testCriteria": "Returns the spiral with values written along the clockwise path.",
+      "patterns": [
+        "spiral-ring-walk",
+        "boundary-shrink"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem147",
+  "number": "147",
+  "approaches": [
+    {
+      "id": "dummy",
+      "name": "Insertion with a dummy head",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Already sorted",
+    "Reverse sorted",
+    "Duplicates",
+    "Insert at head"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single node list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a single node list",
+      "inputExample": "[3]",
+      "description": "The sorted prefix already covers the whole list.",
+      "testCriteria": "The output must be the single value.",
+      "patterns": [
+        "insertion-sorted-prefix"
+      ]
+    },
+    {
+      "id": "req-sorted",
+      "title": "Already sorted input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already sorted",
+      "derivationTrace": "Requirement: already sorted input",
+      "inputExample": "[1,2,3]",
+      "description": "Each node is at least as large as the previous one, so each node stays where it is.",
+      "testCriteria": "The output must match the input order.",
+      "patterns": [
+        "insertion-sorted-prefix"
+      ]
+    },
+    {
+      "id": "req-reverse",
+      "title": "Strictly descending input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reverse sorted",
+      "derivationTrace": "Requirement: strictly descending input",
+      "inputExample": "[5,4,3,2,1]",
+      "description": "Every new node must move to the front of the sorted prefix.",
+      "testCriteria": "The output must be ascending, with each node inserted at the head.",
+      "patterns": [
+        "insertion-sorted-prefix"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Equal values keep their order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: equal values keep their order",
+      "inputExample": "[2,1,2,1]",
+      "description": "Equal values must not be swapped around, and the new node must go after the existing equal values.",
+      "testCriteria": "The output must be ascending and keep the two 1s and the two 2s in a stable relative order.",
+      "patterns": [
+        "insertion-sorted-prefix"
+      ]
+    },
+    {
+      "id": "strat-head",
+      "title": "A new minimum is spliced in at the head",
+      "origin": "strategy",
+      "approach": "dummy",
+      "tag": "Insert at head",
+      "derivationTrace": "Strategy: walk the sorted prefix from a dummy head to find the splice point",
+      "inputExample": "[0,-1,4,-3]",
+      "description": "Negative values keep moving to the front, which is where the dummy head helps.",
+      "testCriteria": "Each splice near the dummy head must keep the list linked, and the final order must be ascending.",
+      "patterns": [
+        "insertion-sorted-prefix",
+        "dummy-head-splice"
+      ]
+    }
+  ]
+}

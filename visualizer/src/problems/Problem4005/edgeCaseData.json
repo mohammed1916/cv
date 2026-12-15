@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4005",
+  "number": "4005",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Divisor tally with candidate targets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Ones",
+    "Contains one",
+    "Divisor tally",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One element is already equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "A single value needs no operation",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "The array is trivially equal.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "trivial"
+      ]
+    },
+    {
+      "id": "req-all-ones",
+      "title": "Every value is one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ones",
+      "derivationTrace": "All ones are already equal",
+      "inputExample": "{\"nums\":[1,1,1]}",
+      "description": "Ones are the special case the solver excludes from division.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "ones-only"
+      ]
+    },
+    {
+      "id": "req-contains-one",
+      "title": "A one among other values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Contains one",
+      "derivationTrace": "A one cannot be reached by dividing, so the target must be a fallback",
+      "inputExample": "{\"nums\":[1,2,4]}",
+      "description": "The one blocks division-based targets and forces a different plan.",
+      "testCriteria": "The answer must match the fewest operations with a one present.",
+      "patterns": [
+        "one-blocker"
+      ]
+    },
+    {
+      "id": "str-divisor-tally",
+      "title": "Divisors bring some values together",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divisor tally",
+      "derivationTrace": "Values that divide each other can reach a shared target in one operation",
+      "inputExample": "{\"nums\":[6,4,9,12]}",
+      "description": "The main approach counts related elements for each candidate target and keeps the cheapest.",
+      "testCriteria": "The answer must match the cheapest candidate target.",
+      "patterns": [
+        "divisor-count",
+        "candidate-target"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Repeated value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Repeated values are counted together in the candidate cost",
+      "inputExample": "{\"nums\":[5,5,5,5]}",
+      "description": "Duplicates should not change the cost of an already equal array.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "duplicate-count"
+      ]
+    }
+  ]
+}

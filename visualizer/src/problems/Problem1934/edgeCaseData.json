@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1934",
+  "number": "1934",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left join with zero-event rate",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero events",
+    "Rounding",
+    "Aggregation"
+  ],
+  "cases": [
+    {
+      "id": "req-no-events",
+      "title": "A signed-up user with no events",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero events",
+      "derivationTrace": "Requirement: the rate is defined as zero when there are no confirmation events",
+      "inputExample": "{\"Signups\":[{\"user_id\":1,\"time_stamp\":\"2026-01-01 09:00:00\"}],\"Confirmations\":[]}",
+      "description": "A user who never generated an event still appears in the result with a rate of zero.",
+      "testCriteria": "The result includes the user with a zero rate, not a missing row.",
+      "patterns": [
+        "left-join",
+        "zero-default"
+      ]
+    },
+    {
+      "id": "str-unknown-user",
+      "title": "An event for a user who did not sign up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Aggregation",
+      "derivationTrace": "Strategy: the result is driven by signups, so unknown events must be ignored",
+      "inputExample": "{\"Signups\":[{\"user_id\":3,\"time_stamp\":\"2026-01-01 09:00:00\"}],\"Confirmations\":[{\"user_id\":9,\"time_stamp\":\"2026-01-01 10:00:00\",\"action\":\"confirmed\"}]}",
+      "description": "An event from a non-signup user should not create an output row.",
+      "testCriteria": "The unknown user does not appear in the result.",
+      "patterns": [
+        "left-join",
+        "filter-driver"
+      ]
+    },
+    {
+      "id": "str-rounding",
+      "title": "Rate that needs rounding to two decimals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: a fraction with a repeating decimal must round at the second place",
+      "inputExample": "{\"Signups\":[{\"user_id\":5,\"time_stamp\":\"2026-01-01 09:00:00\"}],\"Confirmations\":[{\"user_id\":5,\"time_stamp\":\"2026-01-01 09:05:00\",\"action\":\"confirmed\"},{\"user_id\":5,\"time_stamp\":\"2026-01-01 09:10:00\",\"action\":\"timeout\"},{\"user_id\":5,\"time_stamp\":\"2026-01-01 09:15:00\",\"action\":\"timeout\"}]}",
+      "description": "One confirmed out of three events gives a repeating decimal that must be rounded.",
+      "testCriteria": "The reported rate has two decimal places after rounding.",
+      "patterns": [
+        "rounding",
+        "aggregation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2434",
+  "number": "2434",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack with smallest unread letter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorted Input",
+    "Stack Hold",
+    "Repeated Letters"
+  ],
+  "cases": [
+    {
+      "id": "req-sorted",
+      "title": "Already sorted input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted Input",
+      "derivationTrace": "Requirement: when the string is nondecreasing, each character can be printed right after it is read",
+      "inputExample": "\"abc\"",
+      "description": "Each letter is no larger than every unread letter, so the stack never has to hold anything.",
+      "testCriteria": "The trace must show each character printed immediately with no held letters.",
+      "patterns": [
+        "stack-hold",
+        "smallest-unread"
+      ]
+    },
+    {
+      "id": "main-hold",
+      "title": "Reversed letters must wait",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stack Hold",
+      "derivationTrace": "Strategy: a letter stays on the stack while a smaller unread letter remains",
+      "inputExample": "\"cba\"",
+      "description": "The first letter is larger than a letter still to be read, so it cannot be printed yet.",
+      "testCriteria": "The trace must hold the first letters on the stack until the smallest unread letter is read.",
+      "patterns": [
+        "stack-hold",
+        "smallest-unread"
+      ]
+    },
+    {
+      "id": "main-repeat",
+      "title": "Repeated letters released together",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Letters",
+      "derivationTrace": "Strategy: equal letters on the stack are printed together once the smallest unread letter allows",
+      "inputExample": "\"zzaz\"",
+      "description": "Two z letters wait while a smaller a is read, then both are released after the a is printed.",
+      "testCriteria": "The trace must show the released letters in stack order and the last z printed when nothing unread remains.",
+      "patterns": [
+        "stack-hold",
+        "smallest-unread"
+      ]
+    }
+  ]
+}

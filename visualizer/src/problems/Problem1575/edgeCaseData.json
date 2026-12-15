@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1575",
+  "number": "1575",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Memoised recursion over city and fuel",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No fuel",
+    "Start is finish",
+    "Revisit",
+    "Memo"
+  ],
+  "cases": [
+    {
+      "id": "req-nofuel",
+      "title": "No fuel and different endpoints",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No fuel",
+      "derivationTrace": "Requirement: fuel may be 0",
+      "inputExample": "{\"locations\":[2,3,6],\"start\":0,\"finish\":2,\"fuel\":0}",
+      "description": "The route needs fuel to move between cities, so no route exists.",
+      "testCriteria": "The solver must return 0.",
+      "patterns": [
+        "base-case",
+        "memo-state"
+      ]
+    },
+    {
+      "id": "req-same",
+      "title": "Start and finish are the same city with no fuel",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start is finish",
+      "derivationTrace": "Requirement: a route may have zero moves",
+      "inputExample": "{\"locations\":[4,9,5],\"start\":1,\"finish\":1,\"fuel\":0}",
+      "description": "Staying put counts as one route when the start equals the finish.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-revisit",
+      "title": "Routes that revisit cities",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Revisit",
+      "derivationTrace": "Strategy: a city can be reached again with less fuel, so cache by city and remaining fuel",
+      "inputExample": "{\"locations\":[4,9,5],\"start\":0,\"finish\":0,\"fuel\":3}",
+      "description": "The same city appears with different fuel levels, so caching by both is required.",
+      "testCriteria": "The trace must show a memo hit for a repeated city and fuel pair.",
+      "patterns": [
+        "memo-state",
+        "recursive-split"
+      ]
+    },
+    {
+      "id": "str-memo",
+      "title": "Several cities at one fuel level",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Memo",
+      "derivationTrace": "Strategy: every subproblem is a city and fuel pair",
+      "inputExample": "{\"locations\":[1,5,2,8],\"start\":0,\"finish\":3,\"fuel\":4}",
+      "description": "Each city and fuel pair is computed once and then reused.",
+      "testCriteria": "The trace must show the store step for each new pair.",
+      "patterns": [
+        "memo-state"
+      ]
+    }
+  ]
+}

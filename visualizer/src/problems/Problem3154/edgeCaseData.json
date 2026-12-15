@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3154",
+  "number": "3154",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Memoised stair walk with jump and down state",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Target",
+    "Small Target",
+    "Repeated States"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Target stair zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Target",
+      "derivationTrace": "Requirement: k is at least zero, so the start stair is itself a target",
+      "inputExample": "{\"k\":0}",
+      "description": "The boundary where the walk starts on the goal, which checks the base of the recursion.",
+      "testCriteria": "The solver must handle the starting state without an extra step.",
+      "patterns": [
+        "memoisation",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-small",
+      "title": "Small target that needs a down step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small Target",
+      "derivationTrace": "Requirement: reaching a small stair may need a down move before a jump",
+      "inputExample": "{\"k\":2}",
+      "description": "Down moves cannot be repeated back to back, so the state tracks whether the last move was down.",
+      "testCriteria": "The trace should show the down-allowed flag changing and the count staying finite.",
+      "patterns": [
+        "memoisation",
+        "state-flag"
+      ]
+    },
+    {
+      "id": "main-repeat",
+      "title": "Same stair reached by different jumps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated States",
+      "derivationTrace": "Strategy: the key (stair, jump, down allowed) collides across paths, so memo reuse is the point",
+      "inputExample": "{\"k\":5}",
+      "description": "Many paths reach the same stair with the same jump size. Memoisation should collapse them.",
+      "testCriteria": "Repeated keys must hit the memo, and the total must not depend on the order of visits.",
+      "patterns": [
+        "memoisation",
+        "state-key"
+      ]
+    },
+    {
+      "id": "main-overshoot",
+      "title": "Stairs above the target cannot return",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Small Target",
+      "derivationTrace": "Strategy: above k plus one no down path leads back, so those branches add nothing",
+      "inputExample": "{\"k\":7}",
+      "description": "The walk goes past the target on purpose. The solver should prune those states rather than explore them.",
+      "testCriteria": "The trace should show pruned states beyond the reachable bound.",
+      "patterns": [
+        "pruning",
+        "state-bound"
+      ]
+    }
+  ]
+}

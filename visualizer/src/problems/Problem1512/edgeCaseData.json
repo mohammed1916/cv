@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1512",
+  "number": "1512",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count map",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pairs",
+    "Distinct values",
+    "Single element",
+    "Read before store"
+  ],
+  "cases": [
+    {
+      "id": "req-repeats",
+      "title": "Several equal values form many pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pairs",
+      "derivationTrace": "Requirement: every unordered pair of equal values with smaller index first counts once",
+      "inputExample": "[6,6,6,2,6]",
+      "description": "Four equal values give several pairs, while a different value contributes none.",
+      "testCriteria": "The solver counts each pair of equal values once, in index order.",
+      "patterns": [
+        "count-map",
+        "pair-counting"
+      ]
+    },
+    {
+      "id": "req-distinct",
+      "title": "No repeats means no pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct values",
+      "derivationTrace": "Requirement: pairs need equal values, so distinct values give zero",
+      "inputExample": "[9,8,7]",
+      "description": "Every value appears once, so no pair qualifies.",
+      "testCriteria": "The solver returns zero.",
+      "patterns": [
+        "count-map"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One element has no partner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a pair needs two different indices",
+      "inputExample": "[4]",
+      "description": "With one element there is nothing to pair.",
+      "testCriteria": "The solver returns zero without reading a second index.",
+      "patterns": [
+        "count-map",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strategy-read-before-store",
+      "title": "A value does not pair with itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Read before store",
+      "derivationTrace": "Strategy: read the count of earlier equal values before storing the current one",
+      "inputExample": "[3,3]",
+      "description": "If the value were stored first, the current index would pair with itself. Reading first prevents that.",
+      "testCriteria": "The solver counts one pair for the two equal values, not two.",
+      "patterns": [
+        "count-map",
+        "read-before-store"
+      ]
+    }
+  ]
+}

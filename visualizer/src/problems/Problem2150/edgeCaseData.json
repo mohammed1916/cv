@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2150",
+  "number": "2150",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count table then check neighbours",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Neighbours",
+    "Single",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero has no left neighbour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: values range from 0 to 40, so the check for value minus one must not fail at zero",
+      "inputExample": "[0,2,5]",
+      "description": "Zero is the lowest possible value. The neighbour lookup for minus one must be treated as absent.",
+      "testCriteria": "0 and 2 and 5 are lonely in the sense that neither has an adjacent integer present, so zero is included.",
+      "patterns": [
+        "hash-count",
+        "neighbour-check"
+      ]
+    },
+    {
+      "id": "req-dup",
+      "title": "Duplicate value is never lonely",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: a value occurring twice fails the count test even with no neighbours",
+      "inputExample": "[7,7,20]",
+      "description": "A repeated value far from others must be excluded by the count rule alone.",
+      "testCriteria": "Only the single occurrence of 20 can be lonely; both sevens are excluded.",
+      "patterns": [
+        "hash-count"
+      ]
+    },
+    {
+      "id": "main-chain",
+      "title": "A run of adjacent values hides every member",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Neighbours",
+      "derivationTrace": "Strategy: the neighbour check looks at value minus one and value plus one, so an unbroken run has no lonely member",
+      "inputExample": "[4,5,6,10]",
+      "description": "Three consecutive values cover each other. Only the isolated value can qualify.",
+      "testCriteria": "The lonely check must reject the three adjacent values and keep only the isolated one.",
+      "patterns": [
+        "neighbour-check",
+        "sorted-scan"
+      ]
+    },
+    {
+      "id": "main-single",
+      "title": "A single-element array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single",
+      "derivationTrace": "Strategy: one value has no neighbours in the table, so it is lonely by definition",
+      "inputExample": "[40]",
+      "description": "The smallest input size with the largest allowed value at the top boundary.",
+      "testCriteria": "The result must include the only value, with no neighbour lookup succeeding.",
+      "patterns": [
+        "hash-count"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3188",
+  "number": "3188",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter students with a SQL-style condition on grades and GPA",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Mandatory",
+    "Electives",
+    "GPA boundary",
+    "Grades"
+  ],
+  "cases": [
+    {
+      "id": "req-mandatory-b",
+      "title": "A mandatory B excludes the student",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mandatory",
+      "derivationTrace": "Requirement: every mandatory course of the major must be taken with an A",
+      "inputExample": "{\"students\":[[1,\"Ana\",\"CS\"]],\"courses\":[[10,\"Core\",3,\"CS\",\"yes\"]],\"enrollments\":[[1,10,\"Fall\",\"B\",3.5]]}",
+      "description": "The only mandatory course has a B, so the student is excluded whatever the GPA.",
+      "testCriteria": "The result must be empty.",
+      "patterns": [
+        "mandatory-filter",
+        "grade-filter"
+      ]
+    },
+    {
+      "id": "strat-elective-grades",
+      "title": "Electives need at least two A or B grades",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Electives",
+      "derivationTrace": "Strategy: count qualifying electives per student and require at least two",
+      "inputExample": "{\"students\":[[2,\"Ben\",\"Math\"]],\"courses\":[[20,\"Core\",3,\"Math\",\"yes\"],[21,\"Opt1\",3,\"Math\",\"no\"],[22,\"Opt2\",3,\"Math\",\"no\"]],\"enrollments\":[[2,20,\"Fall\",\"A\",4],[2,21,\"Fall\",\"B\",3],[2,22,\"Fall\",\"C\",2]]}",
+      "description": "One elective is a C, so only one elective qualifies, which tests the count threshold.",
+      "testCriteria": "The result must be empty and the solver must show the count of qualifying electives.",
+      "patterns": [
+        "elective-count",
+        "grade-filter"
+      ]
+    },
+    {
+      "id": "strat-gpa-boundary",
+      "title": "GPA exactly 2.5 is accepted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "GPA boundary",
+      "derivationTrace": "Strategy: the average must be at least 2.5, so the boundary value is included",
+      "inputExample": "{\"students\":[[3,\"Cy\",\"Art\"]],\"courses\":[[30,\"Core\",3,\"Art\",\"yes\"],[31,\"Opt1\",3,\"Art\",\"no\"],[32,\"Opt2\",3,\"Art\",\"no\"]],\"enrollments\":[[3,30,\"Fall\",\"A\",4],[3,31,\"Fall\",\"A\",2.5],[3,32,\"Fall\",\"B\",1]]}",
+      "description": "The average GPA is exactly 2.5 when computed over all courses, which tests the inclusive boundary.",
+      "testCriteria": "The solver must show the average and whether the boundary is included.",
+      "patterns": [
+        "gpa-threshold",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "req-gpa-below",
+      "title": "GPA just below 2.5 is rejected",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "GPA boundary",
+      "derivationTrace": "Requirement: an average just below 2.5 must fail the GPA rule",
+      "inputExample": "{\"students\":[[4,\"Dee\",\"Bio\"]],\"courses\":[[40,\"Core\",3,\"Bio\",\"yes\"],[41,\"Opt1\",3,\"Bio\",\"no\"],[42,\"Opt2\",3,\"Bio\",\"no\"]],\"enrollments\":[[4,40,\"Fall\",\"A\",4],[4,41,\"Fall\",\"B\",3],[4,42,\"Fall\",\"A\",0.4]]}",
+      "description": "The average is just below 2.5, so the student must be excluded even though every course rule passes.",
+      "testCriteria": "The result must be empty and the solver must show the average.",
+      "patterns": [
+        "gpa-threshold",
+        "boundary-check"
+      ]
+    }
+  ]
+}

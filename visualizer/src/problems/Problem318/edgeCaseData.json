@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem318",
+  "number": "318",
+  "approaches": [
+    { "id": "letter-bitmask-pair-check", "name": "Letter bitmasks and pair check", "isMain": true }
+  ],
+  "tags": ["No Disjoint Pair", "Repeated Letters", "Shared Letter", "Equal Length"],
+  "cases": [
+    {
+      "id": "req-no-disjoint-pair",
+      "title": "Every pair shares a letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Disjoint Pair",
+      "derivationTrace": "Requirement: no two words may be disjoint, so the answer falls back to zero",
+      "inputExample": "{\"words\": [\"ab\", \"bc\", \"ca\"]}",
+      "description": "Each pair shares one letter, so no product is available.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["pairwise-disjoint-check"]
+    },
+    {
+      "id": "req-repeated-letters",
+      "title": "Repeated letters use one bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Letters",
+      "derivationTrace": "Requirement: words can repeat a letter, and the mask stores the letter set rather than a count",
+      "inputExample": "{\"words\": [\"aaaa\", \"bb\"]}",
+      "description": "The words share no letter, and the length counts the repeats, not the distinct letters.",
+      "testCriteria": "The answer is 8, the product of the full word lengths.",
+      "patterns": ["bitmask-letter-set"]
+    },
+    {
+      "id": "strat-shared-letter-pairs",
+      "title": "A shared letter blocks only its own pairs",
+      "origin": "strategy",
+      "approach": "letter-bitmask-pair-check",
+      "tag": "Shared Letter",
+      "derivationTrace": "Strategy: the AND of two letter masks is non-zero only when the words share a letter",
+      "inputExample": "{\"words\": [\"abc\", \"abd\", \"xyz\"]}",
+      "description": "The first two words share letters and cannot pair, but each of them can pair with the third word.",
+      "testCriteria": "The answer is the product from one of the two disjoint pairs that include the third word.",
+      "patterns": ["bitmask-letter-set", "pairwise-disjoint-check"]
+    },
+    {
+      "id": "strat-equal-length-pairs",
+      "title": "Equal lengths can still produce the best pair",
+      "origin": "strategy",
+      "approach": "letter-bitmask-pair-check",
+      "tag": "Equal Length",
+      "derivationTrace": "Strategy: the pair check must compare every pair, including words of the same length",
+      "inputExample": "{\"words\": [\"qwe\", \"rty\", \"uio\", \"hjk\"]}",
+      "description": "Several words have equal length, so the best answer is not found by sorting on length alone.",
+      "testCriteria": "The answer is the product of lengths of a disjoint pair, and every pair is checked.",
+      "patterns": ["pairwise-disjoint-check", "bitmask-letter-set"]
+    }
+  ]
+}

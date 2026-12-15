@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3052",
+  "number": "3052",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group then greedy pack",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Capacity",
+    "Grouping",
+    "Ties",
+    "Priority"
+  ],
+  "cases": [
+    {
+      "id": "req-too-large",
+      "title": "Nothing fits the capacity",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Capacity",
+      "derivationTrace": "Requirement: a set can be packed only when its total footprint fits the remaining capacity",
+      "inputExample": "{\"capacity\":3,\"inventory\":[{\"item_id\":1,\"item_type\":\"prime\",\"item_category\":\"Lamp\",\"square_footage\":5}]}",
+      "description": "The only set is larger than the total capacity.",
+      "testCriteria": "The solver must pack nothing and report a zero total.",
+      "patterns": [
+        "capacity-check",
+        "empty-selection"
+      ]
+    },
+    {
+      "id": "req-split-by-type",
+      "title": "Same category in both types",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Grouping",
+      "derivationTrace": "Requirement: sets are keyed by category and type together",
+      "inputExample": "{\"capacity\":20,\"inventory\":[{\"item_id\":1,\"item_type\":\"prime\",\"item_category\":\"Desk\",\"square_footage\":4},{\"item_id\":2,\"item_type\":\"non_prime\",\"item_category\":\"Desk\",\"square_footage\":6},{\"item_id\":3,\"item_type\":\"prime\",\"item_category\":\"Desk\",\"square_footage\":4}]}",
+      "description": "The same category appears under both types, so it forms two separate sets.",
+      "testCriteria": "The grouping must keep the prime and non-prime footprints apart.",
+      "patterns": [
+        "group-by-key",
+        "composite-key"
+      ]
+    },
+    {
+      "id": "strat-tie-footprint",
+      "title": "Equal footprints are ordered by name",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: sorting by footprint then category name makes the greedy order deterministic",
+      "inputExample": "{\"capacity\":10,\"inventory\":[{\"item_id\":1,\"item_type\":\"prime\",\"item_category\":\"Bell\",\"square_footage\":5},{\"item_id\":2,\"item_type\":\"prime\",\"item_category\":\"Anchor\",\"square_footage\":5},{\"item_id\":3,\"item_type\":\"prime\",\"item_category\":\"Cable\",\"square_footage\":5}]}",
+      "description": "Three sets have the same footprint, so only the tie-break decides which two are packed.",
+      "testCriteria": "The trace must show the name order used for the tie and the sets packed in that order.",
+      "patterns": [
+        "greedy-choice",
+        "tie-break-ordering"
+      ]
+    },
+    {
+      "id": "strat-priority-prime",
+      "title": "Prime sets go first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Priority",
+      "derivationTrace": "Strategy: prime sets are packed before non-prime sets, even if a non-prime set is smaller",
+      "inputExample": "{\"capacity\":8,\"inventory\":[{\"item_id\":1,\"item_type\":\"prime\",\"item_category\":\"Rug\",\"square_footage\":6},{\"item_id\":2,\"item_type\":\"non_prime\",\"item_category\":\"Vase\",\"square_footage\":2}]}",
+      "description": "The prime set uses most of the capacity, which leaves less room for the smaller non-prime set.",
+      "testCriteria": "The trace must show the prime set packed first and the rule that decides the non-prime remainder.",
+      "patterns": [
+        "greedy-choice",
+        "two-phase-selection"
+      ]
+    }
+  ]
+}

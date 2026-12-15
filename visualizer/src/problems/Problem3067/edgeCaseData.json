@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3067",
+  "number": "3067",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DFS per root",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two nodes",
+    "Unit speed",
+    "Branching",
+    "Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-two-nodes",
+      "title": "Smallest tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two nodes",
+      "derivationTrace": "Requirement: one edge gives two servers and one path",
+      "inputExample": "{\"edges\":[[0,1,2]],\"signalSpeed\":2}",
+      "description": "The smallest legal tree.",
+      "testCriteria": "The solver must show each root with its single path and the resulting pair counts.",
+      "patterns": [
+        "tree-dfs",
+        "minimal-input"
+      ]
+    },
+    {
+      "id": "req-unit-speed",
+      "title": "Signal speed of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unit speed",
+      "derivationTrace": "Requirement: a speed of one divides every path weight",
+      "inputExample": "{\"edges\":[[0,1,3],[1,2,5]],\"signalSpeed\":1}",
+      "description": "Every weight is divisible by the speed.",
+      "testCriteria": "Every path must count as divisible; the trace must show that.",
+      "patterns": [
+        "divisibility-check",
+        "tree-dfs"
+      ]
+    },
+    {
+      "id": "strat-branching-root",
+      "title": "Star around one server",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Branching",
+      "derivationTrace": "Strategy: a DFS from each root splits the tree into branches that must be combined",
+      "inputExample": "{\"edges\":[[0,1,2],[0,2,4],[0,3,3]],\"signalSpeed\":2}",
+      "description": "The central server has three branches with mixed divisibility.",
+      "testCriteria": "The trace must show the branch counts for the central root and the pairs formed across branches.",
+      "patterns": [
+        "tree-dfs",
+        "branch-combination"
+      ]
+    },
+    {
+      "id": "strat-long-chain",
+      "title": "Path with no divisible sums",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: along a chain, each path weight must be checked separately",
+      "inputExample": "{\"edges\":[[0,1,1],[1,2,1],[2,3,1],[3,4,1]],\"signalSpeed\":3}",
+      "description": "Weights are small and the speed is larger than most sums.",
+      "testCriteria": "The trace must show the path sums tested against the speed for each root.",
+      "patterns": [
+        "tree-dfs",
+        "path-sum"
+      ]
+    }
+  ]
+}

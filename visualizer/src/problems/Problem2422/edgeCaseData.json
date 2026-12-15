@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2422",
+  "number": "2422",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers merging the smaller end group",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Palindrome",
+    "Single Element",
+    "Unequal Ends",
+    "Chain Merge"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element-array",
+      "title": "A single element is a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: one element is already a palindrome, so no merge is needed",
+      "inputExample": "[7]",
+      "description": "Both pointers meet at the same element.",
+      "testCriteria": "The answer must be zero operations.",
+      "patterns": [
+        "two-pointers",
+        "no-op"
+      ]
+    },
+    {
+      "id": "str-already-palindrome",
+      "title": "An array that already mirrors itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Palindrome",
+      "derivationTrace": "Strategy: equal end groups move inward without any merge",
+      "inputExample": "[1,2,1]",
+      "description": "The outer values match, and so do the inner ones.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "two-pointers",
+        "matching-ends"
+      ]
+    },
+    {
+      "id": "str-unequal-ends",
+      "title": "Ends differ by a single merge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unequal Ends",
+      "derivationTrace": "Strategy: the smaller end group absorbs its neighbour until the sums match",
+      "inputExample": "[1,3]",
+      "description": "The left end is smaller, so one merge makes the two ends equal.",
+      "testCriteria": "The solver must count the merge needed to equalise the ends.",
+      "patterns": [
+        "two-pointers",
+        "merge-smaller-end"
+      ]
+    },
+    {
+      "id": "str-chain-merge",
+      "title": "Repeated merges along a chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain Merge",
+      "derivationTrace": "Strategy: after one merge the new end group may still be smaller, so several merges can be needed",
+      "inputExample": "[5,1,4,2]",
+      "description": "The ends need several rounds of absorption before the sums match.",
+      "testCriteria": "The solver must count every merge needed, not stop after the first.",
+      "patterns": [
+        "two-pointers",
+        "merge-smaller-end",
+        "running-sum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1540",
+  "number": "1540",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count shift amounts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shifts",
+    "Budget",
+    "Length",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-unequal-length",
+      "title": "Different lengths cannot match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the strings must have equal lengths",
+      "inputExample": "{\"s\":\"abc\",\"t\":\"abcd\",\"k\":10}",
+      "description": "Each character of s is changed in place, so the lengths must match before any budget is checked.",
+      "testCriteria": "The answer should be false.",
+      "patterns": [
+        "length-check"
+      ]
+    },
+    {
+      "id": "req-zero-budget-equal",
+      "title": "Zero moves for equal strings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: k can be zero",
+      "inputExample": "{\"s\":\"same\",\"t\":\"same\",\"k\":0}",
+      "description": "No shift is needed when each character already matches, so a zero budget is enough.",
+      "testCriteria": "The answer should be true with no shifts counted.",
+      "patterns": [
+        "shift-budget"
+      ]
+    },
+    {
+      "id": "strat-wrap-around",
+      "title": "Wrapping from z to a",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shifts",
+      "derivationTrace": "Strategy: shift amount is the distance modulo 26",
+      "inputExample": "{\"s\":\"z\",\"t\":\"a\",\"k\":1}",
+      "description": "The shift from z to a is one step forward through the alphabet, so the wrap is cheap.",
+      "testCriteria": "The visual should show a shift of one that wraps past z.",
+      "patterns": [
+        "shift-amount",
+        "modular-shift"
+      ]
+    },
+    {
+      "id": "strat-repeat-shift-collision",
+      "title": "The same shift cannot be reused",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: each shift amount is used at most once",
+      "inputExample": "{\"s\":\"aa\",\"t\":\"bb\",\"k\":26}",
+      "description": "Both characters need a shift of one, but each shift amount can be used once; the second needs one plus 26.",
+      "testCriteria": "The answer should be false at k equal to 26 and the visual should show the second shift as 27.",
+      "patterns": [
+        "shift-collision",
+        "shift-budget"
+      ]
+    },
+    {
+      "id": "strat-no-shift",
+      "title": "Matching characters need no shift",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Budget",
+      "derivationTrace": "Strategy: skip matching positions",
+      "inputExample": "{\"s\":\"ab\",\"t\":\"ab\",\"k\":0}",
+      "description": "Characters that already match do not use a shift amount.",
+      "testCriteria": "The answer should be true and no shift should appear in the visual.",
+      "patterns": [
+        "shift-budget"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1642",
+  "number": "1642",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Min-heap of ladder-using rises",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Climb",
+    "No Resources",
+    "Ladder Choice",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-no-climb",
+      "title": "Single building",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Climb",
+      "derivationTrace": "Requirement: one building needs no movement",
+      "inputExample": "{\"heights\":[5],\"bricks\":0,\"ladders\":0}",
+      "description": "There is no next building to reach.",
+      "testCriteria": "The furthest reachable index is the first building.",
+      "patterns": [
+        "trivial-base"
+      ]
+    },
+    {
+      "id": "req-no-resources",
+      "title": "Climb with no resources",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Resources",
+      "derivationTrace": "Requirement: a rise needs bricks or a ladder, and with none the climb stops early",
+      "inputExample": "{\"heights\":[2,4,1],\"bricks\":0,\"ladders\":0}",
+      "description": "The first rise from two to four cannot be paid.",
+      "testCriteria": "The climb stops at the first building.",
+      "patterns": [
+        "greedy-choice",
+        "early-stop"
+      ]
+    },
+    {
+      "id": "str-ladder-swap",
+      "title": "Later bigger rise takes the ladder",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ladder Choice",
+      "derivationTrace": "Strategy: the ladder goes to the largest rise so far, so an earlier smaller rise may be paid with bricks instead",
+      "inputExample": "{\"heights\":[1,6,2,9,3],\"bricks\":3,\"ladders\":1}",
+      "description": "The rises of five and seven compete for one ladder.",
+      "testCriteria": "The heap must move the ladder to the bigger later rise when that helps.",
+      "patterns": [
+        "heap-two-halves",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-ties",
+      "title": "Flat ground with equal heights",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: flat moves cost nothing, so no resource is spent on equal heights",
+      "inputExample": "{\"heights\":[3,3,3,3],\"bricks\":0,\"ladders\":0}",
+      "description": "Every move is flat, so the heap stays empty.",
+      "testCriteria": "The last building is reachable.",
+      "patterns": [
+        "heap-two-halves",
+        "zero-cost-moves"
+      ]
+    }
+  ]
+}

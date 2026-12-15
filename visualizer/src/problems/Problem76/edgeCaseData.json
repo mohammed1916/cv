@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem76",
+  "number": "76",
+  "approaches": [
+    { "id": "main", "name": "Sliding window with requirement count", "isMain": true }
+  ],
+  "tags": ["Impossible", "Repeats", "Exact cover", "Shrink"],
+  "cases": [
+    {
+      "id": "req-impossible",
+      "title": "Requirement cannot be covered",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: t can need a letter that s does not contain",
+      "inputExample": "{\"s\":\"ab\",\"t\":\"abc\"}",
+      "description": "The window never meets every requirement, so the answer is the empty string.",
+      "testCriteria": "Returns the empty string.",
+      "patterns": ["sliding-window", "no-valid-window"]
+    },
+    {
+      "id": "req-repeats",
+      "title": "Repeated letters in the requirement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: t can ask for the same letter more than once",
+      "inputExample": "{\"s\":\"xxyzzyx\",\"t\":\"zz\"}",
+      "description": "A single z is not enough, so the window must collect two copies before it counts as valid.",
+      "testCriteria": "The returned window contains at least two z characters.",
+      "patterns": ["sliding-window", "frequency-requirement"]
+    },
+    {
+      "id": "req-exact-cover",
+      "title": "Whole string is the answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact cover",
+      "derivationTrace": "Requirement: s and t can be equal",
+      "inputExample": "{\"s\":\"hello\",\"t\":\"hello\"}",
+      "description": "The only covering window is the entire string, so shrinking must stop at the first character.",
+      "testCriteria": "Returns s itself.",
+      "patterns": ["sliding-window", "full-window"]
+    },
+    {
+      "id": "strat-shrink-keeps-cover",
+      "title": "Shrink while still covering",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shrink",
+      "derivationTrace": "Strategy: after a window covers t, drop left characters while it still covers t",
+      "inputExample": "{\"s\":\"qabcqbca\",\"t\":\"abc\"}",
+      "description": "Extra characters at the left can be dropped while every requirement stays met, and the shortest window is recorded at each valid point.",
+      "testCriteria": "The returned window is the shortest one that still covers t.",
+      "patterns": ["sliding-window", "shrink-while-valid"]
+    }
+  ]
+}

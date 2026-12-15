@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3438",
+  "number": "3438",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit count then scan pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal digits",
+    "First valid",
+    "Count too high",
+    "Digit zero"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Only one digit repeated",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal digits",
+      "derivationTrace": "Requirement: the pair must use two different digits",
+      "inputExample": "{\"s\":\"11\"}",
+      "description": "The only adjacent pair repeats one digit, so no pair can qualify.",
+      "testCriteria": "The visual must show the equal-digit pair being rejected and an empty answer.",
+      "patterns": [
+        "digit-count",
+        "adjacent-pair"
+      ]
+    },
+    {
+      "id": "req-first",
+      "title": "First valid pair wins",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First valid",
+      "derivationTrace": "Requirement: return the first qualifying adjacent pair in string order",
+      "inputExample": "{\"s\":\"1223\"}",
+      "description": "The 1 and 2 form a valid pair before any later pair is checked.",
+      "testCriteria": "The visual must stop at the first qualifying pair.",
+      "patterns": [
+        "digit-count",
+        "adjacent-pair"
+      ]
+    },
+    {
+      "id": "strat-count-high",
+      "title": "A digit appears too often",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Count too high",
+      "derivationTrace": "Strategy: a digit that appears more or fewer times than its value disqualifies every pair using it",
+      "inputExample": "{\"s\":\"2233\"}",
+      "description": "Both 2 and 3 appear twice, so neither can use its own count. Every pair fails for that reason.",
+      "testCriteria": "The visual must show each digit count against its value.",
+      "patterns": [
+        "digit-count",
+        "adjacent-pair"
+      ]
+    },
+    {
+      "id": "strat-zero",
+      "title": "Zero digit needs zero copies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit zero",
+      "derivationTrace": "Strategy: the digit 0 must appear exactly zero times to be used in a pair",
+      "inputExample": "{\"s\":\"0100\"}",
+      "description": "The 0 appears three times, so any pair containing it fails. The visual must show why the zero is excluded.",
+      "testCriteria": "The visual must show the zero count and reject every pair that uses it.",
+      "patterns": [
+        "digit-count",
+        "adjacent-pair"
+      ]
+    }
+  ]
+}

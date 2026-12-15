@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1843",
+  "number": "1843",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monthly credits over limit then consecutive join",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact Limit",
+    "Debit Ignored",
+    "Consecutive Months",
+    "Year Boundary",
+    "No Activity"
+  ],
+  "cases": [
+    {
+      "id": "req-exact-limit",
+      "title": "Limit is strict",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Limit",
+      "derivationTrace": "Requirement: a month exactly at the limit is not over it",
+      "inputExample": "{\"Accounts\":[{\"account_id\":1,\"max_income\":100}],\"Transactions\":[{\"transaction_id\":1,\"account_id\":1,\"type\":\"Creditor\",\"amount\":100,\"day\":\"2026-01-10\"},{\"transaction_id\":2,\"account_id\":1,\"type\":\"Creditor\",\"amount\":100,\"day\":\"2026-02-10\"}]}",
+      "description": "Both months sit exactly on the limit, so neither counts as over it.",
+      "testCriteria": "Account 1 is not flagged.",
+      "patterns": [
+        "strict-threshold",
+        "monthly-sum"
+      ]
+    },
+    {
+      "id": "req-debit-ignored",
+      "title": "Debits do not count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Debit Ignored",
+      "derivationTrace": "Requirement: only creditor rows add to the monthly total",
+      "inputExample": "{\"Accounts\":[{\"account_id\":2,\"max_income\":50}],\"Transactions\":[{\"transaction_id\":3,\"account_id\":2,\"type\":\"Debitor\",\"amount\":500,\"day\":\"2026-01-05\"},{\"transaction_id\":4,\"account_id\":2,\"type\":\"Debitor\",\"amount\":500,\"day\":\"2026-02-05\"}]}",
+      "description": "Large debits would exceed the limit if counted, but the type filter removes them.",
+      "testCriteria": "Account 2 is not flagged.",
+      "patterns": [
+        "type-filter",
+        "monthly-sum"
+      ]
+    },
+    {
+      "id": "main-consecutive",
+      "title": "Gap month breaks the run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Consecutive Months",
+      "derivationTrace": "Strategy: a flag needs over-limit months that are adjacent, so a gap month removes the match",
+      "inputExample": "{\"Accounts\":[{\"account_id\":3,\"max_income\":50},{\"account_id\":4,\"max_income\":50}],\"Transactions\":[{\"transaction_id\":5,\"account_id\":3,\"type\":\"Creditor\",\"amount\":60,\"day\":\"2026-01-10\"},{\"transaction_id\":6,\"account_id\":3,\"type\":\"Creditor\",\"amount\":70,\"day\":\"2026-03-05\"},{\"transaction_id\":7,\"account_id\":4,\"type\":\"Creditor\",\"amount\":60,\"day\":\"2026-01-10\"},{\"transaction_id\":8,\"account_id\":4,\"type\":\"Creditor\",\"amount\":55,\"day\":\"2026-02-14\"}]}",
+      "description": "Account 3 is over in January and March, with February between them. Account 4 is over in January and February.",
+      "testCriteria": "Account 4 is flagged and account 3 is not.",
+      "patterns": [
+        "consecutive-join",
+        "month-successor"
+      ]
+    },
+    {
+      "id": "req-year-boundary",
+      "title": "December to January",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Year Boundary",
+      "derivationTrace": "Requirement: consecutive months can cross the year end",
+      "inputExample": "{\"Accounts\":[{\"account_id\":5,\"max_income\":40}],\"Transactions\":[{\"transaction_id\":9,\"account_id\":5,\"type\":\"Creditor\",\"amount\":50,\"day\":\"2026-12-20\"},{\"transaction_id\":10,\"account_id\":5,\"type\":\"Creditor\",\"amount\":45,\"day\":\"2027-01-03\"}]}",
+      "description": "The two over-limit months are December 2026 and January 2027, which are consecutive.",
+      "testCriteria": "Account 5 is flagged.",
+      "patterns": [
+        "month-successor",
+        "year-boundary"
+      ]
+    },
+    {
+      "id": "req-no-activity",
+      "title": "Account with no transactions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Activity",
+      "derivationTrace": "Requirement: an account can have no transaction rows",
+      "inputExample": "{\"Accounts\":[{\"account_id\":6,\"max_income\":10}],\"Transactions\":[]}",
+      "description": "Without credits there are no monthly totals to compare.",
+      "testCriteria": "Account 6 is not flagged.",
+      "patterns": [
+        "left-absence",
+        "empty-group"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem992",
+  "number": "992",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "At most k minus at most k - 1",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Too Few Values",
+    "Subtract Step",
+    "Limit One",
+    "All Distinct"
+  ],
+  "cases": [
+    {
+      "id": "req-too-few",
+      "title": "Fewer distinct values than k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too Few Values",
+      "derivationTrace": "Requirement: the array may use fewer distinct values than k, which leaves no valid subarray",
+      "inputExample": "{\"nums\":[4,4,4],\"k\":2}",
+      "description": "Every window holds only one distinct value, so it never reaches the count k.",
+      "testCriteria": "The answer must be 0 because no subarray has exactly two distinct values.",
+      "patterns": [
+        "sliding-window",
+        "at-most-difference"
+      ]
+    },
+    {
+      "id": "strat-subtract-step",
+      "title": "The subtraction removes windows that are too small",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subtract Step",
+      "derivationTrace": "Strategy: exactly k equals at most k minus at most k - 1, so the second count removes the subarrays with too few values",
+      "inputExample": "{\"nums\":[6,6,2,6,2,6],\"k\":2}",
+      "description": "The repeated value 6 makes many windows that look valid under the at-most count but do not meet the exact count.",
+      "testCriteria": "The answer must come from the difference of two window counts, and it must match a direct count of exact-k subarrays.",
+      "patterns": [
+        "sliding-window",
+        "at-most-difference"
+      ]
+    },
+    {
+      "id": "req-limit-one",
+      "title": "k equals one, with equal runs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit One",
+      "derivationTrace": "Requirement: k can be 1, so every subarray must contain only one value",
+      "inputExample": "{\"nums\":[1,1,2,1],\"k\":1}",
+      "description": "With k = 1, valid subarrays lie inside runs of equal values, so the second count is the at-most-zero case.",
+      "testCriteria": "The answer must equal the sum over each run of equal values of its length times its length plus one, divided by two.",
+      "patterns": [
+        "sliding-window",
+        "at-most-difference"
+      ]
+    },
+    {
+      "id": "req-all-distinct",
+      "title": "All values distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Distinct",
+      "derivationTrace": "Requirement: values may all be different, so each window grows without repeats",
+      "inputExample": "{\"nums\":[1,2,3,4,5,6],\"k\":3}",
+      "description": "Every subarray with length three or more and no repeats counts exactly once, so the count follows the window size.",
+      "testCriteria": "The answer must count each distinct-value window once, with no duplicates from overlapping windows.",
+      "patterns": [
+        "sliding-window",
+        "distinct-count"
+      ]
+    }
+  ]
+}

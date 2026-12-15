@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2877",
+  "number": "2877",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Build DataFrame from rows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum size",
+    "Row order",
+    "Duplicate ids"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "A table with one row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: one to ten rows are allowed; one row is the smallest",
+      "inputExample": "{\"data\":[[7,40]]}",
+      "description": "A single student with a single age.",
+      "testCriteria": "The table must keep one row with the two named columns.",
+      "patterns": [
+        "dataframe-build",
+        "row-count"
+      ]
+    },
+    {
+      "id": "strat-row-order",
+      "title": "Rows keep their input order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Row order",
+      "derivationTrace": "Strategy: the rows are added in the same order as the input list",
+      "inputExample": "{\"data\":[[3,22],[1,22],[2,19]]}",
+      "description": "Equal ages appear in an order that differs from the id order.",
+      "testCriteria": "The table must keep the given row order.",
+      "patterns": [
+        "dataframe-build",
+        "row-order"
+      ]
+    },
+    {
+      "id": "strat-duplicate-ids",
+      "title": "Repeated identifiers are kept",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate ids",
+      "derivationTrace": "Strategy: the constructor does not deduplicate rows",
+      "inputExample": "{\"data\":[[5,30],[5,30]]}",
+      "description": "The same record appears twice, and both are kept.",
+      "testCriteria": "The output must have two rows.",
+      "patterns": [
+        "dataframe-build",
+        "duplicates"
+      ]
+    }
+  ]
+}

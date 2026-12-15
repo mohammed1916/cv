@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2134",
+  "number": "2134",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Circular window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All ones",
+    "Wrap around",
+    "Single block"
+  ],
+  "cases": [
+    {
+      "id": "req-all-same",
+      "title": "All ones or all zeros need no swaps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single block",
+      "derivationTrace": "Requirement: a block of length equal to the count of ones must already be formed",
+      "inputExample": "[1,1,1]",
+      "description": "When there are no zeros or no ones, the required block length is trivially satisfied.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "circular-window"
+      ]
+    },
+    {
+      "id": "req-wrap",
+      "title": "The best block wraps from the end to the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap around",
+      "derivationTrace": "Requirement: the array is circular, so a block may cross the boundary",
+      "inputExample": "[1,0,0,1,1]",
+      "description": "The ones at the two ends belong to one circular group and should not be counted as separate.",
+      "testCriteria": "Output is the minimum swaps using a window that wraps past index n minus one.",
+      "patterns": [
+        "circular-window",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "str-slide",
+      "title": "Window length is the count of ones, not a fixed size",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap around",
+      "derivationTrace": "Strategy: the target window length depends on the input, so each slide uses that length",
+      "inputExample": "[0,1,0,1,0,1,0]",
+      "description": "Changing the number of ones changes the window, which tests the window size derivation.",
+      "testCriteria": "Output equals the number of zeros inside the best window.",
+      "patterns": [
+        "sliding-window"
+      ]
+    }
+  ]
+}

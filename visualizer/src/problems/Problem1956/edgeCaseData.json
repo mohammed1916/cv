@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1956",
+  "number": "1956",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search the day with cell coverage",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single point",
+    "All variants",
+    "Opposing sides",
+    "Cluster"
+  ],
+  "cases": [
+    {
+      "id": "req-single-point",
+      "title": "One variant needs no coverage",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single point",
+      "derivationTrace": "Requirement: with k equal to one, the day is the time to reach the single cell that matters",
+      "inputExample": "{\"points\":[[0,0]],\"k\":1}",
+      "description": "Only one diamond exists, so the day is the first day it covers any cell.",
+      "testCriteria": "Solver must return the minimum day for one diamond.",
+      "patterns": [
+        "binary-search-answer",
+        "diamond-coverage"
+      ]
+    },
+    {
+      "id": "req-all-variants",
+      "title": "k equals the number of variants",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All variants",
+      "derivationTrace": "Requirement: every variant must reach the same cell, which forces the spread to meet",
+      "inputExample": "{\"points\":[[0,0],[3,0],[0,4]],\"k\":3}",
+      "description": "Three variants must all overlap in one cell.",
+      "testCriteria": "Solver must require every diamond to cover that cell.",
+      "patterns": [
+        "binary-search-answer",
+        "diamond-coverage"
+      ]
+    },
+    {
+      "id": "strat-opposing-sides",
+      "title": "Variants on opposite sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Opposing sides",
+      "derivationTrace": "Strategy: the coverage check has to test cells between opposing diamonds, not only near one point",
+      "inputExample": "{\"points\":[[-5,0],[5,0],[0,5]],\"k\":2}",
+      "description": "Two variants sit on opposite sides of the origin, so the meeting cell is in the middle.",
+      "testCriteria": "Solver must find the cell between them.",
+      "patterns": [
+        "binary-search-answer",
+        "grid-enumeration"
+      ]
+    },
+    {
+      "id": "strat-cluster",
+      "title": "Nearby variants form a cluster",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cluster",
+      "derivationTrace": "Strategy: a tight cluster of variants should be checked by counting diamonds per cell, not per pair",
+      "inputExample": "{\"points\":[[1,1],[1,2],[2,1],[-2,-2]],\"k\":3}",
+      "description": "Three variants are close together and one is far away, so only three need to meet.",
+      "testCriteria": "Solver must choose the three close variants.",
+      "patterns": [
+        "binary-search-answer",
+        "grid-enumeration"
+      ]
+    }
+  ]
+}

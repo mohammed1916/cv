@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem502",
+  "number": "502",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Capital-sorted greedy pool",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Greedy",
+    "Capital gate",
+    "Pool order"
+  ],
+  "cases": [
+    {
+      "id": "req-none-affordable",
+      "title": "No project is affordable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Capital gate",
+      "derivationTrace": "Requirement: a project needs capital at or below the current amount",
+      "inputExample": "{\"k\":2,\"w\":0,\"profits\":[1,2],\"capital\":[1,1]}",
+      "description": "With no starting capital, no project can be admitted, so nothing can be picked.",
+      "testCriteria": "The final capital is zero.",
+      "patterns": [
+        "greedy-choice",
+        "capital-gate"
+      ]
+    },
+    {
+      "id": "req-zero-rounds",
+      "title": "Zero rounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Greedy",
+      "derivationTrace": "Requirement: the number of projects can be zero",
+      "inputExample": "{\"k\":0,\"w\":5,\"profits\":[1],\"capital\":[0]}",
+      "description": "With no rounds, the starting capital is returned unchanged.",
+      "testCriteria": "The result is five.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-capital-unlocks",
+      "title": "Capital unlocks a bigger profit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pool order",
+      "derivationTrace": "Strategy: each round admits projects that became affordable, then takes the largest profit in the pool",
+      "inputExample": "{\"k\":2,\"w\":0,\"profits\":[1,2,3],\"capital\":[0,1,1]}",
+      "description": "The first round can only take the project with no capital need, and the second round unlocks the two larger profits.",
+      "testCriteria": "The capital is one after round one and four after round two, so the answer is four.",
+      "patterns": [
+        "greedy-choice",
+        "pool-max",
+        "capital-gate"
+      ]
+    },
+    {
+      "id": "req-equal-profits",
+      "title": "Equal profits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pool order",
+      "derivationTrace": "Requirement: equal profits can be taken in any order without changing the result",
+      "inputExample": "{\"k\":1,\"w\":0,\"profits\":[5,5],\"capital\":[0,0]}",
+      "description": "Both projects give the same profit, so either pick gives the same total.",
+      "testCriteria": "The result is five.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    }
+  ]
+}

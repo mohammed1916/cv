@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2633",
+  "number": "2633",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive walk that writes each value as text",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Nesting",
+    "Empty",
+    "Strings",
+    "Leaves",
+    "Key order"
+  ],
+  "cases": [
+    {
+      "id": "req-nesting",
+      "title": "Mixed nesting up to three levels",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nesting",
+      "derivationTrace": "Requirement: arrays and objects can nest, and the walk must handle each level",
+      "inputExample": "{\"value\":{\"a\":[1,\"b c\",null],\"bc\":[true,false]}}",
+      "description": "An object holding an array with mixed leaves and a second array of booleans.",
+      "testCriteria": "Each nested container must be entered and closed in order, and each leaf written in the right form.",
+      "patterns": [
+        "recursive-walk",
+        "nested-containers"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty containers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: an empty array and an empty object each write as a pair of brackets or braces",
+      "inputExample": "{\"value\":[[],{}]}",
+      "description": "Containers with nothing inside.",
+      "testCriteria": "The text must show empty brackets and empty braces with no stray commas.",
+      "patterns": [
+        "empty-containers"
+      ]
+    },
+    {
+      "id": "req-strings",
+      "title": "Strings get quotes but no escaping",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Strings",
+      "derivationTrace": "Requirement: strings are wrapped in quotes as they are",
+      "inputExample": "{\"value\":\"two words\"}",
+      "description": "A single string with a space in it at the top level.",
+      "testCriteria": "The output must keep the space and wrap the text in quotes.",
+      "patterns": [
+        "string-quoting"
+      ]
+    },
+    {
+      "id": "strategy-leaves",
+      "title": "Leaf values use the plain text form",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leaves",
+      "derivationTrace": "Strategy: numbers, booleans and null are written with their plain string form",
+      "inputExample": "{\"value\":[null,true,false,0]}",
+      "description": "Each leaf type appears once in one array, so every branch of the leaf rule is exercised.",
+      "testCriteria": "Each leaf must be written in its JSON spelling, and the trace must show the leaf phase for each one.",
+      "patterns": [
+        "leaf-text",
+        "type-dispatch"
+      ]
+    },
+    {
+      "id": "strategy-key-order",
+      "title": "Keys keep their insertion order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Key order",
+      "derivationTrace": "Strategy: keys are read with the object key listing, so the written order follows insertion order",
+      "inputExample": "{\"value\":{\"b\":1,\"a\":2}}",
+      "description": "Two keys inserted in reverse alphabetical order.",
+      "testCriteria": "The output must keep the key order from the input, not sort it.",
+      "patterns": [
+        "object-key-order"
+      ]
+    }
+  ]
+}

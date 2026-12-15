@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1087",
+  "number": "1087",
+  "approaches": [
+    { "id": "main", "name": "Backtracking over brace groups", "isMain": true }
+  ],
+  "tags": ["No braces", "Duplicates", "Sorting"],
+  "cases": [
+    {
+      "id": "req-no-braces",
+      "title": "A string with no braces",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No braces",
+      "derivationTrace": "Requirement: a plain string is its own only expansion",
+      "inputExample": "model",
+      "description": "Every position is a single letter, so the walk produces one result.",
+      "testCriteria": "The result is the input string as the only expansion.",
+      "patterns": ["backtracking", "cartesian-choices"]
+    },
+    {
+      "id": "strat-duplicate-options",
+      "title": "A group with repeated letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: a repeated option inside a group must not produce duplicate expansions",
+      "inputExample": "{a,a,b}c",
+      "description": "The first group lists a twice. The expansions must not repeat ac.",
+      "testCriteria": "Each expansion appears once in the output.",
+      "patterns": ["backtracking", "dedupe-results"]
+    },
+    {
+      "id": "req-sorted-output",
+      "title": "Groups listed out of alphabetical order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorting",
+      "derivationTrace": "Requirement: the answer must be sorted, even when the groups are written in reverse order",
+      "inputExample": "{z,y}a{c,b}",
+      "description": "The groups list letters in descending order, but the answer must be ascending.",
+      "testCriteria": "The output is in ascending lexicographic order.",
+      "patterns": ["backtracking", "sort-output"]
+    }
+  ]
+}

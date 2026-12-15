@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2585",
+  "number": "2585",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Add one question type at a time",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single type",
+    "Copies limit",
+    "Exact target",
+    "Large target"
+  ],
+  "cases": [
+    {
+      "id": "req-single-type",
+      "title": "One type with copies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single type",
+      "derivationTrace": "Requirement: One type with copies",
+      "inputExample": "{\"target\":3,\"types\":[[2,1]]}",
+      "description": "Only one type exists, so the only reachable totals are multiples of its marks up to the copy limit.",
+      "testCriteria": "The count must reflect only the copies available.",
+      "patterns": [
+        "bounded-knapsack"
+      ]
+    },
+    {
+      "id": "req-copies-limit",
+      "title": "The copy limit stops extra choices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Copies limit",
+      "derivationTrace": "Requirement: The copy limit stops extra choices",
+      "inputExample": "{\"target\":5,\"types\":[[1,2],[1,5]]}",
+      "description": "Each type can be used only once here, so the target must be reached with those single copies.",
+      "testCriteria": "The count must not reuse a question beyond its copy limit.",
+      "patterns": [
+        "bounded-knapsack",
+        "copy-limit"
+      ]
+    },
+    {
+      "id": "strat-exact-target",
+      "title": "A target hit only by a mix of types",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact target",
+      "derivationTrace": "Strategy: A target hit only by a mix of types",
+      "inputExample": "{\"target\":10,\"types\":[[3,2],[2,3],[1,5]]}",
+      "description": "The target can be reached only by combining types, so the knapsack must add each type in turn.",
+      "testCriteria": "The solver must count combinations that mix types, not just one type at a time.",
+      "patterns": [
+        "bounded-knapsack",
+        "dynamic-programming"
+      ]
+    },
+    {
+      "id": "strat-large-target",
+      "title": "The largest target with four types",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large target",
+      "derivationTrace": "Strategy: The largest target with four types",
+      "inputExample": "{\"target\":30,\"types\":[[8,1],[8,3],[8,6],[8,12]]}",
+      "description": "The largest target and the most types show whether the bounded knapsack stays within the limits.",
+      "testCriteria": "The result must be computed by the type-by-type DP, not by enumerating combinations.",
+      "patterns": [
+        "bounded-knapsack",
+        "dynamic-programming"
+      ]
+    }
+  ]
+}

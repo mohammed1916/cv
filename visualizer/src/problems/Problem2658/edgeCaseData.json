@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2658",
+  "number": "2658",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Flood fill each water patch",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All land",
+    "Single cell",
+    "Separate patches",
+    "Full water"
+  ],
+  "cases": [
+    {
+      "id": "req-all-land",
+      "title": "Grid with no water",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All land",
+      "derivationTrace": "Requirement: a grid of zeros has no water to start from",
+      "inputExample": "{\"grid\":[[0,0],[0,0]]}",
+      "description": "The search has no start cell, so the answer is the empty best.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "flood-fill",
+        "no-start"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single water cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: one cell is the smallest patch and must still be scored",
+      "inputExample": "{\"grid\":[[5]]}",
+      "description": "The fill starts and ends in one step.",
+      "testCriteria": "The answer is the cell’s value.",
+      "patterns": [
+        "flood-fill",
+        "single-cell"
+      ]
+    },
+    {
+      "id": "strat-separate",
+      "title": "Two patches with the richer one split",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Separate patches",
+      "derivationTrace": "Strategy: each patch is summed separately and the richest one is kept",
+      "inputExample": "{\"grid\":[[1,0,2],[0,0,0],[3,4,0]]}",
+      "description": "Land separates the patches, so the fill must stop at each boundary.",
+      "testCriteria": "The best total is from one patch, not the sum over all patches.",
+      "patterns": [
+        "flood-fill",
+        "component-max"
+      ]
+    },
+    {
+      "id": "strat-full",
+      "title": "Full water grid is one patch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full water",
+      "derivationTrace": "Strategy: with no land, the flood fill covers the whole grid once",
+      "inputExample": "{\"grid\":[[1,2],[3,4]]}",
+      "description": "Every cell belongs to one patch, so the visit must not double count.",
+      "testCriteria": "The answer is the total of all cells.",
+      "patterns": [
+        "flood-fill",
+        "visited-once"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1779",
+  "number": "1779",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filtered minimum Manhattan distance",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Shared Line",
+    "Tie Index",
+    "Self"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "No candidate shares a coordinate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Shared Line",
+      "derivationTrace": "The filter removes every point, so the search must return the sentinel for no answer.",
+      "inputExample": "{\"x\":1,\"y\":1,\"points\":[[2,3],[4,0]]}",
+      "description": "The result is -1.",
+      "testCriteria": [
+        "filter-then-min"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "Equal distances keep the earlier index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Index",
+      "derivationTrace": "Several candidates share the same distance, so only a strictly smaller distance should replace the best.",
+      "inputExample": "{\"x\":5,\"y\":5,\"points\":[[5,8],[8,5],[5,2]]}",
+      "description": "The returned index is the first candidate in input order.",
+      "testCriteria": [
+        "filter-then-min",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "The reference point is listed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self",
+      "derivationTrace": "A listed point equal to the reference shares both coordinates at zero distance and should be selectable.",
+      "inputExample": "{\"x\":2,\"y\":2,\"points\":[[2,2],[2,9]]}",
+      "description": "The reference point at its own index is returned.",
+      "testCriteria": [
+        "filter-then-min",
+        "zero-distance"
+      ]
+    }
+  ]
+}

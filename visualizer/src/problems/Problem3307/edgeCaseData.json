@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3307",
+  "number": "3307",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk back through the operations",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Shift",
+    "Large k"
+  ],
+  "cases": [
+    {
+      "id": "req-first-char",
+      "title": "k is 1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "The first character is always the base letter",
+      "inputExample": "{\"k\":1,\"operations\":[1,0,1]}",
+      "description": "Tests the trivial path with a backward walk that takes no steps.",
+      "testCriteria": "The read position is the base letter.",
+      "patterns": [
+        "backward-walk",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-full-length",
+      "title": "k equals the full length after all operations",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "The last position must map back through every operation",
+      "inputExample": "{\"k\":8,\"operations\":[1,1,1]}",
+      "description": "Each operation halves the position, so the last position must accumulate every shift.",
+      "testCriteria": "The answer reflects the shift count from the operation list.",
+      "patterns": [
+        "backward-walk",
+        "shift-count"
+      ]
+    },
+    {
+      "id": "strat-large-k",
+      "title": "Very large k with forty operations",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large k",
+      "derivationTrace": "Position arithmetic must stay exact well beyond 32-bit range",
+      "inputExample": "{\"k\":1000000000000,\"operations\":[1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1]}",
+      "description": "Large positions test that the halving uses exact integer arithmetic.",
+      "testCriteria": "The answer is computed without overflow and matches the backward walk.",
+      "patterns": [
+        "backward-walk",
+        "large-integers"
+      ]
+    }
+  ]
+}

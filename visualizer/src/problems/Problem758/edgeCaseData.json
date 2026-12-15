@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem758",
+  "number": "758",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mark bold letters, then wrap runs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No match",
+    "Overlap",
+    "Adjacent",
+    "Repeat"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: when no word appears, the string must come back without tags",
+      "inputExample": "[[\"xy\"],\"abc\"]",
+      "description": "No word occurs in the string.",
+      "testCriteria": "The output equals the input string.",
+      "patterns": [
+        "interval-merge",
+        "string-scan"
+      ]
+    },
+    {
+      "id": "str-main-overlap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: overlapping occurrences share letters, so they must produce one bold run",
+      "inputExample": "[[\"ab\",\"bc\"],\"abc\"]",
+      "description": "Two words overlap at the letter b and together cover the whole string.",
+      "testCriteria": "The output has a single pair of bold tags around the whole string.",
+      "patterns": [
+        "interval-merge",
+        "string-scan"
+      ]
+    },
+    {
+      "id": "str-main-adjacent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent",
+      "derivationTrace": "Strategy: runs that touch without a gap merge into one bold run",
+      "inputExample": "[[\"a\",\"b\"],\"ab\"]",
+      "description": "The two single-letter words are adjacent and must not produce two tag pairs.",
+      "testCriteria": "The output is one bold run covering both letters.",
+      "patterns": [
+        "interval-merge"
+      ]
+    },
+    {
+      "id": "req-repeat-occurrences",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat",
+      "derivationTrace": "Requirement: every occurrence must be bolded, including repeated ones",
+      "inputExample": "[[\"aa\"],\"aaaa\"]",
+      "description": "The word appears at several starting positions that overlap.",
+      "testCriteria": "The output bolds the whole string as one run.",
+      "patterns": [
+        "interval-merge",
+        "string-scan"
+      ]
+    }
+  ]
+}

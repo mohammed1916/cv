@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1606",
+  "number": "1606",
+  "approaches": [
+    {
+      "id": "bisect",
+      "name": "Sorted free list with binary search",
+      "isMain": true
+    },
+    {
+      "id": "virtual",
+      "name": "Virtual keys in two heaps",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single server",
+    "All busy",
+    "Wraparound",
+    "Busy skip",
+    "Tie in counts"
+  ],
+  "cases": [
+    {
+      "id": "req-single-server",
+      "title": "One server takes every request",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single server",
+      "derivationTrace": "Requirement: with one server, every accepted request goes to it",
+      "inputExample": "{\"k\":1,\"arrival\":[1,2],\"load\":[3,3]}",
+      "description": "The second request arrives while the first is still running, so only the first can be handled.",
+      "testCriteria": "The result must name the one server with the handled count.",
+      "patterns": [
+        "server-scheduling",
+        "free-pool"
+      ]
+    },
+    {
+      "id": "req-all-busy",
+      "title": "Every server is busy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All busy",
+      "derivationTrace": "Requirement: a request that finds no free server is dropped",
+      "inputExample": "{\"k\":2,\"arrival\":[1,2,3],\"load\":[10,10,10]}",
+      "description": "Both servers are occupied when the third request arrives.",
+      "testCriteria": "The third request must not be counted for any server.",
+      "patterns": [
+        "server-scheduling",
+        "drop-when-busy"
+      ]
+    },
+    {
+      "id": "strat-bisect-wrap",
+      "title": "Search wraps past the end of the list",
+      "origin": "strategy",
+      "approach": "bisect",
+      "tag": "Wraparound",
+      "derivationTrace": "Strategy: a binary search for the next free server wraps to the start when it finds nothing above the preferred index",
+      "inputExample": "{\"k\":3,\"arrival\":[1,2,3,4,5,6],\"load\":[4,1,1,1,1,1]}",
+      "description": "The preferred server index sits near the end of the free list, forcing the wrap.",
+      "testCriteria": "The solver must wrap around to the lowest free server when needed.",
+      "patterns": [
+        "server-scheduling",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "strat-virtual-skip",
+      "title": "Busy servers are skipped by key",
+      "origin": "strategy",
+      "approach": "virtual",
+      "tag": "Busy skip",
+      "derivationTrace": "Strategy: a busy server is removed from the free heap until its finish time, so the heap minimum skips it",
+      "inputExample": "{\"k\":4,\"arrival\":[1,2,3,8,9],\"load\":[2,9,1,1,1]}",
+      "description": "The early long request keeps one server busy, and the later request must skip it.",
+      "testCriteria": "The virtual key ordering must never hand out a server that is still busy.",
+      "patterns": [
+        "server-scheduling",
+        "heap-two-halves"
+      ]
+    },
+    {
+      "id": "strat-count-ties",
+      "title": "Several servers share the top count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie in counts",
+      "derivationTrace": "Requirement: after counting handled requests, every server with the maximum count must be returned",
+      "inputExample": "{\"k\":2,\"arrival\":[1,2,3,4],\"load\":[1,1,1,1]}",
+      "description": "Both servers handle the same number of requests, so both must appear in the result.",
+      "testCriteria": "The result must list all tied servers in ascending order.",
+      "patterns": [
+        "server-scheduling",
+        "count-tally"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2986",
+  "number": "2986",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row numbers then compare",
+      "isMain": true
+    },
+    {
+      "id": "self-join",
+      "name": "Self-join by row number",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Fewer Than Three",
+    "Beats Both",
+    "Tie Spend",
+    "Date Order"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "User with only two purchases",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fewer Than Three",
+      "derivationTrace": "Requirement: a user needs three purchases before the third can be compared.",
+      "inputExample": "{\"Transactions\":[{\"user_id\":1,\"spend\":40,\"transaction_date\":\"2024-01-03\"},{\"user_id\":1,\"spend\":90,\"transaction_date\":\"2024-01-10\"}]}",
+      "description": "A user with fewer than three purchases has no third purchase to test.",
+      "testCriteria": "The user must not appear in the output, and the third-row fields must be empty.",
+      "patterns": [
+        "row-number",
+        "missing-row"
+      ]
+    },
+    {
+      "id": "req-win",
+      "title": "Third purchase wins",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Beats Both",
+      "derivationTrace": "Requirement: the kept row must report the third purchase, not the first or second.",
+      "inputExample": "{\"Transactions\":[{\"user_id\":2,\"spend\":10,\"transaction_date\":\"2024-02-01\"},{\"user_id\":2,\"spend\":20,\"transaction_date\":\"2024-02-05\"},{\"user_id\":2,\"spend\":35,\"transaction_date\":\"2024-02-09\"}]}",
+      "description": "The third purchase is larger than both earlier purchases, so the user is kept with that purchase’s date.",
+      "testCriteria": "The output must include the user with the third spend and the third date.",
+      "patterns": [
+        "row-number",
+        "pivot-compare"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Third equals the first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Spend",
+      "derivationTrace": "Strategy: the filter uses strict greater-than, which makes equal values the boundary case.",
+      "inputExample": "{\"Transactions\":[{\"user_id\":3,\"spend\":15,\"transaction_date\":\"2024-03-01\"},{\"user_id\":3,\"spend\":5,\"transaction_date\":\"2024-03-02\"},{\"user_id\":3,\"spend\":15,\"transaction_date\":\"2024-03-03\"}]}",
+      "description": "The third spend equals the first, so it does not strictly beat the first purchase and the user must be excluded.",
+      "testCriteria": "The comparison must be strict, so this user must not appear.",
+      "patterns": [
+        "row-number",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "str-date",
+      "title": "Rows arrive out of date order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Date Order",
+      "derivationTrace": "Strategy: row numbers depend on the date, so an input-order shortcut gives the wrong third purchase.",
+      "inputExample": "{\"Transactions\":[{\"user_id\":4,\"spend\":50,\"transaction_date\":\"2024-04-09\"},{\"user_id\":4,\"spend\":10,\"transaction_date\":\"2024-04-01\"},{\"user_id\":4,\"spend\":30,\"transaction_date\":\"2024-04-05\"}]}",
+      "description": "The input is not sorted by date. The order must come from transaction_date, not from the input order.",
+      "testCriteria": "The first, second and third purchases must be taken by date, so the third is the 2024-04-09 row.",
+      "patterns": [
+        "row-number",
+        "sort-by-date"
+      ]
+    }
+  ]
+}

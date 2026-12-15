@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2038",
+  "number": "2038",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count removable moves for each player",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No moves",
+    "Single run",
+    "Mixed runs"
+  ],
+  "cases": [
+    {
+      "id": "no-removable",
+      "title": "No interior piece can be removed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No moves",
+      "derivationTrace": "Every piece is between different neighbors, so neither player has a move.",
+      "inputExample": "\"ABA\"",
+      "description": "The only interior piece has a different neighbor on each side.",
+      "testCriteria": "The solver must report a result without any move counts.",
+      "patterns": [
+        "window-count",
+        "game-theory-count"
+      ]
+    },
+    {
+      "id": "single-run-wins",
+      "title": "A long run gives Alice the win",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single run",
+      "derivationTrace": "A run of identical colors gives Alice the interior pieces that she can remove.",
+      "inputExample": "\"AAA\"",
+      "description": "The middle A has two A neighbors, so Alice has one move and Bob has none.",
+      "testCriteria": "Alice must win.",
+      "patterns": [
+        "window-count",
+        "game-theory-count"
+      ]
+    },
+    {
+      "id": "mixed-runs-tie-check",
+      "title": "Two runs of different colors",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed runs",
+      "derivationTrace": "Each run gives moves to its own color, so the comparison depends on the count of interior pieces.",
+      "inputExample": "\"AAAABBBB\"",
+      "description": "Alice and Bob each have interior pieces from their run.",
+      "testCriteria": "The solver must compare the two counts, not the string length.",
+      "patterns": [
+        "window-count",
+        "game-theory-count"
+      ]
+    }
+  ]
+}

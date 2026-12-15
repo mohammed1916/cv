@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem504",
+  "number": "504",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Repeated division by 7",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Negative sign",
+    "Zero",
+    "Remainders",
+    "Digit boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero has a base-seven form of zero",
+      "inputExample": "0",
+      "description": "The loop would never run, so zero needs its own answer.",
+      "testCriteria": "The result is the single character zero.",
+      "patterns": [
+        "base-conversion",
+        "zero-guard"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative sign",
+      "derivationTrace": "Requirement: the sign is kept in front of the converted magnitude",
+      "inputExample": "-7",
+      "description": "The magnitude seven is ten in base seven, and the sign goes in front.",
+      "testCriteria": "The result is minus ten.",
+      "patterns": [
+        "base-conversion",
+        "sign-handling"
+      ]
+    },
+    {
+      "id": "str-digit-boundary",
+      "title": "Carry at the digit boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit boundary",
+      "derivationTrace": "Strategy: the remainder sequence rolls over at multiples of seven",
+      "inputExample": "49",
+      "description": "Forty-nine is seven squared, so its base-seven form has three digits, the first being one.",
+      "testCriteria": "The result is one zero zero.",
+      "patterns": [
+        "base-conversion",
+        "remainder-digits"
+      ]
+    },
+    {
+      "id": "req-large-negative",
+      "title": "Large negative value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative sign",
+      "derivationTrace": "Requirement: magnitudes near the top of the range still use the same loop",
+      "inputExample": "-1000",
+      "description": "A value with several base-seven digits checks the order of remainders.",
+      "testCriteria": "The result is minus two six two six, which the trace reads from least to most significant digit.",
+      "patterns": [
+        "base-conversion",
+        "remainder-digits",
+        "sign-handling"
+      ]
+    }
+  ]
+}

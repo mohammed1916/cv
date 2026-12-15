@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2509",
+  "number": "2509",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Climb the larger label",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Root",
+    "Adjacent",
+    "Depth gap",
+    "Queries"
+  ],
+  "cases": [
+    {
+      "id": "req-root",
+      "title": "Two leaves meet at the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root",
+      "derivationTrace": "Requirement: the smallest tree has labels 1 to 3, so two children of the root must meet there",
+      "inputExample": "{\"n\":2,\"queries\":[[2,3]]}",
+      "description": "Two sibling leaves share only the root as a common ancestor, so the cycle goes through the root.",
+      "testCriteria": "The visual must show both labels climbing to 1 and the cycle covering the root.",
+      "patterns": [
+        "lca-by-halving",
+        "perfect-tree-labels"
+      ]
+    },
+    {
+      "id": "str-leaf-across",
+      "title": "Leaves on opposite sides of the root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Root",
+      "derivationTrace": "Strategy: halving the larger label keeps going until the two paths join at 1",
+      "inputExample": "{\"n\":4,\"queries\":[[8,15]]}",
+      "description": "The two labels sit in different subtrees of the root, so both climbs are long and the join happens at the top.",
+      "testCriteria": "The trace must halve 15 and 8 in turn and show the meeting point at the root.",
+      "patterns": [
+        "lca-by-halving",
+        "climb-both-sides"
+      ]
+    },
+    {
+      "id": "str-parent-child",
+      "title": "Label and its own parent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent",
+      "derivationTrace": "Strategy: one halving step makes the two labels equal",
+      "inputExample": "{\"n\":3,\"queries\":[[2,4]]}",
+      "description": "A label and its parent are one edge apart, so the cycle is the shortest possible.",
+      "testCriteria": "The trace should stop after a single halving and show the cycle of length two.",
+      "patterns": [
+        "lca-by-halving",
+        "single-step"
+      ]
+    },
+    {
+      "id": "str-depth-gap",
+      "title": "Labels at different depths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Depth gap",
+      "derivationTrace": "Strategy: the deeper label must climb until it reaches the depth of the other label",
+      "inputExample": "{\"n\":4,\"queries\":[[13,5]]}",
+      "description": "Label 13 sits two levels below label 5 in another branch, so the climb has unequal steps on each side.",
+      "testCriteria": "The solver must keep halving only the larger label until both values match.",
+      "patterns": [
+        "lca-by-halving",
+        "unequal-depth"
+      ]
+    },
+    {
+      "id": "str-queries-independent",
+      "title": "Queries do not share state",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Queries",
+      "derivationTrace": "Strategy: each query restarts its own climb from the given labels",
+      "inputExample": "{\"n\":4,\"queries\":[[1,15],[8,9]]}",
+      "description": "The second query must not reuse the step count from the first query.",
+      "testCriteria": "The answers list must hold one independent value per query in order.",
+      "patterns": [
+        "lca-by-halving",
+        "independent-queries"
+      ]
+    }
+  ]
+}

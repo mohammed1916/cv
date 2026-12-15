@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3754",
+  "number": "3754",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single pass digit concatenation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Bounds",
+    "Sum"
+  ],
+  "cases": [
+    {
+      "id": "req-interior-zeros",
+      "title": "Zeros are skipped in the product but not in the sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero digits leave the concatenation and add nothing to the digit total",
+      "inputExample": "{\"n\":10203}",
+      "description": "The concatenation ignores zeros while the digit sum includes them as zero, so the two rules can be checked separately.",
+      "testCriteria": "The concatenation frames should show no append for the zero digits, and the sum frames should keep the same total.",
+      "patterns": [
+        "digit-scan",
+        "zero-skip"
+      ]
+    },
+    {
+      "id": "req-single-digit",
+      "title": "A one-digit number is its own concatenation and sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n can have one digit",
+      "inputExample": "{\"n\":7}",
+      "description": "The concatenation and the digit sum are the same digit, so the product is the square of that digit.",
+      "testCriteria": "The trace should show one append, one sum, and the final product.",
+      "patterns": [
+        "digit-scan",
+        "edge-length"
+      ]
+    },
+    {
+      "id": "strat-trailing-zeros",
+      "title": "Trailing zeros leave the concatenation short",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: the concatenation keeps only nonzero digits, so trailing zeros do not multiply x by ten",
+      "inputExample": "{\"n\":1000}",
+      "description": "Three trailing zeros are skipped. The concatenation ends at the leading one, while the sum is also one.",
+      "testCriteria": "The append step should run once, and the result should reflect that x and the sum are both one.",
+      "patterns": [
+        "zero-skip",
+        "digit-scan"
+      ]
+    },
+    {
+      "id": "req-largest-nine-digits",
+      "title": "A nine-digit number with no zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n can be up to nine digits, so the concatenation grows to nine digits",
+      "inputExample": "{\"n\":999999999}",
+      "description": "Every digit is appended and the sum is the largest for the length, which checks that the running concatenation stays exact.",
+      "testCriteria": "Each append should extend the concatenation by one nines digit, and the final product should match the solver.",
+      "patterns": [
+        "digit-scan",
+        "running-value"
+      ]
+    }
+  ]
+}

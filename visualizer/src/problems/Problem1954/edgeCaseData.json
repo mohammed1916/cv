@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1954",
+  "number": "1954",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the side length",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum target",
+    "Large target",
+    "Boundary",
+    "Rounding"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-target",
+      "title": "Smallest possible target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum target",
+      "derivationTrace": "Requirement: the target is at least one, so the smallest garden side is the first candidate",
+      "inputExample": "1",
+      "description": "The smallest target still needs a whole square.",
+      "testCriteria": "Solver must return the smallest valid perimeter.",
+      "patterns": [
+        "binary-search-answer",
+        "edge-value"
+      ]
+    },
+    {
+      "id": "req-large-target",
+      "title": "Target near the upper limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large target",
+      "derivationTrace": "Requirement: the target can reach one billion, so the search range must be wide enough",
+      "inputExample": "1000000000",
+      "description": "The answer is large, which exercises the bounds of the search.",
+      "testCriteria": "Solver must finish quickly and return a valid perimeter.",
+      "patterns": [
+        "binary-search-answer",
+        "large-range"
+      ]
+    },
+    {
+      "id": "strat-threshold-edge",
+      "title": "Target just over a ring total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the search needs the first side whose cumulative apples reach the target, so the target sits just above a step",
+      "inputExample": "13",
+      "description": "The total grows in steps, and this target sits just past one of them.",
+      "testCriteria": "Solver must choose the step that reaches the target, not the one before.",
+      "patterns": [
+        "binary-search-answer",
+        "threshold-step"
+      ]
+    },
+    {
+      "id": "strat-exact-step",
+      "title": "Target equal to a ring total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: the search must accept equality, since a total that matches the target is enough",
+      "inputExample": "12",
+      "description": "The target matches a cumulative total exactly.",
+      "testCriteria": "Solver must accept the exact match.",
+      "patterns": [
+        "binary-search-answer",
+        "threshold-step"
+      ]
+    }
+  ]
+}

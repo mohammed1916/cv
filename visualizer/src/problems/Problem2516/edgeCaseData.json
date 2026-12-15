@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2516",
+  "number": "2516",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Longest removable middle window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero requirement",
+    "Impossible",
+    "Two-sided",
+    "Exact counts"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-k",
+      "title": "Zero letters required",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero requirement",
+      "derivationTrace": "Requirement: when k is zero, the empty removal is enough",
+      "inputExample": "{\"s\":\"abcabc\",\"k\":0}",
+      "description": "With k equal to zero every letter already satisfies the requirement, so nothing needs to be taken.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "sliding-window",
+        "zero-target"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "One letter cannot reach k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: if any letter has fewer than k copies, no choice works",
+      "inputExample": "{\"s\":\"aaabb\",\"k\":2}",
+      "description": "Letter c never appears, so it can never have k copies on hand.",
+      "testCriteria": "The answer must be the impossible value.",
+      "patterns": [
+        "sliding-window",
+        "feasibility-check"
+      ]
+    },
+    {
+      "id": "str-two-sided",
+      "title": "Taking from both ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two-sided",
+      "derivationTrace": "Strategy: the kept letters are a prefix and a suffix, so the removed window is in the middle",
+      "inputExample": "{\"s\":\"abcabc\",\"k\":1}",
+      "description": "The removed middle window must leave at least one of each letter at the two ends.",
+      "testCriteria": "The trace must grow the window to the right and shrink it from the left when a letter runs short.",
+      "patterns": [
+        "sliding-window",
+        "two-ended-kept"
+      ]
+    },
+    {
+      "id": "str-exact",
+      "title": "Counts equal the required amount",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact counts",
+      "derivationTrace": "Strategy: a window that removes exactly the surplus is the longest allowed",
+      "inputExample": "{\"s\":\"ccabbb\",\"k\":1}",
+      "description": "Some letters have exactly the required amount, so the removable window is tightly limited.",
+      "testCriteria": "The window must never remove a letter that would drop below k.",
+      "patterns": [
+        "sliding-window",
+        "surplus-limit"
+      ]
+    }
+  ]
+}

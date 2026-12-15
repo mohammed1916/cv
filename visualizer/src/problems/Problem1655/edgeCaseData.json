@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1655",
+  "number": "1655",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bitmask DP over customer subsets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Insufficient Supply",
+    "Exact Fit",
+    "Group Subsets"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-value",
+      "title": "A group has no value with enough copies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Insufficient Supply",
+      "derivationTrace": "Requirement: each group must be served by one value whose count is at least the group demand",
+      "inputExample": "{\"nums\":[1,2,3],\"quantity\":[2]}",
+      "description": "Every value appears once, so no value can serve a group that wants two units.",
+      "testCriteria": "The answer must be the not-possible result.",
+      "patterns": [
+        "frequency-count",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-exact-fit",
+      "title": "A value serves a group with equal count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Fit",
+      "derivationTrace": "Requirement: a count equal to the demand is enough",
+      "inputExample": "{\"nums\":[4,4],\"quantity\":[2]}",
+      "description": "Two copies of the same value exactly match a group of two.",
+      "testCriteria": "The answer must be the possible result.",
+      "patterns": [
+        "frequency-count",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "st-shared-value",
+      "title": "One value serves two groups together",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Group Subsets",
+      "derivationTrace": "Strategy: a value with enough copies may serve a set of groups whose demands sum to at most its count",
+      "inputExample": "{\"nums\":[1,1,2,2,2],\"quantity\":[2,2,1]}",
+      "description": "Value 2 has three copies, enough for the groups of two and one together, while value 1 covers the other group.",
+      "testCriteria": "The bitmask search must consider subsets of customers, not only single groups.",
+      "patterns": [
+        "bitmask-dp",
+        "subset-sum"
+      ]
+    },
+    {
+      "id": "st-no-split",
+      "title": "A group cannot be split across values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Group Subsets",
+      "derivationTrace": "Strategy: each customer group must be served entirely by one value",
+      "inputExample": "{\"nums\":[5,5,5,6],\"quantity\":[3,3]}",
+      "description": "The value 5 covers one group of three, and value 6 has only one copy, so the second group cannot be served.",
+      "testCriteria": "The solver must reject any plan that splits a group across two values.",
+      "patterns": [
+        "bitmask-dp",
+        "subset-sum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem45",
+  "number": "45",
+  "approaches": [
+    {
+      "id": "greedy-jump-layers",
+      "name": "Greedy jump layers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single index",
+    "Zero step",
+    "Long jump",
+    "Layers"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Already at the last index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single index",
+      "derivationTrace": "Requirement: the fewest jumps from the last index to itself is zero",
+      "inputExample": "[0]",
+      "description": "The start is also the end, so no jump is needed.",
+      "testCriteria": "The answer is zero jumps.",
+      "patterns": [
+        "already-at-end"
+      ]
+    },
+    {
+      "id": "req-long-first",
+      "title": "One large jump reaches the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long jump",
+      "derivationTrace": "Requirement: a single value can cover the whole array",
+      "inputExample": "[5,1,1,1]",
+      "description": "The first value reaches the last index directly, so one jump is enough.",
+      "testCriteria": "The answer is one jump.",
+      "patterns": [
+        "greedy-jump-layers"
+      ]
+    },
+    {
+      "id": "req-zero-middle",
+      "title": "Zero steps in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero step",
+      "derivationTrace": "Requirement: a zero value cannot move, but a farther layer can still be reached",
+      "inputExample": "[2,0,2,0]",
+      "description": "The zero-valued positions are dead ends, and the path must avoid standing on them.",
+      "testCriteria": "The answer uses the two jumps that avoid the zero-valued positions.",
+      "patterns": [
+        "greedy-choice",
+        "greedy-jump-layers"
+      ]
+    },
+    {
+      "id": "req-unit-steps",
+      "title": "Every jump reaches one step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Layers",
+      "derivationTrace": "Requirement: the answer counts layers, not indices",
+      "inputExample": "[1,1,1,1]",
+      "description": "Each layer covers exactly one new index, so the count equals the number of steps needed.",
+      "testCriteria": "The answer is the number of unit steps needed to reach the last index.",
+      "patterns": [
+        "greedy-jump-layers"
+      ]
+    },
+    {
+      "id": "strat-farthest-reach",
+      "title": "Farthest reach decides the layer",
+      "origin": "strategy",
+      "approach": "greedy-jump-layers",
+      "tag": "Layers",
+      "derivationTrace": "Strategy: inside a layer, the farthest reachable index sets the next layer",
+      "inputExample": "[3,1,0,2,1,4]",
+      "description": "A nearer index reaches less far than a later one in the same layer, so the choice of which index to extend from matters.",
+      "testCriteria": "The answer is the greedy layer count, and the trace shows the next layer chosen by the farthest reach.",
+      "patterns": [
+        "greedy-choice",
+        "greedy-jump-layers"
+      ]
+    }
+  ]
+}

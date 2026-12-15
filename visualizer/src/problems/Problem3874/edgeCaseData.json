@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3874",
+  "number": "3874",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Peak-bounded pair counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No peak",
+    "Zero distance",
+    "Between peaks",
+    "Boundary is not a peak",
+    "Plateau"
+  ],
+  "cases": [
+    {
+      "id": "no-peak",
+      "title": "Strictly rising array has no peak",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No peak",
+      "derivationTrace": "Requirement: a peak needs a larger value on both sides, so an all-rising array has none",
+      "inputExample": "{\"nums\":[1,2,3,4],\"k\":2}",
+      "description": "Without a peak, no subarray can have exactly one.",
+      "testCriteria": "The count must be zero.",
+      "patterns": [
+        "peak-marking",
+        "empty-case"
+      ]
+    },
+    {
+      "id": "zero-distance",
+      "title": "Zero allowed distance",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero distance",
+      "derivationTrace": "Requirement: k can be 0, so the peak must be the only element of its window",
+      "inputExample": "{\"nums\":[1,5,2,3,0],\"k\":0}",
+      "description": "With k equal to zero, each window has to be the peak alone.",
+      "testCriteria": "Left and right ranges must collapse to the peak index.",
+      "patterns": [
+        "peak-marking",
+        "distance-bound"
+      ]
+    },
+    {
+      "id": "peaks-separated",
+      "title": "Two peaks with a window between them",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Between peaks",
+      "derivationTrace": "Strategy: a window may not contain the other peak, so the neighbour peaks limit each side",
+      "inputExample": "{\"nums\":[0,5,1,6,2],\"k\":4}",
+      "description": "Two peaks sit at positions 1 and 3, so each window must stop before the other peak.",
+      "testCriteria": "The left and right limits must come from the neighbouring peaks.",
+      "patterns": [
+        "peak-neighbour-limits",
+        "pair-counting"
+      ]
+    },
+    {
+      "id": "boundary-not-peak",
+      "title": "Array ends are never peaks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary is not a peak",
+      "derivationTrace": "Requirement: a peak must have two neighbours, so the first and last index are excluded",
+      "inputExample": "{\"nums\":[9,1,2,8,1],\"k\":2}",
+      "description": "Large values at the ends do not count, and only the interior peak matters.",
+      "testCriteria": "Only interior indices may be marked as peaks.",
+      "patterns": [
+        "peak-marking",
+        "boundary-exclusion"
+      ]
+    },
+    {
+      "id": "plateau",
+      "title": "Plateau values do not form a peak",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Plateau",
+      "derivationTrace": "Requirement: a strict peak needs strictly larger neighbours, so equal values fail",
+      "inputExample": "{\"nums\":[3,3,3,3],\"k\":1}",
+      "description": "Equal neighbours never make a strict peak.",
+      "testCriteria": "No index may be marked as a peak.",
+      "patterns": [
+        "strict-peak-rule",
+        "peak-marking"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3860",
+  "number": "3860",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Normalize and set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Plus alias",
+    "Dots",
+    "Domain kept",
+    "Case"
+  ],
+  "cases": [
+    {
+      "id": "req-plus-alias-1",
+      "title": "A plus suffix hides part of the local name",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Plus alias",
+      "derivationTrace": "Requirement: everything from the first plus in the local part is ignored",
+      "inputExample": "{\"emails\":[\"a+b@x.com\",\"a@x.com\"]}",
+      "description": "The two addresses differ only by the plus suffix, so the normalized set should hold one entry for them.",
+      "testCriteria": "The trace shows both addresses normalizing to the same key.",
+      "patterns": [
+        "string-normalize",
+        "set-dedupe"
+      ]
+    },
+    {
+      "id": "req-dots-2",
+      "title": "Dots in the local name are removed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dots",
+      "derivationTrace": "Requirement: dots in the local part are ignored, but dots in the domain stay",
+      "inputExample": "{\"emails\":[\"A.B.C@Mail.com\",\"abc@mail.com\"]}",
+      "description": "Case and dots both differ on the surface, yet the local names collapse to one normalized address.",
+      "testCriteria": "The trace shows the uppercase dotted address converted to the same key as the plain one.",
+      "patterns": [
+        "string-normalize",
+        "set-dedupe"
+      ]
+    },
+    {
+      "id": "str-domain-kept-3",
+      "title": "Dots in the domain must not be removed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Domain kept",
+      "derivationTrace": "Strategy: only the local part is cleaned, so domains that differ stay distinct",
+      "inputExample": "{\"emails\":[\"a.b@x.co\",\"ab@x.com\"]}",
+      "description": "The local names match after cleaning, but the domains differ, so the two addresses must remain separate.",
+      "testCriteria": "The trace shows two distinct keys in the set.",
+      "patterns": [
+        "string-normalize",
+        "set-dedupe"
+      ]
+    }
+  ]
+}

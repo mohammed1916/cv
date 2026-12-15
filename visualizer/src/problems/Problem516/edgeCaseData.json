@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem516",
+  "number": "516",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval DP by substring length",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Repeated letters",
+    "Distinct letters",
+    "Nested pair"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: the string may have length 1, so the table has one cell on the diagonal",
+      "inputExample": "a",
+      "description": "A single letter is already a palindrome subsequence of length 1, so no loop of length 2 or more runs.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "interval-dp",
+        "base-diagonal"
+      ]
+    },
+    {
+      "id": "strat-all-same",
+      "title": "Every letter identical",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: when the ends always match, the inner answer grows by two at every length",
+      "inputExample": "aaaa",
+      "description": "All ends match, so the match branch runs at each length and the full string is the answer.",
+      "testCriteria": "The solver returns the full length of the string.",
+      "patterns": [
+        "interval-dp",
+        "ends-match"
+      ]
+    },
+    {
+      "id": "strat-distinct",
+      "title": "No repeated letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct letters",
+      "derivationTrace": "Strategy: with no two equal letters, only one letter can be kept in a palindrome subsequence",
+      "inputExample": "abcdef",
+      "description": "Every end pair differs, so the mismatch branch must keep the better inner answer and the result stays small.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "interval-dp",
+        "ends-differ"
+      ]
+    },
+    {
+      "id": "strat-nested-pair",
+      "title": "Matching outer pair around a mismatch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested pair",
+      "derivationTrace": "Strategy: a matching outer pair is only useful if the inner substring is also solved correctly",
+      "inputExample": "xzyzzx",
+      "description": "The outer x letters match and the inner substring needs the mismatch rule. This shows that the match branch depends on a shorter table entry.",
+      "testCriteria": "The solver answer equals the best value found in its table for the full string.",
+      "patterns": [
+        "interval-dp",
+        "ends-match",
+        "ends-differ"
+      ]
+    }
+  ]
+}

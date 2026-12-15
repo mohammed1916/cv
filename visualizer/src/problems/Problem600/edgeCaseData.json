@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem600",
+  "number": "600",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit walk with Fibonacci counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest",
+    "Prefix stop",
+    "Self valid",
+    "Long prefix"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero itself counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: the range includes zero",
+      "inputExample": "0",
+      "description": "Original case: the only valid number is zero.",
+      "testCriteria": "Result is 1.",
+      "patterns": [
+        "boundary-zero"
+      ]
+    },
+    {
+      "id": "strat-prefix-stop",
+      "title": "A second adjacent one stops the walk",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix stop",
+      "derivationTrace": "Strategy: walk the bits of n; when a 1 follows a 1 in the prefix, stop counting further branches",
+      "inputExample": "3",
+      "description": "Original case: the binary form of three is 11. The second bit ends the walk after counting zero, one and two.",
+      "testCriteria": "Result is 3.",
+      "patterns": [
+        "digit-walk",
+        "early-stop"
+      ]
+    },
+    {
+      "id": "strat-self-valid",
+      "title": "The bound itself is added when it is valid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Self valid",
+      "derivationTrace": "Strategy: after the walk finishes without stopping, n itself has no adjacent ones and must be counted",
+      "inputExample": "5",
+      "description": "Original case: five is 101, which has no adjacent ones, so it is the last value added.",
+      "testCriteria": "Result is 5.",
+      "patterns": [
+        "fibonacci-count",
+        "self-inclusion"
+      ]
+    },
+    {
+      "id": "req-larger-bound",
+      "title": "A longer bound uses several Fibonacci blocks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long prefix",
+      "derivationTrace": "Requirement: the bound can have many bits, so each one-bit adds the Fibonacci count for the free suffix",
+      "inputExample": "8",
+      "description": "Original case: the binary form 1000 has a single one with three free bits after it.",
+      "testCriteria": "Result is 6.",
+      "patterns": [
+        "fibonacci-count"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2226",
+  "number": "2226",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search the largest portion size",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Too many children",
+    "One pile",
+    "Equal piles"
+  ],
+  "cases": [
+    {
+      "id": "req-too-many",
+      "title": "More children than total candies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too many children",
+      "derivationTrace": "Requirement: if the total cannot cover every child the answer is zero",
+      "inputExample": "{\"piles\":[2,3],\"k\":6}",
+      "description": "Every candidate portion fails, so the search should settle on zero.",
+      "testCriteria": "The final answer is zero and the search never reports a feasible size.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-one-pile",
+      "title": "One child takes the largest whole pile",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One pile",
+      "derivationTrace": "Requirement: a pile can only give portions from itself, so one large pile may decide the answer",
+      "inputExample": "{\"piles\":[1,9],\"k\":1}",
+      "description": "The feasible size should be the largest pile when only one child needs a portion.",
+      "testCriteria": "The result equals the largest pile size.",
+      "patterns": [
+        "feasibility-check"
+      ]
+    },
+    {
+      "id": "st-equal-split",
+      "title": "Equal piles split evenly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal piles",
+      "derivationTrace": "Strategy: the feasibility count for a size is the sum of pile divided by size",
+      "inputExample": "{\"piles\":[6,6],\"k\":3}",
+      "description": "Equal piles should give the same feasibility count at each split size, exposing the boundary of the search.",
+      "testCriteria": "The answer equals the size where the total count first drops below the child count.",
+      "patterns": [
+        "binary-search-answer",
+        "monotone-check"
+      ]
+    }
+  ]
+}

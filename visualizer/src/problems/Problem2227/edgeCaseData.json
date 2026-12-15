@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2227",
+  "number": "2227",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pre-encrypt the dictionary into a code frequency table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unmapped character",
+    "Reversed words",
+    "Absent ciphertext"
+  ],
+  "cases": [
+    {
+      "id": "req-unmapped",
+      "title": "Unmapped character cannot be encrypted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unmapped character",
+      "derivationTrace": "Requirement: encryption only applies to characters in the key set",
+      "inputExample": "{\"words\":[\"ab\"],\"key\":{\"a\":\"1\"}}",
+      "description": "Encrypting such a word should fail or be rejected rather than produce a wrong code.",
+      "testCriteria": "The visual shows no code for the unmapped character and does not record a dictionary match.",
+      "patterns": [
+        "input-domain"
+      ]
+    },
+    {
+      "id": "req-reversed",
+      "title": "Reversed words get distinct codes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reversed words",
+      "derivationTrace": "Requirement: a word and its reverse may encrypt differently",
+      "inputExample": "{\"dictionary\":[\"ab\",\"ba\"],\"key\":{\"a\":\"1\",\"b\":\"2\"}}",
+      "description": "Their codes should be counted separately so a ciphertext matches only the right plaintext.",
+      "testCriteria": "The frequency table keeps separate entries for each word's code.",
+      "patterns": [
+        "frequency-table"
+      ]
+    },
+    {
+      "id": "st-collision",
+      "title": "Colliding codes are counted together",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reversed words",
+      "derivationTrace": "Strategy: identical codes accumulate in one frequency entry",
+      "inputExample": "{\"dictionary\":[\"ab\",\"cd\"],\"key\":{\"a\":\"1\",\"b\":\"2\",\"c\":\"1\",\"d\":\"2\"}}",
+      "description": "The decrypt count should be the number of dictionary words with that code, not one.",
+      "testCriteria": "The count for the shared ciphertext equals the number of colliding words.",
+      "patterns": [
+        "frequency-table",
+        "collision"
+      ]
+    },
+    {
+      "id": "req-absent",
+      "title": "Ciphertext absent from the dictionary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absent ciphertext",
+      "derivationTrace": "Requirement: a ciphertext with no dictionary match decrypts to zero candidates",
+      "inputExample": "{\"dictionary\":[\"ab\"],\"query\":\"zz\"}",
+      "description": "The lookup finds no entry and the count should be zero.",
+      "testCriteria": "The reported count is zero and the visual shows no matching entry.",
+      "patterns": [
+        "lookup-miss"
+      ]
+    }
+  ]
+}

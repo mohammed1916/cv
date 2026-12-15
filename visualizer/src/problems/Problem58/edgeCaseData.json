@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem58",
+  "number": "58",
+  "approaches": [
+    { "id": "main", "name": "Scan from the right", "isMain": true }
+  ],
+  "tags": ["Single Word", "Single Letter", "Trailing Spaces", "Multiple Spaces"],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "A string with one word and no spaces",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Word",
+      "derivationTrace": "Requirement: the string can be a single word, so the last word is the whole string",
+      "inputExample": "hello",
+      "description": "The scan reaches the start of the string without seeing a space, so the count covers every letter.",
+      "testCriteria": "The answer is 5.",
+      "patterns": ["reverse-scan"]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "The last word is one letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: the last word can be as short as one letter",
+      "inputExample": "a b",
+      "description": "The count must stop at the space and report a length of one.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["reverse-scan"]
+    },
+    {
+      "id": "strat-trailing-spaces",
+      "title": "Spaces after the last word are skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trailing Spaces",
+      "derivationTrace": "The scan starts from the right, so it must first skip any run of trailing spaces",
+      "inputExample": "  river  ",
+      "description": "The answer should ignore the spaces at both ends and count only the letters of river.",
+      "testCriteria": "The answer is 5, and the trace shows the trailing spaces being skipped before counting.",
+      "patterns": ["reverse-scan", "skip-trailing-space"]
+    },
+    {
+      "id": "strat-multiple-spaces",
+      "title": "A long gap before the last word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple Spaces",
+      "derivationTrace": "Earlier words never matter, so the scan must stop at the first space it meets after the last word",
+      "inputExample": "lemon   sky lamp",
+      "description": "The last word is lamp, and the earlier words and their gaps must not change the count.",
+      "testCriteria": "The answer is 4.",
+      "patterns": ["reverse-scan", "skip-trailing-space"]
+    }
+  ]
+}

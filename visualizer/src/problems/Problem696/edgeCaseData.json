@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem696",
+  "number": "696",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Adjacent run lengths",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Alternating",
+    "One run",
+    "Uneven runs",
+    "Long runs"
+  ],
+  "cases": [
+    {
+      "id": "req-alt",
+      "title": "Every run has length one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Alternating",
+      "derivationTrace": "Requirement: the shortest runs give the most pairs",
+      "inputExample": "\"010101\"",
+      "description": "Each neighbouring pair of runs has minimum length one.",
+      "testCriteria": "The answer must be the number of neighbouring pairs.",
+      "patterns": [
+        "run-length",
+        "adjacent-pairs"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "Only one run exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One run",
+      "derivationTrace": "Requirement: a single character group has no neighbour to pair with",
+      "inputExample": "\"0000\"",
+      "description": "There is no change of character, so no substring counts.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "run-length"
+      ]
+    },
+    {
+      "id": "strat-uneven",
+      "title": "Pairs use the shorter neighbour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uneven runs",
+      "derivationTrace": "Strategy: each pair contributes the smaller of its two run lengths",
+      "inputExample": "\"0011000\"",
+      "description": "The runs are 2, 2 and 3, and the pairs use the smaller lengths.",
+      "testCriteria": "The answer must follow the minimum rule for each adjacent pair, not the maximum.",
+      "patterns": [
+        "run-length",
+        "min-of-neighbours"
+      ]
+    },
+    {
+      "id": "strat-long",
+      "title": "Long runs of one character",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long runs",
+      "derivationTrace": "Strategy: long blocks must still count each boundary pair",
+      "inputExample": "\"000111000\"",
+      "description": "Three equal blocks produce two boundaries, each adding its shorter side.",
+      "testCriteria": "The answer must count both boundaries.",
+      "patterns": [
+        "run-length",
+        "adjacent-pairs"
+      ]
+    }
+  ]
+}

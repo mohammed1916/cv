@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3370",
+  "number": "3370",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Grow the all-ones candidate",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Exact",
+    "Power of two"
+  ],
+  "cases": [
+    {
+      "id": "req-n-one",
+      "title": "Smallest input stays at one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: n can be 1, and 1 already has every set bit",
+      "inputExample": "{\"n\":1}",
+      "description": "The candidate starts at 1, so an input of 1 needs no growth step.",
+      "testCriteria": "The answer is 1 with no loop iterations.",
+      "patterns": [
+        "all-ones-growth"
+      ]
+    },
+    {
+      "id": "req-exact-all-ones",
+      "title": "Input already equal to an all-ones value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact",
+      "derivationTrace": "Requirement: n = 2^k - 1 should be returned unchanged",
+      "inputExample": "{\"n\":7}",
+      "description": "When n itself is all ones, the loop must stop without overshooting.",
+      "testCriteria": "The answer equals n.",
+      "patterns": [
+        "all-ones-growth"
+      ]
+    },
+    {
+      "id": "str-just-above",
+      "title": "One above an all-ones value needs the next candidate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power of two",
+      "derivationTrace": "Strategy: the loop stops at the first candidate that is at least n, so n = 2^k must jump to 2^(k+1) - 1",
+      "inputExample": "{\"n\":8}",
+      "description": "Eight has a set bit at position three, so the first all-ones value that covers it is 15.",
+      "testCriteria": "The answer is the smallest all-ones value that is at least 8.",
+      "patterns": [
+        "all-ones-growth",
+        "bit-length"
+      ]
+    },
+    {
+      "id": "req-large-n",
+      "title": "Large input near the top of the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: n can be as large as 1000",
+      "inputExample": "{\"n\":1000}",
+      "description": "The candidate reaches a value above the input after about ten doublings, which is a practical bound check.",
+      "testCriteria": "The loop terminates and the answer is at least n.",
+      "patterns": [
+        "all-ones-growth"
+      ]
+    }
+  ]
+}

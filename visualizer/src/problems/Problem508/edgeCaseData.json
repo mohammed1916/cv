@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem508",
+  "number": "508",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Post-order sum counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Post-order",
+    "Subtree sum",
+    "Ties",
+    "Null gaps",
+    "Negative values"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Single node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Post-order",
+      "derivationTrace": "Requirement: a single node is its own subtree",
+      "inputExample": "[7]",
+      "description": "The only subtree sum is the node value.",
+      "testCriteria": "The result is seven.",
+      "patterns": [
+        "post-order",
+        "subtree-sum"
+      ]
+    },
+    {
+      "id": "str-ties-all-top",
+      "title": "Ties return every top sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when several sums share the highest count, all of them are returned",
+      "inputExample": "[1,2,3]",
+      "description": "Each subtree has a distinct sum, so every sum ties at one occurrence.",
+      "testCriteria": "The result contains two, three and six.",
+      "patterns": [
+        "post-order",
+        "count-map",
+        "tie-modes"
+      ]
+    },
+    {
+      "id": "req-negative-cancel",
+      "title": "Negative values cancel",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: negative values reduce subtree sums and can produce ties",
+      "inputExample": "[0,1,-1]",
+      "description": "The root sum cancels the children, and the three sums are all different.",
+      "testCriteria": "The result is minus one, zero and one.",
+      "patterns": [
+        "post-order",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "req-null-gaps",
+      "title": "Null entries between nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null gaps",
+      "derivationTrace": "Requirement: null entries are missing children, not values",
+      "inputExample": "[5,2,null,-3]",
+      "description": "The null is a right child placeholder, so the chain below two is a left child.",
+      "testCriteria": "The sums are minus three, minus one and four, and each appears once.",
+      "patterns": [
+        "post-order",
+        "level-order-parse"
+      ]
+    }
+  ]
+}

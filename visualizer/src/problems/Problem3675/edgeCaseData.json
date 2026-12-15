@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3675",
+  "number": "3675",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy string transform count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Uniform",
+    "Single Letter",
+    "Long Run",
+    "Alphabet Edge",
+    "Length Bound"
+  ],
+  "cases": [
+    {
+      "id": "req-uniform",
+      "title": "Already uniform string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform",
+      "derivationTrace": "Requirement: a string of one repeated letter needs no change",
+      "inputExample": "{\"s\":\"aaaa\"}",
+      "description": "Zero-cost path for a uniform string.",
+      "testCriteria": "The trace reports the zero-operation result.",
+      "patterns": [
+        "uniform-string"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "One letter string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: length one is the smallest legal input",
+      "inputExample": "{\"s\":\"z\"}",
+      "description": "Minimum length exercises the base case.",
+      "testCriteria": "The trace reports the base-case result.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-main-long-run",
+      "title": "Long runs with a switch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long Run",
+      "derivationTrace": "Strategy: a greedy pass counts how many runs must be changed",
+      "inputExample": "{\"s\":\"abbbcccbaa\"}",
+      "description": "Multiple runs test the greedy grouping.",
+      "testCriteria": "The trace groups runs and counts the changes the greedy rule requires.",
+      "patterns": [
+        "greedy-runs"
+      ]
+    },
+    {
+      "id": "str-main-alphabet-edge",
+      "title": "Alphabet extremes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alphabet Edge",
+      "derivationTrace": "Strategy: first and last letters are the boundary of the alphabet",
+      "inputExample": "{\"s\":\"azaz\"}",
+      "description": "Letters at both ends of the alphabet stress any letter-index arithmetic.",
+      "testCriteria": "The trace uses correct letter indices at both ends.",
+      "patterns": [
+        "alphabet-index"
+      ]
+    },
+    {
+      "id": "req-length-bound",
+      "title": "Longest allowed string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Bound",
+      "derivationTrace": "Requirement: the visual caps length at 20 letters",
+      "inputExample": "{\"s\":\"abcdefghijklmnopqrst\"}",
+      "description": "The maximum length checks the visualization cap and the per-letter scan.",
+      "testCriteria": "The trace scans all 20 letters without skipping any.",
+      "patterns": [
+        "max-length"
+      ]
+    }
+  ]
+}

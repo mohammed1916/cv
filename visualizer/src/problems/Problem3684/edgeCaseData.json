@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3684",
+  "number": "3684",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy distinct top-k selection",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "All Equal",
+    "Duplicates",
+    "Full Pick",
+    "Large Values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value and k = 1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: the only value is selected",
+      "inputExample": "{\"nums\":[7],\"k\":1}",
+      "description": "Smallest input for the selection.",
+      "testCriteria": "The trace reports the one value.",
+      "patterns": [
+        "minimum-size"
+      ]
+    },
+    {
+      "id": "str-main-duplicates",
+      "title": "Duplicates only count once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: each distinct value can contribute at most once",
+      "inputExample": "{\"nums\":[5,5,5,2],\"k\":2}",
+      "description": "Repeated values must not be counted twice in the sum.",
+      "testCriteria": "The trace picks each distinct value once.",
+      "patterns": [
+        "distinct-selection",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-main-all-equal",
+      "title": "All values equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Equal",
+      "derivationTrace": "Strategy: when every value is equal, only one can be taken",
+      "inputExample": "{\"nums\":[3,3,3,3],\"k\":3}",
+      "description": "Tests that k larger than distinct count is handled.",
+      "testCriteria": "The trace takes one distinct value and stops.",
+      "patterns": [
+        "distinct-selection"
+      ]
+    },
+    {
+      "id": "req-full-pick",
+      "title": "k equals the length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Pick",
+      "derivationTrace": "Requirement: k can equal the number of values",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":3}",
+      "description": "Taking everything tests the boundary of k.",
+      "testCriteria": "The trace picks as many distinct values as exist.",
+      "patterns": [
+        "boundary-k"
+      ]
+    }
+  ]
+}

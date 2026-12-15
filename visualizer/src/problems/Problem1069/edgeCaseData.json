@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1069",
+  "number": "1069",
+  "approaches": [
+    { "id": "main", "name": "Sum quantities per product", "isMain": true }
+  ],
+  "tags": ["Grouping", "Repeats", "Order"],
+  "cases": [
+    {
+      "id": "req-one-sale",
+      "title": "A product with a single sale still gets a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Grouping",
+      "derivationTrace": "Requirement: one output row per product, even when the product appears once",
+      "inputExample": "{\"Sales\": [{\"sale_id\": 1, \"product_id\": 7, \"year\": 2020, \"quantity\": 4, \"price\": 10}]}",
+      "description": "The only product has one sale, so the grouped total is that single quantity.",
+      "testCriteria": "The result has exactly one row for product 7, with its quantity carried over unchanged.",
+      "patterns": ["group-by-aggregate"]
+    },
+    {
+      "id": "strat-repeats",
+      "title": "Repeated products are added, not overwritten",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the running total for a product must accumulate every row that shares its id",
+      "inputExample": "{\"Sales\": [{\"sale_id\": 1, \"product_id\": 3, \"year\": 2019, \"quantity\": 2, \"price\": 5}, {\"sale_id\": 2, \"product_id\": 3, \"year\": 2019, \"quantity\": 5, \"price\": 5}, {\"sale_id\": 3, \"product_id\": 3, \"year\": 2020, \"quantity\": 1, \"price\": 6}]}",
+      "description": "Product 3 appears in three rows. A solver that keeps only the last row would report too small a total.",
+      "testCriteria": "The single output row for product 3 equals the sum of all three quantities.",
+      "patterns": ["group-by-aggregate", "accumulate-per-key"]
+    },
+    {
+      "id": "strat-order",
+      "title": "Output order follows product id, not input order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: groups are built in first-seen order, so the final sort by product id must run",
+      "inputExample": "{\"Sales\": [{\"sale_id\": 1, \"product_id\": 9, \"year\": 2021, \"quantity\": 3, \"price\": 4}, {\"sale_id\": 2, \"product_id\": 2, \"year\": 2021, \"quantity\": 6, \"price\": 4}, {\"sale_id\": 3, \"product_id\": 5, \"year\": 2021, \"quantity\": 1, \"price\": 4}]}",
+      "description": "The rows arrive as 9, 2, 5. The grouped result must still list product 2 first, then 5, then 9.",
+      "testCriteria": "The output rows are ordered by product_id ascending regardless of the order of the input sales.",
+      "patterns": ["group-by-aggregate", "sort-output"]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3654",
+  "number": "3654",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Residue prefix DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Full Removal",
+    "Cascade",
+    "Residue"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element divisible by k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: nums may have one value",
+      "inputExample": "{\"nums\":[7],\"k\":7}",
+      "description": "The only element is itself a divisible block, so the remaining sum is zero.",
+      "testCriteria": "The solver must delete the single divisible value.",
+      "patterns": [
+        "prefix-residue",
+        "deletion-dp"
+      ]
+    },
+    {
+      "id": "req-k-one",
+      "title": "Every block is divisible by one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Removal",
+      "derivationTrace": "Requirement: k can be one",
+      "inputExample": "{\"nums\":[3,9,4],\"k\":1}",
+      "description": "With k equal to one every contiguous block is divisible, so the whole array can be removed.",
+      "testCriteria": "The solver must reach the minimum sum of zero.",
+      "patterns": [
+        "prefix-residue",
+        "deletion-dp"
+      ]
+    },
+    {
+      "id": "str-cascade",
+      "title": "Deletion joins neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cascade",
+      "derivationTrace": "Strategy: removing a block brings two neighbours together, which may form a new divisible block",
+      "inputExample": "{\"nums\":[2,3,5,1],\"k\":5}",
+      "description": "A first deletion can create a second divisible block, so the order of deletions matters.",
+      "testCriteria": "The solver must show the new adjacency after each deletion.",
+      "patterns": [
+        "prefix-residue",
+        "deletion-dp",
+        "cascade-deletion"
+      ]
+    },
+    {
+      "id": "str-none",
+      "title": "No block is divisible",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Residue",
+      "derivationTrace": "Strategy: no contiguous sum has residue zero, so nothing is removed",
+      "inputExample": "{\"nums\":[1,2,4],\"k\":5}",
+      "description": "Residue tracking must conclude that no deletion is possible.",
+      "testCriteria": "The solver must keep the original sum.",
+      "patterns": [
+        "prefix-residue",
+        "deletion-dp"
+      ]
+    }
+  ]
+}

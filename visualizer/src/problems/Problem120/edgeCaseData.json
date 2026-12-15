@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem120",
+  "number": "120",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bottom-up one-dimensional DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Size",
+    "Sign",
+    "Shape",
+    "Input"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One row returns that value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Constraint: the triangle can have one row",
+      "inputExample": "[[-3]]",
+      "description": "The only path is the single value, which can be negative.",
+      "testCriteria": "The minimum is -3.",
+      "patterns": [
+        "base-case",
+        "bottom-up-dp"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values can be the best path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sign",
+      "derivationTrace": "Constraint: entries can be negative",
+      "inputExample": "[[-1],[2,3],[1,-1,-3]]",
+      "description": "The minimum path may use negative values, so the solver must not start from a positive guess.",
+      "testCriteria": "The minimum path is -1, 3, -3, with sum -1.",
+      "patterns": [
+        "signed-sums",
+        "bottom-up-dp"
+      ]
+    },
+    {
+      "id": "strat-collapse",
+      "title": "The row shrinks as the DP moves up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shape",
+      "derivationTrace": "dp[j] = triangle[r][j] + min(dp[j], dp[j+1]) for each row from bottom to top",
+      "inputExample": "[[5],[1,8],[2,7,3]]",
+      "description": "Each row uses the two cells beneath it, so the final value sits in dp[0].",
+      "testCriteria": "The answer is 5 + 1 + 2 = 8.",
+      "patterns": [
+        "bottom-up-dp",
+        "triangle-min"
+      ]
+    },
+    {
+      "id": "req-row-shape",
+      "title": "Each row must have one more value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Input",
+      "derivationTrace": "Requirement: row r has r+1 integers",
+      "inputExample": "[[1],[2]]",
+      "description": "A short row makes the triangle invalid for the DP.",
+      "testCriteria": "The parser rejects the input and names the row length rule.",
+      "patterns": [
+        "input-validation"
+      ]
+    }
+  ]
+}

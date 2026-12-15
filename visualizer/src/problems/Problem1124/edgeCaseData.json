@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1124",
+  "number": "1124",
+  "approaches": [
+    { "id": "main", "name": "Prefix balance with first index", "isMain": true }
+  ],
+  "tags": ["Never Tiring", "All Tiring", "Prefix Return"],
+  "cases": [
+    {
+      "id": "req-no-tiring-day",
+      "title": "No day is tiring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Never Tiring",
+      "derivationTrace": "Requirement: an interval needs more tiring days than others, so a run with none gives 0",
+      "inputExample": "[1,2,3]",
+      "description": "Every day is at or below the threshold. No interval can be well-performing, so the answer is zero.",
+      "testCriteria": "The longest interval length is 0.",
+      "patterns": ["prefix-balance", "first-occurrence"]
+    },
+    {
+      "id": "req-all-tiring",
+      "title": "Every day is tiring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Tiring",
+      "derivationTrace": "Requirement: the whole array can qualify, so the score must be checked for the full prefix",
+      "inputExample": "[9,10,11]",
+      "description": "Every day scores plus one, so the full prefix is positive and must be reported as the best interval.",
+      "testCriteria": "The longest interval length is 3.",
+      "patterns": ["prefix-balance", "first-occurrence"]
+    },
+    {
+      "id": "strat-prefix-return",
+      "title": "A prefix score returns to an earlier value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix Return",
+      "derivationTrace": "Strategy: when the score drops back to one below a stored earlier score, the days between form a valid interval",
+      "inputExample": "[6,9,6,9,9]",
+      "description": "The running score falls and rises across the array. Revisiting a score must use the earliest stored position so the interval is as long as possible.",
+      "testCriteria": "The reported length is the distance from the earliest stored prefix to the current day, not a shorter repeat.",
+      "patterns": ["prefix-balance", "first-occurrence"]
+    }
+  ]
+}

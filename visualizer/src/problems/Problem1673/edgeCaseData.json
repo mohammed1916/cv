@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1673",
+  "number": "1673",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack with a removal budget",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact length",
+    "Single pick",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-k-equals-length",
+      "title": "Keep every value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact length",
+      "derivationTrace": "When k equals the length, no value can be removed",
+      "inputExample": "{\"values\":[4,2,9],\"k\":3}",
+      "description": "The only subsequence of full length is the array itself, so the stack must never pop.",
+      "testCriteria": "The answer must be the original sequence in its original order.",
+      "patterns": [
+        "no-removal",
+        "full-length"
+      ]
+    },
+    {
+      "id": "req-k-one",
+      "title": "Pick the smallest value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pick",
+      "derivationTrace": "With k equal to one, the answer is the minimum single value",
+      "inputExample": "{\"values\":[8,3,6],\"k\":1}",
+      "description": "The budget allows exactly one kept value, so every earlier value must be discarded when a smaller one arrives.",
+      "testCriteria": "The answer must be the one smallest value.",
+      "patterns": [
+        "monotonic-stack",
+        "budget-one"
+      ]
+    },
+    {
+      "id": "strat-equal-pops",
+      "title": "Duplicate larger values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Equal values next to a pop decision test whether the stack pops only strictly larger values",
+      "inputExample": "{\"values\":[3,3,1,3],\"k\":2}",
+      "description": "Several equal 3s on the stack make a pop decision depend on the remaining budget rather than on value alone.",
+      "testCriteria": "The answer must keep the lexicographically smallest length-2 subsequence and must not drop a value that is needed to reach length k.",
+      "patterns": [
+        "monotonic-stack",
+        "budget-pop"
+      ]
+    }
+  ]
+}

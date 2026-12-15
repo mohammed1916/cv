@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3686",
+  "number": "3686",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stable subsequence counting by DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "All Equal",
+    "Alternating",
+    "Long Run",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: one element is a subsequence on its own",
+      "inputExample": "[5]",
+      "description": "Base case.",
+      "testCriteria": "The trace counts the one subsequence.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-main-all-equal",
+      "title": "All equal values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Equal",
+      "derivationTrace": "Strategy: identical values create many subsequences that all share the same value",
+      "inputExample": "[2,2,2]",
+      "description": "Tests repeated value handling in the DP.",
+      "testCriteria": "The trace follows the equal-value transitions.",
+      "patterns": [
+        "dp-transitions"
+      ]
+    },
+    {
+      "id": "str-main-alternating",
+      "title": "Alternating values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: alternating values change which transitions apply",
+      "inputExample": "[1,2,1,2]",
+      "description": "Alternation stresses the stability condition.",
+      "testCriteria": "The trace shows transitions across alternations.",
+      "patterns": [
+        "stability-condition"
+      ]
+    },
+    {
+      "id": "req-bounds",
+      "title": "Maximum value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: values reach 100000",
+      "inputExample": "[100000,1,100000]",
+      "description": "Large values test arithmetic in the DP table.",
+      "testCriteria": "The trace handles large values without overflow.",
+      "patterns": [
+        "bounds"
+      ]
+    }
+  ]
+}

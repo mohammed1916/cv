@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4028",
+  "number": "4028",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each rotation with alphabet distance",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Rotations",
+    "Alphabet distance",
+    "Single letter"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "A single letter is already a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: one letter reads the same in both directions",
+      "inputExample": "{\"s\":\"q\"}",
+      "description": "The shortest allowed string.",
+      "testCriteria": "The answer must reflect zero cost.",
+      "patterns": [
+        "rotation-enumeration",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "str-rotation-costs",
+      "title": "Each rotation has its own mirror costs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rotations",
+      "derivationTrace": "Strategy: try every rotation and sum the alphabet distances of mirror pairs",
+      "inputExample": "{\"s\":\"zabz\"}",
+      "description": "A string where rotating moves a pair across the alphabet wrap.",
+      "testCriteria": "The trace must show the rotation, each mirror pair cost and the kept best.",
+      "patterns": [
+        "rotation-enumeration",
+        "alphabet-distance"
+      ]
+    },
+    {
+      "id": "req-wrap-distance",
+      "title": "Pairs that are close across the wrap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Alphabet distance",
+      "derivationTrace": "Requirement: distance is measured the shorter way around the alphabet",
+      "inputExample": "{\"s\":\"ayzb\"}",
+      "description": "Two mirror pairs that are one step apart only across the wrap.",
+      "testCriteria": "The alphabet distance must use the shorter walk.",
+      "patterns": [
+        "alphabet-distance"
+      ]
+    },
+    {
+      "id": "req-palindrome",
+      "title": "A string that is already a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rotations",
+      "derivationTrace": "Requirement: a palindrome needs no changes at rotation zero",
+      "inputExample": "{\"s\":\"racecar\"}",
+      "description": "The string reads the same in both directions.",
+      "testCriteria": "The rotation at zero must show zero cost.",
+      "patterns": [
+        "rotation-enumeration",
+        "boundary-value"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3144",
+  "number": "3144",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best count per prefix",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Whole string",
+    "Split required",
+    "Distinct letters"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: s can have length 1",
+      "inputExample": "\"a\"",
+      "description": "A single letter is balanced by itself.",
+      "testCriteria": "The answer should be one.",
+      "patterns": [
+        "prefix-dp"
+      ]
+    },
+    {
+      "id": "req-whole-string",
+      "title": "Whole string balanced",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole string",
+      "derivationTrace": "Requirement: a balanced string can be one piece",
+      "inputExample": "\"abab\"",
+      "description": "Each letter appears twice, so the whole string is one balanced piece.",
+      "testCriteria": "The answer should be one.",
+      "patterns": [
+        "prefix-dp"
+      ]
+    },
+    {
+      "id": "req-split-required",
+      "title": "Whole string not balanced",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Split required",
+      "derivationTrace": "Requirement: some strings need more than one piece",
+      "inputExample": "\"aab\"",
+      "description": "Two a letters and one b cannot be one balanced piece, so the solver must split.",
+      "testCriteria": "The answer should be more than one.",
+      "patterns": [
+        "prefix-dp",
+        "balanced-piece-check"
+      ]
+    },
+    {
+      "id": "req-distinct-letters",
+      "title": "All letters distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct letters",
+      "derivationTrace": "Requirement: each letter appearing once is balanced",
+      "inputExample": "\"abcd\"",
+      "description": "Every letter appears once, so the whole string is balanced.",
+      "testCriteria": "The answer should be one.",
+      "patterns": [
+        "prefix-dp"
+      ]
+    },
+    {
+      "id": "strat-best-prefix",
+      "title": "Best table entry at each prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split required",
+      "derivationTrace": "Strategy: each prefix takes the best value from all balanced pieces that end there",
+      "inputExample": "\"aabbab\"",
+      "description": "The table chooses between several balanced endings at each prefix.",
+      "testCriteria": "The trace should show the best value kept at each prefix.",
+      "patterns": [
+        "prefix-dp"
+      ]
+    }
+  ]
+}

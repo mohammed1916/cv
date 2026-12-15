@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2541",
+  "number": "2541",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy net-difference check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already equal",
+    "Not multiple",
+    "Balanced sum",
+    "Sum imbalance"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Lists already match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already equal",
+      "derivationTrace": "Requirement: the lists can be equal",
+      "inputExample": "{\"nums1\":[4,4],\"nums2\":[4,4],\"k\":2}",
+      "description": "Every difference is zero, so no operation is needed and the answer must be zero.",
+      "testCriteria": "The result must be zero with no operations counted.",
+      "patterns": [
+        "greedy-choice",
+        "difference-check"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Difference not divisible by k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Not multiple",
+      "derivationTrace": "Requirement: every difference must be a multiple of k",
+      "inputExample": "{\"nums1\":[1],\"nums2\":[2],\"k\":3}",
+      "description": "The difference of one cannot be cleared by steps of three, so the case must report impossibility.",
+      "testCriteria": "The solver must detect that a difference is not a multiple of k.",
+      "patterns": [
+        "greedy-choice",
+        "difference-check"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Positive and negative steps cancel",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balanced sum",
+      "derivationTrace": "Requirement: net difference must be zero",
+      "inputExample": "{\"nums1\":[1,8],\"nums2\":[6,3],\"k\":5}",
+      "description": "The two differences have equal size and opposite sign, so they cancel exactly with the same step count.",
+      "testCriteria": "The answer must match the count of k-sized steps needed to cancel the positive side.",
+      "patterns": [
+        "greedy-choice",
+        "difference-check"
+      ]
+    },
+    {
+      "id": "str-4",
+      "title": "Multiples but net sum not zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sum imbalance",
+      "derivationTrace": "Strategy: sum the differences and require a zero net",
+      "inputExample": "{\"nums1\":[10,2,7],\"nums2\":[4,8,1],\"k\":3}",
+      "description": "Each difference is a multiple of three, but the positive and negative steps do not cancel, so the greedy net check must reject the case.",
+      "testCriteria": "The solver must reject when the total of differences is not zero, even though each one divides.",
+      "patterns": [
+        "greedy-choice",
+        "difference-check"
+      ]
+    }
+  ]
+}

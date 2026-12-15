@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1757",
+  "number": "1757",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Conjunction of two flags with projection",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Database",
+    "Filter",
+    "Projection"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty products table",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Filter",
+      "derivationTrace": "Requirement: no rows means no output rows",
+      "inputExample": "{\"Products\":[]}",
+      "description": "An empty table must produce an empty result.",
+      "testCriteria": "The result must contain no rows.",
+      "patterns": "sql-filter"
+    },
+    {
+      "id": "req-both",
+      "title": "Both flags must be set",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Filter",
+      "derivationTrace": "Requirement: a product with only one flag must be excluded",
+      "inputExample": "{\"Products\":[{\"product_id\":1,\"low_fats\":\"Y\",\"recyclable\":\"N\"},{\"product_id\":2,\"low_fats\":\"Y\",\"recyclable\":\"Y\"}]}",
+      "description": "Only products with both flags set should remain.",
+      "testCriteria": "The result must contain product 2 only.",
+      "patterns": "sql-filter"
+    },
+    {
+      "id": "strat-all",
+      "title": "Every product qualifies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Filter",
+      "derivationTrace": "Strategy: the conjunction is true for all rows in the table",
+      "inputExample": "{\"Products\":[{\"product_id\":5,\"low_fats\":\"Y\",\"recyclable\":\"Y\"},{\"product_id\":6,\"low_fats\":\"Y\",\"recyclable\":\"Y\"}]}",
+      "description": "All rows pass the filter and the projection keeps only the ID.",
+      "testCriteria": "The result must include every row with only the ID column.",
+      "patterns": "sql-projection"
+    }
+  ]
+}

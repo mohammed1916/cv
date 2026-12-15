@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1969",
+  "number": "1969",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Complement pairs and power",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Width",
+    "Pairs",
+    "Modulo"
+  ],
+  "cases": [
+    {
+      "id": "req-one-bit",
+      "title": "Width of one bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Width",
+      "derivationTrace": "Requirement: the width p can be as small as 1",
+      "inputExample": "1",
+      "description": "With one bit the only value is 1, so no pair exists and the product is that single value.",
+      "testCriteria": "The answer must be the lone value with no pair multiplication applied.",
+      "patterns": [
+        "empty-pair-case",
+        "bit-width-minimum"
+      ]
+    },
+    {
+      "id": "req-two-bits",
+      "title": "Two bits give one pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pairs",
+      "derivationTrace": "Requirement: values run from 1 to 2^p - 1, so p = 2 has exactly one complement pair",
+      "inputExample": "2",
+      "description": "Values 1, 2 and 3 form one complement pair (1, 2) plus the largest value 3 that stays fixed.",
+      "testCriteria": "The solver must keep 3 unchanged and pair the remaining two values once.",
+      "patterns": [
+        "complement-pairs"
+      ]
+    },
+    {
+      "id": "strat-pair-count",
+      "title": "Pairs are counted, not values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs",
+      "derivationTrace": "Strategy: the exponent counts pairs, which is half the non-maximum values",
+      "inputExample": "3",
+      "description": "With three bits the remaining six values form three complement pairs, and each pair contributes one factor of the top value minus one.",
+      "testCriteria": "The trace must show the exponent equal to the number of pairs, not the number of values.",
+      "patterns": [
+        "complement-pairs",
+        "power-by-count"
+      ]
+    },
+    {
+      "id": "strat-modulo",
+      "title": "Large width needs modular power",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo",
+      "derivationTrace": "Strategy: the full product overflows, so each multiplication is reduced by the prime",
+      "inputExample": "5",
+      "description": "At five bits the product of the pair factors and the top value far exceeds ordinary integer range, so every step must stay reduced.",
+      "testCriteria": "The reported answer must be the modular value, not a truncated or overflowed product.",
+      "patterns": [
+        "modular-power",
+        "overflow-guard"
+      ]
+    }
+  ]
+}

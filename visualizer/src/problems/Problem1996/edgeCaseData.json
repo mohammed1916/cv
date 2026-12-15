@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1996",
+  "number": "1996",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by attack, then suffix maximum of defense",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorting",
+    "Suffix Maximum",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-equal-attack",
+      "title": "Same attack, different defense",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: a weak character needs strictly higher attack and defense elsewhere, so equal attack never counts",
+      "inputExample": "[[5,5],[5,6]]",
+      "description": "The two characters share attack, so neither can be weaker than the other under the rule.",
+      "testCriteria": "The count is zero.",
+      "patterns": [
+        "sort-then-suffix-max"
+      ]
+    },
+    {
+      "id": "req-identical",
+      "title": "Identical characters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: identical pairs do not beat each other",
+      "inputExample": "[[3,3],[3,3]]",
+      "description": "Both attack and defense are equal, so neither is weak.",
+      "testCriteria": "The count is zero.",
+      "patterns": [
+        "sort-then-suffix-max"
+      ]
+    },
+    {
+      "id": "main-suffix-maximum",
+      "title": "Best defense among higher attacks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Suffix Maximum",
+      "derivationTrace": "Strategy: compare each character with the best defense among strictly higher attacks",
+      "inputExample": "[[1,9],[2,5],[3,4],[4,1]]",
+      "description": "Several characters have higher attack elsewhere, but only some have enough defense above them.",
+      "testCriteria": "The visual must show the running best defense from the high-attack side.",
+      "patterns": [
+        "suffix-max",
+        "sort-then-suffix-max"
+      ]
+    },
+    {
+      "id": "req-tie-ordering",
+      "title": "Ties in attack must not compare each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: within one attack value, a higher defense character must not make another in the group weak",
+      "inputExample": "[[4,2],[4,5],[2,6],[7,3]]",
+      "description": "Two characters share attack 4 and one has a higher defense, which tests the group boundary.",
+      "testCriteria": "Only characters with strictly higher attack in later groups may be compared.",
+      "patterns": [
+        "sort-then-suffix-max",
+        "group-boundary"
+      ]
+    }
+  ]
+}

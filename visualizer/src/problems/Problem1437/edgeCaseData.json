@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1437",
+  "number": "1437",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track the last one",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero gap",
+    "Single one",
+    "Adjacent ones"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-gap",
+      "title": "Required gap of zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero gap",
+      "derivationTrace": "Requirement: k can be zero, so any spacing is acceptable",
+      "inputExample": "{\"nums\":[1,0,1],\"k\":0}",
+      "description": "With k equal to zero, any two ones are far enough apart.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "gap-check"
+      ]
+    },
+    {
+      "id": "req-single-one",
+      "title": "Only one 1 in the array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single one",
+      "derivationTrace": "Requirement: no pair of ones exists, so no gap can fail",
+      "inputExample": "{\"nums\":[0,0,1],\"k\":3}",
+      "description": "A single one has no neighbour to compare with.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "gap-check"
+      ]
+    },
+    {
+      "id": "str-adjacent-ones",
+      "title": "Only neighbouring ones are compared",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent ones",
+      "derivationTrace": "Strategy: compare each one only with the latest one, and fail as soon as one gap is short",
+      "inputExample": "{\"nums\":[1,0,0,1,0,1],\"k\":2}",
+      "description": "The first gap is long enough, but the second one is too close, so the answer must change.",
+      "testCriteria": "The solver reports false at the short gap.",
+      "patterns": [
+        "gap-check",
+        "last-seen"
+      ]
+    }
+  ]
+}

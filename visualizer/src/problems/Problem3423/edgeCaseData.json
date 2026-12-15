@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3423",
+  "number": "3423",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Circular neighbour scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two elements",
+    "Wrap-around pair",
+    "Equal values",
+    "Negative values",
+    "Largest gap at wrap"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Two elements in a circle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two elements",
+      "derivationTrace": "Requirement: with two values the two neighbour pairs are the same pair",
+      "inputExample": "{\"nums\":[1,2]}",
+      "description": "Both the forward and the wrap-around pair cover the same two values.",
+      "testCriteria": "The answer must be the single absolute difference.",
+      "patterns": [
+        "circular-scan",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-wrap",
+      "title": "Largest gap is the wrap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap-around pair",
+      "derivationTrace": "Strategy: the pair from the last value back to the first must be checked",
+      "inputExample": "{\"nums\":[1,2,3,50]}",
+      "description": "The largest gap is between 50 and 1, which only the wrap-around pair covers.",
+      "testCriteria": "The wrap-around comparison must be included.",
+      "patterns": [
+        "circular-scan",
+        "wrap-around"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "All values equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: every neighbour gap is zero",
+      "inputExample": "{\"nums\":[7,7,7]}",
+      "description": "No gap is positive, so the scan must return zero.",
+      "testCriteria": "The answer must be zero with no negative value.",
+      "patterns": [
+        "circular-scan",
+        "zero-gap"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: the gap uses absolute difference",
+      "inputExample": "{\"nums\":[-100,100,-50]}",
+      "description": "The gap must be measured as a positive distance even when values have opposite signs.",
+      "testCriteria": "The answer must be a non-negative absolute difference.",
+      "patterns": [
+        "circular-scan",
+        "absolute-gap"
+      ]
+    }
+  ]
+}

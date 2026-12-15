@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1476",
+  "number": "1476",
+  "approaches": [
+    { "id": "main", "name": "Direct grid update", "isMain": true }
+  ],
+  "tags": ["Single cell", "Whole grid", "Untouched", "Latest update"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one-cell rectangle changes once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a rectangle can be a single cell, and its corners must be the same cell",
+      "inputExample": "{\"rectangle\":[[3]],\"ops\":[[\"getValue\",0,0],[\"updateSubrectangle\",0,0,0,0,6],[\"getValue\",0,0]]}",
+      "description": "The only cell is read, then updated with a rectangle whose top-left and bottom-right corners are the same, then read again.",
+      "testCriteria": "The answers are 3, null for the update, then 6.",
+      "patterns": ["grid-update", "corner-equality"]
+    },
+    {
+      "id": "req-whole-grid",
+      "title": "An update can cover every cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole grid",
+      "derivationTrace": "Requirement: the rectangle corners may be the outermost cells, so the whole grid is one update",
+      "inputExample": "{\"rectangle\":[[1,2],[3,4]],\"ops\":[[\"updateSubrectangle\",0,0,1,1,9],[\"getValue\",1,0],[\"getValue\",0,1]]}",
+      "description": "One update sets every cell in a two by two grid. Two reads from different corners must both show the new value.",
+      "testCriteria": "The answers are null, 9, then 9.",
+      "patterns": ["grid-update", "full-range"]
+    },
+    {
+      "id": "req-untouched-cells",
+      "title": "Cells outside the rectangle keep their values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Untouched",
+      "derivationTrace": "Requirement: an update changes only cells inside its corners",
+      "inputExample": "{\"rectangle\":[[1,2,3],[4,5,6]],\"ops\":[[\"updateSubrectangle\",0,1,1,2,0],[\"getValue\",0,0],[\"getValue\",1,0]]}",
+      "description": "The update covers the right two columns, including a zero value. The left column is outside it and must keep its original numbers.",
+      "testCriteria": "The answers are null, 1, then 4.",
+      "patterns": ["grid-update", "outside-range"]
+    },
+    {
+      "id": "strat-latest-update-wins",
+      "title": "The newest overlapping update decides the read",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Latest update",
+      "derivationTrace": "Strategy: writing each update straight into the grid means a later write overwrites an earlier one on the overlap",
+      "inputExample": "{\"rectangle\":[[1,1],[1,1],[1,1]],\"ops\":[[\"updateSubrectangle\",0,0,2,1,5],[\"updateSubrectangle\",1,0,1,0,8],[\"getValue\",1,0],[\"getValue\",2,1]]}",
+      "description": "The second update overlaps part of the first one. A read inside the overlap must show the newer value, and a read outside the second update must still show the first.",
+      "testCriteria": "The answers are 8 for cell (1, 0) and 5 for cell (2, 1), with null for each update.",
+      "patterns": ["grid-update", "overwrite-order"]
+    }
+  ]
+}

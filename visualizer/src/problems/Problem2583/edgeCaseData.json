@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2583",
+  "number": "2583",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Level sums in a bounded min-heap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single level",
+    "Negative sums",
+    "Missing children",
+    "k too large"
+  ],
+  "cases": [
+    {
+      "id": "req-single-level",
+      "title": "A one-node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single level",
+      "derivationTrace": "Requirement: A one-node tree",
+      "inputExample": "{\"root\":[5],\"k\":1}",
+      "description": "There is one level, so the only level sum is the root value.",
+      "testCriteria": "The answer must be the root value.",
+      "patterns": [
+        "level-order-traversal",
+        "heap-top-k"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "All sums negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative sums",
+      "derivationTrace": "Requirement: All sums negative",
+      "inputExample": "{\"root\":[-3,-1,-2],\"k\":2}",
+      "description": "All level sums are negative, so the heap must keep the least negative values as the largest.",
+      "testCriteria": "The answer must be the second largest of the negative level sums.",
+      "patterns": [
+        "level-order-traversal",
+        "heap-top-k"
+      ]
+    },
+    {
+      "id": "strat-missing",
+      "title": "Nulls between populated children",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing children",
+      "derivationTrace": "Strategy: Nulls between populated children",
+      "inputExample": "{\"root\":[1,null,2,null,null,3],\"k\":2}",
+      "description": "Missing children must not create phantom nodes, so the level sums include only real nodes.",
+      "testCriteria": "Each level sum must count only the populated nodes.",
+      "patterns": [
+        "level-order-traversal",
+        "heap-top-k"
+      ]
+    },
+    {
+      "id": "strat-k-large",
+      "title": "k larger than the number of levels",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "k too large",
+      "derivationTrace": "Strategy: k larger than the number of levels",
+      "inputExample": "{\"root\":[4,2,6],\"k\":5}",
+      "description": "With only two levels, a k of five has no k-th largest; the solver must report this case explicitly.",
+      "testCriteria": "The output must follow the rule for an impossible k rather than invent a value.",
+      "patterns": [
+        "heap-top-k"
+      ]
+    }
+  ]
+}

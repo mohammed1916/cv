@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2736",
+  "number": "2736",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Offline sort with a monotonic stack",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No match",
+    "Dominated pairs",
+    "Exact threshold",
+    "Query order"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "A query no index can satisfy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: a query with a threshold above every value has no matching index",
+      "inputExample": "{\"nums1\": [2, 8, 5], \"nums2\": [7, 1, 6], \"queries\": [[1, 20]]}",
+      "description": "No index has nums2 at least 20, so the answer is -1.",
+      "testCriteria": "The answer must be -1 and the trace must show every index rejected.",
+      "patterns": [
+        "offline-queries"
+      ]
+    },
+    {
+      "id": "strategy-dominated",
+      "title": "A pair that beats another",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dominated pairs",
+      "derivationTrace": "Strategy: a stack keeps only indices whose sum is larger than the ones after them",
+      "inputExample": "{\"nums1\": [2, 8, 5], \"nums2\": [7, 1, 6], \"queries\": [[5, 2], [9, 1]]}",
+      "description": "Some pairs are dominated, so the stack drops them early.",
+      "testCriteria": "The trace must show the stack after each step and the answer for each query.",
+      "patterns": [
+        "offline-queries",
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "strategy-exact",
+      "title": "Equal thresholds count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact threshold",
+      "derivationTrace": "Strategy: the test is at least, so a value equal to the threshold qualifies",
+      "inputExample": "{\"nums1\": [4, 4], \"nums2\": [6, 3], \"queries\": [[4, 6]]}",
+      "description": "Both thresholds equal the values, so the inclusive comparison decides the answer.",
+      "testCriteria": "The answer must include the index whose values equal the thresholds.",
+      "patterns": [
+        "offline-queries",
+        "inclusive-bounds"
+      ]
+    },
+    {
+      "id": "req-order",
+      "title": "Queries arrive out of order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Query order",
+      "derivationTrace": "Requirement: answers must follow the input order even when processing is sorted",
+      "inputExample": "{\"nums1\": [3, 1], \"nums2\": [2, 5], \"queries\": [[1, 4], [3, 1]]}",
+      "description": "The queries are sorted for processing but the output keeps their original positions.",
+      "testCriteria": "The answer must list results in the original query order.",
+      "patterns": [
+        "offline-queries"
+      ]
+    }
+  ]
+}

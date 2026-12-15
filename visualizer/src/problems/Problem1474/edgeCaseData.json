@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1474",
+  "number": "1474",
+  "approaches": [
+    { "id": "main", "name": "Single pointer walk", "isMain": true }
+  ],
+  "tags": ["Short list", "Block boundaries", "Repeat blocks"],
+  "cases": [
+    {
+      "id": "req-keep-longer-than-list",
+      "title": "When m is larger than the list, everything is kept",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short list",
+      "derivationTrace": "Requirement: the kept block is at most m nodes, and the list may end before it fills",
+      "inputExample": "{\"list\":[12,5],\"m\":4,\"n\":1}",
+      "description": "Only two nodes exist but the first block asks for four. The walk must stop at the end of the list and must not delete anything.",
+      "testCriteria": "The result is [12, 5].",
+      "patterns": ["pointer-walk", "end-of-list"]
+    },
+    {
+      "id": "req-delete-to-end",
+      "title": "A deletion block can run off the end of the list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Block boundaries",
+      "derivationTrace": "Requirement: after m kept nodes, the next n nodes are removed, and n may be larger than what remains",
+      "inputExample": "{\"list\":[1,2,3,4,5],\"m\":2,\"n\":10}",
+      "description": "The first two nodes are kept. The remaining three are fewer than the deletion size of ten, so they are all removed and the list ends after node two.",
+      "testCriteria": "The result is [1, 2].",
+      "patterns": ["pointer-walk", "delete-tail"]
+    },
+    {
+      "id": "req-single-node",
+      "title": "One node with m and n equal to one is kept",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short list",
+      "derivationTrace": "Requirement: the first block always starts at the head, so a single node is kept",
+      "inputExample": "{\"list\":[42],\"m\":1,\"n\":1}",
+      "description": "A one-node list with the smallest block sizes. The node is kept because the keep block starts at the head before any deletion is considered.",
+      "testCriteria": "The result is [42].",
+      "patterns": ["pointer-walk", "minimum-size"]
+    },
+    {
+      "id": "strat-repeat-blocks",
+      "title": "The keep-and-delete cycle repeats across several blocks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeat blocks",
+      "derivationTrace": "Strategy: after each deletion the pointer links to the next kept block, so the cycle must restart from the new position",
+      "inputExample": "{\"list\":[8,3,7,1,9,4,2],\"m\":2,\"n\":1}",
+      "description": "Keep two, delete one, repeated. The pointer must re-link after every deletion so that the second and third blocks are reached through the new link, not the removed node.",
+      "testCriteria": "The result is [8, 3, 1, 9, 2].",
+      "patterns": ["pointer-walk", "relink-after-delete"]
+    }
+  ]
+}

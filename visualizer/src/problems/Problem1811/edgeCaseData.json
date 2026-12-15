@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1811",
+  "number": "1811",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group and window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Gold count",
+    "Streaks",
+    "Near miss"
+  ],
+  "cases": [
+    {
+      "id": "req-three-golds",
+      "title": "Three gold medals in scattered contests",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gold count",
+      "derivationTrace": "Requirement: gold medals are counted across all contests, not only consecutive ones",
+      "inputExample": "{\"Contests\":[{\"contest_id\":1,\"gold_medal\":5,\"silver_medal\":6,\"bronze_medal\":7},{\"contest_id\":5,\"gold_medal\":5,\"silver_medal\":8,\"bronze_medal\":9},{\"contest_id\":9,\"gold_medal\":5,\"silver_medal\":2,\"bronze_medal\":3}],\"Users\":[{\"user_id\":5,\"name\":\"Ada\",\"mail\":\"ada@example.com\"}]}",
+      "description": "One user wins gold three times, with large gaps between contests.",
+      "testCriteria": "The user must be selected by the gold count rule alone.",
+      "patterns": [
+        "group-and-count",
+        "gold-threshold"
+      ]
+    },
+    {
+      "id": "req-mixed-streak",
+      "title": "Medals of different colours form a streak",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Streaks",
+      "derivationTrace": "Requirement: a streak counts any medal colour in three consecutive contests",
+      "inputExample": "{\"Contests\":[{\"contest_id\":4,\"gold_medal\":12,\"silver_medal\":1,\"bronze_medal\":2},{\"contest_id\":5,\"gold_medal\":3,\"silver_medal\":12,\"bronze_medal\":4},{\"contest_id\":6,\"gold_medal\":5,\"silver_medal\":6,\"bronze_medal\":12}],\"Users\":[{\"user_id\":12,\"name\":\"Bo\",\"mail\":\"bo@example.com\"}]}",
+      "description": "The same user places in each of three consecutive contests with a different colour each time.",
+      "testCriteria": "The user must be selected through the consecutive-contest rule.",
+      "patterns": [
+        "consecutive-window",
+        "group-and-window"
+      ]
+    },
+    {
+      "id": "strat-near-miss",
+      "title": "Two in a row is not enough",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Near miss",
+      "derivationTrace": "Strategy: the window check needs exactly consecutive contest ids, so a pair with a gap must not pass",
+      "inputExample": "{\"Contests\":[{\"contest_id\":1,\"gold_medal\":8,\"silver_medal\":2,\"bronze_medal\":3},{\"contest_id\":2,\"gold_medal\":4,\"silver_medal\":8,\"bronze_medal\":5},{\"contest_id\":4,\"gold_medal\":6,\"silver_medal\":7,\"bronze_medal\":8}],\"Users\":[{\"user_id\":8,\"name\":\"Cy\",\"mail\":\"cy@example.com\"}]}",
+      "description": "The user places in contests 1 and 2, then in contest 4, which breaks the run.",
+      "testCriteria": "The user must not be selected by the streak rule.",
+      "patterns": [
+        "consecutive-window",
+        "near-miss"
+      ]
+    },
+    {
+      "id": "strat-gap-ids",
+      "title": "Contest ids with gaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Near miss",
+      "derivationTrace": "Strategy: contest ids are labels, so the consecutive test compares id values, not row positions",
+      "inputExample": "{\"Contests\":[{\"contest_id\":3,\"gold_medal\":9,\"silver_medal\":1,\"bronze_medal\":2},{\"contest_id\":7,\"gold_medal\":9,\"silver_medal\":3,\"bronze_medal\":4},{\"contest_id\":8,\"gold_medal\":9,\"silver_medal\":5,\"bronze_medal\":6}],\"Users\":[{\"user_id\":9,\"name\":\"Di\",\"mail\":\"di@example.com\"}]}",
+      "description": "Three rows exist for the user, but the ids 3, 7 and 8 are not consecutive in sequence.",
+      "testCriteria": "The user must not be selected by the streak rule, though the user has three gold medals in this input.",
+      "patterns": [
+        "consecutive-window",
+        "id-labels"
+      ]
+    }
+  ]
+}

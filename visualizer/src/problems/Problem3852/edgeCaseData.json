@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3852",
+  "number": "3852",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count then pair search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Equal counts",
+    "Frequencies"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value-1",
+      "title": "Only one distinct value exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a pair needs two different values, so one value gives no pair",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "With one distinct value there is no second value to pair with, so the search has nothing to return.",
+      "testCriteria": "The trace finishes with no candidate pair and reports the sentinel result.",
+      "patterns": [
+        "frequency-table",
+        "pair-search"
+      ]
+    },
+    {
+      "id": "str-equal-counts-2",
+      "title": "Every value appears the same number of times",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal counts",
+      "derivationTrace": "Strategy: a pair is valid only when the two counts differ",
+      "inputExample": "{\"nums\":[1,2,3,4]}",
+      "description": "Every value has count one, so no pair differs in frequency and the scan should exhaust all candidates.",
+      "testCriteria": "The trace shows every x and y pair being checked and rejected on equal counts.",
+      "patterns": [
+        "frequency-table",
+        "pair-search"
+      ]
+    },
+    {
+      "id": "str-frequencies-3",
+      "title": "The smallest x pairs with the first larger differing y",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Frequencies",
+      "derivationTrace": "Strategy: scan x ascending, then y ascending, and stop at the first differing count",
+      "inputExample": "{\"nums\":[5,5,9,2]}",
+      "description": "The value 2 appears once and 5 appears twice, so the first valid pair starts at the smallest value.",
+      "testCriteria": "The trace shows the outer loop starting at the smallest value and stopping at the first differing count.",
+      "patterns": [
+        "frequency-table",
+        "pair-search"
+      ]
+    }
+  ]
+}

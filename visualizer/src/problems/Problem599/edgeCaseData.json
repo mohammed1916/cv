@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem599",
+  "number": "599",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Index map with single scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No overlap",
+    "Single",
+    "Best sum",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-no-overlap",
+      "title": "Disjoint lists return nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No overlap",
+      "derivationTrace": "Requirement: only names present in both lists are returned",
+      "inputExample": "{\"list1\":[\"a\"],\"list2\":[\"b\"]}",
+      "description": "Original case: the two lists share no name.",
+      "testCriteria": "Result is an empty list.",
+      "patterns": [
+        "no-match"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single shared name is returned",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: each list may hold one entry",
+      "inputExample": "{\"list1\":[\"solo\"],\"list2\":[\"solo\"]}",
+      "description": "Original case: the only name is in both lists at position zero.",
+      "testCriteria": "Result is [\"solo\"].",
+      "patterns": [
+        "single-element"
+      ]
+    },
+    {
+      "id": "strat-best-sum",
+      "title": "The lowest combined index wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Best sum",
+      "derivationTrace": "Strategy: index the first list, then keep only the common names with the smallest position sum seen so far",
+      "inputExample": "{\"list1\":[\"p\",\"q\",\"r\"],\"list2\":[\"q\",\"r\",\"p\"]}",
+      "description": "Original case: the three names have different combined positions, so only the lowest sum is kept.",
+      "testCriteria": "Result is [\"q\"].",
+      "patterns": [
+        "index-map",
+        "running-minimum"
+      ]
+    },
+    {
+      "id": "strat-ties",
+      "title": "Ties keep every tied name",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when a new sum equals the best, add the name instead of replacing the list",
+      "inputExample": "{\"list1\":[\"x\",\"y\"],\"list2\":[\"y\",\"x\"]}",
+      "description": "Original case: both names have the same combined index, so both must appear.",
+      "testCriteria": "Result contains \"x\" and \"y\" in any order.",
+      "patterns": [
+        "tie-handling"
+      ]
+    }
+  ]
+}

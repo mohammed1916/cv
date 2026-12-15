@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3663",
+  "number": "3663",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tally digits of n",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Digit",
+    "Tie Break",
+    "Zero Digit",
+    "Repeated Digits"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single digit number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: n may have one digit",
+      "inputExample": "{\"n\":7}",
+      "description": "A single digit is its own least frequent digit.",
+      "testCriteria": "The solver must return that digit.",
+      "patterns": [
+        "digit-tally",
+        "least-frequent"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zeros inside a large number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Digit",
+      "derivationTrace": "Requirement: n can contain zeros",
+      "inputExample": "{\"n\":1000000000}",
+      "description": "Zeros dominate the count, so the least frequent digit is found only among digits that appear.",
+      "testCriteria": "The solver must count zeros and pick the digit that occurs least, not the digit with the most copies.",
+      "patterns": [
+        "digit-tally",
+        "least-frequent"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Tie goes to smaller digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Break",
+      "derivationTrace": "Strategy: two digits with equal counts should resolve to the smaller one",
+      "inputExample": "{\"n\":1122}",
+      "description": "Digits one and two each appear twice, so the tie-break decides.",
+      "testCriteria": "The solver must choose the smaller digit on a tie.",
+      "patterns": [
+        "digit-tally",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "Several repeated digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Digits",
+      "derivationTrace": "Strategy: a number with a dominant repeated digit leaves several singletons to compare",
+      "inputExample": "{\"n\":90949}",
+      "description": "Several digits appear once, so the smallest of them is chosen.",
+      "testCriteria": "The solver must pick the smallest digit among the least frequent.",
+      "patterns": [
+        "digit-tally",
+        "tie-break"
+      ]
+    }
+  ]
+}

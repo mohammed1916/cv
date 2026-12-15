@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3613",
+  "number": "3613",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find over edges sorted by weight",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Enough",
+    "Ties",
+    "Single Node"
+  ],
+  "cases": [
+    {
+      "id": "req-enough",
+      "title": "Allowed components already exceed the nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Enough",
+      "derivationTrace": "Requirement: when k equals n, no edge needs to be removed",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,4],[1,2,2],[2,3,7]],\"k\":4}",
+      "description": "Every node may remain separate, so the answer is zero and no merge should be recorded.",
+      "testCriteria": "The result is zero and no edge is merged.",
+      "patterns": [
+        "greedy-choice",
+        "union-find-kruskal"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One node, no edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a single node is one component with cost zero",
+      "inputExample": "{\"n\":1,\"edges\":[],\"k\":1}",
+      "description": "With no edges, the only component has no heaviest edge, so its cost is zero.",
+      "testCriteria": "The result is zero.",
+      "patterns": [
+        "union-find-kruskal"
+      ]
+    },
+    {
+      "id": "main-ties",
+      "title": "Equal weights on a cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: equal weights make the order of merges matter for which edge is redundant",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,5],[1,2,5],[2,3,5],[0,3,5]],\"k\":1}",
+      "description": "On a cycle every edge has the same weight, so the sorted order alone decides which edge is kept.",
+      "testCriteria": "The trace shows one redundant edge on the cycle and a stable choice among ties.",
+      "patterns": [
+        "greedy-choice",
+        "union-find-kruskal"
+      ]
+    },
+    {
+      "id": "main-mst",
+      "title": "Heaviest kept edge decides cost",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Enough",
+      "derivationTrace": "Strategy: keeping a spanning tree means the largest kept weight is the cost",
+      "inputExample": "{\"n\":5,\"edges\":[[0,1,1],[1,2,9],[2,3,2],[3,4,8],[0,4,3]],\"k\":1}",
+      "description": "Cutting the cheapest edges first leaves the heaviest tree edge as the answer.",
+      "testCriteria": "The last merging edge is the highest kept weight.",
+      "patterns": [
+        "greedy-choice",
+        "union-find-kruskal"
+      ]
+    }
+  ]
+}

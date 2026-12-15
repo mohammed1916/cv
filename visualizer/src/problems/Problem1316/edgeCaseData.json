@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1316",
+  "number": "1316",
+  "approaches": [
+    { "id": "main", "name": "Rolling hash for each half-length", "isMain": true }
+  ],
+  "tags": ["Repeated letter", "No echo", "Overlapping blocks"],
+  "cases": [
+    {
+      "id": "req-repeated-letter",
+      "title": "A run of one letter gives two distinct echoes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated letter",
+      "derivationTrace": "Requirement: a block of length one echoes when two equal letters sit side by side, and longer blocks can echo too",
+      "inputExample": "\"aaaa\"",
+      "description": "A run of one letter creates echoes of two different block lengths, so counting distinct blocks rather than positions matters.",
+      "testCriteria": "The answer is 2: the blocks a and aa each produce an echo.",
+      "patterns": ["rolling-hash", "distinct-blocks"]
+    },
+    {
+      "id": "req-no-echo",
+      "title": "No block repeats right after itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No echo",
+      "derivationTrace": "Requirement: when no half-length matches, the answer must be zero rather than an error",
+      "inputExample": "\"abcd\"",
+      "description": "Four distinct letters have no echo at any half-length, so the count must stay at zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["rolling-hash", "no-match"]
+    },
+    {
+      "id": "req-repeat-of-longer-block",
+      "title": "The same long block counted once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlapping blocks",
+      "derivationTrace": "Requirement: an echo is counted by its distinct block, so two positions that give the same block count once",
+      "inputExample": "\"abcabc\"",
+      "description": "A block of three letters echoes at one position, and the check that it is not double counted uses this input.",
+      "testCriteria": "The answer is 1, from the single distinct block abc.",
+      "patterns": ["rolling-hash", "distinct-blocks"]
+    },
+    {
+      "id": "strat-hash-match",
+      "title": "Equal hashes must be confirmed by comparing letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlapping blocks",
+      "derivationTrace": "Strategy: hashes are compared for each half-length, so the matching block must be checked before it is counted",
+      "inputExample": "\"abab\"",
+      "description": "The test with one repeated pair shows the hash comparison picks the right half-length without counting a false match.",
+      "testCriteria": "The answer is 1, from the block ab.",
+      "patterns": ["rolling-hash", "verify-matches"]
+    }
+  ]
+}

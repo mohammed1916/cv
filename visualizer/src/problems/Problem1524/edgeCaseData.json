@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1524",
+  "number": "1524",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix parity counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "All even",
+    "All odd",
+    "Mixed parity"
+  ],
+  "cases": [
+    {
+      "id": "req-single-odd",
+      "title": "One odd value gives one odd subarray",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a single odd element is itself an odd-sum subarray",
+      "inputExample": "[7]",
+      "description": "The only subarray is the value itself, which is odd.",
+      "testCriteria": "The solver returns one.",
+      "patterns": [
+        "prefix-parity",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-all-even",
+      "title": "Even values never create an odd sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All even",
+      "derivationTrace": "Requirement: an even sum needs an even count of odd values, so with no odd values every sum is even",
+      "inputExample": "[2,4,6]",
+      "description": "Every subarray sums to an even number.",
+      "testCriteria": "The solver returns zero.",
+      "patterns": [
+        "prefix-parity"
+      ]
+    },
+    {
+      "id": "req-all-odd",
+      "title": "Odd values alternate parity",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All odd",
+      "derivationTrace": "Requirement: each odd value flips the running parity, so prefix parities alternate",
+      "inputExample": "[9,1,5,3]",
+      "description": "Prefix parity alternates along the array, which the counts must track.",
+      "testCriteria": "The solver counts the pairs of prefixes with different parity.",
+      "patterns": [
+        "prefix-parity",
+        "parity-alternation"
+      ]
+    },
+    {
+      "id": "strategy-mixed-prefix",
+      "title": "Counts track even and odd prefixes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed parity",
+      "derivationTrace": "Strategy: a subarray is odd when its two prefix parities differ, so count earlier prefixes of each parity",
+      "inputExample": "[4,3,8,5,2]",
+      "description": "Each new prefix pairs with all earlier prefixes of the opposite parity.",
+      "testCriteria": "The solver starts with one even prefix for the empty prefix and counts pairs correctly.",
+      "patterns": [
+        "prefix-parity",
+        "parity-counts"
+      ]
+    }
+  ]
+}

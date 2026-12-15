@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2568",
+  "number": "2568",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Smallest unseen power of two",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Absent powers",
+    "Power run",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single value that is one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: nums can hold one value",
+      "inputExample": "{\"nums\":[1]}",
+      "description": "The OR of the values can make 1 only if 1 is present, which it is.",
+      "testCriteria": "The solver must move past 1 to the next power of two.",
+      "patterns": [
+        "bit-manipulation",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-absent-one",
+      "title": "Smallest power missing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absent powers",
+      "derivationTrace": "Requirement: the values may not contain any power of two",
+      "inputExample": "{\"nums\":[3,5,6]}",
+      "description": "Without a 1 in the list, 1 is the first impossible value.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "bit-manipulation",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "main-power-run",
+      "title": "Long run of powers present",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power run",
+      "derivationTrace": "Strategy: keep doubling while the candidate is present",
+      "inputExample": "{\"nums\":[1,2,4,8,16,32,64,128,256,512]}",
+      "description": "Every power up to 512 is present, so the candidate must keep doubling.",
+      "testCriteria": "The solver must return the first missing power after the run.",
+      "patterns": [
+        "bit-manipulation",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "main-duplicates",
+      "title": "Duplicates do not extend the set",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: repeated values do not change which powers are present",
+      "inputExample": "{\"nums\":[1,1,2,3,7,15,31,63]}",
+      "description": "Repeated entries are common, and 4 is the first missing power.",
+      "testCriteria": "The answer must be 4 regardless of duplicates.",
+      "patterns": [
+        "bit-manipulation",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2034",
+  "number": "2034",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Timestamp map with scanned extremes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Correction",
+    "Latest timestamp",
+    "Extremes"
+  ],
+  "cases": [
+    {
+      "id": "correction-keeps-one-price",
+      "title": "A correction replaces the old price",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Correction",
+      "derivationTrace": "Updating a timestamp must remove its earlier price from the minimum and maximum.",
+      "inputExample": "[[\"update\",[1,10]],[\"update\",[2,5]],[\"update\",[1,3]],[\"maximum\"],[\"minimum\"]]",
+      "description": "After the correction at timestamp 1, the old price 10 should no longer count.",
+      "testCriteria": "The maximum must not include the replaced price.",
+      "patterns": [
+        "timestamp-map",
+        "overwrite"
+      ]
+    },
+    {
+      "id": "latest-not-last-inserted",
+      "title": "Latest is by time, not insertion order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Latest timestamp",
+      "derivationTrace": "The current price is the one with the largest timestamp, even if another timestamp was written last.",
+      "inputExample": "[[\"update\",[5,7]],[\"update\",[2,9]],[\"current\"]]",
+      "description": "Timestamp 5 is later than timestamp 2 even though it was inserted first.",
+      "testCriteria": "The current answer must be 7.",
+      "patterns": [
+        "timestamp-map",
+        "latest-key"
+      ]
+    },
+    {
+      "id": "extremes-after-overwrite",
+      "title": "Extreme drops after overwrite",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extremes",
+      "derivationTrace": "Overwriting the only high price should lower the maximum to the next stored price.",
+      "inputExample": "[[\"update\",[4,8]],[\"update\",[4,2]],[\"maximum\"]]",
+      "description": "The record holds only one price after the overwrite.",
+      "testCriteria": "The maximum must equal the single remaining price.",
+      "patterns": [
+        "timestamp-map",
+        "extremes"
+      ]
+    }
+  ]
+}

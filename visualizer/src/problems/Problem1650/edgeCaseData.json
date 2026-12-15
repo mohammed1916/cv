@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1650",
+  "number": "1650",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two walkers switch at the root",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Different Depths",
+    "Ancestor"
+  ],
+  "cases": [
+    {
+      "id": "req-same-node",
+      "title": "p and q are the same node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: p and q may be the same node, which is its own lowest common ancestor",
+      "inputExample": "{\"root\":[7],\"p\":7,\"q\":7}",
+      "description": "The walkers start on the same node and must report that node without moving.",
+      "testCriteria": "The answer must be the single node itself.",
+      "patterns": [
+        "tree-parent-walk",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "st-switch-depths",
+      "title": "Start nodes at different depths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Different Depths",
+      "derivationTrace": "Strategy: each walker switches to the other start when it reaches the root, so unequal depths still meet",
+      "inputExample": "{\"root\":[8,3,12,1,null,null,null,0],\"p\":0,\"q\":12}",
+      "description": "The deeper node reaches the root first, then both walkers traverse equal total distances.",
+      "testCriteria": "The walkers must meet at the true ancestor even though the path lengths differ.",
+      "patterns": [
+        "tree-parent-walk",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "st-ancestor-start",
+      "title": "One start is the ancestor of the other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ancestor",
+      "derivationTrace": "Strategy: when p is an ancestor of q, the walker from q must stop on p",
+      "inputExample": "{\"root\":[6,2,8,0,4],\"p\":2,\"q\":0}",
+      "description": "The node p lies on the parent chain of q, so the meeting point is p itself.",
+      "testCriteria": "The answer must be p, not the root.",
+      "patterns": [
+        "tree-parent-walk",
+        "two-pointers"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1094",
+  "number": "1094",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Difference array sweep",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same stop",
+    "Overlap",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "str-drop-before-pickup",
+      "title": "A stop can both drop and pick up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same stop",
+      "derivationTrace": "Strategy: net the change at a shared stop, so riders leaving and boarding there are not counted together",
+      "inputExample": "{\"capacity\":4,\"trips\":[[4,1,5],[4,5,9]]}",
+      "description": "The first group leaves at stop 5 as the second group boards, so the load never exceeds 4.",
+      "testCriteria": "Solver returns true, because the load peaks at 4.",
+      "patterns": [
+        "difference-array",
+        "sweep-accumulate"
+      ]
+    },
+    {
+      "id": "req-over-capacity",
+      "title": "Two trips overlap on the road",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: the load while both trips are aboard must stay within capacity",
+      "inputExample": "{\"capacity\":3,\"trips\":[[2,0,4],[2,2,6]]}",
+      "description": "Between stops 2 and 4 both groups are on board, which is more than the capacity.",
+      "testCriteria": "Solver returns false.",
+      "patterns": [
+        "difference-array",
+        "capacity-check"
+      ]
+    },
+    {
+      "id": "req-single-full-trip",
+      "title": "A trip reaches the last stop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: end stops may equal the last stop, so the sweep must cover that index",
+      "inputExample": "{\"capacity\":1,\"trips\":[[1,0,20]]}",
+      "description": "The only group rides from the first stop to the final stop with exactly the capacity.",
+      "testCriteria": "Solver returns true, since the load is exactly 1 at every stop.",
+      "patterns": [
+        "difference-array",
+        "bounds-check"
+      ]
+    }
+  ]
+}

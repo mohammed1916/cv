@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem625",
+  "number": "625",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy digit factorization",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Digit factors",
+    "Greedy",
+    "Impossible",
+    "Overflow"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Target of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digit factors",
+      "derivationTrace": "Requirement: the smallest positive integer whose digit product is one",
+      "inputExample": "{\"num\":1}",
+      "description": "The product of digits equal to one needs no factor digits beyond the single digit one.",
+      "testCriteria": "The result is the single digit one.",
+      "patterns": [
+        "trivial-target"
+      ]
+    },
+    {
+      "id": "req-large-prime",
+      "title": "Prime above nine",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: a prime factor larger than nine cannot be a digit",
+      "inputExample": "{\"num\":11}",
+      "description": "The target has a prime factor that no single digit can absorb.",
+      "testCriteria": "The output signals that no valid integer exists, using the impossibility rule the statement defines.",
+      "patterns": [
+        "impossible-factor"
+      ]
+    },
+    {
+      "id": "strat-greedy-digits",
+      "title": "Largest digits first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy",
+      "derivationTrace": "Dividing by nine down to two gives the fewest digits, then the digits are reversed",
+      "inputExample": "{\"num\":36}",
+      "description": "The target factors into several digits in more than one way.",
+      "testCriteria": "The digits are chosen from nine downward and then sorted ascending; the result has the fewest digits and no smaller arrangement of the same digits is produced.",
+      "patterns": [
+        "greedy-digit-factor",
+        "reverse-order"
+      ]
+    },
+    {
+      "id": "req-overflow",
+      "title": "Result may exceed 32 bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overflow",
+      "derivationTrace": "Requirement: the answer must fit a signed 32-bit integer",
+      "inputExample": "{\"num\":1000000007}",
+      "description": "A large target whose digit representation could exceed the limit.",
+      "testCriteria": "The answer stays within the 32-bit range or is reported impossible; no wrapped value is returned.",
+      "patterns": [
+        "overflow-guard"
+      ]
+    }
+  ]
+}

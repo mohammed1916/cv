@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3590",
+  "number": "3590",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subtree sorted distinct path XOR values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Root",
+    "Subtree",
+    "Duplicates",
+    "Missing rank"
+  ],
+  "cases": [
+    {
+      "id": "req-rank-beyond-count",
+      "title": "A rank larger than the distinct count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing rank",
+      "derivationTrace": "Requirement: when k exceeds the number of distinct values in the subtree, the answer is -1",
+      "inputExample": "{\"par\":[-1,0,0],\"vals\":[1,2,3],\"queries\":[[1,2]]}",
+      "description": "The subtree of node 1 has a single node, so it has one distinct path XOR and rank 2 cannot exist.",
+      "testCriteria": "The answer for the query must come out as the missing-rank value and the visualization must show the distinct list being too short.",
+      "patterns": [
+        "rank-out-of-range"
+      ]
+    },
+    {
+      "id": "req-leaf-query",
+      "title": "A leaf query covers only its own node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Subtree",
+      "derivationTrace": "Requirement: a leaf subtree contains only the leaf, so its path XOR is the only candidate",
+      "inputExample": "{\"par\":[-1,0,0],\"vals\":[3,4,5],\"queries\":[[2,1]]}",
+      "description": "Leaf queries exercise the smallest subtree walk, where the walk must not pick up siblings.",
+      "testCriteria": "The subtree walk must stop at the leaf and the answer must be the single path XOR of that leaf.",
+      "patterns": [
+        "leaf-subtree"
+      ]
+    },
+    {
+      "id": "strat-duplicate-path-xor",
+      "title": "Equal path XOR values collapse",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the distinct set removes repeats, so two nodes with equal path XOR count once",
+      "inputExample": "{\"par\":[-1,0,0,1],\"vals\":[2,2,2,2],\"queries\":[[0,2]]}",
+      "description": "Nodes 0 and 3 share path XOR 2 and nodes 1 and 2 share 0, so the distinct list is short and rank counting depends on removing repeats.",
+      "testCriteria": "The visualization must show repeated path XOR values merged into one entry before the rank is read.",
+      "patterns": [
+        "distinct-set-rank"
+      ]
+    },
+    {
+      "id": "strat-deep-chain-root",
+      "title": "The root query covers a deep chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Root",
+      "derivationTrace": "Strategy: querying the root walks the whole tree, so every path XOR along a long chain is collected",
+      "inputExample": "{\"par\":[-1,0,1,2,3],\"vals\":[1,3,1,3,1],\"queries\":[[0,3],[2,2]]}",
+      "description": "A chain makes every node a descendant of the root, so the subtree walk must reach the far end and each prefix XOR must be computed in parent-first order.",
+      "testCriteria": "The path XOR of the deepest node must be derived from the chain above it, and both queries must be answered from the same precomputed values.",
+      "patterns": [
+        "deep-path-xor",
+        "root-subtree"
+      ]
+    }
+  ]
+}

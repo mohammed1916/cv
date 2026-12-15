@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem900",
+  "number": "900",
+  "approaches": [
+    { "id": "main", "name": "Pointer into runs", "isMain": true }
+  ],
+  "tags": ["Zero runs", "Exhaustion", "Large counts"],
+  "cases": [
+    {
+      "id": "req-zero-run",
+      "title": "A zero-count run is skipped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero runs",
+      "derivationTrace": "Requirement: a count may be zero, so the iterator must step past that pair without returning its value",
+      "inputExample": "[[\"RLEIterator\",\"next\",\"next\"],[[[2,7,0,3,1,4]],[3],[2]]]",
+      "description": "The middle run has count zero. Consuming three values must cross the first run and skip the empty run.",
+      "testCriteria": "The results must be 4 and then 4, matching the pointer logic in algorithm.js.",
+      "patterns": ["pointer-into-runs", "skip-empty-run"]
+    },
+    {
+      "id": "strat-partial-run",
+      "title": "A partly used run keeps its remaining count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exhaustion",
+      "derivationTrace": "Strategy: the pointer stores how many values remain in the current run, so calls can split one run",
+      "inputExample": "[[\"RLEIterator\",\"next\",\"next\",\"next\"],[[[5,9]],[2],[2],[2]]]",
+      "description": "The first call uses two of the five copies, the second uses the remaining three, and the third call finds nothing left.",
+      "testCriteria": "The results must be 9, 9 and -1, and the -1 must come only after all five values are used.",
+      "patterns": ["pointer-into-runs", "exhaustion-sentinel"]
+    },
+    {
+      "id": "req-large-count",
+      "title": "One call can consume a huge run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large counts",
+      "derivationTrace": "Requirement: counts can reach one billion, so the iterator must not expand the runs one value at a time",
+      "inputExample": "[[\"RLEIterator\",\"next\",\"next\"],[[[1000000000,6]],[1000000000],[1]]]",
+      "description": "The first call consumes the whole first run exactly. The next call must move to the second pair instead of replaying values.",
+      "testCriteria": "The results must be 6 and then -1, and the solver must finish quickly without building an expanded list.",
+      "patterns": ["pointer-into-runs", "large-counts"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1002",
+  "number": "1002",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Minimum count per letter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Word",
+    "Minimum Tally",
+    "No Common",
+    "Repeat Limit"
+  ],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "Only one word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Word",
+      "derivationTrace": "Requirement: the list may have one word, and every letter of that word is common to all words",
+      "inputExample": "[\"aabbc\"]",
+      "description": "The minimum over one word is that word's own tally, so the output lists each letter as often as it appears.",
+      "testCriteria": "The answer must list every letter with its full count, in alphabetical order.",
+      "patterns": [
+        "min-tally",
+        "letter-count"
+      ]
+    },
+    {
+      "id": "strat-minimum-tally",
+      "title": "Smallest count wins per letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Minimum Tally",
+      "derivationTrace": "Strategy: each letter keeps the smallest count seen in any word, so the one word with fewest o's limits the answer",
+      "inputExample": "[\"mmo\",\"moom\",\"ooz\"]",
+      "description": "The letter m is absent from one word, so it drops out. The letter o appears once in the first word, so that tally is the limit.",
+      "testCriteria": "The answer must contain o exactly once.",
+      "patterns": [
+        "min-tally",
+        "letter-count"
+      ]
+    },
+    {
+      "id": "req-no-common",
+      "title": "No letter in every word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Common",
+      "derivationTrace": "Requirement: two words can share no letter, so the answer is empty",
+      "inputExample": "[\"abc\",\"def\"]",
+      "description": "The minimum count for every letter is zero, so nothing is kept.",
+      "testCriteria": "The answer must be an empty list.",
+      "patterns": [
+        "min-tally",
+        "letter-count"
+      ]
+    },
+    {
+      "id": "req-repeat-limit",
+      "title": "A letter repeated in one short word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat Limit",
+      "derivationTrace": "Requirement: a letter may appear many times in one word but only once in another, so the smaller count caps the answer",
+      "inputExample": "[\"ttt\",\"t\"]",
+      "description": "The letter t appears three times in the first word and once in the second, so the second word caps it.",
+      "testCriteria": "The answer must contain t exactly once.",
+      "patterns": [
+        "min-tally",
+        "letter-count"
+      ]
+    }
+  ]
+}

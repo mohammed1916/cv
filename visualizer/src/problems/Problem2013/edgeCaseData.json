@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2013",
+  "number": "2013",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Coordinate counter with symmetric lookup",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Store",
+    "Duplicate Points",
+    "Zero Side"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Count with no points",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Store",
+      "derivationTrace": "Requirement: a query may arrive before any point is added",
+      "inputExample": "[[\"count\",[3,3]]]",
+      "description": "The store is empty, so no square can be formed.",
+      "testCriteria": "The count must be zero.",
+      "patterns": [
+        "point-counter",
+        "empty-state"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Duplicate points",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate Points",
+      "derivationTrace": "Requirement: the same point may be added more than once",
+      "inputExample": "[[\"add\",[2,2]],[\"add\",[2,2]],[\"add\",[2,6]],[\"add\",[6,2]],[\"add\",[6,6]],[\"count\",[6,6]]]",
+      "description": "Repeated points should count as separate copies that can each complete a square.",
+      "testCriteria": "The count must multiply the duplicate copies that complete the square.",
+      "patterns": [
+        "point-counter",
+        "frequency-map"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Query on the query point",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Side",
+      "derivationTrace": "Strategy: a query point that equals a stored point cannot make a square with zero side",
+      "inputExample": "[[\"add\",[4,4]],[\"count\",[4,4]]]",
+      "description": "The query point and the stored point coincide, so the side length would be zero.",
+      "testCriteria": "A zero-side square must never be counted.",
+      "patterns": [
+        "point-counter",
+        "side-length-check"
+      ]
+    }
+  ]
+}

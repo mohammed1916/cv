@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem610",
+  "number": "610",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Strict pair-sum test per triple",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equality",
+    "Column order",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-equal-sum",
+      "title": "Equal pair sum is a flat triangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equality",
+      "derivationTrace": "Requirement: a nondegenerate triangle needs strict inequality",
+      "description": "Two shorter sides add up exactly to the longest side, which is a flat segment rather than a triangle.",
+      "testCriteria": "The result must mark this triple as not a triangle. The visual should show the equality failing.",
+      "patterns": [
+        "strict-inequality"
+      ],
+      "inputExample": "{\"triples\":[{\"x\":2,\"y\":3,\"z\":5}]}"
+    },
+    {
+      "id": "str-valid-triple",
+      "title": "A triple that passes all three pair checks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Column order",
+      "derivationTrace": "Strategy: test every pair sum against the opposite side",
+      "description": "The longest side is in the middle column, so a test that assumes a fixed column order would be wrong.",
+      "testCriteria": "The visual should check all three pair sums regardless of which column holds the longest side.",
+      "patterns": [
+        "all-pair-checks"
+      ],
+      "inputExample": "{\"triples\":[{\"x\":7,\"y\":10,\"z\":5}]}"
+    },
+    {
+      "id": "req-all-equal",
+      "title": "Equilateral lengths pass",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: equal lengths still satisfy each strict pair check",
+      "description": "Every pair sum is greater than the third side, so the triple is a valid triangle.",
+      "testCriteria": "The result must mark the triple as a triangle. The visual should show all three checks passing.",
+      "patterns": [
+        "equal-sides"
+      ],
+      "inputExample": "{\"triples\":[{\"x\":4,\"y\":4,\"z\":4}]}"
+    }
+  ]
+}

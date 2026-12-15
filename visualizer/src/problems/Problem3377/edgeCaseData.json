@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3377",
+  "number": "3377",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra over numbers that avoid primes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prime",
+    "Equal values",
+    "Digit bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-prime-endpoint",
+      "title": "Prime start or target is impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prime",
+      "derivationTrace": "Requirement: n and m must both be non-prime, so a prime endpoint gives -1",
+      "inputExample": "{\"n\":11,\"m\":19}",
+      "description": "The endpoint rule is checked before any search begins.",
+      "testCriteria": "The answer is -1 because 11 is prime.",
+      "patterns": [
+        "prime-filter"
+      ]
+    },
+    {
+      "id": "req-same-value",
+      "title": "Equal start and target cost nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: when n equals m the cost is the value itself at the start",
+      "inputExample": "{\"n\":24,\"m\":24}",
+      "description": "The search starts at n with cost n, so reaching m at once returns that starting cost.",
+      "testCriteria": "The answer is n, since no step is taken.",
+      "patterns": [
+        "dijkstra-digit-steps"
+      ]
+    },
+    {
+      "id": "str-digit-bounds",
+      "title": "Digit steps stop at 0 and 9",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit bounds",
+      "derivationTrace": "Strategy: a digit at 9 cannot increase and a digit at 0 cannot decrease, so those moves are not generated",
+      "inputExample": "{\"n\":19,\"m\":91}",
+      "description": "Changing a digit that sits at a bound produces fewer neighbours, and the search must respect that.",
+      "testCriteria": "The search never produces a digit outside 0 to 9.",
+      "patterns": [
+        "dijkstra-digit-steps",
+        "digit-neighbours"
+      ]
+    }
+  ]
+}

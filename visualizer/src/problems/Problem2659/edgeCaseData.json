@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2659",
+  "number": "2659",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rotate a circular queue until the minimum is at the front",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Sorted",
+    "Min at end",
+    "Negatives"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value removes in one step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a single value needs no rotation before removal",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "The front value is already the smallest, so the operation count is one.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "queue-rotation",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-sorted",
+      "title": "Already in ascending order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted",
+      "derivationTrace": "Requirement: when the array is sorted, the front is always the next minimum",
+      "inputExample": "{\"nums\":[1,2,3,4,5]}",
+      "description": "No rotation is needed for any removal after the first.",
+      "testCriteria": "Each step removes the front without rotating.",
+      "patterns": [
+        "queue-rotation",
+        "sorted-input"
+      ]
+    },
+    {
+      "id": "strat-min-end",
+      "title": "Minimum at the back forces a full rotation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Min at end",
+      "derivationTrace": "Strategy: the next minimum at the back must rotate past every other element",
+      "inputExample": "{\"nums\":[2,3,1]}",
+      "description": "The rotation count depends on the position of each minimum in the circle.",
+      "testCriteria": "The trace counts each rotation as an operation before the removal.",
+      "patterns": [
+        "queue-rotation",
+        "rotation-count"
+      ]
+    },
+    {
+      "id": "strat-negatives",
+      "title": "Negatives and a large value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Strategy: the minimum may be negative, so the comparison must order values correctly",
+      "inputExample": "{\"nums\":[-1,-5,9,0]}",
+      "description": "The smallest value is not the first or last listed, and it must be found by value.",
+      "testCriteria": "The removal order follows the numeric order, not the list order.",
+      "patterns": [
+        "queue-rotation",
+        "numeric-order"
+      ]
+    }
+  ]
+}

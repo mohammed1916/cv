@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2997",
+  "number": "2997",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "XOR everything, then count bits that differ from k",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All Equal",
+    "Zero Array",
+    "Single Bit"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "XOR already equals k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Equal",
+      "inputExample": "{\"nums\":[6,3],\"k\":5}",
+      "description": "When the XOR of the array already equals k, no operation is needed.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "xor-fold",
+        "bit-difference"
+      ]
+    },
+    {
+      "id": "strat-zeros",
+      "title": "All zeros with a high bit in k",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Array",
+      "inputExample": "{\"nums\":[0,0,0],\"k\":15}",
+      "description": "Every element is zero, so the XOR is zero and each set bit of k needs one change.",
+      "testCriteria": "The answer must be the number of set bits in 15, which is 4.",
+      "patterns": [
+        "xor-fold",
+        "bit-difference"
+      ]
+    },
+    {
+      "id": "req-one-bit",
+      "title": "One bit differs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Bit",
+      "inputExample": "{\"nums\":[4,1],\"k\":1}",
+      "description": "Only one bit position differs between the XOR and k, so a single flip is enough.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "bit-difference"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem775",
+  "number": "775",
+  "approaches": [
+    { "id": "main", "name": "Every value within one slot of home", "isMain": true }
+  ],
+  "tags": ["Identity", "Adjacent Swap", "Far Displacement", "Local Only"],
+  "cases": [
+    {
+      "id": "req-identity",
+      "title": "The identity permutation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identity",
+      "derivationTrace": "Requirement: a permutation of 0..n-1 may already be sorted, which has no inversions at all",
+      "inputExample": "[0,1,2,3]",
+      "description": "There are no inversions of either kind, so the two counts match trivially.",
+      "testCriteria": "The solver must return true.",
+      "patterns": ["permutation-displacement"]
+    },
+    {
+      "id": "req-pair",
+      "title": "The smallest disorder is a single adjacent swap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent Swap",
+      "derivationTrace": "Requirement: n can be 1 or 2, so the smallest non-trivial case is a swapped pair",
+      "inputExample": "[1,0]",
+      "description": "The one inversion is local, so global and local counts are both one.",
+      "testCriteria": "The solver must return true for a two-element swap.",
+      "patterns": ["permutation-displacement"]
+    },
+    {
+      "id": "strat-far",
+      "title": "A value two slots from home breaks the property",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Far Displacement",
+      "derivationTrace": "Strategy: a value at distance two creates a global inversion that is not local, so the answer is false",
+      "inputExample": "[2,1,0]",
+      "description": "The value 2 sits two slots from its home, so the global inversion between 2 and 0 has no local counterpart.",
+      "testCriteria": "The solver must return false.",
+      "patterns": ["permutation-displacement", "early-exit"]
+    },
+    {
+      "id": "strat-local",
+      "title": "Only neighbouring swaps in a longer array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Local Only",
+      "derivationTrace": "Strategy: when every displacement is at most one, every inversion is adjacent, so the counts match",
+      "inputExample": "[0,2,1,4,3]",
+      "description": "Two independent adjacent swaps leave every value within one slot of its index.",
+      "testCriteria": "The solver must return true and must not flag the later pairs.",
+      "patterns": ["permutation-displacement", "local-check"]
+    }
+  ]
+}

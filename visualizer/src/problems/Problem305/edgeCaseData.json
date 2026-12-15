@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem305",
+  "number": "305",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find with a land set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Union-Find",
+    "Island Merge",
+    "Duplicate Positions"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "req-single",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Island Merge",
+      "derivationTrace": "Requirement: the first land cell creates one island",
+      "inputExample": "{\"m\":1,\"n\":1,\"positions\":[[0,0]]}",
+      "description": "A single land cell is the only island after one operation.",
+      "testCriteria": "The reported counts are [1].",
+      "patterns": [
+        "boundary-check",
+        "island-count"
+      ]
+    },
+    {
+      "id": "strat-merge",
+      "title": "strat-merge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Island Merge",
+      "derivationTrace": "Strategy: a new cell between two islands merges them and lowers the count",
+      "inputExample": "{\"m\":1,\"n\":3,\"positions\":[[0,0],[0,2],[0,1]]}",
+      "description": "The third land cell touches both existing islands. Their union must drop the count by two, then the new cell adds one.",
+      "testCriteria": "The counts are 1, 2, 1.",
+      "patterns": [
+        "union-find",
+        "island-merge"
+      ]
+    },
+    {
+      "id": "strat-duplicate",
+      "title": "strat-duplicate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate Positions",
+      "derivationTrace": "Strategy: a repeated position is already land and must not add a new island",
+      "inputExample": "{\"m\":2,\"n\":2,\"positions\":[[0,0],[0,0]]}",
+      "description": "The same cell is turned on twice. The second operation must leave the count unchanged.",
+      "testCriteria": "The counts are 1, 1.",
+      "patterns": [
+        "land-set",
+        "idempotent-update"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "req-empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Island Merge",
+      "derivationTrace": "Requirement: an empty list of operations returns no counts",
+      "inputExample": "{\"m\":3,\"n\":3,\"positions\":[]}",
+      "description": "With no operations, there is nothing to report, so the result is empty.",
+      "testCriteria": "The result is an empty list.",
+      "patterns": [
+        "empty-input",
+        "boundary-check"
+      ]
+    }
+  ]
+}

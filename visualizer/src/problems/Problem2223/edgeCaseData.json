@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2223",
+  "number": "2223",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Z values with reused matched intervals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeated letter",
+    "Distinct letters",
+    "Singleton"
+  ],
+  "cases": [
+    {
+      "id": "req-repeat",
+      "title": "Repeated letter matches the whole prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated letter",
+      "derivationTrace": "Requirement: long runs make many suffixes match the prefix",
+      "inputExample": "\"aaaa\"",
+      "description": "Each suffix matches a long prefix, so scores should decrease steadily and the interval reuse should matter.",
+      "testCriteria": "The per-position scores and their sum should match the matched lengths shown.",
+      "patterns": [
+        "z-algorithm",
+        "interval-reuse"
+      ]
+    },
+    {
+      "id": "req-distinct",
+      "title": "Distinct letters leave only the whole string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct letters",
+      "derivationTrace": "Requirement: a suffix starting with a different letter scores zero",
+      "inputExample": "\"abcd\"",
+      "description": "Only the first position matches the whole string; later suffixes should score zero.",
+      "testCriteria": "The total equals the length of the full string and the other positions stay at zero.",
+      "patterns": [
+        "z-algorithm"
+      ]
+    },
+    {
+      "id": "st-reuse",
+      "title": "Reuse an earlier matched interval",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letter",
+      "derivationTrace": "Strategy: a known match window copies scores before extending comparisons",
+      "inputExample": "\"abab\"",
+      "description": "Positions inside a known match should reuse earlier values rather than rescan the same characters.",
+      "testCriteria": "The visual should mark reused positions and the resulting Z values should be consistent with the window.",
+      "patterns": [
+        "z-box",
+        "reuse"
+      ]
+    },
+    {
+      "id": "req-singleton",
+      "title": "A single character scores its full length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Singleton",
+      "derivationTrace": "Requirement: the only suffix is the whole string",
+      "inputExample": "\"z\"",
+      "description": "The only position is the whole string, so the score is one.",
+      "testCriteria": "The answer is one and no comparison loop should run beyond the single character.",
+      "patterns": [
+        "bounds"
+      ]
+    }
+  ]
+}

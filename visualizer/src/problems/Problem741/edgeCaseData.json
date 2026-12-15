@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem741",
+  "number": "741",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two simultaneous walkers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Thorn corner",
+    "Blocked",
+    "Shared cell",
+    "Single cell"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a single cell is both the start and the end",
+      "inputExample": "[[1]]",
+      "description": "Original case: both walkers stand on the same cell from the first step.",
+      "testCriteria": "The cherry must be counted once.",
+      "patterns": [
+        "two-walkers",
+        "shared-cell"
+      ]
+    },
+    {
+      "id": "req-thorn-corner",
+      "title": "Blocked start corner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Thorn corner",
+      "derivationTrace": "Requirement: the start and end must be passable",
+      "inputExample": "[[-1,1],[1,1]]",
+      "description": "Original case: the start corner holds a thorn.",
+      "testCriteria": "The answer must be 0 and no walker state is built.",
+      "patterns": [
+        "two-walkers",
+        "blocked-corner"
+      ]
+    },
+    {
+      "id": "req-blocked",
+      "title": "No route",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked",
+      "derivationTrace": "Requirement: the round trip must exist",
+      "inputExample": "[[0,-1],[-1,0]]",
+      "description": "Original case: the grid separates the start from the end.",
+      "testCriteria": "The answer must be 0 because no pair of walkers can reach the end.",
+      "patterns": [
+        "two-walkers",
+        "unreachable"
+      ]
+    },
+    {
+      "id": "strat-shared",
+      "title": "Shared cells count once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared cell",
+      "derivationTrace": "Strategy: when both walkers stand on the same cell, the cherry is added once",
+      "inputExample": "[[1,1],[-1,1]]",
+      "description": "Original case: the only open route is one path that both walkers share.",
+      "testCriteria": "The trace must show both walkers on the same cell and the total not counting it twice.",
+      "patterns": [
+        "two-walkers",
+        "shared-cell"
+      ]
+    }
+  ]
+}

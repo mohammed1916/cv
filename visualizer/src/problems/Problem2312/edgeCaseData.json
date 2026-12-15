@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2312",
+  "number": "2312",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best single piece or best cut into two boards",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Interval DP",
+    "Cutting",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-no-piece",
+      "title": "A board with no priced piece earns zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: a board can be left uncut, which earns nothing",
+      "inputExample": "{\"m\":2,\"n\":2,\"prices\":[[1,1,4]]}",
+      "description": "Only one small piece is priced, so the value depends on how the board is cut.",
+      "testCriteria": "Returns 16 for the four unit cells, with no extra cut value.",
+      "patterns": [
+        "interval-dp-cut"
+      ]
+    },
+    {
+      "id": "req-one-cell",
+      "title": "A single-cell board",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the smallest board must still be valued",
+      "inputExample": "{\"m\":1,\"n\":1,\"prices\":[[1,1,9]]}",
+      "description": "The base case of the recurrence is a board that cannot be cut.",
+      "testCriteria": "Returns 9.",
+      "patterns": [
+        "interval-dp-cut"
+      ]
+    },
+    {
+      "id": "strat-two-cuts",
+      "title": "Cutting in both directions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cutting",
+      "derivationTrace": "Strategy: value each sub-board by trying every horizontal and vertical cut",
+      "inputExample": "{\"m\":3,\"n\":2,\"prices\":[[1,2,3],[2,1,5]]}",
+      "description": "A horizontal cut and a vertical cut at different positions give different totals, so both must be tried.",
+      "testCriteria": "Returns the best total over all cut positions in both directions.",
+      "patterns": [
+        "interval-dp-cut",
+        "two-direction-split"
+      ]
+    }
+  ]
+}

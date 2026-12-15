@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem809",
+  "number": "809",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Run-length comparison",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Runs",
+    "Stretch"
+  ],
+  "cases": [
+    {
+      "id": "req-short-run",
+      "title": "A run of two cannot grow to three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stretch",
+      "derivationTrace": "Requirement: a run can only be stretched when the target run is at least three long",
+      "inputExample": "{\"s\":\"xyyzz\",\"words\":[\"xyzz\",\"xyyzz\"]}",
+      "description": "A run of one letter in the word sits against a run of two in the target. Growing it to two is not a stretch, so the word fails.",
+      "testCriteria": "xyzz must be rejected because its y run (1) cannot stretch to the target's 2; xyyzz must be accepted.",
+      "patterns": [
+        "run-length-encoding",
+        "stretch-rule"
+      ]
+    },
+    {
+      "id": "req-stretch-to-three",
+      "title": "A run can grow to exactly three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stretch",
+      "derivationTrace": "Requirement: a target run of length three may be reached from a shorter run",
+      "inputExample": "{\"s\":\"xyyyzz\",\"words\":[\"xyzz\",\"xyyyyzz\"]}",
+      "description": "The middle run of the target has three letters, so a single y may stretch up to it, while four y's overshoot it.",
+      "testCriteria": "xyzz must be accepted (1 to 3 is allowed); xyyyyzz must be rejected because a run cannot shrink.",
+      "patterns": [
+        "run-length-encoding",
+        "stretch-rule"
+      ]
+    },
+    {
+      "id": "str-run-count",
+      "title": "Run counts must match before any stretch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Runs",
+      "derivationTrace": "Strategy: compare the run lists position by position; a count mismatch fails at once",
+      "inputExample": "{\"s\":\"abc\",\"words\":[\"ab\",\"abcc\",\"abc\"]}",
+      "description": "The target has three runs. A word with two runs or with a doubled letter as a separate run cannot line up with it.",
+      "testCriteria": "The runs of ab (2) and abcc (3 but with a doubled c) must fail the count check; the solver must not mark them stretchy.",
+      "patterns": [
+        "run-length-encoding",
+        "run-count-check"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2874",
+  "number": "2874",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Precomputed suffix maxima",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short input",
+    "Peak",
+    "Repeated values",
+    "Descending"
+  ],
+  "cases": [
+    {
+      "id": "req-short-input",
+      "title": "The shortest legal array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short input",
+      "derivationTrace": "Requirement: three entries, so exactly one middle index",
+      "inputExample": "{\"nums\":[2,3,1]}",
+      "description": "The only middle index is 1, and its value is smaller than the earlier maximum.",
+      "testCriteria": "The answer must come from one middle position.",
+      "patterns": [
+        "suffix-max",
+        "single-middle"
+      ]
+    },
+    {
+      "id": "strat-suffix-max",
+      "title": "A peak with a larger value later",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Peak",
+      "derivationTrace": "Strategy: each middle index uses the largest value to its right",
+      "inputExample": "{\"nums\":[12,4,20,3,15,6]}",
+      "description": "The best middle is the one whose right side contains the larger later value.",
+      "testCriteria": "The suffix maximum must be read from the right, not the current index value.",
+      "patterns": [
+        "suffix-max",
+        "prefix-max"
+      ]
+    },
+    {
+      "id": "strat-equal-values",
+      "title": "All values equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Strategy: every difference is zero, so every candidate is zero",
+      "inputExample": "{\"nums\":[7,7,7,7]}",
+      "description": "Nothing is strictly larger, so the product is zero everywhere.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "suffix-max",
+        "zero-edge-case"
+      ]
+    },
+    {
+      "id": "strat-descending-first",
+      "title": "A large first value stays the prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Descending",
+      "derivationTrace": "Strategy: the prefix maximum is not replaced when later values are smaller",
+      "inputExample": "{\"nums\":[50,1,2,40,3]}",
+      "description": "The first value remains the best prefix for every middle index.",
+      "testCriteria": "The prefix maximum must not decrease between steps.",
+      "patterns": [
+        "suffix-max",
+        "prefix-max"
+      ]
+    }
+  ]
+}

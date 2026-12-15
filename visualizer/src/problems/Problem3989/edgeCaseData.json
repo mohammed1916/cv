@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3989",
+  "number": "3989",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Chain DP over column pairs",
+      "isMain": true
+    },
+    {
+      "id": "subset-bitmask",
+      "name": "Bitmask over every column subset"
+    },
+    {
+      "id": "memoized-longest-path",
+      "name": "Memoized longest path from each column"
+    }
+  ],
+  "tags": [
+    "Width",
+    "Limit",
+    "Chain",
+    "Sign"
+  ],
+  "cases": [
+    {
+      "id": "req-single-column",
+      "title": "One column is always kept",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Width",
+      "derivationTrace": "Width is one, so the answer is the single column",
+      "inputExample": "{\"grid\":[[5],[9]],\"limit\":0}",
+      "description": "A single column has no neighbours to compare, so the whole grid is kept.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "width-one",
+        "trivial-chain"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "Limit zero with identical columns",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit",
+      "derivationTrace": "Limit zero allows only exact repeats of each column",
+      "inputExample": "{\"grid\":[[1,1,1],[2,2,2]],\"limit\":0}",
+      "description": "Every neighbour pair is identical, so zero tolerance still keeps all columns.",
+      "testCriteria": "The solver must keep every column when all rows match exactly.",
+      "patterns": [
+        "zero-limit",
+        "exact-match"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values and an absolute difference",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sign",
+      "derivationTrace": "Differences are taken as absolute values across negative and positive cells",
+      "inputExample": "{\"grid\":[[-7,-2,3],[4,-6,1]],\"limit\":4}",
+      "description": "The test checks that the comparison uses the absolute difference, not the signed one.",
+      "testCriteria": "Results must match the absolute-difference rule for mixed-sign rows.",
+      "patterns": [
+        "absolute-difference",
+        "sign-handling"
+      ]
+    },
+    {
+      "id": "str-chain-break",
+      "title": "A break in the middle of the chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Column 1 is too far from column 0 for the limit, so the chain has to restart",
+      "inputExample": "{\"grid\":[[0,3,9,4],[0,1,8,5]],\"limit\":2}",
+      "description": "The DP is extended only when every row stays within the limit, so a single far column blocks the link.",
+      "testCriteria": "The answer must reflect which neighbour pairs are blocked by the limit.",
+      "patterns": [
+        "chain-dp",
+        "pair-check"
+      ]
+    },
+    {
+      "id": "str-subset-width",
+      "title": "Full width row for the subset alternative",
+      "origin": "strategy",
+      "approach": "subset-bitmask",
+      "tag": "Width",
+      "derivationTrace": "Eight columns make 256 subsets, which the bitmask alternative enumerates",
+      "inputExample": "{\"grid\":[[-20,20,0,1,2,3,4,5]],\"limit\":20}",
+      "description": "A wide single row checks that the subset enumeration and the chain DP agree at the largest allowed width.",
+      "testCriteria": "The subset alternative must return the same count as the main chain DP.",
+      "patterns": [
+        "bitmask-enumeration",
+        "wide-grid"
+      ]
+    }
+  ]
+}

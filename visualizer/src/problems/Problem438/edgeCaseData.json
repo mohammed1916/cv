@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem438",
+  "number": "438",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fixed-size sliding window with counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short text",
+    "Repeats",
+    "Single letter",
+    "Letter removal"
+  ],
+  "cases": [
+    {
+      "id": "req-short-text",
+      "title": "Pattern longer than text",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short text",
+      "derivationTrace": "Requirement: the pattern may be longer than the string",
+      "inputExample": "{\"s\":\"ab\",\"p\":\"abc\"}",
+      "description": "No window of the pattern length fits, so there is no start index.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "sliding-window-counts"
+      ]
+    },
+    {
+      "id": "req-repeats",
+      "title": "Overlapping windows all count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: each start index counts, so overlapping windows are separate answers",
+      "inputExample": "{\"s\":\"aaaaa\",\"p\":\"aa\"}",
+      "description": "Every window of length two is an anagram of the pattern.",
+      "testCriteria": "Every start index from zero to three is returned.",
+      "patterns": [
+        "sliding-window-counts"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "Single-letter pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: the pattern may have length one",
+      "inputExample": "{\"s\":\"bab\",\"p\":\"b\"}",
+      "description": "The window is one letter, so each matching letter is an answer.",
+      "testCriteria": "The start indices of the two b characters are returned.",
+      "patterns": [
+        "sliding-window-counts"
+      ]
+    },
+    {
+      "id": "str-letter-leaves",
+      "title": "Removing the outgoing letter keeps counts exact",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Letter removal",
+      "derivationTrace": "Strategy: the leaving letter must be removed from the counts on every slide",
+      "inputExample": "{\"s\":\"xyzyxz\",\"p\":\"zxy\"}",
+      "description": "If the outgoing letter were not subtracted, a later window would seem to hold an extra letter.",
+      "testCriteria": "The result lists the starts where the window letters match zxy in any order.",
+      "patterns": [
+        "sliding-window-counts",
+        "letter-count-update"
+      ]
+    }
+  ]
+}

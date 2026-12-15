@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem824",
+  "number": "824",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single pass rewrite",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Vowels",
+    "Position",
+    "Case"
+  ],
+  "cases": [
+    {
+      "id": "req-vowel-start",
+      "title": "A vowel start keeps the word and adds the suffix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Vowels",
+      "derivationTrace": "Requirement: a word that starts with a vowel is kept, then ma and one a are added",
+      "inputExample": "\"Apple\"",
+      "description": "The first letter is a vowel, so the word stays whole.",
+      "testCriteria": "The output must be Applemaa.",
+      "patterns": [
+        "word-rewrite",
+        "vowel-start"
+      ]
+    },
+    {
+      "id": "req-consonant-start",
+      "title": "A consonant moves to the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Case",
+      "derivationTrace": "Requirement: a consonant start moves to the end before the suffix is added",
+      "inputExample": "\"Tree Ring\"",
+      "description": "The first letter moves to the end, and the suffix length grows with position.",
+      "testCriteria": "The output must be reeTmaa ingRmaaa.",
+      "patterns": [
+        "word-rewrite",
+        "consonant-start"
+      ]
+    },
+    {
+      "id": "str-position-suffix",
+      "title": "Suffix grows by one a per word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Position",
+      "derivationTrace": "Strategy: the a-suffix grows with each word's index",
+      "inputExample": "\"Eel Aim Sky\"",
+      "description": "Three words show the suffix increasing with index.",
+      "testCriteria": "The output must be Eelmaa Aimmaaa Skymaaaa.",
+      "patterns": [
+        "word-rewrite",
+        "suffix-by-index"
+      ]
+    },
+    {
+      "id": "req-uppercase-y",
+      "title": "Y is a consonant here",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Vowels",
+      "derivationTrace": "Requirement: y is not in the vowel list for this rule",
+      "inputExample": "\"Yes Oak\"",
+      "description": "Yes starts with a consonant, Oak with a vowel.",
+      "testCriteria": "The output must be esYmaa Oakmaaa.",
+      "patterns": [
+        "word-rewrite",
+        "vowel-start"
+      ]
+    }
+  ]
+}

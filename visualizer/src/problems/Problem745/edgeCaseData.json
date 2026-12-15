@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem745",
+  "number": "745",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash of suffix#prefix keys",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicate keys",
+    "Empty query part",
+    "No match",
+    "Largest index"
+  ],
+  "cases": [
+    {
+      "id": "strat-largest",
+      "title": "Later words overwrite earlier keys",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Largest index",
+      "derivationTrace": "Strategy: each word overwrites its keys with its own index, so the last word that produces a key wins",
+      "inputExample": "{\"words\":[\"bcd\",\"bcd\"],\"queries\":[[\"b\",\"d\"]]}",
+      "description": "Original case: two identical words produce the same keys, and the later index must be returned.",
+      "testCriteria": "The answer must be index 1.",
+      "patterns": [
+        "prefix-suffix-table",
+        "hash-lookup"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty prefix and suffix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty query part",
+      "derivationTrace": "Requirement: an empty prefix and an empty suffix match every word",
+      "inputExample": "{\"words\":[\"ab\"],\"queries\":[[\"\",\"\"]]}",
+      "description": "Original case: both query parts are empty.",
+      "testCriteria": "The answer must be index 0.",
+      "patterns": [
+        "prefix-suffix-table",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-table",
+      "title": "Several queries share one table",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No match",
+      "derivationTrace": "Strategy: all queries are answered from the same table without rebuilding keys",
+      "inputExample": "{\"words\":[\"tap\",\"pat\",\"tar\"],\"queries\":[[\"ta\",\"p\"],[\"ta\",\"r\"],[\"z\",\"\"]]}",
+      "description": "Original case: two queries match different words and one matches nothing.",
+      "testCriteria": "The trace must show one table being reused for every query.",
+      "patterns": [
+        "prefix-suffix-table",
+        "hash-lookup"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "Prefix longer than the word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: a query matches only if a word has that prefix and suffix",
+      "inputExample": "{\"words\":[\"x\"],\"queries\":[[\"xy\",\"x\"]]}",
+      "description": "Original case: the prefix is longer than the only word.",
+      "testCriteria": "The answer must be -1.",
+      "patterns": [
+        "prefix-suffix-table",
+        "no-match"
+      ]
+    }
+  ]
+}

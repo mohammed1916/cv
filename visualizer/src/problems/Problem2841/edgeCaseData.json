@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2841",
+  "number": "2841",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with a tally of distinct values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window",
+    "Distinct",
+    "Tally"
+  ],
+  "cases": [
+    {
+      "id": "req-m-one",
+      "title": "Threshold of one distinct value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct",
+      "derivationTrace": "Requirement: m can be 1, so any window qualifies",
+      "inputExample": "{\"nums\":[5,5,1],\"m\":1,\"k\":2}",
+      "description": "With m equal to one, every window of length two qualifies, so the largest sum wins.",
+      "testCriteria": "The best window is the two 5s.",
+      "patterns": [
+        "sliding-window",
+        "frequency-tally"
+      ]
+    },
+    {
+      "id": "s-threshold",
+      "title": "Distinct threshold filters windows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct",
+      "derivationTrace": "Strategy: a large sum with too few distinct values must be ignored",
+      "inputExample": "{\"nums\":[1,2,3,1,2,6],\"m\":3,\"k\":4}",
+      "description": "Early windows reach three distinct values, but the window with the largest sum is the one with four distinct values.",
+      "testCriteria": "The best sum must come from a window that meets the distinct count.",
+      "patterns": [
+        "sliding-window",
+        "frequency-tally"
+      ]
+    },
+    {
+      "id": "s-none-valid",
+      "title": "No window meets the distinct threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tally",
+      "derivationTrace": "Strategy: when no window qualifies the answer must be the empty-result value",
+      "inputExample": "{\"nums\":[7,7,7,7],\"m\":2,\"k\":2}",
+      "description": "Every window contains only one distinct value, so none qualifies.",
+      "testCriteria": "The output is the no-result value, not a sum.",
+      "patterns": [
+        "sliding-window",
+        "frequency-tally"
+      ]
+    },
+    {
+      "id": "req-whole-array",
+      "title": "The window is the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window",
+      "derivationTrace": "Requirement: k can equal the length of nums",
+      "inputExample": "{\"nums\":[9,1,9,4],\"m\":2,\"k\":4}",
+      "description": "There is only one window, and it has three distinct values, so the whole array is the answer.",
+      "testCriteria": "The sum of all four values is the result.",
+      "patterns": [
+        "sliding-window"
+      ]
+    }
+  ]
+}

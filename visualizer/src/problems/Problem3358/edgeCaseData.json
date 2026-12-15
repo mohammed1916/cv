@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3358",
+  "number": "3358",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter with IS NULL, then sort",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "NULL Rating",
+    "Zero Rating",
+    "Ordering",
+    "Empty Result"
+  ],
+  "cases": [
+    {
+      "id": "null-rating",
+      "title": "NULL is not zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "NULL Rating",
+      "derivationTrace": "A book with a missing rating and another with zero",
+      "inputExample": "{\"books\":[{\"book_id\":1,\"title\":\"Alpha\",\"author\":\"A\",\"published_year\":2001,\"rating\":null},{\"book_id\":2,\"title\":\"Beta\",\"author\":\"B\",\"published_year\":2005,\"rating\":0}]}",
+      "description": "A NULL test must keep the missing rating and not the zero rating.",
+      "testCriteria": "The solver must keep only the row whose rating is missing.",
+      "patterns": [
+        "null-filter",
+        "three-valued-logic"
+      ]
+    },
+    {
+      "id": "zero-excluded",
+      "title": "Zero rating is a real value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Rating",
+      "derivationTrace": "Several books with zero and fractional ratings",
+      "inputExample": "{\"books\":[{\"book_id\":3,\"title\":\"Gamma\",\"author\":\"C\",\"published_year\":1999,\"rating\":0},{\"book_id\":4,\"title\":\"Delta\",\"author\":\"D\",\"published_year\":2010,\"rating\":3.5}]}",
+      "description": "Zero and nonzero values are both real ratings and must be left out of a NULL check.",
+      "testCriteria": "The solver must return no rows here.",
+      "patterns": [
+        "null-filter"
+      ]
+    },
+    {
+      "id": "ordering",
+      "title": "Unsorted ids",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordering",
+      "derivationTrace": "The result must follow book_id, not input order",
+      "inputExample": "{\"books\":[{\"book_id\":9,\"title\":\"Iota\",\"author\":\"I\",\"published_year\":2015,\"rating\":null},{\"book_id\":4,\"title\":\"Eta\",\"author\":\"E\",\"published_year\":2008,\"rating\":null}]}",
+      "description": "Input is in descending id order, so the output must be sorted.",
+      "testCriteria": "The solver must return the rows sorted by book_id.",
+      "patterns": [
+        "null-filter",
+        "ordering"
+      ]
+    },
+    {
+      "id": "empty-result",
+      "title": "No missing ratings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Result",
+      "derivationTrace": "Every rating is present",
+      "inputExample": "{\"books\":[{\"book_id\":5,\"title\":\"Kappa\",\"author\":\"K\",\"published_year\":2020,\"rating\":4.2}]}",
+      "description": "The filter removes every row.",
+      "testCriteria": "The solver must return an empty result, not an error.",
+      "patterns": [
+        "null-filter",
+        "bounds"
+      ]
+    }
+  ]
+}

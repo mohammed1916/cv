@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3611",
+  "number": "3611",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Self-join on overlapping meeting pairs (SQL draft)",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundaries",
+    "Threshold",
+    "Empty",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-touch",
+      "title": "Back-to-back meetings do not overlap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: a meeting that ends exactly when another starts shares no time",
+      "inputExample": "{\"threshold\":1,\"employees\":[{\"employee_id\":1,\"name\":\"Ina\"}],\"meetings\":[{\"meeting_id\":1,\"employee_id\":1,\"start_hour\":9,\"end_hour\":10},{\"meeting_id\":2,\"employee_id\":1,\"start_hour\":10,\"end_hour\":11}]}",
+      "description": "Two meetings that only touch at one hour should not be counted as an overlap.",
+      "testCriteria": "The pair is not counted, so the employee does not reach the threshold.",
+      "patterns": [
+        "sql-self-join",
+        "overlap-condition"
+      ]
+    },
+    {
+      "id": "req-threshold",
+      "title": "Count reaches the threshold exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: the threshold is inclusive, so a count equal to it qualifies",
+      "inputExample": "{\"threshold\":2,\"employees\":[{\"employee_id\":1,\"name\":\"Ina\"},{\"employee_id\":2,\"name\":\"Jo\"}],\"meetings\":[{\"meeting_id\":1,\"employee_id\":1,\"start_hour\":9,\"end_hour\":12},{\"meeting_id\":2,\"employee_id\":1,\"start_hour\":10,\"end_hour\":11},{\"meeting_id\":3,\"employee_id\":1,\"start_hour\":11,\"end_hour\":13},{\"meeting_id\":4,\"employee_id\":2,\"start_hour\":8,\"end_hour\":9},{\"meeting_id\":5,\"employee_id\":2,\"start_hour\":8,\"end_hour\":9}]}",
+      "description": "Some employees have exactly the threshold count, others fall just short.",
+      "testCriteria": "Ina is reported at the inclusive threshold and Jo is not.",
+      "patterns": [
+        "sql-self-join",
+        "threshold-filter"
+      ]
+    },
+    {
+      "id": "main-empty",
+      "title": "Employee with no meetings",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty",
+      "derivationTrace": "Strategy: the join must not invent overlaps for an employee with no rows",
+      "inputExample": "{\"threshold\":1,\"employees\":[{\"employee_id\":3,\"name\":\"Kit\"}],\"meetings\":[]}",
+      "description": "An employee without meetings has no pairs at all, so an empty meeting list must produce an empty report.",
+      "testCriteria": "The report is empty and no error is raised.",
+      "patterns": [
+        "sql-self-join",
+        "outer-join-empty"
+      ]
+    },
+    {
+      "id": "main-dup",
+      "title": "Identical meetings are separate pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: two rows with the same times are distinct meetings and overlap with each other",
+      "inputExample": "{\"threshold\":1,\"employees\":[{\"employee_id\":2,\"name\":\"Jo\"}],\"meetings\":[{\"meeting_id\":4,\"employee_id\":2,\"start_hour\":8,\"end_hour\":9},{\"meeting_id\":5,\"employee_id\":2,\"start_hour\":8,\"end_hour\":9}]}",
+      "description": "Duplicate times are still two meetings, so the pair must be counted once without comparing a meeting to itself.",
+      "testCriteria": "One overlapping pair is counted and a meeting is never paired with itself.",
+      "patterns": [
+        "sql-self-join",
+        "distinct-pair"
+      ]
+    }
+  ]
+}

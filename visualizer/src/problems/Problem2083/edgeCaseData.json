@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2083",
+  "number": "2083",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count earlier matching starts for each endpoint",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Letter",
+    "Alternating",
+    "Repeated Endpoints",
+    "Single Character"
+  ],
+  "cases": [
+    {
+      "id": "req-single-char",
+      "title": "One character string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Character",
+      "derivationTrace": "Requirement: the string can have length one",
+      "inputExample": "{\"s\":\"q\"}",
+      "description": "The only substring is the character itself, which matches its own endpoints.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "endpoint-frequency",
+        "running-count"
+      ]
+    },
+    {
+      "id": "str-same-letter",
+      "title": "Every substring matches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Letter",
+      "derivationTrace": "Strategy: a repeated letter makes every substring qualify",
+      "inputExample": "{\"s\":\"aaaa\"}",
+      "description": "When all letters are equal, every start and end pair is valid, so the count reaches its maximum for the length.",
+      "testCriteria": "The total must count every substring of the run exactly once.",
+      "patterns": [
+        "endpoint-frequency",
+        "running-count"
+      ]
+    },
+    {
+      "id": "str-alternating",
+      "title": "Letters alternate and endpoints rarely match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: only same-letter endpoints count, so the frequency table must be updated for each letter",
+      "inputExample": "{\"s\":\"abab\"}",
+      "description": "Alternating letters test that the frequency table is per letter and not shared.",
+      "testCriteria": "The total must include only the single characters and the same-letter pairs.",
+      "patterns": [
+        "endpoint-frequency",
+        "frequency-table"
+      ]
+    },
+    {
+      "id": "str-repeated-endpoints",
+      "title": "Repeated letter with spacing between",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Endpoints",
+      "derivationTrace": "Strategy: earlier occurrences of the current letter are the valid starts",
+      "inputExample": "{\"s\":\"abcab\"}",
+      "description": "The second a and b each reuse earlier starts, which is where a miscount would show.",
+      "testCriteria": "Each new endpoint must add the number of earlier matching starts plus its own one-character substring.",
+      "patterns": [
+        "endpoint-frequency",
+        "frequency-table"
+      ]
+    }
+  ]
+}

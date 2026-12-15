@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3915",
+  "number": "3915",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two Fenwick prefix maxima over eligible endpoints",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Distance",
+    "Alternating",
+    "Equal values",
+    "Witness"
+  ],
+  "cases": [
+    {
+      "id": "req-gap-too-large",
+      "title": "Distance k leaves nothing to pair with",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distance",
+      "derivationTrace": "Requirement: distance k leaves nothing to pair with",
+      "inputExample": "{\"nums\":[5,1,4],\"k\":3}",
+      "description": "When k equals the length, no earlier index is far enough away, so the best answer is a single element.",
+      "testCriteria": "The trace must never activate an endpoint and the result must be the best singleton.",
+      "patterns": [
+        "distance-gap",
+        "singleton-start"
+      ]
+    },
+    {
+      "id": "strat-adjacent-k-one",
+      "title": "Smallest gap allows neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: smallest gap allows neighbours",
+      "inputExample": "{\"nums\":[1,3,2,4],\"k\":1}",
+      "description": "With k equal to one, each index can use its immediate predecessor, so the zigzag rule is tested on the simplest eligibility.",
+      "testCriteria": "The rise and fall states must alternate on every step.",
+      "patterns": [
+        "alternating-states",
+        "fenwick-prefix-max"
+      ]
+    },
+    {
+      "id": "strat-delayed-activation",
+      "title": "Eligibility arrives later",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distance",
+      "derivationTrace": "Strategy: eligibility arrives later",
+      "inputExample": "{\"nums\":[2,9,1,8,3],\"k\":2}",
+      "description": "A large early value cannot be used until its index is far enough behind the current position, so activation order matters.",
+      "testCriteria": "Each activation frame must show exactly the endpoints at least k steps back.",
+      "patterns": [
+        "delayed-activation"
+      ]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "Equal values cannot form a zigzag",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: equal values cannot form a zigzag",
+      "inputExample": "{\"nums\":[4,4,4],\"k\":1}",
+      "description": "A rise or fall needs strictly different values, so equal neighbours cannot extend a state.",
+      "testCriteria": "The best sum must be a single element, not the sum of repeated equal values.",
+      "patterns": [
+        "strict-alternation"
+      ]
+    },
+    {
+      "id": "strat-witness-path",
+      "title": "The answer must be reconstructed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Witness",
+      "derivationTrace": "Strategy: the answer must be reconstructed",
+      "inputExample": "{\"nums\":[6,2,7,1,9],\"k\":2}",
+      "description": "Beyond the sum, the reconstructed indices must form a valid strict zigzag where every gap is at least k.",
+      "testCriteria": "The reconstructed path must have alternating direction and gaps of at least k between consecutive picks.",
+      "patterns": [
+        "witness-reconstruction",
+        "alternating-states"
+      ]
+    }
+  ]
+}

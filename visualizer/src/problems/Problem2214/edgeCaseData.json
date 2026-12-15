@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2214",
+  "number": "2214",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Spend armor on the largest hit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Armor Cap",
+    "Positive Health",
+    "Single Hit"
+  ],
+  "cases": [
+    {
+      "id": "req-armor-large",
+      "title": "Armor larger than every hit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Armor Cap",
+      "derivationTrace": "Requirement: the armor is used once, so its benefit is capped by the single largest hit",
+      "inputExample": "{\"damage\":[2,3],\"armor\":25}",
+      "description": "Even very large armor only blocks one event's damage.",
+      "testCriteria": "The visual shows armor applied once, capped at the largest hit.",
+      "patterns": [
+        "greedy-choice",
+        "single-use-resource"
+      ]
+    },
+    {
+      "id": "strat-single-hit",
+      "title": "A fully blocked single hit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Hit",
+      "derivationTrace": "Strategy: health must stay strictly above zero, so one blocked hit still needs one extra point",
+      "inputExample": "{\"damage\":[4],\"armor\":4}",
+      "description": "The armor cancels the only hit, yet the starting health must still be positive.",
+      "testCriteria": "The visual shows the armor absorbing the whole hit and the starting health still at least one.",
+      "patterns": [
+        "greedy-choice",
+        "positive-health"
+      ]
+    },
+    {
+      "id": "strat-spread",
+      "title": "Several hits and one armor use",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Armor Cap",
+      "derivationTrace": "Strategy: the armor should go to the largest hit, wherever it sits in the sequence",
+      "inputExample": "{\"damage\":[1,20,1,20],\"armor\":3}",
+      "description": "Two large hits tie for the largest and the armor can only cover one of them.",
+      "testCriteria": "The visual shows which large hit receives the armor and the health needed afterwards.",
+      "patterns": [
+        "greedy-choice",
+        "max-absorb"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2817",
+  "number": "2817",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted set of values at least x behind",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Gap",
+    "Edge",
+    "Spread"
+  ],
+  "cases": [
+    {
+      "id": "req-x-zero",
+      "title": "Distance zero allows equal neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Gap",
+      "derivationTrace": "Requirement: x can be zero, so an index may be compared with itself",
+      "inputExample": "{\"nums\":[4,3,2,4],\"x\":0}",
+      "description": "With x equal to zero, equal values at the same index make the best gap zero.",
+      "testCriteria": "Solver should return zero because a value is compared with itself.",
+      "patterns": [
+        "zero-distance",
+        "self-pair"
+      ]
+    },
+    {
+      "id": "req-max-spread",
+      "title": "Maximum distance between the two picks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Spread",
+      "derivationTrace": "Requirement: x can be close to the length, so only the first and last positions are far enough apart",
+      "inputExample": "{\"nums\":[1,20,3,18],\"x\":3}",
+      "description": "Only the first and last values are far apart, so the visual should show the single valid pair.",
+      "testCriteria": "Solver should compare only the valid far pair.",
+      "patterns": [
+        "max-distance",
+        "boundary-x"
+      ]
+    },
+    {
+      "id": "strat-nearest-neighbour",
+      "title": "Nearest value in the sorted set matters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spread",
+      "derivationTrace": "Strategy: the sorted set gives the closest value below and above, so the gap check uses both neighbours",
+      "inputExample": "{\"nums\":[10,9,8,7,6],\"x\":2}",
+      "description": "Values are decreasing, so the closest value in the set can sit on either side of the current value.",
+      "testCriteria": "Solver should check both the predecessor and successor in the set for each position.",
+      "patterns": [
+        "sorted-set",
+        "nearest-neighbour"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem398",
+  "number": "398",
+  "approaches": [
+    { "id": "main", "name": "Reservoir sampling over matches", "isMain": true }
+  ],
+  "tags": ["Single match", "Duplicates", "Last index"],
+  "cases": [
+    {
+      "id": "req-single-match",
+      "title": "Only one index matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single match",
+      "derivationTrace": "Requirement: the target exists in the array, so one match must be returned",
+      "inputExample": "{\"nums\": [4, 9, 2], \"target\": 9}",
+      "description": "There is only one candidate, so every draw must return index 1.",
+      "testCriteria": "The answer is always 1.",
+      "patterns": ["reservoir-sampling"]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Many equal values compete for the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the k-th match replaces the answer with probability 1/k, which keeps each match equally likely",
+      "inputExample": "{\"nums\": [5, 5, 5, 1], \"target\": 5}",
+      "description": "Three equal values must each have the same chance to be returned.",
+      "testCriteria": "The answer is one of 0, 1 or 2, and the trace shows the replacement rule being applied.",
+      "patterns": ["reservoir-sampling"]
+    },
+    {
+      "id": "strat-last-match",
+      "title": "The last match can still be chosen",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last index",
+      "derivationTrace": "Strategy: a match late in the array still replaces the answer with probability 1/k",
+      "inputExample": "{\"nums\": [1, 2, 3, 7], \"target\": 7}",
+      "description": "The only match is at the end, so a single pass must not stop early and miss it.",
+      "testCriteria": "The answer is 3.",
+      "patterns": ["reservoir-sampling"]
+    }
+  ]
+}

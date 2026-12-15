@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1411",
+  "number": "1411",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pattern types with a transition count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Base",
+    "Carry",
+    "Modulo",
+    "Pattern types"
+  ],
+  "cases": [
+    {
+      "id": "req-one-row",
+      "title": "A single row of three cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base",
+      "derivationTrace": "Requirement: one row is the base case with three colours",
+      "inputExample": "1",
+      "description": "Original: the smallest grid still has every colour choice for its neighbours.",
+      "testCriteria": "The count must match the number of valid colourings of one row, which the solver returns directly.",
+      "patterns": [
+        "base-case",
+        "pattern-types"
+      ]
+    },
+    {
+      "id": "req-carry",
+      "title": "Second row uses the first row pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Carry",
+      "derivationTrace": "Requirement: each row depends on whether the row before was patterned",
+      "inputExample": "2",
+      "description": "Original: the second row must carry both pattern types forward.",
+      "testCriteria": "The result must come from the two-row transition, not from a plain product.",
+      "patterns": [
+        "row-transition",
+        "pattern-types"
+      ]
+    },
+    {
+      "id": "req-modulo",
+      "title": "Large row count needs the modulus",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulo",
+      "derivationTrace": "Requirement: the count grows fast, so the answer is reduced at each step",
+      "inputExample": "60",
+      "description": "Original: the largest allowed row count stresses the modular reduction.",
+      "testCriteria": "The answer must lie between zero and the modulus.",
+      "patterns": [
+        "modular-reduction",
+        "row-transition"
+      ]
+    },
+    {
+      "id": "strat-two-types",
+      "title": "Two pattern types are enough",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pattern types",
+      "derivationTrace": "Strategy: rows are either all-different or a repeat of an alternating pattern",
+      "inputExample": "3",
+      "description": "Original: tracking only the two types avoids enumerating every row.",
+      "testCriteria": "The transition counts must match the direct count of colourings for three rows.",
+      "patterns": [
+        "pattern-types",
+        "row-transition"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2782",
+  "number": "2782",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Representative scan with same-category queries",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Category",
+    "All Distinct",
+    "Repeated Category"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "One hidden label",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Category",
+      "derivationTrace": "One hidden label",
+      "inputExample": "[0]",
+      "description": "The input is a list of hidden labels; a single element needs no query to form a category.",
+      "testCriteria": "The solver must report one category without a query.",
+      "patterns": [
+        "representative-scan"
+      ]
+    },
+    {
+      "id": "strat-distinct",
+      "title": "Every element in its own category",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Distinct",
+      "derivationTrace": "Every element in its own category",
+      "inputExample": "[0,1,2,3]",
+      "description": "Each new element is compared with every representative and never matches.",
+      "testCriteria": "The trace must open a new category for every element.",
+      "patterns": [
+        "representative-scan"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Categories return after other ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Category",
+      "derivationTrace": "Categories return after other ones",
+      "inputExample": "[2,7,2,7,2]",
+      "description": "A category that appeared earlier must be recognised again through its representative rather than counted twice.",
+      "testCriteria": "Later elements must join existing categories, and the count must match distinct hidden labels.",
+      "patterns": [
+        "representative-scan",
+        "query-merge"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1387",
+  "number": "1387",
+  "approaches": [
+    { "id": "memo-steps-sort", "name": "Memoized step count then sort", "isMain": true }
+  ],
+  "tags": ["Single Value", "Power Ties", "Start At One", "Last Rank"],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "A range with one integer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: with lo equal to hi, the only candidate must be returned for k equal to one",
+      "inputExample": "{\"lo\":5,\"hi\":5,\"k\":1}",
+      "description": "The sort has one element, so the memoized step count is computed but never compared. The result is that integer.",
+      "testCriteria": "The answer is the only integer in the range.",
+      "patterns": ["power-sort", "memoized-steps"]
+    },
+    {
+      "id": "req-power-ties",
+      "title": "Equal powers fall back to the smaller integer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Power Ties",
+      "derivationTrace": "Requirement: the sort key is the pair of power and value, so equal powers must order by value",
+      "inputExample": "{\"lo\":3,\"hi\":20,\"k\":2}",
+      "description": "Several integers in this range share the same power. Their order must be by value, which is the rule that makes the k-th position unique.",
+      "testCriteria": "Among integers with the same power, the smaller one appears first in the sorted order.",
+      "patterns": ["power-sort", "tie-break-by-value"]
+    },
+    {
+      "id": "str-start-at-one",
+      "title": "The range includes one",
+      "origin": "strategy",
+      "approach": "memo-steps-sort",
+      "tag": "Start At One",
+      "derivationTrace": "Strategy: the step count for one is zero, which is the memo base case, so one must sort before every other integer",
+      "inputExample": "{\"lo\":1,\"hi\":3,\"k\":1}",
+      "description": "One has power zero and must be first. The base case of the memo has to be stored correctly for the sort to start there.",
+      "testCriteria": "The answer must be the value that sorts first, which is the start of the range.",
+      "patterns": ["power-sort", "memoized-steps"]
+    },
+    {
+      "id": "str-last-rank",
+      "title": "The k-th value is the last in the sorted order",
+      "origin": "strategy",
+      "approach": "memo-steps-sort",
+      "tag": "Last Rank",
+      "derivationTrace": "Strategy: when k equals the range size, the index into the sorted array is the last position, so an off-by-one index would fail here",
+      "inputExample": "{\"lo\":12,\"hi\":15,\"k\":4}",
+      "description": "The fourth value in this sorted order is the largest in the range. The indexing must be one-based for k and zero-based for the array.",
+      "testCriteria": "The answer is the integer at the last position of the power-and-value order for this range.",
+      "patterns": ["power-sort", "one-based-k"]
+    }
+  ]
+}

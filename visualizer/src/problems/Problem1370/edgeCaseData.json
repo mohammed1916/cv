@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1370",
+  "number": "1370",
+  "approaches": [
+    { "id": "alternating-passes", "name": "Letter counts with alternating passes", "isMain": true }
+  ],
+  "tags": ["One Letter", "Distinct Letters", "Balanced Counts", "Partial Sweep"],
+  "cases": [
+    {
+      "id": "req-one-letter",
+      "title": "One letter repeated",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One Letter",
+      "derivationTrace": "Requirement: when only one letter exists, both sweeps must pick the same letter until its copies run out",
+      "inputExample": "{\"s\":\"mmmmm\"}",
+      "description": "A single letter exercises the case where the increasing and decreasing sweeps both see the same count.",
+      "testCriteria": "The output contains the same letter as many times as it occurs in the input.",
+      "patterns": ["letter-counts", "alternating-sweep"]
+    },
+    {
+      "id": "req-distinct",
+      "title": "All letters different",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct Letters",
+      "derivationTrace": "Requirement: every letter has count one, so each sweep takes each available letter once and the output is a single ordering",
+      "inputExample": "{\"s\":\"qwxa\"}",
+      "description": "With one copy of every letter, the first sweep places them ascending and the output is complete after one pass.",
+      "testCriteria": "Each input letter appears exactly once, and the order follows the increasing sweep.",
+      "patterns": ["letter-counts", "alternating-sweep"]
+    },
+    {
+      "id": "str-balanced",
+      "title": "Counts that rise and fall across the alphabet",
+      "origin": "strategy",
+      "approach": "alternating-passes",
+      "tag": "Balanced Counts",
+      "derivationTrace": "Strategy: each sweep spends one copy per letter, so letters with several copies must appear in both directions",
+      "inputExample": "{\"s\":\"bbbaaccd\"}",
+      "description": "Letters a, b and c have several copies, so the alternation must return to them. This checks that the second sweep does not restart at the wrong end.",
+      "testCriteria": "Every letter's copy count matches the input and the sweep directions alternate between full passes.",
+      "patterns": ["alternating-sweep", "letter-counts"]
+    },
+    {
+      "id": "str-partial",
+      "title": "The last sweep stops when the counts run out",
+      "origin": "strategy",
+      "approach": "alternating-passes",
+      "tag": "Partial Sweep",
+      "derivationTrace": "Strategy: the outer loop checks the total length after a full pair of sweeps, so the final pass can be incomplete",
+      "inputExample": "{\"s\":\"abcaa\"}",
+      "description": "The output length is reached in the middle of a sweep pair. The skipped letters must not be re-added.",
+      "testCriteria": "The result has exactly the input length and no letter is emitted more times than it occurs.",
+      "patterns": ["alternating-sweep", "letter-counts"]
+    }
+  ]
+}

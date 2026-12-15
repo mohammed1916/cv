@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2276",
+  "number": "2276",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Lazy segment tree",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty state",
+    "Overlap",
+    "Single point",
+    "Repeat count"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Count before any add",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty state",
+      "derivationTrace": "Requirement: a count can be asked before any range is added",
+      "inputExample": "[[\"count\"]]",
+      "description": "Nothing is covered yet, so the answer is zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "segment-tree",
+        "range-cover"
+      ]
+    },
+    {
+      "id": "req-single-point",
+      "title": "A range of one integer added twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single point",
+      "derivationTrace": "Requirement: l can equal r, and ranges can repeat",
+      "inputExample": "[[\"add\",7,7],[\"add\",7,7],[\"count\"]]",
+      "description": "Adding the same integer again must not count it twice.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "segment-tree",
+        "range-cover"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Overlapping ranges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: later ranges can overlap earlier ones",
+      "inputExample": "[[\"add\",1,5],[\"add\",3,8],[\"count\"]]",
+      "description": "Shared integers are counted once.",
+      "testCriteria": "The answer equals the size of the union.",
+      "patterns": [
+        "segment-tree",
+        "range-cover",
+        "lazy-assign"
+      ]
+    },
+    {
+      "id": "strat-cover-ranges",
+      "title": "Whole ranges marked covered",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeat count",
+      "derivationTrace": "Strategy: mark a whole node covered instead of visiting each integer",
+      "inputExample": "[[\"add\",2,4],[\"add\",10,12],[\"add\",3,11],[\"count\"]]",
+      "description": "A later range can bridge two earlier ones, so the root count must combine the marked segments.",
+      "testCriteria": "The count after each operation matches the union of added ranges.",
+      "patterns": [
+        "segment-tree",
+        "lazy-assign"
+      ]
+    }
+  ]
+}

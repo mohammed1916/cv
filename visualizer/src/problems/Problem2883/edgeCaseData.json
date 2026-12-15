@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2883",
+  "number": "2883",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Boolean mask on name",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All missing",
+    "Nothing missing",
+    "Empty text",
+    "Order kept"
+  ],
+  "cases": [
+    {
+      "id": "req-all-missing",
+      "title": "Every name is missing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All missing",
+      "derivationTrace": "Requirement: the mask is all false, so the result is empty",
+      "inputExample": "{\"students\":[{\"student_id\":1,\"name\":null,\"age\":20},{\"student_id\":2,\"name\":null,\"age\":18}]}",
+      "description": "Every row has a missing name.",
+      "testCriteria": "The output must have no rows.",
+      "patterns": [
+        "boolean-mask",
+        "missing-data"
+      ]
+    },
+    {
+      "id": "req-nothing-missing",
+      "title": "No name is missing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nothing missing",
+      "derivationTrace": "Requirement: when no missing values exist, all rows pass through",
+      "inputExample": "{\"students\":[{\"student_id\":3,\"name\":\"Gus\",\"age\":17}]}",
+      "description": "The filter keeps everything.",
+      "testCriteria": "The output must equal the input.",
+      "patterns": [
+        "boolean-mask",
+        "identity"
+      ]
+    },
+    {
+      "id": "strat-empty-text",
+      "title": "Empty text is a value, not missing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty text",
+      "derivationTrace": "Strategy: only null marks a missing name; an empty string is kept",
+      "inputExample": "{\"students\":[{\"student_id\":4,\"name\":\"\",\"age\":15},{\"student_id\":5,\"name\":null,\"age\":16}]}",
+      "description": "The empty string must survive the filter.",
+      "testCriteria": "The output must keep the row with an empty name and drop the null-name row.",
+      "patterns": [
+        "boolean-mask",
+        "missing-data"
+      ]
+    },
+    {
+      "id": "strat-order-kept",
+      "title": "Surviving rows keep their order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order kept",
+      "derivationTrace": "Strategy: the filter removes rows but never reorders them",
+      "inputExample": "{\"students\":[{\"student_id\":8,\"name\":\"Pia\",\"age\":19},{\"student_id\":2,\"name\":null,\"age\":14},{\"student_id\":6,\"name\":\"Dev\",\"age\":21}]}",
+      "description": "The gap in the middle is removed without moving the remaining rows.",
+      "testCriteria": "The output must list student 8 before student 6.",
+      "patterns": [
+        "boolean-mask",
+        "order-preserved"
+      ]
+    }
+  ]
+}

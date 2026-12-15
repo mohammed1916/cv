@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "SlidingWindowBasics",
+  "number": "B12",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fixed-size window with a reused running sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window size",
+    "Single element",
+    "Tie"
+  ],
+  "cases": [
+    {
+      "id": "req-window-size",
+      "title": "Window equal to the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window size",
+      "derivationTrace": "Requirement: when k equals the length there is exactly one window",
+      "inputExample": "{\"nums\":[4,1,3],\"k\":3}",
+      "description": "The only window is the whole array.",
+      "testCriteria": "The answer is the total sum.",
+      "patterns": [
+        "fixed-window"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "All negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie",
+      "derivationTrace": "Requirement: the best window may be negative",
+      "inputExample": "{\"nums\":[-5,-2,-9,-1],\"k\":2}",
+      "description": "The maximum should still be the least negative window.",
+      "testCriteria": "The answer is the largest of the negative window sums.",
+      "patterns": [
+        "running-sum"
+      ]
+    },
+    {
+      "id": "st-slide",
+      "title": "Slide one step",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window size",
+      "derivationTrace": "Strategy: each step subtracts the leaving value and adds the entering one",
+      "inputExample": "{\"nums\":[2,2,2,5,1],\"k\":2}",
+      "description": "The running sum should update in constant time per step.",
+      "testCriteria": "Each window sum equals the direct sum of its elements.",
+      "patterns": [
+        "sliding-window",
+        "running-sum"
+      ]
+    }
+  ]
+}

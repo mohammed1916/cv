@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3170",
+  "number": "3170",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan right to left and keep the first unused letter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Stars",
+    "Ties",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-no-star",
+      "title": "A string with no stars is unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stars",
+      "derivationTrace": "Requirement: stars are the only removal operation, so a star-free string keeps every letter",
+      "inputExample": "{\"s\":\"hello\"}",
+      "description": "With no removal operations, the answer must be the original string.",
+      "testCriteria": "The output must equal the input exactly.",
+      "patterns": [
+        "no-operation-baseline"
+      ]
+    },
+    {
+      "id": "strat-smallest-left",
+      "title": "A star removes the smallest letter to its left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stars",
+      "derivationTrace": "Strategy: a star deletes the smallest letter still present to its left, found by scanning letters from the right",
+      "inputExample": "{\"s\":\"cba*\"}",
+      "description": "The star should remove the smallest letter to its left, which is the a, leaving the other two letters in their order.",
+      "testCriteria": "The solver must show which letter the star removes and why the remaining letters keep their order.",
+      "patterns": [
+        "greedy-choice",
+        "stack-removal"
+      ]
+    },
+    {
+      "id": "strat-tie-rightmost",
+      "title": "Equal letters: the rightmost copy is removed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: on a tie the rightmost copy goes, so the earlier positions of that letter are kept",
+      "inputExample": "{\"s\":\"aab**\"}",
+      "description": "Two copies of a are to the left of the first star. The later copy must be removed, so the earlier copy survives for the second star to decide.",
+      "testCriteria": "The solver must show which copy of the tied letter is removed, and the final string must reflect that choice.",
+      "patterns": [
+        "rightmost-tie",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-stars-stack",
+      "title": "Consecutive stars remove one letter each",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stars",
+      "derivationTrace": "Requirement: each star needs a letter still to its left, so back-to-back stars consume several letters",
+      "inputExample": "{\"s\":\"xy**z\"}",
+      "description": "Two stars in a row each consume a letter to the left, and a later letter must stay untouched.",
+      "testCriteria": "The answer must show both removals and keep the letter after the stars.",
+      "patterns": [
+        "stack-removal",
+        "consecutive-operations"
+      ]
+    }
+  ]
+}

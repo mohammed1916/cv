@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "TrieBasics",
+  "number": "B7",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Trie with shared prefixes and word-end markers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prefix only",
+    "Exact word",
+    "Shared prefix"
+  ],
+  "cases": [
+    {
+      "id": "req-prefix-only",
+      "title": "Prefix that is not a word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prefix only",
+      "derivationTrace": "Requirement: a prefix path can exist without marking a word end",
+      "inputExample": "{\"insert\":[\"cat\"],\"lookup\":\"ca\"}",
+      "description": "The path exists but the end marker is not set, so exact lookup fails.",
+      "testCriteria": "Prefix lookup succeeds and exact-word lookup does not.",
+      "patterns": [
+        "prefix-vs-word"
+      ]
+    },
+    {
+      "id": "req-shared",
+      "title": "Two words share a prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared prefix",
+      "derivationTrace": "Requirement: words with a common prefix share nodes",
+      "inputExample": "{\"insert\":[\"car\",\"cart\"]}",
+      "description": "Shared nodes should appear once in the tree.",
+      "testCriteria": "The common path is shared and the branches differ after the prefix.",
+      "patterns": [
+        "shared-prefix"
+      ]
+    },
+    {
+      "id": "st-empty-string",
+      "title": "Empty string lookup",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact word",
+      "derivationTrace": "Strategy: the root marks the empty word only when inserted",
+      "inputExample": "{\"insert\":[\"a\"],\"lookup\":\"\"}",
+      "description": "The lookup should follow no edges and report the root's marker.",
+      "testCriteria": "The result depends only on whether the empty word was inserted.",
+      "patterns": [
+        "root-marker"
+      ]
+    }
+  ]
+}

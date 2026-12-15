@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1108",
+  "number": "1108",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan and copy",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero groups",
+    "Maximum length",
+    "Mixed group lengths"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-groups",
+      "title": "Every group is a single zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero groups",
+      "derivationTrace": "Requirement: the shortest address still has three dots that must each be replaced",
+      "inputExample": "\"0.0.0.0\"",
+      "description": "Each dot becomes the marker, even when the groups are all zeros.",
+      "testCriteria": "Solver returns 0[.]0[.]0[.]0.",
+      "patterns": [
+        "character-scan",
+        "marker-replace"
+      ]
+    },
+    {
+      "id": "req-maximum-length",
+      "title": "The address has the longest allowed length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum length",
+      "derivationTrace": "Requirement: a 15-character address must still fit within the output length",
+      "inputExample": "\"255.255.255.255\"",
+      "description": "The longest allowed input adds three markers, each two characters longer than a dot.",
+      "testCriteria": "Solver returns 255[.]255[.]255[.]255.",
+      "patterns": [
+        "character-scan",
+        "length-bound"
+      ]
+    },
+    {
+      "id": "str-mixed-group-lengths",
+      "title": "Groups of different lengths keep their digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed group lengths",
+      "derivationTrace": "Strategy: only dots change, so one-digit and two-digit groups are copied unchanged",
+      "inputExample": "\"1.20.3.4\"",
+      "description": "Groups of one and two digits sit side by side, and only the separators change.",
+      "testCriteria": "Solver returns 1[.]20[.]3[.]4.",
+      "patterns": [
+        "character-scan",
+        "copy-digits"
+      ]
+    }
+  ]
+}

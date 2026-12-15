@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3047",
+  "number": "3047",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Overlap each pair of rectangles and keep the largest square",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Overlap",
+    "Touching Edges",
+    "Thin Overlap",
+    "Contained Rectangle",
+    "Maximum Coordinates"
+  ],
+  "cases": [
+    {
+      "id": "req-no-overlap",
+      "title": "Rectangles that do not overlap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Overlap",
+      "derivationTrace": "Requirement: the answer can be zero when no pair shares area",
+      "inputExample": "[[0,0,1,1],[2,2,3,3]]",
+      "description": "The rectangles are apart on both axes.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": [
+        "pair-overlap",
+        "zero-answer"
+      ]
+    },
+    {
+      "id": "str-touching",
+      "title": "Rectangles that only touch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Touching Edges",
+      "derivationTrace": "Strategy: an overlap of zero width is not a valid overlap",
+      "inputExample": "[[0,0,2,2],[2,0,4,2]]",
+      "description": "They share an edge, so the overlap width is zero.",
+      "testCriteria": "The solver must not count the shared edge as a square.",
+      "patterns": [
+        "pair-overlap",
+        "strict-inequality"
+      ]
+    },
+    {
+      "id": "str-thin",
+      "title": "Thin overlap limits the square",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Thin Overlap",
+      "derivationTrace": "Strategy: the square side is the shorter overlap side",
+      "inputExample": "[[0,0,10,2],[0,0,3,10]]",
+      "description": "The overlap is wider than it is tall.",
+      "testCriteria": "The solver must use the shorter side for the square.",
+      "patterns": [
+        "pair-overlap",
+        "shorter-side"
+      ]
+    },
+    {
+      "id": "str-contained",
+      "title": "One rectangle inside another",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Contained Rectangle",
+      "derivationTrace": "Strategy: a contained rectangle gives its own size as the overlap",
+      "inputExample": "[[1,1,5,6],[0,0,10,10]]",
+      "description": "The overlap is the inner rectangle.",
+      "testCriteria": "The solver must use the inner rectangle dimensions.",
+      "patterns": [
+        "pair-overlap",
+        "containment"
+      ]
+    },
+    {
+      "id": "req-max-coordinates",
+      "title": "Largest coordinate range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum Coordinates",
+      "derivationTrace": "Requirement: coordinates can reach twenty",
+      "inputExample": "[[0,0,20,20],[10,10,20,20]]",
+      "description": "The overlap is a large square at the top corner.",
+      "testCriteria": "The solver must handle the largest coordinates.",
+      "patterns": [
+        "pair-overlap",
+        "boundary-value"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem250",
+  "number": "250",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Post-order univalue check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Leaves Only",
+    "Chain",
+    "Mismatch",
+    "Empty Slot"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One node is univalue",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a subtree with one node has no mismatch possible",
+      "inputExample": "[7]",
+      "description": "The smallest tree is one node, which is always a univalue subtree and should be counted once.",
+      "testCriteria": "The count is exactly 1.",
+      "patterns": [
+        "post-order-dfs"
+      ]
+    },
+    {
+      "id": "req-empty-slot",
+      "title": "Empty slots are not counted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Slot",
+      "derivationTrace": "Requirement: counts apply to real subtrees, so a missing child must not add to the total",
+      "inputExample": "[2,2,3]",
+      "description": "The root has two leaves with values 2 and 3. The leaves are counted, but the root differs from its right child.",
+      "testCriteria": "Each real leaf is counted once and the root is not counted, so the total is the number of univalue real subtrees.",
+      "patterns": [
+        "post-order-dfs",
+        "null-slot-handling"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "A matching chain counts every node",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: a child is checked before its parent, so a chain of equal values lets each level inherit univalue",
+      "inputExample": "[4,4,null,4,null]",
+      "description": "Each node in this left-leaning chain matches its child, so every level should be counted as the post-order check returns upward.",
+      "testCriteria": "Each node on the chain is counted, which checks that the child result is passed up to the parent.",
+      "patterns": [
+        "post-order-dfs",
+        "subtree-aggregate"
+      ]
+    },
+    {
+      "id": "strat-mismatch",
+      "title": "One mismatch breaks the parent only",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mismatch",
+      "derivationTrace": "Strategy: a univalue parent needs univalue children, so one bad child blocks its parent but not its own leaves",
+      "inputExample": "[5,5,5,5,5,null,6]",
+      "description": "The right child has a child with a different value. That child is still counted as a leaf, but its parent and the root are not.",
+      "testCriteria": "The leaves and the matching left subtree are counted, while the mismatched right branch and the root are not.",
+      "patterns": [
+        "post-order-dfs",
+        "early-invalidation"
+      ]
+    }
+  ]
+}

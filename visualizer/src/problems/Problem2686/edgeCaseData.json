@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2686",
+  "number": "2686",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "SQL: group by order date, count immediate deliveries",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Condition",
+    "Boundary",
+    "Rounding"
+  ],
+  "cases": [
+    {
+      "id": "strat-immediate",
+      "title": "Preferred date equals order date",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Condition",
+      "derivationTrace": "Strategy: the conditional sum counts rows whose order and preferred dates match",
+      "inputExample": "{\"Delivery\":[{\"delivery_id\":1,\"customer_id\":5,\"order_date\":\"2026-01-02\",\"customer_pref_delivery_date\":\"2026-01-02\"},{\"delivery_id\":2,\"customer_id\":6,\"order_date\":\"2026-01-02\",\"customer_pref_delivery_date\":\"2026-01-04\"}]}",
+      "description": "One day has an immediate and a delayed delivery, so the share must be a fraction of the day total.",
+      "testCriteria": "The visualization shows the conditional count and the day total used for the percentage.",
+      "patterns": [
+        "group-by-date",
+        "conditional-count"
+      ]
+    },
+    {
+      "id": "req-one-row",
+      "title": "One delivery on a day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: a day with one order yields either 0 or 100 percent",
+      "inputExample": "{\"Delivery\":[{\"delivery_id\":3,\"customer_id\":7,\"order_date\":\"2026-02-10\",\"customer_pref_delivery_date\":\"2026-02-12\"}]}",
+      "description": "The denominator is one, so the percentage must not be averaged across other days.",
+      "testCriteria": "The visualization shows a single-order day and its percentage.",
+      "patterns": [
+        "group-by-date",
+        "percentage-rounding"
+      ]
+    },
+    {
+      "id": "req-rounding",
+      "title": "Share that does not divide evenly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rounding",
+      "derivationTrace": "Requirement: percentages are rounded to two decimal places",
+      "inputExample": "{\"Delivery\":[{\"delivery_id\":4,\"customer_id\":8,\"order_date\":\"2026-03-01\",\"customer_pref_delivery_date\":\"2026-03-01\"},{\"delivery_id\":5,\"customer_id\":9,\"order_date\":\"2026-03-01\",\"customer_pref_delivery_date\":\"2026-03-05\"},{\"delivery_id\":6,\"customer_id\":10,\"order_date\":\"2026-03-01\",\"customer_pref_delivery_date\":\"2026-03-07\"}]}",
+      "description": "A one-in-three share needs rounding, so the visualization must show the rounding step.",
+      "testCriteria": "The visualization shows the unrounded share and the rounded result.",
+      "patterns": [
+        "percentage-rounding",
+        "group-by-date"
+      ]
+    }
+  ]
+}

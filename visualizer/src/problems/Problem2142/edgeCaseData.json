@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2142",
+  "number": "2142",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "First bus at or after arrival",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Late passenger",
+    "Empty bus",
+    "Shared arrival"
+  ],
+  "cases": [
+    {
+      "id": "req-late",
+      "title": "A passenger arriving after the last bus boards nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Late passenger",
+      "derivationTrace": "Requirement: a passenger needs a bus at or after their arrival time",
+      "inputExample": "{\"Buses\":[{\"bus_id\":1,\"arrival_time\":2}],\"Passengers\":[{\"passenger_id\":7,\"arrival_time\":5}]}",
+      "description": "The passenger has no eligible bus, so no count is attributed to any bus.",
+      "testCriteria": "Output row for bus 1 shows a count of 0.",
+      "patterns": [
+        "sql-left-join",
+        "zero-count"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "A bus with no passengers still appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty bus",
+      "derivationTrace": "Requirement: every bus gets a row including zero",
+      "inputExample": "{\"Buses\":[{\"bus_id\":3,\"arrival_time\":1},{\"bus_id\":9,\"arrival_time\":8}],\"Passengers\":[{\"passenger_id\":4,\"arrival_time\":0}]}",
+      "description": "The second bus receives no boarding, which checks the outer join.",
+      "testCriteria": "Output has both buses; bus 9 has zero passengers.",
+      "patterns": [
+        "sql-left-join",
+        "zero-count"
+      ]
+    },
+    {
+      "id": "str-equal",
+      "title": "A passenger arriving exactly at bus time boards it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared arrival",
+      "derivationTrace": "Strategy: the comparison is greater than or equal, so equal times match",
+      "inputExample": "{\"Buses\":[{\"bus_id\":2,\"arrival_time\":4},{\"bus_id\":5,\"arrival_time\":6}],\"Passengers\":[{\"passenger_id\":1,\"arrival_time\":4},{\"passenger_id\":2,\"arrival_time\":3}]}",
+      "description": "Two passengers share the first bus time, one exactly on it, which tests the boundary.",
+      "testCriteria": "Bus 2 counts both passengers and bus 5 counts none.",
+      "patterns": [
+        "sql-correlated-subquery"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3960",
+  "number": "3960",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-start frequency table with level check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "TwoLevels",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the array may have one element, which forms a valid window",
+      "inputExample": "[9]",
+      "description": "The shortest possible input.",
+      "testCriteria": "The answer must be one because a single value repeats trivially.",
+      "patterns": [
+        "sliding-window-frequency"
+      ]
+    },
+    {
+      "id": "req-all",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a window that repeats one value is always valid",
+      "inputExample": "[4,4,4,4,4]",
+      "description": "Every window has one distinct value, so the full array qualifies.",
+      "testCriteria": "The answer must cover the whole array.",
+      "patterns": [
+        "sliding-window-frequency",
+        "single-value"
+      ]
+    },
+    {
+      "id": "str-double",
+      "title": "Two frequency levels one double the other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "TwoLevels",
+      "derivationTrace": "Strategy: after each extension, check whether the distinct frequencies are f and 2f",
+      "inputExample": "[3,3,5,5,5,5]",
+      "description": "Value 3 appears twice and value 5 four times, which is a 2-to-4 level pair.",
+      "testCriteria": "The window with frequency levels two and four must be accepted.",
+      "patterns": [
+        "sliding-window-frequency",
+        "level-check"
+      ]
+    },
+    {
+      "id": "str-distinct",
+      "title": "All distinct values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: all distinct values share frequency one, which is a single level",
+      "inputExample": "[1,2,3,4,5]",
+      "description": "Every window of distinct values has a single frequency level and is valid.",
+      "testCriteria": "The whole array must be recognised as valid under the single-level rule.",
+      "patterns": [
+        "level-check"
+      ]
+    }
+  ]
+}

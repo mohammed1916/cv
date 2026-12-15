@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3768",
+  "number": "3768",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairwise inversion count per window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window length",
+    "Equal values",
+    "Sorted runs",
+    "Window choice"
+  ],
+  "cases": [
+    {
+      "id": "req-window-length-one",
+      "title": "Windows of length one have no pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window length",
+      "derivationTrace": "Requirement: k can be one, so each window holds a single value",
+      "inputExample": "{\"nums\":[3,1,2],\"k\":1}",
+      "description": "A window of one value has no pair, so every count is zero.",
+      "testCriteria": "Each window frame should report no inversions.",
+      "patterns": [
+        "sliding-window",
+        "pair-counting"
+      ]
+    },
+    {
+      "id": "req-window-is-whole-array",
+      "title": "One window covers the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window length",
+      "derivationTrace": "Requirement: k can equal the array length",
+      "inputExample": "{\"nums\":[4,3,2,1],\"k\":4}",
+      "description": "There is one window, so the answer is its inversion count.",
+      "testCriteria": "The loop should run once and return that count.",
+      "patterns": [
+        "sliding-window",
+        "edge-length"
+      ]
+    },
+    {
+      "id": "strat-equal-not-inversion",
+      "title": "Equal values are not inversions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: the pair test is strictly greater, so equal neighbours never count",
+      "inputExample": "{\"nums\":[2,2,2,1],\"k\":2}",
+      "description": "Windows containing equal values only count pairs where the earlier value is strictly larger.",
+      "testCriteria": "The count frames should not treat equal values as inversions.",
+      "patterns": [
+        "strict-comparison",
+        "pair-counting"
+      ]
+    },
+    {
+      "id": "strat-sorted-windows",
+      "title": "Increasing windows have no inversions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted runs",
+      "derivationTrace": "Strategy: an increasing array gives zero inversions in every window",
+      "inputExample": "{\"nums\":[1,2,3,4,5],\"k\":3}",
+      "description": "Each window is increasing, so no pair has a larger value first.",
+      "testCriteria": "Every window should report zero, and the best value should stay zero.",
+      "patterns": [
+        "sliding-window",
+        "pair-counting"
+      ]
+    },
+    {
+      "id": "req-best-window-changes",
+      "title": "The minimum moves between windows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window choice",
+      "derivationTrace": "Requirement: the answer is the least count across all windows, so it must be tracked",
+      "inputExample": "{\"nums\":[5,1,4,2,3],\"k\":3}",
+      "description": "Different windows have different inversion counts, so the running best must update when a smaller count appears.",
+      "testCriteria": "The best value should change at least once during the scan.",
+      "patterns": [
+        "sliding-window",
+        "running-minimum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem526",
+  "number": "526",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking over positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest",
+    "Forced choice",
+    "Dead end",
+    "Full search"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "Smallest n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: n can be 1, which has only one arrangement",
+      "inputExample": "1",
+      "description": "The only position takes the only value, so the count is 1.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "backtracking-positions"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "Smallest case with two positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: with n = 2 both values fit both positions, so the solver must count both orders",
+      "inputExample": "2",
+      "description": "Both orders work because 1 divides every position and 2 divides position 2. The solver must undo and try the second order.",
+      "testCriteria": "The solver returns its own count for n = 2, found through an undo step.",
+      "patterns": [
+        "backtracking-positions",
+        "undo-choice"
+      ]
+    },
+    {
+      "id": "strat-dead-end",
+      "title": "Branch with no valid value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dead end",
+      "derivationTrace": "Strategy: a partial arrangement may have no legal value for a later position, which must be abandoned",
+      "inputExample": "4",
+      "description": "Some partial placements leave a position with no allowed value. The solver must backtrack from them.",
+      "testCriteria": "The solver returns its own count for n = 4, and its trace shows undo steps after dead ends.",
+      "patterns": [
+        "backtracking-positions",
+        "prune-dead-end"
+      ]
+    },
+    {
+      "id": "strat-full-search",
+      "title": "Largest visual size",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full search",
+      "derivationTrace": "Strategy: every position is tried, so the largest visual size tests the full recursion depth",
+      "inputExample": "8",
+      "description": "This is the largest size the picture allows. It checks that every complete arrangement is counted once.",
+      "testCriteria": "The solver count matches its own recursion, and the trace reaches the done phase.",
+      "patterns": [
+        "backtracking-positions",
+        "full-recursion"
+      ]
+    }
+  ]
+}

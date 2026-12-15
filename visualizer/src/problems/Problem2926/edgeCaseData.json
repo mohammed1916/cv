@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2926",
+  "number": "2926",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best chain DP over key nums[i] minus i",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal Keys",
+    "Decreasing",
+    "Skipped Index",
+    "Negative"
+  ],
+  "cases": [
+    {
+      "id": "req-single-negative",
+      "title": "A single negative value is the only chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: with one element, that element is the best chain even when negative",
+      "inputExample": "[-4]",
+      "description": "The one element is the only balanced subsequence available.",
+      "testCriteria": "The trace returns the single element as the best chain.",
+      "patterns": [
+        "key-chain-dp",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "str-decreasing",
+      "title": "A decreasing array keeps only the best element",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Decreasing",
+      "derivationTrace": "Strategy: the key nums[i] minus i falls along a decreasing run, so no two elements can chain",
+      "inputExample": "[5,4,3]",
+      "description": "Each pair breaks the key order, so the best chain is the largest single value.",
+      "testCriteria": "The trace shows that no two-element chain is accepted.",
+      "patterns": [
+        "key-chain-dp",
+        "monotone-keys"
+      ]
+    },
+    {
+      "id": "str-skip-index",
+      "title": "The best chain skips an index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skipped Index",
+      "derivationTrace": "Strategy: the chain may jump over an index whose key would break the non-decreasing order",
+      "inputExample": "[2,8,4,8]",
+      "description": "Index two is skipped because its key drops below the key at index one, which allows the chain to continue on a better path.",
+      "testCriteria": "The trace shows a chain that skips at least one index.",
+      "patterns": [
+        "key-chain-dp",
+        "skipped-index"
+      ]
+    },
+    {
+      "id": "req-equal-keys",
+      "title": "Equal keys can all join one chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Keys",
+      "derivationTrace": "Requirement: equal keys are allowed in the non-decreasing order, so a run of equal keys chains fully",
+      "inputExample": "[1,2,3,4]",
+      "description": "Every key equals one, so the whole array forms one balanced subsequence.",
+      "testCriteria": "The trace accepts all four indices in the chain.",
+      "patterns": [
+        "key-chain-dp",
+        "non-decreasing-keys"
+      ]
+    }
+  ]
+}

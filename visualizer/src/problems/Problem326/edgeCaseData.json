@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem326",
+  "number": "326",
+  "approaches": [
+    { "id": "repeated-division", "name": "Repeated division", "isMain": true },
+    { "id": "largest-power-divisor", "name": "Largest power as divisor", "isMain": false }
+  ],
+  "tags": ["Non-positive", "One", "Near Power", "Large Value"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero is never a power of three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Non-positive",
+      "derivationTrace": "Requirement: the input can be 0, and 3 to any integer power is never 0",
+      "inputExample": "{\"n\": 0}",
+      "description": "The division loop must not run forever on zero.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["repeated-division"]
+    },
+    {
+      "id": "req-negative",
+      "title": "A negative number is not a power of three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Non-positive",
+      "derivationTrace": "Requirement: powers of three are positive, so a negative input is rejected by the guard",
+      "inputExample": "{\"n\": -27}",
+      "description": "The number has the right digits in absolute value but the wrong sign.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["repeated-division"]
+    },
+    {
+      "id": "req-one",
+      "title": "One is three to the power zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One",
+      "derivationTrace": "Requirement: k can be 0, so 1 is a valid power",
+      "inputExample": "{\"n\": 1}",
+      "description": "Dividing by three never applies, and the final check must still accept the value 1.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["repeated-division"]
+    },
+    {
+      "id": "strat-near-power",
+      "title": "A value one above a power fails the remainder test",
+      "origin": "strategy",
+      "approach": "repeated-division",
+      "tag": "Near Power",
+      "derivationTrace": "Strategy: the remainder test stops at 28 with a remainder of 1, so the final check must reject it",
+      "inputExample": "{\"n\": 28}",
+      "description": "Twenty-eight is one more than 27, so the division stops early and the loop ends at a value other than 1.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["repeated-division", "base-three-digits"]
+    },
+    {
+      "id": "strat-large-value",
+      "title": "A large non-power is rejected inside the 32-bit range",
+      "origin": "strategy",
+      "approach": "repeated-division",
+      "tag": "Large Value",
+      "derivationTrace": "Strategy: the largest signed 32-bit value is not a power of three, so the loop must stop at a non-1 value",
+      "inputExample": "{\"n\": 2147483647}",
+      "description": "The value is close to the upper bound and is not a power of three.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["repeated-division", "base-three-digits"]
+    },
+    {
+      "id": "strat-alt-largest-power",
+      "title": "The largest-power check agrees on a large power",
+      "origin": "strategy",
+      "approach": "largest-power-divisor",
+      "tag": "Large Value",
+      "derivationTrace": "Strategy: 3 to the 18th power is inside the range and divides the largest power in range, so the divisor test must accept it",
+      "inputExample": "{\"n\": 387420489}",
+      "description": "This is a large true case for the divisor method, and it must match the repeated-division answer.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["divisor-of-largest-power", "repeated-division"]
+    }
+  ]
+}

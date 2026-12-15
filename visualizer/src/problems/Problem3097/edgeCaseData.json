@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3097",
+  "number": "3097",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with per-bit counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Bit carry",
+    "Threshold",
+    "Long"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value at the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: window can be one element",
+      "inputExample": "{\"nums\":[3],\"k\":2}",
+      "description": "A single value that already meets the bound gives the shortest window of length one.",
+      "testCriteria": "The window is that one value.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-shared-bit",
+      "title": "Shared bits survive a shrink",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bit carry",
+      "derivationTrace": "Approach: maintain a count for each bit position",
+      "inputExample": "{\"nums\":[5,2,4,6],\"k\":7}",
+      "description": "Two elements share bit 2, so removing one from the left must not clear that bit in the count.",
+      "testCriteria": "The per-bit counts keep the OR correct while the left edge moves.",
+      "patterns": [
+        "sliding-window",
+        "bit-counts"
+      ]
+    },
+    {
+      "id": "req-whole",
+      "title": "Only the full array reaches the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: the answer may be the whole array",
+      "inputExample": "{\"nums\":[1,2,4],\"k\":7}",
+      "description": "The OR of the whole array equals k exactly, so the window cannot shrink at all.",
+      "testCriteria": "The answer is the full length.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "Long array with a repeated pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long",
+      "derivationTrace": "Requirement: arrays can be long",
+      "inputExample": "{\"nums\":[128,1,128,1],\"k\":255}",
+      "description": "A repeated pattern across the array checks that the counts stay right when windows are long.",
+      "testCriteria": "The result reflects whether the bits can be combined to reach 255.",
+      "patterns": [
+        "sliding-window",
+        "bit-counts"
+      ]
+    }
+  ]
+}

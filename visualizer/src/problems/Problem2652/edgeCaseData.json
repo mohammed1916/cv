@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2652",
+  "number": "2652",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate 1 to n and add the multiples",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overlap",
+    "Small n",
+    "Upper bound"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "Smallest allowed n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small n",
+      "derivationTrace": "Requirement: n can be 1, where no positive integer up to n is a multiple of 3, 5 or 7",
+      "inputExample": "{\"n\":1}",
+      "description": "The range holds only one value and it qualifies for none of the divisors.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "enumerate-range",
+        "empty-sum"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Numbers divisible by two of the divisors count once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: a number can be divisible by 15, 21 or 35 and must be added only once",
+      "inputExample": "{\"n\":15}",
+      "description": "Values such as 15 satisfy two divisors but must not be added twice.",
+      "testCriteria": "Each qualifying integer appears once in the total.",
+      "patterns": [
+        "enumerate-range",
+        "inclusion-exclusion"
+      ]
+    },
+    {
+      "id": "strat-large",
+      "title": "Upper bound near the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Upper bound",
+      "derivationTrace": "Strategy: a plain loop to n must still be correct at the largest n",
+      "inputExample": "{\"n\":1000}",
+      "description": "A full scan to the top of the range should match the sum of qualifying values.",
+      "testCriteria": "The total equals the sum of every qualifying value up to 1000.",
+      "patterns": [
+        "enumerate-range",
+        "upper-bound"
+      ]
+    }
+  ]
+}

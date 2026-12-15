@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem883",
+  "number": "883",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-axis projection maxima",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty cell",
+    "Side view",
+    "Top view",
+    "Uneven heights"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-cell",
+      "title": "No cubes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty cell",
+      "derivationTrace": "Requirement: an empty grid has no shadow on any face",
+      "inputExample": "{\"grid\":[[0,0],[0,0]]}",
+      "description": "No stacks are present.",
+      "testCriteria": "Every projection area is zero.",
+      "patterns": [
+        "empty-grid"
+      ]
+    },
+    {
+      "id": "strat-tallest-sightline",
+      "title": "Tallest stack per sightline",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Side view",
+      "derivationTrace": "Each side view keeps only the tallest stack along its line of sight",
+      "inputExample": "{\"grid\":[[1,4,2],[3,1,0]]}",
+      "description": "Stacks behind a taller one are hidden from the side.",
+      "testCriteria": "Each side projection uses the maximum height along its row or column, not the sum of heights.",
+      "patterns": [
+        "axis-maximum",
+        "sightline"
+      ]
+    },
+    {
+      "id": "strat-top-count",
+      "title": "Top counts occupied cells",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Top view",
+      "derivationTrace": "The top projection counts occupied cells regardless of height",
+      "inputExample": "{\"grid\":[[5,0,1],[0,2,0]]}",
+      "description": "Height does not change the top view, only whether a cell is occupied.",
+      "testCriteria": "The top area equals the number of non-zero cells.",
+      "patterns": [
+        "occupancy-count"
+      ]
+    },
+    {
+      "id": "req-single-tower",
+      "title": "One tall tower",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uneven heights",
+      "derivationTrace": "Requirement: one stack contributes to the top and two side views",
+      "inputExample": "{\"grid\":[[9]]}",
+      "description": "A single tall stack is visible from every direction.",
+      "testCriteria": "The total accounts for one top cell and the tower height on each of the two side views.",
+      "patterns": [
+        "single-tower"
+      ]
+    }
+  ]
+}

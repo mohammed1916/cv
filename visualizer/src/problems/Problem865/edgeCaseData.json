@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem865",
+  "number": "865",
+  "approaches": [
+    { "id": "main", "name": "One post-order pass with depth pairs", "isMain": true }
+  ],
+  "tags": ["Single deepest", "Tie at depth", "Skewed"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A tree with only the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single deepest",
+      "derivationTrace": "Requirement: the tree has at least one node, so the root is always the deepest node",
+      "inputExample": "[1]",
+      "description": "The root is the only node and therefore the answer.",
+      "testCriteria": "The answer is the subtree rooted at 1.",
+      "patterns": ["post-order-depth", "lowest-common-ancestor"]
+    },
+    {
+      "id": "strat-tie-at-depth",
+      "title": "Two deepest leaves on different sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie at depth",
+      "derivationTrace": "Strategy: when both subtrees have the same depth, the node that joins them is the answer",
+      "inputExample": "[4,2,7,1,null,9,null]",
+      "description": "The leaves 1 and 9 are both at the deepest level, on opposite sides of the root. Only the root contains both.",
+      "testCriteria": "The answer is the whole tree, rooted at 4.",
+      "patterns": ["post-order-depth", "lowest-common-ancestor"]
+    },
+    {
+      "id": "strat-skewed-chain",
+      "title": "A single deepest chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skewed",
+      "derivationTrace": "Strategy: with one deepest node, the answer is that node, even though every ancestor is also on the path",
+      "inputExample": "[1,2,null,3]",
+      "description": "The tree is a chain. The deepest node is at the bottom, so the subtree is just that node.",
+      "testCriteria": "The answer is the subtree rooted at 3.",
+      "patterns": ["post-order-depth", "lowest-common-ancestor"]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1892",
+  "number": "1892",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Both-way friendship join with NOT EXISTS filter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Friends",
+    "Already Liked",
+    "Distinct Count"
+  ],
+  "cases": [
+    {
+      "id": "strat-both-ways",
+      "title": "Count a friendship from both sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Friends",
+      "derivationTrace": "Strategy: the friendship table is expanded so each row appears in both directions",
+      "inputExample": "{\"Friendship\":[{\"user1_id\":1,\"user2_id\":2}],\"Likes\":[{\"user_id\":2,\"page_id\":10}]}",
+      "description": "The visual shows the one-direction friendship becoming two rows. The second direction lets user 1 see what user 2 likes.",
+      "testCriteria": "The result must include a recommendation for user 1 based on user 2's like, even though the friendship row was stored one way.",
+      "patterns": [
+        "symmetric-join"
+      ]
+    },
+    {
+      "id": "strat-already-liked",
+      "title": "A page the user already likes is excluded",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already Liked",
+      "derivationTrace": "Strategy: a NOT EXISTS check removes pages the user has liked",
+      "inputExample": "{\"Friendship\":[{\"user1_id\":3,\"user2_id\":4}],\"Likes\":[{\"user_id\":4,\"page_id\":20},{\"user_id\":3,\"page_id\":20}]}",
+      "description": "The visual shows a candidate page that the user already liked. It should be filtered out before counting.",
+      "testCriteria": "The page must not appear for the user who already liked it.",
+      "patterns": [
+        "anti-join"
+      ]
+    },
+    {
+      "id": "req-distinct-friends",
+      "title": "Two friends like the same page",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct Count",
+      "derivationTrace": "Requirement: a page liked by two friends is counted as two distinct friends, not as duplicated rows",
+      "inputExample": "{\"Friendship\":[{\"user1_id\":5,\"user2_id\":6},{\"user1_id\":5,\"user2_id\":7}],\"Likes\":[{\"user_id\":6,\"page_id\":30},{\"user_id\":7,\"page_id\":30}]}",
+      "description": "Two friends contribute to one page. The visual should show the count grow by distinct friend, not by repeated join rows.",
+      "testCriteria": "The count for that page must be two.",
+      "patterns": [
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "req-isolated-user",
+      "title": "A user with no friends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Friends",
+      "derivationTrace": "Requirement: a user without friendship rows gets no recommendations",
+      "inputExample": "{\"Friendship\":[{\"user1_id\":8,\"user2_id\":9}],\"Likes\":[{\"user_id\":9,\"page_id\":40}]}",
+      "description": "A third user with no friendships should not appear in any output row.",
+      "testCriteria": "The result must contain no row for the isolated user.",
+      "patterns": [
+        "empty-result"
+      ]
+    }
+  ]
+}

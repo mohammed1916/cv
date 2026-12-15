@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3789",
+  "number": "3789",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Test candidate counts of combined units",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bundles",
+    "Zero",
+    "Imbalance"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "No demand at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: each need may be 0, so the cost must be 0 with nothing bought",
+      "inputExample": "{\"cost1\":5,\"cost2\":7,\"costBoth\":9,\"need1\":0,\"need2\":0}",
+      "description": "Both needs are zero, so every candidate total should collapse to nothing purchased.",
+      "testCriteria": "The answer must be 0 and no unit should be counted as bought.",
+      "patterns": [
+        "zero-demand",
+        "candidate-enumeration"
+      ]
+    },
+    {
+      "id": "req-bundle-wins",
+      "title": "Combined units beat two singles",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bundles",
+      "derivationTrace": "Requirement: a combined unit covers both needs at once, so it can undercut two singles",
+      "inputExample": "{\"cost1\":10,\"cost2\":10,\"costBoth\":6,\"need1\":4,\"need2\":4}",
+      "description": "Here one combined unit per pair is cheaper than buying the matching singles, so the maximum number of combined units is the best candidate.",
+      "testCriteria": "The solver must pick the candidate that uses the combined units for the shared demand.",
+      "patterns": [
+        "greedy-choice",
+        "candidate-enumeration"
+      ]
+    },
+    {
+      "id": "req-single-wins",
+      "title": "Combined units are too expensive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bundles",
+      "derivationTrace": "Requirement: costBoth can exceed cost1 plus cost2, so singles must stay available",
+      "inputExample": "{\"cost1\":2,\"cost2\":3,\"costBoth\":50,\"need1\":6,\"need2\":1}",
+      "description": "The combined unit costs more than the two singles it would replace, so the best candidate uses no combined units.",
+      "testCriteria": "The answer must not use any combined unit when it is more expensive than the matching singles.",
+      "patterns": [
+        "candidate-enumeration"
+      ]
+    },
+    {
+      "id": "req-uneven",
+      "title": "Uneven needs leave a surplus of one type",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Imbalance",
+      "derivationTrace": "Requirement: need1 and need2 can differ a lot, so one type is left over after pairing",
+      "inputExample": "{\"cost1\":4,\"cost2\":1,\"costBoth\":3,\"need1\":9,\"need2\":2}",
+      "description": "After pairing the smaller need, the extra units of the larger need must be bought as singles at their own price.",
+      "testCriteria": "The solver must price the leftover units of the larger need separately.",
+      "patterns": [
+        "leftover-units",
+        "candidate-enumeration"
+      ]
+    }
+  ]
+}

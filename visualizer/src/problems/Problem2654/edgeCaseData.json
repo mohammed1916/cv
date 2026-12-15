@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2654",
+  "number": "2654",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shortest gcd-1 window, then spread the 1",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Impossible",
+    "Existing ones",
+    "Short window"
+  ],
+  "cases": [
+    {
+      "id": "req-impossible",
+      "title": "No window reaches gcd 1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: if every window has gcd above 1, no 1 can ever be created",
+      "inputExample": "{\"nums\":[4,8,12]}",
+      "description": "Every subarray shares a factor above 1, so the process cannot start.",
+      "testCriteria": "The answer is the impossible marker, not a count.",
+      "patterns": [
+        "gcd-window",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "req-existing-ones",
+      "title": "Array already holds 1s",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Existing ones",
+      "derivationTrace": "Requirement: existing 1s need no creation step, only spreading",
+      "inputExample": "{\"nums\":[1,1,1]}",
+      "description": "The creation phase is skipped when the array already has a 1.",
+      "testCriteria": "The count equals the number of non-1 values, which is zero here.",
+      "patterns": [
+        "gcd-window",
+        "existing-one"
+      ]
+    },
+    {
+      "id": "strat-short",
+      "title": "Shortest window is not the whole array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Short window",
+      "derivationTrace": "Strategy: the cheapest 1 comes from the shortest window whose gcd is 1",
+      "inputExample": "{\"nums\":[6,10,15,3]}",
+      "description": "Several long windows reach gcd 1, but a short one gives the minimum work.",
+      "testCriteria": "The trace picks the shortest qualifying window and uses its length in the total.",
+      "patterns": [
+        "gcd-window",
+        "shortest-subarray"
+      ]
+    }
+  ]
+}

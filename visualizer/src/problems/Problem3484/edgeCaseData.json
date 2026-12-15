@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3484",
+  "number": "3484",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cell map with formula sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing cell",
+    "Reset",
+    "Mixed formula",
+    "Single row"
+  ],
+  "cases": [
+    {
+      "id": "req-missing",
+      "title": "Formula over empty cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing cell",
+      "derivationTrace": "Requirement: an unset cell reads as zero in a formula",
+      "inputExample": "{\"rows\":2,\"ops\":[[\"get\",\"=A1+B2\"]]}",
+      "description": "Both referenced cells are unset.",
+      "testCriteria": "The formula result must be zero.",
+      "patterns": [
+        "cell-map",
+        "default-zero"
+      ]
+    },
+    {
+      "id": "str-reset",
+      "title": "Reset then read",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reset",
+      "derivationTrace": "Strategy: reset removes the cell from the map so the next read falls back to zero",
+      "inputExample": "{\"rows\":1,\"ops\":[[\"set\",\"A1\",5],[\"reset\",\"A1\"],[\"get\",\"=A1+3\"]]}",
+      "description": "The value is set, reset, then read, which tests the delete path.",
+      "testCriteria": "The formula must not use the value cleared by the reset.",
+      "patterns": [
+        "cell-map",
+        "reset-path"
+      ]
+    },
+    {
+      "id": "req-overwrite",
+      "title": "Same cell read twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed formula",
+      "derivationTrace": "Requirement: a formula may name the same cell twice and each operand is read separately",
+      "inputExample": "{\"rows\":3,\"ops\":[[\"set\",\"C3\",4],[\"set\",\"C3\",9],[\"get\",\"=C3+C3\"]]}",
+      "description": "Overwriting first and then summing the same cell twice.",
+      "testCriteria": "The result must use the latest value on both sides of the sum.",
+      "patterns": [
+        "cell-map",
+        "overwrite"
+      ]
+    },
+    {
+      "id": "req-one-row",
+      "title": "Single row bounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: with one row only row 1 is valid, so a row 2 reference is an input error",
+      "inputExample": "{\"rows\":1,\"ops\":[[\"set\",\"A1\",0],[\"get\",\"=A1+1\"]]}",
+      "description": "The smallest sheet has only the first row.",
+      "testCriteria": "The result must be the valid formula value.",
+      "patterns": [
+        "input-validation"
+      ]
+    }
+  ]
+}

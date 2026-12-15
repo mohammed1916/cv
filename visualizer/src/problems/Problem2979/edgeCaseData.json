@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2979",
+  "number": "2979",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reachability table up to the product",
+      "isMain": true
+    },
+    {
+      "id": "closed-form",
+      "name": "Closed form",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Smallest Pair",
+    "Large Pair",
+    "Gap Count",
+    "Closed Form"
+  ],
+  "cases": [
+    {
+      "id": "req-small",
+      "title": "Smallest distinct prime coins",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest Pair",
+      "derivationTrace": "Requirement: the two coins are distinct primes, so the table is bounded by their product.",
+      "inputExample": "{\"coins\":[2,3]}",
+      "description": "The smallest distinct primes produce the shortest table, and the table must still show where the unpayable gap ends.",
+      "testCriteria": "The marking table must stop at the product, and the reported largest gap must match the table marks.",
+      "patterns": [
+        "reachability-table",
+        "coprime-pair"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Larger prime coins",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Pair",
+      "derivationTrace": "Requirement: the coin values go up to the visualization cap, so the table can be large.",
+      "inputExample": "{\"coins\":[13,17]}",
+      "description": "Large primes make the product big, so the table is long and the largest gap is near the top of the range.",
+      "testCriteria": "The table must cover the full product range and the largest unpayable cost must be checked near the end.",
+      "patterns": [
+        "reachability-table",
+        "coprime-pair"
+      ]
+    },
+    {
+      "id": "str-gap",
+      "title": "Gap after a run of payable values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap Count",
+      "derivationTrace": "Strategy: the answer is the last unreachable value, so later payable values must not reset it.",
+      "inputExample": "{\"coins\":[5,7]}",
+      "description": "Several payable values come after the first gaps, so the solver must keep the last unreachable value rather than the first.",
+      "testCriteria": "The largest-gap variable must update on each unreachable value and not be overwritten by a payable one.",
+      "patterns": [
+        "reachability-table",
+        "largest-gap"
+      ]
+    },
+    {
+      "id": "str-closed",
+      "title": "Closed form matches the table",
+      "origin": "strategy",
+      "approach": "closed-form",
+      "tag": "Closed Form",
+      "derivationTrace": "Strategy: the alternative approach has its own formula, so a pair checks both routes.",
+      "inputExample": "{\"coins\":[2,5]}",
+      "description": "For coprime coins the closed form gives the same answer as the table, so the two approaches must agree on this pair.",
+      "testCriteria": "The closed-form approach and the table must return the same largest unreachable value.",
+      "patterns": [
+        "closed-form",
+        "coprime-pair"
+      ]
+    }
+  ]
+}

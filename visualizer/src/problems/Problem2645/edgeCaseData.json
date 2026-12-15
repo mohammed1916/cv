@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2645",
+  "number": "2645",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy walk through the abc cycle",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leading letter",
+    "Repeats",
+    "Partial tail",
+    "Valid block"
+  ],
+  "cases": [
+    {
+      "id": "req-valid",
+      "title": "Already a valid repetition",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Valid block",
+      "derivationTrace": "Requirement: when the word already follows the cycle, nothing needs inserting",
+      "inputExample": "{\"word\":\"abcabc\"}",
+      "description": "A word made of full blocks.",
+      "testCriteria": "The trace must show each letter matching and no insertion steps.",
+      "patterns": [
+        "no-insertion"
+      ]
+    },
+    {
+      "id": "req-leading",
+      "title": "Word starts in the middle of a block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading letter",
+      "derivationTrace": "Requirement: a word that starts with c must first get the missing a and b",
+      "inputExample": "{\"word\":\"c\"}",
+      "description": "The first letter is not the first letter of the cycle.",
+      "testCriteria": "The trace must show the two missing letters inserted before the c.",
+      "patterns": [
+        "leading-insertion"
+      ]
+    },
+    {
+      "id": "req-repeats",
+      "title": "Repeated letters force insertions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: a repeated letter breaks the cycle and must be padded",
+      "inputExample": "{\"word\":\"aabbcc\"}",
+      "description": "Letters that repeat in place, so the cycle is broken every few letters.",
+      "testCriteria": "Each mismatch must show the inserted letters before the matching letter.",
+      "patterns": [
+        "repeated-letters",
+        "cycle-padding"
+      ]
+    },
+    {
+      "id": "strategy-tail",
+      "title": "Partial block at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial tail",
+      "derivationTrace": "Strategy: after the scan, an incomplete block still needs its final letters",
+      "inputExample": "{\"word\":\"ab\"}",
+      "description": "The word ends after the second letter of a block.",
+      "testCriteria": "The tail step must add the letters needed to finish the block and the trace must show it.",
+      "patterns": [
+        "tail-completion",
+        "greedy-walk"
+      ]
+    }
+  ]
+}

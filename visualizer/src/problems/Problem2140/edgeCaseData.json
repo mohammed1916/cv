@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2140",
+  "number": "2140",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Suffix DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single question",
+    "Cooldown jump",
+    "Skip choice"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single question is either answered or not",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single question",
+      "derivationTrace": "Requirement: with one question the choice is binary",
+      "inputExample": "[[5,0]]",
+      "description": "The smallest input checks the base case and the boundary index.",
+      "testCriteria": "Output is the points of the one question.",
+      "patterns": [
+        "suffix-dp"
+      ]
+    },
+    {
+      "id": "req-past-end",
+      "title": "Brainpower can carry past the last question",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cooldown jump",
+      "derivationTrace": "Requirement: a large brainpower value jumps beyond the end",
+      "inputExample": "[[3,9],[4,0],[5,0]]",
+      "description": "The jump index is clamped, so the answer must not read past the array.",
+      "testCriteria": "Output is the best of answering only the first question or the other two.",
+      "patterns": [
+        "suffix-dp",
+        "bounds-clamp"
+      ]
+    },
+    {
+      "id": "str-skip",
+      "title": "Skipping a question can beat answering it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skip choice",
+      "derivationTrace": "Strategy: the DP compares skip and take at each suffix",
+      "inputExample": "[[10,2],[1,0],[1,0],[1,0]]",
+      "description": "Answering the first question blocks the next two, so the better choice is to skip some items.",
+      "testCriteria": "Output shows the skip branch winning when taking the first question is worse.",
+      "patterns": [
+        "suffix-dp",
+        "skip-or-take"
+      ]
+    }
+  ]
+}

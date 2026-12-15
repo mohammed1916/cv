@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1914",
+  "number": "1914",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rotate each ring by k modulo its length",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Large k",
+    "Center cell",
+    "Nested rings",
+    "Zero rotation"
+  ],
+  "cases": [
+    {
+      "id": "str-k-wraps",
+      "title": "A shift larger than the ring length wraps around",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large k",
+      "derivationTrace": "Strategy: each ring shifts by k modulo its own cell count, so big k values reduce to a small step",
+      "inputExample": "{\"grid\":[[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]],\"k\":17}",
+      "description": "A rotation by 17 on a ring of 12 cells equals a rotation by 5, so the trace should show a reduced shift.",
+      "testCriteria": "The visual should compute the reduced shift and show the values moving by that amount, not by the full k.",
+      "patterns": [
+        "modulo-shift",
+        "ring-rotation"
+      ]
+    },
+    {
+      "id": "req-nested-rings",
+      "title": "Each ring is rotated on its own",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested rings",
+      "derivationTrace": "Requirement: the grid has several concentric rings, and every ring moves independently",
+      "inputExample": "{\"grid\":[[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]],\"k\":1}",
+      "description": "The outer ring and inner ring have different lengths, so they must use their own step counts.",
+      "testCriteria": "The solver should show two separate rotations, one for each layer, and the inner ring should not borrow the outer ring step.",
+      "patterns": [
+        "concentric-layers",
+        "ring-rotation"
+      ]
+    },
+    {
+      "id": "req-zero-rotation",
+      "title": "A zero shift returns the grid unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero rotation",
+      "derivationTrace": "Requirement: k can be a multiple of every ring length, which makes the rotation the identity",
+      "inputExample": "{\"grid\":[[1,2],[3,4]],\"k\":0}",
+      "description": "With k equal to zero, every ring shift is zero and the values stay where they are.",
+      "testCriteria": "The output grid should match the input grid cell for cell.",
+      "patterns": [
+        "identity-shift"
+      ]
+    },
+    {
+      "id": "str-ring-cells-order",
+      "title": "Ring cells are read in one fixed loop order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested rings",
+      "derivationTrace": "Strategy: the ring list is built clockwise from the top-left, and the rotation indexes that list",
+      "inputExample": "{\"grid\":[[1,2],[3,4]],\"k\":1}",
+      "description": "A 2 by 2 grid is a single ring, so the value order along the loop is the whole rotation.",
+      "testCriteria": "The trace should list the cells in the loop order before rotating, so the moved values are easy to follow.",
+      "patterns": [
+        "ring-cells",
+        "ring-rotation"
+      ]
+    }
+  ]
+}

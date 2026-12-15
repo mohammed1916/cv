@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3808",
+  "number": "3808",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group reactions in SQL",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum items",
+    "Ties",
+    "Exact threshold"
+  ],
+  "cases": [
+    {
+      "id": "req-few-items",
+      "title": "Fewer than five reactions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum items",
+      "derivationTrace": "Requirement: a user needs at least five reactions to be reported",
+      "inputExample": "{\"reactions\":[{\"user_id\":1,\"content_id\":10,\"reaction\":\"like\"},{\"user_id\":1,\"content_id\":11,\"reaction\":\"like\"},{\"user_id\":1,\"content_id\":12,\"reaction\":\"like\"},{\"user_id\":1,\"content_id\":13,\"reaction\":\"like\"}]}",
+      "description": "This user has four reactions, all the same, but the minimum is not met, so the user must be left out.",
+      "testCriteria": "The user must not appear in the result.",
+      "patterns": [
+        "group-filter",
+        "minimum-count"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Two reactions tie for the most common",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: a tie at the top count caps the top share at one half, which is below the 60 percent rule",
+      "inputExample": "{\"reactions\":[{\"user_id\":2,\"content_id\":1,\"reaction\":\"like\"},{\"user_id\":2,\"content_id\":2,\"reaction\":\"like\"},{\"user_id\":2,\"content_id\":3,\"reaction\":\"like\"},{\"user_id\":2,\"content_id\":4,\"reaction\":\"wow\"},{\"user_id\":2,\"content_id\":5,\"reaction\":\"wow\"},{\"user_id\":2,\"content_id\":6,\"reaction\":\"wow\"}]}",
+      "description": "Two reactions share the top count of three, so the top share is one half and this user must be left out even though both tied rows exist.",
+      "testCriteria": "The user must be absent from the result, and the trace must show both tied rows failing the share check.",
+      "patterns": [
+        "group-filter",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "req-exact-threshold",
+      "title": "Exactly sixty percent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact threshold",
+      "derivationTrace": "Requirement: the share must be at least 60 percent, so a share of exactly 3 out of 5 is kept",
+      "inputExample": "{\"reactions\":[{\"user_id\":3,\"content_id\":1,\"reaction\":\"like\"},{\"user_id\":3,\"content_id\":2,\"reaction\":\"like\"},{\"user_id\":3,\"content_id\":3,\"reaction\":\"like\"},{\"user_id\":3,\"content_id\":4,\"reaction\":\"wow\"},{\"user_id\":3,\"content_id\":5,\"reaction\":\"sad\"}]}",
+      "description": "The top reaction covers exactly sixty percent, so the boundary comparison must include it.",
+      "testCriteria": "The user must be kept with a ratio of 0.60.",
+      "patterns": [
+        "group-filter",
+        "exact-threshold"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3038",
+  "number": "3038",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fix the score from the first pair and scan from the front",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Numbers",
+    "Leftover Element",
+    "First Mismatch Stops",
+    "Repeated Values"
+  ],
+  "cases": [
+    {
+      "id": "req-two-numbers",
+      "title": "Exactly two numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Numbers",
+      "derivationTrace": "Requirement: the minimum length gives one operation",
+      "inputExample": "[4,6]",
+      "description": "The score is fixed by the only pair, and one operation takes it.",
+      "testCriteria": "The solver must return one.",
+      "patterns": [
+        "greedy-choice",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-leftover",
+      "title": "An odd length leaves one number unused",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leftover Element",
+      "derivationTrace": "Strategy: the scan stops when fewer than two numbers remain",
+      "inputExample": "[3,3,3]",
+      "description": "The last number cannot form a pair.",
+      "testCriteria": "The solver must not read past the end of the array.",
+      "patterns": [
+        "greedy-choice",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "str-mismatch",
+      "title": "The first wrong pair ends the run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First Mismatch Stops",
+      "derivationTrace": "Strategy: a later pair with the right sum is ignored once a wrong pair appears",
+      "inputExample": "[1,5,2,9,3,3]",
+      "description": "The second pair has the wrong sum, so the scan stops even though later pairs match.",
+      "testCriteria": "The solver must stop at the first wrong pair.",
+      "patterns": [
+        "greedy-choice",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "str-repeated",
+      "title": "Repeated values keep the same score",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Values",
+      "derivationTrace": "Strategy: when every value is equal, every pair has the same sum",
+      "inputExample": "[7,7,7,7,7,7]",
+      "description": "Every pair sums to the fixed score.",
+      "testCriteria": "The solver must count all pairs that the array allows.",
+      "patterns": [
+        "greedy-choice",
+        "repeated-values"
+      ]
+    }
+  ]
+}

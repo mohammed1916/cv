@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1681",
+  "number": "1681",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bitmask subset cost with the lowest unused anchor",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "k equals one",
+    "Duplicates",
+    "Impossible",
+    "Anchor"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "Every group has one element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "k equals one",
+      "derivationTrace": "When k is one, each group is a single value, so no incompatibility is possible",
+      "inputExample": "{\"nums\":[4,1,2],\"k\":1}",
+      "description": "Each group has one distinct value, so the total cost must be zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "group-size-one",
+        "zero-cost"
+      ]
+    },
+    {
+      "id": "req-duplicate-split",
+      "title": "Duplicates forced into separate groups",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Each duplicate pair must be split across groups, which the cost counts",
+      "inputExample": "{\"nums\":[1,1,2,2],\"k\":2}",
+      "description": "Two copies of each value must go in different groups, and the cost reflects that split.",
+      "testCriteria": "The answer must match the minimum total spread for two groups of two distinct values.",
+      "patterns": [
+        "distinct-groups",
+        "duplicate-split"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "No valid grouping exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Three copies of one value cannot fit in two groups of two distinct values",
+      "inputExample": "{\"nums\":[3,3,3,4],\"k\":2}",
+      "description": "Three equal values cannot be placed in two groups without repeating one, so the impossible case must be reported.",
+      "testCriteria": "The solver must report the impossible sentinel defined in its code, not a finite cost.",
+      "patterns": [
+        "impossible-check",
+        "distinct-groups"
+      ]
+    },
+    {
+      "id": "strat-lowest-anchor",
+      "title": "Lowest unused element anchors each group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Anchor",
+      "derivationTrace": "Anchoring each group at the lowest unused element avoids counting the same partition twice",
+      "inputExample": "{\"nums\":[6,1,5,2,4,3],\"k\":3}",
+      "description": "Mixed values make several groupings tie at different costs, so the anchor rule must reach the true minimum.",
+      "testCriteria": "The answer must be the minimum over all partitions, with each subset counted once.",
+      "patterns": [
+        "bitmask-dp",
+        "lowest-anchor"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1805",
+  "number": "1805",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Normalized digit runs in a set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All zeros",
+    "No digits",
+    "Adjacent digits"
+  ],
+  "cases": [
+    {
+      "id": "req-zeros",
+      "title": "All-zero runs are one integer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All zeros",
+      "derivationTrace": "Requirement: leading zeros do not create new integers",
+      "inputExample": "{\"word\":\"a00b0\"}",
+      "description": "Each run of zeros normalises to the integer zero.",
+      "testCriteria": "The count of distinct integers is 1.",
+      "patterns": [
+        "digit-runs",
+        "normalize-text"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No digit runs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No digits",
+      "derivationTrace": "Requirement: letter-only text gives nothing to count",
+      "inputExample": "{\"word\":\"xyz\"}",
+      "description": "There are no digit runs at all.",
+      "testCriteria": "The count is 0.",
+      "patterns": [
+        "digit-runs"
+      ]
+    },
+    {
+      "id": "strat-adjacent",
+      "title": "Adjacent digits form one integer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent digits",
+      "derivationTrace": "Strategy: a run ends only at a letter, so digits next to each other are a single number",
+      "inputExample": "{\"word\":\"12a012\"}",
+      "description": "The second run has a leading zero, so it equals the first integer after normalising.",
+      "testCriteria": "The count is 1 when the leading zero is removed.",
+      "patterns": [
+        "digit-runs",
+        "normalize-text"
+      ]
+    }
+  ]
+}

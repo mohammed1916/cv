@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1239",
+  "number": "1239",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking with bitmasks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Self Clash",
+    "Single Word",
+    "Best Subset",
+    "Duplicate Words"
+  ],
+  "cases": [
+    {
+      "id": "req-self",
+      "title": "A word that repeats a letter cannot be used",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self Clash",
+      "derivationTrace": "Requirement: every chosen word must be unique in itself",
+      "inputExample": "[\"aa\",\"bb\"]",
+      "description": "Each word clashes with itself, so no non-empty choice is valid.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "bitmask-letters",
+        "backtracking-prune"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One usable word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Word",
+      "derivationTrace": "Requirement: with one unique word the answer is its length",
+      "inputExample": "[\"abc\"]",
+      "description": "The single word has no repeated letter.",
+      "testCriteria": "The answer is 3.",
+      "patterns": [
+        "bitmask-letters"
+      ]
+    },
+    {
+      "id": "strat-best",
+      "title": "Best subset avoids the clashing middle word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Best Subset",
+      "derivationTrace": "The search keeps the pair of words with no shared letter, which beats the single middle word",
+      "inputExample": "[\"ab\",\"bc\",\"cd\"]",
+      "description": "The middle word shares a letter with both neighbours, so the search must skip it.",
+      "testCriteria": "The answer is 4.",
+      "patterns": [
+        "bitmask-letters",
+        "backtracking-prune"
+      ]
+    },
+    {
+      "id": "strat-dup",
+      "title": "Duplicate words share letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate Words",
+      "derivationTrace": "Two copies of the same word clash with each other, so only one can be chosen",
+      "inputExample": "[\"a\",\"a\"]",
+      "description": "Both copies have the same letter.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "bitmask-letters",
+        "backtracking-prune"
+      ]
+    }
+  ]
+}

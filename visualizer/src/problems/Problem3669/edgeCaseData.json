@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3669",
+  "number": "3669",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Factor lists with smallest spread",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Divisors",
+    "Backtracking",
+    "Spread",
+    "Primes",
+    "Squares"
+  ],
+  "cases": [
+    {
+      "id": "req-divisor-pool",
+      "title": "Divisor list is the search alphabet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisors",
+      "derivationTrace": "Requirement: factors must divide n, so the divisor list bounds every choice",
+      "inputExample": "{\"n\":36,\"k\":3}",
+      "description": "A composite number with many divisors gives a wide choice set at every slot, so the search must order and reuse those divisors correctly.",
+      "testCriteria": "The trace lists every divisor of n in ascending order before any factor list is tried.",
+      "patterns": [
+        "divisor-enumeration"
+      ]
+    },
+    {
+      "id": "str-main-min-divisors",
+      "title": "Minimum divisor margin",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backtracking",
+      "derivationTrace": "Strategy: the last slot is forced to absorb the remaining product, so the smallest allowed n is the tightest case",
+      "inputExample": "{\"n\":4,\"k\":2}",
+      "description": "The smallest legal input leaves only one free choice, so the last factor must be the remainder and the non-decreasing rule still holds.",
+      "testCriteria": "The trace shows the remaining product assigned to the final slot and a single valid list reported.",
+      "patterns": [
+        "backtracking-factor-lists",
+        "non-decreasing-order"
+      ]
+    },
+    {
+      "id": "str-main-spread-prune",
+      "title": "Prune by best spread so far",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spread",
+      "derivationTrace": "Strategy: once a spread is recorded, later branches with a larger first-to-last gap are skipped",
+      "inputExample": "{\"n\":1000,\"k\":5}",
+      "description": "With the largest n and k, many lists exist and early discoveries should tighten the bound used for later candidates.",
+      "testCriteria": "The trace shows the best spread only decreasing and final parts matching the recorded best.",
+      "patterns": [
+        "prune-by-best-spread"
+      ]
+    },
+    {
+      "id": "req-prime-limit",
+      "title": "Large prime factor blocks an even split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Primes",
+      "derivationTrace": "Requirement: a prime factor larger than the other factors cannot be shared out evenly",
+      "inputExample": "{\"n\":1994,\"k\":3}",
+      "description": "Two small factors and one large prime force the lists to be very unequal, which tests that the search does not assume a balanced split exists.",
+      "testCriteria": "The trace shows the search still terminates and reports the least-spread list it found.",
+      "patterns": [
+        "prime-factor-limit"
+      ]
+    },
+    {
+      "id": "str-main-square",
+      "title": "Perfect square divisor appears once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Squares",
+      "derivationTrace": "Strategy: when n is a square, its root is listed once in the divisor pass",
+      "inputExample": "{\"n\":49,\"k\":2}",
+      "description": "A square n must not list its root twice; this checks the divisor pass handles the repeated-root case.",
+      "testCriteria": "The divisor list in the trace contains the root exactly once.",
+      "patterns": [
+        "perfect-square-divisor"
+      ]
+    }
+  ]
+}

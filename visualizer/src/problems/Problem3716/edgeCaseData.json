@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3716",
+  "number": "3716",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Latest login per customer, then idle-day check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact threshold",
+    "Same date",
+    "Single login"
+  ],
+  "cases": [
+    {
+      "id": "req-threshold",
+      "title": "Idle days exactly at the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact threshold",
+      "derivationTrace": "Requirement: the statement's threshold comparison applies to the idle count at the boundary",
+      "inputExample": "{\"logins\":[[1,\"2026-01-01\"]],\"as_of\":\"2026-03-02\"}",
+      "description": "The boundary should be handled exactly as the statement's comparison says.",
+      "testCriteria": "The row is included or excluded consistently with the comparison.",
+      "patterns": [
+        "boundary"
+      ]
+    },
+    {
+      "id": "req-same-day",
+      "title": "Login on the as-of date",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same date",
+      "derivationTrace": "Requirement: a login on the as-of date has zero idle days",
+      "inputExample": "{\"logins\":[[2,\"2026-03-02\"]],\"as_of\":\"2026-03-02\"}",
+      "description": "Idle days should be zero for that customer.",
+      "testCriteria": "The idle count shown is zero.",
+      "patterns": [
+        "date-diff"
+      ]
+    },
+    {
+      "id": "st-latest",
+      "title": "Only the latest login counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single login",
+      "derivationTrace": "Strategy: grouping keeps the most recent login per customer",
+      "inputExample": "{\"logins\":[[3,\"2026-01-05\"],[3,\"2026-02-20\"]],\"as_of\":\"2026-03-01\"}",
+      "description": "The idle count should come from the newest login only.",
+      "testCriteria": "The idle count matches the difference from the newest date.",
+      "patterns": [
+        "group-max"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1082",
+  "number": "1082",
+  "approaches": [
+    { "id": "main", "name": "Sum prices per seller, keep the maximum", "isMain": true }
+  ],
+  "tags": ["Ties", "Single seller", "Totals"],
+  "cases": [
+    {
+      "id": "req-tie",
+      "title": "Two sellers tie for the largest total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: every seller whose total equals the maximum is returned",
+      "inputExample": "{\"Sales\": [{\"seller_id\": 3, \"price\": 40}, {\"seller_id\": 8, \"price\": 25}, {\"seller_id\": 8, \"price\": 15}]}",
+      "description": "Seller 3 and seller 8 each total forty.",
+      "testCriteria": "The output lists seller 3 and seller 8.",
+      "patterns": ["group-sum", "max-with-ties"]
+    },
+    {
+      "id": "strat-many-small",
+      "title": "Many small sales beat one large sale",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Totals",
+      "derivationTrace": "Strategy: the total is a sum over all rows for a seller, so the largest single price is not the criterion",
+      "inputExample": "{\"Sales\": [{\"seller_id\": 1, \"price\": 80}, {\"seller_id\": 2, \"price\": 30}, {\"seller_id\": 2, \"price\": 30}, {\"seller_id\": 2, \"price\": 30}]}",
+      "description": "Seller 1 has the largest single sale, but seller 2 has the larger total across three sales (90 against 80).",
+      "testCriteria": "The output is seller 2 only.",
+      "patterns": ["group-sum", "max-with-ties"]
+    },
+    {
+      "id": "req-single-seller",
+      "title": "Only one seller in the table",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single seller",
+      "derivationTrace": "Requirement: a single group is trivially the maximum",
+      "inputExample": "{\"Sales\": [{\"seller_id\": 6, \"price\": 12}]}",
+      "description": "There is one seller, whose total is the only total.",
+      "testCriteria": "The output is seller 6.",
+      "patterns": ["group-sum"]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2400",
+  "number": "2400",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count by displacement window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity",
+    "Unreachable",
+    "Reachable Long"
+  ],
+  "cases": [
+    {
+      "id": "req-parity",
+      "title": "Parity blocks the walk",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: each step changes position by one, so the sign of total parity must match the number of steps",
+      "inputExample": "{\"start_pos\":2,\"end_pos\":4,\"k\":3}",
+      "description": "The displacement is even but three steps give an odd total, so the count is zero.",
+      "testCriteria": "The solver returns zero without counting paths.",
+      "patterns": [
+        "parity-check",
+        "dp-over-steps"
+      ]
+    },
+    {
+      "id": "req-far",
+      "title": "Target is too far to reach",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: each step moves at most one, so distance greater than k is impossible",
+      "inputExample": "{\"start_pos\":1,\"end_pos\":40,\"k\":3}",
+      "description": "The distance exceeds the number of steps, so no walk exists.",
+      "testCriteria": "The answer is zero for an unreachable target.",
+      "patterns": [
+        "bounded-range",
+        "dp-over-steps"
+      ]
+    },
+    {
+      "id": "str-long",
+      "title": "Long walk with back-and-forth steps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reachable Long",
+      "derivationTrace": "Strategy: a walk longer than the distance can wander to either side and return, and the DP must keep displacements in range",
+      "inputExample": "{\"start_pos\":2,\"end_pos\":6,\"k\":4}",
+      "description": "Distance is four and steps are four, so the only walk is straight; the DP must count it correctly.",
+      "testCriteria": "The DP counts only walks that end at the target displacement after exactly k steps.",
+      "patterns": [
+        "dp-over-steps",
+        "bounded-range"
+      ]
+    }
+  ]
+}

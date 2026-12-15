@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem231",
+  "number": "231",
+  "approaches": [
+    { "id": "main", "name": "Bit trick: n AND (n - 1) is zero", "isMain": true }
+  ],
+  "tags": ["Non-positive", "Boundary Values", "Single Bit"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero is not a power of two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Non-positive",
+      "derivationTrace": "Requirement: 2 raised to a non-negative power is always at least 1, so 0 is excluded",
+      "inputExample": "0",
+      "description": "Zero has no set bits, so the bit test alone would not separate it from a power of two. The sign check must come first.",
+      "testCriteria": "The solver returns false.",
+      "patterns": ["sign-check", "power-of-two-bit"]
+    },
+    {
+      "id": "req-negative",
+      "title": "A negative value is never a power of two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Non-positive",
+      "derivationTrace": "Requirement: the answer set is positive integers only, so any negative input is rejected",
+      "inputExample": "-16",
+      "description": "The magnitude of this value is a power of two, but its sign rules it out.",
+      "testCriteria": "The solver returns false even though the absolute value is a power of two.",
+      "patterns": ["sign-check"]
+    },
+    {
+      "id": "strat-one",
+      "title": "One is the smallest power of two",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary Values",
+      "derivationTrace": "Strategy: n - 1 becomes zero when n is one, so the AND test is zero and must return true",
+      "inputExample": "1",
+      "description": "This checks the boundary where subtracting one leaves no bits to compare.",
+      "testCriteria": "The solver returns true.",
+      "patterns": ["power-of-two-bit"]
+    },
+    {
+      "id": "strat-two-bits",
+      "title": "Two set bits break the AND test",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Bit",
+      "derivationTrace": "Strategy: a value with two set bits keeps a shared bit after subtracting one",
+      "inputExample": "6",
+      "description": "The value has two set bits, so the AND of the value and its predecessor keeps one of them.",
+      "testCriteria": "The solver returns false.",
+      "patterns": ["power-of-two-bit"]
+    },
+    {
+      "id": "strat-large-power",
+      "title": "A large power of two passes the same test",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary Values",
+      "derivationTrace": "Strategy: the bit test does not depend on size, so a high single bit must also return true",
+      "inputExample": "1073741824",
+      "description": "This is a large power of two near the top of the 32-bit range, with a single set bit far from the lowest position.",
+      "testCriteria": "The solver returns true without overflow or extra work.",
+      "patterns": ["power-of-two-bit"]
+    }
+  ]
+}

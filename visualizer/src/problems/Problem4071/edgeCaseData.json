@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4071",
+  "number": "4071",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Price every tail reversal in one sweep",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single digit",
+    "Tail reversal",
+    "Prefix link"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single digit cannot improve",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: a one-digit string has no tail with more than one element to reverse",
+      "inputExample": "\"7\"",
+      "description": "With one digit, reversing the only tail changes nothing, so the answer is the plain dialing cost, which is zero.",
+      "testCriteria": "The solver must not produce a negative or nonzero cost from a reversal that changes nothing.",
+      "patterns": [
+        "degenerate-input"
+      ]
+    },
+    {
+      "id": "req-reverse-helps",
+      "title": "Reversing the tail moves the costly link",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tail reversal",
+      "derivationTrace": "Requirement: only the link from the prefix end into the first digit of the tail changes when the tail is reversed",
+      "inputExample": "\"0919\"",
+      "description": "Reversing the tail changes which digit is entered first after the prefix, which can shorten one expensive jump.",
+      "testCriteria": "The solver must compare the baseline with at least one reversed tail and report the cheaper total.",
+      "patterns": [
+        "suffix-reversal",
+        "prefix-link"
+      ]
+    },
+    {
+      "id": "req-full-reverse",
+      "title": "Reversing from the start is a real candidate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tail reversal",
+      "derivationTrace": "Requirement: the reversal may cover the whole string, so position zero must be checked",
+      "inputExample": "\"30172\"",
+      "description": "Reversing the entire string is a legal choice and must be priced alongside shorter tails.",
+      "testCriteria": "The solver must include the full-string reversal as a candidate.",
+      "patterns": [
+        "suffix-reversal",
+        "candidate-sweep"
+      ]
+    },
+    {
+      "id": "str-suffix-sweep",
+      "title": "Suffix costs are reused across split points",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix link",
+      "derivationTrace": "Strategy: the main approach precomputes suffix costs once, then sweeps the split point k",
+      "inputExample": "\"4826193705\"",
+      "description": "The internal cost of the reversed tail matches the original tail, so the sweep only needs the new link at each split.",
+      "testCriteria": "The solver must reuse one suffix cost array for every split and must not recompute tail costs per split.",
+      "patterns": [
+        "suffix-sum",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

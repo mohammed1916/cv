@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2194",
+  "number": "2194",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Column-major walk over the corners",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Single column",
+    "Single row",
+    "Ordering",
+    "Last column"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A range of one cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the two corners can be the same cell",
+      "inputExample": "\"A1:A1\"",
+      "description": "The range covers exactly one cell, so the output has one entry.",
+      "testCriteria": "Exactly one cell must be listed, in the form column letter then row digit.",
+      "patterns": [
+        "range-walk",
+        "boundary-minimum"
+      ]
+    },
+    {
+      "id": "strat-column-major",
+      "title": "Columns form the outer loop",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: the nested loop lists each column fully before moving right",
+      "inputExample": "\"A1:B2\"",
+      "description": "In a two by two block, the order is column first, so both rows of the first column come before the second column.",
+      "testCriteria": "The output must list A1 and A2 before B1 and B2, not in row order.",
+      "patterns": [
+        "range-walk",
+        "column-major-order"
+      ]
+    },
+    {
+      "id": "req-single-column",
+      "title": "One column with several rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single column",
+      "derivationTrace": "Requirement: a range can span a single column",
+      "inputExample": "\"B1:B3\"",
+      "description": "Only one column is covered, so the outer loop runs once and the inner loop lists every row.",
+      "testCriteria": "The answer must list the three rows of column B from top to bottom.",
+      "patterns": [
+        "range-walk",
+        "nested-loop"
+      ]
+    },
+    {
+      "id": "req-last-column",
+      "title": "Range reaches the last column and last row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last column",
+      "derivationTrace": "Requirement: columns run to F and rows to nine in this visualization",
+      "inputExample": "\"F1:F9\"",
+      "description": "The range reaches the furthest allowed column and row digit.",
+      "testCriteria": "All nine cells of column F must be listed in order.",
+      "patterns": [
+        "range-walk",
+        "boundary-maximum"
+      ]
+    }
+  ]
+}

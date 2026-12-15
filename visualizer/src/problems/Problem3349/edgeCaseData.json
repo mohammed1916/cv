@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3349",
+  "number": "3349",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare pairs of neighboring windows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window Length",
+    "Equal Values",
+    "Sign",
+    "Minimum Length"
+  ],
+  "cases": [
+    {
+      "id": "minimum-length",
+      "title": "Exactly two windows fit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Length",
+      "derivationTrace": "Length equals 2k, so the only start is index 0",
+      "inputExample": "{\"nums\":[1,2,3,4],\"k\":2}",
+      "description": "The array is just long enough for one pair of windows, so there is no room to slide.",
+      "testCriteria": "The solver must check exactly one pair and not read past the end.",
+      "patterns": [
+        "window-pair",
+        "bounds"
+      ]
+    },
+    {
+      "id": "equal-neighbor",
+      "title": "Equal values break a run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Values",
+      "derivationTrace": "A repeated value stops strict growth inside the first window",
+      "inputExample": "{\"nums\":[1,2,2,3,4,5],\"k\":2}",
+      "description": "Two equal neighbours fail the strict test, so a pair must come later in the array.",
+      "testCriteria": "The answer must reject the windows that touch the repeated value and find the later valid pair.",
+      "patterns": [
+        "sliding-window",
+        "strict-increase"
+      ]
+    },
+    {
+      "id": "negative-near-miss",
+      "title": "Negative values with a near miss",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sign",
+      "derivationTrace": "Windows that increase in a negative range and then drop",
+      "inputExample": "{\"nums\":[-9,-4,0,3,-1,6],\"k\":3}",
+      "description": "The first window increases but the second one drops at the boundary.",
+      "testCriteria": "The solver must mark the first window as increasing and the second as not increasing.",
+      "patterns": [
+        "sliding-window",
+        "strict-increase"
+      ]
+    }
+  ]
+}

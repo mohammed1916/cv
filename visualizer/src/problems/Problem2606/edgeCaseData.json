@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2606",
+  "number": "2606",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Kadane over custom values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Custom letters",
+    "All negative",
+    "Single letter",
+    "Default values"
+  ],
+  "cases": [
+    {
+      "id": "req-default",
+      "title": "Letters outside chars use alphabet positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Default values",
+      "derivationTrace": "Requirement: letters not listed in chars take their alphabet position as the value",
+      "inputExample": "{\"s\":\"cab\",\"chars\":\"b\",\"vals\":[-4]}",
+      "description": "Two letters use their alphabet positions and one uses the custom value.",
+      "testCriteria": "The answer must mix custom and default values.",
+      "patterns": [
+        "kadane",
+        "custom-value-map"
+      ]
+    },
+    {
+      "id": "req-neg",
+      "title": "Every custom value is negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All negative",
+      "derivationTrace": "Requirement: the empty substring is allowed, so an all-negative input can yield zero",
+      "inputExample": "{\"s\":\"xx\",\"chars\":\"x\",\"vals\":[-3]}",
+      "description": "Every letter has a negative value.",
+      "testCriteria": "The answer must reflect the best empty or non-empty choice.",
+      "patterns": [
+        "kadane"
+      ]
+    },
+    {
+      "id": "strat-reset",
+      "title": "Negative value resets the running best",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Custom letters",
+      "derivationTrace": "Strategy: the best ending at each position is max(0, previous plus value), so a deep negative drops the running total",
+      "inputExample": "{\"s\":\"abcde\",\"chars\":\"ace\",\"vals\":[1,-2,3]}",
+      "description": "A negative custom letter sits between positives, so the best substring restarts after it.",
+      "testCriteria": "The answer must restart after the negative drop.",
+      "patterns": [
+        "kadane",
+        "custom-value-map"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "Single letter string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a one-letter string has only one substring to consider",
+      "inputExample": "{\"s\":\"q\",\"chars\":\"q\",\"vals\":[7]}",
+      "description": "The only candidate is the single custom letter.",
+      "testCriteria": "The answer must equal that letter value.",
+      "patterns": [
+        "kadane"
+      ]
+    }
+  ]
+}

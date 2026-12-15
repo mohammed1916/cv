@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1831",
+  "number": "1831",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Daily maximum join",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Row",
+    "Ties",
+    "Day Boundary",
+    "Empty",
+    "Same Day Times"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One transaction is its day maximum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: a day can contain only one transaction",
+      "inputExample": "{\"Transactions\":[{\"transaction_id\":11,\"day\":\"2026-02-10\",\"amount\":40}]}",
+      "description": "The lone row is the largest on its day, so it is kept.",
+      "testCriteria": "The result contains transaction 11 only.",
+      "patterns": [
+        "single-group",
+        "daily-maximum"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Tied maximum on one day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: two transactions on one day can share the largest amount",
+      "inputExample": "{\"Transactions\":[{\"transaction_id\":21,\"day\":\"2026-04-01\",\"amount\":75},{\"transaction_id\":22,\"day\":\"2026-04-01\",\"amount\":75},{\"transaction_id\":23,\"day\":\"2026-04-01\",\"amount\":20}]}",
+      "description": "Both top rows equal the day maximum and both must be returned.",
+      "testCriteria": "The result contains 21 and 22, and not 23.",
+      "patterns": [
+        "ties",
+        "daily-maximum"
+      ]
+    },
+    {
+      "id": "main-day-boundary",
+      "title": "Maximum is per calendar day",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Day Boundary",
+      "derivationTrace": "Strategy: the join is keyed on the calendar day, so a large amount on one day does not hide another day",
+      "inputExample": "{\"Transactions\":[{\"transaction_id\":31,\"day\":\"2026-05-01\",\"amount\":90},{\"transaction_id\":32,\"day\":\"2026-05-02\",\"amount\":60},{\"transaction_id\":33,\"day\":\"2026-05-02\",\"amount\":30}]}",
+      "description": "The largest amount on May 2 is kept even though it is smaller than the May 1 maximum.",
+      "testCriteria": "The result contains 31 and 32 and excludes 33.",
+      "patterns": [
+        "daily-maximum",
+        "group-key-join"
+      ]
+    },
+    {
+      "id": "req-empty-table",
+      "title": "No transactions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the table can have no rows",
+      "inputExample": "{\"Transactions\":[]}",
+      "description": "With no rows, the grouped maximum and the join are both empty.",
+      "testCriteria": "The result is an empty list.",
+      "patterns": [
+        "boundary-empty",
+        "group-key-join"
+      ]
+    },
+    {
+      "id": "main-same-day-times",
+      "title": "Times on the same date",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same Day Times",
+      "derivationTrace": "Strategy: DATE truncation groups two times on one date together",
+      "inputExample": "{\"Transactions\":[{\"transaction_id\":41,\"day\":\"2026-05-03 09:00:00\",\"amount\":12},{\"transaction_id\":42,\"day\":\"2026-05-03 18:30:00\",\"amount\":25}]}",
+      "description": "Two timestamps on the same date share one group, so the larger amount wins regardless of the time.",
+      "testCriteria": "The result is transaction 42 only.",
+      "patterns": [
+        "date-truncation",
+        "daily-maximum"
+      ]
+    }
+  ]
+}

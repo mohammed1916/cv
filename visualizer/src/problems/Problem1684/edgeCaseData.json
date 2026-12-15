@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1684",
+  "number": "1684",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Set membership check per word",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All consistent",
+    "None consistent",
+    "Early rejection"
+  ],
+  "cases": [
+    {
+      "id": "req-all-consistent",
+      "title": "Every word uses allowed letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All consistent",
+      "derivationTrace": "When all letters are allowed, every word counts",
+      "inputExample": "{\"allowed\":\"abc\",\"words\":[\"cab\",\"bca\"]}",
+      "description": "Both words use only the allowed letters, so the count must equal the number of words.",
+      "testCriteria": "The count must be two.",
+      "patterns": [
+        "letter-set",
+        "all-match"
+      ]
+    },
+    {
+      "id": "req-none-consistent",
+      "title": "No word is consistent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "None consistent",
+      "derivationTrace": "Every word has a letter outside the allowed set",
+      "inputExample": "{\"allowed\":\"xy\",\"words\":[\"xz\"]}",
+      "description": "The only word contains a letter that is not allowed, so the count must be zero.",
+      "testCriteria": "The count must be zero.",
+      "patterns": [
+        "letter-set",
+        "no-match"
+      ]
+    },
+    {
+      "id": "strat-early-reject",
+      "title": "First bad letter ends the word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early rejection",
+      "derivationTrace": "A word is rejected at its first disallowed letter, so later letters are not needed",
+      "inputExample": "{\"allowed\":\"xy\",\"words\":[\"zzzz\",\"xyyx\"]}",
+      "description": "The first word fails at its first letter and the second passes, which checks that rejection stops the word scan.",
+      "testCriteria": "The count must be one, with the rejected word not counted.",
+      "patterns": [
+        "letter-set",
+        "early-exit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1720",
+  "number": "1720",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running XOR from the first value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single step",
+    "Zero",
+    "Largest values",
+    "First zero"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Only one encoded value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single step",
+      "derivationTrace": "Requirement: one encoded value gives a two-element array",
+      "inputExample": "{\"encoded\":[9],\"first\":12}",
+      "description": "The rebuilt array is the given first value followed by one XOR step.",
+      "testCriteria": "The array must have two entries, the second being first XOR encoded.",
+      "patterns": [
+        "running-xor",
+        "prefix-chain"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Zero encoded values repeat the value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: XOR with zero leaves the previous element unchanged",
+      "inputExample": "{\"encoded\":[0,0,0],\"first\":7}",
+      "description": "Every step keeps the same value, so the decoded array is constant.",
+      "testCriteria": "Every entry must equal the first value.",
+      "patterns": [
+        "running-xor",
+        "identity-step"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Large values near the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest values",
+      "derivationTrace": "Requirement: values go up to 100000, so the XOR must stay within the range",
+      "inputExample": "{\"encoded\":[65535,1],\"first\":100000}",
+      "description": "The XOR steps use bit patterns that are not a simple sum.",
+      "testCriteria": "Each entry must match the bitwise XOR of the previous entry and the encoded value.",
+      "patterns": [
+        "running-xor",
+        "bitwise-step"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Starts from zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First zero",
+      "derivationTrace": "Strategy: with first equal to zero, the decoded array equals the encoded array with a leading zero",
+      "inputExample": "{\"encoded\":[4,4,4],\"first\":0}",
+      "description": "Starting from zero means each decoded value is the running XOR of the encoded prefix.",
+      "testCriteria": "The decoded values must follow the running XOR from zero.",
+      "patterns": [
+        "running-xor",
+        "prefix-chain"
+      ]
+    }
+  ]
+}

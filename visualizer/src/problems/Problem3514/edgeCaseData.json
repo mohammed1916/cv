@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3514",
+  "number": "3514",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Distinct pair XORs, then triple XORs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Single",
+    "Bits",
+    "Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-dupes",
+      "title": "Repeated values collapse to one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the entries are a list, so repeats must not inflate the count",
+      "inputExample": "{\"nums\":[5,5,5]}",
+      "description": "Only one distinct value exists, so the set of values must be deduplicated first.",
+      "testCriteria": "The answer must be the number of distinct XOR triples from one value.",
+      "patterns": [
+        "distinct-set"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single entry",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a single value still forms a triple with itself",
+      "inputExample": "{\"nums\":[9]}",
+      "description": "The value XORed with itself three times gives that same value.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "distinct-set"
+      ]
+    },
+    {
+      "id": "str-zero-pair",
+      "title": "Self-XOR yields zero in the pair set",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: pairs include a value XORed with itself, which contributes zero",
+      "inputExample": "{\"nums\":[3,6]}",
+      "description": "The zero pair value must be included so triples formed from it are counted.",
+      "testCriteria": "The answer must count the triples that depend on the zero pair.",
+      "patterns": [
+        "pair-set",
+        "xor-closure"
+      ]
+    },
+    {
+      "id": "req-high-bits",
+      "title": "Values use all five bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bits",
+      "derivationTrace": "Requirement: values run up to 31, so XOR results may use every bit below five",
+      "inputExample": "{\"nums\":[1,31,16,8]}",
+      "description": "High-bit values make XOR results spread across the whole range.",
+      "testCriteria": "The answer must count distinct triples without truncating high bits.",
+      "patterns": [
+        "bit-range"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3399",
+  "number": "3399",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the run limit with a flip DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already Short",
+    "Single Character",
+    "Flip Budget",
+    "Large Input"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One character string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Character",
+      "derivationTrace": "Requirement: a one-character string already has a longest run of one",
+      "inputExample": "\"1\"",
+      "description": "Length one is the smallest possible input and the answer equals one.",
+      "testCriteria": "The search returns the lower bound at once.",
+      "patterns": [
+        "binary-search-answer",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Long string with a tight budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Input",
+      "derivationTrace": "Requirement: long strings need the search rather than trying every limit",
+      "inputExample": "{\"s\":\"0101010101010101\",\"numOps\":1}",
+      "description": "Trying every limit would be too slow for long strings, so the search must narrow the range quickly.",
+      "testCriteria": "The trace shows the search range halving until it settles.",
+      "patterns": [
+        "binary-search-answer",
+        "large-input"
+      ]
+    },
+    {
+      "id": "strat-dp",
+      "title": "Flip DP per run limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flip Budget",
+      "derivationTrace": "Strategy: the DP for each limit tracks fewest flips per last character and run length, and the check compares the minimum with numOps",
+      "inputExample": "{\"s\":\"001100\",\"numOps\":1}",
+      "description": "The flip budget must be compared with the minimum over all end states.",
+      "testCriteria": "The trace shows the minimum over end states being compared with the budget.",
+      "patterns": [
+        "dp-over-runs",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "strat-same",
+      "title": "Already satisfied string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already Short",
+      "derivationTrace": "Strategy: when no run exceeds the limit the flip cost should be zero",
+      "inputExample": "{\"s\":\"0101\",\"numOps\":0}",
+      "description": "Alternating input has runs of one, so no flips are needed for any limit that is at least one.",
+      "testCriteria": "The trace shows zero flips at the tested limit.",
+      "patterns": [
+        "binary-search-answer",
+        "early-exit"
+      ]
+    }
+  ]
+}

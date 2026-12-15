@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3714",
+  "number": "3714",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Brute force over substrings with per-letter count checks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Whole balanced",
+    "Partial window",
+    "Single letter"
+  ],
+  "cases": [
+    {
+      "id": "whole-balanced",
+      "title": "Entire string is balanced",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole balanced",
+      "derivationTrace": "Requirement: the three letters each appear twice, so the full string is balanced",
+      "inputExample": "{\"s\":\"abcabc\"}",
+      "description": "Every letter has the same count, so the longest balanced substring is the whole string.",
+      "testCriteria": "The answer must equal the string length.",
+      "patterns": [
+        "brute-force-substrings",
+        "count-set-check"
+      ]
+    },
+    {
+      "id": "partial-window",
+      "title": "Balanced piece inside a larger unbalanced string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial window",
+      "derivationTrace": "Strategy: the best piece can be strictly inside the string after the unbalanced ends are removed",
+      "inputExample": "{\"s\":\"aabbc\"}",
+      "description": "The full string is unbalanced because c appears once, so a shorter window must be found.",
+      "testCriteria": "The solver must return a length smaller than the input length.",
+      "patterns": [
+        "brute-force-substrings",
+        "count-set-check"
+      ]
+    },
+    {
+      "id": "single-letter",
+      "title": "One character from the alphabet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a single character is balanced",
+      "inputExample": "{\"s\":\"c\"}",
+      "description": "A single letter forms one distinct letter with count one.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "edge-single-item"
+      ]
+    }
+  ]
+}

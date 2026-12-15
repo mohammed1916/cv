@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4010",
+  "number": "4010",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "All-pairs scoring",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pairs",
+    "Shared factors",
+    "Limits"
+  ],
+  "cases": [
+    {
+      "id": "req-two-values",
+      "title": "Only one pair exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pairs",
+      "derivationTrace": "Requirement: with two numbers there is exactly one pair to score",
+      "inputExample": "{\"nums\":[12,18]}",
+      "description": "The smallest allowed list, so the best pair is the only pair.",
+      "testCriteria": "The solver must score the single pair and return that score.",
+      "patterns": [
+        "pair-enumeration"
+      ]
+    },
+    {
+      "id": "req-coprime",
+      "title": "Every pair is coprime",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared factors",
+      "derivationTrace": "Requirement: gcd of a pair can be one, so the score falls back to the product of the values",
+      "inputExample": "{\"nums\":[7,11,13]}",
+      "description": "Three primes share no factor, so each pair has gcd one.",
+      "testCriteria": "Each pair must be scored with gcd one, and the answer must match the best of those scores.",
+      "patterns": [
+        "pair-enumeration",
+        "gcd-scoring"
+      ]
+    },
+    {
+      "id": "str-quotients",
+      "title": "Shared factors should be divided out",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared factors",
+      "derivationTrace": "Strategy: divide each value by the pair gcd before multiplying, which avoids overflow-prone products",
+      "inputExample": "{\"nums\":[6,9,12,4]}",
+      "description": "Several pairs share factors, so the score must use the quotients rather than the raw product.",
+      "testCriteria": "The trace must show the gcd of each scored pair and the quotient-based score.",
+      "patterns": [
+        "gcd-scoring",
+        "pair-enumeration"
+      ]
+    },
+    {
+      "id": "req-large-equal",
+      "title": "Repeated large values in separate positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: values can repeat and can reach 100000, so equal values in different positions are a valid pair",
+      "inputExample": "{\"nums\":[100000,100000,1]}",
+      "description": "A repeated maximum next to a small value, which tests equal-value pairs and large operands.",
+      "testCriteria": "The pair of two equal large values must be considered, and no overflow-sized result may appear.",
+      "patterns": [
+        "pair-enumeration",
+        "boundary-value"
+      ]
+    }
+  ]
+}

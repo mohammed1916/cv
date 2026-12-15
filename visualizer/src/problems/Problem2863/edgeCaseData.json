@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2863",
+  "number": "2863",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan from the far end",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Strict descent",
+    "No valid pair",
+    "Equal ends",
+    "Wide gap"
+  ],
+  "cases": [
+    {
+      "id": "str-strict-descent",
+      "title": "Strictly falling array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strict descent",
+      "derivationTrace": "Strategy: a falling array makes every left end valid against the far right end",
+      "inputExample": "[5,4,3]",
+      "description": "Each left value exceeds the right value, so the whole array qualifies.",
+      "testCriteria": "Checks the full-length answer.",
+      "patterns": [
+        "far-end-scan"
+      ]
+    },
+    {
+      "id": "req-no-valid",
+      "title": "No left end exceeds a right end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No valid pair",
+      "derivationTrace": "Requirement: a rising array never has a first value above the last, so the answer is zero",
+      "inputExample": "[1,2,3]",
+      "description": "No subarray starts above where it ends. The answer must be zero.",
+      "testCriteria": "Expects zero.",
+      "patterns": [
+        "far-end-scan"
+      ]
+    },
+    {
+      "id": "req-equal-ends",
+      "title": "Equal values do not count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal ends",
+      "derivationTrace": "Requirement: strictly greater is required, so equal first and last values do not qualify",
+      "inputExample": "[3,3,3]",
+      "description": "Every subarray has equal ends. None is strictly descending.",
+      "testCriteria": "Expects zero.",
+      "patterns": [
+        "far-end-scan"
+      ]
+    },
+    {
+      "id": "str-wide-gap",
+      "title": "Longest span from far apart ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wide gap",
+      "derivationTrace": "Strategy: scanning from the far end finds the widest valid pair first for each left end",
+      "inputExample": "[4,1,9,3]",
+      "description": "The first and last values form the longest valid window. The scan should stop at the first qualifying right end.",
+      "testCriteria": "Checks that the whole array is returned.",
+      "patterns": [
+        "far-end-scan",
+        "early-stop"
+      ]
+    }
+  ]
+}

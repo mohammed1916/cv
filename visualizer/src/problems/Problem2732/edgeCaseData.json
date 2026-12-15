@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2732",
+  "number": "2732",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subsets of rows tried by size",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All zero row",
+    "Disjoint pair",
+    "Columns limit"
+  ],
+  "cases": [
+    {
+      "id": "req-full-row",
+      "title": "A full row cannot be a good subset",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Columns limit",
+      "derivationTrace": "Requirement: a single row with a one in every column has column sums above floor(1 / 2)",
+      "inputExample": "{\"grid\": [[1, 1, 1, 1, 1]]}",
+      "description": "Every column of the only row holds a one, so no subset works.",
+      "testCriteria": "The answer must be an empty result with the column sums shown.",
+      "patterns": [
+        "column-limit"
+      ]
+    },
+    {
+      "id": "strategy-zero-row",
+      "title": "A zero row is a good subset by itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All zero row",
+      "derivationTrace": "Strategy: subsets are tried by size, so a size-one all-zero row is found first",
+      "inputExample": "{\"grid\": [[1, 1], [0, 0], [1, 0]]}",
+      "description": "The second row sums to zero in every column, so it is the first good subset.",
+      "testCriteria": "The trace must return the index of the zero row.",
+      "patterns": [
+        "subset-by-size"
+      ]
+    },
+    {
+      "id": "strategy-pair",
+      "title": "Two rows that share no column",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Disjoint pair",
+      "derivationTrace": "Strategy: when no single row works, two rows with complementary columns pass the limit",
+      "inputExample": "{\"grid\": [[1, 0], [0, 1]]}",
+      "description": "Each row alone breaks the limit, but together their column sums are at most one.",
+      "testCriteria": "The trace must test size one first, then accept the size-two pair.",
+      "patterns": [
+        "subset-by-size",
+        "column-limit"
+      ]
+    },
+    {
+      "id": "strategy-no-pair",
+      "title": "Overlapping rows fail the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Columns limit",
+      "derivationTrace": "Strategy: two rows that both use a column push that column sum past the limit",
+      "inputExample": "{\"grid\": [[1, 1], [1, 0], [0, 1]]}",
+      "description": "Every pair of these rows shares a column, so the search must report no good subset.",
+      "testCriteria": "The answer must show each candidate rejected and the empty result.",
+      "patterns": [
+        "subset-by-size",
+        "column-limit"
+      ]
+    }
+  ]
+}

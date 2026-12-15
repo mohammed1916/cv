@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3153",
+  "number": "3153",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Column-by-column pair counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Numbers",
+    "Equal Values",
+    "Single Digit"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Only two numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Numbers",
+      "derivationTrace": "Requirement: nums has at least two entries, so exactly one pair exists",
+      "inputExample": "{\"nums\":[13,23]}",
+      "description": "The smallest pair count checks that each differing column is counted once per pair.",
+      "testCriteria": "The total must equal the sum of differing digit positions for that single pair.",
+      "patterns": [
+        "column-counting",
+        "pair-sum"
+      ]
+    },
+    {
+      "id": "req-same-digits",
+      "title": "Same digits in each position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Values",
+      "derivationTrace": "Requirement: digit differences can be zero everywhere",
+      "inputExample": "{\"nums\":[555,555,555]}",
+      "description": "All pairs match, so the column counts must all produce zero differences.",
+      "testCriteria": "The answer must be zero and the trace should show no differing pairs.",
+      "patterns": [
+        "column-counting",
+        "zero-case"
+      ]
+    },
+    {
+      "id": "req-single-digit",
+      "title": "Single digit values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: one digit per value means one column",
+      "inputExample": "{\"nums\":[1,9,1,4]}",
+      "description": "The shortest digit width, so the column logic runs once.",
+      "testCriteria": "The count must include every pair across that one column.",
+      "patterns": [
+        "column-counting",
+        "one-column"
+      ]
+    },
+    {
+      "id": "main-mixed",
+      "title": "Mixed columns with repeated digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Values",
+      "derivationTrace": "Strategy: count each digit value per column, then pair counts from the other values",
+      "inputExample": "{\"nums\":[1212,3434,5656]}",
+      "description": "Columns repeat digits in different patterns, so the counting must not confuse columns.",
+      "testCriteria": "The per-column totals must add to the final sum without cross-column mixing.",
+      "patterns": [
+        "column-counting",
+        "frequency-table"
+      ]
+    }
+  ]
+}

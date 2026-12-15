@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4012",
+  "number": "4012",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Queue with carried progress",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Queue",
+    "Budget",
+    "Carry"
+  ],
+  "cases": [
+    {
+      "id": "req-one-task-many-shifts",
+      "title": "One task spread over shifts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: each shift adds a budget that is applied to the front of the queue",
+      "inputExample": "{\"tasks\":[5],\"shifts\":[1,1,1,1,1,1]}",
+      "description": "A single task that only finishes after several small shifts.",
+      "testCriteria": "The count after each shift must show the task remaining until its progress reaches its size.",
+      "patterns": [
+        "queue-simulation",
+        "carry-progress"
+      ]
+    },
+    {
+      "id": "str-carried-progress",
+      "title": "Partial progress carries into the next shift",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry",
+      "derivationTrace": "Strategy: the leftover of one shift stays with the current task and is used by the next",
+      "inputExample": "{\"tasks\":[3,7,2],\"shifts\":[4,5,1,10]}",
+      "description": "Shifts that do not line up with task boundaries, so progress must be carried across tasks.",
+      "testCriteria": "The trace must show the carried progress at each shift and the unfinished count after it.",
+      "patterns": [
+        "queue-simulation",
+        "carry-progress"
+      ]
+    },
+    {
+      "id": "req-largest-shift",
+      "title": "The largest shift value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: a shift can be as large as twice the task value limit",
+      "inputExample": "{\"tasks\":[1,2,3],\"shifts\":[60]}",
+      "description": "One shift at the maximum allowed size clears all tasks at once.",
+      "testCriteria": "All tasks must be shown finished after the single shift.",
+      "patterns": [
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "req-exact-finish",
+      "title": "Tasks finish exactly on a shift boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Queue",
+      "derivationTrace": "Requirement: a task with progress equal to its size is finished",
+      "inputExample": "{\"tasks\":[2,2],\"shifts\":[2,2,2]}",
+      "description": "Each shift finishes exactly one task with no leftover progress.",
+      "testCriteria": "The unfinished count must drop exactly at the shifts where a task completes.",
+      "patterns": [
+        "queue-simulation",
+        "boundary-value"
+      ]
+    }
+  ]
+}

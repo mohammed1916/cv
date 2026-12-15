@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4052",
+  "number": "4052",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shift rows then columns using the shifted rows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Wraparound",
+    "Order",
+    "Identity"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-shift",
+      "title": "Zero shifts leave the grid unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identity",
+      "derivationTrace": "Requirement: a shift of zero on every row and column is the identity, a baseline for checking the routine",
+      "inputExample": "{\"grid\":[[1,2],[3,4]],\"rowShift\":[0,0],\"colShift\":[0,0]}",
+      "description": "A two by two grid with no movement; the visual should show each cell staying in place.",
+      "testCriteria": "Answer equals the input grid, confirming no accidental rotation.",
+      "patterns": [
+        "identity-check",
+        "grid-shift"
+      ]
+    },
+    {
+      "id": "str-order-matters",
+      "title": "Columns move after rows are shifted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: rotate rows first, then rotate each column by the already shifted contents",
+      "inputExample": "{\"grid\":[[1,2,3],[4,5,6],[7,8,9]],\"rowShift\":[1,0,2],\"colShift\":[0,1,0]}",
+      "description": "Rows move first, so the column step sees new values; the visual should keep the two passes separate.",
+      "testCriteria": "Solver output reflects row shifts before column shifts, not the reverse order.",
+      "patterns": [
+        "two-pass-rotation",
+        "grid-shift"
+      ]
+    },
+    {
+      "id": "req-wrap",
+      "title": "Shift equal to size wraps around",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wraparound",
+      "derivationTrace": "Requirement: shifts are less than n, so a shift of n-1 must wrap to the far end of the row",
+      "inputExample": "{\"grid\":[[5,6,7,8]],\"rowShift\":[3],\"colShift\":[0]}",
+      "description": "A single row with the largest allowed shift; the cells should wrap cyclically.",
+      "testCriteria": "Answer shows each value moved to its cyclic position without going past the edge.",
+      "patterns": [
+        "cyclic-index",
+        "grid-shift"
+      ]
+    },
+    {
+      "id": "req-single-cell",
+      "title": "One cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identity",
+      "derivationTrace": "Requirement: n can be 1, so rotation of one cell must leave it alone",
+      "inputExample": "{\"grid\":[[42]],\"rowShift\":[0],\"colShift\":[0]}",
+      "description": "The smallest grid has nothing to move; this tests the modular arithmetic on size one.",
+      "testCriteria": "Answer is the same single value.",
+      "patterns": [
+        "cyclic-index",
+        "edge-single"
+      ]
+    }
+  ]
+}

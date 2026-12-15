@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3969",
+  "number": "3969",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Extend each start index and check digits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Two-digit sums",
+    "Prefix growth",
+    "Digits differ"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element that matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the array can hold a single value, so the first and last digit are the same digit",
+      "inputExample": "{\"nums\":[7],\"x\":7}",
+      "description": "A one-element subarray is its own first and last digit, so a matching value counts once.",
+      "testCriteria": "The solver counts the single subarray only when the value starts and ends with x.",
+      "patterns": [
+        "digit-match",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-two-digit",
+      "title": "Two digit sum with equal ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two-digit sums",
+      "derivationTrace": "Requirement: values can be up to 1000, so sums can have several digits and the ends must be read from the string",
+      "inputExample": "{\"nums\":[1,10],\"x\":1}",
+      "description": "The total 11 starts and ends with the same digit, so it counts even though it has two digits.",
+      "testCriteria": "Confirms the solver reads the first and last digit of the full sum, not of the last value.",
+      "patterns": [
+        "digit-match",
+        "decimal-digits"
+      ]
+    },
+    {
+      "id": "main-grow",
+      "title": "Sums grow across a run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix growth",
+      "derivationTrace": "Strategy: each start index extends the running sum one element at a time",
+      "inputExample": "{\"nums\":[5,5,5,5],\"x\":5}",
+      "description": "Only some of the growing prefix sums begin and end with the target digit, so the count depends on checking each extension.",
+      "testCriteria": "Solver count must match the independent brute-force reference for this input.",
+      "patterns": [
+        "prefix-sum",
+        "brute-force-extend"
+      ]
+    },
+    {
+      "id": "req-digit-split",
+      "title": "Ends differ",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digits differ",
+      "derivationTrace": "Requirement: the first and last digit can disagree even when the sum is valid",
+      "inputExample": "{\"nums\":[12],\"x\":1}",
+      "description": "The sum 12 starts with 1 but ends with 2, so it must not count.",
+      "testCriteria": "The answer must exclude this subarray.",
+      "patterns": [
+        "digit-match"
+      ]
+    }
+  ]
+}

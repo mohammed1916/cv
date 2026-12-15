@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2990",
+  "number": "2990",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group by user and require both Mortgage and Refinance",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Both Types",
+    "Missing Type",
+    "Repeated Loans"
+  ],
+  "cases": [
+    {
+      "id": "req-both",
+      "title": "A user with only one of the two types",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Type",
+      "inputExample": "{\"Loans\":[{\"loan_id\":1,\"user_id\":10,\"loan_type\":\"Mortgage\"},{\"loan_id\":2,\"user_id\":11,\"loan_type\":\"Refinance\"},{\"loan_id\":3,\"user_id\":11,\"loan_type\":\"Auto\"}]}",
+      "description": "A user who has a Refinance loan but no Mortgage loan must be excluded, even though the other loan type is present.",
+      "testCriteria": "Only users that hold both named types may appear; user 10 and user 11 must be judged separately.",
+      "patterns": [
+        "group-by-key",
+        "set-membership"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Repeated loans of one type",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Loans",
+      "inputExample": "{\"Loans\":[{\"loan_id\":4,\"user_id\":20,\"loan_type\":\"Mortgage\"},{\"loan_id\":5,\"user_id\":20,\"loan_type\":\"Mortgage\"},{\"loan_id\":6,\"user_id\":21,\"loan_type\":\"Mortgage\"},{\"loan_id\":7,\"user_id\":21,\"loan_type\":\"Refinance\"}]}",
+      "description": "Two Mortgage loans for one user must not count as holding a Refinance loan, and a user with a single Mortgage loan repeated must still be checked for the other type.",
+      "testCriteria": "User 20 must be excluded; user 21 must be returned once.",
+      "patterns": [
+        "group-by-key",
+        "distinct-results"
+      ]
+    },
+    {
+      "id": "req-ignore",
+      "title": "Other loan types only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Both Types",
+      "inputExample": "{\"Loans\":[{\"loan_id\":8,\"user_id\":30,\"loan_type\":\"Auto\"},{\"loan_id\":9,\"user_id\":30,\"loan_type\":\"Personal\"}]}",
+      "description": "Loan types outside the two named ones do not help a user qualify.",
+      "testCriteria": "The result must be empty.",
+      "patterns": [
+        "filter-then-group"
+      ]
+    }
+  ]
+}

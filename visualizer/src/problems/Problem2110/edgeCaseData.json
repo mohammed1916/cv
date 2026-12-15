@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2110",
+  "number": "2110",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Run length per day",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single day",
+    "Flat",
+    "Long run",
+    "Restart"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One price",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single day",
+      "derivationTrace": "Requirement: a single day is one run of length one, so the answer is one",
+      "inputExample": "[7]",
+      "description": "A single day is one run of length one, so the answer is one.",
+      "testCriteria": "The total must count the lone period exactly once.",
+      "patterns": [
+        "run-length"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Equal neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flat",
+      "derivationTrace": "Requirement: equal prices are not a drop of exactly one, so every day starts its own run",
+      "inputExample": "[5,5,5]",
+      "description": "Equal prices are not a drop of exactly one, so every day starts its own run.",
+      "testCriteria": "Each day must restart the run, giving three single-day periods.",
+      "patterns": [
+        "run-restart"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Unbroken descent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long run",
+      "derivationTrace": "Requirement: a descent of single steps builds a long run whose length grows at every day",
+      "inputExample": "[9,8,7,6,2,1]",
+      "description": "A descent of single steps builds a long run whose length grows at every day.",
+      "testCriteria": "The run lengths must add up to the triangular count of the run, not just the number of days.",
+      "patterns": [
+        "run-length",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Break inside a longer run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Restart",
+      "derivationTrace": "Strategy: the main approach track the current descending run",
+      "inputExample": "[4,3,5,4,3]",
+      "description": "A run is interrupted by a rise, and a new run must start on the day after it.",
+      "testCriteria": "The restart day must be counted as the start of a fresh run.",
+      "patterns": [
+        "run-restart"
+      ]
+    }
+  ]
+}

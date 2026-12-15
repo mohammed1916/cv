@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3913",
+  "number": "3913",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count vowels, rank by frequency then first occurrence, refill vowel slots",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Consonants",
+    "Frequency",
+    "No vowels"
+  ],
+  "cases": [
+    {
+      "id": "strat-first-occurrence-tie",
+      "title": "Equal counts use first position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: equal counts use first position",
+      "inputExample": "\"uoae\"",
+      "description": "Every vowel appears once, so the ranking depends only on where each first appears, not on alphabetical order.",
+      "testCriteria": "The ranked order must follow first appearance, and the trace must show that alphabetical order is not used.",
+      "patterns": [
+        "frequency-rank",
+        "first-occurrence-tie"
+      ]
+    },
+    {
+      "id": "strat-fixed-consonants",
+      "title": "Consonants stay in place",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Consonants",
+      "derivationTrace": "Strategy: consonants stay in place",
+      "inputExample": "\"pxaqbe\"",
+      "description": "Only vowel slots change. The consonants interleaved between them must remain at their original indices.",
+      "testCriteria": "Every consonant index in the result equals its input index.",
+      "patterns": [
+        "fixed-slots"
+      ]
+    },
+    {
+      "id": "req-no-vowels",
+      "title": "No vowels means nothing to rank",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No vowels",
+      "derivationTrace": "Requirement: no vowels means nothing to rank",
+      "inputExample": "\"rhythm\"",
+      "description": "The string has no vowel characters, so the ranked list is empty and the result must equal the input.",
+      "testCriteria": "The result must be identical to the input with no vowel placements in the trace.",
+      "patterns": [
+        "empty-rank"
+      ]
+    },
+    {
+      "id": "strat-single-letter-repeated",
+      "title": "One vowel repeated fills every vowel slot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Frequency",
+      "derivationTrace": "Strategy: one vowel repeated fills every vowel slot",
+      "inputExample": "\"eeee\"",
+      "description": "A single vowel type dominates the ranking, so every vowel slot receives the same letter.",
+      "testCriteria": "The trace must rank one group and write it into all four slots.",
+      "patterns": [
+        "frequency-rank",
+        "fill-slots"
+      ]
+    }
+  ]
+}

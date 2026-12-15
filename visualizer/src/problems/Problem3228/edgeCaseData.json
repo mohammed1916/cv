@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3228",
+  "number": "3228",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count ones before each zero",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No ones",
+    "No zeros",
+    "Run of zeros",
+    "Alternating",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "req-no-ones",
+      "title": "All zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No ones",
+      "derivationTrace": "Requirement: with no ones, nothing can move",
+      "inputExample": "{\"s\":\"0000\"}",
+      "description": "Without ones there are no operations.",
+      "testCriteria": "The result should be zero.",
+      "patterns": [
+        "running-count"
+      ]
+    },
+    {
+      "id": "req-no-zeros",
+      "title": "All ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No zeros",
+      "derivationTrace": "Requirement: with no zeros, nothing can move past them",
+      "inputExample": "{\"s\":\"1111\"}",
+      "description": "No zero exists to pass, so the total is zero.",
+      "testCriteria": "The result should be zero.",
+      "patterns": [
+        "running-count"
+      ]
+    },
+    {
+      "id": "str-run-zeros",
+      "title": "A run of zeros after ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run of zeros",
+      "derivationTrace": "Strategy: only the first zero after a run of ones adds the running count",
+      "inputExample": "{\"s\":\"1100\"}",
+      "description": "The second zero is not right after a one, so it must not add again.",
+      "testCriteria": "The frames should add the running count once, at the first zero.",
+      "patterns": [
+        "running-count",
+        "run-boundary"
+      ]
+    },
+    {
+      "id": "str-alternating",
+      "title": "Alternating pattern",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: each zero after a one adds the ones seen so far",
+      "inputExample": "{\"s\":\"1010\"}",
+      "description": "Each zero follows a one, so the running count grows at each zero.",
+      "testCriteria": "The total should accumulate at both zeros.",
+      "patterns": [
+        "running-count"
+      ]
+    },
+    {
+      "id": "req-single-char",
+      "title": "One character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a one-character string has no pair to check",
+      "inputExample": "{\"s\":\"1\"}",
+      "description": "With a single index the scan has nothing to add.",
+      "testCriteria": "The result should be zero.",
+      "patterns": [
+        "running-count"
+      ]
+    }
+  ]
+}

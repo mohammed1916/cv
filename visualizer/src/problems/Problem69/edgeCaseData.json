@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem69",
+  "number": "69",
+  "approaches": [
+    { "id": "main", "name": "Binary search on the answer", "isMain": true }
+  ],
+  "tags": ["Bounds", "Exact", "Floor"],
+  "cases": [
+    {
+      "id": "req-small",
+      "title": "Values below the search range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: x can be 0 or 1, and the search starts at 2",
+      "inputExample": "1",
+      "description": "The search range starts at 2, so 0 and 1 never enter the loop. The early return has to handle them.",
+      "testCriteria": "Returns x itself for the smallest inputs.",
+      "patterns": ["early-return", "boundary-values"]
+    },
+    {
+      "id": "req-max",
+      "title": "Largest allowed input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: x can reach 2^31 - 1, so a square can be larger than the input type holds",
+      "inputExample": "2147483647",
+      "description": "The midpoint squared can overflow a 32-bit integer, so the comparison must avoid overflow.",
+      "testCriteria": "Returns the floor of the square root without overflow while squaring midpoints near the top of the range.",
+      "patterns": ["overflow-safe-midpoint", "binary-search-answer"]
+    },
+    {
+      "id": "strat-exact",
+      "title": "Exact square stops the search",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact",
+      "derivationTrace": "Strategy: a midpoint whose square equals x is the answer and ends the search",
+      "inputExample": "144",
+      "description": "A perfect square is hit exactly by some midpoint, so the found branch returns before the interval empties.",
+      "testCriteria": "Returns the exact integer root and does not move the bounds after the match.",
+      "patterns": ["binary-search-answer", "exact-match-stop"]
+    },
+    {
+      "id": "strat-floor",
+      "title": "Non-square input returns the floor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Floor",
+      "derivationTrace": "Strategy: when the interval empties, right holds the largest valid integer",
+      "inputExample": "26",
+      "description": "No midpoint squares to 26, so the answer comes from where the interval ends, not from a match.",
+      "testCriteria": "Returns the floor, taken from the final value of right.",
+      "patterns": ["binary-search-answer", "floor-from-bounds"]
+    },
+    {
+      "id": "strat-empty-range",
+      "title": "Empty initial range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Floor",
+      "derivationTrace": "Strategy: for x = 2 the upper bound x // 2 is below the lower bound 2",
+      "inputExample": "2",
+      "description": "The loop never runs, so the answer is the initial right bound. This checks that the floor is read correctly with no iterations.",
+      "testCriteria": "Returns 1 without entering the interval loop.",
+      "patterns": ["binary-search-answer", "empty-interval"]
+    }
+  ]
+}

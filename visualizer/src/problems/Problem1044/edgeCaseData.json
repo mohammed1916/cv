@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1044",
+  "number": "1044",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search with rolling hash",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unique",
+    "Overlap",
+    "Collision",
+    "Search"
+  ],
+  "cases": [
+    {
+      "id": "req-unique",
+      "title": "No repeated letters pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unique",
+      "derivationTrace": "Requirement: no substring of length one repeats",
+      "inputExample": "\"abcdef\"",
+      "description": "Every letter is different, so no substring can appear twice.",
+      "testCriteria": "The answer is the empty string.",
+      "patterns": [
+        "rolling-hash"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Overlapping repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: a repeat may overlap itself",
+      "inputExample": "\"aaaa\"",
+      "description": "The same letter repeats in overlapping windows, and those overlapping matches must count.",
+      "testCriteria": "The reported substring is a repeated run; the solver must not reject overlapping windows.",
+      "patterns": [
+        "rolling-hash",
+        "overlap"
+      ]
+    },
+    {
+      "id": "str-collision",
+      "title": "Equal hashes must be checked",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Collision",
+      "derivationTrace": "Strategy: a hash match is not yet proof",
+      "inputExample": "\"banana\"",
+      "description": "Two windows can share a hash without being equal. The solver checks the actual text before accepting a match.",
+      "testCriteria": "Any reported duplicate must match the text exactly.",
+      "patterns": [
+        "rolling-hash",
+        "collision-check"
+      ]
+    },
+    {
+      "id": "str-monotone",
+      "title": "Shorter repeats persist",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Search",
+      "derivationTrace": "Strategy: if length L repeats, so does every shorter length",
+      "inputExample": "\"abcabcab\"",
+      "description": "A repeat of length L implies a repeat of every shorter length, so binary search on the length is valid.",
+      "testCriteria": "The reported length has at least two equal windows, and no longer length does.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    }
+  ]
+}

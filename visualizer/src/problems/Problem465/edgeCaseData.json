@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem465",
+  "number": "465",
+  "approaches": [
+    { "id": "main", "name": "Net balances, then backtrack", "isMain": true }
+  ],
+  "tags": ["Zero", "Cancel", "Chain", "Two groups"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "No transactions need no transfers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the transaction list can be empty, so every balance is zero",
+      "inputExample": "[]",
+      "description": "With no transactions, nobody owes anything.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["net-balance", "settle-backtrack"]
+    },
+    {
+      "id": "req-cancel",
+      "title": "Opposite transactions cancel to zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cancel",
+      "derivationTrace": "Requirement: only net balances matter, so two equal transfers in opposite directions need no settlement",
+      "inputExample": "[[0,1,10],[1,0,10]]",
+      "description": "Each person's net balance is zero after both transactions.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["net-balance", "settle-backtrack"]
+    },
+    {
+      "id": "req-chain",
+      "title": "A chain of debts settles in one transfer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chain",
+      "derivationTrace": "Requirement: an intermediate person's net balance can be zero, so one transfer can replace two",
+      "inputExample": "[[0,1,5],[1,2,5]]",
+      "description": "Person 1 owes and is owed the same amount, so person 0 can pay person 2 directly.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["net-balance", "settle-backtrack"]
+    },
+    {
+      "id": "str-two-groups",
+      "title": "Two separate groups need one transfer each",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two groups",
+      "derivationTrace": "Strategy: the backtrack must not join unrelated groups, since two groups with zero total each need their own settlement",
+      "inputExample": "[[0,1,10],[2,3,10]]",
+      "description": "Persons 0 and 2 each owe, and persons 1 and 3 each receive. No single transfer can settle both pairs.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["net-balance", "settle-backtrack"]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1884",
+  "number": "1884",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-egg triangular drop schedule",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Worst case",
+    "Single floor"
+  ],
+  "cases": [
+    {
+      "id": "req-one-floor",
+      "title": "A single floor needs one drop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the smallest range still has to be covered by the drop schedule",
+      "inputExample": "{\"floors\":1}",
+      "description": "With a single floor there is only one possible critical floor, so the visual should not need a second egg at all.",
+      "testCriteria": "The solver's drop count must be at least one and must not depend on the second egg after the first break.",
+      "patterns": [
+        "boundary-floor"
+      ]
+    },
+    {
+      "id": "strat-shrinking-gap",
+      "title": "Each break shrinks the next step",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Worst case",
+      "derivationTrace": "Strategy: the first egg's drop gap must shrink by one per survived drop",
+      "inputExample": "{\"floors\":10}",
+      "description": "Dropping the first egg at growing intervals keeps the worst case balanced. Walk the schedule so the number of drops left after each break is visible.",
+      "testCriteria": "The drops must be spaced so that the remaining uncovered range never exceeds what the second egg can scan linearly.",
+      "patterns": [
+        "egg-drop-triangle",
+        "worst-case-balance"
+      ]
+    },
+    {
+      "id": "req-exact-triangle",
+      "title": "A floor count that exactly fits the schedule",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the schedule must reach the top floor on the final allowed drop, with no spare floor",
+      "inputExample": "{\"floors\":15}",
+      "description": "When the floor count matches a full schedule exactly, the last step must land on the top floor rather than past it.",
+      "testCriteria": "The drop count must be the smallest that covers every floor, and no drop may be placed above the top floor.",
+      "patterns": [
+        "boundary-floor",
+        "egg-drop-triangle"
+      ]
+    },
+    {
+      "id": "req-one-over",
+      "title": "One extra floor adds a drop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Worst case",
+      "derivationTrace": "Requirement: a single floor beyond an exact schedule forces one more drop in the worst case",
+      "inputExample": "{\"floors\":16}",
+      "description": "One floor above an exact schedule is the first case where the answer grows. The visual should show the extra step appear.",
+      "testCriteria": "The solver's count must increase by exactly one compared with the exact-fit case, and the schedule must still cover the top floor.",
+      "patterns": [
+        "worst-case-balance"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3950",
+  "number": "3950",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan bits from the lowest end counting adjacent set pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bits",
+    "Boundary",
+    "Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "No bits at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: n can be 0, which has no set bits and therefore no adjacent pair",
+      "inputExample": "{\"n\":0}",
+      "description": "The smallest allowed input. The loop never runs.",
+      "testCriteria": "The result must be false because the pair count is zero, not one.",
+      "patterns": [
+        "bit-scan",
+        "boundary"
+      ]
+    },
+    {
+      "id": "req-max",
+      "title": "Largest allowed n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: n goes up to 100000, which is a 17-bit number",
+      "inputExample": "{\"n\":100000}",
+      "description": "A large value that exercises the full bit-length loop.",
+      "testCriteria": "The answer must match the count of adjacent set bits in the binary form of n.",
+      "patterns": [
+        "bit-scan"
+      ]
+    },
+    {
+      "id": "str-pair",
+      "title": "Exactly one adjacent pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bits",
+      "derivationTrace": "Strategy: track the previous bit and count each place where two 1s touch",
+      "inputExample": "{\"n\":6}",
+      "description": "Binary 110 has one adjacent pair, placed at the top two bits.",
+      "testCriteria": "The check must return true exactly when the count is one.",
+      "patterns": [
+        "bit-scan",
+        "adjacent-pair"
+      ]
+    },
+    {
+      "id": "str-many",
+      "title": "Three ones in a row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bits",
+      "derivationTrace": "Strategy: a run of three 1s gives two pairs, so the exact-one test must fail",
+      "inputExample": "{\"n\":7}",
+      "description": "Binary 111 has two adjacent pairs, which differs from the target count.",
+      "testCriteria": "The result must be false, showing the count is compared exactly and not as at least one.",
+      "patterns": [
+        "bit-scan",
+        "adjacent-pair"
+      ]
+    }
+  ]
+}

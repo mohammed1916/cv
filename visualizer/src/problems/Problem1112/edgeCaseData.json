@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1112",
+  "number": "1112",
+  "approaches": [
+    { "id": "main", "name": "Join and group in SQL", "isMain": true }
+  ],
+  "tags": ["Ties", "Single Course", "Grade Order"],
+  "cases": [
+    {
+      "id": "req-grade-tie",
+      "title": "Two courses share the top grade",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: a tie on grade is broken by the smaller course id",
+      "inputExample": "{\"Enrollments\":[{\"student_id\":7,\"course_id\":301,\"grade\":88},{\"student_id\":7,\"course_id\":205,\"grade\":88}]}",
+      "description": "Both rows for student 7 have the same grade. The tie-break must pick the smaller course id, so the order of the rows in the table cannot decide the answer.",
+      "testCriteria": "Student 7 is reported with course 205.",
+      "patterns": ["window-rank", "tie-break"]
+    },
+    {
+      "id": "req-single-course",
+      "title": "A student with one enrollment",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Course",
+      "derivationTrace": "Requirement: every student appears in the table, even with only one row",
+      "inputExample": "{\"Enrollments\":[{\"student_id\":4,\"course_id\":150,\"grade\":41}]}",
+      "description": "A student with a single row has nothing to compare. That row is still the best course and must appear in the output.",
+      "testCriteria": "Student 4 is reported with course 150 and grade 41.",
+      "patterns": ["window-rank", "group-top-one"]
+    },
+    {
+      "id": "strat-descending-grade",
+      "title": "The highest grade wins, not the lowest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Grade Order",
+      "derivationTrace": "Strategy: rank by grade in descending order before keeping the first row per student",
+      "inputExample": "{\"Enrollments\":[{\"student_id\":9,\"course_id\":111,\"grade\":60},{\"student_id\":9,\"course_id\":222,\"grade\":95},{\"student_id\":9,\"course_id\":333,\"grade\":40}]}",
+      "description": "Three courses for one student with widely spread grades. Ranking in the wrong direction would pick the lowest grade, so this case checks the sort order.",
+      "testCriteria": "Student 9 is reported with course 222 and grade 95.",
+      "patterns": ["window-rank", "group-top-one"]
+    }
+  ]
+}

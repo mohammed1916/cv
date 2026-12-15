@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1058",
+  "number": "1058",
+  "approaches": [
+    { "id": "main", "name": "Greedy by round-up cost", "isMain": true }
+  ],
+  "tags": ["Impossible target", "Integral prices", "Exact floor", "Cheapest round-up"],
+  "cases": [
+    {
+      "id": "req-impossible",
+      "title": "Target needs more round-ups than fractional prices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible target",
+      "derivationTrace": "Requirement: only fractional prices can round up, so the needed number of round-ups cannot exceed their count",
+      "inputExample": "{\"prices\":[\"1.000\",\"2.000\"],\"target\":5}",
+      "description": "Both prices are whole numbers, so rounding down gives 3, and reaching 5 would need two round-ups that do not exist.",
+      "testCriteria": "The answer is the string -1.",
+      "patterns": ["rounding-greedy", "impossible-check"]
+    },
+    {
+      "id": "req-integral",
+      "title": "Whole-number prices have zero error",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Integral prices",
+      "derivationTrace": "Requirement: an integral price has no rounding error in either direction",
+      "inputExample": "{\"prices\":[\"2.000\",\"4.000\"],\"target\":6}",
+      "description": "The floor sum already equals the target, and no price moves.",
+      "testCriteria": "The answer is the string 0.000.",
+      "patterns": ["rounding-greedy", "edge-zero-error"]
+    },
+    {
+      "id": "strat-cheapest",
+      "title": "Round up the cheapest prices",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cheapest round-up",
+      "derivationTrace": "Strategy: each round-up adds a fixed cost, so the greedy choice sorts by that cost and takes the cheapest first",
+      "inputExample": "{\"prices\":[\"0.700\",\"1.300\",\"2.800\"],\"target\":4}",
+      "description": "Rounding all down gives 3. One round-up is needed, and 2.800 costs the least to round up, so it is chosen.",
+      "testCriteria": "The answer is the string 1.200, from errors 0.700, 0.300 and 0.200.",
+      "patterns": ["rounding-greedy", "sort-by-cost"]
+    },
+    {
+      "id": "req-exact-floor",
+      "title": "Target equals the floor sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact floor",
+      "derivationTrace": "Requirement: when the target equals the floor sum, no round-up is needed",
+      "inputExample": "{\"prices\":[\"0.500\",\"1.500\"],\"target\":1}",
+      "description": "Both prices round down to 0 and 1, which already sums to the target, so every price takes its floor.",
+      "testCriteria": "The answer is the string 1.000, from errors 0.500 and 0.500.",
+      "patterns": ["rounding-greedy", "zero-round-ups"]
+    }
+  ]
+}

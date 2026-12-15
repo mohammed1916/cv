@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1618",
+  "number": "1618",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on font size with fit check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single size",
+    "Too large",
+    "Width limit",
+    "Height limit"
+  ],
+  "cases": [
+    {
+      "id": "req-single-size",
+      "title": "Only one size is offered",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single size",
+      "derivationTrace": "Requirement: with one allowed size the answer is that size or nothing",
+      "inputExample": "{\"text\":\"a\",\"sizes\":[1],\"w\":1,\"h\":1}",
+      "description": "The smallest valid search range checks the boundary of the binary search.",
+      "testCriteria": "The answer must be the size if it fits, otherwise none.",
+      "patterns": [
+        "binary-search-answer",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "strat-all-too-large",
+      "title": "No size fits the width",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Too large",
+      "derivationTrace": "Strategy: the smallest size must already fail for the search to return nothing",
+      "inputExample": "{\"text\":\"fit me\",\"sizes\":[5,8,12],\"w\":3,\"h\":50}",
+      "description": "Even the smallest font is wider than the screen for the whole sentence.",
+      "testCriteria": "The solver must report that no size fits.",
+      "patterns": [
+        "binary-search-answer",
+        "width-check"
+      ]
+    },
+    {
+      "id": "strat-height-limit",
+      "title": "Height decides the answer before width",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Height limit",
+      "derivationTrace": "Strategy: a size works only when both its height and summed width fit",
+      "inputExample": "{\"text\":\"tall\",\"sizes\":[4,6,8,10],\"w\":200,\"h\":7}",
+      "description": "Width is generous, so the height limit is the only thing that stops the larger sizes.",
+      "testCriteria": "The answer must be the largest size whose height fits.",
+      "patterns": [
+        "binary-search-answer",
+        "height-check"
+      ]
+    },
+    {
+      "id": "strat-space-width",
+      "title": "Spaces count toward the width",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Width limit",
+      "derivationTrace": "Strategy: a space is a glyph too, so the width sum includes it",
+      "inputExample": "{\"text\":\"a b c\",\"sizes\":[2,4,6,8],\"w\":20,\"h\":100}",
+      "description": "Spaces add width, which changes which size is the last that fits.",
+      "testCriteria": "The solver must include space widths in the summed width.",
+      "patterns": [
+        "binary-search-answer",
+        "width-check"
+      ]
+    }
+  ]
+}

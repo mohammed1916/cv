@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem209",
+  "number": "209",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sum threshold",
+    "Single element",
+    "Window shrink",
+    "Whole array"
+  ],
+  "cases": [
+    {
+      "id": "req-no-run",
+      "title": "No run reaches the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sum threshold",
+      "derivationTrace": "Requirement: the answer is 0 when no contiguous run reaches target",
+      "inputExample": "100, [1,2,3]",
+      "description": "The total of every value is below the target, so the correct answer is the no-run value.",
+      "testCriteria": "The solver returns 0 and does not report a window.",
+      "patterns": [
+        "threshold-unreachable"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One element can already reach the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the shortest run may have length one",
+      "inputExample": "4, [1,4,4]",
+      "description": "A single value equal to the target is the shortest possible run.",
+      "testCriteria": "The answer is the length of one window, not a longer run that also works.",
+      "patterns": [
+        "single-element-window"
+      ]
+    },
+    {
+      "id": "main-shrink",
+      "title": "Record the length before each shrink",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window shrink",
+      "derivationTrace": "Strategy: the left edge moves only while the sum still reaches the target",
+      "inputExample": "11, [1,2,3,4,5]",
+      "description": "The window keeps shrinking while its sum stays at or above the target, so several lengths are compared.",
+      "testCriteria": "The trace records a candidate length before each left move and stops shrinking once the sum drops below target.",
+      "patterns": [
+        "sliding-window",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "main-whole",
+      "title": "The whole array is the only valid run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Whole array",
+      "derivationTrace": "Strategy: the right edge must be able to reach the last index with the left edge still at zero",
+      "inputExample": "15, [1,2,3,4,5]",
+      "description": "The target equals the total sum, so the window has to span every element before any shrink is useful.",
+      "testCriteria": "The solver's answer covers the full length and the trace shows the left edge staying at the start until the end.",
+      "patterns": [
+        "sliding-window",
+        "prefix-sum-boundary"
+      ]
+    }
+  ]
+}

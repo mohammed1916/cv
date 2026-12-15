@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1011",
+  "number": "1011",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on capacity with greedy day check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Heaviest Package",
+    "Single Day",
+    "One Per Day",
+    "Greedy Fill"
+  ],
+  "cases": [
+    {
+      "id": "req-heaviest",
+      "title": "Capacity cannot be below the heaviest package",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Heaviest Package",
+      "derivationTrace": "Requirement: a package cannot be split, so the lower bound of the search is the largest weight",
+      "inputExample": "{\"weights\":[9,1,1,1],\"days\":2}",
+      "description": "One heavy package sets the floor for the capacity even though the other packages are light.",
+      "testCriteria": "The search must never test a capacity smaller than nine.",
+      "patterns": [
+        "binary-search-answer",
+        "lower-bound-max"
+      ]
+    },
+    {
+      "id": "req-one-day",
+      "title": "One day carries everything",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Day",
+      "derivationTrace": "Requirement: with one day the capacity must hold the whole total weight",
+      "inputExample": "{\"weights\":[3,4,5],\"days\":1}",
+      "description": "With one day, the answer is the sum of all weights.",
+      "testCriteria": "The final capacity must equal the total weight and the day check must use one day.",
+      "patterns": [
+        "binary-search-answer",
+        "upper-bound-sum"
+      ]
+    },
+    {
+      "id": "req-one-per-day",
+      "title": "Days equal to packages forces one per day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One Per Day",
+      "derivationTrace": "Requirement: when days equal the package count, each day can carry only one package",
+      "inputExample": "{\"weights\":[5,5,5],\"days\":3}",
+      "description": "Three days and three packages leave no room to combine packages.",
+      "testCriteria": "The answer must be the largest single weight, showing that every day holds exactly one package.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-feasibility"
+      ]
+    },
+    {
+      "id": "str-greedy",
+      "title": "Greedy day filling decides feasibility",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy Fill",
+      "derivationTrace": "Strategy: for a candidate capacity, fill each day in order until the next package would overflow",
+      "inputExample": "{\"weights\":[1,2,3,4,5,6,7,8,9,10],\"days\":5}",
+      "description": "Each candidate capacity is tested by filling days from the front, so the visual must show when a new day starts.",
+      "testCriteria": "The check must start a new day exactly when the next package would exceed the candidate capacity.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-feasibility"
+      ]
+    }
+  ]
+}

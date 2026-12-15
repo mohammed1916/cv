@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2588",
+  "number": "2588",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count equal prefix XORs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Zero",
+    "Duplicates",
+    "Max value"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One zero value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: One zero value",
+      "inputExample": "{\"nums\":[0]}",
+      "description": "The single subarray has XOR zero, so it is beautiful.",
+      "testCriteria": "The count must be one.",
+      "patterns": [
+        "prefix-xor",
+        "counting"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "All zeros make every subarray beautiful",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: All zeros make every subarray beautiful",
+      "inputExample": "{\"nums\":[0,0,0]}",
+      "description": "Every subarray of zeros has XOR zero, so all subarrays count.",
+      "testCriteria": "The count must include every subarray.",
+      "patterns": [
+        "prefix-xor",
+        "counting"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Equal prefix XORs at different positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: Equal prefix XORs at different positions",
+      "inputExample": "{\"nums\":[1,2,1,2]}",
+      "description": "The prefix XOR returns to zero at the end, and the repeated prefix values pair up to form beautiful subarrays.",
+      "testCriteria": "The count must match pairs of equal prefix XOR values, not only zero prefixes.",
+      "patterns": [
+        "prefix-xor",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "strat-max-value",
+      "title": "Values at the top of the range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Max value",
+      "derivationTrace": "Strategy: Values at the top of the range",
+      "inputExample": "{\"nums\":[255,255,7,7,8]}",
+      "description": "Large values and repeated XORs test that the prefix counting stays correct for the largest allowed value.",
+      "testCriteria": "The count must use the full prefix XOR values, including the largest.",
+      "patterns": [
+        "prefix-xor",
+        "hash-count"
+      ]
+    }
+  ]
+}

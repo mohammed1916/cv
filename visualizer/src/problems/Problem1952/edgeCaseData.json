@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1952",
+  "number": "1952",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Divisor scan to square root",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unit",
+    "Prime square",
+    "Near misses"
+  ],
+  "cases": [
+    {
+      "id": "req-unit",
+      "title": "The number one has one divisor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unit",
+      "derivationTrace": "Requirement: a number needs exactly three divisors, and one is the only divisor of one",
+      "inputExample": "1",
+      "description": "One has a single divisor, so it fails.",
+      "testCriteria": "Solver must answer no for the unit.",
+      "patterns": [
+        "divisor-count",
+        "edge-value"
+      ]
+    },
+    {
+      "id": "strat-smallest-square",
+      "title": "Square of the smallest prime",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prime square",
+      "derivationTrace": "Strategy: divisors up to the square root are counted, so the smallest square of a prime is the first success",
+      "inputExample": "4",
+      "description": "Four has divisors one, two and four, which is three.",
+      "testCriteria": "Solver must answer yes.",
+      "patterns": [
+        "sqrt-scan",
+        "divisor-count"
+      ]
+    },
+    {
+      "id": "req-cube-of-prime",
+      "title": "Cube of a prime has four divisors",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Near misses",
+      "derivationTrace": "Requirement: exactly three divisors excludes a cube of a prime",
+      "inputExample": "8",
+      "description": "Eight has divisors one, two, four and eight.",
+      "testCriteria": "Solver must answer no.",
+      "patterns": [
+        "sqrt-scan",
+        "divisor-count"
+      ]
+    },
+    {
+      "id": "req-prime",
+      "title": "Prime has two divisors",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Near misses",
+      "derivationTrace": "Requirement: a prime has only one and itself, so it is not three",
+      "inputExample": "97",
+      "description": "Ninety-seven is prime.",
+      "testCriteria": "Solver must answer no.",
+      "patterns": [
+        "sqrt-scan",
+        "prime-check"
+      ]
+    }
+  ]
+}

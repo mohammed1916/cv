@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2229",
+  "number": "2229",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track seen values with min and max range",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Range",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value is always consecutive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: nums has at least one value, so a lone value must be handled",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "A single distinct value forms an interval of length one, so the answer is true.",
+      "testCriteria": "The solver's answer must be true, and the trace must not compare against an empty range.",
+      "patterns": [
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-repeat-fills-range",
+      "title": "Repeat hides a gap",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: values may repeat, so a count match alone is not enough",
+      "inputExample": "{\"nums\":[1,3,2,3]}",
+      "description": "Four entries are read, but 3 appears twice, so only three distinct values remain even though the spread from 1 to 3 looks complete.",
+      "testCriteria": "The solver must reject the repeated value at the moment it is seen, not after the scan.",
+      "patterns": [
+        "duplicate-detection",
+        "hash-set"
+      ]
+    },
+    {
+      "id": "strat-range-gap",
+      "title": "A gap inside a wide range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range",
+      "derivationTrace": "Strategy: distinct values fill exactly max minus min plus one slots only when there is no gap",
+      "inputExample": "{\"nums\":[4,0,2,1]}",
+      "description": "Four distinct values stretch across five slots, so one slot in the middle stays empty.",
+      "testCriteria": "The trace must show min and max updating as each value is read, and the final range check must fail.",
+      "patterns": [
+        "min-max-range",
+        "hash-set"
+      ]
+    },
+    {
+      "id": "strat-wide-spread",
+      "title": "Wide spread with two values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range",
+      "derivationTrace": "Strategy: the range check uses min and max, not the values in between",
+      "inputExample": "{\"nums\":[0,100]}",
+      "description": "Two distinct values far apart cannot be consecutive, even though no value is repeated.",
+      "testCriteria": "The answer must be false, and the trace should show the range is much larger than the count.",
+      "patterns": [
+        "min-max-range"
+      ]
+    }
+  ]
+}

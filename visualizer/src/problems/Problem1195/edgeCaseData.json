@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1195",
+  "number": "1195",
+  "approaches": [
+    { "id": "main", "name": "Shared turn counter", "isMain": true }
+  ],
+  "tags": ["Single Number", "Divisor Rules", "Turn Order"],
+  "cases": [
+    {
+      "id": "req-single-number",
+      "title": "The smallest run prints one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Number",
+      "derivationTrace": "Requirement: n can be 1, so the turn order must still work when only the first number is printed",
+      "inputExample": "{\"n\":1}",
+      "description": "Only one thread has a turn, so the counter must reach the end without waiting on any other thread.",
+      "testCriteria": "The output is a single entry for 1, with no extra or missing turns.",
+      "patterns": ["turn-counter", "single-worker-edge"]
+    },
+    {
+      "id": "req-divisors",
+      "title": "Each divisor rule chooses its own thread",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisor Rules",
+      "derivationTrace": "Requirement: multiples of 3, 5 and 15 print different words, and 15 must print the combined word rather than fizz or buzz",
+      "inputExample": "{\"n\":15}",
+      "description": "The range covers plain numbers, fizz, buzz and the combined case at 15. The last turn is the combined word.",
+      "testCriteria": "Entries follow the rule for each number from 1 to 15 in order, and entry 15 is the combined word.",
+      "patterns": ["divisor-rule", "ordered-output"]
+    },
+    {
+      "id": "req-plain-numbers",
+      "title": "Non-multiples print their own number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisor Rules",
+      "derivationTrace": "Requirement: a number that has no divisor match is printed as a number and must not be skipped",
+      "inputExample": "{\"n\":7}",
+      "description": "Numbers 1, 2, 4 and 7 have no matching divisor, and the turn must still advance past them.",
+      "testCriteria": "The entries for 1, 2, 4 and 7 are the plain numbers. The turn order must not jump over them.",
+      "patterns": ["divisor-rule", "turn-counter"]
+    },
+    {
+      "id": "strat-full-cycle",
+      "title": "The counter cycles through every thread",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Turn Order",
+      "derivationTrace": "Strategy: four threads share one counter, so each turn must hand off to the thread that owns the next number",
+      "inputExample": "{\"n\":30}",
+      "description": "Thirty turns cover several full rounds of the four printers. A handoff that skips a thread shows up early.",
+      "testCriteria": "The output has thirty entries in order, and entry 30 is the combined word. Every thread is shown taking its turns.",
+      "patterns": ["turn-counter", "round-robin-handoff"]
+    }
+  ]
+}

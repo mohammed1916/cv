@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2582",
+  "number": "2582",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate the bounce",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single step",
+    "Turn at end",
+    "Full cycle",
+    "Large time"
+  ],
+  "cases": [
+    {
+      "id": "req-single-step",
+      "title": "One second moves the pillow one place",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single step",
+      "derivationTrace": "Requirement: One second moves the pillow one place",
+      "inputExample": "{\"n\":2,\"time\":1}",
+      "description": "One second is one move from the start, with no turn yet.",
+      "testCriteria": "The holder after one second must be the next person.",
+      "patterns": [
+        "simulation"
+      ]
+    },
+    {
+      "id": "req-turn-end",
+      "title": "The pillow reverses at the last person",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Turn at end",
+      "derivationTrace": "Requirement: The pillow reverses at the last person",
+      "inputExample": "{\"n\":4,\"time\":3}",
+      "description": "The pillow reaches the far end exactly at the final second, so the turn must be applied at the boundary.",
+      "testCriteria": "The holder must be the last person, and the direction must not flip early.",
+      "patterns": [
+        "simulation",
+        "boundary-turn"
+      ]
+    },
+    {
+      "id": "strat-full-cycle",
+      "title": "Time that completes a full bounce",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full cycle",
+      "derivationTrace": "Strategy: Time that completes a full bounce",
+      "inputExample": "{\"n\":4,\"time\":6}",
+      "description": "A full round trip takes a fixed number of seconds, so the pillow returns to the start.",
+      "testCriteria": "The holder must return to the first person after the full cycle.",
+      "patterns": [
+        "simulation",
+        "period-fold"
+      ]
+    },
+    {
+      "id": "strat-large-time",
+      "title": "Large time with many bounces",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large time",
+      "derivationTrace": "Strategy: Large time with many bounces",
+      "inputExample": "{\"n\":1000,\"time\":1000}",
+      "description": "Time far beyond n forces many bounces, which tests that the direction keeps alternating.",
+      "testCriteria": "The result must follow the alternating direction through the whole run.",
+      "patterns": [
+        "simulation",
+        "period-fold"
+      ]
+    }
+  ]
+}

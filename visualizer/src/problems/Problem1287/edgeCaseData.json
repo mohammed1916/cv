@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1287",
+  "number": "1287",
+  "approaches": [
+    { "id": "main", "name": "Check quarter-length candidate positions", "isMain": true }
+  ],
+  "tags": ["Quarter", "Short array", "Candidate positions"],
+  "cases": [
+    {
+      "id": "req-quarter-run",
+      "title": "A run longer than a quarter wins",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Quarter",
+      "derivationTrace": "Requirement: the value must occur more than a quarter of the length, so an eight-element array needs three copies",
+      "inputExample": "[1,1,2,2,2,2,3,3]",
+      "description": "The value two occurs four times in an eight-element array, which is more than a quarter.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["sorted-run", "quarter-threshold"]
+    },
+    {
+      "id": "req-single-element",
+      "title": "A single element is its own majority",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short array",
+      "derivationTrace": "Requirement: one element occupies all of the array, which is more than a quarter",
+      "inputExample": "[7]",
+      "description": "The only value is always the answer when the array has one element.",
+      "testCriteria": "The answer is 7.",
+      "patterns": ["sorted-run", "base-case"]
+    },
+    {
+      "id": "strat-candidate-positions",
+      "title": "Only a few positions can hold the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Candidate positions",
+      "derivationTrace": "Strategy: a value filling more than a quarter must cover one of the quarter-step positions, so only those are checked",
+      "inputExample": "[1,2,3,3,3,4,5,6,7,8]",
+      "description": "The value three covers index two, which is one of the candidate positions, and its run length is three.",
+      "testCriteria": "The answer is 3.",
+      "patterns": ["candidate-positions", "quarter-threshold"]
+    }
+  ]
+}

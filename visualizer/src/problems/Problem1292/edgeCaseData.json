@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1292",
+  "number": "1292",
+  "approaches": [
+    { "id": "main", "name": "Prefix sums and side search", "isMain": true }
+  ],
+  "tags": ["Single cell", "Non-square matrix", "Zero sums", "Threshold equality"],
+  "cases": [
+    {
+      "id": "req-single-cell-over",
+      "title": "The only cell already exceeds the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a one-cell matrix may still have a value above the threshold, so no square fits",
+      "inputExample": "{\"mat\":[[9]],\"threshold\":3}",
+      "description": "The best side stays at zero when even the smallest square is too heavy.",
+      "testCriteria": "The side-1 test fails at the only corner, and the best side remains zero.",
+      "patterns": ["prefix-sum", "square-side-search", "threshold-check"]
+    },
+    {
+      "id": "req-rectangular",
+      "title": "A wide matrix limits the side by its short edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Non-square matrix",
+      "derivationTrace": "Requirement: the matrix may have more columns than rows, so a square cannot be larger than the row count",
+      "inputExample": "{\"mat\":[[1,2,3,4],[5,6,7,8]],\"threshold\":10}",
+      "description": "Only two rows exist, so no square can have a side longer than two, however small the values are.",
+      "testCriteria": "Corners in the first row never try a side longer than one, and the search never reads outside the matrix.",
+      "patterns": ["prefix-sum", "bounds-limit"]
+    },
+    {
+      "id": "strat-zero-sums",
+      "title": "Zero squares grow until a non-zero cell blocks them",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero sums",
+      "derivationTrace": "Strategy: the search grows a side while the sum stays within the threshold, so zero-valued cells let it keep growing",
+      "inputExample": "{\"mat\":[[0,0],[0,7]],\"threshold\":0}",
+      "description": "The top-left block sums to zero, but the square that includes the 7 does not fit under a threshold of zero.",
+      "testCriteria": "The side grows to the largest zero-sum square and the square containing the non-zero cell fails its test.",
+      "patterns": ["prefix-sum", "square-side-search", "zero-values"]
+    },
+    {
+      "id": "strat-exact-threshold",
+      "title": "A square whose sum equals the threshold is accepted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold equality",
+      "derivationTrace": "Strategy: the test uses greater-than to fail, so equality must still count as a fit",
+      "inputExample": "{\"mat\":[[2,2],[2,2]],\"threshold\":8}",
+      "description": "The whole matrix sums to exactly the threshold. Treating equality as a failure would lose the answer.",
+      "testCriteria": "The side-2 square at the bottom-right corner passes its test and the best side becomes 2.",
+      "patterns": ["prefix-sum", "threshold-check", "boundary-equality"]
+    }
+  ]
+}

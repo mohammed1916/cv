@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem999",
+  "number": "999",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Ray casting in four directions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Edge",
+    "Blocked",
+    "First Piece",
+    "No Pawn"
+  ],
+  "cases": [
+    {
+      "id": "req-no-pawn",
+      "title": "Rook with no black pawn in reach",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Pawn",
+      "derivationTrace": "Requirement: a board can contain no black pawn, so the count must be zero",
+      "inputExample": "{\"board\":[\"........\",\"........\",\"........\",\"...R....\",\"........\",\"........\",\"........\",\"........\"]}",
+      "description": "Four rays cross empty squares until they leave the board, so nothing is captured.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "ray-scan",
+        "board-bounds"
+      ]
+    },
+    {
+      "id": "req-corner-rook",
+      "title": "Rook in a corner with pawns on both edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge",
+      "derivationTrace": "Requirement: the rook can stand on the edge, so some rays stop at the board boundary",
+      "inputExample": "{\"board\":[\"R....p..\",\"........\",\"........\",\"........\",\"........\",\"........\",\"p.......\",\"........\"]}",
+      "description": "Two rays end on pawns and two rays hit the board edge, so the count depends on which rays stop first.",
+      "testCriteria": "The answer must be 2.",
+      "patterns": [
+        "ray-scan",
+        "board-bounds"
+      ]
+    },
+    {
+      "id": "strat-bishop-blocks",
+      "title": "A bishop blocks a pawn",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocked",
+      "derivationTrace": "Strategy: the first piece in each direction is the only one that can be captured, so a bishop on the ray hides the pawn behind it",
+      "inputExample": "{\"board\":[\"........\",\"........\",\"........\",\"...RBp..\",\"........\",\"........\",\"...p....\",\"........\"]}",
+      "description": "The rightward ray meets the bishop first, so the pawn behind it is hidden. The downward ray reaches a pawn with nothing in between.",
+      "testCriteria": "The answer must be 1, counting only the pawn below the rook.",
+      "patterns": [
+        "ray-scan",
+        "first-piece"
+      ]
+    },
+    {
+      "id": "strat-first-piece",
+      "title": "Only the first pawn on a ray counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First Piece",
+      "derivationTrace": "Strategy: each ray stops at its first piece, so a second pawn on the same line is never counted",
+      "inputExample": "{\"board\":[\"........\",\"........\",\"........\",\"...Rp.p.\",\"........\",\"........\",\"........\",\"........\"]}",
+      "description": "Two pawns sit on the same rightward ray, but the rook can capture only the nearer one.",
+      "testCriteria": "The answer must be 1, not 2.",
+      "patterns": [
+        "ray-scan",
+        "first-piece"
+      ]
+    }
+  ]
+}

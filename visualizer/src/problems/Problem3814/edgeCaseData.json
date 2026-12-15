@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3814",
+  "number": "3814",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by cost and pair each machine with the best affordable prefix",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single machine",
+    "Budget boundary",
+    "Ties",
+    "Pair partner"
+  ],
+  "cases": [
+    {
+      "id": "req-single-under",
+      "title": "One machine alone within budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single machine",
+      "derivationTrace": "Requirement: a machine may run alone if its cost is below budget",
+      "inputExample": "{\"costs\":[4],\"capacity\":[9],\"budget\":5}",
+      "description": "The only machine is cheaper than the budget.",
+      "testCriteria": "Its capacity must be the answer with no partner involved.",
+      "patterns": [
+        "single-item"
+      ]
+    },
+    {
+      "id": "req-strict-budget",
+      "title": "Pair exactly at budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget boundary",
+      "derivationTrace": "Requirement: the pair total must be strictly below budget",
+      "inputExample": "{\"costs\":[3,4],\"capacity\":[10,20],\"budget\":7}",
+      "description": "Two machines together cost exactly the budget, so pairing is not allowed.",
+      "testCriteria": "The pair must be rejected and the answer must come from a single machine.",
+      "patterns": [
+        "strict-inequality"
+      ]
+    },
+    {
+      "id": "strategy-partner-prefix",
+      "title": "Best partner is a prefix maximum, not the cheapest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair partner",
+      "derivationTrace": "Strategy: for each machine, the best earlier partner is the prefix maximum up to the last affordable index",
+      "inputExample": "{\"costs\":[1,5,6],\"capacity\":[1,50,7],\"budget\":8}",
+      "description": "Several cheap partners are affordable, and their capacities differ widely.",
+      "testCriteria": "The solver must pick the best capacity among all affordable earlier partners, not just the nearest one.",
+      "patterns": [
+        "prefix-max",
+        "two-pointer-bound"
+      ]
+    },
+    {
+      "id": "strategy-equal-costs",
+      "title": "Equal costs still form a valid pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the stable sort keeps equal-cost machines distinct",
+      "inputExample": "{\"costs\":[2,2],\"capacity\":[5,6],\"budget\":5}",
+      "description": "Two machines share a cost and together stay under budget.",
+      "testCriteria": "Both machines must be usable as a pair even though their costs tie.",
+      "patterns": [
+        "stable-sort"
+      ]
+    }
+  ]
+}

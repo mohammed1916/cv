@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem851",
+  "number": "851",
+  "approaches": [
+    { "id": "main", "name": "Memoized depth-first search over richer people", "isMain": true }
+  ],
+  "tags": ["Isolated", "Chains", "Shared ancestors"],
+  "cases": [
+    {
+      "id": "req-no-relations",
+      "title": "Nobody has a richer person",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated",
+      "derivationTrace": "Requirement: the richer list may be empty, and then each person is the quietest of only themselves",
+      "inputExample": "{\"richer\":[],\"quiet\":[3,1,2]}",
+      "description": "There are no comparisons to make, so every person's answer is themselves.",
+      "testCriteria": "The answer is [0,1,2].",
+      "patterns": ["graph-dfs", "memoization"]
+    },
+    {
+      "id": "req-chain",
+      "title": "A chain of richer people",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chains",
+      "derivationTrace": "Requirement: a person's answer may come from several steps up a chain of richer people",
+      "inputExample": "{\"richer\":[[2,1],[1,0]],\"quiet\":[9,4,7]}",
+      "description": "Person 2 is richer than person 1, who is richer than person 0. Person 1 is quieter than person 0, and person 1 is also quieter than person 2, so the quietest name must travel up the chain.",
+      "testCriteria": "The answer is [1,1,2]: persons 0 and 1 both resolve to person 1, and person 2 stays with itself.",
+      "patterns": ["graph-dfs", "memoization"]
+    },
+    {
+      "id": "strat-shared-ancestor",
+      "title": "Two paths reach the same richer person",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared ancestors",
+      "derivationTrace": "Strategy: memoising ans[x] means a person reached through two routes is computed only once",
+      "inputExample": "{\"richer\":[[3,1],[3,2],[1,0],[2,0]],\"quiet\":[5,2,1,0]}",
+      "description": "Person 0 is reachable through both person 1 and person 2, and both routes lead to person 3. The cached answer must be reused rather than recomputed incorrectly.",
+      "testCriteria": "Each answer is the quietest person among all people reachable by richer links, and repeated calls return the cached value.",
+      "patterns": ["graph-dfs", "memoization"]
+    }
+  ]
+}

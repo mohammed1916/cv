@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem698",
+  "number": "698",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking with bucket filling",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Divisibility",
+    "Oversized value",
+    "Equal buckets",
+    "Duplicate values"
+  ],
+  "cases": [
+    {
+      "id": "req-indivisible",
+      "title": "Total does not split evenly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisibility",
+      "derivationTrace": "Requirement: equal bucket sums need the total to divide by k",
+      "inputExample": "{\"nums\":[3,5,7],\"k\":2}",
+      "description": "The total is 15, which cannot be split into two equal integer sums.",
+      "testCriteria": "The answer must be false, with no search needed.",
+      "patterns": [
+        "divisibility-check",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-big",
+      "title": "One number exceeds the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Oversized value",
+      "derivationTrace": "Requirement: no bucket can hold a number larger than the target sum",
+      "inputExample": "{\"nums\":[10,1,1,1,1],\"k\":2}",
+      "description": "The target is 7, so the 10 cannot fit anywhere.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "target-bound",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "strat-split",
+      "title": "Backtracking finds a valid split",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal buckets",
+      "derivationTrace": "Strategy: placing large numbers first lets the search backtrack cheaply",
+      "inputExample": "{\"nums\":[4,3,2,3,5,2,1],\"k\":4}",
+      "description": "The total is 20 and each bucket must reach 5, so several placements must be tried.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "backtracking",
+        "bucket-fill"
+      ]
+    },
+    {
+      "id": "strat-dupes",
+      "title": "Equal values must not repeat a failed bucket",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate values",
+      "derivationTrace": "Strategy: skipping a bucket whose sum equals an earlier one avoids repeated work",
+      "inputExample": "{\"nums\":[2,2,2,2,2,2,2,2],\"k\":4}",
+      "description": "All buckets are interchangeable here, so the search must avoid trying the same placement again.",
+      "testCriteria": "The answer must be true, with the duplicate-bucket skip keeping the search small.",
+      "patterns": [
+        "backtracking",
+        "equal-sum-prune"
+      ]
+    },
+    {
+      "id": "req-k1",
+      "title": "k equal to one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisibility",
+      "derivationTrace": "Requirement: one bucket holds everything",
+      "inputExample": "{\"nums\":[6,2,9],\"k\":1}",
+      "description": "Only one bucket exists, so the whole list must be that bucket.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "backtracking"
+      ]
+    }
+  ]
+}

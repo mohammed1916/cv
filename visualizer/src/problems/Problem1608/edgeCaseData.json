@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1608",
+  "number": "1608",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and test each candidate count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero value",
+    "Duplicates",
+    "Exact match",
+    "No solution"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-included",
+      "title": "Zero is one of the values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero value",
+      "derivationTrace": "Requirement: zero values count toward the total but cannot satisfy a positive threshold",
+      "inputExample": "[0,1]",
+      "description": "Zero is present but the only candidate that can be tested is the count of values at least 1, which has exactly one element.",
+      "testCriteria": "The result must match the single candidate that meets the rule, and zero must not be returned.",
+      "patterns": [
+        "sort-and-test",
+        "threshold-count"
+      ]
+    },
+    {
+      "id": "strat-duplicate-values",
+      "title": "Repeated values change the count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: counting with repeated values must include every copy, not just distinct values",
+      "inputExample": "[3,3,3,3]",
+      "description": "Four equal values all meet a threshold up to three, so the count must include all copies.",
+      "testCriteria": "The candidate test must count each copy separately.",
+      "patterns": [
+        "sort-and-test",
+        "threshold-count"
+      ]
+    },
+    {
+      "id": "strat-exact-hit",
+      "title": "Count equals the candidate exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact match",
+      "derivationTrace": "Strategy: a candidate is valid only when the count equals the candidate itself, not when it is merely at least that count",
+      "inputExample": "[3,5]",
+      "description": "For candidate two, both values are at least two, so the count matches exactly.",
+      "testCriteria": "The solver must return the value that matches exactly, not a larger one.",
+      "patterns": [
+        "sort-and-test",
+        "threshold-count"
+      ]
+    },
+    {
+      "id": "strat-no-match",
+      "title": "No candidate satisfies the rule",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No solution",
+      "derivationTrace": "Strategy: if no candidate matches, the search must end with the no-solution result",
+      "inputExample": "[0,0,0]",
+      "description": "Each candidate fails because the counts never line up with the candidate value.",
+      "testCriteria": "The solver must report no valid candidate.",
+      "patterns": [
+        "sort-and-test",
+        "threshold-count"
+      ]
+    }
+  ]
+}

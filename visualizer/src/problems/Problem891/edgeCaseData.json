@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem891",
+  "number": "891",
+  "approaches": [
+    { "id": "main", "name": "Sort and powers of two", "isMain": true }
+  ],
+  "tags": ["Single", "Duplicates", "Order", "Magnitude"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value has width zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the array may have one element, and its only subsequence has max minus min equal to zero",
+      "inputExample": "[7]",
+      "description": "A single value has no spread, so the sum of widths must be zero.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": ["subsequence-width", "boundary-min-max"]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Equal values contribute nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: repeated values may appear, and any subsequence of equal values has width zero",
+      "inputExample": "[4,4,4,4]",
+      "description": "Every subsequence of identical values has max equal to min, so the total must be zero even though many subsequences exist.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": ["subsequence-width", "sort-first"]
+    },
+    {
+      "id": "strat-unsorted-order",
+      "title": "Input order must not change the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the approach sorts first, so the result must match the sorted version of the same values",
+      "inputExample": "[5,1,3,2]",
+      "description": "The values are unsorted. Sorting gives each value its rank, and each rank's role as a maximum or minimum depends on that rank, not on the input position.",
+      "testCriteria": "The answer must equal the answer for [1,2,3,5] computed by algorithm.js, and it must be the same for any shuffle of these values.",
+      "patterns": ["sort-first", "powers-of-two"]
+    },
+    {
+      "id": "req-large-values",
+      "title": "Large powers need the modulus",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Magnitude",
+      "derivationTrace": "Requirement: values reach 100,000 and up to 200 elements, so the count of subsequences is huge",
+      "inputExample": "[1,100000,50000,99999,2]",
+      "description": "The number of subsets grows as a power of two, so the total can be very large and must be reduced by the modulus used in algorithm.js.",
+      "testCriteria": "The answer must be reduced modulo 1000000007 exactly as algorithm.js does, not as a raw integer total.",
+      "patterns": ["modular-arithmetic", "powers-of-two"]
+    }
+  ]
+}

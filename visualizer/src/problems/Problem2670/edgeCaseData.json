@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2670",
+  "number": "2670",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix and suffix distinct counts, then subtract",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Duplicates",
+    "Distinct"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: length can be 1, so the prefix and suffix sets are each one side empty",
+      "inputExample": "[7]",
+      "description": "With one element, one side of the split is empty and the difference uses an empty set.",
+      "testCriteria": "The visualization shows the empty side and how it contributes zero distinct values.",
+      "patterns": [
+        "prefix-suffix-sets",
+        "boundary-empty"
+      ]
+    },
+    {
+      "id": "strat-prefix-grow",
+      "title": "All values equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the prefix distinct count must stop growing when a repeat appears",
+      "inputExample": "[4,4,4,4]",
+      "description": "A repeated value keeps both distinct counts flat, so the difference changes only at the ends.",
+      "testCriteria": "The visualization shows the prefix distinct count staying at one while the suffix shrinks.",
+      "patterns": [
+        "prefix-suffix-sets",
+        "set-distinct"
+      ]
+    },
+    {
+      "id": "strat-suffix-shrink",
+      "title": "Strictly increasing values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct",
+      "derivationTrace": "Strategy: every new prefix value is new, so the prefix count rises by one each step",
+      "inputExample": "[1,2,3,4,5]",
+      "description": "Each prefix adds a new distinct value while each suffix loses one, so the difference grows on both sides.",
+      "testCriteria": "The visualization shows both counts moving in opposite directions across the index.",
+      "patterns": [
+        "prefix-suffix-sets",
+        "set-distinct"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2673",
+  "number": "2673",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bottom-up raise of the cheaper child subtree",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Imbalance",
+    "Zero",
+    "Depth"
+  ],
+  "cases": [
+    {
+      "id": "strat-branch-cost",
+      "title": "One branch much costlier than the other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Imbalance",
+      "derivationTrace": "Strategy: the cheaper child subtree absorbs the difference at its parent",
+      "inputExample": "{\"n\":3,\"cost\":[1,9,2]}",
+      "description": "The two leaves differ, so the cheaper one must be raised to match the costlier one.",
+      "testCriteria": "The visualization shows the increment placed on the cheaper leaf.",
+      "patterns": [
+        "bottom-up-raise",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "All costs already equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: when every path already matches, no increment is needed",
+      "inputExample": "{\"n\":7,\"cost\":[3,3,3,3,3,3,3]}",
+      "description": "The answer should be a no-op when nothing needs raising.",
+      "testCriteria": "The visualization shows no increment being applied anywhere.",
+      "patterns": [
+        "bottom-up-raise",
+        "noop-guard"
+      ]
+    },
+    {
+      "id": "req-deep",
+      "title": "Deepest level differs from the rest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Depth",
+      "derivationTrace": "Requirement: a difference at a leaf propagates upward through each ancestor",
+      "inputExample": "{\"n\":7,\"cost\":[1,1,1,1,1,1,9]}",
+      "description": "Raising at the leaf level affects every ancestor path that includes it.",
+      "testCriteria": "The visualization shows the adjustment moving up a level at a time.",
+      "patterns": [
+        "bottom-up-raise",
+        "tree-levels"
+      ]
+    }
+  ]
+}

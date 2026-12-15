@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1937",
+  "number": "1937",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left and right sweep per row",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single row",
+    "Zero values",
+    "Tradeoff"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "A single row has no movement cost",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: with one row there are no transitions, so the best cell is the maximum",
+      "inputExample": "[[7]]",
+      "description": "No horizontal movement is paid.",
+      "testCriteria": "The total is the single cell's value.",
+      "patterns": [
+        "row-max"
+      ]
+    },
+    {
+      "id": "str-tradeoff",
+      "title": "Far cell with a big value versus a near cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tradeoff",
+      "derivationTrace": "Strategy: the sweeps must weigh the distance cost against the value gained",
+      "inputExample": "[[100000,0,0],[0,0,100000]]",
+      "description": "Going far for a large value can be worth the cost, or not, depending on the distance.",
+      "testCriteria": "The best total is the maximum over both options after the cost is subtracted.",
+      "patterns": [
+        "left-right-sweep",
+        "distance-cost"
+      ]
+    },
+    {
+      "id": "str-zeros",
+      "title": "All zero values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero values",
+      "derivationTrace": "Strategy: with zero values, the best total is zero and the sweeps must not invent gains",
+      "inputExample": "[[0,0],[0,0],[0,0]]",
+      "description": "An all-zero grid checks that the cost never becomes a bonus.",
+      "testCriteria": "The result is zero.",
+      "patterns": [
+        "left-right-sweep",
+        "zero-baseline"
+      ]
+    }
+  ]
+}

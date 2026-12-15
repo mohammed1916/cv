@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem384",
+  "number": "384",
+  "approaches": [
+    { "id": "main", "name": "Fisher-Yates from the end", "isMain": true }
+  ],
+  "tags": ["Empty", "Single Element", "Order Restore", "Random Draw"],
+  "cases": [
+    {
+      "id": "req-empty-array",
+      "title": "An empty array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Labelled boundary case outside the stated 1 to 50 range, kept so the visual can show it",
+      "inputExample": "[]",
+      "description": "There is nothing to swap, so the shuffle and reset both return an empty array.",
+      "testCriteria": "Shuffle returns an empty array and reset returns an empty array without an error.",
+      "patterns": ["fisher-yates", "empty-input-boundary"]
+    },
+    {
+      "id": "req-single-element",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: the array can have length 1, where the only permutation is itself",
+      "inputExample": "[9]",
+      "description": "The loop has no index to swap with, so the single value must come back unchanged.",
+      "testCriteria": "Every shuffle returns the single value.",
+      "patterns": ["fisher-yates", "single-candidate"]
+    },
+    {
+      "id": "req-restore-after-shuffle",
+      "title": "Reset after several shuffles",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order Restore",
+      "derivationTrace": "Requirement: reset must return the original order no matter how many shuffles happened before",
+      "inputExample": "[3,-1,8]",
+      "description": "Shuffling must not overwrite the stored original, so a copy is needed for reset.",
+      "testCriteria": "After one or more shuffles, reset returns the exact input order.",
+      "patterns": ["fisher-yates", "keep-original-copy"]
+    },
+    {
+      "id": "strat-draw-includes-current",
+      "title": "The draw can keep the current element",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Random Draw",
+      "derivationTrace": "Strategy: j is drawn from 0 through i inclusive, so a swap with itself must be allowed",
+      "inputExample": "[1,2,3,4,5]",
+      "description": "Each step may leave the element where it is. If that draw were excluded, some orderings would be impossible.",
+      "testCriteria": "The random index range includes i itself, and a draw equal to i leaves that element in place.",
+      "patterns": ["fisher-yates", "uniform-permutation"]
+    }
+  ]
+}

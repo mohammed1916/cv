@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2781",
+  "number": "2781",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with forbidden endpoints",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Letter",
+    "Overlapping Forbidden",
+    "Repeated Letters"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single letter word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Single letter word",
+      "inputExample": "{\"word\":\"a\",\"forbidden\":[\"b\"]}",
+      "description": "The only substring is the letter itself, and it is not forbidden.",
+      "testCriteria": "The solver must return length one.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "Overlapping forbidden matches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlapping Forbidden",
+      "derivationTrace": "Overlapping forbidden matches",
+      "inputExample": "{\"word\":\"abacaba\",\"forbidden\":[\"aba\",\"cab\"]}",
+      "description": "Forbidden strings overlap, so the left edge must move past the latest start that ends at the current letter.",
+      "testCriteria": "The window must move to the furthest valid start among all forbidden matches ending here.",
+      "patterns": [
+        "sliding-window",
+        "window-boundary"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Repeated letters with a short forbidden string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Letters",
+      "derivationTrace": "Repeated letters with a short forbidden string",
+      "inputExample": "{\"word\":\"aaaa\",\"forbidden\":[\"aa\"]}",
+      "description": "Every adjacent pair is forbidden, so the window is always at most one letter.",
+      "testCriteria": "The trace must keep the window at length one throughout.",
+      "patterns": [
+        "sliding-window",
+        "window-boundary"
+      ]
+    }
+  ]
+}

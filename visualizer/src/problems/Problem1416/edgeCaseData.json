@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1416",
+  "number": "1416",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix-length table over split points",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leading zero",
+    "Over k",
+    "Single digit",
+    "Prefix table"
+  ],
+  "cases": [
+    {
+      "id": "req-leading-zero",
+      "title": "A zero cannot start a piece",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading zero",
+      "derivationTrace": "Requirement: numbers have no leading zeros, so a piece starting with zero is invalid",
+      "inputExample": "{\"s\": \"1020\", \"k\": 30}",
+      "description": "Original: zero digits must attach to a preceding nonzero digit.",
+      "testCriteria": "The count must include only splits where every piece starts with a nonzero digit.",
+      "patterns": [
+        "digit-split",
+        "edge-leading-zero"
+      ]
+    },
+    {
+      "id": "req-over-k",
+      "title": "Pieces must not exceed the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Over k",
+      "derivationTrace": "Requirement: each number must be at most k",
+      "inputExample": "{\"s\": \"1234\", \"k\": 10}",
+      "description": "Original: a long piece can be valid only if its value stays within the bound.",
+      "testCriteria": "Splits whose piece exceeds ten must be excluded.",
+      "patterns": [
+        "digit-split",
+        "value-bound"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One digit string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: a single digit is one piece when it fits",
+      "inputExample": "{\"s\": \"9\", \"k\": 9}",
+      "description": "Original: the smallest string still needs to respect the bound.",
+      "testCriteria": "The count must be one.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-prefix-table",
+      "title": "Table over prefix length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix table",
+      "derivationTrace": "Strategy: count ways to split each prefix, using the last piece length",
+      "inputExample": "{\"s\": \"1317\", \"k\": 2000}",
+      "description": "Original: each prefix length depends on earlier lengths that end at a valid split.",
+      "testCriteria": "The table must reproduce the total count and reduce it modulo the fixed prime.",
+      "patterns": [
+        "dp-prefix-table",
+        "digit-split"
+      ]
+    }
+  ]
+}

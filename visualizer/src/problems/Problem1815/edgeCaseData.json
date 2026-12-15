@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1815",
+  "number": "1815",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Memoised bitmask search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Batch of one",
+    "Multiples",
+    "Residues",
+    "Repeated residue"
+  ],
+  "cases": [
+    {
+      "id": "req-batch-of-one",
+      "title": "Batch of one makes every group happy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Batch of one",
+      "derivationTrace": "Requirement: a batch holds one donut, so every group starts fresh",
+      "inputExample": "{\"batchSize\":1,\"groups\":[2,3,4]}",
+      "description": "With a batch size of one, each group always begins a new batch.",
+      "testCriteria": "Every group must count as happy.",
+      "patterns": [
+        "remainder-classes",
+        "trivial-batch"
+      ]
+    },
+    {
+      "id": "req-multiples",
+      "title": "Groups that are multiples of the batch size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Multiples",
+      "derivationTrace": "Requirement: a group whose size divides by the batch size is always happy",
+      "inputExample": "{\"batchSize\":3,\"groups\":[3,6,9]}",
+      "description": "Every group has remainder zero, so none of them depends on order.",
+      "testCriteria": "The solver must count these groups without searching for other arrangements.",
+      "patterns": [
+        "remainder-classes",
+        "always-happy"
+      ]
+    },
+    {
+      "id": "strat-residue-chain",
+      "title": "Residues must chain to a multiple",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Residues",
+      "derivationTrace": "Strategy: the memoised search tracks the donuts left in the current batch, so order of residues changes the result",
+      "inputExample": "{\"batchSize\":4,\"groups\":[1,3,2,2,2,6]}",
+      "description": "Several residues must be combined so their running sum returns to a batch boundary.",
+      "testCriteria": "The memoised state must reach the best total, and the answer must not depend on the input order of groups.",
+      "patterns": [
+        "memoized-state-search",
+        "remainder-classes"
+      ]
+    },
+    {
+      "id": "strat-repeated-residue",
+      "title": "Same residue repeated",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated residue",
+      "derivationTrace": "Strategy: counts per residue (not identities) make the state small when one residue repeats",
+      "inputExample": "{\"batchSize\":3,\"groups\":[4,4,4,4]}",
+      "description": "All groups share one non-zero remainder, so only one residue count changes.",
+      "testCriteria": "The search must respect the count of that residue and must not give more happy groups than the batches can allow.",
+      "patterns": [
+        "memoized-state-search",
+        "residue-counts"
+      ]
+    }
+  ]
+}

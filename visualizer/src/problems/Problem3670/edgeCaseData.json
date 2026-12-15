@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3670",
+  "number": "3670",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairwise disjoint-bit product scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Disjoint Bits",
+    "Shared Bits",
+    "Bounds",
+    "Duplicates",
+    "Minimum Length"
+  ],
+  "cases": [
+    {
+      "id": "req-disjoint-pair",
+      "title": "A pair with no shared bit exists among mixed values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint Bits",
+      "derivationTrace": "Requirement: two values must share no set bit before their product counts",
+      "inputExample": "[6,3,8,1]",
+      "description": "Several values overlap in bits, but some distinct pairs do not, so the scan must compare every pair and keep only the disjoint ones.",
+      "testCriteria": "The trace marks which pairs are bit-disjoint and reports the largest product among them.",
+      "patterns": [
+        "bit-mask-disjoint",
+        "pairwise-scan"
+      ]
+    },
+    {
+      "id": "str-main-no-pair",
+      "title": "No disjoint pair exists",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Bits",
+      "derivationTrace": "Strategy: when every pair shares a bit, the scan must report the no-pair outcome rather than a product",
+      "inputExample": "[7,7,7]",
+      "description": "Identical values always share bits, so the answer path for \"no valid pair\" is exercised.",
+      "testCriteria": "The trace shows no pair accepted and the solver reports its no-pair result.",
+      "patterns": [
+        "no-valid-pair"
+      ]
+    },
+    {
+      "id": "req-value-bounds",
+      "title": "Maximum-size values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: values reach the upper limit, so the product is large",
+      "inputExample": "[1000000,1]",
+      "description": "Large values test that the displayed product and bit comparisons stay correct at the top of the range.",
+      "testCriteria": "The trace uses the full value and reports a product consistent with the chosen pair.",
+      "patterns": [
+        "max-value-bounds"
+      ]
+    },
+    {
+      "id": "str-main-duplicates",
+      "title": "Duplicate values in the list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: equal values are distinct indices, so they can pair only if their bits do not overlap",
+      "inputExample": "[5,2,2,4]",
+      "description": "Two copies of 2 share a bit, so they must not pair with each other, while 5 and 2 can.",
+      "testCriteria": "The trace rejects the duplicate-2 pair and considers the distinct-value pairs.",
+      "patterns": [
+        "duplicate-values"
+      ]
+    },
+    {
+      "id": "req-min-length",
+      "title": "Smallest legal list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Length",
+      "derivationTrace": "Requirement: exactly two values, so there is only one pair to test",
+      "inputExample": "[1,2]",
+      "description": "With two values the only pair is the whole list, and the disjoint check decides the answer alone.",
+      "testCriteria": "The trace shows one comparison and the solver result for that single pair.",
+      "patterns": [
+        "minimum-length"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3932",
+  "number": "3932",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate integer roots up to the bound",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exponent One",
+    "Zero Start",
+    "Empty Range"
+  ],
+  "cases": [
+    {
+      "id": "req-k1",
+      "title": "Exponent one counts every integer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exponent One",
+      "derivationTrace": "Requirement: k=1 makes every integer in range an exact k-th power",
+      "inputExample": "{\"l\":3,\"r\":8,\"k\":1}",
+      "description": "With k=1 the root is the value itself, so the shortcut must return the full range size.",
+      "testCriteria": "The count must equal the number of integers in the range.",
+      "patterns": [
+        "boundary-k"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero is a valid base",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Start",
+      "derivationTrace": "Requirement: l can be 0, and 0 raised to k is 0",
+      "inputExample": "{\"l\":0,\"r\":0,\"k\":5}",
+      "description": "The base 0 is in range for every k, so the enumeration must start at 0 and not skip it.",
+      "testCriteria": "The solver must count 0 exactly once when the range includes it.",
+      "patterns": [
+        "zero-boundary"
+      ]
+    },
+    {
+      "id": "str-enum",
+      "title": "Stop before the power passes r",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty Range",
+      "derivationTrace": "Strategy: the enumeration stops once x to the power k exceeds r",
+      "inputExample": "{\"l\":16,\"r\":81,\"k\":4}",
+      "description": "The loop must stop at the first base whose power passes r, leaving no unchecked candidates.",
+      "testCriteria": "The count must include both endpoints where a perfect k-th power lands exactly on them.",
+      "patterns": [
+        "bounded-enumeration"
+      ]
+    }
+  ]
+}

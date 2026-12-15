@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2278",
+  "number": "2278",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count and divide",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero matches",
+    "Full string",
+    "Rounding"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "The letter does not appear",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero matches",
+      "derivationTrace": "Requirement: the letter can be absent from s",
+      "inputExample": "{\"letter\":\"z\",\"s\":\"abc\"}",
+      "description": "The count is zero, so the percentage is zero.",
+      "testCriteria": "The result is 0.",
+      "patterns": [
+        "count-then-divide"
+      ]
+    },
+    {
+      "id": "req-all-match",
+      "title": "Every character matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full string",
+      "derivationTrace": "Requirement: s can consist only of the letter",
+      "inputExample": "{\"letter\":\"a\",\"s\":\"aaa\"}",
+      "description": "The percentage reaches its maximum.",
+      "testCriteria": "The result is 100.",
+      "patterns": [
+        "count-then-divide"
+      ]
+    },
+    {
+      "id": "strat-round-down",
+      "title": "Floor, not rounding to nearest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: compute count times 100 divided by length, using floor",
+      "inputExample": "{\"letter\":\"q\",\"s\":\"qwe\"}",
+      "description": "One third should round down, not up, so the integer division matters.",
+      "testCriteria": "The result is the floored value.",
+      "patterns": [
+        "count-then-divide",
+        "integer-division"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem469",
+  "number": "469",
+  "approaches": [
+    { "id": "main", "name": "Sign of consecutive turns", "isMain": true }
+  ],
+  "tags": ["Collinear", "Sign", "Reflex vertex", "Input"],
+  "cases": [
+    {
+      "id": "req-collinear",
+      "title": "Collinear vertices add no turn",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Collinear",
+      "derivationTrace": "Requirement: a boundary may run straight through extra vertices, so some turns are zero",
+      "inputExample": "[[0,0],[2,0],[4,0],[4,3],[0,3]]",
+      "description": "A vertex in the middle of a straight edge produces a zero cross product. It does not describe a bend, so it must not decide the answer.",
+      "testCriteria": "The zero turn is skipped and the rectangle-like shape is reported as convex.",
+      "patterns": ["geometry-cross-product", "collinear-skip"]
+    },
+    {
+      "id": "strat-reflex",
+      "title": "One reflex vertex breaks convexity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reflex vertex",
+      "derivationTrace": "Strategy: one turn with the opposite sign must flip the answer to not convex",
+      "inputExample": "[[0,0],[4,0],[4,4],[2,1],[0,4]]",
+      "description": "Most turns bend the same way, but the vertex at (2,1) pushes inward. The sign check must catch a single disagreeing turn.",
+      "testCriteria": "The answer is not convex, because the turn at the inward vertex has the opposite sign.",
+      "patterns": ["geometry-cross-product", "sign-check"]
+    },
+    {
+      "id": "strat-wrap",
+      "title": "The closing turn counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sign",
+      "derivationTrace": "Strategy: the boundary is a cycle, so the turn at the first vertex uses the last and second edges",
+      "inputExample": "[[0,0],[5,1],[1,6]]",
+      "description": "A triangle has three turns, and the one at the starting vertex only appears if the walk wraps back to the beginning.",
+      "testCriteria": "The solver includes the wrap-around turn, and the triangle is reported as convex.",
+      "patterns": ["geometry-cross-product", "cyclic-boundary"]
+    },
+    {
+      "id": "req-too-few",
+      "title": "Fewer than three vertices is not a polygon",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Input",
+      "derivationTrace": "Requirement: a polygon needs at least three boundary vertices",
+      "inputExample": "[[0,0],[1,1]]",
+      "description": "Two points form a segment, so the convexity question has no meaning here.",
+      "testCriteria": "The input is rejected with a clear message and no verdict is produced.",
+      "patterns": ["input-validation"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem402",
+  "number": "402",
+  "approaches": [
+    { "id": "main", "name": "Monotonic stack with greedy pops", "isMain": true }
+  ],
+  "tags": ["Remove all", "Pop chain", "Leading zero", "Nothing removed"],
+  "cases": [
+    {
+      "id": "req-remove-all",
+      "title": "Every digit is removed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Remove all",
+      "derivationTrace": "Requirement: k can equal the length of num, so the result must be the empty case",
+      "inputExample": "{\"num\": \"4321\", \"k\": 4}",
+      "description": "All four digits are removed, so the answer must fall back to the single digit zero.",
+      "testCriteria": "The answer is \"0\".",
+      "patterns": ["monotonic-stack", "greedy-choice"]
+    },
+    {
+      "id": "strat-pop-chain",
+      "title": "One larger digit pops another",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pop chain",
+      "derivationTrace": "Strategy: a later smaller digit can pop several stacked digits while removals remain",
+      "inputExample": "{\"num\": \"15432\", \"k\": 2}",
+      "description": "The digit 4 pops 5, and then the digit 3 pops 4, so two removals are spent in a chain.",
+      "testCriteria": "The answer is 132.",
+      "patterns": ["monotonic-stack", "greedy-choice"]
+    },
+    {
+      "id": "strat-leading-zero",
+      "title": "A zero becomes the leading digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading zero",
+      "derivationTrace": "Strategy: after removing digits, zeros at the front must be stripped",
+      "inputExample": "{\"num\": \"10200\", \"k\": 1}",
+      "description": "Removing the 1 leaves a leading zero, which must not appear in the answer.",
+      "testCriteria": "The answer is 200, with no leading zero.",
+      "patterns": ["monotonic-stack", "leading-zero-strip"]
+    },
+    {
+      "id": "req-no-removal",
+      "title": "k can be zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nothing removed",
+      "derivationTrace": "Requirement: k can be 0, so the number is returned unchanged",
+      "inputExample": "{\"num\": \"12\", \"k\": 0}",
+      "description": "No digit may be removed, so the stack keeps every digit.",
+      "testCriteria": "The answer is 12.",
+      "patterns": ["monotonic-stack"]
+    }
+  ]
+}

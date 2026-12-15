@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem389",
+  "number": "389",
+  "approaches": [
+    { "id": "main", "name": "XOR of all characters", "isMain": true }
+  ],
+  "tags": ["Empty", "Repeats", "Order"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "The shorter string can be empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: s may have length 0, so t is a single letter",
+      "inputExample": "\\nq",
+      "description": "With an empty s, nothing cancels, so the only letter in t is the answer.",
+      "testCriteria": "The answer is the single letter of t, not a cancelled result.",
+      "patterns": ["xor-cancel"]
+    },
+    {
+      "id": "strat-repeat-odd",
+      "title": "A letter repeated an odd number of times in t",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: equal letters cancel in pairs, so a letter that occurs one extra time in t survives",
+      "inputExample": "aabbc\\naabbbc",
+      "description": "The letter b appears three times in t but twice in s, so its pairs cancel and one b remains.",
+      "testCriteria": "The answer is b, even though other letters also appear in both strings.",
+      "patterns": ["xor-cancel", "pair-cancellation"]
+    },
+    {
+      "id": "req-order-free",
+      "title": "Order does not matter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: t is a rearrangement of s plus one letter, so position is not relevant",
+      "inputExample": "xyz\\nzyxw",
+      "description": "The extra letter sits at the end of t, but the XOR result does not depend on where it is.",
+      "testCriteria": "The answer is w, the same regardless of the order of letters.",
+      "patterns": ["xor-cancel"]
+    }
+  ]
+}

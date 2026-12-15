@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem896",
+  "number": "896",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track nondecreasing and nonincreasing flags",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Direction",
+    "Equality",
+    "Late change"
+  ],
+  "cases": [
+    {
+      "id": "str-late-change",
+      "title": "Direction breaks late",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late change",
+      "derivationTrace": "Strategy: a flag that survives a long run is eliminated by the first strict comparison in the other direction",
+      "inputExample": "[1,2,3,2]",
+      "description": "The array rises, then falls once, so the nondecreasing candidate must drop at the final step.",
+      "testCriteria": "The visual must show the nondecreasing flag cleared at the late pair and the final answer reflecting the failed monotonic check.",
+      "patterns": [
+        "two-flags",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "req-equal-only",
+      "title": "Only equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equality",
+      "derivationTrace": "Requirement: equal neighbours never break either direction",
+      "inputExample": "[4,4,4]",
+      "description": "Constant arrays are monotonic in both directions.",
+      "testCriteria": "Both flags must stay set through every comparison.",
+      "patterns": [
+        "equal-neighbours"
+      ]
+    },
+    {
+      "id": "str-decreasing-equality",
+      "title": "Decreasing with repeated values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equality",
+      "derivationTrace": "Strategy: equal neighbours leave the decreasing flag intact while the strict drops keep it",
+      "inputExample": "[5,5,3,3,1]",
+      "description": "Repeated values inside a decreasing run do not trigger a reset.",
+      "testCriteria": "The nonincreasing flag must stay true across all equal pairs.",
+      "patterns": [
+        "equal-neighbours",
+        "strict-comparison"
+      ]
+    }
+  ]
+}

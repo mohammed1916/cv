@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1896",
+  "number": "1896",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Price each group both ways in one pass",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leaves",
+    "Operators",
+    "Parentheses",
+    "Limits"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "A single digit only needs one flip",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaves",
+      "derivationTrace": "Requirement: the expression may be one digit, and its final value must change",
+      "inputExample": "{\"expression\":\"1\"}",
+      "description": "With no operator, the only cost is flipping the digit itself, which is the smallest possible answer.",
+      "testCriteria": "The solver must return the cost of changing a lone digit to its opposite.",
+      "patterns": [
+        "leaf-flip"
+      ]
+    },
+    {
+      "id": "req-length-limit",
+      "title": "Longest allowed expression with nested grouping",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: the trace limit is 15 characters, so the solver must handle parentheses near that size",
+      "inputExample": "{\"expression\":\"((1|0)&0)|1\"}",
+      "description": "A nested expression near the length limit checks that parentheses are priced as groups before the outer operators.",
+      "testCriteria": "The answer must follow the grouping, not the left-to-right order of the raw characters.",
+      "patterns": [
+        "grouping-order",
+        "length-bound"
+      ]
+    },
+    {
+      "id": "main-left-to-right",
+      "title": "Operators apply left to right without precedence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Operators",
+      "derivationTrace": "Strategy: the expression is evaluated strictly left to right, so the pricing must follow that order",
+      "inputExample": "{\"expression\":\"0&0|1&1\"}",
+      "description": "Without precedence, the operators group from the left, so a naive precedence-based pricing would give a different cost.",
+      "testCriteria": "The cost must match the left-to-right grouping used by the evaluator.",
+      "patterns": [
+        "left-to-right-operators",
+        "operator-swap"
+      ]
+    },
+    {
+      "id": "main-two-prices",
+      "title": "Each group keeps a price for both targets",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parentheses",
+      "derivationTrace": "Strategy: a group is priced for making it 0 and for making it 1, then the pair is combined",
+      "inputExample": "{\"expression\":\"(1&1)|(0|1)\"}",
+      "description": "Both sides of the outer operator must report two prices, so combining them requires both values, not just the current value.",
+      "testCriteria": "The solver must use the two-price pair for each side before choosing the cheapest outer result.",
+      "patterns": [
+        "two-price-per-group",
+        "combine-groups"
+      ]
+    }
+  ]
+}

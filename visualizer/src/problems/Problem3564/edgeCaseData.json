@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3564",
+  "number": "3564",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Season grouping with category revenue ranking",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Season boundary",
+    "Tie break",
+    "Single category",
+    "Revenue"
+  ],
+  "cases": [
+    {
+      "id": "req-season",
+      "title": "Month falls at a season edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Season boundary",
+      "derivationTrace": "Requirement: each sale date maps to exactly one season",
+      "inputExample": "{\"sales\":[{\"sale_id\":1,\"product_id\":1,\"quantity\":2,\"sale_date\":\"2024-02-29\"},{\"sale_id\":2,\"product_id\":2,\"quantity\":1,\"sale_date\":\"2024-03-01\"}],\"products\":[{\"product_id\":1,\"category\":\"tea\",\"price\":5},{\"product_id\":2,\"category\":\"mugs\",\"price\":9}]}",
+      "description": "Consecutive dates in different seasons must land in the correct groups.",
+      "testCriteria": "Each sale is placed in the season its month belongs to.",
+      "patterns": [
+        "date-bucketing",
+        "season-map"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Equal revenue goes to the earlier name",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie break",
+      "derivationTrace": "Strategy: a tie on revenue is broken by alphabetical category name",
+      "inputExample": "{\"sales\":[{\"sale_id\":1,\"product_id\":1,\"quantity\":1,\"sale_date\":\"2024-07-10\"},{\"sale_id\":2,\"product_id\":2,\"quantity\":1,\"sale_date\":\"2024-07-11\"}],\"products\":[{\"product_id\":1,\"category\":\"zebra\",\"price\":4},{\"product_id\":2,\"category\":\"apple\",\"price\":4}]}",
+      "description": "Both categories have the same revenue within the season.",
+      "testCriteria": "The alphabetically earlier category is reported.",
+      "patterns": [
+        "tie-break",
+        "window-rank"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One category in a season",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single category",
+      "derivationTrace": "Requirement: a season may contain only one category",
+      "inputExample": "{\"sales\":[{\"sale_id\":1,\"product_id\":1,\"quantity\":3,\"sale_date\":\"2024-12-01\"}],\"products\":[{\"product_id\":1,\"category\":\"tea\",\"price\":2}]}",
+      "description": "Only one category exists, so it leads its season by default.",
+      "testCriteria": "The season reports that one category with its revenue.",
+      "patterns": [
+        "group-by-season"
+      ]
+    },
+    {
+      "id": "req-revenue",
+      "title": "Revenue is quantity times price",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Revenue",
+      "derivationTrace": "Requirement: revenue uses both quantity and price",
+      "inputExample": "{\"sales\":[{\"sale_id\":1,\"product_id\":1,\"quantity\":5,\"sale_date\":\"2024-05-05\"},{\"sale_id\":2,\"product_id\":2,\"quantity\":1,\"sale_date\":\"2024-05-06\"}],\"products\":[{\"product_id\":1,\"category\":\"tea\",\"price\":1},{\"product_id\":2,\"category\":\"mugs\",\"price\":9}]}",
+      "description": "A high-quantity cheap item and a single expensive item compare by total revenue, not by either number alone.",
+      "testCriteria": "The leading category is the one with the larger total.",
+      "patterns": [
+        "revenue-product",
+        "group-sum"
+      ]
+    }
+  ]
+}

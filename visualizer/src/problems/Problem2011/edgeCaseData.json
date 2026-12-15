@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2011",
+  "number": "2011",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running counter over operations",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Only Decrements",
+    "Single Step",
+    "Mixed Order"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Only decrements",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Only Decrements",
+      "derivationTrace": "Requirement: the starting value can move below zero",
+      "inputExample": "[\"--X\",\"X--\"]",
+      "description": "Every operation lowers the counter, so the result is negative.",
+      "testCriteria": "The final value must reflect both decrements and no increment.",
+      "patterns": [
+        "running-counter"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "One operation only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Step",
+      "derivationTrace": "Requirement: the list can have a single entry",
+      "inputExample": "[\"++X\"]",
+      "description": "A single increment is the smallest valid list.",
+      "testCriteria": "The result must be one step from the starting value.",
+      "patterns": [
+        "running-counter"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Mixed order does not matter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Order",
+      "derivationTrace": "Strategy: the counter adds and subtracts, so order should not change the final total",
+      "inputExample": "[\"X++\",\"--X\",\"++X\",\"X--\",\"X++\"]",
+      "description": "Increments and decrements are interleaved, and the same net change should come out regardless of where each one sits.",
+      "testCriteria": "The counter must apply each operation as it appears and end at the net sum.",
+      "patterns": [
+        "running-counter",
+        "net-change"
+      ]
+    }
+  ]
+}

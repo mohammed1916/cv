@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3309",
+  "number": "3309",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairwise join comparator then binary value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Length",
+    "Bounds",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Smallest values all equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: the lowest allowed value repeats, so equal strings must compare as equal",
+      "inputExample": "[1,1,1]",
+      "description": "Three copies of the same single-bit number. Every join is identical, so the order should not change the result.",
+      "testCriteria": "The answer must be the same whichever way equal strings are arranged; show that the comparator returns zero.",
+      "patterns": [
+        "comparator-ties",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-len",
+      "title": "Longer binary string first when prefixes match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length",
+      "derivationTrace": "Strategy: the comparator decides by x+y versus y+x, so differing binary lengths change which order wins",
+      "inputExample": "[4,1,2]",
+      "description": "Binary forms of different lengths. Joining in the wrong order produces a shorter leading block.",
+      "testCriteria": "The trace must show the pair comparison that decides which string leads, not a plain numeric sort.",
+      "patterns": [
+        "pairwise-comparator",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-bounds",
+      "title": "Top of the allowed range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: 127 has seven bits, the longest value in range, so the joined string reaches its largest width",
+      "inputExample": "[127,64,1]",
+      "description": "Maximum allowed value beside a power of two and the minimum value.",
+      "testCriteria": "The final value must be read from the joined string without overflow in the displayed number.",
+      "patterns": [
+        "pairwise-comparator",
+        "bit-width"
+      ]
+    },
+    {
+      "id": "str-order",
+      "title": "Numeric order is not the join order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: sorting by numeric value would put 1 before 2, but the joins 1 then 10 differ from 10 then 1",
+      "inputExample": "[2,5,1]",
+      "description": "Values whose ascending numeric order differs from the best join order.",
+      "testCriteria": "The solver must place strings by the join rule and show the joined string built from that order.",
+      "patterns": [
+        "pairwise-comparator",
+        "sort-by-custom-key"
+      ]
+    }
+  ]
+}

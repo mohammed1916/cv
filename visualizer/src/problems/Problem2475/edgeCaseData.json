@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2475",
+  "number": "2475",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count by middle value groups",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All equal",
+    "All distinct",
+    "Mixed groups",
+    "Minimum length"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Every value is the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All equal",
+      "derivationTrace": "Requirement: all values can match",
+      "inputExample": "[4,4,4,4]",
+      "description": "No triplet can have three different values, so every group contributes nothing.",
+      "testCriteria": "The view shows one group and no unequal triplets.",
+      "patterns": [
+        "group-by-value"
+      ]
+    },
+    {
+      "id": "req-distinct",
+      "title": "Every value is different",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All distinct",
+      "derivationTrace": "Requirement: all values can differ",
+      "inputExample": "[1,2,3,4]",
+      "description": "Each value has a single copy, so every triplet has three distinct values.",
+      "testCriteria": "The solver counts every triple through the middle-group formula.",
+      "patterns": [
+        "group-by-value",
+        "middle-element"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Groups on both sides of the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed groups",
+      "derivationTrace": "Strategy: a middle group multiplies the counts before and after it",
+      "inputExample": "[1,2,1,3,2]",
+      "description": "The middle value is counted with both neighbours, so the before and after tallies must be kept separate.",
+      "testCriteria": "The running before and after totals are updated as each group is taken as the middle.",
+      "patterns": [
+        "prefix-count",
+        "middle-element"
+      ]
+    },
+    {
+      "id": "req-min",
+      "title": "Shortest allowed array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: the array has at least three values",
+      "inputExample": "[1,1,2]",
+      "description": "With three values there is one possible triplet, and the repeated value means it is not unequal.",
+      "testCriteria": "The solver sees a single triplet and checks its distinctness.",
+      "patterns": [
+        "minimum-size"
+      ]
+    }
+  ]
+}

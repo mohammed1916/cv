@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem768",
+  "number": "768",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack of chunk maxima",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorted",
+    "Single chunk",
+    "Duplicates",
+    "Merge"
+  ],
+  "cases": [
+    {
+      "id": "req-sorted-input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted",
+      "derivationTrace": "Requirement: an already sorted array can split into single-element chunks",
+      "inputExample": "[1,2,3]",
+      "description": "Each prefix is already the smallest values, so every element is its own chunk.",
+      "testCriteria": "The result is 3.",
+      "patterns": [
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "req-single-chunk",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single chunk",
+      "derivationTrace": "Requirement: a fully reversed array must form one chunk",
+      "inputExample": "[3,2,1]",
+      "description": "Any split leaves a larger value before a smaller one.",
+      "testCriteria": "The result is 1.",
+      "patterns": [
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "str-main-duplicates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: equal maxima on the stack must stay together rather than split",
+      "inputExample": "[1,1,0]",
+      "description": "The duplicates prevent a split that would separate a smaller value.",
+      "testCriteria": "The result is 1.",
+      "patterns": [
+        "monotonic-stack",
+        "duplicates"
+      ]
+    },
+    {
+      "id": "str-main-merge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Merge",
+      "derivationTrace": "Strategy: a smaller value arriving merges the chunks whose maxima it falls below",
+      "inputExample": "[2,0,1,3,2]",
+      "description": "A late small value forces earlier chunks to merge into one.",
+      "testCriteria": "The count reflects the merged stack after each arrival.",
+      "patterns": [
+        "monotonic-stack"
+      ]
+    }
+  ]
+}

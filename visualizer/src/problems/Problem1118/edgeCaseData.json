@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1118",
+  "number": "1118",
+  "approaches": [
+    { "id": "main", "name": "Lookup table with leap rule", "isMain": true }
+  ],
+  "tags": ["Century", "Leap Year", "Fixed Months"],
+  "cases": [
+    {
+      "id": "req-century-not-leap",
+      "title": "A century year that is not a leap year",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Century",
+      "derivationTrace": "Requirement: years divisible by 100 are not leap years unless divisible by 400",
+      "inputExample": "{\"year\":1900,\"month\":2}",
+      "description": "1900 is divisible by 4 but also by 100 and not by 400. February must have 28 days, so a plain divisible-by-4 test would be wrong.",
+      "testCriteria": "February of 1900 has 28 days.",
+      "patterns": ["leap-year-rule", "calendar-table"]
+    },
+    {
+      "id": "req-century-leap",
+      "title": "A century year that is a leap year",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Century",
+      "derivationTrace": "Requirement: a year divisible by 400 is a leap year even though it is also divisible by 100",
+      "inputExample": "{\"year\":1600,\"month\":2}",
+      "description": "1600 passes both the 100 test and the 400 test. It must count as a leap year, so February has an extra day.",
+      "testCriteria": "February of 1600 has 29 days.",
+      "patterns": ["leap-year-rule", "calendar-table"]
+    },
+    {
+      "id": "req-fixed-month",
+      "title": "A month whose length does not depend on the year",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fixed Months",
+      "derivationTrace": "Requirement: only February changes with the year, so other months use a fixed table",
+      "inputExample": "{\"year\":2026,\"month\":4}",
+      "description": "April has 30 days in every year. The leap check must not run for this month, and the answer must not change with the year.",
+      "testCriteria": "April of 2026 has 30 days.",
+      "patterns": ["leap-year-rule", "calendar-table"]
+    },
+    {
+      "id": "strat-divisible-by-four",
+      "title": "An ordinary leap year",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leap Year",
+      "derivationTrace": "Strategy: the table gives February 28 days, and the leap rule adds one when the year qualifies",
+      "inputExample": "{\"year\":2028,\"month\":2}",
+      "description": "A year divisible by 4 and not by 100 is the common leap case. The lookup must add the extra day here.",
+      "testCriteria": "February of 2028 has 29 days.",
+      "patterns": ["leap-year-rule", "calendar-table"]
+    }
+  ]
+}

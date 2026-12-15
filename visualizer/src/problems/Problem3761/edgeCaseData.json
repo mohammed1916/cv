@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3761",
+  "number": "3761",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Latest index per reversed value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No pair",
+    "Trailing zeros",
+    "Latest index",
+    "Palindromic values"
+  ],
+  "cases": [
+    {
+      "id": "req-no-mirror",
+      "title": "No value mirrors an earlier one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No pair",
+      "derivationTrace": "Requirement: a valid answer may not exist",
+      "inputExample": "{\"nums\":[12,34,56]}",
+      "description": "No element equals the reverse of an earlier element, so the best value must remain at its initial state.",
+      "testCriteria": "The result should show the no-pair value, and no match frame should appear.",
+      "patterns": [
+        "mirror-pairs",
+        "hash-latest-index"
+      ]
+    },
+    {
+      "id": "strat-trailing-zero-reverse",
+      "title": "Reversing a number with trailing zeros drops them",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trailing zeros",
+      "derivationTrace": "Strategy: the reversed value is read as a number, so leading zeros after reversal disappear",
+      "inputExample": "{\"nums\":[10,1]}",
+      "description": "The reverse of ten is one as a number, which the solver stores as a key, so the second element matches.",
+      "testCriteria": "The match frame should report the reversed key, and the gap should be the distance between the two indexes.",
+      "patterns": [
+        "reversal-as-number",
+        "hash-latest-index"
+      ]
+    },
+    {
+      "id": "strat-latest-index-wins",
+      "title": "The most recent index replaces the earlier one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Latest index",
+      "derivationTrace": "Strategy: each reversed value overwrites its key, so the gap is measured to the latest prior index",
+      "inputExample": "{\"nums\":[12,21,12]}",
+      "description": "The second 12 matches an earlier key, and the map must hold the latest index before it is checked again.",
+      "testCriteria": "Each record frame should overwrite the key, and the best gap should use the current index.",
+      "patterns": [
+        "hash-latest-index",
+        "reversal-as-number"
+      ]
+    },
+    {
+      "id": "req-palindromic-value",
+      "title": "A number equal to its own reverse",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Palindromic values",
+      "derivationTrace": "Requirement: a value can be its own reverse",
+      "inputExample": "{\"nums\":[101,101]}",
+      "description": "The value matches itself at the next index, which is the smallest possible gap.",
+      "testCriteria": "The gap should be one.",
+      "patterns": [
+        "palindromic-number",
+        "hash-latest-index"
+      ]
+    },
+    {
+      "id": "req-large-trailing-zeros",
+      "title": "A value with many trailing zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trailing zeros",
+      "derivationTrace": "Requirement: values can be as large as one billion",
+      "inputExample": "{\"nums\":[1000000000,1]}",
+      "description": "The reverse of one billion is one, so the second element matches the first.",
+      "testCriteria": "The gap should be one, and the reversal should not overflow.",
+      "patterns": [
+        "reversal-as-number",
+        "bounds"
+      ]
+    }
+  ]
+}

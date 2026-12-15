@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem519",
+  "number": "519",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Virtual index with swap-to-last",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Last available",
+    "Reset",
+    "Replay",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "One cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: m and n can both be 1, so there is only one draw index",
+      "inputExample": "{\"m\":1,\"n\":1,\"draws\":[0]}",
+      "description": "The only valid draw is 0, and after it no cell is left until reset.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "virtual-index-remap"
+      ]
+    },
+    {
+      "id": "strat-last-available",
+      "title": "Draw the last free index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last available",
+      "derivationTrace": "Strategy: when only one cell is left, the valid draw index is 0 and must map to the last unflipped cell",
+      "inputExample": "{\"m\":1,\"n\":3,\"draws\":[0,0,0]}",
+      "description": "Each draw shrinks the pool. The third draw uses index 0 when one cell remains, so the remap must find the stored cell.",
+      "testCriteria": "Each returned cell is distinct and covers the grid in order of the replayed draws.",
+      "patterns": [
+        "virtual-index-remap",
+        "swap-to-last"
+      ]
+    },
+    {
+      "id": "strat-reset",
+      "title": "Reset after exhaustion",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reset",
+      "derivationTrace": "Strategy: reset must restore every cell and clear all redirections",
+      "inputExample": "{\"m\":1,\"n\":2,\"draws\":[1,0,\"reset\",1]}",
+      "description": "After two draws the grid is empty. The reset restores both cells, so the next draw may return either cell again.",
+      "testCriteria": "After reset, the solver accepts a draw in the full range and the earlier redirections are forgotten.",
+      "patterns": [
+        "virtual-index-remap",
+        "reset-state"
+      ]
+    },
+    {
+      "id": "strat-bounds",
+      "title": "Largest valid draw",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: an integer draw must be below the number of unflipped cells at that moment, not the original total",
+      "inputExample": "{\"m\":2,\"n\":3,\"draws\":[5,4,3]}",
+      "description": "The first draw may use index 5, but later draws must use smaller indices because the pool shrinks.",
+      "testCriteria": "The solver accepts the replay and each returned cell is distinct. An out-of-range draw is rejected by the parser.",
+      "patterns": [
+        "virtual-index-remap",
+        "bounds-check"
+      ]
+    }
+  ]
+}

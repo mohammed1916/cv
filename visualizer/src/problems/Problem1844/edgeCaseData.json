@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1844",
+  "number": "1844",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shift previous letter by the digit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No digits",
+    "Single pair",
+    "Chained letters"
+  ],
+  "cases": [
+    {
+      "id": "req-letters-only",
+      "title": "No digits to replace",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No digits",
+      "derivationTrace": "Requirement: a string of letters is returned unchanged",
+      "inputExample": "{\"s\":\"abcxyz\"}",
+      "description": "Nothing needs replacing.",
+      "testCriteria": "The output equals the input.",
+      "patterns": [
+        "string-scan"
+      ]
+    },
+    {
+      "id": "main-single-pair",
+      "title": "One letter and one digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single pair",
+      "derivationTrace": "Strategy: replace the digit with the preceding letter shifted by its value",
+      "inputExample": "{\"s\":\"a1\"}",
+      "description": "The smallest replacement case checks the shift direction.",
+      "testCriteria": "The output replaces the digit with the shifted letter.",
+      "patterns": [
+        "char-shift"
+      ]
+    },
+    {
+      "id": "main-chained-letters",
+      "title": "Digits between letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chained letters",
+      "derivationTrace": "Strategy: each replacement uses the original preceding letter, not the replaced digit",
+      "inputExample": "{\"s\":\"c2e4g6\"}",
+      "description": "Each digit should depend on the letter immediately before it.",
+      "testCriteria": "Every replacement is computed from the letter at the even position before it.",
+      "patterns": [
+        "char-shift",
+        "string-scan"
+      ]
+    }
+  ]
+}

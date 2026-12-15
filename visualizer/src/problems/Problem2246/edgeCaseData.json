@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2246",
+  "number": "2246",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Post-order chains with the best path through each node",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "Join",
+    "Single",
+    "Equal-letters"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Tree with one node",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Single",
+      "derivationTrace": "Requirement: a tree can have a single node, and the path is that node",
+      "inputExample": "{\"parent\":[-1],\"s\":\"a\"}",
+      "description": "One node forms a path of length one.",
+      "testCriteria": "The result must be one.",
+      "patterns": [
+        "tree-dp",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-equal-neighbor-break",
+      "title": "Equal letters break a chain",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Equal-letters",
+      "derivationTrace": "Requirement: neighboring nodes with equal letters cannot be on the same path",
+      "inputExample": "{\"parent\":[-1,0,0],\"s\":\"aab\"}",
+      "description": "Node 0 and node 1 share a letter, so the path can only extend through the other child.",
+      "testCriteria": "The trace must reject the equal-letter link and keep the valid child chain.",
+      "patterns": [
+        "tree-dp",
+        "equal-neighbor-check"
+      ]
+    },
+    {
+      "id": "strat-join-at-node",
+      "title": "Two chains meet at a node",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Join",
+      "derivationTrace": "Strategy: the best path can bend through a node by joining its two longest valid child chains",
+      "inputExample": "{\"parent\":[-1,0,0,1,2],\"s\":\"abbcc\"}",
+      "description": "The best path runs up one branch, through the root, and down the other.",
+      "testCriteria": "The trace must show the root joining the two child chains, and the total must count all nodes on the path.",
+      "patterns": [
+        "tree-dp",
+        "join-two-chains"
+      ]
+    },
+    {
+      "id": "req-long-equal-chain",
+      "title": "Chain of identical letters",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Equal-letters",
+      "derivationTrace": "Requirement: a chain whose letters are all equal cannot be extended past one node",
+      "inputExample": "{\"parent\":[-1,0,1,2],\"s\":\"aaaa\"}",
+      "description": "Every adjacent pair is equal, so only single nodes are valid paths.",
+      "testCriteria": "The result must be one.",
+      "patterns": [
+        "tree-dp",
+        "equal-neighbor-check"
+      ]
+    }
+  ]
+}

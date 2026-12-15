@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1773",
+  "number": "1773",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single-field match count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Field Match",
+    "No Match",
+    "Name"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "Another field holds the value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Field Match",
+      "derivationTrace": "A value that appears in the type column must not count when the rule selects the color column.",
+      "inputExample": "{\"items\":[[\"tablet\",\"gold\",\"nova\"],[\"phone\",\"silver\",\"zeta\"]],\"ruleKey\":\"color\",\"ruleValue\":\"tablet\"}",
+      "description": "The count is zero because only the selected field is compared.",
+      "testCriteria": [
+        "field-select",
+        "single-pass-count"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "No item has the requested value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Match",
+      "derivationTrace": "With no equal value in the selected field, the counter must stay at its starting value.",
+      "inputExample": "{\"items\":[[\"phone\",\"silver\",\"zeta\"]],\"ruleKey\":\"name\",\"ruleValue\":\"kite\"}",
+      "description": "The returned count is zero.",
+      "testCriteria": [
+        "single-pass-count"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Several items share one name",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Name",
+      "derivationTrace": "Repeated matches are each counted, so the result is not capped at one.",
+      "inputExample": "{\"items\":[[\"box\",\"red\",\"a\"],[\"cup\",\"blue\",\"a\"],[\"hat\",\"green\",\"b\"]],\"ruleKey\":\"name\",\"ruleValue\":\"a\"}",
+      "description": "The count equals the number of items whose name field matches.",
+      "testCriteria": [
+        "single-pass-count"
+      ]
+    }
+  ]
+}

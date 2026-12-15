@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem309",
+  "number": "309",
+  "approaches": [
+    { "id": "hold-sold-dp", "name": "Hold / sold DP with a cooldown day", "isMain": true }
+  ],
+  "tags": ["Single Day", "Flat Prices", "Cooldown", "Zero Price"],
+  "cases": [
+    {
+      "id": "req-single-day",
+      "title": "One price leaves no completed sale",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Day",
+      "derivationTrace": "Requirement: the list can have length 1, so no buy and later sell can happen",
+      "inputExample": "[5]",
+      "description": "With one day there is no later day to sell on, so the best profit is zero.",
+      "testCriteria": "The answer is 0 and the trace never shows a sale.",
+      "patterns": ["cooldown-state-machine"]
+    },
+    {
+      "id": "strat-cooldown-gap",
+      "title": "The day after a sale cannot start a buy",
+      "origin": "strategy",
+      "approach": "hold-sold-dp",
+      "tag": "Cooldown",
+      "derivationTrace": "Strategy: a buy on day i reads the sold state from day i-2, so a buy on the day right after a sale is blocked",
+      "inputExample": "[2,5,1,4,8,3]",
+      "description": "Prices rise, fall, and rise again. Greedy buying on the day after a sale would take the cheap low, but the cooldown rule forces a gap.",
+      "testCriteria": "The answer must match a plan where no buy happens on the day directly after a sell, and only one share is held at a time.",
+      "patterns": ["cooldown-state-machine", "hold-sold-states"]
+    },
+    {
+      "id": "req-falling-prices",
+      "title": "Falling prices never allow profit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flat Prices",
+      "derivationTrace": "Requirement: prices may only decrease, so every sale is below its buy",
+      "inputExample": "[9,7,4,1]",
+      "description": "Every later price is lower than the one before, so no sale can beat its purchase.",
+      "testCriteria": "The answer is 0 and the sold state never rises above its starting value.",
+      "patterns": ["hold-sold-states"]
+    },
+    {
+      "id": "strat-zero-price",
+      "title": "Zero prices are valid buys",
+      "origin": "strategy",
+      "approach": "hold-sold-dp",
+      "tag": "Zero Price",
+      "derivationTrace": "Strategy: the hold state starts from prices[i] when buying, and a price of 0 still counts as a valid buy",
+      "inputExample": "[0,6,0,6]",
+      "description": "The cheapest buys cost nothing, so the trace must allow a zero-cost hold and still apply the cooldown between the sale and the next buy.",
+      "testCriteria": "The answer must use a zero-cost buy and respect the one-day gap before the next purchase.",
+      "patterns": ["hold-sold-states", "cooldown-state-machine"]
+    }
+  ]
+}

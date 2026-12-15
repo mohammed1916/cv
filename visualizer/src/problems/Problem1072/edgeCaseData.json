@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1072",
+  "number": "1072",
+  "approaches": [
+    { "id": "main", "name": "Count rows matching each pattern or its complement", "isMain": true }
+  ],
+  "tags": ["Complement", "Single row", "Mixed patterns"],
+  "cases": [
+    {
+      "id": "req-complement",
+      "title": "A row and its complement share one flip set",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Complement",
+      "derivationTrace": "Requirement: flipping a column flips it in every row, so a row and its complement can become equal together",
+      "inputExample": "[[0,1],[1,0],[1,1]]",
+      "description": "The first two rows are complements of each other, so they can be made equal by one flip set, while the third row needs its own group.",
+      "testCriteria": "The answer counts the complementary pair together and does not count the third row with them.",
+      "patterns": ["complement-pattern", "hash-count-patterns"]
+    },
+    {
+      "id": "strat-complement-only",
+      "title": "Counting only identical rows misses complements",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Complement",
+      "derivationTrace": "Strategy: for each row, add the count of its complement pattern as well as its own",
+      "inputExample": "[[1,0,0],[0,1,1],[1,0,0],[0,1,1],[1,1,0]]",
+      "description": "Two identical rows and two rows that are their complement. Counting exact matches alone would undercount.",
+      "testCriteria": "The best group combines both the exact copies and the complements of that row.",
+      "patterns": ["complement-pattern", "hash-count-patterns"]
+    },
+    {
+      "id": "req-single-row",
+      "title": "One row with one column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: the smallest matrix must still give a valid count",
+      "inputExample": "[[0]]",
+      "description": "A single entry is trivially equal to itself after any flip set.",
+      "testCriteria": "The answer is one.",
+      "patterns": ["hash-count-patterns"]
+    }
+  ]
+}

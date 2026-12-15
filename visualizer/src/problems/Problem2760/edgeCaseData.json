@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2760",
+  "number": "2760",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Expand from each even start",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity break",
+    "Threshold edge",
+    "Odd start",
+    "Single element"
+  ],
+  "cases": [
+    {
+      "id": "strat-parity-break",
+      "title": "Parity stops the run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity break",
+      "derivationTrace": "Strategy: each start is extended one step at a time until a rule breaks",
+      "inputExample": "{\"nums\":[4,7,6,3,8,8],\"threshold\":9}",
+      "description": "A run grows only while the parity alternates and the value stays within the limit. The repeated even value and the odd values after it show where the run must stop.",
+      "testCriteria": "The trace must show each run being cut at the first step where the parity fails, and the longest run kept.",
+      "patterns": [
+        "run-expansion",
+        "parity-alternation"
+      ]
+    },
+    {
+      "id": "req-threshold-equal",
+      "title": "Value equal to the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold edge",
+      "derivationTrace": "Requirement: the threshold limits which values may join a run",
+      "inputExample": "{\"nums\":[2,4],\"threshold\":4}",
+      "description": "A value that equals the threshold sits on the boundary of the rule. The solver must apply the comparison exactly as its own pseudocode states.",
+      "testCriteria": "The trace must show the comparison used for the threshold and whether the boundary value is included.",
+      "patterns": [
+        "run-expansion",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "req-no-even",
+      "title": "Only odd values are present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd start",
+      "derivationTrace": "Requirement: a run begins only at an even value",
+      "inputExample": "{\"nums\":[1,3,5],\"threshold\":5}",
+      "description": "Every run must start at an even value, so an array of odd values has no valid start. The answer must be the empty case.",
+      "testCriteria": "The trace must show each position rejected as a start and the final result reflecting that no run exists.",
+      "patterns": [
+        "run-expansion",
+        "start-filter"
+      ]
+    },
+    {
+      "id": "req-single-even",
+      "title": "Single even value at the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a single qualifying element is a valid subarray",
+      "inputExample": "{\"nums\":[6],\"threshold\":6}",
+      "description": "A single valid even value is a run of length one. It checks the smallest accepted run.",
+      "testCriteria": "The trace must show one run of length one being recorded.",
+      "patterns": [
+        "run-expansion"
+      ]
+    }
+  ]
+}

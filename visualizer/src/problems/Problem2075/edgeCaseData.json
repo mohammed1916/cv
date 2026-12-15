@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2075",
+  "number": "2075",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Diagonal walk from top-row columns",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Row",
+    "Trailing Spaces",
+    "Internal Spaces",
+    "Padding"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One row returns the text unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: the row count can be one",
+      "inputExample": "{\"encodedText\":\"xyz\",\"rows\":1}",
+      "description": "With one row there is no diagonal to walk, so the decoded text is the original text.",
+      "testCriteria": "The output must equal the input text exactly.",
+      "patterns": [
+        "diagonal-walk",
+        "grid-reshape"
+      ]
+    },
+    {
+      "id": "str-trailing-spaces",
+      "title": "Trailing padding is removed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trailing Spaces",
+      "derivationTrace": "Strategy: only spaces at the end of the decoded text are stripped",
+      "inputExample": "{\"encodedText\":\"ab  c  \",\"rows\":2}",
+      "description": "The grid is padded, so the decoded text can end with spaces that are not part of the message.",
+      "testCriteria": "The decoded result must not end with space characters, but any real spaces before the last letter must stay.",
+      "patterns": [
+        "diagonal-walk",
+        "trailing-trim"
+      ]
+    },
+    {
+      "id": "str-internal-spaces",
+      "title": "Internal spaces are part of the message",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Internal Spaces",
+      "derivationTrace": "Strategy: a space read mid-diagonal is kept",
+      "inputExample": "{\"encodedText\":\"a b c d\",\"rows\":2}",
+      "description": "A space inside the message must survive decoding, because only trailing padding is removed.",
+      "testCriteria": "The output must keep the interior space that the diagonal walk reads.",
+      "patterns": [
+        "diagonal-walk",
+        "trailing-trim"
+      ]
+    },
+    {
+      "id": "str-column-count",
+      "title": "The number of columns depends on the length and row count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Padding",
+      "derivationTrace": "Strategy: the column count is the encoded length divided by rows",
+      "inputExample": "{\"encodedText\":\"qwertyuiop\",\"rows\":5}",
+      "description": "The grid width is derived from the length, so a length that divides cleanly must produce every diagonal once.",
+      "testCriteria": "Each top-row column must start one diagonal, and no character may be read twice.",
+      "patterns": [
+        "grid-reshape",
+        "diagonal-walk"
+      ]
+    }
+  ]
+}

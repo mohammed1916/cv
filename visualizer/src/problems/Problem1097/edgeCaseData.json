@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1097",
+  "number": "1097",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join and group in SQL",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Next day",
+    "Gap",
+    "Single player"
+  ],
+  "cases": [
+    {
+      "id": "req-no-next-day-login",
+      "title": "An installer never returns the next day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Next day",
+      "derivationTrace": "Requirement: retention counts only players with a login exactly one day after install",
+      "inputExample": "{\"Activity\":[{\"player_id\":5,\"event_date\":\"2021-06-03\"},{\"player_id\":5,\"event_date\":\"2021-06-04\"},{\"player_id\":9,\"event_date\":\"2021-06-03\"}]}",
+      "description": "Two players install on the same day, but only one logs in the next day.",
+      "testCriteria": "Solver shows 2 installs on 2021-06-03 with retention 0.50.",
+      "patterns": [
+        "next-day-exists",
+        "group-by-install"
+      ]
+    },
+    {
+      "id": "str-later-login-only",
+      "title": "A later login does not count as day one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: the install date is the first event, so a login two days later is not next-day retention",
+      "inputExample": "{\"Activity\":[{\"player_id\":7,\"event_date\":\"2021-07-01\"},{\"player_id\":7,\"event_date\":\"2021-07-03\"}]}",
+      "description": "The player logs in again after a gap, which must not be counted as the next day.",
+      "testCriteria": "Solver shows 1 install on 2021-07-01 with retention 0.00.",
+      "patterns": [
+        "min-first-event",
+        "next-day-exists"
+      ]
+    },
+    {
+      "id": "req-single-player",
+      "title": "One installer returns next day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single player",
+      "derivationTrace": "Requirement: a single cohort with a next-day login gives retention 1",
+      "inputExample": "{\"Activity\":[{\"player_id\":3,\"event_date\":\"2021-08-10\"},{\"player_id\":3,\"event_date\":\"2021-08-11\"}]}",
+      "description": "The only installer comes back the next day, so the cohort has full retention.",
+      "testCriteria": "Solver shows 1 install on 2021-08-10 with retention 1.00.",
+      "patterns": [
+        "group-by-install",
+        "next-day-exists"
+      ]
+    }
+  ]
+}

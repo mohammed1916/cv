@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3634",
+  "number": "3634",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted sliding window bounded by the minimum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Smallest k",
+    "All equal",
+    "Wide spread"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value is always kept",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a single value has spread zero",
+      "inputExample": "{\"nums\":[5],\"k\":1}",
+      "description": "Nothing needs removing from a one-element array.",
+      "testCriteria": "The number of removals must be zero.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-k-one",
+      "title": "Smallest allowed k",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Smallest k",
+      "derivationTrace": "Strategy: with k = 1 the largest kept value can be at most twice the smallest",
+      "inputExample": "{\"nums\":[1,2,4,5],\"k\":1}",
+      "description": "The window bound uses k times the window minimum, so the boundary case is tight.",
+      "testCriteria": "The window must stop exactly where max minus min exceeds k times min.",
+      "patterns": [
+        "sliding-window",
+        "sort-then-scan"
+      ]
+    },
+    {
+      "id": "strat-all-equal",
+      "title": "Every value is the same",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All equal",
+      "derivationTrace": "Strategy: duplicates should all stay together",
+      "inputExample": "{\"nums\":[7,7,7],\"k\":1}",
+      "description": "The spread is zero, so the whole array is kept.",
+      "testCriteria": "The removal count must be zero.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-wide",
+      "title": "Large k keeps far values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wide spread",
+      "derivationTrace": "Strategy: a large k lets the window cover a wide range",
+      "inputExample": "{\"nums\":[2,3,20,21,40],\"k\":20}",
+      "description": "The smallest value allows a range of 40, so the window covers every value.",
+      "testCriteria": "The removal count must reflect the full window, not an early stop.",
+      "patterns": [
+        "sliding-window",
+        "min-bound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3788",
+  "number": "3788",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums with suffix minimum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum Length",
+    "All Negative",
+    "Suffix Minimum",
+    "Large Magnitudes"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Two values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Length",
+      "derivationTrace": "The only split has a one-value prefix and a one-value suffix",
+      "inputExample": "[-5,8]",
+      "description": "The shortest legal array gives one split.",
+      "testCriteria": "The answer must be the score of that single split.",
+      "patterns": [
+        "minimum-input",
+        "single-split"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "All values are negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Negative",
+      "derivationTrace": "Prefix sums fall as the split moves right",
+      "inputExample": "[-3,-1,-7]",
+      "description": "Negative values test that the suffix minimum is still subtracted.",
+      "testCriteria": "The best split must be chosen among negative scores.",
+      "patterns": [
+        "prefix-sum",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "strat-suffix",
+      "title": "Suffix minimum decides the score",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Suffix Minimum",
+      "derivationTrace": "The smallest value in the suffix is subtracted from the prefix sum",
+      "inputExample": "[4,-2,6,-9,3]",
+      "description": "The strategy precomputes the minimum of each suffix and combines it with the running prefix.",
+      "testCriteria": "Each split must use the minimum of its own suffix.",
+      "patterns": [
+        "prefix-sum",
+        "suffix-minimum"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Values near the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Magnitudes",
+      "derivationTrace": "Sums can reach large absolute values",
+      "inputExample": "[1000000000,-1000000000,1000000000]",
+      "description": "Large values test that the arithmetic does not drift.",
+      "testCriteria": "Each candidate score must use the exact sums.",
+      "patterns": [
+        "prefix-sum",
+        "large-values"
+      ]
+    }
+  ]
+}

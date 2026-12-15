@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3691",
+  "number": "3691",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Max heap of left ends",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Single",
+    "Limit"
+  ],
+  "cases": [
+    {
+      "id": "single",
+      "title": "One element, one subarray",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: with one element there is exactly one subarray to pick",
+      "inputExample": "{\"nums\":[0],\"k\":1}",
+      "description": "The only subarray is the element itself, whose value is zero.",
+      "testCriteria": "The answer is zero and the heap holds one candidate.",
+      "patterns": [
+        "heap-two-halves"
+      ]
+    },
+    {
+      "id": "flat",
+      "title": "All subarrays tie",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal values give equal candidate values, so tie-breaking must stay stable",
+      "inputExample": "{\"nums\":[4,4,4],\"k\":6}",
+      "description": "Every subarray has value zero, so the test checks that k can reach the full count of subarrays without errors.",
+      "testCriteria": "The solver accepts k at the subarray count and returns zero.",
+      "patterns": [
+        "heap-two-halves"
+      ]
+    },
+    {
+      "id": "split",
+      "title": "Shrinking from the right changes the spread",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limit",
+      "derivationTrace": "Strategy: each left end yields a chain of shorter right ends that the heap must reorder",
+      "inputExample": "{\"nums\":[9,1,9,2],\"k\":4}",
+      "description": "Dropping the right end can lower a spread sharply, so pushing the shorter subarray back into the heap must keep the order correct.",
+      "testCriteria": "The trace shows a shorter subarray pushed after a pop and the running total matches the taken values.",
+      "patterns": [
+        "heap-two-halves",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

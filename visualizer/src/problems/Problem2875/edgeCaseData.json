@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2875",
+  "number": "2875",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-copy sliding window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Whole copies",
+    "Wrap-around",
+    "Unreachable",
+    "Single element"
+  ],
+  "cases": [
+    {
+      "id": "req-whole-copies",
+      "title": "Target is an exact multiple of the total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole copies",
+      "derivationTrace": "Requirement: when the target is a multiple of the array sum, no window is needed",
+      "inputExample": "{\"nums\":[3,5,2],\"target\":20}",
+      "description": "The sum of one copy is 10, so two full copies make the target exactly.",
+      "testCriteria": "The answer must be the number of whole copies times the array length.",
+      "patterns": [
+        "modular-sum",
+        "whole-copies"
+      ]
+    },
+    {
+      "id": "strat-wrap-around",
+      "title": "A window that crosses the copy boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap-around",
+      "derivationTrace": "Strategy: the leftover can be the sum of a tail and a head of the next copy",
+      "inputExample": "{\"nums\":[2,6,1],\"target\":12}",
+      "description": "The leftover of 3 is only available as the last value plus the first value of the next copy.",
+      "testCriteria": "The window must use the doubled array so wrap-around windows are found.",
+      "patterns": [
+        "sliding-window",
+        "wrap-around"
+      ]
+    },
+    {
+      "id": "strat-unreachable",
+      "title": "No window sums to the leftover",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unreachable",
+      "derivationTrace": "Strategy: if no window in two copies equals the leftover, the answer is -1",
+      "inputExample": "{\"nums\":[4,6],\"target\":5}",
+      "description": "The leftover 5 is not reachable by any contiguous run of the values 4 and 6.",
+      "testCriteria": "The solver must return -1.",
+      "patterns": [
+        "sliding-window",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "strat-single-element",
+      "title": "A single element that exactly fills the target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single element",
+      "derivationTrace": "Strategy: one copy of a single value with target equal to that value",
+      "inputExample": "{\"nums\":[3],\"target\":3}",
+      "description": "The whole array is the answer, and the leftover is zero.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "modular-sum",
+        "boundary"
+      ]
+    }
+  ]
+}

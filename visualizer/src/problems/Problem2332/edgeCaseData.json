@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2332",
+  "number": "2332",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy boarding in time order, then latest free slot",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Capacity",
+    "Ties",
+    "Latest Slot"
+  ],
+  "cases": [
+    {
+      "id": "req-arrival-equal-bus",
+      "title": "Passenger arrives exactly on departure",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: a passenger who arrives at the same time as a bus can board it",
+      "inputExample": "{\"buses\":[10],\"passengers\":[10],\"capacity\":1}",
+      "description": "Arrival equal to departure is allowed, so the passenger boards and the latest time is the bus time minus the taken slot.",
+      "testCriteria": "The solver should treat the equal time as boardable and move the answer to a free moment before the bus.",
+      "patterns": [
+        "greedy-boarding",
+        "boundary-inclusive"
+      ]
+    },
+    {
+      "id": "req-full-bus",
+      "title": "A full bus leaves a passenger behind",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Capacity",
+      "derivationTrace": "Requirement: capacity limits how many passengers can board, so extra arrivals wait for the next bus",
+      "inputExample": "{\"buses\":[5,10],\"passengers\":[2,3,4],\"capacity\":1}",
+      "description": "Three passengers arrive before the first bus, but only one seat is free each time.",
+      "testCriteria": "The first bus takes one passenger, the second bus takes the next, and one passenger is left for later analysis.",
+      "patterns": [
+        "capacity-limit",
+        "greedy-boarding"
+      ]
+    },
+    {
+      "id": "strat-latest-slot",
+      "title": "Latest free moment before a passenger",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Latest Slot",
+      "derivationTrace": "Strategy: after boarding, look for the latest time not already used by a passenger",
+      "inputExample": "{\"buses\":[10,20],\"passengers\":[5,10,10],\"capacity\":2}",
+      "description": "The last bus has room, but the time 10 is taken by a passenger, so the latest free time must step below it.",
+      "testCriteria": "The answer should skip taken arrival times and land on a free moment on the last bus.",
+      "patterns": [
+        "latest-free-slot",
+        "greedy-boarding"
+      ]
+    }
+  ]
+}

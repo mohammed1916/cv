@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1871",
+  "number": "1871",
+  "approaches": [
+    {
+      "id": "window-count",
+      "name": "Sliding window count of reachable predecessors",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Window",
+    "Blocked"
+  ],
+  "cases": [
+    {
+      "id": "req-blocked-end",
+      "title": "The last cell is blocked",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked",
+      "derivationTrace": "Requirement: each cell is 0 or 1 and a 1 can never be landed on",
+      "inputExample": "{\"s\":\"00101\",\"minJump\":2,\"maxJump\":3}",
+      "description": "When the final character is 1, the end can never be reached, even if earlier zeros are reachable.",
+      "testCriteria": "The solver must report that the end is unreachable and not count the blocked last cell.",
+      "patterns": [
+        "blocked-cells",
+        "sliding-window-count"
+      ]
+    },
+    {
+      "id": "req-equal-jumps",
+      "title": "Minimum and maximum jump are equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: minJump may equal maxJump, so each cell has exactly one predecessor",
+      "inputExample": "{\"s\":\"010100\",\"minJump\":2,\"maxJump\":2}",
+      "description": "With a fixed jump length the window holds a single position, so one closed link breaks the whole chain.",
+      "testCriteria": "The answer must follow the single fixed-length chain and show the window holding one position at most.",
+      "patterns": [
+        "fixed-distance",
+        "sliding-window-count"
+      ]
+    },
+    {
+      "id": "str-empty-window",
+      "title": "The window is empty at the start",
+      "origin": "strategy",
+      "approach": "window-count",
+      "tag": "Window",
+      "derivationTrace": "Strategy: the window of predecessors starts at index minJump, so early destinations see nothing",
+      "inputExample": "{\"s\":\"0000\",\"minJump\":3,\"maxJump\":3}",
+      "description": "Destinations closer than minJump have no legal predecessor, so the running count must stay at zero until the window first reaches a valid index.",
+      "testCriteria": "The trace must keep the count at zero for the first destinations and only start counting once the entering index is non-negative.",
+      "patterns": [
+        "sliding-window-count",
+        "bounds"
+      ]
+    },
+    {
+      "id": "str-expired-launch",
+      "title": "A reachable launch leaves the window",
+      "origin": "strategy",
+      "approach": "window-count",
+      "tag": "Window",
+      "derivationTrace": "Strategy: subtract the position that falls off the left edge when the window moves",
+      "inputExample": "{\"s\":\"00100\",\"minJump\":1,\"maxJump\":2}",
+      "description": "A reachable position can be too far behind to jump from later, so the count must drop it at the exact step it expires.",
+      "testCriteria": "The count must decrease at the step where the leaving index passes maxJump, and the final answer must match the solver.",
+      "patterns": [
+        "sliding-window-count",
+        "expiry"
+      ]
+    }
+  ]
+}

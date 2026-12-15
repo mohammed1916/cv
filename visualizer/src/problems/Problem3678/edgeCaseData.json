@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3678",
+  "number": "3678",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Smallest absent value above average",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Negative Average",
+    "Average Present",
+    "Single Value",
+    "Gap",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: the average is that value",
+      "inputExample": "[7]",
+      "description": "Tests whether the answer skips the only present value.",
+      "testCriteria": "The trace reports the smallest absent positive above the average.",
+      "patterns": [
+        "single-element"
+      ]
+    },
+    {
+      "id": "str-main-negative-average",
+      "title": "Negative average",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Average",
+      "derivationTrace": "Strategy: a negative average means every positive is above it",
+      "inputExample": "[-5,-3,-1]",
+      "description": "Tests the path where the average threshold sits below all positive values.",
+      "testCriteria": "The trace starts the search at 1.",
+      "patterns": [
+        "negative-threshold"
+      ]
+    },
+    {
+      "id": "str-main-average-present",
+      "title": "Average is itself present",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Average Present",
+      "derivationTrace": "Strategy: the candidate must be strictly greater than the average",
+      "inputExample": "[2,4,6]",
+      "description": "The average equals a present value, so the search must skip past it.",
+      "testCriteria": "The trace shows the candidate moved past values at or below the average.",
+      "patterns": [
+        "strict-threshold",
+        "absent-search"
+      ]
+    },
+    {
+      "id": "req-bounds",
+      "title": "Mixed range at the limits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: values range from -100 to 100",
+      "inputExample": "[100,-100,100,-100,1]",
+      "description": "Extreme values test sum and average arithmetic at the range limits.",
+      "testCriteria": "The trace computes the average and the answer from the limit values.",
+      "patterns": [
+        "bounds-arithmetic"
+      ]
+    }
+  ]
+}

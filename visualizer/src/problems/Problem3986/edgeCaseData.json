@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3986",
+  "number": "3986",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Convert clock readings to seconds and subtract",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same time",
+    "Midnight",
+    "Seconds carry",
+    "Clock format"
+  ],
+  "cases": [
+    {
+      "id": "req-same",
+      "title": "Same reading",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same time",
+      "derivationTrace": "Requirement: the start and end can be identical",
+      "inputExample": "{\"start\":\"08:00:00\",\"end\":\"08:00:00\"}",
+      "description": "No time passes.",
+      "testCriteria": "Solver must return zero.",
+      "patterns": [
+        "clock-to-seconds"
+      ]
+    },
+    {
+      "id": "req-midnight",
+      "title": "Day boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Midnight",
+      "derivationTrace": "Requirement: a reading can be near midnight, the largest same-day value",
+      "inputExample": "{\"start\":\"00:00:00\",\"end\":\"23:59:59\"}",
+      "description": "The span covers the whole day.",
+      "testCriteria": "Solver must use the full seconds value.",
+      "patterns": [
+        "clock-to-seconds"
+      ]
+    },
+    {
+      "id": "main-carry",
+      "title": "Seconds carry across minutes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Seconds carry",
+      "derivationTrace": "Strategy: subtracting components separately fails, so the conversion must use total seconds",
+      "inputExample": "{\"start\":\"09:30:15\",\"end\":\"10:05:45\"}",
+      "description": "The seconds part wraps, so a component-wise subtraction would be wrong.",
+      "testCriteria": "Check the solver uses total seconds.",
+      "patterns": [
+        "clock-to-seconds"
+      ]
+    },
+    {
+      "id": "req-bad-format",
+      "title": "Malformed clock",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Clock format",
+      "derivationTrace": "Requirement: only HH:MM:SS readings are valid",
+      "inputExample": "{\"start\":\"12:5:00\",\"end\":\"13:00:00\"}",
+      "description": "One field lacks its two-digit form.",
+      "testCriteria": "Solver must reject the input with a format message.",
+      "patterns": [
+        "input-validation"
+      ]
+    }
+  ]
+}

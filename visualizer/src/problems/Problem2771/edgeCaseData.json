@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2771",
+  "number": "2771",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-state run table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Source Switch",
+    "Equal Neighbours",
+    "Single Element",
+    "Restart Run"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One position gives a run of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "One position gives a run of one",
+      "inputExample": "{\"nums1\":[3],\"nums2\":[7]}",
+      "description": "A single index has length one whichever source is chosen.",
+      "testCriteria": "The answer must be 1 with no comparison between neighbours.",
+      "patterns": [
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "strat-switch",
+      "title": "Switching source at the boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Source Switch",
+      "derivationTrace": "Switching source at the boundary",
+      "inputExample": "{\"nums1\":[1,5,2],\"nums2\":[2,1,6]}",
+      "description": "A run can continue from the other array when the previous value from that array is small enough.",
+      "testCriteria": "The table must show a run that changes source at least once.",
+      "patterns": [
+        "two-state-dp",
+        "source-switch"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal neighbours extend a run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Neighbours",
+      "derivationTrace": "Equal neighbours extend a run",
+      "inputExample": "{\"nums1\":[4,4,4],\"nums2\":[4,4,4]}",
+      "description": "Non-decreasing allows equal values, so a constant run must keep growing.",
+      "testCriteria": "Equal values must be counted as continuing the run.",
+      "patterns": [
+        "two-state-dp",
+        "non-decreasing-check"
+      ]
+    },
+    {
+      "id": "strat-restart",
+      "title": "Both sources reset after a drop",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Restart Run",
+      "derivationTrace": "Both sources reset after a drop",
+      "inputExample": "{\"nums1\":[9,1,1,1],\"nums2\":[1,9,9,9]}",
+      "description": "A drop in both sources forces each run to restart at length one, so cross-source links must not carry over.",
+      "testCriteria": "The trace must show runs restarting when no source value keeps the order.",
+      "patterns": [
+        "two-state-dp",
+        "source-switch"
+      ]
+    }
+  ]
+}

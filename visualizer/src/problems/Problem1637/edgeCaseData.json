@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1637",
+  "number": "1637",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort x values and measure neighbour gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Points",
+    "Duplicate x",
+    "Unordered",
+    "Vertical Line"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Only two points",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Points",
+      "derivationTrace": "Requirement: with two points there is exactly one gap to measure",
+      "inputExample": "{\"points\":[[3,1],[9,4]]}",
+      "description": "The single gap between the two x values is the only candidate.",
+      "testCriteria": "The answer is the distance between the two x values.",
+      "patterns": [
+        "sort-then-gap",
+        "trivial-base"
+      ]
+    },
+    {
+      "id": "req-same-x",
+      "title": "Every point on one vertical line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Vertical Line",
+      "derivationTrace": "Requirement: all x values can match, so every gap is zero",
+      "inputExample": "{\"points\":[[0,0],[0,5],[0,9]]}",
+      "description": "No two distinct x values exist, so no gap has width.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "duplicate-values",
+        "zero-gap"
+      ]
+    },
+    {
+      "id": "str-dup-x",
+      "title": "Duplicate x beside distinct x",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate x",
+      "derivationTrace": "Strategy: duplicate x values must not create artificial gaps between equal positions",
+      "inputExample": "{\"points\":[[5,1],[5,9],[2,3],[5,7]]}",
+      "description": "Several points share x five, so the sorted list repeats that value.",
+      "testCriteria": "Only real distances between distinct x values count.",
+      "patterns": [
+        "sort-then-gap",
+        "duplicate-values"
+      ]
+    },
+    {
+      "id": "str-unordered",
+      "title": "Negative and unordered x values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unordered",
+      "derivationTrace": "Strategy: the input order is ignored, and the x values are sorted before measuring",
+      "inputExample": "{\"points\":[[-4,0],[8,2],[1,5],[-10,1]]}",
+      "description": "The points arrive in no particular order, including negative x values.",
+      "testCriteria": "The widest gap is found after sorting, and y values do not matter.",
+      "patterns": [
+        "sort-then-gap",
+        "unordered-input"
+      ]
+    }
+  ]
+}

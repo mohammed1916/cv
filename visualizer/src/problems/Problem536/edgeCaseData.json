@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem536",
+  "number": "536",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive descent over the string",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty child",
+    "Negative",
+    "Nesting"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-group",
+      "title": "An empty group leaves a child absent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty child",
+      "derivationTrace": "Requirement: an empty group is a missing child, not a node",
+      "inputExample": "1()(3)",
+      "description": "The text () means no child, so the root has only a right child here.",
+      "testCriteria": "The root 1 has no left child and a right child 3.",
+      "patterns": [
+        "parse-groups"
+      ]
+    },
+    {
+      "id": "req-negative-root",
+      "title": "A negative root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: node values may be negative",
+      "inputExample": "-4(2)(3)",
+      "description": "The root value is a signed integer, so the parser must read the minus sign before the groups.",
+      "testCriteria": "The root is -4 with children 2 and 3.",
+      "patterns": [
+        "parse-groups"
+      ]
+    },
+    {
+      "id": "strat-left-only",
+      "title": "Only a left child",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nesting",
+      "derivationTrace": "Strategy: the first group is always the left child",
+      "inputExample": "1(2)",
+      "description": "A single group creates a left child and no right child.",
+      "testCriteria": "Root 1 has left child 2 and no right child.",
+      "patterns": [
+        "parse-groups",
+        "recursive-descent"
+      ]
+    },
+    {
+      "id": "strat-deep-chain",
+      "title": "A deep chain of groups",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nesting",
+      "derivationTrace": "Strategy: recursion depth matches the nesting depth",
+      "inputExample": "1(2(3(4)))",
+      "description": "Nested groups must return to the correct parent after each closing parenthesis.",
+      "testCriteria": "The tree is a left chain 1, 2, 3, 4 with every node having only a left child.",
+      "patterns": [
+        "recursive-descent",
+        "parse-groups"
+      ]
+    }
+  ]
+}

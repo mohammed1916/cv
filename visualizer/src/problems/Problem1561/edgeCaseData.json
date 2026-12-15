@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1561",
+  "number": "1561",
+  "approaches": [
+    { "id": "main", "name": "Sort and take the middle of each top triple", "isMain": true }
+  ],
+  "tags": ["Minimum size", "Ties", "Sorted triples", "Unsorted input"],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "The smallest legal input has one round",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: the pile count is a multiple of three and at least three, so one round is the minimum",
+      "inputExample": "{\"piles\":[1,1,1]}",
+      "description": "With one triple the answer is the middle value of that triple, and the loop runs exactly once.",
+      "testCriteria": "One round frame appears and the total equals the middle value.",
+      "patterns": ["sort-then-greedy-triples", "single-round"]
+    },
+    {
+      "id": "strat-all-equal",
+      "title": "Equal piles make every round identical",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Sorting equal values leaves the triples valid, and every triple has the same middle value",
+      "inputExample": "{\"piles\":[5,5,5,5,5,5]}",
+      "description": "Every pile is the same, so each triple yields the same middle coin count. The total should be the sum over two rounds.",
+      "testCriteria": "Two round frames each add 5, and the final total is 10.",
+      "patterns": ["sort-then-greedy-triples", "ties-kept"]
+    },
+    {
+      "id": "strat-top-triple",
+      "title": "The largest pile is given away each round",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted triples",
+      "derivationTrace": "Each round takes the top three remaining piles and counts only the second largest of them",
+      "inputExample": "{\"piles\":[9,1,8,2,7,3]}",
+      "description": "After sorting, the first triple is 9, 8, 7 and the second is 3, 2, 1. The count should come from the middle of each triple, not the largest.",
+      "testCriteria": "The first round counts 8 and the second counts 2, and the total is shown after both rounds.",
+      "patterns": ["sort-then-greedy-triples", "second-largest-of-triple"]
+    },
+    {
+      "id": "strat-unsorted",
+      "title": "Input order does not change the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted input",
+      "derivationTrace": "The solver copies and sorts piles before the loop, so the original order is irrelevant",
+      "inputExample": "{\"piles\":[1,2,3,4,5,6]}",
+      "description": "The values are given in increasing order, which is the reverse of what the greedy step needs. The sorted copy must be used.",
+      "testCriteria": "The sorted list starts with 6 and the result is 5 plus 2, which is 7.",
+      "patterns": ["sort-then-greedy-triples"]
+    }
+  ]
+}

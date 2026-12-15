@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2485",
+  "number": "2485",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk x with running sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest n",
+    "No pivot",
+    "Larger n",
+    "Upper bound"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "Smallest n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest n",
+      "derivationTrace": "Requirement: n can be one",
+      "inputExample": "{\"n\":1}",
+      "description": "The only candidate x is one, and both sums are one.",
+      "testCriteria": "The solver finds the pivot at the first position.",
+      "patterns": [
+        "single-element",
+        "running-sum"
+      ]
+    },
+    {
+      "id": "req-nopivot",
+      "title": "Sums never meet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No pivot",
+      "derivationTrace": "Requirement: a pivot may not exist",
+      "inputExample": "{\"n\":2}",
+      "description": "The left and right sums need not agree for any integer x, so the walk must end without a match.",
+      "testCriteria": "The walk checks every x and reports that no pivot exists.",
+      "patterns": [
+        "running-sum",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "req-larger",
+      "title": "Mid-sized n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Larger n",
+      "derivationTrace": "Requirement: the walk may need several steps before a match",
+      "inputExample": "{\"n\":8}",
+      "description": "The walk must pass several values of x before the left and right sums cross.",
+      "testCriteria": "The view shows the running sum growing until the match.",
+      "patterns": [
+        "running-sum",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-upper",
+      "title": "Upper bound of n",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Upper bound",
+      "derivationTrace": "Strategy: the walk must stop at n even when no match is found",
+      "inputExample": "{\"n\":1000}",
+      "description": "The largest allowed n is the longest walk, so the stopping rule must hold at the end of the range.",
+      "testCriteria": "The loop ends at n and the result is returned.",
+      "patterns": [
+        "loop-bound",
+        "running-sum"
+      ]
+    }
+  ]
+}

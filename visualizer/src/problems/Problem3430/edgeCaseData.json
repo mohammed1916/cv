@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3430",
+  "number": "3430",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running min and max from each start",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length one",
+    "All negative",
+    "Extreme in window",
+    "Window cap"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Window length one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length one",
+      "derivationTrace": "Requirement: k = 1 means every subarray is a single value",
+      "inputExample": "{\"nums\":[3,-1,3],\"k\":1}",
+      "description": "With k = 1 the minimum and maximum of each subarray are the same value, so each contributes twice its value.",
+      "testCriteria": "The visual must show low and high equal at every step, and each subarray counted once per start.",
+      "patterns": [
+        "window-length-one",
+        "running-extremes"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "All values negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All negative",
+      "derivationTrace": "Requirement: values may be negative, so the largest value is not always positive",
+      "inputExample": "{\"nums\":[-4,-9,-2,-7],\"k\":4}",
+      "description": "Every value is negative. The running maximum is the least negative value seen so far and the running minimum falls as the window grows.",
+      "testCriteria": "The visual must show the minimum and maximum changing separately, with the sign of each contribution taken from the actual values.",
+      "patterns": [
+        "running-extremes",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "strat-late-extreme",
+      "title": "Extreme arrives late in the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extreme in window",
+      "derivationTrace": "Strategy: a new extreme changes every start within k - 1 steps before it, and no start further back",
+      "inputExample": "{\"nums\":[5,5,5,-20,5],\"k\":3}",
+      "description": "The single low value affects only the starts that can reach it within the length cap. The later starts show the change only once.",
+      "testCriteria": "The visual must highlight which starts reach the low value and show the low taking effect at the right step.",
+      "patterns": [
+        "running-extremes",
+        "window-cap"
+      ]
+    },
+    {
+      "id": "strat-cap",
+      "title": "Length cap stops the extension",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window cap",
+      "derivationTrace": "Strategy: each start stops after k elements even when a larger later value exists",
+      "inputExample": "{\"nums\":[1,8,2,9,3,7],\"k\":2}",
+      "description": "The large values beyond the second element must not enter any subarray that starts before them.",
+      "testCriteria": "The visual must stop each start at length k and show that the excluded values never enter its running extremes.",
+      "patterns": [
+        "window-cap",
+        "running-extremes"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1571",
+  "number": "1571",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join stock rows to product sizes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Single",
+    "Multiple"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "No warehouse rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: a warehouse table may have no stock rows",
+      "inputExample": "{\"warehouse\":[],\"products\":[{\"product_id\":1,\"Width\":2,\"Length\":3,\"Height\":4}]}",
+      "description": "The join has nothing to multiply, so the result is an empty table.",
+      "testCriteria": "The output must have no rows.",
+      "patterns": [
+        "inner-join"
+      ]
+    },
+    {
+      "id": "req-unit",
+      "title": "A single unit in one warehouse",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: units can be 1 for the smallest volume",
+      "inputExample": "{\"warehouse\":[{\"name\":\"North\",\"product_id\":7,\"units\":1}],\"products\":[{\"product_id\":7,\"Width\":1,\"Length\":1,\"Height\":1}]}",
+      "description": "The volume is the product of the three sizes times the unit count.",
+      "testCriteria": "The answer must show a volume of 1 for the warehouse.",
+      "patterns": [
+        "inner-join",
+        "group-sum"
+      ]
+    },
+    {
+      "id": "str-two",
+      "title": "Two warehouses with equal stock",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple",
+      "derivationTrace": "Strategy: join by product id, then sum volumes per warehouse name",
+      "inputExample": "{\"warehouse\":[{\"name\":\"East\",\"product_id\":2,\"units\":3},{\"name\":\"West\",\"product_id\":2,\"units\":3},{\"name\":\"East\",\"product_id\":5,\"units\":1}],\"products\":[{\"product_id\":2,\"Width\":2,\"Length\":2,\"Height\":2},{\"product_id\":5,\"Width\":3,\"Length\":1,\"Height\":4}]}",
+      "description": "Two warehouses hold the same product, and one warehouse holds a second product, so grouping must keep them apart.",
+      "testCriteria": "Each warehouse total must add its rows separately.",
+      "patterns": [
+        "inner-join",
+        "group-sum"
+      ]
+    }
+  ]
+}

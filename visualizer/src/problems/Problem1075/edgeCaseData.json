@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1075",
+  "number": "1075",
+  "approaches": [
+    { "id": "main", "name": "Join employees, then average per project", "isMain": true }
+  ],
+  "tags": ["Rounding", "Single member", "Join"],
+  "cases": [
+    {
+      "id": "req-single-member",
+      "title": "A project with one member",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single member",
+      "derivationTrace": "Requirement: an average over one value is that value, still shown with two decimals",
+      "inputExample": "{\"Project\": [{\"project_id\": 1, \"employee_id\": 10}], \"Employee\": [{\"employee_id\": 10, \"experience_years\": 3}]}",
+      "description": "Project 1 has one employee with three years of experience.",
+      "testCriteria": "The output row for project 1 shows the average 3.00.",
+      "patterns": ["join-then-group", "average-rounding"]
+    },
+    {
+      "id": "strat-rounding",
+      "title": "A repeating fraction is rounded, not truncated",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: the average is rounded to two places after the grouped sum and count are known",
+      "inputExample": "{\"Project\": [{\"project_id\": 2, \"employee_id\": 1}, {\"project_id\": 2, \"employee_id\": 2}, {\"project_id\": 2, \"employee_id\": 3}], \"Employee\": [{\"employee_id\": 1, \"experience_years\": 1}, {\"employee_id\": 2, \"experience_years\": 2}, {\"employee_id\": 3, \"experience_years\": 2}]}",
+      "description": "Five years over three members gives a repeating decimal, so the rounding step decides the last digit.",
+      "testCriteria": "The average for project 2 is rounded to the nearest hundredth rather than cut off.",
+      "patterns": ["join-then-group", "average-rounding"]
+    },
+    {
+      "id": "req-join-match",
+      "title": "Every assigned employee has a matching record",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Join",
+      "derivationTrace": "Requirement: each assignment joins to exactly one employee, so no row is duplicated by the join",
+      "inputExample": "{\"Project\": [{\"project_id\": 5, \"employee_id\": 20}, {\"project_id\": 6, \"employee_id\": 20}], \"Employee\": [{\"employee_id\": 20, \"experience_years\": 8}]}",
+      "description": "The same employee works on two projects, so the employee record appears in both groups.",
+      "testCriteria": "Projects 5 and 6 each report 8.00, and the employee is not counted twice inside either project.",
+      "patterns": ["join-then-group"]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2618",
+  "number": "2618",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk the prototype chain",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty chain",
+    "Primitive",
+    "Deep chain"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-chain",
+      "title": "Empty chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty chain",
+      "derivationTrace": "Requirement: an object with no prototypes cannot be an instance of any class in the chain",
+      "inputExample": "{\"chain\":[],\"target\":\"Thing\",\"primitive\":false}",
+      "description": "With an empty chain, the walk finds nothing and the answer is false.",
+      "testCriteria": "The visual must show an empty walk.",
+      "patterns": [
+        "prototype-walk"
+      ]
+    },
+    {
+      "id": "req-primitive",
+      "title": "Primitive input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Primitive",
+      "derivationTrace": "Requirement: a primitive value is never an instance of a class",
+      "inputExample": "{\"chain\":[\"Thing\"],\"target\":\"Thing\",\"primitive\":true}",
+      "description": "Primitives must be rejected before any chain check.",
+      "testCriteria": "The visual must stop before walking the chain.",
+      "patterns": [
+        "type-guard"
+      ]
+    },
+    {
+      "id": "str-deep-chain",
+      "title": "Match deep in the chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep chain",
+      "derivationTrace": "Strategy: the walk continues upward until the target name or the end of the chain",
+      "inputExample": "{\"chain\":[\"Child\",\"Parent\",\"Base\"],\"target\":\"Base\",\"primitive\":false}",
+      "description": "The check must keep walking past non-matching classes until it finds the target.",
+      "testCriteria": "The solver must show each step up the chain.",
+      "patterns": [
+        "prototype-walk",
+        "early-exit"
+      ]
+    }
+  ]
+}

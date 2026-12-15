@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2524",
+  "number": "2524",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with power sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single window",
+    "Power growth",
+    "Leaving elements",
+    "Modulus"
+  ],
+  "cases": [
+    {
+      "id": "req-single-window",
+      "title": "Window is the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single window",
+      "derivationTrace": "Requirement: when k equals the length, only one window exists",
+      "inputExample": "{\"nums\":[2,2,2],\"k\":3}",
+      "description": "The one window holds three copies of two.",
+      "testCriteria": "The score must be the single window value.",
+      "patterns": [
+        "sliding-window",
+        "single-window"
+      ]
+    },
+    {
+      "id": "str-power-growth",
+      "title": "Repeats raise the score quickly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power growth",
+      "derivationTrace": "Strategy: a value with count c contributes its value raised to c, so repeats grow fast",
+      "inputExample": "{\"nums\":[3,1,3,1],\"k\":3}",
+      "description": "Repeating a value adds a power term that grows faster than adding a new distinct value.",
+      "testCriteria": "The score update must add the new power term and remove the old one.",
+      "patterns": [
+        "sliding-window",
+        "power-term-update"
+      ]
+    },
+    {
+      "id": "str-leaving",
+      "title": "Elements leave the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leaving elements",
+      "derivationTrace": "Strategy: when an element leaves, its power term is recomputed with one fewer copy",
+      "inputExample": "{\"nums\":[5,5,1,5,1],\"k\":2}",
+      "description": "As the window moves, the copies of five on the left drop out of the score.",
+      "testCriteria": "The score must drop back when an element leaves.",
+      "patterns": [
+        "sliding-window",
+        "removal-update"
+      ]
+    },
+    {
+      "id": "str-modulus",
+      "title": "Large powers need modular reduction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulus",
+      "derivationTrace": "Strategy: the running score is kept modulo 1000000007",
+      "inputExample": "{\"nums\":[20,20,20,20,20,20,20,20,20,20,20,20],\"k\":12}",
+      "description": "Twenty raised to the twelfth power exceeds the modulus, so every update is reduced.",
+      "testCriteria": "The stored score must stay below the modulus.",
+      "patterns": [
+        "sliding-window",
+        "modular-power"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4066",
+  "number": "4066",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best adjacent pair tally",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Adjacent Pairs",
+    "Tallies",
+    "Replacement"
+  ],
+  "cases": [
+    {
+      "id": "req-all-equal",
+      "title": "No distinct neighbour pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent Pairs",
+      "derivationTrace": "Requirement: if every adjacent pair is already equal, replacing one value adds nothing",
+      "inputExample": "[4,4,4]",
+      "description": "Every neighbour pair is equal; the replacement tally should be zero and the visual should show no gain.",
+      "testCriteria": "Answer equals the existing equal pair count.",
+      "patterns": [
+        "pair-tally",
+        "no-gain"
+      ]
+    },
+    {
+      "id": "str-best-pair-tally",
+      "title": "Replace the most frequent neighbour pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tallies",
+      "derivationTrace": "Strategy: choose the unordered pair of distinct neighbours that occurs most often, since replacing one value creates that many new equal pairs",
+      "inputExample": "[1,2,1,2,3,1]",
+      "description": "The pair (1,2) appears several times as neighbours; the visual should show its tally.",
+      "testCriteria": "Visual shows the tally table and the chosen pair.",
+      "patterns": [
+        "pair-tally",
+        "best-replacement"
+      ]
+    },
+    {
+      "id": "req-order-insensitive",
+      "title": "Unordered key",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent Pairs",
+      "derivationTrace": "Requirement: the neighbour pair (x,y) and (y,x) count as the same tally",
+      "inputExample": "[7,5,7,5]",
+      "description": "Both orientations of the pair contribute to one key; the visual should merge them.",
+      "testCriteria": "Answer counts the combined tally for the unordered pair.",
+      "patterns": [
+        "pair-tally",
+        "unordered-key"
+      ]
+    },
+    {
+      "id": "req-two-element",
+      "title": "Two element array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Replacement",
+      "derivationTrace": "Requirement: two values give one neighbour pair, so one replacement decides everything",
+      "inputExample": "[10,20]",
+      "description": "A single pair is either equal already or can be made equal with one replacement.",
+      "testCriteria": "Answer is one of the two possibilities.",
+      "patterns": [
+        "pair-tally",
+        "edge-short"
+      ]
+    }
+  ]
+}

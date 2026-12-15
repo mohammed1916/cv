@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3317",
+  "number": "3317",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stirling numbers with distinct stage assignment",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimal",
+    "Single Stage",
+    "Many Stages",
+    "Max Size"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "One performer, one stage, one score",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimal",
+      "derivationTrace": "Requirement: with the smallest bounds there is exactly one way to place and score",
+      "inputExample": "{\"n\":1,\"x\":1,\"y\":1}",
+      "description": "Every parameter at its lowest allowed value.",
+      "testCriteria": "The result must match the single trivial arrangement.",
+      "patterns": [
+        "stirling-groups",
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-single",
+      "title": "One stage and several performers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Stage",
+      "derivationTrace": "Strategy: with one stage every performer shares it, so only the score choices matter",
+      "inputExample": "{\"n\":3,\"x\":1,\"y\":3}",
+      "description": "Only one stage is available, so grouping has one option.",
+      "testCriteria": "The trace must show the score factor and the single stage.",
+      "patterns": [
+        "stirling-groups",
+        "score-powers"
+      ]
+    },
+    {
+      "id": "str-many",
+      "title": "Many stages with one score",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Many Stages",
+      "derivationTrace": "Strategy: when only one score is allowed, the stage count alone decides the distinct assignments",
+      "inputExample": "{\"n\":4,\"x\":6,\"y\":1}",
+      "description": "More stages than performers, with a single score value.",
+      "testCriteria": "The solver must show that unused stages are not counted as groups.",
+      "patterns": [
+        "stirling-groups",
+        "distinct-assignment"
+      ]
+    },
+    {
+      "id": "str-max",
+      "title": "Largest allowed group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Max Size",
+      "derivationTrace": "Strategy: the largest n and x push the Stirling table to its widest row",
+      "inputExample": "{\"n\":8,\"x\":2,\"y\":5}",
+      "description": "The biggest performer count with the largest score range the view allows.",
+      "testCriteria": "The answer must be produced from the table without skipping any row.",
+      "patterns": [
+        "stirling-groups",
+        "table-fill"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1783",
+  "number": "1783",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stacked winner ids with grouped count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing",
+    "Multiple wins",
+    "Order",
+    "Join"
+  ],
+  "cases": [
+    {
+      "id": "strat-winner-not-player",
+      "title": "Winner id missing from Players",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing",
+      "derivationTrace": "The join drops a winner that has no player row",
+      "inputExample": "{\"Players\":[{\"player_id\":1,\"player_name\":\"Ana\"}],\"Championships\":[{\"year\":2001,\"Wimbledon\":1,\"Fr_open\":9,\"US_open\":1,\"Au_open\":1}]}",
+      "description": "Id 9 wins a title but has no Players row, so the inner join must drop it.",
+      "testCriteria": "Id 9 must not appear in the output.",
+      "patterns": [
+        "join-filter",
+        "stacked-union"
+      ]
+    },
+    {
+      "id": "strat-sweep-one-year",
+      "title": "One player takes all four titles in a year",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple wins",
+      "derivationTrace": "Each of the four slots is a separate win for the same id",
+      "inputExample": "{\"Players\":[{\"player_id\":3,\"player_name\":\"Lee\"},{\"player_id\":7,\"player_name\":\"Moss\"}],\"Championships\":[{\"year\":2010,\"Wimbledon\":3,\"Fr_open\":3,\"US_open\":3,\"Au_open\":3}]}",
+      "description": "A single player sweeps four tournaments in one year. Each slot counts as a win.",
+      "testCriteria": "The count must add all four slots for the same player. Player 7 has no wins and must be absent.",
+      "patterns": [
+        "stacked-union",
+        "grouped-count"
+      ]
+    },
+    {
+      "id": "strat-wins-across-years",
+      "title": "Wins accumulate across years",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple wins",
+      "derivationTrace": "Counts from separate years are summed per player",
+      "inputExample": "{\"Players\":[{\"player_id\":2,\"player_name\":\"Kim\"},{\"player_id\":5,\"player_name\":\"Bo\"}],\"Championships\":[{\"year\":2019,\"Wimbledon\":2,\"Fr_open\":5,\"US_open\":2,\"Au_open\":5},{\"year\":2020,\"Wimbledon\":5,\"Fr_open\":2,\"US_open\":5,\"Au_open\":2}]}",
+      "description": "Each player wins in two different years, so the total must combine every year.",
+      "testCriteria": "Each player total must combine all years.",
+      "patterns": [
+        "stacked-union",
+        "grouped-count"
+      ]
+    },
+    {
+      "id": "req-order-by-id",
+      "title": "Output sorted by player id",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: output rows ordered by player_id",
+      "inputExample": "{\"Players\":[{\"player_id\":9,\"player_name\":\"Ng\"},{\"player_id\":2,\"player_name\":\"Ivy\"},{\"player_id\":6,\"player_name\":\"Ruiz\"}],\"Championships\":[{\"year\":2015,\"Wimbledon\":6,\"Fr_open\":9,\"US_open\":2,\"Au_open\":9}]}",
+      "description": "Player rows arrive out of id order. The answer must still be ordered by player_id.",
+      "testCriteria": "Output rows must be in ascending player_id order.",
+      "patterns": [
+        "order-by",
+        "grouped-count"
+      ]
+    }
+  ]
+}

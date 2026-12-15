@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem932",
+  "number": "932",
+  "approaches": [
+    { "id": "main", "name": "Odd and even split", "isMain": true }
+  ],
+  "tags": ["Smallest", "Power of two", "Filtering"],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "A single element needs no doubling",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: n can be as small as 1, so the seed [1] must already be the answer",
+      "inputExample": "1",
+      "description": "With n = 1 the array is just [1], and the doubling loop never runs. This checks the base case of the construction.",
+      "testCriteria": "The answer is [1]. The loop condition (length below n) is false on entry, so no round runs.",
+      "patterns": ["base-case", "doubling-construction"]
+    },
+    {
+      "id": "req-power-of-two",
+      "title": "Length lands exactly on n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Power of two",
+      "derivationTrace": "Requirement: when n is a power of two, the doubled length equals n and nothing needs filtering",
+      "inputExample": "8",
+      "description": "After three doublings the working array has exactly eight values, so the final filter should keep every value.",
+      "testCriteria": "The answer is a permutation of 1 to 8 with no values removed, and no middle value is the average of two others.",
+      "patterns": ["doubling-construction", "exact-power"]
+    },
+    {
+      "id": "strategy-filter",
+      "title": "Overshoot must be trimmed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Filtering",
+      "derivationTrace": "Strategy: doubling overshoots to the next power of two, so values above n must be discarded at the end",
+      "inputExample": "13",
+      "description": "Doubling produces 16 values for n = 13. Three of them exceed 13 and must be dropped without reordering the rest.",
+      "testCriteria": "The answer has exactly 13 distinct values from 1 to 13, and the relative order of the kept values matches the doubled array.",
+      "patterns": ["doubling-construction", "filter-after-build"]
+    }
+  ]
+}

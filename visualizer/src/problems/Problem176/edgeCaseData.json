@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem176",
+  "number": "176",
+  "approaches": [
+    { "id": "main", "name": "Two slots in one pass", "isMain": true }
+  ],
+  "tags": ["Single Row", "Duplicates", "Ordering"],
+  "cases": [
+    {
+      "id": "req-single-salary",
+      "title": "One employee has no second highest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: the answer is null when fewer than two distinct salaries exist",
+      "inputExample": "{\"employees\":[{\"id\":1,\"salary\":50}]}",
+      "description": "There is one salary and no second value, so the second slot must stay empty and the answer must be null.",
+      "testCriteria": "The answer must be null.",
+      "patterns": ["two-slot-scan", "null-answer"]
+    },
+    {
+      "id": "req-repeated-top",
+      "title": "A repeated top salary is not a second salary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the answer is the second highest distinct salary, so a copy of the top value must not fill the second slot",
+      "inputExample": "{\"employees\":[{\"id\":1,\"salary\":90},{\"id\":2,\"salary\":90},{\"id\":3,\"salary\":70}]}",
+      "description": "Two employees share the highest salary. The second distinct value is 70, not 90.",
+      "testCriteria": "The answer must be 70, and the trace must show the repeated 90 leaving the second slot unchanged.",
+      "patterns": ["two-slot-scan", "distinct-values"]
+    },
+    {
+      "id": "strat-main-shift",
+      "title": "A new top moves the old top down",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: a larger salary pushes the previous highest into the second slot",
+      "inputExample": "{\"employees\":[{\"id\":1,\"salary\":40},{\"id\":2,\"salary\":75},{\"id\":3,\"salary\":60}]}",
+      "description": "The salary 75 pushes 40 down to second place, then 60 becomes the new second because it is above 40 and below 75.",
+      "testCriteria": "The trace must show the slot shift at 75 and the replacement of the second slot at 60.",
+      "patterns": ["two-slot-scan", "slot-shift"]
+    },
+    {
+      "id": "strat-main-equal-second",
+      "title": "A salary equal to the second slot changes nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: only a salary strictly above the second slot can replace it",
+      "inputExample": "{\"employees\":[{\"id\":1,\"salary\":30},{\"id\":2,\"salary\":80},{\"id\":3,\"salary\":30},{\"id\":4,\"salary\":80}]}",
+      "description": "The second 30 and second 80 equal the existing slots, so neither should change the answer.",
+      "testCriteria": "The answer must be 30 and the equal values must be marked as no change.",
+      "patterns": ["two-slot-scan", "distinct-values"]
+    }
+  ]
+}

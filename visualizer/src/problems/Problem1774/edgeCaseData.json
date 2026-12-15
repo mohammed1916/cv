@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1774",
+  "number": "1774",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reachable topping sums with base combination",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bases Over Target",
+    "Tie Break",
+    "Exact Base"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "Every base is already too expensive",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bases Over Target",
+      "derivationTrace": "Toppings only add cost, so once every base exceeds the target the cheapest base with no toppings should win.",
+      "inputExample": "{\"baseCosts\":[9,12],\"toppingCosts\":[1,2],\"target\":5}",
+      "description": "The answer is the cheapest base alone, and no topping combination lowers the distance.",
+      "testCriteria": [
+        "subset-sums",
+        "combine-options"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "Two totals are equally far from the target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Break",
+      "derivationTrace": "Two different totals sit on opposite sides of the target at the same distance, so the tie-break rule decides the answer.",
+      "inputExample": "{\"baseCosts\":[4],\"toppingCosts\":[3,6],\"target\":7}",
+      "description": "The chosen total is the lower of the two equally distant totals.",
+      "testCriteria": [
+        "subset-sums",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "A base equals the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Base",
+      "derivationTrace": "When a base matches the target exactly, adding no topping gives distance zero, which nothing can beat.",
+      "inputExample": "{\"baseCosts\":[6,2],\"toppingCosts\":[5],\"target\":2}",
+      "description": "The result is the exact base cost with no topping added.",
+      "testCriteria": [
+        "subset-sums",
+        "exact-match"
+      ]
+    }
+  ]
+}

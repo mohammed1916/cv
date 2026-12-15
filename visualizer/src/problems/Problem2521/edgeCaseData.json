@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2521",
+  "number": "2521",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Trial division into a set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shared prime",
+    "Large prime",
+    "Prime squares",
+    "Leftover prime"
+  ],
+  "cases": [
+    {
+      "id": "req-shared",
+      "title": "All values share a prime",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared prime",
+      "derivationTrace": "Requirement: repeated primes across elements must count once",
+      "inputExample": "[4,8,16]",
+      "description": "Every value is a power of two, so the set should hold a single prime.",
+      "testCriteria": "The output must be one.",
+      "patterns": [
+        "trial-division",
+        "set-union"
+      ]
+    },
+    {
+      "id": "req-large-prime",
+      "title": "Single large prime",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large prime",
+      "derivationTrace": "Requirement: a prime value is its own only prime factor",
+      "inputExample": "[997]",
+      "description": "The trial division loop runs up to the square root and then keeps the leftover.",
+      "testCriteria": "The leftover value must be added to the set.",
+      "patterns": [
+        "trial-division",
+        "leftover-prime"
+      ]
+    },
+    {
+      "id": "str-square",
+      "title": "Prime squared",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prime squares",
+      "derivationTrace": "Strategy: a repeated divisor must be divided out fully before moving on",
+      "inputExample": "[9,25]",
+      "description": "Each value is the square of an odd prime, so the inner loop removes the repeat.",
+      "testCriteria": "The trace must show the division loop removing both copies.",
+      "patterns": [
+        "trial-division",
+        "repeat-division"
+      ]
+    },
+    {
+      "id": "str-leftover",
+      "title": "Leftover prime after trial division",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leftover prime",
+      "derivationTrace": "Strategy: a value greater than one after the loop is a prime factor",
+      "inputExample": "[12,35]",
+      "description": "Twelve gives two and three; thirty-five gives five and seven.",
+      "testCriteria": "The set must hold all four distinct primes.",
+      "patterns": [
+        "trial-division",
+        "leftover-prime"
+      ]
+    }
+  ]
+}

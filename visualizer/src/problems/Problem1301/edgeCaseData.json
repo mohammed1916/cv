@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1301",
+  "number": "1301",
+  "approaches": [
+    { "id": "main", "name": "Grid DP with counts", "isMain": true }
+  ],
+  "tags": ["Minimal board", "Diagonal step", "Tie paths", "Unreachable end"],
+  "cases": [
+    {
+      "id": "req-minimal-board",
+      "title": "The smallest allowed board",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimal board",
+      "derivationTrace": "Requirement: the board can be 2 by 2, with E and S in opposite corners",
+      "inputExample": "{\"board\":[\"E1\",\"XS\"]}",
+      "description": "The only route from E to S goes through the digit cell to the right of E, so the board tests the smallest set of moves.",
+      "testCriteria": "Only the cell to the right of E is reached from S, and E's score and path count come from that one predecessor.",
+      "patterns": ["grid-dp", "base-case"]
+    },
+    {
+      "id": "strat-diagonal-step",
+      "title": "Only the diagonal neighbour is open",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal step",
+      "derivationTrace": "Strategy: the allowed predecessors include the diagonal cell, so a diagonal can be the only link",
+      "inputExample": "{\"board\":[\"EX\",\"XS\"]}",
+      "description": "Both orthogonal neighbours of E are obstacles. The diagonal to S is the only way through, and it adds no score because E and S carry no digit.",
+      "testCriteria": "E is reached through the diagonal predecessor alone, so its path count is one and its score is zero.",
+      "patterns": ["grid-dp", "diagonal-move"]
+    },
+    {
+      "id": "strat-tie-paths",
+      "title": "Two routes tie for the best score",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie paths",
+      "derivationTrace": "Strategy: when two predecessors share the best score, their path counts must be added together",
+      "inputExample": "{\"board\":[\"E1\",\"1S\"]}",
+      "description": "Both the cell to the right of E and the cell below E carry the same score toward S, so both routes count.",
+      "testCriteria": "The two equal-score predecessors each contribute one path, and E's path count is their sum.",
+      "patterns": ["grid-dp", "path-count", "tie-breaking"]
+    },
+    {
+      "id": "req-unreachable-end",
+      "title": "E is walled off from S",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable end",
+      "derivationTrace": "Requirement: obstacles may fully separate E from S, and the answer must then be the zero pair",
+      "inputExample": "{\"board\":[\"EXX\",\"XXX\",\"XXS\"]}",
+      "description": "Every route from the start cell hits an obstacle before it can reach S, so no cell along the way is reached.",
+      "testCriteria": "E is never reached, and the final answer is the zero pair rather than a score.",
+      "patterns": ["grid-dp", "unreachable-state"]
+    }
+  ]
+}

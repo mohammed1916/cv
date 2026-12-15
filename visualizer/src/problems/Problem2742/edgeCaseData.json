@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2742",
+  "number": "2742",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Knapsack over covered wall counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single wall",
+    "Free covers extra",
+    "Capped coverage",
+    "Slow wall"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One wall must be paid for",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single wall",
+      "derivationTrace": "Requirement: with one wall the free painter cannot help, so the paid painter does it",
+      "inputExample": "{\"cost\": [4], \"time\": [1]}",
+      "description": "The only wall has no other painter to cover it.",
+      "testCriteria": "The answer must be the cost of the single wall.",
+      "patterns": [
+        "covering-knapsack"
+      ]
+    },
+    {
+      "id": "strategy-free-extra",
+      "title": "Free painter covers more walls than the paid job",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Free covers extra",
+      "derivationTrace": "Strategy: a paid wall that takes time t also covers t walls for free",
+      "inputExample": "{\"cost\": [5, 1], \"time\": [2, 1]}",
+      "description": "The cheap wall covers its own time plus extra walls for free.",
+      "testCriteria": "The trace must show the covered count and the chosen cost.",
+      "patterns": [
+        "covering-knapsack"
+      ]
+    },
+    {
+      "id": "strategy-capped",
+      "title": "Coverage above the wall count is capped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Capped coverage",
+      "derivationTrace": "Strategy: coverage beyond n is the same as n, so the table is capped",
+      "inputExample": "{\"cost\": [3, 2, 9], \"time\": [5, 4, 1]}",
+      "description": "The first paid wall alone covers every wall, so further coverage adds nothing.",
+      "testCriteria": "The trace must show the coverage capped at the wall count.",
+      "patterns": [
+        "covering-knapsack",
+        "capped-state"
+      ]
+    },
+    {
+      "id": "req-slow",
+      "title": "A slow wall with a high cost",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Slow wall",
+      "derivationTrace": "Requirement: a long painting time covers many walls at one price",
+      "inputExample": "{\"cost\": [1, 100], \"time\": [1, 10]}",
+      "description": "A slow wall can cover the rest, but its price is compared with paying for two walls.",
+      "testCriteria": "The answer must compare the two options with the same knapsack table.",
+      "patterns": [
+        "covering-knapsack"
+      ]
+    }
+  ]
+}

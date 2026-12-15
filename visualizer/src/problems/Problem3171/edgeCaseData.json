@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3171",
+  "number": "3171",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track distinct OR values of subarrays ending at each index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bits",
+    "Range",
+    "Exact match",
+    "Single element"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element gives one subarray",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the array may have length 1, so the only subarray is that element",
+      "inputExample": "{\"nums\":[5],\"k\":5}",
+      "description": "With one value there is only one subarray to compare against k.",
+      "testCriteria": "The solver must compare the single OR value with k and report that difference.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-bit-growth",
+      "title": "OR values only grow in a few steps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bits",
+      "derivationTrace": "Strategy: extending a subarray can only add bits, so the distinct OR values ending at an index are few",
+      "inputExample": "{\"nums\":[1,2,4,8],\"k\":7}",
+      "description": "Each new element adds a new bit, so many subarrays produce different OR values that still need comparing with k.",
+      "testCriteria": "The solver must keep a set of distinct OR values per end index and show how the set grows.",
+      "patterns": [
+        "distinct-or-set",
+        "bit-growth"
+      ]
+    },
+    {
+      "id": "strat-exact",
+      "title": "A subarray matches k exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact match",
+      "derivationTrace": "Strategy: when an OR value equals k the difference is zero, so the search can stop early",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":3}",
+      "description": "Several subarrays give OR value 3, which matches k exactly and has difference 0.",
+      "testCriteria": "The answer must be k itself, and the solver must show the subarray that reached it.",
+      "patterns": [
+        "distinct-or-set",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "strat-repeats",
+      "title": "Repeated equal values add no new bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bits",
+      "derivationTrace": "Strategy: OR with a value already present leaves the OR unchanged, so the distinct set stays small",
+      "inputExample": "{\"nums\":[7,7,7],\"k\":6}",
+      "description": "Repeated values keep the same OR, so the distinct set does not grow.",
+      "testCriteria": "The solver must show that the OR set does not gain entries from repeated values.",
+      "patterns": [
+        "distinct-or-set",
+        "duplicate-handling"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2538",
+  "number": "2538",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try every root with path sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Equal prices",
+    "Path",
+    "Star"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: n can be one",
+      "inputExample": "{\"n\":1,\"edges\":[],\"price\":[7]}",
+      "description": "A tree with one node has no edges, so the path sums are trivially the node price itself.",
+      "testCriteria": "The answer must be zero because no two paths differ.",
+      "patterns": [
+        "rerooting",
+        "tree-dfs"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Equal prices on two nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal prices",
+      "derivationTrace": "Requirement: equal prices are allowed",
+      "inputExample": "{\"n\":2,\"edges\":[[1,0]],\"price\":[4,4]}",
+      "description": "Both nodes cost the same, so every root sees the same path cost and the result depends only on the structure.",
+      "testCriteria": "The result must not depend on which node is chosen as the root.",
+      "patterns": [
+        "rerooting",
+        "tree-dfs"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Path with distinct prices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Path",
+      "derivationTrace": "Requirement: a path is the simplest tree",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,2]],\"price\":[5,1,3]}",
+      "description": "A straight path gives different sums from each end, so the root choice changes the largest and smallest path.",
+      "testCriteria": "Each root must produce a different heaviest and lightest path sum.",
+      "patterns": [
+        "rerooting",
+        "tree-dfs"
+      ]
+    },
+    {
+      "id": "str-4",
+      "title": "Star with varied leaves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "Strategy: try every node as the root and compare its path sums",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[0,2],[0,3]],\"price\":[1,10,2,3]}",
+      "description": "A central node connects every leaf, so rerooting at the centre and at a leaf gives very different gaps.",
+      "testCriteria": "The solver must consider the leaves as roots, not only the centre.",
+      "patterns": [
+        "rerooting",
+        "tree-dfs"
+      ]
+    }
+  ]
+}

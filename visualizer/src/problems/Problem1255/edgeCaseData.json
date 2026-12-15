@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1255",
+  "number": "1255",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking over word subsets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Backtracking",
+    "Letter Counts",
+    "Scoring",
+    "Letter Budget",
+    "Shared Letters",
+    "Include or Skip",
+    "Zero Score Words"
+  ],
+  "cases": [
+    {
+      "id": "req-short-letters",
+      "title": "A word that cannot be spelled",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Letter Budget",
+      "derivationTrace": "Requirement: each letter can be used only as often as it appears",
+      "inputExample": "{\"words\":[\"aaa\"],\"letters\":[\"a\",\"a\"],\"score\":[1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2]}",
+      "description": "The word needs three a letters but only two are available, so no branch can use it.",
+      "testCriteria": "The best score is zero, and the solver never spends letters it does not have.",
+      "patterns": [
+        "letter-budget",
+        "backtracking"
+      ]
+    },
+    {
+      "id": "req-shared-letters",
+      "title": "Two words compete for the same letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared Letters",
+      "derivationTrace": "Requirement: letters are used once across all chosen words",
+      "inputExample": "{\"words\":[\"ab\",\"ba\"],\"letters\":[\"a\",\"b\"],\"score\":[1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2]}",
+      "description": "Both words use the same two letters, so at most one can be chosen.",
+      "testCriteria": "The solver reports the score of one word, not the sum of both.",
+      "patterns": [
+        "letter-budget",
+        "subset-choice"
+      ]
+    },
+    {
+      "id": "str-include-skip",
+      "title": "Choose one of two overlapping words",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Include or Skip",
+      "derivationTrace": "Strategy: each word is a yes or no decision",
+      "inputExample": "{\"words\":[\"cd\",\"dc\"],\"letters\":[\"c\",\"d\",\"d\"],\"score\":[1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2]}",
+      "description": "Taking the first word leaves no c for the second, so each branch decides between taking or skipping.",
+      "testCriteria": "The search explores both the take and skip branch for each word and keeps the better total.",
+      "patterns": [
+        "backtracking",
+        "include-skip"
+      ]
+    },
+    {
+      "id": "str-zero-score",
+      "title": "A word that scores nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Score Words",
+      "derivationTrace": "Strategy: a valid word with zero value does not change the best score",
+      "inputExample": "{\"words\":[\"e\"],\"letters\":[\"e\"],\"score\":[1,2,3,1,0,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,1,2]}",
+      "description": "A word can be spelled but its letters are worth zero points.",
+      "testCriteria": "The total stays at zero and the branch with the word is still considered.",
+      "patterns": [
+        "backtracking",
+        "scoring"
+      ]
+    }
+  ]
+}

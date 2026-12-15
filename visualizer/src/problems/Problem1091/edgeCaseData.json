@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1091",
+  "number": "1091",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BFS by layers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Diagonal",
+    "Blocked"
+  ],
+  "cases": [
+    {
+      "id": "req-one-cell",
+      "title": "Start and target are the same cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: a one-cell grid has path length 1 when the cell is open",
+      "inputExample": "{\"grid\":[[0]]}",
+      "description": "The start is already the target, so the search should finish on the first layer.",
+      "testCriteria": "Solver returns 1.",
+      "patterns": [
+        "bfs-layers",
+        "boundary"
+      ]
+    },
+    {
+      "id": "req-blocked-end",
+      "title": "The target cell is blocked",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked",
+      "derivationTrace": "Requirement: the bottom-right cell must be open to reach it",
+      "inputExample": "{\"grid\":[[0,0],[0,1]]}",
+      "description": "The search can reach every open cell but never the blocked target.",
+      "testCriteria": "Solver returns -1 because no path reaches the blocked corner.",
+      "patterns": [
+        "bfs-layers",
+        "unreachable"
+      ]
+    },
+    {
+      "id": "str-diagonal-step",
+      "title": "Diagonal moves shorten the route",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal",
+      "derivationTrace": "Strategy: all eight neighbours are allowed, so diagonal steps count as one move",
+      "inputExample": "{\"grid\":[[0,1,1],[1,0,1],[1,1,0]]}",
+      "description": "The open cells form a diagonal, so only diagonal steps can reach the corner.",
+      "testCriteria": "Solver returns 3, from two diagonal steps, not an orthogonal route.",
+      "patterns": [
+        "bfs-layers",
+        "eight-neighbours"
+      ]
+    }
+  ]
+}

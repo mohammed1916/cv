@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3053",
+  "number": "3053",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Conditional classification",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Degenerate",
+    "Equal sides",
+    "Scalene",
+    "Isosceles"
+  ],
+  "cases": [
+    {
+      "id": "req-degenerate",
+      "title": "Two sides add up to the third",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Degenerate",
+      "derivationTrace": "Requirement: the triangle inequality must hold strictly",
+      "inputExample": "{\"Triangles\":[{\"A\":3,\"B\":4,\"C\":7}]}",
+      "description": "The three lengths form a straight line, not a triangle.",
+      "testCriteria": "The solver must classify the row as not a triangle, not as one of the triangle types.",
+      "patterns": [
+        "triangle-inequality",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "Equal sides",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal sides",
+      "derivationTrace": "Requirement: all three sides equal gives the equilateral type",
+      "inputExample": "{\"Triangles\":[{\"A\":6,\"B\":6,\"C\":6}]}",
+      "description": "All sides match, the most symmetric valid case.",
+      "testCriteria": "The solver must classify the row as equilateral.",
+      "patterns": [
+        "equal-sides",
+        "conditional-chain"
+      ]
+    },
+    {
+      "id": "strat-inequality-first",
+      "title": "Inequality is tested before equality",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Degenerate",
+      "derivationTrace": "Strategy: the inequality check runs first, so equal lengths that fail it never reach the equal-side test",
+      "inputExample": "{\"Triangles\":[{\"A\":2,\"B\":2,\"C\":4},{\"A\":5,\"B\":5,\"C\":9}]}",
+      "description": "Both rows have two equal sides, but neither forms a valid triangle.",
+      "testCriteria": "Each row must be rejected by the inequality, not labelled isosceles.",
+      "patterns": [
+        "conditional-chain",
+        "check-order"
+      ]
+    },
+    {
+      "id": "req-scalene",
+      "title": "Three different lengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Scalene",
+      "derivationTrace": "Requirement: no two sides equal in a valid triangle gives the scalene type",
+      "inputExample": "{\"Triangles\":[{\"A\":5,\"B\":6,\"C\":7},{\"A\":4,\"B\":4,\"C\":6}]}",
+      "description": "One valid scalene triangle and one isosceles triangle, to check the two types side by side.",
+      "testCriteria": "The solver must label the first row scalene and the second isosceles.",
+      "patterns": [
+        "conditional-chain",
+        "side-comparison"
+      ]
+    }
+  ]
+}

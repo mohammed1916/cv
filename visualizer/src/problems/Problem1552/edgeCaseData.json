@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1552",
+  "number": "1552",
+  "approaches": [
+    { "id": "main", "name": "Binary search on the gap with greedy placement", "isMain": true }
+  ],
+  "tags": ["Full placement", "Two balls", "Skipping", "Unsorted input"],
+  "cases": [
+    {
+      "id": "req-all-placed",
+      "title": "Every position receives a ball",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full placement",
+      "derivationTrace": "Requirement: m can equal the number of positions, so the best gap is the smallest adjacent difference",
+      "inputExample": "{\"positions\":[2,5,9,14],\"m\":4}",
+      "description": "When every position must be used, the answer is forced to the minimum gap between neighbours.",
+      "testCriteria": "The answer equals the smallest adjacent difference, and the greedy check accepts only that gap.",
+      "patterns": ["binary-search-answer", "greedy-placement"]
+    },
+    {
+      "id": "req-two-balls",
+      "title": "Two balls take the widest span",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two balls",
+      "derivationTrace": "Requirement: with m equal to 2 the best gap is the full span between the extreme positions",
+      "inputExample": "{\"positions\":[3,8,20,11],\"m\":2}",
+      "description": "Two balls only need to sit at the ends of the sorted range, so the search should land on the full distance.",
+      "testCriteria": "The search raises the lower bound until it reaches the span from the first to the last sorted position.",
+      "patterns": ["binary-search-answer", "extreme-placement"]
+    },
+    {
+      "id": "strat-skip-close",
+      "title": "Greedy skips positions that are too close",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skipping",
+      "derivationTrace": "The check only places a ball when the distance from the last placed ball reaches the candidate gap",
+      "inputExample": "{\"positions\":[1,2,3,10,11],\"m\":3}",
+      "description": "Several positions sit very close together. The placement must skip them rather than count them all.",
+      "testCriteria": "At the candidate gap that fails, the greedy pass visibly skips the close positions, and the answer comes from a gap that places three balls.",
+      "patterns": ["greedy-placement", "binary-search-answer"]
+    },
+    {
+      "id": "strat-unsorted",
+      "title": "Unsorted positions are sorted first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted input",
+      "derivationTrace": "The greedy check depends on order, so the solver sorts positions before computing the bounds",
+      "inputExample": "{\"positions\":[9,1,5],\"m\":3}",
+      "description": "The input arrives out of order. The bounds and the placement must use the sorted list, or the span would be wrong.",
+      "testCriteria": "The first frame shows the sorted list, and the bounds come from its smallest and largest values.",
+      "patterns": ["sort-first", "binary-search-answer"]
+    }
+  ]
+}

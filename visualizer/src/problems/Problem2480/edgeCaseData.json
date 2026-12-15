@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2480",
+  "number": "2480",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Self join on element pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No metal",
+    "Exact eight",
+    "Boundary counts",
+    "Metalloid excluded"
+  ],
+  "cases": [
+    {
+      "id": "req-nometal",
+      "title": "No metal in the table",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No metal",
+      "derivationTrace": "Requirement: the table may contain no metals",
+      "inputExample": "{\"elements\":[{\"symbol\":\"Ne\",\"type\":\"Nonmetal\",\"electrons\":8},{\"symbol\":\"Ar\",\"type\":\"Nonmetal\",\"electrons\":8}]}",
+      "description": "Without a metal row the self join has no left side, so the result must be empty.",
+      "testCriteria": "The result set is empty.",
+      "patterns": [
+        "self-join",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "req-eight",
+      "title": "Electron sum exactly eight",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact eight",
+      "derivationTrace": "Requirement: a bond needs electron counts that add to eight",
+      "inputExample": "{\"elements\":[{\"symbol\":\"Na\",\"type\":\"Metal\",\"electrons\":1},{\"symbol\":\"Cl\",\"type\":\"Nonmetal\",\"electrons\":7},{\"symbol\":\"Mg\",\"type\":\"Metal\",\"electrons\":2}]}",
+      "description": "Sodium and chlorine add to eight, while magnesium with chlorine does not, so the filter must separate them.",
+      "testCriteria": "Only the pair that sums to eight appears.",
+      "patterns": [
+        "self-join",
+        "sum-filter"
+      ]
+    },
+    {
+      "id": "strat-bounds",
+      "title": "Zero and eight electron boundaries",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary counts",
+      "derivationTrace": "Strategy: the electron range 0 to 8 includes both extremes",
+      "inputExample": "{\"elements\":[{\"symbol\":\"Li\",\"type\":\"Metal\",\"electrons\":0},{\"symbol\":\"F\",\"type\":\"Nonmetal\",\"electrons\":8},{\"symbol\":\"K\",\"type\":\"Metal\",\"electrons\":8}]}",
+      "description": "The pair with zero and eight sums to eight, while the metal with eight electrons pairs with nothing useful.",
+      "testCriteria": "The join keeps the boundary pair and the view shows the sum check.",
+      "patterns": [
+        "self-join",
+        "boundary-values"
+      ]
+    },
+    {
+      "id": "req-metalloid",
+      "title": "Metalloid is not a metal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Metalloid excluded",
+      "derivationTrace": "Requirement: only Metal rows are on the left side",
+      "inputExample": "{\"elements\":[{\"symbol\":\"Si\",\"type\":\"Metalloid\",\"electrons\":4},{\"symbol\":\"O\",\"type\":\"Nonmetal\",\"electrons\":6}]}",
+      "description": "A metalloid sums to ten with oxygen and would pass a naive sum filter, so the type filter must exclude it.",
+      "testCriteria": "The metalloid does not appear as the metal side.",
+      "patterns": [
+        "type-filter",
+        "self-join"
+      ]
+    }
+  ]
+}

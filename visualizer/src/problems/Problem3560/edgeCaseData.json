@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3560",
+  "number": "3560",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cut the longer log down to the limit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Fits without cuts",
+    "Exact fit",
+    "One cut"
+  ],
+  "cases": [
+    {
+      "id": "req-fits",
+      "title": "Both logs fit within the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fits without cuts",
+      "derivationTrace": "Requirement: each log may already be short enough",
+      "inputExample": "{\"n\":2,\"m\":3,\"k\":3}",
+      "description": "Both logs fit one truck each, so no cutting is needed.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "no-cut",
+        "limit-check"
+      ]
+    },
+    {
+      "id": "req-exact",
+      "title": "A log exactly at the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact fit",
+      "derivationTrace": "Requirement: the limit is inclusive",
+      "inputExample": "{\"n\":6,\"m\":1,\"k\":6}",
+      "description": "The longer log equals k, which still fits without a cut.",
+      "testCriteria": "The boundary value is treated as fitting.",
+      "patterns": [
+        "boundary-limit",
+        "no-cut"
+      ]
+    },
+    {
+      "id": "str-cut",
+      "title": "One long log needs a single cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One cut",
+      "derivationTrace": "Strategy: cut off exactly k from the longer log, leaving the rest as the second piece",
+      "inputExample": "{\"n\":9,\"m\":1,\"k\":4}",
+      "description": "Only the longer log exceeds k, so one cut creates the two pieces the trucks need.",
+      "testCriteria": "The cost follows the split that cuts off exactly the limit.",
+      "patterns": [
+        "greedy-choice",
+        "cut-product"
+      ]
+    }
+  ]
+}

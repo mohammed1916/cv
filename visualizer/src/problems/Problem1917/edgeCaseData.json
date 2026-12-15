@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1917",
+  "number": "1917",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Daily shared-song self join with a friendship check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same day",
+    "Threshold",
+    "Existing friend",
+    "Both directions"
+  ],
+  "cases": [
+    {
+      "id": "req-same-day",
+      "title": "Songs on different days do not combine",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same day",
+      "derivationTrace": "Requirement: the three shared songs must be heard on the same day",
+      "inputExample": "{\"Listens\":[{\"user_id\":1,\"song_id\":1,\"day\":\"d1\"},{\"user_id\":1,\"song_id\":2,\"day\":\"d1\"},{\"user_id\":1,\"song_id\":3,\"day\":\"d2\"},{\"user_id\":2,\"song_id\":1,\"day\":\"d1\"},{\"user_id\":2,\"song_id\":2,\"day\":\"d1\"},{\"user_id\":2,\"song_id\":3,\"day\":\"d2\"}],\"Friendship\":[]}",
+      "description": "Users 1 and 2 share three songs, but only two on any one day.",
+      "testCriteria": "The candidate pair should be rejected because no single day has three shared songs.",
+      "patterns": [
+        "same-day-join",
+        "threshold"
+      ]
+    },
+    {
+      "id": "req-threshold-distinct",
+      "title": "Repeated listens count the song once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: the count is of distinct songs, so repeated plays must not inflate it",
+      "inputExample": "{\"Listens\":[{\"user_id\":3,\"song_id\":5,\"day\":\"d1\"},{\"user_id\":3,\"song_id\":5,\"day\":\"d1\"},{\"user_id\":3,\"song_id\":6,\"day\":\"d1\"},{\"user_id\":4,\"song_id\":5,\"day\":\"d1\"},{\"user_id\":4,\"song_id\":6,\"day\":\"d1\"},{\"user_id\":4,\"song_id\":5,\"day\":\"d1\"}],\"Friendship\":[]}",
+      "description": "Two users share two songs even though one song appears several times.",
+      "testCriteria": "The pair should not qualify, showing the distinct count is applied before the threshold test.",
+      "patterns": [
+        "distinct-count",
+        "threshold"
+      ]
+    },
+    {
+      "id": "str-existing-friend-excluded",
+      "title": "An existing friend is never recommended",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Existing friend",
+      "derivationTrace": "Strategy: the main approach filters candidates with a NOT EXISTS check in both friendship directions",
+      "inputExample": "{\"Listens\":[{\"user_id\":5,\"song_id\":1,\"day\":\"d1\"},{\"user_id\":5,\"song_id\":2,\"day\":\"d1\"},{\"user_id\":5,\"song_id\":3,\"day\":\"d1\"},{\"user_id\":6,\"song_id\":1,\"day\":\"d1\"},{\"user_id\":6,\"song_id\":2,\"day\":\"d1\"},{\"user_id\":6,\"song_id\":3,\"day\":\"d1\"}],\"Friendship\":[{\"user1_id\":6,\"user2_id\":5}]}",
+      "description": "The pair qualifies on listening, but the friendship row stores the pair in reverse order.",
+      "testCriteria": "The pair must not appear in the output, which tests the two-direction friendship check.",
+      "patterns": [
+        "not-exists-filter",
+        "friendship-direction"
+      ]
+    },
+    {
+      "id": "str-both-directions",
+      "title": "A new recommendation is written in both directions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both directions",
+      "derivationTrace": "Strategy: the directed step adds each qualifying pair as two output rows",
+      "inputExample": "{\"Listens\":[{\"user_id\":7,\"song_id\":1,\"day\":\"d1\"},{\"user_id\":7,\"song_id\":2,\"day\":\"d1\"},{\"user_id\":7,\"song_id\":3,\"day\":\"d1\"},{\"user_id\":8,\"song_id\":1,\"day\":\"d1\"},{\"user_id\":8,\"song_id\":2,\"day\":\"d1\"},{\"user_id\":8,\"song_id\":3,\"day\":\"d1\"}],\"Friendship\":[]}",
+      "description": "One qualifying pair must produce a row for each user.",
+      "testCriteria": "Both rows should appear, one for each direction of the pair.",
+      "patterns": [
+        "directed-rows",
+        "union-all"
+      ]
+    }
+  ]
+}

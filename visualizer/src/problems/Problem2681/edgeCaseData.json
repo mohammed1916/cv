@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2681",
+  "number": "2681",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort ascending, then running weighted sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Order",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "All strengths equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: equal strengths make every group share the same maximum",
+      "inputExample": "{\"nums\":[2,2,2]}",
+      "description": "When values match, the choice of which hero is strongest is only a matter of counting.",
+      "testCriteria": "The visualization shows equal weights and the per-hero count of groups it leads.",
+      "patterns": [
+        "sorted-weighted-sum",
+        "group-max"
+      ]
+    },
+    {
+      "id": "strat-running",
+      "title": "Strengths in descending input order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: sorting first lets the running sum carry the smaller values forward",
+      "inputExample": "{\"nums\":[9,4,1]}",
+      "description": "The sorted order is what makes each hero the strongest in its groups exactly once.",
+      "testCriteria": "The visualization shows the sorted order and the running sum at each step.",
+      "patterns": [
+        "sorted-weighted-sum",
+        "running-sum"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single hero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: one hero forms exactly one group",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "The only group is the hero itself.",
+      "testCriteria": "The visualization shows one group with that hero as its maximum.",
+      "patterns": [
+        "sorted-weighted-sum",
+        "boundary-single"
+      ]
+    }
+  ]
+}

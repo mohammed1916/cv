@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2258",
+  "number": "2258",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fire-time BFS with binary search on the start wait",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Fire race",
+    "Wall",
+    "Wait limit"
+  ],
+  "cases": [
+    {
+      "id": "req-wall-trap",
+      "title": "Walls force a single route",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wall",
+      "derivationTrace": "Requirement: walls can make the only route pass next to fire",
+      "inputExample": "{\"grid\":[[0,0,0],[2,2,0],[0,0,0]]}",
+      "description": "A wall row forces a long detour, so the route should be the one the person actually takes.",
+      "testCriteria": "The visual should show the forced route and the fire times along it.",
+      "patterns": [
+        "bfs-route"
+      ]
+    },
+    {
+      "id": "req-fire-start",
+      "title": "Fire adjacent to the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fire race",
+      "derivationTrace": "Requirement: fire next to the start can leave no waiting time",
+      "inputExample": "{\"grid\":[[0,1],[0,0]]}",
+      "description": "Fire adjacent to the start tests the tie rule for arriving at the same time as the fire.",
+      "testCriteria": "The visual should show whether the wait is zero or refused.",
+      "patterns": [
+        "tie-rule",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "strat-wait-search",
+      "title": "Binary search on the wait",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wait limit",
+      "derivationTrace": "Strategy: test a wait by simulating the person against fire times, and search for the largest passing wait",
+      "inputExample": "{\"grid\":[[0,0,0,0],[0,1,2,0],[0,0,0,0]]}",
+      "description": "A wide grid where most waits pass but the limit comes from one corridor.",
+      "testCriteria": "The visual should show a binary search over waits, each probe with a pass or fail result.",
+      "patterns": [
+        "binary-search-answer",
+        "bfs-multi-source"
+      ]
+    }
+  ]
+}

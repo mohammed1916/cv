@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2056",
+  "number": "2056",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtrack over reachable squares and reject same-second clashes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Staying Put",
+    "Clash Timing",
+    "Backtracking"
+  ],
+  "cases": [
+    {
+      "id": "req-stay-put",
+      "title": "Staying on the start square is a choice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Staying Put",
+      "derivationTrace": "Requirement: a piece may stay where it is, which the solver models as its own reachable square",
+      "inputExample": "{\"pieces\":[\"bishop\"],\"positions\":[[1,1]]}",
+      "description": "A single piece in a corner has several moves, and staying put must be counted as one more option on top of them.",
+      "testCriteria": "The count includes the start square as one option. Removing it from the candidate list should visibly lower the answer.",
+      "patterns": [
+        "reachable-squares",
+        "backtracking-choices"
+      ]
+    },
+    {
+      "id": "strat-parked-blocks",
+      "title": "An early arrival parks and blocks later pieces",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Clash Timing",
+      "derivationTrace": "Strategy: a piece that arrives early stays on its destination, so the clash check must consider every second up to the longer trip",
+      "inputExample": "{\"pieces\":[\"queen\",\"rook\"],\"positions\":[[1,1],[1,5]]}",
+      "description": "The queen can reach square [1,2] in one second and then stays there. The rook reaches the same square three seconds later, so the two must be rejected as a pair.",
+      "testCriteria": "Any combination where both pieces finish on the same square is excluded, even though their arrival times differ.",
+      "patterns": [
+        "clash-by-second",
+        "parked-piece-blocks"
+      ]
+    },
+    {
+      "id": "strat-cross-different-seconds",
+      "title": "Crossing paths at different seconds is allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Clash Timing",
+      "derivationTrace": "Strategy: only the same square at the same second is a clash, so a path that crosses another path at a different time is legal",
+      "inputExample": "{\"pieces\":[\"rook\",\"bishop\"],\"positions\":[[2,2],[5,5]]}",
+      "description": "The bishop diagonal and the rook row can cross, but the crossing square is reached at different seconds by the two pieces.",
+      "testCriteria": "Combinations where the paths cross at different seconds are counted. Only shared square and shared second is rejected.",
+      "patterns": [
+        "clash-by-second",
+        "path-crossing"
+      ]
+    },
+    {
+      "id": "strat-three-pieces",
+      "title": "A new piece is checked against every earlier piece",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backtracking",
+      "derivationTrace": "Strategy: the search tests each candidate against all chosen pieces, not only the most recent one",
+      "inputExample": "{\"pieces\":[\"rook\",\"rook\",\"queen\"],\"positions\":[[1,1],[1,8],[8,1]]}",
+      "description": "With three pieces, a candidate for the third piece can clash with the first piece but not the second. Checking only the last piece would miss that.",
+      "testCriteria": "A candidate that fails only against the first chosen piece is still rejected.",
+      "patterns": [
+        "backtracking-choices",
+        "pairwise-conflict-check"
+      ]
+    }
+  ]
+}

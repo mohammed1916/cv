@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3545",
+  "number": "3545",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Keep the most frequent letters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Keep none",
+    "Ties",
+    "Already fits",
+    "Single letter kind"
+  ],
+  "cases": [
+    {
+      "id": "req-keep-none",
+      "title": "Keep zero letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Keep none",
+      "derivationTrace": "Requirement: k can be zero, so every character is deleted",
+      "inputExample": "{\"s\":\"aab\",\"k\":0}",
+      "description": "Every letter must be removed.",
+      "testCriteria": "The deletions equal the length of the string.",
+      "patterns": [
+        "keep-none"
+      ]
+    },
+    {
+      "id": "strat-already-fits",
+      "title": "Already within the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already fits",
+      "derivationTrace": "The distinct letters are fewer than k, so nothing is deleted",
+      "inputExample": "{\"s\":\"abab\",\"k\":2}",
+      "description": "No letter needs to go.",
+      "testCriteria": "The deletions are zero.",
+      "patterns": [
+        "count-and-sort"
+      ]
+    },
+    {
+      "id": "strat-tie",
+      "title": "Tied frequencies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Several letters with the same count compete for the k slots",
+      "inputExample": "{\"s\":\"aabbcc\",\"k\":2}",
+      "description": "Any tied choice keeps the same total.",
+      "testCriteria": "The deletions equal the removed counts.",
+      "patterns": [
+        "count-and-sort",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "strat-single-kind",
+      "title": "Only one distinct letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single letter kind",
+      "derivationTrace": "The string has one kind of letter and k can be larger than needed",
+      "inputExample": "{\"s\":\"zzzz\",\"k\":26}",
+      "description": "The limit is generous, so nothing is removed.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "count-and-sort"
+      ]
+    }
+  ]
+}

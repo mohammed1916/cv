@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2533",
+  "number": "2533",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Length-by-length block DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Min length",
+    "Group size",
+    "Unreachable length",
+    "Max bound"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Shortest possible length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Min length",
+      "derivationTrace": "Requirement: min_length can be one",
+      "inputExample": "{\"min_length\":1,\"max_length\":1,\"zero_group\":1,\"one_group\":1}",
+      "description": "The smallest allowed length sits at the start of the DP, so the case checks the initial lengths before any extension.",
+      "testCriteria": "The count must reflect only length one strings built from single blocks.",
+      "patterns": [
+        "dp-length-extension"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Length below the block size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Group size",
+      "derivationTrace": "Requirement: group sizes can exceed short lengths",
+      "inputExample": "{\"min_length\":3,\"max_length\":4,\"zero_group\":2,\"one_group\":3}",
+      "description": "Lengths smaller than a block cannot be made, so the DP must not count them even when they fall inside the range.",
+      "testCriteria": "Only lengths that can be built from full blocks should contribute.",
+      "patterns": [
+        "dp-length-extension"
+      ]
+    },
+    {
+      "id": "str-3",
+      "title": "Odd lengths with two-blocks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unreachable length",
+      "derivationTrace": "Strategy: extend each length by a zero block or a one block",
+      "inputExample": "{\"min_length\":1,\"max_length\":6,\"zero_group\":2,\"one_group\":2}",
+      "description": "With both block sizes equal to two, lengths that are odd cannot be reached, and the DP must keep those at zero.",
+      "testCriteria": "The DP must extend only by full blocks, so odd lengths contribute nothing.",
+      "patterns": [
+        "dp-length-extension",
+        "block-decomposition"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Largest allowed length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Max bound",
+      "derivationTrace": "Requirement: max_length can reach 30",
+      "inputExample": "{\"min_length\":30,\"max_length\":30,\"zero_group\":10,\"one_group\":1}",
+      "description": "The maximum length is reached by a range that contains only the top value, so the array must be sized for it.",
+      "testCriteria": "The solver must handle the top of the range without an index overflow.",
+      "patterns": [
+        "dp-length-extension"
+      ]
+    }
+  ]
+}

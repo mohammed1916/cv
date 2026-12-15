@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3522",
+  "number": "3522",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Follow jumps until a revisit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Loop",
+    "Exit",
+    "Backward",
+    "Straight"
+  ],
+  "cases": [
+    {
+      "id": "req-self-jump",
+      "title": "Jump to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Loop",
+      "derivationTrace": "Requirement: a zero jump returns to the same index, which is a revisit",
+      "inputExample": "{\"instructions\":[\"jump\"],\"values\":[0]}",
+      "description": "The first instruction revisits itself immediately.",
+      "testCriteria": "The score must be zero and the loop must stop.",
+      "patterns": [
+        "revisit-stop"
+      ]
+    },
+    {
+      "id": "req-exit",
+      "title": "Jump past the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exit",
+      "derivationTrace": "Requirement: leaving the instruction range ends the run",
+      "inputExample": "{\"instructions\":[\"add\",\"jump\"],\"values\":[3,5]}",
+      "description": "The jump lands outside the list, so the process ends after the first add.",
+      "testCriteria": "The score must include only the first add.",
+      "patterns": [
+        "out-of-range-stop"
+      ]
+    },
+    {
+      "id": "str-backward",
+      "title": "Backward jump creates a cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backward",
+      "derivationTrace": "Strategy: a jump back to an earlier index must stop before executing it twice",
+      "inputExample": "{\"instructions\":[\"add\",\"add\",\"jump\"],\"values\":[1,2,-2]}",
+      "description": "The jump returns to an index already executed, so the first pass ends there.",
+      "testCriteria": "The score must include the adds up to the revisit only.",
+      "patterns": [
+        "revisit-stop"
+      ]
+    },
+    {
+      "id": "req-straight",
+      "title": "All adds run to the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Straight",
+      "derivationTrace": "Requirement: with only adds, every instruction runs once",
+      "inputExample": "{\"instructions\":[\"add\",\"add\",\"add\"],\"values\":[-1,4,2]}",
+      "description": "No jump occurs, so the scan must add every value.",
+      "testCriteria": "The score must equal the sum of all values.",
+      "patterns": [
+        "linear-scan"
+      ]
+    }
+  ]
+}

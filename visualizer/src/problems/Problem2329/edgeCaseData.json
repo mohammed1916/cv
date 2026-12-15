@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2329",
+  "number": "2329",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join sales to products, then group by user",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Join",
+    "Grouping",
+    "Sorting"
+  ],
+  "cases": [
+    {
+      "id": "req-repeat-user",
+      "title": "One user, several purchases",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Grouping",
+      "derivationTrace": "Requirement: each user total sums every sale row, including repeated products",
+      "inputExample": "{\"Sales\":[{\"sale_id\":1,\"product_id\":10,\"user_id\":7,\"quantity\":2},{\"sale_id\":2,\"product_id\":10,\"user_id\":7,\"quantity\":3}],\"Product\":[{\"product_id\":10,\"price\":4}]}",
+      "description": "A user who buys the same product twice must see both sales added into one total.",
+      "testCriteria": "The single output row should be user 7, with spending equal to the sum of both quantity-times-price products.",
+      "patterns": [
+        "group-aggregate"
+      ]
+    },
+    {
+      "id": "strat-join-price",
+      "title": "Different prices for different products",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Join",
+      "derivationTrace": "Strategy: join each sale to its product price before multiplying by quantity",
+      "inputExample": "{\"Sales\":[{\"sale_id\":1,\"product_id\":1,\"user_id\":2,\"quantity\":1},{\"sale_id\":2,\"product_id\":2,\"user_id\":2,\"quantity\":4}],\"Product\":[{\"product_id\":1,\"price\":9},{\"product_id\":2,\"price\":3}]}",
+      "description": "The join must pick the right price for each sale, so the cheap product bought in bulk is not priced like the expensive one.",
+      "testCriteria": "Spending for user 2 should use price 9 for the first sale and price 3 for the second, not one shared price.",
+      "patterns": [
+        "join-lookup",
+        "join-then-aggregate"
+      ]
+    },
+    {
+      "id": "req-tied-spend",
+      "title": "Two users with equal spending",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorting",
+      "derivationTrace": "Requirement: ranking by spending must keep every user even when totals tie",
+      "inputExample": "{\"Sales\":[{\"sale_id\":1,\"product_id\":5,\"user_id\":1,\"quantity\":2},{\"sale_id\":2,\"product_id\":5,\"user_id\":3,\"quantity\":2}],\"Product\":[{\"product_id\":5,\"price\":6}]}",
+      "description": "Two users with identical totals should both appear, so no row is dropped by the ranking step.",
+      "testCriteria": "Both users appear with the same spending value; the test checks that neither row is missing or double counted.",
+      "patterns": [
+        "tie-handling",
+        "ranking"
+      ]
+    }
+  ]
+}

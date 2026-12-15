@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3106",
+  "number": "3106",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy smallest letter within the remaining budget",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero budget",
+    "Wrap-around",
+    "Budget spent",
+    "Long"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-budget",
+      "title": "No budget to change letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero budget",
+      "derivationTrace": "Requirement: k can be zero",
+      "inputExample": "{\"s\":\"xyz\",\"k\":0}",
+      "description": "With no budget, every position must keep its own letter.",
+      "testCriteria": "The output equals the input.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-wrap",
+      "title": "Cyclic distance wraps around the alphabet",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap-around",
+      "derivationTrace": "Approach: per position, choose the smallest letter the budget can reach",
+      "inputExample": "{\"s\":\"zaz\",\"k\":2}",
+      "description": "The distance from z to a is one step around the cycle, so a small budget can reach a.",
+      "testCriteria": "The solver must use the wrapped distance, not the straight distance.",
+      "patterns": [
+        "greedy-choice",
+        "cyclic-distance"
+      ]
+    },
+    {
+      "id": "strat-spent",
+      "title": "Budget ends mid-string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Budget spent",
+      "derivationTrace": "Approach: subtract the cost of each change from the budget",
+      "inputExample": "{\"s\":\"cba\",\"k\":3}",
+      "description": "The budget runs out part way, so later positions keep their letters.",
+      "testCriteria": "The solver must stop spending when the remaining budget is too small.",
+      "patterns": [
+        "greedy-choice",
+        "budget-tracking"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "Long string with a large budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long",
+      "derivationTrace": "Requirement: string length up to 30",
+      "inputExample": "{\"s\":\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\",\"k\":100}",
+      "description": "Many identical letters test that the budget is spent in order from the left.",
+      "testCriteria": "The result must reflect the greedy use of the budget.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem924",
+  "number": "924",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find components with a single infected source",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shared infection",
+    "Tie on saved size",
+    "Isolated source"
+  ],
+  "cases": [
+    {
+      "id": "str-shared",
+      "title": "Two infected nodes in one component save nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared infection",
+      "derivationTrace": "Clearing one infected node leaves its component still reachable through the other.",
+      "inputExample": "{\"infected\":[0,2],\"edges\":[[0,1],[1,2]]}",
+      "description": "Shows the component being kept because it has more than one infected source.",
+      "testCriteria": "No component is saved by clearing either source; the candidate with the smaller index wins the tie.",
+      "patterns": [
+        "union-find",
+        "component-size"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Equal saved sizes choose the smaller node index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie on saved size",
+      "derivationTrace": "Two candidates save components of the same size, so the tie-break decides the answer.",
+      "inputExample": "{\"infected\":[0,3],\"edges\":[[0,1],[3,4]]}",
+      "description": "Checks that the visual reports the smaller infected index.",
+      "testCriteria": "The chosen index is the smaller of the two tied candidates.",
+      "patterns": [
+        "union-find",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "req-isolated",
+      "title": "A single infection saves its whole component",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated source",
+      "derivationTrace": "An infected node that is the only source in its component can be cleared and the whole component is saved.",
+      "inputExample": "{\"infected\":[0],\"edges\":[[0,1],[0,2],[0,3]]}",
+      "description": "Makes sure the saved size counts the full component, not only the infected node.",
+      "testCriteria": "Saved size equals the component size and the node is returned.",
+      "patterns": [
+        "union-find",
+        "component-size"
+      ]
+    }
+  ]
+}

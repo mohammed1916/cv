@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1093",
+  "number": "1093",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Counted scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Median",
+    "One value",
+    "Range"
+  ],
+  "cases": [
+    {
+      "id": "req-even-total-median",
+      "title": "An even sample count has two middle samples",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Median",
+      "derivationTrace": "Requirement: with an even total the median is the mean of the two middle positions",
+      "inputExample": "[0,0,1,0,0,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]",
+      "description": "Samples are 2, 5, 9, 9, so the middle pair is 5 and 9.",
+      "testCriteria": "Solver returns median 7, mode 9, min 2, max 9 and mean 6.25.",
+      "patterns": [
+        "median-position",
+        "cumulative-count"
+      ]
+    },
+    {
+      "id": "req-one-value",
+      "title": "All samples share one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One value",
+      "derivationTrace": "Requirement: min, max, mean, median and mode must all collapse to that value",
+      "inputExample": "[0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]",
+      "description": "Every sample is 7, so no scan step changes the answer.",
+      "testCriteria": "Solver returns 7 for min, max, mean, median and mode.",
+      "patterns": [
+        "single-value",
+        "counted-scan"
+      ]
+    },
+    {
+      "id": "str-extreme-values",
+      "title": "The scan starts and ends at the edge values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range",
+      "derivationTrace": "Strategy: the counted scan visits values in order, so min and max come from the first and last counted values",
+      "inputExample": "[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2]",
+      "description": "The two ends of the value range are both present, and 255 is the unique mode.",
+      "testCriteria": "Solver returns min 0, max 255, mean 170, median 255 and mode 255.",
+      "patterns": [
+        "counted-scan",
+        "value-range"
+      ]
+    }
+  ]
+}

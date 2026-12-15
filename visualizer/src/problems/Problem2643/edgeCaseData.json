@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2643",
+  "number": "2643",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row sums with a strict best-so-far comparison",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "All zeros",
+    "Single row"
+  ],
+  "cases": [
+    {
+      "id": "req-ties",
+      "title": "Tied rows keep the earliest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: the answer is the first row with the largest count, so a later tie must not replace it",
+      "inputExample": "{\"mat\":[[0,1],[1,0],[0,0]]}",
+      "description": "Two rows share the best count and the third is lower.",
+      "testCriteria": "The visual must keep the first tied row and show the later tie as a non-update.",
+      "patterns": [
+        "strict-best",
+        "first-tie"
+      ]
+    },
+    {
+      "id": "req-all-zeros",
+      "title": "Every row is empty of ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All zeros",
+      "derivationTrace": "Requirement: all counts can be zero, so the initial best count must still be beaten by row zero",
+      "inputExample": "{\"mat\":[[0,0],[0,0]]}",
+      "description": "A matrix with no ones at all.",
+      "testCriteria": "The first row must be chosen with a count of zero and no later row may replace it.",
+      "patterns": [
+        "zero-counts"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "Single row matrix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: with one row, that row is the only candidate",
+      "inputExample": "{\"mat\":[[1,1,1]]}",
+      "description": "The smallest matrix that still has more than one column.",
+      "testCriteria": "The answer must be the row itself and the trace must show one count step.",
+      "patterns": [
+        "single-row"
+      ]
+    }
+  ]
+}

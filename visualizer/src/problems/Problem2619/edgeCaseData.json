@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2619",
+  "number": "2619",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Read the last index of the array",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Single",
+    "Falsy values"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: an empty array has no last element",
+      "inputExample": "{\"items\":[]}",
+      "description": "With no items there is no index to read.",
+      "testCriteria": "The visual must show the empty result.",
+      "patterns": [
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One item",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the only element is also the last one",
+      "inputExample": "{\"items\":[\"only\"]}",
+      "description": "A single item is returned directly.",
+      "testCriteria": "The visual must show index zero.",
+      "patterns": [
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-falsy",
+      "title": "Falsy values at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Falsy values",
+      "derivationTrace": "Strategy: the last element is returned even when it is zero or empty",
+      "inputExample": "{\"items\":[0,\"\",4]}",
+      "description": "The solver must read by index, not by truthiness, so falsy values are still returned.",
+      "testCriteria": "The solver must return the final item by its position.",
+      "patterns": [
+        "index-read",
+        "falsy-check"
+      ]
+    }
+  ]
+}

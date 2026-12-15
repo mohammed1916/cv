@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3260",
+  "number": "3260",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Outside-in digits with remainder reachability",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single digit",
+    "Last digit rule",
+    "Odd middle digit",
+    "Digit sum modulus",
+    "Remainder reachability"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "A single digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: n equals 1, so the palindrome is one digit and must itself be divisible by k",
+      "inputExample": "{\"n\":1,\"k\":9}",
+      "description": "The smallest palindrome length tests the no-leading-zero rule and direct divisibility.",
+      "testCriteria": "The trace should check each digit as a whole number against k.",
+      "patterns": [
+        "palindrome-outside-in",
+        "remainder-reachability"
+      ]
+    },
+    {
+      "id": "req-last",
+      "title": "The last digit decides divisibility by five",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last digit rule",
+      "derivationTrace": "Requirement: k equals 5, so the outer digits must end in 0 or 5",
+      "inputExample": "{\"n\":2,\"k\":5}",
+      "description": "A two-digit palindrome repeats the outer digit, which constrains the choice.",
+      "testCriteria": "The trace should show the outer digit chosen from values that keep the number divisible by 5.",
+      "patterns": [
+        "palindrome-outside-in",
+        "remainder-reachability"
+      ]
+    },
+    {
+      "id": "str-middle",
+      "title": "An odd length has a middle digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd middle digit",
+      "derivationTrace": "Strategy: for odd n the middle digit is free and changes the remainder once",
+      "inputExample": "{\"n\":3,\"k\":5}",
+      "description": "The middle position is fixed last, so the trace should show how the outer pairs narrow the choice first.",
+      "testCriteria": "The trace should show the middle digit being chosen after the outer pair.",
+      "patterns": [
+        "palindrome-outside-in",
+        "middle-digit"
+      ]
+    },
+    {
+      "id": "str-even",
+      "title": "A small even divisor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit sum modulus",
+      "derivationTrace": "Strategy: k equals 2, so only even last digits can work for a one-digit palindrome",
+      "inputExample": "{\"n\":1,\"k\":2}",
+      "description": "The set of reachable remainders is tested digit by digit.",
+      "testCriteria": "The trace should show the reachable remainder check for each candidate digit.",
+      "patterns": [
+        "remainder-reachability",
+        "digit-sum-modulus"
+      ]
+    },
+    {
+      "id": "req-sum",
+      "title": "A modulus that depends on digit sums",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digit sum modulus",
+      "derivationTrace": "Requirement: k equals 3, so the digit sum determines divisibility",
+      "inputExample": "{\"n\":4,\"k\":3}",
+      "description": "Divisibility by 3 depends on the sum of digits, which the remainder table must track.",
+      "testCriteria": "The trace should show reachable remainders being carried from both ends of the palindrome.",
+      "patterns": [
+        "remainder-reachability",
+        "digit-sum-modulus"
+      ]
+    }
+  ]
+}

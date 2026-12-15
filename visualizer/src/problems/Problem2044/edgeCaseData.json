@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2044",
+  "number": "2044",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Frequency DP over reachable OR values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeated values",
+    "Independent bits",
+    "Single value"
+  ],
+  "cases": [
+    {
+      "id": "str-repeat",
+      "title": "Equal values are separate choices",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Each index is a different element, so identical values double the count of subsets that use them",
+      "inputExample": "[2,2,4]",
+      "description": "Two equal elements contribute different subset choices to the same OR.",
+      "testCriteria": "The count must include subsets that differ only by which equal index was chosen.",
+      "patterns": [
+        "subset-frequency-dp"
+      ]
+    },
+    {
+      "id": "req-bits",
+      "title": "Each bit needs its own contributing element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Independent bits",
+      "derivationTrace": "The target OR is the union of all bits, so every bit must be covered",
+      "inputExample": "[1,2,8,16]",
+      "description": "Several disjoint bits force the target to use every element.",
+      "testCriteria": "The count must be exactly the subsets containing all required elements.",
+      "patterns": [
+        "bitmask-or"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One value has one nonempty subset",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Only the singleton subset is nonempty and reaches the target",
+      "inputExample": "[6]",
+      "description": "A single positive value is its own maximum OR.",
+      "testCriteria": "The result must be one.",
+      "patterns": [
+        "bitmask-or"
+      ]
+    }
+  ]
+}

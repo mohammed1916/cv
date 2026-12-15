@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem995",
+  "number": "995",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy with a flip window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All Ones",
+    "Impossible",
+    "Overlap",
+    "Full Window"
+  ],
+  "cases": [
+    {
+      "id": "req-all-ones",
+      "title": "Already all ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Ones",
+      "derivationTrace": "Requirement: nums may already be all ones, so no window needs to flip",
+      "inputExample": "{\"nums\":[1,1,1],\"k\":2}",
+      "description": "No index needs a flip, so the active parity never changes.",
+      "testCriteria": "The answer must be 0 flips.",
+      "patterns": [
+        "greedy-parity",
+        "flip-window"
+      ]
+    },
+    {
+      "id": "strat-impossible-tail",
+      "title": "A late zero cannot fit a full window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Impossible",
+      "derivationTrace": "Strategy: the greedy flip is forced at the leftmost zero, and a window that runs past the end makes the task impossible",
+      "inputExample": "{\"nums\":[0,1,1],\"k\":2}",
+      "description": "The first forced flip covers indices 0 and 1. The bit at index 2 still needs a flip, but a window there would run past the end.",
+      "testCriteria": "The answer must be -1, because the forced flip at index 2 would need indices 2 to 3.",
+      "patterns": [
+        "greedy-parity",
+        "flip-window"
+      ]
+    },
+    {
+      "id": "strat-overlap-parity",
+      "title": "Overlapping windows cancel by parity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: active flips are tracked with a parity, so windows that overlap must be counted correctly when they stop covering an index",
+      "inputExample": "{\"nums\":[1,0,1,0,0],\"k\":2}",
+      "description": "Adjacent windows overlap on one index. The parity must drop the flip that ends before the current index.",
+      "testCriteria": "The answer must match a brute force count of the minimum flips, showing that the expired window is removed from the parity.",
+      "patterns": [
+        "greedy-parity",
+        "flip-window"
+      ]
+    },
+    {
+      "id": "req-full-window",
+      "title": "The window equals the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Window",
+      "derivationTrace": "Requirement: k can equal the array length, so one flip covers everything",
+      "inputExample": "{\"nums\":[0,0,0],\"k\":3}",
+      "description": "The first forced flip covers every index, and the later bits all see the same single parity.",
+      "testCriteria": "The answer must be 1, using one full-length flip.",
+      "patterns": [
+        "greedy-parity",
+        "flip-window"
+      ]
+    }
+  ]
+}

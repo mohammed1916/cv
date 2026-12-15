@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem677",
+  "number": "677",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Trie with running sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overwrite key",
+    "No matches",
+    "Word equals prefix",
+    "Middle match"
+  ],
+  "cases": [
+    {
+      "id": "req-overwrite",
+      "title": "A repeated key replaces its value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overwrite key",
+      "derivationTrace": "Requirement: each key holds one value, so inserting it again replaces the old one",
+      "inputExample": "[[\"insert\",\"apple\",3],[\"insert\",\"apple\",2],[\"sum\",\"ap\"]]",
+      "description": "The second insert replaces the value of apple, so the old 3 must not be added.",
+      "testCriteria": "The solver answers with the newer value only.",
+      "patterns": [
+        "prefix-trie",
+        "running-sum"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "A prefix with no keys sums to zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No matches",
+      "derivationTrace": "Requirement: an empty match set is a valid answer",
+      "inputExample": "[[\"insert\",\"cat\",4],[\"sum\",\"zz\"]]",
+      "description": "No stored key starts with zz.",
+      "testCriteria": "The solver answers 0.",
+      "patterns": [
+        "prefix-trie",
+        "running-sum"
+      ]
+    },
+    {
+      "id": "str-self",
+      "title": "A key equal to the prefix is counted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Word equals prefix",
+      "derivationTrace": "Strategy: a key starts with itself, so the prefix node of that key includes its own value",
+      "inputExample": "[[\"insert\",\"app\",5],[\"insert\",\"apple\",1],[\"sum\",\"app\"]]",
+      "description": "Both app and apple start with app, so both values count.",
+      "testCriteria": "The solver answers 6.",
+      "patterns": [
+        "prefix-trie",
+        "running-sum"
+      ]
+    },
+    {
+      "id": "str-middle",
+      "title": "Matching inside a key is not a prefix match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle match",
+      "derivationTrace": "Strategy: a substring match must not count; only keys that start with the prefix add up",
+      "inputExample": "[[\"insert\",\"cap\",4],[\"sum\",\"ap\"]]",
+      "description": "The letters ap appear inside cap, but cap does not start with ap.",
+      "testCriteria": "The solver answers 0.",
+      "patterns": [
+        "prefix-trie",
+        "running-sum"
+      ]
+    }
+  ]
+}

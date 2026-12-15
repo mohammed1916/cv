@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2040",
+  "number": "2040",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the product value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Negatives",
+    "Duplicates",
+    "Single product"
+  ],
+  "cases": [
+    {
+      "id": "req-sign",
+      "title": "Negative multipliers flip the row order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Signs of the second-array multiplier decide whether a row grows or shrinks with the first value",
+      "inputExample": "{\"a\":[-3,-1,2],\"b\":[-2,4],\"k\":2}",
+      "description": "Mixed signs make the products of one row run in the opposite direction from the other rows.",
+      "testCriteria": "The counted ranks must respect that reversal; a result that assumes ascending rows fails.",
+      "patterns": [
+        "sign-reversal",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "str-dup",
+      "title": "Repeated product values occupy separate ranks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Counting at-most thresholds gives each repeated value its own rank span",
+      "inputExample": "{\"a\":[-2,2],\"b\":[-2,2],\"k\":3}",
+      "description": "Several pairs share one product, so the kth position may fall inside a block of equal values.",
+      "testCriteria": "The answer must be the value whose cumulative count first reaches k, not the first pair that happens to produce it.",
+      "patterns": [
+        "binary-search-answer",
+        "duplicate-values"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One pair fixes the answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single product",
+      "derivationTrace": "A single nonempty pair leaves one candidate, so the search has nothing to narrow",
+      "inputExample": "{\"a\":[-5],\"b\":[3],\"k\":1}",
+      "description": "The only possible product is the answer regardless of search bounds.",
+      "testCriteria": "The solver must return that one product for k equal to one.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    }
+  ]
+}

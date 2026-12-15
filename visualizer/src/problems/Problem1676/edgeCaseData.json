@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1676",
+  "number": "1676",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive search that stops at each supplied node",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Self ancestor",
+    "Single node",
+    "Two sides"
+  ],
+  "cases": [
+    {
+      "id": "req-self-ancestor",
+      "title": "A node is its own ancestor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self ancestor",
+      "derivationTrace": "The statement counts a node as an ancestor of itself, so a supplied node can be the answer",
+      "inputExample": "{\"root\":[8,4,9,2,6,null,null],\"nodes\":[4,6]}",
+      "description": "Node 4 is the parent of 6, so 4 must be returned even though it is one of the supplied nodes.",
+      "testCriteria": "The answer must be node 4, not a node above it.",
+      "patterns": [
+        "self-ancestor",
+        "search-stop"
+      ]
+    },
+    {
+      "id": "req-single-node",
+      "title": "One supplied node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "With one supplied node, the ancestor of that single node is the node itself",
+      "inputExample": "{\"root\":[10,4,12],\"nodes\":[12]}",
+      "description": "The one-node case checks that the search returns the node rather than searching past it.",
+      "testCriteria": "The answer must be node 12.",
+      "patterns": [
+        "single-target",
+        "self-ancestor"
+      ]
+    },
+    {
+      "id": "strat-two-sides",
+      "title": "Matches on both sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two sides",
+      "derivationTrace": "A node whose left and right subtrees each report a supplied node is the shared ancestor",
+      "inputExample": "{\"root\":[10,4,12,2,6,11,13],\"nodes\":[2,13]}",
+      "description": "The two targets sit in different subtrees, so only the root sees both sides.",
+      "testCriteria": "The answer must be the root, with no lower node claimed.",
+      "patterns": [
+        "two-subtree-merge",
+        "lca-search"
+      ]
+    }
+  ]
+}

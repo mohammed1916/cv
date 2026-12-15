@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem255",
+  "number": "255",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack of unfinished ancestors",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Stack",
+    "Tree",
+    "Monotonic Stack",
+    "Lower Bound"
+  ],
+  "cases": [
+    {
+      "id": "strat-lower-bound",
+      "title": "Late value crosses an established lower bound",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lower Bound",
+      "derivationTrace": "Strategy: popping ancestors sets a minimum for later values",
+      "inputExample": "[5,2,1,6,4]",
+      "description": "After 6 pops nothing above 5 is an ancestor of the next value, so 4 would sit left of the 5 root.",
+      "testCriteria": "The visual shows the popped ancestors, the new lower bound, and the later smaller value being rejected.",
+      "patterns": [
+        "monotonic-stack",
+        "lower-bound"
+      ]
+    },
+    {
+      "id": "strat-right-chain",
+      "title": "Ascending sequence is a right-only chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tree",
+      "derivationTrace": "Strategy: each value is a right child, so nothing is popped",
+      "inputExample": "[1,2,3,4]",
+      "description": "Every new value is larger than the stack top, so it is pushed and nothing becomes a lower bound yet.",
+      "testCriteria": "The stack grows to the full length and the sequence is accepted.",
+      "patterns": [
+        "right-only-chain"
+      ]
+    },
+    {
+      "id": "strat-left-chain",
+      "title": "Descending sequence is a left-only chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tree",
+      "derivationTrace": "Strategy: each value is a left child and remains on the stack",
+      "inputExample": "[4,3,2,1]",
+      "description": "Each value is smaller than its predecessor, so no ancestor is popped.",
+      "testCriteria": "The stack holds every value and the sequence is accepted.",
+      "patterns": [
+        "left-only-chain"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree",
+      "derivationTrace": "Requirement: a single node is a valid tree",
+      "inputExample": "[7]",
+      "description": "A one-element sequence has no ordering constraint to violate.",
+      "testCriteria": "The result is accepted and the visual shows one stack entry.",
+      "patterns": [
+        "trivial-tree"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty sequence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree",
+      "derivationTrace": "Requirement: the parser and solver must agree on empty input",
+      "inputExample": "[]",
+      "description": "Empty input is an edge of the input contract and must not crash the playback.",
+      "testCriteria": "Confirm the answer matches the solver's documented behaviour for empty input without crashing the visual.",
+      "patterns": [
+        "empty-input"
+      ]
+    }
+  ]
+}

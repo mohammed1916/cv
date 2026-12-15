@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3335",
+  "number": "3335",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Letter counts per round",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero rounds",
+    "Z splitting",
+    "Uniform string",
+    "Wrap"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-rounds",
+      "title": "No transformation rounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero rounds",
+      "derivationTrace": "Requirement: t can be zero, so the length is the original length",
+      "inputExample": "{\"s\":\"abc\",\"t\":0}",
+      "description": "The string is unchanged when no rounds run.",
+      "testCriteria": "The answer must equal the original length and the trace should show no rounds.",
+      "patterns": [
+        "letter-counts"
+      ]
+    },
+    {
+      "id": "str-z-split",
+      "title": "Letter z splits into two letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Z splitting",
+      "derivationTrace": "Strategy: z becomes a and b, which then advance and can split again only from z",
+      "inputExample": "{\"s\":\"z\",\"t\":2}",
+      "description": "After one round z becomes two letters, and the second round advances them without splitting.",
+      "testCriteria": "The trace must show the count of z falling to zero after the split and the new a and b counts growing.",
+      "patterns": [
+        "letter-counts",
+        "count-transition"
+      ]
+    },
+    {
+      "id": "req-uniform",
+      "title": "Uniform string in one round",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform string",
+      "derivationTrace": "Requirement: a uniform string moves every letter together, so the counts move as one block",
+      "inputExample": "{\"s\":\"aaaa\",\"t\":1}",
+      "description": "Every a advances to b, so the count moves from one letter to another.",
+      "testCriteria": "The trace should show the whole count shifting from a to b without a split.",
+      "patterns": [
+        "letter-counts"
+      ]
+    },
+    {
+      "id": "str-wrap-rounds",
+      "title": "Letters wrap across several rounds",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap",
+      "derivationTrace": "Strategy: letters near the end of the alphabet reach z and split over multiple rounds",
+      "inputExample": "{\"s\":\"yz\",\"t\":3}",
+      "description": "The y letter reaches z after one round, and z splits later, so both letters contribute to the total.",
+      "testCriteria": "The trace must keep the counts for every letter and sum them at the end.",
+      "patterns": [
+        "letter-counts",
+        "count-transition"
+      ]
+    }
+  ]
+}

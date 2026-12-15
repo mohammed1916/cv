@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem247",
+  "number": "247",
+  "approaches": [
+    { "id": "outside-in", "name": "Build outward from the centre", "isMain": true },
+    { "id": "recurse-inner", "name": "Recurse on the inner length", "isMain": false }
+  ],
+  "tags": ["Length One", "Even Length", "Odd Length", "No Leading Zero"],
+  "cases": [
+    {
+      "id": "req-length-one",
+      "title": "Length one allows the centre digits only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length One",
+      "derivationTrace": "Requirement: a single digit must rotate to itself, and a leading zero is allowed only for the number 0",
+      "inputExample": "1",
+      "description": "The answer set is the digits that look the same after a turn, with 0 allowed as the single digit.",
+      "testCriteria": "The solver returns the single-digit values its own centre set defines, with no multi-digit values.",
+      "patterns": ["layered-build"]
+    },
+    {
+      "id": "strat-even-length",
+      "title": "Even length starts from an empty centre",
+      "origin": "strategy",
+      "approach": "outside-in",
+      "tag": "Even Length",
+      "derivationTrace": "Strategy: an even length has no centre digit, so the first layer is a mirrored pair",
+      "inputExample": "2",
+      "description": "Each result is one mirrored pair, so the outer digit must never be 0.",
+      "testCriteria": "The solver returns the two-digit values whose pair rotates into place, with no leading zero.",
+      "patterns": ["layered-build", "mirror-pairs"]
+    },
+    {
+      "id": "strat-odd-centre",
+      "title": "Odd length chooses the centre first",
+      "origin": "strategy",
+      "approach": "outside-in",
+      "tag": "Odd Length",
+      "derivationTrace": "Strategy: an odd length must start from a centre digit of 0, 1 or 8 before adding pairs",
+      "inputExample": "3",
+      "description": "The centre is picked first, and each later layer adds a mirrored pair around it.",
+      "testCriteria": "The solver returns every three-digit value built from a valid centre, with no value using a centre of 2, 3, 4, 5, 6, 7 or 9.",
+      "patterns": ["layered-build", "mirror-pairs"]
+    },
+    {
+      "id": "strat-no-leading-zero",
+      "title": "The outermost layer cannot start with 0",
+      "origin": "strategy",
+      "approach": "outside-in",
+      "tag": "No Leading Zero",
+      "derivationTrace": "Strategy: the outermost pair must not put 0 in front, so the first layer uses only nonzero left digits",
+      "inputExample": "4",
+      "description": "Some pairs have a zero on the outside. Those must be excluded from the final results.",
+      "testCriteria": "The solver returns no value that starts with 0.",
+      "patterns": ["layered-build", "leading-zero-rule"]
+    },
+    {
+      "id": "strat-recurse-alt",
+      "title": "The recursive method agrees on odd length",
+      "origin": "strategy",
+      "approach": "recurse-inner",
+      "tag": "Odd Length",
+      "derivationTrace": "Strategy: the recursive build is the reference for the same centre-first rule",
+      "inputExample": "3",
+      "description": "The recursion must produce the same set as the outside-in build for an odd length.",
+      "testCriteria": "The recursive approach returns the same set of values as the outside-in approach.",
+      "patterns": ["recursive-layer-build"]
+    }
+  ]
+}

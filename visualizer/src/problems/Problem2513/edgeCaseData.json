@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2513",
+  "number": "2513",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search with inclusion counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal divisors",
+    "Coprime",
+    "Shared multiples",
+    "Large counts"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Both divisors are equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal divisors",
+      "derivationTrace": "Requirement: when the divisors match, the two sets compete for the same numbers",
+      "inputExample": "{\"divisor1\":2,\"divisor2\":2,\"uniqueCnt1\":1,\"uniqueCnt2\":1}",
+      "description": "Both sets can only use odd numbers, so the answer is the smallest odd pair that covers both.",
+      "testCriteria": "The count checks must treat both sets with the same divisor.",
+      "patterns": [
+        "binary-search-answer",
+        "inclusion-count"
+      ]
+    },
+    {
+      "id": "str-coprime",
+      "title": "Coprime divisors",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Coprime",
+      "derivationTrace": "Strategy: the shared-multiple count is the product of the two divisors",
+      "inputExample": "{\"divisor1\":3,\"divisor2\":5,\"uniqueCnt1\":4,\"uniqueCnt2\":6}",
+      "description": "Numbers divisible by both 3 and 5 are excluded from both sets, which makes the count tight.",
+      "testCriteria": "The trace must show the lcm term and the free count for each set.",
+      "patterns": [
+        "binary-search-answer",
+        "inclusion-count"
+      ]
+    },
+    {
+      "id": "str-shared-multiples",
+      "title": "Shared multiples with a common lcm",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared multiples",
+      "derivationTrace": "Strategy: the lcm removes numbers that are multiples of both divisors",
+      "inputExample": "{\"divisor1\":4,\"divisor2\":6,\"uniqueCnt1\":3,\"uniqueCnt2\":3}",
+      "description": "The lcm of 4 and 6 is 12, so some numbers are blocked from both sets at once.",
+      "testCriteria": "The displayed counts must subtract the lcm multiples only once.",
+      "patterns": [
+        "binary-search-answer",
+        "lcm-overlap"
+      ]
+    },
+    {
+      "id": "str-large-counts",
+      "title": "Large required counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large counts",
+      "derivationTrace": "Strategy: the search range scales with the total count of values needed",
+      "inputExample": "{\"divisor1\":10,\"divisor2\":10,\"uniqueCnt1\":8,\"uniqueCnt2\":8}",
+      "description": "A large total forces the upper bound of the search to grow.",
+      "testCriteria": "The search must move the upper bound and reach a final answer without skipping.",
+      "patterns": [
+        "binary-search-answer",
+        "wide-range"
+      ]
+    }
+  ]
+}

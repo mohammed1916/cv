@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem563",
+  "number": "563",
+  "approaches": [
+    { "id": "main", "name": "Post-order DFS returning subtree sums", "isMain": true }
+  ],
+  "tags": ["Single node", "Negative values", "Leaf children", "Unbalanced"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A lone node has no tilt",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a node with two empty children has a tilt of zero",
+      "inputExample": "[1]",
+      "description": "Both child subtrees are empty, so their sums are equal and the total stays at zero.",
+      "testCriteria": "The result is 0.",
+      "patterns": ["post-order-dfs", "base-case"]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative sums still give a positive tilt",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: the tilt is an absolute difference, so the sign of a subtree sum must not reduce it",
+      "inputExample": "[-2,-3,4]",
+      "description": "The left subtree sum is negative and the right is positive, so a signed subtraction would give the wrong magnitude.",
+      "testCriteria": "The result is the absolute difference of the two child sums, not their signed difference.",
+      "patterns": ["post-order-dfs", "absolute-difference"]
+    },
+    {
+      "id": "req-missing-child",
+      "title": "A missing child counts as an empty sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaf children",
+      "derivationTrace": "Requirement: a missing child contributes sum 0 to its parent's tilt",
+      "inputExample": "[4,null,9]",
+      "description": "The root has only a right child, so its tilt is the full value of that child.",
+      "testCriteria": "The tilt uses zero for the missing left side, so the result is the right child's sum.",
+      "patterns": ["post-order-dfs", "base-case"]
+    },
+    {
+      "id": "strat-main-unbalanced",
+      "title": "Subtree sums are reused by the parent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unbalanced",
+      "derivationTrace": "Strategy: each call returns its subtree sum, so the parent reads the child result instead of walking again",
+      "inputExample": "[1,2,3,4,null,null,5]",
+      "description": "The two sides of the root have different shapes, so each node's tilt uses sums returned from below.",
+      "testCriteria": "Each node's tilt must use the child subtree sums returned by the recursion, and the total must add every node's tilt.",
+      "patterns": ["post-order-dfs", "subtree-sum"]
+    }
+  ]
+}

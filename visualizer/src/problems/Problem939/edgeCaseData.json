@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem939",
+  "number": "939",
+  "approaches": [
+    { "id": "main", "name": "Diagonal pairs with a point set", "isMain": true }
+  ],
+  "tags": ["No rectangle", "Minimal rectangle", "Tilted", "Two candidates"],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No four points form a rectangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No rectangle",
+      "derivationTrace": "Requirement: when no axis-aligned rectangle exists, the answer is 0",
+      "inputExample": "[[1,1],[2,2],[3,5]]",
+      "description": "Three points with no shared x or y pairs that complete a rectangle.",
+      "testCriteria": "The answer is 0. The best value must stay at its sentinel and be reported as 0.",
+      "patterns": ["diagonal-pair", "sentinel-result"]
+    },
+    {
+      "id": "req-minimal",
+      "title": "Exactly four points",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimal rectangle",
+      "derivationTrace": "Requirement: four points can be the only rectangle, so the set lookup must succeed for the single diagonal",
+      "inputExample": "[[0,0],[0,2],[3,0],[3,2]]",
+      "description": "The four corners of a 3 by 2 rectangle, and nothing else.",
+      "testCriteria": "The answer is 6, the area of the only rectangle.",
+      "patterns": ["diagonal-pair", "point-set-lookup"]
+    },
+    {
+      "id": "strategy-tilted",
+      "title": "A tilted rectangle is not axis-aligned",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tilted",
+      "derivationTrace": "Strategy: the solver only accepts pairs whose x and y both differ, so a diamond whose diagonals are horizontal or vertical must not be counted",
+      "inputExample": "[[0,1],[1,0],[2,1],[1,2]]",
+      "description": "These four points form a diamond. Its pairs share a coordinate, so none of them passes the differing-x-and-y test.",
+      "testCriteria": "The answer is 0. A solver that counts tilted rectangles would report a positive area.",
+      "patterns": ["diagonal-pair", "axis-check"]
+    },
+    {
+      "id": "strategy-two-candidates",
+      "title": "Two rectangles of equal area compete",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two candidates",
+      "derivationTrace": "Strategy: every diagonal is checked, so the solver must keep the smallest area over all candidates, not the first one it finds",
+      "inputExample": "[[1,1],[1,3],[3,1],[3,3],[2,2],[2,4],[4,2],[4,4]]",
+      "description": "Two overlapping squares each have area 4. The grid of points creates several candidate diagonals to compare.",
+      "testCriteria": "The answer is 4. The running minimum must update across candidates and never return a larger area.",
+      "patterns": ["diagonal-pair", "running-minimum"]
+    }
+  ]
+}

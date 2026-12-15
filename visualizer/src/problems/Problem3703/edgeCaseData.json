@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3703",
+  "number": "3703",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack of parentheses blocks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Nested",
+    "No removal",
+    "Size one"
+  ],
+  "cases": [
+    {
+      "id": "k1",
+      "title": "Size one blocks cascade",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: with k one, each adjacent pair is a block and removals can expose a new block",
+      "inputExample": "{\"s\":\"(())\",\"k\":1}",
+      "description": "Removing the inner pair exposes the outer pair, so the stack must check again after a removal.",
+      "testCriteria": "The trace shows a second removal after the first.",
+      "patterns": [
+        "stack-reduction"
+      ]
+    },
+    {
+      "id": "none",
+      "title": "No block ever forms",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No removal",
+      "derivationTrace": "Requirement: a string with all closing brackets first has no opening-first block",
+      "inputExample": "{\"s\":\"))((\",\"k\":1}",
+      "description": "No opening symbol precedes a closing one, so the stack never matches.",
+      "testCriteria": "The output equals the input.",
+      "patterns": [
+        "stack-reduction"
+      ]
+    },
+    {
+      "id": "k2",
+      "title": "Larger k needs a deeper block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: with k two, the top four symbols must form the exact block",
+      "inputExample": "{\"s\":\"((()))\",\"k\":2}",
+      "description": "A block of two opening and two closing symbols sits in the middle only after pushing the right characters.",
+      "testCriteria": "The trace checks the top 2k symbols at each push.",
+      "patterns": [
+        "stack-reduction",
+        "pattern-match"
+      ]
+    }
+  ]
+}

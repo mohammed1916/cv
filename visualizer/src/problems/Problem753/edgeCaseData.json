@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem753",
+  "number": "753",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hierholzer walk on the de Bruijn graph",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small",
+    "Single digit",
+    "Eulerian"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: with n equal to 1 each password is a single digit",
+      "inputExample": "[1,4]",
+      "description": "Every one-digit password must appear, so the answer is the digits in order.",
+      "testCriteria": "The returned string contains every digit from 0 to k-1 once.",
+      "patterns": [
+        "eulerian-cycle",
+        "de-bruijn"
+      ]
+    },
+    {
+      "id": "req-one-choice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small",
+      "derivationTrace": "Requirement: with k equal to 1 there is only one password per length",
+      "inputExample": "[3,1]",
+      "description": "Only the digit zero exists, so the only string is the zeros.",
+      "testCriteria": "The result is three zeros.",
+      "patterns": [
+        "eulerian-cycle"
+      ]
+    },
+    {
+      "id": "str-main-every-window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Eulerian",
+      "derivationTrace": "Strategy: each length-n window of the output is a distinct password, so the walk must cover every edge",
+      "inputExample": "[2,3]",
+      "description": "Nine passwords must each appear once as windows in a shortest string.",
+      "testCriteria": "The string length is k^n + n - 1 and every two-digit window is unique.",
+      "patterns": [
+        "eulerian-cycle",
+        "de-bruijn"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3311",
+  "number": "3311",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Adjacency lists and BFS distance placement",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimal",
+    "Line",
+    "Cycle",
+    "Rectangle"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Two nodes need two cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimal",
+      "derivationTrace": "Requirement: at least two nodes must sit side by side, so the layout has at least two cells",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1]]}",
+      "description": "The smallest graph where one edge must map to adjacent cells.",
+      "testCriteria": "The placement must put both nodes in neighbouring cells with one shared side.",
+      "patterns": [
+        "grid-embedding",
+        "bfs-distance"
+      ]
+    },
+    {
+      "id": "str-line",
+      "title": "Straight chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Line",
+      "derivationTrace": "Strategy: a path has distances from one end that increase by one each step, so the chain forms a single row",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[2,3]]}",
+      "description": "Each node has at most two neighbours and the graph has no branching.",
+      "testCriteria": "The solver must lay the chain out in a line and check each edge is between adjacent cells.",
+      "patterns": [
+        "grid-embedding",
+        "bfs-distance"
+      ]
+    },
+    {
+      "id": "str-cycle",
+      "title": "Four-node cycle is a square",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: a cycle of four nodes must close into a two-by-two block, so the layout must wrap around",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[0,2],[1,3],[2,3]]}",
+      "description": "A loop that a straight row cannot represent.",
+      "testCriteria": "The result must show the four corners with all four side-by-side pairs drawn as edges.",
+      "patterns": [
+        "grid-embedding",
+        "cycle-closure"
+      ]
+    },
+    {
+      "id": "str-rect",
+      "title": "Two by three rectangle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rectangle",
+      "derivationTrace": "Strategy: two distance layers from a corner give the row and the column of each node",
+      "inputExample": "{\"n\":6,\"edges\":[[0,1],[1,2],[0,3],[1,4],[2,5],[3,4],[4,5]]}",
+      "description": "A rectangular grid with more than one row and column.",
+      "testCriteria": "Every node must receive a unique cell and each edge must be between neighbouring cells.",
+      "patterns": [
+        "grid-embedding",
+        "bfs-distance",
+        "coordinate-assignment"
+      ]
+    }
+  ]
+}

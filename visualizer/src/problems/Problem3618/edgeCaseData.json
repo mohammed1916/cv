@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3618",
+  "number": "3618",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Split by index primality and compare sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Index Zero",
+    "Zeros",
+    "Negatives",
+    "Extremes"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element at index zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Index Zero",
+      "derivationTrace": "Requirement: index 0 is not prime, so a single element goes to the non-prime group",
+      "inputExample": "[7]",
+      "description": "The prime group is empty here, so the comparison depends on the other group alone.",
+      "testCriteria": "The result uses the non-prime group sum and an empty prime sum.",
+      "patterns": [
+        "index-classification",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-zeros",
+      "title": "Zeros keep the sums equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero values add nothing to either group",
+      "inputExample": "[0,0,0]",
+      "description": "All sums are zero, so the comparison should be a tie.",
+      "testCriteria": "The two group sums are both zero.",
+      "patterns": [
+        "index-classification"
+      ]
+    },
+    {
+      "id": "main-negatives",
+      "title": "Negative values in the prime group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Strategy: negative values reduce the prime sum and can flip the comparison",
+      "inputExample": "[-8,5,-2,6,11]",
+      "description": "Mixing signs checks that the sums are taken as signed values, not absolute values.",
+      "testCriteria": "The trace shows signed sums for each group.",
+      "patterns": [
+        "index-classification",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "main-extremes",
+      "title": "Large values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extremes",
+      "derivationTrace": "Strategy: sums near the value limit must not lose precision",
+      "inputExample": "[1000000000,-1000000000,3,4]",
+      "description": "Large positive and negative values cancel in one group but not the other.",
+      "testCriteria": "The exact difference is shown without rounding.",
+      "patterns": [
+        "index-classification",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

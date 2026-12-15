@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2750",
+  "number": "2750",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix DP over split points",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No ones",
+    "Single one",
+    "Zero runs",
+    "Adjacent ones"
+  ],
+  "cases": [
+    {
+      "id": "req-all-zeros",
+      "title": "No segment holds a single one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No ones",
+      "derivationTrace": "Requirement: each piece needs exactly one 1, so an input without 1s has no valid split",
+      "inputExample": "{\"nums\":[0,0,0]}",
+      "description": "Without any one, no piece can contain exactly one one, so the count must be zero. It catches a DP that adds nothing when the window never qualifies.",
+      "testCriteria": "The trace must show every window being rejected and the final count staying at zero.",
+      "patterns": [
+        "prefix-dp",
+        "window-count-check"
+      ]
+    },
+    {
+      "id": "req-single-one",
+      "title": "One value that is the only one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single one",
+      "derivationTrace": "Requirement: every element must belong to some piece that contains exactly one 1",
+      "inputExample": "{\"nums\":[0,1,0]}",
+      "description": "A single 1 forces the whole array into one piece, so the answer is one split. It checks the simplest valid case where the DP has one way.",
+      "testCriteria": "The trace must show the only valid window covering the one and the DP value carried to the end.",
+      "patterns": [
+        "prefix-dp"
+      ]
+    },
+    {
+      "id": "strat-zero-runs",
+      "title": "Zero runs multiply the choices",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero runs",
+      "derivationTrace": "Strategy: the DP sums earlier prefixes, and this input makes the sum change at every one",
+      "inputExample": "{\"nums\":[1,0,0,1,0,0,0,1]}",
+      "description": "Between consecutive ones, each run of zeros offers as many places to cut as its length plus one. The DP must add these choices as it walks along the array.",
+      "testCriteria": "The trace must show how each new one multiplies the running count through the previous one-position prefix.",
+      "patterns": [
+        "prefix-dp",
+        "zero-run-counting"
+      ]
+    },
+    {
+      "id": "strat-adjacent-ones",
+      "title": "Two ones next to each other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent ones",
+      "derivationTrace": "Strategy: the window test must count ones exactly, so two adjacent ones leave a single valid split",
+      "inputExample": "{\"nums\":[1,1]}",
+      "description": "Adjacent ones force a cut between them, because one piece can hold only a single one. This tests that the window check rejects the joined piece.",
+      "testCriteria": "The trace must reject the window that contains both ones and accept only the split that separates them.",
+      "patterns": [
+        "prefix-dp",
+        "window-count-check"
+      ]
+    }
+  ]
+}

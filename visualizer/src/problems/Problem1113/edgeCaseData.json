@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1113",
+  "number": "1113",
+  "approaches": [
+    { "id": "main", "name": "Join and group in SQL", "isMain": true }
+  ],
+  "tags": ["Duplicates", "Other Day", "Action Type"],
+  "cases": [
+    {
+      "id": "req-duplicate-report",
+      "title": "The same post reported twice in one reason",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: a post counts once per reason, even when several users report it",
+      "inputExample": "{\"actions\":[{\"user_id\":1,\"post_id\":50,\"action_date\":\"2019-07-04\",\"action\":\"report\",\"extra\":\"spam\"},{\"user_id\":2,\"post_id\":50,\"action_date\":\"2019-07-04\",\"action\":\"report\",\"extra\":\"spam\"}]}",
+      "description": "Two users report the same post for the same reason on the target day. The count must treat them as one post, not two reports.",
+      "testCriteria": "The spam reason has a count of 1.",
+      "patterns": ["distinct-count", "group-by"]
+    },
+    {
+      "id": "req-other-day",
+      "title": "Reports on a different day are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Other Day",
+      "derivationTrace": "Requirement: only one action date is counted",
+      "inputExample": "{\"actions\":[{\"user_id\":3,\"post_id\":8,\"action_date\":\"2019-07-03\",\"action\":\"report\",\"extra\":\"abuse\"},{\"user_id\":4,\"post_id\":9,\"action_date\":\"2019-07-04\",\"action\":\"report\",\"extra\":\"abuse\"}]}",
+      "description": "One report falls on the day before the target. It must be filtered out before the grouping, leaving only the report on the target day.",
+      "testCriteria": "The abuse reason has a count of 1, from post 9 only.",
+      "patterns": ["filter-before-group", "group-by"]
+    },
+    {
+      "id": "strat-other-action",
+      "title": "A view on the same day is not a report",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Action Type",
+      "derivationTrace": "Strategy: the filter checks the action type as well as the date",
+      "inputExample": "{\"actions\":[{\"user_id\":5,\"post_id\":12,\"action_date\":\"2019-07-04\",\"action\":\"view\",\"extra\":\"news\"},{\"user_id\":6,\"post_id\":12,\"action_date\":\"2019-07-04\",\"action\":\"report\",\"extra\":\"news\"}]}",
+      "description": "A view and a report share the same post, date and reason text. Only the report should be counted.",
+      "testCriteria": "The news reason has a count of 1; the view row does not contribute.",
+      "patterns": ["filter-before-group", "distinct-count"]
+    }
+  ]
+}

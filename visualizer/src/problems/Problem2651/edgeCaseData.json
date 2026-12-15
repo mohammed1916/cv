@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2651",
+  "number": "2651",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Add the delay, then wrap modulo 24",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Midnight",
+    "Exact 24",
+    "Wrap",
+    "Max delay"
+  ],
+  "cases": [
+    {
+      "id": "req-midnight",
+      "title": "Arrival lands exactly on midnight",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Midnight",
+      "derivationTrace": "Requirement: the clock wraps at 24, so a total of 24 must show as 0",
+      "inputExample": "{\"arrivalTime\":23,\"delayedTime\":1}",
+      "description": "The sum hits the wrap point exactly, which is the boundary of the 24-hour clock.",
+      "testCriteria": "The result is 0, not 24.",
+      "patterns": [
+        "modular-clock",
+        "wrap-boundary"
+      ]
+    },
+    {
+      "id": "req-max-delay",
+      "title": "Largest delay wraps more than once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Max delay",
+      "derivationTrace": "Requirement: the delay can be as large as 24, so the sum can exceed a full day",
+      "inputExample": "{\"arrivalTime\":23,\"delayedTime\":24}",
+      "description": "The delay is a full day, so the arrival keeps its hour after one wrap.",
+      "testCriteria": "The result is 23.",
+      "patterns": [
+        "modular-clock",
+        "full-cycle-delay"
+      ]
+    },
+    {
+      "id": "strat-no-wrap",
+      "title": "No wrap when the total stays below 24",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap",
+      "derivationTrace": "Strategy: the modulo must not change a total that is already in range",
+      "inputExample": "{\"arrivalTime\":12,\"delayedTime\":11}",
+      "description": "A plain sum below 24 should pass through the wrap step unchanged.",
+      "testCriteria": "The output equals the plain sum of the two inputs.",
+      "patterns": [
+        "modular-clock",
+        "plain-sum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem103",
+  "number": "103",
+  "approaches": [
+    { "id": "bfs-flip", "name": "BFS with direction flag", "isMain": true }
+  ],
+  "tags": ["Empty tree", "Single row", "Reversed row", "Single-value rows"],
+  "cases": [
+    {
+      "id": "req-empty-tree",
+      "title": "No root gives no rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty tree",
+      "derivationTrace": "Requirement: the tree may have no nodes",
+      "inputExample": "[]",
+      "description": "No level is built, so the direction flag never matters.",
+      "testCriteria": "The result is an empty list.",
+      "patterns": ["empty-input", "bfs-level-queue"]
+    },
+    {
+      "id": "req-single-row",
+      "title": "One row is not reversed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: a single root is the first row, which runs left to right",
+      "inputExample": "[4]",
+      "description": "The first row keeps its order, so the zigzag starts in the normal direction.",
+      "testCriteria": "The result is one row with the single value.",
+      "patterns": ["single-node", "direction-flag"]
+    },
+    {
+      "id": "strat-reverse-odd-row",
+      "title": "Reverse the saved row, not the queue",
+      "origin": "strategy",
+      "approach": "bfs-flip",
+      "tag": "Reversed row",
+      "derivationTrace": "Strategy: keep the queue left to right and reverse only the saved row on odd levels",
+      "inputExample": "[1,2,3,4,5,6,7]",
+      "description": "The second row must read right to left in the output, but the children of that row must still be queued left to right.",
+      "testCriteria": "The second output row is reversed, and the third row is in left-to-right order, which shows the queue was not reversed.",
+      "patterns": ["bfs-level-queue", "direction-flag"]
+    },
+    {
+      "id": "req-single-value-rows",
+      "title": "Single-value rows still flip the direction",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single-value rows",
+      "derivationTrace": "Requirement: rows with one value are valid rows, and the direction must still alternate across them",
+      "inputExample": "[9,4,null,2,null,1]",
+      "description": "Every row has one node, so reversing changes nothing, but the flag must still advance from row to row.",
+      "testCriteria": "Each row contains a single value and the rows appear in top-to-bottom order.",
+      "patterns": ["one-sided-tree", "direction-flag"]
+    }
+  ]
+}

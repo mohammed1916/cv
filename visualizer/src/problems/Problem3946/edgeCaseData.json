@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3946",
+  "number": "3946",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Budgeted knapsack over factors and prices",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Item",
+    "Tight Budget",
+    "Equal Factors"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One item at minimum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Item",
+      "derivationTrace": "Requirement: a single factor and price with budget 1",
+      "inputExample": "{\"factors\":[1],\"prices\":[1],\"budget\":1}",
+      "description": "The single item exactly fits the budget, so the answer depends on whether it counts as paid or free.",
+      "testCriteria": "The answer must reflect exact budget use.",
+      "patterns": [
+        "knapsack"
+      ]
+    },
+    {
+      "id": "req-tight",
+      "title": "Budget too small for any item",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tight Budget",
+      "derivationTrace": "Requirement: the budget can be less than every price",
+      "inputExample": "{\"factors\":[2,4],\"prices\":[30,30],\"budget\":5}",
+      "description": "No item can be bought, so the answer must be zero.",
+      "testCriteria": "The answer must be zero when nothing fits.",
+      "patterns": [
+        "knapsack",
+        "budget-limit"
+      ]
+    },
+    {
+      "id": "str-factor",
+      "title": "Factors that combine",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Factors",
+      "derivationTrace": "Strategy: the DP compares combinations of factors",
+      "inputExample": "{\"factors\":[3,6,9],\"prices\":[2,5,1],\"budget\":10}",
+      "description": "The table must combine items with different factors, which tests the transition choice.",
+      "testCriteria": "The answer must reflect the best combination within the budget.",
+      "patterns": [
+        "knapsack",
+        "dp-table"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3865",
+  "number": "3865",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Block-by-block swap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single block",
+    "Whole array",
+    "Odd block size",
+    "Negatives"
+  ],
+  "cases": [
+    {
+      "id": "req-single-block-1",
+      "title": "Blocks of size one change nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single block",
+      "derivationTrace": "Requirement: when k equals the length, each block has one element and reversing it is a no-op",
+      "inputExample": "{\"nums\":[3,-1,4],\"k\":3}",
+      "description": "Each block holds a single element, so the reversal loop never moves a value.",
+      "testCriteria": "The trace shows no swap steps and the result equal to the input.",
+      "patterns": [
+        "block-reverse",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-whole-array-2",
+      "title": "One block covers the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole array",
+      "derivationTrace": "Requirement: k equals one, so one block spans every position",
+      "inputExample": "{\"nums\":[1,2,3,4],\"k\":1}",
+      "description": "With one block the operation is a plain reversal of the whole array.",
+      "testCriteria": "The trace shows the swap pairs covering the full length from both ends.",
+      "patterns": [
+        "block-reverse",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "str-odd-block-size-3",
+      "title": "A block with an unpaired middle element",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd block size",
+      "derivationTrace": "Strategy: the two-pointer loop stops when they meet, leaving a middle element fixed",
+      "inputExample": "{\"nums\":[-9,0,9,4,-1,2],\"k\":2}",
+      "description": "Each block has three elements, so the centre of each block stays where it is while the ends swap.",
+      "testCriteria": "The trace shows the centre of each block left unmoved.",
+      "patterns": [
+        "block-reverse",
+        "two-pointers",
+        "odd-middle"
+      ]
+    },
+    {
+      "id": "str-negatives-4",
+      "title": "Negative values move like any others",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Strategy: the operation only moves values, so sign does not matter",
+      "inputExample": "{\"nums\":[-5,-2,-8,0],\"k\":2}",
+      "description": "Negative values are reordered exactly as positive values would be, which the trace should show plainly.",
+      "testCriteria": "The trace shows negative values swapped by position.",
+      "patterns": [
+        "block-reverse",
+        "two-pointers"
+      ]
+    }
+  ]
+}

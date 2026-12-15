@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem856",
+  "number": "856",
+  "approaches": [
+    { "id": "main", "name": "Stack of running scores per open pair", "isMain": true }
+  ],
+  "tags": ["Bare pair", "Nesting", "Adjacent pairs"],
+  "cases": [
+    {
+      "id": "req-bare-pair",
+      "title": "The smallest balanced string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bare pair",
+      "derivationTrace": "Requirement: the string has at least two characters, and the innermost pair has no content",
+      "inputExample": "\"()\"",
+      "description": "A bare pair is worth 1, which is the base rule that everything else doubles from.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["stack-scores", "base-case"]
+    },
+    {
+      "id": "strat-deep-nesting",
+      "title": "Three levels of nesting",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nesting",
+      "derivationTrace": "Strategy: each closing pair doubles its inside score, so depth multiplies the value",
+      "inputExample": "\"((()))\"",
+      "description": "The innermost bare pair scores 1. Each enclosing pair doubles the score once more.",
+      "testCriteria": "The answer is 4.",
+      "patterns": ["stack-scores", "doubling-on-close"]
+    },
+    {
+      "id": "strat-adjacent-inside",
+      "title": "Adjacent pairs inside a pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent pairs",
+      "derivationTrace": "Strategy: sibling pairs add together before the enclosing pair doubles their sum",
+      "inputExample": "\"(()())\"",
+      "description": "Two bare pairs sit side by side inside one outer pair. Their sum is 2, and the outer pair doubles it.",
+      "testCriteria": "The answer is 4.",
+      "patterns": ["stack-scores", "sibling-sum"]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2562",
+  "number": "2562",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-pointer end concatenation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Digit joining",
+    "Odd length middle",
+    "Trailing zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the list can have one value",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "With one value there is no pair, so only the middle value counts.",
+      "testCriteria": "The answer must be that value.",
+      "patterns": [
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-digit-join",
+      "title": "Joined digits, not summed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digit joining",
+      "derivationTrace": "Requirement: the pair is concatenated as text before adding",
+      "inputExample": "{\"nums\":[5,123]}",
+      "description": "Concatenating 5 and 123 is not the same as adding them.",
+      "testCriteria": "The solver must join the digit strings.",
+      "patterns": [
+        "two-pointers",
+        "digit-manipulation"
+      ]
+    },
+    {
+      "id": "main-odd",
+      "title": "Odd length with a middle value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd length middle",
+      "derivationTrace": "Strategy: pair ends inward, then add the middle value once",
+      "inputExample": "{\"nums\":[1,20,3,400,5]}",
+      "description": "The middle value has no partner and is added once.",
+      "testCriteria": "The middle value must not be paired or counted twice.",
+      "patterns": [
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "main-trailing-zeros",
+      "title": "Trailing zero in the right value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trailing zeros",
+      "derivationTrace": "Strategy: a right value ending in zero still concatenates as text",
+      "inputExample": "{\"nums\":[10,9,10]}",
+      "description": "Joining as text keeps the trailing zero of the right value.",
+      "testCriteria": "The result must join 10 and 10 as 1010, not as a sum.",
+      "patterns": [
+        "two-pointers",
+        "digit-manipulation"
+      ]
+    }
+  ]
+}

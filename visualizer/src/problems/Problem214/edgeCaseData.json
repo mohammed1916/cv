@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem214",
+  "number": "214",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "KMP failure function",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Already palindrome",
+    "Partial prefix",
+    "Repeated letters"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "The empty string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: length zero is allowed by the constraints",
+      "inputExample": "\"\"",
+      "description": "There is nothing to prepend, and the empty string is a palindrome.",
+      "testCriteria": "The output is the empty string.",
+      "patterns": [
+        "palindrome-prefix",
+        "edge-empty-input"
+      ]
+    },
+    {
+      "id": "req-palindrome",
+      "title": "The whole string is already a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already palindrome",
+      "derivationTrace": "Requirement: the answer is zero prepended characters when s reads the same reversed",
+      "inputExample": "aba",
+      "description": "No characters need to be added.",
+      "testCriteria": "The output is the input unchanged.",
+      "patterns": [
+        "palindrome-prefix"
+      ]
+    },
+    {
+      "id": "main-partial",
+      "title": "Only the non-palindromic tail is reflected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial prefix",
+      "derivationTrace": "Strategy: the failure value gives the longest palindromic prefix, and the rest is reversed in front",
+      "inputExample": "abacd",
+      "description": "The longest palindromic prefix is 'aba'. The letters after it, 'cd', must be mirrored in front.",
+      "testCriteria": "The output is the reverse of the unmatched suffix followed by the original string. The trace should show the failure value stop at the palindromic prefix.",
+      "patterns": [
+        "kmp-failure",
+        "palindrome-prefix"
+      ]
+    },
+    {
+      "id": "main-repeats",
+      "title": "Repeated letters before a different one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: the separator must not match letters inside the reversed copy",
+      "inputExample": "aaab",
+      "description": "The palindromic prefix is 'aaa', so a single 'b' is the only character to add.",
+      "testCriteria": "The output has exactly one added character, showing that the separator keeps repeated letters from matching across the joined string.",
+      "patterns": [
+        "kmp-failure",
+        "string-matching"
+      ]
+    }
+  ]
+}

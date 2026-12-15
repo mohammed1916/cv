@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3270",
+  "number": "3270",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit-wise minimum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Padding",
+    "Zero Digit",
+    "Maximum Width"
+  ],
+  "cases": [
+    {
+      "id": "req-padding",
+      "title": "Short numbers are padded to four digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Padding",
+      "derivationTrace": "Requirement: inputs can have fewer than four digits, so each must be padded with leading zeros first",
+      "inputExample": "{\"num1\":1,\"num2\":10,\"num3\":100}",
+      "description": "Each number is short, so the padding step decides which digits line up.",
+      "testCriteria": "The visual must show every number padded to four digits before any minimum is taken.",
+      "patterns": [
+        "digit-wise-min",
+        "padding"
+      ]
+    },
+    {
+      "id": "req-zero-digit",
+      "title": "A zero digit pulls the key down",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Digit",
+      "derivationTrace": "Requirement: any zero digit in one number makes the minimum zero at that position",
+      "inputExample": "{\"num1\":1000,\"num2\":2000,\"num3\":3000}",
+      "description": "Zeros from padding and real zeros behave the same way in the minimum.",
+      "testCriteria": "The visual must show the minimum at each position, including positions filled by padding.",
+      "patterns": [
+        "digit-wise-min",
+        "padding"
+      ]
+    },
+    {
+      "id": "strat-digit-min",
+      "title": "Column minimum on the widest case",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Maximum Width",
+      "derivationTrace": "Strategy: take the minimum digit column by column, so the widest inputs test every column",
+      "inputExample": "{\"num1\":9999,\"num2\":1234,\"num3\":5678}",
+      "description": "Full-width numbers test every column without any padding.",
+      "testCriteria": "The solver must show four separate column minimums, one per position.",
+      "patterns": [
+        "digit-wise-min"
+      ]
+    }
+  ]
+}

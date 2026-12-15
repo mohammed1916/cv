@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3287",
+  "number": "3287",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix and suffix OR-sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum Length",
+    "Duplicates",
+    "Single Pair",
+    "Split Position"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "Shortest array allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Length",
+      "derivationTrace": "Requirement: with 2k positions needed, the shortest array has exactly two entries when k is 1",
+      "inputExample": "{\"nums\":[1,2],\"k\":1}",
+      "description": "The smallest array checks the split at its only position.",
+      "testCriteria": "The visual must show the only split and the XOR of its two halves.",
+      "patterns": [
+        "prefix-suffix-sets",
+        "bit-or"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "All values the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: repeated values make many selections give the same OR",
+      "inputExample": "{\"nums\":[7,7,7,7],\"k\":2}",
+      "description": "Identical values collapse every OR set to one value.",
+      "testCriteria": "The visual must show the OR sets collapsing to a single value.",
+      "patterns": [
+        "prefix-suffix-sets"
+      ]
+    },
+    {
+      "id": "strat-split-sweep",
+      "title": "Sweep every split position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split Position",
+      "derivationTrace": "Strategy: the answer is the best XOR over all splits, so each split is checked against prefix and suffix sets",
+      "inputExample": "{\"nums\":[3,9,1,6,2,8],\"k\":2}",
+      "description": "A longer array gives several splits to compare.",
+      "testCriteria": "The visual must show each split with its prefix and suffix sets.",
+      "patterns": [
+        "prefix-suffix-sets",
+        "bit-or"
+      ]
+    },
+    {
+      "id": "strat-zero-element",
+      "title": "A zero element in the mix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Pair",
+      "derivationTrace": "Strategy: zero values give OR results that match the other values, which tests the set merge",
+      "inputExample": "{\"nums\":[0,5,0,3],\"k\":1}",
+      "description": "Zeros let the OR sets keep smaller values.",
+      "testCriteria": "The visual must show zeros merged into the OR sets.",
+      "patterns": [
+        "prefix-suffix-sets",
+        "bit-or"
+      ]
+    }
+  ]
+}

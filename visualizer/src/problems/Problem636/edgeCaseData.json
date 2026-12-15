@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem636",
+  "number": "636",
+  "approaches": [
+    { "id": "main", "name": "Call stack charging", "isMain": true }
+  ],
+  "tags": ["Single Function", "Nested", "Siblings", "Inclusive End"],
+  "cases": [
+    {
+      "id": "req-single-tick-call",
+      "title": "A call that lasts one tick",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Function",
+      "derivationTrace": "Requirement: a start and end at the same tick still occupy that tick, inclusive of both ends",
+      "inputExample": "{\"n\":1,\"logs\":[\"0:start:4\",\"0:end:4\"]}",
+      "description": "One function runs for a single time unit. The end log is inclusive, so that unit must be charged.",
+      "testCriteria": "The result for function 0 is 1.",
+      "patterns": ["call-stack", "inclusive-interval"]
+    },
+    {
+      "id": "strategy-nested-pause",
+      "title": "A caller pauses while its callee runs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: a start charges the caller up to the tick before the new call, and the callee's end resumes the caller",
+      "inputExample": "{\"n\":2,\"logs\":[\"0:start:0\",\"1:start:2\",\"1:end:5\",\"0:end:6\"]}",
+      "description": "The outer function runs at ticks zero and one, is paused while the inner function uses ticks two through five, then resumes for tick six.",
+      "testCriteria": "Function 0 must total 3 and function 1 must total 4, which together cover all seven ticks.",
+      "patterns": ["call-stack", "exclusive-time"]
+    },
+    {
+      "id": "strategy-sibling-calls",
+      "title": "Two sibling calls do not share time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Siblings",
+      "derivationTrace": "Strategy: after an end the stack pops, so the next start charges only its own span",
+      "inputExample": "{\"n\":2,\"logs\":[\"0:start:0\",\"0:end:0\",\"1:start:1\",\"1:end:3\"]}",
+      "description": "Function zero runs once and returns. Function one then runs three ticks, starting after the pop, and must not be charged for the earlier tick.",
+      "testCriteria": "Function 0 must total 1 and function 1 must total 3.",
+      "patterns": ["call-stack", "sibling-calls"]
+    },
+    {
+      "id": "strategy-deep-chain",
+      "title": "A three level chain charges only the top of the stack",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: at each tick only the function on top of the stack receives the time, so a deep chain must hand time back level by level",
+      "inputExample": "{\"n\":3,\"logs\":[\"0:start:0\",\"1:start:1\",\"2:start:2\",\"2:end:3\",\"1:end:4\",\"0:end:5\"]}",
+      "description": "Each function is entered one tick after its caller and exits in reverse order. The innermost call owns exactly its own ticks.",
+      "testCriteria": "Each function must total 2, with the sum of all totals equal to six ticks.",
+      "patterns": ["call-stack", "nested-calls"]
+    }
+  ]
+}

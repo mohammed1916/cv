@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2535",
+  "number": "2535",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sum minus digit sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Digit-only",
+    "Multi-digit",
+    "Upper bound"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One multi-digit value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the smallest list",
+      "inputExample": "{\"nums\":[10]}",
+      "description": "One value with two digits gives a non-zero gap, because the digit sum is smaller than the value.",
+      "testCriteria": "The result must be the value minus its digit sum.",
+      "patterns": [
+        "digit-sum"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Single-digit values only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digit-only",
+      "derivationTrace": "Requirement: values from one to nine",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "Each value is one digit, so the digit sum and the plain sum match and the answer must be zero.",
+      "testCriteria": "The gap must be zero for every single-digit element.",
+      "patterns": [
+        "digit-sum"
+      ]
+    },
+    {
+      "id": "str-3",
+      "title": "Sums across different digit widths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multi-digit",
+      "derivationTrace": "Strategy: accumulate the plain sum and the digit sum side by side",
+      "inputExample": "{\"nums\":[19,2,100]}",
+      "description": "Mixed digit widths test that digits from each value are added separately rather than treating the value as a single digit.",
+      "testCriteria": "The digit total must add every digit of 100 and 19 separately.",
+      "patterns": [
+        "digit-sum",
+        "accumulate-two-totals"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Largest allowed values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper bound",
+      "derivationTrace": "Requirement: values up to 2000",
+      "inputExample": "{\"nums\":[2000,1999]}",
+      "description": "The maximum value is in the list, which checks that the digit accumulation covers four digits.",
+      "testCriteria": "The answer must use all four digits of 2000 and 1999.",
+      "patterns": [
+        "digit-sum"
+      ]
+    }
+  ]
+}

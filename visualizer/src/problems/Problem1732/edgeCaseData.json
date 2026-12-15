@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1732",
+  "number": "1732",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running altitude with a maximum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Starts at zero",
+    "Peak",
+    "Zero gains"
+  ],
+  "cases": [
+    {
+      "id": "req-start-is-peak",
+      "title": "The start is the highest point",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Starts at zero",
+      "derivationTrace": "Requirement: altitude starts at 0, so 0 counts as a height reached",
+      "inputExample": "[-5,2,1]",
+      "description": "Every gain is negative or small, so the starting altitude is never beaten.",
+      "testCriteria": "The highest altitude is 0.",
+      "patterns": [
+        "running-sum",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "main-middle-peak",
+      "title": "Peak in the middle of the trip",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Peak",
+      "derivationTrace": "Strategy: keep a running altitude and a running maximum",
+      "inputExample": "[2,5,-9,4]",
+      "description": "The peak comes after two gains and before a drop, so the answer is not the final altitude.",
+      "testCriteria": "The answer is the middle peak, not the last altitude.",
+      "patterns": [
+        "running-sum",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-zero-gains",
+      "title": "Zero gains only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero gains",
+      "derivationTrace": "Requirement: zero is a valid gain and keeps the altitude level",
+      "inputExample": "[0,0,0]",
+      "description": "No change in altitude happens, so the highest value stays at the starting zero.",
+      "testCriteria": "The answer is 0 and the record does not change.",
+      "patterns": [
+        "running-sum"
+      ]
+    },
+    {
+      "id": "req-large-climb",
+      "title": "Largest gains in a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Peak",
+      "derivationTrace": "Requirement: gains are between -100 and 100 and a long climb stays exact",
+      "inputExample": "[100,100,-100,100]",
+      "description": "The altitude climbs to 200, drops back, then climbs to 200 again.",
+      "testCriteria": "The highest altitude is 200.",
+      "patterns": [
+        "running-sum",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

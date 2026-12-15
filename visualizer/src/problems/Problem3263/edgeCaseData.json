@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3263",
+  "number": "3263",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk next pointers from the head",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty list",
+    "Single node",
+    "Signed values",
+    "Repeated values",
+    "Longest list"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "An empty list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty list",
+      "derivationTrace": "Requirement: an empty list has no head, so the array is empty",
+      "inputExample": "[]",
+      "description": "The head is null, so the walk should not copy anything.",
+      "testCriteria": "The trace should show no copy steps and an empty result.",
+      "patterns": [
+        "pointer-walk",
+        "null-head"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "A single node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: one node is both head and tail",
+      "inputExample": "[7]",
+      "description": "The walk copies one value and stops at the null next pointer.",
+      "testCriteria": "The result should contain one value.",
+      "patterns": [
+        "pointer-walk",
+        "null-tail"
+      ]
+    },
+    {
+      "id": "str-signed",
+      "title": "Negative values and zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Signed values",
+      "derivationTrace": "Strategy: the walk copies values as they are, so signs and zero must not be treated as stop markers",
+      "inputExample": "[0,-5,99]",
+      "description": "Values are copied without special handling, so zero and negatives must still appear.",
+      "testCriteria": "The result should keep the sign and order of each value.",
+      "patterns": [
+        "pointer-walk",
+        "copy-values"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "Repeated values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Strategy: equal values in a row are separate nodes and each must be copied",
+      "inputExample": "[4,4,4]",
+      "description": "The walk follows pointers, not values, so repeats must not merge.",
+      "testCriteria": "The trace should show three copies with three separate node steps.",
+      "patterns": [
+        "pointer-walk",
+        "copy-values"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "The longest allowed list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Longest list",
+      "derivationTrace": "Requirement: ten nodes is the upper size, so the walk must reach the tail after the most steps",
+      "inputExample": "[1,2,3,4,5,6,7,8,9,10]",
+      "description": "The longest list tests that the walk ends exactly at the tail.",
+      "testCriteria": "The trace should show ten copy steps and stop at the last node.",
+      "patterns": [
+        "pointer-walk",
+        "null-tail"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3792",
+  "number": "3792",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Multiply consecutive blocks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single block",
+    "Modular growth",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Only the first block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single block",
+      "derivationTrace": "Requirement: n can be 1, so the sum has exactly one block of length 1",
+      "inputExample": "{\"n\":1}",
+      "description": "The only block holds the first integer, so the total is that one product.",
+      "testCriteria": "The trace must show one block and the total equal to its product.",
+      "patterns": [
+        "block-simulation",
+        "modular-product"
+      ]
+    },
+    {
+      "id": "req-block-start",
+      "title": "Second block starts after the first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: block lengths grow, so each new block starts right after the last used integer",
+      "inputExample": "{\"n\":2}",
+      "description": "The second block must begin at the integer after the first block ends, not at 1 again.",
+      "testCriteria": "The solver must start the second block at the next unused integer.",
+      "patterns": [
+        "block-simulation",
+        "running-index"
+      ]
+    },
+    {
+      "id": "req-max",
+      "title": "Largest allowed number of blocks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modular growth",
+      "derivationTrace": "Requirement: n goes up to 8, so products grow large and must be reduced at each step",
+      "inputExample": "{\"n\":8}",
+      "description": "With the largest allowed block count, partial products exceed the modulus, so each multiplication must be reduced.",
+      "testCriteria": "The trace must keep every partial product below the modulus.",
+      "patterns": [
+        "modular-product",
+        "block-simulation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2617",
+  "number": "2617",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row and column DP with reachable jumps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dead end",
+    "Single row",
+    "Long jumps"
+  ],
+  "cases": [
+    {
+      "id": "req-dead-end",
+      "title": "Blocked route",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dead end",
+      "derivationTrace": "Requirement: a cell with zero jump length cannot move anywhere, so the target may be unreachable",
+      "inputExample": "{\"grid\":[[1,0],[0,0]]}",
+      "description": "Zero-length moves leave some cells with no route to the target.",
+      "testCriteria": "The visual must show the unreachable result.",
+      "patterns": [
+        "reachability-dp"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "One row of cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: a single row reduces the problem to rightward jumps",
+      "inputExample": "{\"grid\":[[0,1,2,3]]}",
+      "description": "With one row only horizontal jumps exist, so the count follows the reach of each cell.",
+      "testCriteria": "The visual must show only horizontal moves.",
+      "patterns": [
+        "boundary-size"
+      ]
+    },
+    {
+      "id": "str-long-jump",
+      "title": "Jump length larger than the grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long jumps",
+      "derivationTrace": "Strategy: a large jump value should be capped by the grid edge, not counted past it",
+      "inputExample": "{\"grid\":[[3,0,0],[0,0,0],[0,0,0]]}",
+      "description": "The DP looks at every earlier column and row that can reach the current cell.",
+      "testCriteria": "The solver must show that jumps stop at the grid boundary.",
+      "patterns": [
+        "dp-over-grid",
+        "reachable-jumps"
+      ]
+    }
+  ]
+}

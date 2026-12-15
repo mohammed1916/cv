@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1671",
+  "number": "1671",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Longest increasing run and longest decreasing run per peak",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Plateau",
+    "Peak position",
+    "Runs"
+  ],
+  "cases": [
+    {
+      "id": "req-plateau",
+      "title": "Equal neighbours break a mountain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Plateau",
+      "derivationTrace": "The statement requires strictly increasing then strictly decreasing, so a flat pair cannot be on the same slope",
+      "inputExample": "{\"nums\":[1,3,3,2,1]}",
+      "description": "The two 3s are equal, so only one of them can be part of the strict slope.",
+      "testCriteria": "The answer must treat equal adjacent values as a break, not as a continuation of either slope.",
+      "patterns": [
+        "strict-slope",
+        "plateau-break"
+      ]
+    },
+    {
+      "id": "req-edge-not-peak",
+      "title": "Edge values cannot be the peak",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Peak position",
+      "derivationTrace": "A peak needs room on both sides, so the first and last positions are never candidates",
+      "inputExample": "{\"nums\":[5,1,4,2,1]}",
+      "description": "The large first value has no left slope, so it must not be counted as a peak.",
+      "testCriteria": "The solver must use only interior peaks, and the result must not rely on an edge peak.",
+      "patterns": [
+        "edge-exclusion",
+        "peak-scan"
+      ]
+    },
+    {
+      "id": "strat-two-runs",
+      "title": "Two runs meet at each candidate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Runs",
+      "derivationTrace": "The increasing run ending at each index and the decreasing run starting there are combined",
+      "inputExample": "{\"nums\":[2,1,5,6,4,3,1]}",
+      "description": "Several valleys on both sides make the best peak depend on both runs, not on one side alone.",
+      "testCriteria": "The answer must combine the left run and the right run at the same peak and report the removals that remain.",
+      "patterns": [
+        "run-lengths",
+        "peak-pair"
+      ]
+    }
+  ]
+}

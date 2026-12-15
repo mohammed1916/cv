@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2963",
+  "number": "2963",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix DP over closed segments",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Shared value",
+    "All distinct",
+    "All equal",
+    "Overlapping value chain"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a single element has exactly one segment",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "A one-element array has no split to choose.",
+      "testCriteria": "The solver must return one partition.",
+      "patterns": [
+        "prefix-dp"
+      ]
+    },
+    {
+      "id": "req-shared-value",
+      "title": "Repeated value forces one segment",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared value",
+      "derivationTrace": "Requirement: a value that appears in two places must not be split across segments",
+      "inputExample": "{\"nums\":[1,2,1]}",
+      "description": "The value one at both ends must stay in one block, which limits the splits.",
+      "testCriteria": "The solver must not count a split that separates the two ones.",
+      "patterns": [
+        "prefix-dp",
+        "closed-segment"
+      ]
+    },
+    {
+      "id": "str-all-distinct",
+      "title": "Every value is unique",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All distinct",
+      "derivationTrace": "Strategy: with unique values every cut point is valid, so the DP counts all splits",
+      "inputExample": "{\"nums\":[1,2,3,4]}",
+      "description": "Each value can start a new segment independently, giving the full set of splits.",
+      "testCriteria": "The solver must count every valid partition of distinct values.",
+      "patterns": [
+        "prefix-dp",
+        "cut-points"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "Every value identical",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All equal",
+      "derivationTrace": "Requirement: identical values all share a value, so they must stay together",
+      "inputExample": "{\"nums\":[2,2,2,2]}",
+      "description": "Any split would separate equal values, so only one segment survives.",
+      "testCriteria": "The solver must return one.",
+      "patterns": [
+        "prefix-dp",
+        "closed-segment"
+      ]
+    },
+    {
+      "id": "req-overlapping-chain",
+      "title": "Chain of shared values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlapping value chain",
+      "derivationTrace": "Requirement: a value repeated far apart can link several segments into one",
+      "inputExample": "{\"nums\":[1,2,1,3,2]}",
+      "description": "The value 1 links positions 0 and 2, and value 2 links positions 1 and 4, forcing larger merged blocks.",
+      "testCriteria": "The solver must merge chained segments before counting.",
+      "patterns": [
+        "prefix-dp",
+        "interval-merge"
+      ]
+    }
+  ]
+}

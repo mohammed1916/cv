@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2468",
+  "number": "2468",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate part counts and fill each part",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Too small",
+    "Exact fit",
+    "Suffix width"
+  ],
+  "cases": [
+    {
+      "id": "req-too-small",
+      "title": "Limit too small for any part",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too small",
+      "derivationTrace": "Requirement: each part must hold its suffix, so a tiny limit can make the split impossible",
+      "inputExample": "{\"message\":\"hello\",\"limit\":3}",
+      "description": "Even one part cannot fit the suffix, so the answer is an empty result.",
+      "testCriteria": "The solver should report the impossible case.",
+      "patterns": [
+        "enumerate-parts",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "req-exact-fit",
+      "title": "Message fits exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact fit",
+      "derivationTrace": "Requirement: when the limit equals a part length, each part must be filled to its limit",
+      "inputExample": "{\"message\":\"abcdefgh\",\"limit\":10}",
+      "description": "The message can be split into parts that use the whole limit, so the boundary is tested.",
+      "testCriteria": "The solver should accept a split where each part is exactly full.",
+      "patterns": [
+        "enumerate-parts",
+        "exact-fit"
+      ]
+    },
+    {
+      "id": "strat-suffix-width",
+      "title": "Suffix width grows with part count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Suffix width",
+      "derivationTrace": "Strategy: the number of digits in the suffix changes as the count grows, so the smallest count must be checked with the right width",
+      "inputExample": "{\"message\":\"a quick brown fox jumps\",\"limit\":12}",
+      "description": "Moving from nine parts to ten adds digits to every suffix; the test checks the solver handles this change.",
+      "testCriteria": "The fewest parts must account for the wider suffix.",
+      "patterns": [
+        "enumerate-parts",
+        "suffix-width"
+      ]
+    }
+  ]
+}

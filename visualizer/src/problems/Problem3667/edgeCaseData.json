@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3667",
+  "number": "3667",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Selection by absolute value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Ties",
+    "Zero",
+    "Negative Values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: the array may have one value",
+      "inputExample": "[-7]",
+      "description": "A single value is already sorted, so the selection does nothing.",
+      "testCriteria": "The solver must return the same single value.",
+      "patterns": [
+        "selection-sort",
+        "abs-key"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero comes first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: values include zero",
+      "inputExample": "[0,-1,1]",
+      "description": "Zero has the smallest absolute value and must come first.",
+      "testCriteria": "The solver must place zero at the front.",
+      "patterns": [
+        "selection-sort",
+        "abs-key"
+      ]
+    },
+    {
+      "id": "str-ties",
+      "title": "Ties keep original order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: a value and its negation tie on absolute value and keep their input order",
+      "inputExample": "[3,-3,-3,2]",
+      "description": "Equal absolute values test whether the selection is stable.",
+      "testCriteria": "The solver must keep the original order of tied values.",
+      "patterns": [
+        "selection-sort",
+        "stable-tie"
+      ]
+    },
+    {
+      "id": "str-negative",
+      "title": "All negative values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Values",
+      "derivationTrace": "Strategy: the smallest absolute value is the largest negative value",
+      "inputExample": "[-5,-4,-3]",
+      "description": "Only negative values test the absolute-value key without mixing signs.",
+      "testCriteria": "The solver must order by absolute value, giving the reversed input.",
+      "patterns": [
+        "selection-sort",
+        "abs-key"
+      ]
+    }
+  ]
+}

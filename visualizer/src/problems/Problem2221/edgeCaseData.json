@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2221",
+  "number": "2221",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairwise reduction into a fresh row",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Two elements",
+    "Carry wrap",
+    "Fresh row"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "Nothing to reduce",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a single value is already the final result",
+      "inputExample": "{\"digits\":[6]}",
+      "description": "No reduction step is needed when one digit remains.",
+      "testCriteria": "The result should be that digit and the visual should show no step.",
+      "patterns": [
+        "row-reduction",
+        "fresh-row"
+      ]
+    },
+    {
+      "id": "strategy-two-elements",
+      "title": "One step produces the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two elements",
+      "derivationTrace": "Strategy: a pair produces one new value",
+      "inputExample": "{\"digits\":[3,8]}",
+      "description": "The only neighboring pair reduces to a single digit in one step.",
+      "testCriteria": "The result should be the sum of the pair modulo ten, shown in one step.",
+      "patterns": [
+        "row-reduction",
+        "modulo-sum"
+      ]
+    },
+    {
+      "id": "strategy-carry-wrap",
+      "title": "Sum at least ten wraps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry wrap",
+      "derivationTrace": "Strategy: each new value is taken modulo ten",
+      "inputExample": "{\"digits\":[9,9,9]}",
+      "description": "Adjacent sums exceed ten and must wrap, not carry.",
+      "testCriteria": "The visual should show wrapped values and the final digit should match the modular reduction.",
+      "patterns": [
+        "row-reduction",
+        "modulo-sum"
+      ]
+    },
+    {
+      "id": "strategy-fresh-row",
+      "title": "Earlier updates must not leak",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fresh row",
+      "derivationTrace": "Strategy: a new row is built from the previous row before replacing it",
+      "inputExample": "{\"digits\":[1,2,3,4]}",
+      "description": "Writing new values in place would corrupt the sums of later pairs.",
+      "testCriteria": "The visual should show each row built from the untouched previous row, and the result should match that order.",
+      "patterns": [
+        "row-reduction",
+        "fresh-row"
+      ]
+    },
+    {
+      "id": "strategy-repeated-values",
+      "title": "Equal neighbors",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry wrap",
+      "derivationTrace": "Strategy: equal values reduce by the same rule as distinct ones",
+      "inputExample": "{\"digits\":[5,5,5,5,5]}",
+      "description": "Repeated digits create equal sums, which should not be treated differently.",
+      "testCriteria": "The result should follow the same modular reduction, and the visual should show consistent steps.",
+      "patterns": [
+        "row-reduction",
+        "modulo-sum"
+      ]
+    }
+  ]
+}

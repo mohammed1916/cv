@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1793",
+  "number": "1793",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Expand toward larger neighbour",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Equal values",
+    "Single value"
+  ],
+  "cases": [
+    {
+      "id": "req-left-edge",
+      "title": "Required index at the left boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the subarray must contain k, which can sit at either end",
+      "inputExample": "{\"nums\":[5,4,3,6],\"k\":0}",
+      "description": "The required index is the first position, so expansion can only go right.",
+      "testCriteria": "The solver must not look left of index zero.",
+      "patterns": [
+        "two-pointers",
+        "expand-greedy"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single value array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the smallest legal input has one element",
+      "inputExample": "{\"nums\":[7],\"k\":0}",
+      "description": "The only subarray is the element itself.",
+      "testCriteria": "The score is the value times its length of one.",
+      "patterns": [
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal values fill the full width",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: when neighbours are equal the minimum never drops, so expansion reaches the full width",
+      "inputExample": "{\"nums\":[2,2,2,2],\"k\":1}",
+      "description": "Every value is equal, so widening never lowers the minimum.",
+      "testCriteria": "The solver reaches the full array before stopping.",
+      "patterns": [
+        "two-pointers",
+        "expand-greedy"
+      ]
+    }
+  ]
+}

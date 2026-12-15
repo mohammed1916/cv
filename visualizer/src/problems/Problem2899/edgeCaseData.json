@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2899",
+  "number": "2899",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate the integer record",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No integers",
+    "Backtrack",
+    "Past start"
+  ],
+  "cases": [
+    {
+      "id": "req-no-integers",
+      "title": "A prev with an empty record",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No integers",
+      "derivationTrace": "Requirement: a prev before any integer has no record to read, so the answer is the sentinel",
+      "inputExample": "{\"words\":[\"prev\",\"prev\"]}",
+      "description": "Both prev words look back past the start of the record.",
+      "testCriteria": "The trace shows the sentinel returned for each prev and the record staying empty.",
+      "patterns": [
+        "simulation",
+        "sentinel"
+      ]
+    },
+    {
+      "id": "strat-backtrack",
+      "title": "Consecutive prev words walk back one step each",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backtrack",
+      "derivationTrace": "Strategy: each prev increases the look-back count, so the second prev reads one integer further back",
+      "inputExample": "{\"words\":[\"1\",\"prev\",\"2\",\"prev\",\"prev\"]}",
+      "description": "A run of two prev words should read the most recent integer, then the one before it.",
+      "testCriteria": "The trace shows the look-back counter increasing and the reads landing on successive record entries.",
+      "patterns": [
+        "simulation",
+        "look-back-counter"
+      ]
+    },
+    {
+      "id": "strat-reset",
+      "title": "A new integer resets the look-back counter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Past start",
+      "derivationTrace": "Strategy: an integer word resets the look-back count to zero, so a later prev starts again from the newest record",
+      "inputExample": "{\"words\":[\"5\",\"prev\",\"prev\",\"7\",\"prev\"]}",
+      "description": "The second prev run is only one step long because an integer intervened, which tests the reset.",
+      "testCriteria": "The trace shows the counter returning to zero after the integer and the final prev reading the newest entry.",
+      "patterns": [
+        "simulation",
+        "counter-reset"
+      ]
+    }
+  ]
+}

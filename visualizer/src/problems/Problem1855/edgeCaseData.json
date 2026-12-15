@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1855",
+  "number": "1855",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers over nonincreasing arrays",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal values",
+    "No valid pair",
+    "Same index"
+  ],
+  "cases": [
+    {
+      "id": "req-no-valid",
+      "title": "No pair satisfies the order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No valid pair",
+      "derivationTrace": "Requirement: the answer is zero when no pair has i at most j with the value rule",
+      "inputExample": "{\"nums1\":[9,8],\"nums2\":[3,2]}",
+      "description": "Every value in the first array is larger than the corresponding second values.",
+      "testCriteria": "The result is zero.",
+      "patterns": [
+        "two-pointers",
+        "nonincreasing"
+      ]
+    },
+    {
+      "id": "main-equal-values",
+      "title": "Repeated equal values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: equal values are valid and the right pointer should keep extending",
+      "inputExample": "{\"nums1\":[5,5,5],\"nums2\":[5,5,5]}",
+      "description": "Equal values allow the widest valid distance.",
+      "testCriteria": "The distance equals the largest index gap among equal pairs.",
+      "patterns": [
+        "two-pointers",
+        "nonincreasing"
+      ]
+    },
+    {
+      "id": "main-same-index",
+      "title": "Only the same index is valid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same index",
+      "derivationTrace": "Strategy: the distance is zero when only i equal j works",
+      "inputExample": "{\"nums1\":[4,1],\"nums2\":[4,0]}",
+      "description": "A valid pair must share an index, so the expansion does not move.",
+      "testCriteria": "The reported distance is zero.",
+      "patterns": [
+        "two-pointers"
+      ]
+    }
+  ]
+}

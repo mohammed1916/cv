@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem320",
+  "number": "320",
+  "approaches": [
+    { "id": "backtracking-pending-count", "name": "Backtracking with a pending count", "isMain": true }
+  ],
+  "tags": ["Single Letter", "Two Letters", "Adjacent Merge", "Full Length"],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter gives two outcomes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: a word of length 1 can keep its letter or replace it with a count of 1",
+      "inputExample": "\"a\"",
+      "description": "The two outcomes are the letter itself and the digit 1.",
+      "testCriteria": "The output contains exactly two strings: the letter and the digit 1.",
+      "patterns": ["backtracking-subsets"]
+    },
+    {
+      "id": "req-two-letters",
+      "title": "Two letters give four outcomes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Letters",
+      "derivationTrace": "Requirement: each letter is kept or abbreviated independently, so two letters give four choices",
+      "inputExample": "\"ab\"",
+      "description": "Each of the four choices must appear once, including the fully abbreviated form.",
+      "testCriteria": "The output contains four distinct strings.",
+      "patterns": ["backtracking-subsets"]
+    },
+    {
+      "id": "strat-adjacent-merge",
+      "title": "Neighbouring abbreviated letters merge into one count",
+      "origin": "strategy",
+      "approach": "backtracking-pending-count",
+      "tag": "Adjacent Merge",
+      "derivationTrace": "Strategy: the pending count grows while letters are skipped, so three skipped letters become one count of 3",
+      "inputExample": "\"abc\"",
+      "description": "A run of skipped letters must produce a single number, not several digits for each letter.",
+      "testCriteria": "The output includes the form 3 for the whole word, and never includes a split such as 11 for a run of three.",
+      "patterns": ["pending-count", "backtracking-subsets"]
+    },
+    {
+      "id": "strat-full-length-kept",
+      "title": "The no-abbreviation branch keeps the word exact",
+      "origin": "strategy",
+      "approach": "backtracking-pending-count",
+      "tag": "Full Length",
+      "derivationTrace": "Strategy: the keep-every-letter branch must flush no digits and return the original word",
+      "inputExample": "\"xyz\"",
+      "description": "The original word is one of the outputs, and the fully abbreviated word is another.",
+      "testCriteria": "The output includes the original word xyz and the single number 3.",
+      "patterns": ["backtracking-subsets", "pending-count"]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2130",
+  "number": "2130",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-pointer pair walk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shortest list",
+    "Equal values",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "The shortest even list has two nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shortest list",
+      "derivationTrace": "Requirement: the list has even length, so two is the smallest legal case",
+      "inputExample": "[7,3]",
+      "description": "With one twin pair, the answer is just that pair sum, which checks the loop runs once.",
+      "testCriteria": "Output equals the sum of the two values.",
+      "patterns": [
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Large values stay in range without overflow concerns",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: each value can reach the upper bound, so the sum can be large",
+      "inputExample": "[100000,1,1,100000]",
+      "description": "Highest twin sum comes from the outer pair, and the sum should not be truncated.",
+      "testCriteria": "Output is the largest twin sum, computed on full integers.",
+      "patterns": [
+        "two-pointers",
+        "extreme-values"
+      ]
+    },
+    {
+      "id": "str-middle",
+      "title": "Best pair is not the first pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: the walk must compare every twin pair and not stop at the first pair",
+      "inputExample": "[2,9,1,4,8,3]",
+      "description": "The pair with the largest total sits in the middle, so the walk must keep going inward.",
+      "testCriteria": "Output shows the maximum across all pairs, not only the outermost pair.",
+      "patterns": [
+        "two-pointers",
+        "max-tracking"
+      ]
+    }
+  ]
+}

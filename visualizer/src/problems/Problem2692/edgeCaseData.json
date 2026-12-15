@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2692",
+  "number": "2692",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive freeze with guarded mutators",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Deep path",
+    "Array mutator",
+    "Read-only method",
+    "Shallow path"
+  ],
+  "cases": [
+    {
+      "id": "req-deep",
+      "title": "Write at depth three is rejected",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Deep path",
+      "derivationTrace": "Requirement: freezing must reach every nested object, not only the top level",
+      "inputExample": "{\"obj\":{\"a\":{\"b\":{\"c\":1}}},\"path\":[\"a\",\"b\",\"c\"],\"action\":\"set\"}",
+      "description": "The object at each level along the path is frozen, so a write three levels down must be refused.",
+      "testCriteria": "The write is refused and the value stays unchanged.",
+      "patterns": [
+        "deep-freeze",
+        "nested-write"
+      ]
+    },
+    {
+      "id": "strat-guard",
+      "title": "Array mutator is blocked",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Array mutator",
+      "derivationTrace": "Strategy: a proxy or wrapper intercepts the names listed as mutators and throws",
+      "inputExample": "{\"obj\":{\"items\":[3,1,2]},\"path\":[\"items\"],\"action\":\"call\",\"method\":\"push\"}",
+      "description": "push changes the array in place, so it is one of the guarded names and must not succeed.",
+      "testCriteria": "The call throws instead of changing the array.",
+      "patterns": [
+        "mutator-guard",
+        "deep-freeze"
+      ]
+    },
+    {
+      "id": "req-read-method",
+      "title": "Read-only method still works",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Read-only method",
+      "derivationTrace": "Requirement: freezing must not break reads, so only mutating methods are blocked",
+      "inputExample": "{\"obj\":{\"items\":[3,1,2]},\"path\":[\"items\"],\"action\":\"call\",\"method\":\"map\"}",
+      "description": "map does not change the array, so it is outside the guarded list and must run normally.",
+      "testCriteria": "The call returns a result without throwing.",
+      "patterns": [
+        "mutator-guard",
+        "read-path"
+      ]
+    },
+    {
+      "id": "req-shallow-set",
+      "title": "Set on a shallow existing key",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shallow path",
+      "derivationTrace": "Requirement: freezing applies even when the written key is one level below the root",
+      "inputExample": "{\"obj\":{\"a\":{\"b\":1}},\"path\":[\"a\",\"b\"],\"action\":\"set\"}",
+      "description": "The key b exists but its parent object is frozen, so a write to it must be refused.",
+      "testCriteria": "The write is refused and the value of b stays unchanged.",
+      "patterns": [
+        "input-validation"
+      ]
+    }
+  ]
+}

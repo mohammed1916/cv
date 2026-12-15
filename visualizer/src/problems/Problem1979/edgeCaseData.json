@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1979",
+  "number": "1979",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan extremes then Euclid",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Values",
+    "Extremes",
+    "Equal Values"
+  ],
+  "cases": [
+    {
+      "id": "req-two-values",
+      "title": "Only two values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Values",
+      "derivationTrace": "Requirement: the array may have just two entries",
+      "inputExample": "[6,9]",
+      "description": "The smallest and largest are the only two values, so the answer is their gcd.",
+      "testCriteria": "The gcd of the two values must be returned.",
+      "patterns": [
+        "euclid",
+        "extremes-scan"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Values",
+      "derivationTrace": "Requirement: every element may be the same",
+      "inputExample": "[4,4,4]",
+      "description": "Smallest and largest are both four, so Euclid runs on a pair of equal values.",
+      "testCriteria": "The answer must be the repeated value itself.",
+      "patterns": [
+        "euclid",
+        "equal-pair"
+      ]
+    },
+    {
+      "id": "strat-coprime",
+      "title": "Extremes are coprime",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extremes",
+      "derivationTrace": "Strategy: only the minimum and maximum enter the gcd",
+      "inputExample": "[7,20,13]",
+      "description": "Seven and twenty share no factor, so the gcd is one even though the middle value 13 shares nothing with them either.",
+      "testCriteria": "Euclid must end at one and the middle value must not affect the result.",
+      "patterns": [
+        "extremes-scan",
+        "euclid"
+      ]
+    },
+    {
+      "id": "strat-non-adjacent",
+      "title": "Extremes far apart in position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extremes",
+      "derivationTrace": "Strategy: the minimum and maximum can sit at any positions",
+      "inputExample": "[12,5,30,18,6]",
+      "description": "The extremes sit at the second and third positions, so the scan must check all values, not neighbours.",
+      "testCriteria": "The scan must find 5 and 30 wherever they appear.",
+      "patterns": [
+        "extremes-scan",
+        "full-scan"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2331",
+  "number": "2331",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive bottom-up evaluation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leaf Only",
+    "Single Node",
+    "Boolean Operators"
+  ],
+  "cases": [
+    {
+      "id": "req-single-leaf",
+      "title": "The root is a leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a tree may be a single leaf, so no operator is applied at all",
+      "inputExample": "{\"root\":[1]}",
+      "description": "The entire tree is one true leaf. The answer is that leaf value without any combining.",
+      "testCriteria": "The answer should be true, coming straight from the leaf.",
+      "patterns": [
+        "recursion-base-case"
+      ]
+    },
+    {
+      "id": "req-and-with-false",
+      "title": "AND over a false leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boolean Operators",
+      "derivationTrace": "Requirement: an AND node is false when either child is false, even if the other child is true",
+      "inputExample": "{\"root\":[3,1,0]}",
+      "description": "A true leaf and a false leaf under AND. The false side should decide the answer.",
+      "testCriteria": "The root should evaluate to false, not true.",
+      "patterns": [
+        "recursion",
+        "boolean-combine"
+      ]
+    },
+    {
+      "id": "strat-nested-or-and",
+      "title": "Two levels of operators",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boolean Operators",
+      "derivationTrace": "Strategy: evaluate both subtrees completely before combining at each parent",
+      "inputExample": "{\"root\":[2,3,2,1,0,1,0]}",
+      "description": "Each internal node waits for its children, so the bottom-up order matters for the final OR.",
+      "testCriteria": "The left AND gives false, the right OR gives true, and the root OR should report true.",
+      "patterns": [
+        "recursion",
+        "bottom-up-evaluation"
+      ]
+    }
+  ]
+}

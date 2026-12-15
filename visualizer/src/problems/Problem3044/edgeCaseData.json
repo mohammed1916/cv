@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3044",
+  "number": "3044",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan every digit run in eight directions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Prime Above Ten",
+    "Reverse Runs",
+    "Tie Break",
+    "Vertical Run",
+    "Leading Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-no-prime",
+      "title": "Single digit grid with no prime above ten",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Prime Above Ten",
+      "derivationTrace": "Requirement: only numbers above ten are counted, so a one-cell grid can produce none",
+      "inputExample": "[[9]]",
+      "description": "The only number is below the counting threshold.",
+      "testCriteria": "The solver must return its no-prime result.",
+      "patterns": [
+        "digit-runs",
+        "threshold-check"
+      ]
+    },
+    {
+      "id": "str-reverse",
+      "title": "Runs read backwards are counted too",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reverse Runs",
+      "derivationTrace": "Strategy: every direction is scanned, so the leftward run is a separate candidate",
+      "inputExample": "[[1,1,3]]",
+      "description": "The prime 113 is read from the left, while 311 is read from the right.",
+      "testCriteria": "The solver must include runs read from the other direction.",
+      "patterns": [
+        "digit-runs",
+        "eight-directions"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Equal frequencies choose the larger prime",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Break",
+      "derivationTrace": "Strategy: when frequencies match, the larger prime wins",
+      "inputExample": "[[1,3]]",
+      "description": "The two primes each appear once, so the tie rule decides.",
+      "testCriteria": "The solver must return the larger of the tied primes.",
+      "patterns": [
+        "digit-runs",
+        "tie-breaking"
+      ]
+    },
+    {
+      "id": "str-vertical",
+      "title": "A vertical run forms a prime",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Vertical Run",
+      "derivationTrace": "Strategy: moves downward use the row step, so a column can form a number",
+      "inputExample": "[[1],[1],[3]]",
+      "description": "The three digits in one column form a prime.",
+      "testCriteria": "The solver must read the column as a number.",
+      "patterns": [
+        "digit-runs",
+        "eight-directions"
+      ]
+    },
+    {
+      "id": "req-leading-zero",
+      "title": "Leading zero in a run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading Zero",
+      "derivationTrace": "Requirement: a leading zero is part of the digits but does not add a value",
+      "inputExample": "[[0,3]]",
+      "description": "The run 03 has the value three, which is below the threshold.",
+      "testCriteria": "The solver must not count the number as above ten.",
+      "patterns": [
+        "digit-runs",
+        "leading-zero"
+      ]
+    }
+  ]
+}

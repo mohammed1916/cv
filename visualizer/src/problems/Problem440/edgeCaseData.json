@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem440",
+  "number": "440",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix tree with subtree counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest",
+    "Subtrees",
+    "Last"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "k is one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: k can be as small as one",
+      "inputExample": "{\"n\":1,\"k\":1}",
+      "description": "The only number available is the answer.",
+      "testCriteria": "The result is one.",
+      "patterns": [
+        "prefix-tree-walk"
+      ]
+    },
+    {
+      "id": "req-second",
+      "title": "Second value crosses into the tens",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Subtrees",
+      "derivationTrace": "Requirement: lexicographic order places ten before two",
+      "inputExample": "{\"n\":13,\"k\":2}",
+      "description": "The second number in lexicographic order is not two; the walk must notice the prefix one holds several values.",
+      "testCriteria": "The result is ten.",
+      "patterns": [
+        "prefix-tree-walk",
+        "subtree-skip"
+      ]
+    },
+    {
+      "id": "req-last",
+      "title": "k equals n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last",
+      "derivationTrace": "Requirement: k can equal n, so the walk must reach the final value",
+      "inputExample": "{\"n\":12,\"k\":12}",
+      "description": "The last value in lexicographic order is not n, so the walk must not stop early.",
+      "testCriteria": "The result is nine.",
+      "patterns": [
+        "prefix-tree-walk"
+      ]
+    },
+    {
+      "id": "str-skip-large-subtree",
+      "title": "A large subtree is skipped whole",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subtrees",
+      "derivationTrace": "Strategy: when the count under a prefix is at most the remaining rank, the whole subtree is skipped",
+      "inputExample": "{\"n\":100,\"k\":10}",
+      "description": "Checking each number one by one would be too slow; skipping ranges decides the path.",
+      "testCriteria": "The result is the tenth value in lexicographic order among one to one hundred.",
+      "patterns": [
+        "prefix-tree-walk",
+        "subtree-skip"
+      ]
+    }
+  ]
+}

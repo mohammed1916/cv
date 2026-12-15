@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem591",
+  "number": "591",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tag stack scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Matching",
+    "Root",
+    "CDATA"
+  ],
+  "cases": [
+    {
+      "id": "strat-mismatch",
+      "title": "A close tag must match the stack top",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Matching",
+      "derivationTrace": "Strategy: when a closing tag appears, its name must equal the most recent open tag",
+      "inputExample": "\"<A><B></A></B>\"",
+      "description": "Original case: both tags close, but in the wrong order, so the closing name does not match the top of the stack.",
+      "testCriteria": "Result is invalid because </A> arrives while <B> is still open.",
+      "patterns": [
+        "tag-stack",
+        "name-match"
+      ]
+    },
+    {
+      "id": "strat-second-root",
+      "title": "Text after the enclosing tag is rejected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Root",
+      "derivationTrace": "Strategy: once the stack empties before the end, the code has two top-level elements and must be rejected",
+      "inputExample": "\"<A></A><B></B>\"",
+      "description": "Original case: two sibling elements at the top level. The stack empties after the first one.",
+      "testCriteria": "Result is invalid.",
+      "patterns": [
+        "root-closure"
+      ]
+    },
+    {
+      "id": "strat-cdata",
+      "title": "A CDATA section hides tag-like text",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "CDATA",
+      "derivationTrace": "Strategy: after a CDATA opener, skip to its closing delimiter without reading tags inside",
+      "inputExample": "\"<A><![CDATA[</A>]]></A>\"",
+      "description": "Original case: the text inside the CDATA looks like a closing tag, but it must be treated as ordinary content.",
+      "testCriteria": "Result is valid.",
+      "patterns": [
+        "cdata-skip"
+      ]
+    },
+    {
+      "id": "req-long-name",
+      "title": "Tag names must be matched exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Matching",
+      "derivationTrace": "Requirement: tag names are case sensitive and must be compared as full strings",
+      "inputExample": "\"<AB></A>\"",
+      "description": "Original case: the closing name does not equal the opening name even though one letter matches.",
+      "testCriteria": "Result is invalid.",
+      "patterns": [
+        "exact-name-match"
+      ]
+    }
+  ]
+}

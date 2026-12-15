@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1701",
+  "number": "1701",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate one cook timeline in arrival order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single customer",
+    "Cook idle",
+    "Queue builds",
+    "Arrival ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single-customer",
+      "title": "One customer is served at once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single customer",
+      "derivationTrace": "Requirement: one customer is served at once",
+      "inputExample": "[[5,3]]",
+      "description": "With no queue, the start equals arrival and the wait equals the cooking time.",
+      "testCriteria": "The answer must equal the single cooking time and the timeline must show no gap.",
+      "patterns": [
+        "simulate-timeline"
+      ]
+    },
+    {
+      "id": "strategy-cook-idle",
+      "title": "Cook waits for a late arrival",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cook idle",
+      "derivationTrace": "Strategy: cook waits for a late arrival",
+      "inputExample": "[[1,2],[10,4]]",
+      "description": "A gap between orders makes the cook idle, which tests the max that starts each order.",
+      "testCriteria": "The trace must show the cook idle before the second order starts at its arrival.",
+      "patterns": [
+        "simulate-timeline",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-queue-builds",
+      "title": "Orders stack up behind each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Queue builds",
+      "derivationTrace": "Requirement: orders stack up behind each other",
+      "inputExample": "[[1,5],[2,5],[3,5]]",
+      "description": "Each order waits for all earlier orders, so the waits grow step by step.",
+      "testCriteria": "The visual must show each order starting when the previous one finishes.",
+      "patterns": [
+        "simulate-timeline"
+      ]
+    },
+    {
+      "id": "strategy-arrival-ties",
+      "title": "Same arrival time, input order decides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Arrival ties",
+      "derivationTrace": "Strategy: same arrival time, input order decides",
+      "inputExample": "[[4,2],[4,3],[4,1]]",
+      "description": "Tied arrivals are served in the order given, so the test checks that the timeline follows input order.",
+      "testCriteria": "The trace must show the tied customers served in input order.",
+      "patterns": [
+        "simulate-timeline"
+      ]
+    },
+    {
+      "id": "req-large-arrival",
+      "title": "Late arrival after a long order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cook idle",
+      "derivationTrace": "Requirement: late arrival after a long order",
+      "inputExample": "[[1,100],[100000,1]]",
+      "description": "A very late arrival after a long order must not be delayed by the earlier order.",
+      "testCriteria": "The visual must show the second order starting at its own arrival time.",
+      "patterns": [
+        "simulate-timeline"
+      ]
+    }
+  ]
+}

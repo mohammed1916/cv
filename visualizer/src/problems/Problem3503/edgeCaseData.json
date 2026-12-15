@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3503",
+  "number": "3503",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Brute substring pairs with two-pointer palindrome test",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty choice",
+    "Single letters",
+    "Full strings",
+    "Palindromic pieces"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "Single letters in both strings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letters",
+      "derivationTrace": "Requirement: each string has at least one letter, so a one-letter pair is a candidate",
+      "inputExample": "{\"s\":\"a\",\"t\":\"b\"}",
+      "description": "The smallest case forces the palindrome test on a two-letter concatenation.",
+      "testCriteria": "The solver should show the concatenation and its palindrome check.",
+      "patterns": [
+        "palindrome-check"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No letters shared",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty choice",
+      "derivationTrace": "Requirement: the best answer may be a single letter when no pair forms a longer palindrome",
+      "inputExample": "{\"s\":\"xy\",\"t\":\"zw\"}",
+      "description": "No cross-string match exists, so the answer comes from the best single piece.",
+      "testCriteria": "The solver should report the longest single-piece palindrome.",
+      "patterns": [
+        "best-single-piece"
+      ]
+    },
+    {
+      "id": "str-full",
+      "title": "Both strings are palindromes together",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full strings",
+      "derivationTrace": "Strategy: the full strings are tried as candidates, so a combined palindrome that uses both is found",
+      "inputExample": "{\"s\":\"aba\",\"t\":\"aba\"}",
+      "description": "The whole concatenation is a palindrome, which checks that the search includes complete pieces.",
+      "testCriteria": "The solver should show the full-length candidate.",
+      "patterns": [
+        "brute-force-pairs"
+      ]
+    },
+    {
+      "id": "str-inner",
+      "title": "Palindrome from inner substrings",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Palindromic pieces",
+      "derivationTrace": "Strategy: the two-pointer check runs on the joined pieces without building the string",
+      "inputExample": "{\"s\":\"cab\",\"t\":\"bac\"}",
+      "description": "The longest palindrome comes from inner substrings, so the two-pointer test must see both sides.",
+      "testCriteria": "The solver should show the pointer walk and the matching ends.",
+      "patterns": [
+        "two-pointer-palindrome"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem489",
+  "number": "489",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking DFS with API moves",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Backtracking",
+    "Restore state",
+    "Enclosed pocket",
+    "Single cell"
+  ],
+  "cases": [
+    {
+      "id": "req-single-open",
+      "title": "Only the start cell is open",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the room may contain a single open cell",
+      "inputExample": "[[1]]",
+      "description": "The robot has nowhere to move, so the only useful work is cleaning its own cell and turning around fully.",
+      "testCriteria": "Every cell is cleaned once, the robot ends at its start, and it faces its original direction after four turns.",
+      "patterns": [
+        "single-cell",
+        "restore-facing"
+      ]
+    },
+    {
+      "id": "str-return-after-branch",
+      "title": "Return after a dead branch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Restore state",
+      "derivationTrace": "Strategy: backtracking must step back and restore facing after each branch",
+      "inputExample": "[[1,1],[1,1]]",
+      "description": "Every branch ends in a step back, so later directions still start from the original position.",
+      "testCriteria": "All four cells are visited once, with no cell skipped because of a turn taken earlier.",
+      "patterns": [
+        "backtrack-restore",
+        "visited-set"
+      ]
+    },
+    {
+      "id": "req-ring-pocket",
+      "title": "Open ring around a blocked centre",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Enclosed pocket",
+      "derivationTrace": "Requirement: a blocked cell must not be entered, and the rest must still be reached",
+      "inputExample": "[[1,1,1],[1,0,1],[1,1,1]]",
+      "description": "The centre is a wall, so the robot must go around the ring and never probe into it.",
+      "testCriteria": "The eight open cells are cleaned and the blocked centre is never marked as cleaned.",
+      "patterns": [
+        "obstacle-avoidance",
+        "visited-set"
+      ]
+    }
+  ]
+}

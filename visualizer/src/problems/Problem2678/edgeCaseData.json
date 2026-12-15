@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2678",
+  "number": "2678",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count the ages at positions 11 and 12 over 60",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Digits",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-boundary-60",
+      "title": "Age exactly 60",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the threshold is strictly greater than 60",
+      "inputExample": "{\"details\":[\"1234567890F6000\"]}",
+      "description": "A passenger aged exactly 60 must not be counted.",
+      "testCriteria": "The visualization shows the age digits read correctly and the boundary passenger excluded.",
+      "patterns": [
+        "fixed-position-parse",
+        "strict-threshold"
+      ]
+    },
+    {
+      "id": "strat-two-digit",
+      "title": "Age with a leading zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digits",
+      "derivationTrace": "Strategy: the two age digits are read as text, so 05 is five and not invalid",
+      "inputExample": "{\"details\":[\"5550001111F0500\"]}",
+      "description": "The leading zero is part of the field and must not shift the age digits.",
+      "testCriteria": "The visualization shows the two-digit age field read as a whole.",
+      "patterns": [
+        "fixed-position-parse",
+        "digit-field"
+      ]
+    },
+    {
+      "id": "req-mix",
+      "title": "Mixed genders around the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed",
+      "derivationTrace": "Requirement: the gender letter does not affect the age test",
+      "inputExample": "{\"details\":[\"9876543210M6100\",\"9876543210F6000\",\"1112223334M9900\"]}",
+      "description": "Counting depends only on the age digits, whatever the gender letter.",
+      "testCriteria": "The visualization shows the same threshold applied to both genders.",
+      "patterns": [
+        "fixed-position-parse",
+        "strict-threshold"
+      ]
+    }
+  ]
+}

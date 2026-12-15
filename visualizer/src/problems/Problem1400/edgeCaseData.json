@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1400",
+  "number": "1400",
+  "approaches": [
+    { "id": "main", "name": "Odd count check", "isMain": true }
+  ],
+  "tags": ["Length Bound", "Odd Counts", "All Even", "Exact Fit"],
+  "cases": [
+    {
+      "id": "req-too-short",
+      "title": "There are fewer letters than palindromes requested",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Bound",
+      "derivationTrace": "Requirement: each palindrome needs at least one letter, so k cannot exceed the string length",
+      "inputExample": "{\"s\":\"abc\",\"k\":4}",
+      "description": "Three letters cannot supply four non-empty palindromes, even though the letter counts would otherwise allow it.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["parity-count", "length-bound"]
+    },
+    {
+      "id": "req-too-many-odd",
+      "title": "Too many letters must be centred",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd Counts",
+      "derivationTrace": "Requirement: each odd-count letter needs its own palindrome centre",
+      "inputExample": "{\"s\":\"abcd\",\"k\":2}",
+      "description": "All four letters have odd counts, so four centres are needed and only two palindromes are allowed.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["parity-count", "odd-centres"]
+    },
+    {
+      "id": "strategy-all-even",
+      "title": "Even counts need no centre",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Even",
+      "derivationTrace": "Strategy: the odd-count tally is zero, so any k up to the length is achievable",
+      "inputExample": "{\"s\":\"aabbcc\",\"k\":3}",
+      "description": "Every letter appears an even number of times, so the letters can be split into three palindromes with no centre letters.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["parity-count", "odd-centres"]
+    },
+    {
+      "id": "strategy-exact-fit",
+      "title": "The odd count equals k exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Fit",
+      "derivationTrace": "Strategy: the condition is inclusive, so an odd count equal to k still succeeds",
+      "inputExample": "{\"s\":\"aaabbc\",\"k\":2}",
+      "description": "Letters a and c have odd counts, which is two, and k is two. A strict comparison would wrongly reject it.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["parity-count", "inclusive-bound"]
+    }
+  ]
+}

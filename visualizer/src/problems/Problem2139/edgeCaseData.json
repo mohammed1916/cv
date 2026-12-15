@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2139",
+  "number": "2139",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reverse greedy",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No doubles",
+    "Target one",
+    "Many doublings"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-doubles",
+      "title": "With no doublings only increments remain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No doubles",
+      "derivationTrace": "Requirement: the budget of doublings may be zero, so every step is an increment",
+      "inputExample": "{\"target\":7,\"maxDoubles\":0}",
+      "description": "Without doublings, the answer is target minus one increments.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-target-one",
+      "title": "A target of one needs no moves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target one",
+      "derivationTrace": "Requirement: the score starts at one",
+      "inputExample": "{\"target\":1,\"maxDoubles\":5}",
+      "description": "The smallest target is already reached.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-odd",
+      "title": "An odd value must lose one before halving",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Many doublings",
+      "derivationTrace": "Strategy: working backwards, an odd value needs a decrement before it can be halved",
+      "inputExample": "{\"target\":37,\"maxDoubles\":4}",
+      "description": "The odd target forces an early decrement that the reverse walk must account for.",
+      "testCriteria": "Output counts decrements and halvings in the order the reverse walk takes them.",
+      "patterns": [
+        "greedy-choice",
+        "reverse-simulation"
+      ]
+    }
+  ]
+}

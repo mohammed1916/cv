@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2711",
+  "number": "2711",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Diagonal distinct counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "Repeated Values",
+    "Corners"
+  ],
+  "cases": [
+    {
+      "id": "req-one-cell",
+      "title": "A one by one grid has empty diagonals",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: the grid may be a single cell, so both diagonals are empty",
+      "inputExample": "{\"grid\":[[5]]}",
+      "description": "Neither the top-left nor the bottom-right diagonal has any cell, so both counts are zero.",
+      "testCriteria": "The result must be zero for that cell.",
+      "patterns": [
+        "boundary-cells",
+        "empty-diagonal"
+      ]
+    },
+    {
+      "id": "req-uniform",
+      "title": "Every value identical",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Values",
+      "derivationTrace": "Requirement: repeated values on a diagonal count only once",
+      "inputExample": "{\"grid\":[[2,2],[2,2]]}",
+      "description": "A diagonal with one repeated value has one distinct value, not its length.",
+      "testCriteria": "The solver must count distinct values, so each diagonal contributes at most one.",
+      "patterns": [
+        "distinct-count",
+        "diagonal-walk"
+      ]
+    },
+    {
+      "id": "str-corner",
+      "title": "Corner cells reach only one side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corners",
+      "derivationTrace": "Strategy: each cell reads one diagonal walk toward the top-left and one toward the bottom-right, both clipped at the border",
+      "inputExample": "{\"grid\":[[1,2,3],[4,5,6],[7,8,9]]}",
+      "description": "Cells on the border have one side with no cells, so their gap is the count from the single side.",
+      "testCriteria": "The trace must show the clipped walks and a gap that can be negative.",
+      "patterns": [
+        "diagonal-walk",
+        "border-clipping"
+      ]
+    }
+  ]
+}

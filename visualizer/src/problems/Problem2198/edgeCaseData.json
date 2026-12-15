@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2198",
+  "number": "2198",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Check every triple of positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum length",
+    "All ones",
+    "Repeated values",
+    "Divisor count"
+  ],
+  "cases": [
+    {
+      "id": "req-min-length",
+      "title": "Exactly three values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: three values give exactly one triple of positions",
+      "inputExample": "{\"nums\":[2,3,7]}",
+      "description": "The only triple is the whole array, so its single sum decides the result.",
+      "testCriteria": "Exactly one triple exists, so the answer depends only on whether exactly one of its values divides the sum.",
+      "patterns": [
+        "triple-enumeration",
+        "boundary-minimum"
+      ]
+    },
+    {
+      "id": "req-all-ones",
+      "title": "Ones divide every sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All ones",
+      "derivationTrace": "Requirement: one divides any integer, so a triple with several ones has several divisors",
+      "inputExample": "{\"nums\":[1,1,1]}",
+      "description": "Each value is one, and one divides every sum, so no triple has exactly one divisor.",
+      "testCriteria": "No triple must be counted.",
+      "patterns": [
+        "triple-enumeration",
+        "divisor-check"
+      ]
+    },
+    {
+      "id": "strat-exactly-one",
+      "title": "One value divides the sum and the others do not",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divisor count",
+      "derivationTrace": "Strategy: the count is taken from how many of the three values divide the triple sum",
+      "inputExample": "{\"nums\":[1,2,4]}",
+      "description": "The sum is seven. One divides it, two and four do not, so the triple has exactly one divisor.",
+      "testCriteria": "The triple must be counted once with its divisor check, not treated as having zero or several divisors.",
+      "patterns": [
+        "triple-enumeration",
+        "divisor-check"
+      ]
+    },
+    {
+      "id": "strat-repeated",
+      "title": "Equal values at different positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Strategy: triples are chosen by position, so equal values can form different triples",
+      "inputExample": "{\"nums\":[2,2,2,3]}",
+      "description": "Several triples have the same values, and the positions still differ, so each position choice is checked separately.",
+      "testCriteria": "Each triple of distinct positions must be tested on its own, even when two of its values are equal.",
+      "patterns": [
+        "triple-enumeration",
+        "position-based"
+      ]
+    }
+  ]
+}

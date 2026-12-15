@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3249",
+  "number": "3249",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subtree sizes in one bottom-up pass",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum size",
+    "Chain",
+    "Leaves",
+    "Equal child sizes",
+    "Unequal subtrees"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A lone root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: the tree may have only node 0, so there are no child subtrees to compare",
+      "inputExample": "{\"edges\":[]}",
+      "description": "The smallest tree has one node and no children, which exercises the empty child-size set.",
+      "testCriteria": "The root is the only node and is counted, with no child sizes to compare.",
+      "patterns": [
+        "empty-child-set",
+        "tree-rooting"
+      ]
+    },
+    {
+      "id": "str-chain",
+      "title": "Every node has one child",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: a node with a single child always has one distinct child size",
+      "inputExample": "{\"edges\":[[0,1],[1,2],[2,3]]}",
+      "description": "A path has one child per node, so the set of child sizes never holds two values.",
+      "testCriteria": "Each node on the path should be judged good, so the trace should show a count for every node.",
+      "patterns": [
+        "subtree-size",
+        "child-size-set"
+      ]
+    },
+    {
+      "id": "str-unequal",
+      "title": "Siblings of different size",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unequal subtrees",
+      "derivationTrace": "Strategy: the root has children of sizes 2 and 1, so its child-size set has two values",
+      "inputExample": "{\"edges\":[[0,1],[0,2],[0,3],[1,4]]}",
+      "description": "The root fails because one child subtree is bigger than another, while leaves still count as good.",
+      "testCriteria": "The trace should show the root rejected after comparing child sizes, not before.",
+      "patterns": [
+        "subtree-size",
+        "child-size-set"
+      ]
+    },
+    {
+      "id": "str-leaves",
+      "title": "Leaves never fail the test",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leaves",
+      "derivationTrace": "Strategy: a leaf has no children, so its set is empty and the size check passes",
+      "inputExample": "{\"edges\":[[0,1],[0,2]]}",
+      "description": "A star with two equal leaves: the leaves pass with empty sets and the root passes because both children match.",
+      "testCriteria": "The solver must treat an empty set of children as good, and the root should show equal child sizes.",
+      "patterns": [
+        "empty-child-set",
+        "subtree-size"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal sibling branches on a deeper tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal child sizes",
+      "derivationTrace": "Requirement: two branches of equal size meet at the root, so the root must be counted",
+      "inputExample": "{\"edges\":[[0,1],[0,2],[1,3],[2,4]]}",
+      "description": "Two identical two-node branches under the root test whether equal sizes are accepted.",
+      "testCriteria": "Both branch roots and the tree root should be counted as good.",
+      "patterns": [
+        "subtree-size",
+        "child-size-set"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem367",
+  "number": "367",
+  "approaches": [
+    { "id": "main", "name": "Binary search on the root", "isMain": true }
+  ],
+  "tags": ["Smallest input", "Upper bound", "Large square", "Between squares"],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "One is a perfect square",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest input",
+      "derivationTrace": "Requirement: num starts at one, and one is the square of one",
+      "inputExample": "1",
+      "description": "The smallest allowed input has root one, so the search must include the lower end of its range.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["binary-search-answer"]
+    },
+    {
+      "id": "req-largest-input",
+      "title": "The largest 32-bit signed value is not a square",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper bound",
+      "derivationTrace": "Requirement: num may reach two to the power thirty-one minus one, so the midpoint squares must not overflow in a fixed-width language",
+      "inputExample": "2147483647",
+      "description": "The value sits between the squares of 46340 and 46341, so the search must end without a match.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["binary-search-answer", "overflow-safe-midpoint"]
+    },
+    {
+      "id": "req-large-square",
+      "title": "A large square near the upper bound is found",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large square",
+      "derivationTrace": "Requirement: the root can be as large as 46340, so the search must reach values close to the bound",
+      "inputExample": "2147395600",
+      "description": "This input is 46340 multiplied by itself, which lies close to the top of the allowed range.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["binary-search-answer", "overflow-safe-midpoint"]
+    },
+    {
+      "id": "strat-between-squares",
+      "title": "A value between two squares is rejected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Between squares",
+      "derivationTrace": "Strategy: the search narrows to the largest root whose square is at most num, then compares that square with num",
+      "inputExample": "14",
+      "description": "Fourteen lies between nine and sixteen. The search must end with root three and reject the input.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["binary-search-answer"]
+    }
+  ]
+}

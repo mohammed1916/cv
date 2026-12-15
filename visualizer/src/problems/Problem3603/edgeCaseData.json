@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3603",
+  "number": "3603",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-way DP where waits are charged on leaving a cell",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single row",
+    "First cell",
+    "Ties",
+    "Waits"
+  ],
+  "cases": [
+    {
+      "id": "req-last-wait-free",
+      "title": "The last cell never pays its wait",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: the walk ends on the final cell, so that cell is never left and its wait is not charged",
+      "inputExample": "{\"m\":1,\"n\":2,\"waitCost\":[[3,9]]}",
+      "description": "The only walk enters the second cell and stops there, so the large wait on that cell must not be counted.",
+      "testCriteria": "The total must not include the wait of the final cell and the trace must say so.",
+      "patterns": [
+        "last-cell-no-wait"
+      ]
+    },
+    {
+      "id": "strat-start-wait-free",
+      "title": "The start cell is exempt from its wait",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First cell",
+      "derivationTrace": "Strategy: the first cell is left without charge, so a large start wait must not appear in the total",
+      "inputExample": "{\"m\":2,\"n\":1,\"waitCost\":[[100000],[1]]}",
+      "description": "The walk leaves the start downward, and the huge start wait is ignored by the rule for that cell.",
+      "testCriteria": "The total must reflect the entry costs and the small wait below, and the start wait must not be added.",
+      "patterns": [
+        "start-wait-free"
+      ]
+    },
+    {
+      "id": "strat-tied-predecessors",
+      "title": "Two ways in cost the same",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when the cost from above equals the cost from the left, the rule chooses one and both must be considered",
+      "inputExample": "{\"m\":2,\"n\":2,\"waitCost\":[[5,5],[5,5]]}",
+      "description": "Both predecessors of the last cell tie, so the choice affects the recorded path but not the minimum.",
+      "testCriteria": "The minimum must be the same whichever tied side is kept, and the path shown must be one valid walk.",
+      "patterns": [
+        "tied-predecessors"
+      ]
+    },
+    {
+      "id": "strat-detour-heavy-wait",
+      "title": "A detour avoids heavy waits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Waits",
+      "derivationTrace": "Strategy: a longer route through cheap cells can beat a short route through expensive waits",
+      "inputExample": "{\"m\":2,\"n\":3,\"waitCost\":[[1,50,1],[50,1,50]]}",
+      "description": "The walk along the top row avoids the expensive middle cell, and the comparison at each cell must show that trade-off.",
+      "testCriteria": "The chosen predecessor at each cell must match the cheaper total, and the replayed walk must follow it.",
+      "patterns": [
+        "detour-around-heavy-waits"
+      ]
+    }
+  ]
+}

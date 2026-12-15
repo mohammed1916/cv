@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2947",
+  "number": "2947",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate all substrings",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Balance",
+    "Divisible",
+    "Short"
+  ],
+  "cases": [
+    {
+      "id": "req-no-vowel-substring",
+      "title": "No substring has vowels",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balance",
+      "derivationTrace": "A substring with zero vowels is balanced only if it has zero consonants too",
+      "inputExample": "{\"s\":\"bcd\",\"k\":1}",
+      "description": "Checks the empty-vowel boundary of the balance rule.",
+      "testCriteria": "Solver result follows the definition of balance for these substrings.",
+      "patterns": [
+        "enumeration",
+        "balance-check"
+      ]
+    },
+    {
+      "id": "strat-divisible-product",
+      "title": "Balanced substrings with a product test",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divisible",
+      "derivationTrace": "A balanced substring still needs its vowel times consonant product divisible by k",
+      "inputExample": "{\"s\":\"aeibc\",\"k\":3}",
+      "description": "Tests the divisibility filter after the balance filter.",
+      "testCriteria": "Solver counts only balanced substrings whose product is divisible by three.",
+      "patterns": [
+        "enumeration",
+        "divisibility-filter"
+      ]
+    },
+    {
+      "id": "req-all-balanced",
+      "title": "Every short substring balanced",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balance",
+      "derivationTrace": "Pairs of vowel and consonant letters in turn are balanced",
+      "inputExample": "{\"s\":\"baeiou\",\"k\":1}",
+      "description": "Checks that many substrings are counted when balance holds often.",
+      "testCriteria": "Solver result matches the enumeration.",
+      "patterns": [
+        "enumeration",
+        "balance-check"
+      ]
+    }
+  ]
+}

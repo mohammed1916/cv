@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2804",
+  "number": "2804",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Callback per element",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Falsy Values",
+    "Index Argument"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty array calls nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the array may be empty",
+      "inputExample": "{\"arr\":[]}",
+      "description": "The callback must never run.",
+      "testCriteria": "No callback calls are recorded.",
+      "patterns": [
+        "empty-input"
+      ]
+    },
+    {
+      "id": "strat-falsy",
+      "title": "Falsy values are still visited",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Falsy Values",
+      "derivationTrace": "Strategy: the loop visits every index, not only truthy values",
+      "inputExample": "{\"arr\":[0,\"\",null]}",
+      "description": "Zero, the empty string and null are elements too and each must be visited.",
+      "testCriteria": "Three callback calls occur, one per element.",
+      "patterns": [
+        "callback-per-element",
+        "falsy-values"
+      ]
+    },
+    {
+      "id": "req-index",
+      "title": "Index is passed with each value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Index Argument",
+      "derivationTrace": "Requirement: the callback receives the value and its position",
+      "inputExample": "{\"arr\":[\"a\",\"b\",\"a\"]}",
+      "description": "Repeated values must still be reported with their own index.",
+      "testCriteria": "The indexes passed are 0, 1 and 2 and the return value is nothing.",
+      "patterns": [
+        "callback-per-element",
+        "index-argument"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3473",
+  "number": "3473",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row-by-row prefix DP over subarray starts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum length",
+    "Negative values",
+    "Full cover",
+    "Single subarray"
+  ],
+  "cases": [
+    {
+      "id": "req-min-len",
+      "title": "Minimum length forces a gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: each subarray has length at least m, so the start index must be i minus m or earlier",
+      "inputExample": "{\"nums\":[4,-1,2,7,-3,5],\"k\":2,\"m\":3}",
+      "description": "The valid starts shift with m, so this checks the upper bound of the start loop.",
+      "testCriteria": "The total must use two subarrays that each have length three or more.",
+      "patterns": [
+        "prefix-sum",
+        "min-length-bound"
+      ]
+    },
+    {
+      "id": "str-negative",
+      "title": "Every value is negative, so pick the least negative",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: best with j subarrays must allow choosing a single short block over an empty one",
+      "inputExample": "{\"nums\":[-5,-2,-9],\"k\":1,\"m\":1}",
+      "description": "With no positive values the answer must be the single best element, not zero.",
+      "testCriteria": "The result must equal the largest single value, not 0.",
+      "patterns": [
+        "prefix-sum",
+        "row-dp"
+      ]
+    },
+    {
+      "id": "req-cover",
+      "title": "k times m equals n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full cover",
+      "derivationTrace": "Requirement: when k times m equals the length, the blocks are forced to fill the array",
+      "inputExample": "{\"nums\":[1,2,3,4,5,6],\"k\":2,\"m\":3}",
+      "description": "There is only one way to place the blocks, which tests the boundary of the start index.",
+      "testCriteria": "The answer must be the sum of all values, because every position is covered.",
+      "patterns": [
+        "row-dp",
+        "boundary-fill"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One element and one block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single subarray",
+      "derivationTrace": "Requirement: the smallest input has one element and must form one block",
+      "inputExample": "{\"nums\":[10],\"k\":1,\"m\":1}",
+      "description": "The base row has exactly one start and one end.",
+      "testCriteria": "The result must be the single value.",
+      "patterns": [
+        "base-case",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

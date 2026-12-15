@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3323",
+  "number": "3323",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Merge intervals then two-pointer over groups",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Touching",
+    "Gap",
+    "Nested"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One interval, no insertion needed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: one interval forms one group, so the answer is one even with k zero",
+      "inputExample": "{\"intervals\":[[1,2]],\"k\":0}",
+      "description": "The smallest input.",
+      "testCriteria": "The result must be a single group.",
+      "patterns": [
+        "interval-merge",
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-touch",
+      "title": "Touching intervals merge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Touching",
+      "derivationTrace": "Strategy: intervals that share an endpoint belong to one group",
+      "inputExample": "{\"intervals\":[[1,3],[3,5]],\"k\":0}",
+      "description": "Two intervals meeting at one point.",
+      "testCriteria": "The merge step must combine them before any insertion.",
+      "patterns": [
+        "interval-merge",
+        "two-pointer-window"
+      ]
+    },
+    {
+      "id": "str-gap",
+      "title": "Insertion bridges a gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: an added interval of length at most k can join two groups across a gap",
+      "inputExample": "{\"intervals\":[[1,2],[6,7]],\"k\":3}",
+      "description": "Two groups separated by a gap that the inserted interval can cover.",
+      "testCriteria": "The window over groups must show the bridging range and the reduced count.",
+      "patterns": [
+        "interval-merge",
+        "two-pointer-window",
+        "gap-cover"
+      ]
+    },
+    {
+      "id": "str-nested",
+      "title": "Nested interval",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: a contained interval adds no extra group",
+      "inputExample": "{\"intervals\":[[0,30],[5,6]],\"k\":0}",
+      "description": "One interval inside another.",
+      "testCriteria": "The solver must keep one merged group for the outer range.",
+      "patterns": [
+        "interval-merge",
+        "containment"
+      ]
+    }
+  ]
+}

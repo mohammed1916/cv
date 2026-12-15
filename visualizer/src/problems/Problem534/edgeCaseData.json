@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem534",
+  "number": "534",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running total per player",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Database",
+    "Running Total",
+    "Dates",
+    "Player",
+    "Zero Games",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "strat-running-total",
+      "title": "Running total resets for each player",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Running Total",
+      "derivationTrace": "Strategy: order each player's rows by date and accumulate within the player",
+      "inputExample": "{\"activity\":[{\"player\":1,\"day\":1,\"games\":2},{\"player\":1,\"day\":3,\"games\":5},{\"player\":2,\"day\":2,\"games\":1}]}",
+      "description": "A running sum must stop at the player boundary so one player's games are not added to another's.",
+      "testCriteria": "The second row for player 1 includes only player 1's earlier games, and player 2's total starts fresh.",
+      "patterns": [
+        "window-running-sum",
+        "partition-reset"
+      ]
+    },
+    {
+      "id": "strat-gap-days",
+      "title": "Missing days produce no rows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dates",
+      "derivationTrace": "Strategy: the output has one row per recorded date",
+      "inputExample": "{\"activity\":[{\"player\":1,\"day\":1,\"games\":4},{\"player\":1,\"day\":10,\"games\":1}]}",
+      "description": "The gap between dates is not activity, so no row is invented for it.",
+      "testCriteria": "The result has exactly the recorded dates and the total spans the earlier gap.",
+      "patterns": [
+        "no-invented-rows"
+      ]
+    },
+    {
+      "id": "req-zero-games",
+      "title": "Zero-game day keeps the total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Games",
+      "derivationTrace": "Requirement: a session with no games still belongs to the timeline",
+      "inputExample": "{\"activity\":[{\"player\":3,\"day\":1,\"games\":0},{\"player\":3,\"day\":2,\"games\":2}]}",
+      "description": "A zero value must not reset or drop the accumulated total.",
+      "testCriteria": "The zero-game row appears and the next total carries the earlier value forward.",
+      "patterns": [
+        "zero-value"
+      ]
+    },
+    {
+      "id": "req-device-change",
+      "title": "Device change within one player",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Player",
+      "derivationTrace": "Requirement: the total is per player, not per device",
+      "inputExample": "{\"activity\":[{\"player\":4,\"day\":1,\"device\":\"a\",\"games\":3},{\"player\":4,\"day\":2,\"device\":\"b\",\"games\":1}]}",
+      "description": "Switching device does not create a new player.",
+      "testCriteria": "The running total continues across the device change.",
+      "patterns": [
+        "player-identity"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty activity table",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: no activity means no result rows",
+      "inputExample": "{\"activity\":[]}",
+      "description": "There is no timeline to accumulate.",
+      "testCriteria": "The result is empty and the visual shows no rows.",
+      "patterns": [
+        "empty-input"
+      ]
+    }
+  ]
+}

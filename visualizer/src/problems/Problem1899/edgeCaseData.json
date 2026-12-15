@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1899",
+  "number": "1899",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy discard of triplets above the target",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dominated Triplet",
+    "Exact Match",
+    "Coordinate Max"
+  ],
+  "cases": [
+    {
+      "id": "strat-discard-overshoot",
+      "title": "Drop a triplet that overshoots",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dominated Triplet",
+      "derivationTrace": "Strategy: any triplet with a coordinate above the target cannot be used",
+      "inputExample": "{\"triplets\":[[2,5,3],[1,3,4],[3,4,5]],\"target\":[3,4,5]}",
+      "description": "The visual marks the overshooting triplet and removes it before merging. The remaining triplets build the running maximum.",
+      "testCriteria": "The solver must not let an overshooting triplet affect the merged maximum.",
+      "patterns": [
+        "greedy-discard",
+        "coordinate-max"
+      ]
+    },
+    {
+      "id": "req-combine-two",
+      "title": "The target needs two different triplets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Coordinate Max",
+      "derivationTrace": "Requirement: each coordinate can come from a different triplet",
+      "inputExample": "{\"triplets\":[[2,1,1],[1,2,1]],\"target\":[2,2,1]}",
+      "description": "Neither triplet alone matches the target, but their coordinatewise maxima do.",
+      "testCriteria": "The solver must return true because the maxima match.",
+      "patterns": [
+        "coordinate-max"
+      ]
+    },
+    {
+      "id": "req-no-usable",
+      "title": "No triplet is usable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dominated Triplet",
+      "derivationTrace": "Requirement: if every triplet overshoots, the merged result cannot match",
+      "inputExample": "{\"triplets\":[[9,9,9]],\"target\":[1,1,1]}",
+      "description": "The single triplet exceeds the target in every coordinate, so nothing can be merged.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "greedy-discard"
+      ]
+    },
+    {
+      "id": "req-exact-match",
+      "title": "One triplet already equals the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Match",
+      "derivationTrace": "Requirement: an exact triplet with no overshoot is accepted on its own",
+      "inputExample": "{\"triplets\":[[4,4,4],[1,1,1]],\"target\":[4,4,4]}",
+      "description": "A single triplet matches the target directly, so the visual should finish with no merge needed beyond it.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "coordinate-max"
+      ]
+    }
+  ]
+}

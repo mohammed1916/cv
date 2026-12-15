@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3809",
+  "number": "3809",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter by Manhattan radius, keep best quality with coordinate tie-break",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Boundary",
+    "Ties",
+    "Radius"
+  ],
+  "cases": [
+    {
+      "id": "req-none-reachable",
+      "title": "No tower lies inside the radius",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the answer may be a sentinel when no tower is in range",
+      "inputExample": "{\"towers\":[[0,0,5],[30,30,9]],\"center\":[15,15],\"radius\":3}",
+      "description": "Both towers are far from the center, so the search must fall through to the sentinel answer.",
+      "testCriteria": "The result is the sentinel pair and the trace reports that no tower is reachable.",
+      "patterns": [
+        "empty-result",
+        "sentinel-answer"
+      ]
+    },
+    {
+      "id": "req-exact-radius",
+      "title": "A tower at exactly the radius is reachable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: distance is compared with an inclusive limit",
+      "inputExample": "{\"towers\":[[4,5,2],[9,9,1]],\"center\":[1,1],\"radius\":7}",
+      "description": "One tower sits exactly on the Manhattan boundary, the other is clearly outside.",
+      "testCriteria": "The boundary tower must be eligible, and the outside tower must not be chosen even if its quality were higher.",
+      "patterns": [
+        "inclusive-boundary",
+        "manhattan-distance"
+      ]
+    },
+    {
+      "id": "strategy-tie-quality",
+      "title": "Equal quality resolved by coordinates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the comparison orders by quality, then by x, then by y",
+      "inputExample": "{\"towers\":[[3,2,8],[2,6,8],[2,1,8]],\"center\":[2,2],\"radius\":5}",
+      "description": "Several reachable towers share the top quality, so the tie-break decides the winner.",
+      "testCriteria": "The solver must apply the smaller x first and then the smaller y among equal-quality towers.",
+      "patterns": [
+        "tie-break",
+        "lexicographic-compare"
+      ]
+    },
+    {
+      "id": "strategy-far-high-quality",
+      "title": "Quality beats proximity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Radius",
+      "derivationTrace": "Strategy: distance only filters, it never ranks",
+      "inputExample": "{\"towers\":[[0,0,1],[5,5,9]],\"center\":[0,0],\"radius\":10}",
+      "description": "The nearest tower has low quality while a farther tower is still in range with much higher quality.",
+      "testCriteria": "The answer must be the farther, higher-quality tower, showing distance is only a filter.",
+      "patterns": [
+        "filter-then-maximize"
+      ]
+    }
+  ]
+}

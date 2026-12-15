@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1986",
+  "number": "1986",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subset dynamic programming",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Task",
+    "Exact Fit",
+    "Tight Limit"
+  ],
+  "cases": [
+    {
+      "id": "req-one-task",
+      "title": "One task",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Task",
+      "derivationTrace": "Requirement: the task list may hold a single task",
+      "inputExample": "{\"tasks\":[3],\"sessionTime\":3}",
+      "description": "One task needs one session, and it fits exactly at the limit.",
+      "testCriteria": "The answer must be one session.",
+      "patterns": [
+        "subset-dp",
+        "single-task"
+      ]
+    },
+    {
+      "id": "strat-exact-fit",
+      "title": "Tasks that exactly fill sessions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Fit",
+      "derivationTrace": "Strategy: a session that reaches the limit exactly is still allowed",
+      "inputExample": "{\"tasks\":[2,2,2],\"sessionTime\":4}",
+      "description": "Two of the tasks fill one session exactly, leaving the third in a second session.",
+      "testCriteria": "The DP must accept sums equal to the limit.",
+      "patterns": [
+        "subset-dp",
+        "limit-inclusive"
+      ]
+    },
+    {
+      "id": "strat-tight-limit",
+      "title": "Greedy packings can waste sessions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tight Limit",
+      "derivationTrace": "Strategy: the best packing is found by trying every subset, not by taking tasks in order",
+      "inputExample": "{\"tasks\":[5,4,3,2,1],\"sessionTime\":5}",
+      "description": "Taking tasks in input order can leave gaps, while a subset search finds the tightest set of sessions.",
+      "testCriteria": "The DP must find the minimum session count rather than the first valid packing.",
+      "patterns": [
+        "subset-dp",
+        "bin-packing"
+      ]
+    },
+    {
+      "id": "strat-repeated-tasks",
+      "title": "Many equal small tasks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Task",
+      "derivationTrace": "Strategy: many tasks with the same length still need subset tracking",
+      "inputExample": "{\"tasks\":[1,1,1,1,1,1,1,1,1,1],\"sessionTime\":3}",
+      "description": "Ten unit tasks fill sessions of three, so the number of sessions is set by the division of the total.",
+      "testCriteria": "The subset count must match the rounded-up division.",
+      "patterns": [
+        "subset-dp",
+        "uniform-packing"
+      ]
+    }
+  ]
+}

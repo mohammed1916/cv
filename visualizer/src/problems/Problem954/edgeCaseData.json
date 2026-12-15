@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem954",
+  "number": "954",
+  "approaches": [
+    { "id": "main", "name": "Count and pair by absolute value", "isMain": true }
+  ],
+  "tags": ["Zeros", "Negatives", "Pairing order", "Unmatched"],
+  "cases": [
+    {
+      "id": "req-odd-zeros",
+      "title": "An odd count of zeros cannot pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: 0 doubled is 0, so zeros can only pair with zeros and an odd count leaves one over",
+      "inputExample": "[0,2,4,8]",
+      "description": "There is one zero. Zeros can only pair with zeros, so an odd count can never be split into pairs, whatever the other values are.",
+      "testCriteria": "The solver must return false because the zero count is odd.",
+      "patterns": ["count-map", "parity-check"]
+    },
+    {
+      "id": "req-negative-pairs",
+      "title": "Negative values pair with more negative doubles",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: for a negative x, its partner 2x is more negative, so the pairing works on absolute values",
+      "inputExample": "[-8,-4,2,4]",
+      "description": "The pairs are 2 with 4 and -4 with -8. Matching by absolute value handles the negatives in the same way as the positives.",
+      "testCriteria": "The solver must return true, and the trace must show the negative pair being consumed.",
+      "patterns": ["count-map", "sorted-by-magnitude"]
+    },
+    {
+      "id": "strat-main-smallest",
+      "title": "Smallest magnitude is paired first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairing order",
+      "derivationTrace": "Strategy: process values by absolute value, so the smallest value claims its double before a larger value can use it",
+      "inputExample": "[4,2,1,8]",
+      "description": "Processing 1 first makes it claim 2, then 4 claims 8. Starting from the largest value would give a different and wrong grouping.",
+      "testCriteria": "The solver must return true, and the trace must show the values handled in increasing absolute order.",
+      "patterns": ["greedy-choice", "sorted-by-magnitude"]
+    },
+    {
+      "id": "req-unmatched-leftover",
+      "title": "A double is missing for the last value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unmatched",
+      "derivationTrace": "Requirement: every value needs a partner of twice its size, and a leftover with no partner makes the answer false",
+      "inputExample": "[1,2,2,8]",
+      "description": "The 1 uses one 2, but the second 2 needs a 4 that does not exist.",
+      "testCriteria": "The solver must return false when the count of a value exceeds the count of its double at the moment it is processed.",
+      "patterns": ["count-map", "pair-matching"]
+    }
+  ]
+}

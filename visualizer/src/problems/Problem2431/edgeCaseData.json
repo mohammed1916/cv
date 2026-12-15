@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2431",
+  "number": "2431",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-constraint knapsack table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Coupon Limit",
+    "Money Limit",
+    "Zero Budget"
+  ],
+  "cases": [
+    {
+      "id": "req-no-coupon",
+      "title": "No coupons available",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Coupon Limit",
+      "derivationTrace": "Requirement: with zero coupons every purchase must use full price",
+      "inputExample": "{\"price\":[4,6],\"tastiness\":[9,8],\"maxAmount\":6,\"maxCoupons\":0}",
+      "description": "Both fruits cannot be bought together at full price within the money, so the table must choose between them.",
+      "testCriteria": "The answer must reject any path that would use a coupon and must keep only one full-price fruit.",
+      "patterns": [
+        "two-constraint-knapsack",
+        "coupon-option"
+      ]
+    },
+    {
+      "id": "main-money-limit",
+      "title": "Coupons help only while money lasts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Money Limit",
+      "derivationTrace": "Strategy: each coupon purchase costs half, so the money column decides how many coupons can fit",
+      "inputExample": "{\"price\":[5,5,5],\"tastiness\":[3,3,3],\"maxAmount\":5,\"maxCoupons\":2}",
+      "description": "Full-price purchases quickly exceed the money, but coupon purchases fit two at a time.",
+      "testCriteria": "The trace must show the coupon branch reaching the money limit, and the answer must not exceed the money or coupon count.",
+      "patterns": [
+        "two-constraint-knapsack",
+        "coupon-option"
+      ]
+    },
+    {
+      "id": "main-odd-price",
+      "title": "Odd price rounds the discount down",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Coupon Limit",
+      "derivationTrace": "Strategy: the coupon price is half of an odd price rounded down, so the discount is a whole unit less than half",
+      "inputExample": "{\"price\":[3],\"tastiness\":[7],\"maxAmount\":1,\"maxCoupons\":1}",
+      "description": "The fruit costs more than the money at full price, but the rounded-down coupon price is affordable.",
+      "testCriteria": "The answer must use the coupon branch for the odd price and must show the rounded-down discounted cost.",
+      "patterns": [
+        "two-constraint-knapsack",
+        "coupon-option"
+      ]
+    },
+    {
+      "id": "main-zero-money",
+      "title": "Zero money blocks every purchase",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Budget",
+      "derivationTrace": "Strategy: a zero money limit leaves only the empty purchase in the table",
+      "inputExample": "{\"price\":[2],\"tastiness\":[5],\"maxAmount\":0,\"maxCoupons\":2}",
+      "description": "No fruit can be bought, even with coupons, because the money is zero.",
+      "testCriteria": "The answer must stay at zero tastiness and the trace must show no positive table entry.",
+      "patterns": [
+        "two-constraint-knapsack"
+      ]
+    }
+  ]
+}

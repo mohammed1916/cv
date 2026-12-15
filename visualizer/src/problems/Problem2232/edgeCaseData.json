@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2232",
+  "number": "2232",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try every split point for the parentheses",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Split",
+    "Minimal",
+    "Operators"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest-digits",
+      "title": "Smallest expression",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Minimal",
+      "derivationTrace": "Requirement: each side has one digit, so the only parenthesis placement is around one number",
+      "inputExample": "{\"expression\":\"1+1\"}",
+      "description": "Both sides are single digits, so the answer is the plain sum with no multiplication gain.",
+      "testCriteria": "The trace should show the only valid split and the result must match the base sum.",
+      "patterns": [
+        "enumerate-splits"
+      ]
+    },
+    {
+      "id": "strat-leading-factor",
+      "title": "Multiply a leading group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split",
+      "derivationTrace": "Strategy: the left prefix can be a multiplier while the right suffix is grouped separately",
+      "inputExample": "{\"expression\":\"98+7\"}",
+      "description": "A large left group makes a split near the plus sign significant.",
+      "testCriteria": "The trace must show prefix times middle times suffix for each split, with the plus sign left in place.",
+      "patterns": [
+        "enumerate-splits",
+        "prefix-product"
+      ]
+    },
+    {
+      "id": "strat-all-splits",
+      "title": "Every split is compared",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Operators",
+      "derivationTrace": "Strategy: the answer is the best of all valid placements, so each placement must be tried",
+      "inputExample": "{\"expression\":\"247+38\"}",
+      "description": "Several digit groups make the best left and right parentheses non-obvious.",
+      "testCriteria": "The trace must iterate each split and keep the minimum found so far.",
+      "patterns": [
+        "enumerate-splits",
+        "minimum-tracking"
+      ]
+    },
+    {
+      "id": "req-nines-sides",
+      "title": "Largest digits on both sides",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Minimal",
+      "derivationTrace": "Requirement: digits are from 1 to 9, so products of large digits can be large",
+      "inputExample": "{\"expression\":\"9+9\"}",
+      "description": "The result depends on whether grouping increases or reduces the total.",
+      "testCriteria": "The solver must return the minimum from the valid placements, not the maximum.",
+      "patterns": [
+        "enumerate-splits"
+      ]
+    }
+  ]
+}

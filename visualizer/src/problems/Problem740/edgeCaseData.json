@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem740",
+  "number": "740",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Frequency DP over values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Neighbours",
+    "Single value",
+    "Repeated values",
+    "Gap values"
+  ],
+  "cases": [
+    {
+      "id": "strat-neighbours",
+      "title": "Neighbouring values cannot both be taken",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Neighbours",
+      "derivationTrace": "Strategy: the value recurrence chooses between taking v and skipping it, so adjacent values never both count",
+      "inputExample": "[5,5,6,7]",
+      "description": "Original case: the best choice is to skip the middle value and take the two outer ones.",
+      "testCriteria": "The trace must show a take-or-skip choice at each value and the skipped middle value.",
+      "patterns": [
+        "dp-house-robber",
+        "value-buckets"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a single number can be earned fully",
+      "inputExample": "[9]",
+      "description": "Original case: one bucket with one element.",
+      "testCriteria": "The answer must be the value itself.",
+      "patterns": [
+        "dp-house-robber",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-repeated",
+      "title": "Repeated values add up in a bucket",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Strategy: all copies of a value are summed into one bucket before the recurrence runs",
+      "inputExample": "[1,1,1,3,3]",
+      "description": "Original case: the buckets for 1 and 3 are not neighbours, so both can be taken.",
+      "testCriteria": "The trace must show the bucket sums and both buckets taken.",
+      "patterns": [
+        "dp-house-robber",
+        "value-buckets"
+      ]
+    },
+    {
+      "id": "req-gap",
+      "title": "Values with gaps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap values",
+      "derivationTrace": "Requirement: values that are not neighbours never block each other",
+      "inputExample": "[4,8,15]",
+      "description": "Original case: no two values are adjacent.",
+      "testCriteria": "Every value must be taken, so the total is the sum of the buckets.",
+      "patterns": [
+        "dp-house-robber",
+        "no-conflict"
+      ]
+    }
+  ]
+}

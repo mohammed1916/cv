@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2942",
+  "number": "2942",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single pass collecting indices",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing",
+    "Repeats",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-absent-character",
+      "title": "Character appears nowhere",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing",
+      "derivationTrace": "No word contains the character, so the answer is empty",
+      "inputExample": "{\"words\":[\"abc\",\"def\"],\"x\":\"z\"}",
+      "description": "Checks the empty result.",
+      "testCriteria": "Solver returns an empty list.",
+      "patterns": [
+        "single-scan",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "strat-repeat-word",
+      "title": "A character appears many times in one word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Each word is reported once even if the character repeats",
+      "inputExample": "{\"words\":[\"a\",\"aa\",\"aaa\"],\"x\":\"a\"}",
+      "description": "Checks that the index is pushed once per word.",
+      "testCriteria": "Solver returns each index once.",
+      "patterns": [
+        "single-scan",
+        "membership-test"
+      ]
+    },
+    {
+      "id": "req-order-kept",
+      "title": "Matches are returned in input order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "The output follows the index order of the input words",
+      "inputExample": "{\"words\":[\"z\",\"x\",\"zx\"],\"x\":\"x\"}",
+      "description": "Checks that no reordering happens.",
+      "testCriteria": "Solver returns indices in ascending order.",
+      "patterns": [
+        "single-scan",
+        "order-kept"
+      ]
+    }
+  ]
+}

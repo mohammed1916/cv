@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem791",
+  "number": "791",
+  "approaches": [
+    { "id": "main", "name": "Count and emit", "isMain": true },
+    { "id": "comparator-sort", "name": "Custom comparator sort", "isMain": false }
+  ],
+  "tags": ["Custom order", "Unlisted letters", "Repeats"],
+  "cases": [
+    {
+      "id": "req-unlisted-letters",
+      "title": "Letters missing from the order go last",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unlisted letters",
+      "derivationTrace": "Requirement: letters that the custom order does not mention must still appear, after the ordered ones",
+      "inputExample": "{\"order\":\"zyx\",\"s\":\"aqxzzm\"}",
+      "description": "Several letters of s have no place in the order, and they must all be placed after the ordered letters.",
+      "testCriteria": "The solver must emit every ordered letter first, then the unlisted letters, keeping all of their copies.",
+      "patterns": ["custom-order", "unlisted-letters"]
+    },
+    {
+      "id": "req-repeated-order-letter",
+      "title": "A single order letter repeats across the whole string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: the output must keep every occurrence of each letter of s",
+      "inputExample": "{\"order\":\"b\",\"s\":\"bbbb\"}",
+      "description": "All occurrences of one letter should appear together, not just one copy.",
+      "testCriteria": "The solver must output all four copies of the letter and nothing more.",
+      "patterns": ["frequency-count", "repeated-letters"]
+    },
+    {
+      "id": "req-order-letter-absent",
+      "title": "An ordered letter that never appears in s",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Custom order",
+      "derivationTrace": "Requirement: an order entry may have no matching letters in s, and it must add nothing",
+      "inputExample": "{\"order\":\"qwe\",\"s\":\"ew\"}",
+      "description": "The order mentions a letter that s lacks, so the walk over the order should skip it silently.",
+      "testCriteria": "The solver must emit only the letters present in s, in the order they are ranked.",
+      "patterns": ["missing-order-letter", "custom-order"]
+    },
+    {
+      "id": "strategy-emit-once",
+      "title": "Each letter leaves the counts after emission",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the counts are removed as each letter is emitted, so no letter can be output twice",
+      "inputExample": "{\"order\":\"dcb\",\"s\":\"bbcdd\"}",
+      "description": "Several letters are present and the order visits them in an unusual sequence, which exposes any double emission.",
+      "testCriteria": "The solver must emit each letter's full group once, in the custom order, and not repeat a group later.",
+      "patterns": ["emit-once", "frequency-count"]
+    },
+    {
+      "id": "strategy-comparator-unlisted",
+      "title": "Comparator ranks unlisted letters after ordered ones",
+      "origin": "strategy",
+      "approach": "comparator-sort",
+      "tag": "Unlisted letters",
+      "derivationTrace": "Strategy: the comparator sorts by rank, and a letter with no rank must be given a rank past the end of the order",
+      "inputExample": "{\"order\":\"yx\",\"s\":\"xqy\"}",
+      "description": "The letter q is missing from the order, so its comparator rank has to be larger than every ranked letter.",
+      "testCriteria": "The solver must place y before x, then q last, so an unranked letter never lands in front of a ranked one.",
+      "patterns": ["comparator-rank", "unlisted-letters"]
+    }
+  ]
+}

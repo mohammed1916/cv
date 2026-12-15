@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2447",
+  "number": "2447",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running gcd for each start",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Gcd Shrinks",
+    "No Match"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One value equals k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: a single value is its own subarray and its gcd is that value",
+      "inputExample": "{\"nums\":[6],\"k\":6}",
+      "description": "The only subarray has a gcd equal to its value.",
+      "testCriteria": "The answer must count one subarray and the trace must show a single gcd check.",
+      "patterns": [
+        "gcd-chain",
+        "running-gcd"
+      ]
+    },
+    {
+      "id": "main-shrink",
+      "title": "Gcd shrinks as the subarray grows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gcd Shrinks",
+      "derivationTrace": "Strategy: as a subarray grows, its gcd can only drop, so the scan from each start can stop early",
+      "inputExample": "{\"nums\":[12,6,3,9],\"k\":3}",
+      "description": "The gcd falls along the chain from each start, and once it drops below k no longer subarray can match.",
+      "testCriteria": "The trace must show the chain of gcd values from a start and a stop when the value falls below k.",
+      "patterns": [
+        "gcd-chain",
+        "running-gcd"
+      ]
+    },
+    {
+      "id": "main-no-match",
+      "title": "No subarray reaches k",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Match",
+      "derivationTrace": "Strategy: when every gcd skips k, the count stays at zero",
+      "inputExample": "{\"nums\":[4,8],\"k\":2}",
+      "description": "Every subarray has a gcd that is a multiple of four, so the target two never appears.",
+      "testCriteria": "The answer must be zero and the trace must show the gcd values skipping the target.",
+      "patterns": [
+        "gcd-chain",
+        "running-gcd"
+      ]
+    }
+  ]
+}

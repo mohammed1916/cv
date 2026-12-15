@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem478",
+  "number": "478",
+  "approaches": [
+    { "id": "main", "name": "Polar sampling with sqrt", "isMain": true },
+    { "id": "rejection-from-square", "name": "Rejection from the square", "isMain": false }
+  ],
+  "tags": ["Radius", "Center", "Boundary", "Validation"],
+  "cases": [
+    {
+      "id": "req-unit",
+      "title": "The smallest integer radius",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Radius",
+      "derivationTrace": "Requirement: the radius is positive, so a unit circle is the smallest valid case",
+      "inputExample": "{\"radius\":1,\"x_center\":0,\"y_center\":0}",
+      "description": "Every sampled point must stay within distance one of the origin.",
+      "testCriteria": "Each returned point satisfies x squared plus y squared at most one.",
+      "patterns": ["uniform-disk-sampling"]
+    },
+    {
+      "id": "strat-sqrt",
+      "title": "The square root keeps area density even",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Radius",
+      "derivationTrace": "Strategy: a plain uniform radius clusters points near the centre, so the radius must scale with the square root of a uniform draw",
+      "inputExample": "{\"radius\":10,\"x_center\":0,\"y_center\":0}",
+      "description": "Outer rings have more area, so the square root moves draws outward in the right proportion.",
+      "testCriteria": "Over many draws, about a quarter of points land within half the radius, which matches uniform area.",
+      "patterns": ["uniform-disk-sampling", "sqrt-radius"]
+    },
+    {
+      "id": "req-off-origin",
+      "title": "A centre away from the origin",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Center",
+      "derivationTrace": "Requirement: the centre can be any allowed point, so every sample must add the centre back",
+      "inputExample": "{\"radius\":3,\"x_center\":-7,\"y_center\":5}",
+      "description": "Samples are drawn around the origin and then shifted to the given centre.",
+      "testCriteria": "Every point lies within distance three of the centre (-7, 5).",
+      "patterns": ["uniform-disk-sampling", "offset-center"]
+    },
+    {
+      "id": "alt-rejection",
+      "title": "Boundary test in the square method",
+      "origin": "strategy",
+      "approach": "rejection-from-square",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the rejection method must use the same inside test as the solver's check",
+      "inputExample": "{\"radius\":2,\"x_center\":0,\"y_center\":0}",
+      "description": "Points on the circle's edge are a boundary case, and the accept rule must treat them the same way as the check.",
+      "testCriteria": "Every accepted point passes the same inside test, and no point outside the circle is returned.",
+      "patterns": ["rejection-sampling", "boundary-test"]
+    },
+    {
+      "id": "req-radius-zero",
+      "title": "A radius of zero is refused",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Validation",
+      "derivationTrace": "Requirement: the radius must be greater than zero and at most 10^8",
+      "inputExample": "{\"radius\":0,\"x_center\":0,\"y_center\":0}",
+      "description": "A zero radius would describe a single point, which the visual does not treat as a circle.",
+      "testCriteria": "The input is rejected with the radius-range message.",
+      "patterns": ["input-validation"]
+    }
+  ]
+}

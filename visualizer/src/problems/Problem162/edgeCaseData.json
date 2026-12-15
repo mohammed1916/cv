@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem162",
+  "number": "162",
+  "approaches": [
+    { "id": "main", "name": "Binary search toward the higher neighbour", "isMain": true }
+  ],
+  "tags": ["Single", "Edge Peak", "Multiple Peaks"],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One element is a peak",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a one-element array has neighbours that count as negative infinity",
+      "inputExample": "[5]",
+      "description": "Both imaginary neighbours are smaller than the only value, so index zero is the peak.",
+      "testCriteria": "The answer is index 0.",
+      "patterns": ["binary-search-direction"]
+    },
+    {
+      "id": "req-rising-edge",
+      "title": "The peak is at the right edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge Peak",
+      "derivationTrace": "Requirement: the outside counts as minus infinity, so a rising array peaks at its last index",
+      "inputExample": "[1,2,3,4]",
+      "description": "Every step rises, so the search must walk right until it reaches the last index.",
+      "testCriteria": "The answer is index 3.",
+      "patterns": ["binary-search-direction"]
+    },
+    {
+      "id": "req-falling-edge",
+      "title": "The peak is at the left edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge Peak",
+      "derivationTrace": "Requirement: a falling array peaks at its first index because the left neighbour is minus infinity",
+      "inputExample": "[9,7,4,1]",
+      "description": "Every neighbour is smaller on the right, so index zero is a peak.",
+      "testCriteria": "The answer is index 0.",
+      "patterns": ["binary-search-direction"]
+    },
+    {
+      "id": "str-several-peaks",
+      "title": "Several peaks exist and any one is accepted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple Peaks",
+      "derivationTrace": "Strategy: each comparison with the higher neighbour keeps at least one peak inside the window",
+      "inputExample": "[1,4,2,6,3,5,1]",
+      "description": "Indices one, three and five are all peaks, so the search may return any of them as long as it is a real peak.",
+      "testCriteria": "The returned index is one of 1, 3 or 5.",
+      "patterns": ["binary-search-direction", "any-valid-answer"]
+    }
+  ]
+}

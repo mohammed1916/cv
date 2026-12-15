@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem810",
+  "number": "810",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Parity rule",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity",
+    "Zero",
+    "XOR"
+  ],
+  "cases": [
+    {
+      "id": "req-single-number",
+      "title": "A single nonzero number loses for the first player",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: with one number, the first player erases it and hands an empty board with XOR 0 to the opponent",
+      "inputExample": "[5]",
+      "description": "One nonzero value leaves the first player on an odd count with a nonzero XOR, so the parity rule decides against Alice.",
+      "testCriteria": "The answer must be false (Alice loses).",
+      "patterns": [
+        "parity-rule",
+        "odd-count-loss"
+      ]
+    },
+    {
+      "id": "req-equal-pair",
+      "title": "Two equal numbers give Alice the win",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: an even count of numbers means Alice wins on parity",
+      "inputExample": "[1,1]",
+      "description": "The XOR is already zero, so Alice wins at once.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "parity-rule",
+        "zero-xor-start"
+      ]
+    },
+    {
+      "id": "str-zero-start-odd",
+      "title": "Zero XOR wins even with an odd count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: check whether the XOR of all numbers is already zero before the parity check",
+      "inputExample": "[1,2,3]",
+      "description": "The count is odd, but the XOR 1^2^3 is zero, so the rule still gives Alice a win.",
+      "testCriteria": "The answer must be true because the total XOR is zero at the start.",
+      "patterns": [
+        "parity-rule",
+        "xor-zero-start"
+      ]
+    },
+    {
+      "id": "req-zero-value",
+      "title": "A lone zero is already a zero XOR",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: value 0 is a legal input and XOR with it changes nothing",
+      "inputExample": "[0]",
+      "description": "With one zero the XOR is already zero, so the first player wins without a move.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "zero-value",
+        "xor-zero-start"
+      ]
+    }
+  ]
+}

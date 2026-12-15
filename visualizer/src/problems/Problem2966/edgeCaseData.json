@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2966",
+  "number": "2966",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted consecutive triples",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero allowance",
+    "Exact spread",
+    "Unsorted input",
+    "Single group infeasible",
+    "Duplicate values"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-allowance",
+      "title": "Equal values with k zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero allowance",
+      "derivationTrace": "Requirement: k can be zero, which only allows groups of identical values",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":0}",
+      "description": "Three distinct values cannot be grouped with zero spread.",
+      "testCriteria": "The solver must reject the split when k is zero and values differ.",
+      "patterns": [
+        "sorted-triples",
+        "spread-limit"
+      ]
+    },
+    {
+      "id": "req-exact-spread",
+      "title": "Spread equal to k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact spread",
+      "derivationTrace": "Requirement: a group with max minus min equal to k is allowed",
+      "inputExample": "{\"nums\":[1,3,5,7,9,11],\"k\":4}",
+      "description": "The sorted groups have spread four, which matches k exactly.",
+      "testCriteria": "The solver must accept spread equal to k.",
+      "patterns": [
+        "sorted-triples",
+        "spread-limit"
+      ]
+    },
+    {
+      "id": "str-unsorted-input",
+      "title": "Groups only work after sorting",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted input",
+      "derivationTrace": "Strategy: sorting first makes each consecutive triple the tightest group",
+      "inputExample": "{\"nums\":[9,1,5,3,7,11],\"k\":4}",
+      "description": "The same values as the exact-spread case in a different order, so sorting must happen before grouping.",
+      "testCriteria": "The solver must return the same answer as the sorted version.",
+      "patterns": [
+        "sorted-triples",
+        "sort-first"
+      ]
+    },
+    {
+      "id": "req-single-group-fails",
+      "title": "One group with too much spread",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single group infeasible",
+      "derivationTrace": "Requirement: a three-value array forms one group, so its spread alone decides the answer",
+      "inputExample": "{\"nums\":[1,20,40],\"k\":5}",
+      "description": "The spread of this single group is far above k.",
+      "testCriteria": "The solver must report infeasibility.",
+      "patterns": [
+        "sorted-triples",
+        "spread-limit"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Many identical values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate values",
+      "derivationTrace": "Requirement: repeated values have zero spread and always form valid groups",
+      "inputExample": "{\"nums\":[4,4,4,4,4,4],\"k\":0}",
+      "description": "Two groups of identical values are valid even when k is zero.",
+      "testCriteria": "The solver must accept the split.",
+      "patterns": [
+        "sorted-triples",
+        "duplicates"
+      ]
+    }
+  ]
+}

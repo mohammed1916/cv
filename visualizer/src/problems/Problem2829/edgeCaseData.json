@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2829",
+  "number": "2829",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy smallest-first with partner skip",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Greedy",
+    "Pairs",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "A single value needs no skipping",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: n can be 1, so the first candidate must be taken at once",
+      "inputExample": "{\"n\":1,\"k\":1}",
+      "description": "With one value needed, candidate 1 has partner 0, which is not a positive value, so it is taken immediately.",
+      "testCriteria": "The chosen set is just 1 and the sum equals 1.",
+      "patterns": [
+        "greedy-choice",
+        "partner-skip"
+      ]
+    },
+    {
+      "id": "s-partner",
+      "title": "Skip a candidate whose partner is already taken",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs",
+      "derivationTrace": "Strategy: scan candidates upward and skip any whose k-partner was taken earlier",
+      "inputExample": "{\"n\":3,\"k\":5}",
+      "description": "Candidates 1 and 2 are taken, so 3 and 4 are skipped as partners of 2 and 1. Candidate 5 pairs with 0 and is taken.",
+      "testCriteria": "The trace must show 3 and 4 skipped and 5 taken.",
+      "patterns": [
+        "greedy-choice",
+        "partner-skip"
+      ]
+    },
+    {
+      "id": "s-many-skips",
+      "title": "Small k forces a long run of skips",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs",
+      "derivationTrace": "Strategy: with a small k most candidates above k/2 are blocked, so the scan must continue well past them",
+      "inputExample": "{\"n\":12,\"k\":3}",
+      "description": "Only 1 and 2 pair within the small k, so the scan keeps going far past the blocked values to collect twelve picks.",
+      "testCriteria": "The loop must not stop at the first skip; the length reaches n.",
+      "patterns": [
+        "greedy-choice",
+        "partner-skip"
+      ]
+    },
+    {
+      "id": "req-big-k",
+      "title": "k larger than any needed value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: k may be up to 40, far above n, so partners may never collide",
+      "inputExample": "{\"n\":4,\"k\":40}",
+      "description": "Partners of small candidates lie far above the chosen range, so the first n candidates are all taken.",
+      "testCriteria": "Chosen values are 1 to 4 with no skips.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    }
+  ]
+}

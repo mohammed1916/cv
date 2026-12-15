@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2810",
+  "number": "2810",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Append and reverse on each i",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Reverse",
+    "Repeats",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "req-single-char",
+      "title": "A single non-i letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the string may have length one, so the loop runs once",
+      "inputExample": "{\"s\":\"a\"}",
+      "description": "A one-character input with no reversal should return that character unchanged.",
+      "testCriteria": "Solver should output the single letter.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-two-i",
+      "title": "Two reversals cancel out",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: i can appear many times in a row, so reversals may stack",
+      "inputExample": "{\"s\":\"ii\"}",
+      "description": "Reversing an empty screen twice does nothing, so the visual should show an empty result after both presses.",
+      "testCriteria": "Solver must show the reversal applied to an empty screen and return an empty string.",
+      "patterns": [
+        "repeated-operations",
+        "empty-state"
+      ]
+    },
+    {
+      "id": "strat-reverse-middle",
+      "title": "Reversal in the middle of typing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reverse",
+      "derivationTrace": "Strategy: the reverse flag tracks the current text, so letters typed after a reversal are added to the reversed text",
+      "inputExample": "{\"s\":\"abiciide\"}",
+      "description": "The text grows, reverses, then keeps growing, so later letters must attach to the reversed front.",
+      "testCriteria": "Solver must reverse the whole accumulated text at each i and append at the end otherwise.",
+      "patterns": [
+        "reverse-on-event",
+        "string-building"
+      ]
+    }
+  ]
+}

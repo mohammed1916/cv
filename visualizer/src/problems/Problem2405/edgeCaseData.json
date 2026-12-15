@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2405",
+  "number": "2405",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy cut when a letter repeats",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Letter",
+    "All Distinct",
+    "Repeated Run",
+    "Late Repeat"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "One letter forms one piece",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: a single letter can only be one piece",
+      "inputExample": "{\"s\":\"a\"}",
+      "description": "The string has no repeat, so one piece covers it.",
+      "testCriteria": "The answer is one.",
+      "patterns": [
+        "greedy-cut",
+        "hash-set-window"
+      ]
+    },
+    {
+      "id": "str-distinct",
+      "title": "No letter repeats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Distinct",
+      "derivationTrace": "Strategy: when all letters differ, the greedy scan never cuts",
+      "inputExample": "{\"s\":\"abcdef\"}",
+      "description": "Every letter is new, so one piece is enough.",
+      "testCriteria": "The scan extends a single piece to the end.",
+      "patterns": [
+        "greedy-cut",
+        "hash-set-window"
+      ]
+    },
+    {
+      "id": "str-run",
+      "title": "Immediate repeats force a cut each time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Run",
+      "derivationTrace": "Strategy: a repeated letter next to itself forces a cut at every step",
+      "inputExample": "{\"s\":\"aaaa\"}",
+      "description": "Each letter repeats the one before, so every letter starts a new piece.",
+      "testCriteria": "The piece count equals the string length.",
+      "patterns": [
+        "greedy-cut",
+        "hash-set-window"
+      ]
+    },
+    {
+      "id": "str-late",
+      "title": "Repeat appears late in the string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late Repeat",
+      "derivationTrace": "Strategy: the cut must be placed at the first repeat, not earlier or later",
+      "inputExample": "{\"s\":\"abcdba\"}",
+      "description": "The first repeat is the second b after the first piece builds up.",
+      "testCriteria": "The cut falls at the earliest possible point.",
+      "patterns": [
+        "greedy-cut",
+        "hash-set-window"
+      ]
+    }
+  ]
+}

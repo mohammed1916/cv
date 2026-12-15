@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3518",
+  "number": "3518",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count palindromes by prefix and subtract skipped blocks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "First",
+    "Last",
+    "Middle",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "req-first",
+      "title": "Smallest index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First",
+      "derivationTrace": "Requirement: k is one-based, so k of one is the first arrangement",
+      "inputExample": "{\"s\":\"abba\",\"k\":1}",
+      "description": "The first arrangement is the smallest in order, which tests the lower bound.",
+      "testCriteria": "The answer must be the smallest distinct palindrome.",
+      "patterns": [
+        "block-skip"
+      ]
+    },
+    {
+      "id": "str-last",
+      "title": "Largest valid k",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last",
+      "derivationTrace": "Strategy: subtracting skipped blocks must reach the final arrangement exactly",
+      "inputExample": "{\"s\":\"aabbaa\",\"k\":3}",
+      "description": "The last arrangement needs every earlier block subtracted correctly.",
+      "testCriteria": "The answer must be the final distinct palindrome.",
+      "patterns": [
+        "block-skip",
+        "multiset-count"
+      ]
+    },
+    {
+      "id": "req-middle",
+      "title": "Odd letter fixed in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Middle",
+      "derivationTrace": "Requirement: the odd-count letter stays fixed in the middle",
+      "inputExample": "{\"s\":\"abcba\",\"k\":1}",
+      "description": "Only the left half permutes, so the middle letter must be carried through.",
+      "testCriteria": "The answer must keep the middle letter in the centre.",
+      "patterns": [
+        "odd-middle"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single letter string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a one-letter string has exactly one arrangement",
+      "inputExample": "{\"s\":\"a\",\"k\":1}",
+      "description": "The count of arrangements is one, which tests the factorial base case.",
+      "testCriteria": "The answer must be the letter itself.",
+      "patterns": [
+        "multiset-count"
+      ]
+    }
+  ]
+}

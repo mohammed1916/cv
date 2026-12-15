@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3225",
+  "number": "3225",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate height profiles",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Zeros",
+    "Neighbour",
+    "Full size",
+    "No operation"
+  ],
+  "cases": [
+    {
+      "id": "req-one-cell",
+      "title": "One cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a 1 by 1 grid is the smallest case",
+      "inputExample": "{\"grid\":[[7]]}",
+      "description": "A white cell needs a black neighbour to score, and one cell has none.",
+      "testCriteria": "The result should be zero.",
+      "patterns": [
+        "height-profile-enumeration"
+      ]
+    },
+    {
+      "id": "req-zeros",
+      "title": "All zero cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero values score nothing whatever the profile",
+      "inputExample": "{\"grid\":[[0,0],[0,0]]}",
+      "description": "Every profile scores zero, which tests the best-tracking logic.",
+      "testCriteria": "The result should be zero.",
+      "patterns": [
+        "height-profile-enumeration"
+      ]
+    },
+    {
+      "id": "str-neighbour",
+      "title": "Score depends on neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Neighbour",
+      "derivationTrace": "Strategy: a white cell scores only when a neighbouring column is black at that row",
+      "inputExample": "{\"grid\":[[1,9],[9,1]]}",
+      "description": "The large values sit where they are only scored through neighbours, so the profile matters.",
+      "testCriteria": "The frames should show a score change when a neighbouring column height changes.",
+      "patterns": [
+        "height-profile-enumeration",
+        "neighbour-score"
+      ]
+    },
+    {
+      "id": "req-full-size",
+      "title": "Largest grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full size",
+      "derivationTrace": "Requirement: the grid can be five by five",
+      "inputExample": "{\"grid\":[[0,0,0,0,0],[0,0,0,0,0],[0,0,99,0,0],[0,0,0,0,0],[0,0,0,0,0]]}",
+      "description": "A high value in the centre tests the largest profile space.",
+      "testCriteria": "The best score should come from a profile that makes the centre cell white and adjacent to a black column.",
+      "patterns": [
+        "height-profile-enumeration",
+        "full-search"
+      ]
+    },
+    {
+      "id": "str-no-operation",
+      "title": "Best profile may be empty",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No operation",
+      "derivationTrace": "Strategy: the all-zero profile means no operation at all",
+      "inputExample": "{\"grid\":[[5,5],[5,5]]}",
+      "description": "When neighbours cannot help, the best profile may be to paint nothing.",
+      "testCriteria": "The best profile should be the one with all heights zero when that is optimal.",
+      "patterns": [
+        "height-profile-enumeration"
+      ]
+    }
+  ]
+}

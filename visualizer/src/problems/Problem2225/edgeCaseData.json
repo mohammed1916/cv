@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2225",
+  "number": "2225",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count wins and losses per player",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single match",
+    "Cycle",
+    "Frequent loser"
+  ],
+  "cases": [
+    {
+      "id": "req-one-match",
+      "title": "One match separates winner and loser",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single match",
+      "derivationTrace": "Requirement: one result gives one undefeated player and one one-loss player",
+      "inputExample": "[[1,2]]",
+      "description": "The winner should appear in the zero-loss group and the loser in the one-loss group.",
+      "testCriteria": "Both output groups contain one player each, sorted as the statement expects.",
+      "patterns": [
+        "win-loss-count"
+      ]
+    },
+    {
+      "id": "req-cycle",
+      "title": "Every player loses once in a cycle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle",
+      "derivationTrace": "Requirement: a cycle of results gives each player exactly one loss",
+      "inputExample": "[[1,2],[2,3],[3,1]]",
+      "description": "No one is undefeated; all three players should be in the one-loss group.",
+      "testCriteria": "The zero-loss group is empty and the one-loss group has all three players.",
+      "patterns": [
+        "loss-count"
+      ]
+    },
+    {
+      "id": "st-count-only-loss",
+      "title": "Winner count does not add a loss",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Frequent loser",
+      "derivationTrace": "Strategy: only the loser's count changes on each match",
+      "inputExample": "[[1,4],[2,4],[3,4],[4,5]]",
+      "description": "A player who wins often but loses once should not be excluded, while a player with many losses should appear in neither group.",
+      "testCriteria": "Player 4 appears in neither group and the winners are recorded without a loss increment.",
+      "patterns": [
+        "counting",
+        "two-buckets"
+      ]
+    }
+  ]
+}

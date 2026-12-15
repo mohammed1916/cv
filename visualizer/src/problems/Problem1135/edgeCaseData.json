@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1135",
+  "number": "1135",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Kruskal with union-find",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single city",
+    "Disconnected",
+    "Cycle",
+    "Zero cost",
+    "Parallel roads"
+  ],
+  "cases": [
+    {
+      "id": "req-single-city",
+      "title": "One city needs no roads",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single city",
+      "derivationTrace": "Requirement: cities can be 1, which is already connected",
+      "inputExample": "{\"cities\":1,\"roads\":[]}",
+      "description": "A single city is connected with an empty set of roads and zero cost.",
+      "testCriteria": "The visual must show no merges and a total of zero.",
+      "patterns": [
+        "kruskal-mst",
+        "union-find"
+      ]
+    },
+    {
+      "id": "req-disconnected",
+      "title": "A city with no road cannot be reached",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disconnected",
+      "derivationTrace": "Requirement: if the roads leave a city alone, the task is impossible",
+      "inputExample": "{\"cities\":3,\"roads\":[[1,2,5]]}",
+      "description": "City 3 has no road at all, so the cheapest spanning set does not exist.",
+      "testCriteria": "The visual must show the merges that happen and the impossible result.",
+      "patterns": [
+        "kruskal-mst",
+        "impossible-result"
+      ]
+    },
+    {
+      "id": "strat-skip-cycle",
+      "title": "Edge that closes a loop is skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: union-find rejects a road whose ends are already connected",
+      "inputExample": "{\"cities\":3,\"roads\":[[1,2,1],[2,3,1],[1,3,1]]}",
+      "description": "Three equal-cost roads form a triangle, so only two may be taken.",
+      "testCriteria": "The visual must show the third road rejected because its ends already share a set.",
+      "patterns": [
+        "kruskal-mst",
+        "cycle-skip"
+      ]
+    },
+    {
+      "id": "strat-zero-cost",
+      "title": "Free road still connects",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero cost",
+      "derivationTrace": "Strategy: a cost of zero is sorted first and still joins two sets",
+      "inputExample": "{\"cities\":2,\"roads\":[[1,2,0]]}",
+      "description": "A zero-cost road must be accepted, not treated as absent.",
+      "testCriteria": "The visual must show the road taken with a total of zero.",
+      "patterns": [
+        "kruskal-mst",
+        "zero-weight"
+      ]
+    },
+    {
+      "id": "strat-parallel",
+      "title": "Two roads join the same pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parallel roads",
+      "derivationTrace": "Strategy: sorting by cost means the cheaper parallel road is taken and the other is skipped",
+      "inputExample": "{\"cities\":2,\"roads\":[[1,2,9],[2,1,4]]}",
+      "description": "Both roads join the same pair, and only the cheaper one should count.",
+      "testCriteria": "The visual must show the cheaper road taken and the other rejected.",
+      "patterns": [
+        "kruskal-mst",
+        "sorted-edges"
+      ]
+    }
+  ]
+}

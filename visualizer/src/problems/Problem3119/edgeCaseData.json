@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3119",
+  "number": "3119",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy left-to-right repair with budget",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No potholes",
+    "Budget zero",
+    "Long run",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "A road with no potholes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No potholes",
+      "derivationTrace": "Requirement: road characters are only x or period, so a clean road has no work",
+      "inputExample": "{\"road\":\"....\",\"budget\":5}",
+      "description": "Nothing needs repair, so the budget must not produce any fixes.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "greedy-repair",
+        "no-work"
+      ]
+    },
+    {
+      "id": "req-budget-zero",
+      "title": "Zero budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget zero",
+      "derivationTrace": "Requirement: budget can be zero, so no repair is possible",
+      "inputExample": "{\"road\":\"xx.x\",\"budget\":0}",
+      "description": "With no budget, every pothole remains.",
+      "testCriteria": "The answer must be 0 even when potholes exist.",
+      "patterns": [
+        "greedy-repair",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "req-long-run",
+      "title": "A long run of potholes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long run",
+      "derivationTrace": "Requirement: consecutive potholes may be repaired as a group",
+      "inputExample": "{\"road\":\"xxxxxx\",\"budget\":4}",
+      "description": "The repair choice inside a run determines how many potholes are fixed.",
+      "testCriteria": "The solver must not fix more than the budget allows.",
+      "patterns": [
+        "greedy-repair",
+        "window-run"
+      ]
+    },
+    {
+      "id": "str-greedy",
+      "title": "Repair leftmost potholes first when budget is tight",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: scan left to right and spend the budget on each pothole group in order",
+      "inputExample": "{\"road\":\"x.xx.xxx\",\"budget\":3}",
+      "description": "Scanning in order keeps each repair as cheap as possible.",
+      "testCriteria": "The trace must show the budget decreasing as each group is repaired.",
+      "patterns": [
+        "greedy-repair",
+        "left-to-right"
+      ]
+    }
+  ]
+}

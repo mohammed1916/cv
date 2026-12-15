@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2691",
+  "number": "2691",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Copy only the changed path",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shared branches",
+    "Sibling writes",
+    "Repeated write",
+    "Array index"
+  ],
+  "cases": [
+    {
+      "id": "req-shared",
+      "title": "Untouched branch stays shared",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared branches",
+      "derivationTrace": "Requirement: only the objects on the changed path should be new",
+      "inputExample": "{\"obj\":{\"a\":{\"x\":1},\"z\":{\"y\":2}},\"writes\":[[[\"a\",\"x\"],7]]}",
+      "description": "Changing a.x copies a but leaves z as the same object as before.",
+      "testCriteria": "The branch under z must be the same reference as in the original, while a is new.",
+      "patterns": [
+        "structural-sharing",
+        "path-copy"
+      ]
+    },
+    {
+      "id": "req-siblings",
+      "title": "Two writes under one parent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sibling writes",
+      "derivationTrace": "Requirement: writes to siblings must both land in the copy, not overwrite each other",
+      "inputExample": "{\"obj\":{\"a\":{\"b\":{\"c\":1,\"d\":2}}},\"writes\":[[[\"a\",\"b\",\"c\"],5],[[\"a\",\"b\",\"d\"],6]]}",
+      "description": "Both writes share the parent a.b, so the copy of that parent must include both new values.",
+      "testCriteria": "The final result has both new values and the original object keeps its old values.",
+      "patterns": [
+        "path-copy",
+        "sibling-writes"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Same key written twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated write",
+      "derivationTrace": "Strategy: each write copies from the latest version, so the last value wins without touching the original",
+      "inputExample": "{\"obj\":{\"a\":{\"x\":1}},\"writes\":[[[\"a\",\"x\"],7],[[\"a\",\"x\"],8]]}",
+      "description": "Two writes to one key apply in order; the second write copies the already-copied node.",
+      "testCriteria": "The final value is the second write, and the original object still has the first key value.",
+      "patterns": [
+        "path-copy",
+        "write-order"
+      ]
+    },
+    {
+      "id": "req-array-index",
+      "title": "Integer index inside a path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Array index",
+      "derivationTrace": "Requirement: a path can contain numeric indices as well as string keys",
+      "inputExample": "{\"obj\":{\"list\":[{\"v\":1},{\"v\":2}]},\"writes\":[[[\"list\",1,\"v\"],9]]}",
+      "description": "The index 1 is a number, so the copied array must be updated at that position.",
+      "testCriteria": "The array is copied, the item at index 1 is updated, and item 0 is shared.",
+      "patterns": [
+        "path-copy",
+        "array-index"
+      ]
+    }
+  ]
+}

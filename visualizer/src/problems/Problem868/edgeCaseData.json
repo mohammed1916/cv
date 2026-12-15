@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem868",
+  "number": "868",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track previous set bit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single set bit",
+    "Zero input",
+    "Zero run",
+    "Adjacent set bits"
+  ],
+  "cases": [
+    {
+      "id": "req-single-bit",
+      "title": "Only one set bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single set bit",
+      "derivationTrace": "Requirement: two distinct set bits are needed for a gap",
+      "inputExample": "{\"n\":64}",
+      "description": "Only one bit in the binary form is set.",
+      "testCriteria": "The answer is zero because there is no pair of set bits.",
+      "patterns": [
+        "single-bit"
+      ]
+    },
+    {
+      "id": "req-zero-input",
+      "title": "No set bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero input",
+      "derivationTrace": "Requirement: a number with no set bits must not read a missing previous position",
+      "inputExample": "{\"n\":0}",
+      "description": "The binary form has no ones.",
+      "testCriteria": "The result is zero with no error.",
+      "patterns": [
+        "no-set-bits"
+      ]
+    },
+    {
+      "id": "strat-zero-run",
+      "title": "Zero runs widen the gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero run",
+      "derivationTrace": "The gap counts positions, including zeros between two ones, but zeros are never endpoints",
+      "inputExample": "{\"n\":18}",
+      "description": "Two ones are separated by a run of zeros.",
+      "testCriteria": "The distance is counted in positions between the two set bits, and the zeros themselves are not treated as endpoints.",
+      "patterns": [
+        "previous-set-bit",
+        "zero-run"
+      ]
+    },
+    {
+      "id": "strat-adjacent-ones",
+      "title": "Adjacent ones keep the largest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent set bits",
+      "derivationTrace": "Adjacent ones give distance one; the running maximum keeps a larger earlier gap",
+      "inputExample": "{\"n\":37}",
+      "description": "Some gaps are wide and others are one.",
+      "testCriteria": "The reported value is the maximum over all consecutive pairs, so a later smaller gap does not replace a larger earlier one.",
+      "patterns": [
+        "running-maximum",
+        "consecutive-pairs"
+      ]
+    }
+  ]
+}

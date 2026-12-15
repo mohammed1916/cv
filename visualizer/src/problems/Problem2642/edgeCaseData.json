@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2642",
+  "number": "2642",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fresh Dijkstra run for each query over edges added so far",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unreachable",
+    "Direction",
+    "Growth",
+    "Shorter path"
+  ],
+  "cases": [
+    {
+      "id": "req-unreachable",
+      "title": "Unreachable target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: when no path exists, the answer is the sentinel -1",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,4]],\"operations\":[[\"shortestPath\",0,2]]}",
+      "description": "The target cannot be reached from the source.",
+      "testCriteria": "The query must answer with the sentinel and the trace must show the frontier running out.",
+      "patterns": [
+        "unreachable-sentinel"
+      ]
+    },
+    {
+      "id": "req-direction",
+      "title": "Edges only go one way",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Direction",
+      "derivationTrace": "Requirement: the graph is directed, so a path forward does not imply a path back",
+      "inputExample": "{\"n\":3,\"edges\":[[1,0,2]],\"operations\":[[\"shortestPath\",0,1],[\"shortestPath\",1,0]]}",
+      "description": "A single edge pointing from one node toward another, queried in both directions.",
+      "testCriteria": "The forward query must find no path and the reverse query must use the edge.",
+      "patterns": [
+        "directed-graph"
+      ]
+    },
+    {
+      "id": "strategy-growth",
+      "title": "Later edges affect later queries only",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Growth",
+      "derivationTrace": "Strategy: each query runs Dijkstra on the edges that exist at that moment",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,5]],\"operations\":[[\"shortestPath\",0,2],[\"addEdge\",[1,2,1]],[\"shortestPath\",0,2]]}",
+      "description": "A query that fails, an added edge that makes it succeed, and the same query repeated.",
+      "testCriteria": "The first query must not see the added edge and the second must, with the trace showing the edge added between them.",
+      "patterns": [
+        "dynamic-graph",
+        "fresh-search"
+      ]
+    },
+    {
+      "id": "strategy-shorter",
+      "title": "Two hops beat a heavy direct edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shorter path",
+      "derivationTrace": "Strategy: Dijkstra must prefer a cheaper route through an intermediate node over a heavier direct edge",
+      "inputExample": "{\"n\":3,\"edges\":[[0,2,9],[0,1,2],[1,2,3]],\"operations\":[[\"shortestPath\",0,2]]}",
+      "description": "A direct edge that is heavier than a two-edge route.",
+      "testCriteria": "The visual must show the search relaxing the cheaper route before it settles the target.",
+      "patterns": [
+        "dijkstra-relaxation",
+        "two-hop-route"
+      ]
+    }
+  ]
+}

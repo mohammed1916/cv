@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3581",
+  "number": "3581",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count letters with an odd total count in the digit words",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Digit repetition",
+    "Zeros inside",
+    "Single digit"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "The number zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero is a valid input and its single digit has its own spelling",
+      "inputExample": "{\"num\":0}",
+      "description": "The smallest legal number, where the only digit is zero.",
+      "testCriteria": "The solver should count the letters of the word for zero.",
+      "patterns": [
+        "digit-spelling",
+        "letter-parity"
+      ]
+    },
+    {
+      "id": "strategy-repeat-cancel",
+      "title": "Repeated digits cancel parity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit repetition",
+      "derivationTrace": "Strategy: a letter that appears an even number of times across the spelling does not count, so repetition can cancel",
+      "inputExample": "{\"num\":1111}",
+      "description": "Four copies of the same digit multiply every letter count by four, so all counts are even.",
+      "testCriteria": "The solver should report no odd letters for this input.",
+      "patterns": [
+        "digit-spelling",
+        "letter-parity",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "strategy-zeros-inside",
+      "title": "Zeros inside the number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros inside",
+      "derivationTrace": "Strategy: zeros in the middle still contribute their letters, so they cannot be skipped",
+      "inputExample": "{\"num\":909}",
+      "description": "A number with a zero between two nines, which must be spelled digit by digit.",
+      "testCriteria": "The solver should include the letters from the zero digit in the total.",
+      "patterns": [
+        "digit-spelling",
+        "letter-parity"
+      ]
+    },
+    {
+      "id": "req-single-digit",
+      "title": "A single digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: a one-digit number is spelled once, so the counts are exactly the letters of that word",
+      "inputExample": "{\"num\":7}",
+      "description": "The simplest non-zero number, a single digit with a known spelling.",
+      "testCriteria": "The solver should count the odd letters of that one word.",
+      "patterns": [
+        "digit-spelling",
+        "letter-parity"
+      ]
+    }
+  ]
+}

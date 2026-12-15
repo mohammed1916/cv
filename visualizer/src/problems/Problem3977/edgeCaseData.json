@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3977",
+  "number": "3977",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra over vertex and power left",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Source is target",
+    "Unreachable",
+    "Tie breaking",
+    "Zero cost"
+  ],
+  "cases": [
+    {
+      "id": "req-same",
+      "title": "Source is target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Source is target",
+      "derivationTrace": "Requirement: the source can also be the target",
+      "inputExample": "{\"cost\":[3],\"edges\":[],\"source\":0,\"target\":0,\"power\":1}",
+      "description": "The walk is already at the target with full power.",
+      "testCriteria": "Solver must return time zero with the remaining power.",
+      "patterns": [
+        "shortest-path",
+        "state-graph"
+      ]
+    },
+    {
+      "id": "req-unreachable",
+      "title": "No route to target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: the target may have no path",
+      "inputExample": "{\"cost\":[1,1],\"edges\":[],\"source\":0,\"target\":1,\"power\":5}",
+      "description": "No edge leads to the target.",
+      "testCriteria": "Solver must return the sentinel pair for no route.",
+      "patterns": [
+        "unreachable"
+      ]
+    },
+    {
+      "id": "main-tie",
+      "title": "Equal times, different power",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie breaking",
+      "derivationTrace": "Strategy: two routes can reach the target at the same time with different power left",
+      "inputExample": "{\"cost\":[1,0,0],\"edges\":[[0,2,4],[0,1,2],[1,2,2]],\"source\":0,\"target\":2,\"power\":3}",
+      "description": "Both routes arrive at the same time, and the tie is resolved by the power left.",
+      "testCriteria": "Check the returned time and power against the reference search.",
+      "patterns": [
+        "state-graph",
+        "dijkstra",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "req-zero-cost",
+      "title": "Zero departure cost",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero cost",
+      "derivationTrace": "Requirement: a vertex can have zero drain",
+      "inputExample": "{\"cost\":[0,0],\"edges\":[[0,1,1]],\"source\":0,\"target\":1,\"power\":1}",
+      "description": "Departing costs nothing, so power does not drop.",
+      "testCriteria": "Solver must keep full power on arrival.",
+      "patterns": [
+        "state-graph",
+        "zero-weight"
+      ]
+    }
+  ]
+}

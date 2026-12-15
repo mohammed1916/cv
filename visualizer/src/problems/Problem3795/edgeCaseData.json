@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3795",
+  "number": "3795",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with distinct sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeats",
+    "Unreachable",
+    "Single element"
+  ],
+  "cases": [
+    {
+      "id": "req-repeats",
+      "title": "Repeated values count once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: the sum uses distinct values, so a repeat must not add again",
+      "inputExample": "{\"nums\":[5,5,5,2],\"k\":7}",
+      "description": "A value that repeats inside the window must add to the sum only once.",
+      "testCriteria": "The window sum must not grow when a copy of an already-counted value enters.",
+      "patterns": [
+        "sliding-window",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "req-unreachable",
+      "title": "Target above every possible distinct sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: the answer is -1 when no subarray reaches k",
+      "inputExample": "{\"nums\":[1,1,2],\"k\":50}",
+      "description": "Even the whole array has a small distinct sum, so the target can never be met.",
+      "testCriteria": "The solver must return the no-answer value.",
+      "patterns": [
+        "sliding-window",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One element already meets the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the shortest answer can have length 1",
+      "inputExample": "{\"nums\":[3,9,1],\"k\":6}",
+      "description": "The largest value alone reaches the target, so the window should shrink to length one.",
+      "testCriteria": "The best length must be the smallest possible, found by shrinking the window.",
+      "patterns": [
+        "sliding-window",
+        "shrink-window"
+      ]
+    },
+    {
+      "id": "strat-shrink",
+      "title": "Shrink only while the sum stays large enough",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: after a valid window is found, the left end moves while the distinct sum remains at least k",
+      "inputExample": "{\"nums\":[2,3,2,4,1,6],\"k\":6}",
+      "description": "The window must keep moving the left end while the target is still met, and remove counts correctly when a duplicate leaves.",
+      "testCriteria": "The trace must show removal of a repeated value leaving the distinct sum unchanged until its last copy leaves.",
+      "patterns": [
+        "sliding-window",
+        "distinct-count"
+      ]
+    }
+  ]
+}

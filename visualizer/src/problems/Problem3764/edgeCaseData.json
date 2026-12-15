@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3764",
+  "number": "3764",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter users, order courses, count adjacent names",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Thresholds",
+    "Ties",
+    "Self pairs",
+    "User boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-exact-threshold",
+      "title": "Exactly five completions and a mean of exactly four",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Thresholds",
+      "derivationTrace": "Requirement: at least five completions and an average rating of at least four",
+      "inputExample": "{\"course_completions\":[{\"user_id\":1,\"course_id\":1,\"course_name\":\"A\",\"completion_date\":\"2024-01-01\",\"course_rating\":4},{\"user_id\":1,\"course_id\":2,\"course_name\":\"B\",\"completion_date\":\"2024-01-02\",\"course_rating\":4},{\"user_id\":1,\"course_id\":3,\"course_name\":\"C\",\"completion_date\":\"2024-01-03\",\"course_rating\":4},{\"user_id\":1,\"course_id\":4,\"course_name\":\"D\",\"completion_date\":\"2024-01-04\",\"course_rating\":4},{\"user_id\":1,\"course_id\":5,\"course_name\":\"E\",\"completion_date\":\"2024-01-05\",\"course_rating\":4}]}",
+      "description": "The boundary values are included: exactly five courses and a mean of exactly four should keep the user.",
+      "testCriteria": "The filter frame should keep the user, and the pair count should use the five courses in date order.",
+      "patterns": [
+        "having-threshold",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "req-four-courses",
+      "title": "Four completions are not enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Thresholds",
+      "derivationTrace": "Requirement: fewer than five completions removes the user",
+      "inputExample": "{\"course_completions\":[{\"user_id\":2,\"course_id\":1,\"course_name\":\"A\",\"completion_date\":\"2024-02-01\",\"course_rating\":5},{\"user_id\":2,\"course_id\":2,\"course_name\":\"B\",\"completion_date\":\"2024-02-02\",\"course_rating\":5},{\"user_id\":2,\"course_id\":3,\"course_name\":\"C\",\"completion_date\":\"2024-02-03\",\"course_rating\":5},{\"user_id\":2,\"course_id\":4,\"course_name\":\"D\",\"completion_date\":\"2024-02-04\",\"course_rating\":5}]}",
+      "description": "The ratings are high, but the count is one short, so the user must be dropped.",
+      "testCriteria": "The filter frame should mark the user as dropped and no pairs should be counted.",
+      "patterns": [
+        "having-threshold",
+        "filter-before-pairs"
+      ]
+    },
+    {
+      "id": "strat-same-date-order",
+      "title": "Two completions on the same date",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the solver orders by date with a comparator, so tied dates keep their input order",
+      "inputExample": "{\"course_completions\":[{\"user_id\":3,\"course_id\":1,\"course_name\":\"A\",\"completion_date\":\"2024-03-01\",\"course_rating\":4},{\"user_id\":3,\"course_id\":2,\"course_name\":\"B\",\"completion_date\":\"2024-03-01\",\"course_rating\":4},{\"user_id\":3,\"course_id\":3,\"course_name\":\"C\",\"completion_date\":\"2024-03-02\",\"course_rating\":4},{\"user_id\":3,\"course_id\":4,\"course_name\":\"D\",\"completion_date\":\"2024-03-03\",\"course_rating\":4},{\"user_id\":3,\"course_id\":5,\"course_name\":\"E\",\"completion_date\":\"2024-03-04\",\"course_rating\":4}]}",
+      "description": "The SQL reference leaves the order of tied dates unspecified, so the solver order is the only deterministic reference. The case documents that dependency.",
+      "testCriteria": "Compare the pair counts with algorithm.js and note the tie order in the trace.",
+      "patterns": [
+        "tie-ordering",
+        "window-pairs"
+      ]
+    },
+    {
+      "id": "strat-repeated-course-name",
+      "title": "The same course name back to back",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Self pairs",
+      "derivationTrace": "Strategy: pairs are counted on names, so two completions with one name form a self pair",
+      "inputExample": "{\"course_completions\":[{\"user_id\":4,\"course_id\":1,\"course_name\":\"A\",\"completion_date\":\"2024-04-01\",\"course_rating\":4},{\"user_id\":4,\"course_id\":2,\"course_name\":\"A\",\"completion_date\":\"2024-04-02\",\"course_rating\":4},{\"user_id\":4,\"course_id\":3,\"course_name\":\"B\",\"completion_date\":\"2024-04-03\",\"course_rating\":4},{\"user_id\":4,\"course_id\":4,\"course_name\":\"C\",\"completion_date\":\"2024-04-04\",\"course_rating\":4},{\"user_id\":4,\"course_id\":5,\"course_name\":\"D\",\"completion_date\":\"2024-04-05\",\"course_rating\":4}]}",
+      "description": "The name pair (A, A) is a valid adjacent pair in the reference query, and the count must not discard it.",
+      "testCriteria": "The pair table should include the self pair with its count.",
+      "patterns": [
+        "self-pair",
+        "window-pairs"
+      ]
+    },
+    {
+      "id": "req-pairs-stay-in-user",
+      "title": "Adjacent pairs never cross users",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "User boundary",
+      "derivationTrace": "Requirement: a pair must come from one user, so the window resets at each user change",
+      "inputExample": "{\"course_completions\":[{\"user_id\":5,\"course_id\":1,\"course_name\":\"X\",\"completion_date\":\"2024-05-01\",\"course_rating\":4},{\"user_id\":5,\"course_id\":2,\"course_name\":\"Y\",\"completion_date\":\"2024-05-02\",\"course_rating\":4},{\"user_id\":5,\"course_id\":3,\"course_name\":\"Z\",\"completion_date\":\"2024-05-03\",\"course_rating\":4},{\"user_id\":5,\"course_id\":4,\"course_name\":\"W\",\"completion_date\":\"2024-05-04\",\"course_rating\":4},{\"user_id\":5,\"course_id\":5,\"course_name\":\"V\",\"completion_date\":\"2024-05-05\",\"course_rating\":4},{\"user_id\":6,\"course_id\":6,\"course_name\":\"Q\",\"completion_date\":\"2024-05-01\",\"course_rating\":4}]}",
+      "description": "The last course of one user must not pair with the first course of another user.",
+      "testCriteria": "The pair counts should show no pair that spans the two users.",
+      "patterns": [
+        "partition-by-user",
+        "window-pairs"
+      ]
+    }
+  ]
+}

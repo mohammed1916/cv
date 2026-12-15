@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3971",
+  "number": "3971",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy largest current gain",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Decay to zero",
+    "Single index",
+    "Ties",
+    "Decay reorders"
+  ],
+  "cases": [
+    {
+      "id": "req-decay-zero",
+      "title": "Gains run out",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Decay to zero",
+      "derivationTrace": "Requirement: gains fall with use, so the budget may exceed the useful picks",
+      "inputExample": "{\"value\":[3],\"decay\":[1],\"m\":5}",
+      "description": "The gain falls 3, 2, 1, then stops at zero even though budget remains.",
+      "testCriteria": "Total must stop counting once the best gain is not positive.",
+      "patterns": [
+        "greedy-choice",
+        "stop-at-zero"
+      ]
+    },
+    {
+      "id": "req-single-index",
+      "title": "One index only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single index",
+      "derivationTrace": "Requirement: a single index is picked repeatedly until its gain is exhausted",
+      "inputExample": "{\"value\":[9],\"decay\":[9],\"m\":3}",
+      "description": "The gain is 9, then 0, so only one useful pick exists.",
+      "testCriteria": "Solver must not count the zero gain.",
+      "patterns": [
+        "greedy-choice",
+        "stop-at-zero"
+      ]
+    },
+    {
+      "id": "main-ties",
+      "title": "Equal gains",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the largest-gain choice needs a rule when two indices tie",
+      "inputExample": "{\"value\":[5,5],\"decay\":[2,1],\"m\":3}",
+      "description": "Both indices start at 5, so the choice order decides the later gains.",
+      "testCriteria": "Check the total against the reference greedy run.",
+      "patterns": [
+        "greedy-choice",
+        "heap-max"
+      ]
+    },
+    {
+      "id": "main-reorder",
+      "title": "Decay changes the best index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Decay reorders",
+      "derivationTrace": "Strategy: after one pick the other index can become the best",
+      "inputExample": "{\"value\":[4,9],\"decay\":[9,1],\"m\":2}",
+      "description": "The first pick drops the larger gain below the other index, so the second pick switches.",
+      "testCriteria": "Solver must switch indices on the second pick.",
+      "patterns": [
+        "greedy-choice",
+        "heap-max"
+      ]
+    }
+  ]
+}

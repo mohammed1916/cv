@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3261",
+  "number": "3261",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window per query",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single position",
+    "Zero allowance",
+    "Suffix of starts",
+    "Large allowance",
+    "Overlapping queries"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A query on one position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single position",
+      "derivationTrace": "Strategy: for each query, slide a window whose zero and one counts stay within k",
+      "inputExample": "{\"s\":\"10\",\"k\":0,\"queries\":[[1,1]]}",
+      "description": "Requirement: a query of length one tests the smallest window.",
+      "testCriteria": "The trace should show a single window and count it only if its symbol count is within k.",
+      "patterns": [
+        "sliding-window",
+        "query-window"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "No symbol allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero allowance",
+      "derivationTrace": "Strategy: for each query, slide a window whose zero and one counts stay within k",
+      "inputExample": "{\"s\":\"0110\",\"k\":0,\"queries\":[[0,3]]}",
+      "description": "Requirement: k equals 0, so every symbol in the window is a violation.",
+      "testCriteria": "The count for the query should be zero, and the trace should show the window shrinking.",
+      "patterns": [
+        "sliding-window",
+        "query-window"
+      ]
+    },
+    {
+      "id": "str-suffix",
+      "title": "Valid starts form a suffix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Suffix of starts",
+      "derivationTrace": "Strategy: for each query, slide a window whose zero and one counts stay within k",
+      "inputExample": "{\"s\":\"1100\",\"k\":1,\"queries\":[[0,3]]}",
+      "description": "Strategy: for a fixed end, the valid starts are the ones at or after a boundary, so the window only needs one edge.",
+      "testCriteria": "The trace should show the valid starts as a block at the end of the query range.",
+      "patterns": [
+        "sliding-window",
+        "query-window"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "k covers the whole query",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large allowance",
+      "derivationTrace": "Strategy: for each query, slide a window whose zero and one counts stay within k",
+      "inputExample": "{\"s\":\"0101\",\"k\":4,\"queries\":[[0,3]]}",
+      "description": "Requirement: k is at least the query length, so every substring of the range counts.",
+      "testCriteria": "Every end should count all starts from the query left edge.",
+      "patterns": [
+        "sliding-window",
+        "query-window"
+      ]
+    },
+    {
+      "id": "str-overlap",
+      "title": "Overlapping queries",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlapping queries",
+      "derivationTrace": "Strategy: for each query, slide a window whose zero and one counts stay within k",
+      "inputExample": "{\"s\":\"01101\",\"k\":1,\"queries\":[[0,4],[1,3],[2,2]]}",
+      "description": "Strategy: queries share positions, so the window must be rebuilt for each query rather than reused.",
+      "testCriteria": "Each query should show its own window start and end, even when ranges overlap.",
+      "patterns": [
+        "sliding-window",
+        "query-window"
+      ]
+    }
+  ]
+}

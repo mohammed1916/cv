@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1236",
+  "number": "1236",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first with hostname filter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Host Lookalike",
+    "Cycle",
+    "Dead End",
+    "Unreachable Host"
+  ],
+  "cases": [
+    {
+      "id": "req-lookalike",
+      "title": "A host that only starts with the same name",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Host Lookalike",
+      "derivationTrace": "Requirement: hostnames must match exactly, so a longer host name is a different host",
+      "inputExample": "{\"startUrl\":\"http://site-a.test/start\",\"edges\":{\"http://site-a.test/start\":[\"http://site-a.test.evil.test/x\",\"http://site-a.test/next\"],\"http://site-a.test/next\":[]}}",
+      "description": "The first link has the start host as a prefix, but it is another host.",
+      "testCriteria": "The answer is the start page and the next page, and not the lookalike link.",
+      "patterns": [
+        "bfs-frontier",
+        "host-filter"
+      ]
+    },
+    {
+      "id": "strat-cycle",
+      "title": "Links that loop back are crawled once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "The seen set stops the queue from re-adding a page it already holds",
+      "inputExample": "{\"startUrl\":\"http://c.test/a\",\"edges\":{\"http://c.test/a\":[\"http://c.test/b\"],\"http://c.test/b\":[\"http://c.test/a\",\"http://c.test/a\"]}}",
+      "description": "Two pages link to each other, with a duplicate link.",
+      "testCriteria": "Each page appears exactly once in the answer.",
+      "patterns": [
+        "bfs-frontier",
+        "seen-set"
+      ]
+    },
+    {
+      "id": "strat-dead",
+      "title": "A page with no links",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dead End",
+      "derivationTrace": "The crawl returns the start page alone when its queue empties at once",
+      "inputExample": "{\"startUrl\":\"http://d.test/\",\"edges\":{\"http://d.test/\":[]}}",
+      "description": "The start page has nothing to follow.",
+      "testCriteria": "The answer is the start page only.",
+      "patterns": [
+        "bfs-frontier"
+      ]
+    },
+    {
+      "id": "strat-other",
+      "title": "Other-host pages are not visited",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unreachable Host",
+      "derivationTrace": "Links to another host are skipped even when they are reachable from a same-host page",
+      "inputExample": "{\"startUrl\":\"http://e.test/\",\"edges\":{\"http://e.test/\":[\"http://f.test/\",\"http://e.test/p\"],\"http://e.test/p\":[\"http://f.test/q\"]}}",
+      "description": "A same-host page leads to an off-host page, which must not be followed.",
+      "testCriteria": "The answer is the two same-host pages.",
+      "patterns": [
+        "bfs-frontier",
+        "host-filter"
+      ]
+    }
+  ]
+}

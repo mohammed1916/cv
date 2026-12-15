@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3620",
+  "number": "3620",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the floor cost with topological DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Offline",
+    "Impossible",
+    "Zero Cost"
+  ],
+  "cases": [
+    {
+      "id": "req-budget",
+      "title": "Budget exactly met",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: a route whose total equals k is still within budget",
+      "inputExample": "{\"edges\":[[0,1,5],[1,3,5]],\"online\":[true,true,true,true],\"k\":10}",
+      "description": "The route total equals the budget, so the cheapest edge on it is still a valid answer.",
+      "testCriteria": "The answer is the cheapest edge on the only route, not -1.",
+      "patterns": [
+        "binary-search-answer",
+        "topological-dp"
+      ]
+    },
+    {
+      "id": "req-offline",
+      "title": "Offline node forces another route",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Offline",
+      "derivationTrace": "Requirement: any route through an offline node is excluded",
+      "inputExample": "{\"edges\":[[0,1,2],[1,3,9],[0,2,7],[2,3,1]],\"online\":[true,false,true,true],\"k\":8}",
+      "description": "The cheap route through the offline middle node is not allowed, so the other route must be used.",
+      "testCriteria": "The answer comes from the route that avoids the offline node.",
+      "patterns": [
+        "binary-search-answer",
+        "topological-dp"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "Every route exceeds the budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: when no route fits the budget the result is -1",
+      "inputExample": "{\"edges\":[[0,1,1],[1,2,1]],\"online\":[true,true,true],\"k\":1}",
+      "description": "The only route costs more than the budget, so the answer must be the sentinel value.",
+      "testCriteria": "The result is -1.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "main-zero",
+      "title": "Zero-cost edges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Cost",
+      "derivationTrace": "Strategy: zero-cost edges lower the total cost and can make a route feasible",
+      "inputExample": "{\"edges\":[[0,1,0],[1,2,0],[0,2,4]],\"online\":[true,true,true],\"k\":0}",
+      "description": "The direct edge is too expensive, so only the zero-cost route survives the budget.",
+      "testCriteria": "The answer is zero because the chosen route uses only zero-cost edges.",
+      "patterns": [
+        "binary-search-answer",
+        "topological-dp"
+      ]
+    }
+  ]
+}

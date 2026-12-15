@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1995",
+  "number": "1995",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Nested pair counting per target index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Enumeration",
+    "Index Order",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "Smallest allowed length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Enumeration",
+      "derivationTrace": "Requirement: four values are the minimum, so the only candidate is one triple and one target",
+      "inputExample": "[1,1,1,3]",
+      "description": "Exactly four positions exist, so a single quadruplet is possible.",
+      "testCriteria": "The count reflects the one valid index set.",
+      "patterns": [
+        "index-quadruplet"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No triple sums to a target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Enumeration",
+      "derivationTrace": "Requirement: when no triple matches any later target the count is zero",
+      "inputExample": "[5,5,5,5]",
+      "description": "Every triple sums to 15 and every target is 5, so nothing matches.",
+      "testCriteria": "The result is zero and no pair is reported.",
+      "patterns": [
+        "index-quadruplet",
+        "counting"
+      ]
+    },
+    {
+      "id": "main-index-order",
+      "title": "Target must come after the triple",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Index Order",
+      "derivationTrace": "Strategy: the target index must be greater than the last index of the triple",
+      "inputExample": "[4,1,2,3,6]",
+      "description": "Some values could match a sum if the order were ignored, so the index order is the real check.",
+      "testCriteria": "Only triples fully before the target count.",
+      "patterns": [
+        "index-order",
+        "nested-loop-counting"
+      ]
+    },
+    {
+      "id": "req-repeated-values",
+      "title": "Many equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: equal values at different indices are separate quadruplets",
+      "inputExample": "[2,2,2,2,2,6]",
+      "description": "Repeated values give several index choices for the same numeric pattern.",
+      "testCriteria": "Each distinct index set is counted, not each distinct value.",
+      "patterns": [
+        "index-quadruplet",
+        "duplicates-count"
+      ]
+    }
+  ]
+}

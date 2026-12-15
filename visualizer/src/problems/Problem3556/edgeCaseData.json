@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3556",
+  "number": "3556",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Distinct substring values with prime test",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leading zeros",
+    "No primes",
+    "Duplicates",
+    "Top three"
+  ],
+  "cases": [
+    {
+      "id": "req-zeros",
+      "title": "Leading zeros drop out of values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading zeros",
+      "derivationTrace": "Requirement: substrings may start with zero",
+      "inputExample": "{\"s\":\"0070\"}",
+      "description": "Substrings like 07 read as 7, so the same prime can arise from several places.",
+      "testCriteria": "Each prime is counted once after leading zeros are removed.",
+      "patterns": [
+        "leading-zeros",
+        "distinct-values"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No prime substring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No primes",
+      "derivationTrace": "Requirement: the answer can be zero",
+      "inputExample": "{\"s\":\"1000\"}",
+      "description": "Every substring reads as a composite number or zero.",
+      "testCriteria": "The sum is zero.",
+      "patterns": [
+        "empty-result",
+        "prime-test"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Repeated digits repeat a prime",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: a prime may appear at many positions",
+      "inputExample": "{\"s\":\"2222\"}",
+      "description": "The digit 2 appears four times, but the prime 2 is kept once.",
+      "testCriteria": "The repeated value is counted only once.",
+      "patterns": [
+        "distinct-values"
+      ]
+    },
+    {
+      "id": "str-top",
+      "title": "Fewer than three primes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Top three",
+      "derivationTrace": "Strategy: sort distinct primes and keep at most three",
+      "inputExample": "{\"s\":\"23\"}",
+      "description": "Three primes exist, so all of them are summed; the composite two-digit value is ignored.",
+      "testCriteria": "The sum includes exactly the largest distinct primes available.",
+      "patterns": [
+        "top-k-distinct",
+        "prime-test"
+      ]
+    }
+  ]
+}

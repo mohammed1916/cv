@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3434",
+  "number": "3434",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Kadane over each target value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No target value",
+    "Single element",
+    "Kadane run",
+    "Tied values"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "Target value never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No target value",
+      "derivationTrace": "Requirement: k may not appear in nums, so the count starts at zero",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":9}",
+      "description": "Nothing equals k at the start. Any gain must come from making other values equal to k.",
+      "testCriteria": "The visual must show the base count of zero and the best block chosen from the other values.",
+      "patterns": [
+        "frequency-target",
+        "block-gain"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One element that is already k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: with one element there is no other value to change to",
+      "inputExample": "{\"nums\":[9],\"k\":9}",
+      "description": "The only element already equals k. No other value exists, so no block can add anything.",
+      "testCriteria": "The visual must show a count of one and no candidate value to change to.",
+      "patterns": [
+        "frequency-target",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-kadane-block",
+      "title": "Best block of changes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Kadane run",
+      "derivationTrace": "Strategy: for each candidate value, the gain of a block is a maximum subarray over +1, -1 and 0 steps",
+      "inputExample": "{\"nums\":[4,4,9,9,9,4,1],\"k\":9}",
+      "description": "Turning values to 9 is only worthwhile in a stretch where the gains outweigh the losses. A running best captures the best stretch.",
+      "testCriteria": "The visual must show the running block sum and where the best block starts and ends.",
+      "patterns": [
+        "kadane-block",
+        "value-sweep"
+      ]
+    },
+    {
+      "id": "strat-tie-values",
+      "title": "Several values give the same count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tied values",
+      "derivationTrace": "Strategy: each candidate value is tried separately and the best across them is kept",
+      "inputExample": "{\"nums\":[2,2,5,5,1,5],\"k\":5}",
+      "description": "Several candidate values may give the same gain. The visual must show every candidate and keep the best.",
+      "testCriteria": "The visual must show a candidate value being swept and the best total updated when a later candidate ties or beats it.",
+      "patterns": [
+        "value-sweep",
+        "kadane-block"
+      ]
+    }
+  ]
+}

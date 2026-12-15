@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1748",
+  "number": "1748",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count frequencies before summing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Counting",
+    "Hash Table"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single entry is unique",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counting",
+      "derivationTrace": "Requirement: one value appears once and contributes itself",
+      "inputExample": "[7]",
+      "description": "The only value occurs exactly once.",
+      "testCriteria": "The total must equal that single value.",
+      "patterns": "frequency-count"
+    },
+    {
+      "id": "req-repeat",
+      "title": "Every repeated value contributes nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counting",
+      "derivationTrace": "Requirement: values appearing twice or more are excluded",
+      "inputExample": "[1,1,2,2]",
+      "description": "Every value repeats so no value qualifies.",
+      "testCriteria": "The total must be zero.",
+      "patterns": "frequency-count"
+    },
+    {
+      "id": "strat-late-repeat",
+      "title": "Early uniqueness can be undone",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Counting",
+      "derivationTrace": "Strategy: final frequencies decide the sum, not the first look",
+      "inputExample": "[5,3,5]",
+      "description": "The value 3 is unique, but 5 appears twice; the visual must not add 5 at its first appearance.",
+      "testCriteria": "The sum must reflect final counts only.",
+      "patterns": "frequency-count"
+    }
+  ]
+}

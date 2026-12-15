@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1207",
+  "number": "1207",
+  "approaches": [
+    { "id": "main", "name": "Count map and set", "isMain": true }
+  ],
+  "tags": ["Single Value", "Repeated Count", "Negative Values", "Unique Counts"],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "A single value trivially has a unique count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: with one distinct value there is only one count, so no clash can occur",
+      "inputExample": "{\"arr\":[4]}",
+      "description": "One value appears once. The set of counts has one entry and matches the map size.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["count-map", "single-element-base"]
+    },
+    {
+      "id": "req-repeated-count",
+      "title": "Two values that share a count fail",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Count",
+      "derivationTrace": "Requirement: if two distinct values have the same occurrence count, the answer is false",
+      "inputExample": "{\"arr\":[1,1,2,2]}",
+      "description": "Both values occur twice, so the counts collide.",
+      "testCriteria": "The answer is false, and the trace shows the second value claiming an already used count.",
+      "patterns": ["count-map", "set-collision"]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative and zero values are counted like any other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Values",
+      "derivationTrace": "Requirement: the values themselves are arbitrary integers, so negative keys must count the same way as positive ones",
+      "inputExample": "{\"arr\":[-3,-3,0,5,5,5]}",
+      "description": "The counts are 2, 1 and 3 for the three distinct values, all different.",
+      "testCriteria": "The answer is true. Keys must not be treated as indices.",
+      "patterns": ["count-map", "negative-keys"]
+    },
+    {
+      "id": "strat-distinct-counts",
+      "title": "Three different counts pass",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unique Counts",
+      "derivationTrace": "Strategy: the set of counts must be the same size as the map of values, which holds only when every count is distinct",
+      "inputExample": "{\"arr\":[0,0,0,1,1,2]}",
+      "description": "Counts 3, 2 and 1 are all different, so the set and the map sizes agree.",
+      "testCriteria": "The answer is true, and the trace shows the set size equal to the number of distinct values.",
+      "patterns": ["count-map", "set-size-check"]
+    }
+  ]
+}

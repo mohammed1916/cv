@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3033",
+  "number": "3033",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Column maximum then fill the gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Column Maximum",
+    "Mixed Gaps",
+    "Single Column",
+    "Zero Value"
+  ],
+  "cases": [
+    {
+      "id": "str-column-max",
+      "title": "Each column supplies its own replacement",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Column Maximum",
+      "derivationTrace": "Strategy: compute every column maximum before replacing any -1",
+      "inputExample": "{\"matrix\":[[-1,7],[3,-1]]}",
+      "description": "Column zero replaces with its only real value, column one with its own.",
+      "testCriteria": "The solver must replace each -1 with the maximum of its own column.",
+      "patterns": [
+        "column-scan",
+        "two-phase"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Gaps spread across rows and columns",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Gaps",
+      "derivationTrace": "Strategy: replaced values are not used as maxima because the maxima are computed first",
+      "inputExample": "{\"matrix\":[[1,-1],[-1,9],[4,-1]]}",
+      "description": "Several gaps share columns, so the maxima must come from the original real values.",
+      "testCriteria": "The solver must fill every gap with the column maximum from the original values.",
+      "patterns": [
+        "column-scan",
+        "two-phase"
+      ]
+    },
+    {
+      "id": "req-single-column",
+      "title": "A column with one real value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Column",
+      "derivationTrace": "Requirement: each column has at least one non -1 value, so a single real value can fill the column",
+      "inputExample": "{\"matrix\":[[-1],[-1],[6]]}",
+      "description": "The only real value in the column becomes the fill for every gap.",
+      "testCriteria": "The solver must fill all gaps in the column with that value.",
+      "patterns": [
+        "column-scan",
+        "boundary-single"
+      ]
+    },
+    {
+      "id": "req-zero-value",
+      "title": "Zero is a real maximum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Value",
+      "derivationTrace": "Requirement: zero is allowed, so it must not be confused with the missing marker",
+      "inputExample": "{\"matrix\":[[0,-1],[0,50]]}",
+      "description": "Column zero has real values zero and zero, so its maximum is zero.",
+      "testCriteria": "The solver must treat zero as a real value, not as a gap.",
+      "patterns": [
+        "column-scan",
+        "sentinel-check"
+      ]
+    }
+  ]
+}

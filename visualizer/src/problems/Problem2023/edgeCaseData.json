@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2023",
+  "number": "2023",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash counts of prefixes and suffixes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeated Values",
+    "Leading Zeros",
+    "Pair Order"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "No pair matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Values",
+      "derivationTrace": "Requirement: the target may not be formed by any two strings",
+      "inputExample": "{\"nums\":[\"1\",\"2\"],\"target\":\"99\"}",
+      "description": "No concatenation of two entries produces the target.",
+      "testCriteria": "The count must be zero.",
+      "patterns": [
+        "hash-count",
+        "no-match"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Leading zeros are part of the string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading Zeros",
+      "derivationTrace": "Requirement: digit strings may start with zero, and that zero still counts",
+      "inputExample": "{\"nums\":[\"0\",\"01\",\"1\"],\"target\":\"001\"}",
+      "description": "Some strings begin with zeros, so their exact text must be matched.",
+      "testCriteria": "Leading zeros must be kept when the concatenation is compared with the target.",
+      "patterns": [
+        "hash-count",
+        "string-prefix"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Pair order and distinct positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair Order",
+      "derivationTrace": "Strategy: the two strings must come from different positions, and the order matters",
+      "inputExample": "{\"nums\":[\"77\",\"7\",\"777\"],\"target\":\"777\"}",
+      "description": "The same digit strings can form the target in two orders, but a string cannot pair with itself.",
+      "testCriteria": "Each ordered pair of distinct positions must be counted separately.",
+      "patterns": [
+        "hash-count",
+        "ordered-pairs"
+      ]
+    }
+  ]
+}

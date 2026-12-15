@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1842",
+  "number": "1842",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Next permutation of the first half",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "No Successor",
+    "Repeated Digits",
+    "Odd Length",
+    "Even Length"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "Single digit has no larger palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: length can be 1, so the half is empty",
+      "inputExample": "\"7\"",
+      "description": "With one digit there is no half to permute, so no larger palindrome exists.",
+      "testCriteria": "The result is an empty string.",
+      "patterns": [
+        "boundary-length-one",
+        "no-successor"
+      ]
+    },
+    {
+      "id": "req-no-successor",
+      "title": "First half already largest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Successor",
+      "derivationTrace": "Requirement: the half can already be in descending order",
+      "inputExample": "\"9009\"",
+      "description": "The half 90 is the largest arrangement of its digits, so the search finds nothing.",
+      "testCriteria": "The result is an empty string and the trace reports that no suffix can be increased.",
+      "patterns": [
+        "no-successor",
+        "next-permutation"
+      ]
+    },
+    {
+      "id": "main-repeated",
+      "title": "Repeated digits in the half",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Digits",
+      "derivationTrace": "Strategy: the next permutation must treat equal digits as one choice",
+      "inputExample": "\"11333311\"",
+      "description": "The half 1133 has repeated digits, so the swap uses the first larger digit and the reversed tail keeps the multiset.",
+      "testCriteria": "The trace shows a valid palindrome with the same digit counts as the input.",
+      "patterns": [
+        "next-permutation",
+        "mirror-half"
+      ]
+    },
+    {
+      "id": "main-odd",
+      "title": "Middle digit stays fixed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Length",
+      "derivationTrace": "Strategy: for odd length, the middle digit is copied unchanged and only the half changes",
+      "inputExample": "\"12321\"",
+      "description": "The middle 3 stays in place while the half 12 becomes 21 and is mirrored.",
+      "testCriteria": "The result keeps the middle digit and mirrors the new half around it.",
+      "patterns": [
+        "mirror-half",
+        "odd-middle"
+      ]
+    },
+    {
+      "id": "main-even",
+      "title": "Swap and reverse the tail",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even Length",
+      "derivationTrace": "Strategy: after the swap, the tail of the half is reversed to get the smallest next arrangement",
+      "inputExample": "\"4554\"",
+      "description": "The half 45 is advanced by its next permutation and then mirrored into the full palindrome.",
+      "testCriteria": "The trace shows the half change and the mirrored result with the same digits.",
+      "patterns": [
+        "next-permutation",
+        "mirror-half"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3533",
+  "number": "3533",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Smallest-first search with memo",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single number",
+    "Order",
+    "Dead end",
+    "Digit count"
+  ],
+  "cases": [
+    {
+      "id": "req-single-number",
+      "title": "Single number divisible by k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single number",
+      "derivationTrace": "Requirement: one number can be the whole answer",
+      "inputExample": "{\"nums\":[7],\"k\":7}",
+      "description": "The only concatenation is the number itself.",
+      "testCriteria": "The answer is the one-number order when the number is divisible.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-order-matters",
+      "title": "Two orders both divisible",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Both concatenations work, so the smallest order must win",
+      "inputExample": "{\"nums\":[2,1],\"k\":3}",
+      "description": "12 and 21 are both multiples of 3, so the search must prefer the smaller first choice.",
+      "testCriteria": "The answer begins with the smaller number.",
+      "patterns": [
+        "smallest-first-search",
+        "memo-dead-state"
+      ]
+    },
+    {
+      "id": "strat-no-solution",
+      "title": "No order works",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dead end",
+      "derivationTrace": "Every order fails, so the search must return empty",
+      "inputExample": "{\"nums\":[1,2],\"k\":5}",
+      "description": "The two concatenations leave remainders 2 and 1, so no order works.",
+      "testCriteria": "The answer is empty.",
+      "patterns": [
+        "memo-dead-state"
+      ]
+    },
+    {
+      "id": "req-digit-sums",
+      "title": "Digit-sum shortcut",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digit count",
+      "derivationTrace": "Requirement: numbers of different lengths still follow the same remainder rule",
+      "inputExample": "{\"nums\":[100,1,10],\"k\":3}",
+      "description": "The total digit sum is a multiple of 3, so every order is divisible.",
+      "testCriteria": "The search still finds the smallest valid order.",
+      "patterns": [
+        "remainder-state"
+      ]
+    }
+  ]
+}

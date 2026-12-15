@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2297",
+  "number": "2297",
+  "approaches": [
+    { "id": "main", "name": "Two monotonic stacks over jumps", "isMain": true }
+  ],
+  "tags": ["Two indices", "Equal values", "Tie-breaking", "Cheapest source"],
+  "cases": [
+    {
+      "id": "req-two-indices",
+      "title": "The shortest legal array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two indices",
+      "derivationTrace": "Requirement: the arrays hold at least two entries, so the only possible jump is from index 0 to index 1",
+      "inputExample": "{\"nums\":[2,5],\"costs\":[4,1]}",
+      "description": "With two indices there is at most one jump, so the stacks have a single candidate source.",
+      "testCriteria": "The trace shows one candidate for the last index and the cost is read from the single source.",
+      "patterns": ["monotonic-stack", "dp-over-indices"]
+    },
+    {
+      "id": "req-equal-pair",
+      "title": "Equal values in a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: values can repeat, and a jump condition built on strict comparison excludes equal neighbours",
+      "inputExample": "{\"nums\":[2,2],\"costs\":[5,1]}",
+      "description": "Two equal values may or may not allow a jump depending on whether the rule uses strict comparison.",
+      "testCriteria": "The trace shows whether the pair was accepted, and the solver's comparison matches the strictness stated in the statement it was built from.",
+      "patterns": ["monotonic-stack", "strict-vs-weak-comparison"]
+    },
+    {
+      "id": "strat-cheapest",
+      "title": "A cheap source hidden behind an expensive one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cheapest source",
+      "derivationTrace": "Strategy: each index takes the minimum over legal sources from both stacks, so a cheap source deeper in the stack must still be reached",
+      "inputExample": "{\"nums\":[1,4,2,6,3],\"costs\":[1,9,2,5,7]}",
+      "description": "The cheapest legal predecessor for the later indices is not always the nearest one on the stack.",
+      "testCriteria": "The trace shows the minimum being taken over the stack entries, not only the top entry.",
+      "patterns": ["monotonic-stack", "min-over-stack"]
+    },
+    {
+      "id": "strat-rise-and-fall",
+      "title": "A path that alternates up and down",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie-breaking",
+      "derivationTrace": "Strategy: the rising stack and falling stack are separate, so an alternating sequence must use both",
+      "inputExample": "{\"nums\":[5,1,6,2,7,3],\"costs\":[2,4,1,3,6,2]}",
+      "description": "Each step changes direction, so a solver that tracks only one kind of jump misses the cheapest route.",
+      "testCriteria": "The trace shows jumps coming from both stacks at different indices.",
+      "patterns": ["monotonic-stack", "two-stacks-alternation"]
+    }
+  ]
+}

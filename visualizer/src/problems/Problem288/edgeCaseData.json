@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem288",
+  "number": "288",
+  "approaches": [
+    { "id": "main", "name": "Index by abbreviation", "isMain": true }
+  ],
+  "tags": ["Short words", "Query in dictionary", "Collision", "Empty dictionary", "Query matches only itself"],
+  "cases": [
+    {
+      "id": "req-short-words",
+      "title": "Words of length two or less",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short words",
+      "derivationTrace": "Requirement: a word of length at most two is its own abbreviation",
+      "inputExample": "[[\"at\",\"be\"],[\"at\",\"bz\"]]",
+      "description": "Short words are not shortened, so two different short words can never share an abbreviation.",
+      "testCriteria": "The query at must be unique because only at itself is in the dictionary with that abbreviation; bz must be unique because no dictionary word has it.",
+      "patterns": ["bucket-index-by-key"]
+    },
+    {
+      "id": "req-query-in-dictionary",
+      "title": "The query already appears in the dictionary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Query in dictionary",
+      "derivationTrace": "Requirement: a query equal to a dictionary word is unique when no other word shares its abbreviation",
+      "inputExample": "[[\"hello\"],[\"hello\",\"hxllo\"]]",
+      "description": "The word is in the dictionary, but a different spelling with the same abbreviation must not make it non-unique.",
+      "testCriteria": "hello must be unique, and hxllo must also be unique because its abbreviation bucket holds only hello, which is a different word.",
+      "patterns": ["bucket-index-by-key"]
+    },
+    {
+      "id": "str-collision",
+      "title": "Two different words share an abbreviation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Collision",
+      "derivationTrace": "Strategy: each bucket is checked for any word other than the query, so a collision makes the query non-unique",
+      "inputExample": "[[\"time\",\"tile\"],[\"tame\",\"time\"]]",
+      "description": "Both dictionary words abbreviate to t2e, so every query in that bucket has a conflict.",
+      "testCriteria": "tame must be non-unique because the bucket holds time and tile; time must be non-unique because tile shares the bucket.",
+      "patterns": ["bucket-index-by-key", "collision-check"]
+    },
+    {
+      "id": "req-empty-dictionary",
+      "title": "No dictionary words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty dictionary",
+      "derivationTrace": "Requirement: the dictionary can be empty, so every abbreviation bucket is empty",
+      "inputExample": "[[],[\"cake\"]]",
+      "description": "With no dictionary words, every query is unique by definition.",
+      "testCriteria": "The query cake must be unique.",
+      "patterns": ["bucket-index-by-key"]
+    },
+    {
+      "id": "str-query-matches-only-itself",
+      "title": "A query shares a bucket only with itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Query matches only itself",
+      "derivationTrace": "Strategy: a query is unique when every word in its bucket equals the query",
+      "inputExample": "[[\"cart\"],[\"cart\",\"cort\"]]",
+      "description": "cart is the only dictionary word in its bucket, but cort shares that bucket with cart and so is not unique.",
+      "testCriteria": "cart must be unique, and cort must not be unique.",
+      "patterns": ["bucket-index-by-key", "collision-check"]
+    }
+  ]
+}

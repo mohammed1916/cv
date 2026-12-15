@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem917",
+  "number": "917",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers that skip symbols",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No letters",
+    "Boundary letters",
+    "Mixed symbols"
+  ],
+  "cases": [
+    {
+      "id": "req-no-letters",
+      "title": "No letters present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No letters",
+      "derivationTrace": "Requirement: a string of only symbols must be returned unchanged",
+      "inputExample": "{\"s\":\"!?!\"}",
+      "description": "Both pointers skip every character and no swap occurs.",
+      "testCriteria": "The visual must show no swaps and the same string.",
+      "patterns": [
+        "two-pointers",
+        "skip-symbols"
+      ]
+    },
+    {
+      "id": "req-only-letters",
+      "title": "Only letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary letters",
+      "derivationTrace": "Requirement: with no symbols the plain two-pointer reversal applies",
+      "inputExample": "{\"s\":\"abcd\"}",
+      "description": "Every position is a letter, so pointers meet in the middle.",
+      "testCriteria": "The visual must show the letters reversed.",
+      "patterns": [
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "str-boundary-letters",
+      "title": "Letters only at the ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary letters",
+      "derivationTrace": "Strategy: pointers must pass symbols inside the string before swapping the outer letters",
+      "inputExample": "{\"s\":\"a-!-b\"}",
+      "description": "Letters sit at both boundaries with symbols between them.",
+      "testCriteria": "The visual must swap the two letters and keep the symbols in place.",
+      "patterns": [
+        "two-pointers",
+        "skip-symbols"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Mixed symbols among letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed symbols",
+      "derivationTrace": "Strategy: each pointer advances independently when it lands on a symbol",
+      "inputExample": "{\"s\":\"x9-yz\"}",
+      "description": "Symbols can sit between letters at either pointer.",
+      "testCriteria": "The visual must keep every symbol at its index and reverse only the letters.",
+      "patterns": [
+        "two-pointers",
+        "skip-symbols"
+      ]
+    }
+  ]
+}

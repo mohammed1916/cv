@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1025",
+  "number": "1025",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Win table from smallest",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum",
+    "Smallest Winning",
+    "Odd Losing",
+    "Upper Limit"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Start at one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: from one there is no proper divisor to remove, so the first player cannot move",
+      "inputExample": "{\"n\":1}",
+      "description": "With no legal move, the first player loses.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "game-state-table",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "Smallest winning number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest Winning",
+      "derivationTrace": "Requirement: two can remove one and leave a losing one for the opponent",
+      "inputExample": "{\"n\":2}",
+      "description": "Removing one from two leaves one, which is losing for the next player.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "game-state-table",
+        "winning-move"
+      ]
+    },
+    {
+      "id": "req-odd",
+      "title": "Odd number loses",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd Losing",
+      "derivationTrace": "Requirement: every proper divisor of an odd number is odd, so the parity of the result is forced",
+      "inputExample": "{\"n\":7}",
+      "description": "Every odd move leaves an even number, which is winning for the opponent.",
+      "testCriteria": "The table must mark seven as losing.",
+      "patterns": [
+        "game-state-table",
+        "parity-pattern"
+      ]
+    },
+    {
+      "id": "str-limit",
+      "title": "Largest visualizer value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Upper Limit",
+      "derivationTrace": "Strategy: the table is filled for every value up to n, so the largest value shows the full table",
+      "inputExample": "{\"n\":60}",
+      "description": "The table for sixty must mark each value in order, with each move checked against earlier entries.",
+      "testCriteria": "The visual must show every table entry and the final answer.",
+      "patterns": [
+        "game-state-table",
+        "full-table"
+      ]
+    }
+  ]
+}

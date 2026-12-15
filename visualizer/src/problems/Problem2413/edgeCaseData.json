@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2413",
+  "number": "2413",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Use n when even, otherwise double it",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Odd",
+    "Even",
+    "Minimum",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest-input",
+      "title": "The smallest odd input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd",
+      "derivationTrace": "Requirement: n can be 1, the smallest value, which is odd and must be doubled",
+      "inputExample": "{\"n\":1}",
+      "description": "The smallest legal odd value needs exactly one doubling.",
+      "testCriteria": "The answer must be the first even multiple, which is two.",
+      "patterns": [
+        "parity-check",
+        "smallest-multiple"
+      ]
+    },
+    {
+      "id": "str-even-input",
+      "title": "An even input is its own answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even",
+      "derivationTrace": "Strategy: n itself is divisible by two when it is even, so no step is needed",
+      "inputExample": "{\"n\":8}",
+      "description": "The loop must not run when the input is already even.",
+      "testCriteria": "The solver must return n unchanged.",
+      "patterns": [
+        "parity-check",
+        "smallest-multiple"
+      ]
+    },
+    {
+      "id": "req-upper-bound",
+      "title": "The largest allowed input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n goes up to 150, so the result must still be read as an ordinary integer",
+      "inputExample": "{\"n\":150}",
+      "description": "The top of the range is even, so the answer should be n itself.",
+      "testCriteria": "The solver must handle the upper bound without special casing.",
+      "patterns": [
+        "parity-check",
+        "bounds"
+      ]
+    },
+    {
+      "id": "str-odd-multiple-steps",
+      "title": "An odd input whose multiples alternate parity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd",
+      "derivationTrace": "Strategy: odd n times an odd multiplier stays odd, so the loop adds n until the sum turns even",
+      "inputExample": "{\"n\":7}",
+      "description": "Each added n keeps the parity, so the solver must step more than once.",
+      "testCriteria": "The solver must return the first even multiple and not just double the input in a fixed way.",
+      "patterns": [
+        "parity-check",
+        "stepping-multiples"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3846",
+  "number": "3846",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row and column coordinates with Manhattan steps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Letter",
+    "Same Key",
+    "Row Change",
+    "Full Row"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single letter string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: a one-letter string starts on a and moves once",
+      "inputExample": "{\"s\":\"a\"}",
+      "description": "Starting on a and typing a costs nothing.",
+      "testCriteria": "The distance is zero.",
+      "patterns": [
+        "coordinate-distance",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-same",
+      "title": "Repeated key",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Key",
+      "derivationTrace": "Requirement: consecutive equal letters need no movement",
+      "inputExample": "{\"s\":\"aaa\"}",
+      "description": "Staying on one key adds zero distance at each step.",
+      "testCriteria": "The total distance is zero.",
+      "patterns": [
+        "coordinate-distance"
+      ]
+    },
+    {
+      "id": "main-row",
+      "title": "Moving between keyboard rows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Row Change",
+      "derivationTrace": "Strategy: row and column differences both add to the distance",
+      "inputExample": "{\"s\":\"qz\"}",
+      "description": "Moving to the top row and then the bottom row changes both coordinates.",
+      "testCriteria": "The sum of the vertical and horizontal steps is counted.",
+      "patterns": [
+        "coordinate-distance",
+        "manhattan-steps"
+      ]
+    },
+    {
+      "id": "main-full",
+      "title": "Walking along one full row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Row",
+      "derivationTrace": "Strategy: walking across a row adds one step per neighbouring key",
+      "inputExample": "{\"s\":\"qwerty\"}",
+      "description": "Each new key is next to the previous one on the top row.",
+      "testCriteria": "The total equals the number of column steps walked.",
+      "patterns": [
+        "coordinate-distance",
+        "manhattan-steps"
+      ]
+    }
+  ]
+}

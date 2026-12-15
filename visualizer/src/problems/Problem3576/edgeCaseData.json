@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3576",
+  "number": "3576",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Can the array become all equal in at most k moves",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already equal",
+    "Last entry check",
+    "Move limit",
+    "Single entry"
+  ],
+  "cases": [
+    {
+      "id": "req-already-equal",
+      "title": "Already uniform array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already equal",
+      "derivationTrace": "Requirement: when every entry is already 1, zero moves are needed for that target",
+      "inputExample": "{\"nums\":[1,1,1],\"k\":1}",
+      "description": "The array starts uniform, so no move is needed for the matching target.",
+      "testCriteria": "The solver should report success without spending any move.",
+      "patterns": [
+        "target-two-choices",
+        "greedy-left-scan"
+      ]
+    },
+    {
+      "id": "strategy-last-entry",
+      "title": "Last entry blocks the greedy pass",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last entry check",
+      "derivationTrace": "Strategy: the left scan settles every entry except the last, so the final value must be checked after the pass",
+      "inputExample": "{\"nums\":[1,-1,1],\"k\":1}",
+      "description": "A pattern where the left-to-right pass can finish with a mismatched last entry.",
+      "testCriteria": "The solver should reject the target if the last entry does not match after the scan.",
+      "patterns": [
+        "greedy-left-scan",
+        "pair-flip"
+      ]
+    },
+    {
+      "id": "strategy-move-limit",
+      "title": "Move count close to the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Move limit",
+      "derivationTrace": "Strategy: each forced flip spends one move, so the count must be compared with k at the end",
+      "inputExample": "{\"nums\":[1,-1,-1,1,-1],\"k\":2}",
+      "description": "The needed flips are close to the limit, so the comparison must be exact.",
+      "testCriteria": "The solver should count only the moves it actually performs for each target.",
+      "patterns": [
+        "greedy-left-scan",
+        "move-budget"
+      ]
+    },
+    {
+      "id": "req-single-entry",
+      "title": "One entry",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single entry",
+      "derivationTrace": "Requirement: a single entry is always equal to itself, so the scan has no pairs to flip",
+      "inputExample": "{\"nums\":[-1],\"k\":1}",
+      "description": "The shortest array, where no pair operation is possible.",
+      "testCriteria": "The solver should report that the array is already uniform.",
+      "patterns": [
+        "target-two-choices",
+        "boundary-check"
+      ]
+    }
+  ]
+}

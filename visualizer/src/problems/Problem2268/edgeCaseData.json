@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2268",
+  "number": "2268",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Frequency sort with slot costs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Single letter",
+    "Full slots"
+  ],
+  "cases": [
+    {
+      "id": "req-one-letter",
+      "title": "One repeated letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a word with one distinct letter pays the first slot cost for each press",
+      "inputExample": "aaaa",
+      "description": "All presses go to one slot, which is the cheapest case.",
+      "testCriteria": "The visual should show a single slot used for every press.",
+      "patterns": [
+        "frequency-sort"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal frequencies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: letters with the same count can take any order, and the total is the same",
+      "inputExample": "abcabc",
+      "description": "Ties test that the total does not depend on which tied letter gets the cheaper slot.",
+      "testCriteria": "The visual should show tied letters given slots without changing the total.",
+      "patterns": [
+        "frequency-sort",
+        "tie-independence"
+      ]
+    },
+    {
+      "id": "req-full-slots",
+      "title": "More letters than the cheap slots",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full slots",
+      "derivationTrace": "Requirement: after nine letters, the next letters move to the second press cost",
+      "inputExample": "abcdefghijklmnopqrstuvwxyz",
+      "description": "All 26 letters need slots beyond the first nine, which tests the press-count step.",
+      "testCriteria": "The visual should show the cost increase after the ninth slot.",
+      "patterns": [
+        "slot-cost",
+        "frequency-sort"
+      ]
+    },
+    {
+      "id": "strat-rank-counts",
+      "title": "Rank counts descending",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: count each letter, sort the counts from high to low, and assign each rank a press cost",
+      "inputExample": "aabbbcccc",
+      "description": "Several different counts test that the rank order decides the cost.",
+      "testCriteria": "The visual should show the ranked counts and each count multiplied by its press cost.",
+      "patterns": [
+        "frequency-sort",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

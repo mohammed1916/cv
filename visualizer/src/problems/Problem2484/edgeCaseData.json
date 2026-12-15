@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2484",
+  "number": "2484",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Middle-digit pair counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum length",
+    "Repeats",
+    "Side pairs",
+    "Zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Minimum length string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: s can be five digits",
+      "inputExample": "\"12345\"",
+      "description": "A five-digit string has exactly one middle position with two digits on each side.",
+      "testCriteria": "The solver evaluates the single middle position.",
+      "patterns": [
+        "middle-position"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Repeated digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: digits can repeat",
+      "inputExample": "\"1111111\"",
+      "description": "Many identical digits make every pair the same, so the count must not be double counted.",
+      "testCriteria": "The counts follow the combinatorial pair totals.",
+      "patterns": [
+        "pair-counting",
+        "overcount-check"
+      ]
+    },
+    {
+      "id": "strat-sides",
+      "title": "Pairs on each side of the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Side pairs",
+      "derivationTrace": "Strategy: a palindrome of length five needs matching pairs on each side of a fixed middle",
+      "inputExample": "\"1212121\"",
+      "description": "Pairs to the left and right of each middle must agree on the outer digits, so the left and right tables are combined.",
+      "testCriteria": "The left and right pair tables are shown for each middle.",
+      "patterns": [
+        "middle-position",
+        "pair-counting"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero is a valid digit",
+      "inputExample": "\"0000000\"",
+      "description": "Zero behaves like any other digit, so a string of zeros is a valid edge case rather than a special value.",
+      "testCriteria": "Digit zero is indexed like the others.",
+      "patterns": [
+        "digit-index",
+        "pair-counting"
+      ]
+    }
+  ]
+}

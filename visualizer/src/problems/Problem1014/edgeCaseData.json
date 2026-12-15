@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1014",
+  "number": "1014",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running best left score",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Spots",
+    "Adjacent Spots",
+    "Far Apart"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Exactly two spots",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Spots",
+      "derivationTrace": "Requirement: at least two spots are needed, so the pair is the only choice",
+      "inputExample": "[1,2]",
+      "description": "With only two spots, the score is their sum minus a distance of one.",
+      "testCriteria": "The answer must score the single pair, with the distance counted once.",
+      "patterns": [
+        "running-best",
+        "pair-scan"
+      ]
+    },
+    {
+      "id": "req-adjacent",
+      "title": "Neighbours pay the smallest distance",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent Spots",
+      "derivationTrace": "Requirement: the distance term is the index gap, so adjacent spots pay only one",
+      "inputExample": "[1,1,100]",
+      "description": "A high value next to another high value gets the smallest penalty.",
+      "testCriteria": "The visual must show a distance of one being subtracted for the adjacent pair.",
+      "patterns": [
+        "running-best",
+        "distance-penalty"
+      ]
+    },
+    {
+      "id": "str-far",
+      "title": "A far high value can still win",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Far Apart",
+      "derivationTrace": "Strategy: the left score keeps value plus index so a later spot is compared against the best earlier spot",
+      "inputExample": "[3,9,2,10,1,7]",
+      "description": "The best pair can skip many neighbours when a later value is large enough to outweigh the distance cost.",
+      "testCriteria": "The visual must update the left best as the scan passes each spot and show the pair that wins.",
+      "patterns": [
+        "running-best",
+        "distance-penalty"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2476",
+  "number": "2476",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "In-order values with binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Below min",
+    "Exact match",
+    "Gap",
+    "Above max"
+  ],
+  "cases": [
+    {
+      "id": "req-below",
+      "title": "Query below every node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Below min",
+      "derivationTrace": "Requirement: a query can be smaller than all tree values",
+      "inputExample": "{\"root\":[10,5,15],\"queries\":[1]}",
+      "description": "Nothing in the tree is at most the query, so the left answer must be absent.",
+      "testCriteria": "The view marks the lower answer as missing and the upper answer as the smallest value.",
+      "patterns": [
+        "sorted-values",
+        "bisect-bounds"
+      ]
+    },
+    {
+      "id": "req-exact",
+      "title": "Query equals a node value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact match",
+      "derivationTrace": "Requirement: a query may match a node exactly",
+      "inputExample": "{\"root\":[8,3,10,1,6],\"queries\":[6]}",
+      "description": "The exact value is both the largest value at most the query and the smallest value at least it.",
+      "testCriteria": "Both answers equal the query.",
+      "patterns": [
+        "sorted-values",
+        "bisect-bounds"
+      ]
+    },
+    {
+      "id": "strat-gap",
+      "title": "Query between two neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: a query in a gap takes the neighbour on each side",
+      "inputExample": "{\"root\":[8,3,10,1,6],\"queries\":[7,20]}",
+      "description": "The query 7 lies between 6 and 8, so the two bounds come from different nodes.",
+      "testCriteria": "The solver shows the neighbours on both sides of the gap.",
+      "patterns": [
+        "bisect-bounds",
+        "neighbour-pair"
+      ]
+    },
+    {
+      "id": "req-above",
+      "title": "Query above every node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Above max",
+      "derivationTrace": "Requirement: a query can be larger than all tree values",
+      "inputExample": "{\"root\":[8,3,10,1,6],\"queries\":[20]}",
+      "description": "Every node is at most the query, so the upper answer must be absent.",
+      "testCriteria": "The upper answer is marked missing and the lower answer is the largest value.",
+      "patterns": [
+        "sorted-values",
+        "bisect-bounds"
+      ]
+    }
+  ]
+}

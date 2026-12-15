@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1678",
+  "number": "1678",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Token scan with a per-token output",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single token",
+    "Empty brackets",
+    "Mixed tokens"
+  ],
+  "cases": [
+    {
+      "id": "req-single-g",
+      "title": "Only the letter G",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single token",
+      "derivationTrace": "The smallest command is one token that maps straight to output",
+      "inputExample": "\"G\"",
+      "description": "A single G is the shortest legal command and checks the scan without any bracket handling.",
+      "testCriteria": "The output must be the letter G.",
+      "patterns": [
+        "token-scan",
+        "minimal-input"
+      ]
+    },
+    {
+      "id": "req-empty-brackets",
+      "title": "Empty brackets alone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty brackets",
+      "derivationTrace": "A lone pair of brackets is one token that outputs o",
+      "inputExample": "\"()\"",
+      "description": "Empty brackets are a token of their own and must not be read as the start of (al).",
+      "testCriteria": "The output must be a single lowercase o.",
+      "patterns": [
+        "token-scan",
+        "bracket-pair"
+      ]
+    },
+    {
+      "id": "strat-mixed-tokens",
+      "title": "Adjacent tokens of every kind",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed tokens",
+      "derivationTrace": "The scan must check the two-character bracket tokens before consuming a single bracket",
+      "inputExample": "\"(al)G(al)()()G\"",
+      "description": "Every token type appears, so a scan that misreads (al) as () and a stray bracket would show the error.",
+      "testCriteria": "The output must follow the token order exactly with each bracket group consumed as one unit.",
+      "patterns": [
+        "token-scan",
+        "lookahead-bracket"
+      ]
+    }
+  ]
+}

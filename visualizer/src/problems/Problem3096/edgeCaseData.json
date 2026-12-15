@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3096",
+  "number": "3096",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums of plus-one and minus-one scores",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All pass",
+    "All fail",
+    "Early split",
+    "Tie"
+  ],
+  "cases": [
+    {
+      "id": "req-all-pass",
+      "title": "Every level passed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All pass",
+      "derivationTrace": "Requirement: every level has a score",
+      "inputExample": "{\"possible\":[1,1,1]}",
+      "description": "Every level scores plus one, so Alice gains as soon as the prefix is non-empty.",
+      "testCriteria": "The minimum level count is the smallest split that is strictly ahead.",
+      "patterns": [
+        "prefix-sum",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-all-fail",
+      "title": "Every level failed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All fail",
+      "derivationTrace": "Requirement: report no split",
+      "inputExample": "{\"possible\":[0,0]}",
+      "description": "Every level is minus one, so Alice can never be ahead and the answer must say so.",
+      "testCriteria": "The result shows no valid split.",
+      "patterns": [
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-early",
+      "title": "Lead appears early and stays",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early split",
+      "derivationTrace": "Approach: scan prefix totals and stop at the first strict win",
+      "inputExample": "{\"possible\":[1,0,1,1,0,0]}",
+      "description": "A prefix that is ahead early means the first split point is the answer, not the last.",
+      "testCriteria": "The chosen split is the first point where the prefix is strictly ahead.",
+      "patterns": [
+        "prefix-sum",
+        "first-crossing"
+      ]
+    },
+    {
+      "id": "req-cancel",
+      "title": "Cancelling scores at the boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie",
+      "derivationTrace": "Requirement: strictly more points",
+      "inputExample": "{\"possible\":[0,1,1,0]}",
+      "description": "Scores that cancel at a split test that equal totals do not count as more points.",
+      "testCriteria": "Equal totals must not be reported as ahead.",
+      "patterns": [
+        "prefix-sum",
+        "strict-comparison"
+      ]
+    }
+  ]
+}

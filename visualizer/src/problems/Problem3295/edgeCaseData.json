@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3295",
+  "number": "3295",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count banned hits in one pass",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Threshold",
+    "Duplicates",
+    "Single word"
+  ],
+  "cases": [
+    {
+      "id": "req-one-hit",
+      "title": "Exactly one banned word appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "The rule needs at least two hits, so one hit must not be reported as spam",
+      "inputExample": "{\"message\":[\"alpha\",\"beta\",\"gamma\"],\"banned_words\":[\"beta\"]}",
+      "description": "A single hit sits exactly one below the threshold.",
+      "testCriteria": "The solver reports not spam.",
+      "patterns": [
+        "threshold-count",
+        "banned-set"
+      ]
+    },
+    {
+      "id": "strat-repeated-hit",
+      "title": "The same banned word appears twice in the message",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Each occurrence is counted, so a repeated banned word alone can reach the threshold",
+      "inputExample": "{\"message\":[\"kiwi\",\"kiwi\",\"lime\"],\"banned_words\":[\"kiwi\",\"fig\"]}",
+      "description": "Counting distinct banned words would miss this case, while counting occurrences reports spam.",
+      "testCriteria": "The result reports spam because two occurrences were counted.",
+      "patterns": [
+        "threshold-count",
+        "banned-set"
+      ]
+    },
+    {
+      "id": "req-single-word",
+      "title": "Message has one word that is banned",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "A one-word message can never reach two hits",
+      "inputExample": "{\"message\":[\"oak\"],\"banned_words\":[\"oak\"]}",
+      "description": "The shortest message tests the lower bound on message length.",
+      "testCriteria": "The solver reports not spam.",
+      "patterns": [
+        "threshold-count",
+        "banned-set"
+      ]
+    }
+  ]
+}

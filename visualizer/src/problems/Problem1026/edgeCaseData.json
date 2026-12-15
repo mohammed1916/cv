@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1026",
+  "number": "1026",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Ancestor min and max down the tree",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Missing Child",
+    "Zero Gap",
+    "Deep Extreme"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single node has no ancestor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a pair needs a node and an ancestor, so a lone root gives zero",
+      "inputExample": "{\"arr\":[5]}",
+      "description": "The root has no ancestors, so the best gap stays zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "tree-min-max-path",
+        "ancestor-range"
+      ]
+    },
+    {
+      "id": "req-missing",
+      "title": "Only one child exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Child",
+      "derivationTrace": "Requirement: an empty slot is not a node, so the range only includes real ancestors",
+      "inputExample": "{\"arr\":[1,null,9]}",
+      "description": "The right child has the root as its only ancestor.",
+      "testCriteria": "The answer must be the gap between nine and one.",
+      "patterns": [
+        "tree-min-max-path",
+        "null-children"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal values give zero gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Gap",
+      "derivationTrace": "Requirement: a node with the same value as all ancestors contributes a gap of zero",
+      "inputExample": "{\"arr\":[4,4,4]}",
+      "description": "Every node matches its ancestors, so no difference is larger than zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "tree-min-max-path",
+        "ancestor-range"
+      ]
+    },
+    {
+      "id": "str-deep",
+      "title": "Deep extreme from a distant ancestor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep Extreme",
+      "derivationTrace": "Strategy: the range is kept from the top, so a deep node can be compared with the smallest ancestor it inherits",
+      "inputExample": "{\"arr\":[6,1,9,0,3]}",
+      "description": "The deepest left node has the largest ancestor six, so the gap uses that value.",
+      "testCriteria": "The visual must show the ancestor range narrowing as the walk goes down.",
+      "patterns": [
+        "tree-min-max-path",
+        "range-narrowing"
+      ]
+    }
+  ]
+}

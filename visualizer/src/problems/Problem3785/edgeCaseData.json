@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3785",
+  "number": "3785",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Conflict count against a ceiling half",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Impossible",
+    "No Conflicts",
+    "Balanced Conflicts",
+    "Dominant Value"
+  ],
+  "cases": [
+    {
+      "id": "req-impossible",
+      "title": "One value appears too often",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "The value appears more times than there are positions",
+      "inputExample": "{\"nums\":[1],\"forbidden\":[1]}",
+      "description": "When a value is too common, no arrangement can avoid conflicts.",
+      "testCriteria": "The answer must signal that no swaps can fix the arrangement.",
+      "patterns": [
+        "feasibility-check",
+        "frequency-bound"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No position is forbidden",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Conflicts",
+      "derivationTrace": "No swaps are needed",
+      "inputExample": "{\"nums\":[1,2],\"forbidden\":[3,4]}",
+      "description": "If no index holds its forbidden value, the answer is zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "no-conflict"
+      ]
+    },
+    {
+      "id": "strat-ceiling",
+      "title": "Conflicts spread across values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Balanced Conflicts",
+      "derivationTrace": "The answer is the larger of half the conflicts rounded up and the largest single value count",
+      "inputExample": "{\"nums\":[1,2,3,4],\"forbidden\":[1,2,3,4]}",
+      "description": "Each conflict needs a partner, so the total conflicts drive the answer.",
+      "testCriteria": "The answer must follow the ceiling-half rule when no single value dominates.",
+      "patterns": [
+        "ceil-half",
+        "conflict-count"
+      ]
+    },
+    {
+      "id": "req-dominant",
+      "title": "One conflicting value dominates",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dominant Value",
+      "derivationTrace": "The largest single value count controls the answer",
+      "inputExample": "{\"nums\":[9,9,1,2],\"forbidden\":[9,9,3,4]}",
+      "description": "When the conflicts share one value, that group limits the number of swaps.",
+      "testCriteria": "The answer must reflect the largest group of conflicts for one value.",
+      "patterns": [
+        "conflict-count",
+        "dominant-group"
+      ]
+    }
+  ]
+}

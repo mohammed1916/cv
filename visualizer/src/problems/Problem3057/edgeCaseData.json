@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3057",
+  "number": "3057",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Team average then filter",
+      "isMain": true
+    },
+    {
+      "id": "window-average",
+      "name": "Window average",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "No projects",
+    "Solo team",
+    "Exactly average",
+    "Repeated assignments"
+  ],
+  "cases": [
+    {
+      "id": "req-no-projects",
+      "title": "Employee with no project rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No projects",
+      "derivationTrace": "Requirement: only employees who have workload rows can be above their team average",
+      "inputExample": "{\"Project\":[{\"project_id\":1,\"employee_id\":1,\"workload\":4}],\"Employees\":[{\"employee_id\":1,\"name\":\"Asha\",\"team\":\"Core\"},{\"employee_id\":2,\"name\":\"Ben\",\"team\":\"Core\"}]}",
+      "description": "Ben is in the team but has no project row, so he has no workload to compare.",
+      "testCriteria": "Ben must not appear in the result.",
+      "patterns": [
+        "left-vs-inner-join",
+        "missing-workload"
+      ]
+    },
+    {
+      "id": "req-solo-team",
+      "title": "Team of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Solo team",
+      "derivationTrace": "Requirement: a team with one member is compared with its own average",
+      "inputExample": "{\"Project\":[{\"project_id\":3,\"employee_id\":4,\"workload\":9}],\"Employees\":[{\"employee_id\":4,\"name\":\"Dara\",\"team\":\"Lab\"}]}",
+      "description": "The only member equals the average of the team.",
+      "testCriteria": "The solver must show that the employee is equal to, not above, the average.",
+      "patterns": [
+        "team-average",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "strat-exactly-average",
+      "title": "Workload equal to the team average",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exactly average",
+      "derivationTrace": "Strategy: the filter uses a strict comparison, so an equal workload must be excluded",
+      "inputExample": "{\"Project\":[{\"project_id\":1,\"employee_id\":1,\"workload\":6},{\"project_id\":2,\"employee_id\":2,\"workload\":6},{\"project_id\":3,\"employee_id\":3,\"workload\":9}],\"Employees\":[{\"employee_id\":1,\"name\":\"Eli\",\"team\":\"Ops\"},{\"employee_id\":2,\"name\":\"Fay\",\"team\":\"Ops\"},{\"employee_id\":3,\"name\":\"Gus\",\"team\":\"Ops\"}]}",
+      "description": "Two employees share a workload that sits exactly on the team average.",
+      "testCriteria": "The equal-workload employees must be excluded and only the above-average employee kept.",
+      "patterns": [
+        "team-average",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "strat-repeated-window",
+      "title": "Several projects for one employee",
+      "origin": "strategy",
+      "approach": "window-average",
+      "tag": "Repeated assignments",
+      "derivationTrace": "Strategy: the window average is per row, so repeated assignments change the team average",
+      "inputExample": "{\"Project\":[{\"project_id\":1,\"employee_id\":1,\"workload\":2},{\"project_id\":2,\"employee_id\":1,\"workload\":8},{\"project_id\":3,\"employee_id\":2,\"workload\":5}],\"Employees\":[{\"employee_id\":1,\"name\":\"Hana\",\"team\":\"Data\"},{\"employee_id\":2,\"name\":\"Ivo\",\"team\":\"Data\"}]}",
+      "description": "One employee has two rows, so the team average must weigh rows rather than people.",
+      "testCriteria": "The solver must show which rows enter the average and that the result follows the row-level rule.",
+      "patterns": [
+        "window-function",
+        "row-level-average"
+      ]
+    }
+  ]
+}

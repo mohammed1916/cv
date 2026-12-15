@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem119",
+  "number": "119",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "In-place rolling row update",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Size",
+    "Order",
+    "Space",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Row zero is one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Constraint: rowIndex can be 0",
+      "inputExample": "0",
+      "description": "The first row is just 1.",
+      "testCriteria": "The output is [1].",
+      "patterns": [
+        "base-case",
+        "rolling-row"
+      ]
+    },
+    {
+      "id": "req-right-to-left",
+      "title": "Updates must go right to left",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: each new value must use the previous row only",
+      "inputExample": "3",
+      "description": "Updating left to right would reuse a value that has already changed in the same row.",
+      "testCriteria": "Row 3 is [1,3,3,1].",
+      "patterns": [
+        "in-place-dp",
+        "reverse-update"
+      ]
+    },
+    {
+      "id": "strat-one-array",
+      "title": "One array holds the current row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Space",
+      "derivationTrace": "The solver appends a zero and adds the left neighbour from j down to 1",
+      "inputExample": "4",
+      "description": "The array length grows by one each level, so only one buffer is needed.",
+      "testCriteria": "Row 4 is [1,4,6,4,1].",
+      "patterns": [
+        "rolling-row",
+        "reverse-update"
+      ]
+    },
+    {
+      "id": "req-range",
+      "title": "The index is limited in the trace",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Visual limit: rowIndex is from 0 to 33",
+      "inputExample": "34",
+      "description": "An index above the trace limit must be rejected rather than producing an incomplete trace.",
+      "testCriteria": "The parser returns a message asking for 0 to 33.",
+      "patterns": [
+        "input-validation"
+      ]
+    }
+  ]
+}

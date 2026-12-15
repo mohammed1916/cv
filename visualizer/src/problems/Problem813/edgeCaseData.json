@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem813",
+  "number": "813",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Layered DP over groups",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Groups",
+    "Single Group",
+    "Zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-one-group",
+      "title": "k equals one averages everything",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Group",
+      "derivationTrace": "Requirement: with one group the answer is the mean of the whole array",
+      "inputExample": "{\"nums\":[9,1,8],\"k\":1}",
+      "description": "There is no split, so the only option is the overall average.",
+      "testCriteria": "The answer must be the mean of 9, 1 and 8.",
+      "patterns": [
+        "group-partition-dp",
+        "single-group"
+      ]
+    },
+    {
+      "id": "req-all-singletons",
+      "title": "k equals the length gives one group per value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Groups",
+      "derivationTrace": "Requirement: when k equals n every value can stand alone",
+      "inputExample": "{\"nums\":[4,7,2],\"k\":3}",
+      "description": "Each value is its own group, so the total is the sum of the values.",
+      "testCriteria": "The answer must equal 13.",
+      "patterns": [
+        "group-partition-dp",
+        "all-singletons"
+      ]
+    },
+    {
+      "id": "str-split-large-values",
+      "title": "Splitting separates large values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Groups",
+      "derivationTrace": "Strategy: the layered DP must consider where to place the cut between large and small values",
+      "inputExample": "{\"nums\":[1,2,30,31],\"k\":2}",
+      "description": "Cutting between the small and large runs beats averaging everything.",
+      "testCriteria": "The answer must come from the split after 2, not from one group.",
+      "patterns": [
+        "group-partition-dp",
+        "split-boundary"
+      ]
+    },
+    {
+      "id": "req-zero-values",
+      "title": "Zeros pull averages down",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero is allowed and lowers a group average without any other effect",
+      "inputExample": "{\"nums\":[0,0,0,100],\"k\":2}",
+      "description": "Isolating the 100 keeps its full value, while the zeros average to zero.",
+      "testCriteria": "The answer must be 100.",
+      "patterns": [
+        "group-partition-dp",
+        "zero-values"
+      ]
+    }
+  ]
+}

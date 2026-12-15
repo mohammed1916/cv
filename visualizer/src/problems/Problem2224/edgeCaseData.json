@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2224",
+  "number": "2224",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy largest minute increment first",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal times",
+    "Small gap",
+    "Near full day"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Equal times need no operation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal times",
+      "derivationTrace": "Requirement: a zero difference means no increments are used",
+      "inputExample": "\"[\"10:00\",\"10:00\"]",
+      "description": "The difference is zero, so the greedy loop should finish immediately.",
+      "testCriteria": "The operation count stays at zero.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-small-gap",
+      "title": "Gap below five uses one-minute steps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small gap",
+      "derivationTrace": "Requirement: only the one-minute increment fits smaller differences",
+      "inputExample": "\"[\"09:00\",\"09:03\"]",
+      "description": "Larger increments exceed the remaining gap, so only one-minute steps should be taken.",
+      "testCriteria": "The steps taken are all of size one and their count equals the gap.",
+      "patterns": [
+        "greedy-choice",
+        "denominations"
+      ]
+    },
+    {
+      "id": "st-descending",
+      "title": "Largest increment first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Near full day",
+      "derivationTrace": "Strategy: the denominations 60, 15, 5 and 1 are used in descending order",
+      "inputExample": "\"[\"00:01\",\"23:59\"]",
+      "description": "A nearly full-day gap should take the 60-minute increments first, then fewer larger ones before the small ones.",
+      "testCriteria": "Each denomination count should be the greatest that fits the remaining minutes.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-wrap",
+      "title": "Target earlier on the clock is not a valid order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small gap",
+      "derivationTrace": "Requirement: the statement fixes the target as later than the current time",
+      "inputExample": "\"[\"12:00\",\"11:00\"]",
+      "description": "This input breaks the domain and the visual should reject or avoid it rather than produce a negative count.",
+      "testCriteria": "No negative operation count is shown; the input is flagged as out of domain.",
+      "patterns": [
+        "input-domain"
+      ]
+    }
+  ]
+}

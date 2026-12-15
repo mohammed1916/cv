@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1205",
+  "number": "1205",
+  "approaches": [
+    { "id": "main", "name": "Keyed merge of two groups", "isMain": true }
+  ],
+  "tags": ["Chargeback Month", "Approved Only", "Stream-Only Month", "Ordering"],
+  "cases": [
+    {
+      "id": "req-chargeback-later-month",
+      "title": "A chargeback counts in the month it was filed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chargeback Month",
+      "derivationTrace": "Requirement: the sale and the chargeback can fall in different months, and the chargeback belongs to the month it was filed",
+      "inputExample": "{\"transactions\":[{\"id\":1,\"country\":\"US\",\"state\":\"approved\",\"amount\":100,\"trans_date\":\"2020-01-15\"}],\"chargebacks\":[{\"trans_id\":1,\"trans_date\":\"2020-02-03\"}]}",
+      "description": "January keeps the approved sale. The chargeback appears in February, using the sale's country and amount.",
+      "testCriteria": "January shows one approved transaction and no chargeback. February shows one chargeback with the sale's amount.",
+      "patterns": ["keyed-merge", "date-bucketing"]
+    },
+    {
+      "id": "req-declined-skipped",
+      "title": "Declined rows never enter the approved columns",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Approved Only",
+      "derivationTrace": "Requirement: only approved transactions count toward the approved columns, and a declined row must not create a month by itself",
+      "inputExample": "{\"transactions\":[{\"id\":1,\"country\":\"US\",\"state\":\"approved\",\"amount\":100,\"trans_date\":\"2020-04-02\"},{\"id\":2,\"country\":\"US\",\"state\":\"declined\",\"amount\":900,\"trans_date\":\"2020-05-09\"}],\"chargebacks\":[]}",
+      "description": "The declined row has a later date and a large amount. It must not appear in the May result.",
+      "testCriteria": "Only the April row appears, with approved amount 100. May must not be listed.",
+      "patterns": ["conditional-aggregation", "keyed-merge"]
+    },
+    {
+      "id": "strat-stream-only",
+      "title": "A month with only chargebacks still appears",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stream-Only Month",
+      "derivationTrace": "Strategy: the merge keeps every month and country from either stream, so a chargeback-only key must become a row with zero approved values",
+      "inputExample": "{\"transactions\":[{\"id\":1,\"country\":\"DE\",\"state\":\"approved\",\"amount\":500,\"trans_date\":\"2021-06-01\"},{\"id\":2,\"country\":\"DE\",\"state\":\"approved\",\"amount\":250,\"trans_date\":\"2021-06-10\"}],\"chargebacks\":[{\"trans_id\":2,\"trans_date\":\"2021-08-20\"}]}",
+      "description": "August has no approved sale of its own, yet the chargeback falls there. The merge must still create the August row.",
+      "testCriteria": "An August row appears with the chargeback count and amount, and its approved count and amount are zero.",
+      "patterns": ["keyed-merge", "missing-side-zero-fill"]
+    }
+  ]
+}

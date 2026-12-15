@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3382",
+  "number": "3382",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Opposite corners with an empty-rectangle check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Border",
+    "No rectangle",
+    "Collinear"
+  ],
+  "cases": [
+    {
+      "id": "req-border-blocks",
+      "title": "A point on the border blocks a rectangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Border",
+      "derivationTrace": "Requirement: no other point may lie on or inside the rectangle border",
+      "inputExample": "[[0,0],[4,4],[0,4],[4,0],[2,0]]",
+      "description": "The extra point sits on the bottom edge, so the full rectangle is not allowed.",
+      "testCriteria": "The corner pair that uses that edge is rejected.",
+      "patterns": [
+        "empty-rectangle-check"
+      ]
+    },
+    {
+      "id": "req-no-rectangle",
+      "title": "Points with no axis-aligned rectangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No rectangle",
+      "derivationTrace": "Requirement: when no valid rectangle exists the answer is -1",
+      "inputExample": "[[0,0],[1,2],[3,1]]",
+      "description": "Three points cannot form an axis-aligned rectangle.",
+      "testCriteria": "The answer is -1.",
+      "patterns": [
+        "empty-rectangle-check"
+      ]
+    },
+    {
+      "id": "str-collinear",
+      "title": "Collinear points have no positive area",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Collinear",
+      "derivationTrace": "Strategy: a pair only counts when one point is strictly left and strictly below the other",
+      "inputExample": "[[0,0],[1,1],[2,2],[3,3]]",
+      "description": "Points on one diagonal never form a positive-area rectangle as opposite corners.",
+      "testCriteria": "The pair check rejects degenerate rectangles.",
+      "patterns": [
+        "opposite-corner-pairs"
+      ]
+    }
+  ]
+}

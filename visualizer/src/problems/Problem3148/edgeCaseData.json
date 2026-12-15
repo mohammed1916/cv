@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3148",
+  "number": "3148",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix minimum from above and left",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum size",
+    "Decreasing values",
+    "One row",
+    "One column",
+    "Equal values"
+  ],
+  "cases": [
+    {
+      "id": "req-two-cells",
+      "title": "Smallest grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: the grid needs at least two cells",
+      "inputExample": "[[5,2]]",
+      "description": "The only path is from the first cell to the second, so the score is the difference.",
+      "testCriteria": "The answer should be the second cell minus the first.",
+      "patterns": [
+        "prefix-minimum"
+      ]
+    },
+    {
+      "id": "req-decreasing",
+      "title": "Values fall along the path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Decreasing values",
+      "derivationTrace": "Requirement: scores can be negative when values fall",
+      "inputExample": "[[9,6],[4,2]]",
+      "description": "Every move lowers the value, so the best score is negative and must be kept.",
+      "testCriteria": "The solver should keep the least negative score.",
+      "patterns": [
+        "prefix-minimum"
+      ]
+    },
+    {
+      "id": "req-one-row",
+      "title": "Single row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One row",
+      "derivationTrace": "Requirement: a grid can be one row",
+      "inputExample": "[[3,8,1,9]]",
+      "description": "Only rightward moves exist, so the prefix minimum is the running minimum to the left.",
+      "testCriteria": "The trace should track the running minimum across the row.",
+      "patterns": [
+        "prefix-minimum"
+      ]
+    },
+    {
+      "id": "req-one-column",
+      "title": "Single column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One column",
+      "derivationTrace": "Requirement: a grid can be one column",
+      "inputExample": "[[7],[2],[10]]",
+      "description": "Only downward moves exist, so the minimum is the value above.",
+      "testCriteria": "The trace should track the running minimum down the column.",
+      "patterns": [
+        "prefix-minimum"
+      ]
+    },
+    {
+      "id": "strat-equal-values",
+      "title": "Equal values give zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: a path that never changes value scores zero, which must beat any negative path",
+      "inputExample": "[[1,100],[1,1]]",
+      "description": "The jump to the large value gives a large positive score, which tests that the best score is taken over all cells.",
+      "testCriteria": "The solver should keep the largest difference, not the value at the end.",
+      "patterns": [
+        "prefix-minimum"
+      ]
+    }
+  ]
+}

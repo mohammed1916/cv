@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2823",
+  "number": "2823",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive filter with empty container pruning",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Nested",
+    "Empty",
+    "Predicate"
+  ],
+  "cases": [
+    {
+      "id": "req-no-survivors",
+      "title": "Nothing passes the predicate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: when every leaf is rejected, the root result must be undefined",
+      "inputExample": "{\"obj\":[-1,-3,[-5]],\"fn\":\"positive\"}",
+      "description": "Every leaf fails the predicate, so the whole structure is pruned.",
+      "testCriteria": "Solver should return undefined.",
+      "patterns": [
+        "full-prune",
+        "undefined-root"
+      ]
+    },
+    {
+      "id": "req-zero-even",
+      "title": "Zero is an even number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: zero must be checked as a regular number, not treated like a missing value",
+      "inputExample": "{\"obj\":{\"a\":0,\"b\":3},\"fn\":\"even\"}",
+      "description": "Zero is kept by the even predicate, so the result should not be empty.",
+      "testCriteria": "Solver should keep zero and drop the odd value.",
+      "patterns": [
+        "falsy-value",
+        "number-predicate"
+      ]
+    },
+    {
+      "id": "strat-nested-empty",
+      "title": "Empty nested branch is removed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: pruning must remove a child container that becomes empty after filtering",
+      "inputExample": "{\"obj\":{\"x\":[{\"y\":1},{\"z\":[2]}],\"w\":[3]},\"fn\":\"string\"}",
+      "description": "Nested containers hold only numbers, so each branch empties during the walk and the parent must be cleared too.",
+      "testCriteria": "Solver should return undefined when every branch is emptied.",
+      "patterns": [
+        "recursion",
+        "prune-upward"
+      ]
+    }
+  ]
+}

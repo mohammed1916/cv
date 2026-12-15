@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1686",
+  "number": "1686",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by combined value, then alternate picks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single stone",
+    "Tied totals",
+    "Combined value"
+  ],
+  "cases": [
+    {
+      "id": "req-single-stone",
+      "title": "One stone each",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single stone",
+      "derivationTrace": "With one stone, the first player takes it and wins by a larger value",
+      "inputExample": "{\"alice\":[5],\"bob\":[3]}",
+      "description": "The smallest input has a single pick, and the first player takes the only stone.",
+      "testCriteria": "The result must show the first player winning with the larger personal value.",
+      "patterns": [
+        "alternating-pick",
+        "single-round"
+      ]
+    },
+    {
+      "id": "req-tied-totals",
+      "title": "Equal combined values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tied totals",
+      "derivationTrace": "Stones with equal combined value give the players the same total choices",
+      "inputExample": "{\"alice\":[2,3],\"bob\":[3,2]}",
+      "description": "Each stone combines to five, so the sort order is a tie and the tiebreak must not change the result.",
+      "testCriteria": "The answer must be a draw when the totals match in the sorted order.",
+      "patterns": [
+        "tie-break",
+        "combined-sort"
+      ]
+    },
+    {
+      "id": "strat-combined-sort",
+      "title": "Sort by combined value before picking",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Combined value",
+      "derivationTrace": "Sorting by the sum of both values decides which stone is picked first",
+      "inputExample": "{\"alice\":[1,8,3],\"bob\":[9,2,5]}",
+      "description": "The stone with the largest combined value is not the largest for either player, so the sort must use both values.",
+      "testCriteria": "The answer must follow the alternating picks from the combined sort and state the winner.",
+      "patterns": [
+        "alternating-pick",
+        "combined-sort"
+      ]
+    }
+  ]
+}

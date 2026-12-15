@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1150",
+  "number": "1150",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two boundary searches for the target block",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundaries",
+    "Half",
+    "Absent",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "req-exact-half",
+      "title": "Exactly half is not a majority",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Half",
+      "derivationTrace": "Requirement: a majority needs strictly more than half of the length, so an exact half must be rejected",
+      "inputExample": "{\"nums\":[1,4,4,4,6,8],\"target\":4}",
+      "description": "The target fills exactly half of a sorted array. The boundary count is three, but three is not more than half of six.",
+      "testCriteria": "The answer must be false. A check using at least half would wrongly accept it.",
+      "patterns": [
+        "binary-search-boundary",
+        "strict-majority"
+      ]
+    },
+    {
+      "id": "str-start-boundary",
+      "title": "Target block begins at index zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundaries",
+      "derivationTrace": "Strategy: the lower-boundary search must still work when the first position is the answer",
+      "inputExample": "{\"nums\":[-3,-3,-3,0,4],\"target\":-3}",
+      "description": "Three copies start at index zero and the array has five values. The lower search must return zero, not a negative index.",
+      "testCriteria": "The answer must be true because three copies are more than half of five. The boundary arithmetic must not skip index zero.",
+      "patterns": [
+        "binary-search-boundary",
+        "sorted-run"
+      ]
+    },
+    {
+      "id": "req-absent",
+      "title": "Absent target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absent",
+      "derivationTrace": "Requirement: a target missing from the array has a count of zero, so the answer is false",
+      "inputExample": "{\"nums\":[2,2,7,9,9],\"target\":5}",
+      "description": "The target lies between stored values, so both boundary searches land on the same index.",
+      "testCriteria": "The answer must be false, with a count of zero.",
+      "patterns": [
+        "binary-search-boundary"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single value equal to target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the length can be one, and then one copy is more than half",
+      "inputExample": "{\"nums\":[7],\"target\":7}",
+      "description": "A one-value array whose value is the target. The single copy is more than half of one.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "binary-search-boundary",
+        "edge-length"
+      ]
+    }
+  ]
+}

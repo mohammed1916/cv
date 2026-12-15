@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem978",
+  "number": "978",
+  "approaches": [
+    { "id": "main", "name": "Sliding window on comparisons", "isMain": true }
+  ],
+  "tags": ["Single element", "Flat run", "Restart after break", "Pair of values"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element is turbulent by definition",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the array may have one element, and no comparison is needed to count it",
+      "inputExample": "{\"arr\":[5]}",
+      "description": "A single element forms a valid window of length one.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": ["sliding-window", "comparison-sign"]
+    },
+    {
+      "id": "strat-flat",
+      "title": "Equal neighbours break the pattern",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flat run",
+      "derivationTrace": "Strategy: a comparison of two equal values is neither up nor down, so it cannot extend a turbulent window",
+      "inputExample": "{\"arr\":[4,4,4]}",
+      "description": "All neighbours are equal, so no window longer than one element is turbulent.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": ["sliding-window", "comparison-sign"]
+    },
+    {
+      "id": "strat-restart",
+      "title": "The window restarts after a break",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Restart after break",
+      "derivationTrace": "Strategy: when two consecutive comparisons point the same way, the window must restart at the previous element",
+      "inputExample": "{\"arr\":[1,2,1,2,3,1]}",
+      "description": "The first four values alternate, then the pattern breaks at the rise to 3, so the next window must start from the 2 before it.",
+      "testCriteria": "The answer must be 4, from the leading alternating run.",
+      "patterns": ["sliding-window", "comparison-sign", "window-restart"]
+    },
+    {
+      "id": "strat-pair",
+      "title": "Two values form a turbulent pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair of values",
+      "derivationTrace": "Strategy: any two distinct adjacent values give one comparison, which is enough for a window of length two",
+      "inputExample": "{\"arr\":[9,0]}",
+      "description": "The only comparison is a fall, which is a valid turbulent step.",
+      "testCriteria": "The answer must be 2.",
+      "patterns": ["sliding-window", "comparison-sign"]
+    }
+  ]
+}

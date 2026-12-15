@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1682",
+  "number": "1682",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Layered memoized recursion on the outside pair",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Equal ends",
+    "Forbidden letter"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "A single letter has no pair, so the layer count is zero",
+      "inputExample": "\"\\\"a\\\"\"",
+      "description": "The shortest input has no outer pair to match, so the answer must come from the empty core.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "outer-pair",
+        "minimal-input"
+      ]
+    },
+    {
+      "id": "req-equal-ends",
+      "title": "Two equal letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal ends",
+      "derivationTrace": "Two equal letters form one layer with an empty core",
+      "inputExample": "\"\\\"aa\\\"\"",
+      "description": "The pair is the whole string, so a single layer should be counted and nothing inside it.",
+      "testCriteria": "The layer count and answer must follow from the one matched pair.",
+      "patterns": [
+        "outer-pair",
+        "empty-core"
+      ]
+    },
+    {
+      "id": "strat-forbidden-letter",
+      "title": "Inner layer letter differs from outer layer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forbidden letter",
+      "derivationTrace": "Each inner layer must use a letter that differs from the layer outside it",
+      "inputExample": "\"\\\"abcxba\\\"\"",
+      "description": "Repeated matching letters at different depths test that the forbidden letter is carried into the recursion.",
+      "testCriteria": "The answer must not let an inner layer reuse the letter of the layer just outside it.",
+      "patterns": [
+        "memo-state",
+        "forbidden-letter"
+      ]
+    }
+  ]
+}

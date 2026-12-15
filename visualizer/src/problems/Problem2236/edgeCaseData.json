@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2236",
+  "number": "2236",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare the root with the sum of its two children",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sign",
+    "Zero",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-negative-values",
+      "title": "Negative values still compare the same way",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Sign",
+      "derivationTrace": "Requirement: node values can be negative, so the comparison must handle negative sums",
+      "inputExample": "{\"root\":-5,\"left\":-2,\"right\":-3}",
+      "description": "The children sum to a negative number that equals the root.",
+      "testCriteria": "The result must be true, and the trace must compare the root to the computed sum.",
+      "patterns": [
+        "tree-sum-check"
+      ]
+    },
+    {
+      "id": "req-all-zero",
+      "title": "Zeros match",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero is a valid value at every node",
+      "inputExample": "{\"root\":0,\"left\":0,\"right\":0}",
+      "description": "All three values are zero, so the check is trivially satisfied.",
+      "testCriteria": "The result must be true.",
+      "patterns": [
+        "tree-sum-check"
+      ]
+    },
+    {
+      "id": "strat-cancelling-children",
+      "title": "Children cancel to zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sign",
+      "derivationTrace": "Strategy: children can cancel, so the sum can be zero even when both are large",
+      "inputExample": "{\"root\":0,\"left\":7,\"right\":-7}",
+      "description": "The root must equal the sum of a positive and a negative child.",
+      "testCriteria": "The result must be true; the trace should show the sum passing through zero.",
+      "patterns": [
+        "tree-sum-check",
+        "sign-cancellation"
+      ]
+    },
+    {
+      "id": "req-near-miss",
+      "title": "Off by one fails",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the check is exact, so a near miss must be false",
+      "inputExample": "{\"root\":10,\"left\":4,\"right\":5}",
+      "description": "The children sum to 9, one less than the root.",
+      "testCriteria": "The result must be false, showing that equality is strict.",
+      "patterns": [
+        "tree-sum-check"
+      ]
+    }
+  ]
+}

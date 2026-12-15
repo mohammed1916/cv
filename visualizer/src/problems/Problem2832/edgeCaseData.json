@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2832",
+  "number": "2832",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack nearest strictly greater on each side",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Stack",
+    "Boundaries",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element spans only itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: n can be 1",
+      "inputExample": "[5]",
+      "description": "With no neighbours, the range is the single position.",
+      "testCriteria": "Range length is 1.",
+      "patterns": [
+        "monotonic-stack",
+        "nearest-greater"
+      ]
+    },
+    {
+      "id": "s-equal-run",
+      "title": "Equal values do not stop the range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: stop only on strictly greater values, so equal neighbours stay inside",
+      "inputExample": "[3,3,3]",
+      "description": "Every position is the maximum of the whole array because no value is strictly greater.",
+      "testCriteria": "Every range covers all three positions.",
+      "patterns": [
+        "monotonic-stack",
+        "nearest-greater",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "s-peak",
+      "title": "Tallest value spans everything",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundaries",
+      "derivationTrace": "Strategy: the global maximum has no strictly greater boundary on either side",
+      "inputExample": "[1,4,2,3,1]",
+      "description": "The peak of four covers the full array, while smaller values are cut by the peak.",
+      "testCriteria": "The peak range covers all five positions and the small values are shortened.",
+      "patterns": [
+        "monotonic-stack",
+        "nearest-greater"
+      ]
+    },
+    {
+      "id": "s-equal-pair",
+      "title": "Equal values on both sides of a smaller one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: two 4s with a 2 between them; the equal 4 must not be a boundary",
+      "inputExample": "[4,2,4,1]",
+      "description": "The first and third positions both reach across the equal value, so the tie rule is tested directly.",
+      "testCriteria": "Both 4s report the full array length.",
+      "patterns": [
+        "monotonic-stack",
+        "tie-handling"
+      ]
+    }
+  ]
+}

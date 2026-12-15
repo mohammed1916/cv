@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2646",
+  "number": "2646",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tree DP over halved and kept nodes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same endpoints",
+    "Adjacent halving",
+    "Repeated routes"
+  ],
+  "cases": [
+    {
+      "id": "req-same",
+      "title": "Trip starts and ends on one node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same endpoints",
+      "derivationTrace": "Requirement: a trip from a node to itself uses only that node",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1]],\"price\":[2,4],\"trips\":[[0,0]]}",
+      "description": "A trip that does not move.",
+      "testCriteria": "The usage count must fall on one node only and the trace must show that node alone on the route.",
+      "patterns": [
+        "single-node-route"
+      ]
+    },
+    {
+      "id": "req-adjacent",
+      "title": "Neighbours cannot both be halved",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent halving",
+      "derivationTrace": "Requirement: a node may be halved only if its neighbours are not halved",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,2]],\"price\":[4,6,8],\"trips\":[[0,2]]}",
+      "description": "A path whose middle node is on every route.",
+      "testCriteria": "The visual must show the halving decisions and reject any pair of adjacent halved nodes.",
+      "patterns": [
+        "adjacency-constraint",
+        "tree-dp"
+      ]
+    },
+    {
+      "id": "strategy-routes",
+      "title": "Usage counts come before the tree DP",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated routes",
+      "derivationTrace": "Strategy: each trip adds one to every node on its path, and the DP runs on those counts",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[0,2],[2,3]],\"price\":[6,8,4,10],\"trips\":[[3,1],[3,0],[1,2]]}",
+      "description": "Several trips share nodes, so the counts differ across the tree.",
+      "testCriteria": "The visual must show the path counting for each trip before the DP decisions, and the final total must follow from the counts.",
+      "patterns": [
+        "path-counting",
+        "tree-dp"
+      ]
+    }
+  ]
+}

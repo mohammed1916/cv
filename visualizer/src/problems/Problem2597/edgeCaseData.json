@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2597",
+  "number": "2597",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Include or skip with a chosen-value count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Large gap",
+    "Duplicates",
+    "Blocked pairs"
+  ],
+  "cases": [
+    {
+      "id": "req-gap",
+      "title": "Every subset is beautiful when k is large",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large gap",
+      "derivationTrace": "Requirement: no two values differ by k, so every non-empty subset counts",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":10}",
+      "description": "The gap is larger than any difference in the list.",
+      "testCriteria": "The count must include every non-empty subset.",
+      "patterns": [
+        "include-exclude-backtracking"
+      ]
+    },
+    {
+      "id": "strat-dup",
+      "title": "Equal values never block each other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the blocked test looks at value minus k and value plus k only, so repeats are allowed",
+      "inputExample": "{\"nums\":[3,3],\"k\":1}",
+      "description": "Two copies of the same value are allowed together because their difference is zero.",
+      "testCriteria": "The count must include the subset with both copies.",
+      "patterns": [
+        "include-exclude-backtracking",
+        "conflict-set"
+      ]
+    },
+    {
+      "id": "req-blocked",
+      "title": "Chain of values k apart",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked pairs",
+      "derivationTrace": "Requirement: a value can be chosen only if neither value k away is already chosen",
+      "inputExample": "{\"nums\":[1,3,5,7],\"k\":2}",
+      "description": "Consecutive odd values differ by two, so many pairs are blocked.",
+      "testCriteria": "The count must respect every blocked pair.",
+      "patterns": [
+        "include-exclude-backtracking",
+        "conflict-set"
+      ]
+    },
+    {
+      "id": "req-consecutive",
+      "title": "Consecutive integers with k one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked pairs",
+      "derivationTrace": "Requirement: with k one, neighbouring integers conflict",
+      "inputExample": "{\"nums\":[1,2,3,4],\"k\":1}",
+      "description": "Every adjacent pair is blocked, leaving only sets with gaps.",
+      "testCriteria": "The solver must count independent sets of the chain.",
+      "patterns": [
+        "include-exclude-backtracking",
+        "conflict-set"
+      ]
+    }
+  ]
+}

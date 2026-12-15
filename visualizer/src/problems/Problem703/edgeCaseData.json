@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem703",
+  "number": "703",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Keep the k largest values in a sorted list",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Fewer than k",
+    "Duplicates",
+    "Negative values",
+    "Single slot"
+  ],
+  "cases": [
+    {
+      "id": "strat-short",
+      "title": "The list holds fewer than k values at first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fewer than k",
+      "derivationTrace": "Strategy: the list fills before any value is removed",
+      "inputExample": "{\"k\":2,\"nums\":[5],\"adds\":[1,7]}",
+      "description": "Only one starting value exists, so the first add fills the list and only later adds can push out the smallest.",
+      "testCriteria": "The answers must follow the second largest once two values are kept.",
+      "patterns": [
+        "top-k-maintenance",
+        "kth-largest"
+      ]
+    },
+    {
+      "id": "req-dupes",
+      "title": "Duplicate values count separately",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: each element of the stream is its own value",
+      "inputExample": "{\"k\":2,\"nums\":[4,4,4],\"adds\":[4,5]}",
+      "description": "Equal values fill the list as separate entries, so a duplicate can be the kth largest.",
+      "testCriteria": "The answers must reflect repeated values rather than merging them.",
+      "patterns": [
+        "top-k-maintenance",
+        "duplicates"
+      ]
+    },
+    {
+      "id": "strat-negative",
+      "title": "Negative values are kept in order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: the sorted list works with negative values too",
+      "inputExample": "{\"k\":2,\"nums\":[-3,-1,-7],\"adds\":[-2,-9]}",
+      "description": "The two largest starting values are -1 and -3, and the adds move that pair.",
+      "testCriteria": "Each answer must be the second largest seen so far, including negatives.",
+      "patterns": [
+        "top-k-maintenance",
+        "sorted-order"
+      ]
+    },
+    {
+      "id": "req-k1",
+      "title": "k equals one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single slot",
+      "derivationTrace": "Requirement: the kth largest with k one is the maximum",
+      "inputExample": "{\"k\":1,\"nums\":[],\"adds\":[3,3]}",
+      "description": "With one slot, each answer is the largest value seen.",
+      "testCriteria": "The answers must be 3 and 3.",
+      "patterns": [
+        "top-k-maintenance"
+      ]
+    }
+  ]
+}

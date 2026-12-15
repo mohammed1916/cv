@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2937",
+  "number": "2937",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shared prefix sets the removal cost",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal",
+    "Impossible",
+    "Prefix"
+  ],
+  "cases": [
+    {
+      "id": "req-identical",
+      "title": "Three identical strings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal",
+      "derivationTrace": "The strings already match, so no deletions are needed",
+      "inputExample": "{\"s1\":\"abc\",\"s2\":\"abc\",\"s3\":\"abc\"}",
+      "description": "Checks the zero-cost result.",
+      "testCriteria": "Solver returns zero.",
+      "patterns": [
+        "shared-prefix",
+        "zero-cost"
+      ]
+    },
+    {
+      "id": "req-no-shared-start",
+      "title": "No common first letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "The strings can only meet on a shared prefix, so an empty shared prefix means the task has no answer",
+      "inputExample": "{\"s1\":\"a\",\"s2\":\"b\",\"s3\":\"c\"}",
+      "description": "Checks the impossible branch.",
+      "testCriteria": "Solver returns the impossible result its contract defines.",
+      "patterns": [
+        "shared-prefix",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "strat-prefix-trim",
+      "title": "Longest shared prefix is shorter than the strings",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix",
+      "derivationTrace": "Cost equals total length minus three times the shared prefix length",
+      "inputExample": "{\"s1\":\"abcde\",\"s2\":\"abc\",\"s3\":\"ab\"}",
+      "description": "Tests the cost formula where the shared prefix is the shortest string.",
+      "testCriteria": "Solver returns the cost from the formula with prefix length two.",
+      "patterns": [
+        "shared-prefix",
+        "length-formula"
+      ]
+    }
+  ]
+}

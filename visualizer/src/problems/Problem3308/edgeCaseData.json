@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3308",
+  "number": "3308",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Total distance and rating per driver, then pick the best per fuel type",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tie break",
+    "Single driver",
+    "Fuel group"
+  ],
+  "cases": [
+    {
+      "id": "req-tie-distance",
+      "title": "Equal ratings broken by distance",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie break",
+      "derivationTrace": "Requirement: a rating tie is resolved by greater total distance",
+      "inputExample": "{\"drivers\":[[1,4.5,100],[2,4.5,150]]}",
+      "description": "The driver with the larger total distance should win the fuel group.",
+      "testCriteria": "The chosen driver has the larger distance among tied ratings.",
+      "patterns": [
+        "ranking-tie"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One driver in a fuel type",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single driver",
+      "derivationTrace": "Requirement: a lone driver is the best of its group",
+      "inputExample": "{\"drivers\":[[1,4.0,80]],\"fuel\":\"diesel\"}",
+      "description": "That driver should be reported as the group's result.",
+      "testCriteria": "The group returns exactly one row for that fuel type.",
+      "patterns": [
+        "group-single"
+      ]
+    },
+    {
+      "id": "st-accident",
+      "title": "Accidents break a remaining tie",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fuel group",
+      "derivationTrace": "Strategy: after distance, the fewest accidents decides",
+      "inputExample": "{\"drivers\":[[1,4.5,100,2],[2,4.5,100,0]]}",
+      "description": "The driver with fewer accidents should be chosen.",
+      "testCriteria": "The winner has the lower accident count.",
+      "patterns": [
+        "ranking-tiebreak"
+      ]
+    }
+  ]
+}

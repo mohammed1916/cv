@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1784",
+  "number": "1784",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Segment start count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Segment",
+    "Zeros Between",
+    "Single One"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "One block of ones then zeros",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Segment",
+      "derivationTrace": "Only one position starts a block of ones, so the start count stays at one.",
+      "inputExample": "{\"s\":\"11000\"}",
+      "description": "The result is true.",
+      "testCriteria": [
+        "segment-count",
+        "start-detection"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "Two blocks separated by zeros",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros Between",
+      "derivationTrace": "A second block start appears after a zero, so the start count reaches two.",
+      "inputExample": "{\"s\":\"10101\"}",
+      "description": "The result is false.",
+      "testCriteria": [
+        "segment-count",
+        "start-detection"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "A single one character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single One",
+      "derivationTrace": "A lone one is the smallest valid segment and starts exactly one block.",
+      "inputExample": "{\"s\":\"1\"}",
+      "description": "The result is true.",
+      "testCriteria": [
+        "segment-count",
+        "boundary"
+      ]
+    }
+  ]
+}

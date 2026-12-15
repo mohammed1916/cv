@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem156",
+  "number": "156",
+  "approaches": [
+    { "id": "main", "name": "Iterative pointer rotation", "isMain": true }
+  ],
+  "tags": ["Single", "Left Spine", "Branching", "Overwrite"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A lone root stays the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the tree may have one node, which has no children to turn",
+      "inputExample": "[4]",
+      "description": "The loop turns nothing, and the previous pointer ends up as the same node.",
+      "testCriteria": "The returned root is the node with value 4, unchanged.",
+      "patterns": ["pointer-rotation"]
+    },
+    {
+      "id": "req-left-spine",
+      "title": "Only a left spine is turned",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Left Spine",
+      "derivationTrace": "Requirement: a tree with only left children must turn into a chain running the other way",
+      "inputExample": "[2,3,null]",
+      "description": "The node with value 3 becomes the root, and the old root hangs from it as a right child.",
+      "testCriteria": "The new root has value 3, and its right child has value 2.",
+      "patterns": ["pointer-rotation"]
+    },
+    {
+      "id": "str-saved-right-branch",
+      "title": "A right branch is saved before it is overwritten",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overwrite",
+      "derivationTrace": "Strategy: each node's right child must be stored before the node's right pointer is reassigned",
+      "inputExample": "[10,20,30,40,null,50,60]",
+      "description": "Node 30 has two children that must move to the left side of the new chain. Losing the saved right child would drop 60.",
+      "testCriteria": "Every original node stays reachable from the new root, including the node with value 60.",
+      "patterns": ["pointer-rotation", "save-before-overwrite"]
+    },
+    {
+      "id": "str-branching-sibling",
+      "title": "A branching node pairs left and right siblings",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Branching",
+      "derivationTrace": "Strategy: each right child must have a left sibling, and the pair becomes the new left and right of the turned node",
+      "inputExample": "[5,6,7,null,null,8,9]",
+      "description": "The node with value 7 has two children, which turn into the left and right children of 7 in the new tree.",
+      "testCriteria": "The turned node 7 keeps 8 on its left and 9 on its right, with no lost node.",
+      "patterns": ["pointer-rotation", "sibling-pairing"]
+    }
+  ]
+}

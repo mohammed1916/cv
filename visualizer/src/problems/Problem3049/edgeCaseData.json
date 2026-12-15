@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3049",
+  "number": "3049",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search with deadlines",
+      "isMain": true
+    },
+    {
+      "id": "scan-every-second",
+      "name": "Scan every second",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Coverage",
+    "Deadline",
+    "Search"
+  ],
+  "cases": [
+    {
+      "id": "req-unchanged",
+      "title": "An index never named in changeIndices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Coverage",
+      "derivationTrace": "Requirement: every index must be reachable by some scheduled second",
+      "inputExample": "{\"nums\":[2,0],\"changeIndices\":[1,1,1]}",
+      "description": "Index 2 already holds zero but no second points at it, so it can never be marked.",
+      "testCriteria": "The solver must report that the task never finishes, not a finite second.",
+      "patterns": [
+        "coverage-check",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "req-single-reset",
+      "title": "One reset is the only chance",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Deadline",
+      "derivationTrace": "Requirement: a reset and a mark must share the schedule of one index",
+      "inputExample": "{\"nums\":[3],\"changeIndices\":[1]}",
+      "description": "A single index with a large value and exactly one scheduled second.",
+      "testCriteria": "The answer must show whether the single scheduled second can both reset and mark the index.",
+      "patterns": [
+        "deadline-check",
+        "single-chance"
+      ]
+    },
+    {
+      "id": "strat-search-boundary",
+      "title": "Feasibility flips at one second",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Search",
+      "derivationTrace": "Strategy: binary search needs feasibility to be monotone in the time bound",
+      "inputExample": "{\"nums\":[1,1],\"changeIndices\":[2,1,2,1]}",
+      "description": "Feasibility turns true only at a particular second, so the search must land on that boundary.",
+      "testCriteria": "The solver must return the first feasible second and show the check at the lower side of that boundary.",
+      "patterns": [
+        "binary-search-answer",
+        "monotone-check"
+      ]
+    },
+    {
+      "id": "strat-late-change",
+      "title": "Late change decides the scan",
+      "origin": "strategy",
+      "approach": "scan-every-second",
+      "tag": "Deadline",
+      "derivationTrace": "Strategy: the scan tests seconds in order and stops at the first success",
+      "inputExample": "{\"nums\":[3,0,2],\"changeIndices\":[1,2,3,3,2,1,1,3]}",
+      "description": "Several indices depend on late resets, so the scan has to pass many seconds before the first success.",
+      "testCriteria": "The trace must show each second being rejected or accepted in order and the final second matching the search result.",
+      "patterns": [
+        "scan-in-order",
+        "deadline-check"
+      ]
+    }
+  ]
+}

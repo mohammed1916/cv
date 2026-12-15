@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2723",
+  "number": "2723",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Await both promises",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Negative Sum",
+    "Zero Delay",
+    "Unequal Delays"
+  ],
+  "cases": [
+    {
+      "id": "req-negative",
+      "title": "Negative values still add",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Sum",
+      "derivationTrace": "Requirement: values may be negative, so the sum must be computed normally",
+      "inputExample": "{\"a\":-3,\"b\":-8,\"aMs\":40,\"bMs\":120}",
+      "description": "Both inputs are negative and their sum is still computed after both settle.",
+      "testCriteria": "The result must be the arithmetic sum.",
+      "patterns": [
+        "promise-all",
+        "wait-both"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Both delays are zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Delay",
+      "derivationTrace": "Requirement: zero delay still resolves through the same path",
+      "inputExample": "{\"a\":6,\"b\":0,\"aMs\":0,\"bMs\":0}",
+      "description": "Immediate values still go through the wait.",
+      "testCriteria": "The sum must match the inputs.",
+      "patterns": [
+        "promise-all"
+      ]
+    },
+    {
+      "id": "str-order",
+      "title": "Slower value decides when the sum is read",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unequal Delays",
+      "derivationTrace": "Strategy: the sum is read only after both values are known, so the later delay sets the time",
+      "inputExample": "{\"a\":11,\"b\":4,\"aMs\":900,\"bMs\":10}",
+      "description": "The fast value waits for the slow one before the addition runs.",
+      "testCriteria": "The trace must show the addition happening only after the slower promise.",
+      "patterns": [
+        "promise-all",
+        "wait-both"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3194",
+  "number": "3194",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair the smallest with the largest after sorting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal Values",
+    "Two Elements",
+    "Pairing"
+  ],
+  "cases": [
+    {
+      "id": "req-two-elements",
+      "title": "Only one pair exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Elements",
+      "derivationTrace": "Requirement: the shortest legal input has two values, so the pair is forced",
+      "inputExample": "[2,40]",
+      "description": "The only average is the mean of the two values.",
+      "testCriteria": "The solver must return that single average.",
+      "patterns": [
+        "boundary-index",
+        "sorted-two-pointer-pairs"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "Every value identical",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Values",
+      "derivationTrace": "Requirement: duplicates are allowed, so a flat array must still pair cleanly",
+      "inputExample": "[5,5,5,5]",
+      "description": "Every pair has the same average, so the choice of partner should not change the result.",
+      "testCriteria": "The solver must report that same average and not miscount duplicates.",
+      "patterns": [
+        "sorted-two-pointer-pairs",
+        "duplicate-values"
+      ]
+    },
+    {
+      "id": "strat-smallest-largest",
+      "title": "Extremes paired in rounds",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairing",
+      "derivationTrace": "Strategy: sort, then take the outer pair in each round and keep the smallest average",
+      "inputExample": "[3,9,1,8,4,6]",
+      "description": "Unsorted input with a spread of values tests that the pairing uses sorted extremes rather than input order.",
+      "testCriteria": "The answer must come from the sorted outer pairs.",
+      "patterns": [
+        "sorted-two-pointer-pairs",
+        "greedy-pairing"
+      ]
+    }
+  ]
+}

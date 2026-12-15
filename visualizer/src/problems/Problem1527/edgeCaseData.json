@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1527",
+  "number": "1527",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan and test codes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prefix match",
+    "Embedded code",
+    "Multiple codes",
+    "Empty text"
+  ],
+  "cases": [
+    {
+      "id": "req-prefix",
+      "title": "A code that starts with the prefix matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prefix match",
+      "derivationTrace": "Requirement: the code must begin with DIAB1, so a longer code starting that way still counts",
+      "inputExample": "{\"Patients\":[{\"patient_id\":81,\"patient_name\":\"Wes\",\"conditions\":\"DIAB1X ACNE\"}]}",
+      "description": "The code begins with the prefix and has more characters after it.",
+      "testCriteria": "The solver keeps this patient.",
+      "patterns": [
+        "string-prefix-filter",
+        "row-filter"
+      ]
+    },
+    {
+      "id": "req-embedded",
+      "title": "A code that only contains the prefix does not match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Embedded code",
+      "derivationTrace": "Requirement: the prefix must be at the start of a code, not inside another code",
+      "inputExample": "{\"Patients\":[{\"patient_id\":82,\"patient_name\":\"Xi\",\"conditions\":\"XDIAB1 MYOP\"}]}",
+      "description": "The text DIAB1 appears inside a longer code, so it must not count.",
+      "testCriteria": "The solver rejects the patient.",
+      "patterns": [
+        "string-prefix-filter",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "req-multiple",
+      "title": "A later code can be the match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Multiple codes",
+      "derivationTrace": "Requirement: any code in the list may satisfy the test",
+      "inputExample": "{\"Patients\":[{\"patient_id\":83,\"patient_name\":\"Yara\",\"conditions\":\"COUGH ACNE DIAB1\"}]}",
+      "description": "The matching code is the last one in the text.",
+      "testCriteria": "The solver keeps the patient because one code matches.",
+      "patterns": [
+        "string-prefix-filter",
+        "row-filter"
+      ]
+    },
+    {
+      "id": "strategy-empty-text",
+      "title": "Blank conditions are rejected quietly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty text",
+      "derivationTrace": "Strategy: splitting empty text yields no codes, so the scan has nothing to match",
+      "inputExample": "{\"Patients\":[{\"patient_id\":84,\"patient_name\":\"Zed\",\"conditions\":\"\"}]}",
+      "description": "A patient with no recorded conditions has no code to test.",
+      "testCriteria": "The solver returns no rows and does not fail on the empty split.",
+      "patterns": [
+        "string-prefix-filter",
+        "empty-input"
+      ]
+    }
+  ]
+}

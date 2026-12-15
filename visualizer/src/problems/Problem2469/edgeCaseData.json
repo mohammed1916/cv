@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2469",
+  "number": "2469",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Direct formulas",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Decimals",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Freezing point of the scale",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the Celsius input can be as low as zero",
+      "inputExample": "{\"celsius\":0}",
+      "description": "Zero is the lower edge of the allowed range, so both converted values must still be computed from the same formulas.",
+      "testCriteria": "The view shows both conversions from the zero input with no special-case branch.",
+      "patterns": [
+        "formula-application",
+        "lower-bound"
+      ]
+    },
+    {
+      "id": "req-top",
+      "title": "Top of the allowed range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the Celsius input can reach 1000",
+      "inputExample": "{\"celsius\":1000}",
+      "description": "The largest allowed value keeps the Fahrenheit product large, so the display has to show the full magnitude.",
+      "testCriteria": "The Fahrenheit and Kelvin readings follow the formulas at the top bound.",
+      "patterns": [
+        "formula-application",
+        "upper-bound"
+      ]
+    },
+    {
+      "id": "req-decimal",
+      "title": "Decimal input keeps precision",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Decimals",
+      "derivationTrace": "Requirement: inputs may carry decimal places",
+      "inputExample": "{\"celsius\":36.6}",
+      "description": "A decimal Celsius value tests whether the Kelvin offset and the multiplication by 1.8 keep their fractional part.",
+      "testCriteria": "The answer should reflect the fractional part rather than rounding it away at an intermediate step.",
+      "patterns": [
+        "decimal-precision"
+      ]
+    },
+    {
+      "id": "strat-order",
+      "title": "Offset before scaling",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: add 273.15 for Kelvin and scale by 1.8 for Fahrenheit, in that order",
+      "inputExample": "{\"celsius\":21.5}",
+      "description": "Each conversion is independent, so the case checks that the solver does not feed one result into the other.",
+      "testCriteria": "Kelvin and Fahrenheit each start from the original Celsius value.",
+      "patterns": [
+        "independent-formulas"
+      ]
+    }
+  ]
+}

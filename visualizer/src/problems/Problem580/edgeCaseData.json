@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem580",
+  "number": "580",
+  "approaches": [
+    { "id": "main", "name": "Group count by department", "isMain": true }
+  ],
+  "tags": ["Grouping", "Count", "Empty table"],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One student forms one group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Grouping",
+      "derivationTrace": "Requirement: a table may hold a single row, which forms a single group of size one",
+      "inputExample": "[{\"student_name\":\"Ana\",\"department_id\":4}]",
+      "description": "One student in one department. The group count is one and no other group exists.",
+      "testCriteria": "The output has one row for department 4 with a count of 1.",
+      "patterns": ["single-group"]
+    },
+    {
+      "id": "strat-repeated-department",
+      "title": "Many students share a department",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Count",
+      "derivationTrace": "Strategy: GROUP BY department_id adds every row with the same id into one counter",
+      "inputExample": "[{\"student_name\":\"Ben\",\"department_id\":2},{\"student_name\":\"Cy\",\"department_id\":2},{\"student_name\":\"Dee\",\"department_id\":7},{\"student_name\":\"Eli\",\"department_id\":2}]",
+      "description": "Department 2 receives three students and department 7 receives one. The repeated id must feed one counter rather than create separate rows.",
+      "testCriteria": "Department 2 appears once with a count of 3, and department 7 appears once with a count of 1.",
+      "patterns": ["group-accumulate"]
+    },
+    {
+      "id": "req-empty-table",
+      "title": "No students at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty table",
+      "derivationTrace": "Requirement: the student table can be empty, which must give no group rows",
+      "inputExample": "[]",
+      "description": "There are no student rows, so there is nothing to group.",
+      "testCriteria": "The output is empty, with no invented department rows.",
+      "patterns": ["empty-input"]
+    }
+  ]
+}

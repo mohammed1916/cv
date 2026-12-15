@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3607",
+  "number": "3607",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find grids with sorted members and a moving front pointer",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Self answer",
+    "Grid lookup",
+    "Pointer skip",
+    "Empty grid"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-grid",
+      "title": "Every station in a grid is down",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty grid",
+      "derivationTrace": "Requirement: when no station in the grid is running, the check must return -1",
+      "inputExample": "{\"c\":2,\"connections\":[],\"queries\":[[2,1],[2,2],[1,1]]}",
+      "description": "Both stations shut down before the check, and each is alone in its grid, so the front pointer runs off the end.",
+      "testCriteria": "The check must return the missing marker and the trace must show the front pointer passing the end of the list.",
+      "patterns": [
+        "empty-grid-minus-one"
+      ]
+    },
+    {
+      "id": "req-running-self",
+      "title": "A running station answers itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self answer",
+      "derivationTrace": "Requirement: a check on a running station answers with that station even when smaller stations exist in its grid",
+      "inputExample": "{\"c\":3,\"connections\":[[1,2]],\"queries\":[[1,3],[1,1]]}",
+      "description": "Station three is running and in its own grid, so its check must not be routed to a smaller station.",
+      "testCriteria": "The first check must answer three directly, without a lookup in its grid.",
+      "patterns": [
+        "self-answer"
+      ]
+    },
+    {
+      "id": "strat-monotone-front",
+      "title": "The front pointer never moves back",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pointer skip",
+      "derivationTrace": "Strategy: stations never come back online, so a pointer that skipped a station can keep moving right",
+      "inputExample": "{\"c\":3,\"connections\":[[1,2],[2,3]],\"queries\":[[2,1],[1,1],[2,2],[1,1]]}",
+      "description": "After station one goes down, the first check moves the pointer past it, and a later shutdown of station two moves it again.",
+      "testCriteria": "Each answer must be the smallest running station in the grid, and the pointer positions shown must only increase.",
+      "patterns": [
+        "monotone-front-pointer"
+      ]
+    },
+    {
+      "id": "strat-isolated-grid",
+      "title": "Stations outside the grid are unaffected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Grid lookup",
+      "derivationTrace": "Strategy: the lookup stays inside the grid of the offline station, so an unrelated station does not change the answer",
+      "inputExample": "{\"c\":4,\"connections\":[[1,2]],\"queries\":[[2,1],[1,1]]}",
+      "description": "Station four is its own grid, and the check on station one must resolve inside the pair with station two.",
+      "testCriteria": "The answer must be station two, and the visualization must show station four untouched.",
+      "patterns": [
+        "grid-membership"
+      ]
+    }
+  ]
+}

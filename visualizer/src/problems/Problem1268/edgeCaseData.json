@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1268",
+  "number": "1268",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and prefix scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorting",
+    "Prefix Search",
+    "Strings",
+    "Fewer Than Three",
+    "No Match",
+    "Three Cap",
+    "Prefix Ends"
+  ],
+  "cases": [
+    {
+      "id": "req-fewer-than-three",
+      "title": "Fewer than three matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fewer Than Three",
+      "derivationTrace": "Requirement: the list has at most three items",
+      "inputExample": "{\"products\":[\"ab\"],\"searchWord\":\"a\"}",
+      "description": "When a prefix has fewer than three matches, the suggestion list must be shorter than three.",
+      "testCriteria": "The only suggestion is the single matching product.",
+      "patterns": [
+        "prefix-scan",
+        "short-list"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "Prefix that matches nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Match",
+      "derivationTrace": "Requirement: suggestions are products that start with the typed prefix",
+      "inputExample": "{\"products\":[\"cat\"],\"searchWord\":\"dog\"}",
+      "description": "No product starts with any prefix of the search word, so every step returns an empty list.",
+      "testCriteria": "Each prefix returns an empty suggestion list.",
+      "patterns": [
+        "prefix-scan",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "str-three-cap",
+      "title": "More matches than the cap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Three Cap",
+      "derivationTrace": "Strategy: sort once, then scan from the start and stop at three matches",
+      "inputExample": "{\"products\":[\"car\",\"cart\",\"carbon\",\"cared\"],\"searchWord\":\"car\"}",
+      "description": "Several products share the prefix, so the list must be cut off after the three smallest in sorted order.",
+      "testCriteria": "The suggestions are the sorted first three matches for each prefix, and the fourth match is never shown.",
+      "patterns": [
+        "prefix-scan",
+        "sorted-prefix-cap"
+      ]
+    },
+    {
+      "id": "str-prefix-longer",
+      "title": "Search word longer than the products",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix Ends",
+      "derivationTrace": "Strategy: each prefix is recomputed from the sorted list",
+      "inputExample": "{\"products\":[\"mouse\",\"mo\"],\"searchWord\":\"mousey\"}",
+      "description": "The search word extends beyond every product, so later prefixes have fewer matches.",
+      "testCriteria": "Later prefixes show only products that still match, and the last prefix returns no product that does not start with it.",
+      "patterns": [
+        "prefix-scan",
+        "empty-result"
+      ]
+    }
+  ]
+}

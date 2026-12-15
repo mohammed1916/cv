@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem182",
+  "number": "182",
+  "approaches": [
+    { "id": "main", "name": "Count with a map, keep counts above one", "isMain": true }
+  ],
+  "tags": ["Single Copy", "Repeats", "Case Sensitivity", "Sorted Output"],
+  "cases": [
+    {
+      "id": "req-all-unique",
+      "title": "No email repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Copy",
+      "derivationTrace": "Requirement: only emails appearing more than once are reported, so unique emails give an empty result",
+      "inputExample": "[{\"id\":1,\"email\":\"a@x.io\"},{\"id\":2,\"email\":\"b@x.io\"}]",
+      "description": "Each email appears once, so every count is one and nothing is reported.",
+      "testCriteria": "The result must be empty.",
+      "patterns": ["group-count", "having-filter"]
+    },
+    {
+      "id": "req-triple",
+      "title": "Three copies are reported once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: each duplicated email is listed once, not once per extra row",
+      "inputExample": "[{\"id\":1,\"email\":\"k@m.io\"},{\"id\":2,\"email\":\"k@m.io\"},{\"id\":3,\"email\":\"k@m.io\"}]",
+      "description": "Three rows share one email. The answer lists that email a single time.",
+      "testCriteria": "The result must contain k@m.io exactly once.",
+      "patterns": ["group-count", "set-dedupe"]
+    },
+    {
+      "id": "strat-main-exact-text",
+      "title": "Differently cased emails are different keys",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Case Sensitivity",
+      "derivationTrace": "Strategy: the count map compares the stored text exactly, so letter case changes the key",
+      "inputExample": "[{\"id\":1,\"email\":\"A@x.io\"},{\"id\":2,\"email\":\"a@x.io\"}]",
+      "description": "The two rows differ only in the case of the first letter. As the solver counts exact text, neither reaches a count above one.",
+      "testCriteria": "The result must be empty, and the trace must keep the two keys separate.",
+      "patterns": ["group-count", "exact-key"]
+    },
+    {
+      "id": "strat-main-sorted",
+      "title": "Output is sorted by email",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted Output",
+      "derivationTrace": "Strategy: the counted keys are visited in sorted order, so the report order is deterministic",
+      "inputExample": "[{\"id\":1,\"email\":\"z@m.io\"},{\"id\":2,\"email\":\"b@m.io\"},{\"id\":3,\"email\":\"z@m.io\"},{\"id\":4,\"email\":\"b@m.io\"}]",
+      "description": "Both duplicated emails were first seen in reverse alphabetical order. The output must list b@m.io before z@m.io.",
+      "testCriteria": "The result must be b@m.io then z@m.io.",
+      "patterns": ["group-count", "sorted-output"]
+    }
+  ]
+}

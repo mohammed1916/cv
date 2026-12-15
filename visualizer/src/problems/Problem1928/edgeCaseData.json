@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1928",
+  "number": "1928",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Time-indexed dynamic programming over cities",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact time",
+    "Unreachable",
+    "Long edge",
+    "Repeated city"
+  ],
+  "cases": [
+    {
+      "id": "req-unreachable",
+      "title": "The destination is out of reach in time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: the answer is negative one when no walk reaches the last city within the limit",
+      "inputExample": "{\"max_time\":2,\"edges\":[[0,1,3]],\"passing_fees\":[1,1]}",
+      "description": "The only edge takes longer than the limit, so the destination cannot be reached.",
+      "testCriteria": "The output should be negative one.",
+      "patterns": [
+        "time-indexed-dp",
+        "unreachable"
+      ]
+    },
+    {
+      "id": "req-long-edge",
+      "title": "An edge longer than the limit is ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long edge",
+      "derivationTrace": "Requirement: edges whose time exceeds the limit cannot appear in any walk",
+      "inputExample": "{\"max_time\":4,\"edges\":[[0,1,2],[1,2,9]],\"passing_fees\":[1,2,3]}",
+      "description": "The second edge is longer than the limit, so only the first edge can be used.",
+      "testCriteria": "The trace should skip the long edge when it reads the transitions.",
+      "patterns": [
+        "time-indexed-dp",
+        "edge-filter"
+      ]
+    },
+    {
+      "id": "str-fee-per-visit",
+      "title": "Every city visit adds its passing fee",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated city",
+      "derivationTrace": "Strategy: the cost table adds the fee of the city entered on each step, so revisits pay again",
+      "inputExample": "{\"max_time\":6,\"edges\":[[0,1,1],[1,0,1],[1,2,1]],\"passing_fees\":[2,5,3]}",
+      "description": "The walk can go back and forth between two cities, and each step has its own fee.",
+      "testCriteria": "The trace should show the fee added at each arrival, including repeated cities.",
+      "patterns": [
+        "time-indexed-dp",
+        "fee-accumulation"
+      ]
+    },
+    {
+      "id": "str-exact-time-states",
+      "title": "Each exact arrival time is its own state",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact time",
+      "derivationTrace": "Strategy: the table is indexed by elapsed time, so the cheapest arrival is read from the destination column across all times",
+      "inputExample": "{\"max_time\":5,\"edges\":[[0,1,2],[1,2,2],[0,2,4]],\"passing_fees\":[1,1,1]}",
+      "description": "A cheaper route may take longer, so the answer needs the minimum over every time column.",
+      "testCriteria": "The trace should show the minimum taken across the destination column for each time.",
+      "patterns": [
+        "time-indexed-dp",
+        "min-over-time"
+      ]
+    }
+  ]
+}

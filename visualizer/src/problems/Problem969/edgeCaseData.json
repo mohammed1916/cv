@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem969",
+  "number": "969",
+  "approaches": [
+    { "id": "main", "name": "Place the largest value at the end", "isMain": true }
+  ],
+  "tags": ["Single value", "Already in place", "Largest at front", "Reverse order"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value needs no flips",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the array may hold just one value, so the outer size loop never runs",
+      "inputExample": "[1]",
+      "description": "With one value the array is already sorted, so no prefix reversal is needed.",
+      "testCriteria": "The returned flip list must be empty.",
+      "patterns": ["prefix-reversal", "largest-first"]
+    },
+    {
+      "id": "strat-front",
+      "title": "Largest value already at the front",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Largest at front",
+      "derivationTrace": "Strategy: when the largest unsorted value is at index 0, the pre-flip is skipped and only the flip to its final place remains",
+      "inputExample": "[4,1,2,3]",
+      "description": "The largest value starts at the front, so one reversal of the full unsorted prefix places it at the end.",
+      "testCriteria": "The flip list must not contain an extra step for the front position. Applying the listed flips in order must sort the array.",
+      "patterns": ["prefix-reversal", "largest-first", "greedy-choice"]
+    },
+    {
+      "id": "strat-placed",
+      "title": "Values already in their final slot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already in place",
+      "derivationTrace": "Strategy: a size whose value already sits at position size is skipped, so the loop must not flip it",
+      "inputExample": "[1,3,2,4]",
+      "description": "The largest value is already last, so that round is skipped and the work continues on the smaller prefix.",
+      "testCriteria": "No flip of size 4 may appear. Applying the flips in order must sort the array.",
+      "patterns": ["prefix-reversal", "largest-first"]
+    },
+    {
+      "id": "strat-reverse",
+      "title": "Fully reversed input",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reverse order",
+      "derivationTrace": "Strategy: each round finds the maximum at the far end, which forces the two-flip path on every size",
+      "inputExample": "[5,4,3,2,1]",
+      "description": "Every round needs a flip to bring the largest value forward and a second flip to place it, which stresses the flip count.",
+      "testCriteria": "The flips must sort the array, and the count must stay within two flips per value.",
+      "patterns": ["prefix-reversal", "largest-first"]
+    }
+  ]
+}

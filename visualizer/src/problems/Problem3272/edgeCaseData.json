@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3272",
+  "number": "3272",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate palindromic halves",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leading Zero",
+    "Single Digit",
+    "Middle Digit",
+    "Divisibility",
+    "Digit Rearrangement"
+  ],
+  "cases": [
+    {
+      "id": "req-leading-zero",
+      "title": "Leading zeros are not allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading Zero",
+      "derivationTrace": "Requirement: the count is of n-digit integers, so a palindrome starting with 0 must not be counted",
+      "inputExample": "{\"n\":3,\"k\":2}",
+      "description": "A zero can appear in the palindrome but never at the front.",
+      "testCriteria": "The visual must show that palindromes starting with 0 are excluded.",
+      "patterns": [
+        "palindrome-half-enumeration",
+        "leading-digit-rule"
+      ]
+    },
+    {
+      "id": "req-single-digit",
+      "title": "A one-digit number is its own palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: n equals 1, so the half is the middle digit alone",
+      "inputExample": "{\"n\":1,\"k\":9}",
+      "description": "With one digit there is no pair, only the middle.",
+      "testCriteria": "The visual must show the middle digit as the only choice.",
+      "patterns": [
+        "palindrome-half-enumeration"
+      ]
+    },
+    {
+      "id": "req-middle-digit",
+      "title": "An odd length has a free middle digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Middle Digit",
+      "derivationTrace": "Requirement: odd n means the middle digit is not paired, so it can be any digit",
+      "inputExample": "{\"n\":4,\"k\":5}",
+      "description": "Even lengths have no middle, which contrasts with odd lengths.",
+      "testCriteria": "The visual must show the pairs without any single middle digit.",
+      "patterns": [
+        "palindrome-half-enumeration"
+      ]
+    },
+    {
+      "id": "strat-half-enum",
+      "title": "Enumerate halves and test divisibility",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divisibility",
+      "derivationTrace": "Strategy: build each palindrome from its half, then check divisibility by k",
+      "inputExample": "{\"n\":6,\"k\":9}",
+      "description": "Divisibility by a large k changes which palindromes are kept.",
+      "testCriteria": "The solver must show a palindrome being built from its half and tested against k.",
+      "patterns": [
+        "palindrome-half-enumeration",
+        "divisibility-check"
+      ]
+    },
+    {
+      "id": "strat-digit-multiset",
+      "title": "Same digit multiset counts once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit Rearrangement",
+      "derivationTrace": "Strategy: different arrangements of the same digits are the same candidate, so duplicates must be merged",
+      "inputExample": "{\"n\":5,\"k\":4}",
+      "description": "Rearranged digits give the same multiset, which must not be double-counted.",
+      "testCriteria": "The visual must show that rearranged digit sets are grouped together.",
+      "patterns": [
+        "palindrome-half-enumeration",
+        "digit-multiset"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3224",
+  "number": "3224",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each common difference",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already equal",
+    "Cost tiers",
+    "Single pair",
+    "Constant",
+    "Binary"
+  ],
+  "cases": [
+    {
+      "id": "req-already-equal",
+      "title": "Pairs already share a difference",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already equal",
+      "derivationTrace": "Requirement: when mirrored pairs already match, no change is needed",
+      "inputExample": "{\"nums\":[0,2,2,0],\"k\":2}",
+      "description": "All mirrored gaps are zero, so the target zero costs nothing.",
+      "testCriteria": "The best target should give zero changes.",
+      "patterns": [
+        "pair-cost-enumeration"
+      ]
+    },
+    {
+      "id": "str-cost-tiers",
+      "title": "Cost one versus cost two",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cost tiers",
+      "derivationTrace": "Strategy: a pair can cost one change if one side can move, otherwise two",
+      "inputExample": "{\"nums\":[0,3,1,2],\"k\":3}",
+      "description": "The pair costs split between one-change and two-change pairs, so the rule matters.",
+      "testCriteria": "The frames should show pair costs of 0, 1 or 2 depending on the target.",
+      "patterns": [
+        "pair-cost-enumeration",
+        "cost-tiers"
+      ]
+    },
+    {
+      "id": "req-single-pair",
+      "title": "Only one pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pair",
+      "derivationTrace": "Requirement: two values make one mirrored pair",
+      "inputExample": "{\"nums\":[1,3],\"k\":3}",
+      "description": "With one pair the best target simply matches its gap.",
+      "testCriteria": "The result should be zero.",
+      "patterns": [
+        "pair-cost-enumeration"
+      ]
+    },
+    {
+      "id": "req-constant",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Constant",
+      "derivationTrace": "Requirement: a constant array has zero gaps everywhere",
+      "inputExample": "{\"nums\":[2,2,2,2],\"k\":2}",
+      "description": "Zero gaps mean zero difference is free.",
+      "testCriteria": "The result should be zero.",
+      "patterns": [
+        "pair-cost-enumeration"
+      ]
+    },
+    {
+      "id": "req-binary",
+      "title": "Binary values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Binary",
+      "derivationTrace": "Requirement: with k = 1 the only values are 0 and 1",
+      "inputExample": "{\"nums\":[0,1,1,0],\"k\":1}",
+      "description": "Mirrored values are either equal or differ by one.",
+      "testCriteria": "The pair costs should come from the 0 and 1 values only.",
+      "patterns": [
+        "pair-cost-enumeration"
+      ]
+    }
+  ]
+}

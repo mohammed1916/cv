@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1200",
+  "number": "1200",
+  "approaches": [
+    { "id": "main", "name": "Sort then compare neighbours", "isMain": true }
+  ],
+  "tags": ["Adjacent Pair", "Ties", "Negative Values", "Unsorted Input"],
+  "cases": [
+    {
+      "id": "req-two-values",
+      "title": "Two values form the only pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent Pair",
+      "derivationTrace": "Requirement: at least two distinct values exist, so one pair is always reported",
+      "inputExample": "{\"arr\":[10,-10]}",
+      "description": "With only two values the single pair is both the closest and the only candidate. The output must still be sorted by the smaller value first.",
+      "testCriteria": "Exactly one pair is returned, with its values in increasing order.",
+      "patterns": ["sorted-neighbours", "minimum-gap"]
+    },
+    {
+      "id": "req-ties",
+      "title": "Several pairs can share the smallest gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: every pair with the minimum gap is returned, so a tie must be kept rather than replaced",
+      "inputExample": "{\"arr\":[8,1,5,12,9,4]}",
+      "description": "After sorting, the gap of 1 appears twice and the gap of 3 appears three times. Only the gap-1 pairs remain.",
+      "testCriteria": "Both pairs with gap 1 appear, in increasing order of their first value.",
+      "patterns": ["sorted-neighbours", "tie-collection"]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values sit on one side of zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Values",
+      "derivationTrace": "Requirement: the gap is an absolute difference, so pairs that straddle zero must be measured correctly",
+      "inputExample": "{\"arr\":[-7,-1,0,6]}",
+      "description": "The closest pair crosses zero. Subtracting in the wrong order would produce a negative gap.",
+      "testCriteria": "The only reported pair is the one straddling zero, and its gap is positive in the trace.",
+      "patterns": ["sorted-neighbours", "absolute-gap"]
+    },
+    {
+      "id": "strat-unsorted",
+      "title": "Neighbour checks only work after sorting",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted Input",
+      "derivationTrace": "Strategy: the closest pair is adjacent only after sorting, so the input order must not leak into the comparison",
+      "inputExample": "{\"arr\":[100,-100,50]}",
+      "description": "The listed order puts the closest pair far apart. Sorting first brings 50 and 100 together.",
+      "testCriteria": "The answer is the pair 50 and 100. Checking neighbours in input order is wrong.",
+      "patterns": ["sort-then-scan", "sorted-neighbours"]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2315",
+  "number": "2315",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count asterisks outside bar pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pairs",
+    "Toggle",
+    "Skip"
+  ],
+  "cases": [
+    {
+      "id": "req-no-bars",
+      "title": "No bars means every asterisk counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Skip",
+      "derivationTrace": "Requirement: with no vertical bars, nothing is skipped",
+      "inputExample": "{\"s\":\"***\"}",
+      "description": "No pair of bars exists, so every asterisk is counted.",
+      "testCriteria": "Returns 3.",
+      "patterns": [
+        "bar-pair-toggle"
+      ]
+    },
+    {
+      "id": "req-odd-bar",
+      "title": "A lone bar does not open a pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pairs",
+      "derivationTrace": "Requirement: bars only skip in pairs, so an unmatched bar skips nothing",
+      "inputExample": "{\"s\":\"*|*\"}",
+      "description": "The second bar is missing, so the asterisk after it still counts.",
+      "testCriteria": "Returns 2.",
+      "patterns": [
+        "bar-pair-toggle"
+      ]
+    },
+    {
+      "id": "strat-inside",
+      "title": "Asterisks between a pair are skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skip",
+      "derivationTrace": "Strategy: flip an inside flag at each bar and count asterisks only when the flag is off",
+      "inputExample": "{\"s\":\"a|*b|c*|d*\"}",
+      "description": "The asterisk inside the bars is skipped while the ones outside still count.",
+      "testCriteria": "Returns 2.",
+      "patterns": [
+        "bar-pair-toggle",
+        "state-flag"
+      ]
+    }
+  ]
+}

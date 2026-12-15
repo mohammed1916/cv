@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3526",
+  "number": "3526",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate assignments, reversals and folds in order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single index",
+    "Reverse",
+    "Persistence",
+    "Fold"
+  ],
+  "cases": [
+    {
+      "id": "req-single-index",
+      "title": "Range of one index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single index",
+      "derivationTrace": "Requirement: an inclusive range may name one index",
+      "inputExample": "{\"nums\":[9,3,6],\"queries\":[[2,1,1],[3,1,1]]}",
+      "description": "A single-index fold and reversal must leave the value alone.",
+      "testCriteria": "The answer must equal the single value.",
+      "patterns": [
+        "inclusive-range"
+      ]
+    },
+    {
+      "id": "req-reverse-odd",
+      "title": "Odd length reversal keeps the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reverse",
+      "derivationTrace": "Requirement: an odd-length reversal leaves the middle element in place",
+      "inputExample": "{\"nums\":[1,2,3,4,5],\"queries\":[[3,0,4],[2,0,4]]}",
+      "description": "The middle value must stay put while the outer pairs swap.",
+      "testCriteria": "The fold must read the reversed array correctly.",
+      "patterns": [
+        "range-reverse"
+      ]
+    },
+    {
+      "id": "str-persist",
+      "title": "Assignment then fold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Persistence",
+      "derivationTrace": "Strategy: an assignment must persist into the following fold",
+      "inputExample": "{\"nums\":[1,1,1],\"queries\":[[1,2,7],[2,0,2]]}",
+      "description": "The fold after the assignment must include the new value.",
+      "testCriteria": "The fold must use the assigned value.",
+      "patterns": [
+        "point-update",
+        "range-fold"
+      ]
+    },
+    {
+      "id": "req-reverse-then-fold",
+      "title": "Reversal changes the next fold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fold",
+      "derivationTrace": "Requirement: reversals persist, so the order of later folds changes",
+      "inputExample": "{\"nums\":[2,5,8,11],\"queries\":[[3,0,3],[2,0,1]]}",
+      "description": "The fold after a reversal reads the reversed block, so the order of operations is the test.",
+      "testCriteria": "Answers must follow encounter order and read the reversed block.",
+      "patterns": [
+        "range-reverse",
+        "range-fold"
+      ]
+    }
+  ]
+}

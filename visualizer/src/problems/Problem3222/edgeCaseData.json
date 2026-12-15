@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3222",
+  "number": "3222",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count turns by parity",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum",
+    "Exact",
+    "Limit by x",
+    "Limit by y",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-too-few",
+      "title": "Not enough for one turn",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: a turn needs one of the large coins and four of the small ones",
+      "inputExample": "{\"x\":1,\"y\":3}",
+      "description": "No turn is possible, so the first player to move loses.",
+      "testCriteria": "The loop should not run and the result should go to the second player.",
+      "patterns": [
+        "turn-count-parity"
+      ]
+    },
+    {
+      "id": "req-exact-fit",
+      "title": "Exactly one turn fits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact",
+      "derivationTrace": "Requirement: the bundle must be exact, with no leftover coins needed",
+      "inputExample": "{\"x\":1,\"y\":4}",
+      "description": "One turn uses everything, so the turn count is one.",
+      "testCriteria": "The frames should show one move and an empty remainder.",
+      "patterns": [
+        "turn-count-parity"
+      ]
+    },
+    {
+      "id": "str-limit-x",
+      "title": "Large coins limit the turns",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limit by x",
+      "derivationTrace": "Strategy: the turn count is the smaller of the two supply limits",
+      "inputExample": "{\"x\":3,\"y\":40}",
+      "description": "Only three large coins exist, so y is plentiful and x sets the limit.",
+      "testCriteria": "The loop should stop when x reaches zero.",
+      "patterns": [
+        "turn-count-parity",
+        "min-supply"
+      ]
+    },
+    {
+      "id": "str-limit-y",
+      "title": "Small coins limit the turns",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limit by y",
+      "derivationTrace": "Strategy: the four-coin requirement can be the bottleneck",
+      "inputExample": "{\"x\":40,\"y\":8}",
+      "description": "Small coins limit the turns to two even though many large coins remain.",
+      "testCriteria": "The loop should stop after the small coins run out.",
+      "patterns": [
+        "turn-count-parity",
+        "min-supply"
+      ]
+    },
+    {
+      "id": "req-bounds",
+      "title": "Largest supported counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the visualization accepts up to 40 large coins and 80 small coins",
+      "inputExample": "{\"x\":40,\"y\":80}",
+      "description": "The largest input checks the loop bound and the parity result.",
+      "testCriteria": "The frames should count all turns the limits allow and end with the parity rule.",
+      "patterns": [
+        "turn-count-parity"
+      ]
+    }
+  ]
+}

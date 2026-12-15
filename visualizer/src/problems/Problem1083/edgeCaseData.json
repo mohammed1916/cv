@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1083",
+  "number": "1083",
+  "approaches": [
+    { "id": "main", "name": "Buyers of the first product minus buyers of the second", "isMain": true }
+  ],
+  "tags": ["Exclusion", "Repeat purchases", "Never bought"],
+  "cases": [
+    {
+      "id": "req-bought-both",
+      "title": "A buyer of both products is excluded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exclusion",
+      "derivationTrace": "Requirement: buyers who also bought the second product must not appear",
+      "inputExample": "{\"Product\": [{\"product_id\": 1, \"product_name\": \"Kettle\"}, {\"product_id\": 2, \"product_name\": \"Toaster\"}], \"Sales\": [{\"product_id\": 1, \"buyer_id\": 50}, {\"product_id\": 2, \"buyer_id\": 50}, {\"product_id\": 1, \"buyer_id\": 51}]}",
+      "description": "Buyer 50 bought the kettle and the toaster, so only buyer 51 stays.",
+      "testCriteria": "The output is buyer 51 only.",
+      "patterns": ["anti-join", "set-difference"]
+    },
+    {
+      "id": "strat-repeat-purchase",
+      "title": "A repeat purchase lists the buyer once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeat purchases",
+      "derivationTrace": "Strategy: the buyer list is de-duplicated after the first product filter",
+      "inputExample": "{\"Product\": [{\"product_id\": 4, \"product_name\": \"Kettle\"}, {\"product_id\": 5, \"product_name\": \"Toaster\"}], \"Sales\": [{\"product_id\": 4, \"buyer_id\": 60}, {\"product_id\": 4, \"buyer_id\": 60}, {\"product_id\": 4, \"buyer_id\": 61}]}",
+      "description": "Buyer 60 bought the kettle twice. The buyer should appear once in the answer.",
+      "testCriteria": "Buyer 60 and buyer 61 each appear exactly once.",
+      "patterns": ["anti-join", "distinct-results"]
+    },
+    {
+      "id": "req-only-second",
+      "title": "A buyer of only the second product",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Never bought",
+      "derivationTrace": "Requirement: only buyers of the first product are candidates, so a buyer of only the second is never listed",
+      "inputExample": "{\"Product\": [{\"product_id\": 7, \"product_name\": \"Kettle\"}, {\"product_id\": 8, \"product_name\": \"Toaster\"}], \"Sales\": [{\"product_id\": 8, \"buyer_id\": 70}]}",
+      "description": "Buyer 70 bought only the toaster, so there is no kettle purchase to report.",
+      "testCriteria": "The output is empty.",
+      "patterns": ["anti-join"]
+    }
+  ]
+}

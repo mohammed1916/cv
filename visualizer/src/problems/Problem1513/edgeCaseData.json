@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1513",
+  "number": "1513",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Block lengths",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single run",
+    "No ones",
+    "Modulo",
+    "Run reset"
+  ],
+  "cases": [
+    {
+      "id": "req-no-ones",
+      "title": "No ones means no substrings to count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No ones",
+      "derivationTrace": "Requirement: only substrings made of 1 are counted, so a string of 0s gives nothing",
+      "inputExample": "0",
+      "description": "A string with no 1 has no run to count.",
+      "testCriteria": "The solver returns zero.",
+      "patterns": [
+        "run-length"
+      ]
+    },
+    {
+      "id": "req-one-run",
+      "title": "One long run counts every inner substring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single run",
+      "derivationTrace": "Requirement: a run of length L holds L times (L plus 1) over 2 substrings made of ones",
+      "inputExample": "1111111",
+      "description": "The run length grows as each character is read, and each new 1 adds that many substrings.",
+      "testCriteria": "The solver result equals the triangular count for the run, reduced by the modulus.",
+      "patterns": [
+        "run-length",
+        "triangular-count"
+      ]
+    },
+    {
+      "id": "req-modulo",
+      "title": "The count can pass the modulus",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulo",
+      "derivationTrace": "Requirement: the answer is reported modulo 1000000007, so the running total must wrap",
+      "inputExample": "1111111111111111111111111111111111111111",
+      "description": "A long run gives a large count, so the reduction must happen inside the loop as well as at the end.",
+      "testCriteria": "The solver keeps the total reduced at each step and returns the same value as a single final reduction.",
+      "patterns": [
+        "modular-sum",
+        "run-length"
+      ]
+    },
+    {
+      "id": "strategy-run-reset",
+      "title": "A zero resets the run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run reset",
+      "derivationTrace": "Strategy: a 0 ends the current run, so ones before it cannot extend past it",
+      "inputExample": "1101011",
+      "description": "Each zero breaks the sequence, so the run length restarts and earlier ones are not counted across it.",
+      "testCriteria": "The solver sets the run length to zero at each 0 and keeps summing per run.",
+      "patterns": [
+        "run-length",
+        "block-counting"
+      ]
+    }
+  ]
+}

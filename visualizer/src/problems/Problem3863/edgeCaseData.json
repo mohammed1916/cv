@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3863",
+  "number": "3863",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first substring sorts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already sorted",
+    "Single operation",
+    "Unreachable",
+    "Whole string excluded"
+  ],
+  "cases": [
+    {
+      "id": "req-already-sorted-1",
+      "title": "The string is already in order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already sorted",
+      "derivationTrace": "Requirement: when s equals its sorted form, zero operations are needed",
+      "inputExample": "{\"s\":\"abc\"}",
+      "description": "The input already matches its sorted target, so the search ends before any level is built.",
+      "testCriteria": "The trace shows the zero-operation answer with no expansion levels.",
+      "patterns": [
+        "breadth-first-search",
+        "sorted-target"
+      ]
+    },
+    {
+      "id": "req-unreachable-2",
+      "title": "Two letters that cannot be sorted by a proper substring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: with two letters, every proper substring has length one and changes nothing",
+      "inputExample": "{\"s\":\"ba\"}",
+      "description": "Only one-letter substrings are proper here, and sorting them does nothing, so the target is never reached.",
+      "testCriteria": "The trace shows the frontier stops growing and the sentinel answer.",
+      "patterns": [
+        "breadth-first-search",
+        "unreachable-state"
+      ]
+    },
+    {
+      "id": "str-single-operation-3",
+      "title": "One proper substring finishes the sort",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single operation",
+      "derivationTrace": "Strategy: breadth-first search over strings, one sort of a proper substring per level",
+      "inputExample": "{\"s\":\"acb\"}",
+      "description": "Sorting the last two letters gives the target in one step, so the first level already contains it.",
+      "testCriteria": "The trace shows the target found in the first level.",
+      "patterns": [
+        "breadth-first-search",
+        "level-expansion"
+      ]
+    },
+    {
+      "id": "str-whole-string-excluded-4",
+      "title": "Sorting the whole string is not allowed as one step",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Whole string excluded",
+      "derivationTrace": "Strategy: the full-length substring is skipped, so the search must use smaller windows",
+      "inputExample": "{\"s\":\"cba\"}",
+      "description": "The reverse-ordered string cannot be fixed by sorting everything at once, so several smaller sorts must chain together.",
+      "testCriteria": "The trace shows the full-length window skipped and at least two levels expanded.",
+      "patterns": [
+        "breadth-first-search",
+        "level-expansion"
+      ]
+    }
+  ]
+}

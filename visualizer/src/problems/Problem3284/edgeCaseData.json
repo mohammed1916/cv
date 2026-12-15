@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3284",
+  "number": "3284",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running rising and falling runs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Plateau",
+    "Long Run",
+    "Negative Values"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value has no runs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: a single value is its own subarray and nothing else",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "With one element the total is just that element.",
+      "testCriteria": "The visual must show the single element counted once.",
+      "patterns": [
+        "running-state",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-plateau",
+      "title": "Equal values break every run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Plateau",
+      "derivationTrace": "Requirement: equal neighbours are neither rising nor falling by one",
+      "inputExample": "{\"nums\":[3,3,3]}",
+      "description": "A flat sequence resets both runs at every step.",
+      "testCriteria": "The visual must show both running runs reset at each step.",
+      "patterns": [
+        "running-state"
+      ]
+    },
+    {
+      "id": "strat-long-run",
+      "title": "A long rising run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long Run",
+      "derivationTrace": "Strategy: a run of +1 steps accumulates its sum at every extension",
+      "inputExample": "{\"nums\":[1,2,3,2,1]}",
+      "description": "A rise followed by a fall tests both running states.",
+      "testCriteria": "The visual must show the rising run and the falling run updating in turn.",
+      "patterns": [
+        "running-state",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-negative",
+      "title": "Negative values in a falling run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Values",
+      "derivationTrace": "Strategy: negative values still form runs and their sums are negative",
+      "inputExample": "{\"nums\":[-2,-1,0,-1]}",
+      "description": "Negative values test the sign handling in the running sums.",
+      "testCriteria": "The visual must show negative run sums carried forward correctly.",
+      "patterns": [
+        "running-state"
+      ]
+    }
+  ]
+}

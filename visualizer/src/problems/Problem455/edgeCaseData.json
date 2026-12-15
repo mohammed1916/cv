@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem455",
+  "number": "455",
+  "approaches": [
+    { "id": "main", "name": "Sort both and two pointers", "isMain": true }
+  ],
+  "tags": ["Empty", "Too small", "Skip", "Duplicates"],
+  "cases": [
+    {
+      "id": "req-no-cookies",
+      "title": "No cookies means no child is content",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the cookie list can be empty, so the pointer over cookies must stop at once",
+      "inputExample": "1,2\n",
+      "description": "Two children have greed factors but there are no cookies to give out.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["sorted-two-pointers"]
+    },
+    {
+      "id": "req-too-small",
+      "title": "A cookie smaller than every greed factor satisfies nobody",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too small",
+      "derivationTrace": "Requirement: a cookie is used only if its size reaches the child's greed factor",
+      "inputExample": "3\n1",
+      "description": "The only cookie has size 1, below the child's factor 3.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["sorted-two-pointers"]
+    },
+    {
+      "id": "str-skip",
+      "title": "A cookie too small for the current child is skipped, not wasted on later children",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skip",
+      "derivationTrace": "Strategy: after sorting, a cookie too small for the least demanding unmet child is too small for everyone later, so the cookie pointer moves on",
+      "inputExample": "1,5,9\n1,4,9,12",
+      "description": "Children with factors 1, 5 and 9 meet cookies 1, 4, 9 and 12. The cookie 4 cannot satisfy the child with factor 5, so it is passed over, and 9 and 12 satisfy the other children.",
+      "testCriteria": "The answer is 3.",
+      "patterns": ["sorted-two-pointers", "greedy-choice"]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Duplicate factors and sizes match one-for-one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: values can repeat, so each cookie can satisfy at most one child",
+      "inputExample": "2,2,2\n2,2",
+      "description": "Three children need size two, and two cookies have size two. Each cookie feeds exactly one child.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["sorted-two-pointers"]
+    }
+  ]
+}

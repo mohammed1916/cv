@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3775",
+  "number": "3775",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare vowel counts against the first word",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Word",
+    "No Match",
+    "Repeated Matches",
+    "Zero Vowels"
+  ],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "Only one word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Word",
+      "derivationTrace": "The first word is never changed",
+      "inputExample": "{\"s\":\"queue\"}",
+      "description": "With one word there is nothing to compare against.",
+      "testCriteria": "The output must equal the input word.",
+      "patterns": [
+        "single-element",
+        "first-word-fixed"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No later word has the same count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Match",
+      "derivationTrace": "Every later word is kept as it is",
+      "inputExample": "{\"s\":\"banana strong hue\"}",
+      "description": "The count of the first word is not matched by any later word.",
+      "testCriteria": "Words whose vowel count differs must appear unchanged.",
+      "patterns": [
+        "target-count",
+        "pass-through"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Several later words match the target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Matches",
+      "derivationTrace": "Matching words are reversed while non-matching words are kept",
+      "inputExample": "{\"s\":\"tree bee sky eel\"}",
+      "description": "The strategy reverses each matching later word and keeps the rest in place.",
+      "testCriteria": "Each matching word must be reversed letter by letter, and each other word must be kept.",
+      "patterns": [
+        "target-count",
+        "string-reversal"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "The first word has no vowels",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Vowels",
+      "derivationTrace": "The target is zero, so consonant-only words match",
+      "inputExample": "{\"s\":\"rhythm myth fly\"}",
+      "description": "A zero target is a valid count and matches other vowel-free words.",
+      "testCriteria": "Words with zero vowels must be reversed, since they match the target.",
+      "patterns": [
+        "target-count",
+        "zero-boundary"
+      ]
+    }
+  ]
+}

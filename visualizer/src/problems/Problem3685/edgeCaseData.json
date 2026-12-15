@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3685",
+  "number": "3685",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Capped subset-sum table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Cap Equal",
+    "Duplicates Above Cap",
+    "Large k",
+    "Subset Sum"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: one value gives two subset sums",
+      "inputExample": "{\"nums\":[4],\"k\":2}",
+      "description": "Base case for the subset sum table.",
+      "testCriteria": "The trace reports the sums for the single element.",
+      "patterns": [
+        "minimum-size"
+      ]
+    },
+    {
+      "id": "str-main-cap-equal",
+      "title": "Cap equals a value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cap Equal",
+      "derivationTrace": "Strategy: values equal to the cap are not reduced",
+      "inputExample": "{\"nums\":[3,6,9],\"k\":6}",
+      "description": "Tests the boundary of the capping rule.",
+      "testCriteria": "The trace caps values above k only.",
+      "patterns": [
+        "cap-boundary"
+      ]
+    },
+    {
+      "id": "str-main-duplicates-above",
+      "title": "Repeated values above the cap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates Above Cap",
+      "derivationTrace": "Strategy: several values are capped to the same amount",
+      "inputExample": "{\"nums\":[10,10,10,2],\"k\":4}",
+      "description": "Capped duplicates create repeated items in the table.",
+      "testCriteria": "The trace shows repeated capped items handled in the subset sums.",
+      "patterns": [
+        "capped-items",
+        "subset-sum"
+      ]
+    },
+    {
+      "id": "req-large-k",
+      "title": "k larger than all values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large k",
+      "derivationTrace": "Requirement: k can exceed every value so nothing is capped",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":200}",
+      "description": "Tests the no-cap path at the top of k.",
+      "testCriteria": "The trace leaves all values unchanged.",
+      "patterns": [
+        "no-cap"
+      ]
+    }
+  ]
+}

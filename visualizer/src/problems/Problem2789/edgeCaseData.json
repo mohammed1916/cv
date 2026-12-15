@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2789",
+  "number": "2789",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Right-to-left block merge",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Ties",
+    "Reset",
+    "Accumulate"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value has nothing to merge with",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the array may have length 1",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "With one entry the scan never starts, so the only value is the answer.",
+      "testCriteria": "Returns the lone value and shows no merge step.",
+      "patterns": [
+        "single-element-base"
+      ]
+    },
+    {
+      "id": "strat-tie",
+      "title": "Equal neighbours merge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: merge when nums[i] is at most the block to its right, so equality merges",
+      "inputExample": "{\"nums\":[4,4,4]}",
+      "description": "Equal values satisfy the at-most test, so the whole run folds into one block.",
+      "testCriteria": "The block grows across equal values and the result equals their combined total.",
+      "patterns": [
+        "boundary-equality",
+        "suffix-scan"
+      ]
+    },
+    {
+      "id": "strat-reset",
+      "title": "A larger value starts a fresh block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reset",
+      "derivationTrace": "Strategy: a larger value cannot merge, so the block value resets while best keeps the earlier maximum",
+      "inputExample": "{\"nums\":[9,2,3]}",
+      "description": "The 2 and 3 merge into 5, then 9 is larger and starts a new block. The best value must stay at the earlier larger total.",
+      "testCriteria": "The block restarts at 9 and the final answer is the largest block seen, not the last block.",
+      "patterns": [
+        "suffix-scan",
+        "running-best"
+      ]
+    },
+    {
+      "id": "req-accumulate",
+      "title": "Every value merges into one block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Accumulate",
+      "derivationTrace": "Requirement: an increasing-to-the-left chain where each value is at most its right neighbour block",
+      "inputExample": "{\"nums\":[1,2,4,8]}",
+      "description": "Scanning from the right, each value is at most the growing block, so everything merges into one.",
+      "testCriteria": "Shows every step merging and returns the sum of all values.",
+      "patterns": [
+        "suffix-scan",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

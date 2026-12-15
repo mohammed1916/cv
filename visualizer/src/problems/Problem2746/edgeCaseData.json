@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2746",
+  "number": "2746",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best result per first and last letter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single word",
+    "Shared letter",
+    "Order of joins",
+    "No shared letter"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single word needs no join",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: with one word the result is that word",
+      "inputExample": "{\"words\": [\"abc\"]}",
+      "description": "No join happens, so the length is the word length.",
+      "testCriteria": "The answer must be the length of the word with no removals.",
+      "patterns": [
+        "first-last-state"
+      ]
+    },
+    {
+      "id": "req-no-shared",
+      "title": "No shared boundary letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No shared letter",
+      "derivationTrace": "Requirement: a join removes a letter only when the boundary letters match",
+      "inputExample": "{\"words\": [\"ab\", \"cd\"]}",
+      "description": "The b and c do not match, so nothing is removed.",
+      "testCriteria": "The answer must show the full concatenation.",
+      "patterns": [
+        "first-last-state"
+      ]
+    },
+    {
+      "id": "strategy-shared",
+      "title": "A shared letter removes one character",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared letter",
+      "derivationTrace": "Strategy: when the left word ends with the right word first letter, one copy is dropped",
+      "inputExample": "{\"words\": [\"ab\", \"ba\"]}",
+      "description": "The b is shared at the join, so one letter is removed.",
+      "testCriteria": "The trace must show the removed letter and the new first and last letters.",
+      "patterns": [
+        "first-last-state",
+        "join-removal"
+      ]
+    },
+    {
+      "id": "strategy-order",
+      "title": "Join direction changes the length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order of joins",
+      "derivationTrace": "Strategy: joining on the left or right of the current string can lead to different lengths",
+      "inputExample": "{\"words\": [\"ab\", \"xy\", \"ba\"]}",
+      "description": "Attaching the third word to the front or back gives different results.",
+      "testCriteria": "The trace must show both candidates and the shorter one kept.",
+      "patterns": [
+        "first-last-state",
+        "join-removal"
+      ]
+    }
+  ]
+}

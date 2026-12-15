@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2697",
+  "number": "2697",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-pointer mirror pass",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Odd length",
+    "Already equal",
+    "Extreme letters"
+  ],
+  "cases": [
+    {
+      "id": "req-odd",
+      "title": "Middle letter has no partner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd length",
+      "derivationTrace": "Requirement: an odd-length string has a centre letter with no mirror",
+      "inputExample": "{\"s\":\"qwe\"}",
+      "description": "The centre letter is not paired with anything, so it must not change.",
+      "testCriteria": "The centre letter stays as it is while the outer pair is fixed.",
+      "patterns": [
+        "two-pointers",
+        "mirror-pairs"
+      ]
+    },
+    {
+      "id": "req-already",
+      "title": "Palindrome input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already equal",
+      "derivationTrace": "Requirement: a palindrome input needs no changes at all",
+      "inputExample": "{\"s\":\"abba\"}",
+      "description": "Every mirrored pair already matches, so the number of changes is zero.",
+      "testCriteria": "The output matches the input and no pair is modified.",
+      "patterns": [
+        "mirror-pairs",
+        "no-op-case"
+      ]
+    },
+    {
+      "id": "strat-extremes",
+      "title": "Outer pair with large gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extreme letters",
+      "derivationTrace": "Strategy: both letters of the outer pair change to the smaller one",
+      "inputExample": "{\"s\":\"zxa\"}",
+      "description": "The outer pair is z and a, so both must become a while the middle letter x remains.",
+      "testCriteria": "Both outer letters become the smaller letter and the middle letter is unchanged.",
+      "patterns": [
+        "two-pointers",
+        "mirror-pairs",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd length",
+      "derivationTrace": "Requirement: the shortest input is one letter",
+      "inputExample": "{\"s\":\"z\"}",
+      "description": "A single letter is already a palindrome and forms no pair.",
+      "testCriteria": "The string stays the same and the loop does no work.",
+      "patterns": [
+        "base-case-leaf"
+      ]
+    }
+  ]
+}

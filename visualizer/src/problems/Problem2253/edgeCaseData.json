@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2253",
+  "number": "2253",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Unpivot store columns into rows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Null price",
+    "Many stores",
+    "Single product"
+  ],
+  "cases": [
+    {
+      "id": "req-null-price",
+      "title": "A NULL store price is skipped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null price",
+      "derivationTrace": "Requirement: an absent price should produce no output row",
+      "inputExample": "{\"rows\":[[1,\"north\",null]]}",
+      "description": "The unpivoted result should omit that store for that product.",
+      "testCriteria": "The output has no row for the product and store whose price is NULL.",
+      "patterns": [
+        "unpivot-null"
+      ]
+    },
+    {
+      "id": "req-single-product",
+      "title": "One product with all stores",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single product",
+      "derivationTrace": "Requirement: each store column becomes its own row for the product",
+      "inputExample": "{\"rows\":[[1,\"north\",3],[1,\"south\",4]]}",
+      "description": "The unpivot should produce one row per store column for that product.",
+      "testCriteria": "The row count equals the number of store columns that hold a price.",
+      "patterns": [
+        "unpivot"
+      ]
+    },
+    {
+      "id": "st-zero-price",
+      "title": "Zero price is kept",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Many stores",
+      "derivationTrace": "Strategy: only NULL is dropped, so a zero is a real price",
+      "inputExample": "{\"rows\":[[1,\"north\",0]]}",
+      "description": "The zero price should remain in the output rather than being filtered out.",
+      "testCriteria": "The zero-price row appears in the output with value zero.",
+      "patterns": [
+        "unpivot-filter"
+      ]
+    }
+  ]
+}

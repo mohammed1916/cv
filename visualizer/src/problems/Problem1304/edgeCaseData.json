@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1304",
+  "number": "1304",
+  "approaches": [
+    { "id": "main", "name": "Mirrored pairs", "isMain": true }
+  ],
+  "tags": ["Single value", "Pairs", "Odd count", "Largest n"],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value must sum to zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: n can be 1, and the only distinct integer with sum zero is 0",
+      "inputExample": "{\"n\":1}",
+      "description": "No pair can be formed, so the construction relies entirely on the zero added for an odd count.",
+      "testCriteria": "No pair is added, the zero step is the only addition, and the list holds one value.",
+      "patterns": ["pair-cancel", "base-case"]
+    },
+    {
+      "id": "req-two-values",
+      "title": "Exactly one mirrored pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pairs",
+      "derivationTrace": "Requirement: n can be 2, which is one opposite pair with no room for zero",
+      "inputExample": "{\"n\":2}",
+      "description": "The smallest pair is 1 and -1. Nothing else is added.",
+      "testCriteria": "One pair frame is shown, and the final list has two distinct values that sum to zero.",
+      "patterns": ["pair-cancel", "distinct-values"]
+    },
+    {
+      "id": "req-odd-count",
+      "title": "Odd n needs the zero slot",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd count",
+      "derivationTrace": "Requirement: an odd n leaves one slot after the pairs, and zero fills it without breaking the sum",
+      "inputExample": "{\"n\":5}",
+      "description": "Two pairs fill four slots, and zero fills the fifth. Zero is distinct from every pair value.",
+      "testCriteria": "Two pair frames are shown, then the zero frame, and the list length equals n.",
+      "patterns": ["pair-cancel", "odd-fill"]
+    },
+    {
+      "id": "strat-largest-n",
+      "title": "Largest allowed n keeps values distinct",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Largest n",
+      "derivationTrace": "Strategy: pair magnitudes grow by one each step, so no value repeats across pairs even at the largest n",
+      "inputExample": "{\"n\":50}",
+      "description": "Here the pairs run up to 25 and -25 with no repeats. The check that each new pair is larger than every earlier value is what keeps this true.",
+      "testCriteria": "Every pair frame shows a larger magnitude than all earlier values, and the final list holds 50 distinct values with sum zero.",
+      "patterns": ["pair-cancel", "distinct-values", "growing-magnitude"]
+    }
+  ]
+}

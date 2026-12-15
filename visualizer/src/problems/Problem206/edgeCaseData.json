@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem206",
+  "number": "206",
+  "approaches": [
+    { "id": "main", "name": "Iterative pointer reversal", "isMain": true },
+    { "id": "alt", "name": "Recursive reversal", "isMain": false }
+  ],
+  "tags": ["Empty List", "Single Node", "Two Nodes", "Repeated Values", "Sign Mix"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "An empty list reverses to null",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty List",
+      "derivationTrace": "Requirement: the head can be null, and the reversed list is then also null",
+      "inputExample": "[]",
+      "description": "The loop never runs. The function must return the initial null head without touching any node.",
+      "testCriteria": "The result is an empty list and the trace shows no pointer change.",
+      "patterns": ["pointer-reversal", "empty-input"]
+    },
+    {
+      "id": "req-single",
+      "title": "One node is already reversed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a single node has no neighbour to reverse, so its next pointer must stay null",
+      "inputExample": "[21]",
+      "description": "The first node's next must become null, which it already is. The reversed list is the same node.",
+      "testCriteria": "The result is [21] and the node's next pointer ends as null.",
+      "patterns": ["pointer-reversal", "single-element"]
+    },
+    {
+      "id": "strat-two-nodes",
+      "title": "The first next pointer must be cleared",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Nodes",
+      "derivationTrace": "Strategy: each node points back to the previous one, so the original head must end with a null next",
+      "inputExample": "[6, -2]",
+      "description": "After one step the old head points back to null. Forgetting to clear it creates a cycle with the new head.",
+      "testCriteria": "The result is -2 then 6, and the trace shows 6's next set to null.",
+      "patterns": ["pointer-reversal", "tail-null"]
+    },
+    {
+      "id": "strat-repeated-alternating",
+      "title": "Repeated and negative values are reversed by position, not by value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Values",
+      "derivationTrace": "Strategy: the reversal must follow the links, so equal values in different nodes must stay distinct",
+      "inputExample": "[1, -1, 1, -1, 9]",
+      "description": "The values repeat and alternate in sign. A solution that searches by value would get confused, but pointer reversal only follows next links.",
+      "testCriteria": "The result is 9, -1, 1, -1, 1, and each node is visited exactly once.",
+      "patterns": ["pointer-reversal", "value-independent"]
+    },
+    {
+      "id": "strat-alt-recursion-depth",
+      "title": "Recursion reaches the end before it unwinds",
+      "origin": "strategy",
+      "approach": "alt",
+      "tag": "Repeated Values",
+      "derivationTrace": "Strategy: the recursive call reverses the rest first, so the base case is the last node",
+      "inputExample": "[0, 0, 0, 5]",
+      "description": "A run of equal values gives the recursion a clear depth of four. The base case must be the last node, and each return attaches the current node to the tail.",
+      "testCriteria": "The trace descends to the node 5, returns, and attaches each zero in turn, producing 5, 0, 0, 0.",
+      "patterns": ["recursive-reversal", "base-case-last-node"]
+    }
+  ]
+}

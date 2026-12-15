@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3825",
+  "number": "3825",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "For each end index, a table from AND value to longest increasing run",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Zero AND",
+    "Strict increase",
+    "AND collapse"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One nonzero value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a single nonzero value is a valid subsequence",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "The only subsequence is the value itself, whose AND is nonzero.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "single-item"
+      ]
+    },
+    {
+      "id": "req-zero-and",
+      "title": "Pairs whose AND is zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero AND",
+      "derivationTrace": "Requirement: a subsequence must keep a nonzero AND",
+      "inputExample": "{\"nums\":[1,2]}",
+      "description": "The two values have no common bit, so the pair cannot count.",
+      "testCriteria": "The answer must not include the zero-AND pair.",
+      "patterns": [
+        "nonzero-and-filter"
+      ]
+    },
+    {
+      "id": "strategy-equal-not-increasing",
+      "title": "Equal values are not strictly increasing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strict increase",
+      "derivationTrace": "Strategy: transitions require nums[j] less than nums[i]",
+      "inputExample": "{\"nums\":[3,3,3]}",
+      "description": "Equal values share bits but cannot extend the strict run.",
+      "testCriteria": "The answer must be the length of a single element, not a longer run of equal values.",
+      "patterns": [
+        "strict-increase-dp"
+      ]
+    },
+    {
+      "id": "strategy-and-collapse",
+      "title": "AND value collapses but stays nonzero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "AND collapse",
+      "derivationTrace": "Strategy: each table entry keeps the AND of the subsequence so far",
+      "inputExample": "{\"nums\":[5,6,12,13]}",
+      "description": "Each new value narrows the AND, but a shared bit remains.",
+      "testCriteria": "The table must track the AND value per end index and keep the run that stays nonzero.",
+      "patterns": [
+        "and-state-table",
+        "strict-increase-dp"
+      ]
+    }
+  ]
+}

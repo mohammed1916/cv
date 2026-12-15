@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem300",
+  "number": "300",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Quadratic dynamic programming",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Quadratic DP",
+    "Subsequence",
+    "Strictly Increasing"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "req-single",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Subsequence",
+      "derivationTrace": "Requirement: a single element is itself a strictly increasing subsequence",
+      "inputExample": "[7]",
+      "description": "The smallest input has one value, so the answer is 1. This checks that the DP table starts with each index as length 1.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "dp-ending-at-index",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "strat-equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strictly Increasing",
+      "derivationTrace": "Strategy: equal values cannot extend each other",
+      "inputExample": "[2,2,2]",
+      "description": "The subsequence must be strictly increasing, so equal neighbours cannot both be used. A comparison with less-than-or-equal would overcount.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "strictly-increasing",
+        "dp-ending-at-index"
+      ]
+    },
+    {
+      "id": "strat-decreasing",
+      "title": "strat-decreasing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subsequence",
+      "derivationTrace": "Strategy: a strictly decreasing sequence has no extension",
+      "inputExample": "[9,7,5,3]",
+      "description": "Every later value is smaller, so no earlier index can extend another. Each dp value stays at 1.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "dp-ending-at-index",
+        "no-extension"
+      ]
+    },
+    {
+      "id": "strat-gap",
+      "title": "strat-gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subsequence",
+      "derivationTrace": "Strategy: the best ending value may come after a dip",
+      "inputExample": "[4,10,4,3,8,9]",
+      "description": "The longest run skips the lower values, so the best chain ends at a later index and not at the last value. The solver must take the maximum over all dp entries.",
+      "testCriteria": "The answer is 3, taken from the best dp entry.",
+      "patterns": [
+        "dp-ending-at-index",
+        "max-over-table"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1546",
+  "number": "1546",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy with remembered prefix sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prefix sums",
+    "Earliest end",
+    "Negatives",
+    "Reset"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "No subarray reaches the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prefix sums",
+      "derivationTrace": "Requirement: subarrays are non-empty",
+      "inputExample": "{\"nums\":[1,2,3],\"target\":10}",
+      "description": "If no subarray sums to the target, the count is zero.",
+      "testCriteria": "The answer should be 0 and no subarray should be marked.",
+      "patterns": [
+        "prefix-sum-set"
+      ]
+    },
+    {
+      "id": "req-zero-target",
+      "title": "Zero target with all zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prefix sums",
+      "derivationTrace": "Requirement: each subarray can be a single element",
+      "inputExample": "{\"nums\":[0,0,0],\"target\":0}",
+      "description": "Every single zero is a valid subarray, and they do not overlap.",
+      "testCriteria": "The answer should be 3 and each zero should be marked separately.",
+      "patterns": [
+        "prefix-sum-set",
+        "earliest-end"
+      ]
+    },
+    {
+      "id": "strat-earliest-end",
+      "title": "Close the first window that matches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Earliest end",
+      "derivationTrace": "Strategy: cut as soon as a window reaches the target",
+      "inputExample": "{\"nums\":[1,-1,1,1],\"target\":1}",
+      "description": "Choosing the earliest ending match leaves the most room for later subarrays.",
+      "testCriteria": "The visual should close each subarray at its earliest possible end.",
+      "patterns": [
+        "earliest-end",
+        "prefix-sum-set"
+      ]
+    },
+    {
+      "id": "strat-negative-values",
+      "title": "Negative values reopen earlier sums",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Strategy: check the prefix set after each addition",
+      "inputExample": "{\"nums\":[-2,3,-1,2],\"target\":1}",
+      "description": "A negative value can make an earlier prefix sum useful again, so the set of seen sums must be checked at each step.",
+      "testCriteria": "The visual should show the seen prefix sums and the window that matches.",
+      "patterns": [
+        "prefix-sum-set",
+        "negative-prefix"
+      ]
+    },
+    {
+      "id": "strat-reset-after-cut",
+      "title": "Scanning restarts after a cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reset",
+      "derivationTrace": "Strategy: start fresh after each chosen subarray",
+      "inputExample": "{\"nums\":[4,-4,4,-4],\"target\":0}",
+      "description": "After a subarray is taken, the prefix set restarts so the next subarray cannot overlap it.",
+      "testCriteria": "The visual should clear the seen set after each cut.",
+      "patterns": [
+        "earliest-end",
+        "prefix-sum-set"
+      ]
+    }
+  ]
+}

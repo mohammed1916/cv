@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2439",
+  "number": "2439",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search with prefix check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Carry Forward",
+    "Zero Values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: with one value no move is possible, so the answer is that value",
+      "inputExample": "{\"nums\":[9]}",
+      "description": "The only value cannot move, so the maximum is itself.",
+      "testCriteria": "The answer must be the single value and the search must stop at that value.",
+      "patterns": [
+        "binary-search-answer",
+        "prefix-limit"
+      ]
+    },
+    {
+      "id": "main-carry",
+      "title": "Value carried to the left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry Forward",
+      "derivationTrace": "Strategy: a large value can be lowered by moving its excess to earlier positions, so the answer is below the maximum",
+      "inputExample": "{\"nums\":[3,7,1,6]}",
+      "description": "The maximum is pushed down by spreading its excess leftward, so the best answer is smaller than the largest value.",
+      "testCriteria": "The trace must show a prefix check that fails for a low limit and passes for a higher one.",
+      "patterns": [
+        "binary-search-answer",
+        "prefix-limit"
+      ]
+    },
+    {
+      "id": "main-zeros",
+      "title": "All zeros",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Values",
+      "derivationTrace": "Strategy: with only zeros the search range collapses immediately",
+      "inputExample": "{\"nums\":[0,0,0]}",
+      "description": "Every prefix already fits within a limit of zero, so the search must settle at zero.",
+      "testCriteria": "The answer must be zero and the trace must show the low end of the range being kept.",
+      "patterns": [
+        "binary-search-answer",
+        "prefix-limit"
+      ]
+    }
+  ]
+}

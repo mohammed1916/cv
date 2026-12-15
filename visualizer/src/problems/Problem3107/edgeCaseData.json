@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3107",
+  "number": "3107",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and pay for moves to the median position",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Even length",
+    "Equal",
+    "Large k"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: at least one number",
+      "inputExample": "{\"nums\":[7],\"k\":2}",
+      "description": "The median is the only number, so the cost is its distance to k.",
+      "testCriteria": "The answer is the absolute distance.",
+      "patterns": [
+        "median-target"
+      ]
+    },
+    {
+      "id": "strat-even",
+      "title": "Even length picks the upper middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even length",
+      "derivationTrace": "Approach: sort, then move the median-position value to k",
+      "inputExample": "{\"nums\":[1,2,3,4],\"k\":3}",
+      "description": "With an even length there are two middle values, and the median position chosen by the solver decides which one moves.",
+      "testCriteria": "The solver must use the same median position as its sorted array.",
+      "patterns": [
+        "median-target",
+        "sorted-positions"
+      ]
+    },
+    {
+      "id": "req-already",
+      "title": "Median already equals k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal",
+      "derivationTrace": "Requirement: zero cost when already equal",
+      "inputExample": "{\"nums\":[5,1,5],\"k\":5}",
+      "description": "The median already equals k, so no change is needed.",
+      "testCriteria": "The cost must be zero.",
+      "patterns": [
+        "median-target"
+      ]
+    },
+    {
+      "id": "req-extreme",
+      "title": "Target at the top of the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large k",
+      "derivationTrace": "Requirement: k up to 60",
+      "inputExample": "{\"nums\":[1,60,30],\"k\":60}",
+      "description": "A target at the top of the allowed range tests a long move for the median.",
+      "testCriteria": "The cost reflects moving the median value up to k.",
+      "patterns": [
+        "median-target"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3210",
+  "number": "3210",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shift index modulo length",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Wrap",
+    "Length",
+    "Shift"
+  ],
+  "cases": [
+    {
+      "id": "req-shift-equal-length",
+      "title": "Shift equal to the length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap",
+      "derivationTrace": "Requirement: k can equal the string length, so each index wraps back to itself",
+      "inputExample": "{\"s\":\"abc\",\"k\":3}",
+      "description": "When k equals the length every position reads its own character.",
+      "testCriteria": "The result should equal the input string, showing that the modulo maps every index to itself.",
+      "patterns": [
+        "cyclic-shift",
+        "modular-index"
+      ]
+    },
+    {
+      "id": "req-shift-many-wraps",
+      "title": "Shift larger than the length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap",
+      "derivationTrace": "Requirement: k can be larger than the length, so the modulo must wrap more than once",
+      "inputExample": "{\"s\":\"xyz\",\"k\":7}",
+      "description": "A shift of 7 on length 3 wraps twice and still lands on the same index as shift 1.",
+      "testCriteria": "The source index for each position should be (i + k) mod n, not i + k.",
+      "patterns": [
+        "cyclic-shift",
+        "modular-index"
+      ]
+    },
+    {
+      "id": "req-single-char",
+      "title": "One character string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the string can have length one",
+      "inputExample": "{\"s\":\"q\",\"k\":4}",
+      "description": "Any shift on a single character returns that character.",
+      "testCriteria": "The result should be the same single letter with no out-of-range read.",
+      "patterns": [
+        "modular-index"
+      ]
+    },
+    {
+      "id": "str-wrap-tail",
+      "title": "Last position wraps to the front",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shift",
+      "derivationTrace": "Strategy: the read index passes the end and returns to position 0",
+      "inputExample": "{\"s\":\"abcde\",\"k\":1}",
+      "description": "The final position reads from index 0, so the output starts with the second letter.",
+      "testCriteria": "The visualization should show the final read wrapping to s[0] and the result starting with b.",
+      "patterns": [
+        "cyclic-shift",
+        "modular-index"
+      ]
+    }
+  ]
+}

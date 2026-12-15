@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1131",
+  "number": "1131",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Four sign patterns with min and max",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum length",
+    "Sign patterns",
+    "Index term",
+    "Zero spread",
+    "Value bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-min-length",
+      "title": "Two entries give one difference",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: each list needs at least 2 entries",
+      "inputExample": "{\"a\":[1,2],\"b\":[3,-4]}",
+      "description": "With two positions only one pair of indices exists, so the answer is set by the four sign patterns on that pair.",
+      "testCriteria": "The visual must show the four patterns on the single pair and the largest spread.",
+      "patterns": [
+        "sign-pattern-enumeration",
+        "min-max-spread"
+      ]
+    },
+    {
+      "id": "strat-sign-mix",
+      "title": "Signs flip which term is largest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sign patterns",
+      "derivationTrace": "Strategy: each of the four sign pairs gives a different expression, so the best one changes with the data",
+      "inputExample": "{\"a\":[-5,4,0],\"b\":[2,-3,7]}",
+      "description": "Mixed signs make the four expressions diverge, so no single sign choice is right for every case.",
+      "testCriteria": "The solver must take the best of the four patterns, and the visual must show that a different pattern wins than the default one.",
+      "patterns": [
+        "sign-pattern-enumeration",
+        "min-max-spread"
+      ]
+    },
+    {
+      "id": "strat-index-term",
+      "title": "Index distance alone sets the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Index term",
+      "derivationTrace": "Strategy: when the value terms cancel, the plus index term is the only changing part",
+      "inputExample": "{\"a\":[0,0,0,0],\"b\":[0,0,0,0]}",
+      "description": "All value terms are zero, so the expression depends only on how far apart the indices are.",
+      "testCriteria": "The visual must show the index term growing and the answer equal to the largest index gap.",
+      "patterns": [
+        "sign-pattern-enumeration",
+        "index-term"
+      ]
+    },
+    {
+      "id": "strat-constant",
+      "title": "Constant lists give zero spread",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero spread",
+      "derivationTrace": "Strategy: if every expression is equal, the low and high values coincide and the spread is zero except for the index term",
+      "inputExample": "{\"a\":[7,7],\"b\":[7,7]}",
+      "description": "The two positions differ only by their index, so the answer comes from that difference.",
+      "testCriteria": "The solver must not report a spread from the value terms alone; the visual must show the index contribution.",
+      "patterns": [
+        "sign-pattern-enumeration",
+        "index-term"
+      ]
+    },
+    {
+      "id": "req-value-bounds",
+      "title": "Values at the allowed limits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Value bounds",
+      "derivationTrace": "Requirement: values range from minus 50 to 50, so the sums reach their extremes",
+      "inputExample": "{\"a\":[50,-50],\"b\":[-50,50]}",
+      "description": "Each term sits at the edge of the allowed range, which tests the widest possible spread.",
+      "testCriteria": "The displayed spread must match the solver and not wrap or truncate.",
+      "patterns": [
+        "sign-pattern-enumeration",
+        "value-range"
+      ]
+    }
+  ]
+}

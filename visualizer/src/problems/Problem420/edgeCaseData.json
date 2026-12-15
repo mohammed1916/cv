@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem420",
+  "number": "420",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy on runs and length",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short",
+    "Long",
+    "Runs",
+    "Classes"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Very short password",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short",
+      "derivationTrace": "Requirement: a password under six characters needs insertions to reach the minimum",
+      "inputExample": "\"a\"",
+      "description": "The single letter lacks length and most character classes, so the edits must be insertions.",
+      "testCriteria": "The visual must show insertions added for the missing length and classes.",
+      "patterns": [
+        "insertion-count"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "Long password needs deletions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long",
+      "derivationTrace": "Requirement: above twenty characters, deletions are forced",
+      "inputExample": "\"Abxxxxxxxxxxxxxxxxxxxxxx\"",
+      "description": "The password is long and contains a long run, so deletions must be chosen carefully.",
+      "testCriteria": "The visual must show the length excess being removed.",
+      "patterns": [
+        "deletion-priority"
+      ]
+    },
+    {
+      "id": "st-run-replace",
+      "title": "Run of three is fixed by replacement",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Runs",
+      "derivationTrace": "A run of three can be broken by replacing one character, which also fixes a class",
+      "inputExample": "\"AAA111\"",
+      "description": "Two identical runs need replacement; the replaced character should also add a missing class.",
+      "testCriteria": "The visual must show replacements that break runs and supply missing classes.",
+      "patterns": [
+        "run-replacement"
+      ]
+    },
+    {
+      "id": "st-classes",
+      "title": "Only missing classes need work",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Classes",
+      "derivationTrace": "Counting missing classes gives the edits when length is already legal",
+      "inputExample": "\"ABCDEFG1\"",
+      "description": "The length is fine and there are no runs, so only the missing lowercase class matters.",
+      "testCriteria": "The visual must show one edit for the missing class and no runs changed.",
+      "patterns": [
+        "class-count"
+      ]
+    },
+    {
+      "id": "st-mod-three",
+      "title": "Long run priority by length modulo three",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long",
+      "derivationTrace": "The deletion order depends on each run length mod three, so cheap deletions go first",
+      "inputExample": "\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1A\"",
+      "description": "Several long runs compete for the forced deletions, and their lengths decide the order.",
+      "testCriteria": "The visual must show deletions spent first on runs whose length mod three is zero, then on runs with remainder one.",
+      "patterns": [
+        "deletion-priority",
+        "run-mod-three"
+      ]
+    }
+  ]
+}

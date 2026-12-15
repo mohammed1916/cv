@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4057",
+  "number": "4057",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort starts and count disjoint pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Disjoint Pairs",
+    "Sorting",
+    "Large Coordinates"
+  ],
+  "cases": [
+    {
+      "id": "req-touch-not-disjoint",
+      "title": "Touching is not disjoint",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint Pairs",
+      "derivationTrace": "Requirement: a shared endpoint still intersects, so a disjoint pair needs one interval to end strictly before the other starts",
+      "inputExample": "{\"intervals\":[[1,4],[4,6],[8,9]]}",
+      "description": "The first two touch at 4 and must not be counted as disjoint; only the far pairs should be.",
+      "testCriteria": "Answer subtracts only strictly separated pairs from the total.",
+      "patterns": [
+        "disjoint-count",
+        "sorted-starts"
+      ]
+    },
+    {
+      "id": "str-sorted-subtract",
+      "title": "Subtract disjoint from all pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Disjoint Pairs",
+      "derivationTrace": "Strategy: count disjoint pairs after sorting starts, then subtract from the total of unordered pairs",
+      "inputExample": "{\"intervals\":[[0,2],[3,5],[6,8],[1,9]]}",
+      "description": "The sorted starts let each interval count the later intervals that begin after its end.",
+      "testCriteria": "Visual shows the sorted order and the subtraction from the total pair count.",
+      "patterns": [
+        "sorted-starts",
+        "pair-subtraction"
+      ]
+    },
+    {
+      "id": "req-large-coordinates",
+      "title": "Coordinates up to one billion",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Coordinates",
+      "derivationTrace": "Requirement: coordinates reach one billion, so comparisons must not rely on small indices",
+      "inputExample": "{\"intervals\":[[1000000000,1000000000],[1,999999999],[999999998,1000000000]]}",
+      "description": "Endpoints at the top of the range; the point interval touches another at the maximum.",
+      "testCriteria": "Answer treats large endpoints by value only.",
+      "patterns": [
+        "sorted-starts",
+        "large-values"
+      ]
+    },
+    {
+      "id": "req-identical",
+      "title": "Identical intervals never disjoint",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint Pairs",
+      "derivationTrace": "Requirement: identical intervals intersect, so duplicates must not inflate the disjoint count",
+      "inputExample": "{\"intervals\":[[3,7],[3,7]]}",
+      "description": "Two identical intervals form one pair that intersects; the disjoint count should be zero.",
+      "testCriteria": "Answer shows zero disjoint pairs.",
+      "patterns": [
+        "disjoint-count",
+        "edge-duplicate"
+      ]
+    }
+  ]
+}

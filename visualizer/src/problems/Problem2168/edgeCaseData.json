@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2168",
+  "number": "2168",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix digit counts and all substrings",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single digit",
+    "Repeats",
+    "Zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single digit string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: one digit gives one substring that trivially has equal frequency",
+      "inputExample": "7",
+      "description": "The smallest input. Only one substring exists.",
+      "testCriteria": "A one-digit input must produce exactly one distinct substring.",
+      "patterns": [
+        "digit-presum",
+        "substring-enumeration"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Repeated same digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: a repeated digit makes every substring of it balanced, but distinct substrings must be counted once",
+      "inputExample": "1111",
+      "description": "Many substrings are equal to one another, so the set must collapse them.",
+      "testCriteria": "Repeated substrings must be counted once.",
+      "patterns": [
+        "digit-presum",
+        "substring-enumeration"
+      ]
+    },
+    {
+      "id": "main-zeros",
+      "title": "Digits absent from the substring are ignored",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: digits with count zero in a substring are excluded from the equal-frequency check",
+      "inputExample": "1200120",
+      "description": "A substring can omit some digits entirely. Those missing digits must not break the equal-count test.",
+      "testCriteria": "Digits absent from a substring must not break the equal-count check.",
+      "patterns": [
+        "digit-presum",
+        "substring-enumeration"
+      ]
+    },
+    {
+      "id": "main-mixed",
+      "title": "Mixed counts that almost balance",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: a substring where one digit appears one more time than the others must be rejected",
+      "inputExample": "1212",
+      "description": "Near-balanced substrings test the exact comparison of counts.",
+      "testCriteria": "Substrings with one digit appearing one extra time must be rejected.",
+      "patterns": [
+        "digit-presum",
+        "substring-enumeration"
+      ]
+    }
+  ]
+}

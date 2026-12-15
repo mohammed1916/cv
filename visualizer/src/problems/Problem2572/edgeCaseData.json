@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2572",
+  "number": "2572",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prime bitmask DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One",
+    "Square-free",
+    "Duplicates",
+    "Repeated prime"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "A single one has only the empty subset",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One",
+      "derivationTrace": "Requirement: A single one has only the empty subset",
+      "inputExample": "{\"nums\":[1]}",
+      "description": "The value 1 has no primes, so it can be used freely and doubles the count of subsets that include it.",
+      "testCriteria": "The count must include the empty subset and the subset containing the single one.",
+      "patterns": [
+        "bitmask-dp",
+        "counting"
+      ]
+    },
+    {
+      "id": "strat-square",
+      "title": "A square value cannot be used",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated prime",
+      "derivationTrace": "Strategy: A square value cannot be used",
+      "inputExample": "{\"nums\":[4]}",
+      "description": "The value 4 repeats the prime 2, so it is not square-free and must be excluded from every chosen subset.",
+      "testCriteria": "The result must count only the subsets that avoid the square, not any subset containing 4.",
+      "patterns": [
+        "bitmask-dp",
+        "prime-mask"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Two copies of the same value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: Two copies of the same value",
+      "inputExample": "{\"nums\":[2,2,3]}",
+      "description": "Two copies of 2 share the prime 2, so they can never both be picked; the DP must reject the second copy.",
+      "testCriteria": "The result must reflect that at most one of the two 2s can join a subset.",
+      "patterns": [
+        "bitmask-dp",
+        "prime-mask"
+      ]
+    },
+    {
+      "id": "strat-largest-prime",
+      "title": "Largest prime in the allowed range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Square-free",
+      "derivationTrace": "Strategy: Largest prime in the allowed range",
+      "inputExample": "{\"nums\":[29,1,30]}",
+      "description": "29 uses the largest prime allowed, and 30 is square-free but uses three primes, so the masks must be wide enough.",
+      "testCriteria": "The subsets containing 29 and 30 must both be counted, and the free 1 must double the count.",
+      "patterns": [
+        "bitmask-dp",
+        "prime-mask"
+      ]
+    }
+  ]
+}

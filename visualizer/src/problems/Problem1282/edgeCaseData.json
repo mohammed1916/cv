@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1282",
+  "number": "1282",
+  "approaches": [
+    { "id": "main", "name": "Open group buckets", "isMain": true }
+  ],
+  "tags": ["Singletons", "Mixed sizes", "Full count check"],
+  "cases": [
+    {
+      "id": "req-singletons",
+      "title": "Every size-one group stands alone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Singletons",
+      "derivationTrace": "Requirement: a group of size one is complete the moment its person is placed",
+      "inputExample": "[1,1,1]",
+      "description": "Each person forms a complete group by themselves.",
+      "testCriteria": "Three groups of one index each, covering indices 0, 1 and 2.",
+      "patterns": ["group-buckets", "singleton-group"]
+    },
+    {
+      "id": "req-mixed-sizes",
+      "title": "Several group sizes stay open at once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed sizes",
+      "derivationTrace": "Requirement: groups of different sizes can be partly filled at the same time",
+      "inputExample": "[3,3,3,1,2,2]",
+      "description": "A size-three group, a singleton and a pair fill in different buckets, and each bucket closes when full.",
+      "testCriteria": "The six indices form three groups whose sizes match the requested sizes.",
+      "patterns": ["group-buckets", "mixed-open-groups"]
+    },
+    {
+      "id": "req-unfillable-count",
+      "title": "A size that cannot fill whole groups is rejected",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full count check",
+      "derivationTrace": "Requirement: each size must appear a multiple of its own value times, otherwise no partition exists",
+      "inputExample": "[2,2,2]",
+      "description": "Three people who each want a pair cannot be split into full pairs, so the input is rejected before solving.",
+      "testCriteria": "The validation message names size 2 and the count of 3.",
+      "patterns": ["count-divisibility", "input-validation"]
+    }
+  ]
+}

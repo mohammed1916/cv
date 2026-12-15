@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3870",
+  "number": "3870",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sum of group sizes over each power-of-1000 threshold",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Thresholds",
+    "Multiple groups",
+    "Minimum"
+  ],
+  "cases": [
+    {
+      "id": "below-first-threshold",
+      "title": "Below the first threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Thresholds",
+      "derivationTrace": "Requirement: the first comma appears only at 1000, so a smaller n has no group to enter",
+      "inputExample": "{\"n\":999}",
+      "description": "Nothing is added because no group starts at or below n.",
+      "testCriteria": "No group loop body may run.",
+      "patterns": [
+        "threshold-loop",
+        "empty-case"
+      ]
+    },
+    {
+      "id": "exact-threshold",
+      "title": "Exactly at the first threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Thresholds",
+      "derivationTrace": "Requirement: the boundary value 1000 must be counted as a group start",
+      "inputExample": "{\"n\":1000}",
+      "description": "The group of 1000 is included exactly once, at the boundary.",
+      "testCriteria": "The comparison must be less-than-or-equal, not strictly less.",
+      "patterns": [
+        "threshold-loop",
+        "boundary-inclusive"
+      ]
+    },
+    {
+      "id": "two-thresholds",
+      "title": "Two thresholds both apply",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple groups",
+      "derivationTrace": "Strategy: each group adds its own run of numbers, so two groups must both be summed",
+      "inputExample": "{\"n\":1000000}",
+      "description": "The thresholds 1000 and 1000000 each contribute a run, and the running total must keep both.",
+      "testCriteria": "The result must add the contribution of every threshold up to n.",
+      "patterns": [
+        "sum-over-thresholds",
+        "geometric-groups"
+      ]
+    },
+    {
+      "id": "minimum-input",
+      "title": "Smallest allowed input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: n starts at 1, so the loop must exit immediately",
+      "inputExample": "{\"n\":1}",
+      "description": "The smallest input has no commas at all.",
+      "testCriteria": "The answer must be zero with no group entered.",
+      "patterns": [
+        "empty-case",
+        "threshold-loop"
+      ]
+    }
+  ]
+}

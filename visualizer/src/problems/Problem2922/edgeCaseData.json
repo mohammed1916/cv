@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2922",
+  "number": "2922",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join items to orders then group by seller",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Brand Count",
+    "Single Brand",
+    "Mixed Brands",
+    "Single Order"
+  ],
+  "cases": [
+    {
+      "id": "req-same-brand-seller",
+      "title": "A seller with one brand does not qualify",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Brand",
+      "derivationTrace": "Teaching rule: a seller qualifies only when their orders cover at least two brands",
+      "inputExample": "{\"items\":[{\"item_id\":1,\"item_brand\":\"Nova\"},{\"item_id\":2,\"item_brand\":\"Nova\"},{\"item_id\":3,\"item_brand\":\"Pine\"}],\"orders\":[{\"order_id\":1,\"item_id\":1,\"seller_id\":8},{\"order_id\":2,\"item_id\":2,\"seller_id\":8},{\"order_id\":3,\"item_id\":3,\"seller_id\":2},{\"order_id\":4,\"item_id\":1,\"seller_id\":2}]}",
+      "description": "Seller eight sells two Nova items, which is one brand, so the join must not keep seller eight.",
+      "testCriteria": "The trace joins each order to its brand and removes seller eight from the result.",
+      "patterns": [
+        "join-group",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "str-mixed-brands",
+      "title": "A seller with two brands qualifies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Brands",
+      "derivationTrace": "Strategy: the brand set per seller uses distinct values, so the same brand twice does not add to the count",
+      "inputExample": "{\"items\":[{\"item_id\":1,\"item_brand\":\"Nova\"},{\"item_id\":2,\"item_brand\":\"Nova\"},{\"item_id\":3,\"item_brand\":\"Pine\"}],\"orders\":[{\"order_id\":1,\"item_id\":1,\"seller_id\":8},{\"order_id\":2,\"item_id\":2,\"seller_id\":8},{\"order_id\":3,\"item_id\":3,\"seller_id\":2},{\"order_id\":4,\"item_id\":1,\"seller_id\":2}]}",
+      "description": "Seller two sells both Pine and Nova, so the brand set reaches two and the seller is kept.",
+      "testCriteria": "The trace keeps seller two and shows its brand set with two entries.",
+      "patterns": [
+        "join-group",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "req-single-order",
+      "title": "One order cannot span two brands",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Order",
+      "derivationTrace": "Requirement: a seller with a single order has at most one brand",
+      "inputExample": "{\"items\":[{\"item_id\":1,\"item_brand\":\"Nova\"}],\"orders\":[{\"order_id\":1,\"item_id\":1,\"seller_id\":3}]}",
+      "description": "The lone order gives one brand, so the seller stays out of the result.",
+      "testCriteria": "The trace leaves seller three out.",
+      "patterns": [
+        "join-group",
+        "distinct-count"
+      ]
+    }
+  ]
+}

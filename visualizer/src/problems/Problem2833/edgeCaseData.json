@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2833",
+  "number": "2833",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count fixed moves and free moves",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Counting",
+    "Wildcard",
+    "Sign"
+  ],
+  "cases": [
+    {
+      "id": "req-all-wild",
+      "title": "Only wildcard moves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wildcard",
+      "derivationTrace": "Requirement: moves may contain only underscores",
+      "inputExample": "{\"moves\":\"_____\"}",
+      "description": "Every move can go either way, so all of them can push away from the origin.",
+      "testCriteria": "Distance equals the number of moves.",
+      "patterns": [
+        "counting",
+        "wildcard-maximise"
+      ]
+    },
+    {
+      "id": "s-cancel",
+      "title": "Fixed moves cancel completely",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sign",
+      "derivationTrace": "Strategy: left and right fixed moves cancel, so only wildcards matter",
+      "inputExample": "{\"moves\":\"LRLR\"}",
+      "description": "Equal fixed moves in both directions leave the walk at the origin before any wildcard.",
+      "testCriteria": "Distance is zero.",
+      "patterns": [
+        "counting",
+        "cancel-then-wildcard"
+      ]
+    },
+    {
+      "id": "s-mixed",
+      "title": "Unbalanced fixed moves plus wildcards",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sign",
+      "derivationTrace": "Strategy: the imbalance is kept, then wildcards add their full count",
+      "inputExample": "{\"moves\":\"RR_L_\"}",
+      "description": "Two rights against one left leave a net offset of one, and the two wildcards extend it.",
+      "testCriteria": "Distance is the net offset plus the wildcard count.",
+      "patterns": [
+        "counting",
+        "cancel-then-wildcard"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single fixed left move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sign",
+      "derivationTrace": "Requirement: moves can be length 1",
+      "inputExample": "{\"moves\":\"L\"}",
+      "description": "One fixed move goes to position minus one.",
+      "testCriteria": "Distance is 1.",
+      "patterns": [
+        "counting"
+      ]
+    }
+  ]
+}

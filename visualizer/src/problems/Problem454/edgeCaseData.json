@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem454",
+  "number": "454",
+  "approaches": [
+    { "id": "main", "name": "Hash the first two, look up the last two", "isMain": true }
+  ],
+  "tags": ["Zeros", "No match", "Repeats"],
+  "cases": [
+    {
+      "id": "req-zeros",
+      "title": "All zeros form one valid tuple per index choice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: the values can be zero, so a sum of zero must be counted for every combination of indices",
+      "inputExample": "0\n0\n0\n0",
+      "description": "Each array has one value, and it is zero, so there is exactly one tuple and its sum is zero.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["hash-map-count", "pair-sum-lookup"]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No tuple can sum to zero when all values are positive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: sums can be large or small, so the answer can be zero when no combination reaches zero",
+      "inputExample": "1\n2\n4\n8",
+      "description": "Every value is positive, so every sum is positive and the lookup of the negated sum never finds a match.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["hash-map-count", "pair-sum-lookup"]
+    },
+    {
+      "id": "str-repeats",
+      "title": "Repeated values are counted with their multiplicity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the stored count of each pair sum must add every matching index pair, not one per distinct value",
+      "inputExample": "1,1\n-1,-1\n1,1\n-1,-1",
+      "description": "The first two arrays give four pairs whose sum is zero, and the last two give four more. Repeats must not collapse into one count.",
+      "testCriteria": "The answer is 16, the number of index tuples with a total of zero.",
+      "patterns": ["hash-map-count", "pair-sum-lookup"]
+    }
+  ]
+}

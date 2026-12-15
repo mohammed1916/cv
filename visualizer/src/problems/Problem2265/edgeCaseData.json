@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2265",
+  "number": "2265",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Post-order subtree sum and size",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Null children",
+    "Floor"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a leaf is its own subtree with average equal to its value",
+      "inputExample": "{\"tree\":[5]}",
+      "description": "A single node should match itself because its average is its value.",
+      "testCriteria": "The visual should show the root marked as a match.",
+      "patterns": [
+        "tree-post-order"
+      ]
+    },
+    {
+      "id": "req-floor",
+      "title": "Average that needs flooring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Floor",
+      "derivationTrace": "Requirement: the average is rounded down, so a fraction below the value does not match",
+      "inputExample": "{\"tree\":[3,1,4]}",
+      "description": "The root average is a fraction, and flooring decides whether it equals the root value.",
+      "testCriteria": "The visual should show the floored average beside the root value.",
+      "patterns": [
+        "floor-average"
+      ]
+    },
+    {
+      "id": "req-null-children",
+      "title": "Uneven tree with nulls",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null children",
+      "derivationTrace": "Requirement: missing children must not be counted as nodes",
+      "inputExample": "{\"tree\":[8,null,2,null,1]}",
+      "description": "Null entries in the level order must not add to the size of a subtree.",
+      "testCriteria": "The visual should show the subtree size without counting empty slots.",
+      "patterns": [
+        "tree-post-order",
+        "null-children"
+      ]
+    },
+    {
+      "id": "strat-sum-size",
+      "title": "Sum and size in one pass",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Floor",
+      "derivationTrace": "Strategy: each child returns its sum and size, so the parent checks its average from those two numbers",
+      "inputExample": "{\"tree\":[4,8,5,0,1,null,6]}",
+      "description": "A deeper tree tests that sums and sizes accumulate from the leaves up.",
+      "testCriteria": "The visual should show each subtree reporting its sum and size before the parent check.",
+      "patterns": [
+        "tree-post-order",
+        "floor-average"
+      ]
+    }
+  ]
+}

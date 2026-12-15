@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem236",
+  "number": "236",
+  "approaches": [
+    { "id": "main", "name": "Post-order recursion", "isMain": true }
+  ],
+  "tags": ["Target Is Ancestor", "Both Subtrees", "Pass Up", "Deep Chain"],
+  "cases": [
+    {
+      "id": "req-target-ancestor",
+      "title": "A target can be its own lowest common ancestor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target Is Ancestor",
+      "derivationTrace": "Requirement: a node counts as its own descendant, so if p is above q then p is the answer",
+      "inputExample": "{\"root\": [10, 4, 7, 2, 9, null, 6], \"p\": 4, \"q\": 2}",
+      "description": "The value 4 is the parent of the value 2. The answer is 4, even though it is also one of the two targets.",
+      "testCriteria": "The solver returns the node with value 4.",
+      "patterns": ["post-order-split"]
+    },
+    {
+      "id": "strat-both-subtrees",
+      "title": "The targets sit under different children",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both Subtrees",
+      "derivationTrace": "Strategy: a node whose left and right searches each return a target is the split point",
+      "inputExample": "{\"root\": [10, 4, 7, 2, 9, null, 6], \"p\": 2, \"q\": 6}",
+      "description": "The value 2 is under the left child and the value 6 is under the right child of the root. Only the root sees both.",
+      "testCriteria": "The solver returns the root with value 10.",
+      "patterns": ["post-order-split"]
+    },
+    {
+      "id": "strat-pass-up",
+      "title": "A found target is passed up unchanged",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pass Up",
+      "derivationTrace": "Strategy: when one side returns a target and the other side returns nothing, that target is forwarded up",
+      "inputExample": "{\"root\": [10, 4, 7, 2, 9, null, 6], \"p\": 6, \"q\": 7}",
+      "description": "The value 7 is an ancestor of the value 6, so the answer is 7 and it must be passed up from the right subtree.",
+      "testCriteria": "The solver returns the node with value 7 and does not keep searching past it.",
+      "patterns": ["post-order-split"]
+    },
+    {
+      "id": "strat-deep-chain",
+      "title": "The targets lie on one long branch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep Chain",
+      "derivationTrace": "Strategy: with one branch, the recursion must reach the deepest target before returning anything",
+      "inputExample": "{\"root\": [1, 2, null, 3, null, null, null, 4], \"p\": 4, \"q\": 2}",
+      "description": "The value 2 is an ancestor of the deepest value 4 along a single chain, so the answer is 2.",
+      "testCriteria": "The solver returns the node with value 2 after recursing down the chain.",
+      "patterns": ["post-order-split", "recursion-depth"]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem908",
+  "number": "908",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shrink the spread of reachable intervals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overlap",
+    "No allowance",
+    "Single value"
+  ],
+  "cases": [
+    {
+      "id": "str-overlap",
+      "title": "Reachable intervals overlap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: when the shifted extremes meet, the spread can reach zero",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":5}",
+      "description": "Every value's reachable band contains a common point.",
+      "testCriteria": "The visual must report that the range can be made zero.",
+      "patterns": [
+        "interval-overlap"
+      ]
+    },
+    {
+      "id": "req-no-allowance",
+      "title": "No adjustment allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No allowance",
+      "derivationTrace": "Requirement: with zero allowance the spread is the original spread",
+      "inputExample": "{\"nums\":[4,9],\"k\":0}",
+      "description": "Bands collapse to single points so nothing changes.",
+      "testCriteria": "The visual must keep the original range.",
+      "patterns": [
+        "zero-allowance"
+      ]
+    },
+    {
+      "id": "str-partial-gap",
+      "title": "Bands leave a gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: a remaining gap means the minimum spread is the difference minus twice the allowance",
+      "inputExample": "{\"nums\":[1,8,20],\"k\":2}",
+      "description": "The extremes cannot close fully, so the visual shrinks each side by the allowance.",
+      "testCriteria": "The visual must show the reduced spread and not claim a zero range.",
+      "patterns": [
+        "interval-overlap"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "Single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: one value has no spread to reduce",
+      "inputExample": "{\"nums\":[7],\"k\":2}",
+      "description": "The range is zero regardless of allowance.",
+      "testCriteria": "The visual must show zero.",
+      "patterns": [
+        "trivial-spread"
+      ]
+    }
+  ]
+}

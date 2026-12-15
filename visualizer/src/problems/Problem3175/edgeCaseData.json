@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3175",
+  "number": "3175",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate the queue with the champion at the front",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Queue",
+    "Streak",
+    "Single game",
+    "Long run"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "k equal to 1 ends after the first game",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single game",
+      "derivationTrace": "Requirement: k can be 1, so the first game already completes the streak",
+      "inputExample": "{\"skills\":[9,1,5],\"k\":1}",
+      "description": "With k at its lowest value the winner of the opening match is the answer.",
+      "testCriteria": "The solver must stop after the first game and name that winner.",
+      "patterns": [
+        "queue-simulation",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "strat-streak-reset",
+      "title": "A new challenger resets the streak",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Streak",
+      "derivationTrace": "Strategy: a challenger who wins takes the front and restarts the win count at one",
+      "inputExample": "{\"skills\":[2,9,4,7],\"k\":3}",
+      "description": "The champion can lose its streak when a stronger challenger arrives, so the counter must restart.",
+      "testCriteria": "The solver must show each win count and where the streak restarts.",
+      "patterns": [
+        "queue-simulation",
+        "streak-counter"
+      ]
+    },
+    {
+      "id": "strat-long-run",
+      "title": "The strongest player must come through the queue",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long run",
+      "derivationTrace": "Strategy: when k exceeds the number of other players, the answer is the strongest player",
+      "inputExample": "{\"skills\":[1,2,3,4,5,6],\"k\":20}",
+      "description": "With a large k the simulation must cycle until the strongest player holds the streak.",
+      "testCriteria": "The solver must reach the strongest player and show why the streak is finally complete.",
+      "patterns": [
+        "queue-simulation",
+        "streak-counter"
+      ]
+    }
+  ]
+}

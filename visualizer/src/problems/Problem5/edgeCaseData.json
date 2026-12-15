@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem5",
+  "number": "5",
+  "approaches": [
+    { "id": "main", "name": "Expand-by-window palindrome table", "isMain": true }
+  ],
+  "tags": ["Short", "Whole string", "Even length", "No repeats", "Mixed"],
+  "cases": [
+    {
+      "id": "req-single-character",
+      "title": "One character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short",
+      "derivationTrace": "Requirement: a single character is itself a palindrome, so the answer is never empty for a non-empty input.",
+      "inputExample": "\"q\"",
+      "description": "The diagonal of the table is the only thing that gets filled.",
+      "testCriteria": "The answer is q.",
+      "patterns": ["palindrome-table"]
+    },
+    {
+      "id": "req-whole-string",
+      "title": "The whole string is a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole string",
+      "derivationTrace": "Requirement: the longest answer can span every index.",
+      "inputExample": "\"racecar\"",
+      "description": "Every inner window is also a palindrome, so the table marks a chain of true cells ending at the full length.",
+      "testCriteria": "The answer is the whole string.",
+      "patterns": ["palindrome-table", "expand-around-window"]
+    },
+    {
+      "id": "strat-even-length",
+      "title": "An even-length palindrome at the centre",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even length",
+      "derivationTrace": "Strategy: length-2 windows need only the match of their two ends, not an inner palindrome.",
+      "inputExample": "\"xabbay\"",
+      "description": "The best answer has an even length, so a solver that only tests odd centres would miss it.",
+      "testCriteria": "The answer is abba, with length 4.",
+      "patterns": ["palindrome-table", "even-centre"]
+    },
+    {
+      "id": "req-no-repeats",
+      "title": "No two letters match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No repeats",
+      "derivationTrace": "Requirement: when no window of length two or more is a palindrome, the answer is a single character.",
+      "inputExample": "\"abcde\"",
+      "description": "Every candidate longer than one character fails its end test, so the first character wins the tie.",
+      "testCriteria": "The answer is a, the first best of the length-one palindromes.",
+      "patterns": ["palindrome-table"]
+    },
+    {
+      "id": "req-mixed-characters",
+      "title": "Digits break a letter palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed",
+      "derivationTrace": "Requirement: the string may mix letters and digits, and a digit is compared like any other character.",
+      "inputExample": "\"a1a1\"",
+      "description": "The windows a1a and 1a1 both reach length 3 and are palindromes even though their middles are digits or letters. The full string is not a palindrome.",
+      "testCriteria": "The answer has length 3. Either tied window is valid; the earlier start, a1a, is the one a strictly-longer update keeps.",
+      "patterns": ["palindrome-table"]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2010",
+  "number": "2010",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Budget spent by level, cheapest first",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Budget Limit",
+    "Stop Early",
+    "Exact Budget"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Seniors too expensive for the budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget Limit",
+      "derivationTrace": "Requirement: a single candidate may cost more than the whole budget",
+      "inputExample": "{\"Candidates\":[{\"employee_id\":1,\"experience\":\"Senior\",\"salary\":80000},{\"employee_id\":2,\"experience\":\"Junior\",\"salary\":10000},{\"employee_id\":3,\"experience\":\"Junior\",\"salary\":30000}]}",
+      "description": "The only senior costs more than the entire budget, so no senior can be hired and the juniors decide the result.",
+      "testCriteria": "The senior must not be hired and the juniors must be checked against the remaining budget.",
+      "patterns": [
+        "greedy-choice",
+        "budget-cutoff"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Level stops at the first unaffordable salary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stop Early",
+      "derivationTrace": "Strategy: once a salary is too large inside a level, the rest of that level is skipped",
+      "inputExample": "{\"Candidates\":[{\"employee_id\":10,\"experience\":\"Senior\",\"salary\":20000},{\"employee_id\":11,\"experience\":\"Senior\",\"salary\":60000},{\"employee_id\":12,\"experience\":\"Senior\",\"salary\":5000}]}",
+      "description": "The cheap senior is hired first, then the next senior is too costly and ends that level even though a later entry is cheaper than the budget left.",
+      "testCriteria": "The solver must stop the senior level at the first unaffordable salary and must not skip ahead to later rows.",
+      "patterns": [
+        "greedy-choice",
+        "sorted-scan"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Budget spent exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Budget",
+      "derivationTrace": "Requirement: salaries can use up the budget exactly",
+      "inputExample": "{\"Candidates\":[{\"employee_id\":21,\"experience\":\"Senior\",\"salary\":34000},{\"employee_id\":22,\"experience\":\"Senior\",\"salary\":36000},{\"employee_id\":23,\"experience\":\"Junior\",\"salary\":1}]}",
+      "description": "The two seniors use up the full budget, so the junior cannot be paid for.",
+      "testCriteria": "The remaining budget must reach zero and the later junior must not be hired.",
+      "patterns": [
+        "budget-cutoff",
+        "exact-boundary"
+      ]
+    }
+  ]
+}

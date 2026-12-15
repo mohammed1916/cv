@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1570",
+  "number": "1570",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stored nonzero entries and index match",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Disjoint",
+    "Overlap",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "A zero vector gives zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: entries may be zero, so a vector can store nothing",
+      "inputExample": "{\"a\":[0,0,0],\"b\":[4,-2,1]}",
+      "description": "No entry is stored for the first vector, so no index can match.",
+      "testCriteria": "The product must be 0 and the trace should show nothing matched.",
+      "patterns": [
+        "zero-skip",
+        "hash-lookup"
+      ]
+    },
+    {
+      "id": "req-disjoint",
+      "title": "Nonzero entries at different indices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint",
+      "derivationTrace": "Requirement: nonzero positions can differ between the two vectors",
+      "inputExample": "{\"a\":[0,2,0,0],\"b\":[1,0,0,3]}",
+      "description": "Each vector has a stored entry where the other has none, so the matched index set is empty.",
+      "testCriteria": "The solver must return 0 without multiplying unmatched entries.",
+      "patterns": [
+        "sparse-index-match"
+      ]
+    },
+    {
+      "id": "str-overlap",
+      "title": "Matches at two indices",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: store only nonzero entries and look up matching indices",
+      "inputExample": "{\"a\":[1,-2,0,4],\"b\":[3,5,-1,0]}",
+      "description": "Only index 0 and index 1 are stored in both vectors, so their products are summed.",
+      "testCriteria": "Trace must show each matched pair and the running total.",
+      "patterns": [
+        "sparse-index-match",
+        "hash-lookup"
+      ]
+    },
+    {
+      "id": "str-single",
+      "title": "Single coordinate with negatives",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single",
+      "derivationTrace": "Strategy: a one-entry vector still goes through the same lookup",
+      "inputExample": "{\"a\":[-5],\"b\":[5]}",
+      "description": "The lone stored entries match at index 0 and their product is negative.",
+      "testCriteria": "The sign must be kept and the answer must match the direct product.",
+      "patterns": [
+        "sparse-index-match"
+      ]
+    }
+  ]
+}

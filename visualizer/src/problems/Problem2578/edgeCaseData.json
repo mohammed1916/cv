@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2578",
+  "number": "2578",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort digits and deal alternately",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two digits",
+    "Zeros",
+    "Odd length",
+    "Repeated digits"
+  ],
+  "cases": [
+    {
+      "id": "req-two-digits",
+      "title": "Two digits split one each",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two digits",
+      "derivationTrace": "Requirement: Two digits split one each",
+      "inputExample": "{\"num\":\"10\"}",
+      "description": "Each number gets one digit, so the split is forced.",
+      "testCriteria": "The two numbers must be the two single digits.",
+      "patterns": [
+        "greedy-choice",
+        "sorting"
+      ]
+    },
+    {
+      "id": "strat-zeros",
+      "title": "Zeros go to the lower-order positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: Zeros go to the lower-order positions",
+      "inputExample": "{\"num\":\"4001000\"}",
+      "description": "Zeros are the smallest digits, so they are dealt first and fill the low positions of both numbers.",
+      "testCriteria": "The result must keep no leading zero in either number.",
+      "patterns": [
+        "greedy-choice",
+        "sorting"
+      ]
+    },
+    {
+      "id": "strat-odd-length",
+      "title": "An odd number of digits gives one longer number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd length",
+      "derivationTrace": "Strategy: An odd number of digits gives one longer number",
+      "inputExample": "{\"num\":\"28013\"}",
+      "description": "With an odd digit count the two numbers differ in length, and the alternating deal decides which one is longer.",
+      "testCriteria": "The lengths must differ by one and the sum must match the alternating deal.",
+      "patterns": [
+        "greedy-choice",
+        "sorting"
+      ]
+    },
+    {
+      "id": "req-repeated",
+      "title": "All digits equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated digits",
+      "derivationTrace": "Requirement: All digits equal",
+      "inputExample": "{\"num\":\"55555555\"}",
+      "description": "Every digit is the same, so the two numbers must be identical in length and value.",
+      "testCriteria": "Both numbers must have four equal digits.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    }
+  ]
+}

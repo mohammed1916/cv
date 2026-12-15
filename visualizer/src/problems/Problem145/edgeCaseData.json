@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem145",
+  "number": "145",
+  "approaches": [
+    {
+      "id": "two-stacks",
+      "name": "Two stacks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Left-leaning",
+    "Root last",
+    "Mixed branches"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a single node tree",
+      "inputExample": "[8]",
+      "description": "The root is the only node, so it is recorded last and alone.",
+      "testCriteria": "The output must contain only that node.",
+      "patterns": [
+        "postorder-two-stacks"
+      ]
+    },
+    {
+      "id": "req-right-child",
+      "title": "A root with one right child",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root last",
+      "derivationTrace": "Requirement: a root with one right child",
+      "inputExample": "[5,null,1]",
+      "description": "The right child must be recorded before the root, because the root comes last.",
+      "testCriteria": "The child must appear before the root in the output.",
+      "patterns": [
+        "postorder-two-stacks"
+      ]
+    },
+    {
+      "id": "req-left",
+      "title": "A left-leaning chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Left-leaning",
+      "derivationTrace": "Requirement: a left-leaning chain",
+      "inputExample": "[7,3,null,1]",
+      "description": "The deepest left node must come first, then each parent in turn.",
+      "testCriteria": "The output must list the deepest node first and the root last.",
+      "patterns": [
+        "postorder-two-stacks"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Left and right subtrees both present",
+      "origin": "strategy",
+      "approach": "two-stacks",
+      "tag": "Mixed branches",
+      "derivationTrace": "Strategy: the first stack walks root, left, right; the second stack collects those nodes so popping gives left, right, root",
+      "inputExample": "[2,4,9,null,6,null,3]",
+      "description": "The left subtree of the root must finish before the right subtree starts.",
+      "testCriteria": "Every node must appear after both of its children, with the root at the end.",
+      "patterns": [
+        "postorder-two-stacks"
+      ]
+    }
+  ]
+}

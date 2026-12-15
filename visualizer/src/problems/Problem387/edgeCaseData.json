@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem387",
+  "number": "387",
+  "approaches": [
+    { "id": "main", "name": "Count, then scan", "isMain": true }
+  ],
+  "tags": ["Single Letter", "All Repeated", "Late Unique", "Early Unique"],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "A one-letter string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: the length can be 1, and then the only letter is unique",
+      "inputExample": "\"z\"",
+      "description": "The count for the only letter is 1, so the scan returns index 0 immediately.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["two-pass-count", "single-element"]
+    },
+    {
+      "id": "req-all-repeated",
+      "title": "Every letter repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Repeated",
+      "derivationTrace": "Requirement: when no letter appears exactly once, the answer is -1",
+      "inputExample": "\"aabbcc\"",
+      "description": "Each letter has count 2, so the scan finds nothing and must report the no-answer value.",
+      "testCriteria": "The answer is -1.",
+      "patterns": ["two-pass-count", "no-candidate"]
+    },
+    {
+      "id": "req-late-unique",
+      "title": "The unique letters appear near the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Late Unique",
+      "derivationTrace": "Requirement: the first unique letter can be anywhere, so the scan must go to the end when needed",
+      "inputExample": "\"aabbcd\"",
+      "description": "The first two letters repeat, so the answer comes from a later position, and two letters are unique.",
+      "testCriteria": "The answer is the index of the first unique letter, which is after the repeated pairs.",
+      "patterns": ["two-pass-count", "scan-to-end"]
+    },
+    {
+      "id": "strat-count-before-scan",
+      "title": "A later repeat must not hide an earlier unique letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early Unique",
+      "derivationTrace": "Strategy: the count pass completes before the scan, so a letter repeated later does not change an earlier unique letter's count",
+      "inputExample": "\"xyxqz\"",
+      "description": "The letter x repeats, but the unique y sits between the x values, so the scan must return the earlier unique position.",
+      "testCriteria": "The answer is the index of the y, even though x occurs again later.",
+      "patterns": ["two-pass-count", "count-before-scan"]
+    }
+  ]
+}

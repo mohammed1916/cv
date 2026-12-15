@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem858",
+  "number": "858",
+  "approaches": [
+    { "id": "main", "name": "Euclid's gcd, then parity of the reduced pair", "isMain": true }
+  ],
+  "tags": ["Same size", "Coprime", "Shared factor", "Even edge"],
+  "cases": [
+    {
+      "id": "req-equal-sides",
+      "title": "Equal sides",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same size",
+      "derivationTrace": "Requirement: q can equal p, so the reduced pair can be (1,1)",
+      "inputExample": "[1,1]",
+      "description": "With p equal to q, the reduced pair is (1,1), so the ray reaches a corner without any extra wall crossings.",
+      "testCriteria": "The answer is receptor 1.",
+      "patterns": ["gcd-reduction", "parity-cases"]
+    },
+    {
+      "id": "strat-coprime-odd-even",
+      "title": "Already reduced with an even wall count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Coprime",
+      "derivationTrace": "Strategy: when the gcd is 1, the parities of p and q alone decide the receptor",
+      "inputExample": "[2,1]",
+      "description": "The pair is already reduced, and the number of horizontal crossings is even while the vertical one is odd.",
+      "testCriteria": "The answer is receptor 2.",
+      "patterns": ["gcd-reduction", "parity-cases"]
+    },
+    {
+      "id": "strat-even-reduced-n",
+      "title": "Reduced pair with even second value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even edge",
+      "derivationTrace": "Strategy: an even reduced n means the ray meets the bottom edge",
+      "inputExample": "[3,2]",
+      "description": "The pair is coprime and q is even, so the ray lands on the receptor at the bottom edge.",
+      "testCriteria": "The answer is receptor 0.",
+      "patterns": ["gcd-reduction", "parity-cases"]
+    },
+    {
+      "id": "req-shared-factor",
+      "title": "A common factor changes the answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared factor",
+      "derivationTrace": "Requirement: p and q may share a factor, so the solver must divide it out before reading parity",
+      "inputExample": "[4,2]",
+      "description": "Before reduction the values look even, but dividing by the gcd 2 gives (2,1), which changes the receptor.",
+      "testCriteria": "The answer is receptor 2, not the receptor for the unreduced even pair.",
+      "patterns": ["gcd-reduction", "parity-cases"]
+    }
+  ]
+}

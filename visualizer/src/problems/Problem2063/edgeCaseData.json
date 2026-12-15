@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2063",
+  "number": "2063",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count each vowel by boundary choices",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No vowel",
+    "All vowels",
+    "Single vowel"
+  ],
+  "cases": [
+    {
+      "id": "str-none",
+      "title": "No vowel contributes anything",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No vowel",
+      "derivationTrace": "Each vowel contributes its boundary-count term, so a consonant-only word yields zero",
+      "inputExample": "\"bcdfg\"",
+      "description": "The word has no vowels.",
+      "testCriteria": "The total must be zero.",
+      "patterns": [
+        "contribution-counting"
+      ]
+    },
+    {
+      "id": "str-all",
+      "title": "Every position is a vowel",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All vowels",
+      "derivationTrace": "Every position contributes its left-right boundary product",
+      "inputExample": "\"aeiou\"",
+      "description": "Each character is a vowel.",
+      "testCriteria": "The total must equal the sum over all positions of left choices times right choices.",
+      "patterns": [
+        "contribution-counting"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "One vowel belongs to one substring family",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single vowel",
+      "derivationTrace": "A single vowel at a boundary is counted only through its own contribution",
+      "inputExample": "\"xax\"",
+      "description": "One vowel sits between consonants.",
+      "testCriteria": "The total must match the single contribution for that position.",
+      "patterns": [
+        "contribution-counting"
+      ]
+    }
+  ]
+}

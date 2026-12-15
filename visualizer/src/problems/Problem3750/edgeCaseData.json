@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3750",
+  "number": "3750",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare mirror pairs of the binary string",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Mismatch",
+    "Palindrome",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single-bit",
+      "title": "A single bit has no mirror pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: n can be 1, so the binary string may have length one",
+      "inputExample": "\"1\"",
+      "description": "With one character the loop over half the length never runs, so no pair is compared.",
+      "testCriteria": "The trace should contain the start and done frames and no mismatch frames.",
+      "patterns": [
+        "mirror-pairs",
+        "edge-length"
+      ]
+    },
+    {
+      "id": "req-odd-middle",
+      "title": "An odd-length middle character is never compared",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: binary strings of odd length have a centre position with no partner",
+      "inputExample": "\"4\"",
+      "description": "The centre bit of an odd-length binary string pairs with itself, so it must not add to the count even when it differs from the rest.",
+      "testCriteria": "The loop should stop at the first half, and the middle index should never appear as a compared pair.",
+      "patterns": [
+        "mirror-pairs",
+        "odd-middle"
+      ]
+    },
+    {
+      "id": "strat-mismatch-cost",
+      "title": "Each mismatched pair costs two flips",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mismatch",
+      "derivationTrace": "Strategy: a mismatched pair is charged once for each of its two bits",
+      "inputExample": "\"10\"",
+      "description": "Both mirror pairs in a four-bit string disagree, so the cost is counted per mismatched pair, with two flips each time.",
+      "testCriteria": "Each mismatch frame should add two to the running flips total, and matching pairs should add nothing.",
+      "patterns": [
+        "mismatch-cost",
+        "mirror-pairs"
+      ]
+    },
+    {
+      "id": "strat-palindrome-free",
+      "title": "A palindromic binary string needs no flips",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Palindrome",
+      "derivationTrace": "Strategy: when every mirror pair already agrees, the total stays at zero",
+      "inputExample": "\"9\"",
+      "description": "The binary form of 9 reads the same both ways, so every comparison is a match.",
+      "testCriteria": "Only match frames should appear, and the final total should show no flips.",
+      "patterns": [
+        "palindrome-check",
+        "mirror-pairs"
+      ]
+    },
+    {
+      "id": "req-upper-bound",
+      "title": "The largest allowed value uses all ten bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n is at most 1023, which is the largest ten-bit value",
+      "inputExample": "\"1023\"",
+      "description": "The longest binary string in range checks the full pair loop and confirms the bit length is read from the string, not assumed.",
+      "testCriteria": "The bit string should have length ten, and the number of compared pairs should be five.",
+      "patterns": [
+        "bit-length",
+        "boundary-value"
+      ]
+    }
+  ]
+}

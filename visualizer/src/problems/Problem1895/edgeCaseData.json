@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1895",
+  "number": "1895",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Largest side first, test each window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Diagonals",
+    "Uniform",
+    "Small grid"
+  ],
+  "cases": [
+    {
+      "id": "req-one-cell",
+      "title": "A single cell is always the floor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the answer is at least 1 for any grid",
+      "inputExample": "{\"grid\":[[0]]}",
+      "description": "The smallest legal grid still has an answer, because one cell is a magic square of side 1.",
+      "testCriteria": "The solver must return the side-1 answer for a 1 by 1 grid and not search below 1.",
+      "patterns": [
+        "minimum-answer"
+      ]
+    },
+    {
+      "id": "req-rectangle",
+      "title": "Side is capped by the shorter dimension",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: a square window must fit inside both dimensions",
+      "inputExample": "{\"grid\":[[1,2,3,4,5],[6,7,8,9,0]]}",
+      "description": "A rectangular grid cannot hold a square wider than its height, so the search must start at the smaller dimension.",
+      "testCriteria": "No window larger than the smaller dimension may be tested, and the result must stay within the grid.",
+      "patterns": [
+        "rectangular-bound"
+      ]
+    },
+    {
+      "id": "main-uniform-grid",
+      "title": "Uniform grid makes every window magic",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uniform",
+      "derivationTrace": "Strategy: when every cell is equal, every row, column and diagonal sum matches",
+      "inputExample": "{\"grid\":[[0,0,0],[0,0,0],[0,0,0]]}",
+      "description": "Equal values remove any difference in sums, so the largest possible window should be accepted on the first try.",
+      "testCriteria": "The answer must be the full smaller dimension, found at the largest side without falling back.",
+      "patterns": [
+        "all-equal-sums",
+        "largest-first"
+      ]
+    },
+    {
+      "id": "main-diagonal-reject",
+      "title": "Rows and columns agree but a diagonal does not",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonals",
+      "derivationTrace": "Strategy: all four kinds of line must be checked, not only rows and columns",
+      "inputExample": "{\"grid\":[[1,0,2],[0,1,2],[2,2,2]]}",
+      "description": "In this 3 by 3 window the rows and columns both sum to the same value, but the anti-diagonal does not, so the window must be rejected.",
+      "testCriteria": "The solver must reject the full window because one diagonal differs, then continue to smaller windows.",
+      "patterns": [
+        "diagonal-check",
+        "reject-window"
+      ]
+    }
+  ]
+}

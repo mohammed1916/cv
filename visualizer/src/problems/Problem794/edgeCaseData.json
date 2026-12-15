@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem794",
+  "number": "794",
+  "approaches": [
+    { "id": "main", "name": "Count and line check", "isMain": true }
+  ],
+  "tags": ["Turn order", "Winners", "Empty board"],
+  "cases": [
+    {
+      "id": "req-empty-board",
+      "title": "An empty board is reachable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty board",
+      "derivationTrace": "Requirement: a game can stop before any move, so no marks is a valid state",
+      "inputExample": "[\"   \",\"   \",\"   \"]",
+      "description": "All nine cells are blank, which is the starting state of every game.",
+      "testCriteria": "The solver must accept the board, since the counts and winner checks all pass.",
+      "patterns": ["empty-board"]
+    },
+    {
+      "id": "req-count-out-of-turn",
+      "title": "O cannot outnumber X",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Turn order",
+      "derivationTrace": "Requirement: X moves first, so O can never have more marks than X",
+      "inputExample": "[\"OOO\",\"   \",\"   \"]",
+      "description": "The board has three O marks and no X, which breaks turn order before any winner is checked.",
+      "testCriteria": "The solver must reject the board on the count rule alone.",
+      "patterns": ["turn-count"]
+    },
+    {
+      "id": "req-both-players-win",
+      "title": "Two winners cannot happen in one game",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Winners",
+      "derivationTrace": "Requirement: a game ends as soon as one player completes a line, so both players cannot have one",
+      "inputExample": "[\"XXX\",\"OOO\",\"   \"]",
+      "description": "Both players have a full row, and the counts are equal, so the counts alone do not expose the problem.",
+      "testCriteria": "The solver must reject the board because both players have a winning line.",
+      "patterns": ["double-winner"]
+    },
+    {
+      "id": "strategy-winner-moved-last",
+      "title": "X wins with exactly one extra mark",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Winners",
+      "derivationTrace": "Strategy: if X has a line, X must have made the final move, so X must lead O by exactly one",
+      "inputExample": "[\"XXX\",\"OO \",\"   \"]",
+      "description": "X completes the top row on its last move, and the count lead is exactly one, which is consistent with that ending.",
+      "testCriteria": "The solver must accept the board, because the winner is X and the count lead of one fits the final move.",
+      "patterns": ["winner-last-move", "turn-count"]
+    }
+  ]
+}

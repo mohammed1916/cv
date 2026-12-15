@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2609",
+  "number": "2609",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "One pass with zero and one run counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Uniform",
+    "Runs",
+    "Length"
+  ],
+  "cases": [
+    {
+      "id": "req-no-ones",
+      "title": "No one at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform",
+      "derivationTrace": "Requirement: a balanced substring needs equal counts, so all-zero input has no valid window",
+      "inputExample": "{\"s\":\"0000\"}",
+      "description": "A string with only zeros has no substring with equal counts of zeros and ones.",
+      "testCriteria": "The answer must be zero, and the visual should show that no run of ones ever starts.",
+      "patterns": [
+        "balance-count",
+        "early-zero"
+      ]
+    },
+    {
+      "id": "req-single-char",
+      "title": "Single character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the shortest input is one character, which can never be balanced",
+      "inputExample": "{\"s\":\"1\"}",
+      "description": "A one-character string cannot contain two characters, so it has no balanced substring.",
+      "testCriteria": "The answer must be zero for a single character of either kind.",
+      "patterns": [
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-run-switch",
+      "title": "Alternating runs with unequal lengths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Runs",
+      "derivationTrace": "Strategy: a run of zeros followed by a shorter run of ones should count only the ones it can balance",
+      "inputExample": "{\"s\":\"0011100\"}",
+      "description": "Each switch from zeros to ones resets the counters, so the scan must cap the balanced length at twice the smaller run.",
+      "testCriteria": "The solver must show counter resets at each character change and report the best capped length.",
+      "patterns": [
+        "run-length-count",
+        "counter-reset"
+      ]
+    }
+  ]
+}

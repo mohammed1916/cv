@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3816",
+  "number": "3816",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy choice of the smallest letter that still leaves every other letter available",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeated letters",
+    "All distinct",
+    "Single letter",
+    "Forced last"
+  ],
+  "cases": [
+    {
+      "id": "req-all-distinct",
+      "title": "Every letter occurs once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All distinct",
+      "derivationTrace": "Requirement: nothing can be deleted without losing a letter",
+      "inputExample": "{\"s\":\"abc\"}",
+      "description": "No letter repeats, so every letter must survive in its original order.",
+      "testCriteria": "The result must keep all letters, with no deletion.",
+      "patterns": [
+        "no-delete"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "Only one distinct letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: one letter should appear once",
+      "inputExample": "{\"s\":\"aaaa\"}",
+      "description": "Every position holds the same letter.",
+      "testCriteria": "The result must contain that letter exactly once.",
+      "patterns": [
+        "dedupe"
+      ]
+    },
+    {
+      "id": "strategy-forced-last",
+      "title": "A small letter must wait for a later copy",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forced last",
+      "derivationTrace": "Strategy: a letter is only taken if a copy after it still covers all remaining letters",
+      "inputExample": "{\"s\":\"zyxzy\"}",
+      "description": "The smallest letter sits late in the string, so earlier larger letters must be checked for availability.",
+      "testCriteria": "The solver must not take a letter whose later copies would be needed to cover the rest.",
+      "patterns": [
+        "suffix-coverage",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strategy-drop-larger",
+      "title": "Larger earlier letter is removed when a copy follows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: a larger letter is dropped when it appears again later",
+      "inputExample": "{\"s\":\"dbdca\"}",
+      "description": "A letter appears early and again later, so its first copy can be discarded if the later one is needed.",
+      "testCriteria": "The output must keep one copy of each letter and prefer the lexicographically smaller ordering.",
+      "patterns": [
+        "greedy-choice",
+        "suffix-coverage"
+      ]
+    }
+  ]
+}

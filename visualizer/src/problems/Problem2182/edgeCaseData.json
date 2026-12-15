@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2182",
+  "number": "2182",
+  "approaches": [
+    { "id": "main", "name": "Greedy largest letter with a smaller insert at the limit", "isMain": true }
+  ],
+  "tags": ["Limit One", "Single Letter", "Interleave", "Mixed Letters"],
+  "cases": [
+    {
+      "id": "req-limit-one",
+      "title": "A limit of one forbids any repeat",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit One",
+      "derivationTrace": "Requirement: the repeat limit can be one, so each letter may appear at most once in a row",
+      "inputExample": "{\"s\":\"aaa\",\"limit\":1}",
+      "description": "Three copies of one letter with a limit of one can only yield a single copy of it.",
+      "testCriteria": "The solver must return a string with one copy of the letter and the trace must show the rest discarded.",
+      "patterns": ["greedy-choice", "repeat-limit"]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "Only one distinct letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: the input can contain one repeated letter, so no smaller letter is available to separate runs",
+      "inputExample": "{\"s\":\"zzzzzzz\",\"limit\":6}",
+      "description": "With only one letter there is nothing to insert, so the output is the letter repeated up to the limit.",
+      "testCriteria": "The output must contain exactly six copies and the trace must show no insert step.",
+      "patterns": ["greedy-choice", "repeat-limit"]
+    },
+    {
+      "id": "strat-insert-smaller",
+      "title": "A smaller letter breaks a long run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Letters",
+      "derivationTrace": "Strategy: when the current largest letter hits the limit, the next smaller available letter is inserted before continuing",
+      "inputExample": "{\"s\":\"bbbbaacc\",\"limit\":2}",
+      "description": "The largest letter reaches the limit quickly, so a smaller letter must be placed between the runs.",
+      "testCriteria": "The trace must show an insert of a smaller letter at the limit and no run longer than the limit in the output.",
+      "patterns": ["greedy-choice", "repeat-limit"]
+    },
+    {
+      "id": "strat-interleave",
+      "title": "Alternating two letters under the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interleave",
+      "derivationTrace": "Strategy: with two letters and a limit of one, the greedy choice must alternate between them",
+      "inputExample": "{\"s\":\"abcabc\",\"limit\":2}",
+      "description": "Each letter appears twice, so the greedy choice should interleave without any run exceeding two.",
+      "testCriteria": "The output must not contain three identical letters in a row and the trace must show the alternation.",
+      "patterns": ["greedy-choice", "interleave"]
+    }
+  ]
+}

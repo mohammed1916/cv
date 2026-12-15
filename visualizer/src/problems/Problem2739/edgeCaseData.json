@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2739",
+  "number": "2739",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate fuel in chunks of five liters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Under five",
+    "Refill once",
+    "Empty auxiliary",
+    "Long run"
+  ],
+  "cases": [
+    {
+      "id": "req-under-five",
+      "title": "Less than five liters in the main tank",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Under five",
+      "derivationTrace": "Requirement: no chunk can be burned, so distance is ten per liter",
+      "inputExample": "{\"mainTank\": 4, \"additionalTank\": 10}",
+      "description": "The main tank holds fewer than five liters, so no transfer happens.",
+      "testCriteria": "The answer must be the main tank times ten and the auxiliary tank stays unused.",
+      "patterns": [
+        "chunk-simulation"
+      ]
+    },
+    {
+      "id": "strategy-refill-once",
+      "title": "One refill after the first chunk",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Refill once",
+      "derivationTrace": "Strategy: after the first five-liter chunk, one liter moves from the auxiliary tank",
+      "inputExample": "{\"mainTank\": 5, \"additionalTank\": 1}",
+      "description": "Exactly one refill happens, leaving one liter in the main tank.",
+      "testCriteria": "The trace must show the refill and the final remainder.",
+      "patterns": [
+        "chunk-simulation"
+      ]
+    },
+    {
+      "id": "strategy-empty-aux",
+      "title": "Auxiliary tank is empty",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty auxiliary",
+      "derivationTrace": "Strategy: with no auxiliary fuel the loop only subtracts from the main tank",
+      "inputExample": "{\"mainTank\": 9, \"additionalTank\": 0}",
+      "description": "No refill is possible, so each chunk costs five liters with no return.",
+      "testCriteria": "The trace must show no refill events.",
+      "patterns": [
+        "chunk-simulation"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "Many refills over a long run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long run",
+      "derivationTrace": "Requirement: repeated chunks each draw one liter from the auxiliary tank",
+      "inputExample": "{\"mainTank\": 100, \"additionalTank\": 100}",
+      "description": "The refill happens after every chunk until the auxiliary tank is used up.",
+      "testCriteria": "The answer must show the count of chunks and refills consistent with the trace.",
+      "patterns": [
+        "chunk-simulation",
+        "loop-invariant"
+      ]
+    }
+  ]
+}

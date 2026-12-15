@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1340",
+  "number": "1340",
+  "approaches": [
+    { "id": "main", "name": "Memoized longest jump chain", "isMain": true }
+  ],
+  "tags": ["Single Index", "Equal Values", "Step Limit", "Both Directions", "Monotone"],
+  "cases": [
+    {
+      "id": "req-single-index",
+      "title": "One index and a jump of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Index",
+      "derivationTrace": "Requirement: the array may have length one, and the chain from that index is just the index itself",
+      "inputExample": "{\"arr\":[7],\"d\":1}",
+      "description": "With no other index to jump to, the longest chain has length one.",
+      "testCriteria": "The result is 1.",
+      "patterns": ["boundary-size", "memo-chain"]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "Equal values block every jump",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Values",
+      "derivationTrace": "Requirement: jumps must land on strictly smaller values, so equal neighbours never form a chain",
+      "inputExample": "{\"arr\":[3,3,3],\"d\":2}",
+      "description": "No index can jump to another with the same value, so every chain has length one.",
+      "testCriteria": "The result is 1.",
+      "patterns": ["strict-inequality", "duplicate-values"]
+    },
+    {
+      "id": "strategy-step-limit",
+      "title": "The step limit cuts a long descent short",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Step Limit",
+      "derivationTrace": "Strategy: each index only looks at offsets up to d, so the memoized chain from a value must respect that limit at every level",
+      "inputExample": "{\"arr\":[9,2,8,3,7,4],\"d\":2}",
+      "description": "The values fall away from the peak, but a jump of more than two positions is not allowed, so the chain stops at the step limit.",
+      "testCriteria": "The result is computed with offsets of at most two, and a longer reachable descent is not counted.",
+      "patterns": ["memo-chain", "step-limit"]
+    },
+    {
+      "id": "strategy-both-directions",
+      "title": "Chains that go left and right",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both Directions",
+      "derivationTrace": "Strategy: from one index the jumps go both left and right while the values stay strictly below the start",
+      "inputExample": "{\"arr\":[5,1,4,2,6],\"d\":3}",
+      "description": "The peak at the end can jump left through smaller values, and a valley in the middle can jump out to either side.",
+      "testCriteria": "The longest chain uses jumps in both directions where the values allow it, and the scan that starts from each index is included.",
+      "patterns": ["memo-chain", "two-direction-jumps"]
+    },
+    {
+      "id": "req-monotone-run",
+      "title": "Strictly increasing values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Monotone",
+      "derivationTrace": "Requirement: an increasing array lets each index jump left through all smaller values, so the chain from the last index is the longest",
+      "inputExample": "{\"arr\":[1,2,3,4,5],\"d\":5}",
+      "description": "From the last index the chain can step through every smaller value to the first index.",
+      "testCriteria": "The result is 5.",
+      "patterns": ["memo-chain", "monotone-input"]
+    }
+  ]
+}

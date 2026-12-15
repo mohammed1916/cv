@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1155",
+  "number": "1155",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row-by-row table of sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unreachable",
+    "Maximum sum",
+    "One die",
+    "Repeated sums"
+  ],
+  "cases": [
+    {
+      "id": "req-too-small",
+      "title": "Target below the minimum total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: each die shows at least one, so the smallest total is the dice count",
+      "inputExample": "[3,6,2]",
+      "description": "Three dice cannot total two because each die shows at least one.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "dp-table",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "req-max-sum",
+      "title": "Target equals the largest possible total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum sum",
+      "derivationTrace": "Requirement: the largest total is dice times faces, and only one arrangement reaches it when faces are equal",
+      "inputExample": "[2,4,8]",
+      "description": "Two four-faced dice reach eight only as four plus four.",
+      "testCriteria": "The result must be one way.",
+      "patterns": [
+        "dp-table",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "str-one-die",
+      "title": "Single die reads one face",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One die",
+      "derivationTrace": "Strategy: the first row marks each face as a one-way sum, so one die gives exactly one way for each reachable target",
+      "inputExample": "[1,6,4]",
+      "description": "One six-faced die. The target four is one of its faces.",
+      "testCriteria": "The result must be one.",
+      "patterns": [
+        "dp-table",
+        "row-by-die"
+      ]
+    },
+    {
+      "id": "str-repeated",
+      "title": "Repeated sums from several dice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated sums",
+      "derivationTrace": "Strategy: each cell adds the previous row over the last face, so sums reached in several ways accumulate",
+      "inputExample": "[2,6,7]",
+      "description": "Two six-faced dice aiming for seven. Several face pairs reach seven, so the cell must add them.",
+      "testCriteria": "The result must count every ordered pair that sums to seven.",
+      "patterns": [
+        "dp-table",
+        "row-by-die"
+      ]
+    }
+  ]
+}

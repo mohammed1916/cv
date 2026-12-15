@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2369",
+  "number": "2369",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Partition DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pieces",
+    "Triples",
+    "Pairs",
+    "Consecutive"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "A run of equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pieces",
+      "derivationTrace": "Only equal values are present, so several valid splits exist and the answer depends on whether a prefix of length three can close.",
+      "inputExample": "[4,4,4,4]",
+      "description": "Checks that the DP accepts both a pair followed by a pair and a single triple for the same run.",
+      "testCriteria": "Stacked equal blocks",
+      "patterns": [
+        "pair-or-triple-split",
+        "prefix-dp"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "A triple that is neither equal nor consecutive",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Triples",
+      "derivationTrace": "The last three values look close but are not an equal triple or a consecutive triple, so no piece can end at that point.",
+      "inputExample": "[1,1,2]",
+      "description": "The solver must report that no valid partition covers the array instead of accepting a loose pair.",
+      "testCriteria": "Near-miss triple",
+      "patterns": [
+        "prefix-dp",
+        "validity-check"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Consecutive triples back to back",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Consecutive",
+      "derivationTrace": "Each block of three increases by one, so only the consecutive-triple rule can make the array valid.",
+      "inputExample": "[1,2,3,4,5,6]",
+      "description": "The trace should mark the prefixes that end after each consecutive triple and keep the chain across both blocks.",
+      "testCriteria": "Consecutive chain",
+      "patterns": [
+        "consecutive-triple",
+        "prefix-dp"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "A run that must be cut two ways",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs",
+      "derivationTrace": "A run of three equal values followed by a pair can be split as a triple then a pair, and the pair alone cannot cover the run.",
+      "inputExample": "[1,1,1,2,2]",
+      "description": "The solver should keep the prefix that ends after the triple and not only the one after a pair.",
+      "testCriteria": "Overlapping splits",
+      "patterns": [
+        "pair-or-triple-split",
+        "prefix-dp"
+      ]
+    }
+  ]
+}

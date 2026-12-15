@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3321",
+  "number": "3321",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with ordered frequency set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Whole Array",
+    "Ties",
+    "Distinct Values",
+    "Few Values"
+  ],
+  "cases": [
+    {
+      "id": "req-whole",
+      "title": "Window covers the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole Array",
+      "derivationTrace": "Requirement: when k equals the length there is one window, so the answer is a single x-sum",
+      "inputExample": "{\"nums\":[1,1,2,2,3],\"k\":5,\"x\":2}",
+      "description": "The only window is the full array.",
+      "testCriteria": "The result must be one value that adds the top x frequent occurrences.",
+      "patterns": [
+        "sliding-window",
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "str-ties",
+      "title": "Frequency ties decided by larger value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: equal counts must be ordered by value, larger value first",
+      "inputExample": "{\"nums\":[3,4,3,4,4,3],\"k\":2,\"x\":1}",
+      "description": "Windows where two values have the same count.",
+      "testCriteria": "The solver must show the tie-break and keep only the larger value in the top x.",
+      "patterns": [
+        "sliding-window",
+        "tie-breaking"
+      ]
+    },
+    {
+      "id": "str-distinct",
+      "title": "All values distinct",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct Values",
+      "derivationTrace": "Strategy: when every value occurs once, the top x values are chosen by value alone",
+      "inputExample": "{\"nums\":[5,9,1,7,3],\"k\":3,\"x\":2}",
+      "description": "No repeated values inside any window.",
+      "testCriteria": "Each window must add the x largest single values.",
+      "patterns": [
+        "sliding-window",
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "str-few",
+      "title": "Fewer distinct values than x",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Few Values",
+      "derivationTrace": "Strategy: when the window has fewer distinct values than x, every occurrence in the window counts",
+      "inputExample": "{\"nums\":[7,7,7,8],\"k\":3,\"x\":2}",
+      "description": "A window that does not contain enough distinct values to fill x.",
+      "testCriteria": "The sum must include all occurrences in that window.",
+      "patterns": [
+        "sliding-window",
+        "short-top-list"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem571",
+  "number": "571",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted frequency walk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Odd total",
+    "Even total",
+    "Frequency order"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value with a large frequency",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: every central rank falls inside the one value block",
+      "description": "With one distinct value, both central ranks land in the same frequency block, so the median is that value.",
+      "testCriteria": "The result must be the single value. The visual should show both central ranks resolving to the same block.",
+      "patterns": [
+        "single-block"
+      ],
+      "inputExample": "{\"numbers\":[{\"num\":9,\"frequency\":4}]}"
+    },
+    {
+      "id": "str-odd-total",
+      "title": "Odd total uses the same rank twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd total",
+      "derivationTrace": "Strategy: an odd count gives one central rank, so both selections coincide",
+      "description": "The total count is odd, so the two central positions are identical and the median is a single stored value.",
+      "testCriteria": "The visual should capture one value for both central ranks rather than averaging two different values.",
+      "patterns": [
+        "odd-count-median"
+      ],
+      "inputExample": "{\"numbers\":[{\"num\":1,\"frequency\":2},{\"num\":3,\"frequency\":1}]}"
+    },
+    {
+      "id": "str-even-total",
+      "title": "Even total can straddle two value blocks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even total",
+      "derivationTrace": "Strategy: the two central ranks may come from different value blocks",
+      "description": "The total count is even and the middle pair sits at the boundary between two blocks, so the median averages two values.",
+      "testCriteria": "The visual should show one central rank captured in each block, then the average of those two values.",
+      "patterns": [
+        "even-count-average"
+      ],
+      "inputExample": "{\"numbers\":[{\"num\":-2,\"frequency\":2},{\"num\":5,\"frequency\":2}]}"
+    },
+    {
+      "id": "str-unsorted-rows",
+      "title": "Rows arrive out of value order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Frequency order",
+      "derivationTrace": "Strategy: sort distinct values before the cumulative walk",
+      "description": "The cumulative walk is only valid after values are ordered, so the visual must not walk rows in input order.",
+      "testCriteria": "The visual should reorder the rows by value before advancing the cumulative frequency.",
+      "patterns": [
+        "sort-then-walk"
+      ],
+      "inputExample": "{\"numbers\":[{\"num\":8,\"frequency\":1},{\"num\":2,\"frequency\":3},{\"num\":5,\"frequency\":1}]}"
+    }
+  ]
+}

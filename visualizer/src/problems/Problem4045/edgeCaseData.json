@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4045",
+  "number": "4045",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Adjacent meeting times merged in time order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Ties",
+    "Speed",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-one-robot",
+      "title": "Single robot",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: at least one robot is given",
+      "inputExample": "{\"positions\":[1],\"speeds\":[5],\"distance\":10}",
+      "description": "With one robot there are no adjacent pairs to merge.",
+      "testCriteria": "Shows one group and no merge events.",
+      "patterns": [
+        "adjacent-merge-events"
+      ]
+    },
+    {
+      "id": "req-equal-speed",
+      "title": "Equal speeds keep the gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Speed",
+      "derivationTrace": "Requirement: speeds may be equal",
+      "inputExample": "{\"positions\":[1,4,9],\"speeds\":[2,2,2],\"distance\":3}",
+      "description": "Equal speeds never close the gap, so only the initial spacing decides merges.",
+      "testCriteria": "Pairs whose gap never shrinks are not merged later.",
+      "patterns": [
+        "adjacent-merge-events",
+        "time-ordering"
+      ]
+    },
+    {
+      "id": "req-faster-behind",
+      "title": "Faster robot catches up",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Speed",
+      "derivationTrace": "Requirement: a robot behind may be faster than the one ahead",
+      "inputExample": "{\"positions\":[1,10],\"speeds\":[9,1],\"distance\":2}",
+      "description": "The rear robot closes the gap over time and meets the front one within the distance.",
+      "testCriteria": "The first meeting time for the pair is found and used for the merge.",
+      "patterns": [
+        "adjacent-merge-events"
+      ]
+    },
+    {
+      "id": "req-large-coords",
+      "title": "Largest coordinates",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: positions and speeds can reach 10^9",
+      "inputExample": "{\"positions\":[1,1000000000],\"speeds\":[1000000000,1],\"distance\":1}",
+      "description": "Large values test the exact comparison of times without floating-point drift.",
+      "testCriteria": "Merge times are compared exactly at the largest coordinates.",
+      "patterns": [
+        "adjacent-merge-events",
+        "exact-fraction"
+      ]
+    },
+    {
+      "id": "strat-tied-times",
+      "title": "Two merges at the same moment",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: process merge events by time, with a fixed rule for ties",
+      "inputExample": "{\"positions\":[1,3,5],\"speeds\":[2,1,2],\"distance\":1}",
+      "description": "Two adjacent pairs may become close at the same time, so the order of processing must be defined.",
+      "testCriteria": "The tie rule is applied consistently and the groups match.",
+      "patterns": [
+        "adjacent-merge-events",
+        "time-ordering"
+      ]
+    }
+  ]
+}

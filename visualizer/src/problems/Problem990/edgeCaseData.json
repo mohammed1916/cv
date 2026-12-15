@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem990",
+  "number": "990",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find then check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Groups",
+    "Contradiction",
+    "Unrelated"
+  ],
+  "cases": [
+    {
+      "id": "req-self-inequality",
+      "title": "A variable declared different from itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Contradiction",
+      "derivationTrace": "Requirement: an equation may join a letter to itself, so the check must reject a self-inequality",
+      "inputExample": "{\"equations\":[\"a!=a\"]}",
+      "description": "The inequality names one variable on both sides. Its group is always the same group, so no set of values can satisfy it.",
+      "testCriteria": "The answer must be false, because the two sides of the inequality are always in one group.",
+      "patterns": [
+        "union-find",
+        "conflict-check"
+      ]
+    },
+    {
+      "id": "strat-chain-merge",
+      "title": "Equalities merge through a chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Groups",
+      "derivationTrace": "Strategy: merge every equality first, so a chain a == b == c == d joins all four letters before any inequality is read",
+      "inputExample": "{\"equations\":[\"c==d\",\"b==c\",\"a==b\",\"a!=d\"]}",
+      "description": "The equalities are listed out of order, so the merges must carry the connection from a to d through the chain.",
+      "testCriteria": "The answer must be false because a and d are forced into one group by the chain, yet the last inequality declares them different.",
+      "patterns": [
+        "union-find",
+        "merge-then-check"
+      ]
+    },
+    {
+      "id": "strat-order-independence",
+      "title": "Inequality listed before the equality that breaks it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Groups",
+      "derivationTrace": "Strategy: the check runs after all merges, so the order of the equations must not change the answer",
+      "inputExample": "{\"equations\":[\"a!=b\",\"b==c\",\"a==c\"]}",
+      "description": "The inequality comes first, yet only the later equalities decide whether a and b share a group.",
+      "testCriteria": "The answer must be false, showing that an inequality is judged only after every equality has been merged.",
+      "patterns": [
+        "union-find",
+        "merge-then-check"
+      ]
+    },
+    {
+      "id": "req-unrelated-pairs",
+      "title": "Independent pairs with no conflict",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unrelated",
+      "derivationTrace": "Requirement: equations may use disjoint variables, and a satisfiable set must return true",
+      "inputExample": "{\"equations\":[\"a==b\",\"x!=y\"]}",
+      "description": "Two groups never touch, so the inequality between x and y is not forced equal by any merge.",
+      "testCriteria": "The answer must be true because no inequality joins two variables inside one group.",
+      "patterns": [
+        "union-find",
+        "no-conflict"
+      ]
+    }
+  ]
+}

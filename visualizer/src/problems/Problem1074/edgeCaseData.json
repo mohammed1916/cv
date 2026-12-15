@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1074",
+  "number": "1074",
+  "approaches": [
+    { "id": "main", "name": "Fix two rows, prefix sums over columns", "isMain": true }
+  ],
+  "tags": ["Negative values", "Single row", "Zero target"],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "A grid with one row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: the top and bottom row can be the same row, so a one-row grid still has submatrices",
+      "inputExample": "{\"matrix\": [[2, -1, 3]], \"target\": 2}",
+      "description": "There is only one choice of top and bottom row, so the count depends on the column sums of that row alone.",
+      "testCriteria": "Only the column ranges of the single row are counted.",
+      "patterns": ["prefix-sum", "fix-row-pair"]
+    },
+    {
+      "id": "strat-negatives",
+      "title": "Negative values make a prefix repeat or cancel",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: the prefix-sum map must count earlier equal prefixes, which can appear after a negative value moves the running sum back",
+      "inputExample": "{\"matrix\": [[1, -1], [2, 3]], \"target\": 0}",
+      "description": "Negative entries make running sums go down as well as up, so a later prefix can match an earlier one.",
+      "testCriteria": "Every submatrix whose sum is zero is counted, including ones that begin after a negative cell.",
+      "patterns": ["prefix-sum", "hash-count-prefixes"]
+    },
+    {
+      "id": "req-zero-target",
+      "title": "Target is zero and some cells are zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero target",
+      "derivationTrace": "Requirement: a target of zero must count the empty prefix once at the start",
+      "inputExample": "{\"matrix\": [[0, 0], [0, 0]], \"target\": 0}",
+      "description": "Every submatrix of zeros sums to zero, so each one must be counted.",
+      "testCriteria": "All submatrices of the all-zero grid are counted, which requires the starting prefix of zero to be in the map.",
+      "patterns": ["prefix-sum", "hash-count-prefixes"]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2460",
+  "number": "2460",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Apply doubling left to right, then move nonzero values forward",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No pairs",
+    "Cascade",
+    "Zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-no-pairs",
+      "title": "No equal neighbours means only shifting",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No pairs",
+      "derivationTrace": "Requirement: when no adjacent values match, the operation only moves zeros to the end",
+      "inputExample": "{\"nums\":[1,2,3,4]}",
+      "description": "Nothing is doubled, so the output is the same values in the original order.",
+      "testCriteria": "The solver should keep order of nonzero values.",
+      "patterns": [
+        "left-to-right-pass",
+        "stable-shift"
+      ]
+    },
+    {
+      "id": "req-cascade",
+      "title": "A cascade of equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cascade",
+      "derivationTrace": "Requirement: doubling creates a new value that can be equal to its right neighbour",
+      "inputExample": "{\"nums\":[2,2,2,2]}",
+      "description": "The first pair doubles, then the next pair is checked after the change, which affects the result.",
+      "testCriteria": "The solver must apply the operations in left-to-right order.",
+      "patterns": [
+        "left-to-right-pass",
+        "cascade"
+      ]
+    },
+    {
+      "id": "strat-zero-input",
+      "title": "Zeros in the input are handled like any other value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: a zero paired with a zero doubles to zero, then gets shifted to the end",
+      "inputExample": "{\"nums\":[0,0,5,5,0]}",
+      "description": "Zeros take part in the pairing rule and the shifting step; the test checks that they are not dropped.",
+      "testCriteria": "The output must follow the same shifting rule for zeros and nonzero values.",
+      "patterns": [
+        "left-to-right-pass",
+        "stable-shift"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1032",
+  "number": "1032",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reversed trie over recent letters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Prefix",
+    "Repeats",
+    "Stream"
+  ],
+  "cases": [
+    {
+      "id": "req-one-letter",
+      "title": "One-letter word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the shortest stored word ends on the newest letter",
+      "inputExample": "{\"words\":[\"a\",\"bc\"],\"letters\":\"xabc\"}",
+      "description": "A one-letter word can match as soon as its letter arrives, so the walk stops after a single step.",
+      "testCriteria": "A match is reported only at positions where a stored word actually ends on the newest letter.",
+      "patterns": [
+        "reversed-trie"
+      ]
+    },
+    {
+      "id": "req-long-word",
+      "title": "Word longer than the stream",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prefix",
+      "derivationTrace": "Requirement: early letters cannot complete a long word",
+      "inputExample": "{\"words\":[\"abcd\"],\"letters\":\"cdabcd\"}",
+      "description": "A long word cannot be complete while the stream is still short, so early answers must stay false.",
+      "testCriteria": "No answer may be true before the stream holds enough letters to spell the stored word.",
+      "patterns": [
+        "reversed-trie",
+        "prefix-limit"
+      ]
+    },
+    {
+      "id": "str-shared-end",
+      "title": "Words that share an ending",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: words with a common ending share one path",
+      "inputExample": "{\"words\":[\"cd\",\"bcd\",\"abcd\"],\"letters\":\"abcdxcd\"}",
+      "description": "Reversing the words makes shared endings share a path in the trie. One walk from the newest letter can then detect several matches.",
+      "testCriteria": "Each position reports whether any stored word ends there, not only the longest one.",
+      "patterns": [
+        "reversed-trie",
+        "suffix-match"
+      ]
+    },
+    {
+      "id": "str-missing-edge",
+      "title": "Walk stops at a missing edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stream",
+      "derivationTrace": "Strategy: the walk ends when a letter has no matching edge",
+      "inputExample": "{\"words\":[\"ab\"],\"letters\":\"zzzab\"}",
+      "description": "Once the walk through the reversed trie meets a letter with no edge, no longer match is possible, so the walk stops early.",
+      "testCriteria": "Positions with no matching edge report false, even when an earlier letter starts a stored word.",
+      "patterns": [
+        "reversed-trie",
+        "early-exit"
+      ]
+    }
+  ]
+}

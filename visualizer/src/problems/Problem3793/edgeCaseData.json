@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3793",
+  "number": "3793",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group prompts by user in SQL",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum prompts",
+    "Ties",
+    "Rounding"
+  ],
+  "cases": [
+    {
+      "id": "req-few-prompts",
+      "title": "A user with fewer than three prompts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum prompts",
+      "derivationTrace": "Requirement: only users with at least three prompts are reported",
+      "inputExample": "{\"prompts\":[{\"user_id\":1,\"prompt\":\"a\",\"tokens\":90},{\"user_id\":1,\"prompt\":\"b\",\"tokens\":1},{\"user_id\":2,\"prompt\":\"c\",\"tokens\":5},{\"user_id\":2,\"prompt\":\"d\",\"tokens\":40},{\"user_id\":2,\"prompt\":\"e\",\"tokens\":6}]}",
+      "description": "User 1 has a large spike but only two prompts, so the row must be left out of the report.",
+      "testCriteria": "The report must exclude the user with two prompts even though their maximum is far above the average.",
+      "patterns": [
+        "group-filter",
+        "minimum-count"
+      ]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "Every prompt has the same token count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: the maximum must be strictly above the average, so flat usage is excluded",
+      "inputExample": "{\"prompts\":[{\"user_id\":3,\"prompt\":\"a\",\"tokens\":12},{\"user_id\":3,\"prompt\":\"b\",\"tokens\":12},{\"user_id\":3,\"prompt\":\"c\",\"tokens\":12}]}",
+      "description": "The maximum equals the average, so the strict comparison must reject this user.",
+      "testCriteria": "The report must not contain a user whose largest value equals their exact average.",
+      "patterns": [
+        "strict-comparison",
+        "group-filter"
+      ]
+    },
+    {
+      "id": "req-rounding",
+      "title": "Average needs rounding to two decimals",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rounding",
+      "derivationTrace": "Requirement: the reported average is rounded, but the comparison uses the exact average",
+      "inputExample": "{\"prompts\":[{\"user_id\":4,\"prompt\":\"a\",\"tokens\":1},{\"user_id\":4,\"prompt\":\"b\",\"tokens\":2},{\"user_id\":4,\"prompt\":\"c\",\"tokens\":2}]}",
+      "description": "The exact average is a repeating fraction, so rounding can hide whether the maximum is above it.",
+      "testCriteria": "The output average must be rounded to two decimals while the filter uses the unrounded value.",
+      "patterns": [
+        "exact-average",
+        "rounding"
+      ]
+    }
+  ]
+}

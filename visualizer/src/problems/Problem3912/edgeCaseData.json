@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3912",
+  "number": "3912",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left and right exclusive prefix maxima",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prefix maximum",
+    "Equality",
+    "Single element",
+    "Valley"
+  ],
+  "cases": [
+    {
+      "id": "req-equal-neighbourhood",
+      "title": "Matching the maximum on both sides is not enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equality",
+      "derivationTrace": "Requirement: matching the maximum on both sides is not enough",
+      "inputExample": "[4,4,4]",
+      "description": "The middle 4 ties the largest value on both sides, so the strict comparison must reject it.",
+      "testCriteria": "The selection frame for the middle index must say reject, while the first index is kept because its left side is empty.",
+      "patterns": [
+        "strict-comparison",
+        "exclusive-maxima"
+      ]
+    },
+    {
+      "id": "req-single-element",
+      "title": "A lone element has an empty side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a lone element has an empty side",
+      "inputExample": "[7]",
+      "description": "With no neighbours on either side, both exclusive maxima are the empty-side value, so the element is valid.",
+      "testCriteria": "The single element must be kept.",
+      "patterns": [
+        "empty-side"
+      ]
+    },
+    {
+      "id": "strat-valley",
+      "title": "A low valley between two peaks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Valley",
+      "derivationTrace": "Strategy: a low valley between two peaks",
+      "inputExample": "[5,1,7]",
+      "description": "The middle value is smaller than a neighbour on each side, so neither exclusive maximum is beaten and it should be dropped.",
+      "testCriteria": "The trace must show the valley failing both comparisons.",
+      "patterns": [
+        "prefix-maximum",
+        "suffix-maximum"
+      ]
+    },
+    {
+      "id": "strat-prefix-suffix",
+      "title": "Mixed rises and falls",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix maximum",
+      "derivationTrace": "Strategy: mixed rises and falls",
+      "inputExample": "[1,5,2,6,3]",
+      "description": "Several values beat one side but not the other, so the left pass and the right pass must both be correct for the final selection.",
+      "testCriteria": "The left and right maximum arrays should match the stored values at each index before selection.",
+      "patterns": [
+        "prefix-maximum",
+        "suffix-maximum"
+      ]
+    }
+  ]
+}

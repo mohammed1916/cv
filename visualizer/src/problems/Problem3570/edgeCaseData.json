@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3570",
+  "number": "3570",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Open loans against total copies",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Open loans",
+    "Threshold",
+    "Returned loans"
+  ],
+  "cases": [
+    {
+      "id": "req-null-return",
+      "title": "A null return date means the loan is open",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Open loans",
+      "derivationTrace": "Requirement: an open loan is a borrowing row whose return date is missing, not one that is merely old",
+      "inputExample": "{\"library_books\":[{\"book_id\":1,\"title\":\"Atlas\",\"total_copies\":1}],\"borrowing_records\":[{\"record_id\":1,\"book_id\":1,\"return_date\":null}]}",
+      "description": "A single book whose only loan is still open, so its copy count is fully used.",
+      "testCriteria": "The book should appear because its open loans reach its single copy.",
+      "patterns": [
+        "null-filter",
+        "join-aggregate"
+      ]
+    },
+    {
+      "id": "strategy-threshold-equal",
+      "title": "Open loans equal to copies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: the comparison is at least, so equality with the copy count still qualifies",
+      "inputExample": "{\"library_books\":[{\"book_id\":2,\"title\":\"Beacon\",\"total_copies\":2},{\"book_id\":3,\"title\":\"Cinder\",\"total_copies\":2}],\"borrowing_records\":[{\"record_id\":2,\"book_id\":2,\"return_date\":null},{\"record_id\":3,\"book_id\":2,\"return_date\":null},{\"record_id\":4,\"book_id\":3,\"return_date\":null}]}",
+      "description": "One book has exactly as many open loans as copies, and the other has one fewer.",
+      "testCriteria": "Only the book whose open loans equal its copies should be listed.",
+      "patterns": [
+        "threshold-compare",
+        "group-count"
+      ]
+    },
+    {
+      "id": "strategy-returned-mix",
+      "title": "Returned and open loans on one book",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Returned loans",
+      "derivationTrace": "Strategy: returned rows must be excluded before counting, otherwise the total is inflated",
+      "inputExample": "{\"library_books\":[{\"book_id\":4,\"title\":\"Dune Tales\",\"total_copies\":1}],\"borrowing_records\":[{\"record_id\":5,\"book_id\":4,\"return_date\":\"2026-01-02\"},{\"record_id\":6,\"book_id\":4,\"return_date\":null}]}",
+      "description": "The same book has one returned loan and one open loan, which should leave one copy out.",
+      "testCriteria": "The book should be listed only when the open count alone reaches its copies.",
+      "patterns": [
+        "filter-before-group",
+        "join-aggregate"
+      ]
+    },
+    {
+      "id": "req-no-loans",
+      "title": "A book with no loan rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Open loans",
+      "derivationTrace": "Requirement: a book with zero open loans cannot be out of stock when it has at least one copy",
+      "inputExample": "{\"library_books\":[{\"book_id\":5,\"title\":\"Echo\",\"total_copies\":3}],\"borrowing_records\":[]}",
+      "description": "A book exists in the catalogue but no borrowing history at all.",
+      "testCriteria": "The book should not be reported, so the empty-group case must not produce a match.",
+      "patterns": [
+        "left-join-null",
+        "empty-group"
+      ]
+    }
+  ]
+}

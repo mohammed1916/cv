@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1071",
+  "number": "1071",
+  "approaches": [
+    { "id": "main", "name": "Concatenation check and Euclid on lengths", "isMain": true }
+  ],
+  "tags": ["No base", "Order check", "Single letter"],
+  "cases": [
+    {
+      "id": "req-no-base",
+      "title": "Two strings with no shared repeating block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No base",
+      "derivationTrace": "Requirement: the answer must build both strings by repeating one block, so no block means an empty answer",
+      "inputExample": "{\"first\": \"ABC\", \"second\": \"DEF\"}",
+      "description": "The two strings share no structure, so their joins in either order differ.",
+      "testCriteria": "The result is the empty string.",
+      "patterns": ["string-concatenation-check"]
+    },
+    {
+      "id": "strat-order-check",
+      "title": "Equal joins in both orders are required",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order check",
+      "derivationTrace": "Strategy: first + second must equal second + first before the lengths are used",
+      "inputExample": "{\"first\": \"ABCABC\", \"second\": \"ABC\"}",
+      "description": "The first string is the second repeated twice, so both joins agree and a block exists. Swapping one letter in first would break the check.",
+      "testCriteria": "The result is the block that repeats to build both strings, and it is not longer than the shorter input.",
+      "patterns": ["string-concatenation-check", "gcd-of-lengths"]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "Identical single letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: the smallest possible inputs still need a defined block",
+      "inputExample": "{\"first\": \"Q\", \"second\": \"Q\"}",
+      "description": "Both strings are one letter and equal, so that letter is the block.",
+      "testCriteria": "The result is the single letter Q.",
+      "patterns": ["gcd-of-lengths"]
+    }
+  ]
+}

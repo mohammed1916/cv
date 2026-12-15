@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1151",
+  "number": "1151",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best window as wide as the number of ones",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero ones",
+    "Already grouped",
+    "Spread ones",
+    "All ones"
+  ],
+  "cases": [
+    {
+      "id": "req-no-ones",
+      "title": "No ones means no swaps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero ones",
+      "derivationTrace": "Requirement: a grouped block of zero ones needs no movement, so the result is zero",
+      "inputExample": "[0,0,0,0]",
+      "description": "An array with only zeros. There is no block to build.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "window-width-from-count",
+        "edge-empty"
+      ]
+    },
+    {
+      "id": "str-already-grouped",
+      "title": "Ones already at one end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already grouped",
+      "derivationTrace": "Strategy: the best window of width equal to the ones count already holds all of them, so the difference is zero",
+      "inputExample": "[1,1,0,0]",
+      "description": "The ones form a block at the start, so the best window holds every one.",
+      "testCriteria": "The result must be zero swaps, which tests that the best window count is compared against the total.",
+      "patterns": [
+        "sliding-window",
+        "window-width-from-count"
+      ]
+    },
+    {
+      "id": "str-spread",
+      "title": "Ones split by a gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spread ones",
+      "derivationTrace": "Strategy: slide a window of width three over the array and keep the largest count inside any window",
+      "inputExample": "[0,1,0,0,1,0,1]",
+      "description": "Three ones separated by gaps. The best window holds two ones, so one swap should be needed.",
+      "testCriteria": "The result must match total ones minus the best window count. The sliding update must add the entering cell and remove the leaving cell.",
+      "patterns": [
+        "sliding-window",
+        "window-width-from-count"
+      ]
+    },
+    {
+      "id": "req-all-ones",
+      "title": "All ones are already together",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All ones",
+      "derivationTrace": "Requirement: when every cell is one, the window covers the whole array and nothing moves",
+      "inputExample": "[1,1,1,1]",
+      "description": "No zeros exist, so the window of width four holds four ones.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "sliding-window",
+        "edge-full"
+      ]
+    }
+  ]
+}

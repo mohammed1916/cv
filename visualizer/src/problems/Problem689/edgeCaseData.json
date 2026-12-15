@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem689",
+  "number": "689",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best window to each side",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length limit",
+    "Ties",
+    "Side windows",
+    "Middle range"
+  ],
+  "cases": [
+    {
+      "id": "req-tight",
+      "title": "Exactly three windows fit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length limit",
+      "derivationTrace": "Requirement: 3k can equal the length, so only one triple exists",
+      "inputExample": "{\"nums\":[4,0,9,1,3,0,2,5,0],\"k\":3}",
+      "description": "When the length is exactly three windows, every side window is forced and the answer is the only triple.",
+      "testCriteria": "The answer must be the three forced starts 0, 3 and 6.",
+      "patterns": [
+        "fixed-window",
+        "forced-choice"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "All values equal means ties everywhere",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal sums must keep the earliest starts",
+      "inputExample": "{\"nums\":[0,0,0,0,0,0],\"k\":2}",
+      "description": "Every window ties, so the tie rule decides the answer.",
+      "testCriteria": "The result must use the smallest valid starts, here 0, 2 and 4.",
+      "patterns": [
+        "tie-break-smaller-index",
+        "fixed-window"
+      ]
+    },
+    {
+      "id": "strat-side",
+      "title": "A far-left window can beat a nearby one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Side windows",
+      "derivationTrace": "Strategy: the left table must remember the best start seen so far, not the latest one",
+      "inputExample": "{\"nums\":[2,2,1,1,9,9,1,1,1,1],\"k\":2}",
+      "description": "The left table must keep the best window seen earlier, even when a later window is weaker.",
+      "testCriteria": "The left and right picks must be the true best windows on each side of the chosen middle.",
+      "patterns": [
+        "prefix-sum",
+        "best-so-far"
+      ]
+    },
+    {
+      "id": "strat-range",
+      "title": "Middle start stays inside the valid range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle range",
+      "derivationTrace": "Strategy: the middle window needs a window on each side, so its start runs only from k to n minus 2k",
+      "inputExample": "{\"nums\":[5,1,1,1,1,1,1,9],\"k\":2}",
+      "description": "Starts too close to either edge have no neighbour window to pair with, so the loop must stop at the right place.",
+      "testCriteria": "Only middle starts with room on both sides may be considered, and no index may run past the array.",
+      "patterns": [
+        "sliding-window",
+        "bounds-check"
+      ]
+    }
+  ]
+}

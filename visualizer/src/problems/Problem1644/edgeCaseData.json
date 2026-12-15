@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1644",
+  "number": "1644",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Post-order search returning candidate ancestor",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Ancestor Target",
+    "Missing Target",
+    "Skewed Tree"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Same node twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: when p and q are the same node, that node is its own answer",
+      "inputExample": "{\"root\":[1],\"p\":1,\"q\":1}",
+      "description": "The only node is both targets.",
+      "testCriteria": "The answer is that node.",
+      "patterns": [
+        "trivial-base",
+        "self-ancestor"
+      ]
+    },
+    {
+      "id": "req-missing",
+      "title": "A target is absent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Target",
+      "derivationTrace": "Requirement: if one target is not in the tree, there is no lowest common ancestor",
+      "inputExample": "{\"root\":[3,5,1],\"p\":5,\"q\":8}",
+      "description": "Node eight is not part of the tree.",
+      "testCriteria": "The answer is null.",
+      "patterns": [
+        "both-found-check",
+        "post-order"
+      ]
+    },
+    {
+      "id": "str-ancestor",
+      "title": "One target is the ancestor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ancestor Target",
+      "derivationTrace": "Strategy: when one target lies below the other, the upper target is the answer",
+      "inputExample": "{\"root\":[4,2,null,1],\"p\":2,\"q\":1}",
+      "description": "Node one sits below node two.",
+      "testCriteria": "The answer is node two.",
+      "patterns": [
+        "post-order",
+        "ancestor-return"
+      ]
+    },
+    {
+      "id": "str-skewed",
+      "title": "Right-leaning chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skewed Tree",
+      "derivationTrace": "Strategy: in a single chain the upper node is found without branching",
+      "inputExample": "{\"root\":[6,null,7,null,null,null,8],\"p\":8,\"q\":6}",
+      "description": "Each node has only a right child, forming a line.",
+      "testCriteria": "The answer is the upper node in the chain.",
+      "patterns": [
+        "post-order",
+        "skewed-tree"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3482",
+  "number": "3482",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive reporting-tree walk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single employee",
+    "Deep chain",
+    "Wide tree",
+    "Salary budget"
+  ],
+  "cases": [
+    {
+      "id": "req-root",
+      "title": "Only the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single employee",
+      "derivationTrace": "Requirement: exactly one employee has no manager, so a lone root is valid",
+      "inputExample": "{\"employees\":[{\"employee_id\":1,\"employee_name\":\"ann\",\"manager_id\":null,\"salary\":0,\"department\":\"ops\"}]}",
+      "description": "The root is level one with no one below it.",
+      "testCriteria": "The output must have level 1, count 0 below, and budget equal to its own salary.",
+      "patterns": [
+        "recursive-cte",
+        "root-level"
+      ]
+    },
+    {
+      "id": "str-chain",
+      "title": "Long chain of managers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep chain",
+      "derivationTrace": "Strategy: the recursive walk must carry the level down every step of the chain",
+      "inputExample": "{\"employees\":[{\"employee_id\":1,\"employee_name\":\"a\",\"manager_id\":null,\"salary\":10,\"department\":\"d\"},{\"employee_id\":2,\"employee_name\":\"b\",\"manager_id\":1,\"salary\":20,\"department\":\"d\"},{\"employee_id\":3,\"employee_name\":\"c\",\"manager_id\":2,\"salary\":30,\"department\":\"d\"}]}",
+      "description": "Each step down adds one level and one person below each ancestor.",
+      "testCriteria": "The root budget must include the whole chain.",
+      "patterns": [
+        "recursive-cte",
+        "subtree-sum"
+      ]
+    },
+    {
+      "id": "req-wide",
+      "title": "One manager with several reports",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wide tree",
+      "derivationTrace": "Requirement: many direct reports under one manager must each count once",
+      "inputExample": "{\"employees\":[{\"employee_id\":1,\"employee_name\":\"a\",\"manager_id\":null,\"salary\":5,\"department\":\"d\"},{\"employee_id\":2,\"employee_name\":\"b\",\"manager_id\":1,\"salary\":4,\"department\":\"d\"},{\"employee_id\":3,\"employee_name\":\"c\",\"manager_id\":1,\"salary\":3,\"department\":\"d\"},{\"employee_id\":4,\"employee_name\":\"e\",\"manager_id\":1,\"salary\":2,\"department\":\"d\"}]}",
+      "description": "The root has three reports, so its count below is three.",
+      "testCriteria": "Each report is level two and has no one below it.",
+      "patterns": [
+        "recursive-cte",
+        "fan-out"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero salary is valid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Salary budget",
+      "derivationTrace": "Requirement: salary is a non-negative integer, so zero must add nothing to the budget",
+      "inputExample": "{\"employees\":[{\"employee_id\":7,\"employee_name\":\"z\",\"manager_id\":null,\"salary\":0,\"department\":\"x\"}]}",
+      "description": "Budget sums must treat zero as a real value.",
+      "testCriteria": "The budget must be zero, not missing.",
+      "patterns": [
+        "subtree-sum"
+      ]
+    }
+  ]
+}

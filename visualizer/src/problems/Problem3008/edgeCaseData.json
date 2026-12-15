@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3008",
+  "number": "3008",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted occurrence lists for a and b, then two pointers within distance k",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overlapping Matches",
+    "Empty Pattern Side",
+    "Far Match"
+  ],
+  "cases": [
+    {
+      "id": "req-overlap",
+      "title": "Overlapping occurrences of a",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlapping Matches",
+      "inputExample": "{\"s\":\"aaaaa\",\"a\":\"aa\",\"b\":\"a\",\"k\":1}",
+      "description": "Occurrences of a can overlap, so each start must be recorded even when the next start is one position away.",
+      "testCriteria": "The solver must report every start of aa that has an a within distance one.",
+      "patterns": [
+        "sorted-occurrences",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "strat-no-a",
+      "title": "a never occurs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty Pattern Side",
+      "inputExample": "{\"s\":\"bbbb\",\"a\":\"a\",\"b\":\"b\",\"k\":3}",
+      "description": "When a has no occurrence, the two-pointer sweep has nothing to pair and must end quickly.",
+      "testCriteria": "The result must be empty.",
+      "patterns": [
+        "sorted-occurrences",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-far",
+      "title": "Matches exist but are too far apart",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Far Match",
+      "inputExample": "{\"s\":\"abxxxxxxxxxxba\",\"a\":\"ab\",\"b\":\"ba\",\"k\":3}",
+      "description": "The a and b occurrences are both present, but their distance is larger than k.",
+      "testCriteria": "The result must be empty.",
+      "patterns": [
+        "sorted-occurrences",
+        "two-pointers"
+      ]
+    }
+  ]
+}

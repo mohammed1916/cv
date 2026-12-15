@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1130",
+  "number": "1130",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack greedy",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum size",
+    "Local minimum",
+    "Ties",
+    "Sorted run",
+    "Extreme values"
+  ],
+  "cases": [
+    {
+      "id": "req-two-leaves",
+      "title": "Two leaves form one internal node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: at least 2 leaves, so there is exactly one pairing",
+      "inputExample": "[4,9]",
+      "description": "The smallest legal input has one pair, so the only cost is their product.",
+      "testCriteria": "The visual must show a single non-leaf node whose cost is the product of the two leaves.",
+      "patterns": [
+        "monotonic-stack",
+        "pairing-cost"
+      ]
+    },
+    {
+      "id": "strat-pop-smaller",
+      "title": "Smaller middle value is removed first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Local minimum",
+      "derivationTrace": "Strategy: a stack pops a value that is no larger than the new leaf, so the smaller neighbour is merged first",
+      "inputExample": "[6,2,4]",
+      "description": "The middle leaf 2 is the smallest, so it should merge with its smaller neighbour before the others.",
+      "testCriteria": "The visual must show the pop of the smaller value and the product taken with the smaller neighbour.",
+      "patterns": [
+        "monotonic-stack",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-ties",
+      "title": "Equal leaves merge in a fixed order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the pop condition uses less than or equal, which decides how equal values stack",
+      "inputExample": "[5,5,5]",
+      "description": "Three equal values can be merged in two ways, and the stack rule must pick one consistently.",
+      "testCriteria": "The solver must return the same total the visual builds, with each tie handled by the same rule.",
+      "patterns": [
+        "monotonic-stack",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "strat-increasing",
+      "title": "Increasing run leaves the stack full",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted run",
+      "derivationTrace": "Strategy: when values only increase nothing pops during the scan, so the final pass pairs neighbours",
+      "inputExample": "[1,2,3,4]",
+      "description": "No value is removed early, and the closing pass must pair the remaining neighbours in order.",
+      "testCriteria": "The visual must show the closing pass after the scan and a total equal to the sum of adjacent products.",
+      "patterns": [
+        "monotonic-stack",
+        "closing-pass"
+      ]
+    },
+    {
+      "id": "req-extremes",
+      "title": "Large values at both ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Extreme values",
+      "derivationTrace": "Requirement: values range from 1 to 40, so products reach the top of the range",
+      "inputExample": "[40,1,40]",
+      "description": "A small value between two large ones is the cheapest merge, and the totals grow fast with big leaves.",
+      "testCriteria": "The visual should show the large products without overflow in the displayed total.",
+      "patterns": [
+        "monotonic-stack",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

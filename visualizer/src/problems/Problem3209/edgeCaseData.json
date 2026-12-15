@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3209",
+  "number": "3209",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Grouped AND values per end index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Single",
+    "Merge",
+    "Bits",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zeros absorb the AND",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: values range from 0 upward, so a zero can appear inside any window",
+      "inputExample": "{\"nums\":[6,0,6,0],\"k\":0}",
+      "description": "A zero inside a window forces the AND of every window that contains it down to zero.",
+      "testCriteria": "The solver should show subarrays containing a zero collapsing into the zero group and counting toward k = 0.",
+      "patterns": [
+        "and-groups",
+        "zero-absorbs"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single elements are subarrays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a subarray can have length one, so each value alone is a candidate",
+      "inputExample": "{\"nums\":[5,3],\"k\":5}",
+      "description": "The length-one subarray [5] counts on its own even when neighbours differ.",
+      "testCriteria": "The first frame should count the lone value 5 and the pair with 3 should not be counted for k = 5.",
+      "patterns": [
+        "and-groups"
+      ]
+    },
+    {
+      "id": "str-merge",
+      "title": "Equal values merge into one group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Merge",
+      "derivationTrace": "Strategy: group by AND value, so repeated values must add counts into one entry",
+      "inputExample": "{\"nums\":[7,7,7,7],\"k\":7}",
+      "description": "Equal values reached from different starts should merge into one group with a growing count.",
+      "testCriteria": "The group list should keep a single entry for 7 with a count that grows at each end index.",
+      "patterns": [
+        "and-groups",
+        "group-merge"
+      ]
+    },
+    {
+      "id": "str-unreachable",
+      "title": "Unreachable target keeps total at zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bits",
+      "derivationTrace": "Strategy: the total only grows when the target appears among the groups",
+      "inputExample": "{\"nums\":[1,2,4],\"k\":3}",
+      "description": "No subarray has AND 3 here, so the running total must stay at zero through every group update.",
+      "testCriteria": "The total should never rise above zero and the final result should be zero.",
+      "patterns": [
+        "and-groups",
+        "bitwise-and-monotone"
+      ]
+    },
+    {
+      "id": "req-high-bits",
+      "title": "Six-bit values and AND shrinking",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: values go up to 63, so the widest bit pattern is six bits",
+      "inputExample": "{\"nums\":[63,62,0,63],\"k\":62}",
+      "description": "Each extension can only clear bits, which keeps the number of distinct AND values small.",
+      "testCriteria": "The groups should show the AND dropping bits as the window widens, and the count for 62 should be tracked.",
+      "patterns": [
+        "bitwise-and-monotone",
+        "and-groups"
+      ]
+    }
+  ]
+}

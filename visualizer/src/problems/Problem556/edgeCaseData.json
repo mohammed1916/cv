@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem556",
+  "number": "556",
+  "approaches": [
+    { "id": "main", "name": "Next permutation of digits", "isMain": true }
+  ],
+  "tags": ["Single digit", "No larger permutation", "Overflow", "Tail reversal"],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "A single digit has no larger arrangement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: a permutation of one digit is the same number, so no larger one exists",
+      "inputExample": "5",
+      "description": "The digit scan finds no ascent to pivot on, so the solver must report that no answer exists.",
+      "testCriteria": "The result is -1.",
+      "patterns": ["next-permutation", "no-ascent"]
+    },
+    {
+      "id": "req-descending",
+      "title": "Fully descending digits have no successor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No larger permutation",
+      "derivationTrace": "Requirement: if the digits are already in the largest order, no permutation is greater",
+      "inputExample": "321",
+      "description": "Every adjacent pair is descending, so no pivot exists.",
+      "testCriteria": "The result is -1, not a smaller number produced by a wrong swap.",
+      "patterns": ["next-permutation", "no-ascent"]
+    },
+    {
+      "id": "req-overflow",
+      "title": "A larger permutation can overflow 32 bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overflow",
+      "derivationTrace": "Requirement: the answer must fit a signed 32-bit integer, otherwise it is -1",
+      "inputExample": "2147483647",
+      "description": "The next arrangement of these digits is larger than the largest 32-bit value, so the solver must refuse it.",
+      "testCriteria": "The result is -1 because the computed permutation is above the 32-bit limit.",
+      "patterns": ["next-permutation", "overflow-check"]
+    },
+    {
+      "id": "strat-main-tail",
+      "title": "The tail after the pivot is reversed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tail reversal",
+      "derivationTrace": "Strategy: after the swap, the digits after the pivot are reversed to be the smallest arrangement",
+      "inputExample": "12443322",
+      "description": "The digits after the pivot are in descending order, so reversing them gives the smallest tail that still follows the swap.",
+      "testCriteria": "The tail must be put in ascending order, not left as it was after the swap.",
+      "patterns": ["next-permutation", "tail-reverse"]
+    }
+  ]
+}

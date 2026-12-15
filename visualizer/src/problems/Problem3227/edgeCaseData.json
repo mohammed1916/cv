@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3227",
+  "number": "3227",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan for any vowel",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No vowel",
+    "Single",
+    "Position",
+    "Letter set",
+    "Dense"
+  ],
+  "cases": [
+    {
+      "id": "req-no-vowel",
+      "title": "No vowels at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No vowel",
+      "derivationTrace": "Requirement: a string with only consonants gives the opposite result",
+      "inputExample": "{\"s\":\"xyz\"}",
+      "description": "No vowel means the first player cannot start.",
+      "testCriteria": "The result should be false.",
+      "patterns": [
+        "vowel-presence"
+      ]
+    },
+    {
+      "id": "req-single-vowel",
+      "title": "One vowel",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: one vowel is enough",
+      "inputExample": "{\"s\":\"e\"}",
+      "description": "A single vowel is the smallest winning case.",
+      "testCriteria": "The result should be true.",
+      "patterns": [
+        "vowel-presence"
+      ]
+    },
+    {
+      "id": "str-late-vowel",
+      "title": "Vowel only at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Position",
+      "derivationTrace": "Strategy: the scan must read to the last letter before deciding",
+      "inputExample": "{\"s\":\"bcdu\"}",
+      "description": "The only vowel is the last letter, so the scan cannot stop early.",
+      "testCriteria": "The scan should reach the last index before setting found.",
+      "patterns": [
+        "vowel-presence",
+        "full-scan"
+      ]
+    },
+    {
+      "id": "req-y-not-vowel",
+      "title": "Letter y is not a vowel",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Letter set",
+      "derivationTrace": "Requirement: the vowel set is a, e, i, o, u only",
+      "inputExample": "{\"s\":\"yyy\"}",
+      "description": "Y must not count as a vowel in this rule.",
+      "testCriteria": "The result should be false.",
+      "patterns": [
+        "vowel-presence"
+      ]
+    },
+    {
+      "id": "req-dense",
+      "title": "All vowels",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dense",
+      "derivationTrace": "Requirement: a string of all five vowels still gives one answer",
+      "inputExample": "{\"s\":\"aeiou\"}",
+      "description": "Every letter is a vowel, so the first hit ends the search logically.",
+      "testCriteria": "The result should be true.",
+      "patterns": [
+        "vowel-presence"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2914",
+  "number": "2914",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair-by-pair greedy on even starting positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pairs",
+    "Matching",
+    "Alternating"
+  ],
+  "cases": [
+    {
+      "id": "req-matching-pairs",
+      "title": "Matching pairs need no change",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Matching",
+      "derivationTrace": "Requirement: each pair starting at an even index must match, and here both pairs already match",
+      "inputExample": "{\"s\":\"1100\"}",
+      "description": "Both pairs are uniform, so the greedy pass should make no change.",
+      "testCriteria": "The trace checks each even-start pair and records zero changes.",
+      "patterns": [
+        "greedy-choice",
+        "pair-check"
+      ]
+    },
+    {
+      "id": "str-mismatched-pair",
+      "title": "A mismatched pair costs one change",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs",
+      "derivationTrace": "Strategy: each mismatched pair is repaired with one change, and the pairs are independent",
+      "inputExample": "{\"s\":\"0110\"}",
+      "description": "Both pairs at even starts mismatch, so the greedy pass charges two changes in total.",
+      "testCriteria": "The trace marks each mismatched pair and counts one change per pair.",
+      "patterns": [
+        "greedy-choice",
+        "pair-check"
+      ]
+    },
+    {
+      "id": "str-alternating",
+      "title": "Alternating characters mismatch every pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: an alternating string breaks every even-start pair, so the cost equals the pair count",
+      "inputExample": "{\"s\":\"010101\"}",
+      "description": "Every pair reads 01, which is a mismatch, so each pair contributes one change.",
+      "testCriteria": "The trace visits all three pairs and charges one change for each.",
+      "patterns": [
+        "greedy-choice",
+        "pair-check"
+      ]
+    }
+  ]
+}

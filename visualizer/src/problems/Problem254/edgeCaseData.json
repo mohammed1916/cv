@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem254",
+  "number": "254",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Trial division with recursion",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prime",
+    "Square Factor",
+    "Pruning Bound",
+    "Self Excluded"
+  ],
+  "cases": [
+    {
+      "id": "req-prime",
+      "title": "A prime has no combinations",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prime",
+      "derivationTrace": "Requirement: a combination needs at least two factors, each at least 2",
+      "inputExample": "13",
+      "description": "A prime cannot be split into two factors of at least 2, so the search should find nothing.",
+      "testCriteria": "The answer is an empty list.",
+      "patterns": [
+        "trial-division",
+        "divisor-search"
+      ]
+    },
+    {
+      "id": "req-self",
+      "title": "The number alone is not a combination",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self Excluded",
+      "derivationTrace": "Requirement: a combination must have at least two factors, so n itself does not count",
+      "inputExample": "1",
+      "description": "The smallest value has no factor range at all. The solver must not return [1] or the whole number as a combination.",
+      "testCriteria": "The answer is an empty list.",
+      "patterns": [
+        "boundary-exclusion"
+      ]
+    },
+    {
+      "id": "strat-square",
+      "title": "Repeated factors are allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Square Factor",
+      "derivationTrace": "Strategy: the recursion keeps the same starting factor, so a square factor can be picked twice",
+      "inputExample": "36",
+      "description": "A value with a repeated prime factor should produce combinations where the same factor appears more than once.",
+      "testCriteria": "The answer includes combinations with repeated factors and every combination multiplies back to 36.",
+      "patterns": [
+        "backtracking",
+        "divisor-search"
+      ]
+    },
+    {
+      "id": "strat-bound",
+      "title": "Search stops at the square root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pruning Bound",
+      "derivationTrace": "Strategy: a factor above the square root of the remainder can only pair with a smaller one already seen",
+      "inputExample": "30",
+      "description": "The loop stops once factor times factor exceeds the remaining value, so large factors are not retried.",
+      "testCriteria": "Each recorded pair is ordered by non-decreasing factor, and no pair is missing because of an early stop.",
+      "patterns": [
+        "backtracking",
+        "sqrt-bound"
+      ]
+    }
+  ]
+}

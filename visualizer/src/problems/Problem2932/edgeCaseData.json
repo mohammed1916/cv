@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2932",
+  "number": "2932",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted window of strong partners",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Self",
+    "Window",
+    "Isolated"
+  ],
+  "cases": [
+    {
+      "id": "req-self-pair",
+      "title": "A value paired with itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self",
+      "derivationTrace": "A strong pair may use the same value twice, since the difference is zero",
+      "inputExample": "[4,4,9]",
+      "description": "Checks that the window includes the same index as both partners when allowed.",
+      "testCriteria": "Solver answer includes the self pair XOR for the repeated value.",
+      "patterns": [
+        "sorted-window",
+        "self-pair"
+      ]
+    },
+    {
+      "id": "strat-window-shrink",
+      "title": "Left pointer must move past weak partners",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window",
+      "derivationTrace": "After sorting, the left pointer advances until the newest value is within twice the leftmost",
+      "inputExample": "[1,2,3,4,5,20]",
+      "description": "The value 20 forces the window to drop small values, which tests the shrink step.",
+      "testCriteria": "Solver keeps only strong partners in the window and reports the best XOR among them.",
+      "patterns": [
+        "sorted-window",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-no-partner",
+      "title": "Value with no strong partner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated",
+      "derivationTrace": "Seven is more than twice one, so the pair fails the strong condition",
+      "inputExample": "[1,7]",
+      "description": "Checks the case where no strong pair is available except possibly self pairs.",
+      "testCriteria": "Solver returns the answer the algorithm defines for that input, without reading past the window.",
+      "patterns": [
+        "sorted-window",
+        "no-partner"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1990",
+  "number": "1990",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left join of platform and name grid, then count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Grouping",
+    "Left Join",
+    "Empty Groups"
+  ],
+  "cases": [
+    {
+      "id": "req-no-experiments",
+      "title": "No experiments at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Groups",
+      "derivationTrace": "Requirement: every platform and name combination still appears, even with no rows",
+      "inputExample": "[]",
+      "description": "With no source rows the grid must still list all combinations with zero counts.",
+      "testCriteria": "Each combination reports zero; no combination is dropped.",
+      "patterns": [
+        "cross-product-keys",
+        "left-join-fill"
+      ]
+    },
+    {
+      "id": "req-sparse-grid",
+      "title": "Most combinations are empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Groups",
+      "derivationTrace": "Requirement: a combination with no match must count as zero, not be missing",
+      "inputExample": "[[11,\"Web\",\"Reading\"],[12,\"Web\",\"Reading\"]]",
+      "description": "Two experiments fill one cell and leave the rest of the grid empty.",
+      "testCriteria": "The filled cell shows two and the other cells show zero.",
+      "patterns": [
+        "left-join-fill",
+        "group-by-count"
+      ]
+    },
+    {
+      "id": "main-join-keys",
+      "title": "Join on both platform and name",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Left Join",
+      "derivationTrace": "Strategy: the join key is the pair of platform and name, so a platform match alone is not enough",
+      "inputExample": "[[5,\"IOS\",\"Programming\"],[9,\"Android\",\"Sports\"],[3,\"Web\",\"Sports\"],[4,\"Web\",\"Sports\"]]",
+      "description": "Two rows share a platform but differ by name, which tests that the join uses both keys.",
+      "testCriteria": "Counts must separate same-platform rows with different names.",
+      "patterns": [
+        "cross-product-keys",
+        "group-by-count"
+      ]
+    }
+  ]
+}

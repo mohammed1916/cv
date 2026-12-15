@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem291",
+  "number": "291",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking with a mapping",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Backtracking",
+    "Mapping",
+    "Text Split",
+    "Exact Consumption"
+  ],
+  "cases": [
+    {
+      "id": "req-consume",
+      "title": "req-consume",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Consumption",
+      "derivationTrace": "Requirement: the whole text must be used, with no leftover characters",
+      "inputExample": "ab xyzw",
+      "description": "Every split must cover all four characters. A search that stops early and ignores the remaining text would wrongly accept a partial match.",
+      "testCriteria": "The solver must end with the full text consumed, and every letter gets a non-empty piece.",
+      "patterns": [
+        "exact-end-check",
+        "backtracking"
+      ]
+    },
+    {
+      "id": "strat-reuse",
+      "title": "strat-reuse",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mapping",
+      "derivationTrace": "Strategy: a repeated letter must reuse its piece, and different letters need different pieces",
+      "inputExample": "aba redbluered",
+      "description": "The split red, blue, red fits, but a split where a and b share a piece would break the one-to-one rule. The mapping check must allow reuse and reject sharing.",
+      "testCriteria": "The answer is true, using a = red and b = blue.",
+      "patterns": [
+        "mapping-reuse",
+        "bijection-check"
+      ]
+    },
+    {
+      "id": "strat-impossible",
+      "title": "strat-impossible",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backtracking",
+      "derivationTrace": "Strategy: when no split fits, the search must backtrack to the top",
+      "inputExample": "aabb abcdef",
+      "description": "The text does not start with a repeated piece, so the first two letters cannot both fit. Every branch must be explored and rejected.",
+      "testCriteria": "The answer is false after the search has tried the branches.",
+      "patterns": [
+        "backtracking",
+        "prune-on-conflict"
+      ]
+    }
+  ]
+}

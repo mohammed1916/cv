@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1630",
+  "number": "1630",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort each slice and check gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Elements",
+    "Repeats",
+    "Unordered",
+    "Negatives"
+  ],
+  "cases": [
+    {
+      "id": "req-pair",
+      "title": "Two values always fit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Elements",
+      "derivationTrace": "Requirement: a query needs at least two elements, so the smallest slice is always arithmetic",
+      "inputExample": "{\"nums\":[5,-2],\"l\":[0],\"r\":[1]}",
+      "description": "A slice of two values has one gap, so it always forms an evenly spaced run.",
+      "testCriteria": "The answer is true for the two-element slice.",
+      "patterns": [
+        "two-element-base",
+        "sort-then-gap"
+      ]
+    },
+    {
+      "id": "req-constant",
+      "title": "Constant slice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: values may repeat, so a zero common difference must count as evenly spaced",
+      "inputExample": "{\"nums\":[4,4,4,9],\"l\":[0],\"r\":[2]}",
+      "description": "All three values are equal, so every gap is zero.",
+      "testCriteria": "The constant slice is accepted.",
+      "patterns": [
+        "duplicate-values",
+        "zero-gap"
+      ]
+    },
+    {
+      "id": "str-unordered",
+      "title": "Shuffled slice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unordered",
+      "derivationTrace": "Strategy: sort the slice first, because the query order is not the sorted order",
+      "inputExample": "{\"nums\":[-6,-1,4,9,1],\"l\":[0],\"r\":[3]}",
+      "description": "The raw slice is out of order, but sorted it has equal gaps of 5.",
+      "testCriteria": "The solver must sort before checking gaps.",
+      "patterns": [
+        "sort-then-gap",
+        "unordered-input"
+      ]
+    },
+    {
+      "id": "str-negatives",
+      "title": "Negative values with equal gaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Strategy: sorting must handle negative values correctly when gaps are measured",
+      "inputExample": "{\"nums\":[3,-9,-3,-6],\"l\":[1],\"r\":[3]}",
+      "description": "The slice holds -9, -3 and -6, which sort into evenly spaced steps of 3.",
+      "testCriteria": "Negative sorted values are compared with the same gap rule.",
+      "patterns": [
+        "sort-then-gap",
+        "negative-values"
+      ]
+    }
+  ]
+}

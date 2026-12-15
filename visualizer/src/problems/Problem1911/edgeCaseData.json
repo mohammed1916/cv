@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1911",
+  "number": "1911",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-state parity dynamic programme",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity State",
+    "Single Element",
+    "Skip Values"
+  ],
+  "cases": [
+    {
+      "id": "strat-parity-states",
+      "title": "Track the best sum for each parity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity State",
+      "derivationTrace": "Strategy: keep the best even-step and odd-step sums as the array is scanned",
+      "inputExample": "{\"values\":[3,8,1,9,4]}",
+      "description": "The visual shows a two-row table of best sums for each parity. Each value updates one row as it is considered.",
+      "testCriteria": "The solver must return the best alternating sum with its states updated in scan order.",
+      "patterns": [
+        "two-state-dp",
+        "parity-state"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "A single value is the answer when it is large",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: the subsequence can have length one",
+      "inputExample": "{\"values\":[-5]}",
+      "description": "A single negative value is still a valid subsequence, so the answer is that value.",
+      "testCriteria": "The result must be that single value, not an empty sum.",
+      "patterns": [
+        "boundary-size"
+      ]
+    },
+    {
+      "id": "strat-skip-value",
+      "title": "Skipping a value improves the sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skip Values",
+      "derivationTrace": "Strategy: the DP can ignore a value, which matters when it would reduce the alternating sum",
+      "inputExample": "{\"values\":[5,10,2]}",
+      "description": "The visual shows the table choosing to skip one value. The skipped value does not contribute to either sum.",
+      "testCriteria": "The solver must show that skipping is part of the best choice.",
+      "patterns": [
+        "two-state-dp",
+        "skip-choice"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity State",
+      "derivationTrace": "Requirement: with equal values the best subsequence depends on its length parity",
+      "inputExample": "{\"values\":[4,4,4,4]}",
+      "description": "Equal values alternate between adding and subtracting, so the best choice is short.",
+      "testCriteria": "The solver must return the best value without an arithmetic error on repeated values.",
+      "patterns": [
+        "two-state-dp"
+      ]
+    }
+  ]
+}

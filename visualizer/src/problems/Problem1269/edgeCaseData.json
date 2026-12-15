@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1269",
+  "number": "1269",
+  "approaches": [
+    { "id": "main", "name": "Position table over steps", "isMain": true }
+  ],
+  "tags": ["Bounds", "Steps", "Modulo"],
+  "cases": [
+    {
+      "id": "req-single-position",
+      "title": "One position leaves only staying",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the array length can be 1, so a move left or right is never legal",
+      "inputExample": "{\"steps\":3,\"arr_len\":1}",
+      "description": "With a single index the walker can only stay put, so every step has exactly one choice.",
+      "testCriteria": "The answer is 1 for any number of steps.",
+      "patterns": ["bounded-walk-dp", "boundary-transition"]
+    },
+    {
+      "id": "req-far-end-unreachable",
+      "title": "Far positions cannot matter yet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Steps",
+      "derivationTrace": "Requirement: after t steps the walker is at most t away from index 0, so columns beyond that stay zero",
+      "inputExample": "{\"steps\":2,\"arr_len\":12}",
+      "description": "Only the first few indices can be reached within two steps, so a long array does not need a full-width table.",
+      "testCriteria": "The answer matches the count for an array capped at steps + 1 columns.",
+      "patterns": ["dp-column-cap", "position-dp"]
+    },
+    {
+      "id": "strat-right-boundary",
+      "title": "The last index has no right neighbour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: each cell sums its left, same and right neighbours, so the last column must skip the missing right neighbour",
+      "inputExample": "{\"steps\":4,\"arr_len\":3}",
+      "description": "The transition for the final index must not read past the table edge; it only has a left neighbour and itself.",
+      "testCriteria": "The solver's answer equals a direct count of walks that end at index 0.",
+      "patterns": ["boundary-transition", "position-dp"]
+    },
+    {
+      "id": "strat-modulo-growth",
+      "title": "Counts grow fast enough to need reduction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo",
+      "derivationTrace": "Strategy: each table cell is a running sum, so large step counts overflow without reduction",
+      "inputExample": "{\"steps\":12,\"arr_len\":12}",
+      "description": "Walk counts grow quickly with the number of steps, so every cell is reduced modulo 1000000007 as it is written.",
+      "testCriteria": "The returned answer is already reduced modulo 1000000007.",
+      "patterns": ["modulo-accumulate", "position-dp"]
+    }
+  ]
+}

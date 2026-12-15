@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1233",
+  "number": "1233",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and prefix check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sibling Prefix",
+    "Name Prefix",
+    "Deep Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-sibling",
+      "title": "A sibling that shares a name prefix stays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sibling Prefix",
+      "derivationTrace": "Requirement: a sub-folder must sit under \"parent/\", so \"/ab\" is not under \"/a\"",
+      "inputExample": "{\"folder\":[\"/ab\",\"/a\",\"/a/c\"]}",
+      "description": "The string \"/a\" is a prefix of \"/ab\", but that is not a parent relation.",
+      "testCriteria": "The answer is [\"/a\", \"/ab\"].",
+      "patterns": [
+        "sort-then-scan",
+        "prefix-check"
+      ]
+    },
+    {
+      "id": "strat-name",
+      "title": "Name prefix without a slash",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Name Prefix",
+      "derivationTrace": "The prefix test adds the slash, so the second path is kept",
+      "inputExample": "{\"folder\":[\"/a/b\",\"/a/bc/d\"]}",
+      "description": "Both paths share text, but only one lies under the other folder.",
+      "testCriteria": "The answer is [\"/a/b\", \"/a/bc/d\"].",
+      "patterns": [
+        "sort-then-scan",
+        "prefix-check"
+      ]
+    },
+    {
+      "id": "strat-deep",
+      "title": "A chain of sub-folders collapses to its top",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep Chain",
+      "derivationTrace": "Sorting puts the highest folder first, so every deeper path is dropped",
+      "inputExample": "{\"folder\":[\"/a/b/c\",\"/a/b\",\"/a/b/c/d\",\"/e\"]}",
+      "description": "Three nested paths and one separate folder.",
+      "testCriteria": "The answer is [\"/a/b\", \"/e\"].",
+      "patterns": [
+        "sort-then-scan",
+        "prefix-check"
+      ]
+    }
+  ]
+}

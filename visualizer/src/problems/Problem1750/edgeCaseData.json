@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1750",
+  "number": "1750",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Peel matching ends until they disagree",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Pointers",
+    "String"
+  ],
+  "cases": [
+    {
+      "id": "req-keep-one",
+      "title": "One character always remains",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Pointers",
+      "derivationTrace": "Requirement: the loop stops before the string disappears",
+      "inputExample": "\"aaa\"",
+      "description": "Ends match but deletion must leave at least one character.",
+      "testCriteria": "The remaining length must be at least one.",
+      "patterns": "two-pointers-ends"
+    },
+    {
+      "id": "strat-mismatch",
+      "title": "Stop at the first mismatched end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Pointers",
+      "derivationTrace": "Strategy: pointers move inward only while the outer characters match",
+      "inputExample": "\"cabbac\"",
+      "description": "Matching runs on both ends are removed until a mismatch.",
+      "testCriteria": "The visual must show the pointers stopping at the first mismatch.",
+      "patterns": "two-pointers-ends"
+    },
+    {
+      "id": "strat-run",
+      "title": "Whole run is removed from each side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Pointers",
+      "derivationTrace": "Strategy: deletion removes every equal character in the run at each end",
+      "inputExample": "\"aabbbaa\"",
+      "description": "A run of the same letter on both ends disappears completely.",
+      "testCriteria": "Each side must lose its full run in one step.",
+      "patterns": "run-removal"
+    }
+  ]
+}

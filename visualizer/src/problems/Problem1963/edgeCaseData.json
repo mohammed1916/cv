@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1963",
+  "number": "1963",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Unmatched closers at dips",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already balanced",
+    "One dip",
+    "Deep dips",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-already-balanced",
+      "title": "Empty balanced string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already balanced",
+      "derivationTrace": "Requirement: a balanced string needs no swaps",
+      "inputExample": "[]",
+      "description": "The string has no characters.",
+      "testCriteria": "Solver must return zero.",
+      "patterns": [
+        "balance-dips",
+        "edge-value"
+      ]
+    },
+    {
+      "id": "req-single-dip",
+      "title": "One dip below zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One dip",
+      "derivationTrace": "Requirement: a single closing bracket before an opening one needs one swap",
+      "inputExample": "][",
+      "description": "The balance dips once.",
+      "testCriteria": "Solver must count one swap.",
+      "patterns": [
+        "balance-dips",
+        "running-balance"
+      ]
+    },
+    {
+      "id": "req-deep-dips",
+      "title": "Balance falls several levels",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Deep dips",
+      "derivationTrace": "Requirement: the fix size depends on the depth of the dip, not only its count",
+      "inputExample": "[[]][]",
+      "description": "A deep dip needs more than one swap to repair.",
+      "testCriteria": "Solver must count every dip correctly.",
+      "patterns": [
+        "balance-dips",
+        "running-balance"
+      ]
+    },
+    {
+      "id": "strat-unmatched-closers",
+      "title": "Mixed string with several dips",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: count unmatched closers as the running balance dips, then pair them",
+      "inputExample": "][][][",
+      "description": "Dips alternate with recovery, so the count grows at each dip.",
+      "testCriteria": "Solver must count the unmatched closers at each dip.",
+      "patterns": [
+        "balance-dips",
+        "unmatched-count"
+      ]
+    }
+  ]
+}

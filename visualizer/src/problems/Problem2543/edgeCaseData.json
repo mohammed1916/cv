@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2543",
+  "number": "2543",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "GCD power-of-two check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unit",
+    "Power of two gcd",
+    "Odd gcd",
+    "Equal coordinates"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Coprime coordinates",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unit",
+      "derivationTrace": "Requirement: the smallest targets",
+      "inputExample": "{\"targetX\":1,\"targetY\":1}",
+      "description": "The coordinates are coprime, so their gcd is one, which is a power of two.",
+      "testCriteria": "The answer must follow from gcd one.",
+      "patterns": [
+        "gcd-reduction"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Gcd is a power of two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Power of two gcd",
+      "derivationTrace": "Requirement: gcd can be a power of two",
+      "inputExample": "{\"targetX\":8,\"targetY\":4}",
+      "description": "Both coordinates share the factor four, so their gcd is a power of two and the point is reachable.",
+      "testCriteria": "The gcd check must accept a power-of-two result.",
+      "patterns": [
+        "gcd-reduction"
+      ]
+    },
+    {
+      "id": "str-3",
+      "title": "Gcd with an odd factor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd gcd",
+      "derivationTrace": "Strategy: check the gcd is a power of two",
+      "inputExample": "{\"targetX\":9,\"targetY\":6}",
+      "description": "The shared factor three is odd, so the gcd is not a power of two and the point must be rejected.",
+      "testCriteria": "The solver must reject a point whose gcd has an odd factor.",
+      "patterns": [
+        "gcd-reduction",
+        "power-of-two-invariant"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Same coordinate on both axes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal coordinates",
+      "derivationTrace": "Requirement: coordinates can be equal",
+      "inputExample": "{\"targetX\":1000,\"targetY\":1000}",
+      "description": "Both coordinates are equal and large, so the gcd equals the coordinate itself and the result is decided by its factors.",
+      "testCriteria": "The answer must follow from whether one thousand is a power of two.",
+      "patterns": [
+        "gcd-reduction"
+      ]
+    }
+  ]
+}

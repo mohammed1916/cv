@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1496",
+  "number": "1496",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Visited-position set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Straight line",
+    "Reversal",
+    "Return to origin"
+  ],
+  "cases": [
+    {
+      "id": "req-straight",
+      "title": "Straight walk never crosses",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Straight line",
+      "derivationTrace": "Requirement: a path without a repeated position must not report a crossing",
+      "inputExample": "{\"path\":\"EEE\"}",
+      "description": "Every step reaches a new position.",
+      "testCriteria": "Returns false.",
+      "patterns": [
+        "hash-set-visited",
+        "no-crossing"
+      ]
+    },
+    {
+      "id": "str-reverse",
+      "title": "Immediate reversal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reversal",
+      "derivationTrace": "The second step lands on the origin, which was recorded at the start",
+      "inputExample": "{\"path\":\"NS\"}",
+      "description": "Going north and back south returns to a position already in the set.",
+      "testCriteria": "Returns true at step two.",
+      "patterns": [
+        "hash-set-visited",
+        "start-recorded"
+      ]
+    },
+    {
+      "id": "str-loop",
+      "title": "Loop back to the origin",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Return to origin",
+      "derivationTrace": "A closed loop must be detected once the walk returns to a recorded position",
+      "inputExample": "{\"path\":\"NNEESSWW\"}",
+      "description": "The walk traces a square and touches the start again on the last move.",
+      "testCriteria": "Returns true at the final step.",
+      "patterns": [
+        "hash-set-visited",
+        "loop-detection"
+      ]
+    }
+  ]
+}

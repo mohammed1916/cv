@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2414",
+  "number": "2414",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single pass that restarts on a break",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Whole String",
+    "Wrap",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "A single letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the string has at least one letter, so the answer is at least one",
+      "inputExample": "{\"s\":\"q\"}",
+      "description": "With no neighbour, the best run is the letter itself.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "run-restart",
+        "single-element"
+      ]
+    },
+    {
+      "id": "str-wrap-break",
+      "title": "Z followed by A is a break",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap",
+      "derivationTrace": "Strategy: the run only grows when the code increases by exactly one, so z to a restarts the run",
+      "inputExample": "{\"s\":\"yzab\"}",
+      "description": "The letters wrap around the alphabet, but the wrap is not a consecutive step.",
+      "testCriteria": "The solver must restart at the letter a and not treat the wrap as a continuation.",
+      "patterns": [
+        "run-restart",
+        "consecutive-check"
+      ]
+    },
+    {
+      "id": "req-whole-string",
+      "title": "The whole string is one run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole String",
+      "derivationTrace": "Requirement: the length can reach 24, so a full consecutive run must be measured without a fixed cap",
+      "inputExample": "{\"s\":\"abcdefghijklmnopqrstuvwx\"}",
+      "description": "Every letter follows the previous one, so the whole string is a single run.",
+      "testCriteria": "The answer must equal the full length of the string.",
+      "patterns": [
+        "run-restart",
+        "full-length"
+      ]
+    },
+    {
+      "id": "str-tied-runs",
+      "title": "Two runs of equal length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the best run is replaced only when a strictly longer run appears, so the first is kept",
+      "inputExample": "{\"s\":\"abxyzcd\"}",
+      "description": "Two different runs have the same length, so the tie-break must not change the length returned.",
+      "testCriteria": "The answer must be the common length of the tied runs.",
+      "patterns": [
+        "run-restart",
+        "tie-handling"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3214",
+  "number": "3214",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Lag join over yearly totals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Aggregation",
+    "Single year",
+    "Year boundary",
+    "Rounding",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-one-year",
+      "title": "Product with one year has no growth row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single year",
+      "derivationTrace": "Requirement: growth needs a prior year, so a product seen in only one year has no pair",
+      "inputExample": "{\"user_transactions\":[{\"transaction_id\":1,\"product_id\":7,\"spend\":40,\"transaction_date\":\"2023-03-02\"}]}",
+      "description": "The join finds no prior year, so the output should be empty.",
+      "testCriteria": "The pairing frame should report zero product-years with a prior year.",
+      "patterns": [
+        "sql-lag-join"
+      ]
+    },
+    {
+      "id": "req-year-boundary",
+      "title": "Late December and early January",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Year boundary",
+      "derivationTrace": "Requirement: dates are grouped by calendar year, so 2023-12-31 and 2024-01-01 belong to different years",
+      "inputExample": "{\"user_transactions\":[{\"transaction_id\":1,\"product_id\":2,\"spend\":10,\"transaction_date\":\"2023-12-31\"},{\"transaction_id\":2,\"product_id\":2,\"spend\":15,\"transaction_date\":\"2024-01-01\"}]}",
+      "description": "The two days sit on opposite sides of the year boundary and must be paired as consecutive years.",
+      "testCriteria": "The YEAR grouping should split the rows into 2023 and 2024 and produce one growth row.",
+      "patterns": [
+        "sql-lag-join",
+        "date-bucket"
+      ]
+    },
+    {
+      "id": "str-multi-day-sum",
+      "title": "Several days sum into one year",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Aggregation",
+      "derivationTrace": "Strategy: the yearly total must add every transaction of the product in that year first",
+      "inputExample": "{\"user_transactions\":[{\"transaction_id\":1,\"product_id\":5,\"spend\":20,\"transaction_date\":\"2022-01-10\"},{\"transaction_id\":2,\"product_id\":5,\"spend\":30,\"transaction_date\":\"2022-08-19\"},{\"transaction_id\":3,\"product_id\":5,\"spend\":25,\"transaction_date\":\"2023-02-11\"}]}",
+      "description": "Two 2022 rows must add to one yearly total before the join compares it with 2023.",
+      "testCriteria": "The yearly frame should show a single 2022 total of 50 before pairing.",
+      "patterns": [
+        "sql-lag-join",
+        "group-then-join"
+      ]
+    },
+    {
+      "id": "req-rounding",
+      "title": "Percentage rounds to two decimals",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rounding",
+      "derivationTrace": "Requirement: the growth percentage is rounded to two decimals",
+      "inputExample": "{\"user_transactions\":[{\"transaction_id\":1,\"product_id\":9,\"spend\":3,\"transaction_date\":\"2021-05-01\"},{\"transaction_id\":2,\"product_id\":9,\"spend\":4,\"transaction_date\":\"2022-05-01\"}]}",
+      "description": "A change from 3 to 4 is a repeating decimal percentage that must be rounded.",
+      "testCriteria": "The growth column should show the rounded two-decimal value.",
+      "patterns": [
+        "sql-lag-join",
+        "rounding-output"
+      ]
+    },
+    {
+      "id": "str-ordering",
+      "title": "Output sorted by product then year",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: the output order is product first, then year",
+      "inputExample": "{\"user_transactions\":[{\"transaction_id\":1,\"product_id\":3,\"spend\":8,\"transaction_date\":\"2020-01-01\"},{\"transaction_id\":2,\"product_id\":1,\"spend\":9,\"transaction_date\":\"2020-01-01\"},{\"transaction_id\":3,\"product_id\":1,\"spend\":12,\"transaction_date\":\"2021-01-01\"}]}",
+      "description": "Rows arrive in mixed order, so the final sort must order by product and then year.",
+      "testCriteria": "The result rows should follow product order and then year order.",
+      "patterns": [
+        "sql-lag-join",
+        "ordering-output"
+      ]
+    }
+  ]
+}

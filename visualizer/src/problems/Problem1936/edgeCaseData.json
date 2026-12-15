@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1936",
+  "number": "1936",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy rung insertion per gap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Gap size",
+    "Exact fit",
+    "Large gap"
+  ],
+  "cases": [
+    {
+      "id": "req-first-rung",
+      "title": "The first rung is measured from the floor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap size",
+      "derivationTrace": "Requirement: the ladder starts at height zero, so the first gap is measured from zero",
+      "inputExample": "{\"rungs\":[1],\"dist\":1}",
+      "description": "A rung at height one with distance one needs no insertion.",
+      "testCriteria": "No rungs are added.",
+      "patterns": [
+        "floor-gap"
+      ]
+    },
+    {
+      "id": "str-exact",
+      "title": "A gap equal to the allowed distance",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact fit",
+      "derivationTrace": "Strategy: a gap of exactly dist needs no extra rung, only a larger gap does",
+      "inputExample": "{\"rungs\":[2,5,9],\"dist\":3}",
+      "description": "Gaps of exactly the allowed distance sit on the boundary of the rule.",
+      "testCriteria": "Gaps equal to dist are accepted without insertion, and larger ones are split.",
+      "patterns": [
+        "greedy-gap-split",
+        "boundary-equality"
+      ]
+    },
+    {
+      "id": "str-large",
+      "title": "A very large gap needs several rungs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large gap",
+      "derivationTrace": "Strategy: a single wide gap is split into equal-size steps by the greedy count",
+      "inputExample": "{\"rungs\":[1,100],\"dist\":1}",
+      "description": "A big gap forces many insertions, which tests the count formula.",
+      "testCriteria": "The number of added rungs follows the ceiling of gap divided by dist minus one.",
+      "patterns": [
+        "greedy-gap-split",
+        "ceiling-count"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3126",
+  "number": "3126",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "SQL pairing of start and stop events with a stack per server",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Nested sessions",
+    "Same second",
+    "Multiple servers",
+    "Single server"
+  ],
+  "cases": [
+    {
+      "id": "req-nested",
+      "title": "Nested sessions on one server",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested sessions",
+      "derivationTrace": "Requirement: sessions on one server nest, so the latest open start closes first",
+      "inputExample": "{\"Servers\":[{\"server_id\":1,\"status_time\":0,\"session_status\":\"start\"},{\"server_id\":1,\"status_time\":2,\"session_status\":\"start\"},{\"server_id\":1,\"status_time\":5,\"session_status\":\"stop\"},{\"server_id\":1,\"status_time\":9,\"session_status\":\"stop\"}]}",
+      "description": "The inner start must pair with the first stop, and the outer start with the second.",
+      "testCriteria": "The pairing must follow last in, first out.",
+      "patterns": [
+        "event-pairing",
+        "stack-matching"
+      ]
+    },
+    {
+      "id": "req-same-second",
+      "title": "Start and stop in the same second",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same second",
+      "derivationTrace": "Requirement: a session can start and stop at the same time",
+      "inputExample": "{\"Servers\":[{\"server_id\":2,\"status_time\":4,\"session_status\":\"start\"},{\"server_id\":2,\"status_time\":4,\"session_status\":\"stop\"}]}",
+      "description": "A zero-length session is a boundary case for the difference.",
+      "testCriteria": "The duration must be zero.",
+      "patterns": [
+        "event-pairing",
+        "zero-length"
+      ]
+    },
+    {
+      "id": "req-multi",
+      "title": "Several servers interleaved",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Multiple servers",
+      "derivationTrace": "Requirement: pairing is per server, not across the whole table",
+      "inputExample": "{\"Servers\":[{\"server_id\":3,\"status_time\":1,\"session_status\":\"start\"},{\"server_id\":4,\"status_time\":2,\"session_status\":\"start\"},{\"server_id\":3,\"status_time\":6,\"session_status\":\"stop\"},{\"server_id\":4,\"status_time\":3,\"session_status\":\"stop\"}]}",
+      "description": "Events interleave across servers, so partitioning by server is required.",
+      "testCriteria": "Server 4 must not pair with server 3 events.",
+      "patterns": [
+        "event-pairing",
+        "partition-by-key"
+      ]
+    },
+    {
+      "id": "str-stack",
+      "title": "Pair events with a stack per server",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single server",
+      "derivationTrace": "Strategy: push each start, pop on stop, and attribute the time to the server",
+      "inputExample": "{\"Servers\":[{\"server_id\":5,\"status_time\":0,\"session_status\":\"start\"},{\"server_id\":5,\"status_time\":7,\"session_status\":\"stop\"}]}",
+      "description": "One simple session shows the basic push and pop before the nested cases.",
+      "testCriteria": "The trace must show a push, then a pop with the elapsed time.",
+      "patterns": [
+        "event-pairing",
+        "stack-matching"
+      ]
+    }
+  ]
+}

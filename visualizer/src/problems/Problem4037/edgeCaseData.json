@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4037",
+  "number": "4037",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each removal then count gcd-equal cuts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Gcd",
+    "Removal",
+    "Equal"
+  ],
+  "cases": [
+    {
+      "id": "req-two-large",
+      "title": "Two very large equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: values may reach 1000000000 and the array has at least two elements",
+      "inputExample": "{\"nums\":[1000000000,1000000000]}",
+      "description": "The largest value and the shortest array meet at the boundary.",
+      "testCriteria": "Handles large values and reports the one split correctly.",
+      "patterns": [
+        "prefix-gcd",
+        "enumerate-removals"
+      ]
+    },
+    {
+      "id": "req-coprime",
+      "title": "Coprime values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gcd",
+      "derivationTrace": "Requirement: some splits have gcd 1 on both sides",
+      "inputExample": "{\"nums\":[2,3,5,7]}",
+      "description": "Pairwise coprime values make many splits share the gcd value 1.",
+      "testCriteria": "Gcd equality is checked on both sides for each cut.",
+      "patterns": [
+        "prefix-gcd"
+      ]
+    },
+    {
+      "id": "req-shared-factor",
+      "title": "Shared factor across cuts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gcd",
+      "derivationTrace": "Requirement: the gcd of a prefix can change as elements are included",
+      "inputExample": "{\"nums\":[12,18,24,30,36]}",
+      "description": "Prefix gcds shrink as values are added, so equality happens only at some cuts.",
+      "testCriteria": "Shows prefix and suffix gcd values changing as the cut moves.",
+      "patterns": [
+        "prefix-gcd",
+        "suffix-gcd"
+      ]
+    },
+    {
+      "id": "strat-remove-each",
+      "title": "Each removal creates a new array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Removal",
+      "derivationTrace": "Strategy: remove each element in turn, then score the shorter array",
+      "inputExample": "{\"nums\":[6,10,15,9,3]}",
+      "description": "The best removal is not obvious, so every removal must be scored with its own prefix and suffix gcds.",
+      "testCriteria": "Each removal is scored and the best one is kept.",
+      "patterns": [
+        "enumerate-removals",
+        "prefix-gcd",
+        "suffix-gcd"
+      ]
+    }
+  ]
+}

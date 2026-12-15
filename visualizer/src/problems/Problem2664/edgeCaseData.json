@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2664",
+  "number": "2664",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking with fewest-onward-moves ordering",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single square",
+    "No tour",
+    "Trace limit",
+    "Fewest onward"
+  ],
+  "cases": [
+    {
+      "id": "req-single-square",
+      "title": "One square board",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single square",
+      "derivationTrace": "Requirement: a 1 by 1 board has one square and no move to make",
+      "inputExample": "{\"rows\":1,\"cols\":1,\"start\":[0,0]}",
+      "description": "The walk labels the only square and stops.",
+      "testCriteria": "The board has one label, 0.",
+      "patterns": [
+        "backtracking",
+        "trivial-board"
+      ]
+    },
+    {
+      "id": "req-no-tour",
+      "title": "Odd board with a centre start has no tour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No tour",
+      "derivationTrace": "Requirement: some boards and starts admit no complete knight path",
+      "inputExample": "{\"rows\":3,\"cols\":3,\"start\":[1,1]}",
+      "description": "The centre of a 3 by 3 board cannot be left to visit every square.",
+      "testCriteria": "The result is an empty board after the search backs out.",
+      "patterns": [
+        "backtracking",
+        "no-solution"
+      ]
+    },
+    {
+      "id": "strat-fewest",
+      "title": "Fewest onward moves are tried first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fewest onward",
+      "derivationTrace": "Strategy: the ordering by onward count prunes dead ends early",
+      "inputExample": "{\"rows\":4,\"cols\":4,\"start\":[0,0]}",
+      "description": "Ordering the candidate squares by onward moves should reach a complete tour quickly.",
+      "testCriteria": "The trace shows the candidates ranked by onward count at each step.",
+      "patterns": [
+        "backtracking",
+        "warnsdorff-order"
+      ]
+    },
+    {
+      "id": "strat-limit",
+      "title": "Large search stops with a message",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trace limit",
+      "derivationTrace": "Strategy: some starts explore too many branches for a teaching trace",
+      "inputExample": "{\"rows\":5,\"cols\":5,\"start\":[2,2]}",
+      "description": "Searches that grow beyond the trace budget must end with the limit message, not hang.",
+      "testCriteria": "The visualization either finds a tour or reports the trace limit clearly.",
+      "patterns": [
+        "backtracking",
+        "trace-budget"
+      ]
+    }
+  ]
+}

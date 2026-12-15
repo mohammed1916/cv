@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2719",
+  "number": "2719",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit DP over digit sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Equal Bounds",
+    "Leading Zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-equal-bounds",
+      "title": "Bounds are equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Bounds",
+      "derivationTrace": "Requirement: num1 may equal num2, so the count is zero or one",
+      "inputExample": "{\"num1\":\"7\",\"num2\":\"7\",\"min_sum\":7,\"max_sum\":7}",
+      "description": "The only candidate is the same number, and its digit sum decides.",
+      "testCriteria": "The count must be one when the digit sum fits and zero otherwise.",
+      "patterns": [
+        "digit-dp",
+        "range-subtraction"
+      ]
+    },
+    {
+      "id": "req-single-digit",
+      "title": "Single digit bounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: one digit numbers have no room for carries",
+      "inputExample": "{\"num1\":\"1\",\"num2\":\"9\",\"min_sum\":3,\"max_sum\":5}",
+      "description": "Each digit is its own sum, so the count is the number of digits in range.",
+      "testCriteria": "The answer must count digits 3, 4 and 5.",
+      "patterns": [
+        "digit-dp"
+      ]
+    },
+    {
+      "id": "str-leading",
+      "title": "Leading zeros do not change the sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading Zeros",
+      "derivationTrace": "Strategy: pad the counts with leading zeros so every number has the same width, and zeros add nothing to the sum",
+      "inputExample": "{\"num1\":\"10\",\"num2\":\"99\",\"min_sum\":10,\"max_sum\":10}",
+      "description": "Padding to width two keeps the sums correct for shorter numbers.",
+      "testCriteria": "The trace must show padded positions contributing zero.",
+      "patterns": [
+        "digit-dp",
+        "padding-zeros"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2093",
+  "number": "2093",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra over city and discounts used",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Discount trade-off",
+    "Zero discounts",
+    "Unreachable end",
+    "State split"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-discounts",
+      "title": "No discounts available",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero discounts",
+      "derivationTrace": "Requirement: the cost is the plain shortest path when no discount may be used",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,4],[1,2,4],[0,2,10]],\"discounts\":0}",
+      "description": "With zero discounts the cheapest route is the ordinary weighted path.",
+      "testCriteria": "The answer should equal the plain shortest path, and the visual should use no discount.",
+      "patterns": [
+        "shortest-path",
+        "discount-budget"
+      ]
+    },
+    {
+      "id": "strategy-discount-later",
+      "title": "Saving a discount for a later edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Discount trade-off",
+      "derivationTrace": "Strategy: the same city with discounts left can be better than a cheaper city with none",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,1],[1,3,9],[0,2,2],[2,3,2]],\"discounts\":1}",
+      "description": "Using the discount on the expensive edge versus earlier changes which state reaches the end.",
+      "testCriteria": "The result should reflect the best combination; the visual should separate the states by discount count.",
+      "patterns": [
+        "state-expansion",
+        "dijkstra"
+      ]
+    },
+    {
+      "id": "strategy-state-split",
+      "title": "Same city with different discount counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "State split",
+      "derivationTrace": "Strategy: the city alone does not determine future options",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,5],[1,2,5],[0,2,20]],\"discounts\":1}",
+      "description": "Reaching city one with and without a discount produces different remaining options.",
+      "testCriteria": "The visual should keep both states for city one and not prune the discounted one early.",
+      "patterns": [
+        "state-expansion",
+        "dijkstra"
+      ]
+    },
+    {
+      "id": "req-unreachable-end",
+      "title": "No route to the last city",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable end",
+      "derivationTrace": "Requirement: the last city must be reached to report a cost",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,2]],\"discounts\":2}",
+      "description": "Discounts cannot create a road that does not exist.",
+      "testCriteria": "The result should report that the destination cannot be reached, and the visual should show no path.",
+      "patterns": [
+        "unreachable-state",
+        "dijkstra"
+      ]
+    },
+    {
+      "id": "strategy-discount-unneeded",
+      "title": "Discount on a cheap edge is wasteful",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Discount trade-off",
+      "derivationTrace": "Strategy: the discount is used only when it reduces total toll",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1,3]],\"discounts\":5}",
+      "description": "Even with spare discounts, the answer should not depend on using them when no saving is possible.",
+      "testCriteria": "Check the answer equals the single toll and the visual does not show a pointless discount.",
+      "patterns": [
+        "discount-budget",
+        "dijkstra"
+      ]
+    }
+  ]
+}

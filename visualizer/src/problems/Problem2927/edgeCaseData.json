@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2927",
+  "number": "2927",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fix the first share and count the valid band",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Candies",
+    "Zero Limit",
+    "Exact Capacity",
+    "Band Width"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-candies",
+      "title": "No candies give one way",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Candies",
+      "derivationTrace": "Requirement: with zero candies, every child receives zero, which is one valid split",
+      "inputExample": "{\"n\":0,\"limit\":3}",
+      "description": "The only split is all zeros, and every share is within the limit.",
+      "testCriteria": "The trace counts one distribution.",
+      "patterns": [
+        "band-count",
+        "zero-base"
+      ]
+    },
+    {
+      "id": "str-zero-limit",
+      "title": "A zero limit allows no candies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Limit",
+      "derivationTrace": "Strategy: with limit zero, every share must be zero, so any positive n has no valid split",
+      "inputExample": "{\"n\":5,\"limit\":0}",
+      "description": "Each child may take nothing, so five candies cannot be placed.",
+      "testCriteria": "The trace finds an empty band for the first share.",
+      "patterns": [
+        "band-count",
+        "capacity-bound"
+      ]
+    },
+    {
+      "id": "str-exact-capacity",
+      "title": "Capacity equals the total with one split",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Capacity",
+      "derivationTrace": "Strategy: when n equals three times the limit, every child must take exactly the limit",
+      "inputExample": "{\"n\":6,\"limit\":2}",
+      "description": "Three children with a limit of two hold six candies only in one way.",
+      "testCriteria": "The trace shows a single valid split with each share at two.",
+      "patterns": [
+        "band-count",
+        "capacity-bound"
+      ]
+    },
+    {
+      "id": "req-limit-above-n",
+      "title": "A large limit leaves a full band",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Band Width",
+      "derivationTrace": "Requirement: when the limit exceeds n, the cap never binds, so the band covers the whole range",
+      "inputExample": "{\"n\":4,\"limit\":7}",
+      "description": "The limit imposes no restriction, so the band for the second share spans every value.",
+      "testCriteria": "The trace shows the band spanning from zero to the remaining candies.",
+      "patterns": [
+        "band-count",
+        "stars-and-bars"
+      ]
+    }
+  ]
+}

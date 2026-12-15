@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3185",
+  "number": "3185",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Remainder counts with a complement lookup",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pairs",
+    "Single hour",
+    "Remainder",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-single-hour",
+      "title": "A single hour forms no pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single hour",
+      "derivationTrace": "Requirement: one hour has no partner, so the count is zero",
+      "inputExample": "[7]",
+      "description": "With one entry no pair exists.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "pair-count",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-many-same",
+      "title": "Many hours with the same remainder",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: a remainder that repeats many times contributes a count that grows with the number of matches",
+      "inputExample": "[12,12,12,12]",
+      "description": "Four equal hours with remainder 12 produce several pairs, which checks the counting for repeats.",
+      "testCriteria": "The solver must show how the count for remainder 12 accumulates.",
+      "patterns": [
+        "remainder-complement",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "strat-complement-zero",
+      "title": "Remainder 0 pairs with remainder 0",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder",
+      "derivationTrace": "Strategy: zero remainders pair with each other, so a single zero-remainder hour has no partner",
+      "inputExample": "[24,48,1000]",
+      "description": "Two multiples of 24 pair with each other, and the other hour adds nothing.",
+      "testCriteria": "The solver must show one pair from the zero remainders.",
+      "patterns": [
+        "remainder-complement",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "strat-large-list",
+      "title": "Long list with mixed remainders",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs",
+      "derivationTrace": "Strategy: a long list has many complement pairs, and the count must be built as each hour arrives",
+      "inputExample": "[1,23,2,22,3,21,4,20,5,19,6,18]",
+      "description": "A longer list with several complementary pairs tests a full pass over the input.",
+      "testCriteria": "The solver must show each pair and the running total.",
+      "patterns": [
+        "remainder-complement",
+        "hash-count"
+      ]
+    }
+  ]
+}

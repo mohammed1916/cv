@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1614",
+  "number": "1614",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth counter while scanning",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Flat",
+    "Nested",
+    "Empty pair",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-no-parentheses",
+      "title": "No parentheses means depth zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flat",
+      "derivationTrace": "Requirement: with no parentheses the depth never rises above zero",
+      "inputExample": "1+2*3",
+      "description": "A flat expression checks that the counter stays at zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "depth-counter",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "strat-nested-depth",
+      "title": "Deepest nest is the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: track the open count and keep its maximum while scanning",
+      "inputExample": "((1+2)*(3-(4/5)))",
+      "description": "The maximum depth is reached in the middle of the string, not at the end.",
+      "testCriteria": "The solver must report the peak depth, not the final depth.",
+      "patterns": [
+        "depth-counter",
+        "running-max"
+      ]
+    },
+    {
+      "id": "strat-empty-pair",
+      "title": "An empty pair still adds depth",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty pair",
+      "derivationTrace": "Strategy: an open then close with nothing between still counts as one level",
+      "inputExample": "()",
+      "description": "Parentheses with no digits between them still change the depth.",
+      "testCriteria": "The answer must count the pair as depth one.",
+      "patterns": [
+        "depth-counter",
+        "empty-group"
+      ]
+    },
+    {
+      "id": "strat-mixed-siblings",
+      "title": "Siblings do not add together",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: sibling groups at the same level reset to the same depth, so the maximum is not the sum",
+      "inputExample": "(1)+(2)+((3))",
+      "description": "Two sibling groups and one deeper group test that depths do not accumulate across siblings.",
+      "testCriteria": "The result must be two, from the deepest group only.",
+      "patterns": [
+        "depth-counter",
+        "sibling-groups"
+      ]
+    }
+  ]
+}

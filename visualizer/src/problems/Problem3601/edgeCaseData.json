@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3601",
+  "number": "3601",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare early and late km per litre for each driver",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "One period",
+    "Equal",
+    "Tie-break"
+  ],
+  "cases": [
+    {
+      "id": "req-boundary-day",
+      "title": "A trip on the split date is late",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the split date belongs to the later period, so a trip on that day counts as late",
+      "inputExample": "{\"split\":\"2024-03-01\",\"drivers\":[{\"driver_id\":1,\"name\":\"Ina\"}],\"trips\":[{\"trip_id\":1,\"driver_id\":1,\"trip_date\":\"2024-02-28\",\"distance_km\":100,\"fuel_used\":10},{\"trip_id\":2,\"driver_id\":1,\"trip_date\":\"2024-03-01\",\"distance_km\":100,\"fuel_used\":5}]}",
+      "description": "One trip falls the day before the split and one on it, so the classification of the split day decides the comparison.",
+      "testCriteria": "The split-day trip must be grouped with the late period and the early and late values must reflect that.",
+      "patterns": [
+        "split-date-inclusive"
+      ]
+    },
+    {
+      "id": "req-one-period-only",
+      "title": "Only one period has trips",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One period",
+      "derivationTrace": "Requirement: a driver needs trips on both sides of the split to have a comparison",
+      "inputExample": "{\"split\":\"2024-06-01\",\"drivers\":[{\"driver_id\":2,\"name\":\"Ben\"},{\"driver_id\":3,\"name\":\"Cleo\"}],\"trips\":[{\"trip_id\":3,\"driver_id\":2,\"trip_date\":\"2024-01-10\",\"distance_km\":80,\"fuel_used\":8},{\"trip_id\":4,\"driver_id\":3,\"trip_date\":\"2024-05-02\",\"distance_km\":90,\"fuel_used\":6},{\"trip_id\":5,\"driver_id\":3,\"trip_date\":\"2024-07-02\",\"distance_km\":95,\"fuel_used\":5}]}",
+      "description": "Ben has only early trips and must be skipped, while Cleo has both periods and can be compared.",
+      "testCriteria": "The trace must skip the driver with one period and must show the comparison only for the driver with both.",
+      "patterns": [
+        "missing-period-skip"
+      ]
+    },
+    {
+      "id": "strat-strict-gain",
+      "title": "Equal efficiency is not an improvement",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal",
+      "derivationTrace": "Strategy: the filter is a strict greater-than, so a tie must not appear in the result",
+      "inputExample": "{\"split\":\"2024-04-01\",\"drivers\":[{\"driver_id\":4,\"name\":\"Dee\"}],\"trips\":[{\"trip_id\":6,\"driver_id\":4,\"trip_date\":\"2024-03-01\",\"distance_km\":50,\"fuel_used\":5},{\"trip_id\":7,\"driver_id\":4,\"trip_date\":\"2024-04-10\",\"distance_km\":100,\"fuel_used\":10}]}",
+      "description": "Both periods run at ten kilometres per litre, so the gain is zero and the row must be excluded.",
+      "testCriteria": "The driver must not appear in the output and the trace must show the comparison failing.",
+      "patterns": [
+        "strict-improvement"
+      ]
+    },
+    {
+      "id": "strat-name-tie",
+      "title": "Equal gains are ordered by name",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie-break",
+      "derivationTrace": "Strategy: rows with the same gain are ordered by name after the gain sort",
+      "inputExample": "{\"split\":\"2024-05-01\",\"drivers\":[{\"driver_id\":5,\"name\":\"Zed\"},{\"driver_id\":6,\"name\":\"Amy\"}],\"trips\":[{\"trip_id\":8,\"driver_id\":5,\"trip_date\":\"2024-03-01\",\"distance_km\":60,\"fuel_used\":10},{\"trip_id\":9,\"driver_id\":5,\"trip_date\":\"2024-06-01\",\"distance_km\":80,\"fuel_used\":10},{\"trip_id\":10,\"driver_id\":6,\"trip_date\":\"2024-03-01\",\"distance_km\":60,\"fuel_used\":10},{\"trip_id\":11,\"driver_id\":6,\"trip_date\":\"2024-06-01\",\"distance_km\":80,\"fuel_used\":10}]}",
+      "description": "The two drivers have identical gains, so the ordering falls to the name and the output must show alphabetical order.",
+      "testCriteria": "The sort must place Amy before Zed and the visualization must show the tie being broken by name.",
+      "patterns": [
+        "sort-tie-break"
+      ]
+    }
+  ]
+}

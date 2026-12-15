@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem627",
+  "number": "627",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single-pass CASE swap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Category flip",
+    "Single pass",
+    "Empty table"
+  ],
+  "cases": [
+    {
+      "id": "req-all-same",
+      "title": "Every row has the same code",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Category flip",
+      "derivationTrace": "Requirement: every stored code must flip to its opposite",
+      "inputExample": "{\"employee\":[{\"id\":1,\"sex\":\"m\"},{\"id\":2,\"sex\":\"m\"}]}",
+      "description": "All rows start with the same code.",
+      "testCriteria": "After the update every row shows the opposite code.",
+      "patterns": [
+        "uniform-flip"
+      ]
+    },
+    {
+      "id": "strat-single-pass",
+      "title": "No double flip",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single pass",
+      "derivationTrace": "One update reads each row original code once",
+      "inputExample": "{\"employee\":[{\"id\":1,\"sex\":\"f\"},{\"id\":2,\"sex\":\"m\"},{\"id\":3,\"sex\":\"f\"}]}",
+      "description": "An alternating sequence would be restored if rows were flipped twice.",
+      "testCriteria": "The whole sequence is inverted exactly once, not restored to its starting pattern.",
+      "patterns": [
+        "single-pass-update",
+        "no-double-flip"
+      ]
+    },
+    {
+      "id": "req-empty-table",
+      "title": "No employees",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty table",
+      "derivationTrace": "Requirement: an empty table is a valid input",
+      "inputExample": "{\"employee\":[]}",
+      "description": "There are no rows to update.",
+      "testCriteria": "Zero rows change and no error is raised.",
+      "patterns": [
+        "empty-input"
+      ]
+    }
+  ]
+}

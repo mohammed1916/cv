@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3917",
+  "number": "3917",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Quadratic scan of later indices",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity",
+    "Suffix",
+    "Single element",
+    "Pairs"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "No later index exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: no later index exists",
+      "inputExample": "[4]",
+      "description": "The only index has nothing after it, so its count is zero.",
+      "testCriteria": "The result must be a single zero.",
+      "patterns": [
+        "one-sided-scan"
+      ]
+    },
+    {
+      "id": "strat-alternating-parity",
+      "title": "Every later index opposes parity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: every later index opposes parity",
+      "inputExample": "[1,2,3,4]",
+      "description": "Adjacent values alternate parity, so most pairs are opposite and the counts shrink as the scan moves right.",
+      "testCriteria": "Each count in the result must equal the number of later indices with the other parity.",
+      "patterns": [
+        "parity-count",
+        "one-sided-scan"
+      ]
+    },
+    {
+      "id": "strat-same-parity",
+      "title": "All values share parity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: all values share parity",
+      "inputExample": "[2,4,6]",
+      "description": "No pair has opposite parity, so every count stays zero even though the scan still runs.",
+      "testCriteria": "Every stored count must remain zero.",
+      "patterns": [
+        "parity-count"
+      ]
+    },
+    {
+      "id": "req-only-later-indices",
+      "title": "Earlier indices never count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Suffix",
+      "derivationTrace": "Requirement: earlier indices never count",
+      "inputExample": "[3,8,1,6]",
+      "description": "Each index only looks forward, so an opposite-parity value before it must not change its count.",
+      "testCriteria": "The count at each index must use only positions after it.",
+      "patterns": [
+        "one-sided-scan",
+        "pair-direction"
+      ]
+    }
+  ]
+}

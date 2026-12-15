@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2737",
+  "number": "2737",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra with early stop at the first marked vertex",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Start marked",
+    "Unreachable",
+    "Heavier direct edge",
+    "Zero weight"
+  ],
+  "cases": [
+    {
+      "id": "req-start-marked",
+      "title": "The start vertex is already marked",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start marked",
+      "derivationTrace": "Requirement: a marked start has distance zero to itself",
+      "inputExample": "{\"n\": 3, \"edges\": [[0, 1, 4]], \"s\": 0, \"marked\": [0]}",
+      "description": "The first settled vertex is the start, so the answer is zero.",
+      "testCriteria": "The answer must be 0 without relaxing any edge.",
+      "patterns": [
+        "early-stop"
+      ]
+    },
+    {
+      "id": "req-unreachable",
+      "title": "No marked vertex can be reached",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: when no marked vertex is reachable, the answer is -1",
+      "inputExample": "{\"n\": 3, \"edges\": [[0, 1, 2]], \"s\": 0, \"marked\": [2]}",
+      "description": "Vertex 2 has no incoming path from the start, so the search finishes without finding it.",
+      "testCriteria": "The answer must be -1 after every reachable vertex settles.",
+      "patterns": [
+        "early-stop",
+        "reachability"
+      ]
+    },
+    {
+      "id": "strategy-heavy-direct",
+      "title": "A two-hop path beats a heavy direct edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heavier direct edge",
+      "derivationTrace": "Strategy: Dijkstra relaxes the cheaper route first, so the direct edge is replaced",
+      "inputExample": "{\"n\": 4, \"edges\": [[0, 1, 2], [1, 2, 3], [0, 2, 10]], \"s\": 0, \"marked\": [2]}",
+      "description": "The direct edge costs more than the route through vertex 1.",
+      "testCriteria": "The trace must show the distance to vertex 2 updated from 10 to 5.",
+      "patterns": [
+        "relaxation"
+      ]
+    },
+    {
+      "id": "strategy-zero-weight",
+      "title": "A zero-weight edge keeps the distance",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero weight",
+      "derivationTrace": "Strategy: a zero weight is allowed and leaves the distance unchanged",
+      "inputExample": "{\"n\": 3, \"edges\": [[0, 1, 0], [1, 2, 7]], \"s\": 0, \"marked\": [1, 2]}",
+      "description": "Vertex 1 is reached at cost zero, so it is the closest marked vertex.",
+      "testCriteria": "The answer must be 0 and vertex 1 must settle first.",
+      "patterns": [
+        "relaxation",
+        "early-stop"
+      ]
+    }
+  ]
+}

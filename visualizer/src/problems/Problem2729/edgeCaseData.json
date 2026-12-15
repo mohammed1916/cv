@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2729",
+  "number": "2729",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join the three texts and sort the digits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Zero",
+    "Repeated digits"
+  ],
+  "cases": [
+    {
+      "id": "req-small",
+      "title": "One digit leaves the joined text short",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: exactly nine digits must appear, so a one-digit n joins to only three digits",
+      "inputExample": "{\"n\": 1}",
+      "description": "With a single digit, n, 2n and 3n join to a text far shorter than nine characters, so the digit check must reject it.",
+      "testCriteria": "The answer shows the joined text and that the sorted digits do not equal 1 through 9.",
+      "patterns": [
+        "length-check"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "A zero digit can never qualify",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the digits must be exactly 1 through 9, so any zero breaks the rule",
+      "inputExample": "{\"n\": 100}",
+      "description": "Here 2n and 3n carry the zeros of n, so the joined text contains a 0 and must be rejected.",
+      "testCriteria": "The answer must show that the zero survives the join and the result is false.",
+      "patterns": [
+        "digit-set-check"
+      ]
+    },
+    {
+      "id": "strategy-repeat",
+      "title": "Repeated digits across the three parts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated digits",
+      "derivationTrace": "Strategy: sorting the joined characters exposes any digit that appears twice",
+      "inputExample": "{\"n\": 333}",
+      "description": "Each part is the same digit, so the sorted characters show repeats even though the total length is nine.",
+      "testCriteria": "The trace must show the sorted digits with a repeat and a false result.",
+      "patterns": [
+        "sort-and-compare"
+      ]
+    },
+    {
+      "id": "strategy-length",
+      "title": "Carries make the joined text too long",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length",
+      "derivationTrace": "Strategy: when 2n or 3n gains a digit, the joined text grows past nine characters",
+      "inputExample": "{\"n\": 384}",
+      "description": "Multiplying by two and three can add digits, so the joined text is longer than nine characters and fails.",
+      "testCriteria": "The answer must show the joined length is above nine and the result is false.",
+      "patterns": [
+        "length-check",
+        "sort-and-compare"
+      ]
+    }
+  ]
+}

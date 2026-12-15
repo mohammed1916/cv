@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4006",
+  "number": "4006",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running count of ones and zeros",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single character",
+    "Long run",
+    "Balance swings",
+    "Prefix balance"
+  ],
+  "cases": [
+    {
+      "id": "req-single-character",
+      "title": "One character prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single character",
+      "derivationTrace": "A single character is always within one of balance",
+      "inputExample": "{\"s\":\"0\"}",
+      "description": "With one character the difference is one, which is allowed.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "minimum-length"
+      ]
+    },
+    {
+      "id": "req-long-run",
+      "title": "A long run of one symbol",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long run",
+      "derivationTrace": "The difference grows with each prefix of a run",
+      "inputExample": "{\"s\":\"0000\"}",
+      "description": "Only the first prefix stays balanced once the run starts.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "run-length"
+      ]
+    },
+    {
+      "id": "req-alternating",
+      "title": "Alternating bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balance swings",
+      "derivationTrace": "Alternating bits keep the difference within one at every prefix",
+      "inputExample": "{\"s\":\"1010\"}",
+      "description": "Every prefix of an alternating string stays balanced.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "balanced-prefix"
+      ]
+    },
+    {
+      "id": "str-prefix-balance",
+      "title": "Prefixes that go out of balance and recover",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix balance",
+      "derivationTrace": "Some prefixes break the rule and later ones return to balance",
+      "inputExample": "{\"s\":\"110011\"}",
+      "description": "The running count makes the balance test a single comparison per prefix.",
+      "testCriteria": "The answer must count only the prefixes whose difference is at most one.",
+      "patterns": [
+        "prefix-sum",
+        "running-count"
+      ]
+    }
+  ]
+}

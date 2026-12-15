@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1029",
+  "number": "1029",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by cost difference",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Balance",
+    "Ties",
+    "Extremes",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-balance",
+      "title": "Exactly half go to each city",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balance",
+      "derivationTrace": "Requirement: the statement fixes the head count per city",
+      "inputExample": "[[4,9],[7,3],[5,5],[8,2]]",
+      "description": "With four people the split must be two and two. A plan that sends three people to one city is invalid even if it looks cheaper.",
+      "testCriteria": "The solver's assignment sends exactly half of the people to city A and half to city B.",
+      "patterns": [
+        "exact-half-split"
+      ]
+    },
+    {
+      "id": "str-difference",
+      "title": "Sort by difference, not by one city's price",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: the greedy order depends on cost A minus cost B",
+      "inputExample": "[[10,11],[1,30],[20,12],[2,40]]",
+      "description": "Ordering by the price in city A alone would miss how much each person prefers one city. The difference between the two prices is the value that decides who goes where.",
+      "testCriteria": "The first half of the sorted order must be the people sent to city A. The total must follow from that split, not from sorting by city A price alone.",
+      "patterns": [
+        "greedy-choice",
+        "sort-by-difference"
+      ]
+    },
+    {
+      "id": "str-ties",
+      "title": "Equal differences can be swapped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: tied differences give the same total in either order",
+      "inputExample": "[[6,6],[3,3],[9,1],[2,8]]",
+      "description": "Two people with the same difference can trade places without changing the total, so either tie order is a valid optimum.",
+      "testCriteria": "Running the same people in a different input order must give the same total.",
+      "patterns": [
+        "greedy-choice",
+        "tie-break-invariance"
+      ]
+    },
+    {
+      "id": "str-extremes",
+      "title": "One city is always cheaper",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extremes",
+      "derivationTrace": "Strategy: every person costs far less in city A",
+      "inputExample": "[[1,100],[2,100],[3,100],[4,100]]",
+      "description": "Every person is much cheaper in city A, yet exactly half must still go to city B. The solver has to pay the expensive city-B cost for the people it sends there.",
+      "testCriteria": "Exactly two people are charged a city-B cost, and the total must add up from the solver's own split.",
+      "patterns": [
+        "greedy-choice",
+        "forced-split"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2685",
+  "number": "2685",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Component search, keep components whose edge count matches a full clique",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Clique",
+    "Isolated",
+    "Input"
+  ],
+  "cases": [
+    {
+      "id": "strat-clique",
+      "title": "Triangle with a missing edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Clique",
+      "derivationTrace": "Strategy: a component is complete only if its edge count equals the number of vertex pairs",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[0,2],[2,3]]}",
+      "description": "The triangle is complete but the pendant vertex is not, so the component test must reject the larger group.",
+      "testCriteria": "The visualization shows the component edge count compared against the pair count.",
+      "patterns": [
+        "component-search",
+        "clique-edge-count"
+      ]
+    },
+    {
+      "id": "req-isolated",
+      "title": "Isolated vertices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated",
+      "derivationTrace": "Requirement: a single vertex with no edges is a complete component",
+      "inputExample": "{\"n\":3,\"edges\":[]}",
+      "description": "Each isolated vertex is its own component and has no pairs to check.",
+      "testCriteria": "The visualization shows every vertex as its own complete component.",
+      "patterns": [
+        "component-search",
+        "isolated-vertex"
+      ]
+    },
+    {
+      "id": "req-duplicate-check",
+      "title": "Reject duplicate edges in the input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Input",
+      "derivationTrace": "Requirement: the parser accepts each vertex pair once, so the count stays meaningful",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,0]]}",
+      "description": "A repeated pair is invalid input, so this case checks the stated input rule rather than the algorithm.",
+      "testCriteria": "The visualization shows an input error and does not count the duplicate.",
+      "patterns": [
+        "input-validation",
+        "clique-edge-count"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2335",
+  "number": "2335",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy: fill the two fullest cups each second",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All Equal",
+    "Dominant Cup",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "req-all-empty",
+      "title": "All cups already empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: a zero amount on every cup needs zero seconds",
+      "inputExample": "{\"amount\":[0,0,0]}",
+      "description": "No cup needs water, so the answer is the smallest possible value.",
+      "testCriteria": "The output should be zero with no filling steps.",
+      "patterns": [
+        "greedy-fill",
+        "zero-case"
+      ]
+    },
+    {
+      "id": "req-dominant-cup",
+      "title": "One cup far larger than the others",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dominant Cup",
+      "derivationTrace": "Requirement: when one cup needs more than half the total, only its own amount decides the time",
+      "inputExample": "{\"amount\":[0,0,12]}",
+      "description": "Only one cup needs water, so two cups cannot be filled together and the time equals that cup alone.",
+      "testCriteria": "The answer should equal the single cup amount, not half the total.",
+      "patterns": [
+        "greedy-fill",
+        "max-bound"
+      ]
+    },
+    {
+      "id": "strat-equal-cups",
+      "title": "Equal cups need pairwise filling",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Equal",
+      "derivationTrace": "Strategy: with equal amounts, pairing two cups each second roughly halves the total",
+      "inputExample": "{\"amount\":[4,4,4]}",
+      "description": "Each second should fill the two largest cups, which keeps the remaining amounts as even as possible.",
+      "testCriteria": "The time should reflect the half-total bound rounded up, not the largest cup alone.",
+      "patterns": [
+        "greedy-fill",
+        "half-total-bound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2683",
+  "number": "2683",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Check whether the derived xor is zero",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Parity"
+  ],
+  "cases": [
+    {
+      "id": "req-single-zero",
+      "title": "Single derived value that is zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: a one-entry circular array xors to itself",
+      "inputExample": "{\"derived\":[0]}",
+      "description": "A single value equal to zero is the xor of a circular pair of equal bits.",
+      "testCriteria": "The visualization shows the xor total and the candidate original.",
+      "patterns": [
+        "xor-parity",
+        "boundary-single"
+      ]
+    },
+    {
+      "id": "strat-odd-ones",
+      "title": "Odd number of ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: an odd count of ones makes the total xor one, so no circular original exists",
+      "inputExample": "{\"derived\":[1,1,1]}",
+      "description": "The total xor is the parity of the ones, so an odd count has no solution.",
+      "testCriteria": "The visualization shows the parity check failing.",
+      "patterns": [
+        "xor-parity",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "strat-even-ones",
+      "title": "Even number of ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: an even count of ones always has a binary original",
+      "inputExample": "{\"derived\":[1,0,1,0,1,1]}",
+      "description": "Total xor is zero, so the chain can be reconstructed around the circle.",
+      "testCriteria": "The visualization shows the parity check passing and the reconstructed bits.",
+      "patterns": [
+        "xor-parity",
+        "parity-check"
+      ]
+    }
+  ]
+}

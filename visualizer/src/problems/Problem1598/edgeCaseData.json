@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1598",
+  "number": "1598",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth counter clamped at the main folder",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Root stays",
+    "Back and forth",
+    "Deep chain",
+    "No movement"
+  ],
+  "cases": [
+    {
+      "id": "req-root-stays",
+      "title": "Going up from the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root stays",
+      "derivationTrace": "Requirement: a move up from the main folder leaves the depth at zero",
+      "inputExample": "[\"../\",\"../\"]",
+      "description": "Depth cannot go below zero, so both moves up must be ignored.",
+      "testCriteria": "The final depth must be zero.",
+      "patterns": [
+        "depth-counter",
+        "clamp-at-zero"
+      ]
+    },
+    {
+      "id": "req-no-movement",
+      "title": "Only stay commands",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No movement",
+      "derivationTrace": "Requirement: the current-folder command changes nothing",
+      "inputExample": "[\"./\",\"./\"]",
+      "description": "Staying put never changes depth.",
+      "testCriteria": "The depth must stay at its starting value.",
+      "patterns": [
+        "depth-counter",
+        "clamp-at-zero"
+      ]
+    },
+    {
+      "id": "strat-deep-return",
+      "title": "Chain of folders then full return",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep chain",
+      "derivationTrace": "Strategy: each folder entry adds one and each parent move subtracts one, so a full return ends at zero",
+      "inputExample": "[\"x1/\",\"y2/\",\"z3/\",\"../\",\"../\",\"../\"]",
+      "description": "Three nested entries followed by three exits should return to the start.",
+      "testCriteria": "The counter must reach the expected depth at each step and finish at zero.",
+      "patterns": [
+        "depth-counter",
+        "stack-push-pop"
+      ]
+    },
+    {
+      "id": "strat-back-forth",
+      "title": "Enter and leave repeatedly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Back and forth",
+      "derivationTrace": "Strategy: repeated enter and exit pairs must not leave residual depth",
+      "inputExample": "[\"abc/\",\"../\",\"abc/\",\"../\",\"../\"]",
+      "description": "The extra exit at the end should be clamped, not counted as negative depth.",
+      "testCriteria": "The final depth must be zero, with the clamp applied on the last move.",
+      "patterns": [
+        "depth-counter",
+        "clamp-at-zero"
+      ]
+    }
+  ]
+}

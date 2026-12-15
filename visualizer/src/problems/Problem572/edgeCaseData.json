@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem572",
+  "number": "572",
+  "approaches": [
+    { "id": "main", "name": "DFS with same-tree check at each node", "isMain": true }
+  ],
+  "tags": ["Subtree", "Structural match", "Single node", "Values"],
+  "cases": [
+    {
+      "id": "req-same-values-other-shape",
+      "title": "Matching values in a different shape do not match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Structural match",
+      "derivationTrace": "Requirement: a subtree must match in shape as well as in values, so child positions matter",
+      "inputExample": "{\"root\":[1,1],\"sub\":[1,null,1]}",
+      "description": "The main tree has a root with a single left child. The candidate has the same values, but the second value sits on the right of its root.",
+      "testCriteria": "The answer is false, because the values appear but not in the same child positions.",
+      "patterns": ["structural-equality", "child-position"]
+    },
+    {
+      "id": "strat-deep-match",
+      "title": "A match sits below the root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subtree",
+      "derivationTrace": "Strategy: every node is a candidate start, so the match can be found at depth one",
+      "inputExample": "{\"root\":[5,3,8,3,4,null,9],\"sub\":[3,3,4]}",
+      "description": "The subtree rooted at the left child of the root has the same shape and values as the candidate. The search must try that node, not only the root.",
+      "testCriteria": "The answer is true, found at a node that is not the root.",
+      "patterns": ["dfs-every-node", "subtree-match"]
+    },
+    {
+      "id": "req-single-node-mismatch",
+      "title": "Two single nodes with different values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: both trees may have one node, which is the smallest possible input",
+      "inputExample": "{\"root\":[1],\"sub\":[2]}",
+      "description": "The smallest trees on each side disagree on their only value.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["base-case"]
+    },
+    {
+      "id": "req-negative-leaf",
+      "title": "A negative leaf is still a leaf match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Values",
+      "derivationTrace": "Requirement: values can be negative, and a leaf subtree is valid with no children",
+      "inputExample": "{\"root\":[-1,0,null,-2],\"sub\":[-2]}",
+      "description": "The candidate is a single negative node. It appears as a leaf deeper in the main tree, so a leaf must be allowed to match a leaf.",
+      "testCriteria": "The answer is true, and the sign of the value does not stop the comparison.",
+      "patterns": ["leaf-match", "negative-values"]
+    }
+  ]
+}

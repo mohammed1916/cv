@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3217",
+  "number": "3217",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Set of forbidden values with list walk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Duplicates",
+    "Keep",
+    "Ends",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "req-all-removed",
+      "title": "Every node forbidden",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the output can be empty when all node values appear in the forbidden list",
+      "inputExample": "{\"nums\":[1,2],\"head\":[1,2]}",
+      "description": "Every node is deleted, so the walk must return an empty list.",
+      "testCriteria": "The kept list should end empty.",
+      "patterns": [
+        "set-membership",
+        "list-filter"
+      ]
+    },
+    {
+      "id": "req-duplicate-forbidden",
+      "title": "Repeated forbidden values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: nums may repeat values, which must not change the set result",
+      "inputExample": "{\"nums\":[4,4,4],\"head\":[4,5,4,6]}",
+      "description": "Repeats in nums are redundant for the set; the walk must still keep 5 and 6.",
+      "testCriteria": "The kept values should be 5 and 6.",
+      "patterns": [
+        "set-membership",
+        "list-filter"
+      ]
+    },
+    {
+      "id": "req-keep-all",
+      "title": "No value is forbidden",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Keep",
+      "derivationTrace": "Requirement: the list can keep every node when no value matches",
+      "inputExample": "{\"nums\":[9],\"head\":[1,2,3]}",
+      "description": "No match means the list is returned intact.",
+      "testCriteria": "The kept list should equal the input list.",
+      "patterns": [
+        "set-membership"
+      ]
+    },
+    {
+      "id": "str-ends",
+      "title": "First and last nodes removed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ends",
+      "derivationTrace": "Strategy: head and tail deletions need the same skip logic as middle nodes",
+      "inputExample": "{\"nums\":[4],\"head\":[4,2,4]}",
+      "description": "Both ends match the forbidden value, so the result keeps only the middle node.",
+      "testCriteria": "The removed flags should be set at positions 0 and 2 only.",
+      "patterns": [
+        "set-membership",
+        "list-filter"
+      ]
+    },
+    {
+      "id": "req-single-node",
+      "title": "One node list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the list can hold a single node",
+      "inputExample": "{\"nums\":[3],\"head\":[3]}",
+      "description": "The only node is deleted and the result is empty.",
+      "testCriteria": "The walk should produce one skip frame and an empty result.",
+      "patterns": [
+        "list-filter"
+      ]
+    }
+  ]
+}

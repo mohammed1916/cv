@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem790",
+  "number": "790",
+  "approaches": [
+    { "id": "main", "name": "Linear recurrence table", "isMain": true }
+  ],
+  "tags": ["Base cases", "Modulo", "Recurrence"],
+  "cases": [
+    {
+      "id": "req-width-one",
+      "title": "The smallest strip is a single base case",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base cases",
+      "derivationTrace": "Requirement: the strip has length n, so the smallest valid length must be seeded directly",
+      "inputExample": "1",
+      "description": "A strip one column wide has only one way to be filled, so the table must start from a stored base value.",
+      "testCriteria": "The solver must return the base value for width one without entering the recurrence loop.",
+      "patterns": ["base-cases", "small-width-edge"]
+    },
+    {
+      "id": "req-width-three",
+      "title": "The first width that uses the tromino term",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base cases",
+      "derivationTrace": "Requirement: the tromino block spans three columns, so width three is the first width where it can appear",
+      "inputExample": "3",
+      "description": "Width three is the first case where the look-back to three columns earlier reaches a stored base value.",
+      "testCriteria": "The solver must combine the stored base values correctly for width three, reading the entry three columns back.",
+      "patterns": ["base-cases", "small-width-edge"]
+    },
+    {
+      "id": "req-large-modulus",
+      "title": "Large widths need reduction modulo 1e9+7",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulo",
+      "derivationTrace": "Requirement: the count grows quickly, so results must be reduced before they overflow the answer range",
+      "inputExample": "60",
+      "description": "At the largest width the raw count would be enormous, so every step must keep the table reduced.",
+      "testCriteria": "The solver must return a value already reduced modulo 1000000007, using the same reduction at every step.",
+      "patterns": ["modulo-reduction", "linear-recurrence"]
+    },
+    {
+      "id": "strategy-three-back-term",
+      "title": "Width four reads both earlier entries",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Recurrence",
+      "derivationTrace": "Strategy: each new width combines the previous width (doubled) with the width three back",
+      "inputExample": "4",
+      "description": "The first width where both the doubled previous entry and the three-back entry contribute at once.",
+      "testCriteria": "The solver must read the table entries that are one and three columns back, and apply the doubled weight to the first.",
+      "patterns": ["linear-recurrence", "tromino-block"]
+    }
+  ]
+}

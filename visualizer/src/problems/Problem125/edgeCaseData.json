@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem125",
+  "number": "125",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Clean then two pointers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Clean",
+    "Pointers",
+    "Case"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-clean",
+      "title": "Text with no letters is a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Clean",
+      "derivationTrace": "Requirement: after cleaning, an empty string is a palindrome",
+      "inputExample": "{\"s\":\"!!!\"}",
+      "description": "Punctuation alone leaves nothing to compare.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "clean-then-compare",
+        "empty-after-clean"
+      ]
+    },
+    {
+      "id": "req-digit-mix",
+      "title": "Digits are part of the comparison",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Clean",
+      "derivationTrace": "Requirement: alphanumeric characters are kept",
+      "inputExample": "{\"s\":\"0P 1 q\"}",
+      "description": "The cleaned text is compared with digits included, so the answer depends on the digit order.",
+      "testCriteria": "The answer is false for the cleaned text 0p1q.",
+      "patterns": [
+        "clean-then-compare",
+        "alphanumeric"
+      ]
+    },
+    {
+      "id": "strat-pointers",
+      "title": "Ends move toward the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pointers",
+      "derivationTrace": "The solver moves the left and right pointers over cleaned characters and compares them",
+      "inputExample": "{\"s\":\"x1 - 1x\"}",
+      "description": "The comparison must skip the spaces and punctuation as it moves inward.",
+      "testCriteria": "The cleaned text is x11x, so the answer is true.",
+      "patterns": [
+        "two-pointers",
+        "clean-then-compare"
+      ]
+    },
+    {
+      "id": "req-case-only",
+      "title": "Case does not matter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Case",
+      "derivationTrace": "Requirement: uppercase and lowercase letters compare as equal",
+      "inputExample": "{\"s\":\"Aa\"}",
+      "description": "The uppercase A and lowercase a must match after cleaning.",
+      "testCriteria": "The answer is true because case is ignored.",
+      "patterns": [
+        "case-folding"
+      ]
+    }
+  ]
+}

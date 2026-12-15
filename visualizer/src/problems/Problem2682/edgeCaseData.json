@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2682",
+  "number": "2682",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate the growing step and report the unvisited friends",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Wrap",
+    "Revisit"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Only one friend",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: with one friend the ball is held from the start, so the loser set is everyone",
+      "inputExample": "{\"n\":1,\"k\":3}",
+      "description": "A circle of one has no movement to make.",
+      "testCriteria": "The visualization shows the single friend as the only loser.",
+      "patterns": [
+        "circle-walk",
+        "boundary-single"
+      ]
+    },
+    {
+      "id": "strat-wrap",
+      "title": "Step size that wraps around the circle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap",
+      "derivationTrace": "Strategy: positions use modular arithmetic so the walk can go past the end and back to the start",
+      "inputExample": "{\"n\":5,\"k\":4}",
+      "description": "Steps larger than the circle must wrap, and the visit check must treat repeats as already touched.",
+      "testCriteria": "The visualization shows wrapping positions and the friends who are never reached.",
+      "patterns": [
+        "circle-walk",
+        "modular-wrap"
+      ]
+    },
+    {
+      "id": "req-revisit",
+      "title": "Ball returns to an already visited friend",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Revisit",
+      "derivationTrace": "Requirement: a revisit ends the game and does not add another visit",
+      "inputExample": "{\"n\":4,\"k\":2}",
+      "description": "The stop condition is the first repeat, so later steps must not be counted.",
+      "testCriteria": "The visualization shows the stop at the first revisit.",
+      "patterns": [
+        "circle-walk",
+        "stop-on-repeat"
+      ]
+    }
+  ]
+}

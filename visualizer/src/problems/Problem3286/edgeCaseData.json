@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3286",
+  "number": "3286",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "0-1 BFS with a deque",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "Exact Health",
+    "Corridor",
+    "Blocked Route"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "The start is the only cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: a 1x1 grid starts and ends on the same unsafe cell",
+      "inputExample": "{\"grid\":[[1]],\"health\":1}",
+      "description": "The start cell alone decides the answer.",
+      "testCriteria": "The visual must show the start cell counted and compared with health.",
+      "patterns": [
+        "0-1-bfs"
+      ]
+    },
+    {
+      "id": "req-exact-health",
+      "title": "Health equal to the cost",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Health",
+      "derivationTrace": "Requirement: the walk needs at least one health left, so a cost equal to health fails",
+      "inputExample": "{\"grid\":[[0,1],[1,0]],\"health\":2}",
+      "description": "Equal cost and health is the boundary of the rule.",
+      "testCriteria": "The visual must show the cost compared with health at the boundary.",
+      "patterns": [
+        "0-1-bfs"
+      ]
+    },
+    {
+      "id": "strat-corridor",
+      "title": "Safe cells move to the front",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corridor",
+      "derivationTrace": "Strategy: stepping onto a safe cell costs nothing, so it is placed at the front of the deque",
+      "inputExample": "{\"grid\":[[0,1,0],[0,1,0],[0,0,0]],\"health\":2}",
+      "description": "A safe corridor around an unsafe column tests the deque order.",
+      "testCriteria": "The visual must show safe steps added to the front and unsafe steps to the back.",
+      "patterns": [
+        "0-1-bfs"
+      ]
+    },
+    {
+      "id": "strat-blocked",
+      "title": "Unsafe cells block the route",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocked Route",
+      "derivationTrace": "Strategy: a route through many unsafe cells raises the cost, so the answer is compared with health",
+      "inputExample": "{\"grid\":[[0,1,1],[1,1,0],[1,1,0]],\"health\":3}",
+      "description": "A dense unsafe area makes the cost grow.",
+      "testCriteria": "The visual must show the cost rising along the route.",
+      "patterns": [
+        "0-1-bfs"
+      ]
+    }
+  ]
+}

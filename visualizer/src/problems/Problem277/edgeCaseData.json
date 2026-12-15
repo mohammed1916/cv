@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem277",
+  "number": "277",
+  "approaches": [
+    { "id": "main", "name": "Candidate elimination, then verify", "isMain": true }
+  ],
+  "tags": ["No celebrity", "Single person", "Last survivor", "Verify survivor"],
+  "cases": [
+    {
+      "id": "req-no-celebrity",
+      "title": "Two people who know each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No celebrity",
+      "derivationTrace": "Requirement: a celebrity may not exist, so the verify pass must be able to reject the survivor",
+      "inputExample": "[[0,1],[1,0]]",
+      "description": "Each person knows the other, so neither person is known by everyone else and neither knows nobody; the matrix has no celebrity.",
+      "testCriteria": "The solver must report that there is no celebrity.",
+      "patterns": ["candidate-elimination", "verify-pass"]
+    },
+    {
+      "id": "req-single-person",
+      "title": "A group of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single person",
+      "derivationTrace": "Requirement: n can be 1, so the sole person is trivially a celebrity",
+      "inputExample": "[[0]]",
+      "description": "There is nobody to know, and nobody to be known by, so the elimination loop never runs.",
+      "testCriteria": "The solver must return the only person, index 0.",
+      "patterns": ["candidate-elimination"]
+    },
+    {
+      "id": "str-last-survivor",
+      "title": "The survivor is the last person in the row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last survivor",
+      "derivationTrace": "Strategy: each comparison removes one candidate, so the final candidate is the only possible celebrity",
+      "inputExample": "[[0,0,1],[1,0,1],[0,0,0]]",
+      "description": "Person 2 knows nobody and is known by both others, so the elimination must end on index 2.",
+      "testCriteria": "The solver must return index 2 after the verify pass confirms it.",
+      "patterns": ["candidate-elimination", "verify-pass"]
+    },
+    {
+      "id": "str-verify-survivor",
+      "title": "The survivor must be checked, not assumed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Verify survivor",
+      "derivationTrace": "Strategy: elimination only proves that the survivor is the only possible candidate, so one more pass is needed",
+      "inputExample": "[[0,1,0],[0,0,0],[1,1,0]]",
+      "description": "The elimination ends on person 1, but person 1 must be confirmed by the row and column checks.",
+      "testCriteria": "The solver must verify the survivor's row and column; if the check fails, it must return -1.",
+      "patterns": ["candidate-elimination", "verify-pass"]
+    }
+  ]
+}

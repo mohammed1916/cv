@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1485",
+  "number": "1485",
+  "approaches": [
+    { "id": "main", "name": "Map from original to copy", "isMain": true }
+  ],
+  "tags": ["Self random", "Null random", "Random cross links", "Shared target"],
+  "cases": [
+    {
+      "id": "req-single-self-random",
+      "title": "A single node whose random pointer points at itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self random",
+      "derivationTrace": "Requirement: a random pointer may point at the node itself, and the copy must point at its own copy",
+      "inputExample": "{\"val\":[5],\"left\":[-1],\"right\":[-1],\"random\":[0]}",
+      "description": "The tree is one node whose random pointer refers back to itself. The copy must have a random pointer to itself, not to the original.",
+      "testCriteria": "The copy has one node with value five, and its random pointer is that same copy.",
+      "patterns": ["clone-map", "self-reference"]
+    },
+    {
+      "id": "req-null-random",
+      "title": "Null random pointers stay null in the copy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null random",
+      "derivationTrace": "Requirement: a random pointer may be null, and the copy must also be null rather than a placeholder node",
+      "inputExample": "{\"val\":[1,2],\"left\":[1,-1],\"right\":[-1,-1],\"random\":[-1,-1]}",
+      "description": "A two-node tree in which neither node has a random pointer. The copy must match the shape and leave every random link empty.",
+      "testCriteria": "The copy has a left child with value two, and no random pointers.",
+      "patterns": ["clone-map", "null-pointer"]
+    },
+    {
+      "id": "req-cross-links",
+      "title": "Random pointers can jump across branches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Random cross links",
+      "derivationTrace": "Requirement: a random pointer may go to any node, including a sibling or an ancestor",
+      "inputExample": "{\"val\":[3,8,6],\"left\":[1,-1,-1],\"right\":[2,-1,-1],\"random\":[0,0,1]}",
+      "description": "The root has a left and a right child. The right child points to the left child, and the left child points to the root. The copy must link to the copies of those nodes, not to the originals.",
+      "testCriteria": "In the copy, the right child's random pointer is the copy of the left child, and the left child's random pointer is the copy of the root.",
+      "patterns": ["clone-map", "cross-link"]
+    },
+    {
+      "id": "strat-shared-target",
+      "title": "Two nodes pointing at one target share a single copy",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared target",
+      "derivationTrace": "Strategy: the map ensures each original gets exactly one copy, so two random pointers to one node must lead to the same copy",
+      "inputExample": "{\"val\":[0,9,4],\"left\":[1,-1,-1],\"right\":[2,-1,-1],\"random\":[2,2,-1]}",
+      "description": "Two different nodes both point their random link at the same third node. Cloning must create that third node once, so both copies refer to the same object.",
+      "testCriteria": "In the copy, the random pointers of the root and the left child are the same copy of the right child, which has value four.",
+      "patterns": ["clone-map", "single-copy"]
+    }
+  ]
+}

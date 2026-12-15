@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3893",
+  "number": "3893",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Centre interval overlap count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Touching Endpoints",
+    "Disjoint Singletons",
+    "Nested Intervals"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One interval forms a team of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint Singletons",
+      "derivationTrace": "Requirement: a team always contains at least its centre",
+      "inputExample": "{\"intervals\":[[4,4]]}",
+      "description": "A single interval is its own centre with nothing else to overlap.",
+      "testCriteria": "The team size must be one.",
+      "patterns": [
+        "centre-overlap",
+        "interval-count"
+      ]
+    },
+    {
+      "id": "req-touch",
+      "title": "Closed intervals that share one point overlap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching Endpoints",
+      "derivationTrace": "Requirement: intervals are closed, so [1,3] and [3,5] overlap at 3",
+      "inputExample": "{\"intervals\":[[1,3],[3,5],[6,7]]}",
+      "description": "Two intervals meet only at an endpoint, which still counts as overlapping.",
+      "testCriteria": "The trace must show the endpoint contact counted as overlap, and the isolated interval excluded.",
+      "patterns": [
+        "centre-overlap",
+        "closed-interval"
+      ]
+    },
+    {
+      "id": "strat-centre",
+      "title": "Choose the centre that overlaps the most",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested Intervals",
+      "derivationTrace": "Strategy: each team is every interval that overlaps one chosen centre, so try each centre",
+      "inputExample": "{\"intervals\":[[0,20],[2,4],[5,9],[10,12],[11,11]]}",
+      "description": "A long interval can be the centre of a large group even though the group members are not all disjoint from each other.",
+      "testCriteria": "The best centre must be the one with the most overlapping intervals, shown in the trace.",
+      "patterns": [
+        "centre-overlap",
+        "enumerate-centres"
+      ]
+    },
+    {
+      "id": "req-disjoint",
+      "title": "All intervals disjoint",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint Singletons",
+      "derivationTrace": "Requirement: when no pair overlaps, the best team is a single interval",
+      "inputExample": "{\"intervals\":[[0,1],[2,3],[4,5]]}",
+      "description": "Every interval touches only itself.",
+      "testCriteria": "The answer must be one, not the count of all intervals.",
+      "patterns": [
+        "centre-overlap",
+        "interval-count"
+      ]
+    }
+  ]
+}

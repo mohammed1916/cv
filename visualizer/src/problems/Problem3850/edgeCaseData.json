@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3850",
+  "number": "3850",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reduced fraction states",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Fractions",
+    "Skips",
+    "Target value",
+    "Large k"
+  ],
+  "cases": [
+    {
+      "id": "req-target-value-1",
+      "title": "The target cannot be reached at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target value",
+      "derivationTrace": "Requirement: every element is 2 or more and k is 3, so no product of the chosen elements can give exactly 3 from a single 2",
+      "inputExample": "{\"nums\":[2],\"k\":3}",
+      "description": "A single element that does not divide the target into a valid value leaves the target state empty.",
+      "testCriteria": "The trace shows the state table never gains a key matching k.",
+      "patterns": [
+        "reachable-states",
+        "fraction-keys"
+      ]
+    },
+    {
+      "id": "str-fractions-2",
+      "title": "A division produces a fraction that must reduce",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fractions",
+      "derivationTrace": "Strategy: keep each reachable value as a reduced fraction so equal values merge",
+      "inputExample": "{\"nums\":[6,4],\"k\":2}",
+      "description": "Multiplying by 6 and dividing by 4 creates 6/4, which must be reduced to 3/2 before it is stored with the other states.",
+      "testCriteria": "The trace shows the fraction key being reduced, so states with equal reduced values combine.",
+      "patterns": [
+        "reachable-states",
+        "fraction-keys",
+        "gcd-normalize"
+      ]
+    },
+    {
+      "id": "req-skips-3",
+      "title": "Skipping everything keeps only the starting value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Skips",
+      "derivationTrace": "Requirement: skipping is always allowed, so the value 1 always survives",
+      "inputExample": "{\"nums\":[5,5],\"k\":1}",
+      "description": "When every number could be skipped, the starting value 1 keeps a count, and the trace should show the skip branch carrying counts forward.",
+      "testCriteria": "The trace shows the skip transition copying each state forward unchanged.",
+      "patterns": [
+        "reachable-states",
+        "skip-transition"
+      ]
+    },
+    {
+      "id": "req-large-k-4",
+      "title": "A large target with small elements",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large k",
+      "derivationTrace": "Requirement: k can be as large as 100000 while elements stay between 1 and 6",
+      "inputExample": "{\"nums\":[3,3,3],\"k\":100000}",
+      "description": "A target far beyond any product of three small elements should produce an empty answer without enumerating large values.",
+      "testCriteria": "The trace shows the state table staying small and the target key never appearing.",
+      "patterns": [
+        "reachable-states",
+        "bounded-state-space"
+      ]
+    }
+  ]
+}

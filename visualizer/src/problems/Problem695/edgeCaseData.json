@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem695",
+  "number": "695",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth-first search from each unvisited land cell",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All water",
+    "Single cell",
+    "Diagonal",
+    "Largest island"
+  ],
+  "cases": [
+    {
+      "id": "req-water",
+      "title": "A grid with no land",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All water",
+      "derivationTrace": "Requirement: the grid can contain only zeros",
+      "inputExample": "[[0,0],[0,0]]",
+      "description": "No land cell starts an island, so the largest area stays at its starting value.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "dfs-flood-fill",
+        "empty-case"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "A single land cell in a corner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the smallest island has one cell",
+      "inputExample": "[[0,0,1]]",
+      "description": "One cell is the smallest possible island area.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "dfs-flood-fill"
+      ]
+    },
+    {
+      "id": "strat-diagonal",
+      "title": "Diagonal cells are separate islands",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal",
+      "derivationTrace": "Strategy: the search moves only up, down, left and right",
+      "inputExample": "[[1,0],[0,1]]",
+      "description": "Two land cells touch only at a corner, so the depth-first search must not join them.",
+      "testCriteria": "The answer must be 1, not 2.",
+      "patterns": [
+        "dfs-flood-fill",
+        "4-neighbour"
+      ]
+    },
+    {
+      "id": "strat-largest",
+      "title": "The largest island is not the first found",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Largest island",
+      "derivationTrace": "Strategy: every island is explored, and the maximum is kept",
+      "inputExample": "[[1,1,0,1],[1,0,0,1],[0,0,1,1]]",
+      "description": "The first island found is small, and a later one is bigger, so the answer comes from the later island.",
+      "testCriteria": "The answer must be the larger of the separate island areas.",
+      "patterns": [
+        "dfs-flood-fill",
+        "running-max"
+      ]
+    }
+  ]
+}

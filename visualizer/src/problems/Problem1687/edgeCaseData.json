@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1687",
+  "number": "1687",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix DP over consecutive trips",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single box",
+    "Weight limit",
+    "Port changes"
+  ],
+  "cases": [
+    {
+      "id": "req-single-box",
+      "title": "One box, one trip",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single box",
+      "derivationTrace": "A single box needs one trip, which costs two plus no port changes",
+      "inputExample": "{\"boxes\":[[1,2]],\"ports_count\":1,\"max_boxes\":1,\"max_weight\":2}",
+      "description": "The smallest input is one trip with the storage visit and one port visit.",
+      "testCriteria": "The answer must be the cost of that single trip.",
+      "patterns": [
+        "prefix-dp",
+        "minimal-input"
+      ]
+    },
+    {
+      "id": "req-weight-split",
+      "title": "Weight limit forces extra trips",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Weight limit",
+      "derivationTrace": "The trip size is limited by weight, so the boxes must be split before the limit is exceeded",
+      "inputExample": "{\"boxes\":[[1,3],[1,3],[2,3]],\"ports_count\":2,\"max_boxes\":3,\"max_weight\":5}",
+      "description": "Each pair of boxes overflows the weight limit, so consecutive trips must split them.",
+      "testCriteria": "The answer must reflect the split that keeps every trip within the weight limit.",
+      "patterns": [
+        "weight-limit",
+        "trip-split"
+      ]
+    },
+    {
+      "id": "strat-port-changes",
+      "title": "Port changes add cost inside a trip",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Port changes",
+      "derivationTrace": "Within one trip, every change of port adds one, so the DP must count changes in the trip order",
+      "inputExample": "{\"boxes\":[[1,1],[2,1],[1,1],[2,1]],\"ports_count\":2,\"max_boxes\":5,\"max_weight\":10}",
+      "description": "Alternating ports make the change count differ from the port count, which tests the per-trip change cost.",
+      "testCriteria": "The answer must add one for each port change inside each chosen trip, plus two per trip.",
+      "patterns": [
+        "prefix-dp",
+        "port-change-cost"
+      ]
+    }
+  ]
+}

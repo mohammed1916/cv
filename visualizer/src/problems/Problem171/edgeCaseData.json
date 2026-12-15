@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem171",
+  "number": "171",
+  "approaches": [
+    { "id": "main", "name": "Left-to-right shift and add", "isMain": true }
+  ],
+  "tags": ["Single Letter", "Length Limit", "Range Edge", "Carry Position"],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "A one-letter title covers the first 26 columns",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: the title has length 1 to 7, so the shortest title must map directly to its letter position",
+      "inputExample": "Z",
+      "description": "A single letter has no carry from earlier letters, so its value is just its alphabet position.",
+      "testCriteria": "The result must be the alphabet position of the one letter.",
+      "patterns": ["base-conversion", "positional-value"]
+    },
+    {
+      "id": "req-two-letters",
+      "title": "Two letters start the second block of columns",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Limit",
+      "derivationTrace": "Requirement: lengths grow beyond one letter, so the first two-letter title follows the single-letter block",
+      "inputExample": "AA",
+      "description": "The first two-letter title is the first column after Z, so the shift by 26 must happen exactly once.",
+      "testCriteria": "The trace must show one shift and add step for the second letter and a result just past 26.",
+      "patterns": ["base-conversion", "positional-value"]
+    },
+    {
+      "id": "req-range-end",
+      "title": "A title at the upper end of the allowed range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range Edge",
+      "derivationTrace": "Requirement: the title must lie between A and the official upper bound, which is inclusive",
+      "inputExample": "FXSHRXW",
+      "description": "The longest allowed title sits at the upper edge of the range, so the running result is checked at its largest value.",
+      "testCriteria": "The parser must accept the title, and the final result must be computed in seven shift-and-add steps.",
+      "patterns": ["base-conversion", "range-check"]
+    },
+    {
+      "id": "strat-main-carry",
+      "title": "Each letter multiplies the running result",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry Position",
+      "derivationTrace": "Strategy: multiply the running result by 26 before adding each letter, so the first letter gets the highest weight",
+      "inputExample": "ZY",
+      "description": "Z contributes 26 and then shifts up before Y adds 25. The second letter must not be treated as a plain sum.",
+      "testCriteria": "The trace must show the shift from the first letter before the second letter is added.",
+      "patterns": ["base-conversion", "positional-value"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem179",
+  "number": "179",
+  "approaches": [
+    { "id": "main", "name": "Insertion sort with the a+b vs b+a comparator", "isMain": true }
+  ],
+  "tags": ["Zero Only", "Prefix Trap", "Equal Digits", "Single Value"],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "All zeros join to a single zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Only",
+      "derivationTrace": "Requirement: the result must not have leading zeros, so a joined string of zeros becomes 0",
+      "inputExample": "[0,0]",
+      "description": "Joining the strings gives 00, which must be reported as a single 0.",
+      "testCriteria": "The answer must be the one-character string 0.",
+      "patterns": ["string-comparator", "leading-zero"]
+    },
+    {
+      "id": "req-prefix-trap",
+      "title": "A shorter prefix does not decide the order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prefix Trap",
+      "derivationTrace": "Requirement: the order must maximise the concatenation, so a value like 10 must not be placed before 1 by numeric size alone",
+      "inputExample": "[1,10,2]",
+      "description": "Comparing 1 with 10 by the joined text decides the order, and 2 then goes first because 21 is larger than 12.",
+      "testCriteria": "The answer must be 2110, and the trace must show the a+b versus b+a comparison for the pairs.",
+      "patterns": ["string-comparator", "concatenation-order"]
+    },
+    {
+      "id": "strat-main-equal-digits",
+      "title": "Numbers with matching digits are compared by concatenation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Digits",
+      "derivationTrace": "Strategy: the comparator uses the joined strings in both orders, so the longer number is not automatically first",
+      "inputExample": "[12,121]",
+      "description": "The two joined orders differ only in the last digits, and the larger one decides the placement.",
+      "testCriteria": "The answer must be 12121, and the trace must show the comparison of 12 with 121 in both orders.",
+      "patterns": ["string-comparator", "concatenation-order"]
+    },
+    {
+      "id": "req-single-value",
+      "title": "One value is its own answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: the array may hold one number, so the insertion loop does no comparisons",
+      "inputExample": "[7]",
+      "description": "With one element there is nothing to insert, and the joined text is just that number.",
+      "testCriteria": "The answer must be 7 and the trace must show no shift steps.",
+      "patterns": ["string-comparator", "boundary-stop"]
+    }
+  ]
+}

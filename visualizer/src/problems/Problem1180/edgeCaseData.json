@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1180",
+  "number": "1180",
+  "approaches": [
+    { "id": "main", "name": "Run lengths", "isMain": true }
+  ],
+  "tags": ["Single Letter", "Long Run", "Mixed Runs"],
+  "cases": [
+    {
+      "id": "req-all-distinct",
+      "title": "No repeated neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: each single letter is a valid substring, so a string with no repeats counts its own length",
+      "inputExample": "xyz",
+      "description": "Every run has length one, so the answer is just the number of characters.",
+      "testCriteria": "The count is 3.",
+      "patterns": ["run-length", "single-element"]
+    },
+    {
+      "id": "req-run-of-one-letter",
+      "title": "A single long run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long Run",
+      "derivationTrace": "Requirement: a run of length L contributes every substring inside it, which is L times L plus one over two",
+      "inputExample": "mmmmmm",
+      "description": "One run of six identical letters contributes all of its inner substrings.",
+      "testCriteria": "The count is 21.",
+      "patterns": ["run-length", "triangular-count"]
+    },
+    {
+      "id": "strat-run-boundary",
+      "title": "Runs must reset at the change of letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Runs",
+      "derivationTrace": "Strategy: keep the current run length and add it to the total at every position",
+      "inputExample": "aabbbca",
+      "description": "The run length must restart when the letter changes so that letters from one run never extend another.",
+      "testCriteria": "The count is 3 plus 6 plus 1 plus 1 for the runs aa, bbb, c and a, which is 11.",
+      "patterns": ["run-length", "reset-on-change"]
+    }
+  ]
+}

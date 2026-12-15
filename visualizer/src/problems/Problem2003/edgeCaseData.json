@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2003",
+  "number": "2003",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Climb from the node holding 1 and check subtree sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "Hash Set",
+    "Path",
+    "Subtree"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree",
+      "derivationTrace": "Requirement: the root alone may hold any value, and the smallest missing value depends on that value",
+      "inputExample": "{\"parents\":[-1],\"nums\":[5]}",
+      "description": "The only subtree is the root, and value 1 is absent there.",
+      "testCriteria": "The answer for the root is 1.",
+      "patterns": [
+        "subtree-mex"
+      ]
+    },
+    {
+      "id": "req-no-one-anywhere",
+      "title": "Value one is absent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hash Set",
+      "derivationTrace": "Requirement: when no node holds 1 every subtree answer is 1",
+      "inputExample": "{\"parents\":[-1,0,0],\"nums\":[2,3,4]}",
+      "description": "No subtree contains 1, so every answer is the smallest positive value.",
+      "testCriteria": "Each node reports 1.",
+      "patterns": [
+        "subtree-mex",
+        "path-to-target"
+      ]
+    },
+    {
+      "id": "main-path-to-one",
+      "title": "Only the path to value one changes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Path",
+      "derivationTrace": "Strategy: only ancestors of the node holding 1 need a full subtree check; other nodes answer 1",
+      "inputExample": "{\"parents\":[-1,0,1,1,0],\"nums\":[3,1,4,2,6]}",
+      "description": "The value 1 sits deep in one branch, so the ancestors must be recomputed while others stay trivial.",
+      "testCriteria": "The visual must highlight the climb path and show off-path nodes with 1.",
+      "patterns": [
+        "path-to-target",
+        "subtree-mex"
+      ]
+    },
+    {
+      "id": "req-deep-chain",
+      "title": "Long chain of ancestors",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree",
+      "derivationTrace": "Requirement: a chain means every node is on the path, so each subtree grows as the answer climbs",
+      "inputExample": "{\"parents\":[-1,0,1,2,3],\"nums\":[2,3,4,5,1]}",
+      "description": "The value 1 is at the bottom, so every ancestor contains it and must be evaluated.",
+      "testCriteria": "Each ancestor reports the smallest value its subtree does not contain.",
+      "patterns": [
+        "path-to-target",
+        "subtree-mex"
+      ]
+    }
+  ]
+}

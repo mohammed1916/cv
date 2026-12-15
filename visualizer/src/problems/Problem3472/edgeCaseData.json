@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3472",
+  "number": "3472",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval DP with an operation budget",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Budget zero",
+    "Wrap-around",
+    "Full budget"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One letter gives a palindrome of length one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: the shortest string is a palindrome by itself",
+      "inputExample": "{\"s\":\"a\",\"k\":0}",
+      "description": "The base interval has no pair to match.",
+      "testCriteria": "The result must be 1 for a one-letter string with no operations.",
+      "patterns": [
+        "interval-dp",
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-zero",
+      "title": "No operations allowed, only exact matches pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Budget zero",
+      "derivationTrace": "Strategy: the budget dimension must still allow equal end letters when c is zero",
+      "inputExample": "{\"s\":\"abca\",\"k\":0}",
+      "description": "With no budget, only identical outer letters can pair.",
+      "testCriteria": "The solver must pair the two a letters and not spend budget on the unequal ends.",
+      "patterns": [
+        "interval-dp",
+        "budget-dimension"
+      ]
+    },
+    {
+      "id": "str-wrap",
+      "title": "Alphabet distance wraps around z to a",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap-around",
+      "derivationTrace": "Strategy: cyclic distance uses min(d, 26 - d), so z and a are one step apart",
+      "inputExample": "{\"s\":\"az\",\"k\":1}",
+      "description": "The ends are far in plain order but close on the alphabet cycle.",
+      "testCriteria": "The solver must spend one operation to pair the ends and report the full length.",
+      "patterns": [
+        "cyclic-distance",
+        "interval-dp"
+      ]
+    },
+    {
+      "id": "req-full",
+      "title": "Large budget keeps every pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full budget",
+      "derivationTrace": "Requirement: budget can reach 30, so each pair can be made equal regardless of distance",
+      "inputExample": "{\"s\":\"zzyxa\",\"k\":30}",
+      "description": "With a high budget the limit on operations is not the constraint.",
+      "testCriteria": "The result must be the longest palindrome reachable with the full budget.",
+      "patterns": [
+        "budget-dimension"
+      ]
+    }
+  ]
+}

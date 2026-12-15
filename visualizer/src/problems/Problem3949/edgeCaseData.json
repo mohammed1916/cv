@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3949",
+  "number": "3949",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tree DP with signed states and inversion gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Distance",
+    "Sign",
+    "Path",
+    "Star"
+  ],
+  "cases": [
+    {
+      "id": "req-gap",
+      "title": "Two inversions too close",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distance",
+      "derivationTrace": "Requirement: chosen nodes must be at least k edges apart, so a tight k forces a choice",
+      "inputExample": "{\"edges\":[[0,1],[1,2],[2,3]],\"nums\":[5,-3,4,-2],\"k\":2}",
+      "description": "A chain where the best two flips would sit one edge apart. The solver must reject one of them.",
+      "testCriteria": "The answer must not invert two nodes whose tree distance is below k.",
+      "patterns": [
+        "distance-gap",
+        "tree-dp"
+      ]
+    },
+    {
+      "id": "str-star",
+      "title": "Star where k is large",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "Strategy: the DP tracks the nearest inverted ancestor distance, so a star with big k blocks most pairs",
+      "inputExample": "{\"edges\":[[0,1],[0,2],[0,3],[0,4]],\"nums\":[-9,6,6,6,-2],\"k\":3}",
+      "description": "Every leaf is one edge from the root, so at most one leaf or the root can be inverted when k exceeds 1.",
+      "testCriteria": "Shows that the kept-or-inverted state at the root limits every child.",
+      "patterns": [
+        "distance-gap",
+        "tree-dp"
+      ]
+    },
+    {
+      "id": "str-sign",
+      "title": "Negative root value gains from inversion",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sign",
+      "derivationTrace": "Strategy: each node has two sign states, and the root may start in the flipped state",
+      "inputExample": "{\"edges\":[[0,1],[1,2]],\"nums\":[-12,-1,-7],\"k\":1}",
+      "description": "All values are negative, so the best answer flips as many as the gap allows.",
+      "testCriteria": "The answer should change sign for a negative node only when the DP's inverted state wins.",
+      "patterns": [
+        "sign-state",
+        "tree-dp"
+      ]
+    }
+  ]
+}

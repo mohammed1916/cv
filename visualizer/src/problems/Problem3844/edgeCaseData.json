@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3844",
+  "number": "3844",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try every substring with two pointers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length Two",
+    "Exact Palindrome",
+    "Single Mismatch",
+    "Two Mismatches"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Two letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Two",
+      "derivationTrace": "Requirement: the shortest valid input has two characters",
+      "inputExample": "{\"s\":\"ab\"}",
+      "description": "Deleting one letter always leaves a palindrome, so the substring qualifies.",
+      "testCriteria": "The longest answer is at least two.",
+      "patterns": [
+        "two-pointers",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "main-exact",
+      "title": "Exact palindrome counts as almost",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Palindrome",
+      "derivationTrace": "Strategy: the two pointers finish with no mismatch, which still counts",
+      "inputExample": "{\"s\":\"abba\"}",
+      "description": "A true palindrome needs no deletion, and the check must still accept it.",
+      "testCriteria": "The full length is the answer.",
+      "patterns": [
+        "two-pointers",
+        "palindrome-check"
+      ]
+    },
+    {
+      "id": "main-mismatch",
+      "title": "One mismatch with a side choice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Mismatch",
+      "derivationTrace": "Strategy: at the first mismatch, either side can be dropped",
+      "inputExample": "{\"s\":\"abca\"}",
+      "description": "The outer letters match, then one mismatch remains, and dropping either side leaves a palindrome.",
+      "testCriteria": "The full string is almost-palindromic.",
+      "patterns": [
+        "two-pointers",
+        "two-pointers-one-skip"
+      ]
+    },
+    {
+      "id": "main-two",
+      "title": "Two separate mismatches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Mismatches",
+      "derivationTrace": "Strategy: one deletion cannot fix two mismatches, so shorter substrings must win",
+      "inputExample": "{\"s\":\"abcd\"}",
+      "description": "The full string has two mismatched pairs, so it does not qualify, and the answer comes from a shorter piece.",
+      "testCriteria": "The answer is the longest substring that a single deletion can fix.",
+      "patterns": [
+        "two-pointers",
+        "longest-valid-window"
+      ]
+    }
+  ]
+}

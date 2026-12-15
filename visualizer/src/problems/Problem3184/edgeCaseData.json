@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3184",
+  "number": "3184",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Remainder counts with a complement lookup",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pairs",
+    "Single hour",
+    "Remainder",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-single-hour",
+      "title": "A single hour forms no pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single hour",
+      "derivationTrace": "Requirement: one hour has no partner, so the count is zero",
+      "inputExample": "[5]",
+      "description": "With one entry no pair exists.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "pair-count",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-twelve-pair",
+      "title": "Two hours with remainder 12 form a day",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder",
+      "derivationTrace": "Strategy: a remainder of 12 pairs with itself because 12 plus 12 is 24",
+      "inputExample": "[12,36]",
+      "description": "Both hours have remainder 12, so the complement is their own remainder.",
+      "testCriteria": "The solver must show the complement lookup finding the earlier 12.",
+      "patterns": [
+        "remainder-complement",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "strat-zero-remainder",
+      "title": "Multiples of 24 pair with each other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder",
+      "derivationTrace": "Strategy: remainder 0 is paired with remainder 0 because their sum is divisible by 24",
+      "inputExample": "[24,48,72]",
+      "description": "Three multiples of 24 give three pairs, which tests the zero remainder rule.",
+      "testCriteria": "The solver must count the pairs for remainder 0.",
+      "patterns": [
+        "remainder-complement",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "strat-mixed-pairs",
+      "title": "Several complements in one list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs",
+      "derivationTrace": "Strategy: each new hour adds the number of earlier hours with its complement remainder",
+      "inputExample": "[6,18,30,1,23]",
+      "description": "Several pairs have complementary remainders, and the count must add them as the list is read.",
+      "testCriteria": "The solver must show the total increasing with each complement found.",
+      "patterns": [
+        "remainder-complement",
+        "hash-count"
+      ]
+    }
+  ]
+}

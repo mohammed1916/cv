@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2644",
+  "number": "2644",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Score each divisor and break ties toward the smaller",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Zero score",
+    "Duplicates",
+    "Magnitude"
+  ],
+  "cases": [
+    {
+      "id": "req-ties",
+      "title": "Tie goes to the smaller divisor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when two divisors tie on score, the smaller divisor wins whatever the list order",
+      "inputExample": "{\"nums\":[4,8],\"divisors\":[4,2]}",
+      "description": "Two divisors that divide the same count of numbers, listed with the larger first.",
+      "testCriteria": "The visual must show the tie rule being applied and the smaller divisor kept.",
+      "patterns": [
+        "tie-break",
+        "smaller-wins"
+      ]
+    },
+    {
+      "id": "req-zero-score",
+      "title": "No number is divisible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero score",
+      "derivationTrace": "Requirement: a divisor can have a score of zero, and it must still be compared",
+      "inputExample": "{\"nums\":[7],\"divisors\":[2,3]}",
+      "description": "Every divisor scores zero.",
+      "testCriteria": "The trace must show each zero score and the tie rule choosing among them.",
+      "patterns": [
+        "zero-score"
+      ]
+    },
+    {
+      "id": "strategy-duplicates",
+      "title": "Repeated numbers and divisors",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: each entry in the list is counted separately, and a repeated divisor is scored twice",
+      "inputExample": "{\"nums\":[6,6,9],\"divisors\":[3,3,2]}",
+      "description": "Repeated values on both lists.",
+      "testCriteria": "The score must count every repeated number, and the repeated divisor must not change the answer unexpectedly.",
+      "patterns": [
+        "repeat-counting",
+        "duplicate-divisors"
+      ]
+    },
+    {
+      "id": "req-magnitude",
+      "title": "Very large values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Magnitude",
+      "derivationTrace": "Requirement: values go up to a billion, so the divisibility test must work at that size",
+      "inputExample": "{\"nums\":[1000000000,999999999],\"divisors\":[1000000000,1]}",
+      "description": "A large divisor against a large number and a divisor of one.",
+      "testCriteria": "The score for each divisor must match the divisibility of each large value.",
+      "patterns": [
+        "large-integers"
+      ]
+    }
+  ]
+}

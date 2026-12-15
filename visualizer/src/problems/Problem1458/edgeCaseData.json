@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1458",
+  "number": "1458",
+  "approaches": [
+    { "id": "main", "name": "2D dynamic programming", "isMain": true }
+  ],
+  "tags": ["Negative pairs", "Forced negative", "Skipping elements"],
+  "cases": [
+    {
+      "id": "req-negative-pairs",
+      "title": "Two negatives multiply to a positive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative pairs",
+      "derivationTrace": "Requirement: the subsequences must be nonempty, and a pair of negatives can give a large positive product",
+      "inputExample": "{\"nums1\":[-1,-2],\"nums2\":[-3,-4]}",
+      "description": "Every element is negative, so the best choice pairs negatives from both arrays to get a positive product.",
+      "testCriteria": "The answer is the largest product of one negative pair, not zero or a value from an empty choice.",
+      "patterns": ["dp-subsequence-pair", "sign-handling"]
+    },
+    {
+      "id": "req-forced-negative",
+      "title": "The subsequences cannot be empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Forced negative",
+      "derivationTrace": "Requirement: both subsequences must contain at least one element, so a single negative product may be the only option",
+      "inputExample": "{\"nums1\":[-5],\"nums2\":[3]}",
+      "description": "With one value on each side, the only legal answer is their product, which is negative. Returning zero for an empty choice would be wrong.",
+      "testCriteria": "The output is the negative product of the two values.",
+      "patterns": ["dp-subsequence-pair", "nonempty-constraint"]
+    },
+    {
+      "id": "strat-skip-inside",
+      "title": "Skipping elements inside each list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skipping elements",
+      "derivationTrace": "Strategy: the table lets each prefix either skip an element or pair it with a matching element from the other list",
+      "inputExample": "{\"nums1\":[2,7,-3],\"nums2\":[-1,4,9]}",
+      "description": "The best pairing skips some values and keeps others in order. The table must allow skipping from either array independently.",
+      "testCriteria": "The output matches the best ordered pairing, and it does not pair values out of their original order.",
+      "patterns": ["dp-subsequence-pair", "two-sequence-alignment"]
+    }
+  ]
+}

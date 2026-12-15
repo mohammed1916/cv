@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2581",
+  "number": "2581",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reroot from a neighbour",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero threshold",
+    "All correct",
+    "Star",
+    "Path"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-threshold",
+      "title": "No guess needs to be correct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero threshold",
+      "derivationTrace": "Requirement: No guess needs to be correct",
+      "inputExample": "{\"edges\":[[0,1]],\"guesses\":[[1,0]],\"k\":0}",
+      "description": "With k = 0 every root qualifies, so the count depends only on the tree size.",
+      "testCriteria": "The answer must count every possible root.",
+      "patterns": [
+        "rerooting",
+        "threshold-count"
+      ]
+    },
+    {
+      "id": "req-all-correct",
+      "title": "Every guess must be correct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All correct",
+      "derivationTrace": "Requirement: Every guess must be correct",
+      "inputExample": "{\"edges\":[[0,1],[1,2]],\"guesses\":[[0,1],[1,2]],\"k\":2}",
+      "description": "Both guesses must hold for a root to count, which limits the roots that can qualify.",
+      "testCriteria": "The count must reflect roots where both guesses agree.",
+      "patterns": [
+        "rerooting",
+        "threshold-count"
+      ]
+    },
+    {
+      "id": "strat-star",
+      "title": "A star tree with many leaves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "Strategy: A star tree with many leaves",
+      "inputExample": "{\"edges\":[[0,1],[0,2],[0,3]],\"guesses\":[[1,0],[2,0],[3,0]],\"k\":1}",
+      "description": "The centre changes every guess from a leaf, so rerooting from the centre must update many guesses at once.",
+      "testCriteria": "The solver must update the score for every leaf neighbour when the root moves.",
+      "patterns": [
+        "rerooting",
+        "tree-dp"
+      ]
+    },
+    {
+      "id": "strat-path",
+      "title": "A path tree with a middle threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Path",
+      "derivationTrace": "Strategy: A path tree with a middle threshold",
+      "inputExample": "{\"edges\":[[0,1],[1,2],[2,3],[3,4]],\"guesses\":[[0,1],[2,1],[3,4]],\"k\":2}",
+      "description": "Moving the root along a path flips one edge at a time, so each neighbour score differs by one guess.",
+      "testCriteria": "The score must change only for the guesses on the edge that moved.",
+      "patterns": [
+        "rerooting",
+        "tree-dp"
+      ]
+    }
+  ]
+}

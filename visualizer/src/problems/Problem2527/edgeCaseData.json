@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2527",
+  "number": "2527",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Xor fold",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Repeats",
+    "Zeros",
+    "Bit mix"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a one-element array has the value itself as its beauty",
+      "inputExample": "{\"nums\":[9]}",
+      "description": "The fold has one step and the result is that element.",
+      "testCriteria": "The answer must equal the single value.",
+      "patterns": [
+        "xor-fold",
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-repeats",
+      "title": "Repeated values cancel in pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: equal values cancel under xor, so only an odd count leaves a trace",
+      "inputExample": "{\"nums\":[5,5,5]}",
+      "description": "Three copies of five leave one copy after pairs cancel.",
+      "testCriteria": "The trace must show the running value returning to zero after a pair.",
+      "patterns": [
+        "xor-fold",
+        "pair-cancel"
+      ]
+    },
+    {
+      "id": "str-zeros",
+      "title": "All zeros",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: zero is the identity for xor",
+      "inputExample": "{\"nums\":[0,0]}",
+      "description": "Every fold step keeps the running value at zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "xor-fold",
+        "identity"
+      ]
+    },
+    {
+      "id": "str-bit-mix",
+      "title": "Mixed bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bit mix",
+      "derivationTrace": "Strategy: each bit position is folded independently",
+      "inputExample": "{\"nums\":[1,2,4,7]}",
+      "description": "Different bits set in different values combine without carries.",
+      "testCriteria": "The running value must be updated after each xor.",
+      "patterns": [
+        "xor-fold",
+        "bitwise-fold"
+      ]
+    }
+  ]
+}

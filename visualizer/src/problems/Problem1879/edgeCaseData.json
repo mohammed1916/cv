@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1879",
+  "number": "1879",
+  "approaches": [
+    {
+      "id": "bitmask-dp",
+      "name": "Bitmask DP over second-array positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Mask",
+    "Ties",
+    "Small"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-values",
+      "title": "Zeros make some pairs free",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: XOR of zero with any value is that value, so zeros can be matched cheaply",
+      "inputExample": "{\"nums1\":[0,0,1],\"nums2\":[1,0,0]}",
+      "description": "Zero entries create pairs whose cost equals the other value, which tests that the cost is not treated as always nonzero.",
+      "testCriteria": "The answer must reflect the cheapest assignment, including pairs whose XOR is zero, and match the solver.",
+      "patterns": [
+        "xor-cost",
+        "bitmask-dp"
+      ]
+    },
+    {
+      "id": "req-identical-arrays",
+      "title": "Identical arrays pair value with itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: pairing equal values gives XOR zero, so the best answer can be zero",
+      "inputExample": "{\"nums1\":[3,5,6],\"nums2\":[6,3,5]}",
+      "description": "Both arrays hold the same multiset, so a permutation exists with total XOR zero.",
+      "testCriteria": "The solver must return zero and the mask trace must reach the full mask with cost zero.",
+      "patterns": [
+        "permutation-match",
+        "bitmask-dp"
+      ]
+    },
+    {
+      "id": "str-mask-count-fixes-index",
+      "title": "Popcount fixes the next first-array index",
+      "origin": "strategy",
+      "approach": "bitmask-dp",
+      "tag": "Mask",
+      "derivationTrace": "Strategy: the number of set bits in the mask is the index of the next nums1 value to assign",
+      "inputExample": "{\"nums1\":[1,2,4,7],\"nums2\":[2,4,6,1]}",
+      "description": "Every mask stands for a fixed prefix of nums1, so the transitions must add exactly one assignment per step.",
+      "testCriteria": "Each frame must use the popcount of its mask as the nums1 index, and the final full mask must hold the answer.",
+      "patterns": [
+        "bitmask-dp",
+        "popcount-index"
+      ]
+    },
+    {
+      "id": "str-single-pair",
+      "title": "A single pair",
+      "origin": "strategy",
+      "approach": "bitmask-dp",
+      "tag": "Small",
+      "derivationTrace": "Strategy: with one position the only transition goes straight to the full mask",
+      "inputExample": "{\"nums1\":[9],\"nums2\":[6]}",
+      "description": "The smallest instance still runs through one pick and one decision.",
+      "testCriteria": "The answer must equal the XOR of the two values, 15.",
+      "patterns": [
+        "bitmask-dp",
+        "base-case"
+      ]
+    }
+  ]
+}

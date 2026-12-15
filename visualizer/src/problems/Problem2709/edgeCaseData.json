@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2709",
+  "number": "2709",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union find over shared prime hubs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Primes",
+    "Connectivity",
+    "Single Index"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One index is always traversable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Index",
+      "derivationTrace": "Requirement: the array may hold a single value, so there are no pairs to join",
+      "inputExample": "{\"nums\":[6]}",
+      "description": "With one index there is nothing to connect, so the walk trivially covers every index.",
+      "testCriteria": "The answer must be true without any prime lookup or union step.",
+      "patterns": [
+        "trivial-base-case"
+      ]
+    },
+    {
+      "id": "req-isolated",
+      "title": "A value of 1 has no prime to share",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Primes",
+      "derivationTrace": "Requirement: the value 1 has no prime factors, so it cannot link to any other index",
+      "inputExample": "{\"nums\":[1,4,9]}",
+      "description": "Two indices with a shared prime connect; a 1 never does, so it strands its index.",
+      "testCriteria": "The solver must report that the index holding 1 is unreachable when there are other indices.",
+      "patterns": [
+        "prime-factor-hubs",
+        "isolated-node"
+      ]
+    },
+    {
+      "id": "str-hub",
+      "title": "Connections through a far-apart shared prime",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Connectivity",
+      "derivationTrace": "Strategy: link each index to the first index that owns one of its primes, so distant indices join through one hub",
+      "inputExample": "{\"nums\":[2,3,4,9,8,6]}",
+      "description": "The 2-group and the 3-group stay apart until the last value, 6, holds both primes and joins them through the hubs.",
+      "testCriteria": "The trace must show components merging through the prime owner, not only between adjacent positions.",
+      "patterns": [
+        "union-find",
+        "prime-factor-hubs"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2211",
+  "number": "2211",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Trim escaping cars, count moving cars in the middle",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Escape",
+    "Stationary",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-outward",
+      "title": "Outward movers never meet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Escape",
+      "derivationTrace": "Requirement: left movers at the start and right movers at the end drive away from each other",
+      "inputExample": "\"LLRR\"",
+      "description": "Cars that all leave the road in opposite directions cannot collide.",
+      "testCriteria": "The visual shows every car escaping and the total collisions are zero.",
+      "patterns": [
+        "edge-trim",
+        "boundary-escape"
+      ]
+    },
+    {
+      "id": "req-stationary",
+      "title": "A stationary car stops its neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stationary",
+      "derivationTrace": "Requirement: a stationary car is a barrier, and cars that reach it collide",
+      "inputExample": "\"RSL\"",
+      "description": "A single barrier between two opposing cars produces a collision on each side.",
+      "testCriteria": "The visual marks the barrier and counts the moving cars that reach it.",
+      "patterns": [
+        "barrier-collision",
+        "interval-count"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Moving cars in the middle each count once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: after trimming escaping cars, every moving car in the middle contributes exactly one collision",
+      "inputExample": "\"RRSLRSL\"",
+      "description": "A mixed road has escaping ends and a middle section where the moving cars all collide.",
+      "testCriteria": "The trimmed middle is shown and each moving car in it is counted once, with stationary cars contributing none.",
+      "patterns": [
+        "edge-trim",
+        "count-moving"
+      ]
+    }
+  ]
+}

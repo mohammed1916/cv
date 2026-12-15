@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2399",
+  "number": "2399",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "First occurrence map",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Adjacent",
+    "Nested",
+    "Zero Distance"
+  ],
+  "cases": [
+    {
+      "id": "req-adjacent",
+      "title": "Letters that sit next to each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent",
+      "derivationTrace": "Requirement: the gap between a repeated letter is the index difference minus one",
+      "inputExample": "{\"s\":\"aa\",\"distance\":[0,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}",
+      "description": "The two copies of a are next to each other, so the gap is zero.",
+      "testCriteria": "The check passes when the gap matches distance zero.",
+      "patterns": [
+        "first-occurrence-map",
+        "gap-check"
+      ]
+    },
+    {
+      "id": "str-nested",
+      "title": "A letter sits inside another",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: the first index is remembered until the second occurrence, even when another letter occurs inside it",
+      "inputExample": "{\"s\":\"abba\",\"distance\":[2,0,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}",
+      "description": "The outer letter has two letters inside it, and the inner letter has none.",
+      "testCriteria": "The gap for the outer letter is measured from its first index.",
+      "patterns": [
+        "first-occurrence-map",
+        "gap-check"
+      ]
+    },
+    {
+      "id": "str-unused",
+      "title": "Unused letters carry constraints that do not apply",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Distance",
+      "derivationTrace": "Strategy: letters missing from s must be ignored even when their distance value is unusual",
+      "inputExample": "{\"s\":\"bcbc\",\"distance\":[50,0,0,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}",
+      "description": "The letter a has an unusual distance but does not appear, so it is not checked.",
+      "testCriteria": "Only letters present in s affect the answer.",
+      "patterns": [
+        "first-occurrence-map",
+        "gap-check"
+      ]
+    }
+  ]
+}

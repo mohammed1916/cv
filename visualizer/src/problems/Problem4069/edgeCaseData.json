@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4069",
+  "number": "4069",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best free buy per sale day",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Cooldown",
+    "Holding Fee",
+    "Boundaries"
+  ],
+  "cases": [
+    {
+      "id": "req-one-day",
+      "title": "One day leaves no trade",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: prices has at least one day, so the empty-trade answer must be reachable",
+      "inputExample": "{\"prices\":[5],\"costs\":[0],\"cooldown\":0}",
+      "description": "With a single day there is no earlier buy to pair with a sale, so the only legal answer is to make no trade.",
+      "testCriteria": "The solver must report zero profit and must not invent a sale from a day to itself.",
+      "patterns": [
+        "empty-trade-baseline"
+      ]
+    },
+    {
+      "id": "req-fee-kills-trade",
+      "title": "A fee longer than the gain blocks the trade",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Holding Fee",
+      "derivationTrace": "Requirement: costs[d] is charged per holding length, so a long hold can cancel a price rise",
+      "inputExample": "{\"prices\":[1,4,9],\"costs\":[0,0,20],\"cooldown\":0}",
+      "description": "The price climbs, but holding for two days carries a large fee, so the best choice may be a shorter trade or none.",
+      "testCriteria": "The solver must compare the net value after the fee for each hold length rather than only the raw price gap.",
+      "patterns": [
+        "holding-fee-penalty",
+        "best-of-candidates"
+      ]
+    },
+    {
+      "id": "req-cooldown-gap",
+      "title": "Cooldown removes the next buy day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cooldown",
+      "derivationTrace": "Requirement: after a sale, the next cooldown days cannot start a buy",
+      "inputExample": "{\"prices\":[2,6,1,8],\"costs\":[0,0,0,0],\"cooldown\":1}",
+      "description": "A sale on one day blocks buying on the following day, so the best sequence must skip a buy that a free market would allow.",
+      "testCriteria": "The solver must show that the buy after a sale is skipped and the free buy day is the one after the cooldown.",
+      "patterns": [
+        "cooldown-skip",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-zero-fee-buy",
+      "title": "Zero fee makes the cheapest earlier buy win",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Holding Fee",
+      "derivationTrace": "Strategy: for each sale day, the main approach takes the best earlier buy, so with zero fees the lowest free buy should dominate",
+      "inputExample": "{\"prices\":[7,2,9,3,10],\"costs\":[0,0,0,0,0],\"cooldown\":0}",
+      "description": "With no fees, the sale day should pair with the lowest price that is still free to buy; a higher earlier buy should not be chosen.",
+      "testCriteria": "The solver must pick the lower earlier buy for the final sale and show the running best buy value updating.",
+      "patterns": [
+        "running-minimum",
+        "best-buy-tracking"
+      ]
+    },
+    {
+      "id": "str-cooldown-window",
+      "title": "The cooldown window moves with the cooldown length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cooldown",
+      "derivationTrace": "Strategy: the main approach releases a buy source only after the cooldown length has passed",
+      "inputExample": "{\"prices\":[3,8,1,9,2,12],\"costs\":[0,0,0,0,0,0],\"cooldown\":2}",
+      "description": "A longer cooldown delays the day from which a buy is allowed again, which changes which earlier value is free.",
+      "testCriteria": "The solver must show the free-buy value switching only at the day where the cooldown ends, not earlier.",
+      "patterns": [
+        "cooldown-skip",
+        "delayed-release"
+      ]
+    }
+  ]
+}

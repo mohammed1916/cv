@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2825",
+  "number": "2825",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy single pass with cyclic letter check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Wrap",
+    "Length",
+    "Match"
+  ],
+  "cases": [
+    {
+      "id": "req-wrap-around",
+      "title": "Letter z wraps to a",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap",
+      "derivationTrace": "Requirement: the increment is cyclic, so z can become a",
+      "inputExample": "{\"str1\":\"zy\",\"str2\":\"ab\"}",
+      "description": "The letter z advances to a, so the greedy match should accept the wrapped letter.",
+      "testCriteria": "Solver should return true.",
+      "patterns": [
+        "cyclic-letter",
+        "wrap"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "A letter cannot be matched",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Match",
+      "derivationTrace": "Requirement: a single increment may not be enough, so some pattern fails",
+      "inputExample": "{\"str1\":\"abc\",\"str2\":\"ad\"}",
+      "description": "Each letter of str1 can reach only one target letter, so the second target letter can never appear.",
+      "testCriteria": "Solver should return false.",
+      "patterns": [
+        "no-match",
+        "single-step"
+      ]
+    },
+    {
+      "id": "strat-greedy-earliest",
+      "title": "Take the earliest match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Match",
+      "derivationTrace": "Strategy: matching at the first possible position is never worse, so the pointer advances greedily",
+      "inputExample": "{\"str1\":\"aazzbc\",\"str2\":\"zbc\"}",
+      "description": "A later match could waste letters, so taking the first match early leaves the most room for the rest.",
+      "testCriteria": "Solver should accept the earliest valid match and succeed.",
+      "patterns": [
+        "greedy-match",
+        "two-pointers"
+      ]
+    }
+  ]
+}

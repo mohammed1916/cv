@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4019",
+  "number": "4019",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Repeated leftmost-pair removal",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Close pairs",
+    "Repeated removal",
+    "Short strings"
+  ],
+  "cases": [
+    {
+      "id": "req-no-pair",
+      "title": "No equal letters are close enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short strings",
+      "derivationTrace": "Requirement: the process stops when no close equal pair exists",
+      "inputExample": "{\"s\":\"abc\",\"k\":2}",
+      "description": "All letters differ, so the string is already final.",
+      "testCriteria": "The result must equal the input with no removal shown.",
+      "patterns": [
+        "pair-scan"
+      ]
+    },
+    {
+      "id": "str-leftmost-removal",
+      "title": "Remove the right letter of the leftmost close pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated removal",
+      "derivationTrace": "Strategy: scan for the leftmost close equal pair, delete its right letter, and restart the pass",
+      "inputExample": "{\"s\":\"aabbaa\",\"k\":2}",
+      "description": "Several removals in sequence, so the order of pairs changes the result.",
+      "testCriteria": "The trace must show each removed letter and the new pass over the shorter string.",
+      "patterns": [
+        "pair-scan",
+        "repeated-removal"
+      ]
+    },
+    {
+      "id": "req-distance-boundary",
+      "title": "Equal letters exactly k apart",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Close pairs",
+      "derivationTrace": "Requirement: a pair counts when its distance is at most k",
+      "inputExample": "{\"s\":\"abca\",\"k\":3}",
+      "description": "The two a letters are exactly k apart, which is the boundary of the rule.",
+      "testCriteria": "The pair must be recognised at distance k and handled.",
+      "patterns": [
+        "pair-scan",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "One letter with the largest k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short strings",
+      "derivationTrace": "Requirement: a single letter has no pair",
+      "inputExample": "{\"s\":\"z\",\"k\":16}",
+      "description": "The shortest string with the largest allowed k.",
+      "testCriteria": "The string must return unchanged.",
+      "patterns": [
+        "boundary-value"
+      ]
+    }
+  ]
+}

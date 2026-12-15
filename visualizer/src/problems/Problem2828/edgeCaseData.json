@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2828",
+  "number": "2828",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare length then first letters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Letters",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "req-length-mismatch",
+      "title": "Too many or too few words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the string length must equal the number of words, so a count mismatch fails at once",
+      "inputExample": "{\"words\":[\"apple\",\"banana\"],\"s\":\"abc\"}",
+      "description": "The first letters may match, but the lengths differ, so the answer must be false.",
+      "testCriteria": "Solver should return false before comparing letters.",
+      "patterns": [
+        "length-check",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-single-word",
+      "title": "Single word of one letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a one-word list is valid when its first letter equals the string",
+      "inputExample": "{\"words\":[\"x\"],\"s\":\"x\"}",
+      "description": "The smallest valid case has one word and one letter.",
+      "testCriteria": "Solver should return true.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-repeated-letters",
+      "title": "Repeated first letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Letters",
+      "derivationTrace": "Strategy: each word contributes only its first letter, so repeated letters in later positions are not counted",
+      "inputExample": "{\"words\":[\"aab\",\"aaa\",\"ccc\"],\"s\":\"aac\"}",
+      "description": "The repeated letters inside words should not matter, only the first character at each position.",
+      "testCriteria": "Solver should compare only the first letters in order.",
+      "patterns": [
+        "first-letter",
+        "string-compare"
+      ]
+    }
+  ]
+}

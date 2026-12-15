@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3451",
+  "number": "3451",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Regex check, then count invalid rows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leading Zero",
+    "Octet Range",
+    "Octet Count",
+    "Non-numeric",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-leading-zero",
+      "title": "Leading zero in an octet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading Zero",
+      "derivationTrace": "Requirement: an octet with a leading zero is invalid even when its value is small",
+      "inputExample": "{\"logs\":[{\"log_id\":1,\"ip\":\"0.0.0.0\",\"status_code\":200},{\"log_id\":2,\"ip\":\"01.2.3.4\",\"status_code\":200}]}",
+      "description": "The first address is fine, while the second has a leading zero in its first octet.",
+      "testCriteria": "Answer must flag only the leading-zero address.",
+      "patterns": [
+        "regex-validation",
+        "leading-zero"
+      ]
+    },
+    {
+      "id": "req-octet-range",
+      "title": "Octet above 255",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Octet Range",
+      "derivationTrace": "Requirement: each octet must be at most 255",
+      "inputExample": "{\"logs\":[{\"log_id\":1,\"ip\":\"256.1.1.1\",\"status_code\":200},{\"log_id\":2,\"ip\":\"255.255.255.255\",\"status_code\":200}]}",
+      "description": "One octet is just past the limit, the other sits exactly on it.",
+      "testCriteria": "Answer must treat 255 as valid and 256 as invalid.",
+      "patterns": [
+        "boundary-value",
+        "regex-validation"
+      ]
+    },
+    {
+      "id": "req-octet-count",
+      "title": "Wrong number of octets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Octet Count",
+      "derivationTrace": "Requirement: an address needs exactly four octets",
+      "inputExample": "{\"logs\":[{\"log_id\":1,\"ip\":\"1.2.3\",\"status_code\":200},{\"log_id\":2,\"ip\":\"1.2.3.4.5\",\"status_code\":200}]}",
+      "description": "Both strings have the right characters but the wrong number of dot-separated parts.",
+      "testCriteria": "Answer must count both as invalid.",
+      "patterns": [
+        "structure-check"
+      ]
+    },
+    {
+      "id": "req-non-numeric",
+      "title": "Letters inside an octet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Non-numeric",
+      "derivationTrace": "Requirement: an octet must be decimal digits only",
+      "inputExample": "{\"logs\":[{\"log_id\":1,\"ip\":\"1.a.3.4\",\"status_code\":200},{\"log_id\":2,\"ip\":\"1.2.3.4\",\"status_code\":200}]}",
+      "description": "A single letter spoils an otherwise well-formed address.",
+      "testCriteria": "Answer must reject the address containing a letter.",
+      "patterns": [
+        "character-class"
+      ]
+    },
+    {
+      "id": "strat-order",
+      "title": "Ties ordered by address",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: the grouped output sorts by count, then by address",
+      "inputExample": "{\"logs\":[{\"log_id\":1,\"ip\":\"9.9.9.9.9\",\"status_code\":200},{\"log_id\":2,\"ip\":\"1.1.1\",\"status_code\":200},{\"log_id\":3,\"ip\":\"1.1.1\",\"status_code\":200}]}",
+      "description": "Two invalid addresses have the same count, so the alphabetical tie break decides the order.",
+      "testCriteria": "Answer must order equal counts by address ascending.",
+      "patterns": [
+        "group-sort-tiebreak"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1946",
+  "number": "1946",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Start at first improvable digit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identity map",
+    "Early stop",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-identity",
+      "title": "A map that changes nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identity map",
+      "derivationTrace": "Requirement: the mapping may leave every digit unchanged, so the best answer may be the input",
+      "inputExample": "{\"num\":\"4321\",\"change\":[0,1,2,3,4,5,6,7,8,9]}",
+      "description": "With the identity map no substitution helps.",
+      "testCriteria": "The output equals the input.",
+      "patterns": [
+        "identity-map"
+      ]
+    },
+    {
+      "id": "str-early-stop",
+      "title": "A mapping that lowers a digit mid-block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early stop",
+      "derivationTrace": "Strategy: once a digit is lowered inside the block, the block must stop",
+      "inputExample": "{\"num\":\"808\",\"change\":[9,8,7,6,5,4,3,2,1,0]}",
+      "description": "A block that continues past a lowered digit produces a smaller number.",
+      "testCriteria": "The mutation stops at the first position where the map does not raise the digit.",
+      "patterns": [
+        "greedy-block",
+        "early-stop"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "A mapped digit equal to the original",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: an equal digit does not justify continuing the block",
+      "inputExample": "{\"num\":\"5555\",\"change\":[0,1,2,3,4,5,6,7,8,9]}",
+      "description": "Equal values should not extend the block.",
+      "testCriteria": "The result is unchanged, not partially mutated.",
+      "patterns": [
+        "greedy-block",
+        "tie-handling"
+      ]
+    }
+  ]
+}

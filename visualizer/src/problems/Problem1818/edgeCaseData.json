@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1818",
+  "number": "1818",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted nearest replacement",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal Arrays",
+    "Single Value",
+    "Duplicate Candidates"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "The arrays already match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Arrays",
+      "derivationTrace": "The difference sum is zero, so no replacement can improve it.",
+      "inputExample": "{\"nums1\":[4,4],\"nums2\":[4,4]}",
+      "description": "The result is zero.",
+      "testCriteria": [
+        "binary-search-answer",
+        "sorted-search"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "A replacement would make things worse",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "A replacement is optional, so the original difference must be kept when every candidate is worse.",
+      "inputExample": "{\"nums1\":[2],\"nums2\":[9]}",
+      "description": "The result equals the original absolute difference.",
+      "testCriteria": [
+        "binary-search-answer",
+        "no-change-option"
+      ]
+    },
+    {
+      "id": "str-3",
+      "title": "Repeated values in the candidate pool",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate Candidates",
+      "derivationTrace": "Duplicate values in the sorted copy must not break the nearest search or the single-best-saving choice.",
+      "inputExample": "{\"nums1\":[5,5,8],\"nums2\":[1,8,8]}",
+      "description": "The result matches the best single replacement, with duplicates handled.",
+      "testCriteria": [
+        "binary-search-answer",
+        "duplicates"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3178",
+  "number": "3178",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bouncing pass across the line, moving one child per second",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Wall",
+    "Period",
+    "Two children",
+    "Long run"
+  ],
+  "cases": [
+    {
+      "id": "req-two-children",
+      "title": "Two children bounce back and forth",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two children",
+      "derivationTrace": "Requirement: n can be 2, so the pass reverses at every step",
+      "inputExample": "{\"n\":2,\"k\":5}",
+      "description": "With two children the ball alternates each second, which is the smallest bounce case.",
+      "testCriteria": "The solver must show the holder alternating and name the child after k seconds.",
+      "patterns": [
+        "reflection-at-wall",
+        "parity"
+      ]
+    },
+    {
+      "id": "strat-wall-reflect",
+      "title": "The ball reaches an end and reverses",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wall",
+      "derivationTrace": "Strategy: when the pass hits child n-1 the direction flips, so the position reflects off the end",
+      "inputExample": "{\"n\":4,\"k\":3}",
+      "description": "The pass arrives at the last child exactly at the boundary and must reverse direction.",
+      "testCriteria": "The solver must show the direction flip at the last child.",
+      "patterns": [
+        "reflection-at-wall",
+        "direction-state"
+      ]
+    },
+    {
+      "id": "strat-long-period",
+      "title": "A long run wraps around the bounce",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long run",
+      "derivationTrace": "Strategy: the position repeats with a period of twice n minus two, so a long k reduces to a short cycle",
+      "inputExample": "{\"n\":5,\"k\":8}",
+      "description": "The pass goes out and back, so a large k must be reduced by the bounce period.",
+      "testCriteria": "The solver must show the reduced position within the cycle.",
+      "patterns": [
+        "reflection-at-wall",
+        "modular-period"
+      ]
+    },
+    {
+      "id": "req-k-short",
+      "title": "The pass has not reached the end yet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wall",
+      "derivationTrace": "Requirement: k can be smaller than n-1, so no bounce happens before the answer",
+      "inputExample": "{\"n\":6,\"k\":2}",
+      "description": "With a short k the pass never reaches the wall, and the answer is a simple shift.",
+      "testCriteria": "The solver must show a holder reached without any direction change.",
+      "patterns": [
+        "direction-state"
+      ]
+    }
+  ]
+}

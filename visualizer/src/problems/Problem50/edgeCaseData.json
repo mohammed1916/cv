@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem50",
+  "number": "50",
+  "approaches": [
+    { "id": "main", "name": "Binary exponentiation", "isMain": true }
+  ],
+  "tags": ["Negative Exponent", "Zero Base", "Extreme Exponent", "Bit Walk"],
+  "cases": [
+    {
+      "id": "req-negative-exponent",
+      "title": "A negative exponent inverts the base",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Exponent",
+      "derivationTrace": "Requirement: n can be negative, so the answer is the reciprocal of x raised to -n",
+      "inputExample": "2 -2",
+      "description": "The answer is a fraction, not a whole number, so the sign of n must be handled before any squaring.",
+      "testCriteria": "The result is the reciprocal of the positive power, a value between 0 and 1.",
+      "patterns": ["binary-exponentiation", "reciprocal-base"]
+    },
+    {
+      "id": "req-zero-base",
+      "title": "A zero base with a positive exponent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Base",
+      "derivationTrace": "Requirement: x can be zero, and any positive power of zero is zero",
+      "inputExample": "0 5",
+      "description": "Every squaring step keeps the base at zero, so the result must stay zero without a special branch in the loop.",
+      "testCriteria": "The result is 0.",
+      "patterns": ["binary-exponentiation"]
+    },
+    {
+      "id": "req-extreme-exponent",
+      "title": "The most negative exponent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Extreme Exponent",
+      "derivationTrace": "Requirement: n ranges down to -2^31, whose absolute value does not fit in a 32-bit signed integer",
+      "inputExample": "-1 -2147483648",
+      "description": "The exponent must be negated safely, and the loop must run about 32 times rather than once per unit of n.",
+      "testCriteria": "The answer is exactly 1 or -1 depending on parity, and the solver finishes without a long loop.",
+      "patterns": ["binary-exponentiation", "reciprocal-base", "bit-walk"]
+    },
+    {
+      "id": "strat-bit-walk",
+      "title": "Each set bit multiplies a squared power",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bit Walk",
+      "derivationTrace": "Binary exponentiation reads n bit by bit, squaring the base each step and multiplying in on set bits",
+      "inputExample": "3 13",
+      "description": "The exponent 13 has bits that are set at positions 0, 2 and 3, so the result should pick up three squared powers of 3.",
+      "testCriteria": "The result equals 3 raised to 13, and the trace shows a multiplication only at set bits.",
+      "patterns": ["binary-exponentiation", "bit-walk"]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1632",
+  "number": "1632",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find over equal-value groups",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "Ties",
+    "Components",
+    "Row Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: one cell has no row or column competitors",
+      "inputExample": "{\"matrix\":[[7]]}",
+      "description": "With one value the only rank is the first rank.",
+      "testCriteria": "The answer is a single rank of 1.",
+      "patterns": [
+        "trivial-base"
+      ]
+    },
+    {
+      "id": "req-row-ties",
+      "title": "Equal values in one row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal values in the same row must share one rank",
+      "inputExample": "{\"matrix\":[[3,3,3]]}",
+      "description": "The three equal cells sit in one row and must receive the same rank.",
+      "testCriteria": "All three cells get the same rank.",
+      "patterns": [
+        "equal-value-group",
+        "shared-rank"
+      ]
+    },
+    {
+      "id": "str-component",
+      "title": "Linked cells across rows and columns",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Components",
+      "derivationTrace": "Strategy: cells that share a row or column with equal values form one group",
+      "inputExample": "{\"matrix\":[[-1,0,0],[0,5,-1]]}",
+      "description": "Equal values in different rows and columns connect into one component through shared lines.",
+      "testCriteria": "Cells in the same union-find component receive one rank.",
+      "patterns": [
+        "union-find",
+        "equal-value-group"
+      ]
+    },
+    {
+      "id": "str-row-chain",
+      "title": "Rank propagates along a chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Row Chain",
+      "derivationTrace": "Strategy: a rank can depend on a distant cell through a chain of shared rows and columns",
+      "inputExample": "{\"matrix\":[[-100,50],[50,100],[100,-100]]}",
+      "description": "A value in the first row is tied to a value in the last row through the middle row.",
+      "testCriteria": "The rank of distant cells must reflect the whole chain, not only direct neighbours.",
+      "patterns": [
+        "union-find",
+        "rank-propagation"
+      ]
+    }
+  ]
+}

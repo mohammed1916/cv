@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2049",
+  "number": "2049",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subtree sizes give component products",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Chain",
+    "Ties",
+    "Single root"
+  ],
+  "cases": [
+    {
+      "id": "str-chain",
+      "title": "A chain balances near the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Removing a node in a path splits it into two sides whose product peaks near the centre",
+      "inputExample": "{\"parents\":[-1,0,1,2,3]}",
+      "description": "A straight chain produces one score per node.",
+      "testCriteria": "The solver must choose the middle-like node with the largest product, using the parent-side component.",
+      "patterns": [
+        "subtree-size",
+        "parent-side-component"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Symmetric branches create tied scores",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Equal component products must each be counted, not only the first maximum",
+      "inputExample": "{\"parents\":[-1,0,0,1,1,2,2]}",
+      "description": "Two symmetric subtrees give several nodes the same score.",
+      "testCriteria": "The count must include every node that shares the highest product.",
+      "patterns": [
+        "tie-counting"
+      ]
+    },
+    {
+      "id": "req-root",
+      "title": "A single root has no nonempty removal components",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single root",
+      "derivationTrace": "Removing the only node leaves nothing to multiply",
+      "inputExample": "{\"parents\":[-1]}",
+      "description": "The tree is one node.",
+      "testCriteria": "The count must be one under the rule that an empty product is excluded from scoring.",
+      "patterns": [
+        "tree-traversal"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2776",
+  "number": "2776",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Promise wrapper with error-first callback",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Error Path",
+    "Success Path",
+    "Zero Delay"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero delay success",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Delay",
+      "derivationTrace": "Zero delay success",
+      "inputExample": "{\"ok\":true,\"value\":\"\",\"ms\":0}",
+      "description": "The callback fires immediately, and the value is an empty string.",
+      "testCriteria": "The promise must resolve with the empty string.",
+      "patterns": [
+        "callback-wrap"
+      ]
+    },
+    {
+      "id": "strat-reject",
+      "title": "Error argument rejects",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Error Path",
+      "derivationTrace": "Error argument rejects",
+      "inputExample": "{\"ok\":false,\"error\":\"x\",\"ms\":500}",
+      "description": "The first callback argument is the error, so a set error must reject the promise.",
+      "testCriteria": "The trace must choose reject and carry the error value.",
+      "patterns": [
+        "callback-wrap",
+        "error-first"
+      ]
+    },
+    {
+      "id": "strat-falsy",
+      "title": "Falsy success value still resolves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Success Path",
+      "derivationTrace": "Falsy success value still resolves",
+      "inputExample": "{\"ok\":true,\"value\":false,\"ms\":10}",
+      "description": "The check must test whether an error is present, not whether the value is truthy.",
+      "testCriteria": "A false value must resolve the promise, not reject it.",
+      "patterns": [
+        "callback-wrap",
+        "error-first"
+      ]
+    }
+  ]
+}

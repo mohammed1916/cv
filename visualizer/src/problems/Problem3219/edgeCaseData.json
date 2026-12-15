@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3219",
+  "number": "3219",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Largest cut first",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No cuts",
+    "One axis",
+    "Ties",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-no-cuts",
+      "title": "Single cell cake",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No cuts",
+      "derivationTrace": "Requirement: the smallest grid needs no cuts",
+      "inputExample": "{\"m\":1,\"n\":1,\"horizontalCut\":[],\"verticalCut\":[]}",
+      "description": "The total cost of an uncut cake is zero.",
+      "testCriteria": "The result should be zero.",
+      "patterns": [
+        "greedy-largest-first"
+      ]
+    },
+    {
+      "id": "req-one-axis",
+      "title": "Several horizontal cuts only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One axis",
+      "derivationTrace": "Requirement: a single column means every horizontal cut is paid once",
+      "inputExample": "{\"m\":4,\"n\":1,\"horizontalCut\":[1,2,3],\"verticalCut\":[]}",
+      "description": "Cuts multiply by one vertical piece, so the total is just their sum.",
+      "testCriteria": "The frames should show the cuts in descending order.",
+      "patterns": [
+        "greedy-largest-first"
+      ]
+    },
+    {
+      "id": "str-ties",
+      "title": "Ties across axes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: equal costs must be handled consistently on both lists",
+      "inputExample": "{\"m\":2,\"n\":3,\"horizontalCut\":[2],\"verticalCut\":[2,2]}",
+      "description": "Equal costs switch the choice, which shows whether ties affect the total.",
+      "testCriteria": "The ordering should be deterministic and the total should match the cut sum.",
+      "patterns": [
+        "greedy-largest-first",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "req-cost-bounds",
+      "title": "Maximum cut costs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: each cut cost is at most 100",
+      "inputExample": "{\"m\":2,\"n\":2,\"horizontalCut\":[100],\"verticalCut\":[100]}",
+      "description": "The largest allowed cost must not overflow the displayed total.",
+      "testCriteria": "The total should equal the sum of the two cut costs at their multipliers.",
+      "patterns": [
+        "greedy-largest-first",
+        "bounds-check"
+      ]
+    }
+  ]
+}

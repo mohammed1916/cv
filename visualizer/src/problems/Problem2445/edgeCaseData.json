@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2445",
+  "number": "2445",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Top-down parity of marks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Root",
+    "Repeated Query",
+    "Subtree Spread"
+  ],
+  "cases": [
+    {
+      "id": "req-root",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root",
+      "derivationTrace": "Requirement: with one node the query toggles the root, so the single value is one",
+      "inputExample": "{\"n\":1,\"queries\":[1]}",
+      "description": "One toggle on the only node leaves it with value one.",
+      "testCriteria": "The answer must be one and the trace must show the root parity flip.",
+      "patterns": [
+        "tree-parity",
+        "heap-indexing"
+      ]
+    },
+    {
+      "id": "main-repeat",
+      "title": "Same node queried three times",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Query",
+      "derivationTrace": "Strategy: a node queried an odd number of times has its mark on, and an even number cancels",
+      "inputExample": "{\"n\":7,\"queries\":[2,2,2]}",
+      "description": "Three toggles on the same node leave one net mark, which then spreads to its subtree.",
+      "testCriteria": "The trace must show the mark applied after an odd count and the subtree of the node updated.",
+      "patterns": [
+        "tree-parity",
+        "heap-indexing"
+      ]
+    },
+    {
+      "id": "main-spread",
+      "title": "Mark at the root spreads down",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subtree Spread",
+      "derivationTrace": "Strategy: a mark on the root flows to every node, and a later mark on a child cancels only its own subtree",
+      "inputExample": "{\"n\":7,\"queries\":[1,4]}",
+      "description": "The root mark reaches all nodes, then the child mark flips only the branch under that child.",
+      "testCriteria": "The trace must show every node inheriting the root mark and the second mark changing only its branch.",
+      "patterns": [
+        "tree-parity",
+        "heap-indexing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3441",
+  "number": "3441",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Memoised DP over position, last letter and run length",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Too short",
+    "Already good",
+    "Run length cap",
+    "Mixed runs"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Caption shorter than three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too short",
+      "derivationTrace": "Requirement: every run must reach three letters, so a caption of two letters has no valid result",
+      "inputExample": "{\"caption\":\"ab\"}",
+      "description": "Two letters cannot form a run of three, so the answer is the empty string.",
+      "testCriteria": "The visual must show the empty answer and the reason.",
+      "patterns": [
+        "run-constraint",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-good",
+      "title": "Caption already valid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already good",
+      "derivationTrace": "Requirement: a caption whose runs already reach three letters has cost zero",
+      "inputExample": "{\"caption\":\"aaabbb\"}",
+      "description": "The runs are already long enough, so no shift is needed.",
+      "testCriteria": "The visual must show zero cost and the caption unchanged.",
+      "patterns": [
+        "run-constraint",
+        "zero-cost"
+      ]
+    },
+    {
+      "id": "strat-run-cap",
+      "title": "Run state stops at three",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run length cap",
+      "derivationTrace": "Strategy: the state tracks the run length only up to three, since longer runs need no more information",
+      "inputExample": "{\"caption\":\"aaaaaa\"}",
+      "description": "Once a run reaches three, any further repeat is allowed. The memo keys do not need to distinguish longer runs.",
+      "testCriteria": "The visual must show the run counter staying at three after the third repeat.",
+      "patterns": [
+        "memo-state",
+        "run-constraint"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Cheapest change inside a mixed caption",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed runs",
+      "derivationTrace": "Strategy: each position chooses a letter, and the total cost is the shift distance from the original letter",
+      "inputExample": "{\"caption\":\"bbcaa\"}",
+      "description": "Several letters may need to change, and the cheapest set of runs may not keep the original letters.",
+      "testCriteria": "The visual must show each position with its chosen letter and the shift cost.",
+      "patterns": [
+        "memo-state",
+        "shift-cost"
+      ]
+    }
+  ]
+}

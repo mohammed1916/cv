@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3410",
+  "number": "3410",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Kadane over surviving values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No removal",
+    "All equal",
+    "Negative values",
+    "Removal joins halves",
+    "Largest value removed"
+  ],
+  "cases": [
+    {
+      "id": "strat-all-equal",
+      "title": "Removing the only value is skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All equal",
+      "derivationTrace": "Strategy: the loop skips a value when removing it would leave nothing",
+      "inputExample": "{\"nums\":[7,7,7]}",
+      "description": "Every value is the same, so the removal candidate would empty the array.",
+      "testCriteria": "The solver must skip the removal candidate and not return an empty subarray total.",
+      "patterns": [
+        "value-removal",
+        "empty-guard"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "All values negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: a subarray must contain at least one value",
+      "inputExample": "{\"nums\":[-9,-2,-5]}",
+      "description": "No positive sum exists, so the best subarray is a single least-negative value.",
+      "testCriteria": "The answer must be a single surviving value, never zero from an empty subarray.",
+      "patterns": [
+        "kadane",
+        "non-empty"
+      ]
+    },
+    {
+      "id": "strat-join",
+      "title": "Removal joins two halves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Removal joins halves",
+      "derivationTrace": "Strategy: removing a middle value lets the two neighbouring halves form one subarray",
+      "inputExample": "{\"nums\":[2,-1,-9,3,4]}",
+      "description": "Removing the large negative middle value makes the two sides adjacent in the survivors list.",
+      "testCriteria": "The survivor scan must treat the neighbours as adjacent, keeping original indices for the picture.",
+      "patterns": [
+        "kadane",
+        "value-removal"
+      ]
+    },
+    {
+      "id": "strat-biggest-negative",
+      "title": "Removing a negative can help",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Largest value removed",
+      "derivationTrace": "Strategy: each distinct value is tried as the removal, including negative ones",
+      "inputExample": "{\"nums\":[5,-8,5,-1]}",
+      "description": "Removing the most negative value can merge the positive parts across it.",
+      "testCriteria": "Every distinct value must be tried, not only the maximum.",
+      "patterns": [
+        "kadane",
+        "value-removal"
+      ]
+    }
+  ]
+}

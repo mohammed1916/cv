@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3218",
+  "number": "3218",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Largest cut first",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No cuts",
+    "One axis",
+    "Ties",
+    "Multiplier"
+  ],
+  "cases": [
+    {
+      "id": "req-no-cuts",
+      "title": "No cuts needed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No cuts",
+      "derivationTrace": "Requirement: a 1 by 1 cake has no cut lists",
+      "inputExample": "{\"m\":1,\"n\":1,\"horizontalCut\":[],\"verticalCut\":[]}",
+      "description": "With no cuts the total cost is zero.",
+      "testCriteria": "The loop should not run and the result should be zero.",
+      "patterns": [
+        "greedy-largest-first"
+      ]
+    },
+    {
+      "id": "req-one-axis",
+      "title": "Only vertical cuts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One axis",
+      "derivationTrace": "Requirement: a single row has no horizontal cuts, so only vertical cuts remain",
+      "inputExample": "{\"m\":1,\"n\":3,\"horizontalCut\":[],\"verticalCut\":[5,2]}",
+      "description": "Each vertical cut is paid once for the single horizontal piece.",
+      "testCriteria": "The cuts should be taken in descending cost order with multiplier one.",
+      "patterns": [
+        "greedy-largest-first"
+      ]
+    },
+    {
+      "id": "str-tie-break",
+      "title": "Equal costs on both axes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when costs tie, the rule takes the horizontal cut first",
+      "inputExample": "{\"m\":2,\"n\":2,\"horizontalCut\":[3],\"verticalCut\":[3]}",
+      "description": "Taking either first gives the same total, which checks the tie branch.",
+      "testCriteria": "The horizontal cut should be chosen first and the total should match the sum of the two cuts.",
+      "patterns": [
+        "greedy-largest-first",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "str-multiplier",
+      "title": "Cheap cut with many pieces",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiplier",
+      "derivationTrace": "Strategy: a cut is multiplied by the number of pieces on the other axis, so order matters",
+      "inputExample": "{\"m\":3,\"n\":3,\"horizontalCut\":[1,9],\"verticalCut\":[4,2]}",
+      "description": "The expensive horizontal cut should go first while few vertical pieces exist.",
+      "testCriteria": "The frames should show each cut multiplied by the current piece count on the other axis.",
+      "patterns": [
+        "greedy-largest-first",
+        "piece-multiplier"
+      ]
+    }
+  ]
+}

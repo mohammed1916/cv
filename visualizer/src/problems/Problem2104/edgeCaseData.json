@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2104",
+  "number": "2104",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stacks",
+      "isMain": true
+    },
+    {
+      "id": "brute",
+      "name": "Check every subarray",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Negatives",
+    "Equal values",
+    "Monotone",
+    "Spike"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element gives zero range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a subarray with one value has maximum equal to minimum",
+      "inputExample": "[7]",
+      "description": "The only subarray is the element itself, so the sum of ranges must be zero.",
+      "testCriteria": "The answer is zero, not the element value.",
+      "patterns": [
+        "range-decomposition"
+      ]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative values keep the max minus min order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: ranges are maximum minus minimum, which stays nonnegative when values are negative",
+      "inputExample": "[-5, -5, -2, -9]",
+      "description": "Negative values make a naive sign assumption easy to break.",
+      "testCriteria": "The sum must stay nonnegative and match the true max minus min over every subarray.",
+      "patterns": [
+        "range-decomposition",
+        "sign-handling"
+      ]
+    },
+    {
+      "id": "strat-equal-values",
+      "title": "Equal neighbours must not be counted twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: strict and non-strict comparisons on each side split ties so each subarray is assigned once",
+      "inputExample": "[4, 4, 4]",
+      "description": "Equal values create many subarrays whose maximum is attained at several positions.",
+      "testCriteria": "Each subarray contributes its max and min exactly once; ties must not double count.",
+      "patterns": [
+        "monotonic-stack",
+        "tie-breaking"
+      ]
+    },
+    {
+      "id": "strat-monotone",
+      "title": "Strictly increasing values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Monotone",
+      "derivationTrace": "Strategy: in a rising run each element is the maximum of every subarray ending at it",
+      "inputExample": "[1, 2, 3, 4, 5]",
+      "description": "The stacks stay in a single chain, so every boundary is one step long.",
+      "testCriteria": "The stack boundaries must agree with the brute force totals for a fully rising array.",
+      "patterns": [
+        "monotonic-stack",
+        "range-decomposition"
+      ]
+    },
+    {
+      "id": "brute-spike",
+      "title": "A single spike dominates many subarrays",
+      "origin": "strategy",
+      "approach": "brute",
+      "tag": "Spike",
+      "derivationTrace": "Strategy: the brute scan extends each start and tracks running max and min, so a spike is seen by all subarrays that include it",
+      "inputExample": "[-2, 8]",
+      "description": "One large value and one small value give a clear answer the scan must track to the end.",
+      "testCriteria": "The brute scan must reach the subarray that spans both values and report their difference.",
+      "patterns": [
+        "brute-force-scan",
+        "range-decomposition"
+      ]
+    }
+  ]
+}

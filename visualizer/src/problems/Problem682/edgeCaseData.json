@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem682",
+  "number": "682",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack simulation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single score",
+    "Cancel to empty",
+    "Derived scores",
+    "Negative scores"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One score is its own total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single score",
+      "derivationTrace": "Requirement: a single integer operation is valid",
+      "inputExample": "[\"5\"]",
+      "description": "The record has one score, so the total is that score.",
+      "testCriteria": "The solver returns 5.",
+      "patterns": [
+        "stack-simulation"
+      ]
+    },
+    {
+      "id": "req-cancel",
+      "title": "Cancelling the only score empties the record",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cancel to empty",
+      "derivationTrace": "Requirement: C removes the last valid score, so the record can become empty",
+      "inputExample": "[\"7\",\"C\"]",
+      "description": "After the cancel the record holds no score.",
+      "testCriteria": "The solver returns 0.",
+      "patterns": [
+        "stack-simulation"
+      ]
+    },
+    {
+      "id": "str-derived",
+      "title": "Derived scores use the values on the stack",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Derived scores",
+      "derivationTrace": "Strategy: D and + read the stack, so the derived score must be pushed as a new value",
+      "inputExample": "[\"2\",\"D\",\"+\"]",
+      "description": "D pushes double the 2, and + pushes the sum of the last two scores.",
+      "testCriteria": "The solver returns the sum of the three stored scores.",
+      "patterns": [
+        "stack-simulation",
+        "derived-values"
+      ]
+    },
+    {
+      "id": "str-negative",
+      "title": "Negative scores still stack correctly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative scores",
+      "derivationTrace": "Strategy: a cancel removes the most recent negative score as well",
+      "inputExample": "[\"-3\",\"-6\",\"+\",\"C\"]",
+      "description": "The + adds two negative scores; C then removes that derived score.",
+      "testCriteria": "The solver returns the total of the two remaining negative scores.",
+      "patterns": [
+        "stack-simulation",
+        "derived-values"
+      ]
+    }
+  ]
+}

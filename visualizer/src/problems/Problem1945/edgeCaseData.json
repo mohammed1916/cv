@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1945",
+  "number": "1945",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Convert then digit-sum rounds",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Many rounds",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "req-one-step",
+      "title": "One letter and one round",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: k is at least one, so at least one digit-sum runs",
+      "inputExample": "{\"s\":\"a\",\"k\":1}",
+      "description": "The smallest input converts to a single digit.",
+      "testCriteria": "The result is one.",
+      "patterns": [
+        "convert-sum"
+      ]
+    },
+    {
+      "id": "str-rounds",
+      "title": "Several rounds shrink the value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Many rounds",
+      "derivationTrace": "Strategy: each round replaces the number by its digit sum until the rounds run out",
+      "inputExample": "{\"s\":\"iris\",\"k\":3}",
+      "description": "Multiple rounds check that the transform is applied the requested number of times.",
+      "testCriteria": "The result follows the rounds in order, not a single shortcut.",
+      "patterns": [
+        "convert-sum",
+        "digit-sum-rounds"
+      ]
+    },
+    {
+      "id": "str-large",
+      "title": "A long word with the maximum round count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large values",
+      "derivationTrace": "Strategy: the converted number can be long, so the first round must handle many digits",
+      "inputExample": "{\"s\":\"zzzzzzzzzzzz\",\"k\":6}",
+      "description": "A long conversion produces a large first number that the rounds must reduce.",
+      "testCriteria": "The solver handles the long conversion and applies all six rounds.",
+      "patterns": [
+        "convert-sum",
+        "digit-sum-rounds"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3173",
+  "number": "3173",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Write the OR of each neighbouring pair",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pairs",
+    "Length",
+    "Bits"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "A single value leaves no pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the answer has one fewer entry than the input, so one value gives an empty answer",
+      "inputExample": "[9]",
+      "description": "With one value there is no neighbouring pair, which tests the empty-result case.",
+      "testCriteria": "The answer must be empty and the solver must explain why.",
+      "patterns": [
+        "empty-result",
+        "pair-scan"
+      ]
+    },
+    {
+      "id": "strat-pair-bits",
+      "title": "Pairs that share and differ in bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bits",
+      "derivationTrace": "Strategy: each entry is OR of neighbours, so shared bits stay and differing bits combine",
+      "inputExample": "[1,2,4]",
+      "description": "Adjacent pairs have no shared bits here, so each OR is a combination of distinct bits.",
+      "testCriteria": "The solver must show two OR entries computed from consecutive pairs.",
+      "patterns": [
+        "pair-scan",
+        "bitwise-or"
+      ]
+    },
+    {
+      "id": "strat-equal-pair",
+      "title": "Equal neighbours OR to the same value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs",
+      "derivationTrace": "Strategy: OR of equal values returns that value, so the entry equals the repeated number",
+      "inputExample": "[6,6,1023]",
+      "description": "Equal neighbours keep their value, and the largest allowed value tests the widest bit pattern.",
+      "testCriteria": "The first entry must equal 6 and the second must show the full 1023 pattern.",
+      "patterns": [
+        "pair-scan",
+        "bitwise-or"
+      ]
+    },
+    {
+      "id": "req-zero-value",
+      "title": "Zero is a valid value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bits",
+      "derivationTrace": "Requirement: values start at 0, so OR with zero must return the other value",
+      "inputExample": "[0,5,0]",
+      "description": "Zero is the identity for OR, which checks that the neighbouring entries do not treat zero as missing.",
+      "testCriteria": "The answer must show that zero neighbours return the other value unchanged.",
+      "patterns": [
+        "identity-value",
+        "pair-scan"
+      ]
+    }
+  ]
+}

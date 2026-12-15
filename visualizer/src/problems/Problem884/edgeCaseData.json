@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem884",
+  "number": "884",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count words across both sentences",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Counting",
+    "Repeats",
+    "Shared words"
+  ],
+  "cases": [
+    {
+      "id": "str-repeat-inside",
+      "title": "A word repeated inside one sentence is excluded",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the global count must include both sentences before choosing winners",
+      "inputExample": "{\"s1\":\"red red blue\",\"s2\":\"green\"}",
+      "description": "A word that looks unique within its own sentence is disqualified by its own repetition.",
+      "testCriteria": "The result must omit the repeated word and keep the two singleton words from the other sentence.",
+      "patterns": [
+        "global-count",
+        "singleton-filter"
+      ]
+    },
+    {
+      "id": "str-shared-cancels",
+      "title": "A shared word is not a singleton",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared words",
+      "derivationTrace": "Strategy: a word present in both sentences has a total count of at least two",
+      "inputExample": "{\"s1\":\"x y\",\"s2\":\"y z\"}",
+      "description": "The shared word appears once in each sentence, so it has a combined count of two.",
+      "testCriteria": "The shared word must be absent from the result while the other unique words remain.",
+      "patterns": [
+        "global-count",
+        "singleton-filter"
+      ]
+    },
+    {
+      "id": "req-disjoint",
+      "title": "Fully disjoint sentences",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counting",
+      "derivationTrace": "Requirement: the two sentences can share no vocabulary at all",
+      "inputExample": "{\"s1\":\"apple\",\"s2\":\"banana\"}",
+      "description": "Every word is a singleton when nothing overlaps.",
+      "testCriteria": "Each word from both sentences must appear in the result exactly once.",
+      "patterns": [
+        "disjoint-input"
+      ]
+    }
+  ]
+}

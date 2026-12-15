@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3555",
+  "number": "3555",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-window sorted comparison with first and last mismatch",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window of one",
+    "Full window",
+    "Sorted windows",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Windows of length one are always sorted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window of one",
+      "derivationTrace": "Requirement: k can be 1",
+      "inputExample": "{\"nums\":[3,1,2],\"k\":1}",
+      "description": "A single element is already in order, so every window needs no repair.",
+      "testCriteria": "Every answer is zero.",
+      "patterns": [
+        "boundary-window",
+        "already-sorted"
+      ]
+    },
+    {
+      "id": "req-full",
+      "title": "One window covers the whole list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full window",
+      "derivationTrace": "Requirement: k can equal the list length",
+      "inputExample": "{\"nums\":[1,3,2,4],\"k\":4}",
+      "description": "There is only one window, so the answer is the first and last mismatch of the full list.",
+      "testCriteria": "The output has a single entry.",
+      "patterns": [
+        "sorted-extremes",
+        "single-window"
+      ]
+    },
+    {
+      "id": "str-sorted",
+      "title": "Sorted windows are skipped cheaply",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted windows",
+      "derivationTrace": "Strategy: a window that equals its sorted copy records zero without a segment search",
+      "inputExample": "{\"nums\":[1,2,5,3,4],\"k\":2}",
+      "description": "Some windows are already sorted while others break order at a single boundary.",
+      "testCriteria": "Sorted windows record zero and unsorted windows record their mismatch span.",
+      "patterns": [
+        "sorted-window-skip",
+        "first-last-mismatch"
+      ]
+    },
+    {
+      "id": "req-dup",
+      "title": "Duplicate values can hide a mismatch",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: values may repeat",
+      "inputExample": "{\"nums\":[2,2,1,2],\"k\":3}",
+      "description": "Equal values at the edges of a window must not be mistaken for a mismatch.",
+      "testCriteria": "The mismatch search skips over equal neighbours correctly.",
+      "patterns": [
+        "first-last-mismatch",
+        "duplicates"
+      ]
+    }
+  ]
+}

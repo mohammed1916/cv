@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1412",
+  "number": "1412",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-exam extremes then anti-join",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Absence",
+    "Single row",
+    "Extremes"
+  ],
+  "cases": [
+    {
+      "id": "req-tie-loud",
+      "title": "Tied lowest score marks both students",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: every student who holds an extreme score is marked, including ties",
+      "inputExample": "{\"students\":[{\"student_id\":1,\"student_name\":\"Ana\"},{\"student_id\":2,\"student_name\":\"Ben\"},{\"student_id\":3,\"student_name\":\"Cy\"}],\"exams\":[{\"exam_id\":10,\"student_id\":1,\"score\":50},{\"exam_id\":10,\"student_id\":2,\"score\":50},{\"exam_id\":10,\"student_id\":3,\"score\":70}]}",
+      "description": "Original: two students share the lowest score, so neither is quiet.",
+      "testCriteria": "Only the student with the middle score may appear, and the tied students must not.",
+      "patterns": [
+        "group-extremes",
+        "anti-join"
+      ]
+    },
+    {
+      "id": "req-never-took",
+      "title": "A student with no exam is excluded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absence",
+      "derivationTrace": "Requirement: a quiet student must have taken at least one exam",
+      "inputExample": "{\"students\":[{\"student_id\":1,\"student_name\":\"Ana\"},{\"student_id\":4,\"student_name\":\"Dee\"}],\"exams\":[{\"exam_id\":10,\"student_id\":1,\"score\":60},{\"exam_id\":10,\"student_id\":4,\"score\":90}]}",
+      "description": "Original: a registered student who sat no exam must not appear in the result.",
+      "testCriteria": "Dee must be absent from the output even though she is in the students list.",
+      "patterns": [
+        "anti-join",
+        "membership-filter"
+      ]
+    },
+    {
+      "id": "req-single-exam",
+      "title": "One exam makes its only student loud",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: with one row, that row is both the lowest and the highest",
+      "inputExample": "{\"students\":[{\"student_id\":2,\"student_name\":\"Ben\"}],\"exams\":[{\"exam_id\":5,\"student_id\":2,\"score\":40}]}",
+      "description": "Original: the minimum and maximum coincide, so the lone student is excluded.",
+      "testCriteria": "The result must be empty.",
+      "patterns": [
+        "group-extremes",
+        "edge-single-group"
+      ]
+    },
+    {
+      "id": "strat-per-exam",
+      "title": "Extremes are computed per exam",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extremes",
+      "derivationTrace": "Strategy: the lowest and highest are taken within each exam, not globally",
+      "inputExample": "{\"students\":[{\"student_id\":1,\"student_name\":\"Ana\"},{\"student_id\":2,\"student_name\":\"Ben\"},{\"student_id\":3,\"student_name\":\"Cy\"}],\"exams\":[{\"exam_id\":1,\"student_id\":1,\"score\":10},{\"exam_id\":1,\"student_id\":2,\"score\":30},{\"exam_id\":2,\"student_id\":2,\"score\":80},{\"exam_id\":2,\"student_id\":3,\"score\":20}]}",
+      "description": "Original: a student can be extreme in one exam and average in another.",
+      "testCriteria": "The answer must depend on each exam separately, so a global minimum would give the wrong students.",
+      "patterns": [
+        "group-extremes",
+        "partition-by-key"
+      ]
+    }
+  ]
+}

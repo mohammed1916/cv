@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem422",
+  "number": "422",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mirror cell check",
+      "isMain": true
+    },
+    {
+      "id": "compare-columns",
+      "name": "Compare rows with columns",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single row",
+    "Ragged",
+    "Asymmetry"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: a one-letter word forms a valid one-by-one square",
+      "inputExample": "[\"a\"]",
+      "description": "A single cell is always its own mirror, so the square is valid.",
+      "testCriteria": "The result must be valid.",
+      "patterns": [
+        "minimum-length"
+      ]
+    },
+    {
+      "id": "req-ragged",
+      "title": "Shorter row than the column count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ragged",
+      "derivationTrace": "Requirement: each word must have the same length as the number of words",
+      "inputExample": "[\"abc\",\"b\"]",
+      "description": "The second word is too short to fill its row, so the square cannot be valid.",
+      "testCriteria": "The check must reject the shape before comparing letters.",
+      "patterns": [
+        "length-mismatch"
+      ]
+    },
+    {
+      "id": "st-asym",
+      "title": "Mirror letters differ",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Asymmetry",
+      "derivationTrace": "The mirror of cell (0,1) is cell (1,0), and these must match",
+      "inputExample": "[\"xa\",\"bz\"]",
+      "description": "The letters across the diagonal disagree, so the first mismatch should stop the check.",
+      "testCriteria": "The visual must stop at the first mismatched mirror pair.",
+      "patterns": [
+        "mirror-cell"
+      ]
+    },
+    {
+      "id": "st-extra-row",
+      "title": "Extra row without a matching column",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ragged",
+      "derivationTrace": "A third word needs a third column, which two-letter words do not supply",
+      "inputExample": "[\"ab\",\"ba\",\"cc\"]",
+      "description": "Three words of length two cannot form a square because the mirror index runs past the width.",
+      "testCriteria": "The visual must show the mirror cell missing for the extra row.",
+      "patterns": [
+        "mirror-cell",
+        "length-mismatch"
+      ]
+    },
+    {
+      "id": "st-columns",
+      "title": "Column string comparison agrees",
+      "origin": "strategy",
+      "approach": "compare-columns",
+      "tag": "Asymmetry",
+      "derivationTrace": "Building each column as a string must match the same rule the mirror check uses",
+      "inputExample": "[\"hi\",\"ih\"]",
+      "description": "Each column read top to bottom should equal the matching row.",
+      "testCriteria": "The visual must show each column string compared with its row.",
+      "patterns": [
+        "column-string-compare"
+      ]
+    }
+  ]
+}

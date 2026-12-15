@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4008",
+  "number": "4008",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on starting strength",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single monster",
+    "Big jump",
+    "Boost range",
+    "Temporary boost"
+  ],
+  "cases": [
+    {
+      "id": "req-single-monster",
+      "title": "One monster to defeat",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single monster",
+      "derivationTrace": "The starting strength must reach the one monster",
+      "inputExample": "{\"strengths\":[5],\"boosts\":[]}",
+      "description": "The search must find the exact threshold for one monster.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "exact-threshold"
+      ]
+    },
+    {
+      "id": "req-big-jump",
+      "title": "A monster far above the rest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Big jump",
+      "derivationTrace": "The large monster sets the search range",
+      "inputExample": "{\"strengths\":[3,30],\"boosts\":[]}",
+      "description": "The answer is driven by the strongest monster, which tests the upper bound of the search.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "search-bounds"
+      ]
+    },
+    {
+      "id": "req-boost-range",
+      "title": "A boost covers every monster",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boost range",
+      "derivationTrace": "A boost that covers every monster lowers the required start",
+      "inputExample": "{\"strengths\":[2,2,2],\"boosts\":[[0,2,1]]}",
+      "description": "The boost applies to the comparison, not to the stored strength.",
+      "testCriteria": "The answer must reflect the temporary boost on every monster.",
+      "patterns": [
+        "range-boost"
+      ]
+    },
+    {
+      "id": "str-temporary-boost",
+      "title": "Overlapping boosts on some monsters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Temporary boost",
+      "derivationTrace": "Boosts apply only during the comparison, and the stored strength is kept",
+      "inputExample": "{\"strengths\":[4,9,3,12],\"boosts\":[[1,2,6],[3,3,2]]}",
+      "description": "Each guess replays the monsters, adding overlapping boosts only to the check.",
+      "testCriteria": "The answer must be the least starting strength that passes the replay.",
+      "patterns": [
+        "binary-search-answer",
+        "temporary-boost"
+      ]
+    }
+  ]
+}

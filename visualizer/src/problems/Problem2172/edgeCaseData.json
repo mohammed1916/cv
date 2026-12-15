@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2172",
+  "number": "2172",
+  "approaches": [
+    { "id": "main", "name": "Bitmask DP over slot fill state", "isMain": true }
+  ],
+  "tags": ["Full Slots", "Single Slot", "Empty Slots", "Shared Bits"],
+  "cases": [
+    {
+      "id": "req-full-slots",
+      "title": "Every slot takes two numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Slots",
+      "derivationTrace": "Requirement: the number of values equals twice the slot count, so every slot must be filled exactly twice",
+      "inputExample": "{\"nums\":[1,2,3,4,5,6],\"slots\":3}",
+      "description": "Every position of the DP mask is used, so the state must track two fills per slot.",
+      "testCriteria": "The trace must place all six values and show each slot's pair in the final state.",
+      "patterns": ["bitmask-dp", "full-capacity"]
+    },
+    {
+      "id": "req-single-slot",
+      "title": "One slot with one number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Slot",
+      "derivationTrace": "Requirement: the slot count can be one and the value count can be smaller than capacity",
+      "inputExample": "{\"nums\":[7],\"slots\":1}",
+      "description": "The only slot holds the only number, and the AND term is that number AND 1.",
+      "testCriteria": "The trace must show the single placement and the result must use slot index 1.",
+      "patterns": ["bitmask-dp", "single-slot"]
+    },
+    {
+      "id": "strat-shared-bits",
+      "title": "Identical large values compete for slots",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Bits",
+      "derivationTrace": "Strategy: when every value has the same bits, the placement choice only changes which slot index each value is paired with",
+      "inputExample": "{\"nums\":[15,15],\"slots\":2}",
+      "description": "Both values are identical, so the DP must still try both slot indices and keep the better combination.",
+      "testCriteria": "The trace must show both slot indices being tried for the same value and the state recording which one was used.",
+      "patterns": ["bitmask-dp", "slot-assignment"]
+    },
+    {
+      "id": "strat-empty-slots",
+      "title": "Some slots stay empty",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty Slots",
+      "derivationTrace": "Strategy: when there are fewer values than capacity, the DP must allow final states where some slot positions remain unused",
+      "inputExample": "{\"nums\":[1,2,3],\"slots\":3}",
+      "description": "Only three of the six positions are filled, so the best final mask is not full.",
+      "testCriteria": "The solver must accept a final state with unused positions and the trace must show which positions stay empty.",
+      "patterns": ["bitmask-dp", "partial-fill"]
+    }
+  ]
+}

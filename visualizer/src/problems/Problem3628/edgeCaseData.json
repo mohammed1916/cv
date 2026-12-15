@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3628",
+  "number": "3628",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count LCT subsequences and compare insertion gains",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Letter",
+    "Balanced",
+    "Reversed Order",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: one letter cannot form an LCT subsequence, so the insertion must create one",
+      "inputExample": "\"C\"",
+      "description": "With only one letter, the base count is zero and the insertion decides the answer.",
+      "testCriteria": "The result shows the gain from the best insertion.",
+      "patterns": [
+        "subsequence-count",
+        "prefix-counts"
+      ]
+    },
+    {
+      "id": "req-reversed",
+      "title": "Letters in the wrong order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reversed Order",
+      "derivationTrace": "Requirement: T before C before L gives a low base count",
+      "inputExample": "\"TTTLLL\"",
+      "description": "The letters are in the reverse of the required order, so the base count is small.",
+      "testCriteria": "The trace shows the base count and the gains.",
+      "patterns": [
+        "subsequence-count",
+        "prefix-counts"
+      ]
+    },
+    {
+      "id": "main-balanced",
+      "title": "Balanced letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Balanced",
+      "derivationTrace": "Strategy: the best insertion position is where the running counts give the largest gain",
+      "inputExample": "\"LTCLT\"",
+      "description": "The insertion must be compared at the front, the end and the best middle point.",
+      "testCriteria": "The trace compares the three candidate gains.",
+      "patterns": [
+        "subsequence-count",
+        "prefix-counts",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "main-repeats",
+      "title": "Repeated letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: repeated letters change the counts quickly, so the gain must be recomputed from running totals",
+      "inputExample": "\"LCTLCT\"",
+      "description": "Repeats test that the count uses the running totals, not a fresh recount per position.",
+      "testCriteria": "The trace shows the running totals at each position.",
+      "patterns": [
+        "subsequence-count",
+        "prefix-counts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem570",
+  "number": "570",
+  "approaches": [
+    { "id": "main", "name": "Join and group by manager with HAVING", "isMain": true }
+  ],
+  "tags": ["Join", "Threshold", "Null"],
+  "cases": [
+    {
+      "id": "req-null-manager",
+      "title": "A top-level employee has no manager to count for",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null",
+      "derivationTrace": "Requirement: some rows have no managerId, so they cannot match any manager row",
+      "inputExample": "1,Ana,null\n2,Ben,1",
+      "description": "Ana has no manager, so her row cannot join to anyone. Only Ben reports to someone, and that someone has a single report.",
+      "testCriteria": "A NULL managerId row never adds to a group, and a manager with one report is not returned.",
+      "patterns": ["null-join-filter"]
+    },
+    {
+      "id": "strat-exact-threshold",
+      "title": "Exactly five reports qualifies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: GROUP BY then HAVING COUNT(*) >= 5, so the boundary count must pass",
+      "inputExample": "1,Ana,null\n2,Ben,1\n3,Cy,1\n4,Dee,1\n5,Eli,1\n6,Fay,1\n7,Gus,2",
+      "description": "Ana manages exactly five people, so she sits on the boundary. Gus manages nobody and must not appear for group 2.",
+      "testCriteria": "Ana is returned because her count is exactly five, and the count of four or fewer managers is excluded.",
+      "patterns": ["having-threshold", "group-count"]
+    },
+    {
+      "id": "req-orphan-manager",
+      "title": "A managerId with no matching employee",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Join",
+      "derivationTrace": "Requirement: a managerId may point to an id that is not in the table",
+      "inputExample": "1,Ana,99\n2,Ben,99\n3,Cy,99\n4,Dee,99\n5,Eli,99\n6,Fay,99",
+      "description": "Six rows all name manager 99, but no row has id 99. The inner join should drop every one of them.",
+      "testCriteria": "The output is empty, because no manager row exists to join to.",
+      "patterns": ["inner-join-drop", "orphan-reference"]
+    }
+  ]
+}

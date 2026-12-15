@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem635",
+  "number": "635",
+  "approaches": [
+    { "id": "main", "name": "Sorted list with granularity trim", "isMain": true }
+  ],
+  "tags": ["Boundaries", "Granularity", "Duplicates", "Empty Range"],
+  "cases": [
+    {
+      "id": "req-inclusive-boundary",
+      "title": "A log on the range edge is included",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: a retrieve range includes its start and end, and a stored stamp equal to an edge must match",
+      "inputExample": "{\"ops\":[[\"put\",1,\"2020:03:10:08:00:00\"],[\"put\",2,\"2020:03:11:00:00:00\"],[\"retrieve\",\"2020:03:10:08:00:00\",\"2020:03:11:00:00:00\",\"Day\"]]}",
+      "description": "Both stored stamps sit exactly on the edges of the range, and the Day unit trims them to whole dates before comparison.",
+      "testCriteria": "Both ids must be returned.",
+      "patterns": ["range-query", "inclusive-bounds"]
+    },
+    {
+      "id": "strategy-coarse-granularity",
+      "title": "A coarse unit widens the match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Granularity",
+      "derivationTrace": "Strategy: trim each stamp and each endpoint to the chosen unit before comparing, so Year collapses the range",
+      "inputExample": "{\"ops\":[[\"put\",1,\"2019:12:31:23:59:59\"],[\"put\",2,\"2020:01:01:00:00:00\"],[\"retrieve\",\"2019:06:01:00:00:00\",\"2020:01:01:00:00:00\",\"Year\"]]}",
+      "description": "The raw range starts in June 2019, so the first log is outside it. Trimmed to Year, both logs fall in the matching years.",
+      "testCriteria": "Both ids must be returned, which shows the stamps were trimmed before comparison.",
+      "patterns": ["granularity-trim", "range-query"]
+    },
+    {
+      "id": "strategy-fine-granularity",
+      "title": "A fine unit keeps the match tight",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Granularity",
+      "derivationTrace": "Strategy: at Second granularity no trimming happens, so an id one second outside the range must be excluded",
+      "inputExample": "{\"ops\":[[\"put\",1,\"2021:05:05:10:00:00\"],[\"put\",2,\"2021:05:05:10:00:01\"],[\"retrieve\",\"2021:05:05:09:00:00\",\"2021:05:05:10:00:00\",\"Second\"]]}",
+      "description": "The second log is one second after the end of the range. At full precision it must not be returned.",
+      "testCriteria": "Only id 1 must be returned.",
+      "patterns": ["granularity-trim", "range-query"]
+    },
+    {
+      "id": "strategy-shared-stamp",
+      "title": "Several ids share one stamp",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the sorted list must keep every id attached to an equal stamp instead of overwriting one",
+      "inputExample": "{\"ops\":[[\"put\",4,\"2022:01:01:00:00:00\"],[\"put\",9,\"2022:01:01:00:00:00\"],[\"retrieve\",\"2022:01:01:00:00:00\",\"2022:01:01:00:00:00\",\"Second\"]]}",
+      "description": "Two different ids arrive with the same timestamp. A map keyed by stamp would lose one of them.",
+      "testCriteria": "Both ids 4 and 9 must be returned, compared as a set.",
+      "patterns": ["sorted-list", "duplicate-keys"]
+    },
+    {
+      "id": "req-no-match",
+      "title": "A range with no stored logs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Range",
+      "derivationTrace": "Requirement: a retrieve over a span with no stamps must return an empty list, not an error",
+      "inputExample": "{\"ops\":[[\"put\",3,\"2018:07:04:12:00:00\"],[\"retrieve\",\"2019:01:01:00:00:00\",\"2019:12:31:23:59:59\",\"Year\"]]}",
+      "description": "The only stored log is in another year, so no id should come back.",
+      "testCriteria": "The answer is an empty list.",
+      "patterns": ["range-query", "empty-result"]
+    }
+  ]
+}

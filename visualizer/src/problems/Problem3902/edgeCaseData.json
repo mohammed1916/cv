@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3902",
+  "number": "3902",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Alternating level scan with stop rule",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Missing Child",
+    "Negative Values",
+    "Odd and Even Levels"
+  ],
+  "cases": [
+    {
+      "id": "req-root",
+      "title": "Only the root exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a one-node tree has a single level whose sum is the root value",
+      "inputExample": "{\"tree\":[7]}",
+      "description": "The smallest tree has only one level.",
+      "testCriteria": "The answer must be the root value.",
+      "patterns": [
+        "level-order",
+        "single-level"
+      ]
+    },
+    {
+      "id": "req-stop",
+      "title": "Missing child stops the level early",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Child",
+      "derivationTrace": "Requirement: a level stops before the first node that lacks the child the direction needs",
+      "inputExample": "{\"tree\":[1,2,3,4,null,null,5]}",
+      "description": "The first node on an odd level without a left child truncates its sum.",
+      "testCriteria": "The trace must show where the scan stops and which nodes are excluded.",
+      "patterns": [
+        "level-order",
+        "early-stop"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative node values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Values",
+      "derivationTrace": "Requirement: sums must keep their sign when levels contain negative values",
+      "inputExample": "{\"tree\":[-1,-2,-3,-4,-5,null,null,-6]}",
+      "description": "Several negative values in one level test sign handling.",
+      "testCriteria": "The level sums must be negative where expected, matching the trace.",
+      "patterns": [
+        "level-order",
+        "sign-handling"
+      ]
+    },
+    {
+      "id": "strat-zigzag",
+      "title": "Alternate reading direction per level",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd and Even Levels",
+      "derivationTrace": "Strategy: odd levels read left to right and even levels read right to left before the stop rule applies",
+      "inputExample": "{\"tree\":[3,9,20,null,null,15,7]}",
+      "description": "The stop rule uses different child slots depending on the level parity.",
+      "testCriteria": "The trace must show each level read in the right direction with its own stop point.",
+      "patterns": [
+        "level-order",
+        "alternating-direction"
+      ]
+    }
+  ]
+}

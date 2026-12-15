@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1110",
+  "number": "1110",
+  "approaches": [
+    { "id": "main", "name": "DFS with new roots", "isMain": true }
+  ],
+  "tags": ["Deleted Root", "Everything Removed", "Chain", "Surviving Children"],
+  "cases": [
+    {
+      "id": "req-deleted-root",
+      "title": "The root itself is deleted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Deleted Root",
+      "derivationTrace": "Requirement: any node, including the root, can be in the delete list",
+      "inputExample": "{\"root\":[1,2,3],\"to_delete\":[1]}",
+      "description": "When the root goes, both of its children have no parent left. Each surviving child must become the root of its own tree.",
+      "testCriteria": "The forest has two trees, rooted at 2 and 3, and no tree contains the value 1.",
+      "patterns": ["tree-traversal", "forest-split"]
+    },
+    {
+      "id": "req-everything-removed",
+      "title": "Every node is deleted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Everything Removed",
+      "derivationTrace": "Requirement: the delete list can name all values, so the forest may be empty",
+      "inputExample": "{\"root\":[2,1,3],\"to_delete\":[1,2,3]}",
+      "description": "With every value removed, no node survives. The answer is an empty list rather than a list of empty trees.",
+      "testCriteria": "The forest is empty.",
+      "patterns": ["tree-traversal", "empty-result"]
+    },
+    {
+      "id": "strat-chain-cut",
+      "title": "Cutting a middle node of a chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: a surviving child of a deleted node is a new root, even when it has its own children",
+      "inputExample": "{\"root\":[1,2,null,3,null,4],\"to_delete\":[2]}",
+      "description": "The middle of the chain is removed. The node below it must start a new tree that still keeps its own subtree.",
+      "testCriteria": "Node 1 is one tree; node 3 is a new root with node 4 below it.",
+      "patterns": ["tree-traversal", "forest-split"]
+    },
+    {
+      "id": "strat-two-survivors",
+      "title": "A deleted node with two surviving children",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Surviving Children",
+      "derivationTrace": "Strategy: each surviving child of a removed node becomes a separate root",
+      "inputExample": "{\"root\":[5,3,8,1,4,7,9],\"to_delete\":[3]}",
+      "description": "Removing the left internal node leaves two separate subtrees. Both must be listed as roots, and the untouched right side stays attached to 5.",
+      "testCriteria": "The forest contains the tree rooted at 5 with 8, 7 and 9, plus new roots 1 and 4.",
+      "patterns": ["tree-traversal", "forest-split"]
+    }
+  ]
+}

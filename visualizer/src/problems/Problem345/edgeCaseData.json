@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem345",
+  "number": "345",
+  "approaches": [
+    { "id": "main", "name": "Two pointers over vowels", "isMain": true }
+  ],
+  "tags": ["No vowels", "Mixed case", "Vowel at end", "Spaces stay put"],
+  "cases": [
+    {
+      "id": "req-no-vowels",
+      "title": "A string with no vowels is unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No vowels",
+      "derivationTrace": "Requirement: only vowels move, so a vowel-free string must come back identical",
+      "inputExample": "xyz",
+      "description": "The pointers keep skipping consonants and never find a pair to swap.",
+      "testCriteria": "The solver returns xyz.",
+      "patterns": ["two-pointers", "skip-non-target"]
+    },
+    {
+      "id": "req-mixed-case",
+      "title": "Uppercase and lowercase vowels are both counted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed case",
+      "derivationTrace": "Requirement: the vowel set includes both cases, so an uppercase vowel must be swapped too",
+      "inputExample": "OiE",
+      "description": "The vowels here use different cases, and they still form a sequence to reverse.",
+      "testCriteria": "The solver returns EiO.",
+      "patterns": ["two-pointers", "vowel-set"]
+    },
+    {
+      "id": "req-vowel-end",
+      "title": "A vowel at one end pairs with a vowel at the other end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Vowel at end",
+      "derivationTrace": "Requirement: a vowel at the boundary can still move when the opposite pointer finds one",
+      "inputExample": "ab a",
+      "description": "The first and last vowels trade places across the consonants in the middle.",
+      "testCriteria": "The solver returns the string with the two vowels exchanged and the consonant and space positions kept.",
+      "patterns": ["two-pointers", "skip-non-target"]
+    },
+    {
+      "id": "strat-spaces",
+      "title": "Spaces and consonants keep their positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spaces stay put",
+      "derivationTrace": "Strategy: each pointer stops only on a vowel, so non-vowel characters never change position",
+      "inputExample": "crane wing",
+      "description": "The pointers step over consonants and spaces, which must stay in their original places.",
+      "testCriteria": "The solver keeps every space and consonant in place and reverses only the vowel subsequence.",
+      "patterns": ["two-pointers", "skip-non-target"]
+    }
+  ]
+}

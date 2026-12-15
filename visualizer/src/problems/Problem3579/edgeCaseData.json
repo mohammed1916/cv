@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3579",
+  "number": "3579",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fewest operations to turn word1 into word2",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already equal",
+    "Swap",
+    "Reverse",
+    "Piece cuts"
+  ],
+  "cases": [
+    {
+      "id": "req-equal-words",
+      "title": "Words already equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already equal",
+      "derivationTrace": "Requirement: identical words need no operations, so the cost of every piece is zero",
+      "inputExample": "{\"word1\":\"abc\",\"word2\":\"abc\"}",
+      "description": "The two words match letter for letter.",
+      "testCriteria": "The solver should report zero operations.",
+      "patterns": [
+        "piece-dp",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strategy-swap",
+      "title": "One swap fixes two letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Swap",
+      "derivationTrace": "Strategy: a swap between two positions is the cheapest fix when each letter sits in the other position",
+      "inputExample": "{\"word1\":\"ab\",\"word2\":\"ba\"}",
+      "description": "The letters are in each other's place, so one swap settles the piece.",
+      "testCriteria": "The solver should prefer a swap over two replacements.",
+      "patterns": [
+        "piece-dp",
+        "swap-partner"
+      ]
+    },
+    {
+      "id": "strategy-reverse",
+      "title": "Reversal of a whole piece",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reverse",
+      "derivationTrace": "Strategy: a reversed piece can be fixed with one reverse operation on the whole piece",
+      "inputExample": "{\"word1\":\"abc\",\"word2\":\"cba\"}",
+      "description": "The target is the reverse of the source, so reversing the full piece is the natural operation.",
+      "testCriteria": "The solver should consider the reverse operation for the entire piece.",
+      "patterns": [
+        "piece-dp",
+        "reverse-piece"
+      ]
+    },
+    {
+      "id": "strategy-cuts",
+      "title": "Choose where to cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Piece cuts",
+      "derivationTrace": "Strategy: cutting into pieces lets each piece use its own cheap operations, so the cut positions matter",
+      "inputExample": "{\"word1\":\"abcdef\",\"word2\":\"badcfe\"}",
+      "description": "Two adjacent pairs are swapped, which suggests cutting at the boundaries of each pair.",
+      "testCriteria": "The solver should find the cut points that give the smallest total.",
+      "patterns": [
+        "piece-dp",
+        "interval-partition"
+      ]
+    }
+  ]
+}

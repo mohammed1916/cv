@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3483",
+  "number": "3483",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate three distinct positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leading zero",
+    "Only zeros",
+    "Duplicates",
+    "Short input"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Shortest input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short input",
+      "derivationTrace": "Requirement: three digits is the smallest allowed input",
+      "inputExample": "[1,2,3]",
+      "description": "With three digits there is exactly one ordered arrangement per position set.",
+      "testCriteria": "The count must consider only arrangements of the three positions.",
+      "patterns": [
+        "enumerate-positions"
+      ]
+    },
+    {
+      "id": "str-zeros",
+      "title": "Only zeros cannot lead",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Only zeros",
+      "derivationTrace": "Strategy: a leading zero is not allowed, so an all-zero list must produce no result",
+      "inputExample": "[0,0,0]",
+      "description": "Every candidate starts with zero.",
+      "testCriteria": "The count must reflect that no candidate starts with a non-zero digit.",
+      "patterns": [
+        "leading-zero-filter"
+      ]
+    },
+    {
+      "id": "req-lead",
+      "title": "Zero in the middle of the list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading zero",
+      "derivationTrace": "Requirement: zero can appear in the tens or units place but not the hundreds place",
+      "inputExample": "[0,2,4]",
+      "description": "Candidates that start with the zero must be skipped while the others count.",
+      "testCriteria": "The count must include only candidates whose first digit is not zero.",
+      "patterns": [
+        "leading-zero-filter",
+        "even-check"
+      ]
+    },
+    {
+      "id": "req-dupes",
+      "title": "Repeated digits give the same number once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the count is of distinct numbers, so repeated positions must not double count",
+      "inputExample": "[2,2,2,4]",
+      "description": "Several position choices produce the same number.",
+      "testCriteria": "The count must treat repeated results as one.",
+      "patterns": [
+        "distinct-results"
+      ]
+    }
+  ]
+}

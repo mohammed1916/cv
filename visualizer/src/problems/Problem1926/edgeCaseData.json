@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1926",
+  "number": "1926",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first search from the entrance",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Entrance on border",
+    "No exit",
+    "Detour",
+    "Shortest first"
+  ],
+  "cases": [
+    {
+      "id": "req-entrance-border",
+      "title": "The entrance on the border is not an exit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Entrance on border",
+      "derivationTrace": "Requirement: the entrance cell does not count as an exit even when it sits on the edge",
+      "inputExample": "{\"maze\":[\"+.+\",\"...\",\"+.+\"],\"entrance\":[1,1]}",
+      "description": "The entrance itself is not counted, so the search must keep going until it reaches a different border cell.",
+      "testCriteria": "The solver must find a different border cell, not stop at the entrance.",
+      "patterns": [
+        "exit-excluded-start",
+        "border-check"
+      ]
+    },
+    {
+      "id": "req-no-exit",
+      "title": "A walled-in entrance has no exit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No exit",
+      "derivationTrace": "Requirement: the search can fail, and the answer must then be negative one",
+      "inputExample": "{\"maze\":[\"+++\",\"+.+\",\"+++\"],\"entrance\":[1,1]}",
+      "description": "The only empty cell is the entrance, enclosed by walls.",
+      "testCriteria": "The result should be negative one.",
+      "patterns": [
+        "unreachable-exit"
+      ]
+    },
+    {
+      "id": "str-first-border",
+      "title": "The first border cell reached is the nearest exit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shortest first",
+      "derivationTrace": "Strategy: the breadth-first order visits cells by distance, so the first border hit is the closest",
+      "inputExample": "{\"maze\":[\"+..+\",\"....\",\"+..+\",\"+..+\"],\"entrance\":[1,1]}",
+      "description": "Several exits are at different distances, and the queue order decides the closest one.",
+      "testCriteria": "The trace should show the wavefront growing by one step each time and stop at the first border cell.",
+      "patterns": [
+        "bfs-wavefront",
+        "shortest-first"
+      ]
+    },
+    {
+      "id": "req-walls-detour",
+      "title": "Walls force a detour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Detour",
+      "derivationTrace": "Requirement: walls can block the direct route, so the path must go around them",
+      "inputExample": "{\"maze\":[\"+.+.+\",\"+.+.+\",\"..+..\",\"+++++\"],\"entrance\":[0,1]}",
+      "description": "A direct path down the middle is blocked, so the search must find a longer route.",
+      "testCriteria": "The visual should show the wavefront going around the wall and reaching the border by a longer path.",
+      "patterns": [
+        "bfs-wavefront",
+        "walls"
+      ]
+    }
+  ]
+}

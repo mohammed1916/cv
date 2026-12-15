@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1066",
+  "number": "1066",
+  "approaches": [
+    { "id": "main", "name": "Bitmask DP over bikes", "isMain": true }
+  ],
+  "tags": ["Single worker", "Two options", "More bikes than workers", "Shared start"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One worker picks the nearest bike",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single worker",
+      "derivationTrace": "Requirement: with one worker, the total distance is just the cheapest free bike",
+      "inputExample": "{\"workers\":[[0,0]],\"bikes\":[[3,4],[1,0]]}",
+      "description": "The bike at distance 1 is the cheapest of the two bikes for the only worker.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["bitmask-assignment", "edge-single-element"]
+    },
+    {
+      "id": "strat-two-options",
+      "title": "Both assignments must be compared",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two options",
+      "derivationTrace": "Strategy: the DP tracks the cheapest total for each set of bikes, so both bike choices for each worker must be compared",
+      "inputExample": "{\"workers\":[[0,0],[1,0]],\"bikes\":[[1,0],[10,0]]}",
+      "description": "Giving the nearest bike to the first worker or the second worker both total 10, and the DP must keep the cheaper total.",
+      "testCriteria": "The answer is 10.",
+      "patterns": ["bitmask-assignment", "compare-subsets"]
+    },
+    {
+      "id": "strat-extra-bikes",
+      "title": "Spare bikes can lower the total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "More bikes than workers",
+      "derivationTrace": "Strategy: the mask allows any subset of bikes, so a spare bike can be the better choice for a worker",
+      "inputExample": "{\"workers\":[[1,1],[4,4]],\"bikes\":[[0,0],[1,2],[9,9]]}",
+      "description": "The best pair uses the first and second bikes, not the nearest bike for each worker in the list.",
+      "testCriteria": "The answer is 7, from distances 2 and 5.",
+      "patterns": ["bitmask-assignment", "spare-resources"]
+    },
+    {
+      "id": "req-shared-start",
+      "title": "Workers on the same point",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared start",
+      "derivationTrace": "Requirement: two workers may share a position, so the DP must still give each one a different bike",
+      "inputExample": "{\"workers\":[[2,2],[2,2]],\"bikes\":[[2,2],[2,3]]}",
+      "description": "Both workers start on the first bike, but only one can take it, so the other goes to the bike at distance 1.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["bitmask-assignment", "distinct-bikes"]
+    }
+  ]
+}

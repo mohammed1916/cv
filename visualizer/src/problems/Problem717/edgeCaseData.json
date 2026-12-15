@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem717",
+  "number": "717",
+  "approaches": [
+    { "id": "main", "name": "Scan skipping two-bit pairs", "isMain": true }
+  ],
+  "tags": ["Pairs of ones", "Ends on a zero", "Single bit"],
+  "cases": [
+    {
+      "id": "req-single-bit",
+      "title": "A single zero bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bit",
+      "derivationTrace": "Requirement: a lone 0 is always a one-bit character, so the final bit is one-bit",
+      "inputExample": "[0]",
+      "description": "The sequence has one bit, so no pair can start earlier.",
+      "testCriteria": "The solver must report that the last bit is one-bit.",
+      "patterns": ["bit-scan", "boundary-values"]
+    },
+    {
+      "id": "req-final-bit-taken",
+      "title": "The final zero belongs to a pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ends on a zero",
+      "derivationTrace": "Requirement: a leading 1 takes the next bit with it, so a 0 right after such a 1 cannot stand alone",
+      "inputExample": "[1,1,0,1,0]",
+      "description": "The walk lands on a 1 that starts a pair ending on the final 0, so that last 0 is not a single character.",
+      "testCriteria": "The solver must report that the last bit is not one-bit, because the walk skips past the final index.",
+      "patterns": ["bit-scan", "boundary-values"]
+    },
+    {
+      "id": "str-walk-lands-on-zero",
+      "title": "The walk stops exactly on a final zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ends on a zero",
+      "derivationTrace": "Strategy: the walk must land exactly on the final index, and a final 0 is reached that way when it starts its own character",
+      "inputExample": "[0,1,0,0]",
+      "description": "The first 0 and the 1 form a sequence of single and pair characters that ends with a standalone 0.",
+      "testCriteria": "The solver must report one-bit, because the walk stops on the final index.",
+      "patterns": ["bit-scan", "boundary-values"]
+    },
+    {
+      "id": "str-run-of-pairs",
+      "title": "A run of pairs that lands on the last zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs of ones",
+      "derivationTrace": "Strategy: each leading 1 jumps two places, so a run of 1s can carry the walk straight to the final index",
+      "inputExample": "[1,1,1,1,0]",
+      "description": "Two consecutive pairs of ones cover the first four bits, so the final 0 begins its own character.",
+      "testCriteria": "The solver must report one-bit, because the walk lands on the final index after the two jumps.",
+      "patterns": ["bit-scan", "boundary-values"]
+    }
+  ]
+}

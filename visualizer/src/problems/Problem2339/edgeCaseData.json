@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2339",
+  "number": "2339",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair each team with every other team in both directions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Self Pairs",
+    "Single Team",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-single-team",
+      "title": "Only one team",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Team",
+      "derivationTrace": "Requirement: a team cannot play itself, so one team produces no matches",
+      "inputExample": "{\"Teams\":[{\"team_name\":\"Orca\"}]}",
+      "description": "A single team has no opponent, so the result table should be empty.",
+      "testCriteria": "The output should contain no rows.",
+      "patterns": [
+        "self-join-filter",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "strat-two-teams",
+      "title": "Two teams play both directions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: each ordered pair of different teams is one match, so two teams give two rows",
+      "inputExample": "{\"Teams\":[{\"team_name\":\"Heron\"},{\"team_name\":\"Lynx\"}]}",
+      "description": "Heron hosts Lynx and Lynx hosts Heron, which are two separate matches.",
+      "testCriteria": "The result should contain both home and away orders.",
+      "patterns": [
+        "self-join-filter",
+        "ordered-pairs"
+      ]
+    },
+    {
+      "id": "req-three-teams",
+      "title": "Three teams with all pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordering",
+      "derivationTrace": "Requirement: every team pairs with every other team, so n teams give n times n minus one matches",
+      "inputExample": "{\"Teams\":[{\"team_name\":\"Ash\"},{\"team_name\":\"Birch\"},{\"team_name\":\"Cedar\"}]}",
+      "description": "Three teams should produce six matches, with no team appearing against itself.",
+      "testCriteria": "The row count should be six and no row should have equal home and away names.",
+      "patterns": [
+        "self-join-filter",
+        "pair-count"
+      ]
+    }
+  ]
+}

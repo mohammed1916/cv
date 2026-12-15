@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2744",
+  "number": "2744",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Set of words seen so far",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Palindrome word",
+    "Two pairs",
+    "No reverse",
+    "Single pair"
+  ],
+  "cases": [
+    {
+      "id": "req-palindrome",
+      "title": "Palindromic words are not paired with themselves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Palindrome word",
+      "derivationTrace": "Requirement: a pair needs two distinct words, so a palindrome cannot pair with itself",
+      "inputExample": "[\"aa\", \"bb\", \"cd\"]",
+      "description": "The words are palindromes, and their reverses are the same word, so none pairs.",
+      "testCriteria": "The answer must be zero with no pair found.",
+      "patterns": [
+        "set-lookup"
+      ]
+    },
+    {
+      "id": "req-no-reverse",
+      "title": "No word has its reverse present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No reverse",
+      "derivationTrace": "Requirement: when no reverse exists, the count is zero",
+      "inputExample": "[\"ab\", \"ac\"]",
+      "description": "The reverse of ab is ba, which is absent.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "set-lookup"
+      ]
+    },
+    {
+      "id": "strategy-two-pairs",
+      "title": "Two separate pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two pairs",
+      "derivationTrace": "Strategy: each later word checks the set for its reverse and then is added",
+      "inputExample": "[\"ab\", \"ba\", \"cd\", \"dc\"]",
+      "description": "Each reverse pair is found once, giving two pairs.",
+      "testCriteria": "The answer must be two with both pairs listed in the trace.",
+      "patterns": [
+        "set-lookup"
+      ]
+    },
+    {
+      "id": "strategy-single",
+      "title": "A single pair in reversed order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single pair",
+      "derivationTrace": "Strategy: the earlier word is in the set when the later reverse arrives",
+      "inputExample": "[\"xy\", \"yx\"]",
+      "description": "The second word finds the first in the set.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "set-lookup"
+      ]
+    }
+  ]
+}

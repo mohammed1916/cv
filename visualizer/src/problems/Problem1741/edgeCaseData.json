@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1741",
+  "number": "1741",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group by employee and day, sum durations",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Grouping by day",
+    "Adding durations",
+    "Single visit"
+  ],
+  "cases": [
+    {
+      "id": "req-single-visit",
+      "title": "One visit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single visit",
+      "derivationTrace": "Requirement: one entry produces one row with its out minus in time",
+      "inputExample": "[{\"emp_id\":8,\"event_day\":\"2026-03-10\",\"in_time\":5,\"out_time\":9}]",
+      "description": "A single visit of 4 minutes needs one output row.",
+      "testCriteria": "One row with total_time 4.",
+      "patterns": [
+        "sql-group-by",
+        "sum-durations"
+      ]
+    },
+    {
+      "id": "main-same-day-two-employees",
+      "title": "Two employees on the same day",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Grouping by day",
+      "derivationTrace": "Strategy: group by employee and day together, so two employees are kept apart",
+      "inputExample": "[{\"emp_id\":1,\"event_day\":\"2026-06-01\",\"in_time\":1,\"out_time\":10},{\"emp_id\":2,\"event_day\":\"2026-06-01\",\"in_time\":3,\"out_time\":4}]",
+      "description": "The same day holds two employees, and each total must stay with its employee.",
+      "testCriteria": "Two rows, one per employee, with totals 9 and 1.",
+      "patterns": [
+        "sql-group-by",
+        "group-key"
+      ]
+    },
+    {
+      "id": "main-same-employee-two-days",
+      "title": "One employee on two days",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Grouping by day",
+      "derivationTrace": "Strategy: the same employee on different days is a different group",
+      "inputExample": "[{\"emp_id\":1,\"event_day\":\"2026-06-01\",\"in_time\":1,\"out_time\":10},{\"emp_id\":1,\"event_day\":\"2026-06-02\",\"in_time\":20,\"out_time\":25}]",
+      "description": "The day part of the group key separates the two sums.",
+      "testCriteria": "Two rows for employee 1, with totals 9 and 5.",
+      "patterns": [
+        "sql-group-by",
+        "group-key"
+      ]
+    },
+    {
+      "id": "req-back-to-back",
+      "title": "Back-to-back visits add up",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adding durations",
+      "derivationTrace": "Requirement: visits that touch still count separately and add",
+      "inputExample": "[{\"emp_id\":2,\"event_day\":\"2026-06-01\",\"in_time\":100,\"out_time\":130},{\"emp_id\":2,\"event_day\":\"2026-06-01\",\"in_time\":130,\"out_time\":135}]",
+      "description": "The second visit starts when the first ends, and both durations are summed.",
+      "testCriteria": "One row with total_time 35.",
+      "patterns": [
+        "sql-group-by",
+        "sum-durations"
+      ]
+    }
+  ]
+}

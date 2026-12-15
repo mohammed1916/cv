@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2073",
+  "number": "2073",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Capped contribution per person",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Front Person",
+    "Back Person",
+    "Equal Tickets",
+    "Single Person"
+  ],
+  "cases": [
+    {
+      "id": "req-single-person",
+      "title": "Only one person in the line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Person",
+      "derivationTrace": "Requirement: the line can have a single entry",
+      "inputExample": "{\"tickets\":[4],\"k\":0}",
+      "description": "With one person, the time is simply that person ticket count.",
+      "testCriteria": "The answer must equal the only ticket count, with no contribution from others.",
+      "patterns": [
+        "capped-sum",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "str-behind-target",
+      "title": "People behind the target lose their final round",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Back Person",
+      "derivationTrace": "Strategy: people after k get a cap one less than the target rounds",
+      "inputExample": "{\"tickets\":[5,1,5,5],\"k\":1}",
+      "description": "Someone behind the target cannot buy in the round in which the target finishes.",
+      "testCriteria": "The contribution of each later person must use the smaller cap, and the test must show it differs from the front-side cap.",
+      "patterns": [
+        "capped-sum",
+        "queue-position"
+      ]
+    },
+    {
+      "id": "str-front-target",
+      "title": "People at or before k keep the full final round",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Front Person",
+      "derivationTrace": "Strategy: index k and earlier use the full target round count",
+      "inputExample": "{\"tickets\":[2,6,1],\"k\":2}",
+      "description": "People in front of or at the target all have a round in which they can still buy.",
+      "testCriteria": "The result must use the full cap for the front people, so the total differs if the cap were applied to them as well.",
+      "patterns": [
+        "capped-sum",
+        "queue-position"
+      ]
+    },
+    {
+      "id": "str-equal-tickets",
+      "title": "Equal ticket counts with the target in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Tickets",
+      "derivationTrace": "Strategy: when counts are equal, the position decides the cap",
+      "inputExample": "{\"tickets\":[3,3,3,3],\"k\":2}",
+      "description": "Equal requests show whether the answer depends on queue position rather than on the ticket count alone.",
+      "testCriteria": "The answer must reflect the position-based cap for each entry.",
+      "patterns": [
+        "capped-sum",
+        "queue-position"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem529",
+  "number": "529",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first reveal from the click",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Mine",
+    "Bounds",
+    "Count",
+    "Spread"
+  ],
+  "cases": [
+    {
+      "id": "req-mine-click",
+      "title": "Clicking a mine ends the reveal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mine",
+      "derivationTrace": "Requirement: a click on M is a loss, so only that cell changes",
+      "inputExample": "{\"board\":[[\"M\",\"E\"],[\"E\",\"E\"]],\"click\":[0,0]}",
+      "description": "A mine under the click stops the game at once; nothing else on the board changes.",
+      "testCriteria": "The clicked cell becomes X and every other cell keeps its value.",
+      "patterns": [
+        "mine-stop"
+      ]
+    },
+    {
+      "id": "req-single-cell",
+      "title": "A one-cell board",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: 1 <= m, n, so neighbour checks must stop at the edges",
+      "inputExample": "{\"board\":[[\"E\"]],\"click\":[0,0]}",
+      "description": "The smallest legal board: an empty cell with no neighbours becomes a blank revealed cell.",
+      "testCriteria": "The result is a single B; no neighbour lookup goes out of range.",
+      "patterns": [
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "strat-count-stops",
+      "title": "A numbered cell does not spread",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Count",
+      "derivationTrace": "Strategy: count the mines around each dequeued cell before deciding to expand",
+      "inputExample": "{\"board\":[[\"E\",\"M\",\"E\"],[\"E\",\"E\",\"E\"],[\"E\",\"E\",\"E\"]],\"click\":[0,0]}",
+      "description": "The clicked cell touches a mine, so it shows a digit and the queue stays empty after it.",
+      "testCriteria": "Cell (0,0) shows 1 and no other cell is revealed.",
+      "patterns": [
+        "neighbour-count",
+        "stop-on-number"
+      ]
+    },
+    {
+      "id": "strat-spread-region",
+      "title": "A blank region opens and stops at digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spread",
+      "derivationTrace": "Strategy: one queue, each unrevealed empty neighbour queued when first seen",
+      "inputExample": "{\"board\":[[\"E\",\"E\",\"E\",\"E\"],[\"E\",\"E\",\"E\",\"M\"],[\"E\",\"E\",\"E\",\"E\"]],\"click\":[2,0]}",
+      "description": "Blank cells flood outward; the cells next to the mine show digits and stop the flood there.",
+      "testCriteria": "Each reachable cell is revealed exactly once; digit cells appear without expanding further.",
+      "patterns": [
+        "bfs-flood",
+        "visited-once"
+      ]
+    }
+  ]
+}

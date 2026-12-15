@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2594",
+  "number": "2594",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the repair time",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single car",
+    "Floor boundary",
+    "Identical mechanics"
+  ],
+  "cases": [
+    {
+      "id": "req-one-mech",
+      "title": "One mechanic, several cars",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single car",
+      "derivationTrace": "Requirement: with one mechanic every car is repaired in sequence, so the time grows with the square of the count",
+      "inputExample": "{\"ranks\":[3],\"cars\":4}",
+      "description": "A single mechanic must repair four cars one after another.",
+      "testCriteria": "The answer must match the time formula for one mechanic.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "strat-floor",
+      "title": "Integer floor of a square root decides the boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Floor boundary",
+      "derivationTrace": "Strategy: each mechanic contributes the largest whole n with rank times n squared at most t",
+      "inputExample": "{\"ranks\":[4,1],\"cars\":3}",
+      "description": "The time threshold falls exactly where one mechanic gains a whole car, so the floor must be exact.",
+      "testCriteria": "The answer must sit on the boundary where a count changes.",
+      "patterns": [
+        "binary-search-answer",
+        "monotone-feasibility"
+      ]
+    },
+    {
+      "id": "req-identical",
+      "title": "Identical mechanics share the work",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical mechanics",
+      "derivationTrace": "Requirement: equal ranks should split the cars evenly across the mechanics",
+      "inputExample": "{\"ranks\":[8,8,8,8],\"cars\":10}",
+      "description": "Four identical mechanics with a larger car count.",
+      "testCriteria": "The answer must reflect equal sharing.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-one-car",
+      "title": "Single car goes to the fastest mechanic",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single car",
+      "derivationTrace": "Requirement: with one car, the fastest rank alone decides the time",
+      "inputExample": "{\"ranks\":[6,2,5],\"cars\":1}",
+      "description": "One car is repaired by the mechanic with the smallest rank.",
+      "testCriteria": "The answer must be the smallest rank times one.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    }
+  ]
+}

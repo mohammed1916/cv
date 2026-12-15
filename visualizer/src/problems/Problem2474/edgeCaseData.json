@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2474",
+  "number": "2474",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Yearly totals with LAG window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One year",
+    "Year gap",
+    "Equal totals",
+    "Rising streak"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Customer with one year",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One year",
+      "derivationTrace": "Requirement: a customer can buy in a single year only",
+      "inputExample": "{\"orders\":[{\"order_id\":1,\"customer_id\":1,\"order_date\":\"2020-03-02\",\"price\":40}]}",
+      "description": "A single year has no previous year to compare with, so the row must not qualify.",
+      "testCriteria": "The result excludes the customer and the LAG column is empty for that row.",
+      "patterns": [
+        "window-lag",
+        "single-period"
+      ]
+    },
+    {
+      "id": "req-gap",
+      "title": "Years that are not consecutive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Year gap",
+      "derivationTrace": "Requirement: the years must be consecutive, not just increasing",
+      "inputExample": "{\"orders\":[{\"order_id\":2,\"customer_id\":2,\"order_date\":\"2019-05-01\",\"price\":10},{\"order_id\":3,\"customer_id\":2,\"order_date\":\"2021-05-01\",\"price\":20}]}",
+      "description": "Totals rise, but 2020 is missing, so the increase does not count as a streak.",
+      "testCriteria": "The trace shows the year gap blocking the comparison.",
+      "patterns": [
+        "window-lag",
+        "consecutive-check"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal totals break the streak",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal totals",
+      "derivationTrace": "Strategy: a flat total is not strictly increasing",
+      "inputExample": "{\"orders\":[{\"order_id\":4,\"customer_id\":3,\"order_date\":\"2020-01-10\",\"price\":50},{\"order_id\":5,\"customer_id\":3,\"order_date\":\"2021-01-10\",\"price\":50},{\"order_id\":6,\"customer_id\":3,\"order_date\":\"2022-01-10\",\"price\":70}]}",
+      "description": "The two earlier years tie, so the later rise alone cannot rescue the customer.",
+      "testCriteria": "The comparison row for the tied pair is marked as a failure.",
+      "patterns": [
+        "window-lag",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "req-rising",
+      "title": "Consecutive rising years",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rising streak",
+      "derivationTrace": "Requirement: keep a customer whose yearly totals rise in consecutive years",
+      "inputExample": "{\"orders\":[{\"order_id\":7,\"customer_id\":4,\"order_date\":\"2020-06-01\",\"price\":10},{\"order_id\":8,\"customer_id\":4,\"order_date\":\"2021-06-01\",\"price\":20},{\"order_id\":9,\"customer_id\":4,\"order_date\":\"2022-06-01\",\"price\":30}]}",
+      "description": "Three consecutive years rise strictly, so every comparison in the chain passes.",
+      "testCriteria": "The customer appears in the result once every comparison has passed.",
+      "patterns": [
+        "window-lag",
+        "streak-chain"
+      ]
+    }
+  ]
+}

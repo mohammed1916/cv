@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem99",
+  "number": "99",
+  "approaches": [
+    { "id": "inorder-walk", "name": "Iterative in-order walk", "isMain": true }
+  ],
+  "tags": ["Minimum size", "Distinct values", "Non-adjacent", "Adjacent violation"],
+  "cases": [
+    {
+      "id": "req-two-nodes",
+      "title": "The smallest swapped tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: two values were swapped, so the tree needs at least two nodes",
+      "inputExample": "[1,2]",
+      "description": "The root 1 has a left child 2, so the in-order walk reads 2 then 1.",
+      "testCriteria": "The two values are exchanged, the in-order values end up increasing, and the parent-child links are unchanged.",
+      "patterns": ["minimum-size", "value-swap"]
+    },
+    {
+      "id": "req-distinct-values",
+      "title": "Duplicate values are rejected",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct values",
+      "derivationTrace": "Requirement: a binary search tree here holds distinct values, so a repeated value cannot be recovered by a swap",
+      "inputExample": "[1,1]",
+      "description": "The input is not a valid recovery problem, and the visualizer should say so before walking the tree.",
+      "testCriteria": "The input is refused with a clear message, and no swap is shown.",
+      "patterns": ["input-validation", "duplicate-values"]
+    },
+    {
+      "id": "strat-non-adjacent",
+      "title": "The swapped values are far apart",
+      "origin": "strategy",
+      "approach": "inorder-walk",
+      "tag": "Non-adjacent",
+      "derivationTrace": "Strategy: two violations appear, so the first violation sets first and the last violation sets second",
+      "inputExample": "[2,4,1]",
+      "description": "In-order reads 4, 2, 1, which gives two out-of-order pairs. The outer values are the swapped pair.",
+      "testCriteria": "The walk records two violations, keeps the first node of the first violation, and takes the second node of the last violation.",
+      "patterns": ["inorder-violation", "two-violations"]
+    },
+    {
+      "id": "strat-adjacent-violation",
+      "title": "One violation names both nodes",
+      "origin": "strategy",
+      "approach": "inorder-walk",
+      "tag": "Adjacent violation",
+      "derivationTrace": "Strategy: when the swapped values are adjacent in order there is only one violation, and both nodes come from that pair",
+      "inputExample": "[3,1,4,null,null,2]",
+      "description": "In-order reads 1, 3, 2, 4, so the single out-of-order pair is 3 and 2.",
+      "testCriteria": "Only one violation is found, and both first and second are set from that pair.",
+      "patterns": ["inorder-violation", "single-violation"]
+    }
+  ]
+}

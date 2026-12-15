@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1228",
+  "number": "1228",
+  "approaches": [
+    { "id": "main", "name": "Binary search on the expected value", "isMain": true }
+  ],
+  "tags": ["Endpoints", "Negative values", "Early gap", "Zero"],
+  "cases": [
+    {
+      "id": "req-missing-middle",
+      "title": "A missing term in the middle of the progression",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Endpoints",
+      "derivationTrace": "Requirement: the missing term is interior, so both endpoints survive in the array",
+      "inputExample": "[5,10,20,25]",
+      "description": "The sequence 5, 10, 15, 20, 25 lost its third term. The endpoints stay in place.",
+      "testCriteria": "The result must be 15.",
+      "patterns": ["binary-search-answer", "endpoints-fixed"]
+    },
+    {
+      "id": "strat-early-gap",
+      "title": "The gap sits close to the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early gap",
+      "derivationTrace": "Strategy: the binary search must keep moving left when the first element after the gap does not match, so a gap near the start must still be found",
+      "inputExample": "[1,5,7,9,11]",
+      "description": "The progression 1, 3, 5, 7, 9, 11 lost the 3, which is only the second term.",
+      "testCriteria": "The result must be 3.",
+      "patterns": ["binary-search-answer", "gap-near-start"]
+    },
+    {
+      "id": "strat-negative-zero",
+      "title": "The missing term is zero between negatives and positives",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: the expected-value check must work across zero and negative numbers",
+      "inputExample": "[-8,-4,4,8]",
+      "description": "The progression -8, -4, 0, 4, 8 lost the zero. A check that assumes positive values would misplace the gap.",
+      "testCriteria": "The result must be 0.",
+      "patterns": ["binary-search-answer", "sign-crossing"]
+    }
+  ]
+}

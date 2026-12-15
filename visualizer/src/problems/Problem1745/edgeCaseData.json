@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1745",
+  "number": "1745",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Palindrome table and cut pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Three pieces",
+    "Cut positions",
+    "Short string",
+    "Long string"
+  ],
+  "cases": [
+    {
+      "id": "req-three-letters",
+      "title": "Three equal letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Three pieces",
+      "derivationTrace": "Requirement: three one-letter pieces are palindromes",
+      "inputExample": "{\"s\":\"aaa\"}",
+      "description": "The only split into three nonempty pieces gives three single letters.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "palindrome-table",
+        "cut-pairs"
+      ]
+    },
+    {
+      "id": "main-middle-piece",
+      "title": "The middle piece decides the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cut positions",
+      "derivationTrace": "Strategy: the palindrome table tells whether each piece is valid, so only cut pairs need checking",
+      "inputExample": "{\"s\":\"abcbdd\"}",
+      "description": "Cutting after a and after bcb gives a palindrome in the middle and at the end.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "palindrome-table",
+        "cut-pairs"
+      ]
+    },
+    {
+      "id": "req-no-three-palindromes",
+      "title": "No split works",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cut positions",
+      "derivationTrace": "Requirement: if every cut pair leaves a non-palindrome piece, the answer is false",
+      "inputExample": "{\"s\":\"abcd\"}",
+      "description": "Every pair of cuts leaves at least one piece that is not a palindrome.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "palindrome-table",
+        "cut-pairs"
+      ]
+    },
+    {
+      "id": "req-long-run",
+      "title": "Long string of one letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long string",
+      "derivationTrace": "Requirement: the largest allowed input still uses the same table",
+      "inputExample": "{\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+      "description": "Every substring is a palindrome, so a valid split exists at the first pair of cuts.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "palindrome-table",
+        "cut-pairs"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2593",
+  "number": "2593",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by value then position, mark neighbours",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal values",
+    "Edge position",
+    "Chain skip"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Equal values resolve by position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: ties in value are broken by the smaller position",
+      "inputExample": "{\"nums\":[2,2,2]}",
+      "description": "Three equal values; the first is taken, which marks its neighbour, and the third is still free.",
+      "testCriteria": "The score must reflect which equal positions get marked.",
+      "patterns": [
+        "marking-simulation",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-edge",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge position",
+      "derivationTrace": "Requirement: an element at the boundary has only one neighbour or none",
+      "inputExample": "{\"nums\":[1]}",
+      "description": "The only position has no neighbours to mark.",
+      "testCriteria": "The score must equal the single value.",
+      "patterns": [
+        "marking-simulation"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "Small value skipped because neighbours are marked",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain skip",
+      "derivationTrace": "Strategy: a value is skipped if an earlier take already marked it through a neighbour",
+      "inputExample": "{\"nums\":[5,1,5,1,5]}",
+      "description": "A small value in the middle marks its neighbours, so several later large values are skipped.",
+      "testCriteria": "The answer must show the chain effect of marking neighbours.",
+      "patterns": [
+        "marking-simulation",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

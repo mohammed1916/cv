@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1631",
+  "number": "1631",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra by largest step",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "Ties",
+    "Detour",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: a grid may be one cell, so start and finish coincide",
+      "inputExample": "{\"heights\":[[4]]}",
+      "description": "No move is needed, so no step can cost anything.",
+      "testCriteria": "The effort is zero.",
+      "patterns": [
+        "trivial-base"
+      ]
+    },
+    {
+      "id": "req-flat",
+      "title": "Flat grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal neighbours give zero step cost, so many routes tie",
+      "inputExample": "{\"heights\":[[2,2],[2,2]]}",
+      "description": "Every step is a difference of zero.",
+      "testCriteria": "The effort is zero regardless of the route.",
+      "patterns": [
+        "zero-cost-edges"
+      ]
+    },
+    {
+      "id": "str-detour",
+      "title": "Go around a tall column",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Detour",
+      "derivationTrace": "Strategy: the cost is the largest step, so a longer route with flat steps beats a short route that climbs",
+      "inputExample": "{\"heights\":[[1,9,1],[1,9,1],[1,1,1]]}",
+      "description": "The direct route crosses the tall column, but the bottom row avoids every large step.",
+      "testCriteria": "The solver must prefer the long flat detour over the short steep route.",
+      "patterns": [
+        "minimax-path",
+        "dijkstra-bottleneck"
+      ]
+    },
+    {
+      "id": "str-max-step",
+      "title": "Maximum step, not sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: cost is the single largest step, so the sum of steps must not be used as the score",
+      "inputExample": "{\"heights\":[[1,3,7],[2,4,8],[9,5,6]]}",
+      "description": "Some routes have several moderate steps; the score is the biggest one only.",
+      "testCriteria": "The answer tracks the largest step along the path, not the total climb.",
+      "patterns": [
+        "minimax-path",
+        "max-not-sum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem582",
+  "number": "582",
+  "approaches": [
+    { "id": "main", "name": "DFS cascade over children map", "isMain": true }
+  ],
+  "tags": ["Cascade", "Traversal", "Leaf"],
+  "cases": [
+    {
+      "id": "req-kill-leaf",
+      "title": "Killing a leaf touches nothing else",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaf",
+      "derivationTrace": "Requirement: a process with no children kills only itself",
+      "inputExample": "{\"pid\":[1,2,3],\"ppid\":[0,1,1],\"kill\":3}",
+      "description": "Process 3 is a child of 1 and has no children. Its sibling 2 must survive.",
+      "testCriteria": "The answer is [3].",
+      "patterns": ["leaf-only"]
+    },
+    {
+      "id": "strat-deep-chain",
+      "title": "A long chain of descendants",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Traversal",
+      "derivationTrace": "Strategy: the depth-first search follows each child before returning, so a chain is killed all the way down",
+      "inputExample": "{\"pid\":[1,2,3,4],\"ppid\":[0,1,2,3],\"kill\":2}",
+      "description": "Each process is the only child of the one before it. Killing process 2 must reach processes 3 and 4 through the chain.",
+      "testCriteria": "The answer contains 2, 3 and 4 and does not contain 1.",
+      "patterns": ["dfs-recursion", "children-map"]
+    },
+    {
+      "id": "req-kill-branch-root",
+      "title": "Killing a branch root removes its whole subtree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cascade",
+      "derivationTrace": "Requirement: killing a process also kills every descendant, even with several children",
+      "inputExample": "{\"pid\":[5,6,7,8],\"ppid\":[0,5,5,6],\"kill\":6}",
+      "description": "Process 6 has child 8, and its parent 5 also has a second child, 7. Only 6 and 8 belong to the killed branch.",
+      "testCriteria": "The answer contains 6 and 8, and excludes 5 and 7.",
+      "patterns": ["subtree-collect"]
+    }
+  ]
+}

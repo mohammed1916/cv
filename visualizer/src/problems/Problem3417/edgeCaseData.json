@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3417",
+  "number": "3417",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Zigzag with position parity",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "One row",
+    "Odd width",
+    "One column",
+    "Zigzag reversal"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the smallest grid keeps its only cell",
+      "inputExample": "{\"grid\":[[7]]}",
+      "description": "The first position is even, so the one cell is kept.",
+      "testCriteria": "The output must contain only that value.",
+      "patterns": [
+        "grid-traversal",
+        "parity"
+      ]
+    },
+    {
+      "id": "strat-reversal",
+      "title": "Odd rows reverse direction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zigzag reversal",
+      "derivationTrace": "Strategy: the walk reverses on odd rows while the position counter keeps counting",
+      "inputExample": "{\"grid\":[[1,2,3],[4,5,6]]}",
+      "description": "The second row is walked right to left, so the parity counter carries over from the first row.",
+      "testCriteria": "The kept values must follow the reversed walk, with the parity counter carried across rows.",
+      "patterns": [
+        "grid-traversal",
+        "parity"
+      ]
+    },
+    {
+      "id": "strat-one-column",
+      "title": "One column of cells",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One column",
+      "derivationTrace": "Strategy: with one column every row is a single cell and the zigzag is simply top to bottom",
+      "inputExample": "{\"grid\":[[3],[8],[5],[2]]}",
+      "description": "The walk is a straight column, so parity alone decides which cells remain.",
+      "testCriteria": "Only even positions in the column must be kept.",
+      "patterns": [
+        "grid-traversal",
+        "parity"
+      ]
+    },
+    {
+      "id": "req-odd-width",
+      "title": "Odd width single row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd width",
+      "derivationTrace": "Requirement: five cells in one row keeps positions zero, two and four",
+      "inputExample": "{\"grid\":[[1,2,3,4,5]]}",
+      "description": "An odd count leaves the last kept cell at the end of the row.",
+      "testCriteria": "The last value must be kept at the correct index.",
+      "patterns": [
+        "grid-traversal",
+        "bounds"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3990",
+  "number": "3990",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary doubling corridors",
+      "isMain": true
+    },
+    {
+      "id": "recursive-halving",
+      "name": "Recursive halving"
+    }
+  ],
+  "tags": [
+    "Minimum",
+    "Powers",
+    "Maximum",
+    "Bits"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "The smallest k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "One route is a single corridor from start to the corner",
+      "inputExample": "{\"k\":1}",
+      "description": "With k equal to one the grid needs only one route, which a plain corridor gives.",
+      "testCriteria": "The checked grid must have exactly one route from top-left to bottom-right.",
+      "patterns": [
+        "single-corridor"
+      ]
+    },
+    {
+      "id": "req-power-two",
+      "title": "A power of two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Powers",
+      "derivationTrace": "Powers of two are built from repeated doubling blocks",
+      "inputExample": "{\"k\":512}",
+      "description": "A power of two checks that the doubling step is reused many times without losing count.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "doubling-blocks",
+        "power-of-two"
+      ]
+    },
+    {
+      "id": "req-max-k",
+      "title": "The largest allowed k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum",
+      "derivationTrace": "The largest k needs the most bits and therefore the most corridors",
+      "inputExample": "{\"k\":1000}",
+      "description": "The top of the range stresses the grid size limit of 25 by 25.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "size-limit",
+        "many-bits"
+      ]
+    },
+    {
+      "id": "str-skip-zero-bit",
+      "title": "A zero bit adds nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bits",
+      "derivationTrace": "Binary 101 has a zero in the middle that must be skipped",
+      "inputExample": "{\"k\":5}",
+      "description": "The zero bit must not add a route, so the construction has to pass over it cleanly.",
+      "testCriteria": "The grid must hold exactly the number of routes that k requests.",
+      "patterns": [
+        "binary-digits",
+        "skip-zero"
+      ]
+    },
+    {
+      "id": "str-halving-alt",
+      "title": "Recursive halving for an odd k",
+      "origin": "strategy",
+      "approach": "recursive-halving",
+      "tag": "Bits",
+      "derivationTrace": "An odd value splits into a half plus one leftover route",
+      "inputExample": "{\"k\":37}",
+      "description": "The recursive halving alternative splits 37 into halves with a leftover, which stresses the base case.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "recursive-split",
+        "odd-remainder"
+      ]
+    }
+  ]
+}

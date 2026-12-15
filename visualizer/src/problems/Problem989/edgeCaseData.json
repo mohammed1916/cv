@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem989",
+  "number": "989",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit addition from the right",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Carry",
+    "Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-k-longer",
+      "title": "The added number has more digits than num",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: k can have up to five digits while num has as few as one digit, so the loop must keep going after num is used up",
+      "inputExample": "{\"num\":[4,8],\"k\":9712}",
+      "description": "A short digit list receives a long number. The cursor into num runs out first, so the remaining digits of k must still be written into the result.",
+      "testCriteria": "The answer must contain every digit of k that lies beyond the length of num, with the carry applied to the digits that overlap.",
+      "patterns": [
+        "digit-carry",
+        "length-mismatch"
+      ]
+    },
+    {
+      "id": "req-carry-chain",
+      "title": "One carry ripples through every digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Carry",
+      "derivationTrace": "Requirement: a carry can cross every position, so the result can grow by one digit",
+      "inputExample": "{\"num\":[9,9,9,9],\"k\":1}",
+      "description": "Each position adds a carry from the right, so the final carry must become a new leading digit.",
+      "testCriteria": "The answer must show the carry leaving the leftmost digit and creating one extra digit at the front.",
+      "patterns": [
+        "digit-carry",
+        "carry-chain"
+      ]
+    },
+    {
+      "id": "strat-no-k",
+      "title": "Zero k leaves num unchanged",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: digit addition runs while num or k still has a digit or a carry is pending, so k = 0 should only copy num",
+      "inputExample": "{\"num\":[5,0],\"k\":0}",
+      "description": "With k at zero, every position only copies the digit from num, so no carry is created and the loop stops when num ends.",
+      "testCriteria": "The answer must equal num, with no extra digit and no carry added.",
+      "patterns": [
+        "digit-carry",
+        "loop-stop-condition"
+      ]
+    },
+    {
+      "id": "req-leading-zero-free",
+      "title": "A single zero digit stays a valid answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: num may be the single digit 0, and the result must still be a list of digits",
+      "inputExample": "{\"num\":[0],\"k\":7}",
+      "description": "The smallest input still has a digit to add. The loop must add the value of k without inventing a leading zero.",
+      "testCriteria": "The answer must be the digits of 7 with no leading zero.",
+      "patterns": [
+        "digit-carry",
+        "single-digit"
+      ]
+    }
+  ]
+}

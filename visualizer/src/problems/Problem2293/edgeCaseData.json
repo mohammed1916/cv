@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2293",
+  "number": "2293",
+  "approaches": [
+    { "id": "main", "name": "Repeated pairwise halving", "isMain": true }
+  ],
+  "tags": ["Single value", "Pair", "Power of two", "Alternation"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single value is already the result",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the length is a power of two starting at 1, so a one-element array is legal and needs no rounds",
+      "inputExample": "{\"nums\":[42]}",
+      "description": "There are no adjacent pairs to combine, so the only value left is the input itself.",
+      "testCriteria": "The solver returns the input value without entering a round.",
+      "patterns": ["pairwise-reduction", "base-case"]
+    },
+    {
+      "id": "req-pair",
+      "title": "Two values use the first operation only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pair",
+      "derivationTrace": "Requirement: after one round of halving a length-2 array has one value, so the round applies the first operation",
+      "inputExample": "{\"nums\":[9,3]}",
+      "description": "A two-element array is combined once; the operation for that round decides the result.",
+      "testCriteria": "The reported result must come from the round's first operation, and the trace shows only one round.",
+      "patterns": ["pairwise-reduction", "alternating-operation"]
+    },
+    {
+      "id": "strat-alternate",
+      "title": "The min and max operations alternate across rounds",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternation",
+      "derivationTrace": "Strategy: the round counter selects min or max for each pair, so the trace must switch operations between rounds",
+      "inputExample": "{\"nums\":[1,2,3,4,5,6,7,8]}",
+      "description": "The first round takes minimums of pairs and the second takes maximums, so the two round types must be applied in turn.",
+      "testCriteria": "The trace shows round one using minimum and round two using maximum, and the final value matches the alternating result.",
+      "patterns": ["pairwise-reduction", "alternating-operation", "tree-reduction"]
+    },
+    {
+      "id": "strat-large-values",
+      "title": "Extreme values at the top of the allowed range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power of two",
+      "derivationTrace": "Strategy: the bounds from 1 to 100 are the allowed value range, so the largest and smallest allowed values must survive correctly",
+      "inputExample": "{\"nums\":[100,1,100,1]}",
+      "description": "Repeated extremes check that the comparison does not confuse the allowed minimum with a maximum.",
+      "testCriteria": "The reported result must follow the alternating rule, and the trace shows the extreme values moving through each round.",
+      "patterns": ["pairwise-reduction", "boundary-values"]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2479",
+  "number": "2479",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subtree sums with ancestor check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Ancestor chain",
+    "Sibling pair",
+    "Sum growth"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the tree can have one node",
+      "inputExample": "{\"values\":[7],\"edges\":[]}",
+      "description": "No second node exists, so no pair of disjoint subtrees can be formed.",
+      "testCriteria": "The solver reports that no pair is available.",
+      "patterns": [
+        "single-node"
+      ]
+    },
+    {
+      "id": "req-chain",
+      "title": "Every pair is ancestor related",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ancestor chain",
+      "derivationTrace": "Requirement: a path tree makes every pair an ancestor pair",
+      "inputExample": "{\"values\":[1,2,3],\"edges\":[[0,1],[1,2]]}",
+      "description": "On a chain each node is an ancestor of the ones below, so the ancestor test must exclude every candidate pair.",
+      "testCriteria": "The trace shows the ancestor check rejecting each pair.",
+      "patterns": [
+        "ancestor-check",
+        "subtree-sum"
+      ]
+    },
+    {
+      "id": "strat-sibling",
+      "title": "Sibling subtrees are valid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sibling pair",
+      "derivationTrace": "Strategy: two sibling subtrees do not overlap, so their sums can be paired",
+      "inputExample": "{\"values\":[5,3,6],\"edges\":[[0,1],[0,2]]}",
+      "description": "The two children are unrelated, so their subtree sums are a legal pair.",
+      "testCriteria": "The pair of children is tested and its XOR is shown.",
+      "patterns": [
+        "ancestor-check",
+        "pairwise-xor"
+      ]
+    },
+    {
+      "id": "req-growth",
+      "title": "Large values inflate subtree sums",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sum growth",
+      "derivationTrace": "Requirement: subtree sums can be much larger than node values",
+      "inputExample": "{\"values\":[50,50,1,50],\"edges\":[[0,1],[0,2],[1,3]]}",
+      "description": "Sums accumulate up the tree, so the XOR operates on sums rather than original values.",
+      "testCriteria": "The view uses the accumulated sums, not the node values.",
+      "patterns": [
+        "subtree-sum",
+        "bit-xor"
+      ]
+    }
+  ]
+}

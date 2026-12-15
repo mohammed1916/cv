@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2392",
+  "number": "2392",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two topological orders",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Cycle",
+    "Unconstrained",
+    "Shared Pair"
+  ],
+  "cases": [
+    {
+      "id": "req-cycle",
+      "title": "A condition cycle makes the matrix impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle",
+      "derivationTrace": "Requirement: a cycle in either list means no valid order exists",
+      "inputExample": "{\"k\":3,\"row_conditions\":[[1,2],[2,1]],\"col_conditions\":[]}",
+      "description": "Value 1 must be above 2 and 2 must be above 1, so no row order works.",
+      "testCriteria": "The solver reports that no matrix can satisfy the conditions.",
+      "patterns": [
+        "topological-sort",
+        "cycle-detection"
+      ]
+    },
+    {
+      "id": "str-free",
+      "title": "A value with no conditions still gets a place",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unconstrained",
+      "derivationTrace": "Strategy: values missing from a condition list still need a row and column",
+      "inputExample": "{\"k\":3,\"row_conditions\":[],\"col_conditions\":[[2,3]]}",
+      "description": "Value 1 appears in no condition and must still occupy a row and column.",
+      "testCriteria": "Every value from 1 to k is placed exactly once.",
+      "patterns": [
+        "topological-sort",
+        "placement-by-order"
+      ]
+    },
+    {
+      "id": "str-pair",
+      "title": "Same pair in both lists",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Pair",
+      "derivationTrace": "Strategy: the same two values ordered in rows and columns must not clash in the grid",
+      "inputExample": "{\"k\":2,\"row_conditions\":[[1,2]],\"col_conditions\":[[1,2]]}",
+      "description": "One value sits above the other in both orders, so it must fill the top-left cell.",
+      "testCriteria": "The order in each list is respected by its own row or column index.",
+      "patterns": [
+        "topological-sort",
+        "placement-by-order"
+      ]
+    }
+  ]
+}

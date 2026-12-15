@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1769",
+  "number": "1769",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-pass cost scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Single",
+    "Dense"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "No balls anywhere",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Every box should report zero moves, and the scan should never add cost because no ball is passed.",
+      "inputExample": "[0,0,0,0]",
+      "description": "Every answer is zero and the running cost stays zero in both passes.",
+      "testCriteria": [
+        "prefix-sum",
+        "two-pass-scan"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "One ball at the far end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single",
+      "derivationTrace": "The cost to reach the single ball grows by one per box, so the left-to-right and right-to-left passes must add distances in the right direction.",
+      "inputExample": "[0,0,0,1]",
+      "description": "Costs decrease toward the ball and the ball box itself costs zero.",
+      "testCriteria": [
+        "prefix-sum",
+        "two-pass-scan"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "A ball in every box",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dense",
+      "derivationTrace": "When every box holds a ball, no ball needs to move far, and the box containing a ball should not be counted against itself.",
+      "inputExample": "[1,1,1]",
+      "description": "Check that the box with its own ball is not charged for that ball in either pass.",
+      "testCriteria": [
+        "prefix-sum",
+        "self-exclusion"
+      ]
+    }
+  ]
+}

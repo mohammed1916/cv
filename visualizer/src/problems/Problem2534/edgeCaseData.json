@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2534",
+  "number": "2534",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Second-by-second door simulation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single person",
+    "Simultaneous",
+    "Direction",
+    "Idle gap"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One person",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single person",
+      "derivationTrace": "Requirement: the smallest group",
+      "inputExample": "{\"arrival\":[5],\"state\":[1]}",
+      "description": "A single person arrives at a later second, so the door sits idle before the only crossing.",
+      "testCriteria": "The answer must be the arrival second plus one door step, with no other crossing counted.",
+      "patterns": [
+        "simulation-tick"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Three arrivals at the same second",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Simultaneous",
+      "derivationTrace": "Requirement: arrivals can share a second",
+      "inputExample": "{\"arrival\":[0,0,0],\"state\":[0,1,0]}",
+      "description": "Several people arrive in the same second, so the queue order and direction choice both come into play.",
+      "testCriteria": "The simulation must process the group one door step at a time and respect the directional rule.",
+      "patterns": [
+        "simulation-tick",
+        "queue-order"
+      ]
+    },
+    {
+      "id": "str-3",
+      "title": "Both directions wait at once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Direction",
+      "derivationTrace": "Strategy: when both directions wait, keep the last used direction",
+      "inputExample": "{\"arrival\":[0,1,1],\"state\":[0,1,0]}",
+      "description": "At one second both an entering and an exiting person are waiting, so the door keeps its last direction and the rule is tested directly.",
+      "testCriteria": "The trace must show which direction the door keeps when both sides are waiting.",
+      "patterns": [
+        "simulation-tick",
+        "direction-rule"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Long idle gap between arrivals",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Idle gap",
+      "derivationTrace": "Requirement: arrivals can be far apart",
+      "inputExample": "{\"arrival\":[0,10],\"state\":[0,0]}",
+      "description": "The door is idle for many seconds between two people, so the simulation must skip ahead without counting idle time.",
+      "testCriteria": "The answer must not grow with the idle period.",
+      "patterns": [
+        "simulation-tick"
+      ]
+    }
+  ]
+}

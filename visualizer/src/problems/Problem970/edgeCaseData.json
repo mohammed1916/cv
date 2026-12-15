@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem970",
+  "number": "970",
+  "approaches": [
+    { "id": "main", "name": "Double loop over powers", "isMain": true }
+  ],
+  "tags": ["Base one", "Bound zero", "Repeated sums", "Over the bound"],
+  "cases": [
+    {
+      "id": "req-base-one",
+      "title": "A base of one has a single power",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base one",
+      "derivationTrace": "Requirement: x or y may be 1, and every power of 1 is 1, so that list must stop after one entry",
+      "inputExample": "{\"x\":1,\"y\":5,\"bound\":10}",
+      "description": "With x equal to 1 the powers of x are just 1, so the sums come only from 1 plus each power of y.",
+      "testCriteria": "The result must contain only sums of 1 with a power of 5 that stay within 10, with no duplicates.",
+      "patterns": ["power-grid", "bound-filter", "distinct-set"]
+    },
+    {
+      "id": "req-bound-zero",
+      "title": "A bound of zero leaves nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bound zero",
+      "derivationTrace": "Requirement: bound is allowed to be 0, and the smallest power is 1, which already exceeds it",
+      "inputExample": "{\"x\":2,\"y\":3,\"bound\":0}",
+      "description": "No positive power fits under a bound of zero, so the answer is empty.",
+      "testCriteria": "The result must be an empty list.",
+      "patterns": ["bound-filter", "distinct-set"]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Many pairs give the same sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated sums",
+      "derivationTrace": "Strategy: the grid is searched in full, so repeated sums must be stored once in a set",
+      "inputExample": "{\"x\":2,\"y\":2,\"bound\":10}",
+      "description": "Powers of two paired with powers of two produce the same sum through different cells, so the set must absorb the repeats.",
+      "testCriteria": "Each value must appear once in the sorted result, and every value must be at most 10.",
+      "patterns": ["power-grid", "distinct-set", "hash-set-dedupe"]
+    },
+    {
+      "id": "strat-over",
+      "title": "Pairs that cross the bound are skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Over the bound",
+      "derivationTrace": "Strategy: a pair whose sum exceeds the bound must fail the check, even when each part is within the bound",
+      "inputExample": "{\"x\":3,\"y\":5,\"bound\":20}",
+      "description": "Each single power is within the bound, but their sums can exceed it, so the check is on the sum, not on each part.",
+      "testCriteria": "Every returned value must be at most 20, and no sum above 20 may be included.",
+      "patterns": ["bound-filter", "power-grid"]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3858",
+  "number": "3858",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Top-down bit clearing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single row",
+    "Single bit",
+    "Forced bits",
+    "Mask reduction"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row-1",
+      "title": "One row leaves no choice of values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: with a single row, each bit clear must leave that row a fitting value",
+      "inputExample": "{\"grid\":[[5]]}",
+      "description": "A grid with one row and one value leaves the mask determined by that value alone.",
+      "testCriteria": "The trace shows the answer tested against the only row.",
+      "patterns": [
+        "bit-mask",
+        "greedy-high-to-low"
+      ]
+    },
+    {
+      "id": "req-single-bit-2",
+      "title": "Every value is one, the smallest legal value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bit",
+      "derivationTrace": "Requirement: values start at 1, and with only the lowest bit set the mask has a single bit to test",
+      "inputExample": "{\"grid\":[[1,1]]}",
+      "description": "Only one bit position exists, so the top-down loop runs once and the answer is decided by that one bit.",
+      "testCriteria": "The trace shows a single bit position examined before the answer is final.",
+      "patterns": [
+        "bit-mask",
+        "greedy-high-to-low"
+      ]
+    },
+    {
+      "id": "str-forced-bits-3",
+      "title": "Some bits must stay set for one row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forced bits",
+      "derivationTrace": "Strategy: clearing a bit is rejected when some row has no value fitting the smaller mask",
+      "inputExample": "{\"grid\":[[7],[7]]}",
+      "description": "Both rows contain the same single value, so clearing any bit of the mask breaks one row and the mask stays as it is.",
+      "testCriteria": "The trace shows the candidate rejected at each bit because a row fails the fit check.",
+      "patterns": [
+        "bit-mask",
+        "greedy-high-to-low",
+        "fit-check"
+      ]
+    },
+    {
+      "id": "str-mask-reduction-4",
+      "title": "A cleared bit is accepted because each row has another fit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mask reduction",
+      "derivationTrace": "Strategy: a row only needs one value whose bits lie inside the candidate mask",
+      "inputExample": "{\"grid\":[[1,2],[2,4]]}",
+      "description": "Each row has at least one value that fits a smaller mask, so high bits can be cleared one at a time.",
+      "testCriteria": "The trace shows at least one accepted clear and the rejected clears that fail a row.",
+      "patterns": [
+        "bit-mask",
+        "greedy-high-to-low",
+        "fit-check"
+      ]
+    }
+  ]
+}

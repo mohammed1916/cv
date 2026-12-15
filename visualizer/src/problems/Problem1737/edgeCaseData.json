@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1737",
+  "number": "1737",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each letter boundary with prefix counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Equal letters",
+    "Mixed letters"
+  ],
+  "cases": [
+    {
+      "id": "req-already-separated",
+      "title": "Already separated by one letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: if every a letter is below every b letter, no change is needed",
+      "inputExample": "{\"a\":\"a\",\"b\":\"b\"}",
+      "description": "The two strings already satisfy the first condition at boundary b.",
+      "testCriteria": "The answer is 0 changes.",
+      "patterns": [
+        "letter-boundary",
+        "prefix-count"
+      ]
+    },
+    {
+      "id": "main-second-rule-wins",
+      "title": "Second rule costs nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: test both directions at every boundary and keep the cheaper one",
+      "inputExample": "{\"a\":\"cc\",\"b\":\"a\"}",
+      "description": "Every b letter is below every a letter, so the second rule applies at boundary b with no changes.",
+      "testCriteria": "The answer is 0 changes.",
+      "patterns": [
+        "letter-boundary",
+        "prefix-count"
+      ]
+    },
+    {
+      "id": "req-equal-letters",
+      "title": "Both strings use one repeated letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal letters",
+      "derivationTrace": "Requirement: making both strings one letter is a valid option",
+      "inputExample": "{\"a\":\"mmmm\",\"b\":\"mmmm\"}",
+      "description": "Both strings already consist of one letter, so the third rule costs nothing.",
+      "testCriteria": "The answer is 0 changes.",
+      "patterns": [
+        "single-letter-rule"
+      ]
+    },
+    {
+      "id": "main-mixed",
+      "title": "Mixed letters on both sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed letters",
+      "derivationTrace": "Strategy: sum the letters that sit on the wrong side of each boundary",
+      "inputExample": "{\"a\":\"abc\",\"b\":\"cab\"}",
+      "description": "Letters from both strings are spread across the alphabet, so several boundaries are compared.",
+      "testCriteria": "The answer equals the minimum over all boundaries and the single-letter option.",
+      "patterns": [
+        "letter-boundary",
+        "prefix-count"
+      ]
+    }
+  ]
+}

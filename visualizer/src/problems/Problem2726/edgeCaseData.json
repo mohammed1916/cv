@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2726",
+  "number": "2726",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Chainable fold",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Divide By Zero",
+    "No Operations",
+    "Negative Result"
+  ],
+  "cases": [
+    {
+      "id": "req-no-ops",
+      "title": "No operations",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Operations",
+      "derivationTrace": "Requirement: a chain may have no methods, so the value is the initial one",
+      "inputExample": "{\"init\":5,\"ops\":[]}",
+      "description": "Reading the value with no operations returns the start.",
+      "testCriteria": "The result must equal init.",
+      "patterns": [
+        "chain-fold",
+        "identity"
+      ]
+    },
+    {
+      "id": "req-divide-zero",
+      "title": "Division by zero is refused",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divide By Zero",
+      "derivationTrace": "Requirement: a divide by zero must not change the running value",
+      "inputExample": "{\"init\":8,\"ops\":[[\"divide\",0]]}",
+      "description": "The refused step keeps the value unchanged.",
+      "testCriteria": "The solver must report the error rather than a number.",
+      "patterns": [
+        "chain-fold",
+        "refuse-invalid-step"
+      ]
+    },
+    {
+      "id": "str-negative",
+      "title": "Subtraction can cross zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Result",
+      "derivationTrace": "Strategy: each method updates one running value left to right, so a negative intermediate is kept",
+      "inputExample": "{\"init\":2,\"ops\":[[\"subtract\",9],[\"multiply\",3]]}",
+      "description": "The running value goes negative, then the multiply keeps the sign.",
+      "testCriteria": "The trace must show left-to-right evaluation with the negative state carried forward.",
+      "patterns": [
+        "chain-fold",
+        "left-to-right"
+      ]
+    }
+  ]
+}

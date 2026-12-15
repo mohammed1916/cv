@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3907",
+  "number": "3907",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two sorted shelves scanning right",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same Parity",
+    "Negative Values",
+    "Duplicates",
+    "Single Element"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element has no later values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: with one value there is nothing to the right to count",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "The only index has an empty suffix.",
+      "testCriteria": "The single count must be zero.",
+      "patterns": [
+        "opposite-parity-count",
+        "empty-suffix"
+      ]
+    },
+    {
+      "id": "req-same-parity",
+      "title": "All values share a parity",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Parity",
+      "derivationTrace": "Requirement: if no opposite parity exists, every count is zero",
+      "inputExample": "{\"nums\":[2,4,6,8]}",
+      "description": "The opposite shelf stays empty throughout the scan.",
+      "testCriteria": "All answers must be zero, shown by the empty shelf in the trace.",
+      "patterns": [
+        "opposite-parity-count",
+        "bisect-shelf"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values use mathematical parity",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Values",
+      "derivationTrace": "Requirement: parity of negative numbers must be computed with a non-negative remainder",
+      "inputExample": "{\"nums\":[-3,-2,4,-7,0]}",
+      "description": "Negative odd values are easy to misclassify in some languages.",
+      "testCriteria": "Each value must sit on the shelf of its true parity, shown in the trace.",
+      "patterns": [
+        "opposite-parity-count",
+        "parity-normalise"
+      ]
+    },
+    {
+      "id": "strat-shelves",
+      "title": "Strictly smaller values on the other shelf",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the count uses strict inequality on a sorted shelf, so equal values must not be counted",
+      "inputExample": "{\"nums\":[3,1,3,2,1,4]}",
+      "description": "Repeated values sit on the same shelf and must not inflate the count.",
+      "testCriteria": "Equal values must not add to the count; the trace must show the strict bound.",
+      "patterns": [
+        "opposite-parity-count",
+        "bisect-shelf"
+      ]
+    }
+  ]
+}

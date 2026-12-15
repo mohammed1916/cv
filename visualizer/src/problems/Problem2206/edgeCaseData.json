@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2206",
+  "number": "2206",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count each value and check parity",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All distinct",
+    "Odd count",
+    "Single value",
+    "Even repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-all-distinct",
+      "title": "Every value appears once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All distinct",
+      "derivationTrace": "Requirement: a value that appears once cannot be paired",
+      "inputExample": "[1,2,3,4]",
+      "description": "Each value appears exactly once, so no pair exists.",
+      "testCriteria": "The answer must be no.",
+      "patterns": [
+        "count-parity",
+        "boundary-minimum"
+      ]
+    },
+    {
+      "id": "strat-odd-count",
+      "title": "One odd count is enough to fail",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd count",
+      "derivationTrace": "Strategy: a single value with an odd count makes the whole array unpairable",
+      "inputExample": "[2,2,3,3,3,4]",
+      "description": "Two values have even counts. Value three has three copies, so one copy is left over.",
+      "testCriteria": "The answer must be no even though most counts are even.",
+      "patterns": [
+        "count-parity",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "One repeated value with an even count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a single value repeated an even number of times can be fully paired",
+      "inputExample": "[5,5,5,5]",
+      "description": "All entries are the same value, and the count of four splits into two pairs.",
+      "testCriteria": "The answer must be yes.",
+      "patterns": [
+        "count-parity",
+        "frequency-map"
+      ]
+    },
+    {
+      "id": "strat-even-repeats",
+      "title": "Several counts that are all even",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even repeats",
+      "derivationTrace": "Strategy: every count must be even, and counts of four and two both pass",
+      "inputExample": "[6,6,6,6,8,8]",
+      "description": "Value six appears four times and value eight appears twice. Both can be paired.",
+      "testCriteria": "Every value must pass the parity check, so the answer must be yes.",
+      "patterns": [
+        "count-parity",
+        "frequency-map"
+      ]
+    }
+  ]
+}

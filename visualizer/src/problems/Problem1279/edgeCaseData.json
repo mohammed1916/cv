@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1279",
+  "number": "1279",
+  "approaches": [
+    { "id": "main", "name": "Track the green road", "isMain": true }
+  ],
+  "tags": ["Initial light", "Same road", "Switch"],
+  "cases": [
+    {
+      "id": "req-initial-green",
+      "title": "Road one starts green",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Initial light",
+      "derivationTrace": "Requirement: the light begins green on road one, so an early road-one car needs no change",
+      "inputExample": "{\"arrivals\":[[1,1,1],[2,2,3]]}",
+      "description": "The first car is already on the green road, while the second car forces the light to switch to road two.",
+      "testCriteria": "The trace has one light change, placed just before car 2 crosses.",
+      "patterns": ["state-tracking", "green-light"]
+    },
+    {
+      "id": "req-same-road-run",
+      "title": "A run on one road needs no switching",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same road",
+      "derivationTrace": "Requirement: a car only triggers a change when its road differs from the current green road",
+      "inputExample": "{\"arrivals\":[[1,1,1],[2,1,2],[3,1,1]]}",
+      "description": "Three cars all use road one, so the green road never changes.",
+      "testCriteria": "No light-change event appears in the trace.",
+      "patterns": ["state-tracking", "green-light"]
+    },
+    {
+      "id": "strat-repeated-switches",
+      "title": "Every change of road flips the light",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Switch",
+      "derivationTrace": "Strategy: the solver compares each arriving road with the current green road and switches on mismatch",
+      "inputExample": "{\"arrivals\":[[1,2,4],[2,1,1],[3,2,3],[4,2,4]]}",
+      "description": "The road alternates between two and one and back to two, so three switches happen, and the last car crosses without one.",
+      "testCriteria": "Exactly three switch events occur, and car 4 crosses with no switch.",
+      "patterns": ["state-tracking", "green-light"]
+    }
+  ]
+}

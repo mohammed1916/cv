@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1667",
+  "number": "1667",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Capitalize and sort by id",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Letter",
+    "Mixed Case",
+    "Id Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "Single letter name",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: one letter must be uppercase and nothing else changes",
+      "inputExample": "[{\"user_id\":9,\"name\":\"q\"}]",
+      "description": "The name is one character, so only the capitalisation step applies.",
+      "testCriteria": "The output name must be a single uppercase letter.",
+      "patterns": [
+        "string-transform",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-mixed-case",
+      "title": "Name with unusual capitalisation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed Case",
+      "derivationTrace": "Requirement: the first letter is uppercased and the rest is lowercased regardless of input case",
+      "inputExample": "[{\"user_id\":5,\"name\":\"aLICE\"}]",
+      "description": "Only the first letter should be uppercase in the output.",
+      "testCriteria": "The output must be the first letter capitalised and the remaining letters lowercase.",
+      "patterns": [
+        "string-transform",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "st-sort-by-id",
+      "title": "Rows are reordered by id after formatting",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Id Ordering",
+      "derivationTrace": "Strategy: format each name, then sort the rows by user id",
+      "inputExample": "[{\"user_id\":12,\"name\":\"bOB\"},{\"user_id\":3,\"name\":\"ZOE\"},{\"user_id\":7,\"name\":\"kiM\"}]",
+      "description": "Ids are out of order, and the names are in mixed case, so both steps are needed.",
+      "testCriteria": "The output rows must be sorted by user id with each name formatted.",
+      "patterns": [
+        "string-transform",
+        "sorting"
+      ]
+    },
+    {
+      "id": "st-all-caps",
+      "title": "Two all-caps names with reversed ids",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Id Ordering",
+      "derivationTrace": "Strategy: the id order is the final key, so the smaller id comes first even when its name was entered later",
+      "inputExample": "[{\"user_id\":2,\"name\":\"ANNA\"},{\"user_id\":1,\"name\":\"tom\"}]",
+      "description": "The row with id 1 must appear first after formatting.",
+      "testCriteria": "The sort must use the integer id, not the name.",
+      "patterns": [
+        "string-transform",
+        "sorting"
+      ]
+    }
+  ]
+}

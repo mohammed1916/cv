@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem381",
+  "number": "381",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dense array with value-to-index sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Design",
+    "Hash Table",
+    "Duplicates",
+    "Random"
+  ],
+  "cases": [
+    {
+      "id": "strat-swap-remove",
+      "title": "Remove a duplicate by swapping the last occurrence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Hash Table",
+      "derivationTrace": "Strategy: move the last array slot into the removed position",
+      "inputExample": "{\"operations\":[[\"insert\",4],[\"insert\",9],[\"insert\",4],[\"remove\",4]]}",
+      "description": "The array stays dense by overwriting a removed slot with the last element, and the index sets are updated for both values.",
+      "testCriteria": "After the removal the array has no hole, and both values' index sets point at their current positions.",
+      "patterns": [
+        "swap-with-last",
+        "index-sets"
+      ]
+    },
+    {
+      "id": "strat-last-slot",
+      "title": "Removing the last slot needs no swap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Hash Table",
+      "derivationTrace": "Strategy: the removed occurrence is already at the end",
+      "inputExample": "{\"operations\":[[\"insert\",2],[\"insert\",7],[\"remove\",7]]}",
+      "description": "When the removed occurrence is the final slot, nothing needs to move.",
+      "testCriteria": "The visual shortens the array without relocating another value.",
+      "patterns": [
+        "no-swap-case"
+      ]
+    },
+    {
+      "id": "req-duplicate-remains",
+      "title": "Removing one copy keeps another",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: a value with several occurrences stays present after one removal",
+      "inputExample": "{\"operations\":[[\"insert\",5],[\"insert\",5],[\"remove\",5],[\"getRandom\"]]}",
+      "description": "Only one occurrence is removed, so the value must remain selectable.",
+      "testCriteria": "The random draw can still return the value after one of two copies is removed.",
+      "patterns": [
+        "multiset-semantics"
+      ]
+    },
+    {
+      "id": "req-absent-remove",
+      "title": "Removing an absent value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hash Table",
+      "derivationTrace": "Requirement: an absent removal changes nothing",
+      "inputExample": "{\"operations\":[[\"insert\",1],[\"remove\",3]]}",
+      "description": "The value is not in the collection, so there is no index set to update.",
+      "testCriteria": "The removal reports failure and the array contents are unchanged.",
+      "patterns": [
+        "absent-operation"
+      ]
+    },
+    {
+      "id": "req-weighted-random",
+      "title": "Random choice weighted by occurrences",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Random",
+      "derivationTrace": "Requirement: each occurrence is equally likely to be selected",
+      "inputExample": "{\"operations\":[[\"insert\",1],[\"insert\",1],[\"insert\",2],[\"getRandom\"]]}",
+      "description": "A value with two occurrences should be chosen about twice as often as a value with one.",
+      "testCriteria": "Over repeated draws the visual shows the occurrence weighting rather than a fixed answer.",
+      "patterns": [
+        "occurrence-weighting"
+      ]
+    }
+  ]
+}

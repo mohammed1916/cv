@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem707",
+  "number": "707",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sentinel head and walk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Index bounds",
+    "Head edge",
+    "Tail edge",
+    "Middle delete"
+  ],
+  "cases": [
+    {
+      "id": "strat-head",
+      "title": "Delete at the head uses the sentinel",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Head edge",
+      "derivationTrace": "Strategy: the sentinel makes deleting the first real node the same as any other delete",
+      "inputExample": "[[\"addAtHead\",1],[\"addAtHead\",2],[\"deleteAtIndex\",0],[\"get\",0]]",
+      "description": "The head is removed through the dummy node, so the next node becomes index zero.",
+      "testCriteria": "The get must return 1.",
+      "patterns": [
+        "sentinel-node",
+        "linked-list-splice"
+      ]
+    },
+    {
+      "id": "strat-tail",
+      "title": "Append at the size index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tail edge",
+      "derivationTrace": "Strategy: an index equal to the size is valid for insertion",
+      "inputExample": "[[\"addAtTail\",2],[\"addAtIndex\",1,5],[\"get\",1],[\"get\",2]]",
+      "description": "Inserting at index equal to the size adds at the tail, and the splice must link the old tail correctly.",
+      "testCriteria": "The results must be 5 and -1.",
+      "patterns": [
+        "sentinel-node",
+        "index-bounds"
+      ]
+    },
+    {
+      "id": "req-invalid",
+      "title": "An index beyond the size is ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Index bounds",
+      "derivationTrace": "Requirement: out-of-range operations must change nothing",
+      "inputExample": "[[\"addAtIndex\",5,7],[\"get\",0]]",
+      "description": "An empty list has no index five, so the insert is ignored.",
+      "testCriteria": "The get must return -1.",
+      "patterns": [
+        "index-bounds"
+      ]
+    },
+    {
+      "id": "strat-middle",
+      "title": "Delete in the middle joins the neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle delete",
+      "derivationTrace": "Strategy: the walk must stop one node before the target to rewrite the next pointer",
+      "inputExample": "[[\"addAtTail\",1],[\"addAtTail\",2],[\"addAtTail\",3],[\"deleteAtIndex\",1],[\"get\",1]]",
+      "description": "The node before index one is updated so it points past the deleted node.",
+      "testCriteria": "The get at index one must return 3.",
+      "patterns": [
+        "linked-list-splice",
+        "sentinel-node"
+      ]
+    }
+  ]
+}

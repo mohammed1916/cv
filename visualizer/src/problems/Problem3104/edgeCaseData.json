@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3104",
+  "number": "3104",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Expand from first occurrence and check last occurrences",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Interior",
+    "Repeats",
+    "Full string"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: string has at least one letter",
+      "inputExample": "\"a\"",
+      "description": "A single letter is trivially self-contained because no other letter appears outside it.",
+      "testCriteria": "The answer is that letter.",
+      "patterns": [
+        "first-last-occurrence"
+      ]
+    },
+    {
+      "id": "strat-expand",
+      "title": "Expand from the first occurrence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interior",
+      "derivationTrace": "Approach: from each first occurrence, grow to the furthest last occurrence",
+      "inputExample": "\"abbacd\"",
+      "description": "The inner substring is only self-contained if every letter inside has all its occurrences inside too, which the last-occurrence check tests.",
+      "testCriteria": "The longest valid substring must come from a first occurrence and extend to the last occurrence of its letters.",
+      "patterns": [
+        "first-last-occurrence",
+        "expand-window"
+      ]
+    },
+    {
+      "id": "req-all-same",
+      "title": "Every letter is the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: repeated letters are allowed",
+      "inputExample": "\"aaaa\"",
+      "description": "A repeated letter is self-contained across the whole string.",
+      "testCriteria": "The whole string is the longest valid substring.",
+      "patterns": [
+        "first-last-occurrence"
+      ]
+    },
+    {
+      "id": "req-full",
+      "title": "Whole string is valid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full string",
+      "derivationTrace": "Requirement: substring can be any contiguous slice",
+      "inputExample": "\"abcdabc\"",
+      "description": "A string where the inner window cannot be extended tests that the longest answer may be a middle slice.",
+      "testCriteria": "The answer must reflect the longest slice that is closed under its letters.",
+      "patterns": [
+        "first-last-occurrence"
+      ]
+    }
+  ]
+}

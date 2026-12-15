@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3836",
+  "number": "3836",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Layered prefix table over k pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Pair",
+    "Negative Values",
+    "Full Length",
+    "Two Layers"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One pair from single-element lists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Pair",
+      "derivationTrace": "Requirement: k equal to one with length-one lists forces a single product",
+      "inputExample": "{\"nums1\":[9],\"nums2\":[-9],\"k\":1}",
+      "description": "The only legal choice is the one pair, so the answer is its product.",
+      "testCriteria": "The product of the only pair is returned.",
+      "patterns": [
+        "prefix-table",
+        "single-pair"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "All negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Values",
+      "derivationTrace": "Requirement: values can be negative, so the best k pairs may still be negative",
+      "inputExample": "{\"nums1\":[-3,-1],\"nums2\":[-2,-4],\"k\":1}",
+      "description": "Every product is non-negative here, so the choice is the best of the positive products.",
+      "testCriteria": "The table must not start from a negative default.",
+      "patterns": [
+        "prefix-table",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "req-full",
+      "title": "k uses the shorter list length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Length",
+      "derivationTrace": "Requirement: k can equal the shorter length, so every index of that list must be paired",
+      "inputExample": "{\"nums1\":[1,-2],\"nums2\":[3,4],\"k\":2}",
+      "description": "Two pairs need two increasing matches, which are forced by the length limit.",
+      "testCriteria": "The layered table must reach both rows and columns.",
+      "patterns": [
+        "prefix-table",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "main-layers",
+      "title": "Pairs must come from earlier layers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Layers",
+      "derivationTrace": "Strategy: layer t reuses layer t minus one at the diagonal, so chaining is required",
+      "inputExample": "{\"nums1\":[2,9,4],\"nums2\":[5,1,7],\"k\":2}",
+      "description": "The second pair must extend the first pair strictly, so the layers must be chained in order.",
+      "testCriteria": "Only pairs that increase in both arrays are used across the two layers.",
+      "patterns": [
+        "prefix-table",
+        "layered-dp"
+      ]
+    }
+  ]
+}

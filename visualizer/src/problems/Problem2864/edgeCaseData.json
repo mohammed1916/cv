@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2864",
+  "number": "2864",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Move ones to the front",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single one",
+    "All ones",
+    "Zeros interleaved",
+    "Leading zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-single-one",
+      "title": "Only one set bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single one",
+      "derivationTrace": "Requirement: with one bit set, the odd end forces that bit to the last position",
+      "inputExample": "{\"s\":\"1000\"}",
+      "description": "The only one must be placed at the end for odd parity. All zeros come before it.",
+      "testCriteria": "Expects the one at the end.",
+      "patterns": [
+        "bit-placement"
+      ]
+    },
+    {
+      "id": "req-all-ones",
+      "title": "All bits set",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All ones",
+      "derivationTrace": "Requirement: with only ones, the last bit stays one and the rest stay in front",
+      "inputExample": "{\"s\":\"111\"}",
+      "description": "Nothing to move, so the string must stay unchanged in value.",
+      "testCriteria": "Expects the same bits.",
+      "patterns": [
+        "bit-placement"
+      ]
+    },
+    {
+      "id": "str-interleaved",
+      "title": "Ones spread among zeros",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros interleaved",
+      "derivationTrace": "Strategy: gathering ones to the front and keeping one at the end reorders the string",
+      "inputExample": "{\"s\":\"0101\"}",
+      "description": "Zeros sit between the ones. Moving them behind the front ones changes the order.",
+      "testCriteria": "Checks the reordered output.",
+      "patterns": [
+        "bit-placement",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-leading-zeros",
+      "title": "Leading zeros in input",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading zeros",
+      "derivationTrace": "Strategy: leading zeros are allowed in the input and must be kept out of the answer front",
+      "inputExample": "{\"s\":\"00101\"}",
+      "description": "Input starts with zeros. The answer should still move them behind the ones.",
+      "testCriteria": "Checks that the reordered result keeps length and parity.",
+      "patterns": [
+        "bit-placement"
+      ]
+    }
+  ]
+}

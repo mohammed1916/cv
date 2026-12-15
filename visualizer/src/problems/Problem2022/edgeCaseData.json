@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2022",
+  "number": "2022",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fill rows by slicing the original array",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Size Mismatch",
+    "Single Row",
+    "Single Column"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Size does not match the input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size Mismatch",
+      "derivationTrace": "Requirement: the grid is only possible when the rows times columns match the input length",
+      "inputExample": "{\"original\":[1,2,3],\"m\":2,\"n\":2}",
+      "description": "Three values cannot fill a two by two grid.",
+      "testCriteria": "The solver must detect the size mismatch.",
+      "patterns": [
+        "array-slicing",
+        "size-check"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Single row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: one row is a valid shape",
+      "inputExample": "{\"original\":[1,2,3,4],\"m\":1,\"n\":4}",
+      "description": "All values go into one row in their original order.",
+      "testCriteria": "The result must be one row with the original order.",
+      "patterns": [
+        "array-slicing",
+        "row-major"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Single column",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Column",
+      "derivationTrace": "Strategy: each row holds exactly one value, so the row cut happens at every position",
+      "inputExample": "{\"original\":[7,8,9],\"m\":3,\"n\":1}",
+      "description": "The grid is tall and thin, so every element starts a new row.",
+      "testCriteria": "Each element must become its own row.",
+      "patterns": [
+        "array-slicing",
+        "row-major"
+      ]
+    }
+  ]
+}

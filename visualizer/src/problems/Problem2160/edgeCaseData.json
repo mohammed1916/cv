@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2160",
+  "number": "2160",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort the four digits and deal them alternately",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Repeats",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-zeros",
+      "title": "Zeros in the input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: a zero digit is still a digit and must be placed in one of the two numbers",
+      "inputExample": "1009",
+      "description": "The smallest digit is zero and two zeros may land in the leading positions of each number.",
+      "testCriteria": "Zero digits must be used as digits in the tens or units places, not dropped.",
+      "patterns": [
+        "sort-digits",
+        "alternate-deal"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Repeated digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: repeated digits are used once each, so the sorted list may hold equal neighbours",
+      "inputExample": "5555",
+      "description": "All digits equal, so the split does not change the sum and the result is fixed.",
+      "testCriteria": "Repeated digits must each be used once, so the split uses all four.",
+      "patterns": [
+        "sort-digits",
+        "alternate-deal"
+      ]
+    },
+    {
+      "id": "main-deal",
+      "title": "Dealing order matters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: after sorting, the two smallest go in the tens places and the next two go in the units places",
+      "inputExample": "2468",
+      "description": "The sorted digits are dealt alternately, so the tens positions receive the smallest two digits.",
+      "testCriteria": "The chosen split must be the one the alternating deal produces from the sorted digits.",
+      "patterns": [
+        "sort-digits",
+        "alternate-deal"
+      ]
+    }
+  ]
+}

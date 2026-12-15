@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1064",
+  "number": "1064",
+  "approaches": [
+    { "id": "main", "name": "Binary search", "isMain": true }
+  ],
+  "tags": ["No fixed point", "Single entry", "First of several", "Negative values"],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No value equals its index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No fixed point",
+      "derivationTrace": "Requirement: the answer is -1 when no index has a matching value",
+      "inputExample": "[-3,-1,1,5,8]",
+      "description": "Value minus index is never zero here, so the search must report -1.",
+      "testCriteria": "The answer is -1.",
+      "patterns": ["binary-search-monotone", "no-match"]
+    },
+    {
+      "id": "req-single",
+      "title": "A single entry at zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single entry",
+      "derivationTrace": "Requirement: the array may hold one value, and index 0 is a valid index",
+      "inputExample": "[0]",
+      "description": "The only value equals its index, so the search range starts and ends on it.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["binary-search-monotone", "edge-single-element"]
+    },
+    {
+      "id": "strat-first",
+      "title": "Several fixed points, return the smallest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First of several",
+      "derivationTrace": "Strategy: when a fixed point is found, the search must continue left to find an earlier one",
+      "inputExample": "[-1,1,2,5,6,10]",
+      "description": "Indices 1 and 2 both hold their own index. The search keeps the left half to return the earlier one.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["binary-search-monotone", "leftmost-match"]
+    },
+    {
+      "id": "strat-negative",
+      "title": "Negative values before the fixed point",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: the comparison between value and index works for negative values, so the search must not assume values are nonnegative",
+      "inputExample": "[-4,-2,1,3,5]",
+      "description": "Index 3 holds 3, and every earlier value is negative and lower than its index.",
+      "testCriteria": "The answer is 3.",
+      "patterns": ["binary-search-monotone", "negative-values"]
+    }
+  ]
+}

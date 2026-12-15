@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3392",
+  "number": "3392",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window of three checked directly",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short Input",
+    "Equal Values",
+    "Zero Values",
+    "Negative Values"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Shorter than three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short Input",
+      "derivationTrace": "Requirement: a window of length three needs at least three elements",
+      "inputExample": "[4, 8]",
+      "description": "An array with fewer than three elements has no window and the count must be zero.",
+      "testCriteria": "The trace shows no window is checked and the count stays at zero.",
+      "patterns": [
+        "window-bounds",
+        "empty-range"
+      ]
+    },
+    {
+      "id": "strat-zero",
+      "title": "All zeros satisfy the condition",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Values",
+      "derivationTrace": "Strategy: zero works for every window because twice zero equals zero",
+      "inputExample": "[0, 0, 0, 0]",
+      "description": "Every window of zeros satisfies the rule, so the count should equal the number of windows.",
+      "testCriteria": "Each window is counted and the final count equals the number of windows.",
+      "patterns": [
+        "sliding-window",
+        "all-equal"
+      ]
+    },
+    {
+      "id": "strat-negative",
+      "title": "Negative values in the outer pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Values",
+      "derivationTrace": "Strategy: negative values can make the outer sum negative, so the check must use signed arithmetic",
+      "inputExample": "[-3, -6, -3, 5, 0, 5]",
+      "description": "A window whose outer pair is negative still needs the same check, which should not be confused with absolute values.",
+      "testCriteria": "The trace shows the signed sums and whether each window is accepted.",
+      "patterns": [
+        "sliding-window",
+        "signed-arithmetic"
+      ]
+    }
+  ]
+}

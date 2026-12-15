@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1706",
+  "number": "1706",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk each ball column by column",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single column",
+    "Trapped at wall",
+    "Exit path",
+    "Mixed rows"
+  ],
+  "cases": [
+    {
+      "id": "req-single-column",
+      "title": "Only one column to start from",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single column",
+      "derivationTrace": "Requirement: only one column to start from",
+      "inputExample": "[[1],[1]]",
+      "description": "With one column the ball hits the wall on the first move and is trapped.",
+      "testCriteria": "The answer must be minus one and the trace must show the wall hit.",
+      "patterns": [
+        "grid-walk"
+      ]
+    },
+    {
+      "id": "strategy-zigzag-trap",
+      "title": "Ball bounces into a wall",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trapped at wall",
+      "derivationTrace": "Strategy: ball bounces into a wall",
+      "inputExample": "[[1,-1],[-1,1]]",
+      "description": "The path turns into a block of opposite directions, so the test checks that a mismatch traps the ball.",
+      "testCriteria": "The trace must show the ball stopped by a mismatched neighbour.",
+      "patterns": [
+        "grid-walk",
+        "neighbor-mismatch"
+      ]
+    },
+    {
+      "id": "req-exit-path",
+      "title": "Ball finds a clear route",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exit path",
+      "derivationTrace": "Requirement: ball finds a clear route",
+      "inputExample": "[[1,1,-1],[-1,1,1],[1,-1,-1]]",
+      "description": "A clear route through the rows must exit at a column, which tests the full walk.",
+      "testCriteria": "The visual must show the ball reaching the bottom row and its exit column.",
+      "patterns": [
+        "grid-walk"
+      ]
+    },
+    {
+      "id": "strategy-mismatch-next",
+      "title": "Neighbour differs from current cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed rows",
+      "derivationTrace": "Strategy: neighbour differs from current cell",
+      "inputExample": "[[1,1],[-1,-1]]",
+      "description": "The solver must check the cell it moves into, not only the current one, so the test checks the neighbour rule.",
+      "testCriteria": "The trace must show the neighbour check before each move.",
+      "patterns": [
+        "neighbor-mismatch"
+      ]
+    },
+    {
+      "id": "req-wall-row",
+      "title": "Single row against the wall",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trapped at wall",
+      "derivationTrace": "Requirement: single row against the wall",
+      "inputExample": "[[-1,-1,-1,-1,-1,-1]]",
+      "description": "A single row with leftward moves traps every ball at the left wall.",
+      "testCriteria": "The visual must show every column trapped.",
+      "patterns": [
+        "grid-walk"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem290",
+  "number": "290",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two hash maps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length Check",
+    "Bijection",
+    "Two Maps"
+  ],
+  "cases": [
+    {
+      "id": "req-length",
+      "title": "req-length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Check",
+      "derivationTrace": "Requirement: each pattern letter needs exactly one word",
+      "inputExample": "xyz red blue",
+      "description": "The pattern has three letters but the sentence has two words, so no bijection can exist. The check must come before any mapping.",
+      "testCriteria": "The answer is false because the counts differ.",
+      "patterns": [
+        "length-check",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "strat-word-conflict",
+      "title": "strat-word-conflict",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bijection",
+      "derivationTrace": "Strategy: a word may map back to only one letter",
+      "inputExample": "abc sun sun moon",
+      "description": "Letters a and b both point to the word sun. The letter-to-word map is consistent, but the word-to-letter map is not, so the reverse map must catch it.",
+      "testCriteria": "The answer is false because sun would need two different letters.",
+      "patterns": [
+        "reverse-map",
+        "bijection-check"
+      ]
+    },
+    {
+      "id": "strat-letter-conflict",
+      "title": "strat-letter-conflict",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bijection",
+      "derivationTrace": "Strategy: a letter may point to only one word",
+      "inputExample": "abb sun moon sun",
+      "description": "Letter b first maps to moon and later to sun. The word-to-letter map alone would not reveal this, so the forward map must be checked too.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "forward-map",
+        "bijection-check"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "strat-repeat",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bijection",
+      "derivationTrace": "Strategy: repeated letters must repeat the same word",
+      "inputExample": "xyxy red blue red blue",
+      "description": "Repeated letters and repeated words line up exactly, so every pair agrees. This confirms that consistent reuse is accepted.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "pair-consistency",
+        "hash-lookup"
+      ]
+    }
+  ]
+}

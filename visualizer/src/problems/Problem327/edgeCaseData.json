@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem327",
+  "number": "327",
+  "approaches": [
+    { "id": "merge-sort-prefix-sums", "name": "Merge sort on prefix sums", "isMain": true },
+    { "id": "check-every-pair", "name": "Check every pair of prefix sums", "isMain": false }
+  ],
+  "tags": ["Empty Range", "Single Element", "Negative Values", "Boundary Inclusive", "Equal Bounds"],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One value counts only if it sits in range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: the array can have length 1, so the only subarray is that value",
+      "inputExample": "{\"nums\": [4], \"lower\": 4, \"upper\": 4}",
+      "description": "The one subarray has sum 4, which lies inside the range.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["prefix-sum"]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No subarray lands in a distant range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Range",
+      "derivationTrace": "Requirement: the range can be far from every achievable sum",
+      "inputExample": "{\"nums\": [1, 2], \"lower\": 10, \"upper\": 20}",
+      "description": "The largest possible sum is 3, so the range is never reached.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["prefix-sum"]
+    },
+    {
+      "id": "strat-inclusive-bounds",
+      "title": "Both bounds are included",
+      "origin": "strategy",
+      "approach": "merge-sort-prefix-sums",
+      "tag": "Boundary Inclusive",
+      "derivationTrace": "Strategy: the two-pointer counts use lower and upper inclusively, so sums exactly on a bound must be counted",
+      "inputExample": "{\"nums\": [1, 1, 1], \"lower\": 2, \"upper\": 2}",
+      "description": "Two-element spans sum to exactly the bound, and those must not be lost at the pointer edges.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["merge-sort-counting", "two-pointer-cross-count"]
+    },
+    {
+      "id": "strat-negative-prefixes",
+      "title": "Negative prefixes change the order of the sorted halves",
+      "origin": "strategy",
+      "approach": "merge-sort-prefix-sums",
+      "tag": "Negative Values",
+      "derivationTrace": "Strategy: prefix sums can fall, so the halves must be sorted by value before the cross count",
+      "inputExample": "{\"nums\": [-1, 2, -3, 4], \"lower\": -1, \"upper\": 2}",
+      "description": "Several spans include negative values and sum into the range, so the sorted-half counting must handle values below zero.",
+      "testCriteria": "The answer matches the every-pair baseline for the same input.",
+      "patterns": ["merge-sort-counting", "two-pointer-cross-count"]
+    },
+    {
+      "id": "strat-equal-bounds-zeros",
+      "title": "A zero-width range counts every zero span",
+      "origin": "strategy",
+      "approach": "merge-sort-prefix-sums",
+      "tag": "Equal Bounds",
+      "derivationTrace": "Strategy: when lower equals upper, the pointer windows collapse to a single value and equal prefixes must all be counted",
+      "inputExample": "{\"nums\": [0, 0, 0], \"lower\": 0, \"upper\": 0}",
+      "description": "Every subarray sums to zero, so the count is the number of subarrays.",
+      "testCriteria": "The answer counts all six subarrays of a three-element array.",
+      "patterns": ["merge-sort-counting", "prefix-sum"]
+    },
+    {
+      "id": "strat-alt-every-pair",
+      "title": "The pair baseline agrees on a mixed case",
+      "origin": "strategy",
+      "approach": "check-every-pair",
+      "tag": "Negative Values",
+      "derivationTrace": "Strategy: the every-pair method is the test oracle for the merge-sort method",
+      "inputExample": "{\"nums\": [3, -1, 2], \"lower\": 0, \"upper\": 3}",
+      "description": "The mixed signs make the prefix differences non-monotone, so the baseline is a useful check.",
+      "testCriteria": "The answer matches the merge-sort answer for the same input.",
+      "patterns": ["brute-force-oracle", "prefix-sum"]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2780",
+  "number": "2780",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running count with split test",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dominant Edge",
+    "No Valid Split",
+    "Late Split"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Shortest array with a dominant value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dominant Edge",
+      "derivationTrace": "Shortest array with a dominant value",
+      "inputExample": "{\"nums\":[1,1]}",
+      "description": "Two equal values leave one value on each side of the first split.",
+      "testCriteria": "The solver must test the only split and return its index.",
+      "patterns": [
+        "prefix-count",
+        "majority-check"
+      ]
+    },
+    {
+      "id": "strat-none",
+      "title": "No split keeps both majorities",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Valid Split",
+      "derivationTrace": "No split keeps both majorities",
+      "inputExample": "{\"nums\":[2,1,2,1,2]}",
+      "description": "The dominant value is present more than half the time overall, yet no cut leaves a majority on both sides.",
+      "testCriteria": "The trace must test every split and return the not-found result.",
+      "patterns": [
+        "prefix-count",
+        "majority-check"
+      ]
+    },
+    {
+      "id": "strat-late",
+      "title": "First valid split comes late",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late Split",
+      "derivationTrace": "First valid split comes late",
+      "inputExample": "{\"nums\":[1,2,2,2,1,2]}",
+      "description": "Early splits fail on the left side, so the earliest valid index appears only after a long prefix.",
+      "testCriteria": "The solver must return the earliest valid index, not a later one.",
+      "patterns": [
+        "prefix-count",
+        "majority-check"
+      ]
+    }
+  ]
+}

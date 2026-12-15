@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1550",
+  "number": "1550",
+  "approaches": [
+    { "id": "main", "name": "Single-pass odd run counter", "isMain": true }
+  ],
+  "tags": ["Short input", "Negative values", "Reset"],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "One value can never form three odds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short input",
+      "derivationTrace": "Requirement: the answer needs three consecutive values, so an array shorter than three must answer false",
+      "inputExample": "[7]",
+      "description": "A single odd value is not enough. The run must stop before it reaches three, and the scan must not read past the end.",
+      "testCriteria": "The answer is false and the visual reaches the completion step without a found-three frame.",
+      "patterns": ["run-length-counter", "short-input"]
+    },
+    {
+      "id": "strat-negative-odd",
+      "title": "Negative odd values count as odd",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "The solver tests parity with an absolute value, so the sign must not break an odd run",
+      "inputExample": "[-3, -5, 8, -7, -9, -11]",
+      "description": "Parity does not depend on sign. Odd negatives should extend a run, and the run should be found after the even value resets it.",
+      "testCriteria": "Shows the odd negative values extending the run and returns true at the first run of three odd values, here -7, -9, -11.",
+      "patterns": ["parity-check", "run-length-counter"]
+    },
+    {
+      "id": "strat-reset-restart",
+      "title": "An even value restarts the count from zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reset",
+      "derivationTrace": "The else branch sets the run to 0, so two odds before an even value must not carry over",
+      "inputExample": "[1, 3, 4, 5, 7, 2, 9, 11]",
+      "description": "Two odd values then an even one should leave a run of zero. A later pair of odds should not finish a run of three.",
+      "testCriteria": "The run reaches 2 before the even value, drops to 0, and the answer is false because no later window of three odds exists.",
+      "patterns": ["run-reset", "run-length-counter"]
+    },
+    {
+      "id": "strat-all-even",
+      "title": "All even values never start a run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reset",
+      "derivationTrace": "With no odd values the counter stays at zero on every step",
+      "inputExample": "[2, 4, 6, 8, 10]",
+      "description": "Every value resets the counter, so the scan should walk the whole array and report false.",
+      "testCriteria": "Every check frame is an even reset and the final answer is false.",
+      "patterns": ["run-length-counter", "parity-check"]
+    }
+  ]
+}

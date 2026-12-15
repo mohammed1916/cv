@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "folder": "MatrixIterationBasics",
+  "number": "B1",
+  "approaches": [
+    {
+      "id": "upper",
+      "name": "Upper triangular",
+      "isMain": true
+    },
+    {
+      "id": "lower",
+      "name": "Lower triangular"
+    },
+    {
+      "id": "diag",
+      "name": "Main diagonal"
+    },
+    {
+      "id": "anti",
+      "name": "Anti diagonal"
+    },
+    {
+      "id": "full",
+      "name": "Full matrix"
+    }
+  ],
+  "tags": [
+    "Triangular",
+    "Diagonal",
+    "Anti-diagonal",
+    "Boundary",
+    "Custom Condition"
+  ],
+  "cases": [
+    {
+      "id": "strat-upper",
+      "title": "Upper triangle includes the diagonal",
+      "origin": "strategy",
+      "approach": "upper",
+      "tag": "Triangular",
+      "derivationTrace": "Strategy: visit a cell when its column is at least its row",
+      "inputExample": "{\"pattern\":\"upper\",\"matrix\":[[1,2,3],[4,5,6],[7,8,9]]}",
+      "description": "The condition j >= i selects the diagonal and everything to its right.",
+      "testCriteria": "Cells below the diagonal are shown as skipped, and the diagonal cells are visited.",
+      "patterns": [
+        "triangular-condition"
+      ]
+    },
+    {
+      "id": "strat-diag",
+      "title": "Main diagonal only",
+      "origin": "strategy",
+      "approach": "diag",
+      "tag": "Diagonal",
+      "derivationTrace": "Strategy: visit only cells where row and column match",
+      "inputExample": "{\"pattern\":\"diag\",\"matrix\":[[2,0],[0,3]]}",
+      "description": "Equal indices select exactly one cell per row.",
+      "testCriteria": "Off-diagonal cells, including zeros, are skipped rather than treated as the diagonal.",
+      "patterns": [
+        "equal-index-condition"
+      ]
+    },
+    {
+      "id": "strat-anti",
+      "title": "Anti diagonal uses the row count",
+      "origin": "strategy",
+      "approach": "anti",
+      "tag": "Anti-diagonal",
+      "derivationTrace": "Strategy: row plus column must equal the last row index",
+      "inputExample": "{\"pattern\":\"anti\",\"matrix\":[[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]]}",
+      "description": "The anti-diagonal depends on the matrix size, not on a fixed pattern.",
+      "testCriteria": "Only cells whose indices sum to rows minus one are visited.",
+      "patterns": [
+        "size-dependent-condition"
+      ]
+    },
+    {
+      "id": "req-one-row",
+      "title": "One-row matrix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: boundaries can collapse into one row",
+      "inputExample": "{\"pattern\":\"lower\",\"matrix\":[[4,9,1]]}",
+      "description": "With one row, several traversal shapes meet at the same cells.",
+      "testCriteria": "Each cell is visited at most once and no cell is listed twice.",
+      "patterns": [
+        "boundary-collapse"
+      ]
+    },
+    {
+      "id": "req-custom-condition",
+      "title": "Custom when-condition",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Custom Condition",
+      "derivationTrace": "Requirement: the entered comparison, not a named pattern, decides visits",
+      "inputExample": "{\"pattern\":\"full\",\"matrix\":[[1,2],[3,4]],\"when\":{\"a\":1,\"b\":1,\"op\":\">=\",\"c\":2}}",
+      "description": "The visual must show the entered expression and use its evaluated result.",
+      "testCriteria": "The condition text matches the input and the visit decisions follow the comparison.",
+      "patterns": [
+        "custom-predicate"
+      ]
+    },
+    {
+      "id": "req-drawing-limit",
+      "title": "Matrix above the drawing limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the drawing has a maximum size",
+      "inputExample": "{\"pattern\":\"full\",\"matrix\":[[1],[2],[3],[4],[5],[6],[7],[8],[9]]}",
+      "description": "Nine rows exceed the visible limit even though the loop logic has none.",
+      "testCriteria": "The parser reports the visual limit and does not draw a partial matrix.",
+      "patterns": [
+        "visual-limit"
+      ]
+    }
+  ]
+}

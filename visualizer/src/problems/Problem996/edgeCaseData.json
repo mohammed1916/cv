@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem996",
+  "number": "996",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking with duplicate skipping",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "No Pairs",
+    "Duplicates",
+    "Zero Value"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value forms one arrangement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: nums can have one entry, and that entry is the only arrangement",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "There are no adjacent pairs, so every arrangement check passes trivially.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "backtracking-pruning",
+        "duplicate-skip"
+      ]
+    },
+    {
+      "id": "req-no-pairs",
+      "title": "No adjacent pair is a square",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Pairs",
+      "derivationTrace": "Requirement: a valid arrangement may not exist, so the search must return 0 after pruning every branch",
+      "inputExample": "{\"nums\":[2,3,5]}",
+      "description": "Each pair fails the square test, so every branch is pruned at the second position.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "backtracking-pruning",
+        "duplicate-skip"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Equal values must not produce repeated arrangements",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: skipping an equal value at the same depth makes arrangements distinct",
+      "inputExample": "{\"nums\":[1,8,8]}",
+      "description": "The two 8s are equal, so swapping them gives the same arrangement and must be counted once.",
+      "testCriteria": "The answer must count distinct arrangements only, not every ordering of the two equal values.",
+      "patterns": [
+        "backtracking-pruning",
+        "duplicate-skip"
+      ]
+    },
+    {
+      "id": "req-zero-value",
+      "title": "Zero is a perfect square",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Value",
+      "derivationTrace": "Requirement: the input range includes 0, and 0 + 0 = 0 is a perfect square",
+      "inputExample": "{\"nums\":[0,4,0]}",
+      "description": "Zero pairs with zero and with four, so the square test must treat zero as valid.",
+      "testCriteria": "The answer must count the arrangements that place the two zeros next to each other and next to four.",
+      "patterns": [
+        "backtracking-pruning",
+        "duplicate-skip"
+      ]
+    }
+  ]
+}

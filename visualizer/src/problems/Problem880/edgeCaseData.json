@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem880",
+  "number": "880",
+  "approaches": [
+    { "id": "main", "name": "Reverse walk on the decoded length", "isMain": true }
+  ],
+  "tags": ["Single letter", "Digit repeat", "Last index"],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "Shortest encoded string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: the encoded string has at least two characters, so the smallest input has two letters",
+      "inputExample": "[\"ab\",1]",
+      "description": "No digit expands the string, so the index maps straight to a letter.",
+      "testCriteria": "The answer must be the letter at the requested position without any expansion.",
+      "patterns": ["reverse-walk"]
+    },
+    {
+      "id": "str-digit-repeat",
+      "title": "Index falls inside a repeated block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit repeat",
+      "derivationTrace": "Strategy: moving backwards, k is reduced modulo the current length, so repeated blocks collapse",
+      "inputExample": "[\"ha22\",5]",
+      "description": "The encoded string repeats a short block twice, so the target index lands inside the second copy and must be reduced.",
+      "testCriteria": "The solver must reduce k by the current decoded length while walking backwards and never build the full string.",
+      "patterns": ["reverse-walk", "modular-index"]
+    },
+    {
+      "id": "req-last-index",
+      "title": "Index at the end of the decoded string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last index",
+      "derivationTrace": "Requirement: k can equal the full decoded length, the largest legal value",
+      "inputExample": "[\"a2b3c4\",40]",
+      "description": "The requested position is the final character of the fully decoded string.",
+      "testCriteria": "The solver must return the last decoded character, which comes from the final repeated block.",
+      "patterns": ["reverse-walk", "bounds-maximum"]
+    }
+  ]
+}

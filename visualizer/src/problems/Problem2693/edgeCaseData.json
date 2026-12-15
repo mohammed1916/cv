@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2693",
+  "number": "2693",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Temporary symbol-keyed method",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Cleanup",
+    "Context keys",
+    "Arguments",
+    "Array context"
+  ],
+  "cases": [
+    {
+      "id": "req-keycount",
+      "title": "Helper method does not leak into the count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cleanup",
+      "derivationTrace": "Requirement: after the call the context must look exactly as it did before",
+      "inputExample": "{\"fn\":\"keyCount\",\"args\":[{\"a\":1,\"b\":2,\"c\":3}]}",
+      "description": "The function counts the keys of this, so any leftover temporary property would change the result.",
+      "testCriteria": "The count reflects only the caller keys and the temporary binding is gone after the call.",
+      "patterns": [
+        "temporary-this-binding",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "strat-bump",
+      "title": "this is the caller context",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Context keys",
+      "derivationTrace": "Strategy: store the function on the context so that this points to it during the call",
+      "inputExample": "{\"fn\":\"bump\",\"args\":[{\"hits\":4,\"owner\":\"x\"},3]}",
+      "description": "bump adds to this.hits, so this must be the context object passed as the first argument.",
+      "testCriteria": "The hits field of the given context is the one changed, and owner is untouched.",
+      "patterns": [
+        "temporary-this-binding",
+        "context-mutation"
+      ]
+    },
+    {
+      "id": "req-args-order",
+      "title": "Extra arguments keep their order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Arguments",
+      "derivationTrace": "Requirement: arguments after the context are passed to the function in the same order",
+      "inputExample": "{\"fn\":\"badge\",\"args\":[{\"name\":\"Ada\"},\"<\",\">\"]}",
+      "description": "The function wraps the name between two strings, so the order of the extra arguments matters.",
+      "testCriteria": "The text before and after the name matches the order in which the arguments were given.",
+      "patterns": [
+        "argument-forwarding"
+      ]
+    },
+    {
+      "id": "req-array-context",
+      "title": "Array as the context",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Array context",
+      "derivationTrace": "Requirement: an array is also an object, so it can be the context",
+      "inputExample": "{\"fn\":\"lastItem\",\"args\":[[4,8,15]]}",
+      "description": "The function reads this by index, which works only if the array itself is the context.",
+      "testCriteria": "The last element is read through this and the array is not copied or converted.",
+      "patterns": [
+        "temporary-this-binding",
+        "array-context"
+      ]
+    }
+  ]
+}

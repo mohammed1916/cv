@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3374",
+  "number": "3374",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Capitalise after a space or hyphen",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Whitespace",
+    "Hyphen",
+    "Mixed case"
+  ],
+  "cases": [
+    {
+      "id": "req-hyphen-word",
+      "title": "Hyphen starts a new word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hyphen",
+      "derivationTrace": "Requirement: each word after a hyphen also starts with a capital letter, per the teaching model",
+      "inputExample": "{\"content\":[{\"content_id\":1,\"content_text\":\"WELL-KNOWN fact\"}]}",
+      "description": "Capitalisation of the next word after a hyphen is a rule the teaching model applies. It is not the official delimiter rule.",
+      "testCriteria": "The letter after the hyphen is capitalised and the rest of each word is lowercased.",
+      "patterns": [
+        "word-start-rule"
+      ]
+    },
+    {
+      "id": "str-mixed-case",
+      "title": "Inner capitals are lowered",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed case",
+      "derivationTrace": "Strategy: every letter after the first of a word is lowered, including capitals in the middle",
+      "inputExample": "{\"content\":[{\"content_id\":2,\"content_text\":\"hELLO wORLD\"}]}",
+      "description": "The mixed-case input shows that the rest of the word is rewritten, not preserved.",
+      "testCriteria": "Output words start with a capital and the remaining letters are lowercase.",
+      "patterns": [
+        "string-normalise"
+      ]
+    },
+    {
+      "id": "req-digits",
+      "title": "Digits and spaces in the text",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whitespace",
+      "derivationTrace": "Requirement: content_text may contain digits, spaces and hyphens",
+      "inputExample": "{\"content\":[{\"content_id\":3,\"content_text\":\"  two  words 2day\"}]}",
+      "description": "Extra spaces and a token that starts with a digit show how the word-start rule interacts with non-letters.",
+      "testCriteria": "The solver follows its own word-start rule consistently and does not fail on digits.",
+      "patterns": [
+        "string-normalise"
+      ]
+    }
+  ]
+}

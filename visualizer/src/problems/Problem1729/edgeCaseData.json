@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1729",
+  "number": "1729",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group follow rows by user and count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Counting",
+    "Grouping",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-single-follower",
+      "title": "One follower is still a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counting",
+      "derivationTrace": "Requirement: every user with at least one follow row appears once",
+      "inputExample": "[{\"user_id\":4,\"follower_id\":1}]",
+      "description": "A user with exactly one follower must still produce one output row with count 1.",
+      "testCriteria": "The output has one row for user 4 with followers_count 1.",
+      "patterns": [
+        "group-count"
+      ]
+    },
+    {
+      "id": "main-follower-reused",
+      "title": "One follower follows two users",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Grouping",
+      "derivationTrace": "Strategy: group by the followed user, so the follower id is only data",
+      "inputExample": "[{\"user_id\":2,\"follower_id\":5},{\"user_id\":9,\"follower_id\":5}]",
+      "description": "The same follower_id appears in two buckets. Each user must count it separately.",
+      "testCriteria": "Each followed user gets its own count, and the follower is not merged across users.",
+      "patterns": [
+        "group-count",
+        "grouping-key"
+      ]
+    },
+    {
+      "id": "main-out-of-order",
+      "title": "Users arrive out of id order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: sort the grouped keys by user_id at the end",
+      "inputExample": "[{\"user_id\":9,\"follower_id\":1},{\"user_id\":2,\"follower_id\":3},{\"user_id\":9,\"follower_id\":4}]",
+      "description": "Rows for the larger id come first. The sort step must still order by user_id.",
+      "testCriteria": "The rows appear in ascending user_id order with counts 2 for user 9 and 1 for user 2.",
+      "patterns": [
+        "group-count",
+        "sort-by-key"
+      ]
+    }
+  ]
+}

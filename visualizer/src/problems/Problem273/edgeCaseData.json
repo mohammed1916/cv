@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem273",
+  "number": "273",
+  "approaches": [
+    { "id": "main", "name": "Thousands groups", "isMain": true }
+  ],
+  "tags": ["Zero", "Empty groups", "Teens", "Upper bound", "Scale boundary"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "The number zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: 0 is a valid input and has no digit groups to spell",
+      "inputExample": "0",
+      "description": "Without a special case the group loop would produce an empty string.",
+      "testCriteria": "The solver must return the word for zero.",
+      "patterns": ["digit-groups"]
+    },
+    {
+      "id": "req-empty-groups",
+      "title": "Zero groups in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty groups",
+      "derivationTrace": "Requirement: a group of three digits can be 000 and must add no words or scale name",
+      "inputExample": "1000010",
+      "description": "The thousands group is 000 here, so only the millions and the final group should be spelled.",
+      "testCriteria": "The result must not contain a thousand name, and the millions and ones parts must both appear.",
+      "patterns": ["digit-groups"]
+    },
+    {
+      "id": "req-teens",
+      "title": "Numbers between ten and nineteen",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Teens",
+      "derivationTrace": "Requirement: the last two digits can form irregular words that do not follow the tens pattern",
+      "inputExample": "13",
+      "description": "Thirteen is not spelled as a ten word followed by a digit word.",
+      "testCriteria": "The solver must use the irregular teen word rather than a combination of tens and ones.",
+      "patterns": ["digit-groups", "lookup-table"]
+    },
+    {
+      "id": "req-upper-bound",
+      "title": "The largest 32-bit value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper bound",
+      "derivationTrace": "Requirement: the input can reach 2147483647, which uses every scale",
+      "inputExample": "2147483647",
+      "description": "The number needs billions, millions, thousands and a final group, so every scale name is exercised.",
+      "testCriteria": "The result must include the billion, million and thousand names in order and end with the last group.",
+      "patterns": ["digit-groups"]
+    },
+    {
+      "id": "str-scale-boundary",
+      "title": "Exactly one hundred thousand",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Scale boundary",
+      "derivationTrace": "Strategy: reading groups from the largest scale means a group boundary must switch the name correctly",
+      "inputExample": "100000",
+      "description": "The value is exactly on a thousand boundary, so the group count and name must match at that point.",
+      "testCriteria": "The result must treat the value as one hundred thousand, with the thousand name and no leftover group.",
+      "patterns": ["digit-groups", "scale-boundary"]
+    }
+  ]
+}

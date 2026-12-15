@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem470",
+  "number": "470",
+  "approaches": [
+    { "id": "main", "name": "Two rand7 calls with rejection", "isMain": true }
+  ],
+  "tags": ["Rejection", "Uniformity", "Bounds", "Determinism"],
+  "cases": [
+    {
+      "id": "req-smallest-n",
+      "title": "A single sample still needs rejection",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n can be 1, so one rand10 call must work even if its first pairs are rejected",
+      "inputExample": "1",
+      "description": "With one sample, the algorithm may still need to redraw, so the loop must run until it accepts.",
+      "testCriteria": "Exactly one value is returned, and it lies in 1 to 10.",
+      "patterns": ["rejection-sampling"]
+    },
+    {
+      "id": "strat-redraw",
+      "title": "Rejected pairs are redrawn, not dropped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rejection",
+      "derivationTrace": "Strategy: pairs numbered 41 to 49 are rejected, so the draw must repeat for the same output",
+      "inputExample": "3",
+      "description": "Each sample waits until a pair lands in the accepted range. The output count must still match n.",
+      "testCriteria": "The solver returns three values, all in 1 to 10, and rejected draws do not appear in the output.",
+      "patterns": ["rejection-sampling", "uniform-mapping"]
+    },
+    {
+      "id": "strat-visual-cap",
+      "title": "More samples than the visual frames",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: frames cover only the first twelve samples, so the 13th sample must still be drawn",
+      "inputExample": "13",
+      "description": "The visual stops early, but the algorithm must still produce every requested sample.",
+      "testCriteria": "Thirteen values are produced in total, and the frames show only the first twelve samples.",
+      "patterns": ["rejection-sampling", "visual-cap"]
+    }
+  ]
+}

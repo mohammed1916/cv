@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2279",
+  "number": "2279",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fill the smallest gaps first",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already full",
+    "No extra rocks",
+    "Order",
+    "Large capacity"
+  ],
+  "cases": [
+    {
+      "id": "req-all-full",
+      "title": "Every bag already full",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already full",
+      "derivationTrace": "Requirement: rocks can already equal capacity",
+      "inputExample": "{\"capacity\":[2,3],\"rocks\":[2,3],\"additional_rocks\":0}",
+      "description": "No additional rocks are needed, so every bag already counts.",
+      "testCriteria": "The count equals the number of bags.",
+      "patterns": [
+        "greedy-choice",
+        "sort-by-gap"
+      ]
+    },
+    {
+      "id": "req-no-extra",
+      "title": "No extra rocks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No extra rocks",
+      "derivationTrace": "Requirement: additional rocks can be zero",
+      "inputExample": "{\"capacity\":[5],\"rocks\":[1],\"additional_rocks\":0}",
+      "description": "Nothing can be filled, so the answer is the number already full.",
+      "testCriteria": "The result is 0 here.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-smallest-gap",
+      "title": "Fill the cheapest bags first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: sort bags by remaining space and spend rocks in that order",
+      "inputExample": "{\"capacity\":[10,2,2],\"rocks\":[2,2,0],\"additional_rocks\":3}",
+      "description": "A larger bag with a big gap should not be chosen before smaller gaps are filled.",
+      "testCriteria": "The solver fills the smallest gaps first.",
+      "patterns": [
+        "greedy-choice",
+        "sort-by-gap"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "A large capacity bag",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large capacity",
+      "derivationTrace": "Requirement: capacity can be up to one hundred",
+      "inputExample": "{\"capacity\":[100],\"rocks\":[0],\"additional_rocks\":100}",
+      "description": "The whole additional amount goes into one bag.",
+      "testCriteria": "The bag is full, so the answer is 1.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    }
+  ]
+}

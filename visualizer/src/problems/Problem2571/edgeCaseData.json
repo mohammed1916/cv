@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2571",
+  "number": "2571",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy on the low two bits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One",
+    "Power of two",
+    "Run of ones",
+    "Low two bits"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "The smallest input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One",
+      "derivationTrace": "Requirement: The smallest input",
+      "inputExample": "{\"n\":1}",
+      "description": "With n = 1 there is only one subtraction, so the trace must end after a single step.",
+      "testCriteria": "The count must reflect one operation and the trace must not divide anything.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-power-two",
+      "title": "A power of two halves cleanly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Power of two",
+      "derivationTrace": "Requirement: A power of two halves cleanly",
+      "inputExample": "{\"n\":64}",
+      "description": "A power of two only needs halving, so the greedy path should never subtract or add.",
+      "testCriteria": "Every step must be a halving with no add or subtract.",
+      "patterns": [
+        "greedy-choice",
+        "bit-operations"
+      ]
+    },
+    {
+      "id": "strat-run-of-ones",
+      "title": "A long run of ones is collapsed by adding one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run of ones",
+      "derivationTrace": "Strategy: A long run of ones is collapsed by adding one",
+      "inputExample": "{\"n\":15}",
+      "description": "Binary 1111 has a long run of ones; adding one creates a single carry that clears the run in one operation.",
+      "testCriteria": "The trace must show the add that carries through the run rather than many single subtractions.",
+      "patterns": [
+        "greedy-choice",
+        "bit-operations"
+      ]
+    },
+    {
+      "id": "strat-low-bits",
+      "title": "Low two bits 01 versus 11",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Low two bits",
+      "derivationTrace": "Strategy: Low two bits 01 versus 11",
+      "inputExample": "{\"n\":3}",
+      "description": "When the low two bits are 11 the solver adds one, but when they are 01 it subtracts one; n = 3 is the boundary between the two.",
+      "testCriteria": "The choice on the odd value must follow the low two bits, and the count must match the number of steps taken.",
+      "patterns": [
+        "greedy-choice",
+        "bit-operations"
+      ]
+    }
+  ]
+}

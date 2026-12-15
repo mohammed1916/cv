@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1668",
+  "number": "1668",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try longest repeat count first",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Match",
+    "Word Longer Than Sequence",
+    "Overlap Stop"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "Word never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Match",
+      "derivationTrace": "Requirement: when the word is absent, the repeat count is zero",
+      "inputExample": "{\"sequence\":\"abc\",\"word\":\"d\"}",
+      "description": "No repetition of the word exists in the sequence.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "string-search",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-word-longer",
+      "title": "Word longer than the sequence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Word Longer Than Sequence",
+      "derivationTrace": "Requirement: a repeat count above zero needs the word to fit in the sequence",
+      "inputExample": "{\"sequence\":\"ab\",\"word\":\"abab\"}",
+      "description": "Even one copy of the word does not fit in the sequence.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "string-search",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "st-run-stops",
+      "title": "Single copy exists but not two",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap Stop",
+      "derivationTrace": "Strategy: try the largest repeat count first and stop at the first count that appears as a substring",
+      "inputExample": "{\"sequence\":\"aabaa\",\"word\":\"aa\"}",
+      "description": "The word appears twice separately but never back to back in the sequence.",
+      "testCriteria": "The answer must be one, not the number of separate occurrences.",
+      "patterns": [
+        "string-search",
+        "descending-candidate"
+      ]
+    },
+    {
+      "id": "st-repeat-found",
+      "title": "Repeated block inside a longer sequence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap Stop",
+      "derivationTrace": "Strategy: the search tries counts from high to low and returns the first match",
+      "inputExample": "{\"sequence\":\"ababcabab\",\"word\":\"ab\"}",
+      "description": "The block abab occurs at the start, so a count of two is found before the others.",
+      "testCriteria": "The solver must return the largest count that is actually present.",
+      "patterns": [
+        "string-search",
+        "descending-candidate"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem360",
+  "number": "360",
+  "approaches": [
+    { "id": "main", "name": "Two pointers from the extremes", "isMain": true }
+  ],
+  "tags": ["Downward parabola", "Linear", "Vertex inside", "Ties at the ends"],
+  "cases": [
+    {
+      "id": "req-downward-parabola",
+      "title": "A downward curve puts the largest values in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Downward parabola",
+      "derivationTrace": "Requirement: when a is negative, the transformed values rise and then fall, so the smallest results sit at the ends",
+      "inputExample": "{\"nums\":[-4,-1,0,3,10],\"a\":-1,\"b\":0,\"c\":0}",
+      "description": "The output must be sorted even though the extreme inputs give the smallest transformed values.",
+      "testCriteria": "The output is non-decreasing and matches the transformed values of each input.",
+      "patterns": ["two-pointers-extremes", "parabola-vertex"]
+    },
+    {
+      "id": "req-linear",
+      "title": "A zero quadratic term keeps the order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Linear",
+      "derivationTrace": "Requirement: with a equal to zero the function is linear, so its order depends only on b",
+      "inputExample": "{\"nums\":[-2,0,5],\"a\":0,\"b\":2,\"c\":1}",
+      "description": "The transformation is a straight line with a positive slope, so the input order is already the output order.",
+      "testCriteria": "The output is the transformed values in increasing order.",
+      "patterns": ["two-pointers-extremes"]
+    },
+    {
+      "id": "req-vertex-inside",
+      "title": "The vertex inside the range is not an endpoint",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Vertex inside",
+      "derivationTrace": "Requirement: the parabola's lowest point can sit between the input values, so endpoints alone are not the whole story",
+      "inputExample": "{\"nums\":[-3,-1,2,4],\"a\":1,\"b\":-2,\"c\":0}",
+      "description": "The vertex at x equal to one falls between the inputs. The outermost transformed values must still be placed correctly.",
+      "testCriteria": "The output is sorted and contains each transformed value exactly once.",
+      "patterns": ["two-pointers-extremes", "parabola-vertex"]
+    },
+    {
+      "id": "strat-tied-ends",
+      "title": "Equal transformed ends are placed without losing one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties at the ends",
+      "derivationTrace": "Strategy: the two pointers fill the output from the outside, so tied end values must each take a slot",
+      "inputExample": "{\"nums\":[-5,5],\"a\":1,\"b\":0,\"c\":0}",
+      "description": "Both ends transform to the same value. The output needs two copies of that value, one for each pointer.",
+      "testCriteria": "The output has two entries, both equal to 25.",
+      "patterns": ["two-pointers-extremes"]
+    }
+  ]
+}

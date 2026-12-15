@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1918",
+  "number": "1918",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the sum with a sliding window count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Positive values",
+    "First and last rank",
+    "Duplicate sums",
+    "Window shrink"
+  ],
+  "cases": [
+    {
+      "id": "req-first-rank",
+      "title": "The smallest rank is the smallest element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First and last rank",
+      "derivationTrace": "Requirement: k can be one, so the answer is the smallest subarray sum, which is a single element",
+      "inputExample": "{\"nums\":[4,2,7],\"k\":1}",
+      "description": "The minimum sum over all subarrays is the smallest value in the array.",
+      "testCriteria": "The binary search should converge to the smallest element.",
+      "patterns": [
+        "binary-search-answer",
+        "boundary-rank"
+      ]
+    },
+    {
+      "id": "req-last-rank",
+      "title": "The largest rank is the whole array sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First and last rank",
+      "derivationTrace": "Requirement: k can equal the total count of subarrays, which selects the largest sum",
+      "inputExample": "{\"nums\":[4,2,7],\"k\":6}",
+      "description": "With three positive values there are six subarrays, and the largest is the full array.",
+      "testCriteria": "The search should land on the total sum of the array.",
+      "patterns": [
+        "binary-search-answer",
+        "boundary-rank"
+      ]
+    },
+    {
+      "id": "str-duplicate-sums",
+      "title": "Equal sums from different subarrays count separately",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate sums",
+      "derivationTrace": "Strategy: the counting window adds one for each subarray ending at each right index, so repeated sums are counted again",
+      "inputExample": "{\"nums\":[2,2,2],\"k\":4}",
+      "description": "Several subarrays share the sum two, and each of them takes a separate rank.",
+      "testCriteria": "The trace should count the repeated sums as separate entries before choosing the rank.",
+      "patterns": [
+        "sliding-window",
+        "duplicate-counting"
+      ]
+    },
+    {
+      "id": "str-window-shrink",
+      "title": "The window shrinks only while the sum is over the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window shrink",
+      "derivationTrace": "Strategy: the count window moves its left edge only when the running sum exceeds the candidate",
+      "inputExample": "{\"nums\":[1,5,2,6],\"k\":5}",
+      "description": "A large value at the right edge forces the left edge forward until the window sum fits the candidate.",
+      "testCriteria": "The visual should show the left edge advancing exactly when the sum is too big.",
+      "patterns": [
+        "sliding-window",
+        "two-pointers"
+      ]
+    }
+  ]
+}

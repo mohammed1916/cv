@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3925",
+  "number": "3925",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two passes: copy forward, then append backward",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Order",
+    "Repeated values",
+    "Length limit"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One value is copied twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: one value is copied twice",
+      "inputExample": "{\"nums\":[9]}",
+      "description": "The forward and reverse passes both read the same single value, so the answer has two copies.",
+      "testCriteria": "The result must contain the value exactly twice.",
+      "patterns": [
+        "two-pass-copy"
+      ]
+    },
+    {
+      "id": "strat-forward-then-back",
+      "title": "Order differs between the two halves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: order differs between the two halves",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "The first half keeps the original order and the second half reverses it, so the boundary between halves is visible.",
+      "testCriteria": "The trace must append the second half from the last index to the first.",
+      "patterns": [
+        "two-pass-copy",
+        "reverse-scan"
+      ]
+    },
+    {
+      "id": "strat-palindrome-shape",
+      "title": "Reversal of a palindrome-like array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Strategy: reversal of a palindrome-like array",
+      "inputExample": "{\"nums\":[5,1,5]}",
+      "description": "The array reads the same backwards, so the second half repeats the first and the join point is a repeated value.",
+      "testCriteria": "The trace must show the repeated value at the boundary and the total length must equal twice the input length.",
+      "patterns": [
+        "two-pass-copy"
+      ]
+    },
+    {
+      "id": "req-maximum-length",
+      "title": "Largest allowed input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length limit",
+      "derivationTrace": "Requirement: largest allowed input",
+      "inputExample": "{\"nums\":[1,100,1,100,1,100,1,100]}",
+      "description": "The longest allowed array doubles to a result of sixteen entries, which tests the length of the displayed sequence.",
+      "testCriteria": "The output length must be exactly twice the input length.",
+      "patterns": [
+        "length-check"
+      ]
+    }
+  ]
+}

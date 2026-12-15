@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2788",
+  "number": "2788",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Split and filter empty pieces",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Separator Absent",
+    "Empty Pieces",
+    "Consecutive Separators"
+  ],
+  "cases": [
+    {
+      "id": "req-no-sep",
+      "title": "Separator absent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Separator Absent",
+      "derivationTrace": "Separator absent",
+      "inputExample": "{\"words\":[\"x\"],\"separator\":\"-\"}",
+      "description": "Splitting a word with no separator returns the whole word as one piece.",
+      "testCriteria": "The result must contain the word unchanged.",
+      "patterns": [
+        "split-filter"
+      ]
+    },
+    {
+      "id": "strat-edges",
+      "title": "Leading and trailing separators",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty Pieces",
+      "derivationTrace": "Leading and trailing separators",
+      "inputExample": "{\"words\":[\"--a-\",\"b--\"],\"separator\":\"-\"}",
+      "description": "Separators at the ends create empty pieces that must be dropped.",
+      "testCriteria": "The empty pieces from both ends must be excluded from the result.",
+      "patterns": [
+        "split-filter"
+      ]
+    },
+    {
+      "id": "strat-run",
+      "title": "Consecutive separators",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Consecutive Separators",
+      "derivationTrace": "Consecutive separators",
+      "inputExample": "{\"words\":[\"a..b\"],\"separator\":\".\"}",
+      "description": "Two separators in a row produce an empty piece between them, which must be skipped.",
+      "testCriteria": "Only the non-empty pieces must remain, in their original order.",
+      "patterns": [
+        "split-filter",
+        "order-kept"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem568",
+  "number": "568",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best total per ending city",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Reachability",
+    "Flights",
+    "Tie scores",
+    "Single city"
+  ],
+  "cases": [
+    {
+      "id": "req-single-city",
+      "title": "A single city never needs a flight",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single city",
+      "derivationTrace": "Requirement: with one city, only staying is possible",
+      "description": "With only one city, the choice each week is trivial and the total is fixed by that city's values.",
+      "testCriteria": "The visual should show only the stay option. No flight transition should appear.",
+      "patterns": [
+        "single-state"
+      ],
+      "inputExample": "{\"flights\":[[1]],\"days\":[[5,7,2]]}"
+    },
+    {
+      "id": "req-no-flights",
+      "title": "Missing flights leave the start city fixed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reachability",
+      "derivationTrace": "Requirement: flights exist only where the matrix allows them",
+      "description": "Every city can only stay put, so the start city determines the whole route.",
+      "testCriteria": "Only city zero should carry a score from week zero onward. Other cities must stay unreachable.",
+      "patterns": [
+        "reachability"
+      ],
+      "inputExample": "{\"flights\":[[1,0,0],[0,1,0],[0,0,1]],\"days\":[[1,9],[4,4],[6,2]]}"
+    },
+    {
+      "id": "str-later-flight",
+      "title": "A flight to a better city later in the plan",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flights",
+      "derivationTrace": "Strategy: a direct flight is an option before each week",
+      "description": "Moving to the second city early pays off in later weeks, so the best path must include a flight.",
+      "testCriteria": "The visual should show a flight transition in the chosen path, and the stay-only path should score lower.",
+      "patterns": [
+        "flight-transition"
+      ],
+      "inputExample": "{\"flights\":[[1,1],[0,1]],\"days\":[[1,1,1],[9,0,9]]}"
+    },
+    {
+      "id": "str-unreachable-stays",
+      "title": "Unreachable cities stay unreachable each week",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reachability",
+      "derivationTrace": "Strategy: a fresh score row starts with every city unreachable",
+      "description": "Cities 1 and 2 cannot be entered from city zero, so their rows must not receive scores even though their days are large.",
+      "testCriteria": "The visual should keep those rows empty each week and must not let them feed later transitions.",
+      "patterns": [
+        "unreachable-state"
+      ],
+      "inputExample": "{\"flights\":[[1,0,0],[0,1,1],[0,1,1]],\"days\":[[2,2],[8,8],[8,8]]}"
+    },
+    {
+      "id": "str-tie-keeps-max",
+      "title": "Two routes arrive at one city with different totals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie scores",
+      "derivationTrace": "Strategy: for each ending city only the larger total is kept",
+      "description": "Two origins can reach the same destination in one week; only the larger running total should survive.",
+      "testCriteria": "The visual should show the losing route being discarded at that destination cell.",
+      "patterns": [
+        "keep-best-per-state"
+      ],
+      "inputExample": "{\"flights\":[[1,1,0],[0,1,1],[0,0,1]],\"days\":[[3,0,3],[0,4,0],[5,5,5]]}"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3383",
+  "number": "3383",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Components, then count sources without a start",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Isolated",
+    "Cycle",
+    "Covered",
+    "Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-no-edges",
+      "title": "No arrows at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated",
+      "derivationTrace": "Requirement: with no edges every rune is its own component and needs a start unless listed",
+      "inputExample": "{\"n\":3,\"initial\":[0],\"edges\":[]}",
+      "description": "Runes that feed nothing and receive nothing must each be started by hand.",
+      "testCriteria": "The answer counts the unlisted runes.",
+      "patterns": [
+        "scc-sources"
+      ]
+    },
+    {
+      "id": "req-cycle-no-start",
+      "title": "A cycle with no incoming arrow",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle",
+      "derivationTrace": "Requirement: runes that reach each other share one start",
+      "inputExample": "{\"n\":3,\"initial\":[],\"edges\":[[0,1],[1,0],[1,2]]}",
+      "description": "The two runes 0 and 1 form one group, which needs a single start.",
+      "testCriteria": "The cycle counts once, not per rune.",
+      "patterns": [
+        "scc-sources",
+        "transitive-closure"
+      ]
+    },
+    {
+      "id": "str-covered-source",
+      "title": "A source with an initial rune needs nothing extra",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Covered",
+      "derivationTrace": "Strategy: a source group that already holds an initial rune is excluded from the count",
+      "inputExample": "{\"n\":4,\"initial\":[2],\"edges\":[[2,0],[0,1]]}",
+      "description": "Rune 2 starts the chain, so the group of rune 2 is not counted again.",
+      "testCriteria": "Only groups without an incoming arrow and without a start are counted.",
+      "patterns": [
+        "scc-sources"
+      ]
+    },
+    {
+      "id": "str-chain-groups",
+      "title": "A chain only needs its first group started",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: groups fed by another group are not counted, even when they have no start",
+      "inputExample": "{\"n\":4,\"initial\":[],\"edges\":[[0,1],[1,2],[2,3]]}",
+      "description": "Only the head of the chain lacks an incoming arrow, so one start is enough.",
+      "testCriteria": "The answer is the number of source groups without a start.",
+      "patterns": [
+        "scc-sources",
+        "transitive-closure"
+      ]
+    }
+  ]
+}

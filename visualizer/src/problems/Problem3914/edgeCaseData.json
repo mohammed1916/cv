@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3914",
+  "number": "3914",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pay each adjacent drop as a suffix increment",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Drops",
+    "Plateaus",
+    "Single element",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "req-plateau-no-cost",
+      "title": "Equal neighbours cost nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Plateaus",
+      "derivationTrace": "Requirement: equal neighbours cost nothing",
+      "inputExample": "[3,3,3]",
+      "description": "No adjacent pair decreases, so no suffix increment is needed and the total cost is zero.",
+      "testCriteria": "The trace must show every boundary marked as already non-decreasing.",
+      "patterns": [
+        "greedy-choice",
+        "no-cost-boundary"
+      ]
+    },
+    {
+      "id": "strat-cascade-drops",
+      "title": "Each drop raises everything after it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Drops",
+      "derivationTrace": "Strategy: each drop raises everything after it",
+      "inputExample": "[5,4,3,2]",
+      "description": "Three consecutive drops each add a suffix increment, so the later values are lifted several times.",
+      "testCriteria": "The constructed values must be non-decreasing, and the total must equal the sum of all drops.",
+      "patterns": [
+        "suffix-increment",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-mixed-recovery",
+      "title": "Drops mixed with rises",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Drops",
+      "derivationTrace": "Strategy: drops mixed with rises",
+      "inputExample": "[2,9,1,8]",
+      "description": "A rise between two drops does not cancel the earlier cost, because each drop is paid at its own boundary.",
+      "testCriteria": "The trace must add a cost only at the two boundaries that decrease.",
+      "patterns": [
+        "suffix-increment"
+      ]
+    },
+    {
+      "id": "req-single-element",
+      "title": "One value needs no operations",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: one value needs no operations",
+      "inputExample": "[7]",
+      "description": "With no adjacent pair there is nothing to compare, so the cost is zero.",
+      "testCriteria": "The result must be zero with no boundary frames.",
+      "patterns": [
+        "trivial-case"
+      ]
+    },
+    {
+      "id": "req-large-values",
+      "title": "Large values keep the sum exact",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: large values keep the sum exact",
+      "inputExample": "[1000000000,1]",
+      "description": "A single large drop tests that the running total does not lose precision for values near the upper limit.",
+      "testCriteria": "The total must equal the single drop at full magnitude.",
+      "patterns": [
+        "overflow-safe-sum"
+      ]
+    }
+  ]
+}

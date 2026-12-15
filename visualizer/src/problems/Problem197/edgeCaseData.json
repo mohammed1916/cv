@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem197",
+  "number": "197",
+  "approaches": [
+    { "id": "main", "name": "Index by date, look up yesterday", "isMain": true }
+  ],
+  "tags": ["Date Gap", "Month Boundary", "Leap Day", "Year Boundary"],
+  "cases": [
+    {
+      "id": "req-gap",
+      "title": "A missing day breaks the comparison",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Date Gap",
+      "derivationTrace": "Requirement: the comparison is with the calendar day immediately before, so a skipped date has no partner",
+      "inputExample": "[{\"id\": 1, \"recordDate\": \"2026-03-01\", \"temperature\": 10}, {\"id\": 2, \"recordDate\": \"2026-03-03\", \"temperature\": 30}]",
+      "description": "The second row is warmer, but the day before it is missing from the table. It must not be returned.",
+      "testCriteria": "The lookup for 2026-03-02 finds nothing, and no row is returned.",
+      "patterns": ["date-lookup-index", "missing-neighbour"]
+    },
+    {
+      "id": "req-month-boundary",
+      "title": "The previous day crosses into the earlier month",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Month Boundary",
+      "derivationTrace": "Requirement: the day before the first of a month is the last day of the previous month",
+      "inputExample": "[{\"id\": 5, \"recordDate\": \"2026-05-31\", \"temperature\": 18}, {\"id\": 6, \"recordDate\": \"2026-06-01\", \"temperature\": 21}]",
+      "description": "The first day of June must compare with the last day of May. The warmer June day should be returned.",
+      "testCriteria": "The lookup for 2026-06-01 finds 2026-05-31, and row 6 is returned.",
+      "patterns": ["date-lookup-index", "calendar-arithmetic"]
+    },
+    {
+      "id": "strat-leap-day",
+      "title": "The day after a leap day is compared correctly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leap Day",
+      "derivationTrace": "Strategy: the previous-day computation must know that February has 29 days in leap years",
+      "inputExample": "[{\"id\": 11, \"recordDate\": \"2028-02-28\", \"temperature\": 4}, {\"id\": 12, \"recordDate\": \"2028-02-29\", \"temperature\": 7}, {\"id\": 13, \"recordDate\": \"2028-03-01\", \"temperature\": 9}]",
+      "description": "2028 is a leap year. March 1 has February 29 as its previous day, so the comparison is with 7 and not with 4.",
+      "testCriteria": "Rows 12 and 13 are returned, and the comparison for 2028-03-01 uses 2028-02-29.",
+      "patterns": ["date-lookup-index", "calendar-arithmetic", "leap-year"]
+    },
+    {
+      "id": "strat-year-boundary",
+      "title": "January 1 compares with the previous December 31",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Year Boundary",
+      "derivationTrace": "Strategy: the previous day must roll back across a year, not only across a month",
+      "inputExample": "[{\"id\": 20, \"recordDate\": \"2026-12-31\", \"temperature\": 2}, {\"id\": 21, \"recordDate\": \"2027-01-01\", \"temperature\": 5}, {\"id\": 22, \"recordDate\": \"2027-01-02\", \"temperature\": 5}]",
+      "description": "Row 21 is warmer than the day before it across the new year. Row 22 is equal to row 21, so it is not warmer.",
+      "testCriteria": "Row 21 is returned and row 22 is not.",
+      "patterns": ["date-lookup-index", "calendar-arithmetic", "not-strictly-warmer"]
+    }
+  ]
+}

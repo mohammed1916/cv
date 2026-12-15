@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1033",
+  "number": "1033",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Gap counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Gaps",
+    "Extremes"
+  ],
+  "cases": [
+    {
+      "id": "req-consecutive",
+      "title": "Already consecutive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gaps",
+      "derivationTrace": "Requirement: the three stones already form a run",
+      "inputExample": "{\"a\":4,\"b\":5,\"c\":6}",
+      "description": "No empty spot lies between the outer stones, so no move is needed.",
+      "testCriteria": "Both reported values are zero.",
+      "patterns": [
+        "gap-count"
+      ]
+    },
+    {
+      "id": "req-touching-pair",
+      "title": "Two stones touch, one is far",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Extremes",
+      "derivationTrace": "Requirement: a touching pair leaves one gap to close",
+      "inputExample": "{\"a\":1,\"b\":2,\"c\":10}",
+      "description": "The adjacent pair needs no move, so only the far stone must come in, which costs one move.",
+      "testCriteria": "The minimum is one, and the maximum counts every empty spot between the outer stones.",
+      "patterns": [
+        "gap-count",
+        "min-max-moves"
+      ]
+    },
+    {
+      "id": "str-near-end",
+      "title": "Middle stone near one end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gaps",
+      "derivationTrace": "Strategy: the smaller of the two gaps decides the minimum",
+      "inputExample": "{\"a\":10,\"b\":12,\"c\":2}",
+      "description": "After sorting, the middle stone sits close to the lower stone. The minimum depends on the smaller of the two gaps, not on the larger one.",
+      "testCriteria": "The minimum uses the smaller gap when that gap is at most two.",
+      "patterns": [
+        "gap-count"
+      ]
+    },
+    {
+      "id": "str-spread",
+      "title": "Stones spread far apart",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extremes",
+      "derivationTrace": "Strategy: the maximum fills every empty spot one move at a time",
+      "inputExample": "{\"a\":1,\"b\":30,\"c\":15}",
+      "description": "Stones far apart need two moves at least, and the maximum moves each stone into an empty spot one at a time.",
+      "testCriteria": "The maximum equals the total number of empty spots between the outer stones.",
+      "patterns": [
+        "min-max-moves"
+      ]
+    }
+  ]
+}

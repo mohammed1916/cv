@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem104",
+  "number": "104",
+  "approaches": [
+    { "id": "recursive-height", "name": "Recursive height", "isMain": true },
+    { "id": "level-count", "name": "Level-order count", "isMain": false }
+  ],
+  "tags": ["Empty tree", "Single node", "Deeper side", "Skewed"],
+  "cases": [
+    {
+      "id": "req-empty-tree",
+      "title": "An empty tree has depth zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty tree",
+      "derivationTrace": "Requirement: the tree may have no nodes, and the depth is then zero",
+      "inputExample": "[]",
+      "description": "The base case returns at once without visiting any child.",
+      "testCriteria": "The answer is zero.",
+      "patterns": ["empty-input", "base-case"]
+    },
+    {
+      "id": "req-single-node",
+      "title": "A zero value is still a node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a node may hold 0, and that value must not be read as a missing child",
+      "inputExample": "[0]",
+      "description": "The root holds the value zero, so a falsy check on the value would wrongly report an empty tree.",
+      "testCriteria": "The answer is one.",
+      "patterns": ["single-node", "zero-value"]
+    },
+    {
+      "id": "strat-deeper-side",
+      "title": "Keep the deeper side only",
+      "origin": "strategy",
+      "approach": "recursive-height",
+      "tag": "Deeper side",
+      "derivationTrace": "Strategy: each node returns one plus the larger child depth, so the shallower side must not win",
+      "inputExample": "[1,2,3,4,null,null,null,5]",
+      "description": "The left branch goes down to depth four, and the right child 3 is a leaf, so a solver that takes the right branch undercounts.",
+      "testCriteria": "The answer reflects the left branch, which is the deeper side at the root.",
+      "patterns": ["recursive-height", "deeper-side"]
+    },
+    {
+      "id": "req-skewed-right",
+      "title": "A single right chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Skewed",
+      "derivationTrace": "Requirement: the tree can be one path, so depth equals the number of nodes",
+      "inputExample": "[7,null,8,null,9]",
+      "description": "Each node has only a right child, so the left depth is always zero.",
+      "testCriteria": "The answer equals the number of nodes on the chain.",
+      "patterns": ["one-sided-tree", "recursive-height"]
+    }
+  ]
+}

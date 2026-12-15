@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1922",
+  "number": "1922",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fast exponentiation of the two digit-choice counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Odd length",
+    "Even length",
+    "Single digit",
+    "Large length"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "A one-digit string uses only the even slot",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: the smallest length has one position, which is even",
+      "inputExample": "1",
+      "description": "The only slot is even, so only the five even digits are allowed.",
+      "testCriteria": "The visual should show one slot with the even choice count.",
+      "patterns": [
+        "slot-parity",
+        "fast-power"
+      ]
+    },
+    {
+      "id": "req-odd-length",
+      "title": "An odd length has one more even slot",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd length",
+      "derivationTrace": "Requirement: the even slots outnumber the odd slots when n is odd",
+      "inputExample": "5",
+      "description": "With five positions, three are even and two are odd, so the two counts are unequal.",
+      "testCriteria": "The visual should split the powers as ceiling and floor halves of n.",
+      "patterns": [
+        "slot-parity",
+        "ceil-floor-split"
+      ]
+    },
+    {
+      "id": "str-fast-power",
+      "title": "Large exponents use repeated squaring",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large length",
+      "derivationTrace": "Strategy: the main approach uses fast exponentiation for each count, so the length can be large",
+      "inputExample": "50",
+      "description": "A direct product over fifty slots would be long, while squaring needs only a few steps per power.",
+      "testCriteria": "The trace should show the repeated squaring steps and the modulus applied at each product.",
+      "patterns": [
+        "fast-power",
+        "modular-product"
+      ]
+    },
+    {
+      "id": "req-even-length",
+      "title": "An even length splits into equal halves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Even length",
+      "derivationTrace": "Requirement: with an even length the even and odd slot counts are equal",
+      "inputExample": "4",
+      "description": "Two even and two odd slots means the answer is the product of two equal powers of different bases.",
+      "testCriteria": "The visual should show equal counts of even and odd slots.",
+      "patterns": [
+        "slot-parity",
+        "ceil-floor-split"
+      ]
+    }
+  ]
+}

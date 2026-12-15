@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem251",
+  "number": "251",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row and column cursor",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Rows",
+    "No Values",
+    "Repeated hasNext",
+    "Single Row"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-rows",
+      "title": "Empty rows are skipped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Rows",
+      "derivationTrace": "Requirement: rows can be empty, so the cursor must move past them before answering",
+      "inputExample": "[[],[4],[],[7,8]]",
+      "description": "The first and third rows contribute nothing. The iterator has to step over them without returning a placeholder.",
+      "testCriteria": "Values come out as 4, 7, 8 in order and no value is returned for an empty row.",
+      "patterns": [
+        "lazy-cursor",
+        "skip-empty-rows"
+      ]
+    },
+    {
+      "id": "req-no-values",
+      "title": "No values at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Values",
+      "derivationTrace": "Requirement: the outer list may hold no values, so hasNext must answer false at once",
+      "inputExample": "[]",
+      "description": "An empty outer list, or only empty rows, means the first hasNext call should be false.",
+      "testCriteria": "hasNext returns false on the first call and next is never reached.",
+      "patterns": [
+        "lazy-cursor",
+        "exhaustion-check"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Repeated hasNext does not consume",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated hasNext",
+      "derivationTrace": "Strategy: hasNext only moves the cursor past finished rows, so calling it twice must not skip a value",
+      "inputExample": "[[9],[1,2]]",
+      "description": "Calling hasNext several times before next should not drop the value at the cursor.",
+      "testCriteria": "The value 9 is still returned after repeated hasNext calls, followed by 1 and 2.",
+      "patterns": [
+        "lazy-cursor",
+        "idempotent-query"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "A single row behaves as a plain list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: one row is the simplest case, so the column index alone must walk it",
+      "inputExample": "[[3,1,4]]",
+      "description": "With only one row, the cursor never changes row. It should still stop cleanly at the end.",
+      "testCriteria": "Values come out as 3, 1, 4 and then hasNext is false.",
+      "patterns": [
+        "lazy-cursor"
+      ]
+    }
+  ]
+}

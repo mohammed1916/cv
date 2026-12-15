@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2860",
+  "number": "2860",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted group sizes check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Uniform values",
+    "Zero value",
+    "Mixed values",
+    "Single student"
+  ],
+  "cases": [
+    {
+      "id": "req-uniform",
+      "title": "All students have the same value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform values",
+      "derivationTrace": "Requirement: when every value is equal, the choice of group size collapses to one candidate",
+      "inputExample": "{\"nums\":[1,1,1]}",
+      "description": "Each student has the same threshold, so only one group size needs checking.",
+      "testCriteria": "Checks that repeated values do not create extra candidates.",
+      "patterns": [
+        "candidate-sizes"
+      ]
+    },
+    {
+      "id": "req-zero-value",
+      "title": "A student with threshold zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero value",
+      "derivationTrace": "Requirement: a zero threshold forces that student to be outside an empty group",
+      "inputExample": "{\"nums\":[0,2,3,3]}",
+      "description": "A zero value must be handled before counting groups. It limits which sizes are possible.",
+      "testCriteria": "Checks the zero case of the threshold check.",
+      "patterns": [
+        "candidate-sizes"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Varied thresholds in unsorted order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed values",
+      "derivationTrace": "Strategy: sorting the values lets each candidate group size be checked against a sorted boundary",
+      "inputExample": "{\"nums\":[2,0,1,1,3]}",
+      "description": "Values are out of order and cover several levels. Sorting must reveal the valid group size.",
+      "testCriteria": "Checks that the sorted order gives the right group size.",
+      "patterns": [
+        "sorted-check",
+        "candidate-sizes"
+      ]
+    },
+    {
+      "id": "req-single-student",
+      "title": "One student only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single student",
+      "derivationTrace": "Requirement: one student can be happy with a group of one or none",
+      "inputExample": "{\"nums\":[0]}",
+      "description": "The only student has threshold zero, so there is a single boundary to test.",
+      "testCriteria": "Checks the smallest input.",
+      "patterns": [
+        "candidate-sizes"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1916",
+  "number": "1916",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subtree sizes and factorial division",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Chain",
+    "Star",
+    "Modulo",
+    "Child order"
+  ],
+  "cases": [
+    {
+      "id": "req-chain",
+      "title": "A straight chain has one build order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chain",
+      "derivationTrace": "Requirement: each room has at most one child, so the parent-first order is forced",
+      "inputExample": "[-1,0,1,2]",
+      "description": "Each subtree is a suffix of the chain, so the product of subtree sizes equals the factorial and the count is one.",
+      "testCriteria": "The visual should show the subtree sizes shrinking down the chain and the count combining to a single order.",
+      "patterns": [
+        "subtree-sizes",
+        "tree-order-count"
+      ]
+    },
+    {
+      "id": "req-star",
+      "title": "Leaves under one room can build in any order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Star",
+      "derivationTrace": "Requirement: many children under the same parent give many interleavings",
+      "inputExample": "[-1,0,0,0,0]",
+      "description": "All leaves depend only on room zero, so every ordering of the leaves is valid.",
+      "testCriteria": "The count should reflect the leaves being interchangeable, shown through the subtree size product.",
+      "patterns": [
+        "subtree-sizes",
+        "factorial-division"
+      ]
+    },
+    {
+      "id": "str-children-first",
+      "title": "Subtree sizes are accumulated from the bottom up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Child order",
+      "derivationTrace": "Strategy: the main approach visits rooms in parent-first order and adds sizes in reverse, so children are complete first",
+      "inputExample": "[-1,0,1,1,3]",
+      "description": "A child size must be fully counted before it adds to its parent, which the reverse traversal guarantees.",
+      "testCriteria": "The trace should show each size added to its parent only after the child has its final total.",
+      "patterns": [
+        "subtree-sizes",
+        "reverse-traversal"
+      ]
+    },
+    {
+      "id": "req-modulo-division",
+      "title": "Division uses a modular inverse",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulo",
+      "derivationTrace": "Requirement: the answer is taken modulo a prime, so the division by subtree sizes becomes multiplication by an inverse",
+      "inputExample": "[-1,0,0,1,1,2]",
+      "description": "Dividing by a subtree size has no integer form under the modulus, so the solver multiplies by its inverse.",
+      "testCriteria": "The solver should show the inverse steps and keep every intermediate value below the modulus.",
+      "patterns": [
+        "modular-inverse",
+        "factorial-division"
+      ]
+    }
+  ]
+}

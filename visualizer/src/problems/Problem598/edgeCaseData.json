@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem598",
+  "number": "598",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Minimum bounds of all operations",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No operations",
+    "One operation",
+    "Minimum bounds",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-no-ops",
+      "title": "No operations leaves every cell at the maximum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No operations",
+      "derivationTrace": "Requirement: an empty list of operations is allowed",
+      "inputExample": "{\"m\":3,\"n\":4,\"ops\":[]}",
+      "description": "Original case: with no operations, the whole grid is the region of maximum values.",
+      "testCriteria": "Result is 12.",
+      "patterns": [
+        "empty-operations"
+      ]
+    },
+    {
+      "id": "req-single-op",
+      "title": "One operation defines the region exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One operation",
+      "derivationTrace": "Requirement: a single operation covers a rectangle anchored at the top-left",
+      "inputExample": "{\"m\":5,\"n\":2,\"ops\":[[2,1]]}",
+      "description": "Original case: one operation of height two and width one.",
+      "testCriteria": "Result is 2.",
+      "patterns": [
+        "single-rectangle"
+      ]
+    },
+    {
+      "id": "strat-min-bounds",
+      "title": "The smallest row and column bounds decide the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Minimum bounds",
+      "derivationTrace": "Strategy: the overlap is the rectangle of the minimum row bound and minimum column bound across all operations",
+      "inputExample": "{\"m\":4,\"n\":6,\"ops\":[[3,5],[2,2],[4,3]]}",
+      "description": "Original case: three operations whose bounds differ. Only the smallest row bound and smallest column bound matter.",
+      "testCriteria": "Result is 4.",
+      "patterns": [
+        "min-bounds",
+        "rectangle-overlap"
+      ]
+    },
+    {
+      "id": "req-clipped",
+      "title": "Bounds at the grid edge still work",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: an operation may cover the full grid in one dimension",
+      "inputExample": "{\"m\":3,\"n\":3,\"ops\":[[3,3],[1,3]]}",
+      "description": "Original case: one operation covers every row and the other restricts the rows to one.",
+      "testCriteria": "Result is 3.",
+      "patterns": [
+        "edge-bounds"
+      ]
+    }
+  ]
+}

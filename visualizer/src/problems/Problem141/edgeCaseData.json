@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem141",
+  "number": "141",
+  "approaches": [
+    {
+      "id": "fast-slow",
+      "name": "Fast and slow pointers",
+      "isMain": true
+    },
+    {
+      "id": "visited",
+      "name": "Visited set",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single node",
+    "No cycle",
+    "Self loop",
+    "Tail and cycle"
+  ],
+  "cases": [
+    {
+      "id": "req-no-cycle",
+      "title": "A list that ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No cycle",
+      "derivationTrace": "Requirement: a list that ends",
+      "inputExample": "{\"values\": [1,2], \"pos\": -1}",
+      "description": "The last node points to null, so the fast pointer reaches the end.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "fast-slow-pointers"
+      ]
+    },
+    {
+      "id": "req-self-loop",
+      "title": "A node that points to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self loop",
+      "derivationTrace": "Requirement: a node that points to itself",
+      "inputExample": "{\"values\": [4], \"pos\": 0}",
+      "description": "The only node is its own successor.",
+      "testCriteria": "The answer must be true, even with a single node.",
+      "patterns": [
+        "fast-slow-pointers"
+      ]
+    },
+    {
+      "id": "req-two-cycle",
+      "title": "Two nodes in a loop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: two nodes in a loop",
+      "inputExample": "{\"values\": [1,2], \"pos\": 0}",
+      "description": "The loop covers the whole list, so no node reaches null.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "fast-slow-pointers"
+      ]
+    },
+    {
+      "id": "strat-tail",
+      "title": "A tail before the loop",
+      "origin": "strategy",
+      "approach": "fast-slow",
+      "tag": "Tail and cycle",
+      "derivationTrace": "Strategy: advance slow by one and fast by two until they meet or fast reaches null",
+      "inputExample": "{\"values\": [1,2,3,4,5,6], \"pos\": 3}",
+      "description": "The fast pointer must enter the loop and then gain on the slow pointer inside it.",
+      "testCriteria": "The answer must be true, and the pointers must meet inside the loop rather than in the tail.",
+      "patterns": [
+        "fast-slow-pointers"
+      ]
+    },
+    {
+      "id": "strat-visited",
+      "title": "A long tail with no loop",
+      "origin": "strategy",
+      "approach": "visited",
+      "tag": "No cycle",
+      "derivationTrace": "Strategy: store each node identity in a set and stop if one repeats",
+      "inputExample": "{\"values\": [5,6,7,8,9], \"pos\": -1}",
+      "description": "The visited set must hold every node and reach null without repeating a node.",
+      "testCriteria": "The answer must be false, with no false positive from node values that repeat.",
+      "patterns": [
+        "visited-set-cycle"
+      ]
+    }
+  ]
+}

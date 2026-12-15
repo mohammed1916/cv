@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1877",
+  "number": "1877",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted extreme pairing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Even Count",
+    "Duplicates",
+    "Pair Extremes"
+  ],
+  "cases": [
+    {
+      "id": "strat-extremes",
+      "title": "Smallest pairs with largest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair Extremes",
+      "derivationTrace": "Pair index i with index n-1-i",
+      "inputExample": "[1,5,2,8]",
+      "description": "Pairing the sorted extremes keeps the largest value away from another large value.",
+      "testCriteria": "The reported maximum pair sum must come from the extremes pairing, and it must be no larger than the other pairings the check tries.",
+      "patterns": [
+        "sorted-extremes-pairing"
+      ]
+    },
+    {
+      "id": "strat-spread",
+      "title": "Wide spread still uses extremes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair Extremes",
+      "derivationTrace": "Greedy extremes limit the worst pair",
+      "inputExample": "[10,1,1,10,5,6]",
+      "description": "Several large and small values can create a tempting pairing that is worse than the extremes.",
+      "testCriteria": "The result must show that the largest value was paired with the smallest available partner.",
+      "patterns": [
+        "sorted-extremes-pairing"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Duplicate values give equal pair sums",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: ties do not change the answer",
+      "inputExample": "[4,4,4,4]",
+      "description": "Every pair has the same sum, so the maximum equals that sum.",
+      "testCriteria": "The result must equal the common pair sum.",
+      "patterns": [
+        "sorted-extremes-pairing"
+      ]
+    },
+    {
+      "id": "req-two-values",
+      "title": "Two values form one pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Even Count",
+      "derivationTrace": "Requirement: single pair",
+      "inputExample": "[3,7]",
+      "description": "With exactly one pair, the maximum is that pair sum.",
+      "testCriteria": "The result must be the sum of the two values.",
+      "patterns": [
+        "sorted-extremes-pairing"
+      ]
+    }
+  ]
+}

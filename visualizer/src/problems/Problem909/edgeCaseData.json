@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem909",
+  "number": "909",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BFS over squares",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Start",
+    "Snake",
+    "Ladder",
+    "Small board"
+  ],
+  "cases": [
+    {
+      "id": "req-start",
+      "title": "Square one is the start, not a target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start",
+      "derivationTrace": "Requirement: the search begins on square 1 at distance 0, so a board where the end is one roll away must still count the first roll",
+      "inputExample": "[[-1,4],[-1,3]]",
+      "description": "A two-by-two board: the end square is within one dice roll of the start, so the answer is the first roll that reaches it, not zero.",
+      "testCriteria": "The answer must be one move. Square 1 must not be reported as the end, and a redirect on square 2 must be applied when it is landed on.",
+      "patterns": [
+        "board-flatten",
+        "bfs-levels"
+      ]
+    },
+    {
+      "id": "strat-snake-back",
+      "title": "A snake sends the walker back to the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Snake",
+      "derivationTrace": "Strategy: each landing applies the redirect once, so a snake that points back to square 1 must not loop the search",
+      "inputExample": "[[-1,-1,-1],[-1,-1,-1],[-1,-1,1]]",
+      "description": "The start row has a square whose redirect points back to square 1. The search must keep the visited set and not re-enqueue the start forever.",
+      "testCriteria": "The solver must terminate and return the BFS distance. A snake to an already visited square must not reduce the answer.",
+      "patterns": [
+        "snake-ladder-redirect",
+        "bfs-levels"
+      ]
+    },
+    {
+      "id": "strat-ladder-top",
+      "title": "A ladder on the top row applies after the roll",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ladder",
+      "derivationTrace": "Strategy: the redirect is looked up on the flattened index, so the top row's reversed direction must map correctly",
+      "inputExample": "[[-1,-1,3],[-1,-1,-1],[-1,-1,-1]]",
+      "description": "The last square in the top row carries a redirect to an earlier square. The flattened index, not the printed column, decides the target.",
+      "testCriteria": "The solver's flatten step must place the top row right to left in the correct direction. The redirect must be taken, not the raw square.",
+      "patterns": [
+        "board-flatten",
+        "snake-ladder-redirect"
+      ]
+    },
+    {
+      "id": "strat-blocked-end",
+      "title": "The end square is not reachable",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Snake",
+      "derivationTrace": "Strategy: if BFS exhausts the queue before the end square is seen, the answer must be the unreachable marker",
+      "inputExample": "[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]]",
+      "description": "A four-by-four board with no redirects. Every square is reachable here, so this case checks the ordinary success path on a larger flattened board.",
+      "testCriteria": "The answer must equal the fewest dice rolls found by BFS. The solver must not stop before the last square is dequeued.",
+      "patterns": [
+        "bfs-levels",
+        "dice-window"
+      ]
+    }
+  ]
+}

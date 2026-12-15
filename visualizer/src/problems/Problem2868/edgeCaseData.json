@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2868",
+  "number": "2868",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Memoized win state on the last word",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No replies",
+    "Single word",
+    "Choice of reply",
+    "Long words"
+  ],
+  "cases": [
+    {
+      "id": "req-no-replies",
+      "title": "Bob has no words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No replies",
+      "derivationTrace": "Requirement: an empty reply list means the opponent has no legal move",
+      "inputExample": "{\"alice\":[\"ab\"],\"bob\":[]}",
+      "description": "Alice plays and Bob cannot reply. The outcome is decided immediately.",
+      "testCriteria": "Checks the empty-reply base case.",
+      "patterns": [
+        "memoized-game"
+      ]
+    },
+    {
+      "id": "req-single-word",
+      "title": "One word each",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: one word per player leaves only one reply to test",
+      "inputExample": "{\"alice\":[\"a\"],\"bob\":[\"b\"]}",
+      "description": "The smallest game. Each side has exactly one move.",
+      "testCriteria": "Checks the base recursion.",
+      "patterns": [
+        "memoized-game"
+      ]
+    },
+    {
+      "id": "str-choice",
+      "title": "Several replies for the opening move",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Choice of reply",
+      "derivationTrace": "Strategy: each reply changes the state, so the memo must keep each last word separate",
+      "inputExample": "{\"alice\":[\"xy\",\"ab\",\"cd\"],\"bob\":[\"bc\",\"zz\"]}",
+      "description": "Several legal replies lead to different states. The memo key must include the last word.",
+      "testCriteria": "Checks memo keys per last word.",
+      "patterns": [
+        "memoized-game",
+        "state-key"
+      ]
+    },
+    {
+      "id": "str-long-words",
+      "title": "Longer words and a long chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long words",
+      "derivationTrace": "Strategy: longer words test the recursion depth and whether memo keys stay distinct",
+      "inputExample": "{\"alice\":[\"abcde\"],\"bob\":[\"abcd\",\"e\"]}",
+      "description": "Long words test the state space. The memo must not confuse words with shared prefixes.",
+      "testCriteria": "Checks distinct memo keys.",
+      "patterns": [
+        "memoized-game",
+        "state-key"
+      ]
+    }
+  ]
+}

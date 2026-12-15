@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "PrefixSumBasics",
+  "number": "B9",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subtract two prefix entries per query",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Array",
+    "Prefix Sum",
+    "Range Query",
+    "Negative Values",
+    "Empty",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "strat-overlap",
+      "title": "Overlapping queries share one prefix array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range Query",
+      "derivationTrace": "Strategy: each answer is prefix[right+1] minus prefix[left]",
+      "inputExample": "{\"nums\":[3,-2,7,4,1],\"queries\":[[0,1],[2,4]]}",
+      "description": "Both queries read the same precomputed prefix values without rebuilding anything.",
+      "testCriteria": "Each answer is a difference of two prefix entries and matches the values inside its range.",
+      "patterns": [
+        "prefix-difference"
+      ]
+    },
+    {
+      "id": "strat-negative",
+      "title": "Negative values lower the running total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Values",
+      "derivationTrace": "Strategy: subtraction removes only the outside part even when prefixes fall",
+      "inputExample": "{\"nums\":[-5,2,-4,6],\"queries\":[[1,3]]}",
+      "description": "Prefix sums are not monotone when values are negative.",
+      "testCriteria": "The difference still isolates the queried range, and the visual shows the prefix values dropping.",
+      "patterns": [
+        "non-monotone-prefix"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single item query",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Array",
+      "derivationTrace": "Requirement: a one-element range reads two adjacent prefix entries",
+      "inputExample": "{\"nums\":[8],\"queries\":[[0,0]]}",
+      "description": "The range contains only the item itself.",
+      "testCriteria": "The single answer equals the element value.",
+      "patterns": [
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty array with no queries",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the prefix array still holds the leading zero",
+      "inputExample": "{\"nums\":[],\"queries\":[]}",
+      "description": "No query reads any prefix entry.",
+      "testCriteria": "The visual shows only the leading zero and produces no answers.",
+      "patterns": [
+        "leading-zero"
+      ]
+    },
+    {
+      "id": "req-endpoints",
+      "title": "Query endpoints at the array edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: right+1 must stay within the prefix length",
+      "inputExample": "{\"nums\":[4,4,4],\"queries\":[[0,2],[2,2]]}",
+      "description": "A full-range query and a last-element query touch both ends of the prefix array.",
+      "testCriteria": "The read at right+1 uses the final prefix entry and never goes past it.",
+      "patterns": [
+        "index-bounds"
+      ]
+    }
+  ]
+}

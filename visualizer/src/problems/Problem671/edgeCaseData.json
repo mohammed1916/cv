@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem671",
+  "number": "671",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Root-aware DFS",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Duplicates",
+    "Subtree above root",
+    "Deep duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One node has no second value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a tree with one node has no second distinct value",
+      "inputExample": "[2]",
+      "description": "There is no value different from the root.",
+      "testCriteria": "The solver reports that no second value exists.",
+      "patterns": [
+        "min-heap-property",
+        "distinct-values"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal children do not count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the second value must differ from the root, so copies of the root are ignored",
+      "inputExample": "[2,2,2]",
+      "description": "Every node holds the root value, so no second distinct value exists.",
+      "testCriteria": "The solver reports that no second value exists.",
+      "patterns": [
+        "min-heap-property",
+        "distinct-values"
+      ]
+    },
+    {
+      "id": "str-stop",
+      "title": "A larger child hides its subtree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subtree above root",
+      "derivationTrace": "Strategy: once a value is above the root, every value below it is at least that large, so the search can stop there",
+      "inputExample": "[2,2,5,null,null,5,7]",
+      "description": "The branch under the 5 cannot give anything smaller than 5, so the answer is 5.",
+      "testCriteria": "The solver answers 5 and does not need to read the 7.",
+      "patterns": [
+        "min-heap-property",
+        "early-stop"
+      ]
+    },
+    {
+      "id": "str-deep",
+      "title": "A second value appears deep in the tree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep duplicates",
+      "derivationTrace": "Strategy: duplicate root values must be skipped at every level before the first different value is accepted",
+      "inputExample": "[1,1,3,1,1,3,4]",
+      "description": "The root-value copies on the left are skipped, and the first different value found is 3.",
+      "testCriteria": "The solver answers 3 after walking past the copies of 1.",
+      "patterns": [
+        "min-heap-property",
+        "early-stop"
+      ]
+    }
+  ]
+}

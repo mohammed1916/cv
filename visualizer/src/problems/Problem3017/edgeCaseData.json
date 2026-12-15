@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3017",
+  "number": "3017",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairwise distance count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Cable",
+    "Adjacent",
+    "Cycle"
+  ],
+  "cases": [
+    {
+      "id": "two-houses",
+      "title": "Two houses",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent",
+      "derivationTrace": "Requirement: n is at least two",
+      "inputExample": "{\"n\":2,\"x\":1,\"y\":2}",
+      "description": "The smallest input has one pair, with the cable repeating the street.",
+      "testCriteria": "The counts must show one unordered pair counted in both orders.",
+      "patterns": [
+        "pair-enumeration",
+        "ordered-pair-count"
+      ]
+    },
+    {
+      "id": "cable-duplicates-street",
+      "title": "Cable between neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent",
+      "derivationTrace": "Strategy: a cable between neighbouring houses adds no shorter route",
+      "inputExample": "{\"n\":4,\"x\":2,\"y\":3}",
+      "description": "The extra cable joins houses that are already next to each other.",
+      "testCriteria": "The counts must match the plain line, with no pair shortened.",
+      "patterns": [
+        "shortcut-distance"
+      ]
+    },
+    {
+      "id": "cable-cycle",
+      "title": "Cable closes the whole line into a loop",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: a cable between the two ends creates a loop, so far pairs can be close",
+      "inputExample": "{\"n\":7,\"x\":1,\"y\":7}",
+      "description": "Houses at opposite ends of the line can reach each other by one cable.",
+      "testCriteria": "The solver must handle loop distances and must not treat the far pair as the line distance.",
+      "patterns": [
+        "shortcut-distance",
+        "pair-enumeration"
+      ]
+    }
+  ]
+}

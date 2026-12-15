@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2924",
+  "number": "2924",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "In-degree zero check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Team",
+    "No Champion",
+    "Chain",
+    "Direction"
+  ],
+  "cases": [
+    {
+      "id": "req-single-team",
+      "title": "A single team with no edges is the champion",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Team",
+      "derivationTrace": "Requirement: with no edges, the only team has in-degree zero",
+      "inputExample": "{\"n\":1,\"edges\":[]}",
+      "description": "Nothing is stronger than the lone team.",
+      "testCriteria": "The trace returns team zero.",
+      "patterns": [
+        "in-degree",
+        "unique-source"
+      ]
+    },
+    {
+      "id": "str-two-sources",
+      "title": "Two sources mean no champion",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Champion",
+      "derivationTrace": "Strategy: a unique zero in-degree is needed, so two such teams must produce a no-champion result",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[2,1]]}",
+      "description": "Teams zero and two are both unbeaten, so no single champion exists.",
+      "testCriteria": "The trace finds two zero in-degree teams and reports no champion.",
+      "patterns": [
+        "in-degree",
+        "unique-source"
+      ]
+    },
+    {
+      "id": "str-chain-top",
+      "title": "A chain has one champion at the top",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: the in-degree of each later team is one, and only the head has zero",
+      "inputExample": "{\"n\":4,\"edges\":[[2,0],[0,1],[1,3]]}",
+      "description": "The chain starts at team two, and every other team has an incoming edge.",
+      "testCriteria": "The trace reports team two as the only zero in-degree team.",
+      "patterns": [
+        "in-degree",
+        "unique-source"
+      ]
+    },
+    {
+      "id": "req-edge-direction",
+      "title": "Edge direction decides the champion",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Direction",
+      "derivationTrace": "Requirement: an edge from a to b means a is stronger, so the champion receives no incoming edge",
+      "inputExample": "{\"n\":3,\"edges\":[[1,0],[1,2]]}",
+      "description": "Team one points at the other two, so the count of incoming edges is zero for team one only.",
+      "testCriteria": "The trace reads the edge direction correctly and returns team one.",
+      "patterns": [
+        "in-degree",
+        "direction-check"
+      ]
+    }
+  ]
+}

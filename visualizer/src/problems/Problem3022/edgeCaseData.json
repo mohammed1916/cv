@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3022",
+  "number": "3022",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy bits with merge count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Merges",
+    "Top bit"
+  ],
+  "cases": [
+    {
+      "id": "no-merges",
+      "title": "No merges allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: k can be zero, so each element must stay as it is",
+      "inputExample": "{\"nums\":[6,3],\"k\":0}",
+      "description": "Without merges, the OR of the original values is the only option.",
+      "testCriteria": "The solver must not allow any segment to combine.",
+      "patterns": [
+        "bitmask-greedy",
+        "segment-merge"
+      ]
+    },
+    {
+      "id": "merge-clears-bit",
+      "title": "Merge clears a high bit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Merges",
+      "derivationTrace": "Strategy: a merge replaces a segment by its AND, which can clear bits",
+      "inputExample": "{\"nums\":[5,3,6],\"k\":1}",
+      "description": "One merge of two neighbours removes a bit that every value could otherwise contribute.",
+      "testCriteria": "The solver must check that the merge count is at most k for each candidate mask.",
+      "patterns": [
+        "bitmask-greedy",
+        "segment-merge"
+      ]
+    },
+    {
+      "id": "zero-values",
+      "title": "All values are zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: with only zeros, every bit is already clear",
+      "inputExample": "{\"nums\":[0,0,0],\"k\":0}",
+      "description": "The top bit search has nothing to clear.",
+      "testCriteria": "The answer must be zero and the trace must not fail on an empty top bit.",
+      "patterns": [
+        "bitmask-greedy",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "single-large",
+      "title": "Single value with top bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Top bit",
+      "derivationTrace": "Requirement: the top bit of the largest value bounds the search",
+      "inputExample": "{\"nums\":[15],\"k\":0}",
+      "description": "One value at the largest allowed size defines the top bit.",
+      "testCriteria": "The result must match the single value.",
+      "patterns": [
+        "bitmask-greedy"
+      ]
+    }
+  ]
+}

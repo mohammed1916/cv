@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3481",
+  "number": "3481",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Memoised recursive expansion",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Plain text",
+    "Nested reference",
+    "Repeated key",
+    "Spaces"
+  ],
+  "cases": [
+    {
+      "id": "req-plain",
+      "title": "No references",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Plain text",
+      "derivationTrace": "Requirement: text with no % references is copied unchanged",
+      "inputExample": "{\"text\":\"abc\",\"replacements\":[[\"a\",\"x\"]]}",
+      "description": "The scanner should only copy literal runs.",
+      "testCriteria": "The result must equal the input text.",
+      "patterns": [
+        "literal-scan"
+      ]
+    },
+    {
+      "id": "str-nested",
+      "title": "Reference inside a replacement",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested reference",
+      "derivationTrace": "Strategy: a key whose value holds another reference must expand the inner key first",
+      "inputExample": "{\"text\":\"%ab%\",\"replacements\":[[\"ab\",\"%c%\"],[\"c\",\"zz\"]]}",
+      "description": "The expansion of ab depends on c, so the memo must store the finished inner result.",
+      "testCriteria": "The result must be the value of c.",
+      "patterns": [
+        "memo-expansion",
+        "nested-reference"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "Same key used twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated key",
+      "derivationTrace": "Strategy: a second use of a key should reuse the stored expansion",
+      "inputExample": "{\"text\":\"%x%-%x%\",\"replacements\":[[\"x\",\"hi\"]]}",
+      "description": "The second reference must be a memo hit, not a second expansion.",
+      "testCriteria": "Both halves must show the same expansion joined by the literal hyphen.",
+      "patterns": [
+        "memo-expansion",
+        "memo-hit"
+      ]
+    },
+    {
+      "id": "req-spaces",
+      "title": "Spaces around a reference",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Spaces",
+      "derivationTrace": "Requirement: spaces are literal characters and must survive expansion",
+      "inputExample": "{\"text\":\"a %k% b\",\"replacements\":[[\"k\",\"-\"]]}",
+      "description": "The scanner must keep the spaces on both sides of the reference.",
+      "testCriteria": "The output must keep both spaces.",
+      "patterns": [
+        "literal-scan"
+      ]
+    }
+  ]
+}

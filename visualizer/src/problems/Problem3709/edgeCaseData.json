@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3709",
+  "number": "3709",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums with binary-searched time bounds",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Gap",
+    "Large values",
+    "Prefix sums"
+  ],
+  "cases": [
+    {
+      "id": "bounds-inclusive",
+      "title": "Both endpoints sit exactly on recorded times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: a query range includes records whose time equals start or end",
+      "inputExample": "{\"operations\":[\"record\",\"record\",\"totalScore\",\"totalScore\"],\"arguments\":[[5,10],[9,20],[5,9],[9,9]]}",
+      "description": "The two queries touch recorded times at their edges, so an off-by-one search bound would drop or double-count a record.",
+      "testCriteria": "The answer must include a score when its time equals start or end, and the single-point query must return that one score.",
+      "patterns": [
+        "inclusive-bounds",
+        "binary-search-range"
+      ]
+    },
+    {
+      "id": "gap-range",
+      "title": "A query that falls between recorded times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap",
+      "derivationTrace": "Requirement: a range can contain no record at all",
+      "inputExample": "{\"operations\":[\"record\",\"record\",\"totalScore\"],\"arguments\":[[3,7],[10,4],[4,9]]}",
+      "description": "Records exist before and after the range but none inside it, so the empty result has to come out as zero rather than a neighbouring score.",
+      "testCriteria": "The answer must be zero and must not pick up the score at time 3 or time 10.",
+      "patterns": [
+        "empty-range",
+        "binary-search-range"
+      ]
+    },
+    {
+      "id": "prefix-outside",
+      "title": "A query that starts before the first record",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix sums",
+      "derivationTrace": "Strategy: prefix sums indexed by record position, with the range resolved by two binary searches",
+      "inputExample": "{\"operations\":[\"record\",\"record\",\"totalScore\"],\"arguments\":[[2,5],[6,8],[1,6]]}",
+      "description": "The start lies before every record, so the lower search must land at index zero and the prefix difference must start from the beginning.",
+      "testCriteria": "The answer must equal the sum of all records with time up to the end, which tests the lower-bound search at position zero.",
+      "patterns": [
+        "prefix-sum",
+        "binary-search-range"
+      ]
+    },
+    {
+      "id": "large-scores",
+      "title": "Sums larger than a 32-bit integer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: scores and times may reach one billion, so totals can exceed the usual integer range",
+      "inputExample": "{\"operations\":[\"record\",\"record\",\"totalScore\"],\"arguments\":[[1,1000000000],[2,1000000000],[1,2]]}",
+      "description": "Two maximum scores added together show that the running total must not overflow a small integer type.",
+      "testCriteria": "The answer must be the exact sum of both scores with no wraparound.",
+      "patterns": [
+        "large-numbers",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

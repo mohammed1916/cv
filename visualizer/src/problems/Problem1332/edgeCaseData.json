@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1332",
+  "number": "1332",
+  "approaches": [
+    { "id": "main", "name": "Two-pointer palindrome check", "isMain": true }
+  ],
+  "tags": ["Empty", "Single", "Palindrome", "Mismatch"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the string may have length zero, which needs no removals at all",
+      "inputExample": "{\"s\":\"\"}",
+      "description": "Nothing is left to remove, so the answer is zero.",
+      "testCriteria": "The result is 0.",
+      "patterns": ["boundary-size", "palindrome-check"]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "One letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a single letter is itself a palindrome, so one removal clears it",
+      "inputExample": "{\"s\":\"b\"}",
+      "description": "The one letter forms one palindromic subsequence.",
+      "testCriteria": "The result is 1.",
+      "patterns": ["boundary-size", "palindrome-check"]
+    },
+    {
+      "id": "strategy-even-palindrome",
+      "title": "Even-length palindrome",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Palindrome",
+      "derivationTrace": "Strategy: the pointers must meet in the middle without a centre letter, so the loop has to stop when l is no longer less than r",
+      "inputExample": "{\"s\":\"abba\"}",
+      "description": "Every mirrored pair matches with no middle letter, which tests the stopping condition on an even length.",
+      "testCriteria": "The result is 1, and the loop does not read past the middle.",
+      "patterns": ["two-pointers", "palindrome-check"]
+    },
+    {
+      "id": "strategy-late-mismatch",
+      "title": "Mismatch found only at the inner pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mismatch",
+      "derivationTrace": "Strategy: any single mismatch means two removals, so the scan must keep going past matching outer pairs until it finds the first unequal mirrored pair",
+      "inputExample": "{\"s\":\"ababba\"}",
+      "description": "The two outer pairs match, so the first comparisons look like a palindrome until the innermost pair differs.",
+      "testCriteria": "The result is 2. The answer does not depend on how many outer pairs matched before the mismatch.",
+      "patterns": ["two-pointers", "two-removals"]
+    },
+    {
+      "id": "req-uniform-letters",
+      "title": "Only one letter repeated",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Palindrome",
+      "derivationTrace": "Requirement: the alphabet has two letters, and a string of one letter is always a palindrome",
+      "inputExample": "{\"s\":\"bbbb\"}",
+      "description": "All letters are the same, so the whole string is removed in one step.",
+      "testCriteria": "The result is 1.",
+      "patterns": ["palindrome-check", "duplicate-values"]
+    }
+  ]
+}

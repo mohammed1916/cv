@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2872",
+  "number": "2872",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bottom-up tree cuts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Divisibility",
+    "Upward carry",
+    "Zero values",
+    "Star tree"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "With k = 1 every component qualifies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisibility",
+      "derivationTrace": "Requirement: any sum is divisible by 1, so every cut is allowed",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1]],\"values\":[0,0],\"k\":1}",
+      "description": "Two nodes with a single edge; both sums are divisible by 1.",
+      "testCriteria": "The answer must count every node, so the maximum is n.",
+      "patterns": [
+        "tree-dp",
+        "bottom-up"
+      ]
+    },
+    {
+      "id": "strat-cut-leaf",
+      "title": "Carry a leftover sum upward",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Upward carry",
+      "derivationTrace": "Strategy: a subtree not divisible by k passes its sum to its parent",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,2]],\"values\":[2,3,4],\"k\":3}",
+      "description": "The leaf sum is not divisible, so it carries upward and merges with its parent until the root.",
+      "testCriteria": "The solver must only cut when the running total of a subtree is divisible by k.",
+      "patterns": [
+        "tree-dp",
+        "bottom-up",
+        "carry-sum"
+      ]
+    },
+    {
+      "id": "strat-zero-values",
+      "title": "All values zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero values",
+      "derivationTrace": "Strategy: zero is divisible by any k, so every subtree is cut",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[2,3]],\"values\":[0,0,0,0],\"k\":5}",
+      "description": "A chain of zero values gives every node its own component.",
+      "testCriteria": "The count must equal the number of nodes.",
+      "patterns": [
+        "tree-dp",
+        "zero-edge-case"
+      ]
+    },
+    {
+      "id": "req-star",
+      "title": "A hub with leaves that each qualify",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Star tree",
+      "derivationTrace": "Requirement: a hub and three leaves; leaves are divisible and cut, the hub carries the rest",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[0,2],[0,3]],\"values\":[5,5,5,15],\"k\":5}",
+      "description": "The three leaves are cut individually, and the hub sum is also divisible.",
+      "testCriteria": "The solver must process children before the root and combine their results.",
+      "patterns": [
+        "tree-dp",
+        "star-shape"
+      ]
+    }
+  ]
+}

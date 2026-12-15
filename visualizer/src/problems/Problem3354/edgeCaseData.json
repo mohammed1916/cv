@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3354",
+  "number": "3354",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate each zero start and direction",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Zeros",
+    "Single Cell",
+    "Bounce Chain",
+    "Zero Start"
+  ],
+  "cases": [
+    {
+      "id": "no-zero",
+      "title": "No zero to start from",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Zeros",
+      "derivationTrace": "Without a zero there is no start",
+      "inputExample": "{\"nums\":[2,3,1]}",
+      "description": "The search has no start position.",
+      "testCriteria": "The solver must return zero without simulating anything.",
+      "patterns": [
+        "start-simulation",
+        "bounds"
+      ]
+    },
+    {
+      "id": "single-cell",
+      "title": "One cell that is zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "The walk leaves the array at once",
+      "inputExample": "{\"nums\":[0]}",
+      "description": "The first step moves out of bounds.",
+      "testCriteria": "The solver must handle an immediate exit without reading outside the array.",
+      "patterns": [
+        "start-simulation",
+        "bounds"
+      ]
+    },
+    {
+      "id": "bounce-chain",
+      "title": "Bounces off nonzero cells",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounce Chain",
+      "derivationTrace": "A walk that reflects off values one and two",
+      "inputExample": "{\"nums\":[1,0,2,0,1]}",
+      "description": "Each nonzero cell is reduced and reverses the direction.",
+      "testCriteria": "The solver must track the decrements and direction changes for both starting directions.",
+      "patterns": [
+        "start-simulation",
+        "direction-reverse"
+      ]
+    },
+    {
+      "id": "zero-start",
+      "title": "Zeros block the way",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Start",
+      "derivationTrace": "Consecutive zeros are passed over",
+      "inputExample": "{\"nums\":[0,0,0,0]}",
+      "description": "The walk moves through zeros until it leaves.",
+      "testCriteria": "The solver must count each valid start and direction without changing the array.",
+      "patterns": [
+        "start-simulation"
+      ]
+    }
+  ]
+}

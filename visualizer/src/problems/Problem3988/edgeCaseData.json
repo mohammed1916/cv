@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3988",
+  "number": "3988",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Plan a grid shape by route count, then count routes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Impossible k",
+    "Smallest grid",
+    "Corridor",
+    "Route limit"
+  ],
+  "cases": [
+    {
+      "id": "req-impossible",
+      "title": "Too many routes requested",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible k",
+      "derivationTrace": "Requirement: k can exceed the routes of a fully free grid",
+      "inputExample": "{\"m\":1,\"n\":1,\"k\":2}",
+      "description": "A one-cell grid has one route at most.",
+      "testCriteria": "Solver must return an empty list.",
+      "patterns": [
+        "route-count",
+        "impossible-check"
+      ]
+    },
+    {
+      "id": "req-smallest",
+      "title": "One free cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest grid",
+      "derivationTrace": "Requirement: the smallest grid has a single cell",
+      "inputExample": "{\"m\":1,\"n\":1,\"k\":1}",
+      "description": "The single cell is the only route.",
+      "testCriteria": "Solver must return a grid with one free cell.",
+      "patterns": [
+        "route-count"
+      ]
+    },
+    {
+      "id": "main-corridor",
+      "title": "Two-row corridor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corridor",
+      "derivationTrace": "Strategy: a corridor shape produces a chosen number of routes",
+      "inputExample": "{\"m\":2,\"n\":2,\"k\":2}",
+      "description": "The planned open cells create two routes.",
+      "testCriteria": "Check the grid counts exactly k routes.",
+      "patterns": [
+        "route-count",
+        "corridor-plan"
+      ]
+    },
+    {
+      "id": "req-route-limit",
+      "title": "Four-route special shape",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Route limit",
+      "derivationTrace": "Requirement: k equal to four uses a different planned shape when the grid is large enough",
+      "inputExample": "{\"m\":3,\"n\":3,\"k\":4}",
+      "description": "The special shape must still produce exactly four routes.",
+      "testCriteria": "Solver must confirm the corner count equals k.",
+      "patterns": [
+        "route-count",
+        "special-shape"
+      ]
+    }
+  ]
+}

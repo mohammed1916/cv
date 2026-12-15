@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3137",
+  "number": "3137",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Most frequent block stays fixed",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Whole word",
+    "Single letters",
+    "Repeating blocks",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-k-equals-length",
+      "title": "One block covers the word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole word",
+      "derivationTrace": "Requirement: k can equal the word length, leaving one block",
+      "inputExample": "{\"word\":\"abcd\",\"k\":4}",
+      "description": "With one block there is nothing to compare, so the answer is zero changes.",
+      "testCriteria": "The solver should show a single block and no operations.",
+      "patterns": [
+        "most-frequent-block"
+      ]
+    },
+    {
+      "id": "req-k-one",
+      "title": "Each block is one letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letters",
+      "derivationTrace": "Requirement: k can be 1",
+      "inputExample": "{\"word\":\"aabbaa\",\"k\":1}",
+      "description": "Each letter is its own block, so the answer is the count of letters that differ from the most frequent one.",
+      "testCriteria": "The solver should count letters that are not the most common.",
+      "patterns": [
+        "most-frequent-block"
+      ]
+    },
+    {
+      "id": "req-repeating-blocks",
+      "title": "Blocks repeat in a pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeating blocks",
+      "derivationTrace": "Requirement: a word can already be k-periodic",
+      "inputExample": "{\"word\":\"abababab\",\"k\":2}",
+      "description": "The blocks are all identical, so no operations are needed.",
+      "testCriteria": "The solver should report that the word already matches.",
+      "patterns": [
+        "most-frequent-block"
+      ]
+    },
+    {
+      "id": "req-tie-blocks",
+      "title": "Two blocks appear equally often",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when counts tie, any of the most frequent blocks gives the same count",
+      "inputExample": "{\"word\":\"abcabd\",\"k\":3}",
+      "description": "Two blocks each appear once, so keeping either one gives the same number of changes.",
+      "testCriteria": "The solver should not depend on which tied block it keeps.",
+      "patterns": [
+        "most-frequent-block"
+      ]
+    }
+  ]
+}

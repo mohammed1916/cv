@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1009",
+  "number": "1009",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Flip written binary digits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "All Ones",
+    "Width"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero keeps one digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the input can be 0, which has no leading one, so the written form needs a minimum width",
+      "inputExample": "{\"n\":0}",
+      "description": "Zero is written with a single digit, so its complement is a single flipped digit.",
+      "testCriteria": "The answer must treat the one written digit as the only digit to flip, not return an empty value.",
+      "patterns": [
+        "bit-flip",
+        "width-minimum"
+      ]
+    },
+    {
+      "id": "req-all-ones",
+      "title": "Every digit flips to zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Ones",
+      "derivationTrace": "Requirement: a run of ones must give a complement that drops its leading zeros",
+      "inputExample": "{\"n\":7}",
+      "description": "Seven is three ones, so every digit flips and the leading zeros disappear.",
+      "testCriteria": "The result must show all three digits flipped and no width left over.",
+      "patterns": [
+        "bit-flip",
+        "leading-zero-trim"
+      ]
+    },
+    {
+      "id": "str-width",
+      "title": "Complement stays inside the written width",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Width",
+      "derivationTrace": "Strategy: flip only the digits written for n, so the flipped string keeps the same width",
+      "inputExample": "{\"n\":8}",
+      "description": "Eight is 1000 in binary; flipping its four digits must not add a digit above the top bit.",
+      "testCriteria": "The visual must show four digits in and four digits out, and the value must match the flipped bit string.",
+      "patterns": [
+        "bit-flip",
+        "width-preservation"
+      ]
+    }
+  ]
+}

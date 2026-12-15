@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem601",
+  "number": "601",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter attendance then split by ID gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short run",
+    "Low attendance",
+    "Gap break",
+    "Calendar gap"
+  ],
+  "cases": [
+    {
+      "id": "req-run-of-three",
+      "title": "A run of exactly three qualifying visits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short run",
+      "derivationTrace": "Requirement: a run must contain at least three consecutive IDs",
+      "description": "Three consecutive visits all meet the attendance bar, so the run is exactly at the minimum length.",
+      "testCriteria": "All three visits must be returned. The visual should show the run length reaching three.",
+      "patterns": [
+        "minimum-run"
+      ],
+      "inputExample": "{\"stadium\":[{\"id\":1,\"visit_date\":\"2020-01-01\",\"people\":120},{\"id\":2,\"visit_date\":\"2020-01-02\",\"people\":130},{\"id\":3,\"visit_date\":\"2020-01-03\",\"people\":140}]}"
+    },
+    {
+      "id": "req-run-of-two",
+      "title": "Two qualifying visits are not enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short run",
+      "derivationTrace": "Requirement: a run of two is too short",
+      "description": "Two consecutive qualifying visits do not form a long enough run and must be rejected.",
+      "testCriteria": "The output should be empty. The visual should show the run closing at length two.",
+      "patterns": [
+        "near-miss-run"
+      ],
+      "inputExample": "{\"stadium\":[{\"id\":5,\"visit_date\":\"2020-02-01\",\"people\":200},{\"id\":6,\"visit_date\":\"2020-02-02\",\"people\":200}]}"
+    },
+    {
+      "id": "str-id-gap",
+      "title": "A missing ID breaks the run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap break",
+      "derivationTrace": "Strategy: split sorted IDs wherever the next ID is not one more",
+      "description": "ID three is missing, so the first two rows form a short run and the later three form a qualifying run.",
+      "testCriteria": "The visual should break the run at the missing ID and return only the rows of the later run.",
+      "patterns": [
+        "split-on-gap"
+      ],
+      "inputExample": "{\"stadium\":[{\"id\":1,\"visit_date\":\"2020-03-01\",\"people\":150},{\"id\":2,\"visit_date\":\"2020-03-02\",\"people\":150},{\"id\":4,\"visit_date\":\"2020-03-03\",\"people\":150},{\"id\":5,\"visit_date\":\"2020-03-04\",\"people\":150},{\"id\":6,\"visit_date\":\"2020-03-05\",\"people\":150}]}"
+    },
+    {
+      "id": "str-calendar-gap",
+      "title": "Date gaps do not split runs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Calendar gap",
+      "derivationTrace": "Strategy: only ID adjacency matters, not the calendar distance",
+      "description": "The visits are months apart on the calendar but have consecutive IDs, so they still form one run.",
+      "testCriteria": "The visual should keep all three rows together and must not split them on date differences.",
+      "patterns": [
+        "id-not-date"
+      ],
+      "inputExample": "{\"stadium\":[{\"id\":7,\"visit_date\":\"2020-04-01\",\"people\":110},{\"id\":8,\"visit_date\":\"2020-07-19\",\"people\":110},{\"id\":9,\"visit_date\":\"2020-12-30\",\"people\":110}]}"
+    },
+    {
+      "id": "str-low-first",
+      "title": "Low attendance removed before grouping",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Low attendance",
+      "derivationTrace": "Strategy: filter by attendance first, then find runs among remaining IDs",
+      "description": "The low-attendance visit in the middle removes ID eleven, which splits the candidate sequence before run detection.",
+      "testCriteria": "The visual should drop the low visit first, then show the remaining IDs forming a run of three.",
+      "patterns": [
+        "filter-then-run"
+      ],
+      "inputExample": "{\"stadium\":[{\"id\":10,\"visit_date\":\"2020-05-01\",\"people\":120},{\"id\":11,\"visit_date\":\"2020-05-02\",\"people\":50},{\"id\":12,\"visit_date\":\"2020-05-03\",\"people\":120},{\"id\":13,\"visit_date\":\"2020-05-04\",\"people\":120},{\"id\":14,\"visit_date\":\"2020-05-05\",\"people\":120}]}"
+    }
+  ]
+}

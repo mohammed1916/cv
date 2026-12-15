@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3083",
+  "number": "3083",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair set check for a reversed two-letter substring",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Reversed pair",
+    "No reversed pair"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single letter has no pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: with one letter there is no two-letter substring",
+      "inputExample": "{\"s\":\"a\"}",
+      "description": "The smallest input leaves the pair loop empty.",
+      "testCriteria": "The answer must be false because no pair exists.",
+      "patterns": [
+        "minimum-size",
+        "pair-set-check"
+      ]
+    },
+    {
+      "id": "req-same-letter",
+      "title": "Two equal letters are their own reverse",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reversed pair",
+      "derivationTrace": "Requirement: a substring made of one repeated letter reverses to itself",
+      "inputExample": "{\"s\":\"aa\"}",
+      "description": "The pair and its reverse are the same string, so the check must succeed.",
+      "testCriteria": "The answer must be true for a string whose only pair is a repeated letter.",
+      "patterns": [
+        "pair-set-check",
+        "reverse-match"
+      ]
+    },
+    {
+      "id": "strat-reversed",
+      "title": "A reversed pair appears later",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reversed pair",
+      "derivationTrace": "Strategy: store each adjacent pair, then look for its reverse among stored pairs",
+      "inputExample": "{\"s\":\"abcdba\"}",
+      "description": "The reverse of ab appears later as ba, so the check must find it across the string.",
+      "testCriteria": "The answer must be true because a reversed pair exists in the string.",
+      "patterns": [
+        "pair-set-check",
+        "reverse-match"
+      ]
+    },
+    {
+      "id": "req-no-pair",
+      "title": "No pair has its reverse present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No reversed pair",
+      "derivationTrace": "Requirement: when all adjacent pairs are distinct and none reverses another, the answer is false",
+      "inputExample": "{\"s\":\"abcde\"}",
+      "description": "Shows the full scan with no match.",
+      "testCriteria": "The answer must be false after all pairs are checked.",
+      "patterns": [
+        "no-match",
+        "pair-set-check"
+      ]
+    }
+  ]
+}

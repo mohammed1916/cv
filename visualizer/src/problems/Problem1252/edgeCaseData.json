@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1252",
+  "number": "1252",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row and column parity counters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity",
+    "Counting",
+    "Matrix",
+    "Bounds",
+    "Parity Mix",
+    "Full Grid"
+  ],
+  "cases": [
+    {
+      "id": "req-repeated-cell",
+      "title": "Repeated operations on one cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: each operation increments a full row and a full column",
+      "inputExample": "{\"m\":2,\"n\":2,\"indices\":[[0,0],[0,0]]}",
+      "description": "Repeating the same operation adds to the same row and column twice, which can cancel back to even.",
+      "testCriteria": "Counts are based on the total increments, so an even total is not counted as odd.",
+      "patterns": [
+        "parity-count",
+        "repeat-operations"
+      ]
+    },
+    {
+      "id": "req-single-cell",
+      "title": "Smallest grid with one operation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: m and n can be one",
+      "inputExample": "{\"m\":1,\"n\":1,\"indices\":[[0,0]]}",
+      "description": "The smallest matrix with one operation tests the boundary of both loops.",
+      "testCriteria": "The single cell is counted or not according to its own row and column parity.",
+      "patterns": [
+        "parity-count",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "str-mixed-parity",
+      "title": "Mixed rows and columns",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity Mix",
+      "derivationTrace": "Strategy: a cell is odd when its row and column parities differ",
+      "inputExample": "{\"m\":3,\"n\":2,\"indices\":[[0,1],[2,1],[2,0]]}",
+      "description": "Row and column counters have different parities, and the odd cells are those whose two parities differ.",
+      "testCriteria": "The count reflects where row parity and column parity disagree.",
+      "patterns": [
+        "parity-count",
+        "row-column-counters"
+      ]
+    },
+    {
+      "id": "str-tall-grid",
+      "title": "A tall, single-column grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Grid",
+      "derivationTrace": "Strategy: the column counter is shared by every row",
+      "inputExample": "{\"m\":4,\"n\":1,\"indices\":[[1,0]]}",
+      "description": "A single column with one operation shows how row counters interact with a one-wide grid.",
+      "testCriteria": "The solver counts every cell whose row or column parity is odd, and the visual highlights each counted cell.",
+      "patterns": [
+        "parity-count",
+        "row-column-counters"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1101",
+  "number": "1101",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort logs and union-find",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Disconnected",
+    "Order",
+    "Redundant"
+  ],
+  "cases": [
+    {
+      "id": "req-never-connected",
+      "title": "One person is never linked",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disconnected",
+      "derivationTrace": "Requirement: if the logs never join everyone, the answer is -1",
+      "inputExample": "{\"n\":3,\"logs\":[[4,0,1]]}",
+      "description": "Person 2 has no friendship at all, so the groups never merge into one.",
+      "testCriteria": "Solver returns -1.",
+      "patterns": [
+        "union-find",
+        "no-answer"
+      ]
+    },
+    {
+      "id": "str-unsorted-logs",
+      "title": "Logs arrive out of time order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: sort by time before merging, so the last merge time is found correctly",
+      "inputExample": "{\"n\":3,\"logs\":[[9,1,2],[3,0,1]]}",
+      "description": "The logs are not in order, so sorting is needed before the merges.",
+      "testCriteria": "Solver returns 9, the time of the final merge.",
+      "patterns": [
+        "sort-by-time",
+        "union-find"
+      ]
+    },
+    {
+      "id": "str-redundant-friendship",
+      "title": "A repeated friendship changes nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Redundant",
+      "derivationTrace": "Strategy: a union between people already in the same group does not reduce the group count",
+      "inputExample": "{\"n\":2,\"logs\":[[1,0,1],[2,1,0]]}",
+      "description": "The second log links people who are already connected.",
+      "testCriteria": "Solver returns 1, the first time the group becomes one.",
+      "patterns": [
+        "union-find",
+        "redundant-union"
+      ]
+    }
+  ]
+}

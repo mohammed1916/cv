@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3588",
+  "number": "3588",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best triangle with an axis-aligned side",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Too few points",
+    "Horizontal base",
+    "Vertical base",
+    "No aligned pair"
+  ],
+  "cases": [
+    {
+      "id": "req-too-few",
+      "title": "Only one point",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too few points",
+      "derivationTrace": "Requirement: a triangle needs three points, and with one point no triangle exists",
+      "inputExample": "{\"coords\":[[3,4]]}",
+      "description": "The smallest legal point set, where no triangle is possible.",
+      "testCriteria": "The solver should report that no triangle area is available.",
+      "patterns": [
+        "triangle-area",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strategy-horizontal",
+      "title": "Horizontal base",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Horizontal base",
+      "derivationTrace": "Strategy: two points with the same y form a horizontal base, and the third point gives the height",
+      "inputExample": "{\"coords\":[[1,2],[6,2],[3,9],[4,5]]}",
+      "description": "Several points share one y value, so the horizontal base choice matters.",
+      "testCriteria": "The area should use a horizontal pair and the farthest third point.",
+      "patterns": [
+        "triangle-area",
+        "axis-base"
+      ]
+    },
+    {
+      "id": "strategy-vertical",
+      "title": "Vertical base",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Vertical base",
+      "derivationTrace": "Strategy: two points with the same x form a vertical base, and the third point gives the width",
+      "inputExample": "{\"coords\":[[2,1],[2,8],[9,4],[5,3]]}",
+      "description": "Several points share one x value, so the vertical base choice matters.",
+      "testCriteria": "The area should use a vertical pair and the farthest third point.",
+      "patterns": [
+        "triangle-area",
+        "axis-base"
+      ]
+    },
+    {
+      "id": "req-no-aligned",
+      "title": "No two points on a shared axis",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No aligned pair",
+      "derivationTrace": "Requirement: the rule needs two points on one line, so if no such pair exists the answer is zero",
+      "inputExample": "{\"coords\":[[1,1],[2,3],[4,7]]}",
+      "description": "Every pair of points differs in both coordinates.",
+      "testCriteria": "The solver should report zero.",
+      "patterns": [
+        "triangle-area",
+        "axis-base"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1489",
+  "number": "1489",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Kruskal with edge tests",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bridges",
+    "Ties",
+    "Parallel edges",
+    "Unused edge"
+  ],
+  "cases": [
+    {
+      "id": "req-tree",
+      "title": "Every edge of a tree is critical",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bridges",
+      "derivationTrace": "Requirement: the graph is connected, so a tree with n-1 edges is the only spanning tree",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,2],[1,2,3],[2,3,1]]}",
+      "description": "With no spare edge, dropping any edge disconnects the graph, so every edge must be critical.",
+      "testCriteria": "Every index appears in the critical list and the pseudo-critical list is empty.",
+      "patterns": [
+        "edge-sensitivity",
+        "kruskal-mst"
+      ]
+    },
+    {
+      "id": "str-ties",
+      "title": "Equal weights make every edge pseudo-critical",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Kruskal sorts by weight; with a shared weight, forcing an edge in first keeps the base weight",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,1],[1,2,1],[0,2,1]]}",
+      "description": "All weights match, so each edge can be the one chosen in some minimum tree.",
+      "testCriteria": "Both lists are checked: no edge is critical, and every edge is pseudo-critical.",
+      "patterns": [
+        "edge-sensitivity",
+        "kruskal-mst",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-unused",
+      "title": "A heavy edge that no minimum tree uses",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unused edge",
+      "derivationTrace": "The base weight is reached without the heavy edge, so forcing it in must raise the weight",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,1],[1,2,1],[0,2,5]]}",
+      "description": "The heavy edge closes a cycle and is never part of a minimum tree.",
+      "testCriteria": "The heavy edge is in neither list; the two light edges are critical.",
+      "patterns": [
+        "edge-sensitivity",
+        "kruskal-mst"
+      ]
+    },
+    {
+      "id": "str-parallel",
+      "title": "Parallel edges with the same weight",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parallel edges",
+      "derivationTrace": "Removing one parallel copy keeps the weight, so both copies remain tie candidates",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1,2],[1,0,2]]}",
+      "description": "Two vertices joined by two equal edges; either one can stand in for the other.",
+      "testCriteria": "Neither edge is critical; both are pseudo-critical.",
+      "patterns": [
+        "edge-sensitivity",
+        "kruskal-mst",
+        "parallel-edges"
+      ]
+    }
+  ]
+}

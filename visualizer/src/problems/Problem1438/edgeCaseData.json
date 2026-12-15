@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1438",
+  "number": "1438",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with monotonic deques",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal values",
+    "Shrink window",
+    "Single element",
+    "Max and min"
+  ],
+  "cases": [
+    {
+      "id": "req-limit-zero",
+      "title": "Limit of zero needs equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: a limit of zero allows only equal values in the window",
+      "inputExample": "{\"nums\":[4,4,2,4],\"limit\":0}",
+      "description": "A window is valid only when its maximum and minimum coincide, so only runs of equal values count.",
+      "testCriteria": "The longest window is the longest run of equal values.",
+      "patterns": [
+        "sliding-window",
+        "monotonic-deque"
+      ]
+    },
+    {
+      "id": "str-shrink-window",
+      "title": "The left edge must move when the window breaks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shrink window",
+      "derivationTrace": "Strategy: when max minus min exceeds the limit, move the left edge until the window is valid again",
+      "inputExample": "{\"nums\":[8,2,4,7],\"limit\":4}",
+      "description": "The first window is too wide, so the left edge must move until the spread is within the limit.",
+      "testCriteria": "The longest valid window has length two.",
+      "patterns": [
+        "sliding-window",
+        "monotonic-deque"
+      ]
+    },
+    {
+      "id": "str-max-and-min-move",
+      "title": "Maximum and minimum leave the window at different times",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Max and min",
+      "derivationTrace": "Strategy: track the maximum and the minimum separately, because they can drop out at different moments",
+      "inputExample": "{\"nums\":[1,3,6,2],\"limit\":3}",
+      "description": "Dropping the old maximum and dropping the old minimum are separate events that each need the deque front removed.",
+      "testCriteria": "The result matches the longest run whose spread is at most three.",
+      "patterns": [
+        "sliding-window",
+        "monotonic-deque"
+      ]
+    },
+    {
+      "id": "req-single-element",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a one-element array is always a valid window",
+      "inputExample": "{\"nums\":[5],\"limit\":0}",
+      "description": "A window of one value has zero spread, so it is always valid.",
+      "testCriteria": "The answer is one.",
+      "patterns": [
+        "sliding-window"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem748",
+  "number": "748",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Letter count covering",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No match",
+    "Tie length",
+    "Repeated letters",
+    "Digits and spaces"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "No word covers the plate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: if no word has enough of each letter, there is no answer",
+      "inputExample": "{\"licensePlate\":\"xyz\",\"words\":[\"abc\"]}",
+      "description": "Original case: the plate letters are absent from the word list.",
+      "testCriteria": "The answer must be null.",
+      "patterns": [
+        "letter-count",
+        "no-match"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Equal length keeps the first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie length",
+      "derivationTrace": "Requirement: when two shortest words tie, the earlier one is kept",
+      "inputExample": "{\"licensePlate\":\"aB\",\"words\":[\"ab\",\"ba\"]}",
+      "description": "Original case: both words cover the plate and have the same length.",
+      "testCriteria": "The answer must be the first word in the list.",
+      "patterns": [
+        "letter-count",
+        "tie-breaking"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Repeated letters need enough copies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: each letter is counted, and a word must hold at least as many copies of that letter as the plate needs",
+      "inputExample": "{\"licensePlate\":\"aaB\",\"words\":[\"aab\",\"ab\",\"aaaa\"]}",
+      "description": "Original case: one word has the right letters but not enough copies of b, and another has enough a letters but no b.",
+      "testCriteria": "The trace must show the word that holds two a letters and one b being chosen.",
+      "patterns": [
+        "letter-count",
+        "counting"
+      ]
+    },
+    {
+      "id": "req-digits",
+      "title": "Digits and spaces are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digits and spaces",
+      "derivationTrace": "Requirement: only letters from the plate count",
+      "inputExample": "{\"licensePlate\":\"1 2s4\",\"words\":[\"s\",\"ss\"]}",
+      "description": "Original case: digits and spaces are present in the plate.",
+      "testCriteria": "The answer must be the one-letter word, since only one s is needed.",
+      "patterns": [
+        "letter-count",
+        "input-normalisation"
+      ]
+    }
+  ]
+}

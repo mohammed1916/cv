@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2035",
+  "number": "2035",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Meet in the middle with sorted sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Dominant value",
+    "Pair"
+  ],
+  "cases": [
+    {
+      "id": "all-equal",
+      "title": "Equal values split perfectly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "With all values equal, each half has the same sum and the difference is zero.",
+      "inputExample": "[5,5,5,5]",
+      "description": "Any balanced split gives equal sums.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "meet-in-middle",
+        "sorted-pairing"
+      ]
+    },
+    {
+      "id": "dominant-value",
+      "title": "One large value dominates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dominant value",
+      "derivationTrace": "The largest value must go somewhere, so the best split pairs it against the smallest values.",
+      "inputExample": "[0,0,0,10]",
+      "description": "The total is 10 and no split can balance the large value against zeros.",
+      "testCriteria": "The solver must return the true minimum over all equal-size splits.",
+      "patterns": [
+        "meet-in-middle",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "smallest-size-pair",
+      "title": "Smallest even length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair",
+      "derivationTrace": "With only two values the two halves each take one value, so the answer is their difference.",
+      "inputExample": "[1,6]",
+      "description": "Each side has one element and the sum difference is the gap.",
+      "testCriteria": "The answer must be the absolute difference of the pair.",
+      "patterns": [
+        "meet-in-middle"
+      ]
+    }
+  ]
+}

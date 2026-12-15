@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3616",
+  "number": "3616",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single pass with a running best rank",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Ties",
+    "Improvements"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One arrival",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the first arrival is the selection and nothing is replaced",
+      "inputExample": "[5]",
+      "description": "The count of replacements must be zero when no later arrival exists.",
+      "testCriteria": "The replacement count is zero.",
+      "patterns": [
+        "running-best"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "All ranks equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: replacement needs a strictly better rank, so equal ranks never count",
+      "inputExample": "[3,3,3]",
+      "description": "Equal ranks are not improvements, so the first selection stays.",
+      "testCriteria": "No replacement is recorded.",
+      "patterns": [
+        "running-best",
+        "strict-improvement"
+      ]
+    },
+    {
+      "id": "main-decreasing",
+      "title": "Steady improvement",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Improvements",
+      "derivationTrace": "Strategy: each arrival better than the last replaces the selection",
+      "inputExample": "[9,7,5,4]",
+      "description": "A steadily improving sequence should replace on every step after the first.",
+      "testCriteria": "Every later arrival is counted as a replacement.",
+      "patterns": [
+        "running-best",
+        "strict-improvement"
+      ]
+    },
+    {
+      "id": "main-mixed",
+      "title": "Better, then tied, then worse",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: a tie after an improvement keeps the newer best without counting",
+      "inputExample": "[4,2,2,1,6]",
+      "description": "The tie and the worse rank must be skipped while the best continues to be tracked.",
+      "testCriteria": "Only the strict improvements are counted.",
+      "patterns": [
+        "running-best",
+        "strict-improvement"
+      ]
+    }
+  ]
+}

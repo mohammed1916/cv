@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3416",
+  "number": "3416",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Middle with side counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum length",
+    "Three or more copies",
+    "Two copies on one side",
+    "Ties",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Exactly five values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: a size-5 pick needs five values, so the middle has two on each side",
+      "inputExample": "{\"nums\":[1,2,3,4,5]}",
+      "description": "The only pick is the whole array, and no value repeats, so no subsequence is a unique-mode case.",
+      "testCriteria": "The count must reflect that the single pick has no unique middle mode.",
+      "patterns": [
+        "middle-counting"
+      ]
+    },
+    {
+      "id": "strat-triple",
+      "title": "Three equal values always pass",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Three or more copies",
+      "derivationTrace": "Strategy: if the value appears three or more times it is the only mode for any pick",
+      "inputExample": "{\"nums\":[7,7,7,1,2,3,4]}",
+      "description": "Three copies of one value guarantee it outnumbers any other value in a five-element pick.",
+      "testCriteria": "Picks where the middle is among those copies must be counted as good.",
+      "patterns": [
+        "middle-counting",
+        "prefix-counts"
+      ]
+    },
+    {
+      "id": "strat-side",
+      "title": "Two copies on one side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two copies on one side",
+      "derivationTrace": "Strategy: a single extra copy on the left or right changes which picks are good",
+      "inputExample": "{\"nums\":[2,2,5,6,7,8]}",
+      "description": "Only one copy of the middle value sits on each side, so the one-left and one-right cases must be counted separately.",
+      "testCriteria": "Both one-left and one-right cases must be counted and not double counted.",
+      "patterns": [
+        "middle-counting",
+        "side-counts"
+      ]
+    },
+    {
+      "id": "strat-tie",
+      "title": "Ties in frequency",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: a tie between two values means the middle is not the unique mode",
+      "inputExample": "{\"nums\":[1,1,2,2,3,3,4,4]}",
+      "description": "Many values repeat equally, so most picks have a tie that disqualifies them.",
+      "testCriteria": "The count must exclude every pick whose middle value only ties for most frequent.",
+      "patterns": [
+        "middle-counting",
+        "prefix-counts"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Very large values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: values range to 1e9 in magnitude",
+      "inputExample": "{\"nums\":[1000000000,-1000000000,0,0,0,0,1000000000]}",
+      "description": "Large magnitudes are only keys for counting, so the answer must not depend on their numeric size.",
+      "testCriteria": "Values must be treated as distinct keys with no overflow in the counts.",
+      "patterns": [
+        "middle-counting",
+        "bigint-exact"
+      ]
+    }
+  ]
+}

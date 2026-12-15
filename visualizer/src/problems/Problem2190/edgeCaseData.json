@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2190",
+  "number": "2190",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single pass with follower counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Key at end",
+    "Ties",
+    "Repeated follower",
+    "Zero value"
+  ],
+  "cases": [
+    {
+      "id": "req-key-last",
+      "title": "A key at the end has no follower",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Key at end",
+      "derivationTrace": "Requirement: the last element has nothing after it, so it cannot contribute a follower",
+      "inputExample": "{\"nums\":[4,7,4],\"key\":4}",
+      "description": "The final occurrence of the key has no value after it, so only the first key contributes.",
+      "testCriteria": "The solver must ignore the trailing key and count only pairs where the key is followed by a value.",
+      "patterns": [
+        "pair-scan",
+        "follower-count"
+      ]
+    },
+    {
+      "id": "strat-tie",
+      "title": "Two followers tie at one occurrence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the strict comparison keeps the value that first reaches the top count",
+      "inputExample": "{\"nums\":[3,5,3,6],\"key\":3}",
+      "description": "Two different values each follow the key once. The reported value should follow the strict update rule in the pseudocode.",
+      "testCriteria": "The answer must match the value that first reached the top count under the strict comparison, not the later tie.",
+      "patterns": [
+        "pair-scan",
+        "tie-break-first-seen"
+      ]
+    },
+    {
+      "id": "strat-self-follow",
+      "title": "The key can follow itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated follower",
+      "derivationTrace": "Strategy: counts for the key value must accumulate like any other follower",
+      "inputExample": "{\"nums\":[1,1,1,2],\"key\":1}",
+      "description": "The key appears as its own follower. Each pair of equal neighbours must add to the count for that value.",
+      "testCriteria": "The count for the repeated key value must rise with each qualifying pair, and the answer must reflect that accumulated count.",
+      "patterns": [
+        "pair-scan",
+        "follower-count"
+      ]
+    },
+    {
+      "id": "req-zero-value",
+      "title": "Zero as key and follower",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero value",
+      "derivationTrace": "Requirement: zero is a valid value and can be both the key and the follower",
+      "inputExample": "{\"nums\":[0,0],\"key\":0}",
+      "description": "Zero is a legal key and a legal follower, and it must not be treated as missing.",
+      "testCriteria": "The solver must treat zero as an ordinary value and must not skip it.",
+      "patterns": [
+        "zero-handling",
+        "pair-scan"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1921",
+  "number": "1921",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort arrival minutes and compare with shot minutes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ceiling",
+    "Simultaneous arrival",
+    "All eliminated",
+    "First loss"
+  ],
+  "cases": [
+    {
+      "id": "req-ceiling",
+      "title": "A partial minute rounds up to the next minute",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ceiling",
+      "derivationTrace": "Requirement: distances and speeds need not divide evenly, so the arrival minute is a ceiling",
+      "inputExample": "{\"dist\":[5],\"speed\":[2]}",
+      "description": "A monster 5 units away at speed 2 is not in the city at minute 2, only at the next whole minute.",
+      "testCriteria": "The arrival time should be the rounded-up value, and the shot schedule should be compared with it.",
+      "patterns": [
+        "ceiling-time",
+        "arrival-minutes"
+      ]
+    },
+    {
+      "id": "req-simultaneous",
+      "title": "Two monsters arriving together cause a loss",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Simultaneous arrival",
+      "derivationTrace": "Requirement: each minute allows only one shot, so two arrivals in the same minute cannot both be stopped",
+      "inputExample": "{\"dist\":[1,1],\"speed\":[1,1]}",
+      "description": "Both monsters arrive at minute one, but only the shot at minute zero is available before that arrival.",
+      "testCriteria": "The trace should stop at the second arrival, so only one monster is eliminated.",
+      "patterns": [
+        "arrival-minutes",
+        "first-loss"
+      ]
+    },
+    {
+      "id": "str-first-loss",
+      "title": "The first arrival that is too early ends the run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First loss",
+      "derivationTrace": "Strategy: the main approach scans the sorted arrivals and stops at the first index where the shot count has caught up",
+      "inputExample": "{\"dist\":[1,1,5],\"speed\":[1,1,1]}",
+      "description": "The sorted arrivals reach a point where the shot count equals the arrival minute, which is the first loss.",
+      "testCriteria": "The loop should stop at the index where the comparison fails and return that count.",
+      "patterns": [
+        "sorted-compare",
+        "early-stop"
+      ]
+    },
+    {
+      "id": "req-all-eliminated",
+      "title": "Every monster can be stopped in time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All eliminated",
+      "derivationTrace": "Requirement: the answer is the full count when each arrival is later than its shot",
+      "inputExample": "{\"dist\":[6,2,9],\"speed\":[3,1,3]}",
+      "description": "The arrival minutes spread out enough that one shot per minute covers them all.",
+      "testCriteria": "The loop should finish without a loss and report the total number of monsters.",
+      "patterns": [
+        "sorted-compare",
+        "full-count"
+      ]
+    }
+  ]
+}

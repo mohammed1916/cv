@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem425",
+  "number": "425",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking with a prefix index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single word",
+    "Dead end",
+    "Prefix",
+    "Small grid"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: one word of length n forms a square only when it is one letter long",
+      "inputExample": "[\"a\"]",
+      "description": "A single one-letter word is already a valid square.",
+      "testCriteria": "The result must include the square of that word.",
+      "patterns": [
+        "minimum-length"
+      ]
+    },
+    {
+      "id": "req-dead-end",
+      "title": "No square exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dead end",
+      "derivationTrace": "Requirement: some sets of words cannot form any square",
+      "inputExample": "[\"ab\",\"cd\"]",
+      "description": "No first-row choice leaves a second row that agrees with the first column.",
+      "testCriteria": "The result must be empty, and the search must backtrack through every choice.",
+      "patterns": [
+        "no-solution"
+      ]
+    },
+    {
+      "id": "st-prefix",
+      "title": "Prefix index limits the next row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix",
+      "derivationTrace": "Letters already placed in a column fix the start of the next row, so only matching words are candidates",
+      "inputExample": "[\"bat\",\"art\",\"tab\"]",
+      "description": "The column letters from earlier rows force the next row to start with a specific prefix.",
+      "testCriteria": "The visual must show candidates filtered by the prefix built from placed rows.",
+      "patterns": [
+        "prefix-index",
+        "backtracking"
+      ]
+    },
+    {
+      "id": "st-two-letter",
+      "title": "Two-letter words in a grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Small grid",
+      "derivationTrace": "A four-word set of two-letter words has several valid squares, which tests the search breadth",
+      "inputExample": "[\"aa\",\"ab\",\"ba\",\"bb\"]",
+      "description": "Every two-letter word is a candidate, so the search has many branches to explore.",
+      "testCriteria": "The visual must show backtracking after a failed branch and continue with another candidate.",
+      "patterns": [
+        "backtracking",
+        "prefix-index"
+      ]
+    }
+  ]
+}

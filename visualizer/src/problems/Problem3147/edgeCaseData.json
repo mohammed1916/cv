@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3147",
+  "number": "3147",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Suffix table of jumps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "All negative",
+    "Large step",
+    "Step one",
+    "Chain end"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One wizard",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: energy can have length 1",
+      "inputExample": "{\"energy\":[-3],\"k\":1}",
+      "description": "There is one start and no jumps, so the answer is its own energy.",
+      "testCriteria": "The answer should be minus three.",
+      "patterns": [
+        "suffix-table-fill"
+      ]
+    },
+    {
+      "id": "req-all-negative",
+      "title": "All energies negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All negative",
+      "derivationTrace": "Requirement: energies can all be negative, so the best start may still be negative",
+      "inputExample": "{\"energy\":[-2,-5,-1],\"k\":2}",
+      "description": "Every chain loses energy, so the answer is the least negative chain.",
+      "testCriteria": "The solver should report the largest chain value even when it is negative.",
+      "patterns": [
+        "suffix-table-fill"
+      ]
+    },
+    {
+      "id": "req-large-step",
+      "title": "Jump as long as the array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large step",
+      "derivationTrace": "Requirement: k can equal the array length, so no jump lands inside the array",
+      "inputExample": "{\"energy\":[4,-2,7],\"k\":3}",
+      "description": "Every start has no further jump, so the answer is the largest single energy.",
+      "testCriteria": "The answer should come from a single start.",
+      "patterns": [
+        "suffix-table-fill"
+      ]
+    },
+    {
+      "id": "req-step-one",
+      "title": "Step of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Step one",
+      "derivationTrace": "Requirement: k can be 1, so every later index is reachable",
+      "inputExample": "{\"energy\":[1,-2,3,-4,5],\"k\":1}",
+      "description": "The chain runs through every later index, so the table fills as one running suffix.",
+      "testCriteria": "The solver should show the running suffix sums.",
+      "patterns": [
+        "suffix-table-fill",
+        "suffix-sum"
+      ]
+    },
+    {
+      "id": "strat-chain-end",
+      "title": "Chain that falls off the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain end",
+      "derivationTrace": "Strategy: a chain stops when its next index would pass the end",
+      "inputExample": "{\"energy\":[5,-6,8,-1,2,-4],\"k\":2}",
+      "description": "Some chains end before reaching the last index, and their table entries stop there.",
+      "testCriteria": "The trace should show entries that only add the reachable tail.",
+      "patterns": [
+        "suffix-table-fill"
+      ]
+    }
+  ]
+}

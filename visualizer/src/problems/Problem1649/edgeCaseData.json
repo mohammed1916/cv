@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1649",
+  "number": "1649",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count below and above by scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundaries",
+    "Duplicates",
+    "Scan"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One insert has nothing to compare with",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: the array can have length 1, so the first insert must cost zero",
+      "inputExample": "{\"instructions\":[4]}",
+      "description": "A single insert has no earlier values on either side, so no cost is paid.",
+      "testCriteria": "The total cost must be zero and the sorted array must contain the single value.",
+      "patterns": [
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Repeated values never add cost",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: values can repeat, and only strictly smaller or strictly larger values are counted",
+      "inputExample": "{\"instructions\":[2,2,2,2]}",
+      "description": "Equal values are neither below nor above the inserted value, so every insert is free.",
+      "testCriteria": "The answer must be zero; a solver that counts equal values as smaller or larger fails here.",
+      "patterns": [
+        "frequency-count",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "st-both-sides",
+      "title": "Both sides of an insert are counted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Scan",
+      "derivationTrace": "Strategy: for each insert, the cost is the smaller of the count below and the count above",
+      "inputExample": "{\"instructions\":[1,5,1,5,3]}",
+      "description": "Values alternate between the low and high ends, so the cheaper side changes at each insert.",
+      "testCriteria": "The solver must choose the smaller side at every step and sum those minima modulo 1000000007.",
+      "patterns": [
+        "prefix-sum",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "st-extremes",
+      "title": "Extreme values pay the full other side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundaries",
+      "derivationTrace": "Strategy: an insert at the top of the value range has zero count above it",
+      "inputExample": "{\"instructions\":[10,1]}",
+      "description": "The second insert is at the bottom of the range, so its count above is the whole earlier array.",
+      "testCriteria": "The per-insert minimum must reach zero on one side at each extreme.",
+      "patterns": [
+        "boundary-case",
+        "counting-scan"
+      ]
+    }
+  ]
+}

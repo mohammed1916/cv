@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3264",
+  "number": "3264",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Multiply the first smallest value k times",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single operation",
+    "Tie for smallest",
+    "Multiplier one",
+    "Overtaking",
+    "Single element"
+  ],
+  "cases": [
+    {
+      "id": "req-one-op",
+      "title": "A single operation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single operation",
+      "derivationTrace": "Requirement: k equals 1, so only the first smallest value changes",
+      "inputExample": "{\"nums\":[2,5],\"k\":1,\"multiplier\":3}",
+      "description": "One step tests the smallest-selection rule once.",
+      "testCriteria": "The trace should change only the smallest value.",
+      "patterns": [
+        "repeated-min",
+        "first-smallest"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Two values share the smallest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie for smallest",
+      "derivationTrace": "Strategy: when two values tie for smallest, the first one in the array is multiplied",
+      "inputExample": "{\"nums\":[3,3,7],\"k\":2,\"multiplier\":2}",
+      "description": "The tie rule decides which index changes.",
+      "testCriteria": "The trace should multiply the first 3 before the second 3.",
+      "patterns": [
+        "repeated-min",
+        "first-smallest"
+      ]
+    },
+    {
+      "id": "str-one",
+      "title": "A multiplier of one changes nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiplier one",
+      "derivationTrace": "Strategy: multiplying by one leaves values the same however many operations run",
+      "inputExample": "{\"nums\":[4,1,9],\"k\":5,\"multiplier\":1}",
+      "description": "The loop runs k times but the array does not change.",
+      "testCriteria": "The trace should show the same array after every operation.",
+      "patterns": [
+        "repeated-min",
+        "no-op-step"
+      ]
+    },
+    {
+      "id": "str-overtake",
+      "title": "A value overtakes the others",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overtaking",
+      "derivationTrace": "Strategy: after one value grows past the rest, the smallest moves to another index",
+      "inputExample": "{\"nums\":[1,10],\"k\":3,\"multiplier\":4}",
+      "description": "Growing values change which value is the smallest at the next step.",
+      "testCriteria": "The trace should show the smallest index switching after the first multiplication.",
+      "patterns": [
+        "repeated-min",
+        "first-smallest"
+      ]
+    },
+    {
+      "id": "req-single-el",
+      "title": "A single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: with one element every operation hits the same value",
+      "inputExample": "{\"nums\":[6],\"k\":4,\"multiplier\":2}",
+      "description": "The one-element array tests repeated multiplication of one cell.",
+      "testCriteria": "The trace should show the value growing with each operation.",
+      "patterns": [
+        "repeated-min",
+        "first-smallest"
+      ]
+    }
+  ]
+}

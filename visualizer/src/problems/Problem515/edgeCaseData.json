@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem515",
+  "number": "515",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Level-order BFS row maxima",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Negative values",
+    "Gaps",
+    "Single node"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the node count can be 0, so the result must be an empty list",
+      "inputExample": "[]",
+      "description": "With no nodes there is no row. The solver returns an empty list without entering the loop.",
+      "testCriteria": "The result is an empty list and the trace reaches done with no row.",
+      "patterns": [
+        "bfs-row-max"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the smallest tree has one node",
+      "inputExample": "[-4]",
+      "description": "One row holds one value, which is its own maximum even when negative.",
+      "testCriteria": "The result has one entry equal to the root value.",
+      "patterns": [
+        "bfs-row-max"
+      ]
+    },
+    {
+      "id": "strat-negatives",
+      "title": "All negative values in a row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: the row maximum starts from the first node value, not from zero",
+      "inputExample": "[-5,-3,-7]",
+      "description": "The second row holds -3 and -7. A maximum that starts at 0 would wrongly report 0 or a value outside the row.",
+      "testCriteria": "The result lists one value per row, matching the value that algorithm.js gives for this input. The row maximum for the second row is -3.",
+      "patterns": [
+        "bfs-row-max",
+        "running-maximum"
+      ]
+    },
+    {
+      "id": "strat-gap-levels",
+      "title": "Gaps that hide deeper nodes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gaps",
+      "derivationTrace": "Strategy: heap indexing leaves empty slots, and children of a missing node are not present",
+      "inputExample": "[1,null,2,null,null,3]",
+      "description": "The root has no left child. The node 3 sits at a heap index below node 2 and forms its own row.",
+      "testCriteria": "The result lists one value per row, matching the value that algorithm.js gives for this input.",
+      "patterns": [
+        "bfs-row-max",
+        "heap-index-gaps"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3136",
+  "number": "3136",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single pass with two flags",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Characters",
+    "Vowels",
+    "Consonants",
+    "Case",
+    "Digits",
+    "Mixed",
+    "Symbols"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Too short to be valid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: a valid word has at least three characters",
+      "inputExample": "{\"word\":\"ab\"}",
+      "description": "Two characters fail the length rule before any other check.",
+      "testCriteria": "The solver should reject the word immediately.",
+      "patterns": [
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-vowel-only",
+      "title": "Only vowels",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Vowels",
+      "derivationTrace": "Requirement: a word needs at least one consonant",
+      "inputExample": "{\"word\":\"AEIOU\"}",
+      "description": "Every letter is a vowel, so the consonant flag never sets.",
+      "testCriteria": "The solver should return false.",
+      "patterns": [
+        "two-flag-scan"
+      ]
+    },
+    {
+      "id": "req-mixed-case",
+      "title": "Mixed case still counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Case",
+      "derivationTrace": "Requirement: vowel and consonant checks ignore case",
+      "inputExample": "{\"word\":\"Ab9\"}",
+      "description": "The uppercase vowel and the lowercase consonant both count, and the digit is allowed.",
+      "testCriteria": "The solver should report the word as valid.",
+      "patterns": [
+        "two-flag-scan"
+      ]
+    },
+    {
+      "id": "req-symbol",
+      "title": "A symbol makes the word invalid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Symbols",
+      "derivationTrace": "Requirement: only letters and digits are allowed",
+      "inputExample": "{\"word\":\"k3$\"}",
+      "description": "The dollar sign fails the character rule even though the rest would pass.",
+      "testCriteria": "The solver should reject the word at the symbol.",
+      "patterns": [
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-digits-only",
+      "title": "Digits without letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digits",
+      "derivationTrace": "Requirement: at least one vowel and one consonant must appear",
+      "inputExample": "{\"word\":\"1234\"}",
+      "description": "Digits are allowed, but they do not satisfy the vowel and consonant rule.",
+      "testCriteria": "The solver should return false after the scan.",
+      "patterns": [
+        "two-flag-scan"
+      ]
+    },
+    {
+      "id": "strat-two-flags",
+      "title": "Flags are set independently",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: each letter sets one flag, so one pass covers both rules",
+      "inputExample": "{\"word\":\"a1b\"}",
+      "description": "A vowel, a digit and a consonant in a row checks that each flag is set separately.",
+      "testCriteria": "The solver should report the word as valid.",
+      "patterns": [
+        "two-flag-scan"
+      ]
+    }
+  ]
+}

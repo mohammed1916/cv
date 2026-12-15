@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2946",
+  "number": "2946",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row-wise cyclic shift comparison",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identity",
+    "Parity",
+    "Width"
+  ],
+  "cases": [
+    {
+      "id": "req-full-cycle",
+      "title": "Shift equals the row width",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identity",
+      "derivationTrace": "Shifting a row by its length returns it to the start",
+      "inputExample": "{\"mat\":[[1,2,3]],\"k\":3}",
+      "description": "Checks that a full cycle leaves the row unchanged.",
+      "testCriteria": "Solver returns true.",
+      "patterns": [
+        "cyclic-shift",
+        "identity"
+      ]
+    },
+    {
+      "id": "strat-opposite-directions",
+      "title": "Adjacent rows move opposite ways",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Even and odd rows shift in opposite directions, so identical rows can still differ after shifting",
+      "inputExample": "{\"mat\":[[1,2,3,4],[1,2,3,4]],\"k\":1}",
+      "description": "Tests the direction rule for alternating rows.",
+      "testCriteria": "Solver returns the answer the direction rule gives.",
+      "patterns": [
+        "cyclic-shift",
+        "parity-direction"
+      ]
+    },
+    {
+      "id": "req-single-column",
+      "title": "Width one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Width",
+      "derivationTrace": "A single column never moves, so the matrix is always similar",
+      "inputExample": "{\"mat\":[[1],[2]],\"k\":1}",
+      "description": "Checks that a width-one row is unaffected by shifts.",
+      "testCriteria": "Solver returns true.",
+      "patterns": [
+        "cyclic-shift",
+        "width-one"
+      ]
+    }
+  ]
+}

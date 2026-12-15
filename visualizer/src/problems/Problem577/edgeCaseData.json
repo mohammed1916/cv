@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem577",
+  "number": "577",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left lookup from employees",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing bonus",
+    "Threshold",
+    "Zero bonus"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-bonus",
+      "title": "Employee with no bonus row is kept",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing bonus",
+      "derivationTrace": "Requirement: every employee starts the list, and a missing bonus is not a failed match",
+      "description": "The employee has no matching bonus row, so the left lookup yields an empty bonus and the row must still be reported.",
+      "testCriteria": "The employee must appear in the output with a null bonus. The visual should show the unmatched lookup.",
+      "patterns": [
+        "left-join-null"
+      ],
+      "inputExample": "{\"employee\":[{\"empId\":1,\"name\":\"Ash\"}],\"bonus\":[]}"
+    },
+    {
+      "id": "req-threshold-exact",
+      "title": "Bonus equal to the cutoff is excluded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: the cutoff is strict, so an equal value must not pass",
+      "description": "The bonus sits exactly on the boundary the task names, which should be rejected by the strict comparison.",
+      "testCriteria": "The employee must not appear. The visual should show the comparison failing at equality.",
+      "patterns": [
+        "strict-boundary"
+      ],
+      "inputExample": "{\"employee\":[{\"empId\":2,\"name\":\"Bea\"}],\"bonus\":[{\"empId\":2,\"bonus\":1000}]}"
+    },
+    {
+      "id": "str-zero-kept",
+      "title": "Zero bonus passes the threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero bonus",
+      "derivationTrace": "Strategy: a numeric bonus below the cutoff is kept, including zero",
+      "description": "Zero is a numeric value below the cutoff, so it must not be confused with a missing bonus.",
+      "testCriteria": "Employee three must appear with zero and employee four must not appear. The visual should separate the two cases.",
+      "patterns": [
+        "numeric-zero-vs-null"
+      ],
+      "inputExample": "{\"employee\":[{\"empId\":3,\"name\":\"Cal\"},{\"empId\":4,\"name\":\"Dee\"}],\"bonus\":[{\"empId\":3,\"bonus\":0},{\"empId\":4,\"bonus\":1500}]}"
+    }
+  ]
+}

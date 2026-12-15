@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1465",
+  "number": "1465",
+  "approaches": [
+    { "id": "main", "name": "Sort and take the largest gap", "isMain": true }
+  ],
+  "tags": ["No cuts", "Unsorted cuts", "Large product"],
+  "cases": [
+    {
+      "id": "req-no-cuts",
+      "title": "No cuts leaves the whole cake",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No cuts",
+      "derivationTrace": "Requirement: an empty cut list is allowed, and the gap is then the full length in each direction",
+      "inputExample": "{\"h\":5,\"w\":7,\"horizontalCuts\":[],\"verticalCuts\":[]}",
+      "description": "The cake is never cut, so the only piece is the whole rectangle.",
+      "testCriteria": "The output is 35.",
+      "patterns": ["largest-gap", "edge-points"]
+    },
+    {
+      "id": "req-unsorted",
+      "title": "Cut positions arrive in any order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unsorted cuts",
+      "derivationTrace": "Requirement: cut lists are not sorted, so the gaps must be found after sorting, including both edges",
+      "inputExample": "{\"h\":10,\"w\":8,\"horizontalCuts\":[7,2],\"verticalCuts\":[6,1,4]}",
+      "description": "The cuts are given out of order. Gaps must be measured between consecutive sorted positions that include zero and the full length.",
+      "testCriteria": "The output is the product of the widest horizontal gap and the widest vertical gap, computed from sorted positions.",
+      "patterns": ["largest-gap", "sort-then-scan"]
+    },
+    {
+      "id": "strat-large-product",
+      "title": "Two large gaps need modular reduction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large product",
+      "derivationTrace": "Strategy: the product of two gaps can exceed the safe integer range, so it is reduced with the modulus at the end",
+      "inputExample": "{\"h\":1000000000,\"w\":1000000000,\"horizontalCuts\":[],\"verticalCuts\":[]}",
+      "description": "The product of the two full lengths is far beyond 32-bit range. The modulus must be applied without losing precision.",
+      "testCriteria": "The output equals the full product reduced modulo 1000000007, with no overflow.",
+      "patterns": ["largest-gap", "modular-arithmetic"]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2843",
+  "number": "2843",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate the range and split digits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Digits",
+    "Range",
+    "Enumeration"
+  ],
+  "cases": [
+    {
+      "id": "req-odd-only",
+      "title": "Only single-digit numbers in range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digits",
+      "derivationTrace": "Requirement: the range can contain only odd-length numbers",
+      "inputExample": "{\"low\":5,\"high\":9}",
+      "description": "Single-digit numbers have an odd digit count and are never symmetric under this rule.",
+      "testCriteria": "Result is zero.",
+      "patterns": [
+        "digit-split",
+        "range-enumeration"
+      ]
+    },
+    {
+      "id": "s-two-digit",
+      "title": "Two-digit symmetric numbers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digits",
+      "derivationTrace": "Strategy: a two-digit number is symmetric when both digits are equal",
+      "inputExample": "{\"low\":10,\"high\":22}",
+      "description": "Among two-digit numbers, the repeated-digit values are symmetric and the rest are not.",
+      "testCriteria": "The count covers only the equal-digit values in range.",
+      "patterns": [
+        "digit-split",
+        "range-enumeration"
+      ]
+    },
+    {
+      "id": "s-four-digit-edge",
+      "title": "Four-digit boundary crossing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range",
+      "derivationTrace": "Strategy: the range crosses from three to four digits, so the odd-length three-digit values are skipped",
+      "inputExample": "{\"low\":990,\"high\":1002}",
+      "description": "The range mixes odd-length and even-length values, and only the four-digit ones can count.",
+      "testCriteria": "Only the four-digit values in range are tested.",
+      "patterns": [
+        "digit-split",
+        "length-filter"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Range of one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range",
+      "derivationTrace": "Requirement: low may equal high",
+      "inputExample": "{\"low\":7,\"high\":7}",
+      "description": "A single odd-length number is never counted.",
+      "testCriteria": "Result is zero.",
+      "patterns": [
+        "range-enumeration"
+      ]
+    }
+  ]
+}

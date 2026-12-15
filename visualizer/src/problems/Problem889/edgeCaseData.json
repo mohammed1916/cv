@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem889",
+  "number": "889",
+  "approaches": [
+    { "id": "main", "name": "Recursive split with postorder index", "isMain": true }
+  ],
+  "tags": ["Shape", "Boundary", "Chain"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single node has no split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape",
+      "derivationTrace": "Requirement: the arrays may hold one value, so the range has no left root to look up",
+      "inputExample": "{\"preorder\":[5],\"postorder\":[5]}",
+      "description": "With one value, the root is also the only leaf, so the split step must not look for a left root.",
+      "testCriteria": "The result is one node with value 5, and the level-order output is [5].",
+      "patterns": ["preorder-root-first", "recursive-split"]
+    },
+    {
+      "id": "req-left-chain",
+      "title": "A chain that only goes left",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chain",
+      "derivationTrace": "Requirement: every node may have only a left child, so each split takes the whole remaining range",
+      "inputExample": "{\"preorder\":[4,9,6],\"postorder\":[6,9,4]}",
+      "description": "Each node's left root is the next preorder value, and the left subtree fills the whole rest of its range.",
+      "testCriteria": "The built tree must be a left-leaning chain 4 -> 9 -> 6, and the right child of every node must be empty.",
+      "patterns": ["preorder-root-first", "postorder-boundary"]
+    },
+    {
+      "id": "strat-mixed-split",
+      "title": "The left size comes from the postorder position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the left size is the postorder index of the left root minus the range start, plus one",
+      "inputExample": "{\"preorder\":[10,3,1,6,12],\"postorder\":[1,6,3,12,10]}",
+      "description": "The left subtree of 10 holds three values, so the right subtree is a single leaf. The boundary must come from postorder, not from counting preorder positions alone.",
+      "testCriteria": "The left child of 10 must be 3 with children 1 and 6, and the right child must be 12. Both traversals must reproduce the input.",
+      "patterns": ["postorder-boundary", "recursive-split", "postorder-index-map"]
+    }
+  ]
+}

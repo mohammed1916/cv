@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem541",
+  "number": "541",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reverse each block of k at every 2k step",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tail",
+    "Bounds",
+    "Block"
+  ],
+  "cases": [
+    {
+      "id": "req-tail-shorter",
+      "title": "A tail shorter than the block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tail",
+      "derivationTrace": "Requirement: reverse the first k of every 2k characters",
+      "inputExample": "{\"s\":\"abcde\",\"k\":3}",
+      "description": "The first block reverses; the remaining two characters are shorter than 2k and keep their order.",
+      "testCriteria": "The result is cbade.",
+      "patterns": [
+        "block-reverse",
+        "tail-handling"
+      ]
+    },
+    {
+      "id": "req-k-larger",
+      "title": "k larger than the string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: k can be larger than the string",
+      "inputExample": "{\"s\":\"xyz\",\"k\":5}",
+      "description": "When k exceeds the length, the single block is reversed in full.",
+      "testCriteria": "The result is zyx.",
+      "patterns": [
+        "block-reverse",
+        "tail-handling"
+      ]
+    },
+    {
+      "id": "req-k-one",
+      "title": "k equals one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: k can be 1",
+      "inputExample": "{\"s\":\"hello\",\"k\":1}",
+      "description": "Reversing blocks of one character changes nothing.",
+      "testCriteria": "The result is hello.",
+      "patterns": [
+        "block-reverse"
+      ]
+    },
+    {
+      "id": "strat-partial-block",
+      "title": "A short final block is reversed in full",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tail",
+      "derivationTrace": "Strategy: step i by 2k and reverse [i, min(i+k, n))",
+      "inputExample": "{\"s\":\"abcdefghij\",\"k\":4}",
+      "description": "After the first two blocks, only two characters remain, fewer than k, so all of them reverse.",
+      "testCriteria": "The result is dcbaefghji.",
+      "patterns": [
+        "block-reverse",
+        "tail-handling"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2375",
+  "number": "2375",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack for decreasing runs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Increasing Only",
+    "Decreasing Only",
+    "Alternating",
+    "Stack Pops"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "All increases",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Increasing Only",
+      "derivationTrace": "With no decrease, every position is placed in order, and the stack never holds more than one digit.",
+      "inputExample": "\"IIII\"",
+      "description": "The output should be the identity order, which means each digit is emitted straight away.",
+      "testCriteria": "Pure ascent",
+      "patterns": [
+        "monotonic-stack",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "All decreases",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Decreasing Only",
+      "derivationTrace": "A long run of D pushes every index onto the stack before the final I releases them in reverse order.",
+      "inputExample": "\"DDDD\"",
+      "description": "The trace should show the stack growing and then emptying in one pass.",
+      "testCriteria": "Full reversal",
+      "patterns": [
+        "monotonic-stack",
+        "run-reversal"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Alternating pattern",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Each D run is short, so the stack pops after almost every step and the order interleaves.",
+      "inputExample": "\"IDID\"",
+      "description": "The solver must pop only when the pattern switches to I, not before.",
+      "testCriteria": "Short runs",
+      "patterns": [
+        "monotonic-stack",
+        "run-reversal"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "A decrease run at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stack Pops",
+      "derivationTrace": "The pattern ends while the stack still holds digits, so the final pop must flush the remaining run.",
+      "inputExample": "\"IIDD\"",
+      "description": "The trace should show the closing flush after the last character.",
+      "testCriteria": "End flush",
+      "patterns": [
+        "monotonic-stack",
+        "flush-at-end"
+      ]
+    }
+  ]
+}

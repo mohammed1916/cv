@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem569",
+  "number": "569",
+  "approaches": [
+    { "id": "main", "name": "Window rank and count per company", "isMain": true }
+  ],
+  "tags": ["Partition", "Median", "Duplicates"],
+  "cases": [
+    {
+      "id": "req-tied-salaries",
+      "title": "Equal salaries still need a stable position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: salaries may repeat inside one company, so positions must come from a tiebreak rather than from the value alone",
+      "inputExample": "1,A,100\n2,A,100\n3,A,50\n4,A,300",
+      "description": "Two employees share the same salary. Ordering by salary alone would leave their positions undefined, so the id is used as a second key.",
+      "testCriteria": "Each row gets exactly one position inside its company, and the two tied rows do not both claim the same position.",
+      "patterns": ["stable-rank-tiebreak", "median-two-middle"]
+    },
+    {
+      "id": "req-odd-group",
+      "title": "An odd group has one middle row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Median",
+      "derivationTrace": "Requirement: a company with an odd number of rows has exactly one median row",
+      "inputExample": "5,B,10\n6,B,20\n7,B,30",
+      "description": "Three rows form one company. The median is the middle salary, and no other row should survive the filter.",
+      "testCriteria": "Exactly one row for company B is kept, and it is the row with the middle salary.",
+      "patterns": ["median-bounds", "partition-rank"]
+    },
+    {
+      "id": "strat-per-company-rank",
+      "title": "Ranks restart inside every company",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partition",
+      "derivationTrace": "Strategy: ROW_NUMBER and COUNT run inside each partition, so one company must not shift another company's positions",
+      "inputExample": "1,A,5\n2,B,7\n3,A,9\n4,C,1",
+      "description": "Companies A, B and C have different sizes. A single-row company must still keep its only row, and A's positions must not depend on B's rows.",
+      "testCriteria": "Each company's median is found among its own rows, and single-row companies keep their row.",
+      "patterns": ["partition-by-group", "window-rank"]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem266",
+  "number": "266",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Odd-count set toggle",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty String",
+    "Single Letter",
+    "Too Many Odd",
+    "One Odd Letter"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty text is a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty String",
+      "derivationTrace": "Requirement: an empty arrangement is trivially a palindrome",
+      "inputExample": "\"\"",
+      "description": "No letters means no odd counts, so the answer is true without any toggle.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "base-case",
+        "odd-count-set"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One letter is a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: a single letter has one odd count, which is allowed",
+      "inputExample": "\"a\"",
+      "description": "One letter forms one odd count, and at most one odd count is allowed.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "odd-count-set"
+      ]
+    },
+    {
+      "id": "req-many",
+      "title": "Too many odd letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too Many Odd",
+      "derivationTrace": "Requirement: a palindrome can have at most one letter with an odd count",
+      "inputExample": "\"abcd\"",
+      "description": "Four letters each appear once, so four are odd and no arrangement is a palindrome.",
+      "testCriteria": "The answer is false and the odd set ends with more than one letter.",
+      "patterns": [
+        "odd-count-set",
+        "early-rejection"
+      ]
+    },
+    {
+      "id": "strat-one-odd",
+      "title": "Exactly one odd letter is allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One Odd Letter",
+      "derivationTrace": "Strategy: letters are toggled in and out of the odd set, so pairs cancel and only one odd letter may remain",
+      "inputExample": "\"aabbccd\"",
+      "description": "Every letter but d appears an even number of times, so the set ends with exactly one letter.",
+      "testCriteria": "The answer is true, which requires the toggle to remove pairs as they appear.",
+      "patterns": [
+        "odd-count-set",
+        "toggle-parity"
+      ]
+    }
+  ]
+}

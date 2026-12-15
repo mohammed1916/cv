@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3592",
+  "number": "3592",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan amounts and add a coin when the count is short by one",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Impossible",
+    "Coin",
+    "Match"
+  ],
+  "cases": [
+    {
+      "id": "req-impossible-first",
+      "title": "A target that needs fewer ways than exist",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: ways for amount 1 must be at least zero, and a negative gap means no coin set exists",
+      "inputExample": "{\"numWays\":[0]}",
+      "description": "The amount 1 needs zero ways but the empty set already gives one for amount zero, so the gap is negative.",
+      "testCriteria": "The answer must be an empty list and the trace must stop at the first amount.",
+      "patterns": [
+        "negative-gap-empty"
+      ]
+    },
+    {
+      "id": "req-no-coins-needed",
+      "title": "Every amount already matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: if every target equals the current count, no denomination is required",
+      "inputExample": "{\"numWays\":[0,0,0]}",
+      "description": "Each amount has zero ways and the target is zero, so no coin needs to be added.",
+      "testCriteria": "The trace must show each amount matching and the result must be an empty coin list.",
+      "patterns": [
+        "no-coin-match"
+      ]
+    },
+    {
+      "id": "strat-coin-then-match",
+      "title": "A coin changes later amounts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Coin",
+      "derivationTrace": "Strategy: adding a coin updates every later amount, so later matches depend on that update",
+      "inputExample": "{\"numWays\":[1,1,2,2,3]}",
+      "description": "The first amount adds a coin, and that coin raises the ways for later amounts before they are checked.",
+      "testCriteria": "The visualization must show the ways table updating for each later amount after a coin is added.",
+      "patterns": [
+        "coin-update",
+        "running-table"
+      ]
+    },
+    {
+      "id": "strat-gap-of-two",
+      "title": "A gap of two cannot be closed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Impossible",
+      "derivationTrace": "Strategy: one coin can only add one way, so a gap of two must end the search with an empty list",
+      "inputExample": "{\"numWays\":[0,2]}",
+      "description": "Amount 2 needs two more ways, but adding one coin at amount 2 supplies only one, so no denomination set exists.",
+      "testCriteria": "The trace must stop at amount 2 and return an empty list.",
+      "patterns": [
+        "gap-of-two"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2815",
+  "number": "2815",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Largest digit map with earlier maximum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Digits",
+    "Pairs",
+    "None"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "No two numbers share a largest digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "None",
+      "derivationTrace": "Requirement: pairs may not exist, so the answer must have a sentinel",
+      "inputExample": "[12,35,7]",
+      "description": "Each number has a different largest digit, so no pair can be formed.",
+      "testCriteria": "Solver should return the no-pair sentinel value.",
+      "patterns": [
+        "no-pair",
+        "sentinel"
+      ]
+    },
+    {
+      "id": "req-single-number",
+      "title": "One element cannot make a pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "None",
+      "derivationTrace": "Requirement: the array may hold one element",
+      "inputExample": "[9999]",
+      "description": "A single number has no partner to pair with.",
+      "testCriteria": "Solver should return the sentinel for an array with one element.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-largest-earlier",
+      "title": "The best partner is not the latest one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digits",
+      "derivationTrace": "Strategy: for each largest digit, keep the biggest earlier number, so a later smaller number does not overwrite it",
+      "inputExample": "[51,15,9,19,91]",
+      "description": "Several numbers share the largest digit 5 or 9, so the map must keep the larger earlier value.",
+      "testCriteria": "Solver should pair each number with the largest earlier partner for its digit.",
+      "patterns": [
+        "hash-map",
+        "largest-earlier"
+      ]
+    }
+  ]
+}

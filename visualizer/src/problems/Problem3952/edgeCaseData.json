@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3952",
+  "number": "3952",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-state scan over stay or move-left choices",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tokens",
+    "Empty",
+    "Full",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No tokens at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the token string may be all zeros, so nothing can be covered",
+      "inputExample": "{\"values\":[4,9,2],\"tokens\":\"000\"}",
+      "description": "With no token, the scan must never add a value.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "two-state-scan"
+      ]
+    },
+    {
+      "id": "req-full",
+      "title": "Every index holds a token",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full",
+      "derivationTrace": "Requirement: a full token string makes every choice a stay or move-left decision",
+      "inputExample": "{\"values\":[3,1,6,2],\"tokens\":\"1111\"}",
+      "description": "Each token can stay or shift left, and shifting left can collide with a neighbour's cover.",
+      "testCriteria": "The answer must respect that no index is counted twice.",
+      "patterns": [
+        "two-state-scan",
+        "covered-once"
+      ]
+    },
+    {
+      "id": "str-first",
+      "title": "Token at index zero cannot move left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the open state at index zero has no predecessor, so it must be unreachable",
+      "inputExample": "{\"values\":[7,5],\"tokens\":\"10\"}",
+      "description": "The first token can only stay, so the open state must start at negative infinity.",
+      "testCriteria": "The move-left option must not be used at index zero.",
+      "patterns": [
+        "two-state-scan",
+        "boundary-index"
+      ]
+    }
+  ]
+}

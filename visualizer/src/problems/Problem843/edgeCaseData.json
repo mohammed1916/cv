@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem843",
+  "number": "843",
+  "approaches": [
+    { "id": "main", "name": "Minimise the worst bucket", "isMain": true }
+  ],
+  "tags": ["Secret found", "Budget", "Filtering"],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "One candidate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Secret found",
+      "derivationTrace": "Requirement: the word list can hold one word, which must be the secret",
+      "inputExample": "{\"words\":[\"abc\"],\"secret\":\"abc\",\"allowedGuesses\":1}",
+      "description": "The only candidate is guessed on the first round and matches all letters.",
+      "testCriteria": "The result is found with one guess, and no filtering step is needed.",
+      "patterns": ["boundary-minimum", "minimax-guess"]
+    },
+    {
+      "id": "req-budget-out",
+      "title": "The guess budget runs out",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: the master allows only a fixed number of guesses",
+      "inputExample": "{\"words\":[\"abc\",\"abd\",\"axy\"],\"secret\":\"abd\",\"allowedGuesses\":1}",
+      "description": "The first guess shares two letters with the secret, not three, and no guesses remain.",
+      "testCriteria": "The result is not found. The trace must stop after one guess with candidates still left.",
+      "patterns": ["minimax-guess", "budget-limit"]
+    },
+    {
+      "id": "strat-filter",
+      "title": "Replies narrow the list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Filtering",
+      "derivationTrace": "Strategy: after each reply, keep only the words with the same match count to the guess",
+      "inputExample": "{\"words\":[\"aaa\",\"aab\",\"abb\",\"bbb\"],\"secret\":\"abb\",\"allowedGuesses\":10}",
+      "description": "Several candidates share letters with the first guess, so more than one filter round is needed.",
+      "testCriteria": "Each round's candidate list must shrink to words with the same match count, and the secret must be found.",
+      "patterns": ["minimax-guess", "match-count-filter"]
+    },
+    {
+      "id": "req-short-words",
+      "title": "Single-letter words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Secret found",
+      "derivationTrace": "Requirement: words can be a single letter, so the match count is either 0 or 1",
+      "inputExample": "{\"words\":[\"a\",\"b\",\"c\"],\"secret\":\"c\",\"allowedGuesses\":3}",
+      "description": "Each guess either matches the secret letter or does not, so the list shrinks one word at a time.",
+      "testCriteria": "The secret must be found within three guesses, and each filter keeps only zero-match or one-match words.",
+      "patterns": ["match-count-filter", "boundary-minimum"]
+    }
+  ]
+}

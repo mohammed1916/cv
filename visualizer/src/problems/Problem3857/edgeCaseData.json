@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3857",
+  "number": "3857",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bottom-up split DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Base case",
+    "Balanced split",
+    "Long size"
+  ],
+  "cases": [
+    {
+      "id": "req-base-case-1",
+      "title": "A single unit needs no split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base case",
+      "derivationTrace": "Requirement: n equals one is already the final size, so no operation applies",
+      "inputExample": "{\"n\":1}",
+      "description": "The smallest size is already a single unit, so the table entry for one is the base value.",
+      "testCriteria": "The trace shows the answer taken directly from the base entry without any split loop.",
+      "patterns": [
+        "bottom-up-dp",
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-balanced-split-2",
+      "title": "Two parts of equal size compete with unbalanced parts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Balanced split",
+      "derivationTrace": "Strategy: every split a plus b is tried, and the product charge depends on the split",
+      "inputExample": "{\"n\":6}",
+      "description": "Splitting six into halves and into one and five give different product charges, so the minimum has to be taken over all splits.",
+      "testCriteria": "The trace shows several candidate splits for six and the chosen minimum.",
+      "patterns": [
+        "bottom-up-dp",
+        "split-enumeration"
+      ]
+    },
+    {
+      "id": "str-long-size-3",
+      "title": "A larger size reuses smaller results",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long size",
+      "derivationTrace": "Strategy: each entry reads only smaller entries, so the table fills in one pass",
+      "inputExample": "{\"n\":30}",
+      "description": "At the largest allowed size, the answer depends on many smaller table entries, which shows the reuse across sizes.",
+      "testCriteria": "The trace shows the table filling from small to large sizes and the final entry reading earlier ones.",
+      "patterns": [
+        "bottom-up-dp",
+        "split-enumeration"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem106",
+  "number": "106",
+  "approaches": [
+    { "id": "postorder-root-split", "name": "Recursive split on the postorder root", "isMain": true }
+  ],
+  "tags": ["Single node", "One-sided", "Right before left"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "One value rebuilds one node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: each traversal may hold a single value",
+      "inputExample": "{\"inorder\": [5], \"postorder\": [5]}",
+      "description": "The last postorder value is the only root, and both sides are empty.",
+      "testCriteria": "The result is one node with no children.",
+      "patterns": ["single-node", "empty-slice"]
+    },
+    {
+      "id": "req-right-chain",
+      "title": "Every node has only a right child",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One-sided",
+      "derivationTrace": "Requirement: a right-leaning tree leaves the left inorder slice empty at each step",
+      "inputExample": "{\"inorder\": [1, 2, 3], \"postorder\": [3, 2, 1]}",
+      "description": "The root is the first inorder value, so every call builds only a right subtree.",
+      "testCriteria": "Each node's left child is empty, and the right chain matches both traversals.",
+      "patterns": ["one-sided-tree", "empty-slice"]
+    },
+    {
+      "id": "strat-right-before-left",
+      "title": "Build the right subtree first",
+      "origin": "strategy",
+      "approach": "postorder-root-split",
+      "tag": "Right before left",
+      "derivationTrace": "Strategy: postorder ends with the root, so the right slice must be cut from the end before the left slice is taken",
+      "inputExample": "{\"inorder\": [4, 2, 5, 1, 6, 3], \"postorder\": [4, 5, 2, 6, 3, 1]}",
+      "description": "The root 1 splits six values into three on each side, and both subtrees have their own roots at their ends.",
+      "testCriteria": "The right subtree's postorder slice is taken from the values just before the root, and the left slice is taken from the front.",
+      "patterns": ["postorder-root-split", "split-point"]
+    }
+  ]
+}

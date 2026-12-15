@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem282",
+  "number": "282",
+  "approaches": [
+    { "id": "main", "name": "Backtracking with the last term", "isMain": true }
+  ],
+  "tags": ["Leading zero", "Single digit", "No expression", "Multiplication", "Concatenation", "Overflow"],
+  "cases": [
+    {
+      "id": "req-leading-zero",
+      "title": "A zero cannot start a multi-digit operand",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading zero",
+      "derivationTrace": "Requirement: an operand such as 05 is not allowed, so the digit 0 must stand alone",
+      "inputExample": "[\"105\",5]",
+      "description": "The digits 0 and 5 cannot be joined into 05, so only some splits are legal.",
+      "testCriteria": "Every returned expression must avoid an operand with a leading zero.",
+      "patterns": ["backtracking-expression", "operand-split"]
+    },
+    {
+      "id": "req-single-digit",
+      "title": "One digit that already matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: a one-digit string has exactly one possible expression",
+      "inputExample": "[\"7\",7]",
+      "description": "With no operators possible, the only candidate is the digit itself.",
+      "testCriteria": "The only result must be the digit as a string.",
+      "patterns": ["backtracking-expression"]
+    },
+    {
+      "id": "req-no-expression",
+      "title": "No operator choice reaches the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No expression",
+      "derivationTrace": "Requirement: the answer can be empty, so the solver must report no expressions",
+      "inputExample": "[\"9\",1]",
+      "description": "A single digit can never equal the target here, so the search must end without results.",
+      "testCriteria": "The result must be an empty list.",
+      "patterns": ["backtracking-expression"]
+    },
+    {
+      "id": "str-multiplication-precedence",
+      "title": "Multiplication binds before addition",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiplication",
+      "derivationTrace": "Strategy: the last term is undone and redone when * is chosen, so precedence holds in one pass",
+      "inputExample": "[\"23\",6]",
+      "description": "The split into 2 and 3 with a multiplication reaches the target; the whole number 23 does not.",
+      "testCriteria": "The results must include 2*3 and must not include 23 alone.",
+      "patterns": ["backtracking-expression", "last-term-correction"]
+    },
+    {
+      "id": "req-concatenation",
+      "title": "A digit run used as one operand",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Concatenation",
+      "derivationTrace": "Requirement: adjacent digits can be read as one multi-digit operand",
+      "inputExample": "[\"12\",12]",
+      "description": "The whole string as one number is a valid expression, alongside the operator forms.",
+      "testCriteria": "The results must include the plain number 12.",
+      "patterns": ["backtracking-expression", "operand-split"]
+    },
+    {
+      "id": "req-overflow-operand",
+      "title": "An operand larger than 32 bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overflow",
+      "derivationTrace": "Requirement: num can hold ten digits, so an operand may exceed the 32-bit range",
+      "inputExample": "[\"2147483648\",0]",
+      "description": "The number is just above the signed 32-bit limit, which tests that the running total does not wrap.",
+      "testCriteria": "The solver must keep the full value, so the result must reflect 2147483648 and not a wrapped number.",
+      "patterns": ["backtracking-expression", "overflow-safe-arithmetic"]
+    }
+  ]
+}

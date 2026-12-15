@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem427",
+  "number": "427",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix-sum quadrant split",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "Divide and Conquer",
+    "Prefix Sum",
+    "Quadtree",
+    "Base Case"
+  ],
+  "cases": [
+    {
+      "id": "strat-split-mixed",
+      "title": "Mixed square splits into four quadrants",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divide and Conquer",
+      "derivationTrace": "Strategy: a mixed region is internal and each quadrant is checked separately",
+      "inputExample": "{\"grid\":[[1,1,0,0],[1,1,0,0],[1,0,0,1],[1,0,1,1]]}",
+      "description": "The whole grid contains both values, so the root cannot be a leaf.",
+      "testCriteria": "The root is internal, and each quadrant is classified by its own prefix-sum check.",
+      "patterns": [
+        "quadrant-split"
+      ]
+    },
+    {
+      "id": "strat-uniform",
+      "title": "Uniform square compresses to one leaf",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix Sum",
+      "derivationTrace": "Strategy: prefix sums report that the region is all one value",
+      "inputExample": "{\"grid\":[[0,0],[0,0]]}",
+      "description": "The count of ones over the region is zero, so the region is uniform.",
+      "testCriteria": "The tree is a single leaf with no children.",
+      "patterns": [
+        "uniform-region"
+      ]
+    },
+    {
+      "id": "strat-checker",
+      "title": "Checkerboard reaches single-cell leaves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divide and Conquer",
+      "derivationTrace": "Strategy: recursion continues until each leaf is one cell",
+      "inputExample": "{\"grid\":[[0,1],[1,0]]}",
+      "description": "Every two-by-two quadrant is mixed, so the split continues to the smallest size.",
+      "testCriteria": "Each leaf corresponds to one cell and the tree depth matches the number of levels.",
+      "patterns": [
+        "worst-case-split"
+      ]
+    },
+    {
+      "id": "req-one-cell",
+      "title": "One cell is already a leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base Case",
+      "derivationTrace": "Requirement: a one-cell region needs no split",
+      "inputExample": "{\"grid\":[[1]]}",
+      "description": "The region cannot be divided further, so it becomes a leaf directly.",
+      "testCriteria": "The single leaf holds the cell value and there are no children.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-power-of-two",
+      "title": "Side length is a power of two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divide and Conquer",
+      "derivationTrace": "Requirement: every split produces four equal quadrants",
+      "inputExample": "{\"grid\":[[1,0,0,0],[1,1,0,0],[1,1,1,1],[1,1,1,0]]}",
+      "description": "Power-of-two sides guarantee equal-size quadrants at each level.",
+      "testCriteria": "No ragged quadrant appears; each split halves both dimensions.",
+      "patterns": [
+        "equal-quadrants"
+      ]
+    }
+  ]
+}

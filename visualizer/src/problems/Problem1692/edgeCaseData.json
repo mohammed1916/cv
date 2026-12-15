@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1692",
+  "number": "1692",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stirling table DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single bag",
+    "Each bag used",
+    "Recurrence",
+    "Large n"
+  ],
+  "cases": [
+    {
+      "id": "req-one-bag",
+      "title": "Every candy goes in one bag",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bag",
+      "derivationTrace": "Requirement: every candy goes in one bag",
+      "inputExample": "{\"n\":6,\"k\":1}",
+      "description": "With one bag there is only one way to place all candies.",
+      "testCriteria": "The answer must reflect a single bag and the table must show the one-bag column.",
+      "patterns": [
+        "nonempty-bags"
+      ]
+    },
+    {
+      "id": "req-each-bag-used",
+      "title": "Each candy opens its own bag",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Each bag used",
+      "derivationTrace": "Requirement: each candy opens its own bag",
+      "inputExample": "{\"n\":4,\"k\":4}",
+      "description": "The bags must all be nonempty, so when k equals n every candy must start a new bag.",
+      "testCriteria": "The solver must show that each bag holds one candy, and the answer must match this single arrangement.",
+      "patterns": [
+        "nonempty-bags"
+      ]
+    },
+    {
+      "id": "strategy-recurrence",
+      "title": "A new candy joins or opens a bag",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Recurrence",
+      "derivationTrace": "Strategy: a new candy joins or opens a bag",
+      "inputExample": "{\"n\":5,\"k\":3}",
+      "description": "The table is built from the rule that the last candy either joins an existing bag or opens a new one.",
+      "testCriteria": "The trace must show each table cell built from its two neighbours.",
+      "patterns": [
+        "stirling-recurrence",
+        "table-dp"
+      ]
+    },
+    {
+      "id": "req-single-candy-single-bag",
+      "title": "One candy, one bag",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bag",
+      "derivationTrace": "Requirement: one candy, one bag",
+      "inputExample": "{\"n\":1,\"k\":1}",
+      "description": "The smallest case has one candy in one bag and checks the base row of the table.",
+      "testCriteria": "The visual must show only the base cell and the answer must be one.",
+      "patterns": [
+        "table-dp"
+      ]
+    },
+    {
+      "id": "strategy-largest-table",
+      "title": "Largest table within the cap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large n",
+      "derivationTrace": "Strategy: largest table within the cap",
+      "inputExample": "{\"n\":12,\"k\":5}",
+      "description": "The table covers the largest n allowed, so it tests that every row is filled before the answer is read.",
+      "testCriteria": "The answer must come from the last table cell, and the trace must fill all rows.",
+      "patterns": [
+        "table-dp",
+        "stirling-recurrence"
+      ]
+    }
+  ]
+}

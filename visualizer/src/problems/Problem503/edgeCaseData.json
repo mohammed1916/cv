@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem503",
+  "number": "503",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Doubled walk monotonic stack",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Circular",
+    "Monotonic stack",
+    "Wrap-around",
+    "Decreasing run"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Circular",
+      "derivationTrace": "Requirement: a one-element circular array has no other element to find",
+      "inputExample": "[5]",
+      "description": "The walk sees only the element itself, which is not greater.",
+      "testCriteria": "The answer is minus one.",
+      "patterns": [
+        "circular-walk",
+        "default-minus-one"
+      ]
+    },
+    {
+      "id": "str-wrap-answer",
+      "title": "Answer found after wrapping",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap-around",
+      "derivationTrace": "Strategy: the doubled walk lets the second pass resolve elements that need the start of the array",
+      "inputExample": "[1,2,1]",
+      "description": "The last one needs the two at index one, which is reachable only by wrapping past the end.",
+      "testCriteria": "The answers are two, minus one, and two, so the second pass must resolve the final element.",
+      "patterns": [
+        "circular-walk",
+        "monotonic-stack",
+        "second-pass"
+      ]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Circular",
+      "derivationTrace": "Requirement: equal values are not greater than each other",
+      "inputExample": "[3,3,3]",
+      "description": "Repeated values never satisfy strictly greater, so the stack never pops with a hit.",
+      "testCriteria": "Every answer is minus one.",
+      "patterns": [
+        "circular-walk",
+        "strict-greater"
+      ]
+    },
+    {
+      "id": "req-decreasing",
+      "title": "Strictly decreasing values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Decreasing run",
+      "derivationTrace": "Requirement: the largest value has no greater value anywhere in the circle",
+      "inputExample": "[3,2,1]",
+      "description": "The first value is the maximum, and the others find it after wrapping.",
+      "testCriteria": "The answers are minus one, three, and three.",
+      "patterns": [
+        "circular-walk",
+        "wrap-around"
+      ]
+    }
+  ]
+}

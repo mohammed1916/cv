@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4059",
+  "number": "4059",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy highest unbroken bits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Greedy",
+    "Bits",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "All zeros have no bit to keep",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bits",
+      "derivationTrace": "Requirement: with every value zero, no bit is ever set so every run is empty",
+      "inputExample": "{\"nums\":[0,0,0]}",
+      "description": "Nothing can be kept alive; the visual should show empty runs for every bit.",
+      "testCriteria": "Answer is the all-zero arrangement.",
+      "patterns": [
+        "greedy-choice",
+        "bit-runs"
+      ]
+    },
+    {
+      "id": "str-keep-bits",
+      "title": "Pick the value that keeps the most unbroken bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy",
+      "derivationTrace": "Strategy: at each position choose the value that preserves the largest set of bits still unbroken",
+      "inputExample": "{\"nums\":[7,3,5,1]}",
+      "description": "Several values share the remaining bits; the chosen one should delay the next break the longest.",
+      "testCriteria": "Visual shows the candidate chosen at each position and the bits it keeps.",
+      "patterns": [
+        "greedy-choice",
+        "bit-runs"
+      ]
+    },
+    {
+      "id": "req-powers-of-two",
+      "title": "Single bit values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bits",
+      "derivationTrace": "Requirement: powers of two each carry one bit, so the runs are easy to read",
+      "inputExample": "{\"nums\":[1,2,4,8]}",
+      "description": "Each value owns one distinct bit; the runs should stay separate.",
+      "testCriteria": "Answer shows one bit per position with no shared runs.",
+      "patterns": [
+        "bit-runs",
+        "edge-single-bit"
+      ]
+    },
+    {
+      "id": "req-duplicate-ties",
+      "title": "Equal values tie for the greedy choice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: duplicate values compete for the same position, so the tie rule must not change the bit counts",
+      "inputExample": "{\"nums\":[6,6,2,2]}",
+      "description": "Duplicates offer identical bit sets; the choice should be consistent regardless of which copy is taken.",
+      "testCriteria": "Answer does not depend on which equal copy is placed first.",
+      "patterns": [
+        "greedy-choice",
+        "tie-breaking"
+      ]
+    }
+  ]
+}

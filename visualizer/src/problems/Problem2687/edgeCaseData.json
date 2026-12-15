@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2687",
+  "number": "2687",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "SQL: latest end time per bike, newest first",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Aggregate",
+    "Ties",
+    "Input"
+  ],
+  "cases": [
+    {
+      "id": "strat-max",
+      "title": "Bike with several rides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Aggregate",
+      "derivationTrace": "Strategy: MAX over end_time per bike, not the last inserted row",
+      "inputExample": "{\"Bikes\":[{\"ride_id\":1,\"bike_number\":\"B1\",\"start_time\":\"2026-01-01 08:00:00\",\"end_time\":\"2026-01-01 09:00:00\"},{\"ride_id\":2,\"bike_number\":\"B1\",\"start_time\":\"2026-01-03 10:00:00\",\"end_time\":\"2026-01-03 10:30:00\"},{\"ride_id\":3,\"bike_number\":\"B1\",\"start_time\":\"2026-01-02 07:00:00\",\"end_time\":\"2026-01-02 07:45:00\"}]}",
+      "description": "The rides are out of time order in the table, so the latest end must come from the aggregate and not from position.",
+      "testCriteria": "The visualization shows the maximum end time chosen from several rides.",
+      "patterns": [
+        "group-max",
+        "unordered-input"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Two bikes with the same last time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal last times still need a stable order in the result",
+      "inputExample": "{\"Bikes\":[{\"ride_id\":4,\"bike_number\":\"B2\",\"start_time\":\"2026-02-01 09:00:00\",\"end_time\":\"2026-02-01 10:00:00\"},{\"ride_id\":5,\"bike_number\":\"B3\",\"start_time\":\"2026-02-01 09:30:00\",\"end_time\":\"2026-02-01 10:00:00\"}]}",
+      "description": "The newest-first ordering must handle two bikes that share a last time.",
+      "testCriteria": "The visualization shows both bikes at the same time and a deterministic order.",
+      "patterns": [
+        "group-max",
+        "tie-order"
+      ]
+    },
+    {
+      "id": "req-bad-range",
+      "title": "A ride that ends before it starts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Input",
+      "derivationTrace": "Requirement: end_time must not be earlier than start_time",
+      "inputExample": "{\"Bikes\":[{\"ride_id\":6,\"bike_number\":\"B4\",\"start_time\":\"2026-03-01 12:00:00\",\"end_time\":\"2026-03-01 11:00:00\"}]}",
+      "description": "This input breaks the stated rule, so the check should reject it before any aggregation.",
+      "testCriteria": "The visualization shows the validation error and no result rows.",
+      "patterns": [
+        "input-validation",
+        "group-max"
+      ]
+    }
+  ]
+}

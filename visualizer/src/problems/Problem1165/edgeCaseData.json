@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1165",
+  "number": "1165",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk the finger along the key positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeated letter",
+    "Key order",
+    "Single letter word"
+  ],
+  "cases": [
+    {
+      "id": "req-repeat",
+      "title": "Repeated letter costs nothing extra",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated letter",
+      "derivationTrace": "Requirement: typing the same key again moves the finger zero distance",
+      "inputExample": "{\"keyboard\":\"zyxwvutsrqponmlkjihgfedcba\",\"word\":\"aaa\"}",
+      "description": "Every letter sits on the same key, so the finger never moves after the first.",
+      "testCriteria": "The total must be the distance from the start to that key, with no extra movement.",
+      "patterns": [
+        "position-map",
+        "distance-walk"
+      ]
+    },
+    {
+      "id": "str-key-order",
+      "title": "Keys arranged in reverse order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Key order",
+      "derivationTrace": "Strategy: the position map is built from the keyboard string, so a reversed keyboard changes every distance",
+      "inputExample": "{\"keyboard\":\"zyxwvutsrqponmlkjihgfedcba\",\"word\":\"za\"}",
+      "description": "The first letter is at position zero and the second is at position twenty-five.",
+      "testCriteria": "The total must be twenty-five, which tests that the map uses the given key order.",
+      "patterns": [
+        "position-map",
+        "distance-walk"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "Word of one letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter word",
+      "derivationTrace": "Requirement: a one-letter word costs the distance from the starting position to that letter",
+      "inputExample": "{\"keyboard\":\"abcdefghijklmnopqrstuvwxyz\",\"word\":\"d\"}",
+      "description": "The finger starts on a, and d is three keys away.",
+      "testCriteria": "The total must be three.",
+      "patterns": [
+        "position-map",
+        "edge-length"
+      ]
+    }
+  ]
+}

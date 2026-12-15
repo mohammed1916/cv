@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem903",
+  "number": "903",
+  "approaches": [
+    { "id": "main", "name": "Interval DP with prefix sums", "isMain": true }
+  ],
+  "tags": ["Uniform", "Mixed", "Length"],
+  "cases": [
+    {
+      "id": "req-all-increase",
+      "title": "All increases allow one arrangement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform",
+      "derivationTrace": "Requirement: every character is I, so the only valid order is strictly ascending",
+      "inputExample": "\"IIII\"",
+      "description": "Each step must go up, which leaves exactly one permutation of five values.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": ["interval-dp", "uniform-pattern"]
+    },
+    {
+      "id": "req-all-decrease",
+      "title": "All decreases allow one arrangement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform",
+      "derivationTrace": "Requirement: every character is D, so the only valid order is strictly descending",
+      "inputExample": "\"DDDD\"",
+      "description": "Each step must go down, which again leaves exactly one permutation.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": ["interval-dp", "uniform-pattern"]
+    },
+    {
+      "id": "strat-mixed-prefix",
+      "title": "A mixed pattern counts valid rank transitions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: dp over the last value's rank, where a D step sums the lower ranks and an I step sums the higher ranks using prefix sums",
+      "inputExample": "\"IDDI\"",
+      "description": "Mixed letters force different transition ranges. An I step restricts the next value to larger ranks and a D step to smaller ones, so the prefix sums must cover both kinds of transition.",
+      "testCriteria": "The answer must equal the dp total computed by algorithm.js for the same string.",
+      "patterns": ["interval-dp", "prefix-sum-transition"]
+    },
+    {
+      "id": "req-single-step",
+      "title": "One character gives two arrangements",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the string may have length one, which means two values and one relation",
+      "inputExample": "\"D\"",
+      "description": "With two values, the single D relation allows only the descending order.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": ["interval-dp", "base-case"]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2467",
+  "number": "2467",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Record Bob times, then DFS for Alice best leaf",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leaf start",
+    "Star",
+    "Negative amounts"
+  ],
+  "cases": [
+    {
+      "id": "req-bob-leaf",
+      "title": "Bob starts at a leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaf start",
+      "derivationTrace": "Requirement: Bob may start at a leaf, so his path is short",
+      "inputExample": "{\"edges\":[[0,1],[1,2],[1,3],[3,4]],\"bob\":4,\"amount\":[-2,4,4,-4,2]}",
+      "description": "Bob reaches only a few nodes, so most of the tree is decided by Alice alone.",
+      "testCriteria": "The solver should compute Bob times along the short path.",
+      "patterns": [
+        "tree-dfs",
+        "two-walkers"
+      ]
+    },
+    {
+      "id": "req-star-tree",
+      "title": "Star tree with one shared hub",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Star",
+      "derivationTrace": "Requirement: every path goes through the root, so the best leaf is compared across branches",
+      "inputExample": "{\"edges\":[[0,1],[0,2],[0,3]],\"bob\":2,\"amount\":[-6,8,-6,4]}",
+      "description": "Alice has three leaves to compare; Bob passes through only one branch.",
+      "testCriteria": "The solver should choose the most profitable leaf.",
+      "patterns": [
+        "tree-dfs",
+        "best-leaf"
+      ]
+    },
+    {
+      "id": "strat-negative-amounts",
+      "title": "Negative gates reduce profit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative amounts",
+      "derivationTrace": "Strategy: when both walkers reach a node, half the gate amount is shared; negative values must still be compared",
+      "inputExample": "{\"edges\":[[0,1]],\"bob\":1,\"amount\":[-6,-8]}",
+      "description": "A two-node tree where every gate costs money; the test checks the solver picks the less costly leaf.",
+      "testCriteria": "The answer must reflect the shared-node rule with negative values.",
+      "patterns": [
+        "tree-dfs",
+        "two-walkers"
+      ]
+    }
+  ]
+}

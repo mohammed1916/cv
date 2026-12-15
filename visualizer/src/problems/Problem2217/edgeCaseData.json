@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2217",
+  "number": "2217",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mirror the first half",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length One",
+    "Even Length",
+    "Overflow"
+  ],
+  "cases": [
+    {
+      "id": "req-length-one",
+      "title": "One-digit palindromes exclude zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length One",
+      "derivationTrace": "Requirement: a one-digit palindrome cannot have a leading zero, so zero is not a valid first digit",
+      "inputExample": "{\"queries\":[1,9,10],\"intLength\":1}",
+      "description": "The first half for length one starts at one, so the tenth query has no palindrome.",
+      "testCriteria": "The visual shows the first nine palindromes and reports no answer for the tenth query.",
+      "patterns": [
+        "half-digits",
+        "no-leading-zero"
+      ]
+    },
+    {
+      "id": "strat-even",
+      "title": "Even length mirrors the whole half",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even Length",
+      "derivationTrace": "Strategy: for even length the mirror copies the entire first half with no middle digit",
+      "inputExample": "{\"queries\":[1,2],\"intLength\":4}",
+      "description": "The middle is a pair of digits, so the mirror must reverse the full half.",
+      "testCriteria": "The visual shows the mirrored second half reversed in full.",
+      "patterns": [
+        "mirror-half",
+        "palindrome-construct"
+      ]
+    },
+    {
+      "id": "strat-overflow",
+      "title": "The half overflows its digit width",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overflow",
+      "derivationTrace": "Strategy: if the first half needs more digits than its width, no palindrome of that index exists",
+      "inputExample": "{\"queries\":[1000],\"intLength\":2}",
+      "description": "Length two has only nine palindromes, so a large query falls outside the range.",
+      "testCriteria": "The visual shows the first half overflowing and reports no palindrome.",
+      "patterns": [
+        "half-digits",
+        "overflow-check"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "Long fixed length stays exact",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Even Length",
+      "derivationTrace": "Requirement: a six-digit palindrome must still be built exactly from its first half",
+      "inputExample": "{\"queries\":[1,500],\"intLength\":6}",
+      "description": "The construction should stay exact for longer lengths.",
+      "testCriteria": "The visual builds each palindrome from its half and shows the mirrored digits.",
+      "patterns": [
+        "mirror-half",
+        "palindrome-construct"
+      ]
+    }
+  ]
+}

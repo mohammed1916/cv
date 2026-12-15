@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3900",
+  "number": "3900",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix balance window after one swap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All Zeros",
+    "Single Character",
+    "Alternating",
+    "Swap Extension"
+  ],
+  "cases": [
+    {
+      "id": "req-zeros",
+      "title": "No ones to swap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Zeros",
+      "derivationTrace": "Requirement: with no ones there is no balanced substring to build",
+      "inputExample": "{\"s\":\"0000\"}",
+      "description": "A string of only zeros cannot contain equal counts of both values.",
+      "testCriteria": "The answer must be zero, and the trace must show no balanced window.",
+      "patterns": [
+        "prefix-balance",
+        "no-candidate"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One character string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Character",
+      "derivationTrace": "Requirement: a single character can never be balanced",
+      "inputExample": "{\"s\":\"1\"}",
+      "description": "Length one leaves no room for equal counts.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "prefix-balance",
+        "no-candidate"
+      ]
+    },
+    {
+      "id": "strat-swap",
+      "title": "A swap that extends a window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Swap Extension",
+      "derivationTrace": "Strategy: one swap can move a one into a zero block, so the window test must allow one exchange",
+      "inputExample": "{\"s\":\"1100010\"}",
+      "description": "A block with an extra one on the outside becomes balanced after exchanging it with a zero.",
+      "testCriteria": "The trace must show where the single swap is accounted for and that the chosen window is longest.",
+      "patterns": [
+        "prefix-balance",
+        "one-swap"
+      ]
+    },
+    {
+      "id": "req-alternating",
+      "title": "Alternating string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Alternating",
+      "derivationTrace": "Requirement: alternating bits already give many balanced windows without any swap",
+      "inputExample": "{\"s\":\"0101010\"}",
+      "description": "Every even-length window is balanced.",
+      "testCriteria": "The longest balanced window must be the full even-length prefix shown in the trace.",
+      "patterns": [
+        "prefix-balance",
+        "alternating"
+      ]
+    }
+  ]
+}

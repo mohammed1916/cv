@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem798",
+  "number": "798",
+  "approaches": [
+    { "id": "main", "name": "Difference array over rotations", "isMain": true }
+  ],
+  "tags": ["Length 1", "Ties", "Wrap"],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "A one-element array has only one rotation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length 1",
+      "derivationTrace": "Requirement: the array may have length one, so the cyclic range arithmetic must work when n is one",
+      "inputExample": "[0]",
+      "description": "The only rotation is the identity, and the single element scores on it.",
+      "testCriteria": "The solver must return rotation zero without an index out of range.",
+      "patterns": ["single-element", "cyclic-range"]
+    },
+    {
+      "id": "req-tie-smallest-k",
+      "title": "Tied rotations resolve to the smallest index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when several rotations tie for the best score, the smallest rotation index is returned",
+      "inputExample": "[0,0]",
+      "description": "Every rotation gives the same score, so the tie-break rule alone decides the answer.",
+      "testCriteria": "The solver must return rotation zero, the smallest index among the tied rotations.",
+      "patterns": ["smallest-index-tie"]
+    },
+    {
+      "id": "req-wrapping-range",
+      "title": "A range of rotations wraps past the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap",
+      "derivationTrace": "Requirement: rotations are cyclic, so a range that starts near the end must continue from index zero",
+      "inputExample": "[2,4,3,1,0]",
+      "description": "Several elements score on ranges that run past the last rotation and continue at the beginning.",
+      "testCriteria": "The solver must split each wrapping range into two parts and keep every score consistent.",
+      "patterns": ["wrapping-range", "cyclic-range"]
+    },
+    {
+      "id": "strategy-zero-full-range",
+      "title": "A zero value scores for every rotation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: an element with value zero is never displaced, so its range covers the whole cycle",
+      "inputExample": "[0,3,1,2]",
+      "description": "The zero adds one point to every rotation, which shifts all scores equally and tests the difference sweep.",
+      "testCriteria": "The solver must add the full-length range correctly, so the zero does not change which rotation wins.",
+      "patterns": ["difference-sweep", "full-range"]
+    }
+  ]
+}

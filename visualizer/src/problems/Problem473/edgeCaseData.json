@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem473",
+  "number": "473",
+  "approaches": [
+    { "id": "main", "name": "Longest-first backtracking", "isMain": true }
+  ],
+  "tags": ["Total", "Bounds", "Pruning", "Empty side"],
+  "cases": [
+    {
+      "id": "req-total",
+      "title": "A total that does not split into four equal sides",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Total",
+      "derivationTrace": "Requirement: four equal sides need the total length to divide by four",
+      "inputExample": "[1,2,3,4,5]",
+      "description": "The sticks sum to 15, which leaves no whole side length, so no square can form.",
+      "testCriteria": "The answer is false, decided before any placement is tried.",
+      "patterns": ["early-reject", "divisibility-check"]
+    },
+    {
+      "id": "req-long-stick",
+      "title": "One stick longer than a side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: every stick must fit on one side, so no stick may exceed total divided by four",
+      "inputExample": "[10,2,2,2,2,2]",
+      "description": "The total is 20, so each side is 5, but the stick of length 10 cannot sit on any one side.",
+      "testCriteria": "The answer is false, because the longest stick is rejected before backtracking.",
+      "patterns": ["early-reject", "greedy-choice"]
+    },
+    {
+      "id": "strat-empty-side",
+      "title": "Skipping equivalent empty sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty side",
+      "derivationTrace": "Strategy: two empty sides look the same, so a failed placement onto one empty side means every other empty side fails too",
+      "inputExample": "[3,3,3,3,4,4]",
+      "description": "The total is 20, so each side needs length 5. The 4-sticks cannot pair with 3s to make 5, so a dead end repeats on every empty side.",
+      "testCriteria": "The answer is false, and the search does not retry the identical empty side.",
+      "patterns": ["backtracking", "symmetry-pruning"]
+    },
+    {
+      "id": "strat-exact",
+      "title": "Exact fill with mixed lengths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pruning",
+      "derivationTrace": "Strategy: placing the longest first must still reach a fill with every side equal to the target",
+      "inputExample": "[1,1,2,2,2]",
+      "description": "The total is 8, so each side is 2. The solver must find a placement where the two 1s share one side.",
+      "testCriteria": "The answer is true, with the two 1s on the same side and each side equal to 2.",
+      "patterns": ["backtracking", "bucket-fill"]
+    }
+  ]
+}

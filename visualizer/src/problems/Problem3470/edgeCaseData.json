@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3470",
+  "number": "3470",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Parity-block counting with rank walk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest",
+    "Parity",
+    "Blocks",
+    "Impossible rank"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Single element is the only permutation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: n of 1 is allowed and has exactly one permutation",
+      "inputExample": "{\"n\":1,\"k\":1}",
+      "description": "The smallest legal size and rank.",
+      "testCriteria": "The output must be the single permutation with one element.",
+      "patterns": [
+        "base-case",
+        "rank-walk"
+      ]
+    },
+    {
+      "id": "str-two",
+      "title": "Two values must have opposite parity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: the block counter must reject same-parity neighbours",
+      "inputExample": "{\"n\":2,\"k\":2}",
+      "description": "Both orders alternate parity, so the second rank is the reversed order.",
+      "testCriteria": "The solver must count both arrangements and return the second in lexicographic order.",
+      "patterns": [
+        "parity-filter",
+        "rank-walk"
+      ]
+    },
+    {
+      "id": "req-n3-max",
+      "title": "Largest valid rank for three values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocks",
+      "derivationTrace": "Requirement: k may not exceed the count of alternating permutations, so the top rank is a boundary",
+      "inputExample": "{\"n\":3,\"k\":2}",
+      "description": "Only two alternating arrangements exist for three values, so this is the last valid rank.",
+      "testCriteria": "The walk must end on the last block without running past the count.",
+      "patterns": [
+        "block-count",
+        "boundary-rank"
+      ]
+    },
+    {
+      "id": "req-mid",
+      "title": "Middle rank skips whole blocks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocks",
+      "derivationTrace": "Requirement: rank must be found by subtracting block sizes from left to right",
+      "inputExample": "{\"n\":5,\"k\":7}",
+      "description": "A rank in the middle requires skipping several candidate blocks before choosing a value.",
+      "testCriteria": "Each skipped candidate must subtract its completion count, and the chosen value must match that rank.",
+      "patterns": [
+        "block-count",
+        "rank-walk"
+      ]
+    },
+    {
+      "id": "str-invalid",
+      "title": "Rank beyond the count is rejected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Impossible rank",
+      "derivationTrace": "Strategy: parseInput compares k against the total count, so an oversized k is an input error",
+      "inputExample": "{\"n\":3,\"k\":3}",
+      "description": "The solver should refuse a rank that does not exist rather than return a partial answer.",
+      "testCriteria": "The error text must name the valid range for n.",
+      "patterns": [
+        "input-validation"
+      ]
+    }
+  ]
+}

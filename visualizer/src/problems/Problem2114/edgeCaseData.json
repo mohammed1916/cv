@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2114",
+  "number": "2114",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count spaces per sentence",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single word",
+    "Max in middle",
+    "Ties",
+    "Count spaces"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One word sentence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: a sentence with no spaces has one word, not zero",
+      "inputExample": "[\"solo\"]",
+      "description": "A sentence with no spaces has one word, not zero.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "count-separators"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Largest sentence not at the ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Max in middle",
+      "derivationTrace": "Requirement: the best sentence is in the middle, so the running best must be updated, not only checked at the start",
+      "inputExample": "[\"red blue\",\"green teal cyan\",\"gold\"]",
+      "description": "The best sentence is in the middle, so the running best must be updated, not only checked at the start.",
+      "testCriteria": "The answer must be three words from the middle sentence.",
+      "patterns": [
+        "running-max"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Two sentences with the same count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when two sentences tie, the value is the same, so no tie-breaking should change the answer",
+      "inputExample": "[\"a b\",\"c d\"]",
+      "description": "When two sentences tie, the value is the same, so no tie-breaking should change the answer.",
+      "testCriteria": "The answer must be two.",
+      "patterns": [
+        "running-max"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Four words in one sentence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Count spaces",
+      "derivationTrace": "Strategy: the main approach keep the largest word count",
+      "inputExample": "[\"quick brown fox jumps\"]",
+      "description": "The main approach counts separators and adds one, which must match the word count directly.",
+      "testCriteria": "The trace must show space-based counting for each sentence.",
+      "patterns": [
+        "count-separators"
+      ]
+    }
+  ]
+}

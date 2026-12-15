@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem735",
+  "number": "735",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack of moving asteroids",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal sizes",
+    "Only left-movers",
+    "Chain of collisions",
+    "Right-movers"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Equal sizes explode together",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal sizes",
+      "derivationTrace": "Requirement: when two asteroids of equal size meet, both are destroyed",
+      "inputExample": "{\"asteroids\":[5,-5]}",
+      "description": "Original case: a right-mover and a left-mover of the same size.",
+      "testCriteria": "The survivors must be empty.",
+      "patterns": [
+        "stack-simulation",
+        "collision-rule"
+      ]
+    },
+    {
+      "id": "req-left-only",
+      "title": "Left-movers never meet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Only left-movers",
+      "derivationTrace": "Requirement: asteroids moving the same way do not collide",
+      "inputExample": "{\"asteroids\":[-2,-3,-1]}",
+      "description": "Original case: every asteroid moves left, so nothing is waiting on the stack.",
+      "testCriteria": "All three asteroids must survive in their original order.",
+      "patterns": [
+        "stack-simulation",
+        "same-direction"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "One left-mover meets several right-movers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain of collisions",
+      "derivationTrace": "Strategy: the left-mover keeps popping the stack while it survives, and stops when it meets a larger right-mover",
+      "inputExample": "{\"asteroids\":[10,2,-5]}",
+      "description": "Original case: a left-mover first destroys a smaller right-mover, then is destroyed by a bigger one.",
+      "testCriteria": "The trace must show the stack top being popped, then the left-mover explode, and the bigger right-mover survive.",
+      "patterns": [
+        "stack-simulation",
+        "top-of-stack"
+      ]
+    },
+    {
+      "id": "req-right-only",
+      "title": "Right-movers all survive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Right-movers",
+      "derivationTrace": "Requirement: right-movers never meet each other",
+      "inputExample": "{\"asteroids\":[1,4,2]}",
+      "description": "Original case: only right-movers, so each is pushed without any collision.",
+      "testCriteria": "Every asteroid must survive and the stack must hold all three in order.",
+      "patterns": [
+        "stack-simulation",
+        "no-collision"
+      ]
+    }
+  ]
+}

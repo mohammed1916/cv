@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3289",
+  "number": "3289",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Seen set during one scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Bounds",
+    "Sorting"
+  ],
+  "cases": [
+    {
+      "id": "req-both-ends",
+      "title": "Duplicates at both extremes of the value range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Values run from 0 to n-1, so the smallest and largest values are both legal duplicates",
+      "inputExample": "{\"nums\":[0,0,1,2,3,3]}",
+      "description": "Both duplicated values sit at the edges of the allowed range, so an approach that assumes duplicates sit near the middle would miss them.",
+      "testCriteria": "The answer lists the two edge values in ascending order.",
+      "patterns": [
+        "bounded-value-range",
+        "seen-set"
+      ]
+    },
+    {
+      "id": "req-tiny",
+      "title": "Smallest legal size with every value duplicated",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "With four entries, n is 2 and both values appear twice",
+      "inputExample": "{\"nums\":[1,0,0,1]}",
+      "description": "Each value appears twice and no single-occurrence value exists, which tests the lower length limit.",
+      "testCriteria": "The solver returns both values sorted, not in the order they first repeat.",
+      "patterns": [
+        "bounded-value-range",
+        "seen-set"
+      ]
+    },
+    {
+      "id": "strat-late-repeat",
+      "title": "Repeat found after a long run of new values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "The seen set must remember early values until a repeat arrives much later",
+      "inputExample": "{\"nums\":[7,3,5,0,6,1,3,7,2,4]}",
+      "description": "Two repeats are separated by distinct values, so the set has to keep every earlier value.",
+      "testCriteria": "Both repeated values are reported once each, and no unique value is included.",
+      "patterns": [
+        "seen-set",
+        "sorted-output"
+      ]
+    }
+  ]
+}

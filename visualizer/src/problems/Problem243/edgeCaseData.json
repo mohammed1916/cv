@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem243",
+  "number": "243",
+  "approaches": [
+    { "id": "latest-index", "name": "Track the latest index of each word", "isMain": true },
+    { "id": "all-pairs", "name": "Compare every pair of positions", "isMain": false }
+  ],
+  "tags": ["Adjacent Pair", "Repeated Word", "Order Reversed", "Far Apart"],
+  "cases": [
+    {
+      "id": "req-distinct-query",
+      "title": "The query words must be different",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Word",
+      "derivationTrace": "Requirement: word1 and word2 are different words, so the latest index of each refers to a different word",
+      "inputExample": "{\"words\": [\"cat\", \"dog\", \"cat\"], \"word1\": \"cat\", \"word2\": \"dog\"}",
+      "description": "The word cat appears twice, but each query word is a single word. The gap is measured from the nearest dog to a cat.",
+      "testCriteria": "The solver returns the gap between the dog and the nearer cat.",
+      "patterns": ["latest-index-scan"]
+    },
+    {
+      "id": "strat-order-reversed",
+      "title": "The second query word comes first",
+      "origin": "strategy",
+      "approach": "latest-index",
+      "tag": "Order Reversed",
+      "derivationTrace": "Strategy: the gap is symmetric, so it must not depend on which query word appears first",
+      "inputExample": "{\"words\": [\"a\", \"b\", \"c\", \"b\", \"a\"], \"word1\": \"b\", \"word2\": \"a\"}",
+      "description": "The word a appears first, while b is the query word listed first. The measured gap must be the same either way.",
+      "testCriteria": "The solver returns the smallest gap between an occurrence of b and an occurrence of a.",
+      "patterns": ["latest-index-scan"]
+    },
+    {
+      "id": "strat-adjacent-pair",
+      "title": "The two words are neighbours",
+      "origin": "strategy",
+      "approach": "latest-index",
+      "tag": "Adjacent Pair",
+      "derivationTrace": "Strategy: a gap of one must be found when the first pair of words sits side by side",
+      "inputExample": "{\"words\": [\"x\", \"y\", \"z\"], \"word1\": \"x\", \"word2\": \"y\"}",
+      "description": "The two words are next to each other, so the smallest possible gap is measured.",
+      "testCriteria": "The solver returns 1.",
+      "patterns": ["latest-index-scan"]
+    },
+    {
+      "id": "strat-far-apart",
+      "title": "A nearer occurrence hides a farther one",
+      "origin": "strategy",
+      "approach": "latest-index",
+      "tag": "Far Apart",
+      "derivationTrace": "Strategy: the best gap must come from the nearest pair, not from the first or last pair seen",
+      "inputExample": "{\"words\": [\"red\", \"blue\", \"blue\", \"blue\", \"red\"], \"word1\": \"red\", \"word2\": \"blue\"}",
+      "description": "The word red appears at both ends with blue between them. Only the closest pair matters.",
+      "testCriteria": "The solver returns 1, from the closest red and blue pair.",
+      "patterns": ["latest-index-scan"]
+    },
+    {
+      "id": "strat-pairs-alt",
+      "title": "All pairs agree on repeated words",
+      "origin": "strategy",
+      "approach": "all-pairs",
+      "tag": "Repeated Word",
+      "derivationTrace": "Strategy: the exhaustive comparison is the reference for words that alternate",
+      "inputExample": "{\"words\": [\"m\", \"n\", \"m\", \"n\"], \"word1\": \"m\", \"word2\": \"n\"}",
+      "description": "Each word appears twice in an alternating pattern, which tests whether repeated positions are compared correctly.",
+      "testCriteria": "The all-pairs approach returns the same gap as the latest-index approach.",
+      "patterns": ["all-pairs-compare"]
+    }
+  ]
+}

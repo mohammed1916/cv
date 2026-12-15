@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3975",
+  "number": "3975",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Merge busy intervals then trim the free window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Touching",
+    "Contained",
+    "Outside window",
+    "Empty result"
+  ],
+  "cases": [
+    {
+      "id": "req-touching",
+      "title": "Touching busy intervals",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching",
+      "derivationTrace": "Requirement: intervals that touch at a boundary are one block",
+      "inputExample": "{\"occupiedIntervals\":[[2,3],[4,5]],\"freeStart\":1,\"freeEnd\":10}",
+      "description": "The busy blocks join into one, so the free parts are on either side.",
+      "testCriteria": "Solver must merge touching intervals before trimming.",
+      "patterns": [
+        "interval-merge",
+        "window-trim"
+      ]
+    },
+    {
+      "id": "req-contained",
+      "title": "Busy block covers the window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Contained",
+      "derivationTrace": "Requirement: a busy interval can contain the whole free window",
+      "inputExample": "{\"occupiedIntervals\":[[1,16]],\"freeStart\":3,\"freeEnd\":5}",
+      "description": "The window is cut out of a single block, leaving pieces on both sides.",
+      "testCriteria": "Solver must return both leftover pieces.",
+      "patterns": [
+        "window-trim"
+      ]
+    },
+    {
+      "id": "main-outside",
+      "title": "Busy block outside the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Outside window",
+      "derivationTrace": "Strategy: a merged block that misses the window is kept whole",
+      "inputExample": "{\"occupiedIntervals\":[[8,9]],\"freeStart\":1,\"freeEnd\":4}",
+      "description": "The block does not overlap the window, so it is returned unchanged.",
+      "testCriteria": "Check the output matches the block.",
+      "patterns": [
+        "interval-merge",
+        "window-trim"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Window fully busy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty result",
+      "derivationTrace": "Requirement: the answer can be empty",
+      "inputExample": "{\"occupiedIntervals\":[[1,16]],\"freeStart\":1,\"freeEnd\":16}",
+      "description": "The block covers the entire window, so nothing is left.",
+      "testCriteria": "Solver must return an empty list.",
+      "patterns": [
+        "window-trim",
+        "empty-result"
+      ]
+    }
+  ]
+}

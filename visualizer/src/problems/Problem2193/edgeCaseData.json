@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2193",
+  "number": "2193",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy pairing from the outside in",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already palindrome",
+    "Single pair mismatch",
+    "Unpaired letter",
+    "Single letter"
+  ],
+  "cases": [
+    {
+      "id": "req-palindrome",
+      "title": "Already a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already palindrome",
+      "derivationTrace": "Requirement: a string that reads the same both ways needs no swaps",
+      "inputExample": "\"mnmnm\"",
+      "description": "The string already reads the same forwards and backwards.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "two-pointers",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-unpaired",
+      "title": "A letter with no partner goes to the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unpaired letter",
+      "derivationTrace": "Strategy: when no matching letter exists for the outer letter, the else branch charges the cost of reaching the middle",
+      "inputExample": "\"xaxbb\"",
+      "description": "The outer letter finds a partner, but the inner letter has no partner left. That letter must be the odd middle character, which the else branch charges for.",
+      "testCriteria": "The solver must bring one matching letter to the outer end, then take the middle-character charge for the unmatched letter.",
+      "patterns": [
+        "two-pointers",
+        "greedy-choice",
+        "middle-charge"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "One letter is a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: the shortest input is one letter, which is already a palindrome",
+      "inputExample": "\"a\"",
+      "description": "A single character reads the same both ways.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "boundary-minimum",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "strat-pair-swap",
+      "title": "One swap brings the matching letter to the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single pair mismatch",
+      "derivationTrace": "Strategy: the outer pair needs the matching letter moved to the right end",
+      "inputExample": "\"aab\"",
+      "description": "The right end is b, and the matching a sits one position in from the right. One adjacent swap moves it into place.",
+      "testCriteria": "The count must reflect one adjacent swap, and the window must shrink only after the matching letter has been moved.",
+      "patterns": [
+        "two-pointers",
+        "adjacent-swap"
+      ]
+    }
+  ]
+}

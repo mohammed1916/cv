@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1520",
+  "number": "1520",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Minimal span per letter, then greedy",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Separate letters",
+    "Nested span",
+    "Early finish",
+    "Single letter"
+  ],
+  "cases": [
+    {
+      "id": "req-separate",
+      "title": "Letters with separate spans are both kept",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Separate letters",
+      "derivationTrace": "Requirement: non-overlapping substrings must each hold every copy of their letters",
+      "inputExample": "{\"s\":\"abc\"}",
+      "description": "Each letter is its own closed span, so each can be chosen independently.",
+      "testCriteria": "The solver returns the maximum number of separate spans, not the total length.",
+      "patterns": [
+        "span-expansion",
+        "interval-greedy"
+      ]
+    },
+    {
+      "id": "req-nested",
+      "title": "A nested span is absorbed by its outer span",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested span",
+      "derivationTrace": "Requirement: when one span lies inside another, the outer span closes and the inner one adds nothing new",
+      "inputExample": "{\"s\":\"abba\"}",
+      "description": "The letter b sits inside the span of a, so the outer span covers it.",
+      "testCriteria": "The solver result counts the outer span once.",
+      "patterns": [
+        "span-expansion",
+        "nested-interval"
+      ]
+    },
+    {
+      "id": "strategy-earliest-end",
+      "title": "The earliest finishing span is taken first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early finish",
+      "derivationTrace": "Strategy: after closing spans, choose the one with the smallest right end, then skip overlaps",
+      "inputExample": "{\"s\":\"cabcbd\"}",
+      "description": "Choosing an early finish leaves the most room for later spans.",
+      "testCriteria": "The solver picks spans in order of right end and skips any that start before the last chosen end.",
+      "patterns": [
+        "interval-greedy",
+        "earliest-end"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "One letter gives at most one span",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a string of one repeated letter has one closed span at most",
+      "inputExample": "{\"s\":\"z\"}",
+      "description": "With a single character, there is one candidate and it can be chosen once.",
+      "testCriteria": "The solver returns one.",
+      "patterns": [
+        "span-expansion",
+        "base-case"
+      ]
+    }
+  ]
+}

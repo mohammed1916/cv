@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem991",
+  "number": "991",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Work backwards from the target",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal",
+    "Below Start",
+    "Odd Target",
+    "Large Target"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Start and target are the same number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal",
+      "derivationTrace": "Requirement: startValue and target may be equal, which needs no operations",
+      "inputExample": "{\"startValue\":7,\"target\":7}",
+      "description": "The backward loop never starts because the target is not larger than the start.",
+      "testCriteria": "The answer must be 0 steps.",
+      "patterns": [
+        "greedy-backward",
+        "loop-stop-condition"
+      ]
+    },
+    {
+      "id": "req-below-start",
+      "title": "Target smaller than the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Below Start",
+      "derivationTrace": "Requirement: target can be below startValue, so only subtraction of one can reach it",
+      "inputExample": "{\"startValue\":9,\"target\":4}",
+      "description": "No doubling helps when the target is below the start, so the answer is the plain gap between them.",
+      "testCriteria": "The answer must count one step for each unit of difference, with no doublings.",
+      "patterns": [
+        "greedy-backward",
+        "gap-closing"
+      ]
+    },
+    {
+      "id": "strat-odd-target",
+      "title": "Odd target forces an add-one undo",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Target",
+      "derivationTrace": "Strategy: an odd target cannot come from a doubling, so the backward step adds one before halving",
+      "inputExample": "{\"startValue\":2,\"target\":15}",
+      "description": "Each odd value in the backward walk shows the last operation was a subtraction, so the walk adds one and continues.",
+      "testCriteria": "The answer must count the add-one undo steps as well as the halvings, and it must match the shortest forward route.",
+      "patterns": [
+        "greedy-backward",
+        "parity-choice"
+      ]
+    },
+    {
+      "id": "strat-large-target",
+      "title": "Very large target keeps the step count small",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Target",
+      "derivationTrace": "Strategy: halving undoes doubling, so the backward walk takes about log2(target) steps instead of target steps",
+      "inputExample": "{\"startValue\":1,\"target\":1000000000}",
+      "description": "Halving on even values shrinks the target quickly. A forward search over all values would be far too slow at this size.",
+      "testCriteria": "The answer must be a small count near the number of bits in the target, not a number near the target itself.",
+      "patterns": [
+        "greedy-backward",
+        "halving-reduction"
+      ]
+    }
+  ]
+}

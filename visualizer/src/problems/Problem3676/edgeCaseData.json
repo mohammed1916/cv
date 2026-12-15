@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3676",
+  "number": "3676",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack-based bowl count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Too Short",
+    "Monotone",
+    "Peak",
+    "Equal Values",
+    "Single Peak"
+  ],
+  "cases": [
+    {
+      "id": "req-too-short",
+      "title": "Too short to form a bowl",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too Short",
+      "derivationTrace": "Requirement: a bowl needs enough elements around its interior",
+      "inputExample": "{\"nums\":[1,2]}",
+      "description": "Two elements cannot form the shape, so the count must be zero.",
+      "testCriteria": "The trace reports zero qualifying subarrays.",
+      "patterns": [
+        "too-short"
+      ]
+    },
+    {
+      "id": "str-main-monotone",
+      "title": "Monotone run gives no bowl",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Monotone",
+      "derivationTrace": "Strategy: a strictly increasing run has no interior dip to hold the stack",
+      "inputExample": "{\"nums\":[1,2,3,4,5]}",
+      "description": "The stack never closes a pattern, so the count stays at its base.",
+      "testCriteria": "The trace shows no pop-triggered count.",
+      "patterns": [
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "str-main-single-peak",
+      "title": "Single peak shape",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Peak",
+      "derivationTrace": "Strategy: one high value between two lower ends is the typical bowl",
+      "inputExample": "{\"nums\":[3,1,4,1,5]}",
+      "description": "A peak with dips on both sides exercises the pop-and-count step.",
+      "testCriteria": "The trace counts the bowl implied by the peak.",
+      "patterns": [
+        "peak-detection",
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "str-main-equal",
+      "title": "Equal values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Values",
+      "derivationTrace": "Strategy: equal neighbours can or cannot close a bowl depending on the comparison used",
+      "inputExample": "{\"nums\":[5,5,5,5]}",
+      "description": "Equal values test the strictness of the comparison.",
+      "testCriteria": "The trace follows the solver comparison and reports its count.",
+      "patterns": [
+        "strict-comparison"
+      ]
+    }
+  ]
+}

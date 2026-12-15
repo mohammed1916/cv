@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3366",
+  "number": "3366",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Table of reachable (halve, subtract) counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Operations",
+    "Both Operations",
+    "Halving Choice",
+    "Cap at k",
+    "Subtract Choice"
+  ],
+  "cases": [
+    {
+      "id": "no-ops",
+      "title": "No operations allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Operations",
+      "derivationTrace": "Both operation limits are zero",
+      "inputExample": "{\"nums\":[7,3],\"k\":3,\"op1\":0,\"op2\":0}",
+      "description": "Without operations the sum is unchanged.",
+      "testCriteria": "The solver must return the original sum.",
+      "patterns": [
+        "op-table",
+        "bounds"
+      ]
+    },
+    {
+      "id": "both-ops",
+      "title": "One value, both operations",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Both Operations",
+      "derivationTrace": "A single value with one of each operation available",
+      "inputExample": "{\"nums\":[9],\"k\":2,\"op1\":1,\"op2\":1}",
+      "description": "The two operations can be applied in either order.",
+      "testCriteria": "The solver must try both orders and keep the best.",
+      "patterns": [
+        "op-table",
+        "order-choice"
+      ]
+    },
+    {
+      "id": "halving-choice",
+      "title": "Halving versus subtracting",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Halving Choice",
+      "derivationTrace": "Values where halving first helps one value and hurts another",
+      "inputExample": "{\"nums\":[10,3,6],\"k\":2,\"op1\":2,\"op2\":1}",
+      "description": "Each value must choose its operation with the remaining budget.",
+      "testCriteria": "The solver must spend the budget on the values that gain most.",
+      "patterns": [
+        "op-table",
+        "budget-dp"
+      ]
+    },
+    {
+      "id": "cap-at-k",
+      "title": "Largest budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cap at k",
+      "derivationTrace": "k is at its largest and both operations have the largest limits",
+      "inputExample": "{\"nums\":[30,1],\"k\":15,\"op1\":4,\"op2\":4}",
+      "description": "The budget may be larger than the useful number of moves.",
+      "testCriteria": "The solver must stop at the usable limit without running out of table space.",
+      "patterns": [
+        "op-table",
+        "bounds"
+      ]
+    },
+    {
+      "id": "subtract-excess",
+      "title": "Subtraction on a large value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subtract Choice",
+      "derivationTrace": "A large value that a subtraction barely changes",
+      "inputExample": "{\"nums\":[2,25],\"k\":1,\"op1\":0,\"op2\":2}",
+      "description": "Subtracting from a small value may waste the operation.",
+      "testCriteria": "The solver must avoid applying the operation where it does not help.",
+      "patterns": [
+        "op-table",
+        "budget-dp"
+      ]
+    }
+  ]
+}

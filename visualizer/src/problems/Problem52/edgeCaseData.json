@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem52",
+  "number": "52",
+  "approaches": [
+    { "id": "main", "name": "Backtracking with column and diagonal sets", "isMain": true }
+  ],
+  "tags": ["Smallest Board", "No Solution", "Count Only", "Diagonal Block"],
+  "cases": [
+    {
+      "id": "req-smallest-board",
+      "title": "A one-square board",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest Board",
+      "derivationTrace": "Requirement: n is at least 1, so the count must work for the smallest board",
+      "inputExample": "1",
+      "description": "A single queen on a single square is one valid placement.",
+      "testCriteria": "The count is 1.",
+      "patterns": ["backtracking", "attack-sets"]
+    },
+    {
+      "id": "req-no-solution",
+      "title": "A board with zero placements",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Solution",
+      "derivationTrace": "Requirement: some board sizes have no valid placement, and the count must then be zero",
+      "inputExample": "2",
+      "description": "Two queens on a two-by-two board always attack each other, so the search must count nothing.",
+      "testCriteria": "The count is 0.",
+      "patterns": ["backtracking", "attack-sets"]
+    },
+    {
+      "id": "strat-count-without-storing",
+      "title": "Count completed boards without storing them",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Count Only",
+      "derivationTrace": "The problem asks only for a count, so each completed board should increment a number and be discarded",
+      "inputExample": "5",
+      "description": "Many complete boards exist on a five-by-five board. The trace should show a count increase at each full placement, not a stored list.",
+      "testCriteria": "The count equals the number of complete placements, and no board list grows during the search.",
+      "patterns": ["backtracking", "attack-sets", "count-leaves"]
+    },
+    {
+      "id": "strat-diagonal-sets",
+      "title": "Two diagonal directions need separate sets",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal Block",
+      "derivationTrace": "Queens share a diagonal when row minus column or row plus column matches, so two separate sets are needed",
+      "inputExample": "4",
+      "description": "A square attacked along one diagonal can still be safe along the other, so both diagonal sets must be checked independently.",
+      "testCriteria": "Each placement is counted only when its column, row minus column and row plus column are all unused.",
+      "patterns": ["backtracking", "attack-sets", "diagonal-sets"]
+    }
+  ]
+}

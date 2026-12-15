@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2389",
+  "number": "2389",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort, prefix sums, binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Duplicates",
+    "Exact Limit"
+  ],
+  "cases": [
+    {
+      "id": "req-below-min",
+      "title": "Every limit is below the smallest value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: a query can be smaller than every number, so the answer may be zero",
+      "inputExample": "{\"nums\":[5,9,3],\"queries\":[2,1]}",
+      "description": "Every limit is smaller than every number, so no prefix fits.",
+      "testCriteria": "Zero must be reported for each query, not skipped.",
+      "patterns": [
+        "prefix-sum",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "str-ties",
+      "title": "Repeated values fill the prefix together",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: after sorting, equal values sit next to each other and must be counted as a block",
+      "inputExample": "{\"nums\":[4,4,4,1],\"queries\":[8,9]}",
+      "description": "Equal neighbours enter the prefix together, so the search must land past the whole block.",
+      "testCriteria": "The answer counts every copy of a value that fits, not just the first.",
+      "patterns": [
+        "sorted-order",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "str-exact",
+      "title": "Limit equals a prefix sum exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Limit",
+      "derivationTrace": "Strategy: a binary search for the largest prefix with sum at most the limit must include an exact match",
+      "inputExample": "{\"nums\":[2,1,3],\"queries\":[6,5]}",
+      "description": "A query equal to a prefix total should include that whole prefix.",
+      "testCriteria": "The solver includes a prefix whose sum equals the limit.",
+      "patterns": [
+        "prefix-sum",
+        "binary-search-answer"
+      ]
+    }
+  ]
+}

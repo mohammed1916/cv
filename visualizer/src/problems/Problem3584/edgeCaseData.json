@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3584",
+  "number": "3584",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairs at least m minus 1 apart",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element pick",
+    "Adjacent pairs",
+    "Negative product",
+    "Full length"
+  ],
+  "cases": [
+    {
+      "id": "req-m-one",
+      "title": "m equals one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element pick",
+      "derivationTrace": "Requirement: with m = 1 the first and last picks are the same element",
+      "inputExample": "{\"nums\":[-2,7,1],\"m\":1}",
+      "description": "The smallest subsequence length, where first and last coincide.",
+      "testCriteria": "The solver should use the element paired with itself, so the product is that element squared.",
+      "patterns": [
+        "subsequence-dp",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strategy-adjacent",
+      "title": "Adjacent indices allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent pairs",
+      "derivationTrace": "Strategy: the gap between the chosen first and last index must be at least m minus 1, so index pairs next to each other can qualify",
+      "inputExample": "{\"nums\":[-2,7,1,-6,4],\"m\":2}",
+      "description": "A small gap requirement that allows neighbouring indices to form the pair.",
+      "testCriteria": "The solver should consider pairs with distance one.",
+      "patterns": [
+        "subsequence-dp",
+        "index-gap"
+      ]
+    },
+    {
+      "id": "strategy-negatives",
+      "title": "Two negatives make a positive product",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative product",
+      "derivationTrace": "Strategy: a product of two negative values is positive, so the most negative pair can be the best choice",
+      "inputExample": "{\"nums\":[-9,-8,3,1],\"m\":3}",
+      "description": "Two large negative values at the edges can outscore positive choices.",
+      "testCriteria": "The solver should consider signs when choosing first and last values.",
+      "patterns": [
+        "subsequence-dp",
+        "sign-handling"
+      ]
+    },
+    {
+      "id": "req-full-length",
+      "title": "m equals the array length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full length",
+      "derivationTrace": "Requirement: when m equals the length, the first and last picks must be the two ends of the array",
+      "inputExample": "{\"nums\":[4,-1,3],\"m\":3}",
+      "description": "The required gap uses the whole array, leaving only one pair of endpoints.",
+      "testCriteria": "The solver should only consider the first and last positions.",
+      "patterns": [
+        "subsequence-dp",
+        "index-gap"
+      ]
+    }
+  ]
+}

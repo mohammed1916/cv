@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1267",
+  "number": "1267",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row and column counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Matrix",
+    "Counting",
+    "Row Column",
+    "Isolated",
+    "Empty Grid",
+    "Row Pair",
+    "Column Pair"
+  ],
+  "cases": [
+    {
+      "id": "req-isolated-servers",
+      "title": "Servers with no partner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated",
+      "derivationTrace": "Requirement: a server counts only when it shares a row or column",
+      "inputExample": "{\"grid\":[[1,0],[0,1]]}",
+      "description": "Each server is alone in its row and column, so none can communicate with another server.",
+      "testCriteria": "The count is zero.",
+      "patterns": [
+        "row-column-tally",
+        "isolated-cells"
+      ]
+    },
+    {
+      "id": "req-no-servers",
+      "title": "Grid with no servers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Grid",
+      "derivationTrace": "Requirement: the grid may contain only zeros",
+      "inputExample": "{\"grid\":[[0,0],[0,0]]}",
+      "description": "No cells hold servers, so there is nothing to count.",
+      "testCriteria": "The count is zero and the visual shows no highlighted cells.",
+      "patterns": [
+        "row-column-tally",
+        "empty-input"
+      ]
+    },
+    {
+      "id": "str-row-pair",
+      "title": "Two servers in one row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Row Pair",
+      "derivationTrace": "Strategy: count the row and column tallies, then test each server",
+      "inputExample": "{\"grid\":[[1,1,0],[0,0,1],[0,1,0]]}",
+      "description": "Servers in the same row count each other, and the column tally adds one more partner for the middle column.",
+      "testCriteria": "Every server in the first row is counted, and the solver answer reflects the row tallies and column tallies together.",
+      "patterns": [
+        "row-column-tally",
+        "shared-line"
+      ]
+    },
+    {
+      "id": "str-column-pair",
+      "title": "Two servers in one column",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Column Pair",
+      "derivationTrace": "Strategy: a column tally above one makes each server in that column count",
+      "inputExample": "{\"grid\":[[1,0],[1,0],[0,1]]}",
+      "description": "Two servers in column zero share a column, while the server in column one has no partner.",
+      "testCriteria": "Both column-zero servers are counted and the lonely server is not.",
+      "patterns": [
+        "row-column-tally",
+        "shared-line"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem213",
+  "number": "213",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two linear passes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Circle",
+    "Single house",
+    "Two houses",
+    "Pass choice"
+  ],
+  "cases": [
+    {
+      "id": "req-circle",
+      "title": "The first and last houses are neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Circle",
+      "derivationTrace": "Requirement: the ends of the circle cannot both be robbed",
+      "inputExample": "[2,3,2]",
+      "description": "Robbing both ends would trigger the alarm, so the answer must come from one of the two linear ranges.",
+      "testCriteria": "The answer is the best single middle choice, not the sum of the two ends.",
+      "patterns": [
+        "circular-reduction",
+        "house-robber-dp"
+      ]
+    },
+    {
+      "id": "req-single-house",
+      "title": "One house has no neighbour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single house",
+      "derivationTrace": "Requirement: with one house the first and last house are the same house",
+      "inputExample": "[5]",
+      "description": "The only house can be robbed, so the answer is its value.",
+      "testCriteria": "The output is 5, not 0. The pass that skips the first house must not hide the single house.",
+      "patterns": [
+        "circular-reduction",
+        "edge-length-one"
+      ]
+    },
+    {
+      "id": "req-two-houses",
+      "title": "Two houses with the larger chosen",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two houses",
+      "derivationTrace": "Requirement: two adjacent houses cannot both be robbed",
+      "inputExample": "[1,9]",
+      "description": "The houses are neighbours on the circle, so only one can be taken.",
+      "testCriteria": "The output is the larger value.",
+      "patterns": [
+        "house-robber-dp",
+        "edge-length-two"
+      ]
+    },
+    {
+      "id": "main-pass-choice",
+      "title": "Compare both passes and keep the larger",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pass choice",
+      "derivationTrace": "Strategy: run the linear DP on nums[1..] and nums[0..n-2], then take the max",
+      "inputExample": "[6,1,1,6]",
+      "description": "Both ranges give the same tempting total on this input, so the code must compare the two results rather than trust one pass.",
+      "testCriteria": "The trace shows two independent DP runs and a final max. The answer is the larger of the two totals.",
+      "patterns": [
+        "house-robber-dp",
+        "circular-reduction"
+      ]
+    }
+  ]
+}

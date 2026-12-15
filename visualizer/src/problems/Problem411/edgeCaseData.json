@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem411",
+  "number": "411",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking with pruning",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty dictionary",
+    "Collision",
+    "Length filter",
+    "Pruning"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-dict",
+      "title": "No dictionary words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty dictionary",
+      "derivationTrace": "Requirement: an empty dictionary blocks nothing, so the shortest abbreviation is tiny",
+      "inputExample": "\"abcde\"",
+      "description": "With nothing to avoid, the search should end with the shortest abbreviation available.",
+      "testCriteria": "The visual must show that no dictionary word forces any letter to be kept.",
+      "patterns": [
+        "empty-dictionary"
+      ]
+    },
+    {
+      "id": "req-collide",
+      "title": "Same-length word blocks a candidate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Collision",
+      "derivationTrace": "Requirement: a same-length word matching the abbreviation rules it out",
+      "inputExample": "\"cart\\ncast\"",
+      "description": "A same-length dictionary word that agrees with a candidate at every kept letter must reject it.",
+      "testCriteria": "The visual must show the candidate rejected because the dictionary word matches it.",
+      "patterns": [
+        "collision-check"
+      ]
+    },
+    {
+      "id": "st-length",
+      "title": "Words of other lengths do not block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length filter",
+      "derivationTrace": "The pruning only compares dictionary words of the same length",
+      "inputExample": "\"cart\\ncarts\\nca\"",
+      "description": "Longer or shorter words cannot match the abbreviation, so they should be ignored.",
+      "testCriteria": "The visual must skip words whose length differs from the target.",
+      "patterns": [
+        "length-filter",
+        "pruned-search"
+      ]
+    },
+    {
+      "id": "st-partial",
+      "title": "Partial match is not a collision",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Collision",
+      "derivationTrace": "A word that agrees on some kept letters but not all must not block",
+      "inputExample": "\"abcde\\nabxyz\\nqqqqq\"",
+      "description": "A word that differs at one kept position leaves the candidate valid.",
+      "testCriteria": "The check must reject a match only when every kept position agrees.",
+      "patterns": [
+        "collision-check"
+      ]
+    },
+    {
+      "id": "st-prune",
+      "title": "A branch already too long is cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pruning",
+      "derivationTrace": "Once a branch is at least as long as the best answer, it cannot win",
+      "inputExample": "\"hello\\nworld\\nhalls\"",
+      "description": "Long partial choices should be abandoned early once a shorter complete answer exists.",
+      "testCriteria": "The visual must show a branch stopped because it cannot beat the best length found.",
+      "patterns": [
+        "best-length-prune"
+      ]
+    }
+  ]
+}

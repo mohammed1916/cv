@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2159",
+  "number": "2159",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort each column and pair by row number",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single row",
+    "Ties",
+    "Negatives"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Only one row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: one row means both sorted columns have one value and pair with each other",
+      "inputExample": "{\"Data\":[{\"first_col\":4,\"second_col\":9}]}",
+      "description": "The smallest table. The sort and the pairing should return the original pair.",
+      "testCriteria": "The single row must pair with itself, with the two values unchanged.",
+      "patterns": [
+        "sort-then-pair",
+        "row-number"
+      ]
+    },
+    {
+      "id": "main-ties",
+      "title": "Repeated values in both columns",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: row numbers give ties a fixed position, so repeated values still pair in a deterministic way",
+      "inputExample": "{\"Data\":[{\"first_col\":2,\"second_col\":5},{\"first_col\":2,\"second_col\":5},{\"first_col\":7,\"second_col\":1}]}",
+      "description": "Two rows share a value in both columns. Pairing by position must still produce a valid output row for each input row.",
+      "testCriteria": "Every input row must still appear once in the output, with the second column sorted descending.",
+      "patterns": [
+        "sort-then-pair",
+        "row-number"
+      ]
+    },
+    {
+      "id": "main-desc",
+      "title": "Second column is sorted high to low",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Strategy: the second column uses descending order while the first uses ascending order, so the largest second value lands in row one",
+      "inputExample": "{\"Data\":[{\"first_col\":9,\"second_col\":-3},{\"first_col\":1,\"second_col\":8},{\"first_col\":5,\"second_col\":0}]}",
+      "description": "Negative and positive values in the second column check that the descending order is applied to signed values.",
+      "testCriteria": "The smallest first value must pair with the largest second value.",
+      "patterns": [
+        "sort-then-pair",
+        "row-number"
+      ]
+    }
+  ]
+}

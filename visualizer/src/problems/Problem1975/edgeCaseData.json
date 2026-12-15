@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1975",
+  "number": "1975",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sign pairing with smallest magnitude",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Parity",
+    "Negatives"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-absorbs",
+      "title": "Zero fixes the parity",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: a zero entry can carry a sign flip without cost",
+      "inputExample": "[[0,-5],[2,6]]",
+      "description": "With a zero present, one negative can be moved onto the zero, so every magnitude counts.",
+      "testCriteria": "The answer must add all magnitudes because the zero absorbs the leftover sign.",
+      "patterns": [
+        "parity-fix",
+        "zero-absorbs-sign"
+      ]
+    },
+    {
+      "id": "strat-odd-negatives",
+      "title": "Odd count loses smallest twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: one negative must remain, and the smallest magnitude is the cheapest to keep",
+      "inputExample": "[[-1,2,3],[4,5,6],[7,8,9]]",
+      "description": "A single negative cannot be paired away, so the smallest magnitude is given up twice.",
+      "testCriteria": "The solver must subtract twice the smallest magnitude, here the entry 1.",
+      "patterns": [
+        "parity-fix",
+        "smallest-magnitude"
+      ]
+    },
+    {
+      "id": "strat-all-negative",
+      "title": "Even negatives on a full block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Strategy: an even number of negatives can be cleared in pairs",
+      "inputExample": "[[-1,-2,-3,-4],[-5,-6,-7,-8],[-9,-10,-11,-12],[-13,-14,-15,-16]]",
+      "description": "Sixteen negative entries can all become positive through neighbour flips, so the sum is the total magnitude.",
+      "testCriteria": "The answer must be the full magnitude sum with no subtraction.",
+      "patterns": [
+        "parity-fix",
+        "pair-cancellation"
+      ]
+    },
+    {
+      "id": "req-min-size",
+      "title": "Smallest allowed matrix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: the matrix is at least two by two",
+      "inputExample": "[[-2,3],[5,-1]]",
+      "description": "The smallest square matrix has only four entries, so the flip pairs are few and easy to trace.",
+      "testCriteria": "The result must be correct for the smallest square size.",
+      "patterns": [
+        "small-grid"
+      ]
+    }
+  ]
+}

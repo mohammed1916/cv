@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3350",
+  "number": "3350",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Halves of runs and neighboring run pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Run",
+    "Run Boundary",
+    "Equal Values",
+    "Minimum Length",
+    "Sign"
+  ],
+  "cases": [
+    {
+      "id": "single-run",
+      "title": "The whole array is one run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Run",
+      "derivationTrace": "One maximal strictly increasing run of length 4",
+      "inputExample": "{\"nums\":[5,6,7,8]}",
+      "description": "Nothing breaks the run, so the best answer comes from splitting it in half.",
+      "testCriteria": "The solver must report the half of the single run, not the full length.",
+      "patterns": [
+        "run-split",
+        "single-run"
+      ]
+    },
+    {
+      "id": "two-runs",
+      "title": "Two runs meet at a break",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run Boundary",
+      "derivationTrace": "A break between 3 and 0 creates runs of length 3 and 4",
+      "inputExample": "{\"nums\":[1,2,3,0,4,5,6]}",
+      "description": "Neighboring runs can be compared by their shorter side.",
+      "testCriteria": "The solver must consider the pair of runs across the break.",
+      "patterns": [
+        "run-split",
+        "neighbor-runs"
+      ]
+    },
+    {
+      "id": "all-equal",
+      "title": "Every value is equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Values",
+      "derivationTrace": "Equal neighbours produce runs of length one",
+      "inputExample": "{\"nums\":[4,4,4,4,4]}",
+      "description": "Each run has one element, so the answer is the smallest positive k the rules allow.",
+      "testCriteria": "The solver must not merge equal neighbours into one run.",
+      "patterns": [
+        "run-split"
+      ]
+    },
+    {
+      "id": "short-input",
+      "title": "Two values with a drop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Length",
+      "derivationTrace": "Two runs of length one",
+      "inputExample": "{\"nums\":[-3,-7]}",
+      "description": "The shortest allowed input with a descent.",
+      "testCriteria": "The solver must handle the smallest length without an empty run list.",
+      "patterns": [
+        "bounds",
+        "run-split"
+      ]
+    },
+    {
+      "id": "negative-runs",
+      "title": "Negative values in increasing runs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sign",
+      "derivationTrace": "Runs whose values cross zero",
+      "inputExample": "{\"nums\":[-100,-99,-98,100,-50,-49,0]}",
+      "description": "Runs are found by value order, so the sign does not change the split.",
+      "testCriteria": "The solver must split at the drop from -98 to 100 only where neighbours are not increasing.",
+      "patterns": [
+        "run-split",
+        "sign-handling"
+      ]
+    }
+  ]
+}

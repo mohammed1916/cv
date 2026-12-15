@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1858",
+  "number": "1858",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix membership check over a set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing Prefix",
+    "Ties",
+    "Single Letter"
+  ],
+  "cases": [
+    {
+      "id": "strat-missing-middle",
+      "title": "Gap in the prefix chain rejects a longer word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing Prefix",
+      "derivationTrace": "Every nonempty prefix must be in the set",
+      "inputExample": "[\"ab\",\"abcd\",\"a\"]",
+      "description": "A longer word has shorter prefixes present, but one intermediate prefix is absent from the set.",
+      "testCriteria": "The longer word must be rejected because its chain is broken, and the answer must fall back to a shorter complete chain.",
+      "patterns": [
+        "prefix-set-check"
+      ]
+    },
+    {
+      "id": "strat-tie-lex",
+      "title": "Equal length ties go to the smaller word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Length first, then lexicographic order",
+      "inputExample": "[\"b\",\"a\",\"ba\",\"bb\",\"c\"]",
+      "description": "Two complete words share the longest length, so the tie-break decides the answer.",
+      "testCriteria": "The result must be the lexicographically smaller word among equal-length complete chains.",
+      "patterns": [
+        "prefix-set-check",
+        "lexicographic-tie"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "A single letter is its own complete prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: a word is valid when its prefixes are present, including itself",
+      "inputExample": "[\"z\"]",
+      "description": "The only nonempty prefix of a one-letter word is the word itself.",
+      "testCriteria": "The single letter must be returned.",
+      "patterns": [
+        "prefix-set-check"
+      ]
+    },
+    {
+      "id": "req-no-valid",
+      "title": "No complete chain returns the empty string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Prefix",
+      "derivationTrace": "Requirement: an empty answer when nothing qualifies",
+      "inputExample": "[\"qq\"]",
+      "description": "The only candidate lacks its one-letter prefix, so no word qualifies.",
+      "testCriteria": "The result must be the empty string, not the rejected word.",
+      "patterns": [
+        "prefix-set-check"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2252",
+  "number": "2252",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fixed-column pivot with MAX over CASE",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pivot",
+    "Missing cells",
+    "Single store"
+  ],
+  "cases": [
+    {
+      "id": "req-missing",
+      "title": "A product missing in one store",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing cells",
+      "derivationTrace": "Requirement: a product with no row for a store needs a NULL cell, not a dropped row",
+      "inputExample": "{\"rows\":[[1,\"north\",10],[1,\"south\",12],[2,\"north\",7]]}",
+      "description": "Product 2 has no south price, so its south column should appear as empty while the row stays.",
+      "testCriteria": "The visual should show a NULL in the south column for product 2.",
+      "patterns": [
+        "pivot-null"
+      ]
+    },
+    {
+      "id": "req-one-store",
+      "title": "Only one store in the table",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single store",
+      "derivationTrace": "Requirement: a single store still produces one column",
+      "inputExample": "{\"rows\":[[3,\"west\",0],[4,\"west\",999]]}",
+      "description": "The pivot must keep the zero price as a value, not treat it as missing.",
+      "testCriteria": "The visual should keep price 0 as a real value in the west column.",
+      "patterns": [
+        "pivot-zero"
+      ]
+    },
+    {
+      "id": "strat-case-max",
+      "title": "Each CASE keeps one store",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pivot",
+      "derivationTrace": "Strategy: for each store column, MAX over a CASE keeps the one matching price per product",
+      "inputExample": "{\"rows\":[[5,\"north\",1],[5,\"west\",3],[6,\"south\",8],[6,\"north\",2]]}",
+      "description": "Several stores per product test that each CASE filters on the store before the aggregate.",
+      "testCriteria": "The visual should show each CASE evaluation pick only its own store.",
+      "patterns": [
+        "case-pivot",
+        "group-aggregate"
+      ]
+    }
+  ]
+}

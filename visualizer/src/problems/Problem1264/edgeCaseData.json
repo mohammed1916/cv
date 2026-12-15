@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1264",
+  "number": "1264",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Friend set then filter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "SQL",
+    "Joins",
+    "Set Difference",
+    "Recommendations",
+    "Bidirectional",
+    "Already Liked",
+    "Friend Filter",
+    "Duplicate Pages"
+  ],
+  "cases": [
+    {
+      "id": "req-both-directions",
+      "title": "Friendship listed in reverse",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bidirectional",
+      "derivationTrace": "Requirement: friendships are symmetric",
+      "inputExample": "{\"friendship\":[{\"user1_id\":2,\"user2_id\":1}],\"likes\":[{\"user_id\":2,\"page_id\":40}]}",
+      "description": "The friendship is stored with user 1 in the second column, so the friend lookup must read both directions.",
+      "testCriteria": "Page 40 is recommended because the friend is found when the pair is reversed.",
+      "patterns": [
+        "friend-set",
+        "undirected-edge"
+      ]
+    },
+    {
+      "id": "req-already-liked",
+      "title": "Page the user already likes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Liked",
+      "derivationTrace": "Requirement: do not recommend pages the user likes",
+      "inputExample": "{\"friendship\":[{\"user1_id\":1,\"user2_id\":2}],\"likes\":[{\"user_id\":2,\"page_id\":40},{\"user_id\":1,\"page_id\":40}]}",
+      "description": "A friend likes a page the user already likes, so it must be removed from the recommendations.",
+      "testCriteria": "The page is not recommended.",
+      "patterns": [
+        "set-difference",
+        "friend-set"
+      ]
+    },
+    {
+      "id": "str-non-friend",
+      "title": "Likes from a non-friend are ignored",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Friend Filter",
+      "derivationTrace": "Strategy: first collect friends, then join their likes",
+      "inputExample": "{\"friendship\":[{\"user1_id\":1,\"user2_id\":3},{\"user1_id\":1,\"user2_id\":5}],\"likes\":[{\"user_id\":3,\"page_id\":10},{\"user_id\":5,\"page_id\":11},{\"user_id\":7,\"page_id\":99}]}",
+      "description": "User seven is not a friend, so a page only that user likes must not appear.",
+      "testCriteria": "Only pages liked by direct friends of user one are reported.",
+      "patterns": [
+        "friend-set",
+        "join-filter"
+      ]
+    },
+    {
+      "id": "str-duplicate-page",
+      "title": "Two friends like the same page",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate Pages",
+      "derivationTrace": "Strategy: the result is a set of pages, not a list of likes",
+      "inputExample": "{\"friendship\":[{\"user1_id\":1,\"user2_id\":4},{\"user1_id\":1,\"user2_id\":6}],\"likes\":[{\"user_id\":4,\"page_id\":20},{\"user_id\":6,\"page_id\":20}]}",
+      "description": "Two friends like the same page, so the join produces two matching rows for one page.",
+      "testCriteria": "The page is reported once, because the solver removes duplicate rows.",
+      "patterns": [
+        "friend-set",
+        "distinct-results"
+      ]
+    }
+  ]
+}

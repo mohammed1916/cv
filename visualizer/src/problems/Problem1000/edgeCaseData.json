@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1000",
+  "number": "1000",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval DP over merge blocks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Pile",
+    "Impossible",
+    "Pairwise",
+    "Whole Block"
+  ],
+  "cases": [
+    {
+      "id": "req-single-pile",
+      "title": "Only one pile to begin with",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Pile",
+      "derivationTrace": "Requirement: stones may hold a single pile, which needs no merges",
+      "inputExample": "{\"stones\":[7],\"k\":3}",
+      "description": "The interval covers one pile, so the table entry for a single pile is zero.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "interval-dp",
+        "block-merge"
+      ]
+    },
+    {
+      "id": "req-impossible-count",
+      "title": "Pile count that k cannot reduce to one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: each merge removes k - 1 piles, so the count must satisfy (n - 1) mod (k - 1) = 0",
+      "inputExample": "{\"stones\":[1,2,3,4],\"k\":3}",
+      "description": "Four piles with k = 3 leave a remainder, so no sequence of merges ends with one pile.",
+      "testCriteria": "The answer must be -1.",
+      "patterns": [
+        "interval-dp",
+        "block-merge"
+      ]
+    },
+    {
+      "id": "strat-pairwise",
+      "title": "Pairwise merges with k = 2",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairwise",
+      "derivationTrace": "Strategy: with k = 2 every block splits into exactly two parts, so the table reduces to the classic adjacent-pair case",
+      "inputExample": "{\"stones\":[3,1,4,1],\"k\":2}",
+      "description": "Each merge combines two neighbours, so the cost table has one split point per block.",
+      "testCriteria": "The answer must equal the minimum cost over all pairwise merge orders.",
+      "patterns": [
+        "interval-dp",
+        "block-merge"
+      ]
+    },
+    {
+      "id": "strat-whole-block",
+      "title": "The whole row collapses in one block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Whole Block",
+      "derivationTrace": "Strategy: a block can collapse only when its length matches the k-merge rule, so the full row is checked as one block",
+      "inputExample": "{\"stones\":[2,2,2,2,2,2,2],\"k\":3}",
+      "description": "Seven piles of equal size satisfy the length rule. Different merge trees cost different amounts, so the table must keep the minimum.",
+      "testCriteria": "The answer must come from the full-length block, with the total added once when it collapses.",
+      "patterns": [
+        "interval-dp",
+        "block-merge"
+      ]
+    }
+  ]
+}

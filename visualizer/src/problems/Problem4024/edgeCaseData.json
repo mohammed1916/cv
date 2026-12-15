@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4024",
+  "number": "4024",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Nearest-so-far scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Range limit",
+    "Nearest"
+  ],
+  "cases": [
+    {
+      "id": "req-none-reaches",
+      "title": "No drone reaches the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range limit",
+      "derivationTrace": "Requirement: a drone must be within its range",
+      "inputExample": "{\"target\":[0,0],\"drones\":[[10,0,3],[0,-20,5]]}",
+      "description": "Both drones are too far away for their range.",
+      "testCriteria": "The solver must report that no drone can be chosen.",
+      "patterns": [
+        "range-filter"
+      ]
+    },
+    {
+      "id": "str-nearest-so-far",
+      "title": "Keep the nearest reachable drone",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nearest",
+      "derivationTrace": "Strategy: scan the drones, comparing each reachable one with the best so far",
+      "inputExample": "{\"target\":[2,3],\"drones\":[[0,0,10],[5,3,4],[2,-1,8]]}",
+      "description": "Several drones within range, so the best one changes during the scan.",
+      "testCriteria": "The trace must show the distance and reachability of each drone and the running best.",
+      "patterns": [
+        "range-filter",
+        "nearest-scan"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Equal distances keep the earlier drone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: ties keep the earlier index",
+      "inputExample": "{\"target\":[0,0],\"drones\":[[3,0,5],[0,3,5]]}",
+      "description": "Two drones at the same distance from the target.",
+      "testCriteria": "The earlier drone must be selected.",
+      "patterns": [
+        "nearest-scan",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "req-range-equal",
+      "title": "Distance equal to range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range limit",
+      "derivationTrace": "Requirement: the comparison decides whether equality is reachable",
+      "inputExample": "{\"target\":[0,0],\"drones\":[[2,2,4],[1,0,5]]}",
+      "description": "One drone is exactly its range away from the target.",
+      "testCriteria": "The trace must show how the solver handles the equal-range drone.",
+      "patterns": [
+        "range-filter",
+        "boundary-value"
+      ]
+    }
+  ]
+}

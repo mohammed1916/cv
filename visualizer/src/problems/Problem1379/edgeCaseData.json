@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1379",
+  "number": "1379",
+  "approaches": [
+    { "id": "parallel-dfs", "name": "Parallel depth-first", "isMain": true }
+  ],
+  "tags": ["Root Target", "Left Branch", "Right Branch", "Deep Path"],
+  "cases": [
+    {
+      "id": "req-root-target",
+      "title": "The target is the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root Target",
+      "derivationTrace": "Requirement: the search must check the node itself before any child, so the root case has an empty path",
+      "inputExample": "{\"root\":[6,3,9],\"target\":6}",
+      "description": "The matching node is the root, so the corresponding node in the clone is also the clone's root.",
+      "testCriteria": "The returned node is the clone's root.",
+      "patterns": ["parallel-tree-walk", "path-signature"]
+    },
+    {
+      "id": "req-left-only",
+      "title": "The target sits in the left subtree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Left Branch",
+      "derivationTrace": "Requirement: when the left subtree contains the target, the right side must not be used for the answer",
+      "inputExample": "{\"root\":[8,4,null,2],\"target\":2}",
+      "description": "The search goes left first and finds the target there. The same left-only path must be followed in the clone.",
+      "testCriteria": "The clone node reached by the same left-only path is returned.",
+      "patterns": ["parallel-tree-walk", "path-signature"]
+    },
+    {
+      "id": "str-right-branch",
+      "title": "The search backs out of a left dead end",
+      "origin": "strategy",
+      "approach": "parallel-dfs",
+      "tag": "Right Branch",
+      "derivationTrace": "Strategy: the depth-first search tries left first and returns nothing from an empty left side, so it must then try the right side with the path extended by R",
+      "inputExample": "{\"root\":[10,2,15,null,null,12,20],\"target\":12}",
+      "description": "The left child has no matching node, so the search must come back up and go right. The recorded path must reflect the right turn only.",
+      "testCriteria": "The clone node at the path reached through the right subtree is returned.",
+      "patterns": ["parallel-tree-walk", "backtracking-path"]
+    },
+    {
+      "id": "str-deep-path",
+      "title": "A deep target below mixed turns",
+      "origin": "strategy",
+      "approach": "parallel-dfs",
+      "tag": "Deep Path",
+      "derivationTrace": "Strategy: the path string grows with every step, so a deep node must be identified by its full sequence of turns",
+      "inputExample": "{\"root\":[7,3,18,1,5,null,20,null,null,4],\"target\":4}",
+      "description": "The target is several levels down with left and right turns mixed. A single-step comparison would match the wrong node.",
+      "testCriteria": "The clone node reached by the complete turn sequence is returned, not a node at a similar depth.",
+      "patterns": ["parallel-tree-walk", "path-signature"]
+    }
+  ]
+}

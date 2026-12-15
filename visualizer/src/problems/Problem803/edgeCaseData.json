@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem803",
+  "number": "803",
+  "approaches": [
+    { "id": "main", "name": "Reverse time with union-find", "isMain": true }
+  ],
+  "tags": ["Empty hit", "Roof row", "No hits", "Bridge brick"],
+  "cases": [
+    {
+      "id": "req-hit-on-empty-cell",
+      "title": "A hit on an empty cell drops nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty hit",
+      "derivationTrace": "Requirement: a hit on an empty cell removes nothing, so the count for that hit must be zero",
+      "inputExample": "{\"grid\":[[1,1],[0,1]],\"hits\":[[1,0]]}",
+      "description": "The hit lands on a gap, so no brick falls.",
+      "testCriteria": "The solver must report zero for the hit, and must not restore a brick that was never there.",
+      "patterns": ["empty-hit-zero", "reverse-restore"]
+    },
+    {
+      "id": "req-roof-hit",
+      "title": "A brick under the roof row drops the brick below it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Roof row",
+      "derivationTrace": "Requirement: bricks in the top row are attached to the roof, so losing their support can drop the brick below",
+      "inputExample": "{\"grid\":[[1],[1]],\"hits\":[[0,0]]}",
+      "description": "Hitting the top brick leaves the bottom brick with no connection to the roof.",
+      "testCriteria": "The solver must report that exactly one brick falls.",
+      "patterns": ["roof-attachment"]
+    },
+    {
+      "id": "req-no-hits",
+      "title": "An empty hit list gives an empty answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No hits",
+      "derivationTrace": "Requirement: there is one answer per hit, so no hits means no answers",
+      "inputExample": "{\"grid\":[[1,1]],\"hits\":[]}",
+      "description": "The grid is unchanged, and there is nothing to report.",
+      "testCriteria": "The solver must return an empty list.",
+      "patterns": ["no-hit-list"]
+    },
+    {
+      "id": "strategy-restored-bridge",
+      "title": "Restoring a bridge brick reconnects a whole row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bridge brick",
+      "derivationTrace": "Strategy: adding a hit brick back in reverse can join a large component to the roof, and that gain is the answer",
+      "inputExample": "{\"grid\":[[1,1,1],[0,1,0],[1,1,1]],\"hits\":[[1,1]]}",
+      "description": "The bottom row is connected to the roof only through the single centre brick of the middle row.",
+      "testCriteria": "The solver must report every brick of the bottom row as falling when the centre brick is hit.",
+      "patterns": ["reverse-restore", "component-gain"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem561",
+  "number": "561",
+  "approaches": [
+    { "id": "main", "name": "Sort, then take even positions", "isMain": true }
+  ],
+  "tags": ["Minimum size", "Duplicates", "Negative values", "Smallest pair"],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "One pair is the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: n can be 1, so the array can hold just two numbers",
+      "inputExample": "[7,3]",
+      "description": "With one pair there is no other arrangement, so the answer is the smaller value.",
+      "testCriteria": "The result must be the smaller of the two values, regardless of input order.",
+      "patterns": ["sort-greedy", "base-case"]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Repeated values pair without loss",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: equal values are allowed, and pairing them costs nothing",
+      "inputExample": "[5,5,5,5]",
+      "description": "Every pair has the same minimum, so the pairing choice does not change the total.",
+      "testCriteria": "The result must count each pair's shared minimum, which is the value times the number of pairs.",
+      "patterns": ["sort-greedy", "even-positions"]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values sort the same way",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: integers can be negative, and the ordering argument does not depend on the sign",
+      "inputExample": "[-4,-1,0,3]",
+      "description": "Sorting places the negative values first, and the pairing still keeps the closest neighbours together.",
+      "testCriteria": "The result must use the sorted even positions, so negative values are handled by the same rule.",
+      "patterns": ["sort-greedy", "even-positions"]
+    },
+    {
+      "id": "strat-main-neighbours",
+      "title": "Sorted neighbours beat an obvious pairing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Smallest pair",
+      "derivationTrace": "Strategy: after sorting, each pair is two adjacent values, so the losses are the smallest possible",
+      "inputExample": "[6,2,9,1,8,4]",
+      "description": "Pairing the largest values together gives the largest value its own pair and wastes it, so the sorted neighbours decide the pairs.",
+      "testCriteria": "The sorted even positions must be summed, not the values in their original order.",
+      "patterns": ["sort-greedy", "even-positions"]
+    }
+  ]
+}

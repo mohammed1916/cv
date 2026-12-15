@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem284",
+  "number": "284",
+  "approaches": [
+    { "id": "main", "name": "One-element look-ahead buffer", "isMain": true }
+  ],
+  "tags": ["Repeated peek", "Exhausted", "Empty source", "Lookahead refill", "Duplicate values"],
+  "cases": [
+    {
+      "id": "req-repeated-peek",
+      "title": "Peek several times before next",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated peek",
+      "derivationTrace": "Requirement: peek must not consume a value, so repeated calls return the same value",
+      "inputExample": "[[4,9],[\"peek\",\"peek\",\"next\",\"peek\"]]",
+      "description": "The buffer must stay put through the first two peeks and only move on when next is called.",
+      "testCriteria": "The first two peeks return 4, next returns 4, and the next peek returns 9.",
+      "patterns": ["lookahead-buffer", "iterator-design"]
+    },
+    {
+      "id": "req-exhausted",
+      "title": "Reading past the last value is blocked by hasNext",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exhausted",
+      "derivationTrace": "Requirement: hasNext must become false after the final value is taken",
+      "inputExample": "[[6],[\"next\",\"hasNext\"]]",
+      "description": "After the only value is consumed, the buffer is empty and nothing refills it.",
+      "testCriteria": "hasNext must return false after the single next call.",
+      "patterns": ["lookahead-buffer", "iterator-design"]
+    },
+    {
+      "id": "req-empty-source",
+      "title": "An iterator with no values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty source",
+      "derivationTrace": "Requirement: the source list can be empty, so the initial buffer fill finds nothing",
+      "inputExample": "[[],[\"hasNext\"]]",
+      "description": "There is no value to buffer, so hasNext must be false from the start.",
+      "testCriteria": "The only result must be false.",
+      "patterns": ["lookahead-buffer", "iterator-design"]
+    },
+    {
+      "id": "str-lookahead-refill",
+      "title": "Refill after each next",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lookahead refill",
+      "derivationTrace": "Strategy: next must read the buffered value and refill from the source, so the buffer always holds the next item",
+      "inputExample": "[[3,1,8],[\"next\",\"peek\",\"next\",\"hasNext\",\"next\",\"hasNext\"]]",
+      "description": "The buffer is refilled after each next, so peek must see the value after the one just returned.",
+      "testCriteria": "The sequence must return 3, then peek 1, then 1, and hasNext must be true until the final 8 is taken.",
+      "patterns": ["lookahead-buffer", "iterator-design"]
+    },
+    {
+      "id": "req-duplicate-values",
+      "title": "Equal values in a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate values",
+      "derivationTrace": "Requirement: equal values are still separate items the iterator must return one by one",
+      "inputExample": "[[2,2,2],[\"peek\",\"next\",\"peek\",\"next\",\"next\"]]",
+      "description": "Three equal values must not be merged, so each next must consume exactly one.",
+      "testCriteria": "Every peek and next must return 2, and the buffer must empty after the third one.",
+      "patterns": ["lookahead-buffer"]
+    }
+  ]
+}

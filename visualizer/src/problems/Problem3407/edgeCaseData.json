@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3407",
+  "number": "3407",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Earliest prefix match then suffix search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Affixes",
+    "Star Only",
+    "Overlap",
+    "Missing Suffix"
+  ],
+  "cases": [
+    {
+      "id": "req-star-only",
+      "title": "Pattern is only a star",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Star Only",
+      "derivationTrace": "Requirement: an empty prefix and suffix match any substring, so the answer is true",
+      "inputExample": "{\"s\":\"abc\",\"p\":\"*\"}",
+      "description": "A star alone matches anything, including an empty run.",
+      "testCriteria": "The trace shows an empty prefix match at the first start and returns true.",
+      "patterns": [
+        "wildcard-match",
+        "empty-affix"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Prefix and suffix overlap in the text",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: the suffix must appear after the prefix ends, not inside it",
+      "inputExample": "{\"s\":\"aaa\",\"p\":\"aa*a\"}",
+      "description": "The suffix search must start after the prefix match, so shared characters should not be reused.",
+      "testCriteria": "The trace shows the suffix search beginning at the end of the prefix.",
+      "patterns": [
+        "wildcard-match",
+        "search-after-prefix"
+      ]
+    },
+    {
+      "id": "strat-missing",
+      "title": "Suffix absent after the prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing Suffix",
+      "derivationTrace": "Strategy: a prefix match with no later suffix must fall through to the next start",
+      "inputExample": "{\"s\":\"xyxz\",\"p\":\"xy*z\"}",
+      "description": "The first prefix match has no suffix after it, so the search must move on rather than return false early.",
+      "testCriteria": "The trace shows one failed suffix search followed by success or failure at the end.",
+      "patterns": [
+        "wildcard-match",
+        "search-after-prefix"
+      ]
+    },
+    {
+      "id": "strat-no-prefix",
+      "title": "No prefix match anywhere",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty Affixes",
+      "derivationTrace": "Strategy: when the prefix never starts in the text the answer is false, even if the suffix exists",
+      "inputExample": "{\"s\":\"qqq\",\"p\":\"ab*q\"}",
+      "description": "Only the prefix decides where the search can begin.",
+      "testCriteria": "The trace shows every start skipped and the result false.",
+      "patterns": [
+        "wildcard-match",
+        "early-false"
+      ]
+    }
+  ]
+}

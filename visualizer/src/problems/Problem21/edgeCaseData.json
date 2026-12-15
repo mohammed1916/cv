@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem21",
+  "number": "21",
+  "approaches": [
+    { "id": "main", "name": "Splice by comparing heads", "isMain": true },
+    { "id": "collect-sort", "name": "Collect and sort", "isMain": false }
+  ],
+  "tags": ["Empty list", "Ties", "One list ends", "Single node"],
+  "cases": [
+    {
+      "id": "req-empty-list",
+      "title": "An empty list leaves the other list unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty list",
+      "derivationTrace": "Requirement: either list may be empty, so the merge must handle a missing head",
+      "inputExample": "[]; [0]",
+      "description": "With one list empty, the merged result is simply the other list.",
+      "testCriteria": "The result reuses the non-empty list's nodes and the empty side contributes nothing.",
+      "patterns": ["linked-list-splice", "dummy-head"]
+    },
+    {
+      "id": "strategy-ties",
+      "title": "Equal heads are both attached in turn",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when heads are equal, attach one and advance only that list",
+      "inputExample": "[2,5,5]; [2,4]",
+      "description": "Equal values appear at the front of both lists, so the tie rule decides the order of attachment.",
+      "testCriteria": "The trace attaches one equal head, advances that list only, and the output stays in non-decreasing order.",
+      "patterns": ["linked-list-splice", "two-head-compare"]
+    },
+    {
+      "id": "strategy-one-list-ends",
+      "title": "The remainder is attached when one list runs out",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One list ends",
+      "derivationTrace": "Strategy: once one list is exhausted, the other list's remaining nodes are already sorted",
+      "inputExample": "[1,3]; [2,4,6,8]",
+      "description": "The first list finishes early, and the rest of the second list is appended without comparison.",
+      "testCriteria": "After the first list is exhausted, the remaining nodes are attached as a block.",
+      "patterns": ["linked-list-splice", "tail-attach"]
+    },
+    {
+      "id": "strategy-single-nodes",
+      "title": "Two single nodes at the extremes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single node",
+      "derivationTrace": "Strategy: the smallest possible merge still needs one comparison and one attach",
+      "inputExample": "[-100]; [100]",
+      "description": "Values at the bounds of the allowed range keep the comparison order easy to see.",
+      "testCriteria": "The lower node is attached first, then the higher node follows.",
+      "patterns": ["linked-list-splice", "two-head-compare"]
+    }
+  ]
+}

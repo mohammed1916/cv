@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2208",
+  "number": "2208",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Max-heap halving",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact target",
+    "Single value",
+    "Repeated halving",
+    "Equal values"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value must be halved once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a single value must lose at least half its total",
+      "inputExample": "[1]",
+      "description": "The total is one, so the target is one half, and one halving reaches it.",
+      "testCriteria": "The solver must stop after one operation, not keep halving the fraction.",
+      "patterns": [
+        "max-heap",
+        "stop-condition"
+      ]
+    },
+    {
+      "id": "strat-repeated-halving",
+      "title": "A halved value is chosen again",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated halving",
+      "derivationTrace": "Strategy: the halved value goes back into the heap and can be the largest again",
+      "inputExample": "[8,1]",
+      "description": "After the eight is halved, the new four is still the largest value, so it is halved again.",
+      "testCriteria": "The new half must re-enter the heap and be considered before the smaller original value.",
+      "patterns": [
+        "max-heap",
+        "reinsert-value"
+      ]
+    },
+    {
+      "id": "strat-equal-values",
+      "title": "Equal maxima",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: equal maxima can be taken in either order without changing the count",
+      "inputExample": "[4,4,4,4]",
+      "description": "Several values tie for the largest. Any tied value can be halved first.",
+      "testCriteria": "The count of operations must not depend on which equal value is popped first.",
+      "patterns": [
+        "max-heap",
+        "tie-independence"
+      ]
+    },
+    {
+      "id": "req-exact-target",
+      "title": "Reaching exactly half stops the loop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact target",
+      "derivationTrace": "Requirement: the loop stops once the removed amount reaches half the total",
+      "inputExample": "[4,4]",
+      "description": "The total is eight and the target is four. The second halving removes exactly four, which meets the target.",
+      "testCriteria": "The solver must stop at exact equality and must not add an extra halving.",
+      "patterns": [
+        "max-heap",
+        "stop-condition"
+      ]
+    }
+  ]
+}

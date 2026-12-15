@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1109",
+  "number": "1109",
+  "approaches": [
+    { "id": "main", "name": "Difference array with prefix sum", "isMain": true }
+  ],
+  "tags": ["Boundaries", "Overlap", "Zero Seats"],
+  "cases": [
+    {
+      "id": "req-last-flight-edge",
+      "title": "A booking that ends on the last flight",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: first and last are 1-based flight numbers, so the end marker lands one past n",
+      "inputExample": "{\"n\":6,\"bookings\":[[6,6,9],[1,1,2]]}",
+      "description": "The last flight is the edge where the closing marker falls just outside the array. The sweep must stop at flight n and never read that extra slot.",
+      "testCriteria": "Flight 6 shows 9 seats and flight 1 shows 2 seats; no flight beyond n appears in the result.",
+      "patterns": ["prefix-sum", "difference-array"]
+    },
+    {
+      "id": "strat-overlap-cancel",
+      "title": "Overlapping bookings add, then the end marker removes them",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: add at the start, subtract just after the end, then accumulate",
+      "inputExample": "{\"n\":5,\"bookings\":[[2,3,4],[3,5,1]]}",
+      "description": "Two ranges share flight 3. The running total must include both while they overlap and drop the first range's seats at flight 4.",
+      "testCriteria": "Flights 2 to 5 show 4, 5, 1, 1 seats in that order, with the drop happening exactly after the first range ends.",
+      "patterns": ["difference-array", "prefix-sum"]
+    },
+    {
+      "id": "req-zero-seat-booking",
+      "title": "A booking with zero seats changes nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Seats",
+      "derivationTrace": "Requirement: seats can be zero, so a booking may add nothing but still has boundaries",
+      "inputExample": "{\"n\":4,\"bookings\":[[2,2,0],[4,4,6]]}",
+      "description": "A zero-seat booking still writes to two difference slots. Those writes must cancel, so the zero booking leaves every flight unchanged.",
+      "testCriteria": "Flight 2 shows 0 seats and flight 4 shows 6 seats; the zero booking does not disturb later flights.",
+      "patterns": ["difference-array", "zero-contribution"]
+    }
+  ]
+}

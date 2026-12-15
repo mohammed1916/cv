@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2821",
+  "number": "2821",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Timer that resolves with the value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Delay",
+    "Null",
+    "Object"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-delay",
+      "title": "Zero milliseconds still waits one turn",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Delay",
+      "derivationTrace": "Requirement: ms can be zero, so the promise must still settle through the timer queue",
+      "inputExample": "{\"value\":\"ready\",\"ms\":0}",
+      "description": "Even with no delay the value arrives asynchronously, so the visual should show the later resolution.",
+      "testCriteria": "Solver should resolve with the value after the timer callback.",
+      "patterns": [
+        "async-timing",
+        "zero-delay"
+      ]
+    },
+    {
+      "id": "req-null-value",
+      "title": "Null as a resolved value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null",
+      "derivationTrace": "Requirement: the value may be null, which is a valid resolution",
+      "inputExample": "{\"value\":null,\"ms\":5}",
+      "description": "A null value must resolve the promise, not reject or stay pending.",
+      "testCriteria": "Solver should resolve with null after the delay.",
+      "patterns": [
+        "null-value",
+        "resolve-falsy"
+      ]
+    },
+    {
+      "id": "strat-object-identity",
+      "title": "Same object is returned",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Object",
+      "derivationTrace": "Strategy: the wrapper should pass the original value reference through the timer",
+      "inputExample": "{\"value\":{\"items\":[1,2]},\"ms\":20}",
+      "description": "The resolved object should be the same reference that was supplied, not a copy.",
+      "testCriteria": "Solver should resolve with the original object after the delay.",
+      "patterns": [
+        "reference-pass-through",
+        "timer-closure"
+      ]
+    }
+  ]
+}

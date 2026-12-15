@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem297",
+  "number": "297",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Preorder with null markers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Preorder",
+    "Null Markers",
+    "Round Trip",
+    "Tree Shape"
+  ],
+  "cases": [
+    {
+      "id": "req-same-values",
+      "title": "req-same-values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree Shape",
+      "derivationTrace": "Requirement: equal values do not fix the shape, so the markers must record where children are missing",
+      "inputExample": "[2,2,null,2]",
+      "description": "Two trees can hold the same values in different arrangements. The round trip must restore the exact shape, not only the multiset of values.",
+      "testCriteria": "The rebuilt tree has the same parent-child links as the input.",
+      "patterns": [
+        "shape-preservation",
+        "null-markers"
+      ]
+    },
+    {
+      "id": "strat-skew",
+      "title": "strat-skew",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Null Markers",
+      "derivationTrace": "Strategy: a one-sided chain needs a marker at every missing child",
+      "inputExample": "[1,null,2,null,3]",
+      "description": "Each node has only a right child, so many null markers appear. Deserialize must consume them in the same order to rebuild the chain.",
+      "testCriteria": "The rebuilt tree is a right-leaning chain of three nodes.",
+      "patterns": [
+        "null-markers",
+        "round-trip"
+      ]
+    },
+    {
+      "id": "strat-empty",
+      "title": "strat-empty",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Round Trip",
+      "derivationTrace": "Strategy: the empty tree has one serialized form and must round-trip",
+      "inputExample": "[]",
+      "description": "An empty tree has no nodes. Serialize and deserialize must agree on the empty case without reading past the end of the token list.",
+      "testCriteria": "The rebuilt tree is empty.",
+      "patterns": [
+        "empty-input",
+        "round-trip"
+      ]
+    },
+    {
+      "id": "strat-negative",
+      "title": "strat-negative",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Round Trip",
+      "derivationTrace": "Strategy: negative values must survive the text form",
+      "inputExample": "[-1,0,null,null,-2]",
+      "description": "Negative numbers include a minus sign that could be confused with a marker. Tokens must be read as values or N, and the values must come back unchanged.",
+      "testCriteria": "The rebuilt tree has -1, 0, and -2 in the same positions.",
+      "patterns": [
+        "token-parsing",
+        "round-trip"
+      ]
+    }
+  ]
+}

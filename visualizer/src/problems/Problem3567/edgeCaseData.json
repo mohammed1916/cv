@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3567",
+  "number": "3567",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort distinct window values and scan adjacent gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window of one",
+    "Duplicates",
+    "Uniform window",
+    "Sliding corners"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Windows of size one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window of one",
+      "derivationTrace": "Requirement: k can be 1",
+      "inputExample": "{\"grid\":[[3,8],[1,9]],\"k\":1}",
+      "description": "Each window holds one value, so there are no gaps.",
+      "testCriteria": "Every answer is zero.",
+      "patterns": [
+        "boundary-window",
+        "no-gap"
+      ]
+    },
+    {
+      "id": "req-dup",
+      "title": "Duplicates in the window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: a window may repeat values",
+      "inputExample": "{\"grid\":[[4,4],[4,9]],\"k\":2}",
+      "description": "Repeated values are removed before measuring gaps.",
+      "testCriteria": "The gap is measured between distinct values only.",
+      "patterns": [
+        "distinct-values",
+        "adjacent-gap"
+      ]
+    },
+    {
+      "id": "req-uniform",
+      "title": "Uniform window has no gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform window",
+      "derivationTrace": "Requirement: all values may be equal",
+      "inputExample": "{\"grid\":[[7,7],[7,7]],\"k\":2}",
+      "description": "Only one distinct value remains after deduplication.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "single-value",
+        "no-gap"
+      ]
+    },
+    {
+      "id": "str-corner",
+      "title": "Sliding corners across a 3 by 3 grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sliding corners",
+      "derivationTrace": "Strategy: slide every window and store its minimum neighbour gap",
+      "inputExample": "{\"grid\":[[1,3,5],[2,8,13],[4,6,50]],\"k\":2}",
+      "description": "Overlapping windows share values but produce different sorted lists.",
+      "testCriteria": "Each window is evaluated independently and placed at its top-left corner.",
+      "patterns": [
+        "sliding-window",
+        "sorted-gap"
+      ]
+    }
+  ]
+}

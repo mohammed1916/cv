@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem424",
+  "number": "424",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with the majority count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero budget",
+    "Majority",
+    "Window",
+    "Budget"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-k",
+      "title": "No replacements allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero budget",
+      "derivationTrace": "Requirement: k = 0 means only existing runs count",
+      "inputExample": "\"AABBBA,0\"",
+      "description": "With no replacements, the window is valid only when it is already uniform.",
+      "testCriteria": "The result must be the longest uniform run.",
+      "patterns": [
+        "window-valid"
+      ]
+    },
+    {
+      "id": "req-uniform",
+      "title": "Already uniform string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Majority",
+      "derivationTrace": "Requirement: a uniform string needs no replacements at all",
+      "inputExample": "\"CCCC,3\"",
+      "description": "The whole string is one letter, so the window never becomes invalid.",
+      "testCriteria": "The result must equal the full length.",
+      "patterns": [
+        "window-valid"
+      ]
+    },
+    {
+      "id": "st-shrink",
+      "title": "Window shrinks when invalid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window",
+      "derivationTrace": "When the window needs more replacements than k, the left side must move",
+      "inputExample": "\"AABCCCBA,1\"",
+      "description": "The window grows until it breaks the budget, then the left edge moves past the excess.",
+      "testCriteria": "The visual must show the left edge moving when the window becomes invalid.",
+      "patterns": [
+        "sliding-window",
+        "shrink-invalid"
+      ]
+    },
+    {
+      "id": "st-stale-max",
+      "title": "Stale majority count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Majority",
+      "derivationTrace": "The best majority count may stay high after the window shrinks, which is safe because only a larger window updates the answer",
+      "inputExample": "\"ABABCC,2\"",
+      "description": "A previously seen majority count can persist while the window moves, and the answer should still be correct.",
+      "testCriteria": "The visual must show the answer changing only when the window grows past the previous best.",
+      "patterns": [
+        "stale-max"
+      ]
+    },
+    {
+      "id": "req-budget-all",
+      "title": "Budget covers the whole string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: when k is at least the length, every letter can be replaced",
+      "inputExample": "\"ABCD,4\"",
+      "description": "The budget is large enough to make the whole string one letter.",
+      "testCriteria": "The result must equal the full length.",
+      "patterns": [
+        "budget-covers-all"
+      ]
+    }
+  ]
+}

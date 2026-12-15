@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2120",
+  "number": "2120",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate each instruction suffix",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Corner",
+    "One cell",
+    "Suffix order",
+    "Exit"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Start in the top-left corner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Corner",
+      "derivationTrace": "Requirement: moving left or up from the corner leaves the grid immediately, so the first suffix starting with those moves stops at zero",
+      "inputExample": "{\"n\":4,\"startPos\":[0,0],\"s\":\"LLUR\"}",
+      "description": "Moving left or up from the corner leaves the grid immediately, so the first suffix starting with those moves stops at zero.",
+      "testCriteria": "The count for the first suffix must be zero.",
+      "patterns": [
+        "boundary-exit"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Grid with one cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One cell",
+      "derivationTrace": "Requirement: every move leaves a one-cell grid, so every suffix has a count of zero",
+      "inputExample": "{\"n\":1,\"startPos\":[0,0],\"s\":\"RDLU\"}",
+      "description": "Every move leaves a one-cell grid, so every suffix has a count of zero.",
+      "testCriteria": "Every reported count must be zero.",
+      "patterns": [
+        "boundary-exit"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Later starts see fewer instructions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Suffix order",
+      "derivationTrace": "Requirement: each start index uses a shorter suffix, so the counts must reflect the remaining moves only",
+      "inputExample": "{\"n\":5,\"startPos\":[2,3],\"s\":\"UUDLRRL\"}",
+      "description": "Each start index uses a shorter suffix, so the counts must reflect the remaining moves only.",
+      "testCriteria": "The trace must show the suffix length changing for each start.",
+      "patterns": [
+        "suffix-simulation"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Late exit from a long path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exit",
+      "derivationTrace": "Strategy: the main approach count steps until the next move leaves the grid",
+      "inputExample": "{\"n\":3,\"startPos\":[1,1],\"s\":\"DDDDD\"}",
+      "description": "The robot stays in the grid for one move and then exits, so the stopping rule must be tested in a direction.",
+      "testCriteria": "The count must stop at the step before the exit, not one later.",
+      "patterns": [
+        "suffix-simulation",
+        "boundary-exit"
+      ]
+    }
+  ]
+}

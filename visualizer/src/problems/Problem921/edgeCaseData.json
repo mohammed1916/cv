@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem921",
+  "number": "921",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy bracket balance count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Balanced",
+    "Unmatched closers",
+    "Only openers"
+  ],
+  "cases": [
+    {
+      "id": "str-closer",
+      "title": "A closer with no opener forces an insertion",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unmatched closers",
+      "derivationTrace": "Each closer that finds no open bracket must be paired with an inserted opener.",
+      "inputExample": "\"))(\"",
+      "description": "Shows the insertions that are forced immediately, before any later bracket is read.",
+      "testCriteria": "Insertion count matches the number of closers that arrive with an empty balance.",
+      "patterns": [
+        "greedy-choice",
+        "balance-counter"
+      ]
+    },
+    {
+      "id": "req-balanced",
+      "title": "A valid string needs no insertions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balanced",
+      "derivationTrace": "Nothing changes when every opener already has a closer later on.",
+      "inputExample": "\"(()())\"",
+      "description": "Confirms the visual leaves the count at zero and never adds a bracket.",
+      "testCriteria": "Result is zero and the balance never goes negative.",
+      "patterns": [
+        "balance-counter"
+      ]
+    },
+    {
+      "id": "str-openers",
+      "title": "Unclosed openers are paid for at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Only openers",
+      "derivationTrace": "The balance remains positive, so the final tail of openers each need one closer.",
+      "inputExample": "\"(((\"",
+      "description": "Separates trailing unmatched openers from immediate closer insertions.",
+      "testCriteria": "Result equals the leftover balance after the scan.",
+      "patterns": [
+        "greedy-choice",
+        "balance-counter"
+      ]
+    }
+  ]
+}

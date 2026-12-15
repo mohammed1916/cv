@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2713",
+  "number": "2713",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Process cells by value with row and column bests",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "Equal Values",
+    "Negative Values"
+  ],
+  "cases": [
+    {
+      "id": "req-one-cell",
+      "title": "A single cell path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: the matrix may be one cell, so the best path is that cell alone",
+      "inputExample": "[[-3]]",
+      "description": "The longest strictly increasing path is the single cell.",
+      "testCriteria": "The answer must be one, even when the value is negative.",
+      "patterns": [
+        "base-case",
+        "path-length"
+      ]
+    },
+    {
+      "id": "req-equal-row",
+      "title": "Equal values cannot chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Values",
+      "derivationTrace": "Requirement: the path must be strictly increasing, so equal neighbours cannot extend it",
+      "inputExample": "[[4,4,4]]",
+      "description": "Three equal cells in a row give only a path of length one.",
+      "testCriteria": "The solver must not let equal values extend each other.",
+      "patterns": [
+        "strict-increase",
+        "group-by-value"
+      ]
+    },
+    {
+      "id": "str-group",
+      "title": "Equal values must be grouped before updating",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Values",
+      "derivationTrace": "Strategy: update all cells with the same value from the old row and column bests before writing new ones",
+      "inputExample": "[[3,1],[2,-5]]",
+      "description": "Cells sharing a value must not see each other, so the batch is computed before any row or column best is stored.",
+      "testCriteria": "The trace must show a value group that reads only the values from before the group.",
+      "patterns": [
+        "group-by-value",
+        "row-column-best"
+      ]
+    }
+  ]
+}

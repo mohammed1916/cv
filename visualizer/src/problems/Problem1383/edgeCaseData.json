@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1383",
+  "number": "1383",
+  "approaches": [
+    { "id": "efficiency-min-heap", "name": "Sort by efficiency with min-heap", "isMain": true }
+  ],
+  "tags": ["Single Member", "Full Team", "Equal Efficiency", "Drop Slowest"],
+  "cases": [
+    {
+      "id": "req-single-member",
+      "title": "A team of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Member",
+      "derivationTrace": "Requirement: with k equal to one, the performance is the chosen engineer's speed times that engineer's efficiency",
+      "inputExample": "{\"n\":3,\"speed\":[2,9,4],\"efficiency\":[5,1,3],\"k\":1}",
+      "description": "A team of one has no sum to compare, so the best single engineer's product must be found across all three.",
+      "testCriteria": "The answer equals the largest speed times efficiency among the engineers.",
+      "patterns": ["efficiency-sweep", "top-k-sum"]
+    },
+    {
+      "id": "req-full-team",
+      "title": "The team is everyone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Team",
+      "derivationTrace": "Requirement: with k equal to n there is no removal, so the team's efficiency is the lowest efficiency among all engineers",
+      "inputExample": "{\"n\":3,\"speed\":[2,9,4],\"efficiency\":[5,1,3],\"k\":3}",
+      "description": "Nothing is dropped, so the total speed is the full sum and the bottleneck is the smallest efficiency.",
+      "testCriteria": "The answer is the total of all speeds multiplied by the smallest efficiency.",
+      "patterns": ["efficiency-sweep", "top-k-sum"]
+    },
+    {
+      "id": "req-equal-efficiency",
+      "title": "Every engineer has the same efficiency",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Efficiency",
+      "derivationTrace": "Requirement: with equal efficiency, the sweep order has no effect on the bottleneck, so only the top k speeds matter",
+      "inputExample": "{\"n\":4,\"speed\":[3,8,5,6],\"efficiency\":[4,4,4,4],\"k\":2}",
+      "description": "All efficiencies tie, so the answer is the best k speeds times that shared efficiency. Ties must not produce a different team.",
+      "testCriteria": "The answer uses the two largest speeds and the shared efficiency.",
+      "patterns": ["efficiency-sweep", "min-heap-top-k"]
+    },
+    {
+      "id": "str-drop-slowest",
+      "title": "A faster newcomer replaces the slowest member",
+      "origin": "strategy",
+      "approach": "efficiency-min-heap",
+      "tag": "Drop Slowest",
+      "derivationTrace": "Strategy: after adding an engineer, the team is trimmed back to k by removing the smallest speed, so the heap must hold speeds, not indices",
+      "inputExample": "{\"n\":4,\"speed\":[6,2,9,1],\"efficiency\":[7,9,3,5],\"k\":2}",
+      "description": "The sweep adds members in efficiency order, and a later engineer can be faster than an earlier team member. The removal must target the slowest current member.",
+      "testCriteria": "The answer is the best value found across the sweep, where each step keeps at most k members and removes the slowest.",
+      "patterns": ["efficiency-sweep", "min-heap-top-k"]
+    }
+  ]
+}

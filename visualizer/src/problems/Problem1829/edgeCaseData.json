@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1829",
+  "number": "1829",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "All-ones mask with XOR cancellation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Mask bound",
+    "Removal",
+    "Zero total"
+  ],
+  "cases": [
+    {
+      "id": "req-mask-bound",
+      "title": "Answer must fit the bit width",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mask bound",
+      "derivationTrace": "Requirement: the chosen value is limited to a fixed number of bits",
+      "inputExample": "{\"nums\":[0,1,1,3],\"maximumBit\":2}",
+      "description": "The best value is bounded by the allowed width, so the mask cannot exceed it.",
+      "testCriteria": "Each reported value is a non-negative integer below the bit-width limit.",
+      "patterns": [
+        "bit-mask",
+        "bounded-answer"
+      ]
+    },
+    {
+      "id": "main-remove-last",
+      "title": "Query removes the last element",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Removal",
+      "derivationTrace": "Strategy: remove the final value from the running XOR total",
+      "inputExample": "{\"nums\":[2,3,4,7],\"maximumBit\":3}",
+      "description": "Each query shrinks the array, so the running total must cancel the removed value.",
+      "testCriteria": "The answer for each query uses the total after that removal only.",
+      "patterns": [
+        "xor-cancellation",
+        "shrinking-array"
+      ]
+    },
+    {
+      "id": "main-zero-total",
+      "title": "Running total becomes zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero total",
+      "derivationTrace": "Strategy: a zero XOR total still selects the all-ones mask",
+      "inputExample": "{\"nums\":[1,1],\"maximumBit\":2}",
+      "description": "When the remaining total is zero the best value is still the full mask.",
+      "testCriteria": "The reported value equals the full allowed mask for that query.",
+      "patterns": [
+        "bit-mask",
+        "xor-cancellation"
+      ]
+    }
+  ]
+}

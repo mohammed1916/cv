@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2519",
+  "number": "2519",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count smaller on each side",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero k",
+    "Equal values",
+    "Too large k",
+    "One-sided"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-k",
+      "title": "Zero threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero k",
+      "derivationTrace": "Requirement: with k equal to zero every index passes the test",
+      "inputExample": "{\"nums\":[3,1,2],\"k\":0}",
+      "description": "Counts are never negative, so the condition holds at every index.",
+      "testCriteria": "The answer must equal the length of the array.",
+      "patterns": [
+        "brute-force-count",
+        "trivial-threshold"
+      ]
+    },
+    {
+      "id": "str-equal-values",
+      "title": "Equal values are not smaller",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: the comparison is strict, so equal neighbours do not count",
+      "inputExample": "{\"nums\":[2,2,2,2,2],\"k\":1}",
+      "description": "Every value is equal, so no element is strictly smaller than another.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "brute-force-count",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "str-one-sided",
+      "title": "Smaller values only on one side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One-sided",
+      "derivationTrace": "Strategy: an index needs smaller values on both sides, not just one",
+      "inputExample": "{\"nums\":[1,5,2,6,3,7],\"k\":2}",
+      "description": "Some indices have many smaller values on the left but few on the right.",
+      "testCriteria": "Both counts must be checked separately for each index.",
+      "patterns": [
+        "brute-force-count",
+        "two-sided-check"
+      ]
+    },
+    {
+      "id": "req-large-k",
+      "title": "Threshold exceeds available values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too large k",
+      "derivationTrace": "Requirement: k can be larger than the number of values on one side",
+      "inputExample": "{\"nums\":[5,1],\"k\":3}",
+      "description": "Each side has at most one value, so no index reaches the threshold.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "brute-force-count",
+        "impossible-threshold"
+      ]
+    }
+  ]
+}

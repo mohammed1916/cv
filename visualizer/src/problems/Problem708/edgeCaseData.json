@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem708",
+  "number": "708",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk the cycle to the gap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty cycle",
+    "All equal",
+    "Wrap point",
+    "Middle gap"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "An empty cycle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty cycle",
+      "derivationTrace": "Requirement: the list can be empty",
+      "inputExample": "{\"values\":[],\"insert\":4}",
+      "description": "With no node, the new node must point to itself.",
+      "testCriteria": "The result must be a one-node cycle holding 4.",
+      "patterns": [
+        "circular-list",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "All values equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All equal",
+      "derivationTrace": "Strategy: with no gap in the cycle, the walk must still stop after one full loop",
+      "inputExample": "{\"values\":[3,3,3],\"insert\":5}",
+      "description": "Every pair has the same values, so no ordinary gap fits and the walk ends at the head.",
+      "testCriteria": "The new node must go after the head.",
+      "patterns": [
+        "circular-list",
+        "gap-search"
+      ]
+    },
+    {
+      "id": "strat-high",
+      "title": "A value above the maximum wraps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap point",
+      "derivationTrace": "Strategy: the largest-to-smallest drop must accept values above the maximum",
+      "inputExample": "{\"values\":[3,4,1],\"insert\":9}",
+      "description": "The drop from 4 back to 1 is the wrap point, and 9 is larger than every value.",
+      "testCriteria": "The new node must go after 4.",
+      "patterns": [
+        "circular-list",
+        "wrap-case"
+      ]
+    },
+    {
+      "id": "req-middle",
+      "title": "A value in a middle gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Middle gap",
+      "derivationTrace": "Requirement: an ordinary gap in a sorted cycle",
+      "inputExample": "{\"values\":[1,3,5],\"insert\":4}",
+      "description": "The value sits between 3 and 5 without wrapping.",
+      "testCriteria": "The new node must go between 3 and 5.",
+      "patterns": [
+        "circular-list",
+        "gap-search"
+      ]
+    }
+  ]
+}

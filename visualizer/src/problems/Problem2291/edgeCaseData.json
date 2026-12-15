@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2291",
+  "number": "2291",
+  "approaches": [
+    { "id": "main", "name": "0/1 knapsack over the budget", "isMain": true }
+  ],
+  "tags": ["Zero budget", "No profit", "Budget limit", "Exact fit"],
+  "cases": [
+    {
+      "id": "req-zero-budget",
+      "title": "A zero budget buys nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero budget",
+      "derivationTrace": "Requirement: the budget is an integer from 0 upward, so a budget of zero is legal",
+      "inputExample": "{\"present\":[2,3],\"future\":[4,6],\"budget\":0}",
+      "description": "With no money to spend, the table's only reachable state is profit zero.",
+      "testCriteria": "The trace never selects a stock, so the reported profit comes only from an empty selection.",
+      "patterns": ["knapsack-01", "dp-table-budget"]
+    },
+    {
+      "id": "req-loss",
+      "title": "A stock that falls in price is skipped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No profit",
+      "derivationTrace": "Requirement: profit is future minus present, so a stock can have negative profit",
+      "inputExample": "{\"present\":[5],\"future\":[2],\"budget\":5}",
+      "description": "Buying a single stock whose future price is lower would lose money, so the best choice is to buy nothing.",
+      "testCriteria": "The trace shows the solver declining the negative-profit item rather than taking it.",
+      "patterns": ["knapsack-01", "skip-negative-value"]
+    },
+    {
+      "id": "strat-budget-limit",
+      "title": "The most profitable pair does not fit the budget",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Budget limit",
+      "derivationTrace": "Strategy: the table stores the best profit for each budget, so a pair that exceeds the budget must be compared with cheaper single items",
+      "inputExample": "{\"present\":[3,3,2],\"future\":[9,8,4],\"budget\":3}",
+      "description": "Two items together have more profit but cost more than the budget, so the table must fall back to a single item.",
+      "testCriteria": "The reported profit must match the best option that fits the budget, and the trace shows the table column at the budget limit.",
+      "patterns": ["knapsack-01", "dp-table-budget"]
+    },
+    {
+      "id": "strat-exact-fit",
+      "title": "Spending exactly the whole budget",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact fit",
+      "derivationTrace": "Strategy: the table is read at the full budget column, so exact-cost combinations must be counted",
+      "inputExample": "{\"present\":[1,2,3],\"future\":[3,2,6],\"budget\":3}",
+      "description": "A combination whose total cost equals the budget must be accepted, not only combinations strictly below it.",
+      "testCriteria": "The answer includes the exact-fit combination, and the trace reads the last column of the table.",
+      "patterns": ["knapsack-01", "exact-capacity"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1628",
+  "number": "1628",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack evaluation of postfix tokens",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single token",
+    "Subtraction order",
+    "Nested",
+    "Integer division"
+  ],
+  "cases": [
+    {
+      "id": "req-single-token",
+      "title": "Only one number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single token",
+      "derivationTrace": "Requirement: a single operand is already the whole expression, so the stack holds one value",
+      "inputExample": "{\"postfix\":[\"7\"]}",
+      "description": "The smallest valid postfix list.",
+      "testCriteria": "The answer must be the digit itself.",
+      "patterns": [
+        "stack-eval",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "strat-operand-order",
+      "title": "Subtraction order follows the stack",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subtraction order",
+      "derivationTrace": "Strategy: the second popped value is the left operand, so the order of pops matters for minus and divide",
+      "inputExample": "{\"postfix\":[\"2\",\"7\",\"-\"]}",
+      "description": "Swapping the operands changes the sign, which checks the pop order.",
+      "testCriteria": "The solver must apply the left operand first, giving the signed difference.",
+      "patterns": [
+        "stack-eval",
+        "operand-order"
+      ]
+    },
+    {
+      "id": "strat-nested",
+      "title": "Nested operators reuse earlier results",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: each operator pops the most recent results, so an inner result feeds the next operator",
+      "inputExample": "{\"postfix\":[\"3\",\"4\",\"+\",\"2\",\"*\"]}",
+      "description": "The inner sum is an operand of the outer product.",
+      "testCriteria": "The answer must reflect the sum before the product.",
+      "patterns": [
+        "stack-eval",
+        "nested-result"
+      ]
+    },
+    {
+      "id": "strat-division-truncation",
+      "title": "Division truncates toward zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Integer division",
+      "derivationTrace": "Strategy: integer division of a positive quotient rounds down, which the stack must keep",
+      "inputExample": "{\"postfix\":[\"7\",\"2\",\"/\"]}",
+      "description": "A non-exact quotient shows the rounding rule.",
+      "testCriteria": "The answer must be the truncated quotient.",
+      "patterns": [
+        "stack-eval",
+        "integer-division"
+      ]
+    }
+  ]
+}

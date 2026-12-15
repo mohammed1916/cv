@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3595",
+  "number": "3595",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bit-sliced ones and twos masks, then split by a differing bit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sign bit",
+    "Zero",
+    "Split bit",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "The shortest legal array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: three entries are the smallest that hold one once value and one twice value",
+      "inputExample": "{\"nums\":[2,-1,2]}",
+      "description": "Exactly one value appears once and one appears twice, so this three-element array is the minimal case.",
+      "testCriteria": "The pair returned must be the once value and then the twice value, in that order.",
+      "patterns": [
+        "minimal-length"
+      ]
+    },
+    {
+      "id": "req-zero-value",
+      "title": "Zero as the value seen once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero is an ordinary integer and must not be treated as a missing value",
+      "inputExample": "{\"nums\":[5,0,5,6,5,6]}",
+      "description": "The bit columns of zero are all empty, so the mask logic must still record it as the once value.",
+      "testCriteria": "The visualization must show zero surviving the first pass and being returned as the once value.",
+      "patterns": [
+        "zero-as-once"
+      ]
+    },
+    {
+      "id": "strat-split-high-bit",
+      "title": "Values differ only in a high bit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split bit",
+      "derivationTrace": "Strategy: the surviving column must be the one where the two special values differ",
+      "inputExample": "{\"nums\":[1024,1,1,8,8,8]}",
+      "description": "The once value and the twice value disagree at a high column, so the picked bit must sit there and separate them.",
+      "testCriteria": "The pick must be the lowest differing column, and both groups must decode the correct special value.",
+      "patterns": [
+        "split-by-differing-bit"
+      ]
+    },
+    {
+      "id": "strat-negative-once",
+      "title": "A negative value seen once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sign bit",
+      "derivationTrace": "Strategy: negative numbers occupy the sign column, so the column width must cover it",
+      "inputExample": "{\"nums\":[5,-8,3,5,3,5]}",
+      "description": "The once value is negative, so the masks must include the sign-extended columns or the pattern will not match.",
+      "testCriteria": "The visualization must use enough columns to show the negative value and must return it as the once value.",
+      "patterns": [
+        "negative-column",
+        "bit-width"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1791",
+  "number": "1791",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shared endpoint of first two edges",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest star",
+    "Large label",
+    "Shared endpoint"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "Smallest star with two edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest star",
+      "derivationTrace": "Requirement: a star with three nodes has exactly two edges",
+      "inputExample": "[[4,6],[6,2]]",
+      "description": "The minimal valid star; both edges touch node 6.",
+      "testCriteria": "The answer is 6.",
+      "patterns": [
+        "shared-endpoint"
+      ]
+    },
+    {
+      "id": "req-large-label",
+      "title": "Center has the largest label",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large label",
+      "derivationTrace": "Requirement: labels may be any value up to the node count, so the center can be large",
+      "inputExample": "[[2,9],[9,5],[9,7],[9,1]]",
+      "description": "The center is the largest label in the graph, so an approach that assumes small labels fails.",
+      "testCriteria": "The answer is 9.",
+      "patterns": [
+        "shared-endpoint"
+      ]
+    },
+    {
+      "id": "strat-first-edge",
+      "title": "First edge does not contain the center",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared endpoint",
+      "derivationTrace": "Strategy: intersect the first two edges; the first edge alone is not enough",
+      "inputExample": "[[8,3],[3,5],[3,6]]",
+      "description": "The first edge has node 8 and node 3, so the center is found only by intersecting with the second edge.",
+      "testCriteria": "The answer is 3.",
+      "patterns": [
+        "shared-endpoint"
+      ]
+    }
+  ]
+}

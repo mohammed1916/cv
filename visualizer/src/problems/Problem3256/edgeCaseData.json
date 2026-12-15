@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3256",
+  "number": "3256",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try every row triple and column assignment",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All negative",
+    "Wide grid",
+    "Rows forced",
+    "Row choice",
+    "Zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-neg",
+      "title": "All values negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All negative",
+      "derivationTrace": "Requirement: every cell is negative, so the best placement uses the least negative cells",
+      "inputExample": "{\"grid\":[[-1,-2,-3],[-4,-5,-6],[-7,-8,-9]]}",
+      "description": "With a 3 by 3 grid all three rooks are forced, so the search must still pick the best arrangement.",
+      "testCriteria": "The trace should show all permutations of the three columns being considered.",
+      "patterns": [
+        "brute-force-rows",
+        "column-assignment"
+      ]
+    },
+    {
+      "id": "req-wide",
+      "title": "A wide grid with more columns than rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wide grid",
+      "derivationTrace": "Requirement: the grid has five columns, so the column choice is wider than the row choice",
+      "inputExample": "{\"grid\":[[1,2,3,4,5],[5,4,3,2,1],[0,0,9,0,0]]}",
+      "description": "More columns than rows gives many column assignments per row triple.",
+      "testCriteria": "The trace should show distinct columns for every rook.",
+      "patterns": [
+        "brute-force-rows",
+        "column-assignment"
+      ]
+    },
+    {
+      "id": "str-forced",
+      "title": "Three rows force one row per rook",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rows forced",
+      "derivationTrace": "Strategy: with exactly three rows, the row triple is fixed and only the columns vary",
+      "inputExample": "{\"grid\":[[9,9,9],[1,1,1],[1,1,1]]}",
+      "description": "A row triple has no choice when the grid has three rows.",
+      "testCriteria": "The trace should show the same row triple with different column assignments.",
+      "patterns": [
+        "brute-force-rows",
+        "column-assignment"
+      ]
+    },
+    {
+      "id": "str-choice",
+      "title": "Four rows, so one row is skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Row choice",
+      "derivationTrace": "Strategy: with four rows, the search must try each triple and skip the weakest row",
+      "inputExample": "{\"grid\":[[9,0,0],[0,9,0],[0,0,9],[5,5,5]]}",
+      "description": "The best triple is not always the one that includes the largest row.",
+      "testCriteria": "The trace should compare triples that skip different rows.",
+      "patterns": [
+        "brute-force-rows",
+        "row-triple"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero cells everywhere",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: the sum is zero whatever is placed, so ties must not break the search",
+      "inputExample": "{\"grid\":[[0,0,0],[0,0,0],[0,0,0]]}",
+      "description": "Equal sums test whether a tie is handled without a special case.",
+      "testCriteria": "The trace should finish with a zero sum and report the placement it found.",
+      "patterns": [
+        "brute-force-rows",
+        "tie-handling"
+      ]
+    }
+  ]
+}

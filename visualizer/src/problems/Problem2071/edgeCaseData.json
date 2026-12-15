@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2071",
+  "number": "2071",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search with weakest-first assignment",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Pills",
+    "More Tasks Than Workers",
+    "Pill Choice",
+    "Feasibility"
+  ],
+  "cases": [
+    {
+      "id": "req-no-pills",
+      "title": "No pills available",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Pills",
+      "derivationTrace": "Requirement: the pill count can be zero",
+      "inputExample": "{\"tasks\":[4,2,6],\"workers\":[3,5,7],\"pills\":0,\"strength\":2}",
+      "description": "With no pills, the answer is the largest prefix of easy tasks that workers can do unaided.",
+      "testCriteria": "The count must use only direct task-to-worker matches and must not assume a pill is available.",
+      "patterns": [
+        "binary-search-answer",
+        "feasibility-check"
+      ]
+    },
+    {
+      "id": "req-more-tasks",
+      "title": "More tasks than workers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Feasibility",
+      "derivationTrace": "Requirement: each worker takes at most one task",
+      "inputExample": "{\"tasks\":[1,2,3,4,5],\"workers\":[5,6],\"pills\":1,\"strength\":3}",
+      "description": "The count can never exceed the number of workers, even if many tasks are easy.",
+      "testCriteria": "The returned count must be at most two, and the chosen tasks must be the easiest ones that fit.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-hard-boosted",
+      "title": "A pill goes to the hardest reachable task",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pill Choice",
+      "derivationTrace": "Strategy: a boosted worker takes the hardest task it can reach, leaving easier tasks for unboosted workers",
+      "inputExample": "{\"tasks\":[2,5,6],\"workers\":[1,4,6],\"pills\":2,\"strength\":3}",
+      "description": "Using a pill on an easy task wastes it when a harder task is reachable.",
+      "testCriteria": "The test must show that the pill is spent on the hardest reachable task, which can change the maximum count.",
+      "patterns": [
+        "greedy-choice",
+        "pill-boost"
+      ]
+    },
+    {
+      "id": "str-weakest-first",
+      "title": "Weakest workers are matched first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Feasibility",
+      "derivationTrace": "Strategy: the weakest worker in the candidate set takes the easiest task it can do",
+      "inputExample": "{\"tasks\":[3,3,9],\"workers\":[2,3,10],\"pills\":1,\"strength\":6}",
+      "description": "Matching the strongest worker to the easiest task would waste strength that a weaker worker needs.",
+      "testCriteria": "The feasibility test for each candidate count must scan workers from weakest upward and report whether all candidate tasks are covered.",
+      "patterns": [
+        "two-pointers",
+        "feasibility-check"
+      ]
+    }
+  ]
+}

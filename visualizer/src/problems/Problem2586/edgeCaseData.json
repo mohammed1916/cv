@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2586",
+  "number": "2586",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix counts of qualifying words",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single word",
+    "Vowel ends",
+    "Full range",
+    "Repeated query"
+  ],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "One word that qualifies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: One word that qualifies",
+      "inputExample": "{\"words\":[\"aei\"],\"queries\":[[0,0]]}",
+      "description": "The only word starts and ends with a vowel, so it counts.",
+      "testCriteria": "The count for the single query must be one.",
+      "patterns": [
+        "prefix-count",
+        "range-query"
+      ]
+    },
+    {
+      "id": "req-vowel-ends",
+      "title": "Only words that start and end with vowels count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Vowel ends",
+      "derivationTrace": "Requirement: Only words that start and end with vowels count",
+      "inputExample": "{\"words\":[\"aa\",\"ab\",\"ba\",\"e\"],\"queries\":[[0,3],[1,2]]}",
+      "description": "Words that start with a vowel but end with a consonant are excluded, which separates the two rules.",
+      "testCriteria": "The counts must include only words with a vowel at both ends.",
+      "patterns": [
+        "prefix-count",
+        "range-query"
+      ]
+    },
+    {
+      "id": "strat-full-range",
+      "title": "A query covering the whole list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full range",
+      "derivationTrace": "Strategy: A query covering the whole list",
+      "inputExample": "{\"words\":[\"ou\",\"ua\",\"xyz\",\"io\"],\"queries\":[[0,3],[2,2],[1,1]]}",
+      "description": "The prefix counts must be subtracted correctly for a range starting at zero.",
+      "testCriteria": "The full-range answer must equal the prefix total, and the other ranges must subtract the earlier prefix.",
+      "patterns": [
+        "prefix-count",
+        "range-query"
+      ]
+    },
+    {
+      "id": "strat-repeated-query",
+      "title": "Repeated queries and a word that fails",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated query",
+      "derivationTrace": "Strategy: Repeated queries and a word that fails",
+      "inputExample": "{\"words\":[\"o\",\"x\",\"a\"],\"queries\":[[0,0],[0,0],[2,2]]}",
+      "description": "Repeated queries must give the same answer, and the non-qualifying word in the middle must not leak into other ranges.",
+      "testCriteria": "Identical queries must return identical counts.",
+      "patterns": [
+        "prefix-count",
+        "range-query"
+      ]
+    }
+  ]
+}

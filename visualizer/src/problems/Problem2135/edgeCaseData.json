@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2135",
+  "number": "2135",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Letter mask removal",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Letter sets",
+    "Added letter",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-order",
+      "title": "Anagram order does not matter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Letter sets",
+      "derivationTrace": "Requirement: the start word can be rearranged, so only its letter set matters",
+      "inputExample": "{\"startWords\":[\"abc\"],\"targetWords\":[\"cab\",\"bca\"]}",
+      "description": "Both targets contain the same letters as the start word plus one more, so the order is irrelevant.",
+      "testCriteria": "Both target words are counted when their letter sets match after removing one letter.",
+      "patterns": [
+        "bitmask",
+        "set-match"
+      ]
+    },
+    {
+      "id": "req-no-dup",
+      "title": "Each start word uses distinct letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: no letter repeats within a start word",
+      "inputExample": "{\"startWords\":[\"ab\",\"ba\"],\"targetWords\":[\"abc\"]}",
+      "description": "Two start words with the same letter set produce one mask, so the count must not double.",
+      "testCriteria": "The target is counted once.",
+      "patterns": [
+        "bitmask",
+        "set-dedupe"
+      ]
+    },
+    {
+      "id": "str-remove",
+      "title": "Removing each possible letter from the target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Added letter",
+      "derivationTrace": "Strategy: remove every letter from the target and look for the remainder among start masks",
+      "inputExample": "{\"startWords\":[\"ant\",\"act\"],\"targetWords\":[\"tacx\",\"ants\"]}",
+      "description": "Each target is checked by removing one letter at a time, so both kinds of match are exercised.",
+      "testCriteria": "A target is counted when any single-letter removal reaches a start mask.",
+      "patterns": [
+        "bitmask",
+        "set-match"
+      ]
+    }
+  ]
+}

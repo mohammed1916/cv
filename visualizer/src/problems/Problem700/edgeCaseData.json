@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem700",
+  "number": "700",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Iterative BST search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Root match",
+    "Missing value",
+    "Deep match",
+    "Single node"
+  ],
+  "cases": [
+    {
+      "id": "req-root",
+      "title": "The target is the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root match",
+      "derivationTrace": "Requirement: the search can end at the first node",
+      "inputExample": "{\"root\":[5,3,8],\"val\":5}",
+      "description": "The first comparison already matches, so the subtree is the whole tree.",
+      "testCriteria": "The result must be the whole tree from the root.",
+      "patterns": [
+        "bst-descent",
+        "ordered-search"
+      ]
+    },
+    {
+      "id": "req-missing",
+      "title": "The target is absent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing value",
+      "derivationTrace": "Requirement: the answer is null when the path ends",
+      "inputExample": "{\"root\":[6,2,9,1,4],\"val\":5}",
+      "description": "The search goes left at 6, right at 2, and reaches a null child.",
+      "testCriteria": "The answer must be null.",
+      "patterns": [
+        "bst-descent"
+      ]
+    },
+    {
+      "id": "strat-deep",
+      "title": "The match is at a deep leaf",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep match",
+      "derivationTrace": "Strategy: each comparison must pick exactly one side",
+      "inputExample": "{\"root\":[8,3,10,1,6,null,14],\"val\":14}",
+      "description": "The path goes right at 8 and then right at 10 to reach the deepest match.",
+      "testCriteria": "The result must be the subtree rooted at 14.",
+      "patterns": [
+        "bst-descent",
+        "ordered-search"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single node that is not the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a one-node tree can still be missing the target",
+      "inputExample": "{\"root\":[2],\"val\":3}",
+      "description": "The root is not 3 and has no children to move to.",
+      "testCriteria": "The answer must be null.",
+      "patterns": [
+        "bst-descent"
+      ]
+    }
+  ]
+}

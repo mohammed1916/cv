@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2897",
+  "number": "2897",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy bit-column packing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "k equals length",
+    "Single value",
+    "Bit columns"
+  ],
+  "cases": [
+    {
+      "id": "req-zeros",
+      "title": "All zeros pack into zero sums",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero values carry no bits, so every packed number contributes nothing",
+      "inputExample": "{\"nums\":[0,0,0],\"k\":2}",
+      "description": "The bit columns are empty, so the sum of squares must stay zero.",
+      "testCriteria": "The trace shows every round adding zero and the total unchanged.",
+      "patterns": [
+        "bit-packing",
+        "zero-values"
+      ]
+    },
+    {
+      "id": "req-k-equals-length",
+      "title": "Choosing every element is the forced case",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "k equals length",
+      "derivationTrace": "Requirement: when k equals the length, all numbers must be picked, so no packing choice remains",
+      "inputExample": "{\"nums\":[3,5],\"k\":2}",
+      "description": "With k equal to the length there is no room to leave any value out.",
+      "testCriteria": "The trace shows exactly two rounds and no skipped value.",
+      "patterns": [
+        "bit-packing",
+        "forced-choice"
+      ]
+    },
+    {
+      "id": "strat-single-column",
+      "title": "Many bits share one column when k is one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single value",
+      "derivationTrace": "Strategy: with one chosen number, every bit must go into that number, so the bit columns merge",
+      "inputExample": "{\"nums\":[1,2,4],\"k\":1}",
+      "description": "Packing into one slot collects all bits, which is the largest possible square of the combined value.",
+      "testCriteria": "The trace accumulates each bit column into the one slot and reports one square at the end.",
+      "patterns": [
+        "bit-packing",
+        "column-count"
+      ]
+    },
+    {
+      "id": "strat-max-value",
+      "title": "The largest allowed value uses all eight bit columns",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bit columns",
+      "derivationTrace": "Strategy: the count array has one slot per bit, so 255 is the case that fills every column",
+      "inputExample": "{\"nums\":[255,0],\"k\":1}",
+      "description": "A value with all eight bits set tests the full range of the column counts.",
+      "testCriteria": "The trace sets every bit column and the result reflects that single full value.",
+      "patterns": [
+        "bit-packing",
+        "column-count"
+      ]
+    }
+  ]
+}

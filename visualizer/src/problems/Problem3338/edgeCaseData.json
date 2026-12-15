@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3338",
+  "number": "3338",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dense rank then filter rank 2",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single distinct salary",
+    "Ties",
+    "Empty table",
+    "Multiple departments"
+  ],
+  "cases": [
+    {
+      "id": "req-single-salary",
+      "title": "Department with one distinct salary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single distinct salary",
+      "derivationTrace": "Requirement: a department needs two distinct salaries to have a second-highest value",
+      "inputExample": "{\"employees\":[{\"emp_id\":1,\"name\":\"Ada\",\"dept\":\"Core\",\"salary\":100},{\"emp_id\":2,\"name\":\"Ben\",\"dept\":\"Core\",\"salary\":100}]}",
+      "description": "Both rows share the top salary, so no second distinct value exists in that department.",
+      "testCriteria": "The result must omit this department; the trace should show the rank filter removing every row.",
+      "patterns": [
+        "dense-rank",
+        "partition-by"
+      ]
+    },
+    {
+      "id": "str-tie-second",
+      "title": "Tied rows at the second value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: rows tied on the second distinct salary must all be returned, not just one",
+      "inputExample": "{\"employees\":[{\"emp_id\":1,\"name\":\"Cy\",\"dept\":\"Ops\",\"salary\":90},{\"emp_id\":2,\"name\":\"Di\",\"dept\":\"Ops\",\"salary\":90},{\"emp_id\":3,\"name\":\"Ed\",\"dept\":\"Ops\",\"salary\":80},{\"emp_id\":4,\"name\":\"Fa\",\"dept\":\"Ops\",\"salary\":80}]}",
+      "description": "Dense rank keeps every tied row at rank two, so the filter returns both rows with the second salary.",
+      "testCriteria": "The trace must show both rank-two rows kept and ordered by emp_id.",
+      "patterns": [
+        "dense-rank",
+        "ties"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty employee table",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty table",
+      "derivationTrace": "Requirement: an empty table has no departments to rank",
+      "inputExample": "{\"employees\":[]}",
+      "description": "With no rows, every phase produces nothing.",
+      "testCriteria": "The solver must return an empty result without an error.",
+      "patterns": [
+        "empty-input"
+      ]
+    },
+    {
+      "id": "str-multi-dept",
+      "title": "Two departments with different shapes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple departments",
+      "derivationTrace": "Strategy: ranking restarts inside each department, so one department cannot affect another",
+      "inputExample": "{\"employees\":[{\"emp_id\":5,\"name\":\"Gu\",\"dept\":\"Sales\",\"salary\":70},{\"emp_id\":6,\"name\":\"Hi\",\"dept\":\"Sales\",\"salary\":60},{\"emp_id\":7,\"name\":\"Ix\",\"dept\":\"Eng\",\"salary\":120},{\"emp_id\":8,\"name\":\"Jo\",\"dept\":\"Eng\",\"salary\":100},{\"emp_id\":9,\"name\":\"Ky\",\"dept\":\"Eng\",\"salary\":90}]}",
+      "description": "Sales has two distinct salaries and Eng has three, so each department keeps its own rank two.",
+      "testCriteria": "The trace must show the ranks computed per department and the result sorted by emp_id.",
+      "patterns": [
+        "dense-rank",
+        "partition-by"
+      ]
+    }
+  ]
+}

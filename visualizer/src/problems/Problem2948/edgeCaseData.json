@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2948",
+  "number": "2948",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find groups with sorted writes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Limit",
+    "Chain",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-limit",
+      "title": "Limit of zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit",
+      "derivationTrace": "With limit zero only equal values can swap, so the array should stay as it is",
+      "inputExample": "{\"nums\":[3,1,2],\"limit\":0}",
+      "description": "Checks that no swap happens when the limit forbids all distinct pairs.",
+      "testCriteria": "Solver returns the original order.",
+      "patterns": [
+        "union-find",
+        "limit-zero"
+      ]
+    },
+    {
+      "id": "strat-chain-groups",
+      "title": "Values chain through neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Values can connect through intermediate values even when the ends are far apart",
+      "inputExample": "{\"nums\":[1,3,5,7],\"limit\":2}",
+      "description": "Tests that connected components merge through a chain.",
+      "testCriteria": "Solver writes each component back in sorted order.",
+      "patterns": [
+        "union-find",
+        "component-sort"
+      ]
+    },
+    {
+      "id": "strat-duplicate-values",
+      "title": "Repeated values in several positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Equal values share a component, and sorting them keeps the array unchanged within that group",
+      "inputExample": "{\"nums\":[4,4,1,4],\"limit\":0}",
+      "description": "Checks that duplicate values do not cause unexpected moves.",
+      "testCriteria": "Solver returns the order defined by the component writes.",
+      "patterns": [
+        "union-find",
+        "duplicates"
+      ]
+    }
+  ]
+}

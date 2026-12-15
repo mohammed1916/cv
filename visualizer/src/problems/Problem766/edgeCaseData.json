@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem766",
+  "number": "766",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare each cell with its northwest neighbour",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single row",
+    "Single column",
+    "Mismatch",
+    "Wide"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: a single row has no diagonal pair to compare",
+      "inputExample": "[[1,2,3]]",
+      "description": "No cell has a northwest neighbour, so every diagonal is trivially constant.",
+      "testCriteria": "The result is true.",
+      "patterns": [
+        "diagonal-invariant"
+      ]
+    },
+    {
+      "id": "req-single-column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single column",
+      "derivationTrace": "Requirement: a single column also has no diagonal pair",
+      "inputExample": "[[1],[2]]",
+      "description": "Only one cell per diagonal, so the check passes.",
+      "testCriteria": "The result is true.",
+      "patterns": [
+        "diagonal-invariant"
+      ]
+    },
+    {
+      "id": "str-main-mismatch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mismatch",
+      "derivationTrace": "Strategy: one differing northwest pair fails the whole matrix",
+      "inputExample": "[[1,2,3],[4,1,9]]",
+      "description": "The cell at row 1 column 2 differs from its northwest neighbour.",
+      "testCriteria": "The result is false.",
+      "patterns": [
+        "diagonal-invariant",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "str-main-wide",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wide",
+      "derivationTrace": "Strategy: each diagonal must hold one value across a wide matrix",
+      "inputExample": "[[7,8,9,10],[5,7,8,9]]",
+      "description": "Every diagonal has the same value, including the last column.",
+      "testCriteria": "The result is true.",
+      "patterns": [
+        "diagonal-invariant"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3904",
+  "number": "3904",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Linear suffix and prefix extrema stable-index scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Large input",
+    "Threshold",
+    "No passing index"
+  ],
+  "cases": [
+    {
+      "id": "req-no-pass",
+      "title": "Every index fails",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No passing index",
+      "derivationTrace": "Requirement: if no index passes, return -1",
+      "inputExample": "{\"nums\":[10,1,10],\"k\":0}",
+      "description": "The scan completes without a passing index and returns -1.",
+      "testCriteria": "The result is -1.",
+      "patterns": [
+        "no-answer"
+      ]
+    },
+    {
+      "id": "st-linear",
+      "title": "Linear scan on a long array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large input",
+      "derivationTrace": "Strategy: suffix minima are built once, then one prefix pass checks each index",
+      "inputExample": "{\"nums\":[9,8,7,6,1],\"k\":1}",
+      "description": "The visual should not rescan prefixes and suffixes for each index.",
+      "testCriteria": "The total work grows with the length, and the answer matches the first passing index.",
+      "patterns": [
+        "linear-scan",
+        "suffix-minimum"
+      ]
+    },
+    {
+      "id": "req-inclusive",
+      "title": "Inclusive comparison at the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: an index with score equal to k passes",
+      "inputExample": "{\"nums\":[2,4],\"k\":2}",
+      "description": "Equal to k should pass.",
+      "testCriteria": "The index is returned.",
+      "patterns": [
+        "boundary"
+      ]
+    }
+  ]
+}

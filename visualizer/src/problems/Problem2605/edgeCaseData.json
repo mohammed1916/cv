@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2605",
+  "number": "2605",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shared digit, otherwise the smallest digit pair",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shared digit",
+    "Pair order",
+    "Single digits",
+    "Long lists"
+  ],
+  "cases": [
+    {
+      "id": "req-shared",
+      "title": "Shared digit is the answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared digit",
+      "derivationTrace": "Requirement: a single digit in both lists gives the smallest possible number",
+      "inputExample": "{\"nums1\":[8,2],\"nums2\":[2,5]}",
+      "description": "Both lists contain the digit two.",
+      "testCriteria": "The answer must be the shared digit.",
+      "patterns": [
+        "set-intersection",
+        "digit-pair"
+      ]
+    },
+    {
+      "id": "strat-pair",
+      "title": "Pair order decides the result",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair order",
+      "derivationTrace": "Strategy: with no shared digit, the smaller pair is the smaller of the two orderings",
+      "inputExample": "{\"nums1\":[7,4],\"nums2\":[2,9]}",
+      "description": "The two smallest digits sit in different lists, so their order decides the result.",
+      "testCriteria": "The answer must compare both two-digit orders.",
+      "patterns": [
+        "set-intersection",
+        "digit-pair"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One digit in each list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digits",
+      "derivationTrace": "Requirement: each list may hold just one digit",
+      "inputExample": "{\"nums1\":[9],\"nums2\":[1]}",
+      "description": "Both lists contain one digit and no digit is shared.",
+      "testCriteria": "The answer must be the smaller two-digit ordering.",
+      "patterns": [
+        "digit-pair"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "Longer lists with no overlap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long lists",
+      "derivationTrace": "Requirement: longer lists still reduce to the two smallest digits",
+      "inputExample": "{\"nums1\":[5,6,9],\"nums2\":[1,7]}",
+      "description": "Several digits in each list and none shared.",
+      "testCriteria": "The answer must use the smallest digit of each list.",
+      "patterns": [
+        "set-intersection",
+        "digit-pair"
+      ]
+    }
+  ]
+}

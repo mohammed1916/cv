@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3337",
+  "number": "3337",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Transition matrix power",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero rounds",
+    "Uniform expansion",
+    "Long expansion",
+    "Power by squaring"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-rounds",
+      "title": "No expansion rounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero rounds",
+      "derivationTrace": "Requirement: t can be zero, so the length is the original length",
+      "inputExample": "{\"s\":\"abc\",\"t\":0,\"nums\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "description": "With no rounds the transition matrix is never applied.",
+      "testCriteria": "The answer must equal the original length; the trace should show the identity power.",
+      "patterns": [
+        "matrix-power"
+      ]
+    },
+    {
+      "id": "str-uniform",
+      "title": "Every letter expands to one letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uniform expansion",
+      "derivationTrace": "Strategy: when every nums entry is one, the matrix is a shift and the length stays constant",
+      "inputExample": "{\"s\":\"abcxyz\",\"t\":4,\"nums\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "description": "Each letter maps to one letter, so the total length should not change across rounds.",
+      "testCriteria": "The trace must show the count vector moving between letters with the sum unchanged.",
+      "patterns": [
+        "matrix-power",
+        "count-vector"
+      ]
+    },
+    {
+      "id": "str-long-expansion",
+      "title": "Letter z expands by twenty-five",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long expansion",
+      "derivationTrace": "Strategy: a large expansion from z makes the exponent sensitive to matrix multiplication order",
+      "inputExample": "{\"s\":\"z\",\"t\":2,\"nums\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,25]}",
+      "description": "The transition from z is wide, so the counts grow quickly over two rounds.",
+      "testCriteria": "The trace must show the matrix powers multiplied in the correct order and the final sum taken modulo the prime.",
+      "patterns": [
+        "matrix-power",
+        "modular-arithmetic"
+      ]
+    },
+    {
+      "id": "str-power-by-squaring",
+      "title": "Exponent that needs several squarings",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power by squaring",
+      "derivationTrace": "Strategy: a larger exponent should use repeated squaring rather than repeated multiplication",
+      "inputExample": "{\"s\":\"ab\",\"t\":9,\"nums\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "description": "The exponent has several set bits, so the squaring path must combine them.",
+      "testCriteria": "The trace must show the squared matrices and the combination of the set bits.",
+      "patterns": [
+        "matrix-power",
+        "power-by-squaring"
+      ]
+    }
+  ]
+}

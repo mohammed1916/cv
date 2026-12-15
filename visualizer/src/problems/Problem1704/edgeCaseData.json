@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1704",
+  "number": "1704",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count vowels in each half",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal halves",
+    "Unequal halves",
+    "Mixed case",
+    "Minimum length"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "Two letters split into one each",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: two letters split into one each",
+      "inputExample": "\"ab\"",
+      "description": "The smallest legal string splits into two single letters, which tests the split point.",
+      "testCriteria": "The answer must be a comparison of one letter with one letter.",
+      "patterns": [
+        "vowel-count-halves"
+      ]
+    },
+    {
+      "id": "strategy-mixed-case",
+      "title": "Capitals count as vowels",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed case",
+      "derivationTrace": "Strategy: capitals count as vowels",
+      "inputExample": "\"AeIoUz\"",
+      "description": "Uppercase vowels must be counted just like lowercase ones, so the case test checks the vowel set.",
+      "testCriteria": "The trace must count both uppercase and lowercase vowels on each side.",
+      "patterns": [
+        "vowel-count-halves"
+      ]
+    },
+    {
+      "id": "req-unequal-halves",
+      "title": "Vowel counts differ across the split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unequal halves",
+      "derivationTrace": "Requirement: vowel counts differ across the split",
+      "inputExample": "\"bookkeeper\"",
+      "description": "The halves have different vowel totals, so the answer must be false.",
+      "testCriteria": "The answer must reflect the mismatch and the visual must show both totals.",
+      "patterns": [
+        "vowel-count-halves"
+      ]
+    },
+    {
+      "id": "strategy-no-vowels",
+      "title": "Halves with no vowels",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal halves",
+      "derivationTrace": "Strategy: halves with no vowels",
+      "inputExample": "\"rhythmsnqz\"",
+      "description": "Two halves with no vowels are equal, so the test checks the zero case on both sides.",
+      "testCriteria": "The answer must be true and the trace must show zero counts on both sides.",
+      "patterns": [
+        "vowel-count-halves"
+      ]
+    },
+    {
+      "id": "req-length-cap",
+      "title": "Forty letters at the cap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal halves",
+      "derivationTrace": "Requirement: forty letters at the cap",
+      "inputExample": "\"aeiouaeiouaeiouaeiouaeiouaeiouaeiouaeiouaeiouaeiou\"",
+      "description": "The longest allowed string is split evenly, which checks the middle index on a full-length input.",
+      "testCriteria": "The visual must split at the middle of the forty characters and report both counts.",
+      "patterns": [
+        "vowel-count-halves"
+      ]
+    }
+  ]
+}

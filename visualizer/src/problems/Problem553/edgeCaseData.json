@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem553",
+  "number": "553",
+  "approaches": [
+    { "id": "main", "name": "Fixed bracketing a / (b / c / ... / z)", "isMain": true }
+  ],
+  "tags": ["Single number", "Two numbers", "Three numbers", "Many numbers"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One number has no division",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single number",
+      "derivationTrace": "Requirement: the list may have length one, and then no operator can be placed",
+      "inputExample": "[5]",
+      "description": "The expression is only the number itself, so the solver must return it without adding brackets.",
+      "testCriteria": "The output is the single number as text, with no division sign and no parentheses.",
+      "patterns": ["bracket-chain", "base-case"]
+    },
+    {
+      "id": "req-two",
+      "title": "Two numbers need no brackets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two numbers",
+      "derivationTrace": "Requirement: with two numbers the only expression is a / b, so the order is the whole choice",
+      "inputExample": "[10,2]",
+      "description": "Two numbers leave only one possible placement, so the output must not add parentheses that change nothing.",
+      "testCriteria": "The output is first divided by second with no parentheses around the pair.",
+      "patterns": ["bracket-chain", "base-case"]
+    },
+    {
+      "id": "req-three",
+      "title": "Three numbers need one pair of brackets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Three numbers",
+      "derivationTrace": "Requirement: with three numbers, the denominator must be the product-like chain of the last two, which needs a bracket",
+      "inputExample": "[2,3,4]",
+      "description": "The first number stays on top. Without brackets the last two numbers would multiply the denominator instead of sitting in the chain.",
+      "testCriteria": "The expression must bracket the later numbers as one denominator group after the first number.",
+      "patterns": ["bracket-chain", "greedy-choice"]
+    },
+    {
+      "id": "strat-main-chain",
+      "title": "Later numbers keep their order in the chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Many numbers",
+      "derivationTrace": "Strategy: the chain a / (b / c / ... / z) keeps the order of the later numbers",
+      "inputExample": "[1000,2,3,4,5]",
+      "description": "A long list tests that every later number lands in the denominator in its original order and that the first number stays on top.",
+      "testCriteria": "The output must start with 1000 and place 2, 3, 4, 5 inside one bracketed denominator chain in that order.",
+      "patterns": ["bracket-chain", "greedy-choice"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3562",
+  "number": "3562",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tree dynamic programming with boss-bought state",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No budget",
+    "Single employee",
+    "Losing stock",
+    "Boss discount"
+  ],
+  "cases": [
+    {
+      "id": "req-nobudget",
+      "title": "No budget at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No budget",
+      "derivationTrace": "Requirement: budget can be zero",
+      "inputExample": "{\"n\":1,\"present\":[5],\"future\":[9],\"hierarchy\":[],\"budget\":0}",
+      "description": "Nothing can be bought, so the profit is zero.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "budget-zero",
+        "knapsack-base"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One employee with a gain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single employee",
+      "derivationTrace": "Requirement: a single node is a complete tree",
+      "inputExample": "{\"n\":1,\"present\":[5],\"future\":[9],\"hierarchy\":[],\"budget\":5}",
+      "description": "The only employee can be bought at the full price within budget.",
+      "testCriteria": "The profit equals future minus present.",
+      "patterns": [
+        "tree-leaf",
+        "knapsack"
+      ]
+    },
+    {
+      "id": "req-loss",
+      "title": "A losing purchase is skipped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Losing stock",
+      "derivationTrace": "Requirement: buying may lose money",
+      "inputExample": "{\"n\":1,\"present\":[9],\"future\":[3],\"hierarchy\":[],\"budget\":20}",
+      "description": "Future value is below the cost, so buying would reduce profit.",
+      "testCriteria": "The answer is zero, not negative.",
+      "patterns": [
+        "skip-loss",
+        "knapsack"
+      ]
+    },
+    {
+      "id": "str-discount",
+      "title": "Boss purchase changes the child price",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boss discount",
+      "derivationTrace": "Strategy: keep two tables per employee, one for a bought boss and one for an unbought boss",
+      "inputExample": "{\"n\":2,\"present\":[4,6],\"future\":[10,7],\"hierarchy\":[[1,2]],\"budget\":12}",
+      "description": "The child can be bought cheaper when the direct boss buys, so the two cases must be kept separate.",
+      "testCriteria": "The profit reflects the discounted price only when the boss is bought.",
+      "patterns": [
+        "tree-dp",
+        "two-state-table"
+      ]
+    }
+  ]
+}

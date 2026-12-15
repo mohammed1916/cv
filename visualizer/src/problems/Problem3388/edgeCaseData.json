@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3388",
+  "number": "3388",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate both cuts and check prefixes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum length",
+    "Repeated values",
+    "No split"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "Three values give one split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: nums has at least three values, so only one split may exist",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "The smallest legal array has exactly one way to cut into three non-empty parts.",
+      "testCriteria": "The solver checks that one split and returns a count of 0 or 1.",
+      "patterns": [
+        "two-cut-enumeration"
+      ]
+    },
+    {
+      "id": "req-repeated-values",
+      "title": "Repeated values make many prefixes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated values",
+      "derivationTrace": "Requirement: values are small, so repeats create overlapping prefixes",
+      "inputExample": "{\"nums\":[0,0,0,0,0]}",
+      "description": "Many splits share prefix structure, which tests the prefix check on long matches.",
+      "testCriteria": "The prefix check accepts overlapping repeated parts.",
+      "patterns": [
+        "two-cut-enumeration",
+        "prefix-check"
+      ]
+    },
+    {
+      "id": "str-no-split",
+      "title": "No beautiful split exists",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No split",
+      "derivationTrace": "Strategy: when no prefix relation holds for any pair of cuts, the count stays at 0",
+      "inputExample": "{\"nums\":[3,2,1]}",
+      "description": "Every cut produces parts that do not begin with one another.",
+      "testCriteria": "The count is 0 and the loop finishes without a match.",
+      "patterns": [
+        "two-cut-enumeration",
+        "prefix-check"
+      ]
+    }
+  ]
+}

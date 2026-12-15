@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1530",
+  "number": "1530",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Post-order depth counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leaves",
+    "Depth",
+    "Pairs",
+    "Tree shape"
+  ],
+  "cases": [
+    {
+      "id": "req-one-leaf",
+      "title": "A single leaf makes no pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaves",
+      "derivationTrace": "Requirement: a pair needs two different leaves",
+      "inputExample": "{\"tree\":[5],\"distance\":2}",
+      "description": "A tree with one leaf has no two leaves to pair.",
+      "testCriteria": "The answer is 0 and the visual should show one leaf with nothing to pair against.",
+      "patterns": [
+        "leaf-count"
+      ]
+    },
+    {
+      "id": "req-skewed-chain",
+      "title": "A chain has one leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree shape",
+      "derivationTrace": "Requirement: the leaves are the nodes with no children",
+      "inputExample": "{\"tree\":[1,null,2,null,3],\"distance\":3}",
+      "description": "Each node has at most one child, so the only leaf is at the bottom of the chain.",
+      "testCriteria": "Depth counts should contain one leaf and no pair should be formed.",
+      "patterns": [
+        "depth-count-merge"
+      ]
+    },
+    {
+      "id": "strat-distance-equal",
+      "title": "Exactly the limit still counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Depth",
+      "derivationTrace": "Strategy: compare the depth sum with the limit using less-than-or-equal",
+      "inputExample": "{\"tree\":[1,2,3,4,5],\"distance\":3}",
+      "description": "A pair whose path length equals the limit must be counted.",
+      "testCriteria": "The visual should accept a pair at exactly distance 3 and reject none of the pairs that meet the limit.",
+      "patterns": [
+        "pairs-by-depth-sum",
+        "post-order-dp"
+      ]
+    },
+    {
+      "id": "strat-zero-sum-depths",
+      "title": "Two leaves beside each other are too far",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Depth",
+      "derivationTrace": "Strategy: the smallest possible pair distance is two",
+      "inputExample": "{\"tree\":[1,2,3],\"distance\":1}",
+      "description": "Sibling leaves are two edges apart, so a limit of one forbids every pair.",
+      "testCriteria": "The answer should be 0 and the depth sums should start from two edges.",
+      "patterns": [
+        "pairs-by-depth-sum"
+      ]
+    },
+    {
+      "id": "strat-uneven-merge",
+      "title": "Depth lists from both sides merge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Depth",
+      "derivationTrace": "Strategy: one subtree reports leaves at each depth",
+      "inputExample": "{\"tree\":[1,2,3,4,null,5,6,null,null,7],\"distance\":4}",
+      "description": "Each child returns its depth counts; the parent shifts and merges them before going up.",
+      "testCriteria": "The visual should show the depth lists growing as they move up and pairs being counted at the meeting node.",
+      "patterns": [
+        "depth-count-merge",
+        "post-order-dp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1484",
+  "number": "1484",
+  "approaches": [
+    { "id": "main", "name": "Distinct grouping", "isMain": true }
+  ],
+  "tags": ["Duplicates", "Empty", "Ordering", "Distinct"],
+  "cases": [
+    {
+      "id": "req-repeated-rows",
+      "title": "Repeated rows for one product on one day count once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the count is of distinct products per date, so a repeated sale row must not add to it",
+      "inputExample": "{\"activities\":[{\"sell_date\":\"2023-06-10\",\"product\":\"Kite\"},{\"sell_date\":\"2023-06-10\",\"product\":\"Kite\"}]}",
+      "description": "The same product appears twice on the same date. The date should show one product and a count of one.",
+      "testCriteria": "One date, count one, product list Kite.",
+      "patterns": ["group-distinct", "duplicate-rows"]
+    },
+    {
+      "id": "req-no-rows",
+      "title": "An empty activity list produces no groups",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: a table with no rows has no dates to report",
+      "inputExample": "{\"activities\":[]}",
+      "description": "There are no sales at all. The output should be an empty table rather than a row with a missing date.",
+      "testCriteria": "The result has no rows.",
+      "patterns": ["group-distinct", "empty-input"]
+    },
+    {
+      "id": "req-date-order",
+      "title": "Dates appear in calendar order, not input order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordering",
+      "derivationTrace": "Requirement: each date's row is ordered by date, so input order must not leak into the output",
+      "inputExample": "{\"activities\":[{\"sell_date\":\"2021-01-02\",\"product\":\"Shirt\"},{\"sell_date\":\"2020-12-31\",\"product\":\"Hat\"},{\"sell_date\":\"2021-01-02\",\"product\":\"Ball\"}]}",
+      "description": "The latest date comes first in the input and the earliest date comes in the middle. The output should list December thirty-first before January second.",
+      "testCriteria": "Two date rows: 2020-12-31 with Hat, then 2021-01-02 with Ball and Shirt.",
+      "patterns": ["group-distinct", "date-sort"]
+    },
+    {
+      "id": "strat-sorted-product-names",
+      "title": "Product names on one date are listed in sorted order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct",
+      "derivationTrace": "Strategy: the name list for each date is sorted after the distinct step, so the joined text is stable",
+      "inputExample": "{\"activities\":[{\"sell_date\":\"2022-03-04\",\"product\":\"Mug\"},{\"sell_date\":\"2022-03-04\",\"product\":\"Lamp\"},{\"sell_date\":\"2022-03-04\",\"product\":\"Keyboard\"},{\"sell_date\":\"2022-03-04\",\"product\":\"Lamp\"}]}",
+      "description": "Three distinct products sold on one date, with one of them repeated. The names must be deduplicated and listed alphabetically, not in the order they were sold.",
+      "testCriteria": "One date with count three, and the product list Keyboard, Lamp, Mug.",
+      "patterns": ["group-distinct", "sorted-list"]
+    }
+  ]
+}

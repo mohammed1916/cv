@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem353",
+  "number": "353",
+  "approaches": [
+    { "id": "main", "name": "Queue for the body and a set for occupied cells", "isMain": true },
+    { "id": "scan", "name": "Rebuild the body on every move", "isMain": false }
+  ],
+  "tags": ["Wall", "Self collision", "Tail rule"],
+  "cases": [
+    {
+      "id": "req-wall-exit",
+      "title": "Leaving the grid ends the game",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wall",
+      "derivationTrace": "Requirement: a head that steps outside the grid ends the game and the move returns -1",
+      "inputExample": "{\"width\":2,\"height\":2,\"food\":[],\"moves\":[\"R\",\"R\"]}",
+      "description": "The snake starts at the top-left cell. The first move reaches the right edge, and the second would leave the grid.",
+      "testCriteria": "The first move returns 0 and the second returns -1.",
+      "patterns": ["grid-bounds-check", "game-over-state"]
+    },
+    {
+      "id": "req-self-collision",
+      "title": "A head that runs into its own body ends the game",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self collision",
+      "derivationTrace": "Requirement: moving the head into the body ends the game, while the tail moves away first",
+      "inputExample": "{\"width\":2,\"height\":2,\"food\":[[0,1],[1,1],[1,0]],\"moves\":[\"R\",\"D\",\"L\",\"U\",\"R\"]}",
+      "description": "Three food pieces let the snake grow to length four around the 2 by 2 grid. The final move turns back into a body cell that is still occupied.",
+      "testCriteria": "The first four moves return 1, 2, 3 and 3. The fifth move returns -1 because the head enters the body.",
+      "patterns": ["self-collision-check", "game-over-state"]
+    },
+    {
+      "id": "strat-tail-vacates",
+      "title": "The head may enter the cell the tail just left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tail rule",
+      "derivationTrace": "Strategy: the tail leaves before the collision check when the snake does not eat, so the cell it vacates is free",
+      "inputExample": "{\"width\":2,\"height\":2,\"food\":[[0,1]],\"moves\":[\"R\",\"L\"]}",
+      "description": "After eating the food the snake has length two. Moving back into the old tail cell is legal because the tail moves away on this move.",
+      "testCriteria": "Both moves return a score of 1 and the game does not end.",
+      "patterns": ["queue-body-tail", "self-collision-check"]
+    },
+    {
+      "id": "alt-scan-collision",
+      "title": "A list scan finds the same self collision",
+      "origin": "strategy",
+      "approach": "scan",
+      "tag": "Self collision",
+      "derivationTrace": "Strategy: the rebuild approach checks the new head against the whole body list, so it must find the same collision",
+      "inputExample": "{\"width\":2,\"height\":2,\"food\":[[0,1],[1,1],[1,0]],\"moves\":[\"R\",\"D\",\"L\",\"U\",\"R\"]}",
+      "description": "The list scan must see that the head re-enters a body cell after the same growth sequence, and return the same results as the queue version.",
+      "testCriteria": "The results match the queue approach: 1, 2, 3, 3 and then -1.",
+      "patterns": ["self-collision-check", "list-scan-body"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem683",
+  "number": "683",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Ordered slot window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero gap",
+    "No valid pair",
+    "Gap found early",
+    "Gap larger than board"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero dark bulbs means neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero gap",
+      "derivationTrace": "Requirement: k can be zero, so two adjacent lit bulbs count",
+      "inputExample": "{\"bulbs\":[2,1,3],\"k\":0}",
+      "description": "On the second day, positions 1 and 2 are both lit and adjacent.",
+      "testCriteria": "The solver returns the day number 2.",
+      "patterns": [
+        "sorted-neighbours",
+        "gap-window"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No pair can ever fit the gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No valid pair",
+      "derivationTrace": "Requirement: when no pair ever has exactly k dark bulbs between, the answer is -1",
+      "inputExample": "{\"bulbs\":[1,2,3],\"k\":1}",
+      "description": "Positions 1 and 3 only get a lit bulb between them, never a dark one.",
+      "testCriteria": "The solver returns -1.",
+      "patterns": [
+        "sorted-neighbours",
+        "gap-window"
+      ]
+    },
+    {
+      "id": "str-early",
+      "title": "The first valid gap is on an early day",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap found early",
+      "derivationTrace": "Strategy: the earliest day with a valid pair must be reported, even when later bulbs are lit",
+      "inputExample": "{\"bulbs\":[1,3,5,2,4],\"k\":1}",
+      "description": "On the second day, bulbs 1 and 3 are lit with one dark bulb between them.",
+      "testCriteria": "The solver returns 2.",
+      "patterns": [
+        "sorted-neighbours",
+        "gap-window"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "A gap larger than the board is impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap larger than board",
+      "derivationTrace": "Requirement: k can be at most n, but a gap of k needs k + 2 positions",
+      "inputExample": "{\"bulbs\":[3,1,2],\"k\":2}",
+      "description": "With three positions, two lit bulbs can never have two dark bulbs between them.",
+      "testCriteria": "The solver returns -1.",
+      "patterns": [
+        "sorted-neighbours",
+        "gap-window"
+      ]
+    }
+  ]
+}

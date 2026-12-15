@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3",
+  "number": "3",
+  "approaches": [
+    { "id": "main", "name": "Sliding window with last-index map", "isMain": true }
+  ],
+  "tags": ["Repeats", "Stale index", "Empty", "Bounds", "Characters"],
+  "cases": [
+    {
+      "id": "req-all-same",
+      "title": "Every character repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: a window may hold only one of each character, so a run of one letter collapses to length one.",
+      "inputExample": "\"aaaa\"",
+      "description": "Each new character collides with the one just before it, so the window never grows past one position.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["sliding-window"]
+    },
+    {
+      "id": "strat-stale-index",
+      "title": "An old occurrence outside the window is ignored",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stale index",
+      "derivationTrace": "Strategy: the stored last index only blocks the window when it is at or after the left pointer.",
+      "inputExample": "\"abba\"",
+      "description": "The second b forces the left pointer forward, and the final a remembers an index that is now before the window, so it must not cause a collision.",
+      "testCriteria": "The answer is 2. A solver that ignores the left bound would shrink the window too far.",
+      "patterns": ["sliding-window", "last-index-map"]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty text",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the input may be an empty string, and the answer must still be a length.",
+      "inputExample": "\"\"",
+      "description": "No character is ever read, so the window never forms.",
+      "testCriteria": "The answer is 0 and no frame reads a character that does not exist.",
+      "patterns": ["sliding-window"]
+    },
+    {
+      "id": "req-all-distinct",
+      "title": "The whole text is already unique",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the best window can be the entire input when nothing repeats.",
+      "inputExample": "\"qwertyu\"",
+      "description": "The window grows to the full length and never moves its left pointer.",
+      "testCriteria": "The answer equals the input length.",
+      "patterns": ["sliding-window"]
+    },
+    {
+      "id": "req-symbols-spaces",
+      "title": "Spaces and punctuation count as characters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Characters",
+      "derivationTrace": "Requirement: any character, not just letters, can repeat and break the window.",
+      "inputExample": "\"a b a.\"",
+      "description": "The space and the dot are ordinary characters, and the repeated letter a must still close the window at its first copy.",
+      "testCriteria": "The answer is 4, the window from the space through the dot, since the second a forces the left pointer past the first a.",
+      "patterns": ["sliding-window", "last-index-map"]
+    }
+  ]
+}

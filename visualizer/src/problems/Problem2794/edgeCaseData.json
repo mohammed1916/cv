@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2794",
+  "number": "2794",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Keyed fill, first key wins",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Key Coercion",
+    "Minimum"
+  ],
+  "cases": [
+    {
+      "id": "strat-first-wins",
+      "title": "A repeated key keeps its first value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: write only when the key is not present yet, so the first assignment survives",
+      "inputExample": "{\"keys\":[\"a\",\"b\",\"a\"],\"values\":[1,2,3]}",
+      "description": "The key a appears twice with different values. The earlier value must be kept.",
+      "testCriteria": "The object has a set to the first value and b set to its value.",
+      "patterns": [
+        "first-write-wins",
+        "hash-map-build"
+      ]
+    },
+    {
+      "id": "strat-coercion",
+      "title": "Different key types collapse to one string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Key Coercion",
+      "derivationTrace": "Strategy: every key is converted with String before the lookup",
+      "inputExample": "{\"keys\":[1,\"1\"],\"values\":[\"x\",\"y\"]}",
+      "description": "The number 1 and the string \"1\" become the same property name, so only the first value remains.",
+      "testCriteria": "The result has one property named \"1\" holding x.",
+      "patterns": [
+        "key-coercion",
+        "first-write-wins"
+      ]
+    },
+    {
+      "id": "req-boolean-keys",
+      "title": "Boolean keys become text keys",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Key Coercion",
+      "derivationTrace": "Requirement: keys may be booleans, which must be stored as their text form",
+      "inputExample": "{\"keys\":[true,false],\"values\":[0,1]}",
+      "description": "Booleans are converted to the strings true and false, which are distinct properties.",
+      "testCriteria": "Two properties exist, named true and false, with the matching values.",
+      "patterns": [
+        "key-coercion"
+      ]
+    },
+    {
+      "id": "req-minimum",
+      "title": "One pair builds a one-property object",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: the arrays may have length 1",
+      "inputExample": "{\"keys\":[\"only\"],\"values\":[null]}",
+      "description": "A null value is still a value and must be stored.",
+      "testCriteria": "The object has the single key with a null value.",
+      "patterns": [
+        "single-element-base"
+      ]
+    }
+  ]
+}

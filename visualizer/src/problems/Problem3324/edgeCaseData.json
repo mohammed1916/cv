@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3324",
+  "number": "3324",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Append then advance the last letter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Letter",
+    "Far Letter",
+    "Consecutive",
+    "Max Length"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Single letter target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: the shortest target has one letter, so the screen list is short",
+      "inputExample": "{\"target\":\"a\"}",
+      "description": "The smallest valid target.",
+      "testCriteria": "The screens must show a single append and no further steps.",
+      "patterns": [
+        "screen-simulation",
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-far",
+      "title": "Far letter target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Far Letter",
+      "derivationTrace": "Strategy: advancing the last letter step by step is the only way, so a far letter yields many screens",
+      "inputExample": "{\"target\":\"z\"}",
+      "description": "A letter at the end of the alphabet.",
+      "testCriteria": "The trace must show each intermediate letter before the target.",
+      "patterns": [
+        "screen-simulation",
+        "step-advance"
+      ]
+    },
+    {
+      "id": "str-consec",
+      "title": "Consecutive letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Consecutive",
+      "derivationTrace": "Strategy: each new letter starts from the previous one, so consecutive letters extend the same screen",
+      "inputExample": "{\"target\":\"abc\"}",
+      "description": "Letters that follow each other in order.",
+      "testCriteria": "The solver must show how the screen grows at each stage.",
+      "patterns": [
+        "screen-simulation",
+        "append-step"
+      ]
+    },
+    {
+      "id": "str-max",
+      "title": "Longest target with repeats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Max Length",
+      "derivationTrace": "Strategy: a repeated letter must be typed again after the advance, which tests the screen log at full length",
+      "inputExample": "{\"target\":\"zzzzz\"}",
+      "description": "The longest target with repeated letters at the far end.",
+      "testCriteria": "Every appended screen must be listed in order.",
+      "patterns": [
+        "screen-simulation",
+        "append-step"
+      ]
+    }
+  ]
+}

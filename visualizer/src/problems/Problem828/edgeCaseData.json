@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem828",
+  "number": "828",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Contribution by neighbours",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeats",
+    "Single Letter",
+    "Contribution"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter has one substring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: a one-letter string has only itself as a substring",
+      "inputExample": "\"A\"",
+      "description": "The only substring contributes one unique letter.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "contribution-count",
+        "single-letter"
+      ]
+    },
+    {
+      "id": "req-all-distinct",
+      "title": "Distinct letters count fully",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Contribution",
+      "derivationTrace": "Requirement: when every letter is different, each substring's unique count equals its length",
+      "inputExample": "\"ABC\"",
+      "description": "Every substring contains only unique letters, so the total is the sum of lengths.",
+      "testCriteria": "The answer must be 10.",
+      "patterns": [
+        "contribution-count",
+        "all-distinct"
+      ]
+    },
+    {
+      "id": "str-repeat-neighbours",
+      "title": "Repeated letters break the contribution",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the contribution of each letter depends on its previous and next occurrence",
+      "inputExample": "\"ABA\"",
+      "description": "The two A's shadow each other in the substrings that contain both.",
+      "testCriteria": "The answer must be 8.",
+      "patterns": [
+        "contribution-count",
+        "neighbour-occurrence"
+      ]
+    },
+    {
+      "id": "req-same-run",
+      "title": "A run of one letter counts only single copies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: in a run of one repeated letter, a substring has one unique occurrence",
+      "inputExample": "\"AAAA\"",
+      "description": "Every substring has exactly one unique A, so the total equals the substring count.",
+      "testCriteria": "The answer must be 10.",
+      "patterns": [
+        "contribution-count",
+        "neighbour-occurrence"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem36",
+  "number": "36",
+  "approaches": [
+    {
+      "id": "unit-sets-one-pass",
+      "name": "One pass with unit sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Row",
+    "Column",
+    "Box",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "req-row",
+      "title": "Repeat across a whole row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Row",
+      "derivationTrace": "Requirement: a digit may appear at most once in each row, however far apart the cells are",
+      "inputExample": "[[\"1\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\"1\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"]]",
+      "description": "Two equal digits sit at the two ends of the same row, so only the row set catches the clash.",
+      "testCriteria": "The answer is invalid, and the clash names the row and the two cells that hold the digit.",
+      "patterns": [
+        "unit-set-check",
+        "duplicate-digit"
+      ]
+    },
+    {
+      "id": "req-column",
+      "title": "Repeat down a column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Column",
+      "derivationTrace": "Requirement: each column is its own unit with its own digit set",
+      "inputExample": "[[\".\",\".\",\".\",\".\",\"9\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\"9\",\".\",\".\",\".\",\".\"]]",
+      "description": "The two equal digits share a column but sit in different rows and different boxes.",
+      "testCriteria": "The answer is invalid, and the clash is reported through the column set.",
+      "patterns": [
+        "unit-set-check",
+        "duplicate-digit"
+      ]
+    },
+    {
+      "id": "req-box",
+      "title": "Repeat inside one box only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Box",
+      "derivationTrace": "Requirement: the 3 by 3 box is a unit even when rows and columns differ",
+      "inputExample": "[[\"7\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\"7\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"]]",
+      "description": "The two equal digits differ in row and column, so only the box set finds the clash.",
+      "testCriteria": "The answer is invalid, and the clash is reported through the box set rather than a row or column set.",
+      "patterns": [
+        "box-index",
+        "unit-set-check"
+      ]
+    },
+    {
+      "id": "req-sparse-valid",
+      "title": "Sparse board with no repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: empty cells are ignored, and a board with no repeats is valid",
+      "inputExample": "[[\"5\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\"5\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\"],[\".\",\".\",\".\",\".\",\".\",\".\",\".\",\".\",\"2\"]]",
+      "description": "Most cells are empty, and the filled cells never share a row, column or box.",
+      "testCriteria": "The answer is valid, and no empty cell is counted as a digit.",
+      "patterns": [
+        "empty-cell-skip"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2270",
+  "number": "2270",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Negatives",
+    "Equal sides"
+  ],
+  "cases": [
+    {
+      "id": "req-two-values",
+      "title": "Only one split exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n can be 2, which leaves exactly one legal split",
+      "inputExample": "{\"nums\":[0,0]}",
+      "description": "Both sides must be nonempty, so with two values the only split is between them.",
+      "testCriteria": "The answer is 1 when the two single-value sides are equal.",
+      "patterns": [
+        "prefix-sum",
+        "bound-substitution"
+      ]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative values flip the comparison",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: values can be negative, so the left sum can grow and shrink",
+      "inputExample": "{\"nums\":[2,-1,-2]}",
+      "description": "Prefix sums are not monotone here, so every split must be checked rather than stopping at the first failure.",
+      "testCriteria": "Each split is judged by its own left and right totals.",
+      "patterns": [
+        "prefix-sum",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-equal-sides",
+      "title": "Equal sides at a single split",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal sides",
+      "derivationTrace": "Strategy: keep a running left sum and compare with total minus left",
+      "inputExample": "{\"nums\":[10,4,-8,7]}",
+      "description": "The comparison is strict in the problem sense, so a split whose sides match exactly must be counted.",
+      "testCriteria": "The running comparison counts each valid split once.",
+      "patterns": [
+        "prefix-sum",
+        "running-total"
+      ]
+    }
+  ]
+}

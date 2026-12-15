@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem974",
+  "number": "974",
+  "approaches": [
+    { "id": "main", "name": "Prefix remainder counts", "isMain": true }
+  ],
+  "tags": ["Negative remainders", "Repeated remainders", "Empty prefix", "Zero remainder"],
+  "cases": [
+    {
+      "id": "req-negative",
+      "title": "Negative values need a non-negative remainder",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative remainders",
+      "derivationTrace": "Requirement: values may be negative, so the remainder of a running sum can be negative in some languages",
+      "inputExample": "{\"nums\":[-1,2,9],\"k\":5}",
+      "description": "The running sums here include negative values, so the remainder must be normalised before it is used as a key.",
+      "testCriteria": "The count must match a brute-force check over all subarrays, with each remainder treated as a value from 0 to k minus 1.",
+      "patterns": ["prefix-sum", "remainder-count", "modular-normalisation"]
+    },
+    {
+      "id": "strat-repeated",
+      "title": "Equal remainders pair up subarrays",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated remainders",
+      "derivationTrace": "Strategy: two prefix sums with the same remainder mod k bound a subarray whose sum is divisible by k",
+      "inputExample": "{\"nums\":[3,3,3,3],\"k\":3}",
+      "description": "Every single value is divisible by 3, so every subarray qualifies and the counts of matching remainders grow quickly.",
+      "testCriteria": "The count must be 10, the number of subarrays of four equal values, because each subarray sum is a multiple of 3.",
+      "patterns": ["prefix-sum", "remainder-count"]
+    },
+    {
+      "id": "strat-empty-prefix",
+      "title": "The empty prefix must be counted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty prefix",
+      "derivationTrace": "Strategy: the remainder zero must start with one count before any value is read, so a prefix that is itself divisible is counted",
+      "inputExample": "{\"nums\":[4,1],\"k\":4}",
+      "description": "The first prefix 4 is divisible by 4 on its own, which only works if the empty prefix with remainder 0 is in the table.",
+      "testCriteria": "The count must include the subarray [4] and must be checked against a brute-force count.",
+      "patterns": ["prefix-sum", "remainder-count", "empty-prefix"]
+    },
+    {
+      "id": "strat-zero-start",
+      "title": "A zero-sum subarray from the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero remainder",
+      "derivationTrace": "Strategy: a prefix whose remainder is zero marks a valid subarray starting at index 0",
+      "inputExample": "{\"nums\":[5,-5,2],\"k\":5}",
+      "description": "The first two values cancel out, so several subarrays begin with a zero remainder and must all be counted.",
+      "testCriteria": "The count must match a brute-force check, including subarrays that cancel to zero.",
+      "patterns": ["prefix-sum", "remainder-count"]
+    }
+  ]
+}

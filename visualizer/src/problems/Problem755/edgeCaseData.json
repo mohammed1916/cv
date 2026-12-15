@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem755",
+  "number": "755",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Drop each unit at the lowest reachable spot",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero volume",
+    "Tie",
+    "Left preference",
+    "Right side"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-volume",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero volume",
+      "derivationTrace": "Requirement: volume can be zero, so the heights must come back unchanged",
+      "inputExample": "[[2,1,1],0,1]",
+      "description": "No water is dropped, so the output equals the input.",
+      "testCriteria": "The returned heights match the input exactly.",
+      "patterns": [
+        "simulation-drop"
+      ]
+    },
+    {
+      "id": "str-main-tie-stays",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie",
+      "derivationTrace": "Strategy: with equal neighbours the unit stays at the drop index, since no neighbour is strictly lower",
+      "inputExample": "[[2,2,2],1,1]",
+      "description": "All heights are equal, so the unit settles where it is dropped.",
+      "testCriteria": "The middle height rises by one and the others stay the same.",
+      "patterns": [
+        "simulation-drop",
+        "tie-breaking"
+      ]
+    },
+    {
+      "id": "str-main-left-preference",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Left preference",
+      "derivationTrace": "Strategy: when a lower spot exists on both sides, the left one is preferred",
+      "inputExample": "[[1,2,3],2,2]",
+      "description": "The drop index is on the right, and the left slope is lower than the right.",
+      "testCriteria": "Both units go to the left side at index 0 rather than the right.",
+      "patterns": [
+        "simulation-drop",
+        "tie-breaking"
+      ]
+    },
+    {
+      "id": "req-right-side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Right side",
+      "derivationTrace": "Requirement: water must flow right when the left side cannot hold it",
+      "inputExample": "[[3,1,2],1,0]",
+      "description": "The drop index is at the left edge, so the unit must move right to the lowest spot.",
+      "testCriteria": "The unit lands at index 1, the lowest reachable position.",
+      "patterns": [
+        "simulation-drop"
+      ]
+    }
+  ]
+}

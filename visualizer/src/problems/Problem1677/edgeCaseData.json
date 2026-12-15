@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1677",
+  "number": "1677",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left join then group-sum per product",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Left join",
+    "Missing rows",
+    "Totals"
+  ],
+  "cases": [
+    {
+      "id": "req-no-invoices",
+      "title": "Product with no invoice rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing rows",
+      "derivationTrace": "A left join keeps a product even when no invoice matches it",
+      "inputExample": "{\"Product\":[{\"product_id\":1,\"name\":\"Lamp\"}],\"Invoice\":[]}",
+      "description": "The only product has no matching invoices, so it must still appear, with zeros.",
+      "testCriteria": "The output must keep the product and show zero in every total column.",
+      "patterns": [
+        "left-join",
+        "coalesce-zero"
+      ]
+    },
+    {
+      "id": "req-unmatched-mixed",
+      "title": "Some products have invoices and some do not",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing rows",
+      "derivationTrace": "Unmatched products get zeros while matched ones keep their sums",
+      "inputExample": "{\"Product\":[{\"product_id\":1,\"name\":\"Kettle\"},{\"product_id\":2,\"name\":\"Mug\"}],\"Invoice\":[{\"invoice_id\":10,\"product_id\":1,\"rest\":4,\"paid\":2,\"canceled\":0,\"refunded\":1}]}",
+      "description": "Mug has no invoice and must not disappear from the join.",
+      "testCriteria": "Kettle must show its invoice amounts, and Mug must show zeros.",
+      "patterns": [
+        "left-join",
+        "unmatched-row"
+      ]
+    },
+    {
+      "id": "strat-multi-invoice",
+      "title": "Several invoices for one product are summed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Totals",
+      "derivationTrace": "Grouping must add every invoice for the same product, not keep the last one",
+      "inputExample": "{\"Product\":[{\"product_id\":3,\"name\":\"Desk\"}],\"Invoice\":[{\"invoice_id\":1,\"product_id\":3,\"rest\":1,\"paid\":5,\"canceled\":2,\"refunded\":0},{\"invoice_id\":2,\"product_id\":3,\"rest\":3,\"paid\":0,\"canceled\":0,\"refunded\":4}]}",
+      "description": "Two invoices for the same product test that each column is summed across rows.",
+      "testCriteria": "The totals must add both invoices in each column.",
+      "patterns": [
+        "group-sum",
+        "multi-row-join"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1419",
+  "number": "1419",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count active croaks per letter stage",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single frog",
+    "Overlap",
+    "Bad order",
+    "Incomplete"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One frog finishes one croak",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single frog",
+      "derivationTrace": "Requirement: a complete croak with no overlap needs one frog",
+      "inputExample": "\"croak\"",
+      "description": "Original: the letters in order are one sequence.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "stage-counter",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Two croaks interleave",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: a new croak can start before the previous one ends",
+      "inputExample": "\"crocroakak\"",
+      "description": "Original: the second c begins while the first frog is still calling.",
+      "testCriteria": "The answer must be two, the peak number of frogs active at once.",
+      "patterns": [
+        "stage-counter",
+        "peak-count"
+      ]
+    },
+    {
+      "id": "req-bad-order",
+      "title": "A letter appears before its predecessor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bad order",
+      "derivationTrace": "Requirement: r cannot start before a c has been seen",
+      "inputExample": "\"rcoak\"",
+      "description": "Original: the first letter is out of order.",
+      "testCriteria": "The answer must be minus one.",
+      "patterns": [
+        "stage-counter",
+        "validation"
+      ]
+    },
+    {
+      "id": "strat-incomplete",
+      "title": "A croak is left unfinished",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Incomplete",
+      "derivationTrace": "Strategy: the final counts must all return to zero, so an unfinished frog makes the stream invalid",
+      "inputExample": "\"croa\"",
+      "description": "Original: the frog reached a before k, so it is still active at the end.",
+      "testCriteria": "The answer must be minus one.",
+      "patterns": [
+        "stage-counter",
+        "validation"
+      ]
+    }
+  ]
+}

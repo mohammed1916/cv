@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1347",
+  "number": "1347",
+  "approaches": [
+    { "id": "main", "name": "Count shortfalls per letter", "isMain": true }
+  ],
+  "tags": ["Identical", "Single Letter", "Surplus Letters", "Shared Letters"],
+  "cases": [
+    {
+      "id": "req-identical",
+      "title": "Strings already match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical",
+      "derivationTrace": "Requirement: the strings may already be anagrams, which needs no changes",
+      "inputExample": "{\"s\":\"abc\",\"t\":\"abc\"}",
+      "description": "Every letter count matches, so no shortfall appears.",
+      "testCriteria": "The result is 0.",
+      "patterns": ["letter-count", "boundary-size"]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "One letter that must change",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: length one is allowed, and the only possible change is one replacement",
+      "inputExample": "{\"s\":\"a\",\"t\":\"b\"}",
+      "description": "The single letter in t is missing from s, so one replacement is needed.",
+      "testCriteria": "The result is 1.",
+      "patterns": ["letter-count", "boundary-size"]
+    },
+    {
+      "id": "strategy-surplus-ignored",
+      "title": "Extra letters in s do not add steps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Surplus Letters",
+      "derivationTrace": "Strategy: only missing letters need replacing, so the count of surplus letters in s must not be added to the answer",
+      "inputExample": "{\"s\":\"aaaa\",\"t\":\"bbbb\"}",
+      "description": "Every letter of s is surplus for t, and t needs four b letters that s does not have.",
+      "testCriteria": "The result is 4, the number of missing b letters, and the surplus a letters contribute nothing.",
+      "patterns": ["letter-count", "shortfall-sum"]
+    },
+    {
+      "id": "strategy-shared-letters",
+      "title": "Partial overlap in letter counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Letters",
+      "derivationTrace": "Strategy: letters present in both strings cancel out, and only the net shortfall of each letter counts",
+      "inputExample": "{\"s\":\"xyzxy\",\"t\":\"yyxzz\"}",
+      "description": "Some letters match exactly, while one letter is short in s and another is in surplus.",
+      "testCriteria": "The result is 1, because one z must be produced from a surplus letter.",
+      "patterns": ["letter-count", "net-difference"]
+    }
+  ]
+}

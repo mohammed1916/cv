@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1838",
+  "number": "1838",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted window with cost budget",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Budget boundary",
+    "Shrink step",
+    "Equal values"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-budget",
+      "title": "No increments allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget boundary",
+      "derivationTrace": "Requirement: k can be zero, so only existing values count",
+      "inputExample": "{\"nums\":[4,1,1,4],\"k\":0}",
+      "description": "With no budget, the best window contains only equal existing values.",
+      "testCriteria": "The result matches the longest run of identical values.",
+      "patterns": [
+        "sliding-window",
+        "budget-cost"
+      ]
+    },
+    {
+      "id": "main-shrink-when-over",
+      "title": "Window cost exceeds budget",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shrink step",
+      "derivationTrace": "Strategy: move the left edge while target times count minus sum is above k",
+      "inputExample": "{\"nums\":[1,2,4,8],\"k\":6}",
+      "description": "A wide window can be too costly, so the left edge must advance.",
+      "testCriteria": "The final window respects the budget and the answer is not from an invalid window.",
+      "patterns": [
+        "sliding-window",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "main-equal-values",
+      "title": "All values already equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: the cost of an all-equal window is zero",
+      "inputExample": "{\"nums\":[7,7,7],\"k\":3}",
+      "description": "Nothing needs increasing, so the whole array is a valid window.",
+      "testCriteria": "The answer equals the full array length.",
+      "patterns": [
+        "sliding-window"
+      ]
+    }
+  ]
+}

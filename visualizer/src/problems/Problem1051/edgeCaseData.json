@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1051",
+  "number": "1051",
+  "approaches": [
+    { "id": "main", "name": "Sorted copy comparison", "isMain": true }
+  ],
+  "tags": ["Already sorted", "Duplicates", "Odd middle", "Single value"],
+  "cases": [
+    {
+      "id": "req-sorted",
+      "title": "Already in order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already sorted",
+      "derivationTrace": "Requirement: count positions that differ from the sorted lineup, so an ordered lineup must give zero",
+      "inputExample": "{\"heights\":[1,2,3,4]}",
+      "description": "Every position already holds its target height, so no mismatch is counted.",
+      "testCriteria": "The count is 0.",
+      "patterns": ["sorted-copy-compare", "already-ordered"]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Equal heights do not count as mismatches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the comparison is by value at each position, so equal values in different order must be handled by value only",
+      "inputExample": "{\"heights\":[5,5,4,4,4]}",
+      "description": "The sorted copy is 4,4,4,5,5. Positions 0, 1, 3 and 4 differ, while the equal 4 at position 2 matches.",
+      "testCriteria": "The count is 4.",
+      "patterns": ["sorted-copy-compare", "duplicate-values"]
+    },
+    {
+      "id": "strat-middle",
+      "title": "Reversed odd-length lineup keeps a fixed middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd middle",
+      "derivationTrace": "Strategy: the middle position can match by chance, so it must not be counted when the value agrees",
+      "inputExample": "{\"heights\":[9,7,5,3,1]}",
+      "description": "The middle height 5 already sits where the sorted copy puts it, so only the other four positions count.",
+      "testCriteria": "The count is 4.",
+      "patterns": ["sorted-copy-compare", "reversed-input"]
+    },
+    {
+      "id": "req-single",
+      "title": "One position cannot be out of order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: heights has at least one value, and a single value equals its own sorted copy",
+      "inputExample": "{\"heights\":[7]}",
+      "description": "A lineup of one person is always in order.",
+      "testCriteria": "The count is 0.",
+      "patterns": ["sorted-copy-compare", "edge-single-element"]
+    }
+  ]
+}

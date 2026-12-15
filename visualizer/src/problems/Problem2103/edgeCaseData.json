@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2103",
+  "number": "2103",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Colour set per rod",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty rods",
+    "Repeats",
+    "Full rod"
+  ],
+  "cases": [
+    {
+      "id": "req-no-full-rod",
+      "title": "No rod receives all three colours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty rods",
+      "derivationTrace": "Requirement: a rod counts only when all three colours are present, so a partial set must score zero",
+      "inputExample": "\"R0G1B2\"",
+      "description": "Every rod receives a single colour, so no rod can qualify.",
+      "testCriteria": "The count must be zero even though every rod is in use.",
+      "patterns": [
+        "set-cardinality",
+        "rod-buckets"
+      ]
+    },
+    {
+      "id": "req-repeat-colour",
+      "title": "Repeated colour on one rod is not a second colour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: colours are distinct per rod, so repeats must not inflate the set",
+      "inputExample": "\"R5R5G5B5\"",
+      "description": "The rod receives the same colour twice and then the other two, so the set is only a set.",
+      "testCriteria": "The rod with colours R, G and B counts once; the duplicate R does not change the result.",
+      "patterns": [
+        "set-dedupe",
+        "rod-buckets"
+      ]
+    },
+    {
+      "id": "strat-mixed-rods",
+      "title": "Several rods with partial and full sets",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full rod",
+      "derivationTrace": "Strategy: keep one set per rod and count the rods whose set size is three",
+      "inputExample": "\"B9G9R9B9R0G0B3\"",
+      "description": "Rod 9 gets all three colours (with a repeat), rod 0 gets two, and rod 3 gets one.",
+      "testCriteria": "Exactly the rods with three distinct colours are counted; partial rods are not.",
+      "patterns": [
+        "set-cardinality",
+        "rod-buckets"
+      ]
+    },
+    {
+      "id": "req-all-rods-full",
+      "title": "Every rod is full",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full rod",
+      "derivationTrace": "Requirement: the largest legal ring count with all ten rods filled",
+      "inputExample": "\"R0G0B0R1G1B1R2G2B2R3G3B3R4G4B4R5G5B5R6G6B6R7G7B7R8G8B8R9G9B9\"",
+      "description": "Each of the ten rods holds all three colours, the maximum rod count the input allows.",
+      "testCriteria": "The count equals ten, the upper bound of the rod numbers.",
+      "patterns": [
+        "rod-buckets",
+        "set-cardinality"
+      ]
+    }
+  ]
+}

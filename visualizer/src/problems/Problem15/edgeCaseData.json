@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem15",
+  "number": "15",
+  "approaches": [
+    { "id": "main", "name": "Sort and two pointers", "isMain": true }
+  ],
+  "tags": ["Duplicates", "All zero", "No triple", "Sign mix"],
+  "cases": [
+    {
+      "id": "req-duplicate-values",
+      "title": "Repeated values must not repeat triples",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: triples are distinct by value, so equal values can produce the same triple",
+      "inputExample": "[-1,-1,2,2]",
+      "description": "Two copies of each value could be reused, but the answer must list each value triple once.",
+      "testCriteria": "The trace skips repeated fixed values and repeated pointer values, so each triple appears once.",
+      "patterns": ["sorted-two-pointers", "duplicate-skip"]
+    },
+    {
+      "id": "strategy-all-zero",
+      "title": "A run of zeros forms one triple",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All zero",
+      "derivationTrace": "Strategy: after sorting, the fixed value and the pointers can all land on zeros",
+      "inputExample": "[0,0,0,0]",
+      "description": "Zeros sum to zero, so the duplicate-skip rule decides how many distinct triples remain.",
+      "testCriteria": "The trace shows the zero triple found once and the later zeros skipped.",
+      "patterns": ["sorted-two-pointers", "duplicate-skip"]
+    },
+    {
+      "id": "strategy-no-triple",
+      "title": "No fixed value leaves a valid pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No triple",
+      "derivationTrace": "Strategy: when all values are positive, every fixed value gives a sum above zero",
+      "inputExample": "[1,2,4,8]",
+      "description": "The pointers keep moving toward each other and never reach a zero sum.",
+      "testCriteria": "Each fixed value's pointer pass ends without a match, and the answer is empty.",
+      "patterns": ["sorted-two-pointers", "no-match-scan"]
+    },
+    {
+      "id": "strategy-sign-mix",
+      "title": "Pointers move by the sign of the sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sign mix",
+      "derivationTrace": "Strategy: a sum above zero moves the right pointer left, and a sum below zero moves the left pointer right",
+      "inputExample": "[-4,-1,-1,0,1,2]",
+      "description": "Mixed signs force the pointers to move in both directions before the zero triples are found.",
+      "testCriteria": "Each comparison moves exactly one pointer according to the sign of the sum.",
+      "patterns": ["sorted-two-pointers", "sum-direction"]
+    }
+  ]
+}

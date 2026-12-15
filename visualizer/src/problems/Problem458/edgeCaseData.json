@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem458",
+  "number": "458",
+  "approaches": [
+    { "id": "main", "name": "Count outcome labellings", "isMain": true }
+  ],
+  "tags": ["One bucket", "Boundary", "Rounds"],
+  "cases": [
+    {
+      "id": "req-one-bucket",
+      "title": "One bucket needs no pigs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One bucket",
+      "derivationTrace": "Requirement: the number of buckets can be one, and then no test is needed to find the poison",
+      "inputExample": "1,15,60",
+      "description": "With a single bucket it must be the poisoned one, so the answer is zero pigs.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["pigeonhole-count", "outcome-labelling"]
+    },
+    {
+      "id": "str-boundary",
+      "title": "Just one short of a power is not enough",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the pig count is the smallest p with states^p at least the bucket count, so a count one above a power must add a pig",
+      "inputExample": "5,15,15",
+      "description": "There are two labels per pig, because one round fits in the test time. Four labels are not enough for five buckets, so one more pig is needed.",
+      "testCriteria": "The answer is 3.",
+      "patterns": ["pigeonhole-count", "outcome-labelling"]
+    },
+    {
+      "id": "str-rounds",
+      "title": "The number of rounds sets the number of labels per pig",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounds",
+      "derivationTrace": "Strategy: the rounds are minutesToTest divided by minutesToDie, and each pig has rounds plus one labels, so the count changes with the test time",
+      "inputExample": "4,15,60",
+      "description": "Four rounds give five labels per pig. A single pig gives five labels, which already covers four buckets.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["pigeonhole-count", "outcome-labelling"]
+    }
+  ]
+}

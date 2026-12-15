@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3638",
+  "number": "3638",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy shipment scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum length",
+    "Equal weights",
+    "Heavy first",
+    "Unshippable run"
+  ],
+  "cases": [
+    {
+      "id": "req-min-length",
+      "title": "Two parcels, lighter second",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: the smallest line still allows a shipment",
+      "inputExample": "{\"weight\":[3,5]}",
+      "description": "The second parcel is lighter than the heaviest parcel in the run only if the run is ordered right.",
+      "testCriteria": "The answer must show whether one shipment fits.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-equal-weights",
+      "title": "No parcel is strictly lighter than the max",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal weights",
+      "derivationTrace": "Strategy: the final parcel must be strictly lighter than the run maximum",
+      "inputExample": "{\"weight\":[4,4,4,4]}",
+      "description": "Every parcel equals the maximum, so no shipment can end on a lighter parcel.",
+      "testCriteria": "The answer must be zero shipments.",
+      "patterns": [
+        "greedy-choice",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "strat-heavy-first",
+      "title": "Heavy parcel first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heavy first",
+      "derivationTrace": "Strategy: a shipment can start with the heaviest parcel and end on a lighter one",
+      "inputExample": "{\"weight\":[9,2,8,1]}",
+      "description": "Two shipments may fit: one ending on 2 and one ending on 1.",
+      "testCriteria": "The solver must count the best non-overlapping set.",
+      "patterns": [
+        "greedy-choice",
+        "interval-selection"
+      ]
+    },
+    {
+      "id": "strat-unshippable",
+      "title": "Some parcels must stay unshipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unshippable run",
+      "derivationTrace": "Strategy: a parcel can be skipped when no lighter end follows it",
+      "inputExample": "{\"weight\":[2,6,1,6,3,1]}",
+      "description": "Some runs end on a parcel that is not strictly lighter, so the solver must skip them.",
+      "testCriteria": "The count must leave parcels unshipped where needed.",
+      "patterns": [
+        "greedy-choice",
+        "skip-parcel"
+      ]
+    }
+  ]
+}

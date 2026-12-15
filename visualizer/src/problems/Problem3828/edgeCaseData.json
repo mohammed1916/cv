@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3828",
+  "number": "3828",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare the two endpoint values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Two elements",
+    "Middle values",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the only value survives",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "The array has one element, so nothing can be deleted.",
+      "testCriteria": "The answer must be that element.",
+      "patterns": [
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-two-elements",
+      "title": "Two values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two elements",
+      "derivationTrace": "Requirement: the two endpoints are the only candidates",
+      "inputExample": "{\"nums\":[3,9]}",
+      "description": "Both values are endpoints.",
+      "testCriteria": "The answer must be the larger endpoint.",
+      "patterns": [
+        "endpoint-compare"
+      ]
+    },
+    {
+      "id": "strategy-middle-ignored",
+      "title": "Large middle values do not decide",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle values",
+      "derivationTrace": "Strategy: the answer depends only on the first and last values",
+      "inputExample": "{\"nums\":[5,100,1,6]}",
+      "description": "Large values sit in the middle, but the endpoints decide the outcome.",
+      "testCriteria": "The middle values must not change the answer.",
+      "patterns": [
+        "endpoint-compare",
+        "game-invariant"
+      ]
+    },
+    {
+      "id": "strategy-large-endpoint",
+      "title": "Large value at the right end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large values",
+      "derivationTrace": "Strategy: the larger endpoint is returned even when the other is small",
+      "inputExample": "{\"nums\":[9,1,100000,2]}",
+      "description": "The rightmost value is much larger than the left endpoint.",
+      "testCriteria": "The solver must return the right endpoint in this case.",
+      "patterns": [
+        "endpoint-compare"
+      ]
+    }
+  ]
+}

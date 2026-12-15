@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1226",
+  "number": "1226",
+  "approaches": [
+    { "id": "main", "name": "Lower-numbered fork first", "isMain": true }
+  ],
+  "tags": ["Neighbours", "Wraparound", "Release"],
+  "cases": [
+    {
+      "id": "req-neighbours-wait",
+      "title": "Two neighbours cannot eat together",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Neighbours",
+      "derivationTrace": "Requirement: adjacent philosophers share a fork, so both cannot eat at once",
+      "inputExample": "{\"n\":3,\"events\":[[\"hungry\",0],[\"hungry\",1]]}",
+      "description": "Philosopher 0 takes forks 0 and 1. Philosopher 1 needs fork 1 and must wait.",
+      "testCriteria": "Philosopher 0 must eat, and philosopher 1 must wait with the shared fork named in the message.",
+      "patterns": ["resource-order", "wait-on-shared-fork"]
+    },
+    {
+      "id": "strat-wraparound-order",
+      "title": "The last philosopher takes the low fork first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wraparound",
+      "derivationTrace": "Strategy: philosopher n minus 1 uses fork 0 as the right fork, so the lower number must still be taken first",
+      "inputExample": "{\"n\":4,\"events\":[[\"hungry\",3],[\"finish\",3]]}",
+      "description": "Philosopher 3 needs forks 3 and 0. The order must put fork 0 first, the lower number.",
+      "testCriteria": "The eat message must name fork 0 before fork 3, and the finish must free both forks.",
+      "patterns": ["resource-order", "wraparound-fork"]
+    },
+    {
+      "id": "strat-release-lets-neighbour-in",
+      "title": "Finishing frees both forks for the waiting neighbour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Release",
+      "derivationTrace": "Strategy: after a finish, a previously waiting philosopher must be able to take both forks",
+      "inputExample": "{\"n\":3,\"events\":[[\"hungry\",0],[\"hungry\",1],[\"finish\",0],[\"hungry\",1]]}",
+      "description": "Philosopher 1 waits first, then eats once philosopher 0 finishes and releases the shared fork.",
+      "testCriteria": "The last event must show philosopher 1 eating, and the fork holders must be cleared by the finish.",
+      "patterns": ["resource-order", "release-on-finish"]
+    }
+  ]
+}

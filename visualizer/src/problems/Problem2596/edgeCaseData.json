@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2596",
+  "number": "2596",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Check each consecutive move pair",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Start cell",
+    "Adjacent step",
+    "Last move"
+  ],
+  "cases": [
+    {
+      "id": "req-start",
+      "title": "Top-left cell is not zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start cell",
+      "derivationTrace": "Requirement: the walk must begin at the top-left corner with move number zero",
+      "inputExample": "{\"grid\":[[1,0,2],[3,4,5],[6,7,8]]}",
+      "description": "Every number is present, but the walk does not start where it must.",
+      "testCriteria": "The answer must be false before any move is checked.",
+      "patterns": [
+        "position-index",
+        "neighbour-check"
+      ]
+    },
+    {
+      "id": "strat-adjacent",
+      "title": "First move is a single step, not a knight move",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent step",
+      "derivationTrace": "Strategy: consecutive numbers must be a knight move apart, so an adjacent pair fails at once",
+      "inputExample": "{\"grid\":[[0,1,2],[3,4,5],[6,7,8]]}",
+      "description": "Moves 0 and 1 sit next to each other on the board.",
+      "testCriteria": "The check must stop at the first pair.",
+      "patterns": [
+        "position-index",
+        "neighbour-check"
+      ]
+    },
+    {
+      "id": "req-last",
+      "title": "Failure only at the final move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last move",
+      "derivationTrace": "Requirement: every pair must be checked, so a failure at the very end still counts",
+      "inputExample": "{\"grid\":[[0,5,2],[3,8,7],[6,1,4]]}",
+      "description": "The first seven moves form knight steps, but the last pair is not a knight move.",
+      "testCriteria": "The solver must report false after checking all pairs.",
+      "patterns": [
+        "position-index",
+        "neighbour-check"
+      ]
+    }
+  ]
+}

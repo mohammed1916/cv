@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem769",
+  "number": "769",
+  "approaches": [
+    { "id": "main", "name": "Prefix maximum equals index", "isMain": true }
+  ],
+  "tags": ["Single Chunk", "Fixed Points", "Prefix Max", "Block Boundary"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "The whole permutation can be one chunk",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Chunk",
+      "derivationTrace": "Requirement: values are a permutation of 0..n-1, so the full range is always a valid chunk",
+      "inputExample": "[2,0,1]",
+      "description": "The largest value sits early, so no proper prefix can be cut. The answer must be 1, not a count of pieces.",
+      "testCriteria": "The solver must return 1 and must not cut before the last index.",
+      "patterns": ["prefix-max", "greedy-choice"]
+    },
+    {
+      "id": "strat-fixed",
+      "title": "Every fixed point is a chunk on its own",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fixed Points",
+      "derivationTrace": "Strategy: cut when the prefix maximum equals the index, so a sorted array cuts at every index",
+      "inputExample": "[0,1,2,3]",
+      "description": "Each prefix already holds exactly the values 0..i, so every position closes a chunk.",
+      "testCriteria": "The solver must count every index as a cut and report the length of the array.",
+      "patterns": ["prefix-max", "greedy-choice"]
+    },
+    {
+      "id": "strat-late-max",
+      "title": "A large early value delays the first cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix Max",
+      "derivationTrace": "Strategy: the running maximum decides cuts, so one large value suppresses cuts until its index",
+      "inputExample": "[1,3,0,2]",
+      "description": "The prefix maximum stays above the index for the first three positions, so the whole array is one chunk.",
+      "testCriteria": "The solver must keep the prefix open until the maximum equals the index, and report one chunk.",
+      "patterns": ["prefix-max", "sliding-window"]
+    },
+    {
+      "id": "strat-blocks",
+      "title": "Out-of-order pairs form separate blocks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Block Boundary",
+      "derivationTrace": "Strategy: a block closes when its maximum lands on its last index, so each pair forms a chunk after the first",
+      "inputExample": "[1,0,3,2,4]",
+      "description": "Two swapped pairs and one fixed point give three blocks, with cuts after indices 1, 3 and 4.",
+      "testCriteria": "The solver must find three cuts at the block ends, not at every index.",
+      "patterns": ["prefix-max", "greedy-choice"]
+    }
+  ]
+}

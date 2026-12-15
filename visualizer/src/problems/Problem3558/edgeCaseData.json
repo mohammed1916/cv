@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3558",
+  "number": "3558",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first search for the deepest path and parity count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single edge",
+    "Shallow tree",
+    "Deep path",
+    "Deepest branch"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "One edge only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single edge",
+      "derivationTrace": "Requirement: at least one edge",
+      "inputExample": "{\"edges\":[[1,2]]}",
+      "description": "The deepest path has a single edge.",
+      "testCriteria": "The count depends only on that one edge.",
+      "patterns": [
+        "path-parity",
+        "single-edge"
+      ]
+    },
+    {
+      "id": "req-star",
+      "title": "Every leaf is at depth one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shallow tree",
+      "derivationTrace": "Requirement: the tree may be a star",
+      "inputExample": "{\"edges\":[[1,2],[1,3],[1,4]]}",
+      "description": "All nodes are one step from the root, so any leaf gives the same path length.",
+      "testCriteria": "The answer follows the single-edge path length.",
+      "patterns": [
+        "bfs-depth",
+        "path-parity"
+      ]
+    },
+    {
+      "id": "req-line",
+      "title": "A long straight path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Deep path",
+      "derivationTrace": "Requirement: the path can be long",
+      "inputExample": "{\"edges\":[[1,2],[2,3],[3,4],[4,5]]}",
+      "description": "Only one route exists, so the deepest path is the whole chain.",
+      "testCriteria": "The parity count covers every edge on the chain.",
+      "patterns": [
+        "bfs-depth",
+        "path-parity"
+      ]
+    },
+    {
+      "id": "str-deep",
+      "title": "Pick the deeper of two branches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deepest branch",
+      "derivationTrace": "Strategy: the search keeps the node with the greatest depth",
+      "inputExample": "{\"edges\":[[1,2],[2,3],[1,4],[4,5],[5,6]]}",
+      "description": "One branch is shorter, so the search must choose the longer branch before counting.",
+      "testCriteria": "The chosen path is the one reaching the greatest depth from node 1.",
+      "patterns": [
+        "bfs-depth",
+        "deepest-node"
+      ]
+    }
+  ]
+}

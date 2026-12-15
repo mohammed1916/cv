@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2518",
+  "number": "2518",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Knapsack count over sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sum too small",
+    "Smallest k",
+    "Duplicate values",
+    "Boundary sums"
+  ],
+  "cases": [
+    {
+      "id": "req-small-total",
+      "title": "Total below twice k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sum too small",
+      "derivationTrace": "Requirement: each part must reach k, so a total below 2k is impossible",
+      "inputExample": "{\"nums\":[1,2],\"k\":3}",
+      "description": "Two parts each need at least three, which needs a total of six, but the total is only three.",
+      "testCriteria": "The early exit must return zero before the table is built.",
+      "patterns": [
+        "subset-sum-count",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-k-one",
+      "title": "Smallest k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest k",
+      "derivationTrace": "Requirement: k equals one, so the boundary is loose",
+      "inputExample": "{\"nums\":[1,1,1],\"k\":1}",
+      "description": "With k equal to one many splits qualify, and the count must include each of them.",
+      "testCriteria": "The answer must count each valid split once.",
+      "patterns": [
+        "subset-sum-count",
+        "loose-bound"
+      ]
+    },
+    {
+      "id": "str-duplicate-values",
+      "title": "Equal numbers counted by position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate values",
+      "derivationTrace": "Strategy: equal values at different positions are different items in the table",
+      "inputExample": "{\"nums\":[2,2,2,2],\"k\":2}",
+      "description": "Equal numbers still represent different positions, so they combine in separate ways.",
+      "testCriteria": "The knapsack must add each copy as a separate item.",
+      "patterns": [
+        "subset-sum-count",
+        "item-by-position"
+      ]
+    },
+    {
+      "id": "str-boundary",
+      "title": "Sums that sit exactly on the bounds",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary sums",
+      "derivationTrace": "Strategy: sums equal to k and to total minus k both count",
+      "inputExample": "{\"nums\":[4,4,4],\"k\":4}",
+      "description": "The bound values are inclusive, so subsets summing to exactly k or total minus k count.",
+      "testCriteria": "The range sum must include both endpoints.",
+      "patterns": [
+        "subset-sum-count",
+        "inclusive-bounds"
+      ]
+    }
+  ]
+}

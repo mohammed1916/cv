@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1389",
+  "number": "1389",
+  "approaches": [
+    { "id": "main", "name": "Direct insertion", "isMain": true }
+  ],
+  "tags": ["Append Position", "Duplicates", "Front Shift"],
+  "cases": [
+    {
+      "id": "req-append-position",
+      "title": "An index equal to the current length appends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Append Position",
+      "derivationTrace": "Requirement: each index is at most the number of values already inserted, so the position can sit exactly at the end",
+      "inputExample": "{\"nums\":[3,8,5],\"index\":[0,1,2]}",
+      "description": "Every insertion lands at the far end, so no value shifts. It checks that an insert at the current length is treated as an append and not as an out-of-range error.",
+      "testCriteria": "The answer keeps the input order: [3,8,5].",
+      "patterns": ["direct-insertion", "append-at-end"]
+    },
+    {
+      "id": "req-repeated-front",
+      "title": "Repeated values at the same position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: values can repeat, and several inserts may target index 0",
+      "inputExample": "{\"nums\":[2,2,2,9],\"index\":[0,0,1,0]}",
+      "description": "Equal values are not merged or skipped. Each insert is a separate position change, and the later insert at index 0 pushes earlier copies to the right.",
+      "testCriteria": "The answer has four entries, with the last inserted 9 at the front and three 2s after it.",
+      "patterns": ["direct-insertion", "duplicate-values"]
+    },
+    {
+      "id": "strategy-front-shift",
+      "title": "Every insert at the front reverses the order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Front Shift",
+      "derivationTrace": "Strategy: each insertion shifts the existing right side by one, so repeated front inserts reverse the sequence",
+      "inputExample": "{\"nums\":[1,2,3,4,5],\"index\":[0,0,0,0,0]}",
+      "description": "Each new value enters at position 0 and pushes all previous values right. This exposes a solver that inserts at the wrong offset after the first shift.",
+      "testCriteria": "The result is the reverse of nums: [5,4,3,2,1].",
+      "patterns": ["direct-insertion", "index-shift"]
+    }
+  ]
+}

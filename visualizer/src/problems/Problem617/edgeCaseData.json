@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem617",
+  "number": "617",
+  "approaches": [
+    { "id": "main", "name": "Recursive merge of both trees", "isMain": true }
+  ],
+  "tags": ["Empty tree", "Shared positions", "One-sided branch", "Cancellation"],
+  "cases": [
+    {
+      "id": "req-empty-tree",
+      "title": "An empty tree contributes nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty tree",
+      "derivationTrace": "Requirement: an input tree may be empty, and merging with it must return the other tree",
+      "inputExample": "{\"a\":[],\"b\":[5,null,2]}",
+      "description": "The first tree is empty, so every node of the second tree should appear unchanged in the result.",
+      "testCriteria": "The merged level order equals the second tree's level order.",
+      "patterns": ["tree-recursion", "null-base-case"]
+    },
+    {
+      "id": "strat-one-sided-branch",
+      "title": "A branch that exists in only one tree is kept",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One-sided branch",
+      "derivationTrace": "Strategy: when one side is null, the recursion returns the other subtree rather than adding anything",
+      "inputExample": "{\"a\":[1,2],\"b\":[3,null,4]}",
+      "description": "The root is shared, the left child exists only in the first tree, and the right child exists only in the second.",
+      "testCriteria": "The shared root holds the sum, and each one-sided child keeps its own value.",
+      "patterns": ["tree-recursion", "null-base-case"]
+    },
+    {
+      "id": "strat-shared-positions",
+      "title": "Shared positions add values at every depth",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared positions",
+      "derivationTrace": "Strategy: both trees must be walked together so that each position where both nodes exist adds their values",
+      "inputExample": "{\"a\":[2,3,1,5],\"b\":[4,1,null,6]}",
+      "description": "Several positions are shared across two levels, so the sums must land at the correct depth rather than at the root alone.",
+      "testCriteria": "Each position where both trees have a node holds the sum of the two values.",
+      "patterns": ["tree-recursion", "paired-traversal"]
+    },
+    {
+      "id": "strat-cancellation",
+      "title": "Opposite signs can cancel to zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cancellation",
+      "derivationTrace": "Strategy: values are added, not selected, so a shared node with opposite values must become zero rather than disappear",
+      "inputExample": "{\"a\":[-1],\"b\":[1]}",
+      "description": "The two roots sum to zero. The node must stay in the tree with the value zero.",
+      "testCriteria": "The merged tree keeps a node with value zero at the root.",
+      "patterns": ["tree-recursion", "value-combination"]
+    }
+  ]
+}

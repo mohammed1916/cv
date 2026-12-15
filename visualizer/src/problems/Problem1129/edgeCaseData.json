@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1129",
+  "number": "1129",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BFS over colour states",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Alternation",
+    "Dead end",
+    "Parallel edges",
+    "Cycles"
+  ],
+  "cases": [
+    {
+      "id": "req-min-size",
+      "title": "A single node needs no edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: n can be 1, so the start state must be the only answer",
+      "inputExample": "{\"n\":1,\"red_edges\":[],\"blue_edges\":[]}",
+      "description": "With one node the search starts and ends at node 0, and no edge lists are needed.",
+      "testCriteria": "The answer for node 0 is zero and the visual should show the start state alone.",
+      "patterns": [
+        "bfs-state-graph",
+        "start-state"
+      ]
+    },
+    {
+      "id": "req-same-colour-stop",
+      "title": "Two red edges in a row are not allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Alternation",
+      "derivationTrace": "Requirement: the colour of each step must differ from the previous one",
+      "inputExample": "{\"n\":3,\"red_edges\":[[0,1],[1,2]],\"blue_edges\":[]}",
+      "description": "Node 2 can only be reached through two red edges in a row, so the walk cannot use that route.",
+      "testCriteria": "The solver must leave node 2 unreached and the visual must show the blocked colour change.",
+      "patterns": [
+        "bfs-state-graph",
+        "colour-alternation"
+      ]
+    },
+    {
+      "id": "strat-state-split",
+      "title": "Same node, different arriving colour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parallel edges",
+      "derivationTrace": "Strategy: BFS keyed by (node, colour), so one node can be visited through both colours",
+      "inputExample": "{\"n\":2,\"red_edges\":[[0,1]],\"blue_edges\":[[0,1]]}",
+      "description": "Node 1 can be entered by a red or a blue edge, and each arrival is a separate state.",
+      "testCriteria": "The solver must count node 1 once for the shortest distance while still exploring both colour states.",
+      "patterns": [
+        "bfs-state-graph",
+        "state-expansion"
+      ]
+    },
+    {
+      "id": "strat-dead-end",
+      "title": "Blue edge after a dead end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dead end",
+      "derivationTrace": "Strategy: a state with no outgoing edge of the needed colour simply stops the queue branch",
+      "inputExample": "{\"n\":4,\"red_edges\":[[0,1]],\"blue_edges\":[[1,2],[2,3]]}",
+      "description": "The walk 0 red 1 blue 2 is fine, but the next blue edge from 2 cannot follow a blue edge, so node 3 stays unreached.",
+      "testCriteria": "The solver must leave node 3 at minus one while still answering nodes 0 to 2.",
+      "patterns": [
+        "bfs-state-graph",
+        "colour-alternation"
+      ]
+    },
+    {
+      "id": "strat-cycle",
+      "title": "Cycle that alternates colours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycles",
+      "derivationTrace": "Strategy: a seen state must not be queued again, so a cycle terminates",
+      "inputExample": "{\"n\":3,\"red_edges\":[[0,1],[1,0]],\"blue_edges\":[[1,2]]}",
+      "description": "Red and blue edges form a loop that alternates colours; the search must not spin around it.",
+      "testCriteria": "The search finishes, and node 2 gets the distance that goes through the loop once.",
+      "patterns": [
+        "bfs-state-graph",
+        "seen-state-guard"
+      ]
+    }
+  ]
+}

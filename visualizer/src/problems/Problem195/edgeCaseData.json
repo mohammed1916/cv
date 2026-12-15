@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem195",
+  "number": "195",
+  "approaches": [
+    { "id": "main", "name": "Count while scanning", "isMain": true }
+  ],
+  "tags": ["Short File", "Exact Target", "Blank Line"],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "A file with nine lines has no tenth line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short File",
+      "derivationTrace": "Requirement: if there are fewer than ten lines, nothing is printed",
+      "inputExample": "alpha\nbeta\ngamma\ndelta\nepsilon\nzeta\neta\ntheta\niota",
+      "description": "Nine lines are present. The scan must reach the end of the file without a match and print nothing.",
+      "testCriteria": "The counter ends at 9, no line is printed, and the trace takes the not-found branch.",
+      "patterns": ["line-counter", "short-input"]
+    },
+    {
+      "id": "req-exact-ten",
+      "title": "Exactly ten lines prints the last line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Target",
+      "derivationTrace": "Requirement: the boundary case is a file with exactly ten lines, where line 10 is also the last line",
+      "inputExample": "l1\nl2\nl3\nl4\nl5\nl6\nl7\nl8\nl9\nl10",
+      "description": "The tenth line is the final line. The scan must print it and must not look for an eleventh line.",
+      "testCriteria": "The counter reaches 10 on the last line, that line is printed, and the trace stops there.",
+      "patterns": ["line-counter", "boundary-index"]
+    },
+    {
+      "id": "strat-blank-tenth",
+      "title": "A blank line still counts as a line",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blank Line",
+      "derivationTrace": "Strategy: the counter increments for every line read, including an empty one, so line 10 can be empty",
+      "inputExample": "a\nb\nc\nd\ne\nf\ng\nh\ni\n\nk",
+      "description": "The tenth line is empty. Printing an empty line is correct here, because the rule is about position, not content.",
+      "testCriteria": "The trace prints an empty string for line 10 and does not continue to line 11.",
+      "patterns": ["line-counter", "empty-line"]
+    },
+    {
+      "id": "strat-trailing-newline",
+      "title": "A trailing newline does not create an extra line",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Short File",
+      "derivationTrace": "Strategy: the final newline ends line 9 rather than starting a tenth line",
+      "inputExample": "a\nb\nc\nd\ne\nf\ng\nh\ni\n",
+      "description": "Nine lines, each ending with a newline. A naive split would create an empty tenth entry and print a blank line.",
+      "testCriteria": "The solver treats the file as nine lines and prints nothing.",
+      "patterns": ["line-counter", "trailing-newline"]
+    }
+  ]
+}

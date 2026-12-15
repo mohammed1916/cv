@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1241",
+  "number": "1241",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count distinct replies",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Replies",
+    "Duplicate Rows",
+    "Several Posts"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "A post with no replies still appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Replies",
+      "derivationTrace": "Requirement: every post appears, so a post with no replies gets zero",
+      "inputExample": "{\"submissions\":[{\"sub_id\":1,\"parent_id\":null}]}",
+      "description": "A single post and no replies.",
+      "testCriteria": "The answer has one row: post 1 with 0 comments.",
+      "patterns": [
+        "left-join-zero",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "req-dup",
+      "title": "Duplicate reply rows count once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate Rows",
+      "derivationTrace": "Requirement: exact duplicate rows are the same submission and count once",
+      "inputExample": "{\"submissions\":[{\"sub_id\":1,\"parent_id\":null},{\"sub_id\":2,\"parent_id\":1},{\"sub_id\":2,\"parent_id\":1},{\"sub_id\":3,\"parent_id\":1}]}",
+      "description": "Reply 2 appears twice, but it is one reply.",
+      "testCriteria": "Post 1 has 2 comments, not 3.",
+      "patterns": [
+        "distinct-count",
+        "dedupe-rows"
+      ]
+    },
+    {
+      "id": "strat-several",
+      "title": "Two posts with different reply counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Several Posts",
+      "derivationTrace": "Each reply is grouped under its post, and the posts are listed in id order",
+      "inputExample": "{\"submissions\":[{\"sub_id\":9,\"parent_id\":null},{\"sub_id\":5,\"parent_id\":null},{\"sub_id\":7,\"parent_id\":5},{\"sub_id\":8,\"parent_id\":9},{\"sub_id\":10,\"parent_id\":9}]}",
+      "description": "Two posts, one with a single reply and one with two replies, listed out of id order in the input.",
+      "testCriteria": "The answer lists post 5 with 1 comment and post 9 with 2 comments, in id order.",
+      "patterns": [
+        "group-count",
+        "distinct-count"
+      ]
+    }
+  ]
+}

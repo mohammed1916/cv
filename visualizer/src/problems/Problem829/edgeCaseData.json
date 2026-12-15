@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem829",
+  "number": "829",
+  "approaches": [
+    { "id": "main", "name": "Try each run length", "isMain": true }
+  ],
+  "tags": ["Bounds", "Powers of two", "Divisibility"],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "The smallest n has only one way",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n is at least 1, so the single-number run is the only candidate",
+      "inputExample": "1",
+      "description": "With n = 1 only the run of length one fits, so the loop must test k = 1 and then stop.",
+      "testCriteria": "The answer is 1, and the trace stops after k = 1 because 1 + 2 is already larger than n.",
+      "patterns": ["boundary-minimum", "triangular-bound"]
+    },
+    {
+      "id": "req-cap",
+      "title": "A large n keeps the loop short",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n can be very large, so the loop must stop once the smallest run no longer fits",
+      "inputExample": "10000000",
+      "description": "At the largest visualised n the number of lengths to test is only about the square root of twice n.",
+      "testCriteria": "The solver must stop when k(k+1)/2 exceeds n, not run k up to n. The answer must match a direct count.",
+      "patterns": ["triangular-bound", "sqrt-loop-limit"]
+    },
+    {
+      "id": "strat-pow2",
+      "title": "A power of two has a single run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Powers of two",
+      "derivationTrace": "Strategy: each length k is rejected unless the remainder divides evenly by k",
+      "inputExample": "16",
+      "description": "A power of two has no odd divisor above one, so no length beyond k = 1 can divide the remainder evenly.",
+      "testCriteria": "The answer is 1. Every length from 2 upward must show a remainder that is not divisible by k.",
+      "patterns": ["divisibility-check", "greedy-choice"]
+    },
+    {
+      "id": "strat-divisors",
+      "title": "Several lengths can work at once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divisibility",
+      "derivationTrace": "Strategy: every valid length adds one to the count, so the loop must not stop at the first hit",
+      "inputExample": "45",
+      "description": "An odd n with many divisors gives several different run lengths, so the count has to add every valid one.",
+      "testCriteria": "The trace must record more than one hit, and the count must equal the number of hits.",
+      "patterns": ["divisibility-check", "count-valid-lengths"]
+    }
+  ]
+}

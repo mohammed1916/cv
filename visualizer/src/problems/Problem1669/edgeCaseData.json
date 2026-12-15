@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1669",
+  "number": "1669",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk to the cut points, then splice",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Pointers",
+    "Tail"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cut",
+      "title": "Replacing one node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Constraint a <= b allows a = b, so exactly one node is replaced",
+      "inputExample": "{\"list1\":[5,6,7,8,9],\"a\":2,\"b\":2,\"list2\":[0]}",
+      "description": "The cut covers one node, so the node before it and the node after it are both adjacent to the same position.",
+      "testCriteria": "The result must keep every node outside index 2 and place the single list2 value where index 2 was.",
+      "patterns": [
+        "single-splice",
+        "pointer-before-cut"
+      ]
+    },
+    {
+      "id": "req-tail-reconnect",
+      "title": "The node after b is the last node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "b can equal length minus two, so the tail after b is one node",
+      "inputExample": "{\"list1\":[1,2,3,4],\"a\":1,\"b\":2,\"list2\":[7,8]}",
+      "description": "The tail must still be reattached after the inserted list even when only one original node follows the cut.",
+      "testCriteria": "The reconnected tail must end the list and the inserted nodes must sit between the two kept sides.",
+      "patterns": [
+        "tail-reconnect",
+        "splice-boundary"
+      ]
+    },
+    {
+      "id": "strat-multi-node-insert",
+      "title": "Longer insert list than the cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pointers",
+      "derivationTrace": "The walk stops at node a - 1, so a longer list2 has to be linked end to end before the tail",
+      "inputExample": "{\"list1\":[0,1,2,3,4,5],\"a\":1,\"b\":4,\"list2\":[9,9,9]}",
+      "description": "Repeated values in list2 check that the splice follows links rather than comparing values.",
+      "testCriteria": "The answer must show three inserted nodes and no node reused or lost from the kept prefix and suffix.",
+      "patterns": [
+        "pointer-walk",
+        "splice-chain"
+      ]
+    }
+  ]
+}

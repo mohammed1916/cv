@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3316",
+  "number": "3316",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DP over pattern prefixes with minimal kept targets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Targets",
+    "Required Target",
+    "All Targets",
+    "Max Length"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "No targets to remove",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Targets",
+      "derivationTrace": "Requirement: an empty target list means nothing can be removed",
+      "inputExample": "{\"source\":\"aba\",\"pattern\":\"aa\",\"targetIndices\":[]}",
+      "description": "The lower bound of removals is zero.",
+      "testCriteria": "The answer must be zero and the view must show no removals.",
+      "patterns": [
+        "subsequence-check",
+        "zero-removals"
+      ]
+    },
+    {
+      "id": "str-required",
+      "title": "Target that the pattern needs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Required Target",
+      "derivationTrace": "Strategy: a target that every match of the pattern must use cannot be removed",
+      "inputExample": "{\"source\":\"abcab\",\"pattern\":\"ab\",\"targetIndices\":[0,3]}",
+      "description": "Some targets are essential for any embedding of the pattern.",
+      "testCriteria": "The solver must keep the essential target and remove only the rest.",
+      "patterns": [
+        "dp-over-prefixes",
+        "greedy-keep"
+      ]
+    },
+    {
+      "id": "str-all",
+      "title": "Every target removable",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Targets",
+      "derivationTrace": "Strategy: if the pattern can still be embedded without any target, all targets can go",
+      "inputExample": "{\"source\":\"xyzxz\",\"pattern\":\"xz\",\"targetIndices\":[0,1,2]}",
+      "description": "Targets that are not needed by the remaining pattern match.",
+      "testCriteria": "The count must equal the number of targets, and the trace must show the pattern still fits.",
+      "patterns": [
+        "dp-over-prefixes",
+        "subsequence-check"
+      ]
+    },
+    {
+      "id": "str-max",
+      "title": "Longest source",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Max Length",
+      "derivationTrace": "Strategy: the full length of the source tests the DP table at its largest size",
+      "inputExample": "{\"source\":\"abcabcabcabcabca\",\"pattern\":\"abc\",\"targetIndices\":[0,5,9]}",
+      "description": "Sixteen letters with a repeating pattern and several targets.",
+      "testCriteria": "The solver must finish the DP and report a count within the number of targets.",
+      "patterns": [
+        "dp-over-prefixes",
+        "subsequence-check"
+      ]
+    }
+  ]
+}

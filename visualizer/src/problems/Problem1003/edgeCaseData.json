@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1003",
+  "number": "1003",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack reduction",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leftover",
+    "Cascade",
+    "Repeated Block",
+    "Wrong Order"
+  ],
+  "cases": [
+    {
+      "id": "req-leftover",
+      "title": "A single letter cannot be removed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leftover",
+      "derivationTrace": "Requirement: a one-letter string has no abc to remove, so it cannot be valid",
+      "inputExample": "{\"s\":\"a\"}",
+      "description": "The stack keeps one letter, and no three-letter block forms.",
+      "testCriteria": "The answer must be false because the stack is not empty at the end.",
+      "patterns": [
+        "stack-reduction",
+        "abc-removal"
+      ]
+    },
+    {
+      "id": "strat-cascade",
+      "title": "Removals expose a new abc",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cascade",
+      "derivationTrace": "Strategy: removing abc can expose new letters on top of the stack, so the check must repeat after each removal",
+      "inputExample": "{\"s\":\"aababccc\"}",
+      "description": "The first removal leaves letters that combine with the next c to form another abc, which then leaves a letter that is not part of a block.",
+      "testCriteria": "The answer must be false, showing that the cascade stops with a leftover letter.",
+      "patterns": [
+        "stack-reduction",
+        "abc-removal"
+      ]
+    },
+    {
+      "id": "req-repeated-block",
+      "title": "Two abc blocks in a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Block",
+      "derivationTrace": "Requirement: the valid word can be several abc blocks concatenated",
+      "inputExample": "{\"s\":\"abcabc\"}",
+      "description": "Each abc is removed as soon as its last letter arrives, so the stack empties after the second block.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "stack-reduction",
+        "abc-removal"
+      ]
+    },
+    {
+      "id": "req-wrong-order",
+      "title": "Right letters in the wrong order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrong Order",
+      "derivationTrace": "Requirement: the letters a, b and c must appear in that order, so a reordered set is invalid",
+      "inputExample": "{\"s\":\"acb\"}",
+      "description": "The top three letters are a, c and b, which is not the abc pattern, so nothing is removed.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "stack-reduction",
+        "abc-removal"
+      ]
+    }
+  ]
+}

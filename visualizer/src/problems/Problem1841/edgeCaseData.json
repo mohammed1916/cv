@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1841",
+  "number": "1841",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union sides then totals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Matches",
+    "Draw",
+    "Tie Break",
+    "Away Side"
+  ],
+  "cases": [
+    {
+      "id": "req-no-matches",
+      "title": "Team with no matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Matches",
+      "derivationTrace": "Requirement: a team can have no match rows",
+      "inputExample": "{\"Teams\":[{\"team_id\":1,\"team_name\":\"Ash\"},{\"team_id\":2,\"team_name\":\"Birch\"}],\"Matches\":[]}",
+      "description": "Both teams must still appear, with zero totals.",
+      "testCriteria": "Every team row appears with zero matches, points and goals.",
+      "patterns": [
+        "left-join-default",
+        "zero-totals"
+      ]
+    },
+    {
+      "id": "req-draw",
+      "title": "Draw gives one point each",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Draw",
+      "derivationTrace": "Requirement: a level score gives both sides one point",
+      "inputExample": "{\"Teams\":[{\"team_id\":1,\"team_name\":\"Ash\"},{\"team_id\":2,\"team_name\":\"Birch\"}],\"Matches\":[{\"home_team_id\":1,\"away_team_id\":2,\"home_team_goals\":2,\"away_team_goals\":2}]}",
+      "description": "The match is level, so both teams receive one point and no goal difference.",
+      "testCriteria": "Both teams show one point and a goal difference of zero.",
+      "patterns": [
+        "draw-points",
+        "union-sides"
+      ]
+    },
+    {
+      "id": "main-tie-break",
+      "title": "Points tie resolved by goal difference then name",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Break",
+      "derivationTrace": "Strategy: the ordering uses points, then goal difference, then team name",
+      "inputExample": "{\"Teams\":[{\"team_id\":1,\"team_name\":\"Cedar\"},{\"team_id\":2,\"team_name\":\"Alder\"},{\"team_id\":3,\"team_name\":\"Beech\"}],\"Matches\":[{\"home_team_id\":1,\"away_team_id\":3,\"home_team_goals\":3,\"away_team_goals\":0},{\"home_team_id\":2,\"away_team_id\":3,\"home_team_goals\":1,\"away_team_goals\":0}]}",
+      "description": "Two teams finish level on points, so the goal difference separates them before the name is compared.",
+      "testCriteria": "The ranking order follows points, then goal difference, then name.",
+      "patterns": [
+        "ordering-keys",
+        "union-sides"
+      ]
+    },
+    {
+      "id": "req-away-only",
+      "title": "Team that only plays away",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Away Side",
+      "derivationTrace": "Requirement: a team can appear only as the away side, so both sides of the union must be read",
+      "inputExample": "{\"Teams\":[{\"team_id\":1,\"team_name\":\"Ash\"},{\"team_id\":2,\"team_name\":\"Birch\"}],\"Matches\":[{\"home_team_id\":1,\"away_team_id\":2,\"home_team_goals\":0,\"away_team_goals\":1}]}",
+      "description": "Birch only plays away and must still earn the win and goal totals.",
+      "testCriteria": "Birch has three points and goals for 1, and Ash has goals against 1.",
+      "patterns": [
+        "union-sides",
+        "away-side-points"
+      ]
+    }
+  ]
+}

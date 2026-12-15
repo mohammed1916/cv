@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3405",
+  "number": "3405",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pascal table for choosing equal pairs with a power factor",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Equal Pairs",
+    "Full Equal Pairs",
+    "Single Value",
+    "Modulo"
+  ],
+  "cases": [
+    {
+      "id": "req-no-equal",
+      "title": "No equal neighbours allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Equal Pairs",
+      "derivationTrace": "Requirement: with k equal to zero every neighbour must differ",
+      "inputExample": "{\"n\":4,\"m\":3,\"k\":0}",
+      "description": "The binomial for zero matches is one, and the rest multiply out.",
+      "testCriteria": "The table gives one for column zero and the power factor applies to all pairs.",
+      "patterns": [
+        "binomial-table",
+        "pair-choice"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "Every neighbour equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Equal Pairs",
+      "derivationTrace": "Requirement: when k is n minus one every pair matches",
+      "inputExample": "{\"n\":4,\"m\":2,\"k\":3}",
+      "description": "The power factor is one, so only the binomial and the first value count.",
+      "testCriteria": "The trace shows the power step has no remaining pairs.",
+      "patterns": [
+        "binomial-table",
+        "pair-choice"
+      ]
+    },
+    {
+      "id": "strat-single",
+      "title": "Only one value available",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Value",
+      "derivationTrace": "Strategy: with m equal to one every pair must match, so the only choice is the first value",
+      "inputExample": "{\"n\":3,\"m\":1,\"k\":2}",
+      "description": "The per-pair factor m minus one is zero, so the answer depends on whether any pair must change.",
+      "testCriteria": "The trace shows the zero factor appearing when a change is required.",
+      "patterns": [
+        "binomial-table",
+        "factor-zero"
+      ]
+    },
+    {
+      "id": "strat-mod",
+      "title": "Table grows past the modulus",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo",
+      "derivationTrace": "Strategy: the Pascal table and power are reduced modulo the prime at every step",
+      "inputExample": "{\"n\":12,\"m\":50,\"k\":6}",
+      "description": "Large binomials and powers must stay within the modulus.",
+      "testCriteria": "The trace shows reduced values at each table cell.",
+      "patterns": [
+        "modular-arithmetic",
+        "binomial-table"
+      ]
+    }
+  ]
+}

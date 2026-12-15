@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2450",
+  "number": "2450",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count window starts and raise two to that power",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window size",
+    "Overlap",
+    "Uniform string"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "Window of one flips every bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window size",
+      "derivationTrace": "Requirement: k equals 1 means each position is an independent flip",
+      "inputExample": "{\"s\":\"0101\",\"k\":1}",
+      "description": "Every position can be toggled, so the number of reachable strings equals the count of all bit patterns.",
+      "testCriteria": "The answer must reflect that each of the n window starts is free.",
+      "patterns": [
+        "independent-windows",
+        "power-count"
+      ]
+    },
+    {
+      "id": "req-k-equals-length",
+      "title": "Only one window exists when k equals length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window size",
+      "derivationTrace": "Requirement: k equal to the string length leaves one window start",
+      "inputExample": "{\"s\":\"1100\",\"k\":4}",
+      "description": "There is a single possible flip, so the reachable set is just the original and the flipped version.",
+      "testCriteria": "The solver should not assume the window count is at least two.",
+      "patterns": [
+        "independent-windows",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "strat-uniform-string",
+      "title": "A uniform string still has distinct reachable results",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: count window starts, not distinct flip vectors, and check overlapping windows do not collapse",
+      "inputExample": "{\"s\":\"0000\",\"k\":2}",
+      "description": "All bits are equal, but overlapping windows can still produce different strings, so the count is not reduced to one.",
+      "testCriteria": "The solver must count reachable strings rather than unique windows.",
+      "patterns": [
+        "independent-windows",
+        "overlap-check"
+      ]
+    }
+  ]
+}

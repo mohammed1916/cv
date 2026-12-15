@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3420",
+  "number": "3420",
+  "approaches": [
+    {
+      "id": "brute",
+      "name": "Running maximum per subarray",
+      "isMain": false
+    },
+    {
+      "id": "optimized",
+      "name": "Monotonic deque window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Already sorted",
+    "Zero budget",
+    "Tight budget",
+    "Window shrinks"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: one value is always non-decreasing",
+      "inputExample": "{\"nums\":[5],\"k\":0}",
+      "description": "A single element cannot be out of order, so it contributes one valid subarray.",
+      "testCriteria": "The count must be one.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-sorted",
+      "title": "Already non-decreasing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already sorted",
+      "derivationTrace": "Requirement: no operations are needed for a sorted array",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":0}",
+      "description": "Every subarray is already in order, so the budget is not needed.",
+      "testCriteria": "The count must include every subarray.",
+      "patterns": [
+        "running-max"
+      ]
+    },
+    {
+      "id": "strat-zero-budget",
+      "title": "Zero budget with a dip",
+      "origin": "strategy",
+      "approach": "optimized",
+      "tag": "Zero budget",
+      "derivationTrace": "Strategy: with no operations allowed, any dip rules out the subarrays that contain it",
+      "inputExample": "{\"nums\":[4,2,4],\"k\":0}",
+      "description": "The dip at the middle splits the valid subarrays.",
+      "testCriteria": "The count must exclude every subarray that spans the dip.",
+      "patterns": [
+        "monotonic-deque",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-brute-tight",
+      "title": "Brute force with a tight budget",
+      "origin": "strategy",
+      "approach": "brute",
+      "tag": "Tight budget",
+      "derivationTrace": "Strategy: the brute force keeps the running maximum and checks each subarray cost",
+      "inputExample": "{\"nums\":[3,1,4,1,5],\"k\":4}",
+      "description": "The cost of each subarray is the sum of gaps to its running maximum, and the budget cuts some of them off.",
+      "testCriteria": "The brute count must match the cost rule at each end index.",
+      "patterns": [
+        "running-max",
+        "brute-force-baseline"
+      ]
+    },
+    {
+      "id": "strat-deque-shrink",
+      "title": "Window shrinks from the left",
+      "origin": "strategy",
+      "approach": "optimized",
+      "tag": "Window shrinks",
+      "derivationTrace": "Strategy: when the cost passes the budget the left edge moves forward and the deque is trimmed",
+      "inputExample": "{\"nums\":[2,9,1,6,3,8],\"k\":10}",
+      "description": "The window grows while cheap and shrinks once a large jump costs too much.",
+      "testCriteria": "The deque-based count must agree with the brute-force running maximum on every window.",
+      "patterns": [
+        "monotonic-deque",
+        "sliding-window"
+      ]
+    }
+  ]
+}

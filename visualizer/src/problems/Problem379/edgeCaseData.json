@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem379",
+  "number": "379",
+  "approaches": [
+    { "id": "main", "name": "Flags, released stack and fresh pointer", "isMain": true }
+  ],
+  "tags": ["Exhausted", "Reuse Order", "Check", "Release"],
+  "cases": [
+    {
+      "id": "req-exhausted-directory",
+      "title": "Every number is handed out",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exhausted",
+      "derivationTrace": "Requirement: get can be called when all slots are in use, so it must return no number",
+      "inputExample": "{\"maxNumbers\":2,\"operations\":[{\"type\":\"get\"},{\"type\":\"get\"},{\"type\":\"get\"}]}",
+      "description": "The third get finds no free slot because both numbers are already in use.",
+      "testCriteria": "The third get reports no available number instead of repeating a used one.",
+      "patterns": ["slot-allocation", "exhaustion"]
+    },
+    {
+      "id": "req-check-released",
+      "title": "Checking a number after it is released",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Check",
+      "derivationTrace": "Requirement: check reports whether a number is free, so it must change after release",
+      "inputExample": "{\"maxNumbers\":3,\"operations\":[{\"type\":\"get\"},{\"type\":\"check\",\"number\":0},{\"type\":\"release\",\"number\":0},{\"type\":\"check\",\"number\":0}]}",
+      "description": "The number is in use, then released, so the two checks must disagree.",
+      "testCriteria": "The first check reports the number as in use and the second reports it as free.",
+      "patterns": ["slot-allocation", "availability-check"]
+    },
+    {
+      "id": "req-release-unused",
+      "title": "Releasing a number that is already free",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Release",
+      "derivationTrace": "Requirement: release can target a number that was never handed out",
+      "inputExample": "{\"maxNumbers\":3,\"operations\":[{\"type\":\"release\",\"number\":2},{\"type\":\"get\"}]}",
+      "description": "Releasing a free number must not put it on the reuse stack twice, or the same number could be handed out twice.",
+      "testCriteria": "The later get returns a number that is not duplicated by the earlier release.",
+      "patterns": ["slot-allocation", "idempotent-release"]
+    },
+    {
+      "id": "strat-reuse-before-fresh",
+      "title": "A released number is reused before a fresh one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reuse Order",
+      "derivationTrace": "Strategy: get pops the released stack first and only advances the fresh pointer when the stack is empty",
+      "inputExample": "{\"maxNumbers\":4,\"operations\":[{\"type\":\"get\"},{\"type\":\"get\"},{\"type\":\"release\",\"number\":0},{\"type\":\"get\"}]}",
+      "description": "After a release the next get must reuse the released number instead of taking a never-used one.",
+      "testCriteria": "The get after the release returns the released number, and the fresh pointer does not move for that call.",
+      "patterns": ["slot-allocation", "reuse-stack"]
+    }
+  ]
+}

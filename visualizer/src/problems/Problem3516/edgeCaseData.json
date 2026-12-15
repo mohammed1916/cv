@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3516",
+  "number": "3516",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare two distances",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tie",
+    "Same spot",
+    "On target",
+    "Direction"
+  ],
+  "cases": [
+    {
+      "id": "req-tie",
+      "title": "Equal distances",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie",
+      "derivationTrace": "Requirement: both can arrive together, so the answer must include zero",
+      "inputExample": "{\"x\":1,\"y\":5,\"z\":3}",
+      "description": "Both people are the same distance from the target on opposite sides.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "distance-compare"
+      ]
+    },
+    {
+      "id": "req-same-start",
+      "title": "Both start at one position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same spot",
+      "derivationTrace": "Requirement: two people may share a start, which gives equal distances",
+      "inputExample": "{\"x\":4,\"y\":4,\"z\":9}",
+      "description": "Identical starts produce identical distances.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "distance-compare"
+      ]
+    },
+    {
+      "id": "str-on-target",
+      "title": "One person already at the target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "On target",
+      "derivationTrace": "Strategy: a zero distance must win without special casing the other person",
+      "inputExample": "{\"x\":6,\"y\":2,\"z\":6}",
+      "description": "Person one stands on the target, so the absolute difference is zero.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "distance-compare"
+      ]
+    },
+    {
+      "id": "req-direction",
+      "title": "Target lies left of both",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Direction",
+      "derivationTrace": "Requirement: distance does not depend on which side the target lies",
+      "inputExample": "{\"x\":9,\"y\":12,\"z\":2}",
+      "description": "Both starts are right of the target, so only absolute distance decides.",
+      "testCriteria": "The answer must compare absolute distances, not signed positions.",
+      "patterns": [
+        "absolute-distance"
+      ]
+    }
+  ]
+}

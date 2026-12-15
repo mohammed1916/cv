@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1107",
+  "number": "1107",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join and group in SQL",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window edge",
+    "First only",
+    "Activity type"
+  ],
+  "cases": [
+    {
+      "id": "req-window-edges",
+      "title": "First logins on the boundary days",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window edge",
+      "derivationTrace": "Requirement: the window includes both 2019-04-02 and 2019-06-30 and excludes the day before",
+      "inputExample": "{\"Traffic\":[{\"user_id\":1,\"activity\":\"login\",\"activity_date\":\"2019-04-01\"},{\"user_id\":2,\"activity\":\"login\",\"activity_date\":\"2019-04-02\"},{\"user_id\":3,\"activity\":\"login\",\"activity_date\":\"2019-06-30\"},{\"user_id\":3,\"activity\":\"login\",\"activity_date\":\"2019-07-01\"}]}",
+      "description": "One user falls one day before the window, and two users fall on its ends.",
+      "testCriteria": "Solver returns 2019-04-02 with 1 and 2019-06-30 with 1.",
+      "patterns": [
+        "date-boundary",
+        "first-login"
+      ]
+    },
+    {
+      "id": "str-first-login-only",
+      "title": "A later login cannot count as a new user",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First only",
+      "derivationTrace": "Strategy: only the first login of each user decides their day, so a later login inside the window does not add a user",
+      "inputExample": "{\"Traffic\":[{\"user_id\":4,\"activity\":\"login\",\"activity_date\":\"2019-03-15\"},{\"user_id\":4,\"activity\":\"login\",\"activity_date\":\"2019-05-01\"}]}",
+      "description": "The first login is before the window, so the later login in the window must not count.",
+      "testCriteria": "Solver returns no rows.",
+      "patterns": [
+        "min-first-event",
+        "window-filter"
+      ]
+    },
+    {
+      "id": "str-non-login-ignored",
+      "title": "Other activity types are not logins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Activity type",
+      "derivationTrace": "Strategy: only rows with the login activity can establish a first login",
+      "inputExample": "{\"Traffic\":[{\"user_id\":5,\"activity\":\"logout\",\"activity_date\":\"2019-05-02\"}]}",
+      "description": "The only event in the window is a logout, so the user has no first login.",
+      "testCriteria": "Solver returns no rows.",
+      "patterns": [
+        "activity-filter",
+        "first-login"
+      ]
+    }
+  ]
+}

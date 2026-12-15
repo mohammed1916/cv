@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2830",
+  "number": "2830",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix table indexed by the house where each offer ends",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Intervals",
+    "Gaps",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-no-offers",
+      "title": "No offers means zero gold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gaps",
+      "derivationTrace": "Requirement: offers may be an empty list",
+      "inputExample": "{\"n\":1,\"offers\":[]}",
+      "description": "With no offers the best total is zero for any number of houses.",
+      "testCriteria": "Result is 0 with no offer ever applied.",
+      "patterns": [
+        "prefix-dp"
+      ]
+    },
+    {
+      "id": "s-nested",
+      "title": "A short rich offer inside a long one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Intervals",
+      "derivationTrace": "Strategy: compare a long offer with a nested shorter one that ends earlier",
+      "inputExample": "{\"n\":6,\"offers\":[[0,5,3],[1,2,4],[3,3,2]]}",
+      "description": "The inner offer ending at house 2 pays more than the long one, and the table must combine it with a later short offer.",
+      "testCriteria": "The table must choose the nested offer and the short tail rather than the whole long span.",
+      "patterns": [
+        "prefix-dp",
+        "interval-by-end"
+      ]
+    },
+    {
+      "id": "s-shared-end",
+      "title": "Several offers end at the same house",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: group offers by end house so each house takes the best of its endings",
+      "inputExample": "{\"n\":4,\"offers\":[[0,2,2],[2,2,5],[1,2,3]]}",
+      "description": "Three offers finish at house 2. Each one must be compared against the same prefix entry.",
+      "testCriteria": "The best entry at house 2 must be the single largest candidate.",
+      "patterns": [
+        "prefix-dp",
+        "interval-by-end"
+      ]
+    },
+    {
+      "id": "req-touching",
+      "title": "Adjacent offers share no house",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gaps",
+      "derivationTrace": "Requirement: an offer ending at house i and one starting at i+1 do not overlap",
+      "inputExample": "{\"n\":5,\"offers\":[[0,1,4],[2,3,4],[1,2,9]]}",
+      "description": "The first two offers touch without overlapping, so both can be taken together and must be.",
+      "testCriteria": "Both neighbours are taken together, showing the boundary between adjacent ranges.",
+      "patterns": [
+        "prefix-dp",
+        "interval-by-end"
+      ]
+    }
+  ]
+}

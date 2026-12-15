@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3060",
+  "number": "3060",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort then compare with previous",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single session",
+    "Overlap",
+    "Mixed types",
+    "Touching"
+  ],
+  "cases": [
+    {
+      "id": "req-single-session",
+      "title": "One session for a user",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single session",
+      "derivationTrace": "Requirement: a comparison between two sessions needs at least two rows for the user",
+      "inputExample": "{\"Sessions\":[{\"session_id\":1,\"user_id\":5,\"session_start\":\"09:00\",\"session_end\":\"09:30\",\"session_type\":\"work\"}]}",
+      "description": "A user with only one session has nothing to compare with.",
+      "testCriteria": "The user must produce no result row.",
+      "patterns": [
+        "pairwise-compare",
+        "single-row-group"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Sessions that overlap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: an overlap is a start that comes before the previous end",
+      "inputExample": "{\"Sessions\":[{\"session_id\":1,\"user_id\":2,\"session_start\":\"10:00\",\"session_end\":\"11:00\",\"session_type\":\"call\"},{\"session_id\":2,\"user_id\":2,\"session_start\":\"10:30\",\"session_end\":\"11:30\",\"session_type\":\"call\"}]}",
+      "description": "The second session starts before the first one ends.",
+      "testCriteria": "The solver must show the overlap and apply its own rule to report it.",
+      "patterns": [
+        "interval-overlap",
+        "compare-with-previous"
+      ]
+    },
+    {
+      "id": "strat-type-then-start",
+      "title": "Sort by type before time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed types",
+      "derivationTrace": "Strategy: sorting by type then start means sessions of different types are never compared",
+      "inputExample": "{\"Sessions\":[{\"session_id\":1,\"user_id\":3,\"session_start\":\"08:00\",\"session_end\":\"08:30\",\"session_type\":\"chat\"},{\"session_id\":2,\"user_id\":3,\"session_start\":\"08:10\",\"session_end\":\"08:20\",\"session_type\":\"video\"},{\"session_id\":3,\"user_id\":3,\"session_start\":\"08:40\",\"session_end\":\"09:00\",\"session_type\":\"chat\"}]}",
+      "description": "Interleaved types for one user, so the sort order decides which rows become neighbours.",
+      "testCriteria": "The trace must show the sort key and the comparisons made only within a type.",
+      "patterns": [
+        "sort-then-scan",
+        "partition-by-key"
+      ]
+    },
+    {
+      "id": "req-touching",
+      "title": "Next session starts at the previous end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching",
+      "derivationTrace": "Requirement: a boundary case where the start equals the previous end",
+      "inputExample": "{\"Sessions\":[{\"session_id\":1,\"user_id\":4,\"session_start\":\"12:00\",\"session_end\":\"12:30\",\"session_type\":\"work\"},{\"session_id\":2,\"user_id\":4,\"session_start\":\"12:30\",\"session_end\":\"13:00\",\"session_type\":\"work\"}]}",
+      "description": "The two sessions meet exactly at 12:30.",
+      "testCriteria": "The solver must state whether a shared endpoint counts as overlap under its rule.",
+      "patterns": [
+        "boundary-case",
+        "strict-comparison"
+      ]
+    }
+  ]
+}

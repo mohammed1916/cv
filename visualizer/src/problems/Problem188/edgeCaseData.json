@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem188",
+  "number": "188",
+  "approaches": [
+    { "id": "main", "name": "Transaction DP with a running best buy", "isMain": true },
+    { "id": "unlimited-shortcut", "name": "Unlimited shortcut", "isMain": false }
+  ],
+  "tags": ["Single Day", "Single Pair", "Flat Prices", "Unlimited Cap"],
+  "cases": [
+    {
+      "id": "req-single-day",
+      "title": "One day allows no trade",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Day",
+      "derivationTrace": "Requirement: a buy and a later sale need two different days, so a single price gives zero profit",
+      "inputExample": "{\"k\":1,\"prices\":[4]}",
+      "description": "With one price there is no later day to sell on, so the best profit is zero.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": ["transaction-dp", "boundary-stop"]
+    },
+    {
+      "id": "req-flat-prices",
+      "title": "Flat prices give no profit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flat Prices",
+      "derivationTrace": "Requirement: profit comes only from a later higher price, so equal prices give zero for any k",
+      "inputExample": "{\"k\":2,\"prices\":[5,5,5,5]}",
+      "description": "Every day has the same price, so no pair of buy and sell can gain anything.",
+      "testCriteria": "The answer must be 0 and the best-buy value must never exceed the price it started from.",
+      "patterns": ["transaction-dp", "no-gain"]
+    },
+    {
+      "id": "strat-main-single-pair",
+      "title": "A single transaction must pick the best pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Pair",
+      "derivationTrace": "Strategy: with k equal to one, the table allows exactly one buy and sell, so the buy must be the lowest price before the peak",
+      "inputExample": "{\"k\":1,\"prices\":[2,6,1,9]}",
+      "description": "Buying at 6 and selling at 9 is not the best. The lowest price before the peak is 1, which gives the single-pair maximum.",
+      "testCriteria": "The trace must update best with the lower buy price and the final answer must be the one-pair maximum.",
+      "patterns": ["transaction-dp", "running-best"]
+    },
+    {
+      "id": "strat-shortcut-cap",
+      "title": "A cap large enough to never bind",
+      "origin": "strategy",
+      "approach": "unlimited-shortcut",
+      "tag": "Unlimited Cap",
+      "derivationTrace": "Strategy: when k is at least half the number of days, every rise between neighbouring days can be taken",
+      "inputExample": "{\"k\":3,\"prices\":[1,4,2,8,3]}",
+      "description": "With five prices and k equal to three, the shortcut applies. Each rise between neighbouring days is added.",
+      "testCriteria": "The shortcut result must match the main table result for the same input, and the trace must show the shortcut phase.",
+      "patterns": ["transaction-dp", "cap-shortcut"]
+    }
+  ]
+}

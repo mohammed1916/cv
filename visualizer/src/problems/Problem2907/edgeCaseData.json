@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2907",
+  "number": "2907",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best left and right profit per middle index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No triplet",
+    "Negative profit",
+    "Equal prices"
+  ],
+  "cases": [
+    {
+      "id": "req-no-triplet",
+      "title": "Decreasing prices give no triplet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No triplet",
+      "derivationTrace": "Requirement: prices must strictly increase across the three chosen indices, so a falling sequence has no triplet",
+      "inputExample": "{\"prices\":[5,4,3],\"profits\":[1,2,3]}",
+      "description": "No increasing run of length three exists, so the answer is the sentinel.",
+      "testCriteria": "The trace shows no middle index with an earlier smaller price and a later larger price.",
+      "patterns": [
+        "prefix-suffix-best",
+        "sentinel"
+      ]
+    },
+    {
+      "id": "req-negative-profit",
+      "title": "Negative profits still form a valid triplet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative profit",
+      "derivationTrace": "Requirement: the best profit may be negative, so the maximum must start from the first valid total",
+      "inputExample": "{\"prices\":[1,2,3],\"profits\":[-5,-1,-2]}",
+      "description": "The only triplet has a negative total, and an implementation that starts the maximum at zero would be wrong.",
+      "testCriteria": "The trace reports the negative total for the only triplet and does not substitute zero.",
+      "patterns": [
+        "prefix-suffix-best",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "strat-equal-prices",
+      "title": "Equal prices do not count as increasing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal prices",
+      "derivationTrace": "Strategy: the left and right candidates must be strictly less or strictly greater, so equal prices are excluded",
+      "inputExample": "{\"prices\":[2,2,3,4],\"profits\":[1,9,5,2]}",
+      "description": "The equal prices at the front tempt a match that the strict rule forbids.",
+      "testCriteria": "The trace excludes the equal-price pair and keeps only strictly increasing pairings.",
+      "patterns": [
+        "prefix-suffix-best",
+        "strict-comparison"
+      ]
+    }
+  ]
+}

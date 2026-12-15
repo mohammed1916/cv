@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem922",
+  "number": "922",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers on even and odd slots",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already arranged",
+    "Parity swap",
+    "Mixed order"
+  ],
+  "cases": [
+    {
+      "id": "str-parity-pointers",
+      "title": "Independent even and odd write pointers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed order",
+      "derivationTrace": "Each pointer only visits indices of one parity, so values of the wrong parity are paired across pointers.",
+      "inputExample": "[3,1,4,2]",
+      "description": "Shows two markers that advance by two and exchange only misplaced values.",
+      "testCriteria": "Every output index holds a value with matching parity and the multiset of values is unchanged.",
+      "patterns": [
+        "two-pointers",
+        "parity-slots"
+      ]
+    },
+    {
+      "id": "req-arranged",
+      "title": "Input already in parity order is left alone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already arranged",
+      "derivationTrace": "No swap is needed when every index already has the right parity.",
+      "inputExample": "[4,5,2,7]",
+      "description": "Ensures the visual does not move values that are already correct.",
+      "testCriteria": "Output equals the input order.",
+      "patterns": [
+        "parity-slots"
+      ]
+    },
+    {
+      "id": "str-reversed",
+      "title": "Two values that must trade places",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity swap",
+      "derivationTrace": "A single even value at an odd index and a single odd value at an even index force one exchange.",
+      "inputExample": "[1,2]",
+      "description": "Highlights the minimum swap case where both markers stop on a wrong slot.",
+      "testCriteria": "Exactly one exchange puts each value on a matching index.",
+      "patterns": [
+        "two-pointers",
+        "parity-slots"
+      ]
+    }
+  ]
+}

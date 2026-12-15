@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem394",
+  "number": "394",
+  "approaches": [
+    { "id": "main", "name": "Stack of saved prefixes", "isMain": true }
+  ],
+  "tags": ["Plain", "Multi-digit", "Nested", "Suffix"],
+  "cases": [
+    {
+      "id": "req-plain",
+      "title": "Text without brackets is returned as is",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Plain",
+      "derivationTrace": "Requirement: the string may contain only letters",
+      "inputExample": "abc",
+      "description": "With no group to repeat, each letter is appended directly.",
+      "testCriteria": "The answer is the same letters in order.",
+      "patterns": ["stack-prefix", "group-expansion"]
+    },
+    {
+      "id": "strat-multi-digit",
+      "title": "A count with two digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multi-digit",
+      "derivationTrace": "Strategy: digits build the count before an opening bracket, so 12 must be read as one number",
+      "inputExample": "12[ab]",
+      "description": "The count 12 must repeat the inner text twelve times, not one and then two.",
+      "testCriteria": "The answer contains twelve copies of ab.",
+      "patterns": ["stack-prefix", "group-expansion"]
+    },
+    {
+      "id": "strat-nested",
+      "title": "A group inside another group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: each closing bracket pops the saved prefix of its own group",
+      "inputExample": "2[a2[b]c]",
+      "description": "The inner group expands first, then its result joins the outer group before the outer repeat.",
+      "testCriteria": "The answer has the outer prefix restored after the inner group closes.",
+      "patterns": ["stack-prefix", "group-expansion"]
+    },
+    {
+      "id": "req-suffix",
+      "title": "Letters after a group are kept",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Suffix",
+      "derivationTrace": "Requirement: letters may follow a closed group at the same level",
+      "inputExample": "3[x]yz",
+      "description": "Letters after the closing bracket must be appended after the repeated text.",
+      "testCriteria": "The answer ends with yz after the repeated x.",
+      "patterns": ["stack-prefix", "group-expansion"]
+    }
+  ]
+}

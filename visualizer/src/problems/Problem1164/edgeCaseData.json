@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1164",
+  "number": "1164",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Latest change on or before the date, with a default",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Default price",
+    "Latest change",
+    "Date cutoff"
+  ],
+  "cases": [
+    {
+      "id": "req-default",
+      "title": "No change yet means the starting price",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Default price",
+      "derivationTrace": "Requirement: a product with no change on or before the date keeps the starting price of ten",
+      "inputExample": "{\"products\":[{\"product_id\":1,\"new_price\":25,\"change_date\":\"2019-09-01\"}]}",
+      "description": "The only change happens after the cutoff, so the price is the default.",
+      "testCriteria": "The price must be ten.",
+      "patterns": [
+        "sql-subquery-latest",
+        "coalesce-default"
+      ]
+    },
+    {
+      "id": "str-latest",
+      "title": "Newest qualifying change wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Latest change",
+      "derivationTrace": "Strategy: the subquery orders qualifying rows by date descending and keeps the first, so an older change must not win",
+      "inputExample": "{\"products\":[{\"product_id\":2,\"new_price\":30,\"change_date\":\"2019-07-01\"},{\"product_id\":2,\"new_price\":40,\"change_date\":\"2019-08-10\"},{\"product_id\":2,\"new_price\":50,\"change_date\":\"2019-09-20\"}]}",
+      "description": "Three changes, one after the cutoff. The middle one is the newest on or before the cutoff.",
+      "testCriteria": "The price must be forty.",
+      "patterns": [
+        "sql-subquery-latest",
+        "order-desc-limit"
+      ]
+    },
+    {
+      "id": "req-cutoff-day",
+      "title": "Change on the cutoff date counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Date cutoff",
+      "derivationTrace": "Requirement: the comparison is on or before the date, so an equal date is included",
+      "inputExample": "{\"products\":[{\"product_id\":3,\"new_price\":15,\"change_date\":\"2019-08-16\"}]}",
+      "description": "A change made exactly on the cutoff date.",
+      "testCriteria": "The price must be fifteen.",
+      "patterns": [
+        "sql-subquery-latest",
+        "inclusive-bound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3756",
+  "number": "3756",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix arrays with powers of ten",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Windows",
+    "Modulus",
+    "Prefix difference"
+  ],
+  "cases": [
+    {
+      "id": "strat-zeros-inside-window",
+      "title": "Zeros inside a window are skipped in the concatenation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: the nonzero count and value prefixes ignore zero digits",
+      "inputExample": "{\"s\":\"10509\",\"queries\":[[0,4],[1,3]]}",
+      "description": "A query whose window contains zeros must read only the nonzero digits, so the count of digits used to scale the value differs from the window length.",
+      "testCriteria": "The per-query count of nonzero digits should be shown and should not equal the window length when zeros are present.",
+      "patterns": [
+        "nonzero-count",
+        "prefix-arrays"
+      ]
+    },
+    {
+      "id": "req-window-all-zeros",
+      "title": "A window of only zeros has no nonzero digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Windows",
+      "derivationTrace": "Requirement: a window can contain only zero digits",
+      "inputExample": "{\"s\":\"1000\",\"queries\":[[1,3]]}",
+      "description": "The concatenation of nonzero digits is empty, and the digit sum is zero, so the product must follow from the prefix differences.",
+      "testCriteria": "The combine frame should show a zero digit sum and an answer that is consistent with an empty concatenation.",
+      "patterns": [
+        "prefix-arrays",
+        "empty-window"
+      ]
+    },
+    {
+      "id": "req-single-position",
+      "title": "A one-position query",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Windows",
+      "derivationTrace": "Requirement: l can equal r",
+      "inputExample": "{\"s\":\"7\",\"queries\":[[0,0]]}",
+      "description": "The difference of prefixes over one position must return that digit alone.",
+      "testCriteria": "The answer should use one digit for both the concatenation and the sum.",
+      "patterns": [
+        "prefix-arrays",
+        "edge-length"
+      ]
+    },
+    {
+      "id": "strat-modular-wrap",
+      "title": "Subtracting a prefix needs a modular correction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulus",
+      "derivationTrace": "Strategy: the window value is recovered by subtracting a scaled prefix, which can go negative before the modulus",
+      "inputExample": "{\"s\":\"999999999999\",\"queries\":[[0,11],[1,11]]}",
+      "description": "Long runs of nines make the stored prefix values exceed the modulus, so the subtraction must wrap back into range.",
+      "testCriteria": "The modular subtraction should keep x non-negative, and the answer should match the direct computation for each window.",
+      "patterns": [
+        "modular-arithmetic",
+        "prefix-arrays"
+      ]
+    },
+    {
+      "id": "strat-offset-window",
+      "title": "A window starting in the middle of the string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix difference",
+      "derivationTrace": "Strategy: the window is the difference of two prefix entries, so the start offset matters",
+      "inputExample": "{\"s\":\"123456\",\"queries\":[[2,4],[0,5]]}",
+      "description": "A middle window must not reuse the prefix from index zero, and the full window must match the total.",
+      "testCriteria": "Each query should use its own pair of prefix entries.",
+      "patterns": [
+        "prefix-difference",
+        "prefix-arrays"
+      ]
+    }
+  ]
+}

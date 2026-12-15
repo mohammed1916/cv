@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3435",
+  "number": "3435",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Brute-force shortest supersequences",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single word",
+    "Repeated letter",
+    "Order matters",
+    "Three letters"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "One two-letter word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: a single word of two letters has a shortest supersequence of its own length",
+      "inputExample": "{\"words\":[\"ab\"]}",
+      "description": "The only shortest string is the word, up to rearrangement, so one letter-count profile results.",
+      "testCriteria": "The visual must show one candidate length and one distinct letter profile.",
+      "patterns": [
+        "supersequence",
+        "profile-dedupe"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Same letter twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated letter",
+      "derivationTrace": "Requirement: a word may repeat a letter, so the profile must count both copies",
+      "inputExample": "{\"words\":[\"aa\"]}",
+      "description": "The word needs two copies of the same letter, so the profile must show a count of two for that letter.",
+      "testCriteria": "The visual must show the two copies counted in the profile.",
+      "patterns": [
+        "supersequence",
+        "profile-dedupe"
+      ]
+    },
+    {
+      "id": "strat-order",
+      "title": "Order forces two profiles",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order matters",
+      "derivationTrace": "Strategy: ab and ba need different arrangements, so several shortest strings may have different profiles",
+      "inputExample": "{\"words\":[\"ab\",\"ba\"]}",
+      "description": "Both words must appear as subsequences, which forces a third letter. Different arrangements give different letter counts.",
+      "testCriteria": "The visual must list each shortest string and show that equal profiles merge.",
+      "patterns": [
+        "supersequence",
+        "profile-dedupe"
+      ]
+    },
+    {
+      "id": "strat-three-letters",
+      "title": "Three letters, one profile",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Three letters",
+      "derivationTrace": "Strategy: a shared letter may serve two words, so the search should keep only distinct profiles",
+      "inputExample": "{\"words\":[\"ab\",\"ac\",\"bc\"]}",
+      "description": "Three letters are needed. Only some arrangements of them contain every word as a subsequence.",
+      "testCriteria": "The visual must mark which candidates fail a word and which candidates survive.",
+      "patterns": [
+        "supersequence",
+        "subsequence-check"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1708",
+  "number": "1708",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan window starts for the maximum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Whole array",
+    "Start at end",
+    "Compare later"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One element with k equal to one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: one element with k equal to one",
+      "inputExample": "{\"nums\":[5],\"k\":1}",
+      "description": "The only window is the element itself, so the answer is that element.",
+      "testCriteria": "The answer must be the single value and the trace must show one window.",
+      "patterns": [
+        "window-scan-max"
+      ]
+    },
+    {
+      "id": "strategy-compare-later",
+      "title": "Best window starts later",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Compare later",
+      "derivationTrace": "Strategy: best window starts later",
+      "inputExample": "{\"nums\":[2,9,4,11,7],\"k\":2}",
+      "description": "The best window can start after the first position, which tests the comparison against the current best.",
+      "testCriteria": "The trace must show the best start index replaced by a later one.",
+      "patterns": [
+        "window-scan-max",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-whole-array",
+      "title": "Window covers the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole array",
+      "derivationTrace": "Requirement: window covers the whole array",
+      "inputExample": "{\"nums\":[3,1,8],\"k\":3}",
+      "description": "When k equals the length there is only one window, which must be returned.",
+      "testCriteria": "The answer must equal the whole array.",
+      "patterns": [
+        "window-scan-max"
+      ]
+    },
+    {
+      "id": "strategy-best-at-end",
+      "title": "Best window at the last start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start at end",
+      "derivationTrace": "Strategy: best window at the last start",
+      "inputExample": "{\"nums\":[2,5,9],\"k\":1}",
+      "description": "The maximum sits at the last possible start, which checks that the loop bound includes it.",
+      "testCriteria": "The trace must show the final start index chosen.",
+      "patterns": [
+        "window-scan-max"
+      ]
+    },
+    {
+      "id": "req-large-values",
+      "title": "Large values beside a small one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Compare later",
+      "derivationTrace": "Requirement: large values beside a small one",
+      "inputExample": "{\"nums\":[100,1,99],\"k\":2}",
+      "description": "A comparison between windows must be decided by the first differing value, not by the sum.",
+      "testCriteria": "The visual must show the window with the larger first element chosen.",
+      "patterns": [
+        "window-scan-max"
+      ]
+    }
+  ]
+}

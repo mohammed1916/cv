@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2871",
+  "number": "2871",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy segments with running AND",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Whole array",
+    "Greedy cuts",
+    "Zero",
+    "Leftover tail"
+  ],
+  "cases": [
+    {
+      "id": "req-nonzero-and",
+      "title": "The whole array shares a bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole array",
+      "derivationTrace": "Requirement: if the AND of all values is nonzero, no split can lower the total below it, so one segment is best",
+      "inputExample": "[6,12,4]",
+      "description": "Every value has bit 2 set, so the whole array is one segment.",
+      "testCriteria": "The answer must be 1 without any cuts.",
+      "patterns": [
+        "running-and",
+        "whole-array"
+      ]
+    },
+    {
+      "id": "strat-zero-first",
+      "title": "Cut each time the running AND reaches zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy cuts",
+      "derivationTrace": "Strategy: close a segment as soon as its AND is 0, then start fresh",
+      "inputExample": "[1,2,4,8]",
+      "description": "Each pair of neighbours cancels a shared bit, so segments close early.",
+      "testCriteria": "The count must cut after the first two values and again after the next two.",
+      "patterns": [
+        "running-and",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-single-zero",
+      "title": "A zero value by itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: a single zero is already a zero-AND segment",
+      "inputExample": "[0]",
+      "description": "The smallest possible input contains only the zero.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "running-and",
+        "boundary"
+      ]
+    },
+    {
+      "id": "strat-leftover-tail",
+      "title": "A tail that never reaches zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leftover tail",
+      "derivationTrace": "Strategy: the greedy cut can leave a tail whose AND stays nonzero; that tail merges into the last segment",
+      "inputExample": "[7,7,0,3,5]",
+      "description": "The first cut happens at the zero, and the final values never reach zero again.",
+      "testCriteria": "The count must stop at one segment rather than inventing a cut for the tail.",
+      "patterns": [
+        "running-and",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

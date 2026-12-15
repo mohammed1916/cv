@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3111",
+  "number": "3111",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy sweep over sorted x values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same x",
+    "Width zero",
+    "Gap exactly w",
+    "Spread"
+  ],
+  "cases": [
+    {
+      "id": "req-same-x",
+      "title": "All points share one x value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same x",
+      "derivationTrace": "Requirement: y values never matter, so equal x values collapse into one position",
+      "inputExample": "{\"points\":[[3,0],[3,9],[3,20]],\"w\":0}",
+      "description": "A single vertical line of points needs only one rectangle regardless of height.",
+      "testCriteria": "The answer must be one rectangle, even when w is zero.",
+      "patterns": [
+        "greedy-cover",
+        "coordinate-collapse"
+      ]
+    },
+    {
+      "id": "req-width-zero",
+      "title": "Width zero forces one rectangle per distinct x",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Width zero",
+      "derivationTrace": "Requirement: a rectangle of width zero covers only its own x",
+      "inputExample": "{\"points\":[[1,0],[2,0],[2,5],[4,1]],\"w\":0}",
+      "description": "With no horizontal room, each distinct x needs its own rectangle.",
+      "testCriteria": "Duplicate x values must not be counted as separate rectangles.",
+      "patterns": [
+        "greedy-cover",
+        "duplicate-values"
+      ]
+    },
+    {
+      "id": "req-gap-exact",
+      "title": "A point exactly w away is still covered",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap exactly w",
+      "derivationTrace": "Requirement: the boundary is inclusive, so a point at start plus w is covered",
+      "inputExample": "{\"points\":[[0,1],[4,2],[5,3]],\"w\":4}",
+      "description": "The sweep must decide whether a point at distance exactly w starts a new rectangle.",
+      "testCriteria": "The trace must follow the inclusive boundary consistently.",
+      "patterns": [
+        "greedy-cover",
+        "inclusive-boundary"
+      ]
+    },
+    {
+      "id": "str-greedy",
+      "title": "Start at the leftmost uncovered x",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spread",
+      "derivationTrace": "Strategy: the first uncovered x must start a rectangle, and that rectangle reaches as far right as possible",
+      "inputExample": "{\"points\":[[1,0],[3,0],[8,0],[9,4],[15,2]],\"w\":5}",
+      "description": "Starting later never helps, so the greedy start is the leftmost uncovered point.",
+      "testCriteria": "The rectangle count must match a left-to-right sweep that skips covered x values.",
+      "patterns": [
+        "greedy-cover",
+        "sorted-sweep"
+      ]
+    }
+  ]
+}

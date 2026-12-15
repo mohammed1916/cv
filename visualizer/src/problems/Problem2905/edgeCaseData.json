@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2905",
+  "number": "2905",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Lagged min and max tracking",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero gaps",
+    "Equal values",
+    "Lag window"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-gap",
+      "title": "Zero index gap allows the same position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero gaps",
+      "derivationTrace": "Requirement: with an index difference of zero every position is eligible, including the same one",
+      "inputExample": "{\"nums\":[7,7],\"indexDifference\":0,\"valueDifference\":0}",
+      "description": "Both gaps are zero, so the first position already qualifies with itself.",
+      "testCriteria": "The trace reports the first pair with equal index and value gaps of zero.",
+      "patterns": [
+        "lagged-extremes",
+        "degenerate-pair"
+      ]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "Equal values need a zero value threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: equal values produce a zero gap, so they only qualify when the value threshold is zero",
+      "inputExample": "{\"nums\":[5,5,5],\"indexDifference\":1,\"valueDifference\":1}",
+      "description": "No pair can meet a positive value threshold when all values are equal.",
+      "testCriteria": "The trace shows no candidate passing the value test.",
+      "patterns": [
+        "lagged-extremes",
+        "value-threshold"
+      ]
+    },
+    {
+      "id": "strat-lag-minimum",
+      "title": "The minimum must be far enough back",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lag window",
+      "derivationTrace": "Strategy: only positions at least the index difference back may update the tracked minimum and maximum",
+      "inputExample": "{\"nums\":[1,9,3,9,2],\"indexDifference\":3,\"valueDifference\":6}",
+      "description": "A recent extreme cannot pair with the current index, so the lag must be respected.",
+      "testCriteria": "The trace delays each update by the index difference and tests the current index against the stored minimum and maximum.",
+      "patterns": [
+        "lagged-extremes",
+        "sliding-extremes"
+      ]
+    }
+  ]
+}

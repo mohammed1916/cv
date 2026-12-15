@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4022",
+  "number": "4022",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Skip whole digit-count groups",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Digit blocks",
+    "Boundaries",
+    "Large k"
+  ],
+  "cases": [
+    {
+      "id": "req-first-digit",
+      "title": "The first digit of the sequence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: the sequence starts with the digit one",
+      "inputExample": "{\"k\":1}",
+      "description": "The smallest position, inside the one-digit numbers.",
+      "testCriteria": "The answer must be the first digit shown in the trace.",
+      "patterns": [
+        "digit-groups",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "req-group-end",
+      "title": "The last digit of the two-digit group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: the one-digit and two-digit groups together contain 189 digits",
+      "inputExample": "{\"k\":189}",
+      "description": "The position is the last digit of the two-digit numbers.",
+      "testCriteria": "The solver must skip the one-digit group and land on the last digit of ninety-nine.",
+      "patterns": [
+        "digit-groups",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "str-block-parity",
+      "title": "Read blocks in alternating directions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit blocks",
+      "derivationTrace": "Strategy: skip whole groups, then use block parity to choose ascending or descending order",
+      "inputExample": "{\"k\":25}",
+      "description": "A position inside a two-digit block whose order depends on block parity.",
+      "testCriteria": "The trace must show the block, its direction and the digit chosen.",
+      "patterns": [
+        "digit-groups",
+        "block-parity"
+      ]
+    },
+    {
+      "id": "req-large-k",
+      "title": "The largest allowed position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large k",
+      "derivationTrace": "Requirement: k can reach 10 to the power 15",
+      "inputExample": "{\"k\":1000000000000000}",
+      "description": "The largest position, which needs skipping many digit-count groups.",
+      "testCriteria": "The solver must avoid stepping one digit at a time and still find the digit.",
+      "patterns": [
+        "digit-groups",
+        "large-integer-care"
+      ]
+    }
+  ]
+}

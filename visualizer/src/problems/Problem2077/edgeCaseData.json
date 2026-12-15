@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2077",
+  "number": "2077",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Oriented triangle count on each edge",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Triangle",
+    "Shared Neighbour",
+    "Four-Cycle",
+    "No Cycle"
+  ],
+  "cases": [
+    {
+      "id": "req-no-cycle",
+      "title": "A tree has no three-room cycle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Cycle",
+      "derivationTrace": "Requirement: the maze can be acyclic",
+      "inputExample": "{\"n\":4,\"corridors\":[[0,1],[1,2],[2,3]]}",
+      "description": "A path contains no triangle, so the count must be zero.",
+      "testCriteria": "The answer must be zero for any acyclic maze.",
+      "patterns": [
+        "graph-triangles",
+        "adjacency-set"
+      ]
+    },
+    {
+      "id": "str-four-cycle",
+      "title": "A four-room loop is not a three-room cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Four-Cycle",
+      "derivationTrace": "Strategy: only triples of mutually connected rooms count",
+      "inputExample": "{\"n\":4,\"corridors\":[[0,1],[1,2],[2,3],[3,0]]}",
+      "description": "A loop of four rooms looks like a cycle, but no three rooms are all connected to each other.",
+      "testCriteria": "The answer must be zero, because no triple is fully joined.",
+      "patterns": [
+        "graph-triangles",
+        "oriented-count"
+      ]
+    },
+    {
+      "id": "str-shared-neighbour",
+      "title": "Each triangle counted once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Triangle",
+      "derivationTrace": "Strategy: for each edge a<b, only common neighbours greater than b are added",
+      "inputExample": "{\"n\":4,\"corridors\":[[0,1],[1,2],[0,2],[2,3]]}",
+      "description": "A triangle with a pendant room shows that the same triple must not be counted from several starting rooms.",
+      "testCriteria": "The count must include the single triangle exactly once.",
+      "patterns": [
+        "graph-triangles",
+        "oriented-count"
+      ]
+    },
+    {
+      "id": "str-complete-four",
+      "title": "Complete graph on four rooms",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Triangle",
+      "derivationTrace": "Strategy: a dense graph checks that every triple is counted once",
+      "inputExample": "{\"n\":4,\"corridors\":[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]}",
+      "description": "Every triple in a complete graph is a valid cycle, which tests the orientation rule directly.",
+      "testCriteria": "The answer must equal the number of unordered triples of rooms, with no double counting.",
+      "patterns": [
+        "graph-triangles",
+        "oriented-count"
+      ]
+    }
+  ]
+}

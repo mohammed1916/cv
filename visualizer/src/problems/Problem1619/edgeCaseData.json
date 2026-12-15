@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1619",
+  "number": "1619",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort, trim five percent each side, average",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "All equal",
+    "Boundary trim",
+    "Extremes"
+  ],
+  "cases": [
+    {
+      "id": "req-all-equal",
+      "title": "Every value is the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All equal",
+      "derivationTrace": "Requirement: trimming any share of equal values still leaves the same value",
+      "inputExample": "{\"arr\":[7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7]}",
+      "description": "The mean of identical values must not drift after trimming.",
+      "testCriteria": "The answer must equal the common value.",
+      "patterns": [
+        "sort-and-trim",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "strat-trim-extremes",
+      "title": "Largest and smallest are removed from the mean",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extremes",
+      "derivationTrace": "Strategy: after sorting, the outer five percent on each side is dropped before averaging",
+      "inputExample": "{\"arr\":[0,1000,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}",
+      "description": "The extreme values are far from the rest, so trimming changes the mean a lot.",
+      "testCriteria": "The solver must exclude the 0 and 1000 entries from the average.",
+      "patterns": [
+        "sort-and-trim",
+        "outlier-removal"
+      ]
+    },
+    {
+      "id": "strat-duplicate-boundary",
+      "title": "Duplicates sit at the trim boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: when equal values straddle the cut, the sorted position decides which copy is removed",
+      "inputExample": "{\"arr\":[1,1,1,1,1,2,2,2,2,2,3,3,3,3,3,4,4,4,4,4]}",
+      "description": "Repeated values sit exactly at the cut point, which checks the index arithmetic.",
+      "testCriteria": "The result must match the trimmed mean of the sorted list without double removal.",
+      "patterns": [
+        "sort-and-trim",
+        "duplicate-boundary"
+      ]
+    },
+    {
+      "id": "req-unsorted-input",
+      "title": "Input is not in sorted order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary trim",
+      "derivationTrace": "Requirement: the trim is defined on sorted values, so the input order must not matter",
+      "inputExample": "{\"arr\":[9,3,7,1,5,8,2,6,4,10,12,11,14,13,16,15,18,17,20,19]}",
+      "description": "A scrambled array checks that the solver sorts before trimming.",
+      "testCriteria": "The answer must match the trimmed mean of the same values in sorted order.",
+      "patterns": [
+        "sort-and-trim",
+        "order-independence"
+      ]
+    }
+  ]
+}

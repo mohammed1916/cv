@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3591",
+  "number": "3591",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count values, then test each count for primality",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ones",
+    "Primes",
+    "Single value",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "req-all-distinct",
+      "title": "Every frequency is one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ones",
+      "derivationTrace": "Requirement: when all values differ, every count is 1, which is not prime",
+      "inputExample": "{\"nums\":[3,8,15,20]}",
+      "description": "Each value appears once, so the only count in play is one and the answer must reflect that one is not a prime.",
+      "testCriteria": "The visualization must show every count failing the prime check and the result must be false.",
+      "patterns": [
+        "frequency-one-not-prime"
+      ]
+    },
+    {
+      "id": "req-smallest-prime-count",
+      "title": "A pair of equal values gives count two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Primes",
+      "derivationTrace": "Requirement: a count of two is the smallest prime, so a repeated pair is enough",
+      "inputExample": "{\"nums\":[9,9,4]}",
+      "description": "Only one value repeats, twice, and two is the first prime count the check can accept.",
+      "testCriteria": "The count of 9 must be tested and must pass, and the visualization must stop at that first passing value.",
+      "patterns": [
+        "smallest-prime-count"
+      ]
+    },
+    {
+      "id": "strat-count-not-value",
+      "title": "The value is prime but its count is not",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Primes",
+      "derivationTrace": "Strategy: primality is applied to the frequency, not to the value stored in the array",
+      "inputExample": "{\"nums\":[97,97,97,97]}",
+      "description": "The value 97 is prime, yet it appears four times and four is not prime, so the answer depends on counting, not on the value.",
+      "testCriteria": "The check must test 4 and not 97, and the result must be false.",
+      "patterns": [
+        "value-prime-count-not",
+        "count-not-value"
+      ]
+    },
+    {
+      "id": "strat-single-element",
+      "title": "A single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a one-element array has one count of one, and the answer must not treat it as prime",
+      "inputExample": "{\"nums\":[50]}",
+      "description": "The smallest legal input still produces a count, and that count is one.",
+      "testCriteria": "The result must be false and the trace must show a single count being examined.",
+      "patterns": [
+        "single-element"
+      ]
+    }
+  ]
+}

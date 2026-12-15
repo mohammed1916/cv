@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1939",
+  "number": "1939",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Self-join within 24 hours",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Single request",
+    "Multiple users"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A user with a single request has no pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single request",
+      "derivationTrace": "Requirement: a pair needs two requests from the same user",
+      "inputExample": "{\"confirmations\":[[3,\"2024-01-05 08:00:00\",\"confirmed\"]]}",
+      "description": "One request cannot make a qualifying pair.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "self-join",
+        "pair-count"
+      ]
+    },
+    {
+      "id": "str-exact-day",
+      "title": "Two requests exactly twenty-four hours apart",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the window is inclusive, so a gap of exactly one day qualifies",
+      "inputExample": "{\"confirmations\":[[2,\"2024-01-01 10:00:00\",\"confirmed\"],[2,\"2024-01-02 10:00:00\",\"timeout\"]]}",
+      "description": "The boundary value sits on the inclusive limit.",
+      "testCriteria": "The user is included because the gap equals the limit.",
+      "patterns": [
+        "self-join",
+        "inclusive-window"
+      ]
+    },
+    {
+      "id": "str-many",
+      "title": "Several users with mixed pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple users",
+      "derivationTrace": "Strategy: distinct users are reported once, even if several pairs qualify",
+      "inputExample": "{\"confirmations\":[[1,\"2024-01-01 10:00:00\",\"confirmed\"],[1,\"2024-01-01 12:00:00\",\"timeout\"],[4,\"2024-01-01 09:00:00\",\"confirmed\"],[4,\"2024-01-03 09:00:00\",\"timeout\"]]}",
+      "description": "User 1 has a qualifying pair and user 4 does not; duplicates must collapse.",
+      "testCriteria": "Each qualifying user appears once, sorted by id.",
+      "patterns": [
+        "self-join",
+        "distinct-users"
+      ]
+    }
+  ]
+}

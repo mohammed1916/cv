@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem19",
+  "number": "19",
+  "approaches": [
+    { "id": "main", "name": "Two pointers with a fixed gap", "isMain": true },
+    { "id": "count-walk", "name": "Count, then walk", "isMain": false }
+  ],
+  "tags": ["Single node", "Head removal", "Tail removal", "Middle removal"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Removing the only node empties the list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the list has at least one node, and n can be 1",
+      "inputExample": "[5]; 1",
+      "description": "The node to delete is the head itself, so no predecessor exists except the dummy node.",
+      "testCriteria": "The trace removes the only node through the dummy head and returns an empty list.",
+      "patterns": ["dummy-head", "linked-list-unlink"]
+    },
+    {
+      "id": "req-remove-head",
+      "title": "n equal to the length removes the head",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Head removal",
+      "derivationTrace": "Requirement: n may equal the list length, which is the first node from the end",
+      "inputExample": "[7,14,21,28,35]; 5",
+      "description": "The fast pointer runs off the end while the slow pointer is still at the dummy node.",
+      "testCriteria": "The new head is the second original node, and the old head is shown being unlinked.",
+      "patterns": ["dummy-head", "fixed-gap"]
+    },
+    {
+      "id": "strategy-remove-tail",
+      "title": "n equal to one removes the last node",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tail removal",
+      "derivationTrace": "Strategy: keep fast n+1 nodes ahead, so with n equal to one slow stops before the tail",
+      "inputExample": "[7,14,21,28,35]; 1",
+      "description": "The gap is the smallest legal size, so the slow pointer sits just before the final node.",
+      "testCriteria": "Fast reaches the last node, slow stops before it, and the tail is unlinked.",
+      "patterns": ["fixed-gap", "linked-list-unlink"]
+    },
+    {
+      "id": "strategy-middle-count",
+      "title": "Counting first finds an interior node",
+      "origin": "strategy",
+      "approach": "count-walk",
+      "tag": "Middle removal",
+      "derivationTrace": "Strategy: the count turns n from the end into a position from the front",
+      "inputExample": "[10,20,30,40]; 3",
+      "description": "The target is an interior node, so the second walk must stop one node before it.",
+      "testCriteria": "The count is taken in the first pass, and the second pass stops at the node before the one removed.",
+      "patterns": ["count-then-walk", "linked-list-unlink"]
+    }
+  ]
+}

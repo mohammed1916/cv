@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2999",
+  "number": "2999",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count valid prefixes for each bound, then subtract the lower count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Start Equals Suffix",
+    "Limit Too Small",
+    "Single Value Range"
+  ],
+  "cases": [
+    {
+      "id": "req-exact",
+      "title": "The suffix is the whole number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start Equals Suffix",
+      "inputExample": "{\"start\":\"15\",\"finish\":\"15\",\"limit\":5,\"s\":\"15\"}",
+      "description": "When s is the whole number in the range, its prefix is empty and the number itself is the only candidate.",
+      "testCriteria": "The answer must be 1 when every digit of s is at most limit.",
+      "patterns": [
+        "prefix-count",
+        "digit-bound"
+      ]
+    },
+    {
+      "id": "strat-limit",
+      "title": "A digit above the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limit Too Small",
+      "inputExample": "{\"start\":\"1\",\"finish\":\"100\",\"limit\":2,\"s\":\"5\"}",
+      "description": "The suffix has a digit above the limit, so no number can be powerful even though the range is wide.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "prefix-count",
+        "digit-bound"
+      ]
+    },
+    {
+      "id": "req-range",
+      "title": "Suffix longer than some bounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value Range",
+      "inputExample": "{\"start\":\"1\",\"finish\":\"6000\",\"limit\":4,\"s\":\"124\"}",
+      "description": "Some values in the range are shorter than s, so the prefix count must start from the length of the suffix.",
+      "testCriteria": "Only numbers at least as long as s may count.",
+      "patterns": [
+        "prefix-count",
+        "length-boundary"
+      ]
+    }
+  ]
+}

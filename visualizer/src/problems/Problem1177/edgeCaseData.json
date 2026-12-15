@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1177",
+  "number": "1177",
+  "approaches": [
+    { "id": "main", "name": "Prefix parity masks", "isMain": true }
+  ],
+  "tags": ["Empty Range", "Parity", "Replacement Budget"],
+  "cases": [
+    {
+      "id": "req-single-letter-query",
+      "title": "A one-letter substring is always a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Range",
+      "derivationTrace": "Requirement: a single letter is already a palindrome, so every query on one position is true even with k equal zero",
+      "inputExample": "{\"text\":\"abca\",\"queries\":[[2,2,0],[0,0,0]]}",
+      "description": "The mask for a single position has at most one odd letter, so the query must succeed.",
+      "testCriteria": "Both answers are true.",
+      "patterns": ["parity-mask", "single-element"]
+    },
+    {
+      "id": "req-odd-letters-budget",
+      "title": "Odd letters need exactly the budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Replacement Budget",
+      "derivationTrace": "Requirement: at most k replacements, so the number of odd letters halved must not exceed k",
+      "inputExample": "{\"text\":\"abcdab\",\"queries\":[[0,5,1],[0,5,0]]}",
+      "description": "The substring has two letters with odd counts, so one replacement is enough and zero is not.",
+      "testCriteria": "The answer is true for k equal one and false for k equal zero.",
+      "patterns": ["parity-mask", "budget-threshold"]
+    },
+    {
+      "id": "strat-prefix-xor",
+      "title": "The XOR of two prefix masks gives the parity of a range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: each prefix mask stores letter-count parity, and XOR of two masks yields the parity inside the range",
+      "inputExample": "{\"text\":\"aabbccdd\",\"queries\":[[0,7,0],[2,5,0],[1,6,1]]}",
+      "description": "Equal letters inside the range cancel out, so the leftover set bits describe the odd letters.",
+      "testCriteria": "The first two queries are true, and the third is true only if one replacement covers its odd letters.",
+      "patterns": ["prefix-xor", "bitmask-parity"]
+    }
+  ]
+}

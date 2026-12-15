@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1217",
+  "number": "1217",
+  "approaches": [
+    { "id": "main", "name": "Count parity groups and pay for the smaller one", "isMain": true }
+  ],
+  "tags": ["Same parity", "Tie", "Extremes"],
+  "cases": [
+    {
+      "id": "req-same-parity",
+      "title": "All chips already share a parity",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same parity",
+      "derivationTrace": "Requirement: two-step moves are free, so chips of one parity can meet at no cost",
+      "inputExample": "[2,4,6]",
+      "description": "No chip needs a one-step move, so the total cost is zero.",
+      "testCriteria": "The result must be 0.",
+      "patterns": ["parity-groups"]
+    },
+    {
+      "id": "strat-equal-split",
+      "title": "An even split where either target costs the same",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie",
+      "derivationTrace": "Strategy: the cost is the size of the smaller parity group, and a tie means both groups are equally small",
+      "inputExample": "[1,2]",
+      "description": "One chip is odd and one is even, so moving either chip costs 1.",
+      "testCriteria": "The result must be 1, and the tie must not change the answer.",
+      "patterns": ["parity-groups", "smaller-group-cost"]
+    },
+    {
+      "id": "strat-extreme-positions",
+      "title": "Far apart positions still cost only the parity change",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extremes",
+      "derivationTrace": "Strategy: distance does not matter for two-step moves, only parity does",
+      "inputExample": "[0,1,30]",
+      "description": "The two even positions are far apart, yet they still gather at no cost. Only the odd chip pays 1.",
+      "testCriteria": "The result must be 1, showing that the distance between 0 and 30 adds nothing.",
+      "patterns": ["parity-groups", "smaller-group-cost"]
+    }
+  ]
+}

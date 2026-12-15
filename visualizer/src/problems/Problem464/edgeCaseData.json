@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem464",
+  "number": "464",
+  "approaches": [
+    { "id": "main", "name": "Memoised search over used sets", "isMain": true }
+  ],
+  "tags": ["Single", "Unreachable", "Forced loss", "Shared state"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "The first player wins by taking the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the target can equal the largest choice, so one move can finish the game",
+      "inputExample": "1, 1",
+      "description": "The only available number is 1 and it reaches the target at once.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["memo-bitmask", "win-loss-state"]
+    },
+    {
+      "id": "req-unreachable",
+      "title": "A target above the total of all numbers cannot be reached",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: the sum of all choices can be smaller than the target, so nobody can win",
+      "inputExample": "5, 20",
+      "description": "The numbers 1 to 5 add to 15, which is below 20, so the total can never reach the target.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["memo-bitmask", "win-loss-state"]
+    },
+    {
+      "id": "str-forced-loss",
+      "title": "Every first move leaves the opponent a win",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forced loss",
+      "derivationTrace": "Strategy: the win check must try both first moves and see that each one leaves the second player a winning reply",
+      "inputExample": "2, 3",
+      "description": "If the first player takes 2, the second player takes 1 and reaches 3. If the first player takes 1, the second player takes 2 and reaches 3.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["memo-bitmask", "win-loss-state"]
+    },
+    {
+      "id": "str-shared-state",
+      "title": "Different orders with the same used set reuse one result",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared state",
+      "derivationTrace": "Strategy: the running total depends only on the used set, so the memo key must be the set itself",
+      "inputExample": "10, 11",
+      "description": "Many move orders reach the same used set. The memo should answer each such set once, not once per order.",
+      "testCriteria": "The answer matches a full game search, and the memo has at most 2^10 entries.",
+      "patterns": ["memo-bitmask", "win-loss-state"]
+    }
+  ]
+}

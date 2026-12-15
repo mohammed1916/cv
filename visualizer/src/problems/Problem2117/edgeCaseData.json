@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2117",
+  "number": "2117",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Factor counting with logarithms",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single term",
+    "Trailing zeros",
+    "Short product",
+    "Upper limit"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Range with one number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single term",
+      "derivationTrace": "Requirement: a one-number product has no range to combine, but it still has trailing zeros to remove",
+      "inputExample": "{\"left\":10,\"right\":10}",
+      "description": "A one-number product has no range to combine, but it still has trailing zeros to remove.",
+      "testCriteria": "The answer must show the value without its trailing zeros, using the given format.",
+      "patterns": [
+        "trailing-zeros"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Many factors of two and five",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trailing zeros",
+      "derivationTrace": "Requirement: the product carries several factors of ten, so the solver must count two and five separately",
+      "inputExample": "{\"left\":7,\"right\":12}",
+      "description": "The product carries several factors of ten, so the solver must count two and five separately.",
+      "testCriteria": "The trace must show the count of two and five factors before any digit is produced.",
+      "patterns": [
+        "trailing-zeros",
+        "factor-count"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Small product without a suffix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short product",
+      "derivationTrace": "Requirement: a product this small needs no abbreviation, so the solver must keep the exact value",
+      "inputExample": "{\"left\":2,\"right\":3}",
+      "description": "A product this small needs no abbreviation, so the solver must keep the exact value.",
+      "testCriteria": "The answer must show the exact product, not an abbreviated form.",
+      "patterns": [
+        "exact-small"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Right end at the largest allowed value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper limit",
+      "derivationTrace": "Requirement: the range is at the maximum, so the logarithm and tail computations must stay within their bounds",
+      "inputExample": "{\"left\":990,\"right\":1000}",
+      "description": "The range is at the maximum, so the logarithm and tail computations must stay within their bounds.",
+      "testCriteria": "The leading digits and tail must be computed without overflow, and the trace must show the chosen format.",
+      "patterns": [
+        "log-leading-digits",
+        "modular-tail"
+      ]
+    }
+  ]
+}

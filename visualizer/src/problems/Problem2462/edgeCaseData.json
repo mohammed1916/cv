@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2462",
+  "number": "2462",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two heaps for the front and back candidate pools",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overlap",
+    "Single pool",
+    "Full hire"
+  ],
+  "cases": [
+    {
+      "id": "req-overlap-pools",
+      "title": "Pools overlap when candidates is large",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: when candidates is large, the front and back pools share workers",
+      "inputExample": "{\"costs\":[5,1,4],\"k\":2,\"candidates\":2}",
+      "description": "With these sizes each worker can be seen from both sides; a worker must be hired once only.",
+      "testCriteria": "The solver must not hire the same worker twice.",
+      "patterns": [
+        "two-heaps",
+        "pool-overlap"
+      ]
+    },
+    {
+      "id": "req-hire-all",
+      "title": "Hiring every worker",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full hire",
+      "derivationTrace": "Requirement: when k equals the number of workers, the answer is the sum of all costs",
+      "inputExample": "{\"costs\":[3,1,2],\"k\":3,\"candidates\":1}",
+      "description": "Every worker is hired, so the total cost does not depend on the choice order.",
+      "testCriteria": "The result must be the sum of all costs.",
+      "patterns": [
+        "two-heaps",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "strat-single-candidate",
+      "title": "Single candidate pools",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single pool",
+      "derivationTrace": "Strategy: with one candidate per side, each pick is the cheaper of two ends",
+      "inputExample": "{\"costs\":[9,2,8,3,7],\"k\":2,\"candidates\":1}",
+      "description": "Only one worker at each end is visible at first; the test checks the pools refill from the middle correctly.",
+      "testCriteria": "The total must follow the front and back pool rule.",
+      "patterns": [
+        "two-heaps",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

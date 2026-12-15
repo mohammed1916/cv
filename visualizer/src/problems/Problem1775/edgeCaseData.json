@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1775",
+  "number": "1775",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Largest gains first",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already Equal",
+    "Length Mismatch",
+    "One Step"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "The sums already match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already Equal",
+      "derivationTrace": "With equal sums the gap is zero, so no value should change.",
+      "inputExample": "{\"nums1\":[2,3],\"nums2\":[4,1]}",
+      "description": "The operation count is zero.",
+      "testCriteria": [
+        "greedy-choice",
+        "gap-closing"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "The sums cannot be reached",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Mismatch",
+      "derivationTrace": "Even changing every value to its best possible bound cannot close the gap, so feasibility must be checked before any greedy step.",
+      "inputExample": "{\"nums1\":[1,1,1,1,1,1,1],\"nums2\":[6]}",
+      "description": "The result reports impossibility because the total available gain is smaller than the gap.",
+      "testCriteria": [
+        "greedy-choice",
+        "feasibility-bound"
+      ]
+    },
+    {
+      "id": "str-3",
+      "title": "One change closes the gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One Step",
+      "derivationTrace": "The largest available gain alone covers the remaining gap, so the greedy order should stop after one change.",
+      "inputExample": "{\"nums1\":[1,1,1],\"nums2\":[6,1]}",
+      "description": "Exactly one operation is reported and it uses the largest gain.",
+      "testCriteria": [
+        "greedy-choice",
+        "gap-closing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem953",
+  "number": "953",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare first differing letters by alphabet rank",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "String",
+    "Hash Table",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-prefix",
+      "title": "Longer word after its prefix is out of order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordering",
+      "derivationTrace": "Requirement: a word cannot precede a shorter word that is its own prefix",
+      "inputExample": "[\"ab\",\"a\"]",
+      "description": "When no letter differs, the longer word must be rejected.",
+      "testCriteria": "The check must report the pair as out of order.",
+      "patterns": "prefix-order"
+    },
+    {
+      "id": "strat-first-diff",
+      "title": "Only the first difference decides a pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: stop comparing a pair at the first differing position",
+      "inputExample": "[\"cab\",\"cb\"]",
+      "description": "Later letters are ignored once the first differing letter is found.",
+      "testCriteria": "The visual must highlight the first mismatch and not evaluate later letters for that pair.",
+      "patterns": "adjacent-pairs"
+    },
+    {
+      "id": "strat-equal",
+      "title": "Identical neighbours are accepted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: equal adjacent words impose no constraint",
+      "inputExample": "[\"hello\",\"hello\",\"help\"]",
+      "description": "Equal pairs pass without a rank comparison.",
+      "testCriteria": "The check must accept the equal pair and then judge the next pair.",
+      "patterns": "adjacent-pairs"
+    }
+  ]
+}

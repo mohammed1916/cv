@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3409",
+  "number": "3409",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair of last positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Length two",
+    "Equal gaps",
+    "Shrinking gaps",
+    "Maximum size"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value cannot form a pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a subsequence needs at least one position",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "A single position is the smallest valid subsequence, so the solver must not invent a second position.",
+      "testCriteria": "The answer must stay at the one-element size with no pair trace.",
+      "patterns": [
+        "base-case",
+        "length-floor"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "Two values are the first real pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length two",
+      "derivationTrace": "Requirement: the smallest case where the pair table is used",
+      "inputExample": "{\"nums\":[3,9]}",
+      "description": "Only one pair exists, so the table has one entry and no earlier difference to compare against.",
+      "testCriteria": "The pair entry must be the only one filled, with no extension attempted.",
+      "patterns": [
+        "pair-table",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-equal-gaps",
+      "title": "Equal gaps never extend",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal gaps",
+      "derivationTrace": "Strategy: the comparison is strict, so a repeated difference cannot be extended",
+      "inputExample": "{\"nums\":[4,4,4,4]}",
+      "description": "Every adjacent difference is zero, so no later difference is strictly smaller than the one before it.",
+      "testCriteria": "The DP must not extend any pair past length two.",
+      "patterns": [
+        "dp-pair-state",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "strat-shrinking",
+      "title": "Gaps that keep shrinking",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shrinking gaps",
+      "derivationTrace": "Strategy: extension needs the earlier gap to be larger than the new one",
+      "inputExample": "{\"nums\":[1,10,4,7,2]}",
+      "description": "Gaps alternate between large and small values, so some chains extend and others break at a single step.",
+      "testCriteria": "The table must extend only where the earlier gap is strictly larger, and the result must respect that chain rule.",
+      "patterns": [
+        "dp-pair-state",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "strat-max-size",
+      "title": "Largest allowed input",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Maximum size",
+      "derivationTrace": "Strategy: the table is n by n, so the largest size checks indexing at the far corner",
+      "inputExample": "{\"nums\":[1,100,2,99,3,98,4]}",
+      "description": "Seven values give the largest table, and the last pair sits at the bottom-right corner.",
+      "testCriteria": "The corner cell must be read correctly and no index may fall outside the table.",
+      "patterns": [
+        "dp-pair-state",
+        "bounds"
+      ]
+    }
+  ]
+}

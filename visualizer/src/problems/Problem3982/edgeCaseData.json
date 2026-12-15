@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3982",
+  "number": "3982",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track best digit range and total",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single number",
+    "Ties",
+    "Reset",
+    "Skipped range"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single number",
+      "derivationTrace": "Requirement: the list can hold one number",
+      "inputExample": "{\"nums\":[10]}",
+      "description": "The only number is the maximum range, so its value is the total.",
+      "testCriteria": "Solver must return that number.",
+      "patterns": [
+        "digit-range",
+        "running-max"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Equal digit ranges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: two numbers can share the largest digit range",
+      "inputExample": "{\"nums\":[10,100]}",
+      "description": "Both have digit range one, so both join the total.",
+      "testCriteria": "Solver must add both values.",
+      "patterns": [
+        "digit-range",
+        "running-max"
+      ]
+    },
+    {
+      "id": "main-reset",
+      "title": "New maximum restarts the total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reset",
+      "derivationTrace": "Strategy: a larger range discards the earlier total",
+      "inputExample": "{\"nums\":[9,19,55]}",
+      "description": "The range of 19 beats earlier values, so the total restarts.",
+      "testCriteria": "Check the total against the reference.",
+      "patterns": [
+        "digit-range",
+        "running-max"
+      ]
+    },
+    {
+      "id": "req-skip",
+      "title": "Smaller range is skipped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Skipped range",
+      "derivationTrace": "Requirement: numbers below the current maximum range are not added",
+      "inputExample": "{\"nums\":[5000,19,10]}",
+      "description": "The later value with a smaller range does not change the total.",
+      "testCriteria": "Solver must skip it.",
+      "patterns": [
+        "digit-range",
+        "running-max"
+      ]
+    }
+  ]
+}

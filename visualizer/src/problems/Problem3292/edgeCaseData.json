@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3292",
+  "number": "3292",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Trie walk for reach, then cost DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Trie",
+    "Impossible",
+    "Shared prefix"
+  ],
+  "cases": [
+    {
+      "id": "req-dead-end",
+      "title": "Walk stops partway down a branch that the target does not finish",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "The trie has the start of a word, but the target breaks off, so no piece covers the last letter",
+      "inputExample": "{\"words\":[\"xy\"],\"target\":\"xyz\"}",
+      "description": "The target matches a prefix of a stored word and then fails, so the walk must stop without counting the failing letter.",
+      "testCriteria": "The answer is the no-cover sentinel because the final letter cannot be covered.",
+      "patterns": [
+        "trie-walk",
+        "unreachable-target"
+      ]
+    },
+    {
+      "id": "strat-shared-branch",
+      "title": "Two words share a branch, and the walk must choose the longer piece",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared prefix",
+      "derivationTrace": "Following one trie path from a position reveals every valid length at once, so the longest reach must be recorded",
+      "inputExample": "{\"words\":[\"ab\",\"abc\",\"b\"],\"target\":\"abcab\"}",
+      "description": "Words that share a branch produce several valid lengths from the same start, and the walk must not stop at the shorter one.",
+      "testCriteria": "The minimum cover is found using the longest reach at each start.",
+      "patterns": [
+        "trie-walk",
+        "reach-array",
+        "cost-dp"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "Single-letter target with no matching word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "The smallest target can still be impossible when the only word is different",
+      "inputExample": "{\"words\":[\"q\",\"qq\"],\"target\":\"z\"}",
+      "description": "A one-letter target with no trie child tests the earliest exit of the walk.",
+      "testCriteria": "The solver reports the no-cover sentinel without reading past the target.",
+      "patterns": [
+        "trie-walk",
+        "unreachable-target"
+      ]
+    }
+  ]
+}

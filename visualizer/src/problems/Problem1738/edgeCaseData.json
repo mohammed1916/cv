@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1738",
+  "number": "1738",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix XOR, collect, sort",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Ties",
+    "Origin rectangle",
+    "Full k"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "One cell matrix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a 1 by 1 matrix has one prefix value equal to the cell",
+      "inputExample": "{\"matrix\":[[9]],\"k\":1}",
+      "description": "The only prefix XOR is the single cell, so k = 1 returns it.",
+      "testCriteria": "The answer is 9.",
+      "patterns": [
+        "prefix-xor-2d",
+        "sort-kth"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "Prefix values along one row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Origin rectangle",
+      "derivationTrace": "Requirement: every rectangle starts at the origin, so one row gives a running XOR",
+      "inputExample": "{\"matrix\":[[6,1,2]],\"k\":3}",
+      "description": "Each prefix is the XOR of the cells up to that point in the row.",
+      "testCriteria": "The answer follows from the three running XOR values.",
+      "patterns": [
+        "prefix-xor-2d",
+        "sort-kth"
+      ]
+    },
+    {
+      "id": "main-tied-prefix",
+      "title": "Repeated prefix values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: equal prefix values stay in the list and count toward k",
+      "inputExample": "{\"matrix\":[[4,4],[4,4]],\"k\":3}",
+      "description": "Several rectangles XOR to 0, so equal values must still take separate positions.",
+      "testCriteria": "The third largest is found from the sorted list with ties kept.",
+      "patterns": [
+        "prefix-xor-2d",
+        "sort-kth"
+      ]
+    },
+    {
+      "id": "req-k-equals-cells",
+      "title": "k is the number of cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full k",
+      "derivationTrace": "Requirement: k can equal the number of cells, which selects the smallest value",
+      "inputExample": "{\"matrix\":[[3,5],[6,1]],\"k\":4}",
+      "description": "The last entry in the descending list is the smallest prefix value.",
+      "testCriteria": "The answer is the smallest prefix XOR.",
+      "patterns": [
+        "sort-kth",
+        "prefix-xor-2d"
+      ]
+    }
+  ]
+}

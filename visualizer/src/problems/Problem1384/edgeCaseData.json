@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1384",
+  "number": "1384",
+  "approaches": [
+    { "id": "expand-days-group", "name": "Expand days then group", "isMain": true }
+  ],
+  "tags": ["Leap Day", "One Day Period", "Year Boundary", "Same Year Totals"],
+  "cases": [
+    {
+      "id": "req-leap-day",
+      "title": "A period that crosses a leap day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leap Day",
+      "derivationTrace": "Requirement: calendar days must be counted one by one, so a leap year's extra day must be included in the sum",
+      "inputExample": "{\"Product\":[{\"product_id\":1,\"product_name\":\"Marker\"}],\"Sales\":[{\"product_id\":1,\"period_start\":\"2028-02-28\",\"period_end\":\"2028-03-01\",\"average_daily_sales\":10}]}",
+      "description": "The period spans February 28 to March 1 in a leap year, which has three calendar days. A method that assumes 28-day February would undercount.",
+      "testCriteria": "The total for the year reflects three days at the daily rate, not two.",
+      "patterns": ["calendar-expansion", "leap-year"]
+    },
+    {
+      "id": "req-one-day",
+      "title": "A period of one day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One Day Period",
+      "derivationTrace": "Requirement: start and end on the same day produce exactly one expanded day",
+      "inputExample": "{\"Product\":[{\"product_id\":2,\"product_name\":\"Stapler\"}],\"Sales\":[{\"product_id\":2,\"period_start\":\"2026-07-04\",\"period_end\":\"2026-07-04\",\"average_daily_sales\":6}]}",
+      "description": "An off-by-one in the day range would either drop this single day or add an extra one. Both errors show up here.",
+      "testCriteria": "The total equals one day at the average daily rate.",
+      "patterns": ["calendar-expansion", "inclusive-range"]
+    },
+    {
+      "id": "str-year-boundary",
+      "title": "A period across New Year",
+      "origin": "strategy",
+      "approach": "expand-days-group",
+      "tag": "Year Boundary",
+      "derivationTrace": "Strategy: each expanded day carries its own year, so grouping by year must split one period between two report years",
+      "inputExample": "{\"Product\":[{\"product_id\":3,\"product_name\":\"Notebook\"}],\"Sales\":[{\"product_id\":3,\"period_start\":\"2026-12-30\",\"period_end\":\"2027-01-02\",\"average_daily_sales\":4}]}",
+      "description": "The same sales period contributes to two different report years. Assigning the whole period to its start year would be wrong.",
+      "testCriteria": "Two result rows appear for this product, one for each year, and their totals split the four-day period by year.",
+      "patterns": ["calendar-expansion", "group-by-year"]
+    },
+    {
+      "id": "str-same-year",
+      "title": "Two periods for one product in the same year",
+      "origin": "strategy",
+      "approach": "expand-days-group",
+      "tag": "Same Year Totals",
+      "derivationTrace": "Strategy: grouping by product and year must add the totals of separate periods that fall in the same year",
+      "inputExample": "{\"Product\":[{\"product_id\":4,\"product_name\":\"Lamp\"}],\"Sales\":[{\"product_id\":4,\"period_start\":\"2026-01-10\",\"period_end\":\"2026-01-12\",\"average_daily_sales\":5},{\"product_id\":4,\"period_start\":\"2026-08-01\",\"period_end\":\"2026-08-02\",\"average_daily_sales\":9}]}",
+      "description": "Two unrelated periods for the same product should be combined into one yearly total rather than listed separately.",
+      "testCriteria": "One result row covers this product and year, and its total is the sum of both periods' expanded days.",
+      "patterns": ["group-by-year", "sum-per-product-year"]
+    }
+  ]
+}

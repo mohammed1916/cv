@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3942",
+  "number": "3942",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BFS over permutations",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Sorted Input",
+    "Reverse Needed"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: n can be 1",
+      "inputExample": "[0]",
+      "description": "The permutation is already sorted, so the answer must be zero steps.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "bfs-shortest-path"
+      ]
+    },
+    {
+      "id": "req-sorted",
+      "title": "Already sorted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted Input",
+      "derivationTrace": "Requirement: the start may equal the goal",
+      "inputExample": "[0,1,2]",
+      "description": "The search must return zero when the start state is the goal.",
+      "testCriteria": "The answer must be 0 without expanding moves.",
+      "patterns": [
+        "bfs-shortest-path"
+      ]
+    },
+    {
+      "id": "str-reverse",
+      "title": "One reversal away",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reverse Needed",
+      "derivationTrace": "Strategy: reversal is one of the neighbour moves",
+      "inputExample": "[1,0]",
+      "description": "A single reversal sorts the array, so the search must find a distance of one.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "bfs-shortest-path",
+        "state-space"
+      ]
+    }
+  ]
+}

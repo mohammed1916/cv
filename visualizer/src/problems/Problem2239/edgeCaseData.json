@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2239",
+  "number": "2239",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track the value closest to zero, ties to the larger value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Sign",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "Only one number",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Single",
+      "derivationTrace": "Requirement: one value is the closest by definition",
+      "inputExample": "{\"nums\":[-9]}",
+      "description": "A single negative number is the answer even though it is not positive.",
+      "testCriteria": "The result must be -9.",
+      "patterns": [
+        "linear-scan"
+      ]
+    },
+    {
+      "id": "strat-tie-prefers-larger",
+      "title": "Equal magnitude with opposite signs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when two values have the same distance from zero, the larger one wins",
+      "inputExample": "{\"nums\":[-4,4,9]}",
+      "description": "Both -4 and 4 are the same distance from zero, so the tie rule decides.",
+      "testCriteria": "The result must be 4, and the trace must show the tie being resolved toward the larger value.",
+      "patterns": [
+        "linear-scan",
+        "tie-breaking"
+      ]
+    },
+    {
+      "id": "req-zero-present",
+      "title": "Zero is the closest possible",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Sign",
+      "derivationTrace": "Requirement: zero can appear, and no value is closer than zero",
+      "inputExample": "{\"nums\":[5,0,-3]}",
+      "description": "Zero has distance zero, so no later value can replace it.",
+      "testCriteria": "The result must be 0, and no later value may replace it.",
+      "patterns": [
+        "linear-scan"
+      ]
+    },
+    {
+      "id": "req-bound-values",
+      "title": "Extremes of the range",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Sign",
+      "derivationTrace": "Requirement: values run from -100 to 100, so the extremes must not overflow the comparison",
+      "inputExample": "{\"nums\":[-100,100,-99]}",
+      "description": "The two extremes are equally far away, and the nearer -99 is the answer.",
+      "testCriteria": "The result must be -99.",
+      "patterns": [
+        "linear-scan"
+      ]
+    }
+  ]
+}

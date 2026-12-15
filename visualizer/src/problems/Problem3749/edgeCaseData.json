@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3749",
+  "number": "3749",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive descent with a call stack",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Nesting",
+    "Signs",
+    "Division",
+    "Errors"
+  ],
+  "cases": [
+    {
+      "id": "req-literal-only",
+      "title": "A bare signed literal is already a full expression",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Signs",
+      "derivationTrace": "Requirement: the expression may be a single signed integer with no call",
+      "inputExample": "\"-7\"",
+      "description": "The grammar accepts a lone literal, including a leading minus. The parser must return it without opening any call.",
+      "testCriteria": "The trace should show the start, literal and result phases only, with an empty call stack throughout.",
+      "patterns": [
+        "recursive-descent",
+        "literal-base-case"
+      ]
+    },
+    {
+      "id": "req-deep-nesting",
+      "title": "Inner calls finish before outer calls open their second argument",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nesting",
+      "derivationTrace": "Requirement: calls can nest arbitrarily within the 80-character limit",
+      "inputExample": "\"add(mul(2,2),sub(div(9,3),-1))\"",
+      "description": "Each nested call must combine its arguments before the enclosing call reads its next argument, so the stack depth rises and falls in step with the parentheses.",
+      "testCriteria": "The stack depth in the trace should peak at the deepest nesting and return to zero before the result phase.",
+      "patterns": [
+        "call-stack-frames",
+        "inside-out-evaluation"
+      ]
+    },
+    {
+      "id": "strat-div-truncates",
+      "title": "Negative division rounds toward zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Division",
+      "derivationTrace": "Strategy: the division branch decides how a negative quotient is rounded",
+      "inputExample": "\"div(-7,2)\"",
+      "description": "The solver truncates the quotient toward zero, which differs from floor division for negative operands. This case checks that the reference answer follows algorithm.js.",
+      "testCriteria": "Take the value from algorithm.js and confirm the combine step uses truncation, not floor division. Do not type the number into the data.",
+      "patterns": [
+        "truncated-division",
+        "sign-handling"
+      ]
+    },
+    {
+      "id": "strat-div-zero",
+      "title": "A zero divisor is an error, not a value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Errors",
+      "derivationTrace": "Strategy: the division branch checks for a zero right argument before dividing",
+      "inputExample": "\"div(5,sub(2,2))\"",
+      "description": "The divisor is itself a computed call that evaluates to zero. The solver must report a division error rather than invent a quotient.",
+      "testCriteria": "The run should stop with a division-by-zero error and no combine frame for the div call.",
+      "patterns": [
+        "error-path",
+        "division-by-zero"
+      ]
+    },
+    {
+      "id": "strat-argument-order",
+      "title": "Subtraction keeps left and right argument order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Signs",
+      "derivationTrace": "Strategy: the frame stores arguments in position order before the operation is applied",
+      "inputExample": "\"sub(-3,sub(0,4))\"",
+      "description": "The left argument is the first value read, so a negative left operand and a nested negative result both test whether the frame preserves position.",
+      "testCriteria": "The combine step should show the left value first, and the result should follow left minus right.",
+      "patterns": [
+        "argument-order",
+        "sign-handling"
+      ]
+    }
+  ]
+}

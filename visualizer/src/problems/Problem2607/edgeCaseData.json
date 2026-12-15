@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2607",
+  "number": "2607",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Median per cycle",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "k equals length",
+    "One cycle",
+    "Even cycle",
+    "Already equal",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "req-k-n",
+      "title": "k equals the array length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "k equals length",
+      "derivationTrace": "Requirement: when k equals n, each cycle holds a single index",
+      "inputExample": "{\"arr\":[3,8,2],\"k\":3}",
+      "description": "Each cycle is a single position, so nothing can be moved.",
+      "testCriteria": "The cost must be zero.",
+      "patterns": [
+        "cycle-decomposition",
+        "median-cost"
+      ]
+    },
+    {
+      "id": "req-one-cycle",
+      "title": "Only one cycle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One cycle",
+      "derivationTrace": "Requirement: when k is one, all indices form one circular cycle, so the median is the common target",
+      "inputExample": "{\"arr\":[10,1,6],\"k\":1}",
+      "description": "All elements must become one value, so the median is the cheapest target.",
+      "testCriteria": "The cost must follow the median rule.",
+      "patterns": [
+        "cycle-decomposition",
+        "median-cost"
+      ]
+    },
+    {
+      "id": "strat-even",
+      "title": "Even cycle with two middle values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even cycle",
+      "derivationTrace": "Strategy: each cycle is sorted and any value between the middle two is a median",
+      "inputExample": "{\"arr\":[2,6,4,8],\"k\":2}",
+      "description": "Two cycles of two values each, so the median choice must be checked per cycle.",
+      "testCriteria": "The answer must treat each cycle separately.",
+      "patterns": [
+        "cycle-decomposition",
+        "median-cost",
+        "gcd-cycles"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Array already equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already equal",
+      "derivationTrace": "Requirement: equal values need no changes whatever the cycle count",
+      "inputExample": "{\"arr\":[7,7,7,7],\"k\":2}",
+      "description": "Every value is already the same.",
+      "testCriteria": "The cost must be zero.",
+      "patterns": [
+        "cycle-decomposition"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Large values with spread",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: values near the upper bound make the cost sums large",
+      "inputExample": "{\"arr\":[1000000000,1,1000000000,1],\"k\":2}",
+      "description": "Two large values and two small values in alternating cycles.",
+      "testCriteria": "The total cost must not overflow or lose precision.",
+      "patterns": [
+        "cycle-decomposition",
+        "median-cost"
+      ]
+    }
+  ]
+}

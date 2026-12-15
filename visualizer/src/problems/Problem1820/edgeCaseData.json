@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1820",
+  "number": "1820",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Augmenting path matching",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Partners",
+    "Contested Partner",
+    "Full Matching"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "No acceptable partners",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Partners",
+      "derivationTrace": "No augmenting path exists from any participant, so no pair is formed.",
+      "inputExample": "{\"grid\":[[0,0],[0,0]]}",
+      "description": "The result is zero.",
+      "testCriteria": [
+        "bipartite-matching",
+        "augmenting-path"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "A partner must be reassigned",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Contested Partner",
+      "derivationTrace": "The first participant must move to the other partner so the second participant can take the contested one.",
+      "inputExample": "{\"grid\":[[1,1],[0,1]]}",
+      "description": "The result is two and the reassignment chain is visible.",
+      "testCriteria": [
+        "bipartite-matching",
+        "augmenting-path"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Every pair is acceptable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Matching",
+      "derivationTrace": "With every pair allowed, the matching is limited only by the smaller side.",
+      "inputExample": "{\"grid\":[[1,1,1],[1,1,1],[1,1,1]]}",
+      "description": "The result equals the number of participants on the smaller side.",
+      "testCriteria": [
+        "bipartite-matching",
+        "upper-bound"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem415",
+  "number": "415",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Column addition with carry",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length gap",
+    "Carry",
+    "Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-gap",
+      "title": "Lengths differ a lot",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length gap",
+      "derivationTrace": "Requirement: the two numbers may have different lengths",
+      "inputExample": "[\"9\",\"99999\"]",
+      "description": "The short number runs out first, so the carry must continue through the long one.",
+      "testCriteria": "The visual must show the shorter number padded with zeros on the left.",
+      "patterns": [
+        "align-from-right"
+      ]
+    },
+    {
+      "id": "st-carry-chain",
+      "title": "Carry runs through every digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry",
+      "derivationTrace": "Adding one to a run of nines must ripple the carry to the front",
+      "inputExample": "[\"999\",\"1\"]",
+      "description": "A single carry should pass through every nine and create a new leading digit.",
+      "testCriteria": "The visual must show the carry rippling leftward and a new leading one appearing.",
+      "patterns": [
+        "carry-propagation"
+      ]
+    },
+    {
+      "id": "st-zero",
+      "title": "Two zeros",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "A single zero is a valid digit string and must produce a single zero",
+      "inputExample": "[\"0\",\"0\"]",
+      "description": "The smallest legal inputs should not produce a leading zero where it is not needed.",
+      "testCriteria": "The result must be a single digit with no extra leading zero.",
+      "patterns": [
+        "minimum-length"
+      ]
+    },
+    {
+      "id": "req-top-carry",
+      "title": "Carry out of the top digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Carry",
+      "derivationTrace": "Requirement: the final carry may add a digit that neither input had",
+      "inputExample": "[\"95\",\"5\"]",
+      "description": "After the last column a carry of one remains and must be written in front.",
+      "testCriteria": "The visual must show a new leading digit created from the final carry.",
+      "patterns": [
+        "carry-propagation"
+      ]
+    }
+  ]
+}

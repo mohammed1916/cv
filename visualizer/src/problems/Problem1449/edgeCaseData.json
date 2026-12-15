@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1449",
+  "number": "1449",
+  "approaches": [
+    { "id": "main", "name": "Dynamic programming on cost", "isMain": true }
+  ],
+  "tags": ["Length first", "Ties", "Unreachable", "Reconstruction"],
+  "cases": [
+    {
+      "id": "req-unreachable",
+      "title": "Every digit costs an even amount, so an odd target fails",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: the total cost must equal the target exactly; if no combination of digit costs sums to it, the answer is the zero string",
+      "inputExample": "{\"cost\":[2,2,2,2,2,2,2,2,2],\"target\":5}",
+      "description": "All digit costs are even, so no sum of them can reach an odd target. The answer must be the single-character zero string, not an empty string.",
+      "testCriteria": "The solver returns \"0\" rather than an empty string or a partial number.",
+      "patterns": ["unreachable-target", "dp-cost-table"]
+    },
+    {
+      "id": "req-length-first",
+      "title": "A longer number beats a bigger leading digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length first",
+      "derivationTrace": "Requirement: the result must use the most digits first, and only then compare digit values",
+      "inputExample": "{\"cost\":[1,1,1,1,1,1,1,1,9],\"target\":10}",
+      "description": "Digit 9 is expensive here, so the cheap digits 1 to 8 can fill the whole target with many digits. Choosing the largest digit at the start would be wrong when it shortens the number.",
+      "testCriteria": "The answer has the maximum possible number of digits, built from the cheap digits, and not a short number that starts with 9.",
+      "patterns": ["binary-search-answer", "dp-length-table", "greedy-choice"]
+    },
+    {
+      "id": "strat-dead-end",
+      "title": "A larger digit that leads nowhere must be skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reconstruction",
+      "derivationTrace": "Strategy: the walk back takes the largest digit whose remaining cost still has a path of length one less",
+      "inputExample": "{\"cost\":[1,1,1,1,1,1,1,1,2],\"target\":3}",
+      "description": "Digit 9 costs two, which leaves a remainder of one, and that remainder cannot reach the length needed. The reconstruction must reject it and use digit 8 instead.",
+      "testCriteria": "The output avoids the digit whose remainder has no matching length, and every digit in the output keeps the length on track.",
+      "patterns": ["dp-reconstruction", "greedy-choice"]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal costs make the largest digits win",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when lengths tie, the larger digit at each position is preferred",
+      "inputExample": "{\"cost\":[1,1,1,1,1,1,1,1,1],\"target\":3}",
+      "description": "Every digit costs the same, so the length is fixed at the target and only the order of digit values is left to decide. The answer must put the largest digit first at each step.",
+      "testCriteria": "The output is a run of the largest digit, with no smaller digit in front.",
+      "patterns": ["greedy-choice", "tie-break-by-value"]
+    }
+  ]
+}

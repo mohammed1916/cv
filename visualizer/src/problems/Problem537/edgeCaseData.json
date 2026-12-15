@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem537",
+  "number": "537",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Expand the two products and combine parts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Signs",
+    "Zero",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-negative-imaginary",
+      "title": "Two negative imaginary parts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Signs",
+      "derivationTrace": "Requirement: parts can be negative",
+      "inputExample": "1+-1i, 1+-1i",
+      "description": "Squaring 1 - i gives -2i, so the real part cancels to zero and the imaginary part is negative.",
+      "testCriteria": "The answer is 0+-2i.",
+      "patterns": [
+        "complex-product"
+      ]
+    },
+    {
+      "id": "req-zero-number",
+      "title": "A zero complex number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: parts can be zero",
+      "inputExample": "0+0i, 5+7i",
+      "description": "Any product with zero is zero, and the output must still be written in the same form.",
+      "testCriteria": "The answer is 0+0i.",
+      "patterns": [
+        "complex-product",
+        "format-output"
+      ]
+    },
+    {
+      "id": "req-extreme-parts",
+      "title": "Extreme parts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: parts range from -100 to 100",
+      "inputExample": "-100+100i, 100+-100i",
+      "description": "The extreme limits show that large products stay within the real-number range used by the solver.",
+      "testCriteria": "The answer is 0+20000i.",
+      "patterns": [
+        "complex-product"
+      ]
+    },
+    {
+      "id": "strat-sign-mix",
+      "title": "Mixed signs in both products",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Signs",
+      "derivationTrace": "Strategy: (a+bi)(c+di) = (ac-bd) + (ad+bc)i",
+      "inputExample": "3+4i, 2+-1i",
+      "description": "The real part is ac minus bd and the imaginary part is ad plus bc, so each sign must be tracked.",
+      "testCriteria": "The answer is 10+5i.",
+      "patterns": [
+        "complex-product",
+        "sign-tracking"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2417",
+  "number": "2417",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan upward and count digit parity",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already Fair",
+    "Single Digit",
+    "Carry",
+    "Upper Bound"
+  ],
+  "cases": [
+    {
+      "id": "req-already-fair",
+      "title": "The start is already fair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Fair",
+      "derivationTrace": "Requirement: the answer is n itself when its odd and even digit counts match",
+      "inputExample": "10",
+      "description": "The number 10 has one odd digit and one even digit.",
+      "testCriteria": "The solver must return the start unchanged.",
+      "patterns": [
+        "linear-candidate-scan",
+        "digit-parity-count"
+      ]
+    },
+    {
+      "id": "req-single-digit",
+      "title": "A single digit can never be fair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: one digit gives an unequal count, so the scan must move past it",
+      "inputExample": "7",
+      "description": "A single digit has one count that is one and the other zero.",
+      "testCriteria": "The solver must search upward and not return the start.",
+      "patterns": [
+        "linear-candidate-scan",
+        "digit-parity-count"
+      ]
+    },
+    {
+      "id": "str-carry-change",
+      "title": "A carry changes the digit count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry",
+      "derivationTrace": "Strategy: moving to the next integer can change the number of digits, so the scan must recount at each step",
+      "inputExample": "99",
+      "description": "The next candidate crosses a power of ten, which changes both digit count and parity.",
+      "testCriteria": "The solver must recount digits after the carry and not reuse the earlier counts.",
+      "patterns": [
+        "linear-candidate-scan",
+        "carry-boundary"
+      ]
+    },
+    {
+      "id": "req-upper-bound-scan",
+      "title": "Start near the top of the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper Bound",
+      "derivationTrace": "Requirement: n goes up to 1000, so the scan must still stop at the first fair value",
+      "inputExample": "1000",
+      "description": "The search begins at the largest allowed input.",
+      "testCriteria": "The solver must return the first fair integer at or above n, which may be above 1000.",
+      "patterns": [
+        "linear-candidate-scan",
+        "upper-bound"
+      ]
+    }
+  ]
+}

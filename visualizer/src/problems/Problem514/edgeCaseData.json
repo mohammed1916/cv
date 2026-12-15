@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem514",
+  "number": "514",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Layered DP over ring positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Wraparound",
+    "Repeated letters",
+    "Cheapest source"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Ring of one letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: ring length can be 1, so no rotation is possible",
+      "inputExample": "a a",
+      "description": "The pointer already shows the only letter, so the answer is only the presses and no rotations.",
+      "testCriteria": "The solver returns the press count only, with zero rotation cost.",
+      "patterns": [
+        "layered-dp",
+        "ring-rotation"
+      ]
+    },
+    {
+      "id": "strat-wrap",
+      "title": "Shorter rotation through the wrap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wraparound",
+      "derivationTrace": "Strategy: rotation cost is the smaller of the two directions, so going backward past index 0 can be cheaper",
+      "inputExample": "abcdef fa",
+      "description": "Moving from f to a is one step backward through the wrap, not five steps forward. The solver must consider both directions.",
+      "testCriteria": "The rotation cost for the move from f to a is one step, not the forward distance.",
+      "patterns": [
+        "layered-dp",
+        "ring-rotation"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Same letter pressed twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: a repeated key letter may be pressed at the same ring position with zero rotation",
+      "inputExample": "xyz zz",
+      "description": "The second z is already under the pointer, so only the press is paid.",
+      "testCriteria": "The solver counts one press for each key letter and no rotation between equal positions.",
+      "patterns": [
+        "layered-dp",
+        "zero-move-reuse"
+      ]
+    },
+    {
+      "id": "strat-cheapest-source",
+      "title": "Two positions for one letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cheapest source",
+      "derivationTrace": "Strategy: a letter may appear twice, and the cheapest earlier state is not always the nearest one",
+      "inputExample": "abcbca bc",
+      "description": "The letter c appears at two ring positions. The solver must compare all reachable previous positions, not only the nearest one.",
+      "testCriteria": "The solver answer equals the minimum over all candidate sources in its own layer table.",
+      "patterns": [
+        "layered-dp",
+        "all-sources-compared"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3561",
+  "number": "3561",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack with circular neighbour removal",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Circular wrap",
+    "Cascading",
+    "Nothing removed",
+    "Stack top"
+  ],
+  "cases": [
+    {
+      "id": "req-wrap",
+      "title": "The wrap from z to a counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Circular wrap",
+      "derivationTrace": "Requirement: a and z are neighbours in this problem",
+      "inputExample": "{\"s\":\"az\"}",
+      "description": "The two letters form a removable pair across the alphabet wrap.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "circular-alphabet",
+        "pair-removal"
+      ]
+    },
+    {
+      "id": "str-cascade",
+      "title": "One removal exposes another",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cascading",
+      "derivationTrace": "Strategy: after a pop, the new top may pair with the next letter",
+      "inputExample": "{\"s\":\"abba\"}",
+      "description": "Removing the inner pair makes the outer letters adjacent, which removes them too.",
+      "testCriteria": "The stack must re-check after each pop.",
+      "patterns": [
+        "monotonic-stack",
+        "cascade-removal"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No neighbouring pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nothing removed",
+      "derivationTrace": "Requirement: the result can keep every letter",
+      "inputExample": "{\"s\":\"ace\"}",
+      "description": "No two neighbours are consecutive letters.",
+      "testCriteria": "The output equals the input.",
+      "patterns": [
+        "stack-push-only"
+      ]
+    },
+    {
+      "id": "str-top",
+      "title": "Compare only with the top",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stack top",
+      "derivationTrace": "Strategy: the test uses the top of the stack, not the previous input letter",
+      "inputExample": "{\"s\":\"zyxaz\"}",
+      "description": "A letter can pair with the stack top even after earlier letters were removed.",
+      "testCriteria": "Only the current top is compared with the incoming letter.",
+      "patterns": [
+        "monotonic-stack",
+        "stack-top-check"
+      ]
+    }
+  ]
+}

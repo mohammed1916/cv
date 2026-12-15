@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2548",
+  "number": "2548",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fractional knapsack by ratio",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Fits all",
+    "Fraction",
+    "Ratio tie",
+    "Ratio order"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Capacity covers every item",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fits all",
+      "derivationTrace": "Requirement: capacity can exceed total weight",
+      "inputExample": "{\"items\":[[2,3],[4,5]],\"capacity\":20}",
+      "description": "Every item fits in the bag, so the answer is the full price with no fractions.",
+      "testCriteria": "The result must include every item fully.",
+      "patterns": [
+        "greedy-choice",
+        "fractional-knapsack"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Last item only partly fits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fraction",
+      "derivationTrace": "Requirement: a fraction of an item can be taken",
+      "inputExample": "{\"items\":[[10,4],[6,3]],\"capacity\":5}",
+      "description": "The best ratio item uses most of the capacity and the next item must be taken as a fraction.",
+      "testCriteria": "The fractional part must be taken from the second item.",
+      "patterns": [
+        "greedy-choice",
+        "fractional-knapsack"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Equal ratios",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ratio tie",
+      "derivationTrace": "Requirement: two items can share a ratio",
+      "inputExample": "{\"items\":[[6,2],[9,3]],\"capacity\":4}",
+      "description": "Both items have the same price per unit, so the choice between them does not change the total.",
+      "testCriteria": "The total must not depend on the order among tied items.",
+      "patterns": [
+        "greedy-choice",
+        "fractional-knapsack"
+      ]
+    },
+    {
+      "id": "str-4",
+      "title": "Largest ratio first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ratio order",
+      "derivationTrace": "Strategy: sort by price per unit, then take the best items first",
+      "inputExample": "{\"items\":[[1,5],[12,6],[7,7]],\"capacity\":8}",
+      "description": "The highest price per unit must be taken first, even when its total price is not the largest.",
+      "testCriteria": "The trace must sort by ratio before taking items.",
+      "patterns": [
+        "greedy-choice",
+        "fractional-knapsack",
+        "sort-by-key"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1256",
+  "number": "1256",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary of num plus one",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Binary",
+    "Bits",
+    "Encoding",
+    "Zero",
+    "Power Edge",
+    "Leading Digit",
+    "Large Value"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Smallest input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: num ranges from zero upward",
+      "inputExample": "0",
+      "description": "Zero plus one is the single bit one, and removing its leading digit leaves nothing.",
+      "testCriteria": "The result is the empty string.",
+      "patterns": [
+        "binary-encoding",
+        "leading-bit"
+      ]
+    },
+    {
+      "id": "req-power-edge",
+      "title": "Input one below a power of two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Power Edge",
+      "derivationTrace": "Requirement: power-of-two boundaries change the bit length",
+      "inputExample": "7",
+      "description": "Seven plus one is a power of two, so every bit after the leading one is zero.",
+      "testCriteria": "The result is only zeros, with one digit for each bit after the leading one.",
+      "patterns": [
+        "binary-encoding",
+        "power-of-two"
+      ]
+    },
+    {
+      "id": "str-leading-digit",
+      "title": "Drop the leading digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading Digit",
+      "derivationTrace": "Strategy: write num plus one in binary, then drop the first digit",
+      "inputExample": "5",
+      "description": "Five plus one is six, which has binary digits that must be listed without the leading one.",
+      "testCriteria": "The visual shows the binary of six and the result drops only its first digit.",
+      "patterns": [
+        "binary-encoding",
+        "leading-bit"
+      ]
+    },
+    {
+      "id": "str-largest",
+      "title": "Largest allowed input",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Value",
+      "derivationTrace": "Strategy: the loop handles the full bit length of the largest value",
+      "inputExample": "1023",
+      "description": "The largest allowed input makes num plus one a bit length of eleven.",
+      "testCriteria": "The result is the correct run of zeros after the leading one, with no overflow.",
+      "patterns": [
+        "binary-encoding",
+        "bounds-check"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2668",
+  "number": "2668",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Max salary per employee, joined back to the row",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Single row",
+    "Raises",
+    "Tie"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "Employee with one row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: an employee with one salary row is its own latest record",
+      "inputExample": "{\"Salary\":[{\"employee_id\":1,\"name\":\"Ana\",\"salary\":500}]}",
+      "description": "The only row is the top salary and must be kept.",
+      "testCriteria": "The output keeps that one row.",
+      "patterns": [
+        "group-max-join",
+        "single-row"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Top salary appears on two rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie",
+      "derivationTrace": "Requirement: two rows with the same top salary for one employee must both be kept by this model",
+      "inputExample": "{\"Salary\":[{\"employee_id\":2,\"name\":\"Ben\",\"salary\":700},{\"employee_id\":2,\"name\":\"Ben\",\"salary\":700}]}",
+      "description": "The model returns every row that carries the top salary, so both are reported.",
+      "testCriteria": "Both rows for the employee appear in the output.",
+      "patterns": [
+        "group-max-join",
+        "tie-rows"
+      ]
+    },
+    {
+      "id": "strat-raises",
+      "title": "Lower rows are older",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Raises",
+      "derivationTrace": "Strategy: a higher salary row for the same employee replaces the earlier lower rows",
+      "inputExample": "{\"Salary\":[{\"employee_id\":3,\"name\":\"Cara\",\"salary\":300},{\"employee_id\":3,\"name\":\"Cara\",\"salary\":450},{\"employee_id\":4,\"name\":\"Dev\",\"salary\":200}]}",
+      "description": "The grouped maximum finds the raised salary, and the join keeps only its row.",
+      "testCriteria": "Cara’s 450 row is kept and her 300 row is marked as older.",
+      "patterns": [
+        "group-max-join",
+        "latest-value"
+      ]
+    }
+  ]
+}

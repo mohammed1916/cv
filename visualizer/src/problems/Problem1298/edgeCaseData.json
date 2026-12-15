@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1298",
+  "number": "1298",
+  "approaches": [
+    { "id": "main", "name": "Breadth-first over unlocked boxes", "isMain": true }
+  ],
+  "tags": ["Nothing reachable", "Locked start", "Key chain", "Repeated box"],
+  "cases": [
+    {
+      "id": "req-nothing-reachable",
+      "title": "No starting boxes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nothing reachable",
+      "derivationTrace": "Requirement: the initial box list may be empty, so no candies can be collected",
+      "inputExample": "{\"status\":[1,1],\"candies\":[3,4],\"keys\":[[],[]],\"containedBoxes\":[[],[]],\"initialBoxes\":[]}",
+      "description": "The queue starts empty, so the loop never runs even though both boxes are open.",
+      "testCriteria": "The start frame is followed directly by the done frame, and no box is opened.",
+      "patterns": ["reachability", "empty-queue"]
+    },
+    {
+      "id": "req-locked-without-key",
+      "title": "A locked start box with no key",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Locked start",
+      "derivationTrace": "Requirement: a box can be locked and handed over at the start without any key to open it",
+      "inputExample": "{\"status\":[0,1],\"candies\":[5,2],\"keys\":[[],[]],\"containedBoxes\":[[],[]],\"initialBoxes\":[0]}",
+      "description": "The only starting box is locked and holds no key for itself, so it must wait and contribute nothing.",
+      "testCriteria": "Box 0 is parked in the waiting list and the final total excludes its candies.",
+      "patterns": ["key-unlock-wait", "reachability"]
+    },
+    {
+      "id": "strat-key-chain",
+      "title": "A waiting box opens after a key arrives",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Key chain",
+      "derivationTrace": "Strategy: a locked box waits in a list and rejoins the queue when a key for it is found",
+      "inputExample": "{\"status\":[1,0,1],\"candies\":[2,7,9],\"keys\":[[1],[],[]],\"containedBoxes\":[[],[2],[]],\"initialBoxes\":[0,1]}",
+      "description": "Box 1 is locked and is popped before box 0 is opened, so it waits. Box 0 holds the key that releases it.",
+      "testCriteria": "Box 1 is parked first, then re-queued after box 0 supplies its key, and boxes 0, 1 and 2 all contribute candies.",
+      "patterns": ["key-unlock-wait", "bfs-reachable"]
+    },
+    {
+      "id": "strat-repeated-box",
+      "title": "A box reachable from two parents",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated box",
+      "derivationTrace": "Strategy: a box can be queued more than once, so the opened flag must stop it from being collected twice",
+      "inputExample": "{\"status\":[1,1,1],\"candies\":[1,1,5],\"keys\":[[],[],[]],\"containedBoxes\":[[2],[2],[]],\"initialBoxes\":[0,1,2]}",
+      "description": "Box 2 is in the starting list and is also inside boxes 0 and 1. Its five candies must be counted once.",
+      "testCriteria": "Box 2 is skipped as already open on its later appearances, and its candies appear only once in the total.",
+      "patterns": ["visited-once", "bfs-reachable"]
+    }
+  ]
+}

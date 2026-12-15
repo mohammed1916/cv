@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3262",
+  "number": "3262",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Self join on employee with an overlap test",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single shift",
+    "Touching endpoints",
+    "Pair counted once",
+    "Other employee",
+    "Containment"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One shift for an employee",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single shift",
+      "derivationTrace": "Requirement: an employee with one shift has no later shift to pair with",
+      "inputExample": "{\"EmployeeShifts\":[{\"shift_id\":1,\"employee_id\":3,\"start_time\":5,\"end_time\":9}]}",
+      "description": "A lone shift must produce no pair in the self join.",
+      "testCriteria": "The trace should show the pairing step finding nothing for this employee.",
+      "patterns": [
+        "self-join",
+        "overlap-test"
+      ]
+    },
+    {
+      "id": "req-touch",
+      "title": "Shifts that only touch",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching endpoints",
+      "derivationTrace": "Requirement: one shift ends at the minute the next starts, and touching does not count",
+      "inputExample": "{\"EmployeeShifts\":[{\"shift_id\":1,\"employee_id\":7,\"start_time\":0,\"end_time\":10},{\"shift_id\":2,\"employee_id\":7,\"start_time\":10,\"end_time\":20}]}",
+      "description": "The boundary minute must not be counted as shared time.",
+      "testCriteria": "The overlap test should reject the pair.",
+      "patterns": [
+        "self-join",
+        "overlap-test",
+        "half-open-interval"
+      ]
+    },
+    {
+      "id": "str-once",
+      "title": "Three overlapping shifts make three pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair counted once",
+      "derivationTrace": "Strategy: pair each shift with later shifts only, so every unordered pair is counted once",
+      "inputExample": "{\"EmployeeShifts\":[{\"shift_id\":1,\"employee_id\":8,\"start_time\":0,\"end_time\":10},{\"shift_id\":2,\"employee_id\":8,\"start_time\":5,\"end_time\":15},{\"shift_id\":3,\"employee_id\":8,\"start_time\":8,\"end_time\":12}]}",
+      "description": "Three shifts that all overlap give three pairs, and the count must not double.",
+      "testCriteria": "The trace should show each pair considered once, with the earlier shift id first.",
+      "patterns": [
+        "self-join",
+        "later-pair-only"
+      ]
+    },
+    {
+      "id": "str-other",
+      "title": "Same times for two employees",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Other employee",
+      "derivationTrace": "Strategy: the join key is the employee, so identical times for different employees do not pair",
+      "inputExample": "{\"EmployeeShifts\":[{\"shift_id\":1,\"employee_id\":5,\"start_time\":0,\"end_time\":10},{\"shift_id\":2,\"employee_id\":6,\"start_time\":0,\"end_time\":10}]}",
+      "description": "The join condition must include the employee before the time test.",
+      "testCriteria": "The trace should reject the pair before testing the minutes.",
+      "patterns": [
+        "self-join",
+        "partition-key"
+      ]
+    },
+    {
+      "id": "str-inside",
+      "title": "One shift inside another",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Containment",
+      "derivationTrace": "Strategy: a short shift inside a long one still shares minutes",
+      "inputExample": "{\"EmployeeShifts\":[{\"shift_id\":1,\"employee_id\":4,\"start_time\":0,\"end_time\":30},{\"shift_id\":2,\"employee_id\":4,\"start_time\":10,\"end_time\":15}]}",
+      "description": "Containment is an overlap, not a touch, so it must be counted.",
+      "testCriteria": "The overlap test should accept the pair and show the shared minutes.",
+      "patterns": [
+        "self-join",
+        "overlap-test"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem498",
+  "number": "498",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Diagonal parity zigzag",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Diagonals",
+    "Parity",
+    "Rectangular matrix",
+    "Single cell",
+    "Single row"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "Single cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the matrix can be one cell",
+      "inputExample": "[[7]]",
+      "description": "One diagonal holds one cell, so the output is that cell.",
+      "testCriteria": "The result is the single value seven.",
+      "patterns": [
+        "diagonal-parity"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "Single row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: a one-row matrix has only length-one diagonals",
+      "inputExample": "[[1,2,3]]",
+      "description": "Each diagonal contains one cell, so the traversal is left to right.",
+      "testCriteria": "The result is the values in the original order.",
+      "patterns": [
+        "diagonal-parity"
+      ]
+    },
+    {
+      "id": "str-parity-direction",
+      "title": "Parity flips direction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: even diagonals walk up-right and odd diagonals walk down-left",
+      "inputExample": "[[1,2],[3,4]]",
+      "description": "The second diagonal must reverse direction, so the output switches from up-right to down-left.",
+      "testCriteria": "The result is one, two, three, four in that order.",
+      "patterns": [
+        "diagonal-parity",
+        "zigzag-direction"
+      ]
+    },
+    {
+      "id": "req-tall-column",
+      "title": "Tall single column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: a one-column matrix is the mirror case of a single row",
+      "inputExample": "[[1],[2],[3]]",
+      "description": "Each diagonal is one cell, and the odd diagonals go down, matching the top-to-bottom order.",
+      "testCriteria": "The result is the three values in top-to-bottom order.",
+      "patterns": [
+        "diagonal-parity"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2786",
+  "number": "2786",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best-score DP with parity penalty",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Position",
+    "Same Parity",
+    "Parity Switch",
+    "Large Penalty"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single start position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Position",
+      "derivationTrace": "Single start position",
+      "inputExample": "{\"nums\":[5],\"x\":1}",
+      "description": "The walk visits only the start, so the score is its value with no penalty.",
+      "testCriteria": "The solver must return the start value.",
+      "patterns": [
+        "dp-best-score"
+      ]
+    },
+    {
+      "id": "strat-same",
+      "title": "All values share parity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same Parity",
+      "derivationTrace": "All values share parity",
+      "inputExample": "{\"nums\":[2,4,6],\"x\":9}",
+      "description": "No parity change occurs, so the penalty never applies despite its size.",
+      "testCriteria": "The trace must add no penalty at any step.",
+      "patterns": [
+        "dp-best-score",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "strat-switch",
+      "title": "Switch worth it or not",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity Switch",
+      "derivationTrace": "Switch worth it or not",
+      "inputExample": "{\"nums\":[2,3,4],\"x\":1}",
+      "description": "Passing through the odd value costs a penalty, while jumping straight to the even value avoids it.",
+      "testCriteria": "The table must compare the penalised and unpenalised paths before choosing.",
+      "patterns": [
+        "dp-best-score",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "strat-big-penalty",
+      "title": "Penalty larger than the gain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Penalty",
+      "derivationTrace": "Penalty larger than the gain",
+      "inputExample": "{\"nums\":[1,2,20],\"x\":20}",
+      "description": "A large penalty can make a later jump that skips a parity change the best route.",
+      "testCriteria": "The solver must prefer the route that avoids the large penalty when it scores higher.",
+      "patterns": [
+        "dp-best-score",
+        "parity-check"
+      ]
+    }
+  ]
+}

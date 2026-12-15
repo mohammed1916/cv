@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem363",
+  "number": "363",
+  "approaches": [
+    { "id": "main", "name": "Column pairs with sorted prefix sums", "isMain": true }
+  ],
+  "tags": ["Single cell", "Negatives", "Tight bound", "Column pair"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one-cell matrix returns that cell when it fits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a rectangle may be a single cell, and it must be the answer when it is the only option under K",
+      "inputExample": "{\"matrix\":[[5,-1]],\"K\":-1}",
+      "description": "The only rectangles are the cell five, the cell minus one and the pair with sum four. Only minus one fits under K.",
+      "testCriteria": "The answer is -1.",
+      "patterns": ["column-pair-collapse"]
+    },
+    {
+      "id": "req-negative-values",
+      "title": "Negative cells can produce the best sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: negative cells can cancel large values, so the best rectangle may include them",
+      "inputExample": "{\"matrix\":[[2,-3],[-1,4]],\"K\":3}",
+      "description": "The best rectangle under three is the bottom row, whose sum includes a negative cell.",
+      "testCriteria": "The answer is 3.",
+      "patterns": ["column-pair-collapse", "prefix-sum-search"]
+    },
+    {
+      "id": "req-tight-bound",
+      "title": "The whole matrix can exceed K and still be wrong",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tight bound",
+      "derivationTrace": "Requirement: the sum must not exceed K, so the largest total of the matrix may be invalid",
+      "inputExample": "{\"matrix\":[[1,0,1],[0,-2,3]],\"K\":2}",
+      "description": "The total sum is three, which is above K. The answer must be a smaller rectangle that still fits.",
+      "testCriteria": "The answer is at most 2, and it is the largest rectangle sum that does not exceed 2.",
+      "patterns": ["prefix-sum-search", "sorted-prefix-binary-search"]
+    },
+    {
+      "id": "strat-column-pair-window",
+      "title": "A column pair sweeps a single row of sums",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Column pair",
+      "derivationTrace": "Strategy: for each pair of columns the rows collapse into one sum per row, which reduces the problem to a one-dimensional search",
+      "inputExample": "{\"matrix\":[[1,2,3]],\"K\":5}",
+      "description": "A single row lets each column pair act as a contiguous run. The largest run under five should be found exactly.",
+      "testCriteria": "The answer is 5.",
+      "patterns": ["column-pair-collapse", "sorted-prefix-binary-search"]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1041",
+  "number": "1041",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate four passes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Heading",
+    "Drift"
+  ],
+  "cases": [
+    {
+      "id": "req-single-step",
+      "title": "Single forward step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the shortest program moves once",
+      "inputExample": "\"G\"",
+      "description": "One forward step leaves the robot away from the origin, and repeating it drifts off forever.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "four-pass"
+      ]
+    },
+    {
+      "id": "req-turns-only",
+      "title": "Only turns",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Heading",
+      "derivationTrace": "Requirement: a program with no moves never leaves the origin",
+      "inputExample": "\"LLRRLR\"",
+      "description": "With no forward moves the robot stays where it started, so it is bounded.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "four-pass"
+      ]
+    },
+    {
+      "id": "str-drift",
+      "title": "Drift after one pass",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Drift",
+      "derivationTrace": "Strategy: one pass may leave the robot off the origin",
+      "inputExample": "\"GGRG\"",
+      "description": "After a single pass the robot is off the origin, but the heading turns each pass, so the drift may cancel after four passes.",
+      "testCriteria": "The answer depends on the full four-pass result, not on the first pass alone.",
+      "patterns": [
+        "four-pass"
+      ]
+    },
+    {
+      "id": "str-heading",
+      "title": "Heading change cancels drift",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heading",
+      "derivationTrace": "Strategy: a turn sends the next pass in a new direction",
+      "inputExample": "\"GRG\"",
+      "description": "The displacement after one pass looks non-zero, but the next pass starts facing a different way and can cancel it.",
+      "testCriteria": "The solver must rotate the heading between passes; a single-pass check gives the wrong answer.",
+      "patterns": [
+        "four-pass",
+        "heading-rotation"
+      ]
+    }
+  ]
+}

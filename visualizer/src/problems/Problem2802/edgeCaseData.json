@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2802",
+  "number": "2802",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary digits to 4 and 7",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "First",
+    "Length Step",
+    "Group Edge",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "req-first",
+      "title": "The first lucky number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First",
+      "derivationTrace": "Requirement: k = 1 is the smallest lucky number",
+      "inputExample": "1",
+      "description": "The smallest lucky number is the first in numeric order.",
+      "testCriteria": "Returns the first lucky number in ascending order.",
+      "patterns": [
+        "binary-counter-map",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-length-step",
+      "title": "Length steps at a power boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length Step",
+      "derivationTrace": "Strategy: after the two one-digit numbers, the next block starts with length two",
+      "inputExample": "3",
+      "description": "The first two-digit lucky number is the first after the one-digit block.",
+      "testCriteria": "Returns the first two-digit lucky number.",
+      "patterns": [
+        "binary-counter-map",
+        "length-boundary"
+      ]
+    },
+    {
+      "id": "strat-group-edge",
+      "title": "Last number of a length block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Group Edge",
+      "derivationTrace": "Strategy: the final number of a block is the all-7 pattern for that length",
+      "inputExample": "6",
+      "description": "Index 6 is the last of the two-digit block, where every digit is the larger choice.",
+      "testCriteria": "The result has the maximum digits for its length.",
+      "patterns": [
+        "binary-counter-map",
+        "length-boundary"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Deeper into the sequence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large",
+      "derivationTrace": "Requirement: k can be large enough to need four digits",
+      "inputExample": "30",
+      "description": "The index lands at the end of the four-digit block.",
+      "testCriteria": "The result has four digits and follows the binary bit mapping.",
+      "patterns": [
+        "binary-counter-map"
+      ]
+    }
+  ]
+}

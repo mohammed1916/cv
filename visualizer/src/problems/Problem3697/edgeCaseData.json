@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3697",
+  "number": "3697",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit place values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero digits",
+    "Large",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "one",
+      "title": "A single digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a one-digit number is one component",
+      "inputExample": "1",
+      "description": "The only nonzero digit is its own place value.",
+      "testCriteria": "The output has one component.",
+      "patterns": [
+        "place-value"
+      ]
+    },
+    {
+      "id": "gaps",
+      "title": "Zeros inside the number are skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero digits",
+      "derivationTrace": "Strategy: a zero digit adds no component, so the loop must skip it",
+      "inputExample": "4005",
+      "description": "Zeros between nonzero digits create gaps in the component list but no entries.",
+      "testCriteria": "The trace shows the zero digits as skipped.",
+      "patterns": [
+        "place-value",
+        "digit-scan"
+      ]
+    },
+    {
+      "id": "max",
+      "title": "Largest allowed value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large",
+      "derivationTrace": "Requirement: the upper bound has ten digits with a single leading one",
+      "inputExample": "1000000000",
+      "description": "Only the leading digit is nonzero, so one component carries the whole value.",
+      "testCriteria": "The solver returns one component equal to the input.",
+      "patterns": [
+        "place-value"
+      ]
+    }
+  ]
+}

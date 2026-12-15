@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2959",
+  "number": "2959",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "All-pairs distances with subset enumeration",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Disconnected branch",
+    "Single branch",
+    "Subset removes detour",
+    "Largest network",
+    "Threshold"
+  ],
+  "cases": [
+    {
+      "id": "req-disconnected",
+      "title": "Branch with no road",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disconnected branch",
+      "derivationTrace": "Requirement: a branch without roads cannot reach the others, so any set containing it and another branch fails",
+      "inputExample": "{\"n\":3,\"maxDistance\":5,\"roads\":[[0,1,2]]}",
+      "description": "Branch 2 has no road, so it is unreachable in every subset that includes it.",
+      "testCriteria": "The solver must treat unreachable pairs as failing the distance rule.",
+      "patterns": [
+        "all-pairs-shortest-path",
+        "subset-enumeration"
+      ]
+    },
+    {
+      "id": "req-single-branch",
+      "title": "Only one branch exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single branch",
+      "derivationTrace": "Requirement: with one branch the subsets are the empty set and the single branch",
+      "inputExample": "{\"n\":1,\"maxDistance\":1,\"roads\":[]}",
+      "description": "The smallest network checks the empty subset and the single-node subset.",
+      "testCriteria": "The solver must count both subsets.",
+      "patterns": [
+        "subset-enumeration"
+      ]
+    },
+    {
+      "id": "str-subset-detour",
+      "title": "Closing a middle branch removes the detour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subset removes detour",
+      "derivationTrace": "Strategy: distances are recomputed only over roads between open branches inside each subset",
+      "inputExample": "{\"n\":3,\"maxDistance\":2,\"roads\":[[0,1,1],[1,2,1],[0,2,10]]}",
+      "description": "Full-network distance from 0 to 2 is 2 through branch 1, but a subset without branch 1 must use the long road or fail.",
+      "testCriteria": "The solver must not reuse full-network distances for a subset.",
+      "patterns": [
+        "subset-enumeration",
+        "induced-subgraph"
+      ]
+    },
+    {
+      "id": "req-largest-network",
+      "title": "Six branches in a chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest network",
+      "derivationTrace": "Requirement: the network may have up to six branches and fifteen roads, so bit-mask enumeration must cover all subsets",
+      "inputExample": "{\"n\":6,\"maxDistance\":4,\"roads\":[[0,1,4],[1,2,4],[2,3,4],[3,4,4],[4,5,4]]}",
+      "description": "A long chain makes many subsets fail the distance rule because removing a middle branch breaks the path.",
+      "testCriteria": "The solver must enumerate every subset of the six branches.",
+      "patterns": [
+        "subset-enumeration",
+        "bitmask"
+      ]
+    },
+    {
+      "id": "str-threshold",
+      "title": "Distance on the threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: a pair whose distance sits exactly at the limit is decided by the comparison the solver uses",
+      "inputExample": "{\"n\":2,\"maxDistance\":3,\"roads\":[[0,1,3]]}",
+      "description": "The only road has length exactly maxDistance, so the boundary comparison decides the answer.",
+      "testCriteria": "The solver must apply the same comparison it documents for the threshold.",
+      "patterns": [
+        "boundary-check",
+        "subset-enumeration"
+      ]
+    }
+  ]
+}

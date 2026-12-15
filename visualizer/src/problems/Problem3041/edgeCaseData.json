@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3041",
+  "number": "3041",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted scan with the best run length per value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Duplicate Values",
+    "Gap Of Two",
+    "Upper Edge",
+    "Unsorted Input"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: the minimum length, where one value has one run",
+      "inputExample": "{\"nums\":[1]}",
+      "description": "One value can stay or grow, giving a run of one.",
+      "testCriteria": "The solver must return the single run.",
+      "patterns": [
+        "sorted-run-dp",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-duplicates",
+      "title": "Duplicates fill two consecutive values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate Values",
+      "derivationTrace": "Strategy: a repeated value can stay and grow, so the two copies cover two values",
+      "inputExample": "{\"nums\":[1,1,2,2]}",
+      "description": "Each copy has a different option, so the run covers two consecutive values.",
+      "testCriteria": "The solver must use both copies in the run.",
+      "patterns": [
+        "sorted-run-dp",
+        "duplicate-handling"
+      ]
+    },
+    {
+      "id": "str-gap",
+      "title": "A gap of three between values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap Of Two",
+      "derivationTrace": "Strategy: a value can grow by one only, so values further apart cannot join the run",
+      "inputExample": "{\"nums\":[1,4]}",
+      "description": "The two values are too far apart to share a run.",
+      "testCriteria": "The solver must not link the values across the gap.",
+      "patterns": [
+        "sorted-run-dp",
+        "gap-check"
+      ]
+    },
+    {
+      "id": "str-upper",
+      "title": "Values at the upper bound",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Upper Edge",
+      "derivationTrace": "Strategy: growth by one may produce a value above the input range, and the run must still count",
+      "inputExample": "{\"nums\":[60,60,60]}",
+      "description": "Equal values at the top of the range can still form a run.",
+      "testCriteria": "The solver must count the run without clamping to the input range.",
+      "patterns": [
+        "sorted-run-dp",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "str-unsorted",
+      "title": "Unsorted input",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted Input",
+      "derivationTrace": "Strategy: the algorithm sorts first, so input order does not matter",
+      "inputExample": "{\"nums\":[5,1,2,3,3]}",
+      "description": "The same values as a sorted array, in a shuffled order.",
+      "testCriteria": "The solver must sort before the scan.",
+      "patterns": [
+        "sorted-run-dp",
+        "sorting"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3732",
+  "number": "3732",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try both bounds at each position",
+      "isMain": true
+    },
+    {
+      "id": "abs-pair",
+      "name": "One pass: the two largest absolute values"
+    },
+    {
+      "id": "sort-by-abs",
+      "name": "Sort by absolute value"
+    },
+    {
+      "id": "one-pass-extremes",
+      "name": "One pass: three largest and two smallest"
+    },
+    {
+      "id": "brute-triples",
+      "name": "Brute force every triple"
+    }
+  ],
+  "tags": [
+    "Negatives",
+    "Zero",
+    "Two negatives",
+    "Absolute size",
+    "Minimum length",
+    "One pass"
+  ],
+  "cases": [
+    {
+      "id": "req-all-negative",
+      "title": "All values negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: values can be negative, and a replacement can flip the sign of a product",
+      "inputExample": "{\"nums\":[-5,-4,-3]}",
+      "description": "With only negatives, the best replacement is a bound that gives a positive triple product.",
+      "testCriteria": "The solver must consider the sign change that the replacement allows.",
+      "patterns": [
+        "bound-substitution",
+        "sorted-extremes"
+      ]
+    },
+    {
+      "id": "req-zero-present",
+      "title": "Zeros among the values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero is allowed, so a product can be forced to zero",
+      "inputExample": "{\"nums\":[0,0,3]}",
+      "description": "Zeros can make a triple worthless, so the replacement has to avoid them.",
+      "testCriteria": "The result must not fall below what the replacement can achieve by avoiding zeros.",
+      "patterns": [
+        "bound-substitution"
+      ]
+    },
+    {
+      "id": "strat-two-negatives-ends",
+      "title": "Two smallest with the largest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two negatives",
+      "derivationTrace": "Strategy: two negatives multiply to a positive, so the two smallest values can pair with the largest",
+      "inputExample": "{\"nums\":[-100,-99,1,2,3]}",
+      "description": "The main approach compares the end triple with the top triple, and this input makes the end triple win.",
+      "testCriteria": "The solver must choose the end triple over the top three values.",
+      "patterns": [
+        "sorted-extremes",
+        "bound-substitution"
+      ]
+    },
+    {
+      "id": "strat-abs-pair",
+      "title": "Largest absolute sizes decide",
+      "origin": "strategy",
+      "approach": "abs-pair",
+      "tag": "Absolute size",
+      "derivationTrace": "Strategy: the replacement can take any sign, so only the two largest absolute sizes matter",
+      "inputExample": "{\"nums\":[-7,2,-9,4]}",
+      "description": "The one-pass alternative must match the main approach on mixed-sign input.",
+      "testCriteria": "The alternative must return the same answer as the main approach for this input.",
+      "patterns": [
+        "absolute-size",
+        "one-pass"
+      ]
+    },
+    {
+      "id": "strat-brute-baseline",
+      "title": "Brute force agrees at length three",
+      "origin": "strategy",
+      "approach": "brute-triples",
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: nums has at least three values, so the smallest case has exactly one triple",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "With length three, every candidate has the same single triple, which tests the baseline.",
+      "testCriteria": "The brute-force alternative must agree with the main approach.",
+      "patterns": [
+        "brute-force-baseline",
+        "boundary-small"
+      ]
+    },
+    {
+      "id": "strat-one-pass-mixed",
+      "title": "One pass over mixed values",
+      "origin": "strategy",
+      "approach": "one-pass-extremes",
+      "tag": "One pass",
+      "derivationTrace": "Strategy: keep the top three and bottom two values while scanning once",
+      "inputExample": "{\"nums\":[-8,-6,5,-1,4,9,2]}",
+      "description": "A single scan must keep the right extremes even when the largest and smallest values are not at the ends.",
+      "testCriteria": "The one-pass alternative must agree with the main approach.",
+      "patterns": [
+        "one-pass",
+        "sorted-extremes"
+      ]
+    }
+  ]
+}

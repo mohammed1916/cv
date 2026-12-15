@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2455",
+  "number": "2455",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sum the multiples of six and return the floored average",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No match",
+    "Single match",
+    "Floor"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "No qualifying value gives zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: when the set of qualifying values is empty, the answer is zero",
+      "inputExample": "{\"nums\":[1,3,5,7]}",
+      "description": "No value is both even and divisible by three, so the output is the default.",
+      "testCriteria": "The solver must return zero rather than dividing by a count of zero.",
+      "patterns": [
+        "empty-filter",
+        "default-result"
+      ]
+    },
+    {
+      "id": "req-floor-average",
+      "title": "Average is rounded down",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Floor",
+      "derivationTrace": "Requirement: the average is integer-floored",
+      "inputExample": "{\"nums\":[6,12,7,18]}",
+      "description": "The qualifying values are 6, 12 and 18; their average is not an integer in general, so the floor matters.",
+      "testCriteria": "The solver should floor the quotient.",
+      "patterns": [
+        "floor-division",
+        "filter-then-average"
+      ]
+    },
+    {
+      "id": "strat-single-match",
+      "title": "One qualifying value is its own average",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single match",
+      "derivationTrace": "Strategy: the running sum and count must work when only one value passes the filter",
+      "inputExample": "{\"nums\":[6,2,9]}",
+      "description": "Only one number qualifies; the average equals that number.",
+      "testCriteria": "The answer must equal 6.",
+      "patterns": [
+        "filter-then-average",
+        "running-sum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2508",
+  "number": "2508",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Odd node pairing with edge check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already Even",
+    "Star Leaves",
+    "Detour Helper",
+    "Too Many Odd"
+  ],
+  "cases": [
+    {
+      "id": "req-too-many-odd",
+      "title": "Six odd nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too Many Odd",
+      "derivationTrace": "Requirement: at most two new edges can change the parity of four odd nodes, so six odd nodes cannot be fixed",
+      "inputExample": "{\"n\":6,\"edges\":[[1,2],[3,4],[5,6]]}",
+      "description": "Six odd nodes need three pairs, which exceeds the two added edges allowed.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "odd-node-pairing",
+        "edge-budget"
+      ]
+    },
+    {
+      "id": "strat-star-leaves",
+      "title": "Four leaves of a star",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star Leaves",
+      "derivationTrace": "Strategy: the four odd leaves must be paired with non-neighbours, and the centre is even",
+      "inputExample": "{\"n\":5,\"edges\":[[1,2],[1,3],[1,4],[1,5]]}",
+      "description": "The centre has even degree, while the leaves are odd and mostly non-adjacent.",
+      "testCriteria": "The answer must be true using two added edges.",
+      "patterns": [
+        "odd-node-pairing",
+        "non-neighbour-pairs"
+      ]
+    },
+    {
+      "id": "strat-detour-helper",
+      "title": "Adjacent odd nodes need a helper",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Detour Helper",
+      "derivationTrace": "Strategy: when a pair cannot connect directly, the solver must check whether a helper node can complete the pairing",
+      "inputExample": "{\"n\":4,\"edges\":[[1,2],[2,3],[2,4]]}",
+      "description": "Node two touches every other node, so it can never be paired directly with a non-neighbour; the pairing must fail.",
+      "testCriteria": "The answer must be false, because no two non-repeated new edges cover all four odd nodes.",
+      "patterns": [
+        "odd-node-pairing",
+        "adjacency-check"
+      ]
+    },
+    {
+      "id": "req-already-even",
+      "title": "Degrees already even",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Even",
+      "derivationTrace": "Requirement: when every degree is even, no edges need to be added",
+      "inputExample": "{\"n\":3,\"edges\":[[1,2],[2,3],[3,1]]}",
+      "description": "A triangle already has even degrees everywhere.",
+      "testCriteria": "The answer must be true with no added edges.",
+      "patterns": [
+        "odd-node-pairing",
+        "no-change"
+      ]
+    }
+  ]
+}

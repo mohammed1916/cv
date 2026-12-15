@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3290",
+  "number": "3290",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix DP over the number of picks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Subsequence",
+    "Negative values",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-forced",
+      "title": "Exactly four entries in b forces every pick",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Subsequence",
+      "derivationTrace": "Length of b equals 4, so the only choice is the whole array",
+      "inputExample": "{\"a\":[1,-1,2,-2],\"b\":[-3,4,-5,6]}",
+      "description": "With no room to skip, the DP must still produce the single valid pairing in order.",
+      "testCriteria": "The solver uses all four elements of b in their original order.",
+      "patterns": [
+        "forced-choice",
+        "prefix-dp"
+      ]
+    },
+    {
+      "id": "strat-all-negative",
+      "title": "Every product is negative, so the least-bad pairing wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Mixed signs in a can be paired with negative b values so the DP must weigh which products hurt least",
+      "inputExample": "{\"a\":[-5,-5,-5,-5],\"b\":[-1,-2,-3,-4,-5,-6]}",
+      "description": "All products are negative when pick count is forced, so a greedy choice of the largest value is not enough.",
+      "testCriteria": "The result is the maximum over all valid index sets, which is the least negative total.",
+      "patterns": [
+        "prefix-dp",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "strat-zeros-extremes",
+      "title": "Zeros and the boundary values 100 and -100",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Zeros let the DP skip an index at no cost, while extremes test the widest products",
+      "inputExample": "{\"a\":[100,0,0,-100],\"b\":[0,0,100,0,-100,0,100,0]}",
+      "description": "Zero products let a tie between skipping and taking appear, and ±100 products test the largest magnitudes.",
+      "testCriteria": "Ties between candidate totals do not change the maximum, and the answer stays within the integer range.",
+      "patterns": [
+        "prefix-dp",
+        "tie-breaking"
+      ]
+    }
+  ]
+}

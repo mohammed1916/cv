@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1532",
+  "number": "1532",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort, then keep three",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window ranking",
+    "Ties",
+    "Sorting",
+    "Grouping"
+  ],
+  "cases": [
+    {
+      "id": "req-fewer-than-three",
+      "title": "A customer with two orders keeps both",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window ranking",
+      "derivationTrace": "Requirement: keep up to three orders per customer",
+      "inputExample": "{\"Customers\":[{\"customer_id\":1,\"name\":\"Ada\"}],\"Orders\":[{\"order_id\":10,\"customer_id\":1,\"order_date\":\"2021-01-05\",\"cost\":40},{\"order_id\":11,\"customer_id\":1,\"order_date\":\"2021-02-05\",\"cost\":25}]}",
+      "description": "The limit is three per customer, so a customer with fewer orders keeps all of them.",
+      "testCriteria": "Both rows should appear, newest first.",
+      "patterns": [
+        "window-rank-per-group"
+      ]
+    },
+    {
+      "id": "req-no-orders",
+      "title": "A customer without orders is absent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Grouping",
+      "derivationTrace": "Requirement: the output lists orders",
+      "inputExample": "{\"Customers\":[{\"customer_id\":1,\"name\":\"Ada\"},{\"customer_id\":2,\"name\":\"Ben\"}],\"Orders\":[{\"order_id\":10,\"customer_id\":1,\"order_date\":\"2021-01-05\",\"cost\":40}]}",
+      "description": "The result comes from Orders, so a customer with no order rows should not appear.",
+      "testCriteria": "Only Ada should appear in the result.",
+      "patterns": [
+        "join-filter"
+      ]
+    },
+    {
+      "id": "strat-date-tie",
+      "title": "Same date breaks by the larger order id",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: sort by date and then by id",
+      "inputExample": "{\"Customers\":[{\"customer_id\":3,\"name\":\"Cy\"}],\"Orders\":[{\"order_id\":21,\"customer_id\":3,\"order_date\":\"2022-03-01\",\"cost\":10},{\"order_id\":30,\"customer_id\":3,\"order_date\":\"2022-03-01\",\"cost\":12}]}",
+      "description": "Two orders on the same date need the second sort key, the larger order id, to choose the newer one.",
+      "testCriteria": "The visual should place order 30 ahead of order 21.",
+      "patterns": [
+        "tie-break-sort",
+        "window-rank-per-group"
+      ]
+    },
+    {
+      "id": "strat-keep-newest-three",
+      "title": "Four orders keep only the newest three",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window ranking",
+      "derivationTrace": "Strategy: rank within each customer and keep rank three or less",
+      "inputExample": "{\"Customers\":[{\"customer_id\":4,\"name\":\"Dee\"}],\"Orders\":[{\"order_id\":1,\"customer_id\":4,\"order_date\":\"2020-01-01\",\"cost\":5},{\"order_id\":2,\"customer_id\":4,\"order_date\":\"2020-02-01\",\"cost\":6},{\"order_id\":3,\"customer_id\":4,\"order_date\":\"2020-03-01\",\"cost\":7},{\"order_id\":4,\"customer_id\":4,\"order_date\":\"2020-04-01\",\"cost\":8}]}",
+      "description": "After sorting newest first, the fourth row falls outside the window and is dropped.",
+      "testCriteria": "The oldest order should be the one missing from the output.",
+      "patterns": [
+        "window-rank-per-group",
+        "top-k-per-group"
+      ]
+    },
+    {
+      "id": "strat-name-sort",
+      "title": "Output is sorted by name, then date",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorting",
+      "derivationTrace": "Strategy: the output has its own sort key",
+      "inputExample": "{\"Customers\":[{\"customer_id\":5,\"name\":\"Zed\"},{\"customer_id\":6,\"name\":\"Amy\"}],\"Orders\":[{\"order_id\":7,\"customer_id\":5,\"order_date\":\"2021-06-01\",\"cost\":9},{\"order_id\":8,\"customer_id\":6,\"order_date\":\"2021-07-01\",\"cost\":4}]}",
+      "description": "The final ordering uses the customer name, not the id, so the row for Amy comes first.",
+      "testCriteria": "The visual should show Amy above Zed even though Zed has the lower id row in the input list.",
+      "patterns": [
+        "final-sort-key"
+      ]
+    }
+  ]
+}

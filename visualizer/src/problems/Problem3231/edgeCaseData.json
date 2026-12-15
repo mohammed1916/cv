@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3231",
+  "number": "3231",
+  "approaches": [
+    { "id": "main", "name": "Patience piles by largest top below", "isMain": true }
+  ],
+  "tags": ["Strictly Increasing", "Duplicates", "Descending", "Single Value"],
+  "cases": [
+    {
+      "id": "strat-descending",
+      "title": "A strictly falling list needs one pile per value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Descending",
+      "derivationTrace": "Strategy: no pile has a top below a smaller later value, so each new value opens a pile",
+      "inputExample": "[9,7,4,2]",
+      "description": "Every value is smaller than all earlier values, so none can extend an existing pile.",
+      "testCriteria": "The pile count must equal the number of values.",
+      "patterns": ["patience-piles", "greedy-choice"]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Equal values cannot share a pile",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the removed subsequences are strictly increasing, so a value equal to a pile top must not join it",
+      "inputExample": "[5,5,5,6]",
+      "description": "Three equal values each need their own pile, and the final larger value can join only one of them.",
+      "testCriteria": "The solver must use strict comparison and report the pile count that treats equal values as separate.",
+      "patterns": ["patience-piles", "strict-comparison"]
+    },
+    {
+      "id": "strat-largest-top",
+      "title": "Choosing the largest top keeps future options open",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strictly Increasing",
+      "derivationTrace": "Strategy: attaching a value to the largest eligible top leaves smaller tops available for later values",
+      "inputExample": "[2,6,3,7,4]",
+      "description": "The value 6 replaces the pile topped by 2 instead of opening a new pile, so the later value 3 cannot sit under 6 and must start its own pile.",
+      "testCriteria": "The pile tops must stay as large as the rule allows, and the final count must follow from them.",
+      "patterns": ["patience-piles", "greedy-choice", "binary-search-tops"]
+    },
+    {
+      "id": "req-single",
+      "title": "One value forms one pile",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: the list can hold a single value between 0 and 99",
+      "inputExample": "[0]",
+      "description": "The smallest input contains one value, including zero, which is a valid value.",
+      "testCriteria": "The answer must be one, and zero must not be treated as a missing value.",
+      "patterns": ["patience-piles", "bound-check"]
+    }
+  ]
+}

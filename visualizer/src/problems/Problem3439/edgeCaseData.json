@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3439",
+  "number": "3439",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window over gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero moves",
+    "Move everything",
+    "Gap merge",
+    "Single meeting"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "No meetings moved",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero moves",
+      "derivationTrace": "Requirement: k can be zero, so the answer is the largest existing free gap",
+      "inputExample": "{\"eventTime\":10,\"startTime\":[1,4],\"endTime\":[3,8],\"k\":0}",
+      "description": "With no moves allowed, the result is the largest current gap between meetings or the ends of the event.",
+      "testCriteria": "The visual must show the gaps and pick the largest without any merge.",
+      "patterns": [
+        "free-gaps",
+        "zero-budget"
+      ]
+    },
+    {
+      "id": "req-all",
+      "title": "Every meeting may move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Move everything",
+      "derivationTrace": "Requirement: when k equals the number of meetings, the whole schedule can be reshaped",
+      "inputExample": "{\"eventTime\":12,\"startTime\":[2,6],\"endTime\":[4,9],\"k\":2}",
+      "description": "All meetings may move, so the window covers every gap.",
+      "testCriteria": "The visual must show a window spanning all gaps.",
+      "patterns": [
+        "free-gaps",
+        "window-cover"
+      ]
+    },
+    {
+      "id": "strat-merge",
+      "title": "Window merges neighbouring gaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap merge",
+      "derivationTrace": "Strategy: moving a run of meetings joins the gaps on both sides into one block, so sum k + 1 neighbouring gaps",
+      "inputExample": "{\"eventTime\":20,\"startTime\":[1,5,11,17],\"endTime\":[3,8,13,19],\"k\":2}",
+      "description": "Each window of moved meetings merges the gap before and after them with the gaps inside. The visual must show that merged total.",
+      "testCriteria": "The visual must show the gap windows being summed and the best total tracked.",
+      "patterns": [
+        "sliding-window",
+        "free-gaps"
+      ]
+    },
+    {
+      "id": "strat-single",
+      "title": "One meeting joins two gaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single meeting",
+      "derivationTrace": "Strategy: moving one meeting merges the gap before it and the gap after it",
+      "inputExample": "{\"eventTime\":5,\"startTime\":[2],\"endTime\":[3],\"k\":1}",
+      "description": "A single meeting is moved and the two gaps around it become one. The visual must show the merge.",
+      "testCriteria": "The visual must show the two gaps combining into one block.",
+      "patterns": [
+        "sliding-window",
+        "free-gaps"
+      ]
+    }
+  ]
+}

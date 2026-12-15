@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem249",
+  "number": "249",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Gap signature hash map",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Letter",
+    "Wraparound",
+    "Duplicates",
+    "Hash Table"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single letters share one key",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: words may have length one, which gives no gaps at all",
+      "inputExample": "[\"q\",\"m\",\"a\"]",
+      "description": "A one-letter word has no consecutive pairs, so its gap list is empty. Every such word should land in the same group.",
+      "testCriteria": "All single-letter words appear together in one group and the empty signature is handled as its own key.",
+      "patterns": [
+        "empty-signature",
+        "hash-signature-key"
+      ]
+    },
+    {
+      "id": "req-wrap",
+      "title": "The alphabet wraps around",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wraparound",
+      "derivationTrace": "Requirement: a shift moves letters cyclically, so z followed by a is still a gap of one",
+      "inputExample": "[\"xy\",\"za\",\"ab\"]",
+      "description": "The pair z to a must be measured with the modulo rule. Without it, the gap would be negative and the word would miss its group.",
+      "testCriteria": "The three words share one signature with gap 1 and appear in a single group.",
+      "patterns": [
+        "modulo-wraparound",
+        "hash-signature-key"
+      ]
+    },
+    {
+      "id": "strat-dupes",
+      "title": "Repeated words stay in one group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the map key depends only on the signature, so a repeated word must join the group it already created",
+      "inputExample": "[\"ace\",\"bdf\",\"ace\"]",
+      "description": "Two identical words have identical gaps. The solver should keep both copies inside the same group rather than starting a second one.",
+      "testCriteria": "Both copies of the repeated word and the shifted word appear in the same group, in input order.",
+      "patterns": [
+        "hash-signature-key",
+        "group-by-key"
+      ]
+    }
+  ]
+}

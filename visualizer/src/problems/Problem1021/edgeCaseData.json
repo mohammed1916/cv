@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1021",
+  "number": "1021",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth counter skips outer layer",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Pair",
+    "Adjacent Blocks",
+    "Nested Pairs"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single pair removed completely",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Pair",
+      "derivationTrace": "Requirement: the shortest primitive block is one opener and one closer, both outer",
+      "inputExample": "{\"s\":\"()\"}",
+      "description": "The only pair is outer, so the answer is empty.",
+      "testCriteria": "The answer must be an empty string.",
+      "patterns": [
+        "depth-counter",
+        "outer-layer"
+      ]
+    },
+    {
+      "id": "req-adjacent",
+      "title": "Adjacent blocks each lose their outer pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent Blocks",
+      "derivationTrace": "Requirement: each primitive block at depth zero is separate, so each one drops its own outer pair",
+      "inputExample": "{\"s\":\"(()())(())\"}",
+      "description": "Two primitive blocks sit side by side; each drops its outer parentheses and keeps its inner ones.",
+      "testCriteria": "The visual must show depth returning to zero between the two blocks.",
+      "patterns": [
+        "depth-counter",
+        "primitive-blocks"
+      ]
+    },
+    {
+      "id": "str-nested",
+      "title": "Deep nesting keeps inner layers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested Pairs",
+      "derivationTrace": "Strategy: only the opener at depth zero and the closer that returns to depth zero are skipped",
+      "inputExample": "{\"s\":\"((()))\"}",
+      "description": "Only the outermost pair is removed, so the two inner layers remain in order.",
+      "testCriteria": "The visual must show depth rising to three and falling back, with only the first and last characters removed.",
+      "patterns": [
+        "depth-counter",
+        "nested-depth"
+      ]
+    }
+  ]
+}

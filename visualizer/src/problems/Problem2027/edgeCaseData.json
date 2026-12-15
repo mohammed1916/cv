@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2027",
+  "number": "2027",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy jump after each X",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "Greedy Jump",
+    "No Change"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Single cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: the string can be one character long",
+      "inputExample": "{\"s\":\"X\"}",
+      "description": "One cell that is X needs one conversion.",
+      "testCriteria": "The result must count the single X.",
+      "patterns": [
+        "greedy-jump",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Only O letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Change",
+      "derivationTrace": "Requirement: the string can contain no X at all",
+      "inputExample": "{\"s\":\"OOOO\"}",
+      "description": "Nothing needs converting.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "greedy-jump",
+        "no-op"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Alternating pattern",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy Jump",
+      "derivationTrace": "Strategy: after converting one window, the scan jumps past it and checks the next X",
+      "inputExample": "{\"s\":\"OXOXOX\"}",
+      "description": "The X letters are spaced apart, so the scan has to jump each time it finds one.",
+      "testCriteria": "Each X must start a new window, and the window must skip the characters it covered.",
+      "patterns": [
+        "greedy-jump",
+        "window-skip"
+      ]
+    }
+  ]
+}

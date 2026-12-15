@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1222",
+  "number": "1222",
+  "approaches": [
+    { "id": "main", "name": "Eight-direction ray scan from the king", "isMain": true }
+  ],
+  "tags": ["No queens", "Blocking", "Off-line queen", "Adjacent"],
+  "cases": [
+    {
+      "id": "req-no-queens",
+      "title": "An empty board list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No queens",
+      "derivationTrace": "Requirement: the queen list can be empty",
+      "inputExample": "{\"queens\":[],\"king\":[0,0]}",
+      "description": "There is nothing to attack the king, so the output is empty.",
+      "testCriteria": "The result must be an empty list.",
+      "patterns": ["ray-scan", "empty-input"]
+    },
+    {
+      "id": "strat-blocked-second-queen",
+      "title": "A farther queen on the same ray is blocked",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocking",
+      "derivationTrace": "Strategy: each ray stops at the first queen it meets, so later queens on that ray are never reported",
+      "inputExample": "{\"queens\":[[0,1],[0,2]],\"king\":[0,0]}",
+      "description": "Both queens lie on the same row, but the nearer one blocks the farther one.",
+      "testCriteria": "The result must contain [0,1] and must not contain [0,2].",
+      "patterns": ["ray-scan", "first-hit-only"]
+    },
+    {
+      "id": "strat-off-line-queen",
+      "title": "A queen off every line does not attack",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Off-line queen",
+      "derivationTrace": "Strategy: a queen counts only when it sits on one of the eight rays from the king",
+      "inputExample": "{\"queens\":[[0,1],[5,2]],\"king\":[3,3]}",
+      "description": "Neither queen shares a row, column or diagonal with the king, so neither is reported.",
+      "testCriteria": "The result must be an empty list.",
+      "patterns": ["ray-scan", "line-check"]
+    },
+    {
+      "id": "strat-adjacent-queen",
+      "title": "A queen directly beside the king",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent",
+      "derivationTrace": "Strategy: the first step of a ray can already hit a queen, so the scan must check distance one",
+      "inputExample": "{\"queens\":[[3,4]],\"king\":[3,3]}",
+      "description": "The queen is one square to the right of the king and must be found on the first step.",
+      "testCriteria": "The result must be [[3,4]].",
+      "patterns": ["ray-scan", "first-step-hit"]
+    }
+  ]
+}

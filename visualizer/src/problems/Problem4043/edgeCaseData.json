@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4043",
+  "number": "4043",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rotation scan with adjacent-pair count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pairs",
+    "Uniform",
+    "Rotation",
+    "Empty K"
+  ],
+  "cases": [
+    {
+      "id": "req-k-zero",
+      "title": "No equal neighbours wanted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pairs",
+      "derivationTrace": "Requirement: k can be zero, meaning no equal adjacent pairs",
+      "inputExample": "{\"s\":\"ab\",\"k\":0}",
+      "description": "With two different letters, every rotation has zero equal neighbours.",
+      "testCriteria": "Shows k equal to zero handled as a valid target.",
+      "patterns": [
+        "rotation-scan",
+        "adjacent-pair-count"
+      ]
+    },
+    {
+      "id": "req-uniform",
+      "title": "All letters equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform",
+      "derivationTrace": "Requirement: the string may repeat one letter",
+      "inputExample": "{\"s\":\"aaaa\",\"k\":3}",
+      "description": "Every neighbour pair matches, so the counts depend on where the cut lands.",
+      "testCriteria": "Rotation counts reflect the cut position in a uniform string.",
+      "patterns": [
+        "rotation-scan",
+        "adjacent-pair-count"
+      ]
+    },
+    {
+      "id": "req-max-k",
+      "title": "k at its largest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty K",
+      "derivationTrace": "Requirement: k is at most the length minus one",
+      "inputExample": "{\"s\":\"abcabc\",\"k\":5}",
+      "description": "The largest k is the number of adjacent pairs in the linear string, so the boundary is reachable only by a specific rotation.",
+      "testCriteria": "Solver handles k equal to length minus one.",
+      "patterns": [
+        "rotation-scan",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-wrap-cut",
+      "title": "Cut joins the wrap-around pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rotation",
+      "derivationTrace": "Strategy: each rotation is read as a linear string, so the old wrap-around pair is not counted",
+      "inputExample": "{\"s\":\"aabbaa\",\"k\":2}",
+      "description": "Rotating moves the old join point, so pairs that were adjacent in the cycle may become separated.",
+      "testCriteria": "Each rotation is shown as a linear string and pairs are counted only inside it.",
+      "patterns": [
+        "rotation-scan",
+        "adjacent-pair-count"
+      ]
+    }
+  ]
+}

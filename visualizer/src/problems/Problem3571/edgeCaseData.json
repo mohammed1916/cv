@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3571",
+  "number": "3571",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shortest string containing both words",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Containment",
+    "Overlap",
+    "Tie-break",
+    "Equal words"
+  ],
+  "cases": [
+    {
+      "id": "req-containment",
+      "title": "One word inside the other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Containment",
+      "derivationTrace": "Requirement: a word that is already a substring of the other needs no extra letters",
+      "inputExample": "{\"first\":\"abc\",\"second\":\"b\"}",
+      "description": "The shorter word sits in the middle of the longer one, so the answer is the longer word alone.",
+      "testCriteria": "The solver should return the containing word without adding letters.",
+      "patterns": [
+        "containment",
+        "overlap-search"
+      ]
+    },
+    {
+      "id": "strategy-suffix-prefix",
+      "title": "Shared end and start letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: the largest suffix of the first word that equals a prefix of the second decides the merge",
+      "inputExample": "{\"first\":\"abc\",\"second\":\"cde\"}",
+      "description": "A single shared letter links the end of one word to the start of the other.",
+      "testCriteria": "The solver should merge on the one-letter overlap rather than writing both words in full.",
+      "patterns": [
+        "overlap-search",
+        "suffix-prefix"
+      ]
+    },
+    {
+      "id": "req-identical",
+      "title": "Identical words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal words",
+      "derivationTrace": "Requirement: when the words are equal, one copy already contains both",
+      "inputExample": "{\"first\":\"aa\",\"second\":\"aa\"}",
+      "description": "Two identical words that repeat a single letter, which tests overlap larger than either word.",
+      "testCriteria": "The answer should not double the word; the overlap should be the full word length.",
+      "patterns": [
+        "containment",
+        "overlap-search"
+      ]
+    },
+    {
+      "id": "strategy-tie-order",
+      "title": "Equal-length chains in both orders",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie-break",
+      "derivationTrace": "Strategy: when two orders give the same length, the alphabetical order is the tie-break",
+      "inputExample": "{\"first\":\"ab\",\"second\":\"ba\"}",
+      "description": "Both chaining directions produce strings of the same length, so the ordering rule decides the result.",
+      "testCriteria": "The solver should pick the alphabetically smaller chain among equal-length options.",
+      "patterns": [
+        "tie-break-order",
+        "overlap-search"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3281",
+  "number": "3281",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the gap with greedy placement",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Width",
+    "Duplicate Starts",
+    "Tight Ranges",
+    "Wide Ranges"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-width",
+      "title": "Ranges with no width",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Width",
+      "derivationTrace": "Requirement: d can be 0, so each number is fixed at its start",
+      "inputExample": "{\"start\":[4,9],\"d\":0}",
+      "description": "With no room, the only score is set by the starts themselves.",
+      "testCriteria": "The visual must show each number pinned to its start.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-placement"
+      ]
+    },
+    {
+      "id": "req-duplicate-starts",
+      "title": "Several ranges start together",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate Starts",
+      "derivationTrace": "Requirement: equal starts force the numbers apart by the gap",
+      "inputExample": "{\"start\":[5,5,5],\"d\":4}",
+      "description": "Identical starts show the gap being built up step by step.",
+      "testCriteria": "The visual must show each number placed later than the last by the gap.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-placement"
+      ]
+    },
+    {
+      "id": "strat-tight",
+      "title": "Tight ranges leave little room",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tight Ranges",
+      "derivationTrace": "Strategy: a small d makes the greedy placement hit the end of a range",
+      "inputExample": "{\"start\":[1,3,20],\"d\":2}",
+      "description": "Tight ranges make the placement fail early in the probe.",
+      "testCriteria": "The visual must show a failed probe when a number has no room.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-placement"
+      ]
+    },
+    {
+      "id": "strat-wide",
+      "title": "Wide ranges allow a large gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wide Ranges",
+      "derivationTrace": "Strategy: a large d widens the search interval, so the binary search has many steps",
+      "inputExample": "{\"start\":[0,30],\"d\":10}",
+      "description": "Wide ranges test the upper end of the binary search.",
+      "testCriteria": "The visual must show the search interval narrowing over many probes.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    }
+  ]
+}

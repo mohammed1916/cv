@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1350",
+  "number": "1350",
+  "approaches": [
+    { "id": "set-lookup", "name": "Set lookup", "isMain": true },
+    { "id": "left-join-null-check", "name": "Left join with null check", "isMain": false }
+  ],
+  "tags": ["NULL reference", "Lookup", "Ordering"],
+  "cases": [
+    {
+      "id": "req-null-reference",
+      "title": "A missing department id is not a broken reference",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "NULL reference",
+      "derivationTrace": "Requirement: department_id may be NULL, and a NULL is not a value that can be missing from departments",
+      "inputExample": "{\"departments\":[{\"id\":1,\"name\":\"Math\"}],\"students\":[{\"id\":1,\"name\":\"Ada\",\"department_id\":null},{\"id\":2,\"name\":\"Ben\",\"department_id\":1},{\"id\":3,\"name\":\"Cy\",\"department_id\":4}]}",
+      "description": "One student has no department, one has a valid department, and one points at an id that does not exist.",
+      "testCriteria": "Only the student with department_id 4 must be reported.",
+      "patterns": ["anti-join", "null-handling"]
+    },
+    {
+      "id": "str-set-lookup",
+      "title": "Several students point at the same missing id",
+      "origin": "strategy",
+      "approach": "set-lookup",
+      "tag": "Lookup",
+      "derivationTrace": "Strategy: store the valid department ids once, then check each student against that set",
+      "inputExample": "{\"departments\":[{\"id\":5,\"name\":\"Art\"}],\"students\":[{\"id\":9,\"name\":\"Dee\",\"department_id\":5},{\"id\":7,\"name\":\"Finn\",\"department_id\":6},{\"id\":4,\"name\":\"Eve\",\"department_id\":6}]}",
+      "description": "Two students share an invalid id, so the lookup must flag both while keeping the valid student out.",
+      "testCriteria": "The result must list students 4 and 7 in id order.",
+      "patterns": ["anti-join", "set-lookup"]
+    },
+    {
+      "id": "str-left-join-null",
+      "title": "A NULL from the join must not be read as a missing department",
+      "origin": "strategy",
+      "approach": "left-join-null-check",
+      "tag": "NULL reference",
+      "derivationTrace": "Strategy: a left join gives NULL for both a NULL reference and a failed match, so the NULL department_id must be excluded before testing the joined side",
+      "inputExample": "{\"departments\":[{\"id\":2,\"name\":\"Biology\"}],\"students\":[{\"id\":1,\"name\":\"Gus\",\"department_id\":null},{\"id\":2,\"name\":\"Hana\",\"department_id\":2}]}",
+      "description": "The first student has NULL in the reference column, which a naive left join would also turn into a missing match.",
+      "testCriteria": "The result must be empty, because the NULL reference is skipped and the other student is valid.",
+      "patterns": ["left-join", "null-handling"]
+    }
+  ]
+}

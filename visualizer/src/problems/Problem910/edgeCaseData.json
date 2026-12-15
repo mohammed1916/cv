@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem910",
+  "number": "910",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and split",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Zero shift",
+    "Split",
+    "Large shift"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value keeps a range of zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: with one value the range is empty whatever k is, so the answer is zero",
+      "inputExample": "{\"nums\":[7],\"k\":3}",
+      "description": "A single number. Adding k or subtracting k to the only value leaves the spread at zero.",
+      "testCriteria": "The output must be 0. The sorted scan must not index past the single value.",
+      "patterns": [
+        "sorted-split",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "req-zero-k",
+      "title": "A zero shift keeps the original spread",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero shift",
+      "derivationTrace": "Requirement: k can be zero, so the answer must equal max minus min of the original values",
+      "inputExample": "{\"nums\":[4,1,9],\"k\":0}",
+      "description": "Unsorted values with k equal to zero. The shift changes nothing, so the spread is the original range.",
+      "testCriteria": "The output must equal the original maximum minus minimum, not the value of an unsorted endpoint.",
+      "patterns": [
+        "sorted-split",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-split",
+      "title": "The best split is not at an end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split",
+      "derivationTrace": "Strategy: after sorting, the optimal choice raises a prefix and lowers a suffix, so the scan must try interior split points",
+      "inputExample": "{\"nums\":[1,3,6],\"k\":3}",
+      "description": "Sorted values where raising the smallest values and lowering the largest gives a narrower range than either all-plus or all-minus shifts.",
+      "testCriteria": "The solver must consider every split point from the sorted array and return the minimum range among them.",
+      "patterns": [
+        "sorted-split",
+        "prefix-suffix-shift"
+      ]
+    },
+    {
+      "id": "req-large-k",
+      "title": "A large shift still needs the split scan",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large shift",
+      "derivationTrace": "Requirement: when k exceeds the spread, the best answer can still come from a split, so the scan must not stop early",
+      "inputExample": "{\"nums\":[2,4,8,9],\"k\":10}",
+      "description": "A small spread with a large k. Every value can be moved in either direction, and the scan must compare all splits.",
+      "testCriteria": "The answer must be the minimum over all split points, and it must be non-negative.",
+      "patterns": [
+        "sorted-split",
+        "prefix-suffix-shift"
+      ]
+    }
+  ]
+}

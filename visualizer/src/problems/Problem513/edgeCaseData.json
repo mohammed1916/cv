@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem513",
+  "number": "513",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Level-order BFS keeping the first node per level",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Missing children",
+    "Bottom level"
+  ],
+  "cases": [
+    {
+      "id": "req-root-only",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the tree may consist only of the root, so the bottom level is level 0",
+      "inputExample": "[5]",
+      "description": "With one node, the root is the bottom-left value. The loop must run once and stop with an empty queue.",
+      "testCriteria": "The solver returns the root value and its trace shows one level.",
+      "patterns": [
+        "bfs-level-first"
+      ]
+    },
+    {
+      "id": "strat-null-gap",
+      "title": "Missing left child on the top level",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing children",
+      "derivationTrace": "Strategy: a null slot marks a missing child, so the first node of a deeper level may come from the right side",
+      "inputExample": "[1,null,2,3]",
+      "description": "The root has no left child. The deepest-left node is reached through the right subtree, so the solver must not assume a left child exists.",
+      "testCriteria": "The solver returns the value of the only node on the bottom level, which is on the right side of the root.",
+      "patterns": [
+        "bfs-level-first",
+        "null-slots"
+      ]
+    },
+    {
+      "id": "strat-bottom-first",
+      "title": "Bottom level starts left of a shallower leaf",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bottom level",
+      "derivationTrace": "Strategy: a leaf on an earlier level must not replace the leftmost node of a deeper level",
+      "inputExample": "[1,2,3,4,null,null,5]",
+      "description": "Node 3 has only a right child, so the bottom level holds 4 on the left and 5 further right. The solver must keep the leftmost node of the deepest level, not the rightmost one.",
+      "testCriteria": "The solver returns the leftmost value of the bottom level, not the value on the rightmost leaf.",
+      "patterns": [
+        "bfs-level-first"
+      ]
+    }
+  ]
+}

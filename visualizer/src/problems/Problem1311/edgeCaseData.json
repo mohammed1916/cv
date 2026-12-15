@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1311",
+  "number": "1311",
+  "approaches": [
+    { "id": "main", "name": "Breadth-first distance, then count videos", "isMain": true }
+  ],
+  "tags": ["Exact level", "Self excluded", "Ties"],
+  "cases": [
+    {
+      "id": "req-exact-level",
+      "title": "Only the requested distance counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact level",
+      "derivationTrace": "Requirement: videos come only from people exactly level friendships away, not closer or farther",
+      "inputExample": "{\"watchedVideos\":[[\"ruby\"],[\"zeta\",\"ruby\"],[\"mint\"]],\"friends\":[[1],[0,2],[1]],\"id\":0,\"level\":2}",
+      "description": "A chain of three people makes the far end the only source of videos, while the middle person's videos must be left out.",
+      "testCriteria": "Only the video of the person two steps away is returned, and the middle person's videos are not.",
+      "patterns": ["bfs-level", "exact-distance-filter"]
+    },
+    {
+      "id": "req-no-self-loop",
+      "title": "A triangle of friends does not count the start person",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self excluded",
+      "derivationTrace": "Requirement: level is at least 1, so the start person (distance 0) never contributes",
+      "inputExample": "{\"watchedVideos\":[[\"axe\"],[\"ruby\"],[\"ruby\",\"mint\"]],\"friends\":[[1,2],[0,2],[0,1]],\"id\":0,\"level\":1}",
+      "description": "Everyone is a direct friend of everyone else, so visited nodes must not be counted twice and the start person's own video must be excluded.",
+      "testCriteria": "The result counts the two direct friends' videos once each, and the start person's video axe is absent.",
+      "patterns": ["bfs-level", "visited-set"]
+    },
+    {
+      "id": "req-tie-by-name",
+      "title": "Equal counts sort by name",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: the output is sorted by count and then by name, so equal counts need a stable name order",
+      "inputExample": "{\"watchedVideos\":[[],[\"oak\",\"elm\"],[\"elm\",\"oak\"]],\"friends\":[[1,2],[0],[0]],\"id\":0,\"level\":1}",
+      "description": "Two videos each watched by the same number of friends show whether the tie-break by name is applied.",
+      "testCriteria": "elm and oak both have count 2 and are returned in alphabetical order.",
+      "patterns": ["count-then-name-sort"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1218",
+  "number": "1218",
+  "approaches": [
+    { "id": "main", "name": "Hash map of best chain ending at each value", "isMain": true }
+  ],
+  "tags": ["Zero difference", "Negative difference", "Gaps", "Single value"],
+  "cases": [
+    {
+      "id": "req-zero-difference",
+      "title": "Zero difference counts repeated values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero difference",
+      "derivationTrace": "Requirement: difference can be 0, so the predecessor of x is x itself",
+      "inputExample": "{\"arr\":[1,1,1,2],\"difference\":0}",
+      "description": "The three 1s form one chain. The predecessor lookup points back at the same value.",
+      "testCriteria": "The longest chain must be 3, and the map must update the same key it reads.",
+      "patterns": ["hash-map-dp", "zero-step"]
+    },
+    {
+      "id": "req-negative-difference",
+      "title": "A negative step walks downward",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative difference",
+      "derivationTrace": "Requirement: difference can be negative, so the predecessor is x minus a negative number",
+      "inputExample": "{\"arr\":[9,6,3,0,7],\"difference\":-3}",
+      "description": "The chain 9, 6, 3, 0 descends by 3 and must be found in array order.",
+      "testCriteria": "The longest chain must be 4.",
+      "patterns": ["hash-map-dp", "predecessor-lookup"]
+    },
+    {
+      "id": "strat-skipped-elements",
+      "title": "A chain may skip values in the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gaps",
+      "derivationTrace": "Strategy: the subsequence keeps order but not adjacency, so the map must hold the best length rather than the last index",
+      "inputExample": "{\"arr\":[1,3,2,4,9],\"difference\":1}",
+      "description": "The values 1 and 2 are not adjacent in the array, and 3 and 4 are also split. The chain must still be recognised.",
+      "testCriteria": "The solver must return the longest chain of consecutive differences equal to 1 in array order, with skipped elements allowed.",
+      "patterns": ["hash-map-dp", "subsequence-gap"]
+    },
+    {
+      "id": "req-single-value",
+      "title": "A single value is a chain of length one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: arr can hold one value, and that value alone forms a chain",
+      "inputExample": "{\"arr\":[7],\"difference\":3}",
+      "description": "No predecessor is present, so the answer is the single element.",
+      "testCriteria": "The result must be 1.",
+      "patterns": ["hash-map-dp"]
+    }
+  ]
+}

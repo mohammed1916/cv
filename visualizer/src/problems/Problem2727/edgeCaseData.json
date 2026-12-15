@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2727",
+  "number": "2727",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Own key count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Null Value",
+    "Empty Array",
+    "Nested Empty"
+  ],
+  "cases": [
+    {
+      "id": "req-null-key",
+      "title": "A key whose value is null still counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null Value",
+      "derivationTrace": "Requirement: the emptiness test is about keys, not about values",
+      "inputExample": "{\"a\":null}",
+      "description": "The key exists, so the object is not empty.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "key-count",
+        "null-is-a-key"
+      ]
+    },
+    {
+      "id": "req-empty-array",
+      "title": "Empty array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Array",
+      "derivationTrace": "Requirement: an empty array has no elements",
+      "inputExample": "[]",
+      "description": "Zero elements means empty.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "length-check"
+      ]
+    },
+    {
+      "id": "str-nested",
+      "title": "Nested empty array is still an element",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested Empty",
+      "derivationTrace": "Strategy: the check counts the top-level elements only, so a nested empty array is one element",
+      "inputExample": "[[]]",
+      "description": "The outer array has one element even though the element is empty.",
+      "testCriteria": "The trace must show the count is one and the answer false.",
+      "patterns": [
+        "length-check",
+        "top-level-only"
+      ]
+    }
+  ]
+}

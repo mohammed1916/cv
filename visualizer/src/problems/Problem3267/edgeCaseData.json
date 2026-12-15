@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3267",
+  "number": "3267",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-swap reachable forms per number",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No shared digits",
+    "Two swaps",
+    "One swap",
+    "Out of reach",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No shared digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No shared digits",
+      "derivationTrace": "Requirement: numbers with no digits in common cannot be made equal",
+      "inputExample": "{\"nums\":[1234,5678]}",
+      "description": "Without shared digits no swap helps, so the pair is rejected.",
+      "testCriteria": "The trace should show the pair rejected with no swap candidates.",
+      "patterns": [
+        "pair-enumeration",
+        "two-swap-reach"
+      ]
+    },
+    {
+      "id": "str-two",
+      "title": "Two swaps are needed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two swaps",
+      "derivationTrace": "Strategy: 1234 needs two swaps to become 3412, so only the two-swap search finds this pair",
+      "inputExample": "{\"nums\":[1234,3412]}",
+      "description": "Part II allows two swaps, so the second swap is the one that matters.",
+      "testCriteria": "The trace should show both swaps applied to one number.",
+      "patterns": [
+        "pair-enumeration",
+        "two-swap-reach"
+      ]
+    },
+    {
+      "id": "str-one",
+      "title": "One swap is enough",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One swap",
+      "derivationTrace": "Strategy: a single swap already matches, and the two-swap search must still accept it",
+      "inputExample": "{\"nums\":[1123,1213]}",
+      "description": "A pair reachable in one step also appears in the two-swap search.",
+      "testCriteria": "The trace should show the single swap found within the two-swap candidates.",
+      "patterns": [
+        "pair-enumeration",
+        "two-swap-reach"
+      ]
+    },
+    {
+      "id": "req-out",
+      "title": "Shared digits but out of reach",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Out of reach",
+      "derivationTrace": "Requirement: the digit set matches but more than two swaps would be required",
+      "inputExample": "{\"nums\":[1234,4321,1243]}",
+      "description": "Some pairs share digits but are still outside two swaps of each other.",
+      "testCriteria": "The trace should show which pairs are accepted and which are rejected for needing too many swaps.",
+      "patterns": [
+        "pair-enumeration",
+        "two-swap-reach"
+      ]
+    },
+    {
+      "id": "str-dup",
+      "title": "Duplicates and near matches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: equal numbers and one-swap neighbours appear together in one array",
+      "inputExample": "{\"nums\":[1234,1234,1243]}",
+      "description": "Duplicates must still be counted as pairs, and near matches must join them.",
+      "testCriteria": "The trace should count equal numbers and the one-swap match separately.",
+      "patterns": [
+        "pair-enumeration",
+        "zero-swap"
+      ]
+    }
+  ]
+}

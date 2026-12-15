@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1657",
+  "number": "1657",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Set and frequency comparison",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Different Letter Set",
+    "Frequency Profile",
+    "Single Letter"
+  ],
+  "cases": [
+    {
+      "id": "req-set-mismatch",
+      "title": "Letter sets differ",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Different Letter Set",
+      "derivationTrace": "Requirement: swaps cannot add or remove letters, so both words must use the same set of letters",
+      "inputExample": "{\"word1\":\"abc\",\"word2\":\"abd\"}",
+      "description": "The letter c is in the first word only, so no sequence of allowed moves can make the words equal in the required sense.",
+      "testCriteria": "The answer must be the not-close result.",
+      "patterns": [
+        "counting-scan",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single-letter words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: two single letters with the same identity are already equal",
+      "inputExample": "{\"word1\":\"z\",\"word2\":\"z\"}",
+      "description": "The sets and frequency profile match at once.",
+      "testCriteria": "The answer must be the close result.",
+      "patterns": [
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "st-swap-identities",
+      "title": "Frequencies match after identity swaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Frequency Profile",
+      "derivationTrace": "Strategy: letters may trade counts, so only the sorted list of frequencies must match",
+      "inputExample": "{\"word1\":\"aaabbc\",\"word2\":\"aabccc\"}",
+      "description": "Both words use letters a, b and c, and their sorted frequency lists are the same after reassigning letter identities.",
+      "testCriteria": "The solver must compare sorted frequency profiles rather than the exact count per letter.",
+      "patterns": [
+        "frequency-count",
+        "sorting"
+      ]
+    },
+    {
+      "id": "st-profile-differs",
+      "title": "Same letters but different frequency shapes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Frequency Profile",
+      "derivationTrace": "Strategy: when the sorted profiles differ, no identity swap can fix the mismatch",
+      "inputExample": "{\"word1\":\"aabbc\",\"word2\":\"aaabc\"}",
+      "description": "The letter sets match, but one word has frequencies 2, 2, 1 and the other has 3, 1, 1.",
+      "testCriteria": "The answer must be the not-close result.",
+      "patterns": [
+        "frequency-count",
+        "sorting"
+      ]
+    }
+  ]
+}

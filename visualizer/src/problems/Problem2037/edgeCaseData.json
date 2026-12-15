@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2037",
+  "number": "2037",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted pairing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Same position",
+    "Unsorted input"
+  ],
+  "cases": [
+    {
+      "id": "unsorted-input",
+      "title": "Unsorted seats and students",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted input",
+      "derivationTrace": "Sorting both lists is required before pairing by rank, so raw order must not change the answer.",
+      "inputExample": "{\"seats\":[9,1,5],\"students\":[1,8,4]}",
+      "description": "The rank pairing should use the sorted positions only.",
+      "testCriteria": "The solver must sort both inputs before summing distances.",
+      "patterns": [
+        "sorted-pairing"
+      ]
+    },
+    {
+      "id": "duplicate-positions",
+      "title": "Duplicate seat positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Two seats and two students at the same spots create a zero move pair.",
+      "inputExample": "{\"seats\":[2,2],\"students\":[1,3]}",
+      "description": "Pairing in sorted order gives two distances of one.",
+      "testCriteria": "The solver must handle repeated positions without skipping a student.",
+      "patterns": [
+        "sorted-pairing",
+        "duplicates"
+      ]
+    },
+    {
+      "id": "already-seated",
+      "title": "Everyone already in place",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same position",
+      "derivationTrace": "When each student matches a seat position exactly, the answer is zero.",
+      "inputExample": "{\"seats\":[1,4],\"students\":[4,1]}",
+      "description": "The multiset of positions is identical after sorting.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "sorted-pairing"
+      ]
+    }
+  ]
+}

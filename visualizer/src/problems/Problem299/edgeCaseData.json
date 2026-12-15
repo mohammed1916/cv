@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem299",
+  "number": "299",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two passes with digit tallies",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Digit Counts",
+    "Two Passes",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "req-none",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digit Counts",
+      "derivationTrace": "Requirement: when no digit matches at all, the result has zero bulls and zero cows",
+      "inputExample": "1234,5678",
+      "description": "No digit appears in both strings, so both counts must be zero.",
+      "testCriteria": "The result is 0 bulls and 0 cows.",
+      "patterns": [
+        "no-match",
+        "digit-tally"
+      ]
+    },
+    {
+      "id": "strat-cow-repeat",
+      "title": "strat-cow-repeat",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: a repeated guess digit can match only as many unmatched secret copies as exist",
+      "inputExample": "1123,0111",
+      "description": "After bulls are removed, the leftover secret digits are tallied. A repeated guess digit may claim a cow only while a copy remains in the tally.",
+      "testCriteria": "Cows are counted without exceeding the number of unmatched secret copies.",
+      "patterns": [
+        "two-pass-tally",
+        "duplicate-digits"
+      ]
+    },
+    {
+      "id": "strat-all-bulls",
+      "title": "strat-all-bulls",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Passes",
+      "derivationTrace": "Strategy: a perfect guess is all bulls",
+      "inputExample": "1807,1807",
+      "description": "Every position matches, so the first pass counts all digits and the second pass has nothing to do.",
+      "testCriteria": "The result is 4 bulls and 0 cows, with no double counting.",
+      "patterns": [
+        "two-pass-tally",
+        "exact-match"
+      ]
+    },
+    {
+      "id": "strat-zeros",
+      "title": "strat-zeros",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit Counts",
+      "derivationTrace": "Strategy: a leading zero is still a digit",
+      "inputExample": "0010,1000",
+      "description": "Zero is a digit like any other, so a zero in the wrong place must count as a cow and not be dropped.",
+      "testCriteria": "The counts treat the zeros like ordinary digits.",
+      "patterns": [
+        "digit-tally",
+        "leading-zero"
+      ]
+    }
+  ]
+}

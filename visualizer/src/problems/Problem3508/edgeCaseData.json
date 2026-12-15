@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3508",
+  "number": "3508",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "FIFO queue with set and binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicate packets",
+    "Memory limit",
+    "Empty query",
+    "Time range"
+  ],
+  "cases": [
+    {
+      "id": "req-duplicate",
+      "title": "Same packet added twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate packets",
+      "derivationTrace": "Requirement: a packet with the same source, destination and timestamp is not stored twice",
+      "inputExample": "{\"memory_limit\":3,\"operations\":[[\"addPacket\",1,2,5],[\"addPacket\",1,2,5],[\"getCount\",2,0,10]]}",
+      "description": "The duplicate check must run before the count is taken.",
+      "testCriteria": "The solver should show the second add as rejected and the count as one.",
+      "patterns": [
+        "duplicate-check",
+        "set-membership"
+      ]
+    },
+    {
+      "id": "req-full",
+      "title": "Memory limit reached",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Memory limit",
+      "derivationTrace": "Requirement: when memory is full, the oldest packet is dropped before the new one is stored",
+      "inputExample": "{\"memory_limit\":1,\"operations\":[[\"addPacket\",1,2,3],[\"addPacket\",3,4,4],[\"forwardPacket\"]]}",
+      "description": "A one-slot memory forces an eviction, which checks the first-in first-out order.",
+      "testCriteria": "The solver should show the eviction and which packet leaves.",
+      "patterns": [
+        "fifo-eviction"
+      ]
+    },
+    {
+      "id": "str-empty",
+      "title": "Count on an empty destination",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty query",
+      "derivationTrace": "Strategy: a query for a destination with no packets returns zero without searching the timestamps",
+      "inputExample": "{\"memory_limit\":2,\"operations\":[[\"getCount\",4,0,9]]}",
+      "description": "An empty destination must not fail the binary search.",
+      "testCriteria": "The solver should report zero for that destination.",
+      "patterns": [
+        "binary-search-range"
+      ]
+    },
+    {
+      "id": "str-range",
+      "title": "Count inside a time range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Time range",
+      "derivationTrace": "Strategy: timestamps for each destination are kept sorted, so the range count uses two binary searches",
+      "inputExample": "{\"memory_limit\":4,\"operations\":[[\"addPacket\",1,2,2],[\"addPacket\",3,2,6],[\"addPacket\",4,2,9],[\"getCount\",2,5,9]]}",
+      "description": "The range bounds are inclusive, and the count must include the endpoints only where the range says so.",
+      "testCriteria": "The solver should show the lower and upper bound positions for the range.",
+      "patterns": [
+        "binary-search-range",
+        "sorted-timestamps"
+      ]
+    }
+  ]
+}

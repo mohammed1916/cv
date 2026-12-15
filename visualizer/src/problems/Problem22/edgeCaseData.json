@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem22",
+  "number": "22",
+  "approaches": [
+    { "id": "main", "name": "Backtracking with open and close counts", "isMain": true },
+    { "id": "brute-force", "name": "Generate all strings and filter", "isMain": false }
+  ],
+  "tags": ["Smallest", "Branch pruning", "Largest", "Filter check"],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "One pair gives a single answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: n is at least 1, so the smallest search has one opener and one closer",
+      "inputExample": "1",
+      "description": "There is exactly one well-formed string with a single pair.",
+      "testCriteria": "The search adds one opener, then one closer, and reports a single answer.",
+      "patterns": ["backtracking", "count-constraint"]
+    },
+    {
+      "id": "req-largest",
+      "title": "The largest n has a very large answer set",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest",
+      "derivationTrace": "Requirement: n is at most 8, so the answer count grows into the thousands",
+      "inputExample": "8",
+      "description": "At the upper limit the visual must show pruning rather than listing every branch.",
+      "testCriteria": "The trace keeps every branch shown within the visual limit and still reports the balanced results.",
+      "patterns": ["backtracking", "branch-pruning"]
+    },
+    {
+      "id": "strategy-pruning",
+      "title": "A closer is blocked when it would outnumber openers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Branch pruning",
+      "derivationTrace": "Strategy: only extend a prefix while closers used are fewer than openers used",
+      "inputExample": "4",
+      "description": "Some prefixes cannot be completed, so the search must refuse to add a closer there.",
+      "testCriteria": "At least one blocked closer choice is shown, and no unbalanced prefix is extended.",
+      "patterns": ["backtracking", "branch-pruning"]
+    },
+    {
+      "id": "strategy-brute-filter",
+      "title": "Filtering builds strings that are never valid",
+      "origin": "strategy",
+      "approach": "brute-force",
+      "tag": "Filter check",
+      "derivationTrace": "Strategy: enumerate full strings of 2n brackets, then reject unbalanced ones",
+      "inputExample": "5",
+      "description": "The filter discards many complete strings, which is the cost that backtracking avoids.",
+      "testCriteria": "The trace shows an unbalanced full string built and then rejected, so the answer matches the main approach.",
+      "patterns": ["brute-force-enumeration", "filter-check"]
+    }
+  ]
+}

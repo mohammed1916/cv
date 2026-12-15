@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3625",
+  "number": "3625",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Direction and midpoint tables with parallel-pair counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parallelogram",
+    "Collinear",
+    "Mixed Directions"
+  ],
+  "cases": [
+    {
+      "id": "req-parallelogram",
+      "title": "Parallelogram counted once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parallelogram",
+      "derivationTrace": "Requirement: a parallelogram has two pairs of parallel sides, so it must not be double counted",
+      "inputExample": "{\"points\":[[0,0],[4,0],[1,2],[5,2]]}",
+      "description": "Both diagonals of a parallelogram share a midpoint, and that case is subtracted from the parallel-side count.",
+      "testCriteria": "The shape contributes once to the final count.",
+      "patterns": [
+        "direction-normalization",
+        "midpoint-table",
+        "parallel-pairs-minus-parallelograms"
+      ]
+    },
+    {
+      "id": "req-collinear",
+      "title": "Collinear points are not a convex quadrilateral",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Collinear",
+      "derivationTrace": "Requirement: four points on one line do not form a convex quadrilateral",
+      "inputExample": "{\"points\":[[0,0],[1,1],[2,2],[3,3]]}",
+      "description": "Parallel segments on the same line must not count as trapezoids.",
+      "testCriteria": "The result is zero.",
+      "patterns": [
+        "direction-normalization",
+        "line-table"
+      ]
+    },
+    {
+      "id": "main-mixed",
+      "title": "Several directions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Directions",
+      "derivationTrace": "Strategy: only segments with the same direction on different lines pair up",
+      "inputExample": "{\"points\":[[0,0],[2,0],[0,3],[4,3],[1,6],[3,5]]}",
+      "description": "Several directions in one set check that the direction table keys do not mix.",
+      "testCriteria": "The trace shows separate direction groups and their line counts.",
+      "patterns": [
+        "direction-normalization",
+        "line-table",
+        "parallel-pairs-minus-parallelograms"
+      ]
+    }
+  ]
+}

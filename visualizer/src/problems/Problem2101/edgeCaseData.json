@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2101",
+  "number": "2101",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Directed reach from each bomb",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One-way reach",
+    "Single bomb",
+    "Chain reaction",
+    "Exact radius"
+  ],
+  "cases": [
+    {
+      "id": "req-single-bomb",
+      "title": "Only one bomb",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bomb",
+      "derivationTrace": "Requirement: a single bomb can only detonate itself",
+      "inputExample": "{\"bombs\":[[2,2,3]]}",
+      "description": "With one bomb the maximum chain is one.",
+      "testCriteria": "The result should be one and the visual should show no further edges.",
+      "patterns": [
+        "reach-graph",
+        "single-bomb"
+      ]
+    },
+    {
+      "id": "strategy-one-way",
+      "title": "Reach is not symmetric",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One-way reach",
+      "derivationTrace": "Strategy: a bomb can trigger another without the reverse holding",
+      "inputExample": "{\"bombs\":[[0,0,5],[4,0,1]]}",
+      "description": "The large bomb covers the small one, but the small one cannot reach the large one.",
+      "testCriteria": "The chosen start should be the large bomb; the visual should show a single directed edge.",
+      "patterns": [
+        "reach-graph",
+        "directed-edges"
+      ]
+    },
+    {
+      "id": "strategy-chain-maximum",
+      "title": "Chain through several bombs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain reaction",
+      "derivationTrace": "Strategy: the answer is the largest reachable set over all starting bombs",
+      "inputExample": "{\"bombs\":[[0,0,3],[2,0,3],[4,0,3]]}",
+      "description": "Each bomb triggers the next, forming a chain longer than any single pair.",
+      "testCriteria": "The visual should show the chain propagating and the count matching the whole chain.",
+      "patterns": [
+        "reach-graph",
+        "reachable-set"
+      ]
+    },
+    {
+      "id": "strategy-exact-radius",
+      "title": "Distance exactly equal to radius",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact radius",
+      "derivationTrace": "Strategy: the comparison uses squared distance and includes equality",
+      "inputExample": "{\"bombs\":[[0,0,5],[3,4,1]]}",
+      "description": "The second bomb sits exactly on the boundary of the first bomb's radius.",
+      "testCriteria": "The visual should count the boundary bomb as reached and the solver should not miss it.",
+      "patterns": [
+        "squared-distance",
+        "boundary"
+      ]
+    },
+    {
+      "id": "strategy-mutual-cycle",
+      "title": "Mutual reach forms a cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain reaction",
+      "derivationTrace": "Strategy: a cycle in the reach graph is traversed once",
+      "inputExample": "{\"bombs\":[[0,0,2],[1,0,2]]}",
+      "description": "Each bomb reaches the other, so the exploration must stop when it revisits a bomb.",
+      "testCriteria": "Check the count equals two and the visual does not loop.",
+      "patterns": [
+        "reach-graph",
+        "reachable-set"
+      ]
+    }
+  ]
+}

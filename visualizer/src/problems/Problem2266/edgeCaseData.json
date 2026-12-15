@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2266",
+  "number": "2266",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Run-length split DP per run",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Long run",
+    "Seven and nine",
+    "Single press"
+  ],
+  "cases": [
+    {
+      "id": "req-single-press",
+      "title": "Single press",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single press",
+      "derivationTrace": "Requirement: a single press is one letter and has one text",
+      "inputExample": "{\"pressed_keys\":\"2\"}",
+      "description": "The shortest input has exactly one way.",
+      "testCriteria": "The visual should show a single way for the one press.",
+      "patterns": [
+        "run-length"
+      ]
+    },
+    {
+      "id": "req-seven-nine",
+      "title": "A run on key 7",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Seven and nine",
+      "derivationTrace": "Requirement: keys 7 and 9 allow groups of up to four presses",
+      "inputExample": "{\"pressed_keys\":\"7777\"}",
+      "description": "Four presses on key 7 can form one group of four, which the three-press rule would miss.",
+      "testCriteria": "The visual should show the four-press group as allowed.",
+      "patterns": [
+        "run-length",
+        "group-limit"
+      ]
+    },
+    {
+      "id": "strat-run-dp",
+      "title": "Count splits per run and multiply",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long run",
+      "derivationTrace": "Strategy: count the ways to split each run into groups and multiply the counts across runs",
+      "inputExample": "{\"pressed_keys\":\"22233\"}",
+      "description": "Runs of different digits test that the answer is the product of independent run counts.",
+      "testCriteria": "The visual should show the ways for each run and the running product.",
+      "patterns": [
+        "run-length",
+        "dp-over-length"
+      ]
+    }
+  ]
+}

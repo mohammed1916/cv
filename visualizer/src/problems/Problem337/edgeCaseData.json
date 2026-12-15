@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem337",
+  "number": "337",
+  "approaches": [
+    { "id": "main", "name": "Postorder rob or skip", "isMain": true }
+  ],
+  "tags": ["Single node", "Chain", "Zero values", "Parent versus children"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single root is robbed directly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: with no children there is no adjacency conflict, so the root value is the answer",
+      "inputExample": "[7]",
+      "description": "The only house is the answer because no neighbour is connected to it.",
+      "testCriteria": "The solver returns 7.",
+      "patterns": ["base-case", "rob-or-skip"]
+    },
+    {
+      "id": "req-chain",
+      "title": "A chain cannot rob two linked nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chain",
+      "derivationTrace": "Requirement: directly linked nodes cannot both be robbed, so a chain alternates choices",
+      "inputExample": "[4,1,null]",
+      "description": "The root and its left child are linked, so the best choice takes one of them only.",
+      "testCriteria": "The solver returns 4, the larger of the two linked choices.",
+      "patterns": ["rob-or-skip", "adjacency-constraint"]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero values keep the answer at zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero values",
+      "derivationTrace": "Requirement: every value is non-negative, so skipping a node never loses money",
+      "inputExample": "[0,0,0]",
+      "description": "Every house holds nothing, so the best total is zero whichever houses are chosen.",
+      "testCriteria": "The solver returns 0.",
+      "patterns": ["rob-or-skip", "zero-boundary"]
+    },
+    {
+      "id": "strat-parent-children",
+      "title": "Skipping a parent can beat robbing it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parent versus children",
+      "derivationTrace": "Strategy: each subtree returns a pair (rob, skip), so a parent is compared with its best grandchildren",
+      "inputExample": "[5,8,9,null,2,null,7]",
+      "description": "Robbing the root blocks both children, while skipping it lets the children's best choices stand.",
+      "testCriteria": "The solver returns the better of the two pairs at the root, and the trace shows both values at each node.",
+      "patterns": ["rob-or-skip", "postorder-dp"]
+    }
+  ]
+}

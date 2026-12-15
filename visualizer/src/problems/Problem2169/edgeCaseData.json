@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2169",
+  "number": "2169",
+  "approaches": [
+    { "id": "main", "name": "Repeated subtraction of the smaller value", "isMain": true }
+  ],
+  "tags": ["Zero", "Equal Values", "Long Chain", "Order"],
+  "cases": [
+    {
+      "id": "req-zero-start",
+      "title": "A zero value finishes at once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: values can be zero, so the process may already be finished before any step",
+      "inputExample": "[0,5]",
+      "description": "One side is already zero, so no subtraction is needed and the count should stay at zero.",
+      "testCriteria": "The solver reports no operations and its trace shows the loop never starts.",
+      "patterns": ["zero-base-case", "repeated-subtraction"]
+    },
+    {
+      "id": "req-equal-pair",
+      "title": "Equal values need a single step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Values",
+      "derivationTrace": "Requirement: both values may match, so one subtraction zeroes one side",
+      "inputExample": "[7,7]",
+      "description": "Subtracting one value from the other empties a side in one move, which is the smallest nonzero count.",
+      "testCriteria": "The solver reports exactly one operation and the trace shows one side reaching zero.",
+      "patterns": ["repeated-subtraction", "equal-pair"]
+    },
+    {
+      "id": "strat-long-chain",
+      "title": "A large gap takes many small steps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long Chain",
+      "derivationTrace": "Strategy: each step removes only the smaller value from the larger, so a big gap means many steps",
+      "inputExample": "[60,1]",
+      "description": "The larger value shrinks by one each time, so the count equals the larger value in this case.",
+      "testCriteria": "The trace must show one step per subtraction and the count must match the number of subtractions it shows.",
+      "patterns": ["repeated-subtraction", "long-chain"]
+    },
+    {
+      "id": "strat-order-swap",
+      "title": "Smaller first still reaches the same result",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the algorithm must pick whichever value is currently larger, so the input order should not matter for the count",
+      "inputExample": "[3,8]",
+      "description": "The smaller value appears first, so the first step must subtract in the other direction.",
+      "testCriteria": "The solver's count for this input must equal the count for the reversed pair, and the trace must show the larger side reduced first.",
+      "patterns": ["repeated-subtraction", "order-independence"]
+    }
+  ]
+}

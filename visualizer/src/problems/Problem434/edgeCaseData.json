@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem434",
+  "number": "434",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count segment starts in one scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Spaces",
+    "Symbols"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty text",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the string may have length zero",
+      "inputExample": "",
+      "description": "No characters means no segment starts.",
+      "testCriteria": "The count is zero.",
+      "patterns": [
+        "segment-start-scan"
+      ]
+    },
+    {
+      "id": "req-only-spaces",
+      "title": "Only spaces",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Spaces",
+      "derivationTrace": "Requirement: a string may be made entirely of spaces",
+      "inputExample": "   ",
+      "description": "Spaces separate nothing, so there are no segments.",
+      "testCriteria": "The count is zero.",
+      "patterns": [
+        "segment-start-scan"
+      ]
+    },
+    {
+      "id": "req-symbols",
+      "title": "Punctuation belongs to the word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Symbols",
+      "derivationTrace": "Requirement: symbols are allowed characters, so they are not separators",
+      "inputExample": "a,b.c!",
+      "description": "Only spaces separate segments, so the punctuation keeps this as one run.",
+      "testCriteria": "The count is one.",
+      "patterns": [
+        "segment-start-scan"
+      ]
+    },
+    {
+      "id": "str-repeated-spaces",
+      "title": "Leading, trailing and repeated spaces",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spaces",
+      "derivationTrace": "Strategy: a segment starts only where a letter follows a space or the start",
+      "inputExample": "  lead  mid   end  ",
+      "description": "Counting every space would overcount; counting only starts keeps the three words.",
+      "testCriteria": "The count is three.",
+      "patterns": [
+        "segment-start-scan",
+        "boundary-check"
+      ]
+    }
+  ]
+}

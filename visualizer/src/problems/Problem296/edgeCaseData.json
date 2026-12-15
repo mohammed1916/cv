@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem296",
+  "number": "296",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Median of rows and columns",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Median",
+    "Manhattan Distance",
+    "Grid"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "req-single",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Median",
+      "derivationTrace": "Requirement: with one home, the meeting point is that home and the distance is zero",
+      "inputExample": "[[0,0,0],[0,1,0]]",
+      "description": "A single home has no travel cost, so the answer must be zero. This checks that the median is taken over a list with one entry.",
+      "testCriteria": "The total distance is 0.",
+      "patterns": [
+        "median-per-axis",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-two-homes",
+      "title": "strat-two-homes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Manhattan Distance",
+      "derivationTrace": "Strategy: with an even number of homes any point between the middle two is optimal",
+      "inputExample": "[[1,0,0,1]]",
+      "description": "Two homes in the same row make every column between them optimal. The distance must equal the gap between them, however the median is chosen.",
+      "testCriteria": "The total distance equals 3.",
+      "patterns": [
+        "median-per-axis",
+        "manhattan-separable"
+      ]
+    },
+    {
+      "id": "strat-separate-axes",
+      "title": "strat-separate-axes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Manhattan Distance",
+      "derivationTrace": "Strategy: row and column distances add independently",
+      "inputExample": "[[1,0,0],[0,0,0],[0,0,1]]",
+      "description": "Homes on a diagonal spread in both directions. Their row and column medians can be taken separately, and the answer is the sum.",
+      "testCriteria": "The total distance is the sum of the row and column terms.",
+      "patterns": [
+        "manhattan-separable",
+        "median-per-axis"
+      ]
+    },
+    {
+      "id": "strat-column-spread",
+      "title": "strat-column-spread",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Median",
+      "derivationTrace": "Strategy: a single row with spread-out columns uses only the column median",
+      "inputExample": "[[1,0,1,0,1]]",
+      "description": "All homes share one row, so the row term is zero and only the column median matters.",
+      "testCriteria": "The answer uses the column median and the row term is 0.",
+      "patterns": [
+        "median-per-axis",
+        "single-axis"
+      ]
+    }
+  ]
+}

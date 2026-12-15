@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3773",
+  "number": "3773",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tally run lengths",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Run",
+    "Distinct Lengths",
+    "Maximal Runs",
+    "Same Length Different Letters"
+  ],
+  "cases": [
+    {
+      "id": "req-one-run",
+      "title": "The whole string is one run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Run",
+      "derivationTrace": "A single letter repeated makes one run of full length",
+      "inputExample": "{\"s\":\"zzzzz\"}",
+      "description": "Only one run exists, so every tally is one.",
+      "testCriteria": "The answer must reflect a single run and not a count of letters.",
+      "patterns": [
+        "single-run"
+      ]
+    },
+    {
+      "id": "strat-distinct",
+      "title": "Every run has a different length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct Lengths",
+      "derivationTrace": "Runs of length 2, 3 and 1 are all different",
+      "inputExample": "{\"s\":\"aabbbc\"}",
+      "description": "Each length appears once, so the largest tally is the smallest possible.",
+      "testCriteria": "The tally of each length must be one.",
+      "patterns": [
+        "frequency-table",
+        "run-length-encoding"
+      ]
+    },
+    {
+      "id": "req-maximal",
+      "title": "Adjacent equal letters merge into one run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximal Runs",
+      "derivationTrace": "The same letter in one block is one run, even when written in several parts",
+      "inputExample": "{\"s\":\"aaabbaaa\"}",
+      "description": "Runs must be maximal, so letters at the same letter form a single block.",
+      "testCriteria": "The lengths must be maximal blocks, not individual pairs.",
+      "patterns": [
+        "run-length-encoding",
+        "maximal-block"
+      ]
+    },
+    {
+      "id": "strat-cross",
+      "title": "Same length across different letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same Length Different Letters",
+      "derivationTrace": "Runs of different letters can share one length tally",
+      "inputExample": "{\"s\":\"aabbccdde\"}",
+      "description": "The tally counts lengths, not letters, so equal lengths for different letters combine.",
+      "testCriteria": "The tally of length 2 must include runs of every letter that has that length.",
+      "patterns": [
+        "frequency-table",
+        "letter-agnostic"
+      ]
+    }
+  ]
+}

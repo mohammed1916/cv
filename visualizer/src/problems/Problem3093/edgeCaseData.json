@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3093",
+  "number": "3093",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reversed-word trie with shortest-word tie-break per node",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Suffix",
+    "Ties",
+    "Fallback",
+    "Length"
+  ],
+  "cases": [
+    {
+      "id": "req-fallback",
+      "title": "No container word shares a suffix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fallback",
+      "derivationTrace": "Requirement: an empty common suffix still has a default index",
+      "inputExample": "{\"words_container\":[\"abcd\",\"xbcd\"],\"words_query\":[\"zz\"]}",
+      "description": "When no suffix matches, the answer falls back to the shortest container word overall, earliest index on a tie.",
+      "testCriteria": "The answer is index 0 for the empty suffix match.",
+      "patterns": [
+        "default-answer",
+        "shortest-word"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Equal lengths tie on the earliest index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: earliest index on equal length",
+      "inputExample": "{\"words_container\":[\"xbc\",\"abc\",\"zzbc\"],\"words_query\":[\"bc\"]}",
+      "description": "All three container words end in the query suffix and have equal length, so index order breaks the tie.",
+      "testCriteria": "The earliest of the equal-length candidates wins.",
+      "patterns": [
+        "tie-break-index"
+      ]
+    },
+    {
+      "id": "strat-deeper",
+      "title": "Deeper suffix match beats a shorter word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Suffix",
+      "derivationTrace": "Approach: store the best word at each reversed-prefix node",
+      "inputExample": "{\"words_container\":[\"abcdef\",\"xdef\",\"q\"],\"words_query\":[\"cdef\",\"f\"]}",
+      "description": "Walking the reversed trie as far as possible picks the container word that shares the longest suffix with each query.",
+      "testCriteria": "Each query answer comes from the deepest matching trie node.",
+      "patterns": [
+        "reversed-trie",
+        "suffix-match"
+      ]
+    },
+    {
+      "id": "req-length",
+      "title": "Shortest word with the match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: shorter word preferred among matches",
+      "inputExample": "{\"words_container\":[\"aaaaxy\",\"bbxy\"],\"words_query\":[\"xy\"]}",
+      "description": "Both container words end with the query; the shorter one should be chosen even though it appears later.",
+      "testCriteria": "The shorter word wins the comparison at the shared node.",
+      "patterns": [
+        "shortest-word"
+      ]
+    }
+  ]
+}

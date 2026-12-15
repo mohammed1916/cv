@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1306",
+  "number": "1306",
+  "approaches": [
+    { "id": "main", "name": "Breadth-first search", "isMain": true }
+  ],
+  "tags": ["Start is zero", "Out of range", "Revisit", "No zero reachable"],
+  "cases": [
+    {
+      "id": "req-start-is-zero",
+      "title": "The start index already holds zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start is zero",
+      "derivationTrace": "Requirement: the start index may point at a zero, which is reachable with no jumps",
+      "inputExample": "{\"arr\":[0,4],\"start\":0}",
+      "description": "The first index popped already holds a zero, so the search ends at once.",
+      "testCriteria": "The first visit finds the zero, no jump is queued, and the answer is true.",
+      "patterns": ["bfs-reachability", "early-exit"]
+    },
+    {
+      "id": "req-no-zero-reachable",
+      "title": "A zero exists but jumps never land on it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No zero reachable",
+      "derivationTrace": "Requirement: an array may contain no zero at all, and the answer must then be false",
+      "inputExample": "{\"arr\":[3,1,2],\"start\":1}",
+      "description": "The array has no zero, so the walk from index 1 must visit every reachable index and then stop.",
+      "testCriteria": "The queue empties without finding a zero, and the answer is false.",
+      "patterns": ["bfs-reachability", "queue-exhaustion"]
+    },
+    {
+      "id": "strat-jumps-leave-array",
+      "title": "Both jumps leave the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Out of range",
+      "derivationTrace": "Strategy: a jump that lands outside the array is ignored, so a start whose jumps both leave ends the search",
+      "inputExample": "{\"arr\":[4,1,0],\"start\":0}",
+      "description": "From index 0 the value 4 sends the walk to 4 or -4, both outside an array of three. The zero at index 2 is never reached.",
+      "testCriteria": "Both landing spots are marked as outside the array, nothing is queued, and the answer is false.",
+      "patterns": ["bfs-reachability", "bounds-check"]
+    },
+    {
+      "id": "strat-revisit-index",
+      "title": "Jumps return to an index already queued",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Revisit",
+      "derivationTrace": "Strategy: the seen set must stop cycles, because a jump can land back on an earlier index",
+      "inputExample": "{\"arr\":[1,1,2,0,2],\"start\":0}",
+      "description": "Some jumps land on indices that were already queued. Without the seen check the search would circle forever.",
+      "testCriteria": "Repeated landing spots are skipped as already seen, and the search terminates with false because index 3 is never reached.",
+      "patterns": ["bfs-reachability", "visited-once", "cycle-guard"]
+    }
+  ]
+}

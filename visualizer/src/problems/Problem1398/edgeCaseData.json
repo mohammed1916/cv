@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1398",
+  "number": "1398",
+  "approaches": [
+    { "id": "main", "name": "Flag table filter", "isMain": true }
+  ],
+  "tags": ["Excluded Product", "Repeated Orders", "Missing Product", "Name Join"],
+  "cases": [
+    {
+      "id": "req-excluded-product",
+      "title": "A customer who bought the excluded product is removed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Excluded Product",
+      "derivationTrace": "Requirement: the customer must have no order for product C, even if they bought A and B",
+      "inputExample": "{\"Customers\":[{\"customer_id\":1,\"customer_name\":\"Ana\"},{\"customer_id\":2,\"customer_name\":\"Ben\"},{\"customer_id\":3,\"customer_name\":\"Cy\"},{\"customer_id\":4,\"customer_name\":\"Dee\"}],\"Orders\":[{\"order_id\":1,\"customer_id\":1,\"product_name\":\"A\"},{\"order_id\":2,\"customer_id\":1,\"product_name\":\"B\"},{\"order_id\":3,\"customer_id\":1,\"product_name\":\"C\"},{\"order_id\":4,\"customer_id\":2,\"product_name\":\"A\"},{\"order_id\":5,\"customer_id\":2,\"product_name\":\"B\"},{\"order_id\":6,\"customer_id\":3,\"product_name\":\"A\"},{\"order_id\":7,\"customer_id\":3,\"product_name\":\"A\"},{\"order_id\":8,\"customer_id\":3,\"product_name\":\"B\"},{\"order_id\":9,\"customer_id\":4,\"product_name\":\"A\"},{\"order_id\":10,\"customer_id\":4,\"product_name\":\"C\"}]}",
+      "description": "Ana bought A and B but also C, so she is removed. Dee has an A and a C but no B, so she is removed as well. Ben and Cy qualify.",
+      "testCriteria": "The rows are the names Ben and Cy, returned with their ids.",
+      "patterns": ["flag-table", "conditional-having"]
+    },
+    {
+      "id": "req-repeated-orders",
+      "title": "Repeated orders for one product do not duplicate the customer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Orders",
+      "derivationTrace": "Requirement: each qualifying customer appears once, even with many matching orders",
+      "inputExample": "{\"Customers\":[{\"customer_id\":3,\"customer_name\":\"Cy\"}],\"Orders\":[{\"order_id\":6,\"customer_id\":3,\"product_name\":\"A\"},{\"order_id\":7,\"customer_id\":3,\"product_name\":\"A\"},{\"order_id\":8,\"customer_id\":3,\"product_name\":\"B\"}]}",
+      "description": "Cy has two orders for A and one for B, and no C. The filter must produce one row for Cy.",
+      "testCriteria": "One row: Cy, with no duplicate.",
+      "patterns": ["flag-table", "group-by-customer"]
+    },
+    {
+      "id": "strategy-missing-product",
+      "title": "A customer missing B is excluded",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing Product",
+      "derivationTrace": "Strategy: the having filter needs both the A flag and the B flag before it keeps a row",
+      "inputExample": "{\"Customers\":[{\"customer_id\":1,\"customer_name\":\"Ana\"}],\"Orders\":[{\"order_id\":1,\"customer_id\":1,\"product_name\":\"A\"},{\"order_id\":2,\"customer_id\":1,\"product_name\":\"C\"}]}",
+      "description": "Ana has A and no B. A filter that accepts either product would wrongly keep her.",
+      "testCriteria": "The result is empty.",
+      "patterns": ["flag-table", "conditional-having"]
+    }
+  ]
+}

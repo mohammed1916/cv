@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3069",
+  "number": "3069",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Route by the larger last element",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Seed order",
+    "Routing"
+  ],
+  "cases": [
+    {
+      "id": "req-min-size",
+      "title": "Three values is the smallest legal input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the arrays are seeded from the first two values, so the third is the only routed value",
+      "inputExample": "[7,3,5]",
+      "description": "Shows the smallest input where a routing decision happens at all.",
+      "testCriteria": "The answer must keep the seeds in their original order and place the third value by comparing the two last elements.",
+      "patterns": [
+        "minimum-size",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-seed-order",
+      "title": "The first two values are fixed in place",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Seed order",
+      "derivationTrace": "Requirement: nums[0] and nums[1] always start the two arrays, even when the second is larger",
+      "inputExample": "[9,4,6,2]",
+      "description": "The seeds can be in either size order; the routing rule still applies to later values only.",
+      "testCriteria": "The first element of arr1 must be nums[0] and the first element of arr2 must be nums[1], regardless of which is larger.",
+      "patterns": [
+        "seed-fixed",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-flip",
+      "title": "Routing flips as the last elements change",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Routing",
+      "derivationTrace": "Strategy: after each append, the last element of one array changes, so the next comparison can send a value to the other array",
+      "inputExample": "[2,8,1,9,3,7]",
+      "description": "A value routed to one array can make the next value go to the opposite array.",
+      "testCriteria": "The trace must show at least one switch in the destination array as the last elements change.",
+      "patterns": [
+        "greedy-choice",
+        "last-element-compare"
+      ]
+    },
+    {
+      "id": "req-length-bound",
+      "title": "Longest allowed input stays in one pass",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: up to 50 distinct values, so the routing must stay linear in the length",
+      "inputExample": "[1,2,3,4,5,6,7,8,9,10,11,12]",
+      "description": "A long sorted run shows that each value is routed once and never revisited.",
+      "testCriteria": "Each value must be placed exactly once; the final output has the same length as the input.",
+      "patterns": [
+        "linear-scan",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

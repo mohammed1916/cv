@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem351",
+  "number": "351",
+  "approaches": [
+    { "id": "main", "name": "Depth-first search with visited mask", "isMain": true }
+  ],
+  "tags": ["Blocked moves", "Length range", "Start key"],
+  "cases": [
+    {
+      "id": "req-blocked-middle",
+      "title": "A jump across an unvisited middle key is not allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked moves",
+      "derivationTrace": "Requirement: a move from one key to another may pass over a middle key only after that key is already in the pattern",
+      "inputExample": "{\"m\":3,\"n\":3}",
+      "description": "At length three, the jump from key 1 to key 3 needs key 2 to be visited first. Only some orders pass that test.",
+      "testCriteria": "The count for length three excludes every pattern that jumps across an unvisited middle key.",
+      "patterns": ["visited-mask-dfs", "jump-blocking-middle-key"]
+    },
+    {
+      "id": "req-length-range",
+      "title": "Every length in the range is added",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length range",
+      "derivationTrace": "Requirement: count patterns of every length from m to n inclusive",
+      "inputExample": "{\"m\":2,\"n\":4}",
+      "description": "The total must include lengths two, three and four, and nothing outside that range.",
+      "testCriteria": "The total equals the sum of the counts for lengths two, three and four.",
+      "patterns": ["length-range-sum", "visited-mask-dfs"]
+    },
+    {
+      "id": "req-single-length",
+      "title": "A range of one length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length range",
+      "derivationTrace": "Requirement: m may equal n, so the range can hold a single length",
+      "inputExample": "{\"m\":1,\"n\":1}",
+      "description": "The smallest valid input counts only patterns of length one, which is one pattern per key.",
+      "testCriteria": "The total equals the number of keys on the keypad.",
+      "patterns": ["length-range-sum"]
+    },
+    {
+      "id": "strat-start-key-symmetry",
+      "title": "Corner, edge and centre starts all get explored",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start key",
+      "derivationTrace": "Strategy: the search tries every key as a start, so the start key must not be fixed to one value",
+      "inputExample": "{\"m\":4,\"n\":4}",
+      "description": "The search begins from each of the nine keys. Corner, edge and centre starts reach different jump rules, so all three types should contribute.",
+      "testCriteria": "The count includes patterns that start at a corner, at an edge and at the centre key.",
+      "patterns": ["visited-mask-dfs", "length-range-sum"]
+    }
+  ]
+}

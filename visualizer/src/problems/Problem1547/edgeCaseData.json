@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1547",
+  "number": "1547",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cut",
+    "Cut order",
+    "Interval",
+    "Edges"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cut",
+      "title": "One cut costs the full length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cut",
+      "derivationTrace": "Requirement: the cost of a cut is the current stick length",
+      "inputExample": "{\"n\":5,\"cuts\":[2]}",
+      "description": "With one cut, the stick is split once and the cost is its full length.",
+      "testCriteria": "The answer should be 5 and the visual should show one split.",
+      "patterns": [
+        "interval-dp"
+      ]
+    },
+    {
+      "id": "req-every-position",
+      "title": "Every interior position is cut",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cut order",
+      "derivationTrace": "Requirement: cuts are distinct interior positions",
+      "inputExample": "{\"n\":6,\"cuts\":[1,2,3,4,5]}",
+      "description": "Cutting every position leaves many orders to compare, so the DP has to cover all of them.",
+      "testCriteria": "The visual should show the cut ordering that the DP picks.",
+      "patterns": [
+        "interval-dp",
+        "cut-order"
+      ]
+    },
+    {
+      "id": "strat-order-matters",
+      "title": "The first cut decides the split",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cut order",
+      "derivationTrace": "Strategy: for each stretch try every cut inside it",
+      "inputExample": "{\"n\":7,\"cuts\":[3,5,1]}",
+      "description": "Choosing which cut to make first changes the length of the pieces that later cuts see.",
+      "testCriteria": "The visual should compare two orders and show which total is lower.",
+      "patterns": [
+        "interval-dp",
+        "cut-order"
+      ]
+    },
+    {
+      "id": "strat-unsorted-input",
+      "title": "Unsorted cuts are sorted first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interval",
+      "derivationTrace": "Strategy: add the ends and sort the list",
+      "inputExample": "{\"n\":9,\"cuts\":[5,1,8]}",
+      "description": "The DP needs the cut positions in order, so the endpoints and cuts are sorted before the stretches are formed.",
+      "testCriteria": "The visual should show the sorted list with the two ends added.",
+      "patterns": [
+        "interval-dp",
+        "sorted-endpoints"
+      ]
+    },
+    {
+      "id": "strat-near-edge",
+      "title": "Cuts near the ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edges",
+      "derivationTrace": "Strategy: the stretch between the ends is solved last",
+      "inputExample": "{\"n\":10,\"cuts\":[1,9]}",
+      "description": "Cuts close to either end create a very short piece, and the cost should reflect the full length of the stick at each step.",
+      "testCriteria": "The visual should show the short piece and the cost of cutting near the edge.",
+      "patterns": [
+        "interval-dp",
+        "sorted-endpoints"
+      ]
+    }
+  ]
+}

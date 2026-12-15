@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3936",
+  "number": "3936",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers over zero positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Zeros",
+    "Trailing Zeros",
+    "All Zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "All zeros need no moves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Zeros",
+      "derivationTrace": "Requirement: a list of only zeros is already grouped at the end",
+      "inputExample": "[0,0,0]",
+      "description": "Every zero is already at the end, so no swaps are needed.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Zeros",
+      "derivationTrace": "Requirement: arrays with no zeros need no moves",
+      "inputExample": "[1,2,3]",
+      "description": "With no zeros, nothing has to move.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "str-trailing",
+      "title": "Zero already at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trailing Zeros",
+      "derivationTrace": "Strategy: the pointer should not swap zeros already in place",
+      "inputExample": "[4,0]",
+      "description": "A trailing zero stays put, so the greedy pointer must skip it and count only zeros that must move.",
+      "testCriteria": "The count must not include zeros that are already at the end.",
+      "patterns": [
+        "two-pointers",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

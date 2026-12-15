@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3114",
+  "number": "3114",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy fill from the left with clock limits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All unknown",
+    "Hour limit",
+    "Minute limit",
+    "Fixed digits"
+  ],
+  "cases": [
+    {
+      "id": "req-all-unknown",
+      "title": "Every character is unknown",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All unknown",
+      "derivationTrace": "Requirement: the clock must still be valid after filling each unknown",
+      "inputExample": "{\"s\":\"??:??\"}",
+      "description": "With no fixed digits, the greedy choice must produce the largest valid clock.",
+      "testCriteria": "The output must be 11:59.",
+      "patterns": [
+        "greedy-choice",
+        "digit-limits"
+      ]
+    },
+    {
+      "id": "req-hour-limit",
+      "title": "The second hour digit depends on the first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Hour limit",
+      "derivationTrace": "Requirement: when the first hour digit is 1, the second can go up to 1 only if the first is at most 1",
+      "inputExample": "{\"s\":\"?9:4?\"}",
+      "description": "A first hour digit that is unknown must be chosen so the second digit fits within the hour range.",
+      "testCriteria": "The solver must choose a first hour digit that allows the fixed second digit.",
+      "patterns": [
+        "greedy-choice",
+        "digit-limits"
+      ]
+    },
+    {
+      "id": "req-minute-limit",
+      "title": "Minute digits have a fixed ceiling",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minute limit",
+      "derivationTrace": "Requirement: the first minute digit cannot exceed 5",
+      "inputExample": "{\"s\":\"0?:5?\"}",
+      "description": "The fixed minute digit is already valid, so the unknown minute digits must be chosen from their allowed maxima.",
+      "testCriteria": "The output must keep the fixed digits and fill the unknown minute digits with the largest legal values.",
+      "patterns": [
+        "greedy-choice",
+        "digit-limits"
+      ]
+    },
+    {
+      "id": "str-left-to-right",
+      "title": "Decide each character from the left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fixed digits",
+      "derivationTrace": "Strategy: each unknown position is set using only the characters already decided before it",
+      "inputExample": "{\"s\":\"1?:?4\"}",
+      "description": "Later positions only matter through the hour limit, so the fill order is important.",
+      "testCriteria": "The trace must show each unknown digit set in order, with the reason for the choice.",
+      "patterns": [
+        "greedy-choice",
+        "left-to-right-fill"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3128",
+  "number": "3128",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count row and column pairs per cell",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No triangle",
+    "Single row",
+    "L shape",
+    "Dense"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No triangle exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No triangle",
+      "derivationTrace": "Requirement: a right triangle needs a corner with a second one in its row and column",
+      "inputExample": "[[1,0],[0,1]]",
+      "description": "Each one is isolated from the others in its row and column, so the count must be zero.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "row-column-count",
+        "no-pairs"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "Many ones in one row only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: with no column partner, no right triangle forms",
+      "inputExample": "[[1,1,1]]",
+      "description": "Ones share a row but have no column partners, so the triangle count is zero.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "row-column-count",
+        "degenerate-shape"
+      ]
+    },
+    {
+      "id": "req-l-shape",
+      "title": "An L shape of ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "L shape",
+      "derivationTrace": "Requirement: the corner cell must have a row partner and a column partner",
+      "inputExample": "[[1,1],[1,0]]",
+      "description": "The corner at the top left has a row partner and a column partner, so it forms one triangle.",
+      "testCriteria": "The count must be 1.",
+      "patterns": [
+        "row-column-count",
+        "corner-cell"
+      ]
+    },
+    {
+      "id": "str-count",
+      "title": "Multiply row and column partner counts per corner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dense",
+      "derivationTrace": "Strategy: for each one, multiply the other ones in its row by the other ones in its column",
+      "inputExample": "[[1,1,0],[1,0,1],[0,1,1]]",
+      "description": "Each corner contributes the product of its partner counts, so the trace should show per cell multiplication.",
+      "testCriteria": "The trace must show each product and the running total.",
+      "patterns": [
+        "row-column-count",
+        "product-count"
+      ]
+    }
+  ]
+}

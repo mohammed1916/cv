@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2231",
+  "number": "2231",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort odd and even digit pools, then place greedily",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity",
+    "Single",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single-digit",
+      "title": "One digit cannot swap",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Single",
+      "derivationTrace": "Requirement: a single digit has no other position to swap with",
+      "inputExample": "{\"num\":7}",
+      "description": "A one-digit number has nothing to exchange, so it must come back unchanged.",
+      "testCriteria": "The result must equal the input, and the trace should show an empty swap.",
+      "patterns": [
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-same-parity",
+      "title": "All digits share parity",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Requirement: swaps only happen between digits of the same parity, so one parity class blocks nothing",
+      "inputExample": "{\"num\":2468}",
+      "description": "Every digit is even, so the even pool alone decides the order.",
+      "testCriteria": "The result is a rearrangement of the even digits only, sorted in descending order.",
+      "patterns": [
+        "parity-pools",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-mixed-pools",
+      "title": "Odd and even pools interleave",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: each original position keeps its parity, and the largest available digit of that parity fills it",
+      "inputExample": "{\"num\":4327}",
+      "description": "Digits alternate between parities, so each pool is consumed in a different order.",
+      "testCriteria": "The trace must show odd digits and even digits filling only their own parity positions.",
+      "patterns": [
+        "parity-pools",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-ten-digit-bound",
+      "title": "Largest allowed input",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the input can have ten digits, so the pools must hold up at the upper bound",
+      "inputExample": "{\"num\":1000000000}",
+      "description": "A ten-digit number with many zeros shows how the even pool dominates.",
+      "testCriteria": "The solver must handle the full length without losing digits, and the output must keep ten digits.",
+      "patterns": [
+        "parity-pools",
+        "bounds-length"
+      ]
+    }
+  ]
+}

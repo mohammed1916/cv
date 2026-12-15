@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem581",
+  "number": "581",
+  "approaches": [
+    { "id": "main", "name": "Two-pass bounds scan", "isMain": true }
+  ],
+  "tags": ["Bounds", "Sorted", "Duplicates"],
+  "cases": [
+    {
+      "id": "req-already-sorted",
+      "title": "Sorted input with repeated values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted",
+      "derivationTrace": "Requirement: an already non-decreasing array needs no sorting, so the span is zero",
+      "inputExample": "[1,2,2,5,9]",
+      "description": "The array is non-decreasing even though one value repeats. Nothing is out of place.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["already-sorted"]
+    },
+    {
+      "id": "strat-early-large-value",
+      "title": "One early large value stretches the right end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: the right boundary is the last index that is smaller than the running maximum",
+      "inputExample": "[1,3,2,2,2]",
+      "description": "The value 3 is early, but the values after it keep dropping below the running maximum. The right boundary is therefore the last of the small values, not the first.",
+      "testCriteria": "The answer is 4, the span from index 1 to index 4.",
+      "patterns": ["running-max", "running-min"]
+    },
+    {
+      "id": "req-duplicate-minimum",
+      "title": "Equal values are not out of order, a smaller later value is",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: comparisons must be strict, so equal neighbours do not extend the span",
+      "inputExample": "[2,2,1,2,2]",
+      "description": "The repeated 2s are fine on their own, but the 1 after them is smaller than the earlier values, so the left side must be pulled back to the start.",
+      "testCriteria": "The answer is 3, the span from index 0 to index 2.",
+      "patterns": ["strict-comparison", "running-min"]
+    },
+    {
+      "id": "req-single-element",
+      "title": "A single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the array can have length 1, which is always sorted",
+      "inputExample": "[7]",
+      "description": "One element cannot be out of order with anything.",
+      "testCriteria": "The answer is 0 and the bounds do not go out of range.",
+      "patterns": ["base-case"]
+    }
+  ]
+}

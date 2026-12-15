@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1046",
+  "number": "1046",
+  "approaches": [
+    {
+      "id": "resort",
+      "name": "Sort after each smash",
+      "isMain": true
+    },
+    {
+      "id": "heap",
+      "name": "Max heap",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Size",
+    "Cancel",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-single-stone",
+      "title": "Single stone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Requirement: one stone is already the last one",
+      "inputExample": "[7]",
+      "description": "With one stone there is no smash, so its weight is the answer.",
+      "testCriteria": "The reported weight is the stone's own weight.",
+      "patterns": [
+        "smash-loop"
+      ]
+    },
+    {
+      "id": "req-equal-pair",
+      "title": "Equal pair vanishes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cancel",
+      "derivationTrace": "Requirement: two equal stones leave nothing",
+      "inputExample": "[4,4]",
+      "description": "The two stones destroy each other completely, so nothing remains.",
+      "testCriteria": "The reported result is zero.",
+      "patterns": [
+        "smash-loop"
+      ]
+    },
+    {
+      "id": "str-resort",
+      "title": "Re-sort after a smash",
+      "origin": "strategy",
+      "approach": "resort",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the difference may belong in the middle of the list",
+      "inputExample": "[5,3,3,9]",
+      "description": "A smash can leave a stone that is heavier than some stones still waiting. The list must be re-sorted before the next pair is taken.",
+      "testCriteria": "Each smashed pair is the two heaviest stones at that moment.",
+      "patterns": [
+        "sort-after-smash"
+      ]
+    },
+    {
+      "id": "str-heap-top",
+      "title": "Heap returns the heaviest stone",
+      "origin": "strategy",
+      "approach": "heap",
+      "tag": "Order",
+      "derivationTrace": "Strategy: a max heap gives the top two directly",
+      "inputExample": "[2,9,7,1]",
+      "description": "A max heap removes the two largest stones without sorting the whole list again, and pushes back the difference when it is non-zero.",
+      "testCriteria": "Each step removes the two heaviest stones present at that moment.",
+      "patterns": [
+        "max-heap"
+      ]
+    },
+    {
+      "id": "str-heavy-diff",
+      "title": "Heavy difference rejoins",
+      "origin": "strategy",
+      "approach": "resort",
+      "tag": "Cancel",
+      "derivationTrace": "Strategy: a difference can remain heavy",
+      "inputExample": "[10,1,1]",
+      "description": "The difference of a smash can still be heavy, so it must rejoin the list at its sorted place rather than be dropped.",
+      "testCriteria": "The final weight matches the solver's own sequence of pairs, including the returned difference.",
+      "patterns": [
+        "sort-after-smash"
+      ]
+    }
+  ]
+}

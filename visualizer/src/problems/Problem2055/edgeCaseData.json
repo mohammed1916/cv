@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2055",
+  "number": "2055",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix counts with nearest candle lookup",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No enclosing candle",
+    "Candle-only range",
+    "Single candle"
+  ],
+  "cases": [
+    {
+      "id": "str-outside",
+      "title": "A plate outside all candles is not counted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No enclosing candle",
+      "derivationTrace": "The nearest candle inside the query does not exist, so the range has no plates between candles",
+      "inputExample": "{\"s\":\"|**|*\",\"queries\":[[0,1]]}",
+      "description": "The query covers plates but no two candles.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "nearest-candle-array",
+        "prefix-count"
+      ]
+    },
+    {
+      "id": "req-candle",
+      "title": "A range made only of candles has no plates between",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Candle-only range",
+      "derivationTrace": "Plates outside the outermost candles are excluded",
+      "inputExample": "{\"s\":\"||||\",\"queries\":[[0,3]]}",
+      "description": "Every character is a candle.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "prefix-count"
+      ]
+    },
+    {
+      "id": "req-single-candle",
+      "title": "A single candle cannot bound a range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single candle",
+      "derivationTrace": "Two distinct candles are required to form an interval",
+      "inputExample": "{\"s\":\"*|**\",\"queries\":[[1,3]]}",
+      "description": "Only one candle lies inside the query.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "nearest-candle-array"
+      ]
+    }
+  ]
+}

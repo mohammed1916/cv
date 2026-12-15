@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3797",
+  "number": "3797",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row-by-row route counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Blocked cells",
+    "Narrow grid",
+    "Reach limit"
+  ],
+  "cases": [
+    {
+      "id": "req-blocked",
+      "title": "Blocked cells cut routes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked cells",
+      "derivationTrace": "Requirement: \"#\" cells cannot be entered, so routes must avoid them",
+      "inputExample": "{\"grid\":[\".#.\",\".#.\",\"...\"],\"d\":2}",
+      "description": "A wall in the middle forces routes around it and some cells stay unreachable.",
+      "testCriteria": "Blocked cells must contribute no routes and must not be used as steps.",
+      "patterns": [
+        "grid-obstacles",
+        "row-dp"
+      ]
+    },
+    {
+      "id": "req-one-column",
+      "title": "A single column grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Narrow grid",
+      "derivationTrace": "Requirement: the grid can be one column wide, so there are no sideways steps",
+      "inputExample": "{\"grid\":[\".\",\".\",\".\"],\"d\":1}",
+      "description": "With one column, the only moves are vertical, so the sideways rule has nothing to count.",
+      "testCriteria": "The solver must handle an empty sideways window without errors.",
+      "patterns": [
+        "row-dp",
+        "edge-width"
+      ]
+    },
+    {
+      "id": "req-small-d",
+      "title": "Distance too small for any sideways move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reach limit",
+      "derivationTrace": "Requirement: d limits how far a step can cover, so a small d can rule out a neighbouring column",
+      "inputExample": "{\"grid\":[\"...\",\"...\",\"...\"],\"d\":1}",
+      "description": "With the smallest distance, the vertical reach is zero, which removes most options.",
+      "testCriteria": "The trace must show the vertical reach as zero and the counts reflecting only permitted steps.",
+      "patterns": [
+        "reach-limit",
+        "row-dp"
+      ]
+    }
+  ]
+}

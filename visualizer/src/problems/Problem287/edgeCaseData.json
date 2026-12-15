@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem287",
+  "number": "287",
+  "approaches": [
+    { "id": "main", "name": "Floyd's cycle detection", "isMain": true }
+  ],
+  "tags": ["Two values", "Repeat near front", "Cycle entrance", "Largest value repeated"],
+  "cases": [
+    {
+      "id": "req-two-values",
+      "title": "The shortest allowed array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two values",
+      "derivationTrace": "Requirement: the array has n + 1 entries with n at least 1, so length two is the minimum",
+      "inputExample": "[1,1]",
+      "description": "The only possible repeated value is 1, and both pointers must still meet correctly.",
+      "testCriteria": "The solver must return 1.",
+      "patterns": ["floyd-cycle-detection"]
+    },
+    {
+      "id": "req-repeat-near-front",
+      "title": "The repeated value appears early",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeat near front",
+      "derivationTrace": "Requirement: the duplicate can sit at any two positions, including the first ones",
+      "inputExample": "[2,2,5,4,1,3]",
+      "description": "The repeated value is at the start, so the cycle entrance is reached quickly.",
+      "testCriteria": "The solver must return 2 without changing the array.",
+      "patterns": ["floyd-cycle-detection"]
+    },
+    {
+      "id": "str-cycle-entrance",
+      "title": "The walk enters a cycle that does not start at index 0",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle entrance",
+      "derivationTrace": "Strategy: the index walk has a tail and a loop, and the loop entrance is the repeated value",
+      "inputExample": "[6,2,4,1,6,3,5]",
+      "description": "The walk from index 0 runs into a loop before reaching the repeated value, so the tail length matters.",
+      "testCriteria": "The solver must return 6, which is the entrance of the cycle reached from index 0.",
+      "patterns": ["floyd-cycle-detection", "cycle-entrance"]
+    },
+    {
+      "id": "req-largest-value-repeated",
+      "title": "The largest possible value is the duplicate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest value repeated",
+      "derivationTrace": "Requirement: the values are between 1 and n, so the repeated value can equal n",
+      "inputExample": "[5,1,2,3,4,5]",
+      "description": "The duplicate is the largest index the walk can reach, so the index-pointer must stay in range.",
+      "testCriteria": "The solver must return 5 and must never read beyond the array.",
+      "patterns": ["floyd-cycle-detection"]
+    }
+  ]
+}

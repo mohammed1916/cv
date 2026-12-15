@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3838",
+  "number": "3838",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sum weights, mod 26, reverse letter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Modulo Wrap",
+    "Single Letter",
+    "Zero Total",
+    "Word Order"
+  ],
+  "cases": [
+    {
+      "id": "req-wrap",
+      "title": "Total that wraps to zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulo Wrap",
+      "derivationTrace": "Requirement: a sum of exactly 26 gives remainder zero",
+      "inputExample": "{\"words\":[\"ab\"],\"weights\":[13,13,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}",
+      "description": "A total equal to the modulus maps to the top letter of the reversed alphabet.",
+      "testCriteria": "The mapping for remainder zero must produce z.",
+      "patterns": [
+        "modulo-mapping",
+        "reverse-alphabet"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One-letter word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: each word can have one letter, so the total is one weight",
+      "inputExample": "{\"words\":[\"q\"],\"weights\":[4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4]}",
+      "description": "A single letter total is just its weight before the modulus.",
+      "testCriteria": "The output letter depends only on that one weight.",
+      "patterns": [
+        "modulo-mapping"
+      ]
+    },
+    {
+      "id": "main-order",
+      "title": "Word order defines the output",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Word Order",
+      "derivationTrace": "Strategy: the output follows the word order, not a sorted order",
+      "inputExample": "{\"words\":[\"zy\",\"ab\",\"mn\"],\"weights\":[1,8,15,22,29,36,43,50,57,64,71,78,85,92,99,6,13,20,27,34,41,48,55,62,69,76]}",
+      "description": "Reordering the same words would change the output string.",
+      "testCriteria": "The letters appear in the same order as their words.",
+      "patterns": [
+        "modulo-mapping",
+        "string-build-order"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Weights that sum to a multiple of 26",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Total",
+      "derivationTrace": "Requirement: the remainder can be zero for several different totals",
+      "inputExample": "{\"words\":[\"aa\",\"bb\"],\"weights\":[1,1,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12]}",
+      "description": "Two different totals can both reduce to the same remainder class.",
+      "testCriteria": "Both outputs must follow the same reverse mapping.",
+      "patterns": [
+        "modulo-mapping"
+      ]
+    }
+  ]
+}

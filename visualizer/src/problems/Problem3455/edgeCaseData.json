@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3455",
+  "number": "3455",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Earliest prefix, middle and suffix",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeated Letters",
+    "Missing Part",
+    "Star Edges",
+    "Overlap Rule"
+  ],
+  "cases": [
+    {
+      "id": "req-missing",
+      "title": "A required part never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Part",
+      "derivationTrace": "Requirement: each of the three parts must occur in order",
+      "inputExample": "{\"s\":\"abcdef\",\"p\":\"x*y*z\"}",
+      "description": "None of the parts occur, so no match exists.",
+      "testCriteria": "Answer must report that no matching span exists.",
+      "patterns": [
+        "pattern-split",
+        "no-match"
+      ]
+    },
+    {
+      "id": "req-star-edge",
+      "title": "Empty prefix and suffix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Star Edges",
+      "derivationTrace": "Requirement: a star at either end matches an empty part",
+      "inputExample": "{\"s\":\"aabbcc\",\"p\":\"*b*c\"}",
+      "description": "The prefix is empty, so the span can start anywhere the middle is found.",
+      "testCriteria": "Answer must allow empty parts and pick the shortest span.",
+      "patterns": [
+        "empty-part",
+        "earliest-occurrence"
+      ]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "Parts cannot overlap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap Rule",
+      "derivationTrace": "Strategy: the middle is searched only after the prefix ends",
+      "inputExample": "{\"s\":\"aaaa\",\"p\":\"aa*a*a\"}",
+      "description": "The prefix and middle must not share characters, which limits the usable starts.",
+      "testCriteria": "Answer must respect non-overlap between consecutive parts.",
+      "patterns": [
+        "earliest-occurrence",
+        "non-overlap"
+      ]
+    },
+    {
+      "id": "req-repeated",
+      "title": "Repeated letters and earliest choice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Letters",
+      "derivationTrace": "Requirement: taking the earliest occurrence of each part is sufficient",
+      "inputExample": "{\"s\":\"abcabcabc\",\"p\":\"a*c*b\"}",
+      "description": "Several occurrences exist, and the shortest span depends on the order of choices.",
+      "testCriteria": "Answer must return the shortest valid span length.",
+      "patterns": [
+        "earliest-occurrence",
+        "shortest-span"
+      ]
+    }
+  ]
+}

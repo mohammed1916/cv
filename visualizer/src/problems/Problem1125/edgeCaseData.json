@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1125",
+  "number": "1125",
+  "approaches": [
+    { "id": "main", "name": "Bitmask DP over skills", "isMain": true }
+  ],
+  "tags": ["Single Person", "Overlap", "Full Match"],
+  "cases": [
+    {
+      "id": "req-single-skill",
+      "title": "One required skill with two candidates",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Person",
+      "derivationTrace": "Requirement: the team must cover every required skill, and one skill can be covered by any person who holds it",
+      "inputExample": "{\"req_skills\":[\"go\"],\"people\":[[\"go\"],[\"go\"]]}",
+      "description": "Two people both cover the one skill. Either one is a valid team of size one, and the answer must not be size two.",
+      "testCriteria": "The team has one member.",
+      "patterns": ["bitmask-dp", "set-cover"]
+    },
+    {
+      "id": "strat-overlap-chain",
+      "title": "Two people cover the skills with overlap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: each mask extends by one person at a time, so overlapping skills must still be combined correctly",
+      "inputExample": "{\"req_skills\":[\"a\",\"b\",\"c\"],\"people\":[[\"a\",\"b\"],[\"b\",\"c\"],[\"c\"]]}",
+      "description": "No single person covers all three skills. The smallest team uses the first two people, whose skill sets overlap on b.",
+      "testCriteria": "The team has two members, and their combined masks cover a, b and c.",
+      "patterns": ["bitmask-dp", "set-cover"]
+    },
+    {
+      "id": "strat-full-match",
+      "title": "One person already covers every skill",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Match",
+      "derivationTrace": "Strategy: the full mask can be reached from the empty team in one step, so the search should stop at size one",
+      "inputExample": "{\"req_skills\":[\"x\",\"y\"],\"people\":[[\"x\"],[\"y\"],[\"x\",\"y\"]]}",
+      "description": "The third person alone covers both skills, which beats the two-person team formed by the other entries.",
+      "testCriteria": "The team is the third person alone, with size one.",
+      "patterns": ["bitmask-dp", "set-cover"]
+    }
+  ]
+}

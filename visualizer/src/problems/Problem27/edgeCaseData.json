@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem27",
+  "number": "27",
+  "approaches": [
+    { "id": "main", "name": "Two indices (scan and write slot)", "isMain": true }
+  ],
+  "tags": ["Remove all", "Target absent", "Interleaved", "Empty array"],
+  "cases": [
+    {
+      "id": "req-remove-all",
+      "title": "Every value equals the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Remove all",
+      "derivationTrace": "Requirement: any number of elements may equal val, including all of them",
+      "inputExample": "{\"nums\":[4,4,4],\"val\":4}",
+      "description": "No value is kept, so the write slot never moves.",
+      "testCriteria": "The kept count is zero and the write slot never advances.",
+      "patterns": ["two-index-filter", "all-removed"]
+    },
+    {
+      "id": "req-target-absent",
+      "title": "The target never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target absent",
+      "derivationTrace": "Requirement: val may be absent from nums, in which case nothing is removed",
+      "inputExample": "{\"nums\":[9,8,7],\"val\":1}",
+      "description": "Every element is kept, so the write slot follows the scan index one for one.",
+      "testCriteria": "The kept count equals the array length and the order is unchanged.",
+      "patterns": ["two-index-filter", "no-op-copy"]
+    },
+    {
+      "id": "strategy-interleaved",
+      "title": "Removed values sit between kept values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interleaved",
+      "derivationTrace": "Strategy: kept values shift left only into the write slot, and removed values are skipped",
+      "inputExample": "{\"nums\":[0,2,2,3,0,4,2],\"val\":2}",
+      "description": "Several removed values are scattered through the array, so the write slot must stop and resume repeatedly.",
+      "testCriteria": "Kept values are copied in their original order and the write slot pauses at each removed value.",
+      "patterns": ["two-index-filter", "order-preserving"]
+    },
+    {
+      "id": "strategy-empty-array",
+      "title": "An empty array returns zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty array",
+      "derivationTrace": "Strategy: the scan has no index to visit when the array is empty",
+      "inputExample": "{\"nums\":[],\"val\":0}",
+      "description": "Nothing is scanned and nothing is removed, so the kept count is zero.",
+      "testCriteria": "The scan never starts and the returned count is zero.",
+      "patterns": ["two-index-filter", "boundary-check"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2755",
+  "number": "2755",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive merge with index-wise arrays",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Array length",
+    "Null and primitive",
+    "Key only on one side",
+    "Nested objects"
+  ],
+  "cases": [
+    {
+      "id": "strat-array-length",
+      "title": "Arrays of different lengths merge by index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Array length",
+      "derivationTrace": "Strategy: array merge walks to the longer length and passes missing values through",
+      "inputExample": "{\"a\":[1,{\"x\":2}],\"b\":[5]}",
+      "description": "The shorter array has no value at the second index, so that position keeps the first array value. It tests that a missing index does not overwrite a present value.",
+      "testCriteria": "The trace must show the result as long as the longer array and each index merged with the matching value, if one exists.",
+      "patterns": [
+        "deep-merge",
+        "array-index-merge"
+      ]
+    },
+    {
+      "id": "req-primitive-wins",
+      "title": "Primitive from second object wins",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null and primitive",
+      "derivationTrace": "Requirement: the second object wins for any non-recursive case",
+      "inputExample": "{\"a\":{\"k\":null},\"b\":{\"k\":0}}",
+      "description": "When the values are not both objects or both arrays, the second value replaces the first. Null and zero are both present values, so the replacement must still happen.",
+      "testCriteria": "The trace must show the key k taking the second value, zero, and not keeping null.",
+      "patterns": [
+        "deep-merge",
+        "value-precedence"
+      ]
+    },
+    {
+      "id": "req-one-side-key",
+      "title": "Key present on only one side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Key only on one side",
+      "derivationTrace": "Requirement: the result has every key from both objects",
+      "inputExample": "{\"a\":{\"p\":{\"q\":1}},\"b\":{\"r\":[2]}}",
+      "description": "Keys that exist in only one object are copied unchanged. The example has a nested key on one side and a different key on the other side.",
+      "testCriteria": "The trace must show both keys in the merged result with their original values.",
+      "patterns": [
+        "deep-merge",
+        "key-union"
+      ]
+    },
+    {
+      "id": "strat-mismatch",
+      "title": "Array on one side and object on the other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested objects",
+      "derivationTrace": "Strategy: recursion needs both values to be the same container type",
+      "inputExample": "{\"a\":{\"n\":[1,2]},\"b\":{\"n\":{\"m\":3}}}",
+      "description": "One side is an array and the other is an object, so the recursion rule for both containers does not apply. The second value must win in this mismatch.",
+      "testCriteria": "The trace must show the mismatch falling through to the replacement rule rather than a recursive merge.",
+      "patterns": [
+        "deep-merge",
+        "type-mismatch"
+      ]
+    }
+  ]
+}

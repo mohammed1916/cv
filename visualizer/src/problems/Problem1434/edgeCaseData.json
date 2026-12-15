@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1434",
+  "number": "1434",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bitmask DP over hats",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One choice",
+    "Shared hat",
+    "Overlap"
+  ],
+  "cases": [
+    {
+      "id": "req-one-choice",
+      "title": "Each person has one option",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One choice",
+      "derivationTrace": "Requirement: a person may list a single hat",
+      "inputExample": "{\"hats\":[[1],[2]]}",
+      "description": "Each person has exactly one possible hat, so there is at most one valid assignment.",
+      "testCriteria": "The count is the number of distinct full assignments.",
+      "patterns": [
+        "bitmask-dp"
+      ]
+    },
+    {
+      "id": "str-shared-hat",
+      "title": "Two people want only the same hat",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared hat",
+      "derivationTrace": "Strategy: a hat can be given to only one person, so the mask must block the second person",
+      "inputExample": "{\"hats\":[[3],[3]]}",
+      "description": "Each hat is used once, so no complete assignment exists when both people need the same single hat.",
+      "testCriteria": "The count is zero.",
+      "patterns": [
+        "bitmask-dp",
+        "hat-by-hat"
+      ]
+    },
+    {
+      "id": "str-overlap",
+      "title": "Overlapping options with one spare hat",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: a hat offered to several people is counted only once per assignment",
+      "inputExample": "{\"hats\":[[3,5,1],[3,5],[5,4]]}",
+      "description": "Overlapping preferences mean several hats can be given out in different orders, and each hat is considered once.",
+      "testCriteria": "The count matches the number of distinct complete assignments, with no hat used twice.",
+      "patterns": [
+        "bitmask-dp",
+        "hat-by-hat"
+      ]
+    }
+  ]
+}

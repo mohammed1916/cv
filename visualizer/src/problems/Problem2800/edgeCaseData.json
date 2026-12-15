@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2800",
+  "number": "2800",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Permutation merge with overlap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Containment",
+    "Overlap Chain",
+    "Repeats",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-containment",
+      "title": "A contained string adds nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Containment",
+      "derivationTrace": "Requirement: one string can be a substring of another",
+      "inputExample": "{\"a\":\"abc\",\"b\":\"b\",\"c\":\"cd\"}",
+      "description": "The middle string is already inside the first, so only the tail of c should be appended.",
+      "testCriteria": "The answer contains all three strings and is abcd-like with the overlap used once.",
+      "patterns": [
+        "overlap-merge",
+        "containment-check"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "Overlap must follow a chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap Chain",
+      "derivationTrace": "Strategy: the best order chains neighbours by their largest suffix-prefix overlap",
+      "inputExample": "{\"a\":\"cd\",\"b\":\"ab\",\"c\":\"bc\"}",
+      "description": "Three strings overlap one after another. Only an order that follows the chain gives the shortest result.",
+      "testCriteria": "The answer is the shortest chain, not the input order concatenation.",
+      "patterns": [
+        "permutation-search",
+        "overlap-merge"
+      ]
+    },
+    {
+      "id": "strat-repeats",
+      "title": "Identical strings collapse",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: a string already contained in the result is not appended again",
+      "inputExample": "{\"a\":\"z\",\"b\":\"z\",\"c\":\"z\"}",
+      "description": "All three are the same, so the shortest answer is a single copy.",
+      "testCriteria": "The result is one copy of the string.",
+      "patterns": [
+        "containment-check"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal lengths need the lexicographic tie-break",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when two shortest answers have the same length, the smaller one must be returned",
+      "inputExample": "{\"a\":\"ab\",\"b\":\"ba\",\"c\":\"c\"}",
+      "description": "More than one order can give the same length, so the comparison must choose deterministically.",
+      "testCriteria": "Returns the shortest result and, among equal lengths, the lexicographically smaller one.",
+      "patterns": [
+        "permutation-search",
+        "tie-break"
+      ]
+    }
+  ]
+}

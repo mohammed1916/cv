@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem306",
+  "number": "306",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try every first two terms, then extend",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Split Points",
+    "Leading Zero",
+    "Big Sums"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "req-minimum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Split Points",
+      "derivationTrace": "Requirement: three digits is the shortest string that can hold a sequence",
+      "inputExample": "123",
+      "description": "Three digits can be split as 1, 2, 3, which is additive. This is the smallest valid input.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "split-first-two",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-zero",
+      "title": "strat-zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading Zero",
+      "derivationTrace": "Strategy: a single zero digit is a valid term",
+      "inputExample": "101",
+      "description": "The term 0 is allowed because it is one digit. The first two terms 1 and 0 must still produce 1 as the third term.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "leading-zero-rule",
+        "split-first-two"
+      ]
+    },
+    {
+      "id": "strat-leading",
+      "title": "strat-leading",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading Zero",
+      "derivationTrace": "Strategy: a multi-digit term may not begin with zero",
+      "inputExample": "1203",
+      "description": "The split 1, 2, 03 would need the term 03, which is not allowed. Every other split fails the sum test.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "leading-zero-rule",
+        "prune-invalid-term"
+      ]
+    },
+    {
+      "id": "strat-big-sum",
+      "title": "strat-big-sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Big Sums",
+      "derivationTrace": "Strategy: terms can exceed safe integer range",
+      "inputExample": "1111",
+      "description": "Long terms can overflow ordinary numbers. The sum must be exact for every split the search tries.",
+      "testCriteria": "The answer is false without precision loss.",
+      "patterns": [
+        "big-integer-sum",
+        "sequence-extension"
+      ]
+    }
+  ]
+}

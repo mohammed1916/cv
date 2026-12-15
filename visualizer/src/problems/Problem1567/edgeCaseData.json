@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1567",
+  "number": "1567",
+  "approaches": [
+    { "id": "main", "name": "Positive and negative run lengths", "isMain": true }
+  ],
+  "tags": ["Single value", "All negative", "Zero split", "Even negatives"],
+  "cases": [
+    {
+      "id": "req-single-negative",
+      "title": "A single negative value has no positive subarray",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the array can hold one value, and a lone negative number gives a negative product",
+      "inputExample": "[-4]",
+      "description": "The only subarray has an odd count of negatives, so its product is negative and the answer is 0.",
+      "testCriteria": "The best length stays at 0 across the whole trace.",
+      "patterns": ["sign-tracking", "single-value"]
+    },
+    {
+      "id": "strat-all-negative",
+      "title": "All negative values pair up into a positive run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All negative",
+      "derivationTrace": "The negative-run counter grows when a negative follows a negative, and it becomes the positive length",
+      "inputExample": "[-1, -2, -3]",
+      "description": "The first two values form a positive product, but adding the third makes the product negative. The best run should stop at length two.",
+      "testCriteria": "The best length is 2 and the third value shows the sign flip.",
+      "patterns": ["sign-tracking", "negative-run-counter"]
+    },
+    {
+      "id": "strat-zero-split",
+      "title": "A zero resets both counters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero split",
+      "derivationTrace": "A zero makes every product through it zero, so both the positive and negative lengths restart",
+      "inputExample": "[2, 0, 3, -1]",
+      "description": "The zero separates the array into two parts, and no run may cross it. Of the pieces after it, the 3 alone is positive, while 3 and -1 together have an odd negative count and cannot count.",
+      "testCriteria": "The counters clear at the zero, and the best length is 1, from the single value 3.",
+      "patterns": ["sign-tracking", "zero-resets-window"]
+    },
+    {
+      "id": "strat-even-negatives",
+      "title": "An even count of negatives keeps the whole array positive",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even negatives",
+      "derivationTrace": "Two negatives flip the sign twice, so the negative-run counter carries the full length into the positive one",
+      "inputExample": "[1, -2, -3, 4]",
+      "description": "The two negatives cancel, so the whole array has a positive product. The best length is the full length of four.",
+      "testCriteria": "The positive length reaches 4 at the last value and the answer is 4.",
+      "patterns": ["sign-tracking", "negative-run-counter"]
+    }
+  ]
+}

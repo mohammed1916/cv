@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2587",
+  "number": "2587",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort descending and count positive prefixes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Negative",
+    "Zero",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: One value",
+      "inputExample": "{\"nums\":[-4]}",
+      "description": "The only prefix is the single value, which is negative.",
+      "testCriteria": "The count of positive prefixes must be zero.",
+      "patterns": [
+        "greedy-choice",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "All values negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: All values negative",
+      "inputExample": "{\"nums\":[-5,-2,-1]}",
+      "description": "No arrangement can keep a positive prefix sum, so the score is zero.",
+      "testCriteria": "The score must be zero for every arrangement.",
+      "patterns": [
+        "greedy-choice",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-zero",
+      "title": "Zeros do not add to the score",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: Zeros do not add to the score",
+      "inputExample": "{\"nums\":[0,0,3]}",
+      "description": "Zero prefix sums are not positive, so the zeros must be placed where they do not count.",
+      "testCriteria": "The score must count only prefixes that are strictly positive.",
+      "patterns": [
+        "greedy-choice",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-ties",
+      "title": "Equal values in the descending order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: Equal values in the descending order",
+      "inputExample": "{\"nums\":[2,2,-2,-2,1]}",
+      "description": "Equal values can be placed in any order among themselves, so ties must not change the score.",
+      "testCriteria": "The solver must not depend on the order chosen among equal values.",
+      "patterns": [
+        "greedy-choice",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

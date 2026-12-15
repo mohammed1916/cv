@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2129",
+  "number": "2129",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Length-based casing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short words",
+    "Single letters",
+    "Spacing"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Two-letter words go fully lowercase",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short words",
+      "derivationTrace": "Requirement: words of length 1 or 2 are lowercase, longer words are capitalized",
+      "inputExample": "ab CD efg",
+      "description": "Two-letter and one-letter words sit at the boundary of the length rule, so both must be lowercased.",
+      "testCriteria": "Output shows ab and cd lowercase with a leading capital only on the three-letter word.",
+      "patterns": [
+        "length-threshold"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single long-enough word keeps one capital",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letters",
+      "derivationTrace": "Requirement: the title can be one word of any allowed length",
+      "inputExample": "hELLO",
+      "description": "A title with a single word checks that the split and join do not add or drop characters.",
+      "testCriteria": "Result is one word, first letter capital and the rest lowercase.",
+      "patterns": [
+        "string-rebuild"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Mixed case inside each word is flattened",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spacing",
+      "derivationTrace": "Strategy: lowercasing the rest of each word erases any inner capitals",
+      "inputExample": "THe qUICK brOWN",
+      "description": "Each word is first normalised so inner capitals from the input do not survive into the output.",
+      "testCriteria": "Each word has exactly one capital at the start when long, and no inner capitals.",
+      "patterns": [
+        "normalize-then-capitalize"
+      ]
+    }
+  ]
+}

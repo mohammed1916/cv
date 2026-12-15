@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem405",
+  "number": "405",
+  "approaches": [
+    { "id": "main", "name": "Repeated nibble extraction", "isMain": true }
+  ],
+  "tags": ["Zero", "Negative", "Boundary", "Small"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero has no nibbles to read",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: num can be 0, which must produce a single zero digit",
+      "inputExample": "0",
+      "description": "The loop would produce no digits, so zero needs its own case.",
+      "testCriteria": "The answer is \"0\".",
+      "patterns": ["nibble-extraction"]
+    },
+    {
+      "id": "strat-negative",
+      "title": "A negative value uses two's complement",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative",
+      "derivationTrace": "Strategy: a negative number is read as its unsigned 32-bit value before taking nibbles",
+      "inputExample": "-1",
+      "description": "Adding 2^32 turns -1 into all thirty-two bits set, which gives eight f digits.",
+      "testCriteria": "The answer is ffffffff, with no minus sign.",
+      "patterns": ["nibble-extraction", "twos-complement"]
+    },
+    {
+      "id": "strat-boundary",
+      "title": "The smallest signed 32-bit value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the most negative value maps to the unsigned value 2^31",
+      "inputExample": "-2147483648",
+      "description": "Only the top bit is set after the conversion, so the first nibble is 8 and the rest are zero.",
+      "testCriteria": "The answer is 80000000.",
+      "patterns": ["nibble-extraction", "twos-complement"]
+    },
+    {
+      "id": "req-small",
+      "title": "A small positive value with a single low nibble",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small",
+      "derivationTrace": "Requirement: values below 16 give only one hex digit",
+      "inputExample": "255",
+      "description": "Two nibbles are read for 255, and the reversed collection must put the high one first.",
+      "testCriteria": "The answer is ff.",
+      "patterns": ["nibble-extraction"]
+    }
+  ]
+}

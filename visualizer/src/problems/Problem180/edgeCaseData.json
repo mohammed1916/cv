@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem180",
+  "number": "180",
+  "approaches": [
+    { "id": "main", "name": "Sort by id and track the run", "isMain": true }
+  ],
+  "tags": ["Run Break", "Long Run", "Exact Adjacency", "Unsorted Input"],
+  "cases": [
+    {
+      "id": "req-no-run",
+      "title": "Equal values that are not three in a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Run Break",
+      "derivationTrace": "Requirement: a number must appear at least three times in a row, so two equal rows are not enough",
+      "inputExample": "[{\"id\":1,\"num\":5},{\"id\":2,\"num\":5},{\"id\":3,\"num\":9}]",
+      "description": "The value 5 appears twice in a row and then breaks. No value reaches three.",
+      "testCriteria": "The result must be empty.",
+      "patterns": ["run-length", "run-reset"]
+    },
+    {
+      "id": "req-long-run",
+      "title": "A long run is reported once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long Run",
+      "derivationTrace": "Requirement: each qualifying num is reported once, even when its run is longer than three",
+      "inputExample": "[{\"id\":1,\"num\":8},{\"id\":2,\"num\":8},{\"id\":3,\"num\":8},{\"id\":4,\"num\":8}]",
+      "description": "Four rows form one run. The value 8 must appear once in the answer, not once for each extra row.",
+      "testCriteria": "The result must contain 8 exactly once.",
+      "patterns": ["run-length", "set-dedupe"]
+    },
+    {
+      "id": "strat-main-id-gap",
+      "title": "A gap in ids breaks the run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Adjacency",
+      "derivationTrace": "Strategy: the run continues only when the next id is exactly one more, so a missing id resets the count",
+      "inputExample": "[{\"id\":1,\"num\":2},{\"id\":2,\"num\":2},{\"id\":4,\"num\":2},{\"id\":5,\"num\":2}]",
+      "description": "Ids 1 and 2 form a run of two, then id 3 is missing, so ids 4 and 5 start a new run of two. Neither reaches three.",
+      "testCriteria": "The trace must reset the run at id 4 and the result must be empty.",
+      "patterns": ["run-length", "run-reset"]
+    },
+    {
+      "id": "strat-main-unsorted",
+      "title": "Rows given out of id order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted Input",
+      "derivationTrace": "Strategy: the scan must read rows by id, so the input order must not matter",
+      "inputExample": "[{\"id\":3,\"num\":6},{\"id\":1,\"num\":6},{\"id\":2,\"num\":6}]",
+      "description": "The three rows are listed out of order but have consecutive ids 1 to 3 with the same num, which forms a run.",
+      "testCriteria": "The sorted scan must find the run and the result must contain 6.",
+      "patterns": ["run-length", "sort-first"]
+    }
+  ]
+}

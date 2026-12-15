@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1034",
+  "number": "1034",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DFS for component and border",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Edges",
+    "Connectivity",
+    "Border"
+  ],
+  "cases": [
+    {
+      "id": "req-grid-edge",
+      "title": "Grid edge counts as outside",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edges",
+      "derivationTrace": "Requirement: a cell on the grid edge is a border cell regardless of its neighbours",
+      "inputExample": "{\"grid\":[[1,1],[1,1]],\"row\":0,\"col\":0,\"color\":2}",
+      "description": "Every cell in a uniform small grid touches the edge, so every component cell is a border cell.",
+      "testCriteria": "Every cell of the component is recoloured.",
+      "patterns": [
+        "edge-border"
+      ]
+    },
+    {
+      "id": "req-lone-cell",
+      "title": "Single-cell component",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Connectivity",
+      "derivationTrace": "Requirement: a cell with no same-value neighbour forms its own component",
+      "inputExample": "{\"grid\":[[1,2],[2,1]],\"row\":0,\"col\":0,\"color\":3}",
+      "description": "The starting cell has no neighbour with its value, so it is alone in its component and is recoloured.",
+      "testCriteria": "Only the starting cell changes.",
+      "patterns": [
+        "component-search"
+      ]
+    },
+    {
+      "id": "str-interior",
+      "title": "Interior cells keep their value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Border",
+      "derivationTrace": "Strategy: a fully surrounded cell is not on the border",
+      "inputExample": "{\"grid\":[[1,1,1],[1,1,1],[1,1,1]],\"row\":1,\"col\":1,\"color\":2}",
+      "description": "The centre of a uniform grid has four same-value neighbours and is not on the edge, so it must keep its value.",
+      "testCriteria": "Only ring cells change; the centre keeps its original value.",
+      "patterns": [
+        "edge-border",
+        "interior-check"
+      ]
+    },
+    {
+      "id": "str-separate",
+      "title": "Same value, separate region",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Connectivity",
+      "derivationTrace": "Strategy: equal values that are not connected stay unchanged",
+      "inputExample": "{\"grid\":[[3,3,0],[3,0,0],[3,3,3]],\"row\":0,\"col\":0,\"color\":1}",
+      "description": "Some cells have the same value as the start but lie in a different region, separated by another value. Only the connected part may be recoloured.",
+      "testCriteria": "Cells with the original value that are not connected to the start stay unchanged.",
+      "patterns": [
+        "component-search"
+      ]
+    },
+    {
+      "id": "str-same-colour",
+      "title": "New colour equals old colour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edges",
+      "derivationTrace": "Strategy: recolouring to the same value changes nothing",
+      "inputExample": "{\"grid\":[[2,2],[2,2]],\"row\":1,\"col\":0,\"color\":2}",
+      "description": "Choosing the existing value as the new colour is allowed. The search must still finish and return an unchanged grid.",
+      "testCriteria": "The returned grid equals the input grid.",
+      "patterns": [
+        "idempotent-recolour"
+      ]
+    }
+  ]
+}

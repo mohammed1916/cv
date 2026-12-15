@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3736",
+  "number": "3736",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Raise every value to the maximum and add the gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Equal values",
+    "Maximum position",
+    "Gap sum",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: at least one value exists and it is already the maximum",
+      "inputExample": "[4]",
+      "description": "With one value there is nothing to raise.",
+      "testCriteria": "The solver must return zero moves.",
+      "patterns": [
+        "gap-to-maximum",
+        "boundary-single"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "All values already equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: values can all be equal, so every gap is zero",
+      "inputExample": "[7,7,7]",
+      "description": "No move is needed when every value equals the target.",
+      "testCriteria": "The solver must return zero moves.",
+      "patterns": [
+        "gap-to-maximum"
+      ]
+    },
+    {
+      "id": "req-max-first",
+      "title": "Maximum at the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum position",
+      "derivationTrace": "Requirement: the target is the largest value wherever it sits",
+      "inputExample": "[9,1,1]",
+      "description": "The position of the maximum should not change the sum of gaps.",
+      "testCriteria": "The result must not depend on where the maximum is in the array.",
+      "patterns": [
+        "gap-to-maximum",
+        "order-independent"
+      ]
+    },
+    {
+      "id": "strat-gap-sum",
+      "title": "Gap sum from one large outlier",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap sum",
+      "derivationTrace": "Strategy: each value contributes its own gap to the maximum, so one far value dominates the total",
+      "inputExample": "[1,100,50]",
+      "description": "The approach adds one gap per value, so the small values dominate the sum.",
+      "testCriteria": "The total must be the sum of individual gaps and not the largest single gap.",
+      "patterns": [
+        "gap-to-maximum",
+        "running-sum"
+      ]
+    },
+    {
+      "id": "req-value-bounds",
+      "title": "Values at both bounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: values are from 1 to 100, so the gap can be as large as 99 per value",
+      "inputExample": "[1,100]",
+      "description": "The smallest allowed value must climb to the largest allowed value.",
+      "testCriteria": "The solver must use the full gap without overflowing or clamping.",
+      "patterns": [
+        "bounds",
+        "gap-to-maximum"
+      ]
+    }
+  ]
+}

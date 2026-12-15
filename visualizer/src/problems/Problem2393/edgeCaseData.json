@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2393",
+  "number": "2393",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Run length accumulation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Plateau",
+    "Full Run"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single value is a valid subarray",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: each one-element subarray counts, so the minimum answer is the length",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "The only subarray is one element, which counts.",
+      "testCriteria": "The result is one.",
+      "patterns": [
+        "run-length-counting"
+      ]
+    },
+    {
+      "id": "str-plateau",
+      "title": "Equal neighbours break every run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Plateau",
+      "derivationTrace": "Strategy: a non-increase resets the current run length to one",
+      "inputExample": "{\"nums\":[2,2,2]}",
+      "description": "No pair of equal neighbours is strictly increasing, so only single elements count.",
+      "testCriteria": "The run length resets at every repeated value.",
+      "patterns": [
+        "run-length-counting",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "str-full",
+      "title": "The whole array is one increasing run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Run",
+      "derivationTrace": "Strategy: a long run contributes its length at each step, so all sub-runs are added",
+      "inputExample": "{\"nums\":[1,2,3,4,5,6,7,8,9]}",
+      "description": "Each new element extends the run by one, adding every subarray that ends there.",
+      "testCriteria": "The count accumulates the current run length at each index.",
+      "patterns": [
+        "run-length-counting",
+        "sliding-window"
+      ]
+    }
+  ]
+}

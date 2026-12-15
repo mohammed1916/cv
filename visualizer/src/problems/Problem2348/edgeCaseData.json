@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2348",
+  "number": "2348",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Run counter over zero values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All Zero",
+    "Single Zero",
+    "No Zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "Every value is zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Zero",
+      "derivationTrace": "Requirement: a run of length n of zeros contributes n times n plus one over two subarrays",
+      "inputExample": "{\"nums\":[0,0,0]}",
+      "description": "Every contiguous subarray is zero-filled, so the total is the number of subarrays.",
+      "testCriteria": "The total should match the triangular count for the run length.",
+      "patterns": [
+        "run-counter",
+        "triangular-sum"
+      ]
+    },
+    {
+      "id": "strat-run-restart",
+      "title": "Non-zero values reset the run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Zero",
+      "derivationTrace": "Strategy: a non-zero value resets the run counter, so zeros on either side do not combine",
+      "inputExample": "{\"nums\":[1,0,0,-2,0]}",
+      "description": "Two zeros form one run, and a lone zero on the far side forms another, separated by non-zero values.",
+      "testCriteria": "The count should add the run totals separately rather than merging across the non-zero values.",
+      "patterns": [
+        "run-counter",
+        "reset-on-break"
+      ]
+    },
+    {
+      "id": "req-no-zeros",
+      "title": "No zero at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Zeros",
+      "derivationTrace": "Requirement: with no zero values, no subarray qualifies",
+      "inputExample": "{\"nums\":[-1,-3]}",
+      "description": "Every value is non-zero, so every candidate subarray fails.",
+      "testCriteria": "The answer should be zero.",
+      "patterns": [
+        "run-counter",
+        "no-match"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2945",
+  "number": "2945",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Last piece table over prefix sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Monotone",
+    "Merge"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "One value forms one piece",
+      "inputExample": "[9]",
+      "description": "Checks the base case.",
+      "testCriteria": "Solver returns one.",
+      "patterns": [
+        "prefix-sum",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-already-monotone",
+      "title": "Already non-decreasing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Monotone",
+      "derivationTrace": "Each element can be its own piece, so the answer is the length",
+      "inputExample": "[1,2,3,4]",
+      "description": "Tests that the table does not merge when no merge is needed.",
+      "testCriteria": "Solver returns the full length.",
+      "patterns": [
+        "prefix-sum",
+        "greedy-piece"
+      ]
+    },
+    {
+      "id": "strat-forced-merge",
+      "title": "Values must merge into pieces",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Merge",
+      "derivationTrace": "A dip forces the earlier values into a combined piece",
+      "inputExample": "[5,2,2,5]",
+      "description": "Tests the table choice for the last piece when merging is required.",
+      "testCriteria": "Solver returns the maximum piece count from the table.",
+      "patterns": [
+        "prefix-sum",
+        "last-piece-table"
+      ]
+    }
+  ]
+}

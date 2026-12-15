@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3446",
+  "number": "3446",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-diagonal sort",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Equal values",
+    "Above diagonal",
+    "Descending band"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Single cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a 1 by 1 grid has one diagonal with one cell",
+      "inputExample": "{\"grid\":[[7]]}",
+      "description": "Nothing can be reordered, so the grid is unchanged.",
+      "testCriteria": "The visual must show the unchanged single value.",
+      "patterns": [
+        "diagonal-sort",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: equal values sort to the same order in either direction",
+      "inputExample": "{\"grid\":[[2,2],[2,2]]}",
+      "description": "Every diagonal holds equal values, so sorting changes nothing visible.",
+      "testCriteria": "The visual must show that no value moves.",
+      "patterns": [
+        "diagonal-sort",
+        "ties"
+      ]
+    },
+    {
+      "id": "strat-above",
+      "title": "Above the main diagonal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Above diagonal",
+      "derivationTrace": "Strategy: diagonals above the main one are sorted in the opposite direction from those on and below it",
+      "inputExample": "{\"grid\":[[1,4,7],[3,5,8],[6,9,2]]}",
+      "description": "The diagonals above the main one must be non-decreasing and the others non-increasing. The visual must show the direction for each.",
+      "testCriteria": "The visual must label the sort direction for each diagonal.",
+      "patterns": [
+        "diagonal-sort",
+        "direction-split"
+      ]
+    },
+    {
+      "id": "strat-band",
+      "title": "Band with zeros and descending values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Descending band",
+      "derivationTrace": "Strategy: a diagonal that includes zero and repeated values must still be sorted in its own band",
+      "inputExample": "{\"grid\":[[9,1,0],[2,8,3],[4,5,7]]}",
+      "description": "The diagonal with the zero is sorted into position, and the zero shows the sort direction clearly.",
+      "testCriteria": "The visual must show the values of each diagonal before and after sorting.",
+      "patterns": [
+        "diagonal-sort",
+        "direction-split"
+      ]
+    }
+  ]
+}

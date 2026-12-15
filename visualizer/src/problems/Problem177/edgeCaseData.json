@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem177",
+  "number": "177",
+  "approaches": [
+    { "id": "main", "name": "Keep the top n distinct values", "isMain": true }
+  ],
+  "tags": ["Rank Too Large", "Rank One", "Trim", "Duplicates"],
+  "cases": [
+    {
+      "id": "req-rank-too-large",
+      "title": "The rank is larger than the distinct count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rank Too Large",
+      "derivationTrace": "Requirement: the answer is null when fewer than n distinct salaries exist",
+      "inputExample": "{\"employees\":[{\"id\":1,\"salary\":10},{\"id\":2,\"salary\":20}],\"n\":3}",
+      "description": "Only two distinct salaries exist, so rank 3 has no value and the answer must be null.",
+      "testCriteria": "The answer must be null and the final list must hold fewer than n values.",
+      "patterns": ["top-n-list", "null-answer"]
+    },
+    {
+      "id": "req-rank-one",
+      "title": "Rank one is the highest salary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rank One",
+      "derivationTrace": "Requirement: n can be 1, so the list keeps only the top value",
+      "inputExample": "{\"employees\":[{\"id\":1,\"salary\":12},{\"id\":2,\"salary\":45},{\"id\":3,\"salary\":30}],\"n\":1}",
+      "description": "With n equal to 1, every lower salary is dropped as soon as it is inserted.",
+      "testCriteria": "The answer must be the largest salary, and the trace must drop each smaller value.",
+      "patterns": ["top-n-list", "trim-to-size"]
+    },
+    {
+      "id": "strat-main-trim",
+      "title": "A dropped value can never return",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trim",
+      "derivationTrace": "Strategy: once the list holds n+1 values, the smallest cannot be the nth highest, so it is removed",
+      "inputExample": "{\"employees\":[{\"id\":1,\"salary\":5},{\"id\":2,\"salary\":9},{\"id\":3,\"salary\":7},{\"id\":4,\"salary\":1}],\"n\":2}",
+      "description": "Salary 1 is the smallest value and gets dropped when the list grows past two entries, which is correct for the second highest.",
+      "testCriteria": "The trace must show a trim step and the final answer must be the second highest distinct salary.",
+      "patterns": ["top-n-list", "trim-to-size"]
+    },
+    {
+      "id": "strat-main-duplicates",
+      "title": "Repeated salaries do not take a rank",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: ranks count distinct values, so a repeated salary must be skipped before insertion",
+      "inputExample": "{\"employees\":[{\"id\":1,\"salary\":8},{\"id\":2,\"salary\":8},{\"id\":3,\"salary\":6},{\"id\":4,\"salary\":4}],\"n\":2}",
+      "description": "The second 8 must not occupy rank two. The second highest distinct salary is 6.",
+      "testCriteria": "The trace must show the repeated 8 as already ranked and the answer must be 6.",
+      "patterns": ["top-n-list", "distinct-values"]
+    }
+  ]
+}

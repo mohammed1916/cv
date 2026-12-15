@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3689",
+  "number": "3689",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Global range times k",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Zero",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "single",
+      "title": "One value has no spread",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: a single element gives a range of zero in every choice",
+      "inputExample": "{\"nums\":[-5],\"k\":1}",
+      "description": "With one element, every chosen subarray is the same element, so the answer must be zero whatever k is.",
+      "testCriteria": "The solver returns zero and the trace shows the largest and smallest are equal.",
+      "patterns": [
+        "range-extremes"
+      ]
+    },
+    {
+      "id": "flat",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: equal values make every subarray range zero",
+      "inputExample": "{\"nums\":[7,7,7,7],\"k\":4}",
+      "description": "A flat array has no spread anywhere, so repeating choices cannot add value.",
+      "testCriteria": "Total is zero even with the largest allowed k for this visual.",
+      "patterns": [
+        "range-extremes"
+      ]
+    },
+    {
+      "id": "repeat",
+      "title": "Repeating the widest span pays off each time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the whole array is the widest span, so k copies multiply its range",
+      "inputExample": "{\"nums\":[-100,3,100,-2],\"k\":3}",
+      "description": "Extremes come from opposite ends of the value range, and the whole array keeps both, so the total is k times that range.",
+      "testCriteria": "The solver multiplies the full-array range by k and shows the chosen span as the whole array.",
+      "patterns": [
+        "range-extremes",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

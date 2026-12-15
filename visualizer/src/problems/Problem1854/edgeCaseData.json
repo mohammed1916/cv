@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1854",
+  "number": "1854",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted year deltas sweep",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Death boundary",
+    "Tie years",
+    "Single person"
+  ],
+  "cases": [
+    {
+      "id": "req-single-person",
+      "title": "One person alive in one range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single person",
+      "derivationTrace": "Requirement: a single interval sets the peak population",
+      "inputExample": "{\"people\":[[1995,2001]]}",
+      "description": "With a single interval the answer is the first year of that interval.",
+      "testCriteria": "The reported year is the birth year.",
+      "patterns": [
+        "sweep-line",
+        "prefix-delta"
+      ]
+    },
+    {
+      "id": "main-death-boundary",
+      "title": "Death year equals another birth year",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Death boundary",
+      "derivationTrace": "Strategy: the death year is exclusive, so combined deltas must be ordered before counting",
+      "inputExample": "{\"people\":[[1900,2000],[2000,2010]]}",
+      "description": "A death in the same year as a birth must not count the dead person as alive.",
+      "testCriteria": "The chosen year reflects the exclusive death boundary.",
+      "patterns": [
+        "sweep-line",
+        "prefix-delta"
+      ]
+    },
+    {
+      "id": "main-tie-earliest",
+      "title": "Two years with equal peak",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie years",
+      "derivationTrace": "Strategy: update the best year only when the population is strictly larger",
+      "inputExample": "{\"people\":[[1950,1960],[1970,1980]]}",
+      "description": "Equal peaks must keep the earlier year.",
+      "testCriteria": "The reported year is the earlier of the tied years.",
+      "patterns": [
+        "sweep-line",
+        "tie-break"
+      ]
+    }
+  ]
+}

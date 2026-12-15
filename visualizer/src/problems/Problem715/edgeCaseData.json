@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem715",
+  "number": "715",
+  "approaches": [
+    { "id": "main", "name": "Disjoint interval list", "isMain": true }
+  ],
+  "tags": ["Touching ranges", "Split by removal", "Query boundaries", "Bridge merge"],
+  "cases": [
+    {
+      "id": "req-touching-ranges",
+      "title": "Two ranges that only touch",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching ranges",
+      "derivationTrace": "Requirement: ranges are half-open, so an end equal to the next start leaves no gap and must merge",
+      "inputExample": "[[\"addRange\",1,3],[\"addRange\",3,6],[\"queryRange\",1,6]]",
+      "description": "The first range ends exactly where the second begins, so together they cover one unbroken stretch.",
+      "testCriteria": "The query over the whole stretch returns true, because a single tracked interval covers it after the merge.",
+      "patterns": ["interval-merge", "ordered-intervals"]
+    },
+    {
+      "id": "str-split-by-removal",
+      "title": "Removing the middle of a range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split by removal",
+      "derivationTrace": "Strategy: removal keeps the parts outside the removed span, so one interval becomes two and the queries must see the gap",
+      "inputExample": "[[\"addRange\",2,10],[\"removeRange\",4,6],[\"queryRange\",2,4],[\"queryRange\",5,7]]",
+      "description": "Removing a middle piece leaves two pieces, one covering the left part and one covering the right part.",
+      "testCriteria": "The query on the left piece returns true, and the query that reaches into the removed gap returns false.",
+      "patterns": ["interval-merge", "ordered-intervals"]
+    },
+    {
+      "id": "req-empty-query",
+      "title": "Querying with nothing added",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Query boundaries",
+      "derivationTrace": "Requirement: a query must be answered from tracked ranges, so an empty set covers nothing",
+      "inputExample": "[[\"queryRange\",0,5]]",
+      "description": "No range has been added, so the set is empty when the query runs.",
+      "testCriteria": "The query returns false.",
+      "patterns": ["interval-merge", "boundary-values"]
+    },
+    {
+      "id": "str-bridge-add",
+      "title": "One add joins two existing ranges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bridge merge",
+      "derivationTrace": "Strategy: an added range absorbs every tracked interval it overlaps, so a bridging add must collapse the neighbours into one",
+      "inputExample": "[[\"addRange\",0,2],[\"addRange\",4,6],[\"addRange\",1,5],[\"queryRange\",0,6]]",
+      "description": "The third add overlaps both earlier ranges, so they must be combined into one interval.",
+      "testCriteria": "After the bridging add, the query over the full span returns true.",
+      "patterns": ["interval-merge", "ordered-intervals"]
+    }
+  ]
+}

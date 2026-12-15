@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem444",
+  "number": "444",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Topological sort with a uniqueness check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Ambiguous",
+    "Unique",
+    "Missing edges"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the org sequence may hold one value",
+      "inputExample": "{\"org\":[1],\"seqs\":[[1]]}",
+      "description": "Only one order exists.",
+      "testCriteria": "The sequence is the unique reconstruction.",
+      "patterns": [
+        "topological-uniqueness"
+      ]
+    },
+    {
+      "id": "req-ambiguous",
+      "title": "Two orders are both possible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ambiguous",
+      "derivationTrace": "Requirement: when two values have no order between them, reconstruction is not unique",
+      "inputExample": "{\"org\":[1,2,3],\"seqs\":[[1,2],[1,3]]}",
+      "description": "Two and three are both available after one, so the answer is not unique.",
+      "testCriteria": "The check reports that the sequence is not the only reconstruction.",
+      "patterns": [
+        "topological-uniqueness",
+        "available-set-size"
+      ]
+    },
+    {
+      "id": "req-unique",
+      "title": "Chain forces one order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unique",
+      "derivationTrace": "Requirement: adjacent pairs that form a full chain give exactly one choice at each step",
+      "inputExample": "{\"org\":[1,2,3],\"seqs\":[[1,2],[2,3]]}",
+      "description": "Each step has one available value, so the order is forced.",
+      "testCriteria": "The check reports that the sequence is the unique reconstruction.",
+      "patterns": [
+        "topological-uniqueness"
+      ]
+    },
+    {
+      "id": "str-missing-edges",
+      "title": "A value with no precedence is available too early",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing edges",
+      "derivationTrace": "Strategy: a value that appears in no pair can be chosen at any step, which breaks uniqueness",
+      "inputExample": "{\"org\":[2,1,3],\"seqs\":[[2,1],[3]]}",
+      "description": "Three has no precedence edge, so it is available alongside two at the first step.",
+      "testCriteria": "The check reports that the reconstruction is not unique.",
+      "patterns": [
+        "topological-uniqueness",
+        "available-set-size"
+      ]
+    }
+  ]
+}

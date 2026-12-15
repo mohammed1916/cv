@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1201",
+  "number": "1201",
+  "approaches": [
+    { "id": "main", "name": "Binary search with inclusion-exclusion", "isMain": true }
+  ],
+  "tags": ["Smallest Divisor", "Shared Multiple", "Tiny Bases", "Large Rank"],
+  "cases": [
+    {
+      "id": "req-first-multiple",
+      "title": "The first multiple is the smallest base",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest Divisor",
+      "derivationTrace": "Requirement: with n equal to one, the answer is the smallest of the three bases",
+      "inputExample": "{\"n\":1,\"a\":2,\"b\":3,\"c\":5}",
+      "description": "The first number divisible by any base is the smallest base itself, so the binary search must land there.",
+      "testCriteria": "The answer is the smallest of a, b and c.",
+      "patterns": ["binary-search-answer", "count-multiples"]
+    },
+    {
+      "id": "req-shared-multiple",
+      "title": "Shared multiples are counted once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared Multiple",
+      "derivationTrace": "Requirement: multiples of a and b overlap at multiples of their least common multiple, which must be subtracted",
+      "inputExample": "{\"n\":4,\"a\":2,\"b\":4,\"c\":6}",
+      "description": "Base 4 is a multiple of 2, and 6 shares multiples with 2. A count without subtracting overlaps would reach the target too early.",
+      "testCriteria": "The answer must match the fourth distinct multiple in the union. A solver that adds raw counts returns a smaller value.",
+      "patterns": ["inclusion-exclusion", "binary-search-answer"]
+    },
+    {
+      "id": "strat-triple-overlap",
+      "title": "Triple overlaps are added back",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Rank",
+      "derivationTrace": "Strategy: inclusion-exclusion alternates signs over pairs and the triple, so the triple overlap must be added back after the pair subtraction",
+      "inputExample": "{\"n\":20,\"a\":3,\"b\":5,\"c\":7}",
+      "description": "The three bases are pairwise coprime, so their least common multiples are large. The twentieth union member is far from the bases alone.",
+      "testCriteria": "The answer must use the triple term. Omitting the triple overlap gives a count that is too high near the answer.",
+      "patterns": ["inclusion-exclusion", "lcm-overlap", "binary-search-answer"]
+    },
+    {
+      "id": "req-equal-bases",
+      "title": "Identical bases collapse to one set",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tiny Bases",
+      "derivationTrace": "Requirement: when all three bases equal one, every positive integer is a multiple, so the nth number is n",
+      "inputExample": "{\"n\":3,\"a\":1,\"b\":1,\"c\":1}",
+      "description": "All three sets are the same and cover every integer, so overlaps dominate. The inclusion-exclusion sum must not subtract too much.",
+      "testCriteria": "The answer must match the nth value. A count that double-subtracts identical sets gives a wrong result.",
+      "patterns": ["inclusion-exclusion", "degenerate-bases"]
+    }
+  ]
+}

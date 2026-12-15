@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3680",
+  "number": "3680",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Round-robin pair schedule",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Teams",
+    "Odd Count",
+    "Even Count",
+    "Ordered Pairs",
+    "Backtracking Bound"
+  ],
+  "cases": [
+    {
+      "id": "req-two-teams",
+      "title": "Two teams",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Teams",
+      "derivationTrace": "Requirement: two teams create two ordered pairs",
+      "inputExample": "{\"n\":2}",
+      "description": "Smallest legal input for the schedule.",
+      "testCriteria": "The trace lists both ordered pairs once.",
+      "patterns": [
+        "minimum-size"
+      ]
+    },
+    {
+      "id": "str-main-odd",
+      "title": "Odd team count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Count",
+      "derivationTrace": "Strategy: an odd number of teams changes how the search pairs are placed",
+      "inputExample": "{\"n\":5}",
+      "description": "Tests the schedule search with an odd team count.",
+      "testCriteria": "The trace schedules every ordered pair exactly once.",
+      "patterns": [
+        "pair-coverage"
+      ]
+    },
+    {
+      "id": "str-main-even",
+      "title": "Even team count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even Count",
+      "derivationTrace": "Strategy: an even count is the other parity for the schedule",
+      "inputExample": "{\"n\":6}",
+      "description": "Parity difference from the odd case.",
+      "testCriteria": "The trace schedules every ordered pair exactly once.",
+      "patterns": [
+        "pair-coverage"
+      ]
+    },
+    {
+      "id": "req-ordered",
+      "title": "Ordered pairs are distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordered Pairs",
+      "derivationTrace": "Requirement: (a,b) and (b,a) are different games",
+      "inputExample": "{\"n\":3}",
+      "description": "Checks that reversed pairs are not treated as duplicates.",
+      "testCriteria": "The trace contains both orders for each pair.",
+      "patterns": [
+        "ordered-pairs"
+      ]
+    }
+  ]
+}

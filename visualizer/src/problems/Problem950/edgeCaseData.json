@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem950",
+  "number": "950",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Place sorted cards at reveal slots",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Queue",
+    "Simulation",
+    "Positions"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Two cards need one rotation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Positions",
+      "derivationTrace": "Requirement: the smallest deck still alternates reveal and move",
+      "inputExample": "[2,1]",
+      "description": "Shows the smallest case where the rotation step moves a card that must be revealed later.",
+      "testCriteria": "The visual must show the final deck order and the reveal sequence producing ascending values.",
+      "patterns": "queue-simulation"
+    },
+    {
+      "id": "strat-slots",
+      "title": "Slot order drives assignment",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Positions",
+      "derivationTrace": "Strategy: assign sorted values to the slot order produced by simulation",
+      "inputExample": "[3,1,4,2,5]",
+      "description": "Positions are simulated first, then sorted values are written into those slots rather than simulating card values.",
+      "testCriteria": "The solver must show that the sorted values fill slots in the exact simulated reveal order.",
+      "patterns": "slot-assignment"
+    },
+    {
+      "id": "strat-sorted",
+      "title": "Already sorted input is not a shortcut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Positions",
+      "derivationTrace": "Strategy: the answer order is determined by positions, not input order",
+      "inputExample": "[1,2,3,4,5,6]",
+      "description": "An ascending input does not produce an ascending deck; the simulation still reorders slots.",
+      "testCriteria": "The final order must differ from the input order when the reveal permutation is non-trivial.",
+      "patterns": "queue-simulation"
+    }
+  ]
+}

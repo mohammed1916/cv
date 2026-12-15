@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem477",
+  "number": "477",
+  "approaches": [
+    { "id": "main", "name": "Count bit columns", "isMain": true },
+    { "id": "pairwise-comparison", "name": "Pairwise comparison", "isMain": false }
+  ],
+  "tags": ["Bit columns", "Pairs", "Size limits", "Equal values"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One number has no pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size limits",
+      "derivationTrace": "Requirement: the array may have length one, so there are no pairs to compare",
+      "inputExample": "[7]",
+      "description": "With a single value, every pair count is zero, so the total must be zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["pair-counting"]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal values add no distance",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: a bit column with the same value everywhere has ones times zeros equal to zero",
+      "inputExample": "[5,5,5]",
+      "description": "All three numbers agree at every bit, so no pair differs anywhere.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["bit-column-count", "pair-counting"]
+    },
+    {
+      "id": "strat-columns",
+      "title": "Each mixed column contributes ones times zeros",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bit columns",
+      "derivationTrace": "Strategy: each power-of-two position with one set value and three unset values gives three differing pairs",
+      "inputExample": "[1,2,4,8]",
+      "description": "Each of the four numbers owns a different bit, so each of the four columns contributes three differing pairs.",
+      "testCriteria": "The answer is 12, and the pairwise approach agrees.",
+      "patterns": ["bit-column-count", "pair-counting"]
+    },
+    {
+      "id": "alt-pairwise",
+      "title": "Pairwise check on a large value",
+      "origin": "strategy",
+      "approach": "pairwise-comparison",
+      "tag": "Pairs",
+      "derivationTrace": "Strategy: the quadratic check serves as an independent cross-check for the column count",
+      "inputExample": "[0,1000000000]",
+      "description": "Two values at the top of the allowed range check whether the column method handles high bits correctly.",
+      "testCriteria": "The pairwise XOR count and the column count give the same number.",
+      "patterns": ["pair-counting", "independent-check"]
+    },
+    {
+      "id": "req-out-of-range",
+      "title": "A value above the allowed maximum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size limits",
+      "derivationTrace": "Requirement: each value is at most 10^9",
+      "inputExample": "[1000000001]",
+      "description": "The value one above the bound must be refused, not silently processed.",
+      "testCriteria": "The input is rejected with the range message.",
+      "patterns": ["input-validation"]
+    }
+  ]
+}

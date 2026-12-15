@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3728",
+  "number": "3728",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums with a hash map on (value, prefix)",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum length",
+    "Negative values",
+    "Large values",
+    "Repeated keys"
+  ],
+  "cases": [
+    {
+      "id": "minimum-length",
+      "title": "Shortest allowed array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: the array must have at least three values",
+      "inputExample": "{\"nums\":[1,2,1]}",
+      "description": "The smallest valid array has one interior value and two ends.",
+      "testCriteria": "The solver must handle the minimum length without indexing errors.",
+      "patterns": [
+        "prefix-sum",
+        "hash-map-key"
+      ]
+    },
+    {
+      "id": "negative-values",
+      "title": "Negative values in the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: the key combines the endpoint value with the prefix sum, so negatives need no special case",
+      "inputExample": "{\"nums\":[-1,0,-1,2]}",
+      "description": "Negative endpoints and interior sums still match through the hash key.",
+      "testCriteria": "The solver must return the same count as a direct check of every left and right pair.",
+      "patterns": [
+        "prefix-sum",
+        "hash-map-key"
+      ]
+    },
+    {
+      "id": "large-values",
+      "title": "Sums near the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: values can reach one billion in magnitude",
+      "inputExample": "{\"nums\":[1000000000,0,1000000000]}",
+      "description": "The prefix sums reach two billion, so the hash keys must not overflow.",
+      "testCriteria": "The answer must be computed exactly for these extremes.",
+      "patterns": [
+        "prefix-sum",
+        "large-numbers"
+      ]
+    },
+    {
+      "id": "repeated-keys",
+      "title": "Many positions share the same key",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated keys",
+      "derivationTrace": "Strategy: repeated keys accumulate counts, so each right end sees every matching left end",
+      "inputExample": "{\"nums\":[1,2,1,2,1]}",
+      "description": "Several positions produce identical (value, prefix) keys, so the count must add up across them.",
+      "testCriteria": "The solver must count every matching left end, not only the first one.",
+      "patterns": [
+        "prefix-sum",
+        "hash-map-key"
+      ]
+    }
+  ]
+}

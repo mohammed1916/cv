@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1573",
+  "number": "1573",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Divide the ones into three groups",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No ones",
+    "Minimum length",
+    "Divide",
+    "Remainder"
+  ],
+  "cases": [
+    {
+      "id": "req-zeros",
+      "title": "No ones at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No ones",
+      "derivationTrace": "Requirement: the string may contain only zeros",
+      "inputExample": "{\"s\":\"0000\"}",
+      "description": "With no ones, any two cut points can be chosen among the gaps.",
+      "testCriteria": "The solver must count the cut pairs and not divide by zero.",
+      "patterns": [
+        "zero-count-case"
+      ]
+    },
+    {
+      "id": "req-three",
+      "title": "Shortest string with three ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: the length can be 3",
+      "inputExample": "{\"s\":\"111\"}",
+      "description": "Only one way exists: each piece is a single one.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "group-count"
+      ]
+    },
+    {
+      "id": "str-divide",
+      "title": "Ones split evenly into three parts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divide",
+      "derivationTrace": "Strategy: each part must hold one third of the ones, so the cuts sit in gaps",
+      "inputExample": "{\"s\":\"1001001\"}",
+      "description": "The gap sizes between the first and second group and between the second and third group multiply.",
+      "testCriteria": "The trace must show both gap sizes and their product.",
+      "patterns": [
+        "gap-product",
+        "group-count"
+      ]
+    },
+    {
+      "id": "str-remainder",
+      "title": "Ones that do not split evenly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder",
+      "derivationTrace": "Strategy: if the number of ones is not divisible by three, no split exists",
+      "inputExample": "{\"s\":\"1010\"}",
+      "description": "Two ones cannot form three equal groups, so the answer is 0.",
+      "testCriteria": "The trace must stop at the divisibility check.",
+      "patterns": [
+        "divisibility-check"
+      ]
+    }
+  ]
+}

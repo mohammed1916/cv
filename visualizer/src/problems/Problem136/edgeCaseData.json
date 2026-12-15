@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem136",
+  "number": "136",
+  "approaches": [
+    {
+      "id": "xor",
+      "name": "XOR all values",
+      "isMain": true
+    },
+    {
+      "id": "hash",
+      "name": "Hash count",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Zero",
+    "Negative values",
+    "Pairs in sequence"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single element is the answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a single element is the answer",
+      "inputExample": "{\"nums\": [9]}",
+      "description": "With only one value, there are no pairs to cancel.",
+      "testCriteria": "The result must be that value.",
+      "patterns": [
+        "xor-cancel-pairs"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values cancel the same way",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: negative values cancel the same way",
+      "inputExample": "{\"nums\": [-2,-2,-5]}",
+      "description": "Negative numbers repeat exactly as positive ones do, so the pair cancels the same way.",
+      "testCriteria": "The lone negative value must come back unchanged.",
+      "patterns": [
+        "xor-cancel-pairs"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero paired with itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero paired with itself",
+      "inputExample": "{\"nums\": [0,6,0]}",
+      "description": "Zero is a valid value and may appear twice as a pair.",
+      "testCriteria": "The pair of zeros must cancel and leave the non-zero value.",
+      "patterns": [
+        "xor-cancel-pairs"
+      ]
+    },
+    {
+      "id": "strat-scattered",
+      "title": "The pair is far apart",
+      "origin": "strategy",
+      "approach": "xor",
+      "tag": "Pairs in sequence",
+      "derivationTrace": "Strategy: XOR every value so that paired values cancel to zero",
+      "inputExample": "{\"nums\": [5,7,5,9,7]}",
+      "description": "The matching values are not adjacent, so the answer cannot come from a neighbour check.",
+      "testCriteria": "The result must be the value with no partner, regardless of its position.",
+      "patterns": [
+        "xor-cancel-pairs"
+      ]
+    },
+    {
+      "id": "strat-count",
+      "title": "Counting finds the unpaired value",
+      "origin": "strategy",
+      "approach": "hash",
+      "tag": "Pairs in sequence",
+      "derivationTrace": "Strategy: count occurrences in a map, then return the value with count one",
+      "inputExample": "{\"nums\": [10,20,10,30,20,30,40]}",
+      "description": "Each value appears twice except one. A count table handles the same case with extra memory.",
+      "testCriteria": "The count table must report the one value whose count is one.",
+      "patterns": [
+        "hash-count-unique"
+      ]
+    }
+  ]
+}

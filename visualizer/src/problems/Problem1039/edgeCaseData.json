@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1039",
+  "number": "1039",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval DP over chords",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Size",
+    "Repeats",
+    "Choice",
+    "Extremes"
+  ],
+  "cases": [
+    {
+      "id": "req-triangle-only",
+      "title": "Three vertices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Requirement: a triangle has a single triangulation",
+      "inputExample": "{\"values\":[2,3,4]}",
+      "description": "A polygon with three vertices is already a triangle, so its score is the product of its three values.",
+      "testCriteria": "The score is the single product of the three values.",
+      "patterns": [
+        "interval-dp"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: every triangle has the same score",
+      "inputExample": "{\"values\":[5,5,5,5]}",
+      "description": "When all values match, every triangulation costs the same, so the minimum is any one of them.",
+      "testCriteria": "The reported minimum equals the cost of any one triangulation of the four equal values.",
+      "patterns": [
+        "interval-dp"
+      ]
+    },
+    {
+      "id": "str-apex",
+      "title": "Apex choice on each base",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Choice",
+      "derivationTrace": "Strategy: each base edge tries every apex",
+      "inputExample": "{\"values\":[1,2,3,4,5]}",
+      "description": "The triangle on a base edge can use any vertex between its ends as the apex. The solver compares every apex for every chord.",
+      "testCriteria": "The reported score is the smallest value across all apex choices the solver's table records.",
+      "patterns": [
+        "interval-dp",
+        "apex-choice"
+      ]
+    },
+    {
+      "id": "str-large-vertex",
+      "title": "Large vertex in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extremes",
+      "derivationTrace": "Strategy: a big value should avoid being multiplied",
+      "inputExample": "{\"values\":[1,20,1,1]}",
+      "description": "A large value multiplies in every triangle it joins. The minimum should avoid using it as an apex when a smaller apex costs less.",
+      "testCriteria": "The solver's answer must reflect a choice that keeps the large vertex out of as many triangles as possible.",
+      "patterns": [
+        "interval-dp",
+        "greedy-avoid"
+      ]
+    }
+  ]
+}

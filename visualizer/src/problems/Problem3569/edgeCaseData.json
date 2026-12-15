@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3569",
+  "number": "3569",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Split scan after each update",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Split bounds",
+    "Repeated primes",
+    "No primes",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-split-bounds",
+      "title": "Both sides must stay non-empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Split bounds",
+      "derivationTrace": "Requirement: a split needs one or more entries on each side, so the first and last cut points are the edge checks",
+      "inputExample": "{\"nums\":[4,4],\"queries\":[[0,2]]}",
+      "description": "The shortest allowed array, where only one split point exists after the update.",
+      "testCriteria": "The solver should consider only the single split point and report the distinct primes on each side.",
+      "patterns": [
+        "split-scan",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strategy-recount",
+      "title": "Recount after each update",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated primes",
+      "derivationTrace": "Strategy: every query changes one value, so the split scan must rerun on the updated array",
+      "inputExample": "{\"nums\":[2,3,2,5,3],\"queries\":[[2,7],[0,4]]}",
+      "description": "A prime that appears on both sides of a split should count once on each side, and an update can remove a prime from the array entirely.",
+      "testCriteria": "Trace the array after each query; the second query should see the first query's change.",
+      "patterns": [
+        "recount-after-update",
+        "distinct-set"
+      ]
+    },
+    {
+      "id": "req-no-primes",
+      "title": "Arrays with no prime values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No primes",
+      "derivationTrace": "Requirement: the value 1 and composite values contribute nothing, so the best total can be zero",
+      "inputExample": "{\"nums\":[1,4,6,8],\"queries\":[[1,9]]}",
+      "description": "Every value is non-prime before the update, and only one position receives a prime.",
+      "testCriteria": "The answer should follow only the single prime introduced by the query.",
+      "patterns": [
+        "prime-filter",
+        "zero-count"
+      ]
+    },
+    {
+      "id": "strategy-duplicate-prime",
+      "title": "Same prime on both sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: counts use sets per side, so repeated copies of one prime are not counted twice",
+      "inputExample": "{\"nums\":[3,3,3],\"queries\":[[1,3]]}",
+      "description": "Repeated copies of the same prime should be treated as one distinct value on each side of the split.",
+      "testCriteria": "The solver should not double count a prime that repeats inside one side.",
+      "patterns": [
+        "distinct-set",
+        "prime-filter"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2256",
+  "number": "2256",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running left sum and total-based right sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single item",
+    "Zero",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single item",
+      "derivationTrace": "Requirement: the only split leaves an empty right part with average zero",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "With no right part, the right average is defined as zero in the solver.",
+      "testCriteria": "The visual should show the right side as empty and the answer as the only index.",
+      "patterns": [
+        "empty-side"
+      ]
+    },
+    {
+      "id": "req-zeros",
+      "title": "All zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zeros make every floored average zero",
+      "inputExample": "{\"nums\":[0,0,0]}",
+      "description": "All splits tie at zero difference, so the earliest split should win.",
+      "testCriteria": "The visual should show ties and keep the first index.",
+      "patterns": [
+        "tie-break"
+      ]
+    },
+    {
+      "id": "strat-running-sum",
+      "title": "Running left sum with total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: keep the left sum as you go and get the right sum from the total",
+      "inputExample": "{\"nums\":[20,0,10,1]}",
+      "description": "Large values followed by small ones test that the floored averages are compared, not the raw sums.",
+      "testCriteria": "The visual should show the left and right averages for each split and update the best difference.",
+      "patterns": [
+        "prefix-sum",
+        "running-total"
+      ]
+    }
+  ]
+}

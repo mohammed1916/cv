@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2054",
+  "number": "2054",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort, suffix maximum, and binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Inclusive endpoint",
+    "One event used",
+    "Single event"
+  ],
+  "cases": [
+    {
+      "id": "str-touch",
+      "title": "Touching endpoints still overlap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Inclusive endpoint",
+      "derivationTrace": "An event ending at time t blocks one that starts at t, so the search must use a strict later start",
+      "inputExample": "{\"events\":[[1,3,5],[3,6,7]]}",
+      "description": "The second event starts exactly when the first ends.",
+      "testCriteria": "The events must not be combined, so the answer is the larger single value.",
+      "patterns": [
+        "binary-search-eligible",
+        "inclusive-boundary"
+      ]
+    },
+    {
+      "id": "req-single-best",
+      "title": "The best answer may use only one event",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One event used",
+      "derivationTrace": "The optimum can be a single high-value event even when a pair exists",
+      "inputExample": "{\"events\":[[1,2,9],[5,6,1]]}",
+      "description": "A valuable event has no compatible partner that improves the total.",
+      "testCriteria": "The result must be nine, not the pair total.",
+      "patterns": [
+        "suffix-maximum"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "One event is allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single event",
+      "derivationTrace": "With one interval, the second slot is empty",
+      "inputExample": "{\"events\":[[4,8,3]]}",
+      "description": "The list contains only one candidate.",
+      "testCriteria": "The result must be its value.",
+      "patterns": [
+        "suffix-maximum"
+      ]
+    }
+  ]
+}

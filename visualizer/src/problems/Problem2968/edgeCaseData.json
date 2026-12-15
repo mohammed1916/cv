@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2968",
+  "number": "2968",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted window with prefix-sum block cost",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No operations",
+    "Budget exceeds needs",
+    "Outlier ignored",
+    "Single element",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "req-no-operations",
+      "title": "Budget of zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No operations",
+      "derivationTrace": "Requirement: k can be zero, so a window must already match its frequency without changes",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":0}",
+      "description": "Without operations the best window has only single values.",
+      "testCriteria": "The solver must return the best score with no changes.",
+      "patterns": [
+        "sorted-window",
+        "budget-limit"
+      ]
+    },
+    {
+      "id": "req-budget-exceeds",
+      "title": "Budget larger than needed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget exceeds needs",
+      "derivationTrace": "Requirement: the budget may be far above what the array needs",
+      "inputExample": "{\"nums\":[5,6,7],\"k\":100}",
+      "description": "Any value can be made to match all others within the budget, so the window is the whole array.",
+      "testCriteria": "The solver must cap the answer at the array length.",
+      "patterns": [
+        "sorted-window",
+        "budget-limit"
+      ]
+    },
+    {
+      "id": "str-outlier",
+      "title": "Outlier is left out of the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Outlier ignored",
+      "derivationTrace": "Strategy: the best contiguous sorted window skips an extreme value that is too expensive to move",
+      "inputExample": "{\"nums\":[1,4,4,6,100],\"k\":3}",
+      "description": "Including the value 100 would cost far more than the budget, so the window stays among the smaller values.",
+      "testCriteria": "The solver must choose the window that avoids the outlier.",
+      "patterns": [
+        "sorted-window",
+        "prefix-sum-cost"
+      ]
+    },
+    {
+      "id": "req-single-element",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a single element gives a score of one with no operations",
+      "inputExample": "{\"nums\":[9],\"k\":0}",
+      "description": "A one-element array has one value and needs no operation.",
+      "testCriteria": "The solver must return one.",
+      "patterns": [
+        "sorted-window"
+      ]
+    },
+    {
+      "id": "req-large-values",
+      "title": "Values at the upper bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: values can be up to one thousand, so the cost sums must stay exact",
+      "inputExample": "{\"nums\":[1,1000,1],\"k\":1}",
+      "description": "The large value is far from the others, so the prefix-sum cost must include the full range.",
+      "testCriteria": "The solver must compute costs with the largest values exactly.",
+      "patterns": [
+        "sorted-window",
+        "prefix-sum-cost",
+        "bounded-input"
+      ]
+    }
+  ]
+}

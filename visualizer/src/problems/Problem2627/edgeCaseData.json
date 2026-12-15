@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2627",
+  "number": "2627",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Schedule one trailing call per burst",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single call",
+    "Exact wait",
+    "Bursts"
+  ],
+  "cases": [
+    {
+      "id": "req-single-call",
+      "title": "One call",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single call",
+      "derivationTrace": "Requirement: one call produces one delayed run",
+      "inputExample": "{\"wait\":1,\"calls\":[0]}",
+      "description": "A single call runs once after the wait.",
+      "testCriteria": "The visual must show one run.",
+      "patterns": [
+        "debounce-window"
+      ]
+    },
+    {
+      "id": "req-exact-wait",
+      "title": "Next call exactly at the wait",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact wait",
+      "derivationTrace": "Requirement: a call that arrives exactly when the wait ends starts a new run",
+      "inputExample": "{\"wait\":10,\"calls\":[0,10,25]}",
+      "description": "A call at exactly the boundary does not extend the earlier wait.",
+      "testCriteria": "The visual must show the boundary case as a separate run.",
+      "patterns": [
+        "debounce-window",
+        "boundary-time"
+      ]
+    },
+    {
+      "id": "str-bursts",
+      "title": "Bursts of calls",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bursts",
+      "derivationTrace": "Strategy: only the last call of each burst schedules a run",
+      "inputExample": "{\"wait\":5,\"calls\":[0,2,4,30]}",
+      "description": "Calls inside the wait keep pushing the run back, so only the final call in each cluster runs.",
+      "testCriteria": "The solver must show skipped calls inside each burst.",
+      "patterns": [
+        "debounce-window",
+        "last-call-wins"
+      ]
+    }
+  ]
+}

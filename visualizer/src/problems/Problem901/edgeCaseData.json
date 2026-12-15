@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem901",
+  "number": "901",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack of price spans",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Strictly decreasing",
+    "Equal prices",
+    "Single quote"
+  ],
+  "cases": [
+    {
+      "id": "str-strictly-decreasing",
+      "title": "Strictly decreasing prices",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strictly decreasing",
+      "derivationTrace": "Strategy: no earlier quote is absorbed, so every span stays at one",
+      "inputExample": "{\"quotes\":[5,4,3]}",
+      "description": "Each new quote is lower than all before it, so only the current one is counted.",
+      "testCriteria": "Every reported span must be one.",
+      "patterns": [
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "str-equal-prices",
+      "title": "Equal prices join the span",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal prices",
+      "derivationTrace": "Strategy: equal prices are no higher, so popping must absorb them",
+      "inputExample": "{\"quotes\":[2,2,2]}",
+      "description": "A repeated price extends the span of the previous one.",
+      "testCriteria": "The spans must grow as 1, 2, 3.",
+      "patterns": [
+        "monotonic-stack",
+        "span-absorb"
+      ]
+    },
+    {
+      "id": "req-single-quote",
+      "title": "Single quote",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single quote",
+      "derivationTrace": "Requirement: the first quote has no earlier history",
+      "inputExample": "{\"quotes\":[7]}",
+      "description": "The span of the only quote is its own day.",
+      "testCriteria": "The visual must report one for the single call.",
+      "patterns": [
+        "monotonic-stack"
+      ]
+    }
+  ]
+}

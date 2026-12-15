@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem962",
+  "number": "962",
+  "approaches": [
+    { "id": "main", "name": "Monotonic stack and right sweep", "isMain": true }
+  ],
+  "tags": ["Decreasing", "Equal values", "Widest pair", "Stack shrinks"],
+  "cases": [
+    {
+      "id": "req-no-ramp",
+      "title": "A strictly decreasing array has no ramp",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Decreasing",
+      "derivationTrace": "Requirement: a ramp needs an earlier value no greater than a later one, so a strictly falling sequence has none",
+      "inputExample": "[5,4,3]",
+      "description": "Every later value is smaller than every earlier value, so no pair qualifies.",
+      "testCriteria": "The solver must return 0.",
+      "patterns": ["monotonic-stack", "no-pair"]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "Equal values form a ramp",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: the comparison is less than or equal, so two equal values count as a valid ramp",
+      "inputExample": "[2,2]",
+      "description": "The two positions hold the same value, which is allowed, and the width is their distance.",
+      "testCriteria": "The solver must return 1.",
+      "patterns": ["monotonic-stack", "boundary-rule"]
+    },
+    {
+      "id": "req-widest-pair",
+      "title": "The widest pair is not the nearest one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Widest pair",
+      "derivationTrace": "Requirement: the answer is the largest distance j minus i over valid pairs, so the search must reach far to the right",
+      "inputExample": "[6,0,8,2,4]",
+      "description": "The value 0 at index 1 reaches 4 at index 4, which is further away than any short pair.",
+      "testCriteria": "The solver must return 3.",
+      "patterns": ["monotonic-stack", "maximum-width"]
+    },
+    {
+      "id": "strat-main-stack-shrinks",
+      "title": "Starts are popped as the sweep moves left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stack shrinks",
+      "derivationTrace": "Strategy: keep only starts that are smaller than every earlier start, then sweep from the right and pop each start as soon as it is matched",
+      "inputExample": "[9,8,1,2,7]",
+      "description": "Only 9, 8 and 1 can be useful starts. The sweep from the right matches 7 with 1 for width 2, and the entries that cannot be used are dropped.",
+      "testCriteria": "The solver must return 2, and the trace must show the stack shrinking as values are matched.",
+      "patterns": ["monotonic-stack", "sweep-from-right"]
+    }
+  ]
+}

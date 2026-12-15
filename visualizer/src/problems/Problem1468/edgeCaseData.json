@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1468",
+  "number": "1468",
+  "approaches": [
+    { "id": "main", "name": "Company maximum join", "isMain": true }
+  ],
+  "tags": ["Band edges", "Rounding", "Company-wide rate"],
+  "cases": [
+    {
+      "id": "req-band-edges",
+      "title": "A company maximum on a band boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Band edges",
+      "derivationTrace": "Requirement: the rate depends on the company's highest salary, with boundaries at 1000 and 10000 that fall in the higher band when they are included",
+      "inputExample": "{\"Salaries\":[{\"company_id\":1,\"employee_id\":1,\"employee_name\":\"Ada\",\"salary\":999},{\"company_id\":1,\"employee_id\":2,\"employee_name\":\"Ben\",\"salary\":1000},{\"company_id\":2,\"employee_id\":3,\"employee_name\":\"Cy\",\"salary\":10000},{\"company_id\":3,\"employee_id\":4,\"employee_name\":\"Di\",\"salary\":10001}]}",
+      "description": "Company one's highest salary is exactly 1000, so its rate is the middle band even for the employee earning 999. Company two's maximum is exactly 10000, and company three's maximum is one above that, which moves it to the top band.",
+      "testCriteria": "Each employee receives the rate set by their company's maximum, and the boundary values fall in the band the rules assign.",
+      "patterns": ["band-lookup", "company-max-join"]
+    },
+    {
+      "id": "strat-rounding",
+      "title": "A half value rounds up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: the net salary is rounded to a whole number after the rate is applied, and the solver rounds a half up",
+      "inputExample": "{\"Salaries\":[{\"company_id\":4,\"employee_id\":5,\"employee_name\":\"Eli\",\"salary\":50},{\"company_id\":4,\"employee_id\":6,\"employee_name\":\"Fay\",\"salary\":20000}]}",
+      "description": "The first employee's net pay lands exactly on a half after the top-band rate is applied. Rounding that value must follow the same rule the rest of the table uses.",
+      "testCriteria": "The output for the first employee is the rounded value of the net pay with the half rounded up, and the second employee's salary is rounded in the same way.",
+      "patterns": ["rounding-rule", "company-max-join"]
+    },
+    {
+      "id": "strat-company-wide",
+      "title": "A low earner gets the company's rate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Company-wide rate",
+      "derivationTrace": "Strategy: the company maximum is joined back to every row, so the rate is not chosen by each employee's own salary",
+      "inputExample": "{\"Salaries\":[{\"company_id\":5,\"employee_id\":7,\"employee_name\":\"Gus\",\"salary\":300},{\"company_id\":5,\"employee_id\":8,\"employee_name\":\"Hana\",\"salary\":12000}]}",
+      "description": "Gus earns far below the band edges, but his company's maximum is in the top band, so his rate is the top rate too.",
+      "testCriteria": "Gus is taxed at the company's top-band rate, not at the zero rate his own salary would suggest.",
+      "patterns": ["company-max-join", "band-lookup"]
+    }
+  ]
+}

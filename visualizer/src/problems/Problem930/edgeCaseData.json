@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem930",
+  "number": "930",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums with a tally of earlier prefixes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero target",
+    "Unreachable target",
+    "Single match"
+  ],
+  "cases": [
+    {
+      "id": "str-tally",
+      "title": "Earlier equal prefixes multiply the count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero target",
+      "derivationTrace": "Repeated zero prefixes create several qualifying subarrays with a target of zero.",
+      "inputExample": "[0,0,1,0]",
+      "description": "Shows the tally growing as each zero prefix repeats.",
+      "testCriteria": "The count matches the number of zero-sum runs ending at each position.",
+      "patterns": [
+        "prefix-sum",
+        "hash-table-count"
+      ]
+    },
+    {
+      "id": "req-unreachable",
+      "title": "A target larger than any total yields none",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable target",
+      "derivationTrace": "No prefix can differ from an earlier prefix by the target.",
+      "inputExample": "[1,0,1]",
+      "description": "Checks the tally stays empty for an impossible target.",
+      "testCriteria": "Result is zero.",
+      "patterns": [
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "str-one",
+      "title": "One matching bit gives exactly one subarray",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single match",
+      "derivationTrace": "Only one prefix difference equals the target.",
+      "inputExample": "[0,1,0]",
+      "description": "Makes the single-window answer visible on the prefix timeline.",
+      "testCriteria": "Result is the count of exact matches, here one.",
+      "patterns": [
+        "prefix-sum",
+        "hash-table-count"
+      ]
+    }
+  ]
+}

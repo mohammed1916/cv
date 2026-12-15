@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3142",
+  "number": "3142",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row and column neighbour checks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "One row",
+    "One column",
+    "Adjacent equal",
+    "Valid pattern"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "One cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a grid can be 1 by 1",
+      "inputExample": "{\"grid\":[[1]]}",
+      "description": "With no neighbours, every check passes.",
+      "testCriteria": "The answer should be true.",
+      "patterns": [
+        "neighbour-check"
+      ]
+    },
+    {
+      "id": "req-one-row",
+      "title": "Single row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One row",
+      "derivationTrace": "Requirement: a row has only right neighbours",
+      "inputExample": "{\"grid\":[[1,2,3]]}",
+      "description": "Each cell must differ from its right neighbour, and there is no cell below.",
+      "testCriteria": "The answer should be true.",
+      "patterns": [
+        "neighbour-check"
+      ]
+    },
+    {
+      "id": "req-one-column",
+      "title": "Single column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One column",
+      "derivationTrace": "Requirement: a column has only lower neighbours which must match",
+      "inputExample": "{\"grid\":[[4],[4],[4]]}",
+      "description": "Vertical neighbours must be equal, which the column satisfies.",
+      "testCriteria": "The answer should be true.",
+      "patterns": [
+        "neighbour-check"
+      ]
+    },
+    {
+      "id": "req-adjacent-equal",
+      "title": "Equal neighbours to the right",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent equal",
+      "derivationTrace": "Requirement: a cell must differ from the cell on its right",
+      "inputExample": "{\"grid\":[[1,1],[1,2]]}",
+      "description": "The top-left and top-right cells are equal, which breaks the right-hand rule.",
+      "testCriteria": "The answer should be false.",
+      "patterns": [
+        "neighbour-check",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "strat-valid-pattern",
+      "title": "A valid two by two pattern",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Valid pattern",
+      "derivationTrace": "Strategy: each column matches downward and each row differs sideways",
+      "inputExample": "{\"grid\":[[1,2],[1,2]]}",
+      "description": "Equal columns and differing rows give a valid pattern that tests both checks at once.",
+      "testCriteria": "The answer should be true with both checks run on every cell.",
+      "patterns": [
+        "neighbour-check"
+      ]
+    }
+  ]
+}

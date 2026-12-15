@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2177",
+  "number": "2177",
+  "approaches": [
+    { "id": "main", "name": "Middle value from the sum divided by three", "isMain": true }
+  ],
+  "tags": ["Zero", "Not Multiple", "Large Value", "Smallest Triple"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero sums from minus one, zero and one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the target can be zero, and the triple then straddles zero",
+      "inputExample": "0",
+      "description": "The middle value must be zero, so the triple has one negative and one positive neighbour.",
+      "testCriteria": "The solver must return the triple centred on zero and the trace must show the middle value computed as zero.",
+      "patterns": ["middle-value", "sum-divisibility"]
+    },
+    {
+      "id": "req-not-multiple",
+      "title": "A target not divisible by three has no triple",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Not Multiple",
+      "derivationTrace": "Requirement: three consecutive integers sum to three times the middle value, so the target must be a multiple of three",
+      "inputExample": "4",
+      "description": "Four is not a multiple of three, so no middle value can produce it.",
+      "testCriteria": "The solver must report that no triple exists and the trace must show the divisibility check failing.",
+      "patterns": ["sum-divisibility", "no-solution"]
+    },
+    {
+      "id": "strat-large-value",
+      "title": "A large target still yields a single middle value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Value",
+      "derivationTrace": "Strategy: the answer is found directly from one division, so the size of the target does not change the procedure",
+      "inputExample": "999999",
+      "description": "The target is a multiple of three, so the middle value is one third of it.",
+      "testCriteria": "The trace must show a single division producing the middle value and the three returned integers must be consecutive.",
+      "patterns": ["middle-value", "constant-time"]
+    },
+    {
+      "id": "strat-small-multiple",
+      "title": "The smallest positive multiple",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Smallest Triple",
+      "derivationTrace": "Strategy: the smallest positive multiple of three gives the smallest middle value that is still positive",
+      "inputExample": "3",
+      "description": "Three gives a middle value of one, so the triple is zero, one and two.",
+      "testCriteria": "The trace must show the middle value one and the triple below it including zero.",
+      "patterns": ["middle-value", "sum-divisibility"]
+    }
+  ]
+}

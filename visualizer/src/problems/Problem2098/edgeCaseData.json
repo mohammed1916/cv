@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2098",
+  "number": "2098",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Top k values with parity repair",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already even",
+    "Odd repair",
+    "Exact k",
+    "No valid swap"
+  ],
+  "cases": [
+    {
+      "id": "req-k-equals-length",
+      "title": "Choose every value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact k",
+      "derivationTrace": "Requirement: exactly k values must be chosen, so k equal to the length takes all",
+      "inputExample": "{\"nums\":[4,7,2],\"k\":3}",
+      "description": "Only one selection exists, so its parity decides the answer.",
+      "testCriteria": "The result should be the total sum if even, otherwise the solver's no-answer report.",
+      "patterns": [
+        "exact-k",
+        "parity-sum"
+      ]
+    },
+    {
+      "id": "strategy-already-even",
+      "title": "Top k already has even sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already even",
+      "derivationTrace": "Strategy: if the largest k values sum to even, no repair is needed",
+      "inputExample": "{\"nums\":[9,5,3,2],\"k\":2}",
+      "description": "The two largest values already give an even sum.",
+      "testCriteria": "The visual should keep the top values without any exchange.",
+      "patterns": [
+        "top-k-first",
+        "parity-sum"
+      ]
+    },
+    {
+      "id": "strategy-odd-needs-swap",
+      "title": "Odd top sum needs one exchange",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd repair",
+      "derivationTrace": "Strategy: a parity-changing exchange is the only repair",
+      "inputExample": "{\"nums\":[10,8,3,1],\"k\":2}",
+      "description": "The top two sum to an odd number, so one value must be swapped for a smaller one of the other parity.",
+      "testCriteria": "The visual should show the cheapest exchange candidates and the chosen replacement.",
+      "patterns": [
+        "parity-repair",
+        "top-k-first"
+      ]
+    },
+    {
+      "id": "strategy-parity-tie",
+      "title": "Several equal repairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd repair",
+      "derivationTrace": "Strategy: when multiple replacements tie, any cheapest one keeps the sum maximal",
+      "inputExample": "{\"nums\":[6,6,5,5,4],\"k\":3}",
+      "description": "Several exchanges reduce the sum by the same amount.",
+      "testCriteria": "The result sum must match the best achievable even sum regardless of which tied exchange is shown.",
+      "patterns": [
+        "parity-repair",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "strategy-no-valid-swap",
+      "title": "No parity-changing replacement",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No valid swap",
+      "derivationTrace": "Strategy: with no suitable opposite-parity value, the even target may be impossible",
+      "inputExample": "{\"nums\":[1,3,5],\"k\":3}",
+      "description": "All values are odd and the selection has odd length, so no even sum exists.",
+      "testCriteria": "The solver should report that no even-sum selection exists, and the visual should show no swap.",
+      "patterns": [
+        "parity-repair",
+        "impossible-case"
+      ]
+    }
+  ]
+}

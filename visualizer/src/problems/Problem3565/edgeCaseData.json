@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3565",
+  "number": "3565",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth-first search with numbered-cell order and backtracking",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single marker",
+    "Reverse order",
+    "Dead ends",
+    "Start rule"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One cell with the only marker",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single marker",
+      "derivationTrace": "Requirement: a 1 by 1 grid is allowed",
+      "inputExample": "{\"grid\":[[1]],\"k\":1}",
+      "description": "The walk covers the only cell and visits marker 1.",
+      "testCriteria": "The returned order contains that one cell.",
+      "patterns": [
+        "boundary-grid",
+        "single-cell"
+      ]
+    },
+    {
+      "id": "req-reverse",
+      "title": "Numbers appear in reverse order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reverse order",
+      "derivationTrace": "Requirement: markers must be met in increasing order",
+      "inputExample": "{\"grid\":[[2,0,1]],\"k\":2}",
+      "description": "Marker 2 sits before marker 1 on the line, so the walk must come back to it.",
+      "testCriteria": "The walk must respect the increasing order rather than grid position.",
+      "patterns": [
+        "order-constraint",
+        "path-cover"
+      ]
+    },
+    {
+      "id": "str-dead",
+      "title": "A dead end forces a step back",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dead ends",
+      "derivationTrace": "Strategy: unmark a cell and try another neighbour when a branch fails",
+      "inputExample": "{\"grid\":[[0,0,0],[0,2,0],[0,0,1]],\"k\":2}",
+      "description": "Some early choices trap the walk before every cell is covered.",
+      "testCriteria": "The search backtracks and the final order covers every cell.",
+      "patterns": [
+        "backtracking-dfs",
+        "dead-end-unmark"
+      ]
+    },
+    {
+      "id": "req-start",
+      "title": "Only some cells can start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start rule",
+      "derivationTrace": "Requirement: the walk may begin only on a 0 or 1 cell",
+      "inputExample": "{\"grid\":[[1,0],[0,0]],\"k\":1}",
+      "description": "Starting on a numbered cell other than 1 is not allowed, which narrows the search.",
+      "testCriteria": "The walk starts on an allowed cell only.",
+      "patterns": [
+        "start-restriction",
+        "backtracking-dfs"
+      ]
+    }
+  ]
+}

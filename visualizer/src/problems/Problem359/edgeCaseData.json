@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem359",
+  "number": "359",
+  "approaches": [
+    { "id": "main", "name": "Hash map of last print time", "isMain": true }
+  ],
+  "tags": ["Boundary gap", "Independent messages", "Zero threshold", "Rejected copies keep the old time"],
+  "cases": [
+    {
+      "id": "req-exact-gap",
+      "title": "A gap equal to the threshold is accepted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary gap",
+      "derivationTrace": "Requirement: a message may print again once the threshold has passed, so an exact gap counts",
+      "inputExample": "{\"requests\":[{\"timestamp\":1,\"message\":\"alpha\"},{\"timestamp\":11,\"message\":\"alpha\"}],\"threshold\":10}",
+      "description": "The second copy arrives exactly ten units after the first, and the threshold is ten.",
+      "testCriteria": "Both copies are accepted.",
+      "patterns": ["last-seen-map", "cooldown-window"]
+    },
+    {
+      "id": "req-independent-messages",
+      "title": "Each message keeps its own timer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Independent messages",
+      "derivationTrace": "Requirement: the cooldown belongs to one message, so another message must not reset it",
+      "inputExample": "{\"requests\":[{\"timestamp\":2,\"message\":\"x\"},{\"timestamp\":3,\"message\":\"y\"},{\"timestamp\":4,\"message\":\"x\"}],\"threshold\":5}",
+      "description": "The copy of y at time three is new and must print. The second x at time four is still inside its own cooldown.",
+      "testCriteria": "The results are accepted, accepted, rejected in that order.",
+      "patterns": ["last-seen-map"]
+    },
+    {
+      "id": "req-zero-threshold",
+      "title": "A threshold of zero accepts every copy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero threshold",
+      "derivationTrace": "Requirement: the threshold may be zero, so any gap is at least zero",
+      "inputExample": "{\"requests\":[{\"timestamp\":5,\"message\":\"p\"},{\"timestamp\":5,\"message\":\"p\"}],\"threshold\":0}",
+      "description": "Two copies share the same timestamp, but with a zero threshold both are allowed.",
+      "testCriteria": "Both copies are accepted.",
+      "patterns": ["cooldown-window"]
+    },
+    {
+      "id": "strat-rejected-keeps-time",
+      "title": "A rejected copy does not move the recorded time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rejected copies keep the old time",
+      "derivationTrace": "Strategy: only an accepted print updates the stored time, so a rejected copy must leave it alone",
+      "inputExample": "{\"requests\":[{\"timestamp\":0,\"message\":\"q\"},{\"timestamp\":4,\"message\":\"q\"},{\"timestamp\":8,\"message\":\"q\"}],\"threshold\":5}",
+      "description": "The copy at four is rejected. The copy at eight is measured from zero, the last accepted print, so it is accepted.",
+      "testCriteria": "The results are accepted, rejected, accepted.",
+      "patterns": ["last-seen-map", "cooldown-window"]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2540",
+  "number": "2540",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers on sorted lists",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No overlap",
+    "Duplicates",
+    "Middle match",
+    "Pointer advance"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Disjoint lists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No overlap",
+      "derivationTrace": "Requirement: lists can share nothing",
+      "inputExample": "{\"nums1\":[1,2],\"nums2\":[3,4]}",
+      "description": "The two sorted lists share no value, so the pointers must run to the end without a match.",
+      "testCriteria": "The answer must signal that no common value exists.",
+      "patterns": [
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Duplicates in one list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: values may repeat",
+      "inputExample": "{\"nums1\":[2,2,4],\"nums2\":[2,6]}",
+      "description": "A repeated value in the first list must still match the first common value and not be counted twice.",
+      "testCriteria": "The first matching value must be reported once.",
+      "patterns": [
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Match in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Middle match",
+      "derivationTrace": "Requirement: common values can be anywhere",
+      "inputExample": "{\"nums1\":[1,5,9],\"nums2\":[2,5,8]}",
+      "description": "The shared value sits in the middle of both lists, so pointers must advance past smaller values on both sides.",
+      "testCriteria": "The match must be found without skipping the middle value.",
+      "patterns": [
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "str-4",
+      "title": "Advance the smaller pointer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pointer advance",
+      "derivationTrace": "Strategy: advance the pointer whose value is smaller",
+      "inputExample": "{\"nums1\":[10,20],\"nums2\":[1,20,30]}",
+      "description": "The smaller value must always move forward, so the pointer for the second list must skip value one before reaching twenty.",
+      "testCriteria": "The trace must show which pointer moves at each step.",
+      "patterns": [
+        "two-pointers",
+        "sorted-merge"
+      ]
+    }
+  ]
+}

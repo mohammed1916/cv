@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem313",
+  "number": "313",
+  "approaches": [
+    { "id": "multi-pointer-merge", "name": "Multi-pointer merge", "isMain": true },
+    { "id": "heap-of-products", "name": "Heap of products", "isMain": false }
+  ],
+  "tags": ["First Term", "Single Prime", "Duplicate Product", "Large Index"],
+  "cases": [
+    {
+      "id": "req-first-term",
+      "title": "The first term is 1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First Term",
+      "derivationTrace": "Requirement: the number 1 counts as the first term even though it has no prime factors",
+      "inputExample": "{\"n\": 1, \"primes\": [2, 3, 5]}",
+      "description": "Asking for the first term returns the starting value before any prime is applied.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["multi-pointer-merge"]
+    },
+    {
+      "id": "req-single-prime",
+      "title": "One prime gives a single power chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Prime",
+      "derivationTrace": "Requirement: the list can hold one prime, so the sequence is powers of that prime",
+      "inputExample": "{\"n\": 6, \"primes\": [7]}",
+      "description": "With one prime, the sequence is 1, 7, 49, and so on, so the sixth term is a fifth power.",
+      "testCriteria": "The answer is 7 raised to the fifth power.",
+      "patterns": ["multi-pointer-merge"]
+    },
+    {
+      "id": "strat-duplicate-product",
+      "title": "One product reached two ways appears once",
+      "origin": "strategy",
+      "approach": "multi-pointer-merge",
+      "tag": "Duplicate Product",
+      "derivationTrace": "Strategy: 6 is 2 times 3 and also 3 times 2, so two pointers propose the same value and both must advance",
+      "inputExample": "{\"n\": 8, \"primes\": [2, 3]}",
+      "description": "The same product is proposed by two primes. It must be emitted once, and both pointers must move past it.",
+      "testCriteria": "The eighth term is the one after the duplicated product, with no repeated term in the sequence.",
+      "patterns": ["multi-pointer-merge", "dedupe-candidates"]
+    },
+    {
+      "id": "strat-larger-index",
+      "title": "Pointers keep working far into the sequence",
+      "origin": "strategy",
+      "approach": "multi-pointer-merge",
+      "tag": "Large Index",
+      "derivationTrace": "Strategy: each prime's pointer must keep advancing across many terms, not just the first few",
+      "inputExample": "{\"n\": 20, \"primes\": [2, 3, 5]}",
+      "description": "A longer run uses many pointer advances, so a bug that stops advancing too early shows up here.",
+      "testCriteria": "The twentieth term is returned and every earlier term is strictly increasing.",
+      "patterns": ["multi-pointer-merge", "heap-products"]
+    },
+    {
+      "id": "strat-heap-baseline",
+      "title": "The heap baseline agrees on a prime set with no shared factors",
+      "origin": "strategy",
+      "approach": "heap-of-products",
+      "tag": "Large Index",
+      "derivationTrace": "Strategy: the heap method pushes products and skips duplicates, so it must match the pointer method",
+      "inputExample": "{\"n\": 6, \"primes\": [3, 5, 7]}",
+      "description": "The heap approach is the test oracle. The sequence is 1, 3, 5, 7, 9, 15, so the sixth term is 15.",
+      "testCriteria": "The answer matches the multi-pointer merge answer for the same input.",
+      "patterns": ["heap-products", "dedupe-candidates"]
+    }
+  ]
+}

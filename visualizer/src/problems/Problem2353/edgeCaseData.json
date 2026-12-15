@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2353",
+  "number": "2353",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-cuisine heap with lazy deletion",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Stale entries",
+    "Tie breaking",
+    "Single food"
+  ],
+  "cases": [
+    {
+      "id": "str-stale",
+      "title": "Old ratings stay in the heap and must be skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stale entries",
+      "derivationTrace": "Strategy: a rating change pushes a fresh entry, so the query must discard entries that no longer match the current rating",
+      "inputExample": "{\"foods\":[\"pasta\",\"kimchi\"],\"cuisines\":[\"italian\",\"korean\"],\"ratings\":[9,5],\"operations\":[\"changeRating\",\"highestRated\",\"changeRating\",\"highestRated\"],\"arguments\":[[\"pasta\",3],[\"italian\"],[\"pasta\",12],[\"italian\"]]}",
+      "description": "Original case: the top food is lowered, then raised again, leaving outdated heap entries behind.",
+      "testCriteria": "The first highestRated must report pasta at its lowered rating, not the outdated one, and the second must report pasta at the raised rating.",
+      "patterns": [
+        "lazy-heap-deletion",
+        "per-group-heap"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Equal ratings resolve to the smaller name",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie breaking",
+      "derivationTrace": "Strategy: the heap order compares rating first and then the food name",
+      "inputExample": "{\"foods\":[\"udon\",\"ramen\"],\"cuisines\":[\"japanese\",\"japanese\"],\"ratings\":[7,7],\"operations\":[\"highestRated\"],\"arguments\":[[\"japanese\"]]}",
+      "description": "Original case: two foods share a rating in one cuisine.",
+      "testCriteria": "The solver must return the food with the smaller name.",
+      "patterns": [
+        "lazy-heap-deletion",
+        "tie-break-name"
+      ]
+    },
+    {
+      "id": "req-single-food",
+      "title": "A cuisine with one food",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single food",
+      "derivationTrace": "Requirement: each cuisine has at least one food",
+      "inputExample": "{\"foods\":[\"tea\"],\"cuisines\":[\"asian\"],\"ratings\":[4],\"operations\":[\"highestRated\"],\"arguments\":[[\"asian\"]]}",
+      "description": "Original case: the only food in the cuisine is the answer.",
+      "testCriteria": "The solver must return tea.",
+      "patterns": [
+        "per-group-heap"
+      ]
+    }
+  ]
+}

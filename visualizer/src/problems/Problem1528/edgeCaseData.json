@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1528",
+  "number": "1528",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Place into slots",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Identity",
+    "Reversed",
+    "Repeated letters"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One letter goes to slot zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: the only index must be zero, so the output is that letter",
+      "inputExample": "{\"s\":\"x\",\"indices\":[0]}",
+      "description": "With one character, the placement is trivial.",
+      "testCriteria": "The solver returns the same letter.",
+      "patterns": [
+        "index-permutation",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-identity",
+      "title": "Indices already in order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identity",
+      "derivationTrace": "Requirement: when each letter maps to its own position, the string is unchanged",
+      "inputExample": "{\"s\":\"abc\",\"indices\":[0,1,2]}",
+      "description": "Every letter writes into its original slot.",
+      "testCriteria": "The solver returns the input string.",
+      "patterns": [
+        "index-permutation"
+      ]
+    },
+    {
+      "id": "req-reversed",
+      "title": "Every letter moves to the far end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reversed",
+      "derivationTrace": "Requirement: a reversed index list reverses the string",
+      "inputExample": "{\"s\":\"wxyz\",\"indices\":[3,2,1,0]}",
+      "description": "Every letter crosses the middle of the array.",
+      "testCriteria": "The solver returns the letters in reverse order.",
+      "patterns": [
+        "index-permutation",
+        "reversal"
+      ]
+    },
+    {
+      "id": "strategy-duplicate-letters",
+      "title": "Equal letters are placed by index, not by value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: placement uses the index, so equal characters still go to distinct slots",
+      "inputExample": "{\"s\":\"aabb\",\"indices\":[1,0,3,2]}",
+      "description": "Two letters are equal, but each still has its own destination.",
+      "testCriteria": "The solver places each copy by its index and returns the rearranged letters.",
+      "patterns": [
+        "index-permutation",
+        "direct-placement"
+      ]
+    }
+  ]
+}

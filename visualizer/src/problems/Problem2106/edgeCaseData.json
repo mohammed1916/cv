@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2106",
+  "number": "2106",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with a walk-cost check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Start outside",
+    "Two sides"
+  ],
+  "cases": [
+    {
+      "id": "req-no-reach",
+      "title": "Start too far from every fruit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: a fruit beyond the step budget cannot be harvested",
+      "inputExample": "{\"fruits\": [[1, 4]], \"startPos\": 9, \"k\": 2}",
+      "description": "The only fruit is eight steps away and the budget is two.",
+      "testCriteria": "The answer is zero because nothing is reachable.",
+      "patterns": [
+        "walk-budget",
+        "window-feasibility"
+      ]
+    },
+    {
+      "id": "req-zero-budget",
+      "title": "Zero steps still harvests a fruit on the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: with no steps allowed, only fruit at the start position is reachable",
+      "inputExample": "{\"fruits\": [[3, 2], [6, 8]], \"startPos\": 6, \"k\": 0}",
+      "description": "A fruit sits exactly on the start, and the other fruit is not reachable with zero steps.",
+      "testCriteria": "The answer equals the amount on the start position only.",
+      "patterns": [
+        "walk-budget",
+        "window-feasibility"
+      ]
+    },
+    {
+      "id": "strat-turn-back",
+      "title": "Going to one side and back is cheaper than going twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two sides",
+      "derivationTrace": "Strategy: cost of a range is the cheaper of going left first or right first",
+      "inputExample": "{\"fruits\": [[2, 5], [5, 1], [9, 6]], \"startPos\": 6, \"k\": 5}",
+      "description": "The reachable window spans both sides of the start, so the walk order matters.",
+      "testCriteria": "The window cost must use the cheaper of the two walk orders, not one fixed order.",
+      "patterns": [
+        "sliding-window",
+        "walk-cost"
+      ]
+    },
+    {
+      "id": "strat-start-between",
+      "title": "Start sits between two fruit clusters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start outside",
+      "derivationTrace": "Strategy: the left end of the window moves right as the cost check fails",
+      "inputExample": "{\"fruits\": [[0, 7], [10, 1], [11, 9], [20, 2]], \"startPos\": 13, \"k\": 4}",
+      "description": "The start lies between fruit positions, so every window must include the start.",
+      "testCriteria": "The left pointer must advance once a window is no longer affordable.",
+      "patterns": [
+        "sliding-window",
+        "walk-cost"
+      ]
+    }
+  ]
+}

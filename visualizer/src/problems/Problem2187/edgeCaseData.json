@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2187",
+  "number": "2187",
+  "approaches": [
+    { "id": "main", "name": "Binary search on the finishing time", "isMain": true }
+  ],
+  "tags": ["Single Bus", "One Trip", "Equal Buses", "Search Bounds"],
+  "cases": [
+    {
+      "id": "req-single-bus",
+      "title": "One bus repeats its trip time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Bus",
+      "derivationTrace": "Requirement: the list can contain one bus, so the finishing time is the trip time times the trip count",
+      "inputExample": "{\"time\":[5],\"totalTrips\":3}",
+      "description": "With one bus, the earliest time is the trip time multiplied by the number of trips.",
+      "testCriteria": "The trace must show the candidate times converging on the single bus's multiple and the answer must match that product.",
+      "patterns": ["binary-search-answer", "single-bus"]
+    },
+    {
+      "id": "req-one-trip",
+      "title": "One trip goes to the fastest bus",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One Trip",
+      "derivationTrace": "Requirement: when only one trip is needed, the earliest time is the shortest single trip",
+      "inputExample": "{\"time\":[9,1,4],\"totalTrips\":1}",
+      "description": "Any bus can take the one trip, so the best answer is the smallest trip time in the list.",
+      "testCriteria": "The solver must return the smallest trip time and the trace must show that value found as the lower-bound answer.",
+      "patterns": ["binary-search-answer", "minimum-bound"]
+    },
+    {
+      "id": "strat-equal-buses",
+      "title": "Equal buses share trips evenly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Buses",
+      "derivationTrace": "Strategy: each bus completes the floor of the time divided by its trip time, and equal buses contribute the same amount",
+      "inputExample": "{\"time\":[4,4,4,4],\"totalTrips\":7}",
+      "description": "Four identical buses finish trips in lockstep, so the trip count at each candidate time is a simple multiple.",
+      "testCriteria": "The trace must show the per-bus trip count at the candidate time and the search must settle on the first time reaching the total.",
+      "patterns": ["binary-search-answer", "monotone-predicate"]
+    },
+    {
+      "id": "strat-mixed-speeds",
+      "title": "Several speeds around the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Search Bounds",
+      "derivationTrace": "Strategy: the search bounds come from the fastest bus and the total trips, and the predicate must be monotone across them",
+      "inputExample": "{\"time\":[2,3,5],\"totalTrips\":10}",
+      "description": "Three buses of different speeds finish at different rates, so the answer depends on the combined count rather than any one bus.",
+      "testCriteria": "The trace must show the lower and upper bounds being narrowed and the final time being the smallest time whose combined trips reach the total.",
+      "patterns": ["binary-search-answer", "monotone-predicate"]
+    }
+  ]
+}

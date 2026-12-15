@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem490",
+  "number": "490",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BFS over stopping cells",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Stopping cells",
+    "Boundary",
+    "Destination"
+  ],
+  "cases": [
+    {
+      "id": "req-pass-over",
+      "title": "Passing over the goal is not a stop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stopping cells",
+      "derivationTrace": "Requirement: the ball must rest on the destination, not merely roll across it",
+      "inputExample": "{\"maze\":[[0,0,0,0,0]],\"start\":[0,0],\"destination\":[0,2]}",
+      "description": "The ball rolls past the destination and only stops at the far edge, so the answer depends on stop rules.",
+      "testCriteria": "The search never reports success from a cell passed in transit; the rolling stops at the edge are the only candidates.",
+      "patterns": [
+        "stop-cells",
+        "boundary-stop"
+      ]
+    },
+    {
+      "id": "req-start-is-goal",
+      "title": "Start equals destination",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Destination",
+      "derivationTrace": "Requirement: the start cell is a valid resting place",
+      "inputExample": "{\"maze\":[[0,0],[0,0]],\"start\":[1,1],\"destination\":[1,1]}",
+      "description": "The ball already rests on the goal, so no roll is needed.",
+      "testCriteria": "The first dequeued stop is the destination and the search reports reachable straight away.",
+      "patterns": [
+        "bfs-queue",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "str-wall-stop",
+      "title": "Wall stops create the route",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: BFS only expands cells where a roll ends at a wall or edge",
+      "inputExample": "{\"maze\":[[0,0,0],[0,1,0],[0,0,0]],\"start\":[0,0],\"destination\":[1,2]}",
+      "description": "The destination can only be reached by a roll that stops against a wall, so the stop expansion must find it.",
+      "testCriteria": "The result is reachable, and the trace shows the stop next to the inner wall as the step that enables it.",
+      "patterns": [
+        "bfs-queue",
+        "wall-stop"
+      ]
+    }
+  ]
+}

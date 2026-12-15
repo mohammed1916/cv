@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3889",
+  "number": "3889",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mirror pair frequency gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Letters",
+    "Digits",
+    "Zero Gap",
+    "Single Character"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One character has no partner to compare",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Character",
+      "derivationTrace": "Requirement: every symbol is paired with its mirror, so a lone symbol with a self-mirror must not add a gap",
+      "inputExample": "{\"s\":\"a\"}",
+      "description": "A single letter mirrors to a different letter, so its gap is the difference from zero partners.",
+      "testCriteria": "The solver must count the lone letter against its mirror letter, not against itself.",
+      "patterns": [
+        "mirror-pairing",
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "req-self",
+      "title": "A symbol that mirrors to itself contributes nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Gap",
+      "derivationTrace": "Requirement: the middle digit mirrors to itself under the 0 to 9 reversal",
+      "inputExample": "{\"s\":\"5\"}",
+      "description": "The digit 5 maps to 4, so this checks a digit whose mirror is a different digit while its own count is in play.",
+      "testCriteria": "The result must equal the gap between the counts of 5 and its mirror digit.",
+      "patterns": [
+        "mirror-pairing",
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "strat-count",
+      "title": "Repeated letters and digits across mirror pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Letters",
+      "derivationTrace": "Strategy: count each symbol once, then visit each mirror pair once so the gap is not doubled",
+      "inputExample": "{\"s\":\"abzzy09\"}",
+      "description": "Several mirror pairs share the same character sets, so double visiting would inflate the total.",
+      "testCriteria": "Each pair must be visited exactly once; the solver output must match the frequency gaps shown in its trace.",
+      "patterns": [
+        "mirror-pairing",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "req-mixed",
+      "title": "Digits and letters in one string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digits",
+      "derivationTrace": "Requirement: letters and digits use separate mirror rules in the same string",
+      "inputExample": "{\"s\":\"0a9z\"}",
+      "description": "Digit 0 mirrors to 9 and letter a mirrors to z, so both kinds of pair appear together.",
+      "testCriteria": "The trace must show both mirror rules being applied to the same input.",
+      "patterns": [
+        "mirror-pairing",
+        "frequency-count"
+      ]
+    }
+  ]
+}

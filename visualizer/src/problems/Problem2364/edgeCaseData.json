@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2364",
+  "number": "2364",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count equal nums[i] minus i keys",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Same key",
+    "Distinct keys",
+    "Negative keys"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element has no pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the array can hold one value",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "Original case: no pair exists.",
+      "testCriteria": "The solver must report that no pair is bad.",
+      "patterns": [
+        "difference-key-count"
+      ]
+    },
+    {
+      "id": "str-all-good",
+      "title": "Every pair is good when the keys match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same key",
+      "derivationTrace": "Strategy: a good pair shares the key nums[i] minus i, so equal keys remove the bad-pair count",
+      "inputExample": "{\"nums\":[0,1,2,3]}",
+      "description": "Original case: every element has the same key of zero.",
+      "testCriteria": "The solver must report that no pair is bad.",
+      "patterns": [
+        "difference-key-count",
+        "complement-count"
+      ]
+    },
+    {
+      "id": "req-negative-keys",
+      "title": "Keys can be negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative keys",
+      "derivationTrace": "Requirement: nums[i] minus i can be negative when values are small and indices are large",
+      "inputExample": "{\"nums\":[0,0,0,0]}",
+      "description": "Original case: each key is a different negative or zero number.",
+      "testCriteria": "The solver must count every pair as bad.",
+      "patterns": [
+        "difference-key-count"
+      ]
+    },
+    {
+      "id": "str-no-good",
+      "title": "Distinct keys make every pair bad",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct keys",
+      "derivationTrace": "Strategy: when all keys differ, the total pair count is the answer",
+      "inputExample": "{\"nums\":[5,0]}",
+      "description": "Original case: two values whose keys differ.",
+      "testCriteria": "The solver must classify the pair by comparing its keys.",
+      "patterns": [
+        "difference-key-count",
+        "complement-count"
+      ]
+    }
+  ]
+}

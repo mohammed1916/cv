@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3970",
+  "number": "3970",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra over vertex and run length",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single vertex",
+    "Run limit",
+    "Same letter",
+    "Unreachable"
+  ],
+  "cases": [
+    {
+      "id": "req-single-vertex",
+      "title": "Start is the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single vertex",
+      "derivationTrace": "Requirement: with no edges the start and target can be the same vertex",
+      "inputExample": "{\"labels\":\"a\",\"k\":1,\"edges\":[]}",
+      "description": "The route is empty and costs nothing.",
+      "testCriteria": "The answer must be zero, not -1.",
+      "patterns": [
+        "shortest-path",
+        "state-graph"
+      ]
+    },
+    {
+      "id": "req-run-cap",
+      "title": "Repeated letter blocked",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Run limit",
+      "derivationTrace": "Requirement: at most k identical labels in a row limits the path length",
+      "inputExample": "{\"labels\":\"aaa\",\"k\":1,\"edges\":[[0,1,2],[1,2,3]]}",
+      "description": "With k set to 1, two identical labels in a row are not allowed.",
+      "testCriteria": "The solver must report unreachable (-1) rather than a route that breaks the run cap.",
+      "patterns": [
+        "run-length-state",
+        "unreachable"
+      ]
+    },
+    {
+      "id": "main-run-state",
+      "title": "Run count carries the cost",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same letter",
+      "derivationTrace": "Strategy: the run length is part of the state, so the same vertex can be cheaper with a different run",
+      "inputExample": "{\"labels\":\"aab\",\"k\":2,\"edges\":[[0,1,1],[1,2,4],[0,2,9]]}",
+      "description": "The two-step route stays within the run limit and beats the direct edge, which shows the run must be tracked.",
+      "testCriteria": "Check the chosen distance against the state-based reference.",
+      "patterns": [
+        "state-graph",
+        "dijkstra"
+      ]
+    },
+    {
+      "id": "main-cap-boundary",
+      "title": "Run reaches the limit exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unreachable",
+      "derivationTrace": "Strategy: a run equal to k is allowed, one more is not",
+      "inputExample": "{\"labels\":\"aaa\",\"k\":2,\"edges\":[[0,1,1],[1,2,1]]}",
+      "description": "Reaching the last vertex needs a run of three, which exceeds k equal to two.",
+      "testCriteria": "Solver must report -1 because the only route breaks the cap.",
+      "patterns": [
+        "run-length-state",
+        "boundary"
+      ]
+    }
+  ]
+}

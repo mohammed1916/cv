@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3674",
+  "number": "3674",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Equalize by a single shared operation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already Equal",
+    "Mixed Values",
+    "Single Value",
+    "Bit Range",
+    "Upper Bound"
+  ],
+  "cases": [
+    {
+      "id": "req-all-equal",
+      "title": "Already equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Equal",
+      "derivationTrace": "Requirement: if every value is already the same, no change is needed",
+      "inputExample": "{\"nums\":[5,5,5]}",
+      "description": "The zero-operation case must be reported without applying anything.",
+      "testCriteria": "The trace takes the early exit and reports the zero-operation result.",
+      "patterns": [
+        "already-equal"
+      ]
+    },
+    {
+      "id": "str-main-mixed",
+      "title": "Mixed values need one step",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Values",
+      "derivationTrace": "Strategy: any mismatch triggers the single shared operation path",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "Tests the branch where at least one value differs.",
+      "testCriteria": "The trace takes the mismatch branch and reports the solver result.",
+      "patterns": [
+        "mismatch-branch"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "One element list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: one element is trivially equal",
+      "inputExample": "{\"nums\":[31]}",
+      "description": "The minimum length is a degenerate equal case.",
+      "testCriteria": "The trace reports the no-change path.",
+      "patterns": [
+        "minimum-length"
+      ]
+    },
+    {
+      "id": "req-bit-range",
+      "title": "Largest allowed value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bit Range",
+      "derivationTrace": "Requirement: values up to 31 use five bits, so the top bit is set",
+      "inputExample": "{\"nums\":[31,16,1]}",
+      "description": "Tests bit-level handling at the top of the allowed range.",
+      "testCriteria": "The trace handles bit-level comparisons at the top range.",
+      "patterns": [
+        "bit-range"
+      ]
+    }
+  ]
+}

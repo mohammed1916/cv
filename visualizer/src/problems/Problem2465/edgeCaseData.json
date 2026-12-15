@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2465",
+  "number": "2465",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort, pair smallest with largest, count distinct sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "All equal",
+    "Unsorted"
+  ],
+  "cases": [
+    {
+      "id": "req-all-equal",
+      "title": "All values equal gives one average",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All equal",
+      "derivationTrace": "Requirement: when every value is the same, every pair has the same average",
+      "inputExample": "{\"nums\":[7,7,7,7]}",
+      "description": "Only one average is possible, so the distinct count is one.",
+      "testCriteria": "The solver should count one distinct value.",
+      "patterns": [
+        "pair-sums",
+        "set-count"
+      ]
+    },
+    {
+      "id": "req-unsorted-input",
+      "title": "Input order does not matter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unsorted",
+      "derivationTrace": "Requirement: the pairing depends on sorted values, not the original order",
+      "inputExample": "{\"nums\":[9,1,4,6,2,8]}",
+      "description": "The same multiset in another order must give the same count.",
+      "testCriteria": "The solver must sort before pairing.",
+      "patterns": [
+        "pair-sums",
+        "sorted-pairing"
+      ]
+    },
+    {
+      "id": "strat-extremes-pairs",
+      "title": "Extremes give the widest spread",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: pairing the smallest with the largest keeps the averages in a predictable order",
+      "inputExample": "{\"nums\":[0,100,50,50]}",
+      "description": "Extreme values produce the widest average; duplicate averages must be counted once.",
+      "testCriteria": "Duplicate averages must not be double counted.",
+      "patterns": [
+        "pair-sums",
+        "set-count"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem971",
+  "number": "971",
+  "approaches": [
+    { "id": "main", "name": "Preorder comparison with flips", "isMain": true }
+  ],
+  "tags": ["Single node", "Flip needed", "Impossible root", "Missing child"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A single node matches itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the tree may have one node, and the voyage then has exactly one value",
+      "inputExample": "{\"arr\":[1],\"voyage\":[1]}",
+      "description": "The only node is the root, and it already matches the voyage, so nothing is flipped.",
+      "testCriteria": "The result must be an empty list of flipped nodes.",
+      "patterns": ["preorder-walk", "tree-flip"]
+    },
+    {
+      "id": "strat-flip",
+      "title": "Left child is out of order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flip needed",
+      "derivationTrace": "Strategy: when a node's left child is not the next voyage value, the children are swapped and the node is recorded",
+      "inputExample": "{\"arr\":[1,2,3],\"voyage\":[1,3,2]}",
+      "description": "The root's left child is 2, but the voyage asks for 3 next, so swapping the children fixes the order.",
+      "testCriteria": "The result must list the root value 1 as the only flipped node.",
+      "patterns": ["preorder-walk", "tree-flip", "greedy-choice"]
+    },
+    {
+      "id": "strat-impossible",
+      "title": "Root does not match the voyage",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Impossible root",
+      "derivationTrace": "Strategy: the first preorder value is the root, so a different first voyage value cannot be fixed by any flip",
+      "inputExample": "{\"arr\":[1,2,3],\"voyage\":[2,1,3]}",
+      "description": "The walk must start at the root, and flips never change the root, so the voyage is impossible.",
+      "testCriteria": "The result must be [-1].",
+      "patterns": ["preorder-walk", "impossible-check"]
+    },
+    {
+      "id": "strat-missing",
+      "title": "Missing child is not a mismatch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing child",
+      "derivationTrace": "Strategy: an empty child is skipped, so the flip test must only look at children that exist",
+      "inputExample": "{\"arr\":[1,null,2],\"voyage\":[1,2]}",
+      "description": "The root has no left child, so there is nothing to flip and the walk moves straight to the right child.",
+      "testCriteria": "The result must be an empty list, because no flips are needed.",
+      "patterns": ["preorder-walk", "tree-flip"]
+    }
+  ]
+}

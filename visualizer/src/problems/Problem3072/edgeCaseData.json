@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3072",
+  "number": "3072",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rank counts with Fenwick trees",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Ranks",
+    "Tie rule"
+  ],
+  "cases": [
+    {
+      "id": "req-three",
+      "title": "Three values fill both seeds and one routed value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the smallest allowed input has one routed value",
+      "inputExample": "[4,12,30]",
+      "description": "The smallest case, useful for checking the rank table before the counts matter.",
+      "testCriteria": "The output must list arr1 then arr2 with the single routed value placed by the rule.",
+      "patterns": [
+        "minimum-size",
+        "rank-compression"
+      ]
+    },
+    {
+      "id": "req-ranks",
+      "title": "Values are compared by rank, not by raw size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ranks",
+      "derivationTrace": "Requirement: values range up to 50 but only their order matters for counting greater elements",
+      "inputExample": "[50,1,25,10]",
+      "description": "Raw values are sparse; rank compression keeps the trees small.",
+      "testCriteria": "The greater-than counts must match a direct comparison of the values.",
+      "patterns": [
+        "rank-compression",
+        "fenwick-counts"
+      ]
+    },
+    {
+      "id": "strat-tie-size",
+      "title": "A tie on counts goes to the shorter array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie rule",
+      "derivationTrace": "Strategy: when the greater-value counts are equal, the array that is not longer receives the value",
+      "inputExample": "[3,9,1,7,5]",
+      "description": "Equal counts are the only place the size rule matters, so this case checks the tie-break.",
+      "testCriteria": "When both counts match, the value must go to the array that is not longer.",
+      "patterns": [
+        "tie-break-size",
+        "fenwick-counts"
+      ]
+    },
+    {
+      "id": "strat-stream",
+      "title": "Repeated counts use the same trees",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ranks",
+      "derivationTrace": "Strategy: each appended value updates the tree of its array, and later queries count only values already placed",
+      "inputExample": "[2,20,10,15,3,8]",
+      "description": "Shows that counts only see values already appended, not the full input.",
+      "testCriteria": "Each count must include only the values already in that array.",
+      "patterns": [
+        "fenwick-counts",
+        "rank-compression"
+      ]
+    }
+  ]
+}

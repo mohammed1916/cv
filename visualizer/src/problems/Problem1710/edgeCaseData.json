@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1710",
+  "number": "1710",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Densest boxes first until full",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Capacity",
+    "Density",
+    "Ties",
+    "Exact fill"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Truck is smaller than the stock",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Capacity",
+      "derivationTrace": "Requirement: truckSize limits the number of boxes, so not every type can be loaded",
+      "inputExample": "{\"boxTypes\":[[3,4],[2,2]],\"truckSize\":4}",
+      "description": "Total stock is more than the truck can carry, so the choice of which boxes to load decides the answer.",
+      "testCriteria": "The solver must stop with exactly truckSize boxes loaded and not exceed capacity.",
+      "patterns": [
+        "greedy-choice",
+        "capacity-limit"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "A dense small type beats a large weak type",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Density",
+      "derivationTrace": "Strategy: sorting by units per box must rank the small dense type first",
+      "inputExample": "{\"boxTypes\":[[1,9],[10,8]],\"truckSize\":5}",
+      "description": "One box of value 9 is worth more than five boxes of value 8, so count alone should not drive the order.",
+      "testCriteria": "The first load must be the single dense box, then the rest of the truck from the lower density type.",
+      "patterns": [
+        "greedy-choice",
+        "sort-by-ratio"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Truck becomes full on a partial load",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact fill",
+      "derivationTrace": "Strategy: the early stop when left reaches zero must cut off the remaining types",
+      "inputExample": "{\"boxTypes\":[[4,5],[3,2]],\"truckSize\":6}",
+      "description": "The first type fills four slots and the second type only partly fits, so the loop must take the last slots and then stop.",
+      "testCriteria": "The trace must show a partial take of the second type and then the full state, with no extra loads.",
+      "patterns": [
+        "greedy-choice",
+        "early-stop"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Equal density types",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: with equal units per box, the sort order between types does not change the total",
+      "inputExample": "{\"boxTypes\":[[2,6],[5,6],[1,1]],\"truckSize\":4}",
+      "description": "Two types share the same density, so either order should give the same total for the same room.",
+      "testCriteria": "The total must match whichever equal-density type is loaded first, with the weak type not loaded while room remains for the dense ones.",
+      "patterns": [
+        "greedy-choice",
+        "tie-handling"
+      ]
+    }
+  ]
+}

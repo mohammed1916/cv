@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem985",
+  "number": "985",
+  "approaches": [
+    { "id": "main", "name": "Running even total", "isMain": true }
+  ],
+  "tags": ["Negative values", "Even becomes odd", "Same index again", "Odd becomes even"],
+  "cases": [
+    {
+      "id": "req-negative",
+      "title": "Negative values can be even",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: values may be negative, so the even test must work for negative numbers as well",
+      "inputExample": "{\"nums\":[-2,4],\"queries\":[[1,0]]}",
+      "description": "The first value is -2, which is even, so replacing it must remove it from the running total correctly.",
+      "testCriteria": "After the query the total must be 4, because -2 leaves the even total, the new value 1 is odd and adds nothing, and only 4 remains.",
+      "patterns": ["running-total", "parity-update"]
+    },
+    {
+      "id": "strat-even-odd",
+      "title": "An even value is replaced by an odd one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even becomes odd",
+      "derivationTrace": "Strategy: the old value leaves the even total if it was even, and the new value joins only if it is even",
+      "inputExample": "{\"nums\":[2,4,6],\"queries\":[[1,0]]}",
+      "description": "Changing an even value to an odd one must subtract the old even value and must not add the odd one.",
+      "testCriteria": "The answer after the query must be 10, the sum of 4 and 6.",
+      "patterns": ["running-total", "parity-update"]
+    },
+    {
+      "id": "strat-same-index",
+      "title": "Repeated queries on one index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same index again",
+      "derivationTrace": "Strategy: the second query on the same index must remove the value written by the first query, not the original",
+      "inputExample": "{\"nums\":[1,2],\"queries\":[[5,1],[7,1]]}",
+      "description": "Two queries hit the same slot, so the running total must track the value that is currently stored.",
+      "testCriteria": "The answers must be 0 after the first query and 0 after the second query, since the value at index 1 is odd in both states and the even 2 was removed.",
+      "patterns": ["running-total", "parity-update", "stored-state"]
+    },
+    {
+      "id": "strat-odd-even",
+      "title": "An odd value is replaced by an even one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd becomes even",
+      "derivationTrace": "Strategy: an odd old value contributes nothing to the total, so the new even value must be added in full",
+      "inputExample": "{\"nums\":[3,5],\"queries\":[[2,0]]}",
+      "description": "The old value 3 was odd and was never in the total, so the new even value 2 must be added.",
+      "testCriteria": "The answer after the query must be 2.",
+      "patterns": ["running-total", "parity-update"]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1396",
+  "number": "1396",
+  "approaches": [
+    { "id": "main", "name": "Hash maps of totals", "isMain": true }
+  ],
+  "tags": ["Pairing Check-ins", "Repeated Customer", "Route Direction", "Fractional Average"],
+  "cases": [
+    {
+      "id": "req-repeated-customer",
+      "title": "A customer makes two trips on different routes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Customer",
+      "derivationTrace": "Requirement: a customer can check in again after a check-out, so the open-trip entry must be replaced and cleared",
+      "inputExample": "{\"operations\":[[\"checkIn\",3,\"Ash\",0],[\"checkOut\",3,\"Birch\",6],[\"checkIn\",3,\"Birch\",10],[\"checkOut\",3,\"Ash\",15],[\"getAverageTime\",\"Ash\",\"Birch\"],[\"getAverageTime\",\"Birch\",\"Ash\"]]}",
+      "description": "The same customer takes two trips in opposite directions. Each trip must be paired with its own check-in, and the two routes must not share totals.",
+      "testCriteria": "The answers are 6 for Ash to Birch and 5 for Birch to Ash.",
+      "patterns": ["open-trip-map", "route-running-total"]
+    },
+    {
+      "id": "req-same-station",
+      "title": "A route can start and end at the same station",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Route Direction",
+      "derivationTrace": "Requirement: the start and end names of a route may be equal",
+      "inputExample": "{\"operations\":[[\"checkIn\",4,\"Oak\",1],[\"checkOut\",4,\"Oak\",4],[\"getAverageTime\",\"Oak\",\"Oak\"]]}",
+      "description": "The customer leaves and returns to the same station, so the route key is station to itself.",
+      "testCriteria": "The answer is 3.",
+      "patterns": ["route-running-total", "composite-key"]
+    },
+    {
+      "id": "strategy-fractional-average",
+      "title": "The average keeps its fractional part",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fractional Average",
+      "derivationTrace": "Strategy: divide the running total by the trip count as a real number, not as an integer",
+      "inputExample": "{\"operations\":[[\"checkIn\",1,\"Ash\",0],[\"checkOut\",1,\"Birch\",3],[\"checkIn\",2,\"Ash\",5],[\"checkOut\",2,\"Birch\",9],[\"getAverageTime\",\"Ash\",\"Birch\"]]}",
+      "description": "Two trips take 3 and 4 time units. The average is 3.5, and truncating it would be wrong.",
+      "testCriteria": "The answer is 3.5.",
+      "patterns": ["route-running-total", "average-division"]
+    }
+  ]
+}

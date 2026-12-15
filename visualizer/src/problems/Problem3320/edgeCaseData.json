@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3320",
+  "number": "3320",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DP over last move and score difference",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Move",
+    "Pair",
+    "Repeats",
+    "Max Length"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Single move string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Move",
+      "derivationTrace": "Requirement: a one-letter string is the shortest case and tests the base of the DP",
+      "inputExample": "{\"s\":\"F\"}",
+      "description": "The smallest string the view accepts.",
+      "testCriteria": "The count must reflect the one-move base case.",
+      "patterns": [
+        "dp-last-move",
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-pair",
+      "title": "Two different moves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair",
+      "derivationTrace": "Strategy: two moves give one transition, so the DP must allow changing from the first to the second letter",
+      "inputExample": "{\"s\":\"FW\"}",
+      "description": "The first transition between two different letters.",
+      "testCriteria": "The trace must show the transition and the score update.",
+      "patterns": [
+        "dp-last-move",
+        "transition"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "Repeated letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: consecutive identical letters must be blocked from repeating the previous move",
+      "inputExample": "{\"s\":\"EEE\"}",
+      "description": "A run of the same letter, which tests the rule that a move cannot repeat.",
+      "testCriteria": "The solver must show which repeats are skipped.",
+      "patterns": [
+        "dp-last-move",
+        "repeat-blocking"
+      ]
+    },
+    {
+      "id": "str-max",
+      "title": "Longest allowed string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Max Length",
+      "derivationTrace": "Strategy: ten letters exercise every DP state across the full length",
+      "inputExample": "{\"s\":\"FWEFWEFWEF\"}",
+      "description": "The longest string the view allows, mixing all three letters.",
+      "testCriteria": "The final count must come from the completed table.",
+      "patterns": [
+        "dp-last-move",
+        "score-difference"
+      ]
+    }
+  ]
+}

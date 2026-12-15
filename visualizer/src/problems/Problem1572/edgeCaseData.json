@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1572",
+  "number": "1572",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two diagonals per row",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Centre",
+    "No centre",
+    "Single cell"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "The centre is the only cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the matrix can be 1 by 1",
+      "inputExample": "[[-4]]",
+      "description": "Both diagonals are the same cell, so it must be counted once.",
+      "testCriteria": "The sum must be -4, not counted twice.",
+      "patterns": [
+        "shared-centre-subtract"
+      ]
+    },
+    {
+      "id": "str-even",
+      "title": "Even size has no shared centre",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No centre",
+      "derivationTrace": "Strategy: the diagonals only overlap when the size is odd",
+      "inputExample": "[[1,2],[3,4]]",
+      "description": "The main and anti diagonals use four different cells, so nothing is subtracted.",
+      "testCriteria": "The trace must not subtract any cell.",
+      "patterns": [
+        "two-diagonals"
+      ]
+    },
+    {
+      "id": "str-centre",
+      "title": "Odd size with a shared centre",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Centre",
+      "derivationTrace": "Strategy: subtract the centre once after adding both diagonals",
+      "inputExample": "[[-1,0,2],[3,-5,1],[4,2,-6]]",
+      "description": "The middle cell lies on both diagonals and is added twice before the correction.",
+      "testCriteria": "The trace must highlight the centre cell and show the single subtraction.",
+      "patterns": [
+        "two-diagonals",
+        "shared-centre-subtract"
+      ]
+    }
+  ]
+}

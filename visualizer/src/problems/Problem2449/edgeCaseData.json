@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2449",
+  "number": "2449",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort each parity class and sum the gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity",
+    "Sorting",
+    "Balance"
+  ],
+  "cases": [
+    {
+      "id": "req-parity-mix",
+      "title": "Mixed parity keeps separate pools",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: an operation keeps parity, so odd and even values must be matched within their own class",
+      "inputExample": "{\"nums\":[1,20],\"target\":[20,1]}",
+      "description": "Two values swap places, but the odd value cannot change into an even one; the answer depends on pairing odds with odds.",
+      "testCriteria": "The solver should match the single odd value with the single odd target and not treat the pair as one free group.",
+      "patterns": [
+        "parity-classes",
+        "sorted-matching"
+      ]
+    },
+    {
+      "id": "req-already-similar",
+      "title": "Already similar arrays need no moves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balance",
+      "derivationTrace": "Requirement: when nums and target are identical, zero operations are needed",
+      "inputExample": "{\"nums\":[5,5,2],\"target\":[5,2,5]}",
+      "description": "Equal multisets per parity class with a reordering; the sorted matching in each class gives gaps that cancel.",
+      "testCriteria": "The result must reflect the difference between sorted odd lists and sorted even lists, not the original order.",
+      "patterns": [
+        "sorted-matching",
+        "parity-classes"
+      ]
+    },
+    {
+      "id": "strat-sorted-gap",
+      "title": "Sorting exposes the smallest gaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorting",
+      "derivationTrace": "Strategy: after sorting each class, the i-th values are paired, so adjacent gaps are summed",
+      "inputExample": "{\"nums\":[2,4,6,8],\"target\":[8,6,4,2]}",
+      "description": "All values are even, so the whole array is one class; reversing the target forces the largest gaps to be paired with the smallest.",
+      "testCriteria": "The solver must sort each class before pairing, which changes the answer compared with pairing in input order.",
+      "patterns": [
+        "sorted-matching",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2504",
+  "number": "2504",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "SQL string concatenation with ordering",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Initial Letter",
+    "Descending Order",
+    "Repeated Names"
+  ],
+  "cases": [
+    {
+      "id": "req-initial-brackets",
+      "title": "Profession initial inside brackets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Initial Letter",
+      "derivationTrace": "Requirement: the display name uses the first letter of the profession, placed in brackets after the name",
+      "inputExample": "{\"Person\":[{\"person_id\":3,\"name\":\"Ada\",\"profession\":\"Engineer\"}]}",
+      "description": "One row checks the format of the concatenated name.",
+      "testCriteria": "The display name must be the name followed by the initial in brackets.",
+      "patterns": [
+        "string-concat",
+        "initial-letter"
+      ]
+    },
+    {
+      "id": "strat-descending",
+      "title": "Descending person_id order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Descending Order",
+      "derivationTrace": "Strategy: the output must be sorted by person_id from largest to smallest",
+      "inputExample": "{\"Person\":[{\"person_id\":1,\"name\":\"Ben\",\"profession\":\"Writer\"},{\"person_id\":4,\"name\":\"Cy\",\"profession\":\"Teacher\"},{\"person_id\":2,\"name\":\"Di\",\"profession\":\"Pilot\"}]}",
+      "description": "Rows entered out of order test that the final ordering step is applied after the concatenation.",
+      "testCriteria": "Rows must come back with person_id four, then two, then one.",
+      "patterns": [
+        "string-concat",
+        "descending-sort"
+      ]
+    },
+    {
+      "id": "req-same-name",
+      "title": "Two people share a name",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Names",
+      "derivationTrace": "Requirement: names may repeat, so the output must keep one row per person_id",
+      "inputExample": "{\"Person\":[{\"person_id\":5,\"name\":\"Eve\",\"profession\":\"Nurse\"},{\"person_id\":6,\"name\":\"Eve\",\"profession\":\"Miner\"}]}",
+      "description": "Identical names with different professions check that rows are not merged on the name.",
+      "testCriteria": "Both rows must remain, each with its own initial.",
+      "patterns": [
+        "string-concat",
+        "no-merge"
+      ]
+    }
+  ]
+}

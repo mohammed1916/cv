@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem653",
+  "number": "653",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "In-order list with two pointers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "BST",
+    "Two Pointers",
+    "Sorted"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Single node, self-pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Pointers",
+      "derivationTrace": "Requirement: two different nodes are needed to form a pair",
+      "inputExample": "{\"root\": [5], \"k\": 10}",
+      "description": "The one node's value doubled equals k, but a node cannot pair with itself.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "two-pointers",
+        "distinct-elements"
+      ]
+    },
+    {
+      "id": "req-negative-target",
+      "title": "Negative target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Pointers",
+      "derivationTrace": "Requirement: k can be negative and no value is excluded from the BST",
+      "inputExample": "{\"root\": [0, -3, 4], \"k\": -3}",
+      "description": "Negative values sit on the left, so the pointers must work across zero.",
+      "testCriteria": "The answer is true if a pair with the sum exists, checked against the sorted list.",
+      "patterns": [
+        "two-pointers",
+        "sorted-list"
+      ]
+    },
+    {
+      "id": "strat-pointers-meet",
+      "title": "Pointers move toward each other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Pointers",
+      "derivationTrace": "Strategy: a small sum moves the left pointer right, a large sum moves the right pointer left",
+      "inputExample": "{\"root\": [8, 3, 10, 1, 6, null, 14], \"k\": 16}",
+      "description": "The search is a two-pointer scan over the in-order list, so each step discards one candidate.",
+      "testCriteria": "The trace must show each pointer move and stop when they cross.",
+      "patterns": [
+        "two-pointers",
+        "in-order-traversal"
+      ]
+    }
+  ]
+}

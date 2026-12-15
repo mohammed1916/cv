@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1629",
+  "number": "1629",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Duration from consecutive release times",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Press",
+    "Ties",
+    "Repeats",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single press",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Press",
+      "derivationTrace": "Requirement: one press, so its duration is its release time measured from zero",
+      "inputExample": "{\"releaseTimes\":[7],\"keysPressed\":\"q\"}",
+      "description": "With one press the duration is the release time itself, because the timer starts at zero.",
+      "testCriteria": "The only key is returned.",
+      "patterns": [
+        "single-element",
+        "start-at-zero"
+      ]
+    },
+    {
+      "id": "req-bounds",
+      "title": "Extreme release times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: release times range from 1 to 1000, so the first and last gaps can each be the largest",
+      "inputExample": "{\"releaseTimes\":[1,1000],\"keysPressed\":\"ya\"}",
+      "description": "The second press lasts almost the whole interval, while the first lasts one unit.",
+      "testCriteria": "The later key with the much longer duration is chosen, not the first key.",
+      "patterns": [
+        "extreme-values",
+        "sequential-scan"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Equal durations across keys",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: durations are consecutive differences, so equal durations must be compared with a tie rule",
+      "inputExample": "{\"releaseTimes\":[2,5,8],\"keysPressed\":\"abc\"}",
+      "description": "Durations are 2, 3 and 3, so two keys tie for the longest press.",
+      "testCriteria": "The tie is broken toward the lexicographically larger key, not the first key seen.",
+      "patterns": [
+        "tie-break-lexicographic",
+        "consecutive-difference"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "A repeated key with two presses",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: each press is compared on its own, so repeated keys must not be summed",
+      "inputExample": "{\"releaseTimes\":[4,6,9,10],\"keysPressed\":\"abab\"}",
+      "description": "Key a is held for 4 once and 3 once; key b totals 3 across its presses but never beats a single long press.",
+      "testCriteria": "The answer uses the single longest press, so repeated keys must not be added together.",
+      "patterns": [
+        "consecutive-difference",
+        "no-sum-repeats"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2310",
+  "number": "2310",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each count of numbers ending in k",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Units digit",
+    "Counting",
+    "Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero total needs zero numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: num can be zero, and an empty set sums to zero",
+      "inputExample": "{\"num\":0,\"k\":7}",
+      "description": "The empty sum is the only valid answer here.",
+      "testCriteria": "Returns 0 and does not search for a positive count.",
+      "patterns": [
+        "units-digit-cycle"
+      ]
+    },
+    {
+      "id": "req-no-answer",
+      "title": "Units digit blocks every count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Units digit",
+      "derivationTrace": "Requirement: when k is odd and num is even, some digits cannot be reached",
+      "inputExample": "{\"num\":5,\"k\":2}",
+      "description": "The units digit of any sum of even-ending numbers stays even, so an odd num has no answer.",
+      "testCriteria": "Returns -1 when no count of k-ending numbers reaches num.",
+      "patterns": [
+        "units-digit-cycle"
+      ]
+    },
+    {
+      "id": "strat-cycle",
+      "title": "Counts past ten repeat the units digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Units digit",
+      "derivationTrace": "Strategy: the count times k cycles within ten steps, so stop after ten tries",
+      "inputExample": "{\"num\":58,\"k\":9}",
+      "description": "Trying counts beyond ten cannot find a smaller answer.",
+      "testCriteria": "Returns the smallest count, found within the first ten candidates, or -1.",
+      "patterns": [
+        "units-digit-cycle",
+        "bounded-search"
+      ]
+    }
+  ]
+}

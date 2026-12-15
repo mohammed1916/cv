@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3922",
+  "number": "3922",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dynamic programming over two pattern progress counters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pattern progress",
+    "Single character",
+    "Already coherent",
+    "Flip cost"
+  ],
+  "cases": [
+    {
+      "id": "req-single-character",
+      "title": "One character cannot contain a pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single character",
+      "derivationTrace": "Requirement: one character cannot contain a pattern",
+      "inputExample": "{\"s\":\"1\"}",
+      "description": "A string shorter than either pattern has no subsequence to avoid, so the cost is zero.",
+      "testCriteria": "The trace must end with zero flips and no pattern progress.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-subsequence-present",
+      "title": "A pattern appears as a subsequence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pattern progress",
+      "derivationTrace": "Strategy: a pattern appears as a subsequence",
+      "inputExample": "{\"s\":\"0110\"}",
+      "description": "The first three characters already form 011 as a subsequence, so at least one flip is needed to break it.",
+      "testCriteria": "The trace must show progress for 011 reaching the blocking state and the cost increasing to break it.",
+      "patterns": [
+        "subsequence-automaton",
+        "dp-state-pairs"
+      ]
+    },
+    {
+      "id": "req-already-coherent",
+      "title": "Nothing to break",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already coherent",
+      "derivationTrace": "Requirement: nothing to break",
+      "inputExample": "{\"s\":\"0000\"}",
+      "description": "The string has no ones, so neither pattern can ever be matched and the cost stays zero.",
+      "testCriteria": "The final cost must be zero with no flip chosen.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-alternating-cost",
+      "title": "Alternating characters with repeated flips",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flip cost",
+      "derivationTrace": "Strategy: alternating characters with repeated flips",
+      "inputExample": "{\"s\":\"101010\"}",
+      "description": "Alternating characters create several opportunities for 110 to appear, so the DP keeps the cheapest path through each progress pair.",
+      "testCriteria": "The stored costs must keep only the minimum for each pair of progress values.",
+      "patterns": [
+        "dp-state-pairs"
+      ]
+    },
+    {
+      "id": "req-tie-progress",
+      "title": "Two progress values advance together",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pattern progress",
+      "derivationTrace": "Requirement: two progress values advance together",
+      "inputExample": "{\"s\":\"1011\"}",
+      "description": "A single character can advance both patterns at once, so the progress pair must be tracked jointly, not separately.",
+      "testCriteria": "The trace must show a state where both progress counters move on the same character.",
+      "patterns": [
+        "dp-state-pairs",
+        "joint-progress"
+      ]
+    }
+  ]
+}

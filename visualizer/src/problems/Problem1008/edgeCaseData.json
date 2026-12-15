@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1008",
+  "number": "1008",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive value bounds",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Left Only",
+    "Bounds",
+    "Right Only"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "Preorder with one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: preorder can have one value, which becomes the root with no children",
+      "inputExample": "{\"preorder\":[42]}",
+      "description": "The root takes the only value and the bounds exclude every child.",
+      "testCriteria": "The answer must be a single node.",
+      "patterns": [
+        "bst-bounds",
+        "preorder-build"
+      ]
+    },
+    {
+      "id": "strat-left-chain",
+      "title": "Strictly decreasing preorder",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Left Only",
+      "derivationTrace": "Strategy: each value sits inside the upper bound left by its ancestor, so a decreasing list builds a left chain",
+      "inputExample": "{\"preorder\":[9,8,7,6]}",
+      "description": "Every value is below its parent, so each new node is placed as a left child with a tighter upper bound.",
+      "testCriteria": "The answer must be a tree with no right children.",
+      "patterns": [
+        "bst-bounds",
+        "preorder-build"
+      ]
+    },
+    {
+      "id": "strat-bounds",
+      "title": "Right subtree starts after a left subtree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: after the left subtree is built, the next value is checked against the right bound of the root",
+      "inputExample": "{\"preorder\":[10,4,12,11,20]}",
+      "description": "The value 4 closes the left subtree. The value 12 falls outside the left bound and starts the right side, where 11 and 20 fit in their bounds.",
+      "testCriteria": "The answer must place 11 in the left subtree of 12 and 20 in its right subtree.",
+      "patterns": [
+        "bst-bounds",
+        "preorder-build"
+      ]
+    },
+    {
+      "id": "req-right-only",
+      "title": "Increasing preorder",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Right Only",
+      "derivationTrace": "Requirement: an increasing preorder builds a right chain",
+      "inputExample": "{\"preorder\":[1,2,3]}",
+      "description": "Each value sits above its parent, so the lower bound rises and each new node becomes a right child.",
+      "testCriteria": "The answer must be a tree with no left children.",
+      "patterns": [
+        "bst-bounds",
+        "preorder-build"
+      ]
+    }
+  ]
+}

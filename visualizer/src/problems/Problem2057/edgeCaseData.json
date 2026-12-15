@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2057",
+  "number": "2057",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Linear scan with modulo digit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Modulo wrap",
+    "No match",
+    "Index zero"
+  ],
+  "cases": [
+    {
+      "id": "str-wrap",
+      "title": "Modulo ten wraps at later indices",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo wrap",
+      "derivationTrace": "Indices above nine compare only their last digit, so the comparison uses i mod 10",
+      "inputExample": "[9,1,2,3,4,5,6,7,8,9,0,11]",
+      "description": "The digit of a later index must be taken modulo ten.",
+      "testCriteria": "The answer must be the first index where the modulo value matches the stored number.",
+      "patterns": [
+        "linear-scan",
+        "modulo-digit"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No stored digit matches its index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "The scan must report a sentinel when no position satisfies the rule",
+      "inputExample": "[5,5,5]",
+      "description": "No index equals its modulo value.",
+      "testCriteria": "The result must be negative one.",
+      "patterns": [
+        "linear-scan"
+      ]
+    },
+    {
+      "id": "req-zero-index",
+      "title": "Index zero can be the first match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Index zero",
+      "derivationTrace": "The first position is checked before later ones",
+      "inputExample": "[0,4,1]",
+      "description": "The first entry equals zero.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "linear-scan"
+      ]
+    }
+  ]
+}

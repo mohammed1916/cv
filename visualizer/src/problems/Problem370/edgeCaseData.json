@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem370",
+  "number": "370",
+  "approaches": [
+    { "id": "main", "name": "Difference array with prefix sum", "isMain": true }
+  ],
+  "tags": ["Boundary", "Overlap", "Zero Increment", "Mark Stacking"],
+  "cases": [
+    {
+      "id": "req-single-index",
+      "title": "A one-cell array with a full-range update",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: start and end can both be the last index, so the end mark lands in the spare cell",
+      "inputExample": "{\"length\":1,\"updates\":[[0,0,5]]}",
+      "description": "The only index is both the start and the end of the update, so the end mark goes one past the array.",
+      "testCriteria": "The single result equals the increment, and the spare end cell is never read as a result.",
+      "patterns": ["difference-array", "boundary-marks"]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Overlapping updates with negative increments",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: increments can be negative and ranges can overlap",
+      "inputExample": "{\"length\":5,\"updates\":[[0,4,2],[2,3,-1],[4,4,3]]}",
+      "description": "Each index collects the sum of every update that covers it, and a negative increment subtracts from that sum.",
+      "testCriteria": "Each index equals the sum of all increments whose range covers it, including the negative one.",
+      "patterns": ["difference-array", "prefix-sum"]
+    },
+    {
+      "id": "req-no-updates",
+      "title": "An empty update list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Increment",
+      "derivationTrace": "Requirement: the update list may be empty, so the array keeps its initial zeros",
+      "inputExample": "{\"length\":4,\"updates\":[]}",
+      "description": "No marks are written, so the running sum never leaves zero.",
+      "testCriteria": "The result is a list of the requested length with every value zero.",
+      "patterns": ["difference-array"]
+    },
+    {
+      "id": "strat-mark-stacking",
+      "title": "Two marks land on the same cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mark Stacking",
+      "derivationTrace": "Strategy: each update adds to diff cells with +=, so a later mark on the same cell must add rather than replace",
+      "inputExample": "{\"length\":3,\"updates\":[[0,1,4],[2,2,-4]]}",
+      "description": "The end mark of the first update and the start mark of the second both fall on index 2. Their effects must combine.",
+      "testCriteria": "The two marks at index 2 add together, so the first two values are 4 and the last is 0.",
+      "patterns": ["difference-array", "mark-accumulation"]
+    }
+  ]
+}

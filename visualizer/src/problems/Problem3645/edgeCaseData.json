@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3645",
+  "number": "3645",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best continuation over activated sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Limit one",
+    "Kill cascade",
+    "Order matters"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: one element is activated once or not at all",
+      "inputExample": "{\"value\":[5],\"limit\":[1]}",
+      "description": "A single element can be taken once.",
+      "testCriteria": "The answer must be its value.",
+      "patterns": [
+        "subset-state"
+      ]
+    },
+    {
+      "id": "strat-limit-one",
+      "title": "Limit of one kills at the first activation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limit one",
+      "derivationTrace": "Strategy: after one activation the active count reaches the limit and removes peers",
+      "inputExample": "{\"value\":[3,4],\"limit\":[1,1]}",
+      "description": "The first activation kills everything with limit at most one.",
+      "testCriteria": "The total must not include a second activation.",
+      "patterns": [
+        "subset-state",
+        "kill-threshold"
+      ]
+    },
+    {
+      "id": "strat-cascade",
+      "title": "Kill cascade through several counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Kill cascade",
+      "derivationTrace": "Strategy: each count can remove several elements at once",
+      "inputExample": "{\"value\":[10,1,7,2],\"limit\":[2,1,3,3]}",
+      "description": "Reaching count two removes the limit-one and limit-two elements.",
+      "testCriteria": "The state must track every removal.",
+      "patterns": [
+        "subset-state",
+        "kill-threshold"
+      ]
+    },
+    {
+      "id": "strat-order",
+      "title": "Activation order changes the total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order matters",
+      "derivationTrace": "Strategy: the best total depends on which element is activated first",
+      "inputExample": "{\"value\":[6,5,9],\"limit\":[3,1,2]}",
+      "description": "Different first choices remove different elements.",
+      "testCriteria": "The maximum over orders must be returned.",
+      "patterns": [
+        "subset-state"
+      ]
+    }
+  ]
+}

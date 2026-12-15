@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem340",
+  "number": "340",
+  "approaches": [
+    { "id": "main", "name": "Sliding window with character counts", "isMain": true }
+  ],
+  "tags": ["Zero distinct", "Window covers all", "Empty string", "Shrink from left"],
+  "cases": [
+    {
+      "id": "req-k-zero",
+      "title": "Zero allowed characters gives an empty window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero distinct",
+      "derivationTrace": "Requirement: k can be zero, so any character would exceed the limit",
+      "inputExample": "{\"s\":\"abc\",\"k\":0}",
+      "description": "No character can be kept in a window, so every window is invalid.",
+      "testCriteria": "The solver returns 0.",
+      "patterns": ["sliding-window", "distinct-count"]
+    },
+    {
+      "id": "req-covers-all",
+      "title": "A large k lets the whole string qualify",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window covers all",
+      "derivationTrace": "Requirement: when k is at least the number of distinct characters, the whole string is valid",
+      "inputExample": "{\"s\":\"aab\",\"k\":5}",
+      "description": "The window never needs to shrink, so the answer is the full length.",
+      "testCriteria": "The solver returns 3, the full length of the string.",
+      "patterns": ["sliding-window", "distinct-count"]
+    },
+    {
+      "id": "req-empty",
+      "title": "An empty string has no window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty string",
+      "derivationTrace": "Requirement: the longest valid window of an empty string has length zero",
+      "inputExample": "{\"s\":\"\",\"k\":2}",
+      "description": "There is nothing to scan, so the loop body never runs.",
+      "testCriteria": "The solver returns 0 without error.",
+      "patterns": ["sliding-window", "base-case"]
+    },
+    {
+      "id": "strat-shrink",
+      "title": "The left edge moves when a third character enters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shrink from left",
+      "derivationTrace": "Strategy: the window grows right, then shrinks from the left until the distinct count is within k",
+      "inputExample": "{\"s\":\"abaccc\",\"k\":2}",
+      "description": "The window must drop characters from its left edge before a new one can join, and the best length is recorded on the way.",
+      "testCriteria": "The solver returns the longest window with at most two distinct characters, and the trace shows the left edge moving.",
+      "patterns": ["sliding-window", "shrink-left"]
+    }
+  ]
+}

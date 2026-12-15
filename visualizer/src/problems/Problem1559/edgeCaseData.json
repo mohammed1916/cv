@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1559",
+  "number": "1559",
+  "approaches": [
+    { "id": "main", "name": "Union-find over equal-letter neighbours", "isMain": true }
+  ],
+  "tags": ["Single cell", "Tree shape", "Two by two square", "Ring"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "One cell has no neighbour to join",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the grid can be 1 by 1, and then no pair of neighbours exists to join",
+      "inputExample": "{\"grid\":[\"a\"]}",
+      "description": "With one cell there are no right or lower neighbours, so no union happens and no cycle can form.",
+      "testCriteria": "The answer is false and the trace goes straight to the final frame.",
+      "patterns": ["union-find", "cycle-detection-grid"]
+    },
+    {
+      "id": "strat-two-by-two",
+      "title": "A two by two block of one letter forms a cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two by two square",
+      "derivationTrace": "The four cells join around the square, and the last join closes a loop inside one set",
+      "inputExample": "{\"grid\":[\"aa\",\"aa\"]}",
+      "description": "The fourth join connects two cells that are already in one set through the other three. The solver should stop there and report a cycle.",
+      "testCriteria": "The cycle frame shows two cells already in one set, and the answer is true.",
+      "patterns": ["union-find", "cycle-detection-grid"]
+    },
+    {
+      "id": "strat-tree-shape",
+      "title": "Equal letters that form a tree give no cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tree shape",
+      "derivationTrace": "Each letter group is joined along a path with no extra link back to an earlier cell",
+      "inputExample": "{\"grid\":[\"aab\",\"abb\"]}",
+      "description": "The letter a forms an L shape and the letter b forms another L shape. Neither closes on itself, so every join merges two different sets.",
+      "testCriteria": "Every join frame reports a merge, and the answer is false.",
+      "patterns": ["union-find", "tree-no-cycle"]
+    },
+    {
+      "id": "strat-ring",
+      "title": "A ring of one letter closes around its centre",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ring",
+      "derivationTrace": "The eight outer cells form a loop of equal letters, so some join connects two cells already in one set",
+      "inputExample": "{\"grid\":[\"aaa\",\"aba\",\"aaa\"]}",
+      "description": "The centre differs, but the outer ring of a's is still a closed walk. The cycle is found on the join that completes the ring.",
+      "testCriteria": "The answer is true and the cycle frame appears before all cells are joined.",
+      "patterns": ["union-find", "cycle-detection-grid"]
+    }
+  ]
+}

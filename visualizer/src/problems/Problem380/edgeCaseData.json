@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem380",
+  "number": "380",
+  "approaches": [
+    { "id": "main", "name": "Array plus value-to-index map", "isMain": true }
+  ],
+  "tags": ["Duplicate Insert", "Swap Delete", "Missing Delete", "Single Value"],
+  "cases": [
+    {
+      "id": "req-duplicate-insert",
+      "title": "Inserting a value that is already present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate Insert",
+      "derivationTrace": "Requirement: insert of an existing value must leave the set unchanged and report false",
+      "inputExample": "{\"operations\":[{\"type\":\"insert\",\"val\":4},{\"type\":\"insert\",\"val\":4},{\"type\":\"getRandom\"}]}",
+      "description": "The second insert finds the value already stored, so the array must not gain a second copy.",
+      "testCriteria": "The second insert returns false and the random pick can only be 4.",
+      "patterns": ["array-plus-map", "set-semantics"]
+    },
+    {
+      "id": "req-missing-delete",
+      "title": "Deleting a value that is not stored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Delete",
+      "derivationTrace": "Requirement: delete of an absent value must return false without touching the array",
+      "inputExample": "{\"operations\":[{\"type\":\"insert\",\"val\":1},{\"type\":\"delete\",\"val\":9},{\"type\":\"getRandom\"}]}",
+      "description": "The value 9 was never inserted, so the map lookup fails and the stored 1 must remain.",
+      "testCriteria": "The delete returns false and getRandom still returns 1.",
+      "patterns": ["array-plus-map", "missing-key"]
+    },
+    {
+      "id": "req-single-value",
+      "title": "Deleting the only stored value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: after the last value is deleted, the set is empty and getRandom has nothing to return",
+      "inputExample": "{\"operations\":[{\"type\":\"insert\",\"val\":-2},{\"type\":\"delete\",\"val\":-2},{\"type\":\"insert\",\"val\":5},{\"type\":\"getRandom\"}]}",
+      "description": "The swap step has nothing to swap with when the target is the last element, so the array must still shrink cleanly.",
+      "testCriteria": "The delete returns true, the array is empty afterward, and a later insert works normally.",
+      "patterns": ["array-plus-map", "last-element-delete"]
+    },
+    {
+      "id": "strat-swap-with-last",
+      "title": "Delete swaps the target with the last element",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Swap Delete",
+      "derivationTrace": "Strategy: delete moves the last array element into the removed slot and updates its map index",
+      "inputExample": "{\"operations\":[{\"type\":\"insert\",\"val\":10},{\"type\":\"insert\",\"val\":20},{\"type\":\"insert\",\"val\":30},{\"type\":\"delete\",\"val\":10},{\"type\":\"getRandom\"}]}",
+      "description": "Removing a value from the middle of the array moves the last value into its place, so its stored index must be updated.",
+      "testCriteria": "After the delete, the moved value's index in the map points to its new slot and getRandom can return it.",
+      "patterns": ["array-plus-map", "swap-with-last"]
+    }
+  ]
+}

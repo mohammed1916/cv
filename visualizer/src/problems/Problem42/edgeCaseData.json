@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem42",
+  "number": "42",
+  "approaches": [
+    {
+      "id": "two-pointers",
+      "name": "Two pointers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Monotonic",
+    "Flat",
+    "Walls",
+    "Single bar"
+  ],
+  "cases": [
+    {
+      "id": "req-rising",
+      "title": "Bars only rise",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Monotonic",
+      "derivationTrace": "Requirement: water needs a wall on both sides of a bar",
+      "inputExample": "[1,2,3,4]",
+      "description": "No bar has a taller bar on its left and right, so no water can be held.",
+      "testCriteria": "The answer is zero, and each side's running maximum blocks nothing.",
+      "patterns": [
+        "two-pointers",
+        "limiting-wall"
+      ]
+    },
+    {
+      "id": "req-flat",
+      "title": "Bars at one height",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flat",
+      "derivationTrace": "Requirement: equal heights leave no basin",
+      "inputExample": "[4,4,4]",
+      "description": "Every bar is the same height, so the water level never exceeds any bar.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "limiting-wall"
+      ]
+    },
+    {
+      "id": "req-single-bar",
+      "title": "One bar",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bar",
+      "derivationTrace": "Requirement: a single bar has no two walls",
+      "inputExample": "[5]",
+      "description": "There is no wall on either side, so no water can settle.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-valley",
+      "title": "A valley between two walls",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Walls",
+      "derivationTrace": "Requirement: water in a valley is capped by the shorter of its two walls",
+      "inputExample": "[3,0,0,2]",
+      "description": "The two low bars sit between a tall left wall and a shorter right wall, so the right wall sets the level.",
+      "testCriteria": "The answer is the water above the two low bars, limited by the shorter wall.",
+      "patterns": [
+        "limiting-wall",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "strat-equal-walls",
+      "title": "Equal running maxima",
+      "origin": "strategy",
+      "approach": "two-pointers",
+      "tag": "Walls",
+      "derivationTrace": "Strategy: when the two running maxima are equal, either pointer may be moved",
+      "inputExample": "[2,0,2]",
+      "description": "The left and right maxima match, so moving either pointer must give the same settled water.",
+      "testCriteria": "The answer is the same whichever pointer the trace moves first, and the middle bar's water is counted once.",
+      "patterns": [
+        "two-pointers",
+        "limiting-wall"
+      ]
+    }
+  ]
+}

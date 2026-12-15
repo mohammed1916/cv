@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1864",
+  "number": "1864",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count-compatible target mismatch counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity",
+    "Impossible",
+    "Equal Counts"
+  ],
+  "cases": [
+    {
+      "id": "strat-equal-counts",
+      "title": "Equal counts compare both alternating starts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Counts",
+      "derivationTrace": "Try both targets when counts match",
+      "inputExample": "\"0011\"",
+      "description": "With equal zeros and ones, either alternating pattern is possible, so both must be compared.",
+      "testCriteria": "The answer must use the smaller swap count among the two possible starts, showing that both targets were considered.",
+      "patterns": [
+        "count-compatible-target"
+      ]
+    },
+    {
+      "id": "strat-majority-start",
+      "title": "The majority letter fixes the target start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Majority count dictates the start",
+      "inputExample": "\"10010\"",
+      "description": "The letter with one extra occurrence must occupy the even positions of the alternating target.",
+      "testCriteria": "The mismatch count must use the target that starts with the majority letter, and the mismatch count must be halved to count swaps.",
+      "patterns": [
+        "count-compatible-target",
+        "mismatch-pairs"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "A count gap above one is impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: impossible when counts differ by more than one",
+      "inputExample": "\"1110\"",
+      "description": "Three ones and one zero cannot alternate, because the counts differ by more than one.",
+      "testCriteria": "The result must be the impossible signal rather than a swap count.",
+      "patterns": [
+        "count-compatible-target"
+      ]
+    },
+    {
+      "id": "req-already-alternating",
+      "title": "Single character needs no swaps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: already alternating needs zero swaps",
+      "inputExample": "\"0\"",
+      "description": "A one-character string already satisfies the alternation rule.",
+      "testCriteria": "The swap count must be zero, not an impossible signal.",
+      "patterns": [
+        "count-compatible-target"
+      ]
+    }
+  ]
+}

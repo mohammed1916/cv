@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1942",
+  "number": "1942",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Replay departures before arrivals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same-moment",
+    "Busy chairs",
+    "First arrival"
+  ],
+  "cases": [
+    {
+      "id": "req-first",
+      "title": "The first arrival takes the lowest chair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First arrival",
+      "derivationTrace": "Requirement: chairs are numbered from zero and the first arrival sees all chairs free",
+      "inputExample": "{\"times\":[[1,20],[2,3]],\"targetFriend\":0}",
+      "description": "The earliest arrival has no competition for a seat.",
+      "testCriteria": "The target gets chair zero.",
+      "patterns": [
+        "chair-assign"
+      ]
+    },
+    {
+      "id": "str-same-moment",
+      "title": "A friend leaves exactly when another arrives",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same-moment",
+      "derivationTrace": "Strategy: departures at a moment are processed before arrivals at that moment",
+      "inputExample": "{\"times\":[[1,2],[2,3]],\"targetFriend\":1}",
+      "description": "The chair freed at time two should be reused by the arrival at time two.",
+      "testCriteria": "The target reuses chair zero because the departure is processed first.",
+      "patterns": [
+        "event-order",
+        "chair-reuse"
+      ]
+    },
+    {
+      "id": "str-busy",
+      "title": "Target arrives while several chairs are busy",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Busy chairs",
+      "derivationTrace": "Strategy: the target takes the smallest free chair among the busy set",
+      "inputExample": "{\"times\":[[1,10],[2,9],[3,4],[5,6]],\"targetFriend\":3}",
+      "description": "Several chairs are occupied, so the target's chair depends on the free set.",
+      "testCriteria": "The chosen chair is the smallest unused number at the target's arrival.",
+      "patterns": [
+        "chair-assign",
+        "free-list"
+      ]
+    }
+  ]
+}

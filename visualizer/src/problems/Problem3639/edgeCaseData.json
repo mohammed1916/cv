@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3639",
+  "number": "3639",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted star gaps with newly covered substrings",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single character",
+    "Never activates",
+    "Threshold one",
+    "Late stars"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One character, one activation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single character",
+      "derivationTrace": "Requirement: the only substring is covered once its character is starred",
+      "inputExample": "{\"s\":\"a\",\"order\":[0],\"k\":1}",
+      "description": "The only substring contains the only character.",
+      "testCriteria": "The answer must be time zero.",
+      "patterns": [
+        "substring-coverage"
+      ]
+    },
+    {
+      "id": "strat-never",
+      "title": "Too few substrings to reach k",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Never activates",
+      "derivationTrace": "Strategy: when total substrings are below k the answer is -1",
+      "inputExample": "{\"s\":\"aa\",\"order\":[0,1],\"k\":5}",
+      "description": "There are only three substrings, so five cannot be reached.",
+      "testCriteria": "The answer must be -1.",
+      "patterns": [
+        "substring-coverage",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "strat-k-one",
+      "title": "Threshold one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold one",
+      "derivationTrace": "Strategy: with k = 1 the first starred character covers a substring",
+      "inputExample": "{\"s\":\"abcd\",\"order\":[3,1,0,2],\"k\":1}",
+      "description": "The first star activates at least one substring.",
+      "testCriteria": "The time must match the first star.",
+      "patterns": [
+        "substring-coverage",
+        "sorted-positions"
+      ]
+    },
+    {
+      "id": "strat-late-stars",
+      "title": "Stars arrive late in the string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late stars",
+      "derivationTrace": "Strategy: stars placed near the end leave long unstarred gaps",
+      "inputExample": "{\"s\":\"hello\",\"order\":[4,0,3,1,2],\"k\":6}",
+      "description": "Early stars leave long gaps, so the coverage count rises slowly.",
+      "testCriteria": "The earliest time must reach k substrings with a star inside.",
+      "patterns": [
+        "substring-coverage",
+        "sorted-positions"
+      ]
+    }
+  ]
+}

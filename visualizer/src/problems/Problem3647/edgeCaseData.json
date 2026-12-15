@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3647",
+  "number": "3647",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reachable grid of bag loads",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single item",
+    "Capacity zero",
+    "Overflow item",
+    "Full capacity"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One item, one bag fits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single item",
+      "derivationTrace": "Requirement: one item goes into a bag or nothing",
+      "inputExample": "{\"items\":[4],\"w1\":4,\"w2\":0}",
+      "description": "The item fits exactly in bag one.",
+      "testCriteria": "The best total must be the item weight.",
+      "patterns": [
+        "reachable-grid"
+      ]
+    },
+    {
+      "id": "strat-capacity-zero",
+      "title": "Both bags have zero capacity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Capacity zero",
+      "derivationTrace": "Strategy: with no room, the reachable grid stays at (0, 0)",
+      "inputExample": "{\"items\":[2,3],\"w1\":0,\"w2\":0}",
+      "description": "No item can be placed.",
+      "testCriteria": "The total must be zero.",
+      "patterns": [
+        "reachable-grid",
+        "empty-state"
+      ]
+    },
+    {
+      "id": "strat-overflow",
+      "title": "Items that never fit a remainder",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overflow item",
+      "derivationTrace": "Strategy: some items fit one bag and leave unusable space in the other",
+      "inputExample": "{\"items\":[5,5,5],\"w1\":6,\"w2\":6}",
+      "description": "Each bag takes at most one item of weight five.",
+      "testCriteria": "The best total must use both bags without overfilling either.",
+      "patterns": [
+        "reachable-grid",
+        "capacity-check"
+      ]
+    },
+    {
+      "id": "strat-fill",
+      "title": "Both bags close to full",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full capacity",
+      "derivationTrace": "Strategy: the best pair may be an exact fill of both bags",
+      "inputExample": "{\"items\":[3,4,5,6],\"w1\":7,\"w2\":6}",
+      "description": "Several pairs reach the capacity limits.",
+      "testCriteria": "The best reachable pair must be the one with the largest total.",
+      "patterns": [
+        "reachable-grid"
+      ]
+    }
+  ]
+}

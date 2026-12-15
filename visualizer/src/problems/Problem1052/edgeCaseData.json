@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1052",
+  "number": "1052",
+  "approaches": [
+    { "id": "main", "name": "Fixed-width sliding window", "isMain": true }
+  ],
+  "tags": ["Never grumpy", "Whole day", "Window at edge", "Ties"],
+  "cases": [
+    {
+      "id": "req-never",
+      "title": "No grumpy minutes at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Never grumpy",
+      "derivationTrace": "Requirement: calm minutes are always satisfied, so a day with no grumpy minutes gives the full customer total",
+      "inputExample": "{\"customers\":[3,5,2],\"grumpy\":[0,0,0],\"minutes\":2}",
+      "description": "The window has nothing to recover, so the answer is the plain sum of the customers.",
+      "testCriteria": "The answer is 10.",
+      "patterns": ["sliding-window", "baseline-plus-gain"]
+    },
+    {
+      "id": "req-whole",
+      "title": "The window covers the whole day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole day",
+      "derivationTrace": "Requirement: the technique length can equal the number of minutes, so the single window is the whole day",
+      "inputExample": "{\"customers\":[2,6,1],\"grumpy\":[1,1,1],\"minutes\":3}",
+      "description": "Every minute is grumpy and the window spans all of them, so every customer is recovered.",
+      "testCriteria": "The answer is 9.",
+      "patterns": ["sliding-window", "full-length-window"]
+    },
+    {
+      "id": "strat-edge",
+      "title": "The best window is at the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window at edge",
+      "derivationTrace": "Strategy: the first window is the initial best, so a best window at position 0 must be kept when later windows are weaker",
+      "inputExample": "{\"customers\":[8,1,1,1,4],\"grumpy\":[1,0,1,0,1],\"minutes\":2}",
+      "description": "The window over minutes 0 and 1 recovers 8, which beats every later window. Calm minutes add 2 to the baseline.",
+      "testCriteria": "The answer is 10, from a baseline of 2 and a best window of 8.",
+      "patterns": ["sliding-window", "best-so-far"]
+    },
+    {
+      "id": "strat-tie",
+      "title": "Equal windows keep the same total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: a window only replaces the best when it is strictly larger, so ties must not change the total",
+      "inputExample": "{\"customers\":[1,1,1],\"grumpy\":[1,1,1],\"minutes\":1}",
+      "description": "Each one-minute window recovers the same single customer, so the best stays at 1.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["sliding-window", "tie-handling"]
+    }
+  ]
+}

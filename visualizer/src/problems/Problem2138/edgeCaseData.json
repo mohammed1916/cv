@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2138",
+  "number": "2138",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sequential chunks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact fit",
+    "Short last group",
+    "Length one"
+  ],
+  "cases": [
+    {
+      "id": "req-exact",
+      "title": "The string length is a multiple of k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact fit",
+      "derivationTrace": "Requirement: groups of length k, no padding needed when divisible",
+      "inputExample": "{\"s\":\"abcdef\",\"k\":3,\"fill\":\"x\"}",
+      "description": "A perfect division checks that no fill letter appears.",
+      "testCriteria": "Output has two groups with no fill characters.",
+      "patterns": [
+        "chunking"
+      ]
+    },
+    {
+      "id": "req-short",
+      "title": "Only the last group receives fill",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short last group",
+      "derivationTrace": "Requirement: only the final short group is padded",
+      "inputExample": "{\"s\":\"abcdefg\",\"k\":3,\"fill\":\"z\"}",
+      "description": "The last group has one letter, so exactly two fill letters appear there.",
+      "testCriteria": "Earlier groups are untouched and the last group has length k.",
+      "patterns": [
+        "chunking",
+        "padding"
+      ]
+    },
+    {
+      "id": "str-k1",
+      "title": "Group size one returns each character",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length one",
+      "derivationTrace": "Strategy: with k equal to one, each character forms its own group",
+      "inputExample": "{\"s\":\"pqr\",\"k\":1,\"fill\":\"w\"}",
+      "description": "k of one removes any padding and checks the step size of the loop.",
+      "testCriteria": "Output has one group per character.",
+      "patterns": [
+        "chunking"
+      ]
+    }
+  ]
+}

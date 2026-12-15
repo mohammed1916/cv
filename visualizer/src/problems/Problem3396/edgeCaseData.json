@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3396",
+  "number": "3396",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backward scan for the longest distinct suffix",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already Distinct",
+    "Duplicate Tail",
+    "Short Array",
+    "Block Rounding"
+  ],
+  "cases": [
+    {
+      "id": "req-distinct",
+      "title": "Already distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Distinct",
+      "derivationTrace": "Requirement: if no value repeats, no removals are needed at all",
+      "inputExample": "[5, 9, 2, 7]",
+      "description": "A distinct array needs zero operations, which tests the starting position of the scan.",
+      "testCriteria": "The scan reaches the start and the reported count is zero.",
+      "patterns": [
+        "backward-scan",
+        "already-satisfied"
+      ]
+    },
+    {
+      "id": "req-tail",
+      "title": "Duplicate at the very end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate Tail",
+      "derivationTrace": "Requirement: a repeat near the end limits how far the suffix can start",
+      "inputExample": "[3, 1, 4, 1]",
+      "description": "The last two values match, so the suffix can only start after the earlier one.",
+      "testCriteria": "The trace shows the scan stopping at the first repeat from the right.",
+      "patterns": [
+        "backward-scan",
+        "duplicate-stop"
+      ]
+    },
+    {
+      "id": "strat-round",
+      "title": "Partial block rounds up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Block Rounding",
+      "derivationTrace": "Strategy: removals happen in blocks of three, so a leftover prefix still costs a full operation",
+      "inputExample": "[1, 2, 2, 3, 4, 5, 6]",
+      "description": "The removal count rounds up to whole blocks, so the rounding must be checked.",
+      "testCriteria": "The trace shows the count computed from the start index with rounding.",
+      "patterns": [
+        "block-rounding",
+        "backward-scan"
+      ]
+    },
+    {
+      "id": "strat-short",
+      "title": "Length below one block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Short Array",
+      "derivationTrace": "Strategy: when the array is shorter than a block, one operation at most is needed",
+      "inputExample": "[8, 8]",
+      "description": "A short array with a duplicate still needs at least one operation.",
+      "testCriteria": "The count is one and the scan does not index before the start.",
+      "patterns": [
+        "block-rounding",
+        "boundary-guard"
+      ]
+    }
+  ]
+}

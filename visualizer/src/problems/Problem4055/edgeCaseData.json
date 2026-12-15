@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4055",
+  "number": "4055",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Anchor scan with a running ceiling minimum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ceiling",
+    "Equal Endpoints",
+    "Anchors"
+  ],
+  "cases": [
+    {
+      "id": "req-above-no-block",
+      "title": "A value above the left endpoint is safe",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ceiling",
+      "derivationTrace": "Requirement: only values strictly between the endpoints decide the pair, and a larger middle value does not block a rising pair",
+      "inputExample": "[2,9,6]",
+      "description": "The middle value is above the left endpoint and stays clear; the visual should show the ceiling staying above the right endpoint.",
+      "testCriteria": "Answer counts the pair (2,6) when the ceiling check passes.",
+      "patterns": [
+        "ceiling-scan",
+        "anchor-scan"
+      ]
+    },
+    {
+      "id": "str-endpoint-equal",
+      "title": "Equal to an endpoint never blocks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Endpoints",
+      "derivationTrace": "Strategy: the ceiling check compares strictly, so a middle value equal to the right endpoint does not block",
+      "inputExample": "[1,4,4]",
+      "description": "The middle value equals the right endpoint, which should not block the pair.",
+      "testCriteria": "Visual shows the ceiling equal to the right endpoint, so the pair remains valid.",
+      "patterns": [
+        "ceiling-scan",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "req-blocking-ceiling",
+      "title": "Ceiling falls below the right endpoint",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ceiling",
+      "derivationTrace": "Requirement: a value between the endpoints that is smaller than the right endpoint but above the left value blocks the pair",
+      "inputExample": "[3,8,5,9]",
+      "description": "The 5 sits between 3 and 9 and lowers the ceiling below 9, so the pair (3,9) is blocked.",
+      "testCriteria": "Answer excludes the blocked pair; the visual shows the ceiling dropping.",
+      "patterns": [
+        "ceiling-scan",
+        "blocker-check"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "All equal values form no pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Endpoints",
+      "derivationTrace": "Requirement: equal values are not rising, so no pair should count",
+      "inputExample": "[6,6,6,6]",
+      "description": "Every pair has equal endpoints; nothing should be counted.",
+      "testCriteria": "Answer is zero with no ceiling updates that matter.",
+      "patterns": [
+        "strict-comparison",
+        "no-candidate"
+      ]
+    }
+  ]
+}

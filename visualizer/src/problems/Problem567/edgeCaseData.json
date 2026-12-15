@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem567",
+  "number": "567",
+  "approaches": [
+    { "id": "main", "name": "Fixed-size sliding window with letter counts", "isMain": true },
+    { "id": "sort-window", "name": "Try every window and sort", "isMain": false }
+  ],
+  "tags": ["s1 longer", "Anagram at end", "Repeated letters", "Anagram in middle"],
+  "cases": [
+    {
+      "id": "req-too-long",
+      "title": "A longer pattern cannot fit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "s1 longer",
+      "derivationTrace": "Requirement: a permutation of s1 must be a substring of s2, so s1 cannot be longer",
+      "inputExample": "{\"s1\":\"abc\",\"s2\":\"ab\"}",
+      "description": "No window of length three exists in a two-letter string.",
+      "testCriteria": "The result is false, and the solver must return before building any window.",
+      "patterns": ["sliding-window", "size-check"]
+    },
+    {
+      "id": "req-end",
+      "title": "The matching window can be at the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Anagram at end",
+      "derivationTrace": "Requirement: the window must reach the last letter of s2, so the final position must be checked",
+      "inputExample": "{\"s1\":\"xy\",\"s2\":\"abyx\"}",
+      "description": "The only matching window is the last two letters, so a loop that stops early would miss it.",
+      "testCriteria": "The result is true, found at the final window.",
+      "patterns": ["sliding-window", "fixed-window-end"]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Letter counts, not only letter sets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated letters",
+      "derivationTrace": "Requirement: a permutation keeps how many times each letter appears",
+      "inputExample": "{\"s1\":\"aab\",\"s2\":\"abbc\"}",
+      "description": "The window abb has the same letters as aab in a set, but it has the wrong count of each.",
+      "testCriteria": "The result is false, so the window must compare counts, not only which letters appear.",
+      "patterns": ["sliding-window", "letter-count"]
+    },
+    {
+      "id": "strat-main-middle",
+      "title": "The window slides into the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Anagram in middle",
+      "derivationTrace": "Strategy: each step adds one letter on the right and removes one on the left, so a match can appear part way along",
+      "inputExample": "{\"s1\":\"ab\",\"s2\":\"cccbaccc\"}",
+      "description": "The matching pair sits in the middle of the string, so the window must slide through the earlier and later positions before it.",
+      "testCriteria": "The window must move one letter at a time, and the counts must update correctly until the match in the middle.",
+      "patterns": ["sliding-window", "letter-count"]
+    }
+  ]
+}

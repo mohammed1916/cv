@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem929",
+  "number": "929",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Normalize local names and count a set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ordinary address",
+    "Plus suffix",
+    "Domain dots"
+  ],
+  "cases": [
+    {
+      "id": "str-local",
+      "title": "Dots and plus suffixes change only the local part",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Plus suffix",
+      "derivationTrace": "The local name is rewritten before the set is built, while the domain stays unchanged.",
+      "inputExample": "[\"a.b+x@mail.com\", \"ab@mail.com\"]",
+      "description": "Shows the rewritten form of each address being added to a set.",
+      "testCriteria": "Both addresses map to one delivery form and the count is one.",
+      "patterns": [
+        "normalize-then-set",
+        "hash-set-count"
+      ]
+    },
+    {
+      "id": "req-domain",
+      "title": "Dots in the domain are kept significant",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Domain dots",
+      "derivationTrace": "The domain is compared exactly, so a domain change makes addresses distinct.",
+      "inputExample": "[\"a.b@x.com\", \"a.b@y.com\"]",
+      "description": "Keeps the visual from stripping dots after the at-sign.",
+      "testCriteria": "Two distinct delivery forms are counted.",
+      "patterns": [
+        "normalize-then-set"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single ordinary address is counted once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordinary address",
+      "derivationTrace": "Without dots or plus signs the address is its own delivery form.",
+      "inputExample": "[\"test@example.com\"]",
+      "description": "Shows the trivial path through the normalizer.",
+      "testCriteria": "Count is one.",
+      "patterns": [
+        "hash-set-count"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3909",
+  "number": "3909",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Peak split with two inclusive sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Peak",
+    "Boundary",
+    "Ties",
+    "Validation"
+  ],
+  "cases": [
+    {
+      "id": "req-shared-peak",
+      "title": "The peak counts on both sides",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Peak",
+      "derivationTrace": "Requirement: the peak counts on both sides",
+      "inputExample": "[1,3,5,4,2]",
+      "description": "A single rise and fall. The peak index belongs to the ascending range and the descending range, so its value is added to both totals.",
+      "testCriteria": "The trace must show the peak value added twice, once per side, before the two totals are compared.",
+      "patterns": [
+        "peak-search",
+        "inclusive-split"
+      ]
+    },
+    {
+      "id": "req-pure-ascending",
+      "title": "Peak at the last index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: peak at the last index",
+      "inputExample": "[1,2,3]",
+      "description": "The array only rises, so the descending side is just the peak itself.",
+      "testCriteria": "The descending total must equal the peak value alone while the ascending total covers the whole array.",
+      "patterns": [
+        "peak-search",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "strat-equal-totals",
+      "title": "Two totals that match exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Peak",
+      "derivationTrace": "Strategy: two totals that match exactly",
+      "inputExample": "[2,4,2]",
+      "description": "The ascending and descending totals meet at the same value, which exercises the equal branch of the final comparison.",
+      "testCriteria": "The final result must follow the equal-sums rule instead of either winner rule.",
+      "patterns": [
+        "sum-compare",
+        "tie-result"
+      ]
+    },
+    {
+      "id": "req-invalid-plateau",
+      "title": "A flat step breaks the single peak",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Validation",
+      "derivationTrace": "Requirement: a flat step breaks the single peak",
+      "inputExample": "[3,3,1]",
+      "description": "Adjacent equal values do not form a strict rise or fall, so the input is outside the single-peak shape.",
+      "testCriteria": "The input check must reject this array with a clear message and no trace should start.",
+      "patterns": [
+        "input-validation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem586",
+  "number": "586",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group orders by customer",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single order",
+    "Group count",
+    "Repeated customer",
+    "Unique winner"
+  ],
+  "cases": [
+    {
+      "id": "req-single-order",
+      "title": "A single order names the only customer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single order",
+      "derivationTrace": "Requirement: one order record gives a count of one for its customer",
+      "description": "With one row, the grouping is trivial and the winning customer is the only customer in the table.",
+      "testCriteria": "The result must be that customer number. The visual should show one group with count one.",
+      "patterns": [
+        "single-group"
+      ],
+      "inputExample": "{\"orders\":[{\"order_number\":10,\"customer_number\":3}]}"
+    },
+    {
+      "id": "str-repeat-customer",
+      "title": "One customer has several orders",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated customer",
+      "derivationTrace": "Strategy: count every order row once within its customer group",
+      "description": "Multiple orders from the same customer must add up in one group rather than being treated as separate customers.",
+      "testCriteria": "The visual should combine both orders for customer five into one count before comparing.",
+      "patterns": [
+        "group-then-max"
+      ],
+      "inputExample": "{\"orders\":[{\"order_number\":1,\"customer_number\":5},{\"order_number\":2,\"customer_number\":5},{\"order_number\":3,\"customer_number\":9}]}"
+    },
+    {
+      "id": "str-many-customers",
+      "title": "Several groups with different counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Group count",
+      "derivationTrace": "Strategy: the largest completed group is selected",
+      "description": "Customer eight has the most rows, so the largest completed count must select it even though customer two appears earlier.",
+      "testCriteria": "The visual should keep the per-customer counts separate and select the largest completed count.",
+      "patterns": [
+        "group-then-max"
+      ],
+      "inputExample": "{\"orders\":[{\"order_number\":4,\"customer_number\":2},{\"order_number\":5,\"customer_number\":8},{\"order_number\":6,\"customer_number\":8},{\"order_number\":7,\"customer_number\":8},{\"order_number\":8,\"customer_number\":2}]}"
+    },
+    {
+      "id": "str-id-not-order",
+      "title": "Winner is identified by customer, not order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unique winner",
+      "derivationTrace": "Strategy: the output is the customer key of the largest group",
+      "description": "Order numbers are not the grouping key, so a large order number must not influence the winner.",
+      "testCriteria": "The visual should group by the customer field and report the customer number of the largest group.",
+      "patterns": [
+        "key-not-row-id"
+      ],
+      "inputExample": "{\"orders\":[{\"order_number\":20,\"customer_number\":1},{\"order_number\":3,\"customer_number\":4},{\"order_number\":9,\"customer_number\":4}]}"
+    }
+  ]
+}

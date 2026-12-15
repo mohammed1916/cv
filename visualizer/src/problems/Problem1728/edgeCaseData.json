@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1728",
+  "number": "1728",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Retrograde game analysis over states",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Mouse first",
+    "Cat blocks",
+    "Jump length",
+    "Wall cells",
+    "Long game"
+  ],
+  "cases": [
+    {
+      "id": "strat-1",
+      "title": "Mouse reaches food on its first move",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mouse first",
+      "derivationTrace": "Strategy: with the mouse moving first and food in its range, the state resolves in one step",
+      "inputExample": "{\"grid\":[\"MFC\"],\"catJump\":1,\"mouseJump\":1}",
+      "description": "The food is one step from the mouse and the mouse moves first.",
+      "testCriteria": "The result must show the mouse winning at the first turn.",
+      "patterns": [
+        "retrograde-analysis",
+        "turn-order"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Cat reaches food before the mouse",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cat blocks",
+      "derivationTrace": "Strategy: the cat can stand on the path to the food, so the search must consider the cat intercept",
+      "inputExample": "{\"grid\":[\"M.C.F\"],\"catJump\":2,\"mouseJump\":1}",
+      "description": "The cat is closer to the food than the mouse and can reach it first.",
+      "testCriteria": "The result must follow from the cat reaching food first in the state search.",
+      "patterns": [
+        "retrograde-analysis",
+        "interception"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Walls between pieces",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wall cells",
+      "derivationTrace": "Requirement: walls stop straight jumps, so the pieces may be unable to reach each other",
+      "inputExample": "{\"grid\":[\"M#C\",\"..F\"],\"catJump\":2,\"mouseJump\":2}",
+      "description": "A wall sits between the mouse and the cat, and the food lies outside a direct line.",
+      "testCriteria": "Reachability must respect the wall; a jump across a wall must not count.",
+      "patterns": [
+        "retrograde-analysis",
+        "wall-blocking"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Long symmetric board",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long game",
+      "derivationTrace": "Requirement: when neither side can force an end, the game ends in a draw after many turns",
+      "inputExample": "{\"grid\":[\"M...C\",\"....F\"],\"catJump\":1,\"mouseJump\":1}",
+      "description": "Both pieces are far apart with single steps, so the game may run long.",
+      "testCriteria": "The solver must finish within its turn limit and report the draw rule it uses.",
+      "patterns": [
+        "retrograde-analysis",
+        "draw-limit"
+      ]
+    }
+  ]
+}

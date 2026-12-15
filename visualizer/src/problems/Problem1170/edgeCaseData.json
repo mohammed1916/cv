@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1170",
+  "number": "1170",
+  "approaches": [
+    { "id": "main", "name": "Precomputed scores and sorting", "isMain": true }
+  ],
+  "tags": ["Strictly Greater", "Ties", "Sorting"],
+  "cases": [
+    {
+      "id": "req-strict-greater",
+      "title": "Equal scores do not count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Strictly Greater",
+      "derivationTrace": "Requirement: a word counts only when its score is strictly higher than the query score",
+      "inputExample": "{\"queries\":[\"bb\"],\"words\":[\"bb\",\"bbb\"]}",
+      "description": "Both words have the same smallest-letter count as the query in one case and a higher one in the other, so the equal word must be excluded.",
+      "testCriteria": "The answer for the single query is 1, not 2.",
+      "patterns": ["strict-comparison", "boundary-counting"]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "Single-letter words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: words and queries may be one character long, so the smallest letter is the only letter",
+      "inputExample": "{\"queries\":[\"m\"],\"words\":[\"z\",\"aa\"]}",
+      "description": "A one-letter query has score 1, and the frequency of its only letter decides the comparison.",
+      "testCriteria": "The answer counts only words whose smallest-letter frequency is above 1.",
+      "patterns": ["frequency-count", "single-element"]
+    },
+    {
+      "id": "strat-sorted-search",
+      "title": "Sorted scores need a boundary search",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorting",
+      "derivationTrace": "Strategy: sort the word scores once and binary search each query's score",
+      "inputExample": "{\"queries\":[\"zzzz\",\"a\"],\"words\":[\"ccc\",\"bb\",\"aa\",\"aaaa\"]}",
+      "description": "Repeated scores in the word list must all land on the same side of the search boundary.",
+      "testCriteria": "Each query returns the count of word scores strictly above its own score, including duplicate scores.",
+      "patterns": ["binary-search-boundary", "precomputed-scores", "duplicates"]
+    }
+  ]
+}

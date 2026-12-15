@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3084",
+  "number": "3084",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count the letter and apply the triangular number",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Absent letter",
+    "Single occurrence",
+    "Repeated letter"
+  ],
+  "cases": [
+    {
+      "id": "req-absent",
+      "title": "An absent letter gives zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absent letter",
+      "derivationTrace": "Requirement: if c does not appear in s, no substring can start and end with it",
+      "inputExample": "{\"s\":\"abc\",\"c\":\"z\"}",
+      "description": "The zero-count path returns no substrings.",
+      "testCriteria": "The count must be zero when the letter is absent.",
+      "patterns": [
+        "zero-count",
+        "triangular-count"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One occurrence gives one substring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single occurrence",
+      "derivationTrace": "Requirement: a single occurrence starts and ends at the same position",
+      "inputExample": "{\"s\":\"xax\",\"c\":\"a\"}",
+      "description": "The formula gives one for a single occurrence.",
+      "testCriteria": "The count must reflect one substring, the single letter on its own.",
+      "patterns": [
+        "triangular-count",
+        "count-then-formula"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Repeated letters use the triangular number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letter",
+      "derivationTrace": "Strategy: with n occurrences, choose a start and an end with start at or before end, giving n times n plus one over two",
+      "inputExample": "{\"s\":\"aaaa\",\"c\":\"a\"}",
+      "description": "Every pair of occurrences, including the same occurrence twice, gives one substring.",
+      "testCriteria": "The answer must follow the triangular formula for the number of occurrences.",
+      "patterns": [
+        "triangular-count",
+        "count-then-formula"
+      ]
+    },
+    {
+      "id": "req-mixed",
+      "title": "Other letters are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated letter",
+      "derivationTrace": "Requirement: only occurrences of c contribute, regardless of the other letters",
+      "inputExample": "{\"s\":\"banana\",\"c\":\"a\"}",
+      "description": "Counts only the target letter inside a longer mixed string.",
+      "testCriteria": "The count must depend only on the occurrences of c.",
+      "patterns": [
+        "count-then-formula",
+        "triangular-count"
+      ]
+    }
+  ]
+}

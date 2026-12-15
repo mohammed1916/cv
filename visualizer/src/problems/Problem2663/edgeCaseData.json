@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2663",
+  "number": "2663",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Raise the last raisable letter, then fill greedily",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No answer",
+    "Tight alphabet",
+    "Last letter"
+  ],
+  "cases": [
+    {
+      "id": "req-no-answer",
+      "title": "No larger string exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No answer",
+      "derivationTrace": "Requirement: when the top letters are used, no larger valid string may exist",
+      "inputExample": "{\"s\":\"dcba\",\"k\":4}",
+      "description": "With the top letter in every spot, no larger arrangement avoids a palindrome.",
+      "testCriteria": "The result is the empty string.",
+      "patterns": [
+        "suffix-raise",
+        "no-answer"
+      ]
+    },
+    {
+      "id": "req-single-top",
+      "title": "Single letter at the top of the alphabet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No answer",
+      "derivationTrace": "Requirement: a one-letter string at the last allowed letter has nothing above it",
+      "inputExample": "{\"s\":\"z\",\"k\":26}",
+      "description": "There is no letter above z to raise to.",
+      "testCriteria": "The result is the empty string.",
+      "patterns": [
+        "suffix-raise",
+        "no-answer"
+      ]
+    },
+    {
+      "id": "strat-last-letter",
+      "title": "Raise the last position first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last letter",
+      "derivationTrace": "Strategy: the answer is the one that changes the latest position possible",
+      "inputExample": "{\"s\":\"ab\",\"k\":4}",
+      "description": "The rightmost position is raised first, keeping the prefix unchanged.",
+      "testCriteria": "The output differs from the input only in the last position when that works.",
+      "patterns": [
+        "suffix-raise",
+        "lexicographic-next"
+      ]
+    }
+  ]
+}

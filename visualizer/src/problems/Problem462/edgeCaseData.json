@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem462",
+  "number": "462",
+  "approaches": [
+    { "id": "main", "name": "Sort and move to the median", "isMain": true }
+  ],
+  "tags": ["Single", "Even count", "Duplicates", "Outlier"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value needs no moves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the array can have length one, and it is already equal",
+      "inputExample": "[5]",
+      "description": "The only value is its own median, so the total distance is zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["median-choice"]
+    },
+    {
+      "id": "req-even",
+      "title": "Two values meet anywhere between them",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Even count",
+      "derivationTrace": "Requirement: with an even count, every point between the two middle values gives the same minimum total",
+      "inputExample": "[1,10]",
+      "description": "Any target from 1 to 10 costs the same total, which is the gap between the two values.",
+      "testCriteria": "The answer is 9.",
+      "patterns": ["median-choice", "sort-then-scan"]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Negative values and repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: values can be negative and repeated, so sorting must keep equal values and their order",
+      "inputExample": "[-3,-3,4,0]",
+      "description": "Sorted, the values are -3, -3, 0 and 4. Either middle value gives the same total distance.",
+      "testCriteria": "The answer is 10.",
+      "patterns": ["median-choice", "sort-then-scan"]
+    },
+    {
+      "id": "str-outlier",
+      "title": "A large outlier does not pull the target toward the mean",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Outlier",
+      "derivationTrace": "Strategy: total absolute distance is minimised at the median, not the mean, so a big outlier must not move the target",
+      "inputExample": "[1,2,100]",
+      "description": "The median is 2. Moving everything to 2 costs 99, which is less than the cost at the mean.",
+      "testCriteria": "The answer is 99.",
+      "patterns": ["median-choice", "sort-then-scan"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem51",
+  "number": "51",
+  "approaches": [
+    { "id": "main", "name": "Row-by-row backtracking with sets", "isMain": true }
+  ],
+  "tags": ["Smallest Board", "No Solution", "Dead End", "Undo State"],
+  "cases": [
+    {
+      "id": "req-smallest-board",
+      "title": "A one-square board",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest Board",
+      "derivationTrace": "Requirement: n is at least 1, so the board can be a single square",
+      "inputExample": "1",
+      "description": "The only row has one square, so one queen fills the board and the attack sets must still be checked.",
+      "testCriteria": "Exactly one placement is returned, with the queen in the single square.",
+      "patterns": ["backtracking", "attack-sets"]
+    },
+    {
+      "id": "req-no-solution",
+      "title": "A small board with no valid placement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Solution",
+      "derivationTrace": "Requirement: list every placement, which may be none for some board sizes",
+      "inputExample": "2",
+      "description": "Two queens on a two-square board always attack each other, so the search must finish with an empty list.",
+      "testCriteria": "The returned list is empty and the trace ends without a solution frame.",
+      "patterns": ["backtracking", "attack-sets"]
+    },
+    {
+      "id": "strat-dead-end-row",
+      "title": "A row with no safe square",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dead End",
+      "derivationTrace": "Row-by-row placement skips attacked squares, so a row can be fully blocked and force a backtrack",
+      "inputExample": "4",
+      "description": "Some early choices leave a later row with every column blocked by columns or diagonals already used.",
+      "testCriteria": "The trace shows at least one row with no safe column, followed by removal of the previous queen.",
+      "patterns": ["backtracking", "attack-sets", "undo-placement"]
+    },
+    {
+      "id": "strat-undo-all",
+      "title": "Every first choice fails on a small board",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Undo State",
+      "derivationTrace": "If every first-row choice fails, the sets must be fully restored before the next column is tried",
+      "inputExample": "3",
+      "description": "Each first-row column leads to a dead end, so the used-column and diagonal sets must be cleared correctly on every undo.",
+      "testCriteria": "The result is an empty list, and no column or diagonal stays marked after the search finishes.",
+      "patterns": ["backtracking", "undo-placement"]
+    }
+  ]
+}

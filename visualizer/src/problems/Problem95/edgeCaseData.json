@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem95",
+  "number": "95",
+  "approaches": [
+    { "id": "root-recursion", "name": "Recursion over root choices", "isMain": true }
+  ],
+  "tags": ["Small n", "Empty subtree", "Root choice"],
+  "cases": [
+    {
+      "id": "req-n-one",
+      "title": "One key gives one tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small n",
+      "derivationTrace": "Requirement: n is at least 1, so the smallest answer holds one tree with one node",
+      "inputExample": "1",
+      "description": "The only root is 1, and both sides are empty ranges.",
+      "testCriteria": "Exactly one tree is returned, and it holds the single value 1 with no children.",
+      "patterns": ["boundary-size", "empty-range"]
+    },
+    {
+      "id": "req-empty-side",
+      "title": "End roots have an empty side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty subtree",
+      "derivationTrace": "Requirement: when the root is the smallest or largest key, one side has no keys at all",
+      "inputExample": "2",
+      "description": "Two keys produce a root with only a right child and a root with only a left child.",
+      "testCriteria": "Both shapes appear, and each empty side is represented as an absent child rather than a node.",
+      "patterns": ["empty-range", "one-sided-tree"]
+    },
+    {
+      "id": "strat-pair-combine",
+      "title": "Combine every left shape with every right shape",
+      "origin": "strategy",
+      "approach": "root-recursion",
+      "tag": "Root choice",
+      "derivationTrace": "Strategy: for a root r, each left tree pairs with each right tree, so every shape is produced once",
+      "inputExample": "3",
+      "description": "Three keys have several roots with two-sided splits, so the pairing must cover every combination.",
+      "testCriteria": "No two returned trees have the same shape and values, and every root from 1 to n appears as the top value of some tree.",
+      "patterns": ["pair-combine", "root-choice"]
+    },
+    {
+      "id": "req-four-keys",
+      "title": "Several roots with both sides filled",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root choice",
+      "derivationTrace": "Requirement: with four keys, the middle roots have non-empty left and right ranges",
+      "inputExample": "4",
+      "description": "Roots 2 and 3 each split the rest into two non-empty groups, so the pairing is exercised on both sides.",
+      "testCriteria": "The returned trees are all distinct, and each tree stores exactly the values 1 to 4.",
+      "patterns": ["pair-combine", "root-choice"]
+    }
+  ]
+}

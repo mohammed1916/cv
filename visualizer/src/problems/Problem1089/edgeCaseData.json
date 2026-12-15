@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1089",
+  "number": "1089",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count zeros, then write backward",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Duplicates",
+    "Zero",
+    "No Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-last-zero",
+      "title": "A zero in the last slot has no room for its copy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the length is fixed, so a copy written past the end is dropped",
+      "inputExample": "[4,5,0]",
+      "description": "A zero in the final slot can only be duplicated past the end, so it stays as a single zero and nothing after it moves.",
+      "testCriteria": "Output is [4,5,0]; the trailing zero is not duplicated and nothing is added after it.",
+      "patterns": [
+        "bounds-check",
+        "overflow-truncation"
+      ]
+    },
+    {
+      "id": "str-consecutive-zeros",
+      "title": "Adjacent zeros push the tail two slots",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: each zero writes a second zero, so a pair of zeros shifts the tail by two",
+      "inputExample": "[1,0,0,2]",
+      "description": "Two adjacent zeros each create a copy, so the 2 is pushed past the end and removed.",
+      "testCriteria": "Output is [1,0,0,0]: the expanded array is [1,0,0,0,0,2] and the 2 is cut off.",
+      "patterns": [
+        "backward-write",
+        "duplicate-zeros"
+      ]
+    },
+    {
+      "id": "str-no-zero",
+      "title": "With no zeros the array is unchanged",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Zero",
+      "derivationTrace": "Strategy: with no zeros the expanded length equals the original, so the backward pass only copies",
+      "inputExample": "[7,3,9]",
+      "description": "Without zeros there is no extra slot, so each value is copied into its own place.",
+      "testCriteria": "Output equals the input array [7,3,9].",
+      "patterns": [
+        "backward-write"
+      ]
+    },
+    {
+      "id": "req-all-zeros",
+      "title": "Every position is a zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: every zero doubles, so the fixed length cuts the expansion in half",
+      "inputExample": "[0,0,0,0]",
+      "description": "Every value is a zero, so each write is a pair, and the result keeps the same length.",
+      "testCriteria": "Output is [0,0,0,0] with length 4, not a longer array.",
+      "patterns": [
+        "duplicate-write",
+        "fixed-length"
+      ]
+    }
+  ]
+}

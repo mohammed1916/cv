@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1973",
+  "number": "1973",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Post-order subtree sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Leaves",
+    "Negatives",
+    "Chains"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Leaf with zero value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a tree may be a single node with no descendants",
+      "inputExample": "[0]",
+      "description": "A leaf has no descendants, so its descendant sum is zero and a zero value qualifies.",
+      "testCriteria": "The result must count the lone zero node once.",
+      "patterns": [
+        "post-order",
+        "empty-descendant-sum"
+      ]
+    },
+    {
+      "id": "strat-negative",
+      "title": "Negative values can match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Strategy: the check compares signed sums, so negative children can match a negative parent",
+      "inputExample": "[-3,-1,-2]",
+      "description": "The parent -3 equals the sum of its children -1 and -2, so the equation holds with negative numbers.",
+      "testCriteria": "Negative totals must be compared as signed values.",
+      "patterns": [
+        "post-order",
+        "signed-sums"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "Chain includes deeper descendants",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chains",
+      "derivationTrace": "Strategy: the sum must include every node below, not only the direct children",
+      "inputExample": "[6,null,3,null,null,null,3]",
+      "description": "Each node on the right chain has one child, so the check must add the whole chain below it.",
+      "testCriteria": "The subtree sum must include grandchildren, not just the immediate child.",
+      "patterns": [
+        "post-order",
+        "subtree-accumulation"
+      ]
+    },
+    {
+      "id": "req-leaf-leaves",
+      "title": "Leaves below a branch",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaves",
+      "derivationTrace": "Requirement: several leaves can sit under the same parent",
+      "inputExample": "[1,0,0]",
+      "description": "The root has two leaf children, and each leaf compares its own value against an empty sum.",
+      "testCriteria": "Each leaf must be judged by its own value, and the root must be judged by both leaves together.",
+      "patterns": [
+        "post-order",
+        "leaf-checks"
+      ]
+    }
+  ]
+}

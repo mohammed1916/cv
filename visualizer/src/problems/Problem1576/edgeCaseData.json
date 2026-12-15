@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1576",
+  "number": "1576",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left-to-right letter choice",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single mark",
+    "All marks",
+    "Fixed neighbours"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "A single question mark",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single mark",
+      "derivationTrace": "Requirement: the string can be one question mark",
+      "inputExample": "\"?\"",
+      "description": "Any letter works because there is no neighbour.",
+      "testCriteria": "The output must be one letter.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-all",
+      "title": "Only question marks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All marks",
+      "derivationTrace": "Strategy: pick a letter that differs from the previous one and the next fixed one",
+      "inputExample": "\"???\"",
+      "description": "Each mark is chosen from the left and only has to differ from the letter already placed.",
+      "testCriteria": "The output must have no equal neighbours.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-fixed",
+      "title": "Fixed letters on both sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fixed neighbours",
+      "derivationTrace": "Strategy: the replacement must differ from both neighbours",
+      "inputExample": "\"a?a\"",
+      "description": "The mark sits between two equal fixed letters, so it must take a third letter.",
+      "testCriteria": "The trace must show the chosen letter differs from both neighbours.",
+      "patterns": [
+        "greedy-choice",
+        "neighbour-check"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Marks at the start and middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fixed neighbours",
+      "derivationTrace": "Strategy: scan left to right so each choice only sees the placed letter",
+      "inputExample": "\"ab??c\"",
+      "description": "Two marks sit between fixed letters, and the second choice depends on the first.",
+      "testCriteria": "The trace must show each choice after the previous one is filled.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    }
+  ]
+}

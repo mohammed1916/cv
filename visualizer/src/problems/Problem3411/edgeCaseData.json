@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3411",
+  "number": "3411",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Brute force with product check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ones",
+    "Pairwise coprime",
+    "Shared factor",
+    "Overflow",
+    "Minimum length"
+  ],
+  "cases": [
+    {
+      "id": "req-ones",
+      "title": "All ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ones",
+      "derivationTrace": "Requirement: the value 1 has no prime factors",
+      "inputExample": "{\"nums\":[1,1,1,1]}",
+      "description": "Every product, gcd and lcm of ones is one, so the whole array qualifies.",
+      "testCriteria": "The full length must be reported as valid.",
+      "patterns": [
+        "identity-values"
+      ]
+    },
+    {
+      "id": "req-overflow",
+      "title": "Product passes the safe integer range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overflow",
+      "derivationTrace": "Requirement: 30 values up to 12 make a product far beyond 2 to the 53",
+      "inputExample": "{\"nums\":[12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12]}",
+      "description": "The product of this many twelves is too large for ordinary floating-point arithmetic.",
+      "testCriteria": "The comparison of product with gcd times lcm must be exact, not rounded.",
+      "patterns": [
+        "bigint-exact",
+        "overflow"
+      ]
+    },
+    {
+      "id": "strat-coprime",
+      "title": "Pairwise coprime values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairwise coprime",
+      "derivationTrace": "Strategy: with no shared factor the gcd is one and the lcm equals the product",
+      "inputExample": "{\"nums\":[2,3,5,7]}",
+      "description": "Distinct primes share no factor, so the identity holds for the whole run.",
+      "testCriteria": "The solver must keep extending while the identity holds for each end index.",
+      "patterns": [
+        "brute-subarray",
+        "number-theory"
+      ]
+    },
+    {
+      "id": "strat-shared",
+      "title": "Shared factors break the identity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared factor",
+      "derivationTrace": "Strategy: a shared factor usually makes the product larger than gcd times lcm",
+      "inputExample": "{\"nums\":[2,4,6]}",
+      "description": "Some prefixes hold and others fail, so the best length must come from the correct window.",
+      "testCriteria": "Each end index must be checked separately, and the best length kept only for valid runs.",
+      "patterns": [
+        "brute-subarray",
+        "number-theory"
+      ]
+    }
+  ]
+}

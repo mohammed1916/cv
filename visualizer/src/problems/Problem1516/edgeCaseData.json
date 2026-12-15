@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1516",
+  "number": "1516",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Relink parent pointers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Direct child",
+    "Target inside subtree",
+    "Root target",
+    "Subtree move"
+  ],
+  "cases": [
+    {
+      "id": "req-direct-child",
+      "title": "Already a child means no change",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Direct child",
+      "derivationTrace": "Requirement: if p already sits under q, the tree is returned unchanged",
+      "inputExample": "{\"root\":{\"val\":1,\"children\":[{\"val\":2,\"children\":[{\"val\":3,\"children\":[]}]}]},\"p\":3,\"q\":2}",
+      "description": "The moving node already has the wanted parent, so there is nothing to relink.",
+      "testCriteria": "The solver returns the same structure.",
+      "patterns": [
+        "relink-pointers",
+        "no-op-case"
+      ]
+    },
+    {
+      "id": "req-target-inside",
+      "title": "The target can sit under the moving node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target inside subtree",
+      "derivationTrace": "Requirement: q may lie inside p subtree, and detaching p first would lose q",
+      "inputExample": "{\"root\":{\"val\":10,\"children\":[{\"val\":20,\"children\":[{\"val\":30,\"children\":[{\"val\":40,\"children\":[]}]}]},{\"val\":50,\"children\":[]}]},\"p\":20,\"q\":40}",
+      "description": "Moving 20 under 40 would make 40 its own ancestor, so the target must first take 20 place.",
+      "testCriteria": "The solver keeps every node and does not create a cycle.",
+      "patterns": [
+        "relink-pointers",
+        "ancestor-check"
+      ]
+    },
+    {
+      "id": "req-root-target",
+      "title": "Moving under the root appends to its list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root target",
+      "derivationTrace": "Requirement: when q is the root, p is appended to the root children",
+      "inputExample": "{\"root\":{\"val\":1,\"children\":[{\"val\":2,\"children\":[]},{\"val\":3,\"children\":[]}]},\"p\":2,\"q\":1}",
+      "description": "The root already has children, so the moved node is added at the end of that list.",
+      "testCriteria": "The solver returns a root whose last child is the moved node.",
+      "patterns": [
+        "relink-pointers",
+        "root-case"
+      ]
+    },
+    {
+      "id": "strategy-carry-subtree",
+      "title": "The whole subtree travels with p",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subtree move",
+      "derivationTrace": "Strategy: detaching p carries its own children, so nothing below p is lost",
+      "inputExample": "{\"root\":{\"val\":6,\"children\":[{\"val\":7,\"children\":[{\"val\":8,\"children\":[]}]},{\"val\":9,\"children\":[]}]},\"p\":7,\"q\":9}",
+      "description": "Node 8 is below the moving node, so it must stay below node 7 after the move.",
+      "testCriteria": "The solver keeps node 8 under 7 under 9 in the returned tree.",
+      "patterns": [
+        "subtree-move",
+        "relink-pointers"
+      ]
+    }
+  ]
+}

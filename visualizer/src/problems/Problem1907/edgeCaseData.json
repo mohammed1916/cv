@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1907",
+  "number": "1907",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Conditional count per category with zero fill",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Category",
+    "Boundaries",
+    "Single Account"
+  ],
+  "cases": [
+    {
+      "id": "strat-bucket-count",
+      "title": "Count each account in one bucket",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundaries",
+      "derivationTrace": "Strategy: each account is counted in exactly one of three buckets based on its income",
+      "inputExample": "{\"Accounts\":[{\"account_id\":1,\"income\":15000},{\"account_id\":2,\"income\":30000},{\"account_id\":3,\"income\":90000}]}",
+      "description": "The visual places each account in its bucket. Accounts at the edges should be judged with the rule stated in the statement.",
+      "testCriteria": "Each account must be counted in exactly one bucket and the three bucket counts must sum to the number of accounts.",
+      "patterns": [
+        "bucket-count"
+      ]
+    },
+    {
+      "id": "req-empty-bucket",
+      "title": "A category with no accounts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Category",
+      "derivationTrace": "Requirement: every category appears in the output, even when its count is zero",
+      "inputExample": "{\"Accounts\":[{\"account_id\":4,\"income\":60000}]}",
+      "description": "Only one account exists, so two categories are empty. The visual should show those buckets at zero rather than missing.",
+      "testCriteria": "The output must contain all three categories, with zero for the empty ones.",
+      "patterns": [
+        "bucket-count",
+        "zero-fill"
+      ]
+    },
+    {
+      "id": "req-no-accounts",
+      "title": "No accounts at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Account",
+      "derivationTrace": "Requirement: with an empty table all categories still report zero",
+      "inputExample": "{\"Accounts\":[]}",
+      "description": "An empty input still needs three rows with zero counts.",
+      "testCriteria": "The result must have three rows, each with count zero.",
+      "patterns": [
+        "zero-fill"
+      ]
+    },
+    {
+      "id": "strat-threshold-edge",
+      "title": "Income exactly on a threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundaries",
+      "derivationTrace": "Strategy: the comparison at each threshold decides which bucket an exact value falls into",
+      "inputExample": "{\"Accounts\":[{\"account_id\":5,\"income\":20000},{\"account_id\":6,\"income\":50000}]}",
+      "description": "Two accounts sit on threshold values. The visual should show the comparison that places each one.",
+      "testCriteria": "Each threshold account must land in the bucket the statement's comparison assigns, not in both.",
+      "patterns": [
+        "bucket-count",
+        "boundary-value"
+      ]
+    }
+  ]
+}

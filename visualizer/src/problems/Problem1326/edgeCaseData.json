@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1326",
+  "number": "1326",
+  "approaches": [
+    { "id": "main", "name": "Greedy farthest reach", "isMain": true }
+  ],
+  "tags": ["Impossible", "Single tap", "Overlapping taps"],
+  "cases": [
+    {
+      "id": "req-impossible-end",
+      "title": "No tap reaches the far end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: if the covered point cannot advance to the garden length, the answer is -1",
+      "inputExample": "{\"n\":3,\"ranges\":[0,1,0,0]}",
+      "description": "The only watering tap reaches point 2, one short of the end, so no combination covers the garden.",
+      "testCriteria": "The answer is -1.",
+      "patterns": ["greedy-reach", "impossible-check"]
+    },
+    {
+      "id": "req-single-tap",
+      "title": "One tap covers the whole garden",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single tap",
+      "derivationTrace": "Requirement: a tap at position zero with a wide range can cover the full garden alone",
+      "inputExample": "{\"n\":3,\"ranges\":[3,0,0,0]}",
+      "description": "The first tap alone spans the garden, so the greedy step should stop after one choice.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["greedy-reach", "single-choice"]
+    },
+    {
+      "id": "req-overlapping-taps",
+      "title": "Taps that overlap and must be chosen farthest first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlapping taps",
+      "derivationTrace": "Requirement: taps overlap, so among those that start at or before the covered point, the one reaching farthest is the best choice",
+      "inputExample": "{\"n\":4,\"ranges\":[1,1,1,1,1]}",
+      "description": "Each tap covers one point on either side, so two taps are needed and the choice between overlapping taps matters.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["greedy-reach", "overlapping-intervals"]
+    },
+    {
+      "id": "strat-clip-spans",
+      "title": "Spans are clipped to the garden edges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single tap",
+      "derivationTrace": "Strategy: each tap's span is clipped to 0 and n before the greedy step, so an overhanging range must not count as extra reach",
+      "inputExample": "{\"n\":5,\"ranges\":[10,0,0,0,0,0]}",
+      "description": "A very large range at the first tap extends far beyond the garden, which tests that clipping keeps the coverage correct.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["greedy-reach", "clip-to-bounds"]
+    }
+  ]
+}

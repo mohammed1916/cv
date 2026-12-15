@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem854",
+  "number": "854",
+  "approaches": [
+    { "id": "main", "name": "Breadth-first search over swap states", "isMain": true }
+  ],
+  "tags": ["Already equal", "Forced swap", "Letter cycle"],
+  "cases": [
+    {
+      "id": "req-already-equal",
+      "title": "No swaps when the strings match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already equal",
+      "derivationTrace": "Requirement: the answer is a count of swaps, which can be zero",
+      "inputExample": "[\"abc\",\"abc\"]",
+      "description": "The strings are already the same, so the search starts at its goal.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["bfs-swap-states"]
+    },
+    {
+      "id": "strat-two-pairs",
+      "title": "Two independent mismatched pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forced swap",
+      "derivationTrace": "Strategy: at the first mismatch, swap in a letter that fixes that position; the search must find the cheapest order",
+      "inputExample": "[\"aabbcc\",\"bbaacc\"]",
+      "description": "Two pairs of positions swap letters with each other. Each pair needs one swap, and the search should not spend extra swaps.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["bfs-swap-states", "first-mismatch"]
+    },
+    {
+      "id": "strat-six-cycle",
+      "title": "A single cycle of six letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Letter cycle",
+      "derivationTrace": "Strategy: a cycle of length k needs k minus one swaps, so the search must follow the whole cycle",
+      "inputExample": "[\"abcdef\",\"bcdefa\"]",
+      "description": "Every position is wrong and the letters form one cycle. Fixing one position at a time is the only route.",
+      "testCriteria": "The answer is 5, which is the cycle length minus one.",
+      "patterns": ["bfs-swap-states", "cycle-decomposition"]
+    },
+    {
+      "id": "req-minimum-length",
+      "title": "Two letters that must swap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Forced swap",
+      "derivationTrace": "Requirement: length 1 to 8 with the same letters, so a single swap is the smallest non-zero case",
+      "inputExample": "[\"ab\",\"ba\"]",
+      "description": "The smallest case where the strings differ needs one swap.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["bfs-swap-states"]
+    }
+  ]
+}

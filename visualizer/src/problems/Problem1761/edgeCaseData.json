@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1761",
+  "number": "1761",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate triples with an adjacency table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No trio",
+    "Degree",
+    "Shared node",
+    "Hub",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-no-trio",
+      "title": "A cycle of four has no triangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No trio",
+      "derivationTrace": "Requirement: a trio needs all three pairs joined, so a four-cycle alone must give no answer",
+      "inputExample": "{\"n\":4,\"edges\":[[1,2],[2,3],[3,4],[4,1]]}",
+      "description": "Every node has degree two, yet no three nodes are pairwise adjacent. The no-answer branch must run.",
+      "testCriteria": "The solver must report that no connected trio exists.",
+      "patterns": [
+        "triple-enumeration",
+        "no-answer-sentinel"
+      ]
+    },
+    {
+      "id": "req-pendant",
+      "title": "Pendant edges raise the degree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Degree",
+      "derivationTrace": "Requirement: the score subtracts only the six trio edges, so edges leaving the trio are counted",
+      "inputExample": "{\"n\":5,\"edges\":[[1,2],[2,3],[1,3],[3,4],[4,5]]}",
+      "description": "One triangle has pendant edges going out. Those outside edges must add to the score.",
+      "testCriteria": "The table must show the degree sum for the triangle, minus the six internal edge ends.",
+      "patterns": [
+        "degree-sum-minus-internal",
+        "triple-enumeration"
+      ]
+    },
+    {
+      "id": "strat-shared",
+      "title": "Two trios share a node",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared node",
+      "derivationTrace": "Strategy: every triple is checked, so overlapping triangles must each produce their own score",
+      "inputExample": "{\"n\":5,\"edges\":[[1,2],[2,3],[1,3],[3,4],[3,5],[4,5]]}",
+      "description": "Triangles 1-2-3 and 3-4-5 meet at node 3. Their scores differ because node 3 has more outside edges.",
+      "testCriteria": "The minimum must come from the trio with the smaller external degree, not the first trio found.",
+      "patterns": [
+        "triple-enumeration",
+        "min-tracking"
+      ]
+    },
+    {
+      "id": "strat-hub",
+      "title": "A hub outside the trio does not count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Hub",
+      "derivationTrace": "Strategy: a high-degree node is only part of the score if it belongs to a connected trio",
+      "inputExample": "{\"n\":6,\"edges\":[[1,2],[2,3],[1,3],[4,1],[5,1],[6,1]]}",
+      "description": "Node 1 has a large degree because of its leaves, but the only trio is 1-2-3. Leaves outside the trio raise the score.",
+      "testCriteria": "The score must use the degrees of trio members only, and the leaves must be counted as outside edges.",
+      "patterns": [
+        "degree-sum-minus-internal",
+        "hub-node"
+      ]
+    },
+    {
+      "id": "req-reversed-pairs",
+      "title": "Reversed pairs are the same edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: edges are undirected, so [3,1] and [1,3] must set the same matrix cell",
+      "inputExample": "{\"n\":3,\"edges\":[[3,1],[2,1],[3,2]]}",
+      "description": "The three edges are written in reverse order. The adjacency table must be symmetric before the triple check.",
+      "testCriteria": "The solver must find the triangle even though no edge is written with the smaller node first.",
+      "patterns": [
+        "symmetric-adjacency",
+        "triple-enumeration"
+      ]
+    }
+  ]
+}

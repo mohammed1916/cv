@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1213",
+  "number": "1213",
+  "approaches": [
+    { "id": "main", "name": "Three pointers, advance the smallest head", "isMain": true }
+  ],
+  "tags": ["Empty", "Boundary", "Pointers"],
+  "cases": [
+    {
+      "id": "req-no-shared",
+      "title": "Three arrays with no common value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the arrays are strictly increasing, and nothing forces any value to be shared",
+      "inputExample": "{\"a\":[1,4],\"b\":[2,5],\"c\":[3,6]}",
+      "description": "Every value differs across the three arrays, so the answer is an empty list.",
+      "testCriteria": "The result must be an empty list and every pointer must end at the end of its array or earlier.",
+      "patterns": ["sorted-pointers"]
+    },
+    {
+      "id": "strat-common-at-end",
+      "title": "The only shared value is the last one of the shortest array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the loop stops as soon as one pointer runs out, so a match at the very end must still be seen",
+      "inputExample": "{\"a\":[1,2,3],\"b\":[3],\"c\":[0,3]}",
+      "description": "Array b has one value, which is also the last value of a and the last value that c reaches while still matching. The loop must record it before stopping.",
+      "testCriteria": "The result must be [3], and the solver must not stop before comparing the final heads.",
+      "patterns": ["sorted-pointers", "loop-exit"]
+    },
+    {
+      "id": "strat-smallest-advances",
+      "title": "Only the smallest head moves when the heads differ",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pointers",
+      "derivationTrace": "Strategy: when the heads disagree, moving a pointer that is not the smallest could skip a match",
+      "inputExample": "{\"a\":[2,4,6,8],\"b\":[2,6,8],\"c\":[2,8]}",
+      "description": "Two values are shared by all three arrays and the middle array skips some values in between. The pointer choice matters at each step.",
+      "testCriteria": "The result must list every shared value in increasing order, and the trace must show the smallest head being the one that advances on each mismatch.",
+      "patterns": ["sorted-pointers", "advance-smallest"]
+    }
+  ]
+}

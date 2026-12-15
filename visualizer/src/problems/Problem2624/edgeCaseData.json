@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2624",
+  "number": "2624",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fill columns in snake order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Size mismatch",
+    "Single cell",
+    "Snake columns"
+  ],
+  "cases": [
+    {
+      "id": "req-size-mismatch",
+      "title": "Length does not fit the grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size mismatch",
+      "derivationTrace": "Requirement: when the element count differs from rows times columns, the result is empty",
+      "inputExample": "{\"arr\":[1,2,3],\"rowsCount\":2,\"colsCount\":2}",
+      "description": "The array has three values but the grid needs four, so no matrix is built.",
+      "testCriteria": "The visual must show the empty result.",
+      "patterns": [
+        "size-check"
+      ]
+    },
+    {
+      "id": "req-single-cell",
+      "title": "One cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a one-by-one grid holds exactly one value",
+      "inputExample": "{\"arr\":[9],\"rowsCount\":1,\"colsCount\":1}",
+      "description": "The single value fills the only cell.",
+      "testCriteria": "The visual must show one cell filled.",
+      "patterns": [
+        "boundary-size"
+      ]
+    },
+    {
+      "id": "str-snake-columns",
+      "title": "Alternating column direction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Snake columns",
+      "derivationTrace": "Strategy: even columns fill downward and odd columns fill upward",
+      "inputExample": "{\"arr\":[1,2,3,4,5,6],\"rowsCount\":2,\"colsCount\":3}",
+      "description": "The fill direction flips each column, so the traversal changes direction at each column boundary.",
+      "testCriteria": "The solver must show the direction change at each column.",
+      "patterns": [
+        "matrix-fill",
+        "snake-order"
+      ]
+    }
+  ]
+}

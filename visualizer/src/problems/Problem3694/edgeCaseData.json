@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3694",
+  "number": "3694",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Full",
+    "Repeats",
+    "Window"
+  ],
+  "cases": [
+    {
+      "id": "full",
+      "title": "Removing everything leaves one endpoint",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full",
+      "derivationTrace": "Requirement: when k equals the length, only one window exists",
+      "inputExample": "{\"s\":\"UUU\",\"k\":3}",
+      "description": "The only removal takes every move, so the remaining endpoint is the origin.",
+      "testCriteria": "The solver reports one distinct endpoint.",
+      "patterns": [
+        "prefix-positions"
+      ]
+    },
+    {
+      "id": "cancel",
+      "title": "Opposite moves can reach the same point",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: different windows must not be double counted when the endpoint repeats",
+      "inputExample": "{\"s\":\"LRLR\",\"k\":2}",
+      "description": "Several removals end at the same coordinate, so the distinct set must collapse them.",
+      "testCriteria": "The trace marks repeated endpoints as already counted.",
+      "patterns": [
+        "prefix-positions",
+        "set-dedupe"
+      ]
+    },
+    {
+      "id": "single",
+      "title": "Single move windows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window",
+      "derivationTrace": "Requirement: k equal one tests each single position",
+      "inputExample": "{\"s\":\"UR\",\"k\":1}",
+      "description": "Each removal is one move, so the endpoints differ by that move.",
+      "testCriteria": "The solver counts two endpoints.",
+      "patterns": [
+        "prefix-positions"
+      ]
+    }
+  ]
+}

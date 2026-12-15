@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2689",
+  "number": "2689",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Descend by left-subtree length",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Full length",
+    "Deep leaf"
+  ],
+  "cases": [
+    {
+      "id": "req-seam",
+      "title": "k sits right at a seam",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: k is 1-based, so the boundary between children needs both sides tested",
+      "inputExample": "{\"k\":2,\"root\":{\"len\":5,\"left\":{\"len\":2,\"text\":\"ab\"},\"right\":{\"len\":3,\"left\":{\"len\":1,\"text\":\"c\"},\"right\":{\"len\":2,\"text\":\"de\"}}}}",
+      "description": "k equal to the left subtree length is the last character of the left side, not the first of the right side.",
+      "testCriteria": "The descent must stay on the left child at that level and end on its last leaf.",
+      "patterns": [
+        "boundary-index",
+        "subtree-length-descent"
+      ]
+    },
+    {
+      "id": "strat-seam",
+      "title": "First position after the left subtree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: compare k with left.len at each internal node and subtract when going right",
+      "inputExample": "{\"k\":3,\"root\":{\"len\":5,\"left\":{\"len\":2,\"text\":\"ab\"},\"right\":{\"len\":3,\"left\":{\"len\":1,\"text\":\"c\"},\"right\":{\"len\":2,\"text\":\"de\"}}}}",
+      "description": "k one past the left length is the first character of the right side, so the left length must be subtracted before moving right.",
+      "testCriteria": "The trace subtracts the left length once and continues with the adjusted index inside the right child.",
+      "patterns": [
+        "subtree-length-descent",
+        "index-rebase"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single leaf needs no descent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full length",
+      "derivationTrace": "Requirement: the whole string can be one leaf, so the loop must accept a root that is already a leaf",
+      "inputExample": "{\"k\":1,\"root\":{\"len\":1,\"text\":\"z\"}}",
+      "description": "The root is itself the character, so no left or right move happens.",
+      "testCriteria": "The trace should finish at the root without any child comparison.",
+      "patterns": [
+        "base-case-leaf"
+      ]
+    },
+    {
+      "id": "req-deep",
+      "title": "Repeated left-side comparisons",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Deep leaf",
+      "derivationTrace": "Requirement: the tree can be a long chain of left children, so the comparison repeats at each level",
+      "inputExample": "{\"k\":2,\"root\":{\"len\":4,\"left\":{\"len\":3,\"left\":{\"len\":2,\"left\":{\"len\":1,\"text\":\"a\"},\"right\":{\"len\":1,\"text\":\"b\"}},\"right\":{\"len\":1,\"text\":\"c\"}},\"right\":{\"len\":1,\"text\":\"d\"}}}",
+      "description": "k lands inside a chain of nested left children, so the length comparison must be repeated at each level before reaching a leaf.",
+      "testCriteria": "Each level shows one comparison of the index with its left length, and the leaf reached is the one at the adjusted index.",
+      "patterns": [
+        "subtree-length-descent",
+        "deep-recursion"
+      ]
+    }
+  ]
+}

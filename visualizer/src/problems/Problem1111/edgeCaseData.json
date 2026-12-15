@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1111",
+  "number": "1111",
+  "approaches": [
+    { "id": "main", "name": "Depth parity assignment", "isMain": true }
+  ],
+  "tags": ["Minimum Length", "Flat Pairs", "Depth Parity", "Deep Nesting"],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "The shortest valid string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Length",
+      "derivationTrace": "Requirement: the string is at least two characters and must be balanced",
+      "inputExample": "()",
+      "description": "The smallest valid input is one opening and one closing bracket. Both characters sit at depth zero and depth one, so they must go to different groups.",
+      "testCriteria": "The answer has two labels, and the open and close brackets get different groups.",
+      "patterns": ["depth-parity", "balanced-brackets"]
+    },
+    {
+      "id": "req-flat-pairs",
+      "title": "Several pairs side by side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flat Pairs",
+      "derivationTrace": "Requirement: depth returns to zero between pairs, so each pair restarts at depth one",
+      "inputExample": "()()()()",
+      "description": "Repeated pairs never go deeper than one. Every pair should be handled the same way, so the labels repeat in a regular pattern.",
+      "testCriteria": "Every pair receives the same two labels, and the depth never exceeds one.",
+      "patterns": ["depth-parity", "balanced-brackets"]
+    },
+    {
+      "id": "strat-parity-branch",
+      "title": "Nested branch that returns to a shallower depth",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Depth Parity",
+      "derivationTrace": "Strategy: the group follows the depth parity, so a return to depth two repeats the earlier label",
+      "inputExample": "(()(()))",
+      "description": "The string goes down, up, down again and back out. Each time the depth returns to a value already seen, the group must match the earlier label for that depth.",
+      "testCriteria": "Brackets at the same depth receive the same label, and the labels alternate with each depth change.",
+      "patterns": ["depth-parity", "balanced-brackets"]
+    },
+    {
+      "id": "strat-deep-run",
+      "title": "A long run of nesting",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep Nesting",
+      "derivationTrace": "Strategy: a deep nest alternates groups at every level, which keeps each group's depth near half the total",
+      "inputExample": "((((()))))",
+      "description": "Five levels of nesting make the groups alternate at each level. The check is that the labels follow the depth exactly rather than staying fixed.",
+      "testCriteria": "Labels alternate 0 and 1 along the opening brackets and mirror on the closing brackets.",
+      "patterns": ["depth-parity", "balanced-brackets"]
+    }
+  ]
+}

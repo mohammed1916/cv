@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem759",
+  "number": "759",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Merge busy intervals and report gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Touching",
+    "Nested",
+    "Gap",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "req-touching",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching",
+      "derivationTrace": "Requirement: free time must have positive length, so touching busy blocks leave no gap",
+      "inputExample": "[[[[1,2]],[[2,4]]]]",
+      "description": "One interval ends exactly where another starts.",
+      "testCriteria": "The result has no free interval.",
+      "patterns": [
+        "interval-merge",
+        "sorting"
+      ]
+    },
+    {
+      "id": "req-nested",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested",
+      "derivationTrace": "Requirement: a schedule inside another must not create a gap",
+      "inputExample": "[[[[1,10]],[[3,4]]]]",
+      "description": "One busy block contains another completely.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "interval-merge"
+      ]
+    },
+    {
+      "id": "str-main-gaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: a gap appears whenever the next start is past the furthest end seen so far",
+      "inputExample": "[[[[0,1],[4,5]],[[2,3]]]]",
+      "description": "Merged busy blocks leave two separate idle stretches.",
+      "testCriteria": "The free intervals are the two gaps between the merged blocks.",
+      "patterns": [
+        "interval-merge",
+        "sorting"
+      ]
+    }
+  ]
+}

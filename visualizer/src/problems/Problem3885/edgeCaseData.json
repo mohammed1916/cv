@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3885",
+  "number": "3885",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan the active map for the highest priority",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty poll",
+    "Ties",
+    "Priority change",
+    "Removal on poll"
+  ],
+  "cases": [
+    {
+      "id": "empty-poll",
+      "title": "Poll with no active events",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty poll",
+      "derivationTrace": "Requirement: a poll may run when every event has been removed",
+      "inputExample": "{\"events\":[],\"ops\":[[\"poll\"]]}",
+      "description": "Nothing is active to pick.",
+      "testCriteria": "The poll must report the no-event marker.",
+      "patterns": [
+        "active-set",
+        "empty-case"
+      ]
+    },
+    {
+      "id": "tie-smaller-id",
+      "title": "Tied priorities pick the smaller id",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal priorities are broken by the smaller event id",
+      "inputExample": "{\"events\":[[7,4],[3,4]],\"ops\":[[\"poll\"]]}",
+      "description": "Both events share priority four.",
+      "testCriteria": "The smaller id must be returned.",
+      "patterns": [
+        "tie-break",
+        "active-set"
+      ]
+    },
+    {
+      "id": "priority-change",
+      "title": "Update changes the winner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Priority change",
+      "derivationTrace": "Strategy: an update must be visible to the next poll",
+      "inputExample": "{\"events\":[[1,5],[2,3]],\"ops\":[[\"update\",2,9],[\"poll\"],[\"update\",2,1],[\"poll\"]]}",
+      "description": "Raising one event makes it the winner, then lowering it hands the win back.",
+      "testCriteria": "Each poll must read the latest priority.",
+      "patterns": [
+        "active-set",
+        "update-then-poll"
+      ]
+    },
+    {
+      "id": "removal-on-poll",
+      "title": "Poll removes the chosen event",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Removal on poll",
+      "derivationTrace": "Strategy: a poll deletes the event it returns, so later polls see the rest",
+      "inputExample": "{\"events\":[[1,2],[2,2]],\"ops\":[[\"poll\"],[\"poll\"],[\"poll\"]]}",
+      "description": "Three polls over two events must return both ids and then the no-event marker.",
+      "testCriteria": "The removed event must not be picked again.",
+      "patterns": [
+        "active-set",
+        "removal-on-read"
+      ]
+    }
+  ]
+}

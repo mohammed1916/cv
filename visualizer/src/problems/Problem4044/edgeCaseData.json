@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4044",
+  "number": "4044",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding half-length window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short",
+    "Equal",
+    "Balance"
+  ],
+  "cases": [
+    {
+      "id": "req-two-values",
+      "title": "Shortest even ring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short",
+      "derivationTrace": "Requirement: length is even and at least two",
+      "inputExample": "[1,2]",
+      "description": "The ring has one half on each side, the smallest case.",
+      "testCriteria": "Shows both halves and one shift decision.",
+      "patterns": [
+        "half-length-window"
+      ]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal",
+      "derivationTrace": "Requirement: values may repeat across the whole ring",
+      "inputExample": "[5,5,5,5]",
+      "description": "Window and rest hold the same amount, so the comparison is a tie in every shift.",
+      "testCriteria": "Ties are reported consistently in each shift.",
+      "patterns": [
+        "half-length-window"
+      ]
+    },
+    {
+      "id": "req-skewed",
+      "title": "Heavy values at one spot",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balance",
+      "derivationTrace": "Requirement: values can be far apart in size",
+      "inputExample": "[1000,1,1,1,1,1000]",
+      "description": "Two large values sit at the ring seam, so the window sum changes sharply across shifts.",
+      "testCriteria": "Window sum changes correctly when large values enter or leave.",
+      "patterns": [
+        "half-length-window",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-slide-update",
+      "title": "Slide by one step",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Balance",
+      "derivationTrace": "Strategy: update the window by removing the leaving value and adding the entering one",
+      "inputExample": "[2,9,4,7,1,8]",
+      "description": "Each shift changes only two values, so an incremental update should match a full recount.",
+      "testCriteria": "The incremental window sum equals a fresh sum for each shift.",
+      "patterns": [
+        "half-length-window",
+        "sliding-window"
+      ]
+    }
+  ]
+}

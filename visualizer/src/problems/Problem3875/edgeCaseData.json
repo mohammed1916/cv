@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3875",
+  "number": "3875",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Target parity from odd presence",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All even",
+    "All odd",
+    "Single value",
+    "Mixed parity"
+  ],
+  "cases": [
+    {
+      "id": "all-even",
+      "title": "Every value is even",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All even",
+      "derivationTrace": "Requirement: with no odd value present, the parity choice is fixed by the input itself",
+      "inputExample": "{\"nums1\":[2,4,6]}",
+      "description": "Every value shares even parity from the start.",
+      "testCriteria": "The solver must report the even target without any change.",
+      "patterns": [
+        "parity-target",
+        "presence-check"
+      ]
+    },
+    {
+      "id": "all-odd",
+      "title": "Every value is odd",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All odd",
+      "derivationTrace": "Requirement: an all-odd input reaches the odd target directly",
+      "inputExample": "{\"nums1\":[1,3,5]}",
+      "description": "Every value shares odd parity from the start.",
+      "testCriteria": "The answer must not depend on a change to the values.",
+      "patterns": [
+        "parity-target",
+        "presence-check"
+      ]
+    },
+    {
+      "id": "single-value",
+      "title": "Only one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the smallest input has one position, so its own parity decides the result",
+      "inputExample": "{\"nums1\":[7]}",
+      "description": "A single odd value gives the odd target directly.",
+      "testCriteria": "The result must be consistent with the one value.",
+      "patterns": [
+        "parity-target",
+        "empty-case"
+      ]
+    },
+    {
+      "id": "mixed-parity",
+      "title": "Mixed parity values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed parity",
+      "derivationTrace": "Strategy: a single odd value is enough to decide the target parity",
+      "inputExample": "{\"nums1\":[3,8,11]}",
+      "description": "Both parities appear, so the choice of target depends on the first odd value.",
+      "testCriteria": "The solver must follow the odd-presence rule rather than the majority.",
+      "patterns": [
+        "parity-target",
+        "presence-check"
+      ]
+    }
+  ]
+}

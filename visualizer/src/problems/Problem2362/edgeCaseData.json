@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2362",
+  "number": "2362",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join, total each invoice, then choose the largest",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tie on total",
+    "Single purchase",
+    "Lines of chosen invoice"
+  ],
+  "cases": [
+    {
+      "id": "str-tie",
+      "title": "Equal totals choose the smaller invoice ID",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie on total",
+      "derivationTrace": "Strategy: the choose step compares totals and then invoice IDs",
+      "inputExample": "{\"Products\":[{\"product_id\":1,\"price\":10},{\"product_id\":2,\"price\":5}],\"Purchases\":[{\"invoice_id\":3,\"product_id\":1,\"quantity\":1},{\"invoice_id\":4,\"product_id\":2,\"quantity\":2}]}",
+      "description": "Original case: two invoices with the same total of ten.",
+      "testCriteria": "The chosen invoice must be the smaller invoice ID.",
+      "patterns": [
+        "join-then-aggregate",
+        "tie-break-id"
+      ]
+    },
+    {
+      "id": "req-single-purchase",
+      "title": "One purchase line is the whole answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single purchase",
+      "derivationTrace": "Requirement: a table can hold one row",
+      "inputExample": "{\"Products\":[{\"product_id\":8,\"price\":3}],\"Purchases\":[{\"invoice_id\":1,\"product_id\":8,\"quantity\":2}]}",
+      "description": "Original case: the only invoice and its only line.",
+      "testCriteria": "The result must list that line with its unit price and quantity.",
+      "patterns": [
+        "join-then-aggregate"
+      ]
+    },
+    {
+      "id": "str-chosen-lines",
+      "title": "Only the chosen invoice lines are listed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lines of chosen invoice",
+      "derivationTrace": "Strategy: after choosing the invoice, the output filters its purchase lines and keeps their product prices",
+      "inputExample": "{\"Products\":[{\"product_id\":1,\"price\":4},{\"product_id\":2,\"price\":9}],\"Purchases\":[{\"invoice_id\":5,\"product_id\":1,\"quantity\":3},{\"invoice_id\":5,\"product_id\":2,\"quantity\":1},{\"invoice_id\":6,\"product_id\":2,\"quantity\":1}]}",
+      "description": "Original case: one invoice has two lines and another invoice is smaller in total.",
+      "testCriteria": "The output must include only the two lines of invoice 5.",
+      "patterns": [
+        "join-then-aggregate",
+        "filter-chosen-group"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2910",
+  "number": "2910",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try group sizes from the smallest count downward",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Counting",
+    "Group Size",
+    "Singletons"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value makes one group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Singletons",
+      "derivationTrace": "Requirement: every index carries the same value, so there is a single count to split",
+      "inputExample": "{\"nums\":[7,7,7,7]}",
+      "description": "With one distinct value there is only one count, and it can stay in a single group.",
+      "testCriteria": "The trace shows one count and one group holding every index.",
+      "patterns": [
+        "frequency-count",
+        "group-size-enumeration"
+      ]
+    },
+    {
+      "id": "str-smallest-count-bound",
+      "title": "The smallest count caps the group size",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Group Size",
+      "derivationTrace": "Strategy: the group size s cannot exceed the smallest frequency, so the search starts there and moves down",
+      "inputExample": "{\"nums\":[1,1,2,2,2,2,3,3]}",
+      "description": "Counts are 2, 4 and 2, so the first candidate size is 2 and the count of 4 splits cleanly into two groups.",
+      "testCriteria": "The trace starts the size search at the smallest count and records a valid split for each value.",
+      "patterns": [
+        "group-size-enumeration",
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "str-forced-lower-size",
+      "title": "A count that cannot split forces a smaller size",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Group Size",
+      "derivationTrace": "Strategy: when a count of 5 cannot be built from sizes 3 and 4, the search must fall back to a smaller size",
+      "inputExample": "{\"nums\":[1,1,1,2,2,2,2,2]}",
+      "description": "Counts are 3 and 5. Size 3 fails for the count of 5, so the trace has to test size 2 before it finds a valid total.",
+      "testCriteria": "The trace shows a rejected candidate size followed by a smaller size that accepts both counts.",
+      "patterns": [
+        "group-size-enumeration",
+        "feasibility-check"
+      ]
+    }
+  ]
+}

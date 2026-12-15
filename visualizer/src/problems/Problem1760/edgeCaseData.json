@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1760",
+  "number": "1760",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the largest bag",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Binary Search",
+    "Feasibility"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No splits allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Feasibility",
+      "derivationTrace": "Requirement: with zero operations, the answer is the largest existing bag",
+      "inputExample": "[9,3]",
+      "description": "The maximum bag size equals the largest value.",
+      "testCriteria": "The result must be the largest bag.",
+      "patterns": "binary-search-answer"
+    },
+    {
+      "id": "strat-unit",
+      "title": "Enough splits make unit bags",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Feasibility",
+      "derivationTrace": "Strategy: a candidate maximum needs ceil(size/candidate)-1 splits per bag",
+      "inputExample": "[7,4]",
+      "description": "With enough operations, every bag can be reduced to size one.",
+      "testCriteria": "The visual must show the required split count for the candidate.",
+      "patterns": "binary-search-answer"
+    },
+    {
+      "id": "req-single",
+      "title": "One large bag",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Feasibility",
+      "derivationTrace": "Requirement: a single bag is split repeatedly",
+      "inputExample": "[10]",
+      "description": "The answer depends on how many splits are allowed for one bag.",
+      "testCriteria": "The result must respect the operation limit.",
+      "patterns": "binary-search-answer"
+    }
+  ]
+}

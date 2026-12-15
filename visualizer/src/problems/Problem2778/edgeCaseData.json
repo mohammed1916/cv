@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2778",
+  "number": "2778",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Divisor scan over positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Whole Array",
+    "Single Element",
+    "Divisor Gaps"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Single element",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "With length one, position one divides the length, so the only value is included.",
+      "testCriteria": "The solver must square and return the single value.",
+      "patterns": [
+        "divisor-scan"
+      ]
+    },
+    {
+      "id": "strat-gaps",
+      "title": "Only some positions are special",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divisor Gaps",
+      "derivationTrace": "Only some positions are special",
+      "inputExample": "{\"nums\":[3,1,4,1,5]}",
+      "description": "Positions that do not divide the length must be skipped even when they sit between special ones.",
+      "testCriteria": "The trace must mark only divisor positions as special.",
+      "patterns": [
+        "divisor-scan",
+        "filtered-sum"
+      ]
+    },
+    {
+      "id": "strat-whole",
+      "title": "Every position divides the length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Whole Array",
+      "derivationTrace": "Every position divides the length",
+      "inputExample": "{\"nums\":[1,2,3,4,5,6]}",
+      "description": "Six has four divisors in range, so several positions contribute at once.",
+      "testCriteria": "The trace must include every divisor position in the total.",
+      "patterns": [
+        "divisor-scan",
+        "filtered-sum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2984",
+  "number": "2984",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group by city and hour",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Call",
+    "Tied Hours",
+    "Spelling Check",
+    "Same Hour Calls"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One call in one city",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Call",
+      "derivationTrace": "Requirement: the smallest table is one row, which still needs the hour extracted from the timestamp.",
+      "inputExample": "{\"Calls\":[{\"caller_id\":1,\"recipient_id\":2,\"call_time\":\"2023-04-01 08:05:00\",\"city\":\"Lisbon\"}]}",
+      "description": "One call creates one hour group, and that hour is the busiest for the only city.",
+      "testCriteria": "The output must contain one row for the city with that hour and a count of one.",
+      "patterns": [
+        "group-by-hour",
+        "single-group"
+      ]
+    },
+    {
+      "id": "str-tied",
+      "title": "Two hours tie in one city",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tied Hours",
+      "derivationTrace": "Strategy: the rank step keeps every row with the top count, so ties are included.",
+      "inputExample": "{\"Calls\":[{\"caller_id\":1,\"recipient_id\":2,\"call_time\":\"2023-04-01 08:05:00\",\"city\":\"Lisbon\"},{\"caller_id\":3,\"recipient_id\":4,\"call_time\":\"2023-04-01 08:20:00\",\"city\":\"Lisbon\"},{\"caller_id\":5,\"recipient_id\":6,\"call_time\":\"2023-04-01 14:10:00\",\"city\":\"Lisbon\"},{\"caller_id\":7,\"recipient_id\":8,\"call_time\":\"2023-04-01 14:40:00\",\"city\":\"Lisbon\"}]}",
+      "description": "Two hours have the same count, so both must be kept for the city.",
+      "testCriteria": "Both tied hours must appear in the result, ordered by the hour and city rule.",
+      "patterns": [
+        "group-by-hour",
+        "rank-within-partition",
+        "tie-keep"
+      ]
+    },
+    {
+      "id": "req-spelling",
+      "title": "City names must agree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Spelling Check",
+      "derivationTrace": "Requirement: city grouping needs one spelling per city, so conflicting case must be refused.",
+      "inputExample": "{\"Calls\":[{\"caller_id\":1,\"recipient_id\":2,\"call_time\":\"2023-04-01 08:05:00\",\"city\":\"Lisbon\"},{\"caller_id\":3,\"recipient_id\":4,\"call_time\":\"2023-04-01 09:05:00\",\"city\":\"lisbon\"}]}",
+      "description": "The same city written with different capitalisation is an invalid input for this visualization.",
+      "testCriteria": "The parser must reject the conflicting spelling with a clear message.",
+      "patterns": [
+        "input-validation",
+        "city-grouping"
+      ]
+    },
+    {
+      "id": "str-same-hour",
+      "title": "Several calls in one hour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same Hour Calls",
+      "derivationTrace": "Strategy: the hour comes from characters 11 to 13 of the timestamp, so minutes and seconds must be ignored.",
+      "inputExample": "{\"Calls\":[{\"caller_id\":1,\"recipient_id\":2,\"call_time\":\"2023-04-02 17:00:00\",\"city\":\"Oslo\"},{\"caller_id\":1,\"recipient_id\":3,\"call_time\":\"2023-04-02 17:30:00\",\"city\":\"Oslo\"},{\"caller_id\":4,\"recipient_id\":2,\"call_time\":\"2023-04-02 17:59:59\",\"city\":\"Oslo\"}]}",
+      "description": "Calls in the same hour at different minutes must all count toward that hour.",
+      "testCriteria": "The count for the hour must be three, and the minutes must not split the group.",
+      "patterns": [
+        "group-by-hour",
+        "time-bucket"
+      ]
+    }
+  ]
+}

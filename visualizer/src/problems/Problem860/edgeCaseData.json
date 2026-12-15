@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem860",
+  "number": "860",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy change with five and ten bills",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact payment",
+    "Twenty change",
+    "Insufficient change",
+    "Five bills"
+  ],
+  "cases": [
+    {
+      "id": "req-exact-fives",
+      "title": "Five dollar payments only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact payment",
+      "derivationTrace": "Requirement: a five-dollar payment needs no change",
+      "inputExample": "{\"bills\":[5,5,5]}",
+      "description": "Every customer pays exactly the price.",
+      "testCriteria": "All customers are served, no change is given, and the count of fives grows with each payment.",
+      "patterns": [
+        "exact-payment"
+      ]
+    },
+    {
+      "id": "strat-twenty-prefers-ten",
+      "title": "Ten plus five for a twenty",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Twenty change",
+      "derivationTrace": "Keeping fives is more flexible, so a ten and a five is preferred",
+      "inputExample": "{\"bills\":[5,10,20]}",
+      "description": "A twenty needs fifteen in change, and a ten and a five is available.",
+      "testCriteria": "The change for the twenty uses one ten and one five; the fives count is reduced by one.",
+      "patterns": [
+        "greedy-change",
+        "prefer-ten"
+      ]
+    },
+    {
+      "id": "req-insufficient",
+      "title": "First shortfall",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Insufficient change",
+      "derivationTrace": "Requirement: a failed change must make the whole sequence fail",
+      "inputExample": "{\"bills\":[5,20]}",
+      "description": "The first customer pays twenty with only one five available.",
+      "testCriteria": "The result reports failure, not a partial success.",
+      "patterns": [
+        "shortfall"
+      ]
+    },
+    {
+      "id": "strat-five-reserve",
+      "title": "Keep fives for later twenties",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Five bills",
+      "derivationTrace": "Taking three fives for a twenty would starve later customers",
+      "inputExample": "{\"bills\":[5,5,10,20,5,20]}",
+      "description": "Several customers pay twenties and fives must be kept in reserve.",
+      "testCriteria": "The sequence is served only if fives are kept as the reserve; a plan that spends them early must not be accepted.",
+      "patterns": [
+        "reserve-fives",
+        "greedy-change"
+      ]
+    }
+  ]
+}

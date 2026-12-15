@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1497",
+  "number": "1497",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Remainder counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal remainders",
+    "Negative values",
+    "Half-k remainder"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "All values share one remainder",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal remainders",
+      "derivationTrace": "Requirement: pairs must sum to a multiple of k, so equal remainders can pair with each other when k is 3",
+      "inputExample": "{\"arr\":[3,3,3,3],\"k\":3}",
+      "description": "Each value has remainder 0, which pairs with itself.",
+      "testCriteria": "Returns true.",
+      "patterns": [
+        "remainder-counting",
+        "pair-complement"
+      ]
+    },
+    {
+      "id": "str-negative",
+      "title": "Negative values need a positive remainder",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "The remainder must be normalised so that negative inputs land in the same classes",
+      "inputExample": "{\"arr\":[-1,1,-2,6],\"k\":3}",
+      "description": "The remainder counts for the four values leave an unmatched class.",
+      "testCriteria": "Returns false.",
+      "patterns": [
+        "remainder-counting",
+        "normalised-modulo"
+      ]
+    },
+    {
+      "id": "str-half",
+      "title": "Half-k remainder pairs with itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Half-k remainder",
+      "derivationTrace": "When k is even, the value k/2 must occur an even number of times",
+      "inputExample": "{\"arr\":[4,4,2,6],\"k\":4}",
+      "description": "Remainders are 0, 0, 2, 2; the class 2 pairs with itself, and the class 0 has two members.",
+      "testCriteria": "Returns true.",
+      "patterns": [
+        "remainder-counting",
+        "half-k-self-pair"
+      ]
+    },
+    {
+      "id": "str-half-odd",
+      "title": "Half-k remainder with an odd count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Half-k remainder",
+      "derivationTrace": "A single self-pairing class with an odd count cannot be matched",
+      "inputExample": "{\"arr\":[4,4,8,2],\"k\":4}",
+      "description": "Three values share remainder 0 and no partner exists for them.",
+      "testCriteria": "Returns false.",
+      "patterns": [
+        "remainder-counting",
+        "half-k-self-pair"
+      ]
+    }
+  ]
+}

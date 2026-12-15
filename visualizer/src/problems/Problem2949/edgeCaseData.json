@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2949",
+  "number": "2949",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix balance lookup",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Balance",
+    "Divisibility",
+    "Single letter",
+    "Large k"
+  ],
+  "cases": [
+    {
+      "id": "req-no-vowels",
+      "title": "Only consonants in range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balance",
+      "derivationTrace": "Requirement: vowels must equal consonants, so a run with no vowels can never qualify",
+      "inputExample": "{\"s\":\"str\",\"k\":1}",
+      "description": "A window of consonants only has zero vowels and a positive consonant count, so no substring of it should count.",
+      "testCriteria": "The answer must not count any substring built only from consonants.",
+      "patterns": [
+        "balance-key",
+        "vowel-consonant-count"
+      ]
+    },
+    {
+      "id": "str-equal-pair",
+      "title": "Smallest balanced pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Balance",
+      "derivationTrace": "Strategy: prefix balance keys match exactly when a substring has equal vowels and consonants",
+      "inputExample": "{\"s\":\"ab\",\"k\":1}",
+      "description": "The two-letter string is the smallest case where one vowel and one consonant balance, and the product 1 is divisible by k = 1.",
+      "testCriteria": "The solver must find the single balanced substring and accept it for k = 1.",
+      "patterns": [
+        "prefix-sum",
+        "hash-map-lookup"
+      ]
+    },
+    {
+      "id": "req-product-fails",
+      "title": "Balanced but product not divisible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisibility",
+      "derivationTrace": "Requirement: the product of vowels and consonants must be divisible by k as well as balanced",
+      "inputExample": "{\"s\":\"ab\",\"k\":2}",
+      "description": "The same balanced pair as before now fails the divisibility half of the rule because 1 is not divisible by 2.",
+      "testCriteria": "The solver must reject a balanced substring whose product fails divisibility.",
+      "patterns": [
+        "divisibility-filter"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "Single letter is never balanced",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a one-letter substring has one of the two counts equal to zero",
+      "inputExample": "{\"s\":\"a\",\"k\":1}",
+      "description": "A lone vowel has zero consonants, so it cannot meet the equal-count rule even though the product is zero.",
+      "testCriteria": "The solver must report no qualifying substring for a lone vowel.",
+      "patterns": [
+        "vowel-consonant-count"
+      ]
+    },
+    {
+      "id": "str-large-k",
+      "title": "Large k with alternating letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large k",
+      "derivationTrace": "Strategy: the divisibility check uses the full k value even when it is large",
+      "inputExample": "{\"s\":\"aeiou\",\"k\":1000}",
+      "description": "Vowel-only strings never balance, so a large k should not create false matches.",
+      "testCriteria": "The solver must return zero for a string with no consonants even when k is at its maximum.",
+      "patterns": [
+        "prefix-sum",
+        "divisibility-filter"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1868",
+  "number": "1868",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Run pointers with merged output runs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Merge Boundaries",
+    "Adjacent Equal Products",
+    "Single Run",
+    "Zero Product"
+  ],
+  "cases": [
+    {
+      "id": "strat-split-merge",
+      "title": "Equal products across an input boundary merge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent Equal Products",
+      "derivationTrace": "Consume the shorter remaining run from both inputs",
+      "inputExample": "[[[2,2],[3,2]],[[3,1],[2,3]]]",
+      "description": "A product run can be split by a boundary in one input, and the two pieces may produce the same value next to each other.",
+      "testCriteria": "The output must merge adjacent equal products into one run, with the total length preserved.",
+      "patterns": [
+        "run-pointers",
+        "run-merge"
+      ]
+    },
+    {
+      "id": "req-single-run",
+      "title": "Single runs multiply into one run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Run",
+      "derivationTrace": "Requirement: one run each gives one result run",
+      "inputExample": "[[[5,4]],[[2,4]]]",
+      "description": "Each input is one run, so the product should be one run.",
+      "testCriteria": "The output must be a single run with the product value and the shared length.",
+      "patterns": [
+        "run-pointers"
+      ]
+    },
+    {
+      "id": "req-zero-product",
+      "title": "Zero factor gives one zero run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Product",
+      "derivationTrace": "Requirement: zero products merge",
+      "inputExample": "[[[0,3]],[[7,3]]]",
+      "description": "A zero run multiplied by any value gives zero throughout the length.",
+      "testCriteria": "The result must be one zero run covering the full length.",
+      "patterns": [
+        "run-merge"
+      ]
+    }
+  ]
+}

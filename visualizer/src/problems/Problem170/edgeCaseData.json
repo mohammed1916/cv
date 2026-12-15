@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem170",
+  "number": "170",
+  "approaches": [
+    { "id": "main", "name": "Counter and scan", "isMain": true }
+  ],
+  "tags": ["Call Order", "Duplicates", "Self Pair", "Bounds"],
+  "cases": [
+    {
+      "id": "req-call-order",
+      "title": "A find only sees numbers added before it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Call Order",
+      "derivationTrace": "Requirement: find answers from the numbers stored so far, so an early find cannot use a later add",
+      "inputExample": "[[\"find\",5],[\"add\",2],[\"find\",4]]",
+      "description": "The first find runs on an empty structure. The later find asks about a value that would need the earlier 2 to pair with itself, which is not allowed with one copy.",
+      "testCriteria": "Each answer must reflect only the calls made before it, in call order.",
+      "patterns": ["hash-complement", "online-query"]
+    },
+    {
+      "id": "req-self-pair",
+      "title": "A number pairs with itself only with two copies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self Pair",
+      "derivationTrace": "Requirement: two stored numbers at different positions may sum to the target, so a value cannot pair with its only copy",
+      "inputExample": "[[\"add\",3],[\"find\",6],[\"add\",3],[\"find\",6]]",
+      "description": "Before the second add, one 3 cannot make 6. After the second add, two copies of 3 make the target.",
+      "testCriteria": "The first find answers false and the second answers true.",
+      "patterns": ["hash-complement", "self-pair-count"]
+    },
+    {
+      "id": "req-negative-partner",
+      "title": "A negative stored number can be the partner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the values can be negative, so the partner value - num can be any integer in range",
+      "inputExample": "[[\"add\",-4],[\"add\",9],[\"find\",5]]",
+      "description": "The target is reached by a negative value and a positive value. The partner calculation must not assume non-negative numbers.",
+      "testCriteria": "The find must return true with the pair -4 and 9.",
+      "patterns": ["hash-complement", "sign-bounds"]
+    },
+    {
+      "id": "strat-main-repeat-find",
+      "title": "Repeated copies do not add extra candidates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the scan visits distinct stored numbers, so three copies of one value must still give one candidate",
+      "inputExample": "[[\"add\",1],[\"add\",1],[\"add\",1],[\"find\",2],[\"find\",3]]",
+      "description": "Three copies of 1 make find(2) true through self pairing, while find(3) has no partner in the stored numbers.",
+      "testCriteria": "The trace must scan one distinct candidate for each find, and the answers must be true then false.",
+      "patterns": ["hash-complement", "distinct-scan"]
+    }
+  ]
+}

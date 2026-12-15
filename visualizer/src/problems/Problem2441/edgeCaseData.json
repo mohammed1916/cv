@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2441",
+  "number": "2441",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash set lookup for the negative partner",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Pair",
+    "Mixed Sign",
+    "Negative Only"
+  ],
+  "cases": [
+    {
+      "id": "req-no-pair",
+      "title": "No partner for any positive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Pair",
+      "derivationTrace": "Requirement: when no positive value has its negative in the list, the answer is minus one",
+      "inputExample": "{\"nums\":[1,2,-3]}",
+      "description": "Each positive value looks for its negative, and none is present.",
+      "testCriteria": "The answer must be minus one and the trace must show every lookup missing.",
+      "patterns": [
+        "hash-set-lookup",
+        "partner-check"
+      ]
+    },
+    {
+      "id": "main-mixed",
+      "title": "Several pairs with the largest chosen",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Sign",
+      "derivationTrace": "Strategy: each positive that has a partner is a candidate, and the largest one is kept",
+      "inputExample": "{\"nums\":[-3,-5,3,5,2]}",
+      "description": "Two positives have negatives in the list, so the larger of the valid positives must be kept.",
+      "testCriteria": "The trace must record the larger qualifying value and must not return a smaller one.",
+      "patterns": [
+        "hash-set-lookup",
+        "partner-check"
+      ]
+    },
+    {
+      "id": "main-negative-only",
+      "title": "Only negatives present",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Only",
+      "derivationTrace": "Strategy: negatives never start a match, so a list of only negatives has no answer",
+      "inputExample": "{\"nums\":[-4,-9,-1]}",
+      "description": "Only negative values appear, so the positive check never succeeds.",
+      "testCriteria": "The answer must be minus one and the trace must not report any match.",
+      "patterns": [
+        "hash-set-lookup",
+        "partner-check"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1566",
+  "number": "1566",
+  "approaches": [
+    { "id": "main", "name": "Shifted comparison with a run counter", "isMain": true }
+  ],
+  "tags": ["Too short", "Single repeat", "Overlap", "Broken run"],
+  "cases": [
+    {
+      "id": "req-too-short",
+      "title": "The array cannot hold m times k values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too short",
+      "derivationTrace": "Requirement: the pattern block repeated k times needs m times k positions, so a shorter array must answer false",
+      "inputExample": "{\"arr\":[1,2,3],\"m\":2,\"k\":2}",
+      "description": "Two blocks of length two need four positions, but only three exist. The early length check returns false before any comparison.",
+      "testCriteria": "The done frame reports the length shortfall and no compare frame appears.",
+      "patterns": ["length-precheck", "sliding-compare"]
+    },
+    {
+      "id": "strat-single-repeat",
+      "title": "With k equal to one any block counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single repeat",
+      "derivationTrace": "The required run length is k minus one times m, which is zero when k is one",
+      "inputExample": "{\"arr\":[5,6],\"m\":1,\"k\":1}",
+      "description": "A block repeated once is simply present, so the solver should accept it without comparing any shifted pairs.",
+      "testCriteria": "The found frame appears at the start and the answer is true.",
+      "patterns": ["length-precheck", "sliding-compare"]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "Overlapping matches count toward the run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "The run counts consecutive equal pairs at shift m, so a run of two of them means three matching values",
+      "inputExample": "{\"arr\":[7,7,7,8,7,7],\"m\":1,\"k\":3}",
+      "description": "The value 7 repeats in a stretch of three, which gives two overlapping shifted matches. The block of length one is found without needing separate blocks.",
+      "testCriteria": "The run reaches two at index 1 and the answer is true.",
+      "patterns": ["sliding-compare", "run-counter"]
+    },
+    {
+      "id": "strat-broken-run",
+      "title": "A mismatch resets the run before it reaches the needed length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Broken run",
+      "derivationTrace": "The counter goes to zero at every mismatch, so matches separated by a mismatch do not add up",
+      "inputExample": "{\"arr\":[1,2,1,3,1,2,1,2],\"m\":2,\"k\":3}",
+      "description": "There are matches at several positions, but a mismatch splits them. The longest uninterrupted run is shorter than the four matches needed.",
+      "testCriteria": "The run never reaches four, the mismatch frames show the reset to zero, and the answer is false.",
+      "patterns": ["sliding-compare", "run-counter"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3186",
+  "number": "3186",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted powers with a take-or-skip DP over neighbouring values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Neighbours",
+    "Chain",
+    "Single power"
+  ],
+  "cases": [
+    {
+      "id": "req-single-power",
+      "title": "One spell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single power",
+      "derivationTrace": "Requirement: there can be one spell, so the answer is that spell's damage",
+      "inputExample": "[4]",
+      "description": "A single spell with no conflicts.",
+      "testCriteria": "The answer must equal the single power.",
+      "patterns": [
+        "base-case",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-duplicate-group",
+      "title": "Equal powers form one group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: all spells with the same power are cast together, so their damage is summed into one group",
+      "inputExample": "[1,1,1,2,3]",
+      "description": "Several spells share a power, so the group total is the sum of those spells.",
+      "testCriteria": "The solver must show the grouped total and why casting the group blocks nearby powers.",
+      "patterns": [
+        "group-by-value",
+        "take-or-skip"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "A chain of neighbouring powers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: powers one or two apart conflict, so a run of consecutive values needs a choice between them",
+      "inputExample": "[1,2,3,4,5,6,7,8,9,10]",
+      "description": "A consecutive run has many conflicting pairs, which tests the take-or-skip choice across a long chain.",
+      "testCriteria": "The solver must show the chosen powers and that no two are one or two apart.",
+      "patterns": [
+        "take-or-skip",
+        "neighbour-conflict"
+      ]
+    },
+    {
+      "id": "req-gap-power",
+      "title": "Powers three apart do not conflict",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Neighbours",
+      "derivationTrace": "Requirement: the conflict is only one or two apart, so a gap of three is allowed",
+      "inputExample": "[1,4,7,10]",
+      "description": "Every pair differs by three, so all powers can be cast.",
+      "testCriteria": "The answer must be the sum of all the powers.",
+      "patterns": [
+        "neighbour-conflict",
+        "take-or-skip"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2354",
+  "number": "2354",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tally distinct values by set-bit count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Threshold",
+    "Single value",
+    "Impossible threshold"
+  ],
+  "cases": [
+    {
+      "id": "str-distinct",
+      "title": "Duplicate values count once in the tally",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the tally uses distinct values, while pairs are formed from the distinct set",
+      "inputExample": "{\"nums\":[3,3,3],\"k\":2}",
+      "description": "Original case: one value repeated three times.",
+      "testCriteria": "The solver must not double count the same value through its repeats.",
+      "patterns": [
+        "bit-count-tally",
+        "distinct-values"
+      ]
+    },
+    {
+      "id": "req-threshold",
+      "title": "A pair sits exactly on the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: the bit count of OR plus AND must be at least k",
+      "inputExample": "{\"nums\":[1,2,4,8],\"k\":2}",
+      "description": "Original case: powers of two make each pair exactly on the boundary.",
+      "testCriteria": "The solver must include pairs whose total equals k.",
+      "patterns": [
+        "bit-count-tally",
+        "threshold-boundary"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "A single value pairs with itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the pair may use the same value twice",
+      "inputExample": "{\"nums\":[1],\"k\":1}",
+      "description": "Original case: one value and a threshold it meets.",
+      "testCriteria": "The solver must count the self pair.",
+      "patterns": [
+        "bit-count-tally"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "A threshold no pair can reach",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible threshold",
+      "derivationTrace": "Requirement: the answer can be zero for a large k",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":60}",
+      "description": "Original case: k is larger than any achievable bit total for these values.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "bit-count-tally",
+        "threshold-boundary"
+      ]
+    }
+  ]
+}

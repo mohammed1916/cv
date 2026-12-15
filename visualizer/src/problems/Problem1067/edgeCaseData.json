@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1067",
+  "number": "1067",
+  "approaches": [
+    { "id": "main", "name": "Digit-position counting", "isMain": true }
+  ],
+  "tags": ["Single number", "Leading zeros", "Power of ten edge", "Narrow range"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One number in the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single number",
+      "derivationTrace": "Requirement: low can equal high, so the range may hold one number",
+      "inputExample": "{\"d\":7,\"low\":7,\"high\":7}",
+      "description": "The range holds only 7, which has one digit 7.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["digit-position-count", "edge-single-element"]
+    },
+    {
+      "id": "strat-leading-zero",
+      "title": "Leading zeros are not digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading zeros",
+      "derivationTrace": "Strategy: the count works place by place, so zeros above the top digit must not be counted",
+      "inputExample": "{\"d\":0,\"low\":1,\"high\":10}",
+      "description": "Only 10 contains a written zero. The numbers 1 to 9 have no zero, and no imaginary leading zero is counted.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["digit-position-count", "no-leading-zeros"]
+    },
+    {
+      "id": "strat-power-of-ten",
+      "title": "The boundary at a power of ten",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power of ten edge",
+      "derivationTrace": "Strategy: a bound that is a power of ten adds a new place, so the carry rules must count its leading one correctly",
+      "inputExample": "{\"d\":1,\"low\":1,\"high\":100}",
+      "description": "The range reaches 100, which adds a new leading place. The 1s in 1 to 99 are counted by place, and 100 adds none.",
+      "testCriteria": "The answer is 20.",
+      "patterns": ["digit-position-count", "power-of-ten-bound"]
+    },
+    {
+      "id": "req-narrow",
+      "title": "A narrow range with repeated digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Narrow range",
+      "derivationTrace": "Requirement: the range can be short, and a number can hold the digit twice",
+      "inputExample": "{\"d\":3,\"low\":30,\"high\":33}",
+      "description": "The numbers 30, 31 and 32 each hold one 3, and 33 holds two.",
+      "testCriteria": "The answer is 5.",
+      "patterns": ["digit-position-count", "repeated-digit"]
+    }
+  ]
+}

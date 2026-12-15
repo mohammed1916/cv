@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1022",
+  "number": "1022",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DFS accumulating path value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Missing Child",
+    "Leading Zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single root node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a root with no children is also a leaf, so its own value is the only path",
+      "inputExample": "{\"tree\":[1]}",
+      "description": "The only root-to-leaf path has one digit.",
+      "testCriteria": "The answer must be the root value read as a binary number.",
+      "patterns": [
+        "tree-dfs",
+        "leaf-path"
+      ]
+    },
+    {
+      "id": "req-missing",
+      "title": "Missing left child",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Child",
+      "derivationTrace": "Requirement: a null entry means no node, so the walk must skip it without adding a path",
+      "inputExample": "{\"tree\":[1,null,1]}",
+      "description": "The root has only a right child, so the single path is one then one.",
+      "testCriteria": "The visual must show the empty left slot being skipped and the right path counted once.",
+      "patterns": [
+        "tree-dfs",
+        "null-children"
+      ]
+    },
+    {
+      "id": "str-leading",
+      "title": "Leading zero path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading Zeros",
+      "derivationTrace": "Strategy: the path value is the previous value shifted left and then the current bit is added",
+      "inputExample": "{\"tree\":[0,0,1]}",
+      "description": "The left path spells zero zero and the right path spells zero one, so leading zeros are part of the path.",
+      "testCriteria": "The visual must show each path value growing one bit at a time and the total equal to the sum of the leaf values.",
+      "patterns": [
+        "tree-dfs",
+        "bit-accumulate"
+      ]
+    }
+  ]
+}

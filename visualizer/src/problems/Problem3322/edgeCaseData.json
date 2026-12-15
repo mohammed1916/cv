@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3322",
+  "number": "3322",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Season table aggregation with ranked ordering",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Row",
+    "Tie Break",
+    "Multiple Seasons",
+    "Name Order"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Single team single season",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: one result row still yields a position and its derived totals",
+      "inputExample": "{\"season_stats\":[{\"season_id\":1,\"team_id\":10,\"team_name\":\"Alder\",\"matches_played\":1,\"wins\":1,\"draws\":0,\"losses\":0,\"goals_for\":2,\"goals_against\":0}]}",
+      "description": "The smallest valid table with a single win.",
+      "testCriteria": "Points must be 3, goal difference 2, and the team placed first.",
+      "patterns": [
+        "window-rank",
+        "derived-points"
+      ]
+    },
+    {
+      "id": "str-points-tie",
+      "title": "Equal points broken by goal difference",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Break",
+      "derivationTrace": "Strategy: the ranking ladder checks points, then goal difference, before the name",
+      "inputExample": "{\"season_stats\":[{\"season_id\":1,\"team_id\":1,\"team_name\":\"Bramble\",\"matches_played\":2,\"wins\":1,\"draws\":1,\"losses\":0,\"goals_for\":4,\"goals_against\":1},{\"season_id\":1,\"team_id\":2,\"team_name\":\"Cedar\",\"matches_played\":2,\"wins\":1,\"draws\":1,\"losses\":0,\"goals_for\":2,\"goals_against\":1}]}",
+      "description": "Two teams with equal points where only the goal difference separates them.",
+      "testCriteria": "The ladder must show goal difference as the deciding rung.",
+      "patterns": [
+        "window-rank",
+        "tie-ladder"
+      ]
+    },
+    {
+      "id": "str-name",
+      "title": "Full tie resolved by name",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Name Order",
+      "derivationTrace": "Strategy: when points and goal difference match, the team name orders the positions",
+      "inputExample": "{\"season_stats\":[{\"season_id\":1,\"team_id\":3,\"team_name\":\"Birch\",\"matches_played\":1,\"wins\":0,\"draws\":1,\"losses\":0,\"goals_for\":1,\"goals_against\":1},{\"season_id\":1,\"team_id\":4,\"team_name\":\"Ash\",\"matches_played\":1,\"wins\":0,\"draws\":1,\"losses\":0,\"goals_for\":1,\"goals_against\":1}]}",
+      "description": "Two teams with identical totals.",
+      "testCriteria": "The name rung must decide, and the output must be sorted by name within the position.",
+      "patterns": [
+        "window-rank",
+        "tie-ladder"
+      ]
+    },
+    {
+      "id": "str-seasons",
+      "title": "Same team name in two seasons",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple Seasons",
+      "derivationTrace": "Strategy: positions are computed within each season, so one team can hold different places",
+      "inputExample": "{\"season_stats\":[{\"season_id\":1,\"team_id\":5,\"team_name\":\"Elm\",\"matches_played\":1,\"wins\":1,\"draws\":0,\"losses\":0,\"goals_for\":1,\"goals_against\":0},{\"season_id\":2,\"team_id\":5,\"team_name\":\"Elm\",\"matches_played\":1,\"wins\":0,\"draws\":0,\"losses\":1,\"goals_for\":0,\"goals_against\":1}]}",
+      "description": "The same team in two seasons with different results.",
+      "testCriteria": "Each season must be ranked separately.",
+      "patterns": [
+        "partition-rank",
+        "group-key"
+      ]
+    }
+  ]
+}

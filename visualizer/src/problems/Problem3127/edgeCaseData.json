@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3127",
+  "number": "3127",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Check every 2 by 2 window for two of each color",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All same",
+    "Exactly two",
+    "No window",
+    "Corner"
+  ],
+  "cases": [
+    {
+      "id": "req-all-same",
+      "title": "Every cell is one color",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All same",
+      "derivationTrace": "Requirement: a window with four of one color has no two-and-two split",
+      "inputExample": "{\"grid\":[[\"B\",\"B\",\"B\"],[\"B\",\"B\",\"B\"],[\"B\",\"B\",\"B\"]]}",
+      "description": "A monochrome grid fails every window because no window has exactly two of each color.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "window-scan",
+        "color-count"
+      ]
+    },
+    {
+      "id": "req-exact-two",
+      "title": "One window has exactly two of each",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exactly two",
+      "derivationTrace": "Requirement: a valid window has two black and two white cells",
+      "inputExample": "{\"grid\":[[\"B\",\"W\",\"B\"],[\"W\",\"B\",\"W\"],[\"B\",\"W\",\"B\"]]}",
+      "description": "The checker-like grid contains a window that balances the two colors.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "window-scan",
+        "color-count"
+      ]
+    },
+    {
+      "id": "req-no-window",
+      "title": "No window can balance",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No window",
+      "derivationTrace": "Requirement: every window must be checked, and none qualifies here",
+      "inputExample": "{\"grid\":[[\"W\",\"W\",\"B\"],[\"W\",\"W\",\"B\"],[\"B\",\"B\",\"B\"]]}",
+      "description": "Each window has an unbalanced count, so the result must be false.",
+      "testCriteria": "The solver must check all four windows.",
+      "patterns": [
+        "window-scan",
+        "exhaustive-check"
+      ]
+    },
+    {
+      "id": "str-corner",
+      "title": "Check the four windows of the 3 by 3 grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corner",
+      "derivationTrace": "Strategy: the four 2 by 2 windows share cells, so each is checked by reading its four cells",
+      "inputExample": "{\"grid\":[[\"B\",\"W\",\"W\"],[\"B\",\"B\",\"W\"],[\"W\",\"W\",\"B\"]]}",
+      "description": "Corner windows are the easiest to miss, so the trace must include them.",
+      "testCriteria": "The trace must show each window and its count.",
+      "patterns": [
+        "window-scan",
+        "corner-window"
+      ]
+    }
+  ]
+}

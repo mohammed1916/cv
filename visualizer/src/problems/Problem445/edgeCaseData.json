@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem445",
+  "number": "445",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stacks with a carry",
+      "isMain": true
+    },
+    {
+      "id": "reverse",
+      "name": "Reverse both lists",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Carry chain",
+    "Uneven length"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Both numbers zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero is written as a single digit with no leading zero",
+      "inputExample": "{\"l1\":[0],\"l2\":[0]}",
+      "description": "The sum is zero with no carry.",
+      "testCriteria": "The result is a single zero digit.",
+      "patterns": [
+        "digit-stack-add"
+      ]
+    },
+    {
+      "id": "req-carry-chain",
+      "title": "Carry runs through every digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Carry chain",
+      "derivationTrace": "Requirement: a carry may pass through all digits and create a new leading digit",
+      "inputExample": "{\"l1\":[9,9,9],\"l2\":[1]}",
+      "description": "The carry from the last column ripples to the front.",
+      "testCriteria": "The result has a new leading one followed by three zeros.",
+      "patterns": [
+        "digit-stack-add",
+        "carry-propagation"
+      ]
+    },
+    {
+      "id": "req-uneven",
+      "title": "Numbers of different length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uneven length",
+      "derivationTrace": "Requirement: the shorter number must be aligned at the least significant digit",
+      "inputExample": "{\"l1\":[1,2],\"l2\":[3,4,5,6]}",
+      "description": "The stacks run out at different times, so the rest of the longer number must still be added.",
+      "testCriteria": "The result is the sum of twelve and three thousand four hundred fifty six.",
+      "patterns": [
+        "digit-stack-add"
+      ]
+    },
+    {
+      "id": "str-carry-both-sides",
+      "title": "Equal lengths with a carry out",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry chain",
+      "derivationTrace": "Strategy: the carry must be kept between pops, so the leading digit is added after the loop ends",
+      "inputExample": "{\"l1\":[9,9],\"l2\":[9,9]}",
+      "description": "Each column carries, and the final carry becomes a digit at the front.",
+      "testCriteria": "The result is one hundred ninety eight written as digits.",
+      "patterns": [
+        "digit-stack-add",
+        "carry-propagation"
+      ]
+    },
+    {
+      "id": "alt-reverse-carry",
+      "title": "Reversal method with a leftover carry",
+      "origin": "strategy",
+      "approach": "reverse",
+      "tag": "Carry chain",
+      "derivationTrace": "Alternative strategy: reverse both lists, add, then reverse the result",
+      "inputExample": "{\"l1\":[8,1],\"l2\":[2]}",
+      "description": "Reversal gives the least significant digit first, so the carry must be applied before the result is reversed back.",
+      "testCriteria": "The result is eighty three.",
+      "patterns": [
+        "digit-reverse-add"
+      ]
+    }
+  ]
+}

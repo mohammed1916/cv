@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3504",
+  "number": "3504",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Center expansion plus matching table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty piece",
+    "Single character",
+    "Mirror",
+    "Long run"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-piece",
+      "title": "Empty pieces are allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty piece",
+      "derivationTrace": "Requirement: either substring may be empty, so the answer can come from one string alone",
+      "inputExample": "{\"s\":\"abc\",\"t\":\"xyz\"}",
+      "description": "With no matching letters, the best palindrome is a single character from one side.",
+      "testCriteria": "The solver should report the best single-piece palindrome.",
+      "patterns": [
+        "empty-choice"
+      ]
+    },
+    {
+      "id": "req-single-char",
+      "title": "One-letter strings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single character",
+      "derivationTrace": "Requirement: a single shared letter gives a palindrome of length two",
+      "inputExample": "{\"s\":\"a\",\"t\":\"a\"}",
+      "description": "The smallest shared case checks the palindrome join at the seam.",
+      "testCriteria": "The solver should show the concatenation and its length.",
+      "patterns": [
+        "seam-join"
+      ]
+    },
+    {
+      "id": "str-mirror",
+      "title": "Mirrored run on both sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mirror",
+      "derivationTrace": "Strategy: an expansion around a center is doubled and combined with the longer side piece",
+      "inputExample": "{\"s\":\"aab\",\"t\":\"baa\"}",
+      "description": "The core palindrome extends outward by a mirrored run, so the formula must use twice the core.",
+      "testCriteria": "The solver should show the core, the mirror and the extension.",
+      "patterns": [
+        "center-expansion",
+        "mirror-extension"
+      ]
+    },
+    {
+      "id": "str-long",
+      "title": "Long repeated run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long run",
+      "derivationTrace": "Strategy: the matching table is filled once and read for every split point",
+      "inputExample": "{\"s\":\"aaaaaa\",\"t\":\"aaaaaa\"}",
+      "description": "A repeated run creates many overlapping centers and tests the table reuse.",
+      "testCriteria": "The solver should show the table reused across split points.",
+      "patterns": [
+        "matching-table",
+        "center-expansion"
+      ]
+    }
+  ]
+}

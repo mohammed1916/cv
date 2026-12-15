@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem82",
+  "number": "82",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Keep single-node runs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Linked List",
+    "Two Pointers",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "strat-run-removed",
+      "title": "A repeated run is removed whole",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: a run of equal values is either kept whole or dropped",
+      "inputExample": "[1,2,2,2,3]",
+      "description": "Each run of equal values forms an adjacent block that must be skipped as a unit.",
+      "testCriteria": "All nodes of the repeated run are unlinked and the last retained node points past the whole run.",
+      "patterns": [
+        "run-skipping"
+      ]
+    },
+    {
+      "id": "strat-head-run",
+      "title": "Duplicates at the head",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Pointers",
+      "derivationTrace": "Strategy: the dummy predecessor keeps the head correct",
+      "inputExample": "[4,4,6,7]",
+      "description": "The first run can be removed, so the retained list must start at a different node.",
+      "testCriteria": "The visual does not keep a removed node as the start, and the new head is the first distinct value.",
+      "patterns": [
+        "dummy-head"
+      ]
+    },
+    {
+      "id": "req-distinct",
+      "title": "All values distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Linked List",
+      "derivationTrace": "Requirement: a run of length one is kept",
+      "inputExample": "[1,3,5]",
+      "description": "No node is removed and every original link is preserved.",
+      "testCriteria": "The output list has the same nodes in the same order.",
+      "patterns": [
+        "no-removal"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Linked List",
+      "derivationTrace": "Requirement: an empty list has no runs",
+      "inputExample": "[]",
+      "description": "No pointer should be dereferenced.",
+      "testCriteria": "The result is an empty list and the visual does not error.",
+      "patterns": [
+        "null-guard"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "Every node repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: a value must appear exactly once to be kept",
+      "inputExample": "[9,9,9]",
+      "description": "The whole list is one repeated run, so nothing survives.",
+      "testCriteria": "The result is empty because no value occurs exactly once.",
+      "patterns": [
+        "all-removed"
+      ]
+    }
+  ]
+}

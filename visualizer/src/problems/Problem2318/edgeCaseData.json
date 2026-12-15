@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2318",
+  "number": "2318",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count sequences by last two rolls",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dynamic programming",
+    "Gap",
+    "Small n"
+  ],
+  "cases": [
+    {
+      "id": "req-one-roll",
+      "title": "One roll has six outcomes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small n",
+      "derivationTrace": "Requirement: a single roll has no neighbour constraint",
+      "inputExample": "{\"n\":1}",
+      "description": "Each face is a distinct sequence.",
+      "testCriteria": "Returns 6.",
+      "patterns": [
+        "roll-state-dp"
+      ]
+    },
+    {
+      "id": "req-two-roll",
+      "title": "Two rolls only forbid equal and adjacent-gap pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap",
+      "derivationTrace": "Requirement: a pair of consecutive rolls cannot be equal or gcd-related",
+      "inputExample": "{\"n\":2}",
+      "description": "The gcd rule removes more pairs than the equal rule alone.",
+      "testCriteria": "Returns the count of valid length-two sequences.",
+      "patterns": [
+        "roll-state-dp",
+        "gcd-gap"
+      ]
+    },
+    {
+      "id": "strat-state",
+      "title": "Track the last two rolls",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dynamic programming",
+      "derivationTrace": "Strategy: each state stores the last face and the gap to the one before",
+      "inputExample": "{\"n\":4}",
+      "description": "The gap rule depends on two previous rolls, so one-roll memory is insufficient.",
+      "testCriteria": "Returns the count modulo 1000000007 for length four.",
+      "patterns": [
+        "roll-state-dp",
+        "gcd-gap"
+      ]
+    }
+  ]
+}

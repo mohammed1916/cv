@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem245",
+  "number": "245",
+  "approaches": [
+    { "id": "latest-positions", "name": "Single pass with latest positions", "isMain": true },
+    { "id": "all-pairs", "name": "Compare all pairs of indices", "isMain": false }
+  ],
+  "tags": ["Equal Query Words", "Adjacent Occurrences", "Single Occurrence", "Distinct Words"],
+  "cases": [
+    {
+      "id": "req-equal-query",
+      "title": "Equal query words need two different positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Query Words",
+      "derivationTrace": "Requirement: when both query words are the same, the pair must be two different indices",
+      "inputExample": "[[\"a\", \"b\", \"a\", \"c\", \"a\"], \"a\", \"a\"]",
+      "description": "The word a occurs three times. A position is never paired with itself, so the smallest gap comes from two different occurrences.",
+      "testCriteria": "The solver returns 2, the smallest gap between two different a positions.",
+      "patterns": ["latest-position-pair"]
+    },
+    {
+      "id": "strat-adjacent-equal",
+      "title": "Two equal words side by side",
+      "origin": "strategy",
+      "approach": "latest-positions",
+      "tag": "Adjacent Occurrences",
+      "derivationTrace": "Strategy: the latest position of the query word must be compared with the current one as soon as it repeats",
+      "inputExample": "[[\"x\", \"x\", \"y\"], \"x\", \"x\"]",
+      "description": "The two occurrences are next to each other, so the gap is the smallest possible.",
+      "testCriteria": "The solver returns 1.",
+      "patterns": ["latest-position-pair"]
+    },
+    {
+      "id": "strat-single-occurrence",
+      "title": "A single occurrence has no pair",
+      "origin": "strategy",
+      "approach": "latest-positions",
+      "tag": "Single Occurrence",
+      "derivationTrace": "Strategy: when the query word appears once there is no second position to measure against",
+      "inputExample": "[[\"p\", \"q\", \"r\"], \"q\", \"q\"]",
+      "description": "The word q appears only once, so the pair search must report the no-pair result.",
+      "testCriteria": "The solver reports the no-pair result that algorithm.js defines, and does not pair the position with itself.",
+      "patterns": ["latest-position-pair"]
+    },
+    {
+      "id": "strat-distinct-words",
+      "title": "Distinct query words with repeats",
+      "origin": "strategy",
+      "approach": "latest-positions",
+      "tag": "Distinct Words",
+      "derivationTrace": "Strategy: with different query words the rule reduces to the gap between two roles",
+      "inputExample": "[[\"m\", \"u\", \"m\", \"v\"], \"m\", \"v\"]",
+      "description": "The word m appears twice before v. The closest m to v decides the answer.",
+      "testCriteria": "The solver returns 1.",
+      "patterns": ["latest-position-pair"]
+    },
+    {
+      "id": "strat-pairs-alt",
+      "title": "All pairs agree on equal query words",
+      "origin": "strategy",
+      "approach": "all-pairs",
+      "tag": "Equal Query Words",
+      "derivationTrace": "Strategy: the exhaustive comparison is the reference for equal query words",
+      "inputExample": "[[\"s\", \"t\", \"s\", \"t\"], \"s\", \"s\"]",
+      "description": "Two occurrences of s are separated by one word, so the reference answer is a gap of 2.",
+      "testCriteria": "The all-pairs approach returns the same gap as the single-pass approach.",
+      "patterns": ["all-pairs-compare"]
+    }
+  ]
+}

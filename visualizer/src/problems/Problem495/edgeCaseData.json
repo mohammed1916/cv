@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem495",
+  "number": "495",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Capped gap sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Gaps",
+    "Overlap",
+    "Single attack"
+  ],
+  "cases": [
+    {
+      "id": "req-single-attack",
+      "title": "One attack",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single attack",
+      "derivationTrace": "Requirement: a single attack poisons for the full duration",
+      "inputExample": "{\"timeSeries\":[3],\"duration\":4}",
+      "description": "With no next attack to cut it short, the last attack always adds the full duration.",
+      "testCriteria": "The total is four and the timeline shows one full span.",
+      "patterns": [
+        "gap-sum",
+        "last-span"
+      ]
+    },
+    {
+      "id": "req-spread-attacks",
+      "title": "Attacks spaced beyond the duration",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gaps",
+      "derivationTrace": "Requirement: a gap longer than the duration cannot add more than the duration",
+      "inputExample": "{\"timeSeries\":[1,10],\"duration\":3}",
+      "description": "The first attack is cut at the next attack only when the gap is shorter than the duration; here it is not.",
+      "testCriteria": "The total is six, which is the full duration from each attack.",
+      "patterns": [
+        "gap-sum",
+        "capped-gap"
+      ]
+    },
+    {
+      "id": "str-overlap-clipped",
+      "title": "Overlap is clipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: each attack adds the smaller of the gap and the duration, then the last attack adds the full duration",
+      "inputExample": "{\"timeSeries\":[1,2,4],\"duration\":2}",
+      "description": "The gap between the first two attacks is one, so the first attack adds only one; the second attack is cut at the third.",
+      "testCriteria": "The total is five, and the timeline shows the overlap removed from the first two spans.",
+      "patterns": [
+        "gap-sum",
+        "capped-gap",
+        "overlap-clip"
+      ]
+    }
+  ]
+}

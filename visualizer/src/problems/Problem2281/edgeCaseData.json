@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2281",
+  "number": "2281",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack with prefix sums of prefix sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single wizard",
+    "Equal values",
+    "Minimum decides",
+    "Alternating"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One wizard",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single wizard",
+      "derivationTrace": "Requirement: the array can have one element",
+      "inputExample": "{\"strength\":[5]}",
+      "description": "The only group is that wizard, with strength squared.",
+      "testCriteria": "The answer is strength times strength.",
+      "patterns": [
+        "monotonic-stack",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal strengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: several wizards can share one strength",
+      "inputExample": "{\"strength\":[2,2,2]}",
+      "description": "Ties must not be counted twice when deciding which element owns a group.",
+      "testCriteria": "Each group is counted once.",
+      "patterns": [
+        "monotonic-stack",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "strat-min-owner",
+      "title": "Each minimum owns its range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Minimum decides",
+      "derivationTrace": "Strategy: a monotonic stack finds where each value is the minimum",
+      "inputExample": "{\"strength\":[1,3,1,2]}",
+      "description": "Repeated minimums split the work, so the tie rule determines the ranges.",
+      "testCriteria": "The sum over groups is computed exactly under the modulus.",
+      "patterns": [
+        "monotonic-stack",
+        "prefix-sum-of-prefix"
+      ]
+    },
+    {
+      "id": "req-alternating",
+      "title": "Large values next to small ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Alternating",
+      "derivationTrace": "Requirement: values alternate between very different sizes",
+      "inputExample": "{\"strength\":[20,1,20,1,20]}",
+      "description": "Large groups can span the small values, so the bounds must reach across them.",
+      "testCriteria": "The modular sum matches the constant-time formula.",
+      "patterns": [
+        "monotonic-stack",
+        "prefix-sum-of-prefix"
+      ]
+    }
+  ]
+}

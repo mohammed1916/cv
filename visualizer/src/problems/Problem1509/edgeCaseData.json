@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1509",
+  "number": "1509",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and check four windows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small input",
+    "Boundary",
+    "Sorting",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-small",
+      "title": "Four or fewer values can all be made equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small input",
+      "derivationTrace": "Constraint: at most three changes; with four values one value can always remain",
+      "inputExample": "[7,-3,12,0]",
+      "description": "With four or fewer values, three changes can overwrite all but one value, so the range collapses to zero.",
+      "testCriteria": "The solver returns zero through its short-length branch and does not build windows.",
+      "patterns": [
+        "small-input-shortcut"
+      ]
+    },
+    {
+      "id": "req-extremes",
+      "title": "Changes can come from both ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Constraint: three changes may remove any mix of the smallest and largest values",
+      "inputExample": "[1,9,2,8,3,7,4]",
+      "description": "The kept values form one contiguous window of length n minus three in sorted order, so every split of removals must be considered.",
+      "testCriteria": "The answer equals the narrowest window of length n minus three in the sorted array.",
+      "patterns": [
+        "sorted-window",
+        "sorted-extremes"
+      ]
+    },
+    {
+      "id": "strategy-four-splits",
+      "title": "Each of the four splits is tested",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorting",
+      "derivationTrace": "Strategy: after sorting, take left removals from 0 to 3 and the rest from the right",
+      "inputExample": "[50,-50,0,20,-20,10]",
+      "description": "Sorting exposes the candidates for the ends. Only four window positions need checking.",
+      "testCriteria": "The solver compares all four candidate windows and keeps the smallest width.",
+      "patterns": [
+        "sorted-window",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Repeated values leave a width of zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: equal values have zero spread, so any window of them has width zero",
+      "inputExample": "[5,5,5,5,5,5]",
+      "description": "When every value is the same, every window has zero width and the answer is zero.",
+      "testCriteria": "The solver reports zero and the window comparisons never go below it.",
+      "patterns": [
+        "sorted-extremes"
+      ]
+    }
+  ]
+}

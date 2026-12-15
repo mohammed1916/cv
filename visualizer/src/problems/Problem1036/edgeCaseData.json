@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1036",
+  "number": "1036",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two capped searches",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Enclosure",
+    "Walls",
+    "Limit"
+  ],
+  "cases": [
+    {
+      "id": "req-walled-start",
+      "title": "Start boxed in by walls",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Enclosure",
+      "derivationTrace": "Requirement: two blocked neighbours can close off a corner",
+      "inputExample": "{\"blocked\":[[0,1],[1,0]],\"source\":[0,0],\"target\":[5,5]}",
+      "description": "The corner start has only two neighbours and both are blocked, so it is enclosed.",
+      "testCriteria": "The answer is false, because the start cannot leave its enclosed region.",
+      "patterns": [
+        "enclosure-check"
+      ]
+    },
+    {
+      "id": "req-same-cell",
+      "title": "Start equals target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Walls",
+      "derivationTrace": "Requirement: no movement is needed",
+      "inputExample": "{\"blocked\":[],\"source\":[3,3],\"target\":[3,3]}",
+      "description": "The start and target are the same cell, so the path has no steps.",
+      "testCriteria": "The answer is true without any search.",
+      "patterns": [
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-open-far",
+      "title": "Far target in open space",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit",
+      "derivationTrace": "Requirement: a large open region must escape the cap",
+      "inputExample": "{\"blocked\":[[5,5]],\"source\":[0,0],\"target\":[999999,999999]}",
+      "description": "With few walls, the search from the start grows past the cap, so the region cannot be enclosed.",
+      "testCriteria": "The answer is true; the capped search must not wrongly declare enclosure.",
+      "patterns": [
+        "capped-search"
+      ]
+    },
+    {
+      "id": "str-enclosed-goal",
+      "title": "Enclosed goal, open start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Enclosure",
+      "derivationTrace": "Strategy: a closed goal region rules out escape",
+      "inputExample": "{\"blocked\":[[4,5],[5,4],[6,5],[5,6]],\"source\":[0,0],\"target\":[5,5]}",
+      "description": "The start is in open space, but the target is walled in. The search from the target must prove the closed region and return a no.",
+      "testCriteria": "The answer is false when the goal region is closed, even if the start looks free.",
+      "patterns": [
+        "capped-search",
+        "enclosure-check"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1924",
+  "number": "1924",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Incremental circle with boundary rebuild",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Inside point",
+    "Collinear points",
+    "Duplicate points",
+    "Single point"
+  ],
+  "cases": [
+    {
+      "id": "req-single-point",
+      "title": "One point gives a circle of radius zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single point",
+      "derivationTrace": "Requirement: with one point the smallest enclosing circle has no size",
+      "inputExample": "[[5,5]]",
+      "description": "The circle must contain one point, so its radius can be zero.",
+      "testCriteria": "The visual should show a zero-radius circle centred on the point.",
+      "patterns": [
+        "incremental-circle",
+        "seed"
+      ]
+    },
+    {
+      "id": "req-collinear",
+      "title": "Points on a line are enclosed by their two extremes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Collinear points",
+      "derivationTrace": "Requirement: collinear points need a circle through the far ends, not a circle through three points",
+      "inputExample": "[[0,0],[1,1],[2,2]]",
+      "description": "The middle point lies on the diameter between the two ends, so it adds nothing.",
+      "testCriteria": "The circle should use the two far points as its diameter.",
+      "patterns": [
+        "incremental-circle",
+        "diameter"
+      ]
+    },
+    {
+      "id": "str-outside-rebuild",
+      "title": "A point outside the circle forces a rebuild",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Inside point",
+      "derivationTrace": "Strategy: the main approach rebuilds from the new point whenever it falls outside the circle",
+      "inputExample": "[[0,0],[4,0],[2,3]]",
+      "description": "The third point falls outside the diameter circle, so the solver must rebuild with the outside point on the boundary.",
+      "testCriteria": "The trace should show an outside check that triggers a rebuild, followed by points that now fall inside.",
+      "patterns": [
+        "incremental-circle",
+        "boundary-forced"
+      ]
+    },
+    {
+      "id": "req-duplicate-points",
+      "title": "Repeated points do not change the circle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate points",
+      "derivationTrace": "Requirement: the same point can appear more than once, and a copy is already inside",
+      "inputExample": "[[1,1],[1,1],[3,1]]",
+      "description": "The repeated point is on the boundary already, so the circle does not change.",
+      "testCriteria": "The duplicate should be treated as inside and should not trigger a rebuild.",
+      "patterns": [
+        "duplicate-points",
+        "inside-check"
+      ]
+    }
+  ]
+}

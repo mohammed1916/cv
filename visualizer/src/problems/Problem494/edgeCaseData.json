@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem494",
+  "number": "494",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sign backtracking",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Signs",
+    "Impossible targets",
+    "Zero values"
+  ],
+  "cases": [
+    {
+      "id": "req-parity-blocks",
+      "title": "Parity blocks the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible targets",
+      "derivationTrace": "Requirement: changing signs changes the total by even amounts only",
+      "inputExample": "{\"nums\":[2,4],\"target\":3}",
+      "description": "The total parity of the numbers cannot change by flipping signs, so an odd target is impossible.",
+      "testCriteria": "The count of ways is zero and no leaf reaches the target.",
+      "patterns": [
+        "sign-choice",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "req-zero-doubles",
+      "title": "Zeros double the ways",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero values",
+      "derivationTrace": "Requirement: a zero takes either sign with the same effect",
+      "inputExample": "{\"nums\":[0,0],\"target\":0}",
+      "description": "Each zero gives two sign choices without changing the sum, so the count multiplies.",
+      "testCriteria": "Four leaves reach zero, and the count shows the doubling from each zero.",
+      "patterns": [
+        "sign-choice",
+        "branch-count"
+      ]
+    },
+    {
+      "id": "str-count-leaves",
+      "title": "Count the leaves that hit the target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Signs",
+      "derivationTrace": "Strategy: each leaf of the sign tree is one assignment, and the count is the number of matching leaves",
+      "inputExample": "{\"nums\":[1,1,1,1,1],\"target\":3}",
+      "description": "The backtracking explores every sign pattern, so the count is the number of leaves whose sum equals the target.",
+      "testCriteria": "The count equals the number of sign patterns with four plus signs and one minus sign.",
+      "patterns": [
+        "sign-choice",
+        "branch-count"
+      ]
+    },
+    {
+      "id": "req-target-too-large",
+      "title": "Target beyond the total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible targets",
+      "derivationTrace": "Requirement: the largest reachable sum is the total of the absolute values",
+      "inputExample": "{\"nums\":[1],\"target\":5}",
+      "description": "No sign choice can reach a value above the total, so the search should prune.",
+      "testCriteria": "The count is zero and the trace shows no leaf that reaches five.",
+      "patterns": [
+        "sign-choice",
+        "bound-prune"
+      ]
+    },
+    {
+      "id": "req-negative-target",
+      "title": "Negative target with mixed signs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Signs",
+      "derivationTrace": "Requirement: the target can be negative, and the same sign rule applies",
+      "inputExample": "{\"nums\":[1,2],\"target\":-3}",
+      "description": "Only the assignment with both signs negative reaches minus three.",
+      "testCriteria": "The count is one and the matching leaf has both numbers negative.",
+      "patterns": [
+        "sign-choice"
+      ]
+    }
+  ]
+}

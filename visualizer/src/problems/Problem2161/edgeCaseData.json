@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2161",
+  "number": "2161",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Three ordered lanes concatenated",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal to pivot",
+    "Stable order",
+    "Negatives"
+  ],
+  "cases": [
+    {
+      "id": "req-all-equal",
+      "title": "Every value equals the pivot",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal to pivot",
+      "derivationTrace": "Requirement: all values match the pivot, so only the middle lane is filled and the order is unchanged",
+      "inputExample": "{\"nums\":[4,4,4],\"pivot\":4}",
+      "description": "The smaller and larger lanes stay empty. The output must match the input exactly.",
+      "testCriteria": "With every value equal to the pivot, the output order must match the input order.",
+      "patterns": [
+        "stable-partition",
+        "three-lanes"
+      ]
+    },
+    {
+      "id": "main-stable",
+      "title": "Stable order within each lane",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stable order",
+      "derivationTrace": "Strategy: values are appended to their lane in the order they appear, so the output keeps relative order",
+      "inputExample": "{\"nums\":[9,1,9,0,9,2],\"pivot\":9}",
+      "description": "Several values equal to the pivot and below it. Their relative positions must not be reshuffled.",
+      "testCriteria": "Values below the pivot must keep their relative order, and so must the values equal to the pivot.",
+      "patterns": [
+        "stable-partition",
+        "three-lanes"
+      ]
+    },
+    {
+      "id": "main-negative",
+      "title": "Negative pivot and values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Strategy: comparisons are numeric, so negative numbers fall into the smaller lane correctly",
+      "inputExample": "{\"nums\":[-5,3,-1,0,-7],\"pivot\":-1}",
+      "description": "Mixed signs check that the comparison is by value and not by absolute value.",
+      "testCriteria": "Negative values must be compared by value, so the smaller lane holds the values below the pivot.",
+      "patterns": [
+        "stable-partition",
+        "three-lanes"
+      ]
+    }
+  ]
+}

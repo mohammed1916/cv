@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem618",
+  "number": "618",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-continent rank alignment",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pivot",
+    "Alphabetical order",
+    "Uneven columns",
+    "Empty input"
+  ],
+  "cases": [
+    {
+      "id": "req-single-continent",
+      "title": "Only one column has names",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uneven columns",
+      "derivationTrace": "Requirement: columns with no names must stay empty, not shift the others",
+      "inputExample": "{\"student\":[{\"name\":\"Zed\",\"continent\":\"Asia\"},{\"name\":\"Amy\",\"continent\":\"Asia\"}]}",
+      "description": "All students are in one continent, so the other columns have no rank positions.",
+      "testCriteria": "Only the Asia column is filled, and its names appear in alphabetical order; other columns are empty at every row.",
+      "patterns": [
+        "uneven-columns"
+      ]
+    },
+    {
+      "id": "strat-rank-alignment",
+      "title": "Rank alignment per continent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alphabetical order",
+      "derivationTrace": "Each continent is sorted on its own and aligned by rank",
+      "inputExample": "{\"student\":[{\"name\":\"Mia\",\"continent\":\"Europe\"},{\"name\":\"Liam\",\"continent\":\"Europe\"},{\"name\":\"Noah\",\"continent\":\"America\"},{\"name\":\"Ava\",\"continent\":\"Asia\"},{\"name\":\"Bob\",\"continent\":\"America\"}]}",
+      "description": "Sorting is independent within each continent, so the first row holds each column first name.",
+      "testCriteria": "Names sort alphabetically within each column; a shorter column leaves a null at a rank rather than shifting another column.",
+      "patterns": [
+        "rank-alignment",
+        "independent-sort"
+      ]
+    },
+    {
+      "id": "req-empty-table",
+      "title": "No students",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty input",
+      "derivationTrace": "Requirement: an empty input must not invent a row",
+      "inputExample": "{\"student\":[]}",
+      "description": "The table has no rows at all.",
+      "testCriteria": "The report has no name rows and no placeholder name appears.",
+      "patterns": [
+        "empty-input"
+      ]
+    }
+  ]
+}

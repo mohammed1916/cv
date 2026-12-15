@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4033",
+  "number": "4033",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Parity tally per query range",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short",
+    "Parity",
+    "Distinct",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-short-equal",
+      "title": "Shortest range with a repeated pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short",
+      "derivationTrace": "Requirement: each query has l < r, so the shortest range has two values",
+      "inputExample": "{\"nums\":[7,7,3,3],\"k\":2,\"queries\":[[0,1],[0,3]]}",
+      "description": "A two-element range of equal values has one distinct value, which cannot match k equal to two.",
+      "testCriteria": "Shows the short range rejected and the longer range evaluated.",
+      "patterns": [
+        "range-tally",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "req-odd-counts",
+      "title": "Every count must be even",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: each value in a valid range appears an even number of times",
+      "inputExample": "{\"nums\":[4,4,4,9,9,9],\"k\":2,\"queries\":[[0,5],[1,4]]}",
+      "description": "Two distinct values appear three times each, so the counts are odd despite having the right number of distinct values.",
+      "testCriteria": "Parity check fails for odd counts even when k is met.",
+      "patterns": [
+        "range-tally",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "req-end-queries",
+      "title": "Ranges touching both ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: queries may start at index 0 or end at the last index",
+      "inputExample": "{\"nums\":[1,2,1,2],\"k\":2,\"queries\":[[0,3],[1,2]]}",
+      "description": "The full array and an inner window test whether the code handles both edge indices.",
+      "testCriteria": "Both queries are evaluated with correct boundaries.",
+      "patterns": [
+        "range-tally",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-parity-flip",
+      "title": "Parity flips as the range grows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct",
+      "derivationTrace": "Strategy: track each value count while extending the range so parity changes are visible",
+      "inputExample": "{\"nums\":[5,6,5,6,7,7],\"k\":3,\"queries\":[[0,5],[2,3]]}",
+      "description": "Each new element flips one parity bit and may add a distinct value; the tally must track both.",
+      "testCriteria": "Visual tally updates parity and distinct count as the range grows.",
+      "patterns": [
+        "prefix-parity",
+        "range-query"
+      ]
+    }
+  ]
+}

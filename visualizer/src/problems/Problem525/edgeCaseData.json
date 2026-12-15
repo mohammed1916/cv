@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem525",
+  "number": "525",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Balance prefix with earliest index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "All ones",
+    "Whole array",
+    "Repeated balance"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the array may have length 1, and one value cannot be balanced",
+      "inputExample": "[1]",
+      "description": "A single value gives balance 1 or -1, so no balanced window exists.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "balance-walk"
+      ]
+    },
+    {
+      "id": "strat-all-ones",
+      "title": "Only ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All ones",
+      "derivationTrace": "Strategy: the balance keeps rising, so no balance repeats and the answer is zero",
+      "inputExample": "[1,1,1,1]",
+      "description": "Every prefix balance is different, so the earliest-index map never matches.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "balance-walk",
+        "no-repeat"
+      ]
+    },
+    {
+      "id": "strat-whole-array",
+      "title": "Balanced from the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Whole array",
+      "derivationTrace": "Strategy: balance 0 is stored at index -1, so a window from index 0 can be found",
+      "inputExample": "[0,1]",
+      "description": "After both values the balance returns to 0, which matches the stored start.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "balance-walk",
+        "virtual-start-index"
+      ]
+    },
+    {
+      "id": "strat-repeat-far",
+      "title": "Repeated balance far apart",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated balance",
+      "derivationTrace": "Strategy: the earliest index for a balance gives the longest window",
+      "inputExample": "[0,0,1,0,1,1]",
+      "description": "The balance repeats at distant indices, so the first stored index must be kept.",
+      "testCriteria": "The solver returns the length of the longest balanced window from its own map.",
+      "patterns": [
+        "balance-walk",
+        "first-index-kept"
+      ]
+    }
+  ]
+}

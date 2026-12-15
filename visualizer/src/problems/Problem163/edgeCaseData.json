@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem163",
+  "number": "163",
+  "approaches": [
+    { "id": "main", "name": "Single pass with a running prev", "isMain": true }
+  ],
+  "tags": ["Empty", "Bounds", "Outside", "Tail"],
+  "cases": [
+    {
+      "id": "req-empty-list",
+      "title": "No numbers means the whole range is missing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the list may be empty, so the entire range becomes one missing range",
+      "inputExample": "{\"nums\":[],\"lower\":1,\"upper\":3}",
+      "description": "With no numbers, the running prev starts at lower minus one and the tail check covers everything.",
+      "testCriteria": "The answer is one range from 1 to 3.",
+      "patterns": ["gap-scan"]
+    },
+    {
+      "id": "req-touching-bounds",
+      "title": "Numbers sit exactly on both bounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: lower and upper are inclusive, so a gap is only what lies strictly between the present numbers",
+      "inputExample": "{\"nums\":[1,3],\"lower\":1,\"upper\":3}",
+      "description": "The only missing value is two, which sits between the two present bounds.",
+      "testCriteria": "The answer is one range covering just 2.",
+      "patterns": ["gap-scan"]
+    },
+    {
+      "id": "req-values-outside",
+      "title": "Values outside the range are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Outside",
+      "derivationTrace": "Requirement: only the range from lower to upper is reported, so numbers below lower must not create a gap",
+      "inputExample": "{\"nums\":[-5,8],\"lower\":0,\"upper\":6}",
+      "description": "The value minus five is below the range and eight is above it, so the whole range from 0 to 6 is missing.",
+      "testCriteria": "The answer is one range from 0 to 6.",
+      "patterns": ["gap-scan", "clip-to-range"]
+    },
+    {
+      "id": "str-missing-tail",
+      "title": "The final gap runs up to upper",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tail",
+      "derivationTrace": "Strategy: after the loop, prev must be compared with upper so that the tail is reported",
+      "inputExample": "{\"nums\":[2,4,5,9],\"lower\":0,\"upper\":12}",
+      "description": "Gaps appear before two, between the later values, and after nine up to twelve; the last one only the tail check finds.",
+      "testCriteria": "The answer includes the trailing range from 10 to 12.",
+      "patterns": ["gap-scan", "tail-check"]
+    }
+  ]
+}

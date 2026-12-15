@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2408",
+  "number": "2408",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate table with tombstone deletes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Deleted Row",
+    "Id Gap",
+    "Empty Cell",
+    "Unknown Id"
+  ],
+  "cases": [
+    {
+      "id": "req-deleted",
+      "title": "Select after a delete",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Deleted Row",
+      "derivationTrace": "Requirement: a deleted row must not return its old cells",
+      "inputExample": "{\"columns\":2,\"ops\":[[\"insert\",[\"a\",\"b\"]],[\"select\",1,2],[\"delete\",1],[\"select\",1,1]]}",
+      "description": "The row is gone after the delete, so the later select returns nothing.",
+      "testCriteria": "The last select yields an empty string.",
+      "patterns": [
+        "row-table-simulation",
+        "tombstone-delete"
+      ]
+    },
+    {
+      "id": "str-gap",
+      "title": "Ids are not reused",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Id Gap",
+      "derivationTrace": "Strategy: the id counter only increases, so a row inserted after a delete gets a new id",
+      "inputExample": "{\"columns\":1,\"ops\":[[\"insert\",[\"x\"]],[\"delete\",1],[\"insert\",[\"y\"]],[\"select\",2,1]]}",
+      "description": "The second insert receives id two, not the freed id one.",
+      "testCriteria": "Select on the new id returns its cell.",
+      "patterns": [
+        "auto-id-counter",
+        "tombstone-delete"
+      ]
+    },
+    {
+      "id": "str-empty",
+      "title": "An empty string is a real cell value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty Cell",
+      "derivationTrace": "Strategy: a stored empty string and a missing row both look blank, so they must be distinguished in the trace",
+      "inputExample": "{\"columns\":2,\"ops\":[[\"insert\",[\"\",\"\"]],[\"select\",1,1],[\"select\",2,1]]}",
+      "description": "The first row exists with empty cells, and the second id was never assigned.",
+      "testCriteria": "The solver returns an empty string in both cases, but the trace shows which one happened.",
+      "patterns": [
+        "row-table-simulation",
+        "auto-id-counter"
+      ]
+    },
+    {
+      "id": "str-unknown",
+      "title": "Select on an id never inserted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unknown Id",
+      "derivationTrace": "Strategy: a lookup on an id that was never issued returns the default empty value",
+      "inputExample": "{\"columns\":1,\"ops\":[[\"select\",7,1]]}",
+      "description": "No row has id seven, so the select has nothing to read.",
+      "testCriteria": "The output is an empty string.",
+      "patterns": [
+        "row-table-simulation",
+        "default-value"
+      ]
+    }
+  ]
+}

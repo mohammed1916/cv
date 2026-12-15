@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2964",
+  "number": "2964",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Residue table by subsequence size",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum length",
+    "All zeros",
+    "Size-indexed residues",
+    "d equals one",
+    "Largest values"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "Exactly three numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: the array has at least three values, which allows a single triple",
+      "inputExample": "{\"nums\":[0,0,0],\"d\":1}",
+      "description": "The only triple is the whole array, so the table is checked at its smallest size.",
+      "testCriteria": "The solver must count the single triple.",
+      "patterns": [
+        "residue-table",
+        "index-triple"
+      ]
+    },
+    {
+      "id": "req-all-zeros",
+      "title": "Every value is zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All zeros",
+      "derivationTrace": "Requirement: zero is divisible by any d, so every triple counts",
+      "inputExample": "{\"nums\":[0,0,0,0],\"d\":2}",
+      "description": "Every triple sum is zero, so the table must contain all of them.",
+      "testCriteria": "The solver must count all combinations of four zeros taken three at a time.",
+      "patterns": [
+        "residue-table"
+      ]
+    },
+    {
+      "id": "str-size-table",
+      "title": "Residues grow with subsequence size",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Size-indexed residues",
+      "derivationTrace": "Strategy: the table keeps counts for each subsequence size and each remainder, updated one value at a time",
+      "inputExample": "{\"nums\":[1,2,3,4,5],\"d\":3}",
+      "description": "Different sizes produce different remainders, so the table must keep size as well as remainder.",
+      "testCriteria": "The solver must update each size without reusing a value twice.",
+      "patterns": [
+        "residue-table",
+        "dp-by-size"
+      ]
+    },
+    {
+      "id": "req-d-one",
+      "title": "Divisor of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "d equals one",
+      "derivationTrace": "Requirement: every sum is divisible by one, so every triple counts",
+      "inputExample": "{\"nums\":[4,7,9],\"d\":1}",
+      "description": "With d = 1 the answer is every triple.",
+      "testCriteria": "The solver must count the one triple.",
+      "patterns": [
+        "residue-table"
+      ]
+    },
+    {
+      "id": "req-largest-values",
+      "title": "Ten values at the upper range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest values",
+      "derivationTrace": "Requirement: the array has up to ten values, each up to twenty",
+      "inputExample": "{\"nums\":[20,20,20,20,20,20,20,20,20,20],\"d\":10}",
+      "description": "Every sum is sixty, which is divisible by ten, so the boundary is checked.",
+      "testCriteria": "The solver must count all triples without overflow.",
+      "patterns": [
+        "residue-table",
+        "bounded-input"
+      ]
+    }
+  ]
+}

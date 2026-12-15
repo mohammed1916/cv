@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3199",
+  "number": "3199",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate every triple and test the XOR bit count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Values",
+    "Single Choice",
+    "Parity Mix"
+  ],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "All zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Values",
+      "derivationTrace": "Requirement: zero has no set bits, so the XOR of zeros is always even",
+      "inputExample": "{\"a\":[0],\"b\":[0],\"c\":[0]}",
+      "description": "The only triple XORs to zero, which has an even bit count.",
+      "testCriteria": "The solver must count the single triple.",
+      "patterns": [
+        "triple-enumeration",
+        "bit-parity"
+      ]
+    },
+    {
+      "id": "strat-enumerate",
+      "title": "Several choices per array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity Mix",
+      "derivationTrace": "Strategy: try every combination of one value from each array and test the parity of its set bits",
+      "inputExample": "{\"a\":[1,2],\"b\":[3,4],\"c\":[5]}",
+      "description": "Small arrays with mixed bit patterns check that the parity test is applied to the XOR, not to each value.",
+      "testCriteria": "The solver must count only the triples whose XOR has an even number of set bits.",
+      "patterns": [
+        "triple-enumeration",
+        "bit-parity"
+      ]
+    },
+    {
+      "id": "req-single-each",
+      "title": "One value in each array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Choice",
+      "derivationTrace": "Requirement: the smallest arrays have one entry each, so exactly one triple exists",
+      "inputExample": "{\"a\":[255],\"b\":[1],\"c\":[2]}",
+      "description": "A large value next to small ones tests the bit counting at the top of the allowed range.",
+      "testCriteria": "The solver must test the single triple correctly.",
+      "patterns": [
+        "triple-enumeration",
+        "boundary-index"
+      ]
+    }
+  ]
+}

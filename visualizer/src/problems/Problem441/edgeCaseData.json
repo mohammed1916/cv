@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem441",
+  "number": "441",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subtract row by row",
+      "isMain": true
+    },
+    {
+      "id": "closed-form",
+      "name": "Closed form with binary search",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Short",
+    "Exact",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero coins",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the count may start at zero, a boundary the solver still accepts",
+      "inputExample": "0",
+      "description": "No coins means no complete row.",
+      "testCriteria": "The result is zero.",
+      "patterns": [
+        "row-subtract-loop"
+      ]
+    },
+    {
+      "id": "req-short",
+      "title": "Leftover coins do not finish a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short",
+      "derivationTrace": "Requirement: an incomplete row does not count",
+      "inputExample": "2",
+      "description": "One coin makes row one, but the second coin cannot make row two.",
+      "testCriteria": "The result is one.",
+      "patterns": [
+        "row-subtract-loop"
+      ]
+    },
+    {
+      "id": "req-exact",
+      "title": "Exact triangular total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact",
+      "derivationTrace": "Requirement: a total that is exactly the sum of the first rows must count those rows",
+      "inputExample": "10",
+      "description": "Rows one through four use exactly ten coins.",
+      "testCriteria": "The result is four.",
+      "patterns": [
+        "row-subtract-loop"
+      ]
+    },
+    {
+      "id": "str-large-n",
+      "title": "Largest allowed n",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large",
+      "derivationTrace": "Strategy: the loop must not overflow when n is near the 32-bit limit",
+      "inputExample": "2147483647",
+      "description": "Summing rows at this size is the boundary where a naive total could go wrong.",
+      "testCriteria": "The result stays a whole number of rows with no overflow.",
+      "patterns": [
+        "row-subtract-loop",
+        "large-input"
+      ]
+    },
+    {
+      "id": "alt-closed-form-large",
+      "title": "Closed form at the largest n",
+      "origin": "strategy",
+      "approach": "closed-form",
+      "tag": "Large",
+      "derivationTrace": "Alternative strategy: the square root estimate must be corrected near the limit",
+      "inputExample": "2147483647",
+      "description": "A floating-point square root can be one row off for large n, so the estimate needs checking.",
+      "testCriteria": "The result matches the subtract-row answer for the same n.",
+      "patterns": [
+        "closed-form-root",
+        "large-input"
+      ]
+    }
+  ]
+}

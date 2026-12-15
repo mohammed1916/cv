@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1568",
+  "number": "1568",
+  "approaches": [
+    { "id": "main", "name": "Articulation cells from a DFS low-link", "isMain": true }
+  ],
+  "tags": ["Already disconnected", "Single cell", "Bridge chain", "Two day bound"],
+  "cases": [
+    {
+      "id": "req-no-land",
+      "title": "A grid with no land is already disconnected",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already disconnected",
+      "derivationTrace": "Requirement: the grid can hold water only, and then there is no island to split",
+      "inputExample": "[[0,0],[0,0]]",
+      "description": "With no land the island count is zero, which the solver treats as the disconnected case.",
+      "testCriteria": "The answer is 0 and the count frame reports zero islands.",
+      "patterns": ["island-count", "flood-fill"]
+    },
+    {
+      "id": "strat-single-cell",
+      "title": "A single land cell is a special island",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single cell",
+      "derivationTrace": "The island count is one, but the land holds only one cell, which the solver's one-land-cell rule answers directly",
+      "inputExample": "[[1]]",
+      "description": "One land cell forms one island with no cut to find. The answer is 1, because removing that single cell leaves the grid empty, and the solver's one-cell rule returns 1 rather than running the cut search.",
+      "testCriteria": "The done frame is the one-land-cell branch, the cut count is zero, and the answer is 1.",
+      "patterns": ["articulation-points", "island-count"]
+    },
+    {
+      "id": "strat-bridge-chain",
+      "title": "A straight chain has a cut in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bridge chain",
+      "derivationTrace": "Removing an interior cell of a path splits it, and the low-link test marks that cell as an articulation point",
+      "inputExample": "[[1,1,1]]",
+      "description": "The middle land cell is the only cut. Removing it leaves two islands, so one day is enough.",
+      "testCriteria": "The cut frame marks the middle cell and the answer is 1.",
+      "patterns": ["articulation-points", "dfs-low-link"]
+    },
+    {
+      "id": "strat-two-day",
+      "title": "A solid block needs two days",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two day bound",
+      "derivationTrace": "A two by two block has no articulation cell, so the answer falls back to the two-day bound",
+      "inputExample": "[[1,1],[1,1]]",
+      "description": "Removing any single cell leaves an L shape that stays connected, so the solver's fallback answer of two applies.",
+      "testCriteria": "No cut frame is marked and the final answer is 2.",
+      "patterns": ["articulation-points", "two-day-bound"]
+    }
+  ]
+}

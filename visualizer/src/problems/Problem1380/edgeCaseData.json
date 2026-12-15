@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1380",
+  "number": "1380",
+  "approaches": [
+    { "id": "row-min-col-max", "name": "Row minima and column maxima", "isMain": true }
+  ],
+  "tags": ["Single Cell", "No Match", "Single Row", "Saddle Point"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one-cell matrix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: with one cell, that value is the minimum of its row and the maximum of its column at the same time",
+      "inputExample": "{\"matrix\":[[7]]}",
+      "description": "The row scan and the column scan both cover the same single entry. The value must be reported once.",
+      "testCriteria": "The answer is the only value in the matrix.",
+      "patterns": ["row-min", "column-max"]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No value meets both conditions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Match",
+      "derivationTrace": "Requirement: a row minimum is not always a column maximum, so the answer can be empty",
+      "inputExample": "{\"matrix\":[[1,10],[9,2]]}",
+      "description": "Each row minimum sits in a column that also contains a larger value. The result must be an empty list rather than a fallback value.",
+      "testCriteria": "The answer is an empty list.",
+      "patterns": ["row-min", "column-max"]
+    },
+    {
+      "id": "req-single-row",
+      "title": "One row, so every column holds one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: with one row, each column's maximum is its only entry, so the row minimum always qualifies",
+      "inputExample": "{\"matrix\":[[4,2,8]]}",
+      "description": "The minimum of the single row is the only value that can pass the column test, and the column test is trivially satisfied.",
+      "testCriteria": "The answer contains exactly the row minimum.",
+      "patterns": ["row-min", "column-max"]
+    },
+    {
+      "id": "str-saddle",
+      "title": "A saddle point in a three by three grid",
+      "origin": "strategy",
+      "approach": "row-min-col-max",
+      "tag": "Saddle Point",
+      "derivationTrace": "Strategy: the row scan picks a column for each row, and the column scan then checks that column's maximum, so the first row's minimum fails and a later row's minimum passes",
+      "inputExample": "{\"matrix\":[[3,7,8],[9,11,13],[15,16,17]]}",
+      "description": "Only one row minimum is also the maximum of its column. Checking rows without checking the matching column would return the wrong entries.",
+      "testCriteria": "The answer contains only the value that is smallest in its row and largest in its column.",
+      "patterns": ["row-min", "column-max", "saddle-point"]
+    }
+  ]
+}

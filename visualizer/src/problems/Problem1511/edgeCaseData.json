@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1511",
+  "number": "1511",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group, sum and filter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Both months",
+    "Threshold",
+    "Empty month",
+    "Date filter"
+  ],
+  "cases": [
+    {
+      "id": "req-one-month",
+      "title": "A strong month is not enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Both months",
+      "derivationTrace": "Requirement: the customer must reach the threshold in both June and July 2020",
+      "inputExample": "{\"Customers\":[{\"customer_id\":11,\"name\":\"Rae\"},{\"customer_id\":12,\"name\":\"Sol\"}],\"Product\":[{\"product_id\":7,\"price\":40}],\"Orders\":[{\"customer_id\":11,\"product_id\":7,\"order_date\":\"2020-06-05\",\"quantity\":3},{\"customer_id\":11,\"product_id\":7,\"order_date\":\"2020-07-19\",\"quantity\":2},{\"customer_id\":12,\"product_id\":7,\"order_date\":\"2020-06-20\",\"quantity\":4}]}",
+      "description": "One customer clears the threshold in June but falls short in July, so the filter must reject them.",
+      "testCriteria": "The result excludes any customer whose July sum is below the threshold.",
+      "patterns": [
+        "both-months-filter",
+        "group-aggregate"
+      ]
+    },
+    {
+      "id": "req-exact-threshold",
+      "title": "Exactly the threshold qualifies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: the wording is at least, so a monthly total equal to the threshold passes",
+      "inputExample": "{\"Customers\":[{\"customer_id\":21,\"name\":\"Kit\"}],\"Product\":[{\"product_id\":8,\"price\":50},{\"product_id\":9,\"price\":25}],\"Orders\":[{\"customer_id\":21,\"product_id\":8,\"order_date\":\"2020-06-01\",\"quantity\":2},{\"customer_id\":21,\"product_id\":9,\"order_date\":\"2020-07-02\",\"quantity\":4}]}",
+      "description": "Both months land exactly on the threshold, which is the boundary of the comparison.",
+      "testCriteria": "The solver keeps the customer, so the comparison is inclusive.",
+      "patterns": [
+        "threshold-boundary"
+      ]
+    },
+    {
+      "id": "strategy-empty-month",
+      "title": "A missing month counts as zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty month",
+      "derivationTrace": "Strategy: monthly sums come from grouping, so a month with no orders has no row and must read as zero",
+      "inputExample": "{\"Customers\":[{\"customer_id\":31,\"name\":\"Ada\"}],\"Product\":[{\"product_id\":4,\"price\":100}],\"Orders\":[{\"customer_id\":31,\"product_id\":4,\"order_date\":\"2020-06-15\",\"quantity\":2}]}",
+      "description": "Only June has orders. The July total is absent rather than zero, and the customer must still be rejected.",
+      "testCriteria": "The solver excludes the customer and does not treat the missing July row as a crash.",
+      "patterns": [
+        "group-aggregate",
+        "null-as-zero"
+      ]
+    },
+    {
+      "id": "req-other-dates",
+      "title": "Orders outside the two months are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Date filter",
+      "derivationTrace": "Requirement: only orders dated 2020-06 or 2020-07 are summed",
+      "inputExample": "{\"Customers\":[{\"customer_id\":41,\"name\":\"Lu\"}],\"Product\":[{\"product_id\":5,\"price\":60}],\"Orders\":[{\"customer_id\":41,\"product_id\":5,\"order_date\":\"2019-06-10\",\"quantity\":5},{\"customer_id\":41,\"product_id\":5,\"order_date\":\"2020-08-01\",\"quantity\":5},{\"customer_id\":41,\"product_id\":5,\"order_date\":\"2020-06-03\",\"quantity\":2},{\"customer_id\":41,\"product_id\":5,\"order_date\":\"2020-07-03\",\"quantity\":2}]}",
+      "description": "Some orders fall in the wrong year or month, and they must not add to either total.",
+      "testCriteria": "The result depends only on the June and July 2020 orders.",
+      "patterns": [
+        "date-filter"
+      ]
+    }
+  ]
+}

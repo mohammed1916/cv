@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2888",
+  "number": "2888",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack frames vertically",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty frame",
+    "Both empty",
+    "Duplicates kept",
+    "Row order"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-first",
+      "title": "The first frame has no rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty frame",
+      "derivationTrace": "Requirement: an empty first frame contributes nothing, and the second frame still appears",
+      "inputExample": "{\"df1\":[],\"df2\":[{\"student_id\":4,\"name\":\"Sia\",\"age\":13}]}",
+      "description": "Only the second frame has rows.",
+      "testCriteria": "The output must equal the second frame.",
+      "patterns": [
+        "vertical-concat",
+        "empty-frame"
+      ]
+    },
+    {
+      "id": "req-both-empty",
+      "title": "Both frames have no rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Both empty",
+      "derivationTrace": "Requirement: both empty gives an empty output with the same columns",
+      "inputExample": "{\"df1\":[],\"df2\":[]}",
+      "description": "Nothing to stack.",
+      "testCriteria": "The output must be empty.",
+      "patterns": [
+        "vertical-concat",
+        "empty-table"
+      ]
+    },
+    {
+      "id": "strat-duplicates-kept",
+      "title": "The same row in both frames appears twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates kept",
+      "derivationTrace": "Strategy: concatenation does not remove duplicates",
+      "inputExample": "{\"df1\":[{\"student_id\":1,\"name\":\"Ravi\",\"age\":12}],\"df2\":[{\"student_id\":1,\"name\":\"Ravi\",\"age\":12}]}",
+      "description": "The same record in each frame produces two output rows.",
+      "testCriteria": "The output must have two identical rows.",
+      "patterns": [
+        "vertical-concat",
+        "duplicates"
+      ]
+    },
+    {
+      "id": "strat-row-order",
+      "title": "Frame order sets the output order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Row order",
+      "derivationTrace": "Strategy: every row of the first frame is placed before every row of the second",
+      "inputExample": "{\"df1\":[{\"student_id\":9,\"name\":\"Ola\",\"age\":20},{\"student_id\":2,\"name\":\"Mo\",\"age\":18}],\"df2\":[{\"student_id\":5,\"name\":\"Ty\",\"age\":22}]}",
+      "description": "The order of the input frames determines the order of the stacked rows.",
+      "testCriteria": "The output must list both df1 rows, then the df2 row.",
+      "patterns": [
+        "vertical-concat",
+        "order-preserved"
+      ]
+    }
+  ]
+}

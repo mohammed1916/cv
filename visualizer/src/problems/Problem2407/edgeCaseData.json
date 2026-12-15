@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2407",
+  "number": "2407",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Segment tree over values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Gap Equals K",
+    "Gap Too Big",
+    "Repeated Values"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a single element is a valid subsequence of length one",
+      "inputExample": "{\"nums\":[5],\"k\":1}",
+      "description": "The only choice is one element.",
+      "testCriteria": "The answer is one.",
+      "patterns": [
+        "segment-tree-max",
+        "value-indexed-dp"
+      ]
+    },
+    {
+      "id": "str-gap",
+      "title": "Gap equals k exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap Equals K",
+      "derivationTrace": "Strategy: the allowed jump is inclusive, so a difference of k must be counted",
+      "inputExample": "{\"nums\":[1,3,5,7],\"k\":2}",
+      "description": "Each step is exactly two, which the rule allows.",
+      "testCriteria": "The segment tree query includes the boundary value.",
+      "patterns": [
+        "segment-tree-max",
+        "range-max-query"
+      ]
+    },
+    {
+      "id": "str-big",
+      "title": "Jump too large to join",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap Too Big",
+      "derivationTrace": "Strategy: when every jump exceeds k, each element stands alone",
+      "inputExample": "{\"nums\":[1,8],\"k\":3}",
+      "description": "The second value is too far from the first, so the chain breaks.",
+      "testCriteria": "Chains do not extend past the allowed gap.",
+      "patterns": [
+        "segment-tree-max",
+        "range-max-query"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "Repeated values do not extend a chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Values",
+      "derivationTrace": "Strategy: the subsequence must be strictly increasing, so equal values must not join",
+      "inputExample": "{\"nums\":[4,2,4,1,3],\"k\":2}",
+      "description": "The repeated four cannot extend a previous four.",
+      "testCriteria": "Equal values do not count as an increase.",
+      "patterns": [
+        "segment-tree-max",
+        "value-indexed-dp"
+      ]
+    }
+  ]
+}

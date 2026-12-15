@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem732",
+  "number": "732",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Difference map sweep",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Peak holds",
+    "Duplicate start",
+    "Touching ends",
+    "Large coordinates"
+  ],
+  "cases": [
+    {
+      "id": "req-peak-holds",
+      "title": "The peak is kept after the overlap ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Peak holds",
+      "derivationTrace": "Requirement: the answer after each booking is the maximum so far, not the current count",
+      "inputExample": "[[2,6],[4,8],[1,3],[7,9]]",
+      "description": "Original case: a later booking overlaps only part of the earlier peak, so the maximum must not drop.",
+      "testCriteria": "The reported value after each step must never decrease.",
+      "patterns": [
+        "difference-sweep",
+        "running-maximum"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Identical starts add up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate start",
+      "derivationTrace": "Strategy: the +1 markers at the same start are summed before the running total is read",
+      "inputExample": "[[5,9],[5,9],[5,9]]",
+      "description": "Original case: three identical bookings give markers that accumulate at one point.",
+      "testCriteria": "The reported peaks must rise one at a time to the number of identical bookings.",
+      "patterns": [
+        "difference-sweep",
+        "marker-sum"
+      ]
+    },
+    {
+      "id": "req-touch",
+      "title": "Touching bookings never stack",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching ends",
+      "derivationTrace": "Requirement: an end marker and a start marker at the same point cancel",
+      "inputExample": "[[0,5],[5,10],[10,15]]",
+      "description": "Original case: each booking starts where the previous one ends.",
+      "testCriteria": "The peak must stay at 1 for every step.",
+      "patterns": [
+        "difference-sweep",
+        "touching-ends"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Large coordinates",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large coordinates",
+      "derivationTrace": "Requirement: coordinates go up to 1e9, so the sweep must use sorted points, not an array index per time unit",
+      "inputExample": "[[999999990,1000000000],[0,1000000000]]",
+      "description": "Original case: the second booking covers the first entirely at a very large coordinate.",
+      "testCriteria": "The trace must handle the big endpoints and report a peak of 2 at the end.",
+      "patterns": [
+        "difference-sweep",
+        "coordinate-compression"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3488",
+  "number": "3488",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Nearest equal neighbours on the circle",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unique value",
+    "Wrap-around",
+    "Repeated query",
+    "Adjacent"
+  ],
+  "cases": [
+    {
+      "id": "req-unique",
+      "title": "No other equal value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unique value",
+      "derivationTrace": "Requirement: when a value appears once, the answer is the sentinel",
+      "inputExample": "{\"nums\":[4,5,6],\"queries\":[0,2]}",
+      "description": "Both queried values are unique.",
+      "testCriteria": "Both answers must be the sentinel for a unique value.",
+      "patterns": [
+        "position-map",
+        "sentinel"
+      ]
+    },
+    {
+      "id": "str-wrap",
+      "title": "Closest match is across the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap-around",
+      "derivationTrace": "Strategy: the distance is circular, so the neighbour at the other end can be closer",
+      "inputExample": "{\"nums\":[7,1,1,7],\"queries\":[0,3]}",
+      "description": "The two sevens are adjacent across the wrap point.",
+      "testCriteria": "Each answer must be the circular distance to the nearer equal value.",
+      "patterns": [
+        "circular-neighbours"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Same query twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated query",
+      "derivationTrace": "Requirement: repeated queries must each get an answer",
+      "inputExample": "{\"nums\":[2,2,2],\"queries\":[1,1]}",
+      "description": "Each query is independent.",
+      "testCriteria": "Both answers must be equal.",
+      "patterns": [
+        "position-map"
+      ]
+    },
+    {
+      "id": "req-adjacent",
+      "title": "Adjacent equal neighbour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent",
+      "derivationTrace": "Requirement: the closest equal value can be the immediate neighbour",
+      "inputExample": "{\"nums\":[3,3,1,3],\"queries\":[0,1]}",
+      "description": "Adjacent equal positions have distance one.",
+      "testCriteria": "Each answer must reflect the nearer of the two circular neighbours.",
+      "patterns": [
+        "circular-neighbours"
+      ]
+    }
+  ]
+}

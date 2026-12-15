@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem736",
+  "number": "736",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive descent with scope stack",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shadowing",
+    "Bindings",
+    "Invalid input",
+    "Nesting"
+  ],
+  "cases": [
+    {
+      "id": "strat-shadow",
+      "title": "An inner binding shadows an outer one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shadowing",
+      "derivationTrace": "Strategy: a new let pushes a scope, and the innermost scope is searched first",
+      "inputExample": "\"(let x 2 (let x (mult x 4) x))\"",
+      "description": "Original case: the inner x is computed from the outer x, then used in the inner scope.",
+      "testCriteria": "The trace must show the lookup for x reaching the outer scope before the inner binding exists, then the inner scope winning afterwards.",
+      "patterns": [
+        "recursive-descent",
+        "scope-stack"
+      ]
+    },
+    {
+      "id": "req-scope-end",
+      "title": "A let variable disappears after its let",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Invalid input",
+      "derivationTrace": "Requirement: names bound by a let are not visible outside it",
+      "inputExample": "\"(add (let y 4 y) y)\"",
+      "description": "Original case: y is used after its let has finished.",
+      "testCriteria": "The input must be rejected with a message that y is used before it is defined.",
+      "patterns": [
+        "recursive-descent",
+        "scope-pop"
+      ]
+    },
+    {
+      "id": "req-undefined",
+      "title": "Undefined name",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Invalid input",
+      "derivationTrace": "Requirement: every name must be bound before it is read",
+      "inputExample": "\"(add q 1)\"",
+      "description": "Original case: a free name with no binding.",
+      "testCriteria": "The input must be rejected with the undefined-variable message and no trace.",
+      "patterns": [
+        "recursive-descent",
+        "input-validation"
+      ]
+    },
+    {
+      "id": "strat-nest",
+      "title": "Nested forms evaluate in order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nesting",
+      "derivationTrace": "Strategy: the operands of add and mult are evaluated left to right, each as its own recursive call",
+      "inputExample": "\"(mult (add 2 3) (let a 4 (add a 1)))\"",
+      "description": "Original case: an add and a let nested as operands of mult.",
+      "testCriteria": "The trace must show each operand finishing before the outer operator is combined.",
+      "patterns": [
+        "recursive-descent",
+        "nested-evaluation"
+      ]
+    }
+  ]
+}

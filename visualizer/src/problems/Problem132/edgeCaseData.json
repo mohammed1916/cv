@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem132",
+  "number": "132",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Palindrome table with cut DP",
+      "isMain": true
+    },
+    {
+      "id": "expand",
+      "name": "Expand around centers",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Zero cuts",
+    "Single character",
+    "All distinct",
+    "Prefix cut",
+    "Center expansion"
+  ],
+  "cases": [
+    {
+      "id": "req-whole-palindrome",
+      "title": "A palindrome needs no cut",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero cuts",
+      "derivationTrace": "Requirement: a palindrome needs no cut",
+      "inputExample": "{\"s\": \"abba\"}",
+      "description": "The whole string is already a palindrome.",
+      "testCriteria": "The result must be zero cuts.",
+      "patterns": [
+        "palindrome-table",
+        "min-cut-dp"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One character needs no cut",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single character",
+      "derivationTrace": "Requirement: one character needs no cut",
+      "inputExample": "{\"s\": \"x\"}",
+      "description": "The shortest input is already a palindrome.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "min-cut-dp"
+      ]
+    },
+    {
+      "id": "req-all-distinct",
+      "title": "No repeated neighbours means every gap cuts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All distinct",
+      "derivationTrace": "Requirement: no repeated neighbours means every gap cuts",
+      "inputExample": "{\"s\": \"abcde\"}",
+      "description": "No substring of length two or more is a palindrome, so each adjacent gap must be cut.",
+      "testCriteria": "The answer must equal one less than the length, because only single characters are palindromes.",
+      "patterns": [
+        "min-cut-dp"
+      ]
+    },
+    {
+      "id": "strat-prefix",
+      "title": "A prefix that needs one cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix cut",
+      "derivationTrace": "Strategy: table marks palindromes, then cut[i] = min over palindromic prefixes ending at i",
+      "inputExample": "{\"s\": \"aab\"}",
+      "description": "The best split puts a cut after the palindrome aa.",
+      "testCriteria": "The answer must be one cut, not the all-singles count of two.",
+      "patterns": [
+        "palindrome-table",
+        "min-cut-dp"
+      ]
+    },
+    {
+      "id": "strat-centers",
+      "title": "Odd and even centres both expand",
+      "origin": "strategy",
+      "approach": "expand",
+      "tag": "Center expansion",
+      "derivationTrace": "Strategy: expand from each centre, and lower the cut count at each palindrome end",
+      "inputExample": "{\"s\": \"abcbaa\"}",
+      "description": "Odd palindromes such as bcb come from a single centre, and even ones such as aa come from a pair of centres.",
+      "testCriteria": "Both kinds must update the cut count. The palindrome abcba followed by a needs one cut.",
+      "patterns": [
+        "expand-palindrome-center",
+        "min-cut-dp"
+      ]
+    }
+  ]
+}

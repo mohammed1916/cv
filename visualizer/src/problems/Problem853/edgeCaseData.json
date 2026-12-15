@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem853",
+  "number": "853",
+  "approaches": [
+    { "id": "main", "name": "Sort by position and compare arrival times", "isMain": true }
+  ],
+  "tags": ["Single car", "Catch-up", "Same arrival"],
+  "cases": [
+    {
+      "id": "req-single-car",
+      "title": "One car is one fleet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single car",
+      "derivationTrace": "Requirement: at least one car exists, so there is always at least one fleet",
+      "inputExample": "{\"target\":10,\"position\":[3],\"speed\":[2]}",
+      "description": "With a single car nothing can catch up, so the fleet count is 1.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["sort-by-position", "arrival-time"]
+    },
+    {
+      "id": "strat-catch-up",
+      "title": "A fast car behind joins the fleet ahead",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Catch-up",
+      "derivationTrace": "Strategy: process cars from closest to the target; a car whose time is not above the slowest so far joins that fleet",
+      "inputExample": "{\"target\":12,\"position\":[0,4,8],\"speed\":[5,1,3]}",
+      "description": "The car at 8 arrives first, the slow car at 4 forms a second fleet, and the fast car at 0 catches it before the target.",
+      "testCriteria": "The answer is 2, and the car at position 0 is not counted as a new fleet.",
+      "patterns": ["sort-by-position", "arrival-time", "monotonic-fleet"]
+    },
+    {
+      "id": "strat-equal-arrival",
+      "title": "Two cars arrive at the same moment",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same arrival",
+      "derivationTrace": "Strategy: the comparison is strict, so equal arrival times merge into one fleet",
+      "inputExample": "{\"target\":10,\"position\":[2,6],\"speed\":[4,2]}",
+      "description": "Both cars reach the target at time 2. They travel as one fleet, so the strict comparison must not split them.",
+      "testCriteria": "The answer is 1. Exact fraction comparison avoids a floating-point split.",
+      "patterns": ["sort-by-position", "arrival-time", "exact-fraction"]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1662",
+  "number": "1662",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Parallel chunk cursors",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Uneven Chunks",
+    "Chunk Boundary",
+    "Length Mismatch"
+  ],
+  "cases": [
+    {
+      "id": "req-uneven-chunks",
+      "title": "Chunk sizes differ but the text matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uneven Chunks",
+      "derivationTrace": "Requirement: chunks can have different lengths, so equality depends on the joined text",
+      "inputExample": "{\"word1\":[\"x\",\"yz\",\"w\"],\"word2\":[\"xy\",\"zw\"]}",
+      "description": "Both arrays spell the same characters despite different chunk boundaries.",
+      "testCriteria": "The answer must be the equal result.",
+      "patterns": [
+        "string-chunks",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-length-mismatch",
+      "title": "One array has an extra chunk",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Mismatch",
+      "derivationTrace": "Requirement: the joined strings must have the same length, so an extra chunk is a failure",
+      "inputExample": "{\"word1\":[\"abc\"],\"word2\":[\"ab\",\"c\",\"d\"]}",
+      "description": "The shorter word ends before the longer one does.",
+      "testCriteria": "The answer must be the not-equal result.",
+      "patterns": [
+        "string-chunks",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "st-cross-boundary",
+      "title": "Comparison crosses a chunk boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chunk Boundary",
+      "derivationTrace": "Strategy: the cursor moves inside each chunk and to the next chunk at the end",
+      "inputExample": "{\"word1\":[\"ab\",\"cd\"],\"word2\":[\"abc\",\"d\"]}",
+      "description": "Character c straddles a chunk boundary in the second array.",
+      "testCriteria": "The solver must step through characters, not compare chunk by chunk.",
+      "patterns": [
+        "string-chunks",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "st-mismatch-inside",
+      "title": "Mismatch inside a chunk",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chunk Boundary",
+      "derivationTrace": "Strategy: the first differing character decides the answer immediately",
+      "inputExample": "{\"word1\":[\"ab\",\"c\"],\"word2\":[\"abx\",\"c\"]}",
+      "description": "The two strings agree on the first two characters, then differ inside the second chunk.",
+      "testCriteria": "The answer must be not-equal, and the solver must stop at the first mismatch.",
+      "patterns": [
+        "string-chunks",
+        "early-exit"
+      ]
+    }
+  ]
+}

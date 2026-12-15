@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem692",
+  "number": "692",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count then sort by frequency and word",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Every word",
+    "Single word",
+    "Order of letters"
+  ],
+  "cases": [
+    {
+      "id": "req-tie",
+      "title": "Equal counts fall back to spelling",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: words with equal counts must come out alphabetically",
+      "inputExample": "{\"words\":[\"b\",\"a\",\"b\",\"a\",\"c\"],\"k\":2}",
+      "description": "Both a and b appear twice, so the alphabetical rule decides which two make the list.",
+      "testCriteria": "The result must be the two words in alphabetical order.",
+      "patterns": [
+        "hash-count",
+        "sort-tie-break"
+      ]
+    },
+    {
+      "id": "req-all",
+      "title": "k equals the number of distinct words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Every word",
+      "derivationTrace": "Requirement: k can be the whole distinct set",
+      "inputExample": "{\"words\":[\"pear\",\"fig\",\"kiwi\",\"fig\"],\"k\":3}",
+      "description": "Taking every distinct word tests the full ranking.",
+      "testCriteria": "The answer must list all three distinct words in ranked order.",
+      "patterns": [
+        "hash-count",
+        "full-ranking"
+      ]
+    },
+    {
+      "id": "strat-spelling",
+      "title": "Spelling decides between equal counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order of letters",
+      "derivationTrace": "Strategy: the comparison is plain string order, so a shorter prefix comes first",
+      "inputExample": "{\"words\":[\"zz\",\"aa\",\"zz\",\"aa\",\"a\"],\"k\":2}",
+      "description": "Counts for aa and zz tie, and the shorter word a has a smaller count, so the order between the two tied words is what matters.",
+      "testCriteria": "The answer must be aa then zz, not the reverse.",
+      "patterns": [
+        "hash-count",
+        "sort-tie-break"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: one word means one answer",
+      "inputExample": "{\"words\":[\"x\"],\"k\":1}",
+      "description": "The minimal input still needs the count and output steps to work.",
+      "testCriteria": "The answer must be the single word x.",
+      "patterns": [
+        "hash-count"
+      ]
+    }
+  ]
+}

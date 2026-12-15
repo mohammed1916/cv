@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2423",
+  "number": "2423",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try removing each letter once",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Distinct Letters",
+    "Single Letter Type",
+    "Heavy Letter",
+    "Uniform"
+  ],
+  "cases": [
+    {
+      "id": "req-all-distinct",
+      "title": "Every letter appears once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct Letters",
+      "derivationTrace": "Requirement: removing any letter leaves counts that are all one, so the answer holds",
+      "inputExample": "\"abc\"",
+      "description": "Each letter has the same count before any removal.",
+      "testCriteria": "The result must be true.",
+      "patterns": [
+        "frequency-count",
+        "try-each-removal"
+      ]
+    },
+    {
+      "id": "str-single-letter-type",
+      "title": "Only one letter type",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Letter Type",
+      "derivationTrace": "Strategy: removing one copy from a single letter type leaves a single count",
+      "inputExample": "\"aaaa\"",
+      "description": "With one letter type, the remaining counts are trivially equal.",
+      "testCriteria": "The result must be true for every valid length.",
+      "patterns": [
+        "frequency-count",
+        "try-each-removal"
+      ]
+    },
+    {
+      "id": "str-heavy-letter",
+      "title": "One letter is much more frequent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heavy Letter",
+      "derivationTrace": "Strategy: the removal must target the heavy letter, so trying every letter is needed",
+      "inputExample": "\"aaabbc\"",
+      "description": "Only one specific removal can make the counts match.",
+      "testCriteria": "The solver must find the removal that works and return true, or false when none does.",
+      "patterns": [
+        "frequency-count",
+        "try-each-removal",
+        "count-of-counts"
+      ]
+    },
+    {
+      "id": "req-uniform-counts",
+      "title": "Counts already equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform",
+      "derivationTrace": "Requirement: the word may already be balanced, and removing one copy must still be handled",
+      "inputExample": "\"aabbcc\"",
+      "description": "Every letter appears twice, so removing one letter creates an uneven set.",
+      "testCriteria": "The solver must return the correct answer without assuming a removal exists.",
+      "patterns": [
+        "frequency-count",
+        "try-each-removal"
+      ]
+    }
+  ]
+}

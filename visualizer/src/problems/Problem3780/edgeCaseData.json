@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3780",
+  "number": "3780",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Remainder groups and top picks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same Remainder",
+    "One Each Remainder",
+    "Top Three Of One Group",
+    "Repeated Values"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Three values with the same remainder",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Remainder",
+      "derivationTrace": "All three values fall in one remainder group",
+      "inputExample": "{\"nums\":[3,6,9]}",
+      "description": "The smallest valid input, where the triple comes from one group.",
+      "testCriteria": "The answer must be the sum of the whole group.",
+      "patterns": [
+        "remainder-groups",
+        "single-group"
+      ]
+    },
+    {
+      "id": "req-one-each",
+      "title": "One value from each remainder",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One Each Remainder",
+      "derivationTrace": "The triple can take one value from each group",
+      "inputExample": "{\"nums\":[1,2,3,4,5,6]}",
+      "description": "Three different remainders can each supply one value.",
+      "testCriteria": "The answer must consider the combination of one value per remainder.",
+      "patterns": [
+        "remainder-groups",
+        "one-per-group"
+      ]
+    },
+    {
+      "id": "strat-top",
+      "title": "The best triple comes from one group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Top Three Of One Group",
+      "derivationTrace": "The top three values of a single remainder group are the answer",
+      "inputExample": "{\"nums\":[10,11,20,30,5]}",
+      "description": "The strategy compares the top three of each group with one from each group.",
+      "testCriteria": "The best valid triple must be found among the candidate groups.",
+      "patterns": [
+        "remainder-groups",
+        "top-k-per-group"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Repeated equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Values",
+      "derivationTrace": "Repeated values in one group form the triple",
+      "inputExample": "{\"nums\":[7,7,7,7]}",
+      "description": "Equal values are a valid group of the same remainder.",
+      "testCriteria": "The answer must select three of the repeated values.",
+      "patterns": [
+        "remainder-groups",
+        "duplicates"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3624",
+  "number": "3624",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fenwick trees per popcount-depth",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Depth Zero",
+    "Update Moves Depth",
+    "Single Position",
+    "Powers of Two"
+  ],
+  "cases": [
+    {
+      "id": "req-depth0",
+      "title": "Value one has depth zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Depth Zero",
+      "derivationTrace": "Requirement: a value of one has depth zero, so it counts for k equal to zero",
+      "inputExample": "{\"nums\":[1,3],\"queries\":[[1,0,1,0]]}",
+      "description": "The smallest depth is the base case for the depth chain.",
+      "testCriteria": "The count is one for the value one.",
+      "patterns": [
+        "fenwick-tree",
+        "depth-chain"
+      ]
+    },
+    {
+      "id": "main-update",
+      "title": "Update changes the depth",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Update Moves Depth",
+      "derivationTrace": "Strategy: an update must remove the position from its old depth tree and add it to the new one",
+      "inputExample": "{\"nums\":[1,2,4,7],\"queries\":[[1,0,3,1],[2,0,8],[1,0,3,2]]}",
+      "description": "After replacing the first value, the depth counts must move with it.",
+      "testCriteria": "The second count reflects the new depth of the updated position.",
+      "patterns": [
+        "fenwick-tree",
+        "point-update"
+      ]
+    },
+    {
+      "id": "main-single",
+      "title": "Single position range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Position",
+      "derivationTrace": "Strategy: a range with l equal to r reads one position only",
+      "inputExample": "{\"nums\":[5],\"queries\":[[1,0,0,2]]}",
+      "description": "A one-position range tests that the prefix difference is taken correctly.",
+      "testCriteria": "The answer is zero or one depending on that single value.",
+      "patterns": [
+        "fenwick-tree",
+        "range-query"
+      ]
+    },
+    {
+      "id": "main-powers",
+      "title": "Powers of two chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Powers of Two",
+      "derivationTrace": "Strategy: powers of two go through a short popcount chain, so they exercise several depth trees",
+      "inputExample": "{\"nums\":[1024,512,256,128],\"queries\":[[1,0,3,2],[1,0,3,1]]}",
+      "description": "Each power of two reduces to a popcount of one, which tests the chain across several depths.",
+      "testCriteria": "The counts follow the chain for each depth.",
+      "patterns": [
+        "fenwick-tree",
+        "depth-chain"
+      ]
+    }
+  ]
+}

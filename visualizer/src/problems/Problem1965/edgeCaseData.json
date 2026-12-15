@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1965",
+  "number": "1965",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Set comparison by employee id",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Set difference",
+    "Null names",
+    "Missing salary",
+    "Empty side"
+  ],
+  "cases": [
+    {
+      "id": "req-null-name",
+      "title": "Missing name and missing salary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Null names",
+      "derivationTrace": "Requirement: an employee is missing information if the salary row is absent, even when the name is null",
+      "inputExample": "{\"employees\":[[1,\"Ann\"],[2,null]],\"salaries\":[[1,5000]]}",
+      "description": "Employee two has no name and no salary, so it is missing information.",
+      "testCriteria": "Solver must report the employee with the null name.",
+      "patterns": [
+        "set-difference",
+        "null-handling"
+      ]
+    },
+    {
+      "id": "req-both-present",
+      "title": "Id present in both tables",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Set difference",
+      "derivationTrace": "Requirement: an id that appears in both tables is complete and excluded",
+      "inputExample": "{\"employees\":[[1,\"Ann\"]],\"salaries\":[[1,100]]}",
+      "description": "Both tables share the id.",
+      "testCriteria": "Solver must return no rows.",
+      "patterns": [
+        "set-difference",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "strat-full-comparison",
+      "title": "Ids present on one side only",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing salary",
+      "derivationTrace": "Strategy: the comparison must check both directions, so a salary without an employee also counts",
+      "inputExample": "{\"employees\":[[3,\"Cy\"]],\"salaries\":[[4,700]]}",
+      "description": "Each table has an id the other lacks.",
+      "testCriteria": "Solver must report both ids.",
+      "patterns": [
+        "set-difference",
+        "two-sided"
+      ]
+    },
+    {
+      "id": "req-empty-salaries",
+      "title": "No salary rows at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty side",
+      "derivationTrace": "Requirement: when the salary table is empty, every employee is missing a salary",
+      "inputExample": "{\"employees\":[[7,\"Gia\"]],\"salaries\":[]}",
+      "description": "The second table has no rows.",
+      "testCriteria": "Solver must report the employee.",
+      "patterns": [
+        "set-difference",
+        "empty-side"
+      ]
+    }
+  ]
+}

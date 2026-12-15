@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1138",
+  "number": "1138",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Coordinate arithmetic",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Z column rule",
+    "Same letter",
+    "Last row",
+    "Repeated z"
+  ],
+  "cases": [
+    {
+      "id": "req-single-z",
+      "title": "The only letter is z",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Z column rule",
+      "derivationTrace": "Requirement: z sits alone on the last row, so the walk must come from the left",
+      "inputExample": "{\"target\":\"z\"}",
+      "description": "A single z is reached through the left-first rule from the start at a.",
+      "testCriteria": "The visual must show the left move before the vertical move.",
+      "patterns": [
+        "grid-coordinates",
+        "board-walk"
+      ]
+    },
+    {
+      "id": "strat-same-letter",
+      "title": "Repeated letter needs no travel",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same letter",
+      "derivationTrace": "Strategy: the same cell means no moves, only a selection",
+      "inputExample": "{\"target\":\"aaa\"}",
+      "description": "Each a is typed on the cell the walker is already on.",
+      "testCriteria": "The visual must show only selections, with no movement.",
+      "patterns": [
+        "grid-coordinates",
+        "board-walk"
+      ]
+    },
+    {
+      "id": "strat-last-row",
+      "title": "Move into the last row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last row",
+      "derivationTrace": "Strategy: a letter on the last row uses the z rule, so the walk changes row only after moving left",
+      "inputExample": "{\"target\":\"zb\"}",
+      "description": "The walk goes from a to z, then comes back up to b.",
+      "testCriteria": "The visual must show the left-first rule for z and the upward move after it.",
+      "patterns": [
+        "grid-coordinates",
+        "row-change"
+      ]
+    },
+    {
+      "id": "strat-repeated-z",
+      "title": "Several z letters in a row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated z",
+      "derivationTrace": "Strategy: each z is selected on the same cell, so only the first one moves the walker",
+      "inputExample": "{\"target\":\"ezzy\"}",
+      "description": "Two adjacent z letters after e should select twice without extra moves.",
+      "testCriteria": "The visual must show the second z as a selection only.",
+      "patterns": [
+        "grid-coordinates",
+        "board-walk"
+      ]
+    }
+  ]
+}

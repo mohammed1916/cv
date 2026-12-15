@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2137",
+  "number": "2137",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bisect the common level",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero loss",
+    "Equal buckets",
+    "Heavy loss"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Buckets already equal need no transfer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal buckets",
+      "derivationTrace": "Requirement: when all buckets match, the common level is that value",
+      "inputExample": "{\"buckets\":[3,3,3],\"loss\":10}",
+      "description": "No transfer is needed, so the search must return the shared level.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-no-loss",
+      "title": "Zero loss makes pouring lossless",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero loss",
+      "derivationTrace": "Requirement: a loss of zero keeps all transferred water",
+      "inputExample": "{\"buckets\":[1,5],\"loss\":0}",
+      "description": "With no loss, the average is reachable and the answer is that average.",
+      "testCriteria": "Output is the mean of the two buckets.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "str-heavy",
+      "title": "Heavy loss pulls the common level down",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heavy loss",
+      "derivationTrace": "Strategy: the retained fraction shrinks supply, so the feasible level is lower than the average",
+      "inputExample": "{\"buckets\":[0,10],\"loss\":90}",
+      "description": "High loss means the supply from the full bucket cannot fill the empty one above the average.",
+      "testCriteria": "Output is below the average and matches the bisected boundary.",
+      "patterns": [
+        "binary-search-answer",
+        "loss-fraction"
+      ]
+    }
+  ]
+}

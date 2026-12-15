@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3059",
+  "number": "3059",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter and count domains",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Other TLD",
+    "Case",
+    "Subdomain",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-other-ending",
+      "title": "Address with another ending",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Other TLD",
+      "derivationTrace": "Requirement: only addresses matching the .com pattern are counted",
+      "inputExample": "{\"Emails\":[{\"id\":1,\"email\":\"ruth@north.org\"},{\"id\":2,\"email\":\"sam@shop.com\"}]}",
+      "description": "One address ends in a different ending and must be filtered out before counting.",
+      "testCriteria": "Only the .com domain may appear in the counts.",
+      "patterns": [
+        "filter-before-count",
+        "pattern-match"
+      ]
+    },
+    {
+      "id": "req-case-mixed",
+      "title": "Mixed case in the domain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Case",
+      "derivationTrace": "Requirement: domains that differ only by case should be treated by the solver's stated rule",
+      "inputExample": "{\"Emails\":[{\"id\":1,\"email\":\"a@Shop.com\"},{\"id\":2,\"email\":\"b@shop.COM\"}]}",
+      "description": "Two addresses name the same domain with different capitals.",
+      "testCriteria": "The solver must show how it normalises the domain and report one count per normalised name.",
+      "patterns": [
+        "case-normalisation",
+        "group-by-domain"
+      ]
+    },
+    {
+      "id": "strat-subdomain-split",
+      "title": "Subdomain before the domain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subdomain",
+      "derivationTrace": "Strategy: the split keeps everything after the at-sign, so a subdomain stays part of the name",
+      "inputExample": "{\"Emails\":[{\"id\":1,\"email\":\"x@mail.shop.com\"},{\"id\":2,\"email\":\"y@shop.com\"}]}",
+      "description": "Two names look related but differ by a subdomain, so they should be counted separately.",
+      "testCriteria": "The trace must show the split point after the at-sign and two distinct domain names.",
+      "patterns": [
+        "string-split",
+        "group-by-domain"
+      ]
+    },
+    {
+      "id": "req-repeats",
+      "title": "Same domain many times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: the count is per address, so repeated domains add up",
+      "inputExample": "{\"Emails\":[{\"id\":1,\"email\":\"p@tiny.com\"},{\"id\":2,\"email\":\"q@tiny.com\"},{\"id\":3,\"email\":\"r@tiny.com\"}]}",
+      "description": "One domain appears three times.",
+      "testCriteria": "The count for that domain must be three.",
+      "patterns": [
+        "group-by-domain",
+        "counting"
+      ]
+    }
+  ]
+}

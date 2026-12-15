@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2812",
+  "number": "2812",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Multi-source BFS then best-first path search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Thieves",
+    "Corner",
+    "Detour"
+  ],
+  "cases": [
+    {
+      "id": "req-single-thief",
+      "title": "One thief in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Thieves",
+      "derivationTrace": "Requirement: a single source must still produce distances to every cell",
+      "inputExample": "{\"grid\":[[0,0,0],[0,1,0],[0,0,0]]}",
+      "description": "The distance field radiates from one point, so every route must respect the same safeness picture.",
+      "testCriteria": "Solver should return the safeness of the best corner-to-corner route.",
+      "patterns": [
+        "single-source",
+        "distance-field"
+      ]
+    },
+    {
+      "id": "req-thief-on-corner",
+      "title": "Thief on the start cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Corner",
+      "derivationTrace": "Requirement: a thief can sit on the start or the destination, which makes the path safeness zero",
+      "inputExample": "{\"grid\":[[1,0],[0,0]]}",
+      "description": "The start cell already has distance zero, so the final answer is capped by that cell.",
+      "testCriteria": "Solver must return zero and show the start cell as the weakest point.",
+      "patterns": [
+        "boundary-cell",
+        "zero-answer"
+      ]
+    },
+    {
+      "id": "strat-detour",
+      "title": "A detour keeps a better minimum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Detour",
+      "derivationTrace": "Strategy: best-first search keeps the path with the largest minimum distance, even if it is longer",
+      "inputExample": "{\"grid\":[[0,0,0,0],[1,1,0,1],[0,0,0,0],[0,1,1,0]]}",
+      "description": "The straight route passes close to thieves, while a longer route stays farther from them.",
+      "testCriteria": "Solver should prefer the longer safer route and report its minimum safeness.",
+      "patterns": [
+        "best-first",
+        "bottleneck-path"
+      ]
+    }
+  ]
+}

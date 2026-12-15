@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem802",
+  "number": "802",
+  "approaches": [
+    { "id": "main", "name": "Reverse graph and peel", "isMain": true },
+    { "id": "dfs-colours", "name": "DFS with three colours", "isMain": false }
+  ],
+  "tags": ["Terminal nodes", "Cycles", "Chains"],
+  "cases": [
+    {
+      "id": "req-all-terminal",
+      "title": "Nodes with no outgoing edges are all safe",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Terminal nodes",
+      "derivationTrace": "Requirement: a node with no outgoing edges has every path end immediately, so it is safe",
+      "inputExample": "[[],[]]",
+      "description": "Both nodes have no outgoing edges, so both are safe starting points.",
+      "testCriteria": "The solver must list both nodes as safe.",
+      "patterns": ["terminal-nodes"]
+    },
+    {
+      "id": "req-two-cycle",
+      "title": "A pair of nodes pointing at each other is unsafe",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycles",
+      "derivationTrace": "Requirement: a path that never ends is unsafe, and a two-node cycle keeps walking forever",
+      "inputExample": "[[1],[0]]",
+      "description": "Each node has only one outgoing edge, into the other node, so no walk ever reaches a terminal.",
+      "testCriteria": "The solver must list neither node as safe.",
+      "patterns": ["cycle-trap"]
+    },
+    {
+      "id": "req-feeds-cycle",
+      "title": "A node that leads into a cycle is unsafe too",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycles",
+      "derivationTrace": "Requirement: safety depends on every outgoing path, so one path into a cycle makes a node unsafe",
+      "inputExample": "[[1],[2],[1],[]]",
+      "description": "Node 0 leads into a cycle between nodes 1 and 2, while node 3 is a clean terminal.",
+      "testCriteria": "The solver must mark nodes 0, 1 and 2 as unsafe and node 3 as safe.",
+      "patterns": ["cycle-downstream", "terminal-nodes"]
+    },
+    {
+      "id": "strategy-wait-for-all-outs",
+      "title": "A node waits for every out-neighbour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chains",
+      "derivationTrace": "Strategy: a node is peeled only when its last unresolved out-edge is removed, so each out-neighbour must be safe first",
+      "inputExample": "[[1,2],[],[3],[]]",
+      "description": "Node 0 has two out-neighbours, and the second one is itself waiting on a terminal, so the chain must resolve in order.",
+      "testCriteria": "The solver must mark every node safe, with node 0 safe only after both of its out-neighbours are.",
+      "patterns": ["wait-all-outs", "reverse-peel"]
+    },
+    {
+      "id": "strategy-self-loop",
+      "title": "A self-loop is never safe",
+      "origin": "strategy",
+      "approach": "dfs-colours",
+      "tag": "Cycles",
+      "derivationTrace": "Strategy: a node that reaches itself is still in progress when the walk returns to it, so the colour check must flag it",
+      "inputExample": "[[0]]",
+      "description": "The only node points to itself, which is the smallest possible cycle.",
+      "testCriteria": "The solver must detect the in-progress node on revisit and report it unsafe.",
+      "patterns": ["self-loop", "in-progress-colour"]
+    }
+  ]
+}

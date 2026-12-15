@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3978",
+  "number": "3978",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count occurrences of the middle value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Repeated middle",
+    "Duplicates elsewhere"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the array can have length one",
+      "inputExample": "[7]",
+      "description": "The middle value appears once, so the answer is true.",
+      "testCriteria": "Solver must return true.",
+      "patterns": [
+        "middle-count"
+      ]
+    },
+    {
+      "id": "req-repeated",
+      "title": "Middle value repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated middle",
+      "derivationTrace": "Requirement: the middle value can appear more than once",
+      "inputExample": "[1,2,2]",
+      "description": "The middle value 2 appears twice, so the answer is false.",
+      "testCriteria": "Solver must return false.",
+      "patterns": [
+        "middle-count"
+      ]
+    },
+    {
+      "id": "main-elsewhere",
+      "title": "Duplicates elsewhere only",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates elsewhere",
+      "derivationTrace": "Strategy: duplicates away from the middle do not affect the count",
+      "inputExample": "[4,4,1,9,4]",
+      "description": "The middle value 1 is unique, although 4 repeats.",
+      "testCriteria": "Solver must count only the middle value.",
+      "patterns": [
+        "middle-count"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated middle",
+      "derivationTrace": "Requirement: every value can be the same",
+      "inputExample": "[6,6,6]",
+      "description": "Every value matches the middle, so the count is three.",
+      "testCriteria": "Solver must return false.",
+      "patterns": [
+        "middle-count"
+      ]
+    }
+  ]
+}

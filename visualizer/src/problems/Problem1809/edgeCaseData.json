@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1809",
+  "number": "1809",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Anti-join",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundaries",
+    "Customers",
+    "Empty side"
+  ],
+  "cases": [
+    {
+      "id": "req-inclusive-end",
+      "title": "An ad on the session end still counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: the ad timestamp is compared with a closed interval, so both ends are included",
+      "inputExample": "{\"Playback\":[{\"session_id\":1,\"customer_id\":7,\"start_time\":10,\"end_time\":20}],\"Ads\":[{\"ad_id\":1,\"customer_id\":7,\"timestamp\":20}]}",
+      "description": "The ad lands exactly on the last second of the session. The inclusive range makes the session non-free.",
+      "testCriteria": "The session must be excluded from the result, which shows that both range ends were compared.",
+      "patterns": [
+        "anti-join",
+        "inclusive-range"
+      ]
+    },
+    {
+      "id": "req-other-customer",
+      "title": "Another customer's ad does not block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Customers",
+      "derivationTrace": "Requirement: an ad only matters for sessions of the same customer",
+      "inputExample": "{\"Playback\":[{\"session_id\":2,\"customer_id\":3,\"start_time\":5,\"end_time\":9}],\"Ads\":[{\"ad_id\":4,\"customer_id\":8,\"timestamp\":6}]}",
+      "description": "An ad falls inside the time window, but it belongs to a different customer.",
+      "testCriteria": "The session must remain in the result, so the customer match has to be part of the join condition.",
+      "patterns": [
+        "anti-join",
+        "join-key-match"
+      ]
+    },
+    {
+      "id": "strat-no-ads",
+      "title": "Customer with no ads at all",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty side",
+      "derivationTrace": "Strategy: the anti-join keeps rows with no match, so a customer absent from Ads must still produce a row",
+      "inputExample": "{\"Playback\":[{\"session_id\":5,\"customer_id\":11,\"start_time\":1,\"end_time\":4}],\"Ads\":[]}",
+      "description": "The ads table is empty, so every session has no match. This checks that the no-match side is kept rather than dropped by an inner join.",
+      "testCriteria": "The session must appear in the result.",
+      "patterns": [
+        "anti-join",
+        "empty-side"
+      ]
+    },
+    {
+      "id": "strat-mixed-sessions",
+      "title": "Several sessions, one blocked",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundaries",
+      "derivationTrace": "Strategy: each playback row is tested on its own, so one blocked session must not remove its neighbours",
+      "inputExample": "{\"Playback\":[{\"session_id\":1,\"customer_id\":2,\"start_time\":0,\"end_time\":5},{\"session_id\":9,\"customer_id\":2,\"start_time\":6,\"end_time\":8}],\"Ads\":[{\"ad_id\":3,\"customer_id\":2,\"timestamp\":7}]}",
+      "description": "Two sessions for one customer; an ad falls in only the later one.",
+      "testCriteria": "Only the session without a matching ad should remain, and the result must stay sorted by session id.",
+      "patterns": [
+        "anti-join",
+        "per-row-check"
+      ]
+    }
+  ]
+}

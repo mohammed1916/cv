@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem43",
+  "number": "43",
+  "approaches": [
+    {
+      "id": "digit-accumulation",
+      "name": "Digit-by-digit accumulation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Carry",
+    "Length"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero operand",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: any product with zero is zero, with no leading zeros left",
+      "inputExample": "[\"0\",\"98765\"]",
+      "description": "Every digit pair contributes nothing, so all result cells stay zero and must trim to one digit.",
+      "testCriteria": "The answer is a single zero digit.",
+      "patterns": [
+        "zero-trim"
+      ]
+    },
+    {
+      "id": "req-carry-chain",
+      "title": "Carries pass several cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Carry",
+      "derivationTrace": "Requirement: a carry from one cell can push into the cell to its left, and so on",
+      "inputExample": "[\"999\",\"999\"]",
+      "description": "The digit-pair sums overflow several cells, so carries must move leftward through more than one position.",
+      "testCriteria": "The answer equals the product of the two numbers, with each carry applied in order.",
+      "patterns": [
+        "carry-propagation"
+      ]
+    },
+    {
+      "id": "req-length-mismatch",
+      "title": "Operands of different lengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the result length depends on both operands, and the leading cells can stay zero",
+      "inputExample": "[\"1\",\"123456\"]",
+      "description": "A one-digit operand fills only the lower cells, so the upper cells must stay zero and be trimmed.",
+      "testCriteria": "The answer has no leading zeros and equals the longer operand.",
+      "patterns": [
+        "leading-zero-trim"
+      ]
+    },
+    {
+      "id": "req-grow-by-one",
+      "title": "Product one digit longer than an operand",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the product can be longer than either operand",
+      "inputExample": "[\"999999999999\",\"2\"]",
+      "description": "The product of a 12-digit number and a single digit can grow by one digit, so the result needs an extra cell.",
+      "testCriteria": "The answer keeps the extra leading digit and has no leading zeros.",
+      "patterns": [
+        "result-length-bound"
+      ]
+    },
+    {
+      "id": "strat-pair-cells",
+      "title": "Pairs add into shared cells",
+      "origin": "strategy",
+      "approach": "digit-accumulation",
+      "tag": "Carry",
+      "derivationTrace": "Strategy: digit pairs with the same i + j add into the same cell, so the carry is applied after the column is summed",
+      "inputExample": "[\"25\",\"37\"]",
+      "description": "Two digit pairs share the same result cell, so the sum must be carried only after both are added.",
+      "testCriteria": "The answer is correct, and the visual shows the shared cell receiving two partial products before its carry.",
+      "patterns": [
+        "digit-pair-accumulation",
+        "carry-propagation"
+      ]
+    }
+  ]
+}

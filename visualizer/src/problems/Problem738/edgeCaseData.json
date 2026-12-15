@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem738",
+  "number": "738",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy from the right",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Cascade",
+    "Already monotone",
+    "Zero",
+    "Single decrease"
+  ],
+  "cases": [
+    {
+      "id": "strat-cascade",
+      "title": "A lowered digit can make the one before drop too",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cascade",
+      "derivationTrace": "Strategy: after lowering a digit, the scan steps left while the previous digit is now larger, then fills the tail with nines",
+      "inputExample": "2000",
+      "description": "Original case: the first drop lowers a digit that becomes larger than the digit before it.",
+      "testCriteria": "The trace must show the step to the left and the final nines filling every position after the cut.",
+      "patterns": [
+        "digit-greedy",
+        "cascade"
+      ]
+    },
+    {
+      "id": "strat-first-drop",
+      "title": "Only the first drop matters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single decrease",
+      "derivationTrace": "Strategy: the first descent is found from the left, and digits after it are set to nine",
+      "inputExample": "5432",
+      "description": "Original case: the descending digits lead to a single lowered leading digit.",
+      "testCriteria": "The answer must be the lowered leading digit followed by nines.",
+      "patterns": [
+        "digit-greedy",
+        "first-descent"
+      ]
+    },
+    {
+      "id": "req-monotone",
+      "title": "Already monotone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already monotone",
+      "derivationTrace": "Requirement: a number with non-decreasing digits is its own answer",
+      "inputExample": "12345",
+      "description": "Original case: the scan finds no descent.",
+      "testCriteria": "The answer must be the input unchanged.",
+      "patterns": [
+        "digit-greedy",
+        "no-change"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero and a two-digit drop",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the smallest inputs still follow the same rule",
+      "inputExample": "10",
+      "description": "Original case: the shortest number with a drop, so one digit is lowered and the last digit becomes nine.",
+      "testCriteria": "The trace must show a single decrease and a trailing nine.",
+      "patterns": [
+        "digit-greedy",
+        "boundary-check"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2459",
+  "number": "2459",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Split into cycles and cost each cycle by whether it holds the empty slot",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorted already",
+    "Single cycle",
+    "Zero slot"
+  ],
+  "cases": [
+    {
+      "id": "req-sorted",
+      "title": "Already sorted costs nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted already",
+      "derivationTrace": "Requirement: a sorted permutation needs no moves",
+      "inputExample": "[0,1,2,3]",
+      "description": "Every value is already in its target slot, so there are no cycles to resolve.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "cycle-decomposition",
+        "no-op"
+      ]
+    },
+    {
+      "id": "req-zero-away",
+      "title": "Zero far from its place",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero slot",
+      "derivationTrace": "Requirement: the zero must reach position zero, so a cycle containing zero has its own cost",
+      "inputExample": "[1,2,3,0]",
+      "description": "The zero sits in a cycle that does not start at its slot; the cost rule must differ from the other cycles.",
+      "testCriteria": "The solver should apply the empty-slot cost to the zero cycle.",
+      "patterns": [
+        "cycle-decomposition",
+        "empty-slot"
+      ]
+    },
+    {
+      "id": "strat-two-cycles",
+      "title": "Two cycles with and without zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single cycle",
+      "derivationTrace": "Strategy: each cycle is priced separately, so one without zero adds two moves",
+      "inputExample": "[4,3,2,1,0]",
+      "description": "The reversed array forms a single cycle that contains the zero; the test checks that the length minus one rule is used.",
+      "testCriteria": "The answer must match the cycle rule from the solver.",
+      "patterns": [
+        "cycle-decomposition",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

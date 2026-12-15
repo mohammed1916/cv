@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3845",
+  "number": "3845",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Expand each start until the range breaks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Range",
+    "Zero Bound",
+    "Break Point",
+    "Large Values"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-k",
+      "title": "Range limit of zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Range",
+      "derivationTrace": "Requirement: k can be zero, so only constant windows qualify",
+      "inputExample": "{\"nums\":[3,3,5],\"k\":0}",
+      "description": "Only windows whose values are all equal stay within a zero range.",
+      "testCriteria": "The best XOR comes from the constant windows only.",
+      "patterns": [
+        "expand-window",
+        "range-limit"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single element with maximum value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Bound",
+      "derivationTrace": "Requirement: the largest allowed value and a single element",
+      "inputExample": "{\"nums\":[63],\"k\":0}",
+      "description": "A single element always has range zero, so it is always allowed.",
+      "testCriteria": "The answer is the single value.",
+      "patterns": [
+        "expand-window",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "main-break",
+      "title": "Break ends the start early",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Break Point",
+      "derivationTrace": "Strategy: once the range exceeds k, later right ends cannot be valid for this start",
+      "inputExample": "{\"nums\":[1,2,8,4],\"k\":3}",
+      "description": "Extending past the value eight breaks the limit, so the loop stops for that start.",
+      "testCriteria": "The XORs after the break are not considered for that start.",
+      "patterns": [
+        "expand-window",
+        "early-break"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Large values with equal endpoints",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Values",
+      "derivationTrace": "Requirement: values can reach 63, and XOR can cancel out",
+      "inputExample": "{\"nums\":[63,0,63],\"k\":63}",
+      "description": "The whole window has range sixty-three, which is within the limit, and its XOR is one of the candidates.",
+      "testCriteria": "The answer reflects the largest XOR of any allowed window.",
+      "patterns": [
+        "expand-window",
+        "xor-accumulate"
+      ]
+    }
+  ]
+}

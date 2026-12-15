@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1616",
+  "number": "1616",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-pointer mirror check on prefix and suffix",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Already palindrome",
+    "Mirror break",
+    "Cross split"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One character on each side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: length one strings are palindromes, so the split must hold",
+      "inputExample": "{\"a\":\"x\",\"b\":\"x\"}",
+      "description": "The smallest valid input checks the empty-pair edge.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "mirror-check",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "strat-cross-split",
+      "title": "Prefix from a and suffix from b join into a palindrome",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cross split",
+      "derivationTrace": "Strategy: take the left part from a and the right part from b, then check the joined result with two pointers",
+      "inputExample": "{\"a\":\"abcde\",\"b\":\"edcba\"}",
+      "description": "The pieces only form a palindrome when the split is chosen from different strings.",
+      "testCriteria": "The solver must report true because the cross split works.",
+      "patterns": [
+        "mirror-check",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "strat-mirror-break",
+      "title": "Mirror match fails in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mirror break",
+      "derivationTrace": "Strategy: the outside-in pairs must all match before the middle is free",
+      "inputExample": "{\"a\":\"abxyz\",\"b\":\"zyxcd\"}",
+      "description": "The outer pair matches but an inner pair does not, so the check must reach past the first pair.",
+      "testCriteria": "The solver must report false after finding the first mismatch in the inner pair.",
+      "patterns": [
+        "mirror-check",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-already-palindrome",
+      "title": "Each string is already a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already palindrome",
+      "derivationTrace": "Requirement: when a and b are palindromes, every split is valid",
+      "inputExample": "{\"a\":\"aba\",\"b\":\"cdc\"}",
+      "description": "Both inputs are palindromes, so the split can be empty at either end.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "mirror-check",
+        "boundary-case"
+      ]
+    }
+  ]
+}

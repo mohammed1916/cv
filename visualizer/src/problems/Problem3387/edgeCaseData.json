@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3387",
+  "number": "3387",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Forward on day 1, backward on day 2",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Reciprocal",
+    "Unreachable",
+    "Multi-hop",
+    "Cycle"
+  ],
+  "cases": [
+    {
+      "id": "req-no-pairs",
+      "title": "No exchanges on either day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: with no pairs, only the starting currency can be held",
+      "inputExample": "{\"initialCurrency\":\"AAA\",\"pairs1\":[],\"rates1\":[],\"pairs2\":[],\"rates2\":[]}",
+      "description": "Without any pairs the amount is unchanged, which is a boundary.",
+      "testCriteria": "The answer equals one unit of the starting currency.",
+      "patterns": [
+        "two-day-relaxation"
+      ]
+    },
+    {
+      "id": "req-reciprocal",
+      "title": "Rates work in both directions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reciprocal",
+      "derivationTrace": "Requirement: each pair can be used as a rate and as its reciprocal",
+      "inputExample": "{\"initialCurrency\":\"AAA\",\"pairs1\":[[\"AAA\",\"BBB\"]],\"rates1\":[2],\"pairs2\":[[\"BBB\",\"AAA\"]],\"rates2\":[3]}",
+      "description": "The same pair can be traversed either way, so both days must allow reversal.",
+      "testCriteria": "Both directions of each pair are considered on each day.",
+      "patterns": [
+        "two-day-relaxation",
+        "reciprocal-rates"
+      ]
+    },
+    {
+      "id": "str-multi-hop",
+      "title": "Several hops on one day",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multi-hop",
+      "derivationTrace": "Strategy: the forward pass relaxes the best rate across several currencies on day 1",
+      "inputExample": "{\"initialCurrency\":\"AAA\",\"pairs1\":[[\"AAA\",\"BBB\"],[\"BBB\",\"CCC\"]],\"rates1\":[2,3],\"pairs2\":[[\"CCC\",\"AAA\"]],\"rates2\":[1]}",
+      "description": "The best route can use two hops before the day-2 conversion.",
+      "testCriteria": "The best value at each currency is carried forward across hops.",
+      "patterns": [
+        "two-day-relaxation",
+        "bellman-ford-style"
+      ]
+    },
+    {
+      "id": "str-cycle",
+      "title": "A cycle can raise the amount without a bound",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: relaxation stops after enough passes, so a profitable loop is still bounded by the number of currencies",
+      "inputExample": "{\"initialCurrency\":\"AAA\",\"pairs1\":[[\"AAA\",\"BBB\"],[\"BBB\",\"AAA\"]],\"rates1\":[2,2],\"pairs2\":[[\"AAA\",\"BBB\"]],\"rates2\":[1]}",
+      "description": "A two-currency loop on day 1 stresses the stopping rule of the relaxation.",
+      "testCriteria": "The result is finite and follows the solver bound.",
+      "patterns": [
+        "two-day-relaxation",
+        "cycle-guard"
+      ]
+    }
+  ]
+}

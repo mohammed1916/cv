@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2118",
+  "number": "2118",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted terms joined into an equation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero factor",
+    "Unit coefficient",
+    "Ordering",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Term with zero coefficient",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero factor",
+      "derivationTrace": "Requirement: a zero coefficient must not appear in the output, even though its power is the highest",
+      "inputExample": "{\"Terms\":[{\"power\":2,\"factor\":0},{\"power\":1,\"factor\":3},{\"power\":0,\"factor\":-4}]}",
+      "description": "A zero coefficient must not appear in the output, even though its power is the highest.",
+      "testCriteria": "The output must not mention the squared term.",
+      "patterns": [
+        "filter-zero"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Coefficient of one and power one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unit coefficient",
+      "derivationTrace": "Requirement: a factor of one and a power of one have special spellings that the writer must handle",
+      "inputExample": "{\"Terms\":[{\"power\":1,\"factor\":1},{\"power\":0,\"factor\":1}]}",
+      "description": "A factor of one and a power of one have special spellings that the writer must handle.",
+      "testCriteria": "The output must write the term without an explicit coefficient of one.",
+      "patterns": [
+        "term-formatting"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Highest power listed last in input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordering",
+      "derivationTrace": "Requirement: the input is unordered, so the solver must sort by power before writing signs",
+      "inputExample": "{\"Terms\":[{\"power\":0,\"factor\":5},{\"power\":3,\"factor\":-2},{\"power\":1,\"factor\":7}]}",
+      "description": "The input is unordered, so the solver must sort by power before writing signs.",
+      "testCriteria": "Terms must appear from the highest power down, with signs placed between them.",
+      "patterns": [
+        "sort-by-power",
+        "term-formatting"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Every term has zero factor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty",
+      "derivationTrace": "Strategy: the main approach filter zero factors, then write each term",
+      "inputExample": "{\"Terms\":[{\"power\":4,\"factor\":0}]}",
+      "description": "Filtering every term leaves nothing to join, so the equation is just the closing zero.",
+      "testCriteria": "The output must show only the empty equation ending in zero.",
+      "patterns": [
+        "filter-zero"
+      ]
+    }
+  ]
+}

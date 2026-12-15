@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3826",
+  "number": "3826",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Layered DP over block count and prefix end",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single block",
+    "Each element alone",
+    "Exact k",
+    "Large block"
+  ],
+  "cases": [
+    {
+      "id": "req-single-block",
+      "title": "One block only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single block",
+      "derivationTrace": "Requirement: k equal to one means the whole array is one block",
+      "inputExample": "{\"nums\":[2,3],\"k\":1}",
+      "description": "With k equal to one, there is exactly one block.",
+      "testCriteria": "The score must be the triangular cost of the full sum.",
+      "patterns": [
+        "layered-dp"
+      ]
+    },
+    {
+      "id": "req-each-alone",
+      "title": "Blocks equal to length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Each element alone",
+      "derivationTrace": "Requirement: k equal to the length forces singletons",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":3}",
+      "description": "Each block must contain one value.",
+      "testCriteria": "The score must be the sum of each singleton triangular cost.",
+      "patterns": [
+        "layered-dp"
+      ]
+    },
+    {
+      "id": "strategy-exact-k",
+      "title": "Exactly k blocks, not at most k",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact k",
+      "derivationTrace": "Strategy: the table counts blocks exactly, so fewer blocks are not allowed",
+      "inputExample": "{\"nums\":[4,1,4,1],\"k\":2}",
+      "description": "Merging reduces the block count, so a cheap split may be ruled out by the exact-k requirement.",
+      "testCriteria": "The table must use exactly k blocks and never a smaller number.",
+      "patterns": [
+        "layered-dp",
+        "exact-count"
+      ]
+    },
+    {
+      "id": "strategy-large-block",
+      "title": "One large value inside a small list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large block",
+      "derivationTrace": "Strategy: a single large value dominates the cost of any block that contains it",
+      "inputExample": "{\"nums\":[9,1,1,1,1,1,1,1],\"k\":3}",
+      "description": "The first value is much larger than the others, so where it sits changes the cost.",
+      "testCriteria": "The DP must compare blocks that split the large value from the small ones.",
+      "patterns": [
+        "prefix-sum",
+        "layered-dp"
+      ]
+    }
+  ]
+}

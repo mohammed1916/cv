@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2115",
+  "number": "2115",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Topological peel from supplies",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unreachable",
+    "Chain",
+    "Cycle",
+    "Duplicate ingredient"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Missing ingredient with no maker",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: the soup needs stock, and nothing supplies or makes stock, so the soup must not be listed",
+      "inputExample": "{\"recipes\":[\"soup\"],\"ingredients\":[[\"stock\",\"salt\"]],\"supplies\":[\"salt\"]}",
+      "description": "The soup needs stock, and nothing supplies or makes stock, so the soup must not be listed.",
+      "testCriteria": "The output must be empty.",
+      "patterns": [
+        "unlock-check"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Recipe unlocks another recipe",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chain",
+      "derivationTrace": "Requirement: each recipe becomes available only after the one before it, so the order of unlocking matters",
+      "inputExample": "{\"recipes\":[\"dough\",\"pie\",\"tart\"],\"ingredients\":[[\"flour\"],[\"dough\",\"fruit\"],[\"pie\",\"cream\"]],\"supplies\":[\"flour\",\"fruit\",\"cream\"]}",
+      "description": "Each recipe becomes available only after the one before it, so the order of unlocking matters.",
+      "testCriteria": "All three recipes must be reported, and the trace must show the unlock order.",
+      "patterns": [
+        "topological-order",
+        "queue-unlock"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Two recipes need each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle",
+      "derivationTrace": "Requirement: neither recipe can start, so a cycle must not be unlocked by mistake",
+      "inputExample": "{\"recipes\":[\"alpha\",\"beta\"],\"ingredients\":[[\"beta\"],[\"alpha\"]],\"supplies\":[\"seed\"]}",
+      "description": "Neither recipe can start, so a cycle must not be unlocked by mistake.",
+      "testCriteria": "The output must be empty even though both names appear in the input.",
+      "patterns": [
+        "cycle-stall"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Same ingredient twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate ingredient",
+      "derivationTrace": "Strategy: the main approach unlock recipes whose ingredients are all in stock",
+      "inputExample": "{\"recipes\":[\"jam\"],\"ingredients\":[[\"fruit\",\"fruit\"]],\"supplies\":[\"fruit\"]}",
+      "description": "A repeated ingredient counts as two requirements for the same supply, and the in-stock check must not double-count.",
+      "testCriteria": "The recipe must be reported once, and the trace must show the duplicate edge handled.",
+      "patterns": [
+        "unlock-check"
+      ]
+    }
+  ]
+}

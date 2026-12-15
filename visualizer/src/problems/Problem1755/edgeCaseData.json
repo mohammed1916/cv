@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1755",
+  "number": "1755",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Meet in the middle over two subset-sum halves",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Signs",
+    "Duplicates",
+    "Empty",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One number leaves an empty left half",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: nums can have length 1, so floor(n / 2) gives a left half with no elements",
+      "inputExample": "{\"nums\":[7],\"goal\":0}",
+      "description": "With one number the left half contributes only the empty sum. The test checks that the split does not break on the smallest array.",
+      "testCriteria": "The answer must come from the single subset choice, either take the number or leave it.",
+      "patterns": [
+        "meet-in-middle",
+        "split-halves"
+      ]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative values pull the sum down",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Signs",
+      "derivationTrace": "Requirement: values range from -20 to 20, so subset sums can be below zero",
+      "inputExample": "{\"nums\":[-3,-5,-8],\"goal\":4}",
+      "description": "All numbers are negative while the goal is positive. The sorted sum lists must still line up with the target.",
+      "testCriteria": "The solver must keep negative sums in sorted order and search for the closest value on both sides of the target.",
+      "patterns": [
+        "sorted-subset-sums",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Equal subset sums from repeated values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: each half is expanded into all 2^m subset sums, so repeated values create repeated sums",
+      "inputExample": "{\"nums\":[2,2,2,2],\"goal\":5}",
+      "description": "Many different subsets share the same sum. Duplicate entries in the sorted lists must not hide the closest candidate.",
+      "testCriteria": "The table must keep every copy of each sum, and the lower-bound search must return the first index that reaches the target.",
+      "patterns": [
+        "sorted-subset-sums",
+        "duplicate-values"
+      ]
+    },
+    {
+      "id": "strat-empty",
+      "title": "The empty subset is the best answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty",
+      "derivationTrace": "Strategy: each subset-sum list starts with 0, which represents choosing nothing",
+      "inputExample": "{\"nums\":[9,-4,15,6],\"goal\":0}",
+      "description": "Choosing no element gives sum 0, which is exactly the goal. The expansion must keep that empty choice in the lists.",
+      "testCriteria": "The answer must reach zero, which requires the empty choice to be present on the left half.",
+      "patterns": [
+        "subset-sum-expansion",
+        "empty-choice"
+      ]
+    },
+    {
+      "id": "req-unreachable",
+      "title": "Goal lies far outside reachable sums",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: goal may be as small as -40 while all subset sums are at least -3",
+      "inputExample": "{\"nums\":[1,2],\"goal\":-40}",
+      "description": "No subset sum comes near the goal, so the closest candidate is always the smallest available sum.",
+      "testCriteria": "The search must stop at the boundary of the sorted list and not read an index outside it.",
+      "patterns": [
+        "binary-search-answer",
+        "boundary-check"
+      ]
+    }
+  ]
+}

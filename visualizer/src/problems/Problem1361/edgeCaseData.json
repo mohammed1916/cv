@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1361",
+  "number": "1361",
+  "approaches": [
+    { "id": "parent-counts-walk", "name": "Parent counts and walk", "isMain": true }
+  ],
+  "tags": ["Single node", "Two parents", "Multiple roots", "Cycle"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "One node with no children",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a single node with no children is a valid binary tree with one root",
+      "inputExample": "{\"n\":1,\"leftChild\":[-1],\"rightChild\":[-1]}",
+      "description": "The only node is the root and nothing else needs to be reached.",
+      "testCriteria": "The solver must report the structure as valid.",
+      "patterns": ["parent-count", "reachability"]
+    },
+    {
+      "id": "req-two-parents",
+      "title": "A node listed as a child twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two parents",
+      "derivationTrace": "Requirement: each node has at most one parent, so one index may not appear as a child in two places",
+      "inputExample": "{\"n\":3,\"leftChild\":[2,-1,-1],\"rightChild\":[-1,2,-1]}",
+      "description": "Node 2 is the left child of node 0 and the right child of node 1, which is not a tree.",
+      "testCriteria": "The solver must report the structure as invalid.",
+      "patterns": ["parent-count", "reachability"]
+    },
+    {
+      "id": "str-two-roots",
+      "title": "A detached node creates a second root",
+      "origin": "strategy",
+      "approach": "parent-counts-walk",
+      "tag": "Multiple roots",
+      "derivationTrace": "Strategy: count parents first, then require exactly one node with no parent and walk from it to reach every node",
+      "inputExample": "{\"n\":3,\"leftChild\":[1,-1,-1],\"rightChild\":[-1,-1,-1]}",
+      "description": "Node 0 and node 2 both have no parent, so the walk from either one cannot reach the other.",
+      "testCriteria": "The solver must report the structure as invalid, not pick one of the two roots.",
+      "patterns": ["parent-count", "reachability"]
+    },
+    {
+      "id": "str-cycle-no-root",
+      "title": "A cycle with no root",
+      "origin": "strategy",
+      "approach": "parent-counts-walk",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: when every node has a parent, there is no starting root, so the walk must not be started at all",
+      "inputExample": "{\"n\":2,\"leftChild\":[1,0],\"rightChild\":[-1,-1]}",
+      "description": "Node 0 and node 1 are each other's left child, so neither can serve as the root.",
+      "testCriteria": "The solver must report the structure as invalid and must not loop forever.",
+      "patterns": ["parent-count", "cycle-detection"]
+    }
+  ]
+}

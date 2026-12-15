@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2446",
+  "number": "2446",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare each start with the other end",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Touch Point",
+    "Disjoint",
+    "Same Minute"
+  ],
+  "cases": [
+    {
+      "id": "req-touch",
+      "title": "Events share one endpoint minute",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touch Point",
+      "derivationTrace": "Requirement: closed ranges that meet at one minute still conflict",
+      "inputExample": "{\"event1\":[\"01:00\",\"02:00\"],\"event2\":[\"02:00\",\"03:00\"]}",
+      "description": "The end of the first event and the start of the second are the same minute, which counts as a conflict.",
+      "testCriteria": "The answer must be true and the trace must show the shared minute.",
+      "patterns": [
+        "interval-overlap",
+        "closed-range"
+      ]
+    },
+    {
+      "id": "main-disjoint",
+      "title": "Gap between events",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Disjoint",
+      "derivationTrace": "Strategy: when one event ends before the other starts, both comparisons fail",
+      "inputExample": "{\"event1\":[\"09:00\",\"09:30\"],\"event2\":[\"10:00\",\"11:00\"]}",
+      "description": "The first event finishes before the second begins, so there is a gap.",
+      "testCriteria": "The answer must be false and the trace must show the failed comparison.",
+      "patterns": [
+        "interval-overlap",
+        "closed-range"
+      ]
+    },
+    {
+      "id": "main-whole-day",
+      "title": "One event covers the whole day",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same Minute",
+      "derivationTrace": "Strategy: a single minute of overlap is enough, even when one event is very long",
+      "inputExample": "{\"event1\":[\"23:59\",\"23:59\"],\"event2\":[\"00:00\",\"23:59\"]}",
+      "description": "The short event sits inside the long one, so the comparisons both succeed.",
+      "testCriteria": "The answer must be true and the trace must show the single-minute event checked against the full day.",
+      "patterns": [
+        "interval-overlap",
+        "closed-range"
+      ]
+    }
+  ]
+}

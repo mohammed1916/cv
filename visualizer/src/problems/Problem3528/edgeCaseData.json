@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3528",
+  "number": "3528",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first from unit 0 with multiplied factors",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Base",
+    "Unit factors",
+    "Chain",
+    "Modulus"
+  ],
+  "cases": [
+    {
+      "id": "req-base-only",
+      "title": "Single conversion from base",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base",
+      "derivationTrace": "Requirement: a single arrow from unit 0 still defines a unit",
+      "inputExample": "[[0,1,4]]",
+      "description": "The smallest tree has two units and one factor.",
+      "testCriteria": "Unit one must carry the factor from unit zero.",
+      "patterns": [
+        "tree-multiply"
+      ]
+    },
+    {
+      "id": "req-unit-factors",
+      "title": "All factors are one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unit factors",
+      "derivationTrace": "Requirement: factors of one leave every value at one",
+      "inputExample": "[[0,1,1],[0,2,1],[2,3,1]]",
+      "description": "Every path multiplies by one, which checks that nothing is changed by mistake.",
+      "testCriteria": "Every unit must be worth one of the base unit.",
+      "patterns": [
+        "tree-multiply"
+      ]
+    },
+    {
+      "id": "str-chain",
+      "title": "Long chain multiplies down the path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: a path multiplies factors along its edges, so depth drives the product",
+      "inputExample": "[[0,1,2],[1,2,3],[2,3,5]]",
+      "description": "Units far from the base accumulate several factors.",
+      "testCriteria": "Each unit must equal the product of factors along its path.",
+      "patterns": [
+        "tree-multiply",
+        "breadth-first-order"
+      ]
+    },
+    {
+      "id": "req-modulus",
+      "title": "Product exceeds the modulus",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulus",
+      "derivationTrace": "Requirement: counts are reported modulo 1000000007, so large products must wrap",
+      "inputExample": "[[0,1,10],[1,2,10],[2,3,10],[3,4,10],[4,5,10],[5,6,10],[6,7,10],[7,8,10],[8,9,10]]",
+      "description": "Ten factors of ten exceed the modulus, which tests modular reduction along the path.",
+      "testCriteria": "Every reported value must be reduced modulo the required modulus.",
+      "patterns": [
+        "modular-arithmetic",
+        "tree-multiply"
+      ]
+    }
+  ]
+}

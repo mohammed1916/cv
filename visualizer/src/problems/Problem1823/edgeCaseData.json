@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1823",
+  "number": "1823",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shrinking circle with list index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single survivor",
+    "Wrap-around",
+    "Step size"
+  ],
+  "cases": [
+    {
+      "id": "req-one-player",
+      "title": "A single player is already the survivor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single survivor",
+      "derivationTrace": "Requirement: with one player there is nothing to eliminate",
+      "inputExample": "{\"n\":1,\"k\":4}",
+      "description": "Smallest circle: the loop never removes anyone, so the only player must be reported.",
+      "testCriteria": "The solver returns the only player number without entering an elimination step.",
+      "patterns": [
+        "single-survivor"
+      ]
+    },
+    {
+      "id": "main-step-equals-size",
+      "title": "Step equal to circle size wraps to the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap-around",
+      "derivationTrace": "Strategy: after removal the index is taken modulo the remaining length",
+      "inputExample": "{\"n\":4,\"k\":4}",
+      "description": "Each count lands exactly back on the starting slot, so the index wrap must be handled.",
+      "testCriteria": "The eliminated sequence wraps correctly and the final player is consistent with a full circle pass.",
+      "patterns": [
+        "modular-index",
+        "sequence-simulation"
+      ]
+    },
+    {
+      "id": "main-step-one",
+      "title": "Step of one removes the current front each time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Step size",
+      "derivationTrace": "Strategy: with k=1 each count removes the player at the current index",
+      "inputExample": "{\"n\":6,\"k\":1}",
+      "description": "Every elimination is immediate, so the survivor is the last player counted in order.",
+      "testCriteria": "The survivor equals the final removal target and every earlier player is removed exactly once.",
+      "patterns": [
+        "sequence-simulation"
+      ]
+    },
+    {
+      "id": "main-large-step",
+      "title": "Step larger than the remaining circle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Step size",
+      "derivationTrace": "Strategy: reduce the step by the current length before indexing",
+      "inputExample": "{\"n\":7,\"k\":10}",
+      "description": "A step larger than the list forces repeated wrapping during one update.",
+      "testCriteria": "The index arithmetic must stay inside the current list bounds at every removal.",
+      "patterns": [
+        "modular-index"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3329",
+  "number": "3329",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Complement window count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Threshold",
+    "Window",
+    "Single letter",
+    "Minimum k"
+  ],
+  "cases": [
+    {
+      "id": "req-threshold",
+      "title": "Equal to the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: a letter reaching exactly k occurrences ends the good window",
+      "inputExample": "{\"s\":\"aaa\",\"k\":3}",
+      "description": "A run of identical letters whose length is exactly k is the first place where a substring stops being counted in the complement.",
+      "testCriteria": "The answer must treat the window that just reaches k as invalid and show the window shrinking by one from the left.",
+      "patterns": [
+        "frequency-threshold",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-k1",
+      "title": "k of one counts every letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum k",
+      "derivationTrace": "Requirement: k can be 1, so any single occurrence already violates the bound",
+      "inputExample": "{\"s\":\"zq\",\"k\":1}",
+      "description": "With k equal to one, every nonempty substring contains some letter at least once, so the complement is empty.",
+      "testCriteria": "The trace should show that no window survives the complement check and the result depends only on total substrings.",
+      "patterns": [
+        "complement-count",
+        "frequency-threshold"
+      ]
+    },
+    {
+      "id": "str-shrink-repeat",
+      "title": "Repeated shrink across mixed letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window",
+      "derivationTrace": "Strategy: the left edge moves only when the newest letter reaches k, so counts stay consistent across many shrinks",
+      "inputExample": "{\"s\":\"aabbaa\",\"k\":2}",
+      "description": "Several letters reach the threshold at different moments, forcing the window to move left more than once.",
+      "testCriteria": "Each left move must decrement exactly the letter that left the window; the trace must not drop counts of other letters.",
+      "patterns": [
+        "sliding-window",
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "str-single-letter-long",
+      "title": "One letter across the full length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single letter",
+      "derivationTrace": "Strategy: a uniform string forces every window to be checked with one counter",
+      "inputExample": "{\"s\":\"xxxxxxxxxxxxxxxxxxxx\",\"k\":10}",
+      "description": "A long uniform string reaches the threshold at the same position in every window that starts at the same index.",
+      "testCriteria": "The trace must show the counter climbing to k and the window contracting, with no letter other than x changing.",
+      "patterns": [
+        "sliding-window",
+        "complement-count"
+      ]
+    }
+  ]
+}

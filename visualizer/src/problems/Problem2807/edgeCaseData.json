@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2807",
+  "number": "2807",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Adjacent gcd splice",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Coprime Pair",
+    "Equal Values",
+    "Long List"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One node has no neighbour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: the list can have length 1",
+      "inputExample": "{\"head\":[5]}",
+      "description": "Nothing is inserted into a one-node list.",
+      "testCriteria": "The list keeps its single value.",
+      "patterns": [
+        "single-element-base",
+        "linked-list-splice"
+      ]
+    },
+    {
+      "id": "strat-coprime",
+      "title": "Coprime neighbours insert 1",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Coprime Pair",
+      "derivationTrace": "Strategy: the gcd of coprime values is 1, which is still inserted",
+      "inputExample": "{\"head\":[7,3]}",
+      "description": "The gcd of 7 and 3 is 1 and it must sit between them.",
+      "testCriteria": "The list becomes 7, 1, 3.",
+      "patterns": [
+        "linked-list-splice",
+        "gcd-pairs"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal neighbours insert the value itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Values",
+      "derivationTrace": "Strategy: gcd of equal values is that value",
+      "inputExample": "{\"head\":[4,4]}",
+      "description": "Both neighbours are 4, so the inserted node also holds 4.",
+      "testCriteria": "The list becomes 4, 4, 4.",
+      "patterns": [
+        "gcd-pairs",
+        "linked-list-splice"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "Several neighbouring pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long List",
+      "derivationTrace": "Requirement: the walk must advance past each inserted node",
+      "inputExample": "{\"head\":[9,6,15,4,8]}",
+      "description": "Inserted nodes must not be visited as original neighbours.",
+      "testCriteria": "Each original adjacent pair gets exactly one inserted gcd.",
+      "patterns": [
+        "linked-list-splice",
+        "gcd-pairs"
+      ]
+    }
+  ]
+}

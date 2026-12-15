@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2002",
+  "number": "2002",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Split indices, longest palindromic subsequence on each side",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Subsequences",
+    "Palindromes",
+    "Split"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "Shortest allowed string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Subsequences",
+      "derivationTrace": "Requirement: two letters can form two single-letter palindromes",
+      "inputExample": "{\"s\":\"ab\"}",
+      "description": "The smallest split gives two subsequences of length one.",
+      "testCriteria": "The product is one.",
+      "patterns": [
+        "subsequence-split"
+      ]
+    },
+    {
+      "id": "req-repeated-letter",
+      "title": "Same letter repeated",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Palindromes",
+      "derivationTrace": "Requirement: a repeated letter is a palindrome on its own, so the split can use the whole length",
+      "inputExample": "{\"s\":\"aaaa\"}",
+      "description": "Every subsequence of identical letters is a palindrome.",
+      "testCriteria": "The result uses the best split of equal letters.",
+      "patterns": [
+        "palindrome-dp"
+      ]
+    },
+    {
+      "id": "main-split-choice",
+      "title": "Choice of which index goes left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split",
+      "derivationTrace": "Strategy: each index is given to one of the two subsequences, so the split is searched exhaustively",
+      "inputExample": "{\"s\":\"xabyaxzb\"}",
+      "description": "Several splits give different palindrome pairs, so the best split is not obvious.",
+      "testCriteria": "The visual must show how the split changes the two palindrome lengths.",
+      "patterns": [
+        "subsequence-split",
+        "bitmask-split"
+      ]
+    },
+    {
+      "id": "req-only-singletons",
+      "title": "No longer palindromes exist",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Palindromes",
+      "derivationTrace": "Requirement: when all letters differ, the longest palindrome in each part is one letter",
+      "inputExample": "{\"s\":\"abcd\"}",
+      "description": "Each subsequence can only be one letter, so every split has the same answer.",
+      "testCriteria": "The product is the best single-letter pair.",
+      "patterns": [
+        "palindrome-dp"
+      ]
+    }
+  ]
+}

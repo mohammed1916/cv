@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1275",
+  "number": "1275",
+  "approaches": [
+    { "id": "main", "name": "Simulate moves and check lines", "isMain": true }
+  ],
+  "tags": ["Win detection", "Turn order", "Draw"],
+  "cases": [
+    {
+      "id": "req-diagonal-win",
+      "title": "A diagonal line wins for the first player",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Win detection",
+      "derivationTrace": "Requirement: three marks in a row, column or diagonal end the game",
+      "inputExample": "{\"moves\":[[0,0],[0,1],[1,1],[0,2],[2,2]]}",
+      "description": "The first player takes the main diagonal on the fifth move, which ends the game before the board fills.",
+      "testCriteria": "The result is A.",
+      "patterns": ["line-check", "turn-alternation"]
+    },
+    {
+      "id": "req-full-board-draw",
+      "title": "A full board with no line is a draw",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Draw",
+      "derivationTrace": "Requirement: when all nine cells are filled and no line is complete, the game is a draw",
+      "inputExample": "{\"moves\":[[0,0],[0,1],[0,2],[1,1],[1,0],[1,2],[2,1],[2,0],[2,2]]}",
+      "description": "Every cell is taken and neither player completes a line, so the board ends in a draw.",
+      "testCriteria": "The result is Draw.",
+      "patterns": ["line-check", "full-board"]
+    },
+    {
+      "id": "req-unfinished",
+      "title": "A short sequence leaves the game pending",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Draw",
+      "derivationTrace": "Requirement: a game with empty cells and no winner is still pending",
+      "inputExample": "{\"moves\":[[0,0],[2,2]]}",
+      "description": "Two moves cannot make a line and the board is far from full.",
+      "testCriteria": "The result is Pending.",
+      "patterns": ["line-check", "turn-alternation"]
+    },
+    {
+      "id": "strat-alternating-turns",
+      "title": "The first move belongs to A and turns alternate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Turn order",
+      "derivationTrace": "Strategy: the simulation assigns move i to A when i is even and to B when i is odd",
+      "inputExample": "{\"moves\":[[1,1],[0,0],[2,0],[0,2],[0,1],[1,0]]}",
+      "description": "The sixth move belongs to B, and neither player has three in a line yet, so the answer stays pending.",
+      "testCriteria": "The result is Pending, and each cell is attributed to the player who placed it.",
+      "patterns": ["turn-alternation", "line-check"]
+    }
+  ]
+}

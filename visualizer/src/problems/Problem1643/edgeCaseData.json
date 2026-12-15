@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1643",
+  "number": "1643",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binomial count of paths starting with H",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest k",
+    "Largest k",
+    "Single Row",
+    "Corner Destination"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "Smallest k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest k",
+      "derivationTrace": "Requirement: k one selects the first path in lexicographic order",
+      "inputExample": "{\"destination\":[1,1],\"k\":1}",
+      "description": "The first path in order is chosen at each step.",
+      "testCriteria": "The output starts with the lexicographically first path.",
+      "patterns": [
+        "binomial-count",
+        "lexicographic-choice"
+      ]
+    },
+    {
+      "id": "req-largest",
+      "title": "Largest k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest k",
+      "derivationTrace": "Requirement: k equal to the total is the last path in order",
+      "inputExample": "{\"destination\":[2,2],\"k\":6}",
+      "description": "The final path in the ordering must be produced.",
+      "testCriteria": "The output is the largest path in lexicographic order.",
+      "patterns": [
+        "binomial-count",
+        "lexicographic-choice"
+      ]
+    },
+    {
+      "id": "str-line",
+      "title": "Single row destination",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Row",
+      "derivationTrace": "Strategy: one destination row means only vertical moves remain after the first choices",
+      "inputExample": "{\"destination\":[1,4],\"k\":3}",
+      "description": "The path set is small enough to trace by hand.",
+      "testCriteria": "The chosen moves respect the remaining counts for each choice.",
+      "patterns": [
+        "binomial-count",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-corner",
+      "title": "Larger corner destination",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corner Destination",
+      "derivationTrace": "Strategy: a large binomial total still needs exact counts when picking each letter",
+      "inputExample": "{\"destination\":[6,6],\"k\":1}",
+      "description": "The first choice must consider many possible paths.",
+      "testCriteria": "The solver counts paths before each move without enumerating all of them.",
+      "patterns": [
+        "binomial-count",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1289",
+  "number": "1289",
+  "approaches": [
+    { "id": "main", "name": "Row DP with smallest value outside the column", "isMain": true }
+  ],
+  "tags": ["Single cell", "Column rule", "Ties", "Negative values"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one-cell grid has no transition",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the grid may be 1 by 1, so there is no row to step into",
+      "inputExample": "{\"grid\":[[-7]]}",
+      "description": "With a single row the answer is that lone value. Negative input shows that nothing extra is added.",
+      "testCriteria": "The trace has only the start and done frames, and the reported result is the single value.",
+      "patterns": ["row-dp", "base-case"]
+    },
+    {
+      "id": "req-same-column",
+      "title": "The cheapest column in the row above is forbidden",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Column rule",
+      "derivationTrace": "Requirement: consecutive rows may not share a column, so each cell must skip the column it sits in",
+      "inputExample": "{\"grid\":[[1,9],[1,9]]}",
+      "description": "The row above has its smallest value in column 0. The cell in column 0 cannot use it and must take the next allowed value.",
+      "testCriteria": "Each cell in the second row adds the smallest value from a column other than its own, not the row minimum.",
+      "patterns": ["exclude-own-column", "row-dp"]
+    },
+    {
+      "id": "req-ties",
+      "title": "Several cells share the smallest value above",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: values may repeat, so the row minimum can appear in more than one column",
+      "inputExample": "{\"grid\":[[2,2,2],[5,5,5],[2,2,2]]}",
+      "description": "When the minimum is tied, excluding one column still leaves the same value from another column, and the trace should show that.",
+      "testCriteria": "In the middle row every cell sees the same allowed minimum from the row above, and the last row is built from those totals.",
+      "patterns": ["row-dp", "ties", "min-excluding-index"]
+    },
+    {
+      "id": "strat-min-excluding",
+      "title": "Negative totals still compare as plain numbers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: the smallest allowed value is found by a scan, so negative values must compare correctly",
+      "inputExample": "{\"grid\":[[-3,2,1],[4,-5,6],[-1,0,-2]]}",
+      "description": "The scan keeps the least value, which is negative here. A cell whose column holds that minimum must use the next smallest value above it.",
+      "testCriteria": "The cell in the column of the row minimum adds the second smallest value, and the final answer is the smallest total in the last row.",
+      "patterns": ["row-dp", "min-excluding-index", "negative-values"]
+    }
+  ]
+}

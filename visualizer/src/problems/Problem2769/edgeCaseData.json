@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2769",
+  "number": "2769",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Add twice t to num",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Lower Bound",
+    "Maximum Operations",
+    "Single Step"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Smallest allowed values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lower Bound",
+      "derivationTrace": "Smallest allowed values",
+      "inputExample": "{\"num\":1,\"t\":1}",
+      "description": "Both fields sit at their minimum, so the answer is the value after a single operation.",
+      "testCriteria": "The solver must show one operation and report the value reached after it.",
+      "patterns": [
+        "bounds-check",
+        "closed-form"
+      ]
+    },
+    {
+      "id": "req-max",
+      "title": "Largest allowed values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum Operations",
+      "derivationTrace": "Largest allowed values",
+      "inputExample": "{\"num\":50,\"t\":50}",
+      "description": "Both fields sit at their maximum, which exercises the most repeated additions.",
+      "testCriteria": "The trace must show every operation applying the same increment and the final value matching the formula.",
+      "patterns": [
+        "closed-form",
+        "loop-accumulation"
+      ]
+    },
+    {
+      "id": "strat-step",
+      "title": "Each operation adds exactly two",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Step",
+      "derivationTrace": "Each operation adds exactly two",
+      "inputExample": "{\"num\":7,\"t\":3}",
+      "description": "Tests that the increment per operation is two, not one, because x falls by one while num rises by one.",
+      "testCriteria": "After each operation the running answer must grow by two, shown step by step.",
+      "patterns": [
+        "closed-form",
+        "loop-accumulation"
+      ]
+    }
+  ]
+}

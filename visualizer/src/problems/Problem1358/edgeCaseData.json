@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1358",
+  "number": "1358",
+  "approaches": [
+    { "id": "latest-positions", "name": "Latest positions", "isMain": true }
+  ],
+  "tags": ["Too short", "Exact", "Repeats", "Last positions"],
+  "cases": [
+    {
+      "id": "req-too-short",
+      "title": "A string too short to hold three letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too short",
+      "derivationTrace": "Requirement: a substring must contain a, b and c, so it needs at least three characters",
+      "inputExample": "{\"s\":\"ab\"}",
+      "description": "The string has two letters and cannot contain all three.",
+      "testCriteria": "The solver must return 0.",
+      "patterns": ["latest-positions", "window-count"]
+    },
+    {
+      "id": "req-exact",
+      "title": "The whole string is the only valid substring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact",
+      "derivationTrace": "Requirement: a three-letter string with one of each letter is itself the only valid substring",
+      "inputExample": "{\"s\":\"cba\"}",
+      "description": "Each letter appears once, so exactly one substring works.",
+      "testCriteria": "The solver must return 1.",
+      "patterns": ["latest-positions", "window-count"]
+    },
+    {
+      "id": "str-repeats",
+      "title": "Repeated letters before the last required letter",
+      "origin": "strategy",
+      "approach": "latest-positions",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: for each end index, the valid starts are bounded by the earliest of the three last-seen positions",
+      "inputExample": "{\"s\":\"aaacb\"}",
+      "description": "The c and b are near the end, so every valid substring must reach back to the last a before them.",
+      "testCriteria": "The solver must return 3.",
+      "patterns": ["latest-positions", "window-count"]
+    },
+    {
+      "id": "str-last-positions",
+      "title": "The minimum of three last positions changes at each step",
+      "origin": "strategy",
+      "approach": "latest-positions",
+      "tag": "Last positions",
+      "derivationTrace": "Strategy: the minimum of the three last-seen indices is recomputed at every end index",
+      "inputExample": "{\"s\":\"abcabc\"}",
+      "description": "The repeating pattern moves the bottleneck letter, so the count per end index changes each time.",
+      "testCriteria": "The solver must return 10.",
+      "patterns": ["latest-positions", "window-count"]
+    }
+  ]
+}

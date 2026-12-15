@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1085",
+  "number": "1085",
+  "approaches": [
+    { "id": "main", "name": "Smallest value, then digit sum", "isMain": true }
+  ],
+  "tags": ["Zero", "Ties", "Multi-digit"],
+  "cases": [
+    {
+      "id": "req-zero-value",
+      "title": "The smallest value is zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero has digit sum zero, which is even, so the answer is one",
+      "inputExample": "[7, 0, 12]",
+      "description": "The minimum is zero, and its digits add to zero.",
+      "testCriteria": "The result is one.",
+      "patterns": ["min-then-digit-sum", "parity-check"]
+    },
+    {
+      "id": "strat-tie-minimum",
+      "title": "The minimum appears twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the digit sum depends only on the minimum value, so a repeated minimum gives the same result",
+      "inputExample": "[4, 9, 4]",
+      "description": "Two copies of four share the minimum. Choosing either copy gives the same digits.",
+      "testCriteria": "The result matches the parity of the digit sum of four.",
+      "patterns": ["min-then-digit-sum", "parity-check"]
+    },
+    {
+      "id": "req-multi-digit",
+      "title": "A multi-digit minimum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Multi-digit",
+      "derivationTrace": "Requirement: every digit of the minimum is added, not only its first digit or its number of digits",
+      "inputExample": "[100, 101, 250]",
+      "description": "The minimum is one hundred, whose digits add to one, which is odd.",
+      "testCriteria": "The result is zero.",
+      "patterns": ["min-then-digit-sum", "parity-check"]
+    }
+  ]
+}

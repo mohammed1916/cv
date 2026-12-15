@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1190",
+  "number": "1190",
+  "approaches": [
+    { "id": "main", "name": "Stack of segments", "isMain": true }
+  ],
+  "tags": ["Empty Pair", "Nesting", "No Brackets", "Stack Pairing"],
+  "cases": [
+    {
+      "id": "req-empty-pair",
+      "title": "An empty pair leaves the letters alone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Pair",
+      "derivationTrace": "Requirement: a bracket pair may hold no letters, and removing the brackets must still keep the surrounding text",
+      "inputExample": "{\"s\":\"a()b\"}",
+      "description": "An empty pair has nothing to reverse. The solver must still remove the brackets and keep the letters on both sides in order.",
+      "testCriteria": "The output keeps the letters around the empty pair in their original order and contains no bracket characters.",
+      "patterns": ["bracket-matching", "segment-reversal"]
+    },
+    {
+      "id": "req-nesting",
+      "title": "Inner pairs reverse before outer pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nesting",
+      "derivationTrace": "Requirement: reversal starts at the innermost pair, so a reversed inner segment is reversed again by the outer pair",
+      "inputExample": "{\"s\":\"a(b(cd)e)f\"}",
+      "description": "The inner pair flips cd to dc. The outer pair then reverses the whole middle segment, which flips the inner result again.",
+      "testCriteria": "The output must show the inner reversal applied first and the outer reversal applied to that result. A single pass that reverses each pair independently is wrong.",
+      "patterns": ["nested-brackets", "segment-reversal"]
+    },
+    {
+      "id": "req-no-brackets",
+      "title": "Text without brackets is returned unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Brackets",
+      "derivationTrace": "Requirement: the rule applies only inside pairs, so a string with no pairs has nothing to change",
+      "inputExample": "{\"s\":\"xyz\"}",
+      "description": "With no pairs the stack stays empty and the walk should write each letter once in its original order.",
+      "testCriteria": "The output equals the input exactly.",
+      "patterns": ["bracket-matching"]
+    },
+    {
+      "id": "strat-stack-order",
+      "title": "The stack must match the innermost open bracket first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stack Pairing",
+      "derivationTrace": "Strategy: push each open bracket position, and on a close bracket pop the most recent open position to form the segment",
+      "inputExample": "{\"s\":\"((ab)c)\"}",
+      "description": "Two open brackets sit before the letters. Popping the wrong one would pair the outer open bracket with the first close bracket and reverse the wrong span.",
+      "testCriteria": "The innermost pair (ab) is reversed first and the outer pair is reversed after. The output must come from the LIFO pairing.",
+      "patterns": ["monotonic-stack", "bracket-matching", "nested-brackets"]
+    }
+  ]
+}

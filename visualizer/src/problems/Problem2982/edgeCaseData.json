@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2982",
+  "number": "2982",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Run lengths per letter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Run",
+    "Too Short",
+    "Mixed Letters",
+    "Three Copies"
+  ],
+  "cases": [
+    {
+      "id": "req-long-run",
+      "title": "Long single run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Run",
+      "derivationTrace": "Requirement: long runs produce many candidates, which the three-item cap must limit.",
+      "inputExample": "{\"s\":\"yyyyyyyy\"}",
+      "description": "A long run gives the same letter several candidate lengths, and the top three must stay small enough for the linear scan.",
+      "testCriteria": "The answer must follow the third-largest candidate from one long run.",
+      "patterns": [
+        "run-lengths",
+        "top-three"
+      ]
+    },
+    {
+      "id": "req-short",
+      "title": "No letter reaches three candidates",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too Short",
+      "derivationTrace": "Requirement: short strings can have no answer.",
+      "inputExample": "{\"s\":\"aba\"}",
+      "description": "Only one run of length one per letter is available, so no letter has three candidates.",
+      "testCriteria": "The result must be the sentinel.",
+      "patterns": [
+        "run-lengths",
+        "no-solution"
+      ]
+    },
+    {
+      "id": "str-capped",
+      "title": "Competing letters with three-item cap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Letters",
+      "derivationTrace": "Strategy: the capped list must still keep the candidates that matter for the third largest.",
+      "inputExample": "{\"s\":\"ccccddccccddcccc\"}",
+      "description": "The letter c has several runs of different lengths. Keeping only the top three per letter must still give the correct third value.",
+      "testCriteria": "Trimming the candidate list to three must not drop a value that is needed for the answer.",
+      "patterns": [
+        "run-lengths",
+        "top-three",
+        "bounded-list"
+      ]
+    },
+    {
+      "id": "str-third",
+      "title": "Third copy from a shorter run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Three Copies",
+      "derivationTrace": "Strategy: the third largest can be a shorter run, which tests the sorted order of the list.",
+      "inputExample": "{\"s\":\"mmmnmmmmpmm\"}",
+      "description": "The answer may come from a run shorter than the longest one, using overlapping candidates from two runs of the same letter.",
+      "testCriteria": "The third candidate must be taken from the sorted list, not from the longest run.",
+      "patterns": [
+        "run-lengths",
+        "top-three"
+      ]
+    }
+  ]
+}

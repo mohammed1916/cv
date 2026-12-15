@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1227",
+  "number": "1227",
+  "approaches": [
+    { "id": "main", "name": "Closed form from the first passenger's choice", "isMain": true }
+  ],
+  "tags": ["Single seat", "Two seats", "Middle seat", "Large n"],
+  "cases": [
+    {
+      "id": "req-single-seat",
+      "title": "One passenger, one seat",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single seat",
+      "derivationTrace": "Requirement: n can be 1, so the only passenger owns the only seat",
+      "inputExample": "{\"n\":1}",
+      "description": "There is no choice to make and no displacement.",
+      "testCriteria": "The result must be 1.",
+      "patterns": ["closed-form", "base-case"]
+    },
+    {
+      "id": "strat-two-seats",
+      "title": "Two seats give an even chance",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two seats",
+      "derivationTrace": "Strategy: the first passenger either takes their own seat or the last one, each equally likely",
+      "inputExample": "{\"n\":2}",
+      "description": "If the first passenger takes seat 2, the last passenger is displaced. Otherwise they sit correctly.",
+      "testCriteria": "The result must be 0.5.",
+      "patterns": ["closed-form", "first-choice-split"]
+    },
+    {
+      "id": "strat-middle-first-choice",
+      "title": "A middle seat still yields one half",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle seat",
+      "derivationTrace": "Strategy: a middle seat starts a cascade whose end is equally likely to be seat 1 or seat n",
+      "inputExample": "{\"n\":3}",
+      "description": "The first passenger takes seat 2. The next passenger's coin flip decides which end is left over.",
+      "testCriteria": "The result must be 0.5 and the trace must show the cascade choices.",
+      "patterns": ["closed-form", "cascade-symmetry"]
+    },
+    {
+      "id": "req-large-n",
+      "title": "A very large plane does not need simulation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large n",
+      "derivationTrace": "Requirement: n can reach 100000, so the solver must not walk every passenger",
+      "inputExample": "{\"n\":100000}",
+      "description": "The answer must stay constant for any n of at least 2, so a closed form handles the largest case.",
+      "testCriteria": "The result must be 0.5 without a per-passenger loop over the whole plane.",
+      "patterns": ["closed-form", "large-input"]
+    }
+  ]
+}

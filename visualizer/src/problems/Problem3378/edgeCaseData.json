@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3378",
+  "number": "3378",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union-find over pairs whose lcm fits the threshold",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Isolated",
+    "Duplicates",
+    "Boundary",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "req-all-isolated",
+      "title": "No pair fits under the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated",
+      "derivationTrace": "Requirement: when every pair has an lcm above the threshold, each number is its own group",
+      "inputExample": "{\"nums\":[2,3,5],\"threshold\":4}",
+      "description": "Each pair of these primes has lcm equal to the product, which is larger than 4.",
+      "testCriteria": "The count equals the number of values.",
+      "patterns": [
+        "union-find-groups"
+      ]
+    },
+    {
+      "id": "req-threshold-equal",
+      "title": "lcm exactly equal to the threshold joins",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the link uses at most the threshold, so equality counts",
+      "inputExample": "{\"nums\":[2,4,3],\"threshold\":4}",
+      "description": "The lcm of 2 and 4 is exactly the threshold, which must still create a link.",
+      "testCriteria": "The pair is merged when the lcm equals the threshold.",
+      "patterns": [
+        "union-find-groups",
+        "threshold-check"
+      ]
+    },
+    {
+      "id": "str-large-lcm",
+      "title": "Large products stay exact",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large values",
+      "derivationTrace": "Strategy: the lcm is computed as a times b divided by gcd, so the division must happen before the multiplication",
+      "inputExample": "{\"nums\":[30,20,7],\"threshold\":60}",
+      "description": "Dividing by the gcd first keeps the intermediate value small for these inputs.",
+      "testCriteria": "The lcm is computed from the gcd without overflow for values in the allowed range.",
+      "patterns": [
+        "gcd-lcm",
+        "union-find-groups"
+      ]
+    }
+  ]
+}

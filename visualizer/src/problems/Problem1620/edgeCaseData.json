@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1620",
+  "number": "1620",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Grid scan with distance-damped sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero quality",
+    "Tie break",
+    "Radius zero",
+    "Shared point"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-quality",
+      "title": "All towers have zero quality",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero quality",
+      "derivationTrace": "Requirement: when every quality is zero, every point scores zero, so the tie-break decides",
+      "inputExample": "{\"towers\":[[1,1,0],[2,2,0]],\"radius\":2}",
+      "description": "The whole grid ties at zero, so the lexicographic rule is the only deciding factor.",
+      "testCriteria": "The answer must be the lexicographically smallest coordinate.",
+      "patterns": [
+        "grid-scan",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "strat-radius-zero",
+      "title": "Radius zero counts only exact hits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Radius zero",
+      "derivationTrace": "Strategy: with radius zero only the tower cell itself contributes",
+      "inputExample": "{\"towers\":[[0,0,5],[3,3,4]],\"radius\":0}",
+      "description": "Only the exact tower cells score, so the best point is a tower.",
+      "testCriteria": "The solver must return the tower with the highest quality.",
+      "patterns": [
+        "grid-scan",
+        "exact-hit"
+      ]
+    },
+    {
+      "id": "strat-equal-distance",
+      "title": "Two towers equally far from a point",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie break",
+      "derivationTrace": "Strategy: two equal contributions at one point are summed, and a tie in the total goes to the smaller coordinate",
+      "inputExample": "{\"towers\":[[0,0,4],[2,0,4]],\"radius\":3}",
+      "description": "The midpoint is equidistant from both towers, so the sums must be added in full.",
+      "testCriteria": "The answer must combine both contributions and pick the smaller coordinate on a tie.",
+      "patterns": [
+        "grid-scan",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "req-shared-point",
+      "title": "Several towers at the same cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared point",
+      "derivationTrace": "Requirement: towers can share a coordinate, and their qualities add at that cell",
+      "inputExample": "{\"towers\":[[4,4,3],[4,4,2],[0,9,1]],\"radius\":2}",
+      "description": "Stacked towers check that contributions at one cell are summed.",
+      "testCriteria": "The solver must combine both towers at the shared cell.",
+      "patterns": [
+        "grid-scan",
+        "accumulate"
+      ]
+    }
+  ]
+}

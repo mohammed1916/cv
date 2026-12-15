@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3746",
+  "number": "3746",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running a-minus-b balance",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Balanced",
+    "Surplus",
+    "One letter kind",
+    "Order independent"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: the string can be a single letter, which has no balanced pair",
+      "inputExample": "\"a\"",
+      "description": "One letter cannot be removed in a balanced pair.",
+      "testCriteria": "The solver must return one.",
+      "patterns": [
+        "running-balance",
+        "boundary-single"
+      ]
+    },
+    {
+      "id": "req-balanced",
+      "title": "Equal counts of both letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balanced",
+      "derivationTrace": "Requirement: equal counts allow every letter to be removed",
+      "inputExample": "\"abab\"",
+      "description": "Balanced removals can take every letter.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": [
+        "running-balance",
+        "counting"
+      ]
+    },
+    {
+      "id": "strat-surplus",
+      "title": "Leftover surplus letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Surplus",
+      "derivationTrace": "Strategy: the final balance equals the leftover letters after every balanced removal",
+      "inputExample": "\"aaabbab\"",
+      "description": "The running balance ends with extra a letters, and those survive.",
+      "testCriteria": "The solver must return the size of the surplus.",
+      "patterns": [
+        "running-balance",
+        "counting"
+      ]
+    },
+    {
+      "id": "req-one-kind",
+      "title": "Only one letter kind",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One letter kind",
+      "derivationTrace": "Requirement: the string may contain only a letters",
+      "inputExample": "\"aaaa\"",
+      "description": "No b is available, so no removal can happen.",
+      "testCriteria": "The solver must return the full length.",
+      "patterns": [
+        "running-balance",
+        "boundary-single"
+      ]
+    },
+    {
+      "id": "strat-order-free",
+      "title": "Order does not matter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order independent",
+      "derivationTrace": "Strategy: the leftover count depends only on the totals, so reordering must not change it",
+      "inputExample": "\"baab\"",
+      "description": "Rearranging the same letters should give the same leftover count.",
+      "testCriteria": "The solver must return the same leftover as for the unchanged letter counts.",
+      "patterns": [
+        "running-balance",
+        "order-independent"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3230",
+  "number": "3230",
+  "approaches": [
+    { "id": "main", "name": "Join, total, then pick the favourite category", "isMain": true }
+  ],
+  "tags": ["Tie Break", "Single Purchase", "Shared Category", "Empty Join"],
+  "cases": [
+    {
+      "id": "strat-tie-break",
+      "title": "Equal category counts fall back to the alphabetical name",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Break",
+      "derivationTrace": "Strategy: the ranking orders by purchase count, then category name, so a tie must be settled by the name",
+      "inputExample": "{\"Transactions\":[{\"transaction_id\":1,\"customer_id\":7,\"product_id\":10,\"amount\":5},{\"transaction_id\":2,\"customer_id\":7,\"product_id\":20,\"amount\":8}],\"Products\":[{\"product_id\":10,\"category\":\"books\",\"price\":5},{\"product_id\":20,\"category\":\"games\",\"price\":8}]}",
+      "description": "One customer buys one item from each of two categories, so the favourite must come from the name order.",
+      "testCriteria": "The favourite category must be the alphabetically first name, and the distinct count must be two.",
+      "patterns": ["join-then-group", "tie-break-ordering"]
+    },
+    {
+      "id": "strat-single-purchase",
+      "title": "One purchase makes one category",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Purchase",
+      "derivationTrace": "Strategy: a customer with one row still goes through the join, grouping and ranking steps",
+      "inputExample": "{\"Transactions\":[{\"transaction_id\":3,\"customer_id\":4,\"product_id\":30,\"amount\":12}],\"Products\":[{\"product_id\":30,\"category\":\"tools\",\"price\":12}]}",
+      "description": "The customer has a single purchase, so the total, count and favourite category all come from one row.",
+      "testCriteria": "The output must show one row with the purchase count and distinct count both equal to one.",
+      "patterns": ["join-then-group", "single-row-group"]
+    },
+    {
+      "id": "strat-shared-category",
+      "title": "Several products in one category count as one distinct category",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Category",
+      "derivationTrace": "Strategy: distinct categories is a separate count from purchase count, so repeated categories must not add to it",
+      "inputExample": "{\"Transactions\":[{\"transaction_id\":4,\"customer_id\":9,\"product_id\":40,\"amount\":3},{\"transaction_id\":5,\"customer_id\":9,\"product_id\":41,\"amount\":4},{\"transaction_id\":6,\"customer_id\":9,\"product_id\":40,\"amount\":3}],\"Products\":[{\"product_id\":40,\"category\":\"fruit\",\"price\":3},{\"product_id\":41,\"category\":\"fruit\",\"price\":4}]}",
+      "description": "Three purchases all land in one category, so the favourite is clear but the distinct count stays at one.",
+      "testCriteria": "The distinct category count must be one while the purchase count is three.",
+      "patterns": ["distinct-count", "join-then-group"]
+    },
+    {
+      "id": "req-empty-join",
+      "title": "Purchases with no matching product",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Join",
+      "derivationTrace": "Requirement: the join is inner, so a purchase whose product is absent from the product list cannot contribute",
+      "inputExample": "{\"Transactions\":[{\"transaction_id\":8,\"customer_id\":2,\"product_id\":99,\"amount\":6}],\"Products\":[{\"product_id\":50,\"category\":\"music\",\"price\":6}]}",
+      "description": "The only purchase has no matching product, so the join leaves nothing to report for that customer.",
+      "testCriteria": "The solver must not invent a category for an unmatched product, and the customer should not appear in the output.",
+      "patterns": ["inner-join", "missing-key"]
+    }
+  ]
+}

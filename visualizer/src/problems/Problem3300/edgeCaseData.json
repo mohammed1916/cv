@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3300",
+  "number": "3300",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit sum minimum in one pass",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Ties",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One number, the largest allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "The only element is also the minimum, so its digit sum is the answer",
+      "inputExample": "{\"nums\":[10000]}",
+      "description": "Tests the top of the value range where the digit sum is small.",
+      "testCriteria": "The solver returns the digit sum of the one element, computed with the same rule as the list.",
+      "patterns": [
+        "digit-sum",
+        "single-pass-min"
+      ]
+    },
+    {
+      "id": "strat-tie",
+      "title": "Two values share the smallest digit sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "The minimum is a value, not an index, so ties are fine as long as the number is correct",
+      "inputExample": "{\"nums\":[10000,999,1]}",
+      "description": "Two entries have digit sum 1 and one has 27, which tests the comparison of equal minima.",
+      "testCriteria": "The minimum digit sum is returned as a number.",
+      "patterns": [
+        "digit-sum",
+        "single-pass-min"
+      ]
+    },
+    {
+      "id": "strat-smallest-not-min",
+      "title": "The smallest original number is not the smallest digit sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Ranking by digit sum should not use the raw value order",
+      "inputExample": "{\"nums\":[19,28,9]}",
+      "description": "Raw order and digit-sum order disagree, so the solver must compare transformed values.",
+      "testCriteria": "The answer is the digit sum of whichever transformed value is smallest, not the digit sum of the smallest raw number.",
+      "patterns": [
+        "digit-sum",
+        "single-pass-min"
+      ]
+    }
+  ]
+}

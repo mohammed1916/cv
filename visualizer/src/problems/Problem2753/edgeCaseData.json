@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2753",
+  "number": "2753",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Anchor lap counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single open",
+    "Full lap",
+    "Closed doors",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single-open",
+      "title": "Only one open door in the ring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single open",
+      "derivationTrace": "Requirement: at least one door starts open, and that door is the first landmark",
+      "inputExample": "{\"street\":[0,0,1,0],\"k\":4}",
+      "description": "With one open door the walker finds that door first and must still establish a full lap as the count. It checks the anchor logic when there is no second open door.",
+      "testCriteria": "The trace must show the anchor being set on the only open door and the answer computed from the lap that returns to it.",
+      "patterns": [
+        "ring-walk",
+        "anchor-lap"
+      ]
+    },
+    {
+      "id": "req-bound-equals-count",
+      "title": "Bound equals the house count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: k is at least the number of houses and at most 60",
+      "inputExample": "{\"street\":[1,1,0,1,0,1],\"k\":6}",
+      "description": "The upper bound equals the number of houses, so the walk is exactly one lap long. It tests the edge where the step limit is not larger than needed.",
+      "testCriteria": "The trace must show the step loop running up to k without skipping the last house.",
+      "patterns": [
+        "ring-walk",
+        "bounded-steps"
+      ]
+    },
+    {
+      "id": "strat-anchor-lap",
+      "title": "Reopened anchor fixes the lap length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full lap",
+      "derivationTrace": "Strategy: the anchor is the landmark whose second visit marks one full lap",
+      "inputExample": "{\"street\":[1,0,0,1,0,0],\"k\":8}",
+      "description": "The walker returns to the anchor after exactly one lap, so the step count at that moment gives the house count. The example checks that the second visit to the anchor is recorded as the answer.",
+      "testCriteria": "The trace must show the anchor being reached again and the step number at that visit becoming the answer.",
+      "patterns": [
+        "ring-walk",
+        "anchor-lap"
+      ]
+    },
+    {
+      "id": "strat-closed-doors",
+      "title": "Closed doors are ignored",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Closed doors",
+      "derivationTrace": "Strategy: only open doors change the answer, and each is closed after it is used",
+      "inputExample": "{\"street\":[0,1,1,0,0],\"k\":5}",
+      "description": "Closed doors give no information, so the walker must skip them without changing the answer. The example has closed doors between the open ones.",
+      "testCriteria": "The trace must show closed doors producing no update and open doors being closed once after they are counted.",
+      "patterns": [
+        "ring-walk",
+        "state-update"
+      ]
+    }
+  ]
+}

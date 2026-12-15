@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem936",
+  "number": "936",
+  "approaches": [
+    { "id": "main", "name": "Greedy reverse stamping", "isMain": true }
+  ],
+  "tags": ["Exact match", "Impossible", "Overlap", "All-star window"],
+  "cases": [
+    {
+      "id": "req-exact-match",
+      "title": "Stamp and target are the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact match",
+      "derivationTrace": "Requirement: when the target has the stamp's length, one stamp press must produce it",
+      "inputExample": "{\"stamp\":\"xy\",\"target\":\"xy\"}",
+      "description": "The only window is the whole target, so one reverse step turns every position into a question mark.",
+      "testCriteria": "The answer contains exactly one move, at position 0.",
+      "patterns": ["reverse-stamping", "window-match"]
+    },
+    {
+      "id": "req-impossible",
+      "title": "No window ever matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: the answer is empty when no sequence of presses can build the target",
+      "inputExample": "{\"stamp\":\"ab\",\"target\":\"ba\"}",
+      "description": "The stamp's letters appear in the target in the wrong order, so no window can be stamped in reverse.",
+      "testCriteria": "The answer is an empty list. The loop must end without marking any position as a question mark.",
+      "patterns": ["reverse-stamping", "no-progress-exit"]
+    },
+    {
+      "id": "strategy-overlap",
+      "title": "Overlapping stamps must be undone in the right order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: a later press can overwrite the end of an earlier one, so reverse stamping must wipe the later window first",
+      "inputExample": "{\"stamp\":\"abc\",\"target\":\"abcbc\"}",
+      "description": "The first window matches at position 0. After that the window at position 2 matches using the question marks as wildcards.",
+      "testCriteria": "The answer has two moves, and the reversed list (the forward presses) must rebuild abcbc exactly.",
+      "patterns": ["reverse-stamping", "wildcard-match"]
+    },
+    {
+      "id": "strategy-all-stars",
+      "title": "A fully starred window must not count as progress",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All-star window",
+      "derivationTrace": "Strategy: once a window is all question marks it matches every stamp, so the solver must skip it to avoid endless re-stamping",
+      "inputExample": "{\"stamp\":\"aa\",\"target\":\"aaa\"}",
+      "description": "After the first reverse step, the middle window is still fully matchable. The check that a window holds at least one letter stops it from adding moves forever.",
+      "testCriteria": "The answer has two moves, and the loop finishes once every position is a question mark.",
+      "patterns": ["reverse-stamping", "wildcard-match", "termination-check"]
+    }
+  ]
+}

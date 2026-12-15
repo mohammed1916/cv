@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3098",
+  "number": "3098",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate gap thresholds and count subsequences",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum size",
+    "Duplicates",
+    "Sorted",
+    "Negatives"
+  ],
+  "cases": [
+    {
+      "id": "req-pair",
+      "title": "Smallest allowed size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: k is at least 2",
+      "inputExample": "{\"nums\":[3,7],\"k\":2}",
+      "description": "Two numbers form one pair, so the power is their gap.",
+      "testCriteria": "The answer equals the single gap.",
+      "patterns": [
+        "subsequence-power",
+        "sorted-gaps"
+      ]
+    },
+    {
+      "id": "strat-threshold",
+      "title": "Gap thresholds drive the count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted",
+      "derivationTrace": "Approach: collect all pairwise differences and count per threshold",
+      "inputExample": "{\"nums\":[4,1,7,10],\"k\":3}",
+      "description": "Sorting exposes which gaps are possible, and each threshold counts subsequences that keep all gaps at least that large.",
+      "testCriteria": "The answer sums over the distinct gap thresholds.",
+      "patterns": [
+        "subsequence-power",
+        "sorted-gaps",
+        "dp-count"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Equal values force a zero gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: duplicates are allowed",
+      "inputExample": "{\"nums\":[5,5,5],\"k\":2}",
+      "description": "Equal values produce a zero minimum gap, which tests the zero threshold.",
+      "testCriteria": "The zero gap must be handled and not lost.",
+      "patterns": [
+        "subsequence-power"
+      ]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative values sort first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: values may be negative",
+      "inputExample": "{\"nums\":[-10,0,-4,7],\"k\":3}",
+      "description": "Negative numbers change the sorted order, so gap computation must not assume positives.",
+      "testCriteria": "Gaps come from sorted differences, which are non-negative.",
+      "patterns": [
+        "sorted-gaps"
+      ]
+    }
+  ]
+}

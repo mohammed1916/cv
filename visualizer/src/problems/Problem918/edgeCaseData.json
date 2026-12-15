@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem918",
+  "number": "918",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Maximum and minimum subarray with the total",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All negative",
+    "Whole wrap",
+    "Single value"
+  ],
+  "cases": [
+    {
+      "id": "req-all-negative",
+      "title": "All negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All negative",
+      "derivationTrace": "Requirement: the best answer is the largest single element, not an empty subarray",
+      "inputExample": "{\"nums\":[-3,-1,-2]}",
+      "description": "An empty subarray is not allowed, so the least negative value wins.",
+      "testCriteria": "The visual must report the largest single value.",
+      "patterns": [
+        "kadane-max",
+        "nonempty-answer"
+      ]
+    },
+    {
+      "id": "str-wrap-wins",
+      "title": "Wrapping segment is best",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Whole wrap",
+      "derivationTrace": "Strategy: the complement of the minimum block can be the best circular run",
+      "inputExample": "{\"nums\":[5,-3,5]}",
+      "description": "The two ends join across the boundary to form the best run.",
+      "testCriteria": "The visual must highlight the wrapping arc and report its sum.",
+      "patterns": [
+        "kadane-min",
+        "circular-complement"
+      ]
+    },
+    {
+      "id": "str-whole-array",
+      "title": "Whole array is best",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Whole wrap",
+      "derivationTrace": "Strategy: when the minimum block is empty the total equals the ordinary maximum",
+      "inputExample": "{\"nums\":[2,4,1]}",
+      "description": "No negative block exists to remove, so the full sum is the answer.",
+      "testCriteria": "The visual must show the whole ring as the chosen arc.",
+      "patterns": [
+        "kadane-max",
+        "circular-complement"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "Single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: one element is the only nonempty subarray",
+      "inputExample": "{\"nums\":[6]}",
+      "description": "The answer is that element.",
+      "testCriteria": "The visual must show the single element.",
+      "patterns": [
+        "kadane-max"
+      ]
+    }
+  ]
+}

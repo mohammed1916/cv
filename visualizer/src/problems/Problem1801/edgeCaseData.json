@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1801",
+  "number": "1801",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two heaps match best opposite",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Buys only",
+    "Crossing",
+    "Partial fill"
+  ],
+  "cases": [
+    {
+      "id": "req-buys",
+      "title": "Buys only remain in the backlog",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Buys only",
+      "derivationTrace": "Requirement: with no sells nothing can match",
+      "inputExample": "{\"orders\":[[10,5,0],[12,3,0]]}",
+      "description": "Every buy stays in the backlog untouched.",
+      "testCriteria": "The backlog total equals the sum of the amounts.",
+      "patterns": [
+        "two-heaps",
+        "order-matching"
+      ]
+    },
+    {
+      "id": "strat-cross",
+      "title": "Sell crosses a buy and is partly absorbed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Crossing",
+      "derivationTrace": "Strategy: a sell matches the highest buy at or above its price",
+      "inputExample": "{\"orders\":[[10,5,0],[9,3,1]]}",
+      "description": "The sell at 9 is willing to match the buy at 10, so both sides shrink.",
+      "testCriteria": "The remaining amounts show the buy reduced and the sell gone.",
+      "patterns": [
+        "two-heaps",
+        "order-matching"
+      ]
+    },
+    {
+      "id": "strat-partial",
+      "title": "Large sell leaves a remainder",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial fill",
+      "derivationTrace": "Strategy: a sell larger than the best buy keeps going against the next buy",
+      "inputExample": "{\"orders\":[[12,2,0],[11,2,0],[10,9,1]]}",
+      "description": "The sell consumes the best buy, then the next one, then rests with leftover amount.",
+      "testCriteria": "The leftover sell is kept in the sell heap.",
+      "patterns": [
+        "two-heaps",
+        "order-matching"
+      ]
+    }
+  ]
+}

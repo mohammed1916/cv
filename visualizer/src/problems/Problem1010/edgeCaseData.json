@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1010",
+  "number": "1010",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Remainder count with complement lookup",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Remainder",
+    "Half Multiples",
+    "Complement"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-rem",
+      "title": "Multiples of sixty pair among themselves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Remainder",
+      "derivationTrace": "Requirement: durations with remainder zero need a partner with remainder zero, so they share one counting slot",
+      "inputExample": "[60,60,60]",
+      "description": "Three songs with remainder zero form three pairs, and the complement slot for zero is the zero slot itself.",
+      "testCriteria": "The solver must count every pair in the zero group and not pair a song with itself.",
+      "patterns": [
+        "remainder-count",
+        "complement-lookup"
+      ]
+    },
+    {
+      "id": "req-half",
+      "title": "Remainder thirty pairs with itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Half Multiples",
+      "derivationTrace": "Requirement: thirty is its own complement, so a group of equal remainders pairs inside the group",
+      "inputExample": "[30,30,30,30]",
+      "description": "Four songs with remainder thirty form every unordered pair in that group.",
+      "testCriteria": "The total must count unordered pairs within one remainder group, not ordered pairs.",
+      "patterns": [
+        "remainder-count",
+        "self-complement"
+      ]
+    },
+    {
+      "id": "str-complement",
+      "title": "Two different remainders meet through complement",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Complement",
+      "derivationTrace": "Strategy: a song with remainder r looks up the earlier count of remainder 60 minus r",
+      "inputExample": "[1,59,61,119,121]",
+      "description": "Remainders 1 and 59 complete each other, and the lookup must count earlier songs of the matching remainder before adding the current one.",
+      "testCriteria": "The visual must show the count being read before the current remainder is added to its own slot.",
+      "patterns": [
+        "remainder-count",
+        "complement-lookup"
+      ]
+    }
+  ]
+}

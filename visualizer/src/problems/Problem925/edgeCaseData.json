@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem925",
+  "number": "925",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers over name and typed text",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing final letter",
+    "Unexpected character",
+    "Identical input"
+  ],
+  "cases": [
+    {
+      "id": "str-two-pointer",
+      "title": "Each typed character consumes or repeats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Identical input",
+      "derivationTrace": "Matching characters advance both markers, and a repeat only advances the typed marker.",
+      "inputExample": "{\"name\":\"ab\",\"typed\":\"aabb\"}",
+      "description": "Shows the typed marker repeating a letter while the name marker waits.",
+      "testCriteria": "Every typed character is accepted and the name is fully consumed.",
+      "patterns": [
+        "two-pointers",
+        "subsequence-match"
+      ]
+    },
+    {
+      "id": "req-missing-tail",
+      "title": "Name characters left unconsumed fail the check",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing final letter",
+      "derivationTrace": "The typed text ends before the final name letter is matched.",
+      "inputExample": "{\"name\":\"xyz\",\"typed\":\"xy\"}",
+      "description": "Checks that the visual does not accept an incomplete match.",
+      "testCriteria": "The check fails because the name still has an unmatched character.",
+      "patterns": [
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "str-foreign",
+      "title": "A typed letter that matches neither way is rejected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unexpected character",
+      "derivationTrace": "A character that is not the next name letter and not a repeat of the previous typed letter stops the match.",
+      "inputExample": "{\"name\":\"ab\",\"typed\":\"abc\"}",
+      "description": "Shows the marker stalling on a foreign letter.",
+      "testCriteria": "The check fails at the foreign character.",
+      "patterns": [
+        "two-pointers",
+        "subsequence-match"
+      ]
+    }
+  ]
+}

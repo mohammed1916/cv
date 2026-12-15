@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3298",
+  "number": "3298",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with a covered check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Long window",
+    "Repeated letters",
+    "Shrink",
+    "Impossible"
+  ],
+  "cases": [
+    {
+      "id": "strat-long-prefix",
+      "title": "A long run that fails until the last letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long window",
+      "derivationTrace": "The right edge must travel the whole string before the window covers word2",
+      "inputExample": "{\"word1\":\"qqqqqqqqqqqqqqqz\",\"word2\":\"z\"}",
+      "description": "The window must grow across many non-covering positions before it can count anything.",
+      "testCriteria": "Each start counts only after the window reaches the final letter.",
+      "patterns": [
+        "sliding-window",
+        "monotonic-right"
+      ]
+    },
+    {
+      "id": "strat-repeat-needed",
+      "title": "word2 needs a letter twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "The shrink step must remove letters without breaking the required count",
+      "inputExample": "{\"word1\":\"lxlxl\",\"word2\":\"ll\"}",
+      "description": "Shrinking past a needed copy should stop the count from being added.",
+      "testCriteria": "Only windows keeping both copies of l are counted.",
+      "patterns": [
+        "sliding-window",
+        "letter-count-cover"
+      ]
+    },
+    {
+      "id": "req-no-cover",
+      "title": "No substring can contain word2",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "When the whole string lacks one needed letter, every window fails and the total is 0",
+      "inputExample": "{\"word1\":\"abcabcabc\",\"word2\":\"abz\"}",
+      "description": "Tests that the right edge stops at the end without counting.",
+      "testCriteria": "The total reflects that no substring qualifies.",
+      "patterns": [
+        "sliding-window",
+        "impossible-zero"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem332",
+  "number": "332",
+  "approaches": [
+    { "id": "main", "name": "Hierholzer's dead-end stack", "isMain": true }
+  ],
+  "tags": ["Single ticket", "Lexical order", "Dead end", "Repeated tickets"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One ticket gives a two-stop itinerary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single ticket",
+      "derivationTrace": "Requirement: every ticket must be used once, so one ticket is the whole route",
+      "inputExample": "[[\"JFK\",\"ATL\"]]",
+      "description": "The only ticket starts at the origin and ends at the only other airport.",
+      "testCriteria": "The solver returns JFK then ATL.",
+      "patterns": ["euler-path", "base-case"]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Repeated tickets are all used",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated tickets",
+      "derivationTrace": "Requirement: a multigraph may have the same ticket twice, and both copies must appear",
+      "inputExample": "[[\"JFK\",\"LHR\"],[\"LHR\",\"JFK\"],[\"JFK\",\"LHR\"]]",
+      "description": "The same pair of airports occurs twice, so the route must cross it both times.",
+      "testCriteria": "The solver returns a route with four airports and every ticket used once.",
+      "patterns": ["euler-path", "multigraph-edges"]
+    },
+    {
+      "id": "strat-dead-end",
+      "title": "A dead end is placed at the end of the route",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dead end",
+      "derivationTrace": "Strategy: when an airport has no tickets left it is pushed to the route, and the route is reversed at the end",
+      "inputExample": "[[\"JFK\",\"AAA\"],[\"AAA\",\"JFK\"],[\"JFK\",\"BBB\"]]",
+      "description": "The walk runs into a dead end before all tickets are used, so the stack ordering matters.",
+      "testCriteria": "The solver returns the reversed route that ends at the dead-end airport.",
+      "patterns": ["hierholzer-stack", "dead-end-reversal"]
+    },
+    {
+      "id": "strat-lex",
+      "title": "Smallest destination is taken first at a branch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lexical order",
+      "derivationTrace": "Strategy: outgoing tickets are kept sorted, so the walk takes the smallest destination first",
+      "inputExample": "[[\"JFK\",\"KUL\"],[\"JFK\",\"NRT\"],[\"NRT\",\"JFK\"]]",
+      "description": "At JFK two destinations are possible, and the lexically smaller one must be the one taken first.",
+      "testCriteria": "The solver takes the smaller destination first at the branch and still returns a complete route.",
+      "patterns": ["lexical-order", "hierholzer-stack"]
+    }
+  ]
+}

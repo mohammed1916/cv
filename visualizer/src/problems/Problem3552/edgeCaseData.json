@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3552",
+  "number": "3552",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first search over cell and portal-letter mask",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Obstacles",
+    "Single cell",
+    "Portal mask",
+    "Letter limit"
+  ],
+  "cases": [
+    {
+      "id": "req-obstacle",
+      "title": "A wall forces a detour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Obstacles",
+      "derivationTrace": "Requirement: obstacle cells cannot be entered",
+      "inputExample": "{\"matrix\":[\"...\",\".#.\",\"...\"]}",
+      "description": "The direct route is blocked, so the path must go around the wall.",
+      "testCriteria": "The move count reflects the detour, not the straight-line distance.",
+      "patterns": [
+        "bfs-obstacle",
+        "shortest-moves"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Start is already the goal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the grid may be one cell",
+      "inputExample": "{\"matrix\":[\".\"]}",
+      "description": "The start and finish are the same cell.",
+      "testCriteria": "The answer is zero moves.",
+      "patterns": [
+        "boundary-start-goal"
+      ]
+    },
+    {
+      "id": "str-mask",
+      "title": "Teleport only once per letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Portal mask",
+      "derivationTrace": "Strategy: a bit mask records which letters have been used",
+      "inputExample": "{\"matrix\":[\"A..A\",\"..#.\",\".B.B\"]}",
+      "description": "Teleporting through a letter sets its bit, so a second visit to that letter must not teleport again.",
+      "testCriteria": "Teleports cost no move and each letter is used at most once on any path.",
+      "patterns": [
+        "bitmask-state",
+        "bfs-layers"
+      ]
+    },
+    {
+      "id": "req-letters",
+      "title": "Six portal letters is the cap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Letter limit",
+      "derivationTrace": "Requirement: at most six different portal letters",
+      "inputExample": "{\"matrix\":[\"ABC\",\"DEF\"]}",
+      "description": "Six distinct letters fill every bit the state can hold.",
+      "testCriteria": "The search handles the maximum number of letters without overflow.",
+      "patterns": [
+        "bitmask-state",
+        "letter-cap"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem28",
+  "number": "28",
+  "approaches": [
+    { "id": "main", "name": "Check every window in order", "isMain": true }
+  ],
+  "tags": ["Not found", "Needle longer", "Late match", "Partial overlap", "Full length"],
+  "cases": [
+    {
+      "id": "req-needle-longer",
+      "title": "A needle longer than the haystack cannot fit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Needle longer",
+      "derivationTrace": "Requirement: the needle may be longer than the haystack, which leaves no window at all",
+      "inputExample": "{\"haystack\":\"ab\",\"needle\":\"abc\"}",
+      "description": "There is no start index where the needle could fit, so the answer is -1.",
+      "testCriteria": "The visual shows that no window fits and the answer is -1.",
+      "patterns": ["window-scan", "length-guard"]
+    },
+    {
+      "id": "req-not-found",
+      "title": "A near-miss pattern is never found",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Not found",
+      "derivationTrace": "Requirement: the answer is -1 when the needle never appears contiguously",
+      "inputExample": "{\"haystack\":\"banana\",\"needle\":\"bnn\"}",
+      "description": "Every letter of the needle occurs in the haystack, but never in that order and adjacency.",
+      "testCriteria": "Each window fails at some character, the scan reaches the last valid start, and the answer is -1.",
+      "patterns": ["window-scan", "mismatch-early-exit"]
+    },
+    {
+      "id": "strategy-late-match",
+      "title": "Early windows fail before the match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late match",
+      "derivationTrace": "Strategy: each start index is tried in order, so the first success is the earliest one",
+      "inputExample": "{\"haystack\":\"aaaaab\",\"needle\":\"aab\"}",
+      "description": "The first windows match two characters and then fail, so the match appears only near the end.",
+      "testCriteria": "Earlier windows fail at the third character, and the first complete match is reported.",
+      "patterns": ["window-scan", "mismatch-early-exit"]
+    },
+    {
+      "id": "strategy-partial-overlap",
+      "title": "A partial match is abandoned and retried",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial overlap",
+      "derivationTrace": "Strategy: a failing window must not skip the next start index",
+      "inputExample": "{\"haystack\":\"mississippi\",\"needle\":\"issip\"}",
+      "description": "The window at index one matches several letters before failing, and the true match begins later.",
+      "testCriteria": "The scan leaves the first partial window and tries the next start index, then reports the complete match.",
+      "patterns": ["window-scan", "restart-after-mismatch"]
+    },
+    {
+      "id": "req-full-length",
+      "title": "The needle equals the haystack",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full length",
+      "derivationTrace": "Requirement: the needle may be as long as the haystack, which leaves exactly one window",
+      "inputExample": "{\"haystack\":\"abc\",\"needle\":\"abc\"}",
+      "description": "There is only one start index, and it either matches completely or the answer is -1.",
+      "testCriteria": "Exactly one window is checked, and the answer is index zero.",
+      "patterns": ["window-scan", "single-window"]
+    }
+  ]
+}

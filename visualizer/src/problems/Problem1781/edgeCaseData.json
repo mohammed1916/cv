@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1781",
+  "number": "1781",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Expand substring frequency counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Uniform",
+    "Distinct",
+    "Dominant Run"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "All characters are identical",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uniform",
+      "derivationTrace": "Every substring has one letter, so the highest and lowest positive counts are equal.",
+      "inputExample": "{\"s\":\"ccccc\"}",
+      "description": "The total beauty is zero.",
+      "testCriteria": [
+        "frequency-sweep",
+        "substring-expansion"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "All characters are different",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct",
+      "derivationTrace": "Each letter appears once in any substring, so the spread between positive counts is zero.",
+      "inputExample": "{\"s\":\"abcd\"}",
+      "description": "The total beauty is zero.",
+      "testCriteria": [
+        "frequency-sweep",
+        "substring-expansion"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "A long run and one other letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dominant Run",
+      "derivationTrace": "Absent letters must not be treated as a minimum of zero, so the minimum positive count is the single other letter.",
+      "inputExample": "{\"s\":\"aaaab\"}",
+      "description": "Substrings that include the lone letter use its count as the minimum and absent letters are ignored.",
+      "testCriteria": [
+        "frequency-sweep",
+        "absent-letter-skip"
+      ]
+    }
+  ]
+}

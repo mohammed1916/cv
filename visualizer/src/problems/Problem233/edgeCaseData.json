@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem233",
+  "number": "233",
+  "approaches": [
+    { "id": "main", "name": "Place-by-place counting", "isMain": true }
+  ],
+  "tags": ["Zero", "Current Digit", "Carry Boundary", "All Nines"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero gives no ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the range from 1 to n is empty when n is 0",
+      "inputExample": "0",
+      "description": "There are no numbers to write out, so the count must be zero with no place-value work.",
+      "testCriteria": "The solver returns zero through its early-return branch.",
+      "patterns": ["place-value-counting"]
+    },
+    {
+      "id": "strat-current-one",
+      "title": "A current digit of one adds the lower part",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Current Digit",
+      "derivationTrace": "Strategy: when the digit at a place is 1, the numbers below that place add a partial block that the other two cases do not",
+      "inputExample": "13",
+      "description": "The tens digit is 1, so the count needs the complete blocks plus the low digits plus one for the partial block.",
+      "testCriteria": "The solver's total matches a direct count of the digit 1 in the numbers from 1 to 13, using its own trace.",
+      "patterns": ["place-value-counting", "digit-split"]
+    },
+    {
+      "id": "strat-carry-zero",
+      "title": "A zero digit uses only full blocks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry Boundary",
+      "derivationTrace": "Strategy: when the current digit is 0 the partial block is empty, so only complete blocks count",
+      "inputExample": "10",
+      "description": "The tens place is zero at the boundary where the next place rolls over, so no partial block should be added.",
+      "testCriteria": "The solver's total matches a direct count of the digit 1 in the numbers from 1 to 10.",
+      "patterns": ["place-value-counting", "digit-split"]
+    },
+    {
+      "id": "strat-all-nines",
+      "title": "Every digit above one contributes full blocks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Nines",
+      "derivationTrace": "Strategy: with digits of 9 at each place, every place is above one and only complete blocks are counted",
+      "inputExample": "999",
+      "description": "Each place holds a digit above one, so the high part alone determines the count at that place.",
+      "testCriteria": "The solver's total matches a direct count of the digit 1 in the numbers from 1 to 999.",
+      "patterns": ["place-value-counting", "digit-split"]
+    }
+  ]
+}

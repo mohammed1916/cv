@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem280",
+  "number": "280",
+  "approaches": [
+    { "id": "main", "name": "Single pass with local swaps", "isMain": true }
+  ],
+  "tags": ["Single value", "Already valid", "Equal values", "Descending run", "Breaking pairs"],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value has no neighbour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the array can have length one, so no pair needs checking",
+      "inputExample": "[5]",
+      "description": "The only value is trivially in order, and the loop must not look at a missing neighbour.",
+      "testCriteria": "The output must be the same single value.",
+      "patterns": ["local-swap-greedy"]
+    },
+    {
+      "id": "req-already-valid",
+      "title": "The array already has the wiggle shape",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already valid",
+      "derivationTrace": "Requirement: an input that already satisfies the rule should not be broken by extra swaps",
+      "inputExample": "[1,3,2,5]",
+      "description": "Every pair already alternates correctly, so a correct solver can leave the array unchanged.",
+      "testCriteria": "The output must satisfy the wiggle relation at every index; no swap is required.",
+      "patterns": ["local-swap-greedy"]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "All values are the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: equal neighbours satisfy the non-strict relation",
+      "inputExample": "[4,4,4,4]",
+      "description": "Every comparison is a tie, so the swap rule must not move values unnecessarily.",
+      "testCriteria": "The output must still satisfy the wiggle relation, which equal values do.",
+      "patterns": ["local-swap-greedy"]
+    },
+    {
+      "id": "str-breaking-pairs",
+      "title": "Swaps must not break the pair before",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Breaking pairs",
+      "derivationTrace": "Strategy: a swap at index i only touches i and i-1, so earlier pairs must stay valid",
+      "inputExample": "[6,1,8,3,9,2]",
+      "description": "Several neighbouring pairs break the rule in turn, so each fix has to be checked against the pair before it.",
+      "testCriteria": "The output must satisfy the wiggle relation at every index, which the local swaps must guarantee.",
+      "patterns": ["local-swap-greedy"]
+    },
+    {
+      "id": "req-descending-run",
+      "title": "A strictly falling run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Descending run",
+      "derivationTrace": "Requirement: a sorted-down array forces a swap at every second pair",
+      "inputExample": "[9,7,5,3,1]",
+      "description": "Each neighbour is smaller than the one before, so the rule forces repeated local fixes.",
+      "testCriteria": "The output must alternate up and down at every index.",
+      "patterns": ["local-swap-greedy"]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2773",
+  "number": "2773",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack walk over real children",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Leaf Chain",
+    "Skewed Depth"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Single node tree",
+      "inputExample": "{\"v\":5}",
+      "description": "The root is also a leaf, so the height is the single node count.",
+      "testCriteria": "The solver must report height one for one node.",
+      "patterns": [
+        "stack-traversal"
+      ]
+    },
+    {
+      "id": "strat-leaf-chain",
+      "title": "Leaf links are not followed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leaf Chain",
+      "derivationTrace": "Leaf links are not followed",
+      "inputExample": "{\"v\":1,\"l\":{\"v\":2},\"r\":{\"v\":3,\"l\":{\"v\":4}}}",
+      "description": "The special leaf chain joins leaves sideways; following it would overcount the height.",
+      "testCriteria": "The trace must skip the leaf chain and count only real parent-to-child depth.",
+      "patterns": [
+        "stack-traversal",
+        "leaf-link-skip"
+      ]
+    },
+    {
+      "id": "strat-skew",
+      "title": "Right-skewed chain of real children",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skewed Depth",
+      "derivationTrace": "Right-skewed chain of real children",
+      "inputExample": "{\"v\":1,\"r\":{\"v\":2,\"r\":{\"v\":3,\"r\":{\"v\":4}}}}",
+      "description": "Every node has one real child, so depth grows by one at each level.",
+      "testCriteria": "Depth must increase by one per level in the trace.",
+      "patterns": [
+        "stack-traversal"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Mixed left and right depth",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leaf Chain",
+      "derivationTrace": "Mixed left and right depth",
+      "inputExample": "{\"v\":9,\"l\":{\"v\":8,\"l\":{\"v\":7}},\"r\":{\"v\":6}}",
+      "description": "The deepest branch is on the left, so the solver must not stop at the shallower right branch.",
+      "testCriteria": "The maximum depth must come from the deepest real branch.",
+      "patterns": [
+        "stack-traversal",
+        "max-depth"
+      ]
+    }
+  ]
+}

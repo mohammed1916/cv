@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1114",
+  "number": "1114",
+  "approaches": [
+    { "id": "main", "name": "Two semaphores in sequence", "isMain": true }
+  ],
+  "tags": ["Reverse Arrival", "Middle First", "Sorted Arrival"],
+  "cases": [
+    {
+      "id": "req-reverse-arrival",
+      "title": "Threads arrive in reverse order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reverse Arrival",
+      "derivationTrace": "Requirement: the calls can arrive in any order, so the last method may start first",
+      "inputExample": "{\"nums\":[3,2,1]}",
+      "description": "The third method starts first and must wait for both earlier words. The output must still read first, second, third.",
+      "testCriteria": "third() waits until second() has printed, and the printed text is first, second, third.",
+      "patterns": ["semaphore-chain", "ordering"]
+    },
+    {
+      "id": "req-middle-first",
+      "title": "The middle method arrives first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Middle First",
+      "derivationTrace": "Requirement: a method must wait for its predecessor even when it is not the first to arrive",
+      "inputExample": "{\"nums\":[2,3,1]}",
+      "description": "second() arrives before first(). It has to block until first() prints, then release third().",
+      "testCriteria": "second() does not print before first(); the final text is still first, second, third.",
+      "patterns": ["semaphore-chain", "ordering"]
+    },
+    {
+      "id": "strat-sorted-arrival",
+      "title": "Threads arrive in the natural order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted Arrival",
+      "derivationTrace": "Strategy: each stage signals the next, so the natural order should run without waiting",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "When the methods are called in order, each one should find its signal already available and print right away.",
+      "testCriteria": "Each method prints without blocking, and the output is first, second, third.",
+      "patterns": ["semaphore-chain", "ordering"]
+    }
+  ]
+}

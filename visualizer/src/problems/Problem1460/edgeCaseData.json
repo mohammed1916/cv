@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1460",
+  "number": "1460",
+  "approaches": [
+    { "id": "main", "name": "Frequency tally", "isMain": true }
+  ],
+  "tags": ["Repeated values", "Count mismatch", "Single element", "Reversal permits any order"],
+  "cases": [
+    {
+      "id": "req-repeated",
+      "title": "Repeated values must match in number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated values",
+      "derivationTrace": "Requirement: reversals keep each value's count, so repeated values must appear the same number of times",
+      "inputExample": "{\"target\":[2,2,1],\"arr\":[1,2,2]}",
+      "description": "The two arrays contain the same values, including two copies of two. The order differs, which reversals can fix.",
+      "testCriteria": "The output is true.",
+      "patterns": ["frequency-count", "multiset-equality"]
+    },
+    {
+      "id": "req-count-mismatch",
+      "title": "The same set of values with different counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Count mismatch",
+      "derivationTrace": "Requirement: equal distinct values are not enough; each value must occur the same number of times",
+      "inputExample": "{\"target\":[3,3,1],\"arr\":[3,1,1]}",
+      "description": "Both arrays use the values one and three, but one has two threes and the other has two ones.",
+      "testCriteria": "The output is false.",
+      "patterns": ["frequency-count", "multiset-equality"]
+    },
+    {
+      "id": "req-single",
+      "title": "One element already matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: an array of length one can only be equal to itself",
+      "inputExample": "{\"target\":[7],\"arr\":[7]}",
+      "description": "The smallest case. No reversal is needed.",
+      "testCriteria": "The output is true.",
+      "patterns": ["frequency-count"]
+    },
+    {
+      "id": "strat-any-order",
+      "title": "Distinct values can be arranged in any order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reversal permits any order",
+      "derivationTrace": "Strategy: since reversals can reach any permutation, comparing tallies is enough and no sorting is needed",
+      "inputExample": "{\"target\":[1,2,3,4],\"arr\":[4,3,2,1]}",
+      "description": "All values are distinct and the second array is the reverse of the first. The tally approach must not depend on position.",
+      "testCriteria": "The output is true.",
+      "patterns": ["frequency-count", "order-independence"]
+    }
+  ]
+}

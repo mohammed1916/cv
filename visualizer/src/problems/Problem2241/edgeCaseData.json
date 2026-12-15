@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2241",
+  "number": "2241",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy withdrawal from the largest note down",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Impossible",
+    "Empty",
+    "Limit",
+    "Greedy"
+  ],
+  "cases": [
+    {
+      "id": "req-not-payable",
+      "title": "Amount not possible from the notes",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: a withdrawal can fail when the notes cannot make the exact amount",
+      "inputExample": "{\"ops\":[{\"op\":\"deposit\",\"counts\":[1,0,0,0,0]},{\"op\":\"withdraw\",\"amount\":30}]}",
+      "description": "A single twenty cannot make thirty, so the withdrawal must fail and leave the machine unchanged.",
+      "testCriteria": "The withdraw must return the failure value, and the trace should show the counts unchanged.",
+      "patterns": [
+        "greedy-withdraw",
+        "failure-state"
+      ]
+    },
+    {
+      "id": "strat-largest-first",
+      "title": "Largest notes first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy",
+      "derivationTrace": "Strategy: the largest note that fits is used first",
+      "inputExample": "{\"ops\":[{\"op\":\"deposit\",\"counts\":[2,2,2,2,2]},{\"op\":\"withdraw\",\"amount\":1000}]}",
+      "description": "The first withdrawal takes the large notes before smaller ones.",
+      "testCriteria": "The trace must show the largest denominations used first and the remaining counts after the withdrawal.",
+      "patterns": [
+        "greedy-withdraw",
+        "denomination-order"
+      ]
+    },
+    {
+      "id": "req-empty-machine",
+      "title": "Withdraw from an empty machine",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the machine can start with no notes",
+      "inputExample": "{\"ops\":[{\"op\":\"withdraw\",\"amount\":20}]}",
+      "description": "With no notes, every positive withdrawal must fail.",
+      "testCriteria": "The result must be the failure value, and the counts must stay at zero.",
+      "patterns": [
+        "failure-state"
+      ]
+    },
+    {
+      "id": "req-large-withdrawal",
+      "title": "Many notes needed",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Limit",
+      "derivationTrace": "Requirement: a withdrawal can need many notes at the upper amount limit",
+      "inputExample": "{\"ops\":[{\"op\":\"deposit\",\"counts\":[0,0,0,0,20]},{\"op\":\"withdraw\",\"amount\":5000}]}",
+      "description": "Twenty five-hundred notes can pay out exactly five thousand, using ten of them.",
+      "testCriteria": "The result must show ten notes removed from the largest denomination, with the rest left in place.",
+      "patterns": [
+        "greedy-withdraw",
+        "bounds-amount"
+      ]
+    }
+  ]
+}

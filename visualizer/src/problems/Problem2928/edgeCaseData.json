@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2928",
+  "number": "2928",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate first two shares and check the third",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Candies",
+    "Over Capacity",
+    "Limit Binds",
+    "Fits"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-zero",
+      "title": "Zero candies and zero limit give one way",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Candies",
+      "derivationTrace": "Requirement: with no candies and no limit, the only split is all zeros",
+      "inputExample": "{\"n\":0,\"limit\":0}",
+      "description": "All three shares are zero, which respects the zero limit.",
+      "testCriteria": "The trace records one valid split.",
+      "patterns": [
+        "enumeration-check",
+        "zero-base"
+      ]
+    },
+    {
+      "id": "str-over-capacity",
+      "title": "Too many candies for three capped children",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Over Capacity",
+      "derivationTrace": "Strategy: the third share is checked after two shares are fixed, so a total above three times the limit fails everywhere",
+      "inputExample": "{\"n\":10,\"limit\":3}",
+      "description": "Three children can hold at most nine candies, so the enumeration should find nothing.",
+      "testCriteria": "The trace fails the third-share check for every pair of first two shares.",
+      "patterns": [
+        "enumeration-check",
+        "capacity-bound"
+      ]
+    },
+    {
+      "id": "str-fits",
+      "title": "A small total fits with room to spare",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fits",
+      "derivationTrace": "Strategy: when the limit exceeds the total, many pairs leave a valid third share",
+      "inputExample": "{\"n\":5,\"limit\":5}",
+      "description": "Most first and second choices leave a third share within the limit.",
+      "testCriteria": "The trace accepts several pairs of first and second shares.",
+      "patterns": [
+        "enumeration-check",
+        "fixed-prefix"
+      ]
+    },
+    {
+      "id": "req-limit-binds",
+      "title": "A tight limit cuts many pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit Binds",
+      "derivationTrace": "Requirement: with the limit close to the even share, the third share is often too large",
+      "inputExample": "{\"n\":8,\"limit\":3}",
+      "description": "Only a narrow set of first and second shares leaves a third share within three.",
+      "testCriteria": "The trace rejects pairs whose third share exceeds the limit.",
+      "patterns": [
+        "enumeration-check",
+        "capacity-bound"
+      ]
+    }
+  ]
+}

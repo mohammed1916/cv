@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1612",
+  "number": "1612",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Leaf letter multiset with plus-node expansion",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Repeated letter",
+    "Shape",
+    "Different multiplicity"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "Two single-letter trees",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a tree with only one leaf has the simplest multiset",
+      "inputExample": "{\"root1\":[\"a\"],\"root2\":[\"a\"]}",
+      "description": "Both trees are single variables, the smallest valid input.",
+      "testCriteria": "The solver must report equivalence because the multisets match.",
+      "patterns": [
+        "tree-multiset",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "strat-reordered-sum",
+      "title": "Same leaves, different shape",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shape",
+      "derivationTrace": "Strategy: plus nodes are commutative, so the tree shape should not matter once leaves are counted",
+      "inputExample": "{\"root1\":[\"+\",\"a\",\"b\"],\"root2\":[\"+\",\"b\",\"a\"]}",
+      "description": "The children are swapped, which changes the layout but not the sum.",
+      "testCriteria": "The answer must be equivalent despite the swapped children.",
+      "patterns": [
+        "tree-multiset",
+        "commutative-sum"
+      ]
+    },
+    {
+      "id": "strat-repeated-letter",
+      "title": "Repeated letter must match in count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letter",
+      "derivationTrace": "Strategy: each occurrence counts, so a letter used twice is not the same as used once",
+      "inputExample": "{\"root1\":[\"+\",\"a\",\"a\"],\"root2\":[\"+\",\"a\",\"b\"]}",
+      "description": "The two trees share a letter, but their multiplicities differ.",
+      "testCriteria": "The solver must report not equivalent.",
+      "patterns": [
+        "tree-multiset",
+        "multiplicity"
+      ]
+    },
+    {
+      "id": "strat-deeper-tree",
+      "title": "Nested plus nodes flatten to the same leaves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shape",
+      "derivationTrace": "Strategy: a nested plus expands into its leaves, so depth alone does not change the result",
+      "inputExample": "{\"root1\":[\"+\",\"+\",\"a\",\"b\",\"c\"],\"root2\":[\"+\",\"+\",\"c\",\"a\",\"b\"]}",
+      "description": "The second tree is built differently yet has the same three leaves.",
+      "testCriteria": "The answer must be equivalent, showing the expansion works beyond one level.",
+      "patterns": [
+        "tree-multiset",
+        "flatten-sum"
+      ]
+    }
+  ]
+}

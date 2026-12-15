@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2731",
+  "number": "2731",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted positions with pairwise sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Collision",
+    "Zero time",
+    "Crossing",
+    "Direction"
+  ],
+  "cases": [
+    {
+      "id": "req-meet",
+      "title": "Two robots meet exactly at the query time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Collision",
+      "derivationTrace": "Requirement: robots bounce when they meet, so a meeting at time d must give zero distance",
+      "inputExample": "{\"nums\": [0, 4], \"s\": \"RL\", \"d\": 2}",
+      "description": "The two robots reach the same point at the query time, so their pairwise distance is zero.",
+      "testCriteria": "The answer must show both robots at the same position and a distance of zero for that pair.",
+      "patterns": [
+        "collision-bounce"
+      ]
+    },
+    {
+      "id": "strategy-zero-time",
+      "title": "No movement when d is zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero time",
+      "derivationTrace": "Strategy: with d equal to zero the positions are the starting positions",
+      "inputExample": "{\"nums\": [3, 1, 7], \"s\": \"LLR\", \"d\": 0}",
+      "description": "Robots have not moved, so the sum is over the original positions.",
+      "testCriteria": "The trace must use the starting positions unchanged.",
+      "patterns": [
+        "sorted-positions",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strategy-cross",
+      "title": "Robots that pass each other keep their order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Crossing",
+      "derivationTrace": "Strategy: bouncing means robots never pass, so the sorted order of positions is preserved",
+      "inputExample": "{\"nums\": [1, 5, 8], \"s\": \"RLR\", \"d\": 3}",
+      "description": "Sorting the final positions gives the same pairwise structure as the bounce model.",
+      "testCriteria": "The answer must show the sorted final positions and the pairwise sum.",
+      "patterns": [
+        "sorted-positions"
+      ]
+    },
+    {
+      "id": "req-same-direction",
+      "title": "Robots moving the same way never collide",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Direction",
+      "derivationTrace": "Requirement: equal directions keep a constant gap between robots",
+      "inputExample": "{\"nums\": [2, 9], \"s\": \"RR\", \"d\": 5}",
+      "description": "Both robots move one step per second in the same direction, so their gap does not change.",
+      "testCriteria": "The answer must show the gap unchanged from the start.",
+      "patterns": [
+        "constant-gap"
+      ]
+    }
+  ]
+}

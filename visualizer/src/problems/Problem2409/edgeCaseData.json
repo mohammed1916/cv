@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2409",
+  "number": "2409",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Convert dates to day numbers and intersect",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Disjoint",
+    "Endpoints",
+    "Containment",
+    "Month Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-disjoint",
+      "title": "Intervals that never meet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint",
+      "derivationTrace": "Requirement: both stays are inclusive date ranges, so a gap of one day must still count as no overlap",
+      "inputExample": "{\"arriveAlice\":\"01-02\",\"leaveAlice\":\"01-05\",\"arriveBob\":\"01-06\",\"leaveBob\":\"01-09\"}",
+      "description": "Alice leaves the day before Bob arrives, so the two stays have no shared day.",
+      "testCriteria": "The answer must be zero, not a negative number from subtracting the bounds.",
+      "patterns": [
+        "interval-intersection",
+        "clamp-to-zero"
+      ]
+    },
+    {
+      "id": "str-touching",
+      "title": "Stays that share exactly one endpoint day",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Endpoints",
+      "derivationTrace": "Strategy: count inclusive days as latest arrival to earliest departure plus one",
+      "inputExample": "{\"arriveAlice\":\"03-10\",\"leaveAlice\":\"03-15\",\"arriveBob\":\"03-15\",\"leaveBob\":\"03-20\"}",
+      "description": "Both stays end and start on the same day, so the overlap is that single day.",
+      "testCriteria": "The answer must be one, which checks the plus-one for inclusive ranges.",
+      "patterns": [
+        "interval-intersection",
+        "inclusive-count"
+      ]
+    },
+    {
+      "id": "req-containment",
+      "title": "One stay sits inside the other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Containment",
+      "derivationTrace": "Requirement: the overlap is limited by the shorter stay when one contains the other",
+      "inputExample": "{\"arriveAlice\":\"06-01\",\"leaveAlice\":\"06-30\",\"arriveBob\":\"06-10\",\"leaveBob\":\"06-12\"}",
+      "description": "Bob is fully inside Alice stay, so every day of Bob stay counts.",
+      "testCriteria": "The answer must equal the length of the inner stay.",
+      "patterns": [
+        "interval-intersection",
+        "containment"
+      ]
+    },
+    {
+      "id": "str-month-boundary",
+      "title": "Overlap across a month boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Month Boundary",
+      "derivationTrace": "Strategy: day numbers must add the length of earlier months, so a month end and the next start are adjacent",
+      "inputExample": "{\"arriveAlice\":\"01-28\",\"leaveAlice\":\"02-03\",\"arriveBob\":\"02-01\",\"leaveBob\":\"02-20\"}",
+      "description": "The overlap begins in February, so the conversion must carry the January length correctly.",
+      "testCriteria": "The answer must match the days from the latest arrival through the earlier departure, which tests the month-length table.",
+      "patterns": [
+        "day-of-year-conversion",
+        "interval-intersection"
+      ]
+    }
+  ]
+}

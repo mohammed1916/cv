@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2123",
+  "number": "2123",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bipartite matching on adjacent ones",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No ones",
+    "Single one",
+    "Path",
+    "Matching"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Grid with no ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No ones",
+      "derivationTrace": "Requirement: no ones means no adjacent pairs, so nothing needs removal",
+      "inputExample": "[[0,0],[0,0]]",
+      "description": "No ones means no adjacent pairs, so nothing needs removal.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "bipartite-colour"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "One isolated one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single one",
+      "derivationTrace": "Requirement: a lone one has no neighbour to clash with, so it needs no removal",
+      "inputExample": "[[0,1,0]]",
+      "description": "A lone one has no neighbour to clash with, so it needs no removal.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "bipartite-colour"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Line of adjacent ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Path",
+      "derivationTrace": "Requirement: a line of three ones has two adjacent pairs, which the matching must count correctly",
+      "inputExample": "[[1,1,1]]",
+      "description": "A line of three ones has two adjacent pairs, which the matching must count correctly.",
+      "testCriteria": "The matching size must equal the number of removals the trace reports.",
+      "patterns": [
+        "bipartite-colour",
+        "augmenting-path"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Two-row block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Matching",
+      "derivationTrace": "Strategy: the main approach augmenting paths between two colour classes",
+      "inputExample": "[[1,1,0],[1,1,1]]",
+      "description": "The main approach must match ones across colour classes, not only count neighbours.",
+      "testCriteria": "The trace must show augmenting searches and the matched pairs.",
+      "patterns": [
+        "augmenting-path",
+        "matching-size"
+      ]
+    }
+  ]
+}

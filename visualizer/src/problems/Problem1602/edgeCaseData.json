@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1602",
+  "number": "1602",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Level-order scan to the right neighbour",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Rightmost",
+    "Missing children",
+    "Nested depth"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Only the root exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a lone root has no node to its right",
+      "inputExample": "{\"tree\":[5],\"u\":5}",
+      "description": "The target is the root, which is alone on its level.",
+      "testCriteria": "The answer must be null.",
+      "patterns": [
+        "level-order",
+        "same-level-neighbour"
+      ]
+    },
+    {
+      "id": "req-rightmost",
+      "title": "Target is the rightmost on its level",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rightmost",
+      "derivationTrace": "Requirement: the rightmost node of a level has no right neighbour",
+      "inputExample": "{\"tree\":[1,2,3,4,5,6,7],\"u\":3}",
+      "description": "Node 3 is the last node on its level, so nothing lies to its right.",
+      "testCriteria": "The answer must be null.",
+      "patterns": [
+        "level-order",
+        "same-level-neighbour"
+      ]
+    },
+    {
+      "id": "strat-gap-children",
+      "title": "Missing children shift the level",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing children",
+      "derivationTrace": "Strategy: null children are skipped in the level scan, but the level order still uses positions",
+      "inputExample": "{\"tree\":[10,20,null,40,50],\"u\":40}",
+      "description": "Node 40 sits on the bottom level, and its right neighbour is the next real node on that level.",
+      "testCriteria": "The answer must be 50, not a node from another level.",
+      "patterns": [
+        "level-order",
+        "same-level-neighbour"
+      ]
+    },
+    {
+      "id": "strat-uneven-depth",
+      "title": "Uneven depth in the tree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested depth",
+      "derivationTrace": "Strategy: the scan must compare only nodes that share the same depth",
+      "inputExample": "{\"tree\":[8,3,9,1,4,null,11],\"u\":1}",
+      "description": "Node 1 is on a deeper level than 9, so the scan must not pick 9 or 11.",
+      "testCriteria": "The answer must be the node on the same level, here 4.",
+      "patterns": [
+        "level-order",
+        "same-level-neighbour"
+      ]
+    }
+  ]
+}

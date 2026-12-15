@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2679",
+  "number": "2679",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort each row, then score the column of maxima",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Boundary",
+    "Zero"
+  ],
+  "cases": [
+    {
+      "id": "strat-tie-round",
+      "title": "Equal maxima in the same round",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: when two rows share the maximum, one of them still scores and the other moves on",
+      "inputExample": "{\"nums\":[[7,7],[7,2]]}",
+      "description": "Equal values in one column make the round choice ambiguous, so the visualization must show which row is removed.",
+      "testCriteria": "The visualization shows the removed maxima in each round and the per-round score.",
+      "patterns": [
+        "row-sort",
+        "round-max"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "Only one row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: a single row means every round removes from that row alone",
+      "inputExample": "{\"nums\":[[3,9,1]]}",
+      "description": "With one row the total is the sum of that row in descending order.",
+      "testCriteria": "The visualization shows each round removing the next largest value.",
+      "patterns": [
+        "row-sort",
+        "round-max"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Rows of zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero is a valid value and can still be the round maximum",
+      "inputExample": "{\"nums\":[[0,0],[0,0]]}",
+      "description": "All removed values are zero, so the score must stay zero.",
+      "testCriteria": "The visualization shows zero scores without special casing.",
+      "patterns": [
+        "row-sort",
+        "round-max"
+      ]
+    }
+  ]
+}

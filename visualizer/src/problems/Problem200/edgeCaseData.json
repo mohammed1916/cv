@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem200",
+  "number": "200",
+  "approaches": [
+    { "id": "main", "name": "BFS flood fill", "isMain": true }
+  ],
+  "tags": ["All Water", "Single Cell", "Diagonal Touch", "Border Land", "Single Island"],
+  "cases": [
+    {
+      "id": "req-all-water",
+      "title": "A grid with no land has no islands",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Water",
+      "derivationTrace": "Requirement: the grid may contain only water, and then the count must be zero",
+      "inputExample": "000\n000",
+      "description": "The scan finds no unvisited land cell, so no flood fill starts.",
+      "testCriteria": "The trace checks every cell, starts no flood fill, and reports a count of 0.",
+      "patterns": ["bfs-flood-fill", "zero-count"]
+    },
+    {
+      "id": "req-single-cell",
+      "title": "A single land cell is one island",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: the smallest island is one land cell with no neighbours",
+      "inputExample": "1",
+      "description": "The flood fill starts at the only land cell, finds no land neighbours, and stops.",
+      "testCriteria": "The count is 1 and the queue empties after one cell.",
+      "patterns": ["bfs-flood-fill", "single-element"]
+    },
+    {
+      "id": "strat-diagonal",
+      "title": "Diagonal land is not connected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal Touch",
+      "derivationTrace": "Strategy: the flood fill only moves up, down, left and right, so a diagonal neighbour starts a new island",
+      "inputExample": "10\n01",
+      "description": "The two land cells touch only at a corner. Each must be counted separately.",
+      "testCriteria": "The count is 2, and the trace shows the second start because the diagonal cell was not reached.",
+      "patterns": ["bfs-flood-fill", "four-neighbour-rule"]
+    },
+    {
+      "id": "strat-border",
+      "title": "Land on the border joins the inside",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Border Land",
+      "derivationTrace": "Strategy: the flood fill must reach every neighbour inside the grid, including cells on the edge",
+      "inputExample": "111\n101\n111",
+      "description": "The land forms a ring around one water cell. It is a single island, and the flood must reach the edge cells on all four sides without stopping at the border.",
+      "testCriteria": "The count is 1, every land cell is marked once, and the centre water cell is never entered.",
+      "patterns": ["bfs-flood-fill", "boundary-check"]
+    },
+    {
+      "id": "strat-single-row",
+      "title": "A single row can hold several islands",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Island",
+      "derivationTrace": "Strategy: a one-row grid has only left and right neighbours, so each run of land is one island",
+      "inputExample": "1101011",
+      "description": "Three runs of land are separated by water. Each run is one island, and the flood must not leak across the water.",
+      "testCriteria": "The count is 3 and each run is visited exactly once.",
+      "patterns": ["bfs-flood-fill", "run-separation"]
+    }
+  ]
+}

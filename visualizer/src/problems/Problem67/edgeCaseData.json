@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem67",
+  "number": "67",
+  "approaches": [
+    { "id": "main", "name": "Column addition from the right", "isMain": true }
+  ],
+  "tags": ["Zero Operand", "Unequal Length", "Final Carry", "Carry Chain"],
+  "cases": [
+    {
+      "id": "req-zero-operands",
+      "title": "Both inputs are zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Operand",
+      "derivationTrace": "Requirement: each operand can be the single bit 0, and the sum must still be a valid string",
+      "inputExample": "0 0",
+      "description": "No carry arises, and the output must be the single character 0 rather than an empty string.",
+      "testCriteria": "The answer is \"0\".",
+      "patterns": ["column-addition", "carry-propagation"]
+    },
+    {
+      "id": "req-unequal-length",
+      "title": "One string is much shorter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unequal Length",
+      "derivationTrace": "Requirement: the two strings can differ in length, so the shorter one must be treated as padded with zeros",
+      "inputExample": "1010 1",
+      "description": "Only the last column has two bits. The remaining columns add the longer string's bits to zero.",
+      "testCriteria": "The answer is the longer string with its last bit increased by one, with carries handled.",
+      "patterns": ["column-addition", "carry-propagation"]
+    },
+    {
+      "id": "req-final-carry",
+      "title": "A carry out of the top column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Final Carry",
+      "derivationTrace": "Requirement: when the last column produces a carry, the result gains one more digit",
+      "inputExample": "1 1",
+      "description": "The sum of the two bits is 2, which gives a low bit of 0 and a carry that must be appended.",
+      "testCriteria": "The answer is \"10\".",
+      "patterns": ["column-addition", "carry-propagation"]
+    },
+    {
+      "id": "strat-carry-chain",
+      "title": "A carry ripples through many columns",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry Chain",
+      "derivationTrace": "Adding one to a run of ones turns each column into a carry, so the carry must keep moving left",
+      "inputExample": "111 1",
+      "description": "Each column past the first has two bits and a carry, so the carry keeps passing left until the leading one appears.",
+      "testCriteria": "The answer is the binary string with a single leading one followed by zeros, and the trace shows the carry passing through every column.",
+      "patterns": ["column-addition", "carry-propagation"]
+    }
+  ]
+}

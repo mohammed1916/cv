@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1431",
+  "number": "1431",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare with the maximum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Bonus size",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-bonus",
+      "title": "No extra candies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the bonus can be zero",
+      "inputExample": "{\"candies\":[0,7],\"extraCandies\":0}",
+      "description": "With no bonus, each child is compared only with their own count against the maximum.",
+      "testCriteria": "A zero child is false while the maximum holder is true.",
+      "patterns": [
+        "bound-check"
+      ]
+    },
+    {
+      "id": "req-big-bonus",
+      "title": "A bonus larger than every gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bonus size",
+      "derivationTrace": "Requirement: the bonus is capped at 100 and can exceed every gap",
+      "inputExample": "{\"candies\":[2,3,5],\"extraCandies\":10}",
+      "description": "A large bonus lifts every child to the maximum, so every flag is true.",
+      "testCriteria": "Every flag in the answer is true.",
+      "patterns": [
+        "bound-check",
+        "max-scan"
+      ]
+    },
+    {
+      "id": "str-tie-counts",
+      "title": "A tie with the maximum counts as true",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the test uses at least, not strictly greater",
+      "inputExample": "{\"candies\":[10,10,4,3],\"extraCandies\":6}",
+      "description": "The comparison is at least, so a child who only ties the maximum must still be reported as true.",
+      "testCriteria": "Children who tie the best total produce true, not false.",
+      "patterns": [
+        "max-scan",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

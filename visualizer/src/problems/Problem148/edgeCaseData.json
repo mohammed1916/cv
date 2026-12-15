@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem148",
+  "number": "148",
+  "approaches": [
+    {
+      "id": "merge",
+      "name": "Top-down merge sort",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Two values",
+    "Duplicates",
+    "Reverse sorted",
+    "Negative values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single node list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a single node list",
+      "inputExample": "[7]",
+      "description": "There is nothing to split or merge.",
+      "testCriteria": "The output must be the single value.",
+      "patterns": [
+        "merge-sort-split"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "Two nodes split into two single halves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two values",
+      "derivationTrace": "Requirement: two nodes split into two single halves",
+      "inputExample": "[2,1]",
+      "description": "The split produces two single-node halves, and the merge decides the order.",
+      "testCriteria": "The output must be ascending.",
+      "patterns": [
+        "merge-sort-split",
+        "merge-sorted-halves"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Repeated values during merge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: repeated values during merge",
+      "inputExample": "[4,2,2,1]",
+      "description": "When two halves hold equal values, the merge must keep taking nodes without losing one.",
+      "testCriteria": "The output must be ascending and contain every node, including both copies of 2.",
+      "patterns": [
+        "merge-sorted-halves"
+      ]
+    },
+    {
+      "id": "req-reverse",
+      "title": "A descending list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reverse sorted",
+      "derivationTrace": "Requirement: a descending list",
+      "inputExample": "[9,8,7,6]",
+      "description": "Every split puts the larger values on the left, so every merge must reorder them.",
+      "testCriteria": "The output must be ascending, with every node present once.",
+      "patterns": [
+        "merge-sorted-halves"
+      ]
+    },
+    {
+      "id": "strat-negative",
+      "title": "Negative values in both halves",
+      "origin": "strategy",
+      "approach": "merge",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: split at the middle with slow and fast pointers, sort each half, then merge",
+      "inputExample": "[-5,3,-1,0]",
+      "description": "The halves contain both negative and non-negative values, so the merge comparison must handle sign correctly.",
+      "testCriteria": "The output must place the negatives first, in ascending order, with no value changed.",
+      "patterns": [
+        "merge-sort-split",
+        "merge-sorted-halves"
+      ]
+    }
+  ]
+}

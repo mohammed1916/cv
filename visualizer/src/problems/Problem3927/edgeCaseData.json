@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3927",
+  "number": "3927",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Smallest present divisor scan per element",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Self divisor",
+    "Prime values",
+    "Duplicates",
+    "Stop above value",
+    "Ascending scan"
+  ],
+  "cases": [
+    {
+      "id": "req-prime-values",
+      "title": "Prime values can only stay themselves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prime values",
+      "derivationTrace": "Requirement: prime values can only stay themselves",
+      "inputExample": "[7,13]",
+      "description": "Each prime has no smaller present divisor except one, so the only candidate is the value itself.",
+      "testCriteria": "The total must equal the sum of the original values.",
+      "patterns": [
+        "smallest-divisor-scan"
+      ]
+    },
+    {
+      "id": "strat-divisor-chain",
+      "title": "Each value drops to the smallest divisor present",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ascending scan",
+      "derivationTrace": "Strategy: each value drops to the smallest divisor present",
+      "inputExample": "[12,6,3]",
+      "description": "The smallest present value 3 divides each of the others, so each element can drop to it.",
+      "testCriteria": "The scan for each element must stop at the first present divisor it finds.",
+      "patterns": [
+        "smallest-divisor-scan",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Repeated values follow the same rule",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: repeated values follow the same rule",
+      "inputExample": "[8,8,4]",
+      "description": "Duplicate values make the present set smaller, and each copy is processed independently.",
+      "testCriteria": "Each copy of a repeated value must get the same pick.",
+      "patterns": [
+        "smallest-divisor-scan",
+        "per-element"
+      ]
+    },
+    {
+      "id": "strat-stop-above-value",
+      "title": "A larger present value is not a divisor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stop above value",
+      "derivationTrace": "Strategy: a larger present value is not a divisor",
+      "inputExample": "[9,2]",
+      "description": "The scan stops once a present value exceeds the element, so larger candidates are never tested.",
+      "testCriteria": "The trace must stop the scan for an element as soon as the candidate exceeds it.",
+      "patterns": [
+        "early-stop",
+        "smallest-divisor-scan"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1053",
+  "number": "1053",
+  "approaches": [
+    { "id": "main", "name": "Find pivot and swap", "isMain": true }
+  ],
+  "tags": ["Already smallest", "Single value", "Leftmost duplicate", "Late descent"],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "Already the smallest arrangement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already smallest",
+      "derivationTrace": "Requirement: if no smaller arrangement exists, the input must be returned unchanged",
+      "inputExample": "{\"arr\":[1,2,3]}",
+      "description": "The values are ascending, so no single swap can make the arrangement smaller.",
+      "testCriteria": "The output equals the input, 1,2,3.",
+      "patterns": ["pivot-scan", "no-pivot"]
+    },
+    {
+      "id": "req-single",
+      "title": "A single value has no swap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: arr has at least one value, and one value cannot be swapped with another",
+      "inputExample": "{\"arr\":[5]}",
+      "description": "The scan starts at length minus two, which is negative here, so there is no pivot.",
+      "testCriteria": "The output is [5].",
+      "patterns": ["pivot-scan", "edge-single-element"]
+    },
+    {
+      "id": "strat-duplicate",
+      "title": "Use the leftmost copy of the partner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leftmost duplicate",
+      "derivationTrace": "Strategy: the partner value repeats, so the swap must use its leftmost copy to keep the result as large as possible",
+      "inputExample": "{\"arr\":[5,3,1,1]}",
+      "description": "The pivot is 3 at position 1, and the partner is the 1 at the leftmost position of the run, position 2.",
+      "testCriteria": "The output is [5,1,3,1].",
+      "patterns": ["pivot-scan", "leftmost-duplicate"]
+    },
+    {
+      "id": "strat-late",
+      "title": "Descent at the end of the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late descent",
+      "derivationTrace": "Strategy: the scan goes from the right, so the first descent found is the rightmost possible pivot",
+      "inputExample": "{\"arr\":[2,4,1,3]}",
+      "description": "The pair 1 and 3 is ascending, so the scan moves left to the 4, and the largest smaller value to its right is 3.",
+      "testCriteria": "The output is [2,3,1,4].",
+      "patterns": ["pivot-scan", "rightmost-pivot"]
+    }
+  ]
+}

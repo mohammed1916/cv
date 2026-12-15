@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2412",
+  "number": "2412",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each transaction as the last one",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Loss",
+    "Last Choice",
+    "Extremes",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-no-loss",
+      "title": "Cashback covers every cost",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Loss",
+      "derivationTrace": "Requirement: money cannot go negative, so a transaction with no loss needs no reserve",
+      "inputExample": "{\"transactions\":[[2,3],[5,5]]}",
+      "description": "Every transaction returns at least as much cashback as it costs.",
+      "testCriteria": "The minimum money must be zero, not negative.",
+      "patterns": [
+        "greedy-choice",
+        "clamp-to-zero"
+      ]
+    },
+    {
+      "id": "str-last-choice",
+      "title": "The last transaction changes the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last Choice",
+      "derivationTrace": "Strategy: paying all losses first, then the last transaction only needs its full cost, so each candidate is compared",
+      "inputExample": "{\"transactions\":[[10,5],[2,1],[9,8]]}",
+      "description": "Choosing a different transaction as last changes the required money.",
+      "testCriteria": "The solver must compare every candidate last transaction and keep the largest requirement.",
+      "patterns": [
+        "greedy-choice",
+        "last-item-exchange"
+      ]
+    },
+    {
+      "id": "req-extreme-costs",
+      "title": "Large costs with no cashback",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Extremes",
+      "derivationTrace": "Requirement: the cost range goes up to 20, so one large cost dominates the requirement",
+      "inputExample": "{\"transactions\":[[1,20],[20,0]]}",
+      "description": "One transaction pays back more than it costs, and the other has no cashback.",
+      "testCriteria": "The result must respect the full cost of the transaction that has no cashback.",
+      "patterns": [
+        "greedy-choice",
+        "extremes"
+      ]
+    },
+    {
+      "id": "str-tied-candidates",
+      "title": "Identical transactions tie",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: with equal candidates the maximum is the same whichever is picked last",
+      "inputExample": "{\"transactions\":[[4,2],[4,2]]}",
+      "description": "Two identical transactions produce the same candidate value.",
+      "testCriteria": "The solver must return the single shared value, not double count it.",
+      "patterns": [
+        "greedy-choice",
+        "tie-handling"
+      ]
+    }
+  ]
+}

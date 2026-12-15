@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem383",
+  "number": "383",
+  "approaches": [
+    { "id": "main", "name": "Count and spend", "isMain": true }
+  ],
+  "tags": ["Empty Note", "Empty Magazine", "Missing Letter", "Repeats"],
+  "cases": [
+    {
+      "id": "req-empty-note",
+      "title": "An empty ransom note",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Note",
+      "derivationTrace": "Requirement: the note may be empty, which needs no letters from the magazine",
+      "inputExample": "[\"\",\"abc\"]",
+      "description": "Labelled boundary case outside the stated length range. An empty note can always be built.",
+      "testCriteria": "The answer is true, and no letter is spent.",
+      "patterns": ["count-and-spend", "empty-input-boundary"]
+    },
+    {
+      "id": "req-empty-magazine",
+      "title": "An empty magazine",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Magazine",
+      "derivationTrace": "Requirement: the magazine may be empty, so any nonempty note fails at its first letter",
+      "inputExample": "[\"a\",\"\"]",
+      "description": "Labelled boundary case. With no magazine letters the first ransom letter has no copy to spend.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["count-and-spend", "empty-input-boundary"]
+    },
+    {
+      "id": "req-missing-letter",
+      "title": "A letter that never appears in the magazine",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Letter",
+      "derivationTrace": "Requirement: every note letter must exist in the magazine, so one absent letter is enough to fail",
+      "inputExample": "[\"xyz\",\"zyq\"]",
+      "description": "Two letters are present and one is absent, so the failure comes from the last letter checked.",
+      "testCriteria": "The answer is false, and the check reports the missing letter rather than passing on the others.",
+      "patterns": ["count-and-spend", "missing-key"]
+    },
+    {
+      "id": "strat-spend-once",
+      "title": "Each magazine copy is spent once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the count for each letter drops by one per note letter, so repeated note letters need repeated magazine copies",
+      "inputExample": "[\"aaa\",\"aa\"]",
+      "description": "The note needs three a letters and the magazine has only two, so the third spend must fail.",
+      "testCriteria": "The answer is false because the count for a reaches zero before the note is finished.",
+      "patterns": ["count-and-spend", "spend-once"]
+    }
+  ]
+}

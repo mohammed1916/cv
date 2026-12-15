@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3499",
+  "number": "3499",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Gain from neighbouring zero runs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single run",
+    "No zeros",
+    "Boundary padding",
+    "Adjacent runs"
+  ],
+  "cases": [
+    {
+      "id": "req-no-zero",
+      "title": "No zeros at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No zeros",
+      "derivationTrace": "Requirement: with no zero runs there is no trade to make, so the answer is the count of ones",
+      "inputExample": "{\"s\":\"111\"}",
+      "description": "The trade rule needs a zero run to convert, so the absent case must keep the original count.",
+      "testCriteria": "The solver should report the original one count without any gain.",
+      "patterns": [
+        "no-trade-base"
+      ]
+    },
+    {
+      "id": "req-edge-ones",
+      "title": "Ones at both ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary padding",
+      "derivationTrace": "Requirement: each end acts as an uncounted one, so a leading zero run can still be filled",
+      "inputExample": "{\"s\":\"0110\"}",
+      "description": "The padding makes the edge zero runs eligible, which changes the answer compared with treating ends as walls.",
+      "testCriteria": "The solver should show the padded ends and which trade it chooses.",
+      "patterns": [
+        "boundary-padding",
+        "zero-run-gain"
+      ]
+    },
+    {
+      "id": "str-single-block",
+      "title": "A single block of ones between zeros",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single run",
+      "derivationTrace": "Strategy: trading the middle block of ones turns its two neighbouring zero runs into ones",
+      "inputExample": "{\"s\":\"0010100\"}",
+      "description": "The gain equals the two neighbouring zero runs, so the solver should show the arithmetic for one block.",
+      "testCriteria": "The solver should report the ones gained by the chosen block.",
+      "patterns": [
+        "zero-run-gain"
+      ]
+    },
+    {
+      "id": "str-adjacent",
+      "title": "Adjacent runs compete for the trade",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent runs",
+      "derivationTrace": "Strategy: each candidate block of ones is scored, and only the best one is taken",
+      "inputExample": "{\"s\":\"1001101001\"}",
+      "description": "Several blocks share a neighbour, so the choice of block changes the result.",
+      "testCriteria": "The solver should list the candidate blocks and their gains.",
+      "patterns": [
+        "candidate-scan",
+        "zero-run-gain"
+      ]
+    }
+  ]
+}

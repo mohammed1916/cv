@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3510",
+  "number": "3510",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Merge the smallest adjacent sum until sorted",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorted",
+    "Ties",
+    "Cascade",
+    "Negatives",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "req-sorted",
+      "title": "Already non-decreasing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted",
+      "derivationTrace": "Requirement: the count of merges can be zero when no adjacent pair decreases",
+      "inputExample": "[2,2,5,9]",
+      "description": "Nothing needs merging, so the loop should never run.",
+      "testCriteria": "The answer must be zero operations.",
+      "patterns": [
+        "already-sorted"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One element is trivially sorted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a length-one array has no adjacent pair",
+      "inputExample": "[7]",
+      "description": "There are no pairs at all, which tests the boundary of the pair scan.",
+      "testCriteria": "The answer must be zero and the scan must not read past the array.",
+      "patterns": [
+        "already-sorted",
+        "boundary-scan"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Equal smallest sums choose the leftmost pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: on ties the leftmost pair is merged, which fixes the sequence of operations",
+      "inputExample": "[2,-1,1,0]",
+      "description": "Two pairs share the smallest sum, so the tie rule decides the shape of later arrays.",
+      "testCriteria": "The answer must follow the leftmost tie rule and count the merges.",
+      "patterns": [
+        "tie-break-leftmost"
+      ]
+    },
+    {
+      "id": "str-cascade",
+      "title": "A merge creates a new descent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cascade",
+      "derivationTrace": "Strategy: each merge can create a new adjacent decrease, so the loop repeats on the new array",
+      "inputExample": "[5,4,3,2,1]",
+      "description": "Each merge produces a value that sits in a fresh decreasing position, so the process chains.",
+      "testCriteria": "The answer must count every merge in the chain until the array is non-decreasing.",
+      "patterns": [
+        "repeated-merge",
+        "greedy-smallest-pair"
+      ]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative sums are the smallest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: values may be negative, so the smallest sum may be negative",
+      "inputExample": "[-5,-1,-7,4]",
+      "description": "Negative pair sums compete with positive ones, which tests the comparison direction.",
+      "testCriteria": "The answer must choose the true minimum sum even when it is negative.",
+      "patterns": [
+        "greedy-smallest-pair",
+        "sign-handling"
+      ]
+    }
+  ]
+}

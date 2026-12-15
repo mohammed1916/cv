@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1240",
+  "number": "1240",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking with pruning",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unit Grid",
+    "Fits Whole",
+    "Prime Side"
+  ],
+  "cases": [
+    {
+      "id": "req-square",
+      "title": "A square board is one square",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Fits Whole",
+      "derivationTrace": "Requirement: a board that is itself a square needs one tile",
+      "inputExample": "{\"n\":4,\"m\":4}",
+      "description": "The largest fitting square is the whole board.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "backtracking-prune"
+      ]
+    },
+    {
+      "id": "req-unit",
+      "title": "A thin strip needs unit squares",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unit Grid",
+      "derivationTrace": "Requirement: a one-row board can only be filled with unit squares",
+      "inputExample": "{\"n\":1,\"m\":8}",
+      "description": "No square larger than one cell fits.",
+      "testCriteria": "The answer is 8.",
+      "patterns": [
+        "backtracking-prune"
+      ]
+    },
+    {
+      "id": "strat-prime",
+      "title": "Two by three needs a mix of sizes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prime Side",
+      "derivationTrace": "The largest square placed first leaves two unit squares, and backtracking confirms no better tiling",
+      "inputExample": "{\"n\":2,\"m\":3}",
+      "description": "A two-by-two square covers part of the board, and the rest needs units.",
+      "testCriteria": "The answer is 3.",
+      "patterns": [
+        "backtracking-prune",
+        "best-bound"
+      ]
+    }
+  ]
+}

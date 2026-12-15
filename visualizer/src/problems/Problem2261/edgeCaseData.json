@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2261",
+  "number": "2261",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Extend each start until too many multiples",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Limit reached",
+    "Duplicates",
+    "Single value"
+  ],
+  "cases": [
+    {
+      "id": "req-k-zero-like",
+      "title": "Limit one with many multiples",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit reached",
+      "derivationTrace": "Requirement: k is at least 1, so a start can stop after the first extra multiple",
+      "inputExample": "{\"nums\":[2,4,6],\"k\":1,\"p\":2}",
+      "description": "Every element is a multiple of p, so each start stops quickly.",
+      "testCriteria": "The visual should show each start stopping at the second multiple.",
+      "patterns": [
+        "early-stop",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-duplicate-sequences",
+      "title": "Same values at different places",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: equal sequences starting at different indices count once",
+      "inputExample": "{\"nums\":[1,1,1],\"k\":3,\"p\":5}",
+      "description": "Equal sequences are deduplicated by their values, not their positions.",
+      "testCriteria": "The visual should show repeated sequences being recognized as already seen.",
+      "patterns": [
+        "distinct-sequences",
+        "hash-set"
+      ]
+    },
+    {
+      "id": "strat-stop-start",
+      "title": "Stop extending from each start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limit reached",
+      "derivationTrace": "Strategy: for each start, extend the end and record distinct sequences until the multiple count exceeds k",
+      "inputExample": "{\"nums\":[3,6,1,6],\"k\":1,\"p\":3}",
+      "description": "Multiples of p in the middle test the stop rule at a point that is not the end of the array.",
+      "testCriteria": "The visual should show the stop frame and the distinct set for each start.",
+      "patterns": [
+        "early-stop",
+        "distinct-sequences"
+      ]
+    }
+  ]
+}

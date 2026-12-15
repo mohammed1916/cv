@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2665",
+  "number": "2665",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Closure over one shared count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty ops",
+    "Reset",
+    "Negative start",
+    "Shared state"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-ops",
+      "title": "No operations",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty ops",
+      "derivationTrace": "Requirement: the operation list may be empty, so the initial value is the only output",
+      "inputExample": "{\"init\":0,\"ops\":[]}",
+      "description": "The counter is created but never changed.",
+      "testCriteria": "The output is the initial value only.",
+      "patterns": [
+        "closure-state",
+        "empty-sequence"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative start with reset",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative start",
+      "derivationTrace": "Requirement: reset must return to a negative initial value, not to zero",
+      "inputExample": "{\"init\":-100,\"ops\":[\"decrement\",\"reset\"]}",
+      "description": "Reset goes back to the value the counter was built with.",
+      "testCriteria": "After reset, the value is -100.",
+      "patterns": [
+        "closure-state",
+        "reset-to-init"
+      ]
+    },
+    {
+      "id": "strat-shared",
+      "title": "Methods share one value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared state",
+      "derivationTrace": "Strategy: increment and decrement must update the same stored value",
+      "inputExample": "{\"init\":5,\"ops\":[\"increment\",\"increment\",\"reset\",\"decrement\"]}",
+      "description": "Each method sees the changes made by the others.",
+      "testCriteria": "The trace shows one stored value changing across all operations.",
+      "patterns": [
+        "closure-state",
+        "shared-binding"
+      ]
+    }
+  ]
+}

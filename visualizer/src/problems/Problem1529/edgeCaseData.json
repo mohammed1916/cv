@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1529",
+  "number": "1529",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan and count changes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Zero start",
+    "Changes"
+  ],
+  "cases": [
+    {
+      "id": "req-single-bit",
+      "title": "A one-bit target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: targets have at least one bit",
+      "inputExample": "\"1\"",
+      "description": "The shortest target has one position, so a single flip is needed only when that bit is 1.",
+      "testCriteria": "The answer is 1 for a lone 1 and 0 for a lone 0.",
+      "patterns": [
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "strat-leading-zeros",
+      "title": "Leading zeros cost nothing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero start",
+      "derivationTrace": "Strategy: the state begins as 0",
+      "inputExample": "\"0001\"",
+      "description": "The starting state is 0, so leading zeros match it and need no flip.",
+      "testCriteria": "Only the first 1 starts a flip; the zeros before it are shown as already matching.",
+      "patterns": [
+        "greedy-choice",
+        "prefix-match"
+      ]
+    },
+    {
+      "id": "strat-alternating",
+      "title": "Every change starts a new suffix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Changes",
+      "derivationTrace": "Strategy: count value changes as the scan goes",
+      "inputExample": "\"010101\"",
+      "description": "Each neighbouring change of value needs its own suffix flip.",
+      "testCriteria": "The visual should count one flip per value change, not per position.",
+      "patterns": [
+        "greedy-choice",
+        "boundary-count"
+      ]
+    },
+    {
+      "id": "strat-steady-run",
+      "title": "A long run is one decision",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Changes",
+      "derivationTrace": "Strategy: only the first bit of a run can change the state",
+      "inputExample": "\"000111111\"",
+      "description": "A run of identical target bits is decided once, at its first position.",
+      "testCriteria": "Later positions of the same run show as matching, with no extra flip.",
+      "patterns": [
+        "greedy-choice",
+        "run-scan"
+      ]
+    }
+  ]
+}

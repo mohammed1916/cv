@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1867",
+  "number": "1867",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "CTE of per-order averages and maximums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Strict Inequality",
+    "Ties",
+    "Empty Result"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One order cannot beat its own average",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Strict Inequality",
+      "derivationTrace": "Requirement: an order is kept only if its maximum quantity is strictly above the best average",
+      "inputExample": "{\"OrdersDetails\":[{\"order_id\":1,\"product_id\":10,\"quantity\":4}]}",
+      "description": "A single line gives maximum equal to average, so the strict comparison removes it.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "sql-cte-aggregate",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Tied best averages keep the comparison exact",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: several orders may share the same best average, so the threshold must be the exact maximum",
+      "inputExample": "{\"OrdersDetails\":[{\"order_id\":1,\"product_id\":1,\"quantity\":2},{\"order_id\":2,\"product_id\":2,\"quantity\":2},{\"order_id\":2,\"product_id\":3,\"quantity\":6}]}",
+      "description": "Two orders have the same average but only one has a spike above it.",
+      "testCriteria": "Only orders whose maximum beats the shared best average are returned.",
+      "patterns": [
+        "sql-cte-aggregate",
+        "ties"
+      ]
+    },
+    {
+      "id": "strat-avg",
+      "title": "A high peak with a low average is kept",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty Result",
+      "derivationTrace": "Strategy: the CTE compares each order maximum with the maximum of the averages, not with its own average",
+      "inputExample": "{\"OrdersDetails\":[{\"order_id\":1,\"product_id\":1,\"quantity\":9},{\"order_id\":1,\"product_id\":2,\"quantity\":1},{\"order_id\":2,\"product_id\":3,\"quantity\":5},{\"order_id\":2,\"product_id\":4,\"quantity\":5}]}",
+      "description": "Order 1 has a large peak but a lower average than order 2, so the threshold is order 2 average.",
+      "testCriteria": "The query compares MAX(quantity) per order with the overall maximum average.",
+      "patterns": [
+        "sql-cte-aggregate",
+        "nested-aggregate"
+      ]
+    }
+  ]
+}

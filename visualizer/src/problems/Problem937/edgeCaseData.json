@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem937",
+  "number": "937",
+  "approaches": [
+    { "id": "main", "name": "Custom comparator sort", "isMain": true }
+  ],
+  "tags": ["Digits only", "Mixed", "Tie break", "Identifier order"],
+  "cases": [
+    {
+      "id": "req-digits-only",
+      "title": "Digit logs keep their order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digits only",
+      "derivationTrace": "Requirement: digit logs are not sorted, so they must appear in their original relative order",
+      "inputExample": "[\"x2 5 9\",\"p1 4 8\",\"q7 0 3\"]",
+      "description": "Every log is a digit log, so the output should match the input exactly.",
+      "testCriteria": "The output equals the input order. A solver that sorts digit logs would reorder them.",
+      "patterns": ["stable-partition", "digit-logs-kept"]
+    },
+    {
+      "id": "req-mixed",
+      "title": "Letter logs come first, digit logs follow",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed",
+      "derivationTrace": "Requirement: letter logs move ahead of all digit logs, whatever their original positions",
+      "inputExample": "[\"x2 5 9\",\"b1 zz top\",\"a3 kite\"]",
+      "description": "A digit log is first in the input. Both letter logs move in front of it.",
+      "testCriteria": "The letter logs come first, sorted by content, and the digit log is last.",
+      "patterns": ["custom-comparator", "stable-partition"]
+    },
+    {
+      "id": "strategy-tie-identifier",
+      "title": "Equal content falls back to the identifier",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie break",
+      "derivationTrace": "Strategy: the comparator uses content first, so two logs with the same content must be ordered by identifier, and a shorter content string sorts first",
+      "inputExample": "[\"m2 cat dog\",\"a1 cat dog\",\"z9 cat\"]",
+      "description": "Two logs share the content cat dog and differ by identifier. The third log has the shorter content cat, which is a prefix of the others.",
+      "testCriteria": "The output is z9 cat, then a1 cat dog, then m2 cat dog.",
+      "patterns": ["custom-comparator", "identifier-tie-break"]
+    },
+    {
+      "id": "strategy-identifier-text",
+      "title": "Identifiers compare as text, not numbers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Identifier order",
+      "derivationTrace": "Strategy: identifiers are compared as strings, so a leading digit does not make an identifier count as a number",
+      "inputExample": "[\"9z ab\",\"1y ab\"]",
+      "description": "The contents match, so the identifiers decide. Their first characters are digits, which a plain string comparison orders by character code.",
+      "testCriteria": "The output is 1y ab, then 9z ab. The comparison must be by text.",
+      "patterns": ["custom-comparator", "identifier-tie-break"]
+    }
+  ]
+}

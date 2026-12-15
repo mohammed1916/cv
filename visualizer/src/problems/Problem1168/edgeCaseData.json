@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1168",
+  "number": "1168",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Minimum spanning tree with a virtual well",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Cheap wells",
+    "Shared pipe",
+    "Pipe cycle",
+    "Single house"
+  ],
+  "cases": [
+    {
+      "id": "req-single-house",
+      "title": "One house with a well",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single house",
+      "derivationTrace": "Requirement: each house must be supplied, and with one house the cheapest supply is its own well",
+      "inputExample": "{\"wells\":[7],\"pipes\":[]}",
+      "description": "One house, no pipes.",
+      "testCriteria": "The total must equal the well cost.",
+      "patterns": [
+        "union-find-mst",
+        "virtual-well-node"
+      ]
+    },
+    {
+      "id": "str-shared-pipe",
+      "title": "Pipe cheaper than a second well",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared pipe",
+      "derivationTrace": "Strategy: the virtual well connects to every house, and a cheap pipe can replace the second house's well",
+      "inputExample": "{\"wells\":[5,5],\"pipes\":[[1,2,1]]}",
+      "description": "Two houses with expensive wells and a cheap pipe between them.",
+      "testCriteria": "The total must use one well and the pipe, not both wells.",
+      "patterns": [
+        "union-find-mst",
+        "kruskal-sorted-edges"
+      ]
+    },
+    {
+      "id": "req-cycle",
+      "title": "Cycle of pipes is not fully used",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pipe cycle",
+      "derivationTrace": "Requirement: a spanning tree cannot contain a cycle, so the most expensive edge of a cycle is skipped",
+      "inputExample": "{\"wells\":[10,10,10],\"pipes\":[[1,2,1],[2,3,1],[1,3,5]]}",
+      "description": "Three houses linked in a triangle. The expensive pipe closes the loop.",
+      "testCriteria": "The result must skip the expensive pipe, and the union-find check must reject the closing edge.",
+      "patterns": [
+        "union-find-mst",
+        "cycle-reject"
+      ]
+    },
+    {
+      "id": "req-cheap-wells",
+      "title": "Wells cheaper than every pipe",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cheap wells",
+      "derivationTrace": "Requirement: when no pipe is cheaper than the wells, every house takes its own well",
+      "inputExample": "{\"wells\":[2,3,4],\"pipes\":[[1,2,9],[2,3,9]]}",
+      "description": "Each pipe costs more than either end's well.",
+      "testCriteria": "The total must be the sum of the three wells.",
+      "patterns": [
+        "union-find-mst",
+        "virtual-well-node"
+      ]
+    }
+  ]
+}

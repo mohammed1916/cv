@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem826",
+  "number": "826",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and sweep",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unpaid Worker",
+    "Reuse",
+    "Ties",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-unpaid-worker",
+      "title": "A worker below every difficulty earns nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unpaid Worker",
+      "derivationTrace": "Requirement: a worker can only take a job whose difficulty is at most their ability",
+      "inputExample": "{\"difficulty\":[5],\"profit\":[9],\"worker\":[3]}",
+      "description": "The only job is too hard for the worker.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "sort-and-sweep",
+        "ability-threshold"
+      ]
+    },
+    {
+      "id": "req-job-reuse",
+      "title": "One job can serve many workers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reuse",
+      "derivationTrace": "Requirement: a job may be assigned to any number of workers",
+      "inputExample": "{\"difficulty\":[2,2],\"profit\":[1,5],\"worker\":[2,2,2]}",
+      "description": "Every worker can take the better of the two identical jobs.",
+      "testCriteria": "The answer must be 15.",
+      "patterns": [
+        "sort-and-sweep",
+        "job-reuse"
+      ]
+    },
+    {
+      "id": "str-running-best",
+      "title": "Sweep carries the best profit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: sort jobs by difficulty and carry the highest profit seen so far",
+      "inputExample": "{\"difficulty\":[3,1,3],\"profit\":[10,2,4],\"worker\":[1,3,4]}",
+      "description": "Workers with higher ability see a larger running best; the equal difficulties are ordered by profit.",
+      "testCriteria": "The answer must be 22.",
+      "patterns": [
+        "sort-and-sweep",
+        "running-best-profit"
+      ]
+    },
+    {
+      "id": "req-value-bounds",
+      "title": "Large profits stay in range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: values reach 100,000, so the sweep must not depend on small values",
+      "inputExample": "{\"difficulty\":[100000],\"profit\":[100000],\"worker\":[100000,1]}",
+      "description": "Only one worker can reach the job at the top of the range.",
+      "testCriteria": "The answer must be 100000.",
+      "patterns": [
+        "sort-and-sweep",
+        "bounds-check"
+      ]
+    }
+  ]
+}

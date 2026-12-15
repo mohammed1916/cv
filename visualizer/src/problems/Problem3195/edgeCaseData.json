@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3195",
+  "number": "3195",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bounding box of all ones",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "Diagonal Spread",
+    "Single Row"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "One lone one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: a single one still needs a box, and that box is one cell",
+      "inputExample": "[[0,0],[0,1]]",
+      "description": "The only one is at column one, so the box is one by one.",
+      "testCriteria": "The solver must return an area of one.",
+      "patterns": [
+        "bounding-box",
+        "min-max-scan"
+      ]
+    },
+    {
+      "id": "strat-diagonal",
+      "title": "Ones at opposite corners",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal Spread",
+      "derivationTrace": "Strategy: track the topmost, bottommost, leftmost and rightmost ones, which can come from different cells",
+      "inputExample": "[[1,0,0],[0,0,0],[0,0,1]]",
+      "description": "Two far-apart ones force the box to span both rows and columns.",
+      "testCriteria": "The answer must come from the four extremes, not from a single pair of cells.",
+      "patterns": [
+        "bounding-box",
+        "min-max-scan"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "Ones confined to one row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: a line of ones has height one, so only the width grows",
+      "inputExample": "[[0,0,0],[1,1,1],[0,0,0]]",
+      "description": "The box has height one and width three.",
+      "testCriteria": "The solver must keep the height at one for a single row.",
+      "patterns": [
+        "bounding-box",
+        "boundary-index"
+      ]
+    }
+  ]
+}

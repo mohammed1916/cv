@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1577",
+  "number": "1577",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair product table with square lookups",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero ways",
+    "Pair products",
+    "Duplicates",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No square matches any product",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero ways",
+      "derivationTrace": "Requirement: values can be arbitrary, so no match may exist",
+      "inputExample": "{\"nums1\":[7],\"nums2\":[3]}",
+      "description": "The square 49 is not a product of 3 with any other value.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "hash-lookup"
+      ]
+    },
+    {
+      "id": "str-pairs",
+      "title": "Square found in a pair product",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair products",
+      "derivationTrace": "Strategy: store every pair product from one list, then look up squares from the other",
+      "inputExample": "{\"nums1\":[4],\"nums2\":[2,8]}",
+      "description": "The square of 4 equals the product of 2 and 8, so one match is found.",
+      "testCriteria": "The trace must show the stored pair product and the lookup hit.",
+      "patterns": [
+        "pair-product-table",
+        "hash-lookup"
+      ]
+    },
+    {
+      "id": "str-dupes",
+      "title": "Duplicate values in both lists",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: duplicate values change how many index pairs count",
+      "inputExample": "{\"nums1\":[2,2],\"nums2\":[4,4,1]}",
+      "description": "Repeated values produce repeated pair products and repeated square matches.",
+      "testCriteria": "The count must include each index combination once.",
+      "patterns": [
+        "pair-product-table",
+        "duplicate-count"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Largest allowed values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: values can be as large as 100000, so products exceed 32 bits",
+      "inputExample": "{\"nums1\":[100000],\"nums2\":[100000,1]}",
+      "description": "The square of the largest value is near 10 to the power of 10, so the arithmetic must stay exact.",
+      "testCriteria": "The trace must use exact integers for products and squares.",
+      "patterns": [
+        "hash-lookup"
+      ]
+    }
+  ]
+}

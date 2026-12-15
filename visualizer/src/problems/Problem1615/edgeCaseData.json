@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1615",
+  "number": "1615",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Degree count with direct-link check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No roads",
+    "Direct link",
+    "Star",
+    "Tie"
+  ],
+  "cases": [
+    {
+      "id": "req-no-roads",
+      "title": "No roads leaves every rank at zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No roads",
+      "derivationTrace": "Requirement: with no roads each city has degree zero, so the best pair has nothing to count",
+      "inputExample": "{\"n\":3,\"roads\":[]}",
+      "description": "The smallest graph case checks the degree base.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "degree-count",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "strat-direct-link",
+      "title": "A direct road is counted once, not twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Direct link",
+      "derivationTrace": "Strategy: the pair rank is deg(a) + deg(b) minus one when a road joins them",
+      "inputExample": "{\"n\":4,\"roads\":[[0,1],[0,3],[1,2],[1,3]]}",
+      "description": "Cities 0 and 1 are joined, so their shared road must be subtracted once.",
+      "testCriteria": "The solver must subtract the shared road when the pair is directly connected.",
+      "patterns": [
+        "degree-count",
+        "direct-link-check"
+      ]
+    },
+    {
+      "id": "strat-star-hub",
+      "title": "A hub touches every other city",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "Strategy: the hub has the highest degree, and pairing it with any leaf keeps the subtraction rule",
+      "inputExample": "{\"n\":5,\"roads\":[[0,1],[0,2],[0,3],[0,4]]}",
+      "description": "A star concentrates degree in one city, the common shape for a high-rank pair.",
+      "testCriteria": "The answer must pair the hub with a leaf and apply the direct-link correction.",
+      "patterns": [
+        "degree-count",
+        "hub-pair"
+      ]
+    },
+    {
+      "id": "strat-tie-pairs",
+      "title": "Equal degrees with and without a link",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie",
+      "derivationTrace": "Strategy: two pairs with the same degree sum differ only if one of them is directly linked",
+      "inputExample": "{\"n\":4,\"roads\":[[0,1],[2,3]]}",
+      "description": "Two disjoint edges make many pairs tie, so the link check decides the answer.",
+      "testCriteria": "The result must match the best unlinked or linked pair, with no double count.",
+      "patterns": [
+        "degree-count",
+        "direct-link-check"
+      ]
+    }
+  ]
+}

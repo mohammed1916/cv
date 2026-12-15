@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1998",
+  "number": "1998",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union of primes, then sorted position check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prime Factors",
+    "Union Find",
+    "Sorting",
+    "Value One"
+  ],
+  "cases": [
+    {
+      "id": "req-already-sorted",
+      "title": "Already sorted array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorting",
+      "derivationTrace": "Requirement: an array that is already sorted needs no swaps",
+      "inputExample": "[2,3,5]",
+      "description": "No swap is needed, so the answer should be yes.",
+      "testCriteria": "The check passes for each index.",
+      "patterns": [
+        "sorted-positions"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "Single value array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorting",
+      "derivationTrace": "Requirement: one value is trivially sorted",
+      "inputExample": "[7]",
+      "description": "The smallest array has nothing to move.",
+      "testCriteria": "The result is yes.",
+      "patterns": [
+        "sorted-positions"
+      ]
+    },
+    {
+      "id": "main-connected-chain",
+      "title": "Chain of shared primes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prime Factors",
+      "derivationTrace": "Strategy: values linked by a shared prime form one group, so a chain of links can carry values far apart",
+      "inputExample": "[6,4,2,9]",
+      "description": "Values 6, 4, 2 and 9 connect through 2 and 3, so the group allows the full reordering.",
+      "testCriteria": "The visual must show the linked group and the sorted target for each index.",
+      "patterns": [
+        "prime-union-groups",
+        "sorted-positions"
+      ]
+    },
+    {
+      "id": "req-isolated-primes",
+      "title": "Isolated primes that cannot swap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prime Factors",
+      "derivationTrace": "Requirement: a prime alone cannot be swapped with a different prime",
+      "inputExample": "[5,3]",
+      "description": "Two primes share no factor, so each must stay in its own position.",
+      "testCriteria": "The sorted target needs a swap that the groups do not allow, so the answer is no.",
+      "patterns": [
+        "prime-union-groups",
+        "isolation-check"
+      ]
+    },
+    {
+      "id": "req-value-one",
+      "title": "Value one has no prime factor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Value One",
+      "derivationTrace": "Requirement: the value 1 has no prime factor and forms its own group",
+      "inputExample": "[2,1]",
+      "description": "The value 1 must move to the front, but it cannot join any group.",
+      "testCriteria": "The answer is no because 1 must trade places with 2.",
+      "patterns": [
+        "prime-union-groups",
+        "value-one-edge"
+      ]
+    }
+  ]
+}

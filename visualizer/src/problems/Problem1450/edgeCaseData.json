@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1450",
+  "number": "1450",
+  "approaches": [
+    { "id": "main", "name": "Interval check", "isMain": true }
+  ],
+  "tags": ["Boundaries", "Empty answer", "Single student"],
+  "cases": [
+    {
+      "id": "req-boundaries",
+      "title": "Start and end times count when they equal the query",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: a student is busy at the query time when start is less than or equal to it and end is greater than or equal to it",
+      "inputExample": "{\"start\":[5,2,7],\"end\":[5,9,7],\"query\":7}",
+      "description": "One student starts at the query, another has a zero-length interval exactly at the query, and the third ends before it. Both inclusive boundaries must be respected.",
+      "testCriteria": "The solver counts the student whose interval contains the query and the zero-length interval at the query, but not the one that ended earlier.",
+      "patterns": ["interval-containment", "inclusive-boundary"]
+    },
+    {
+      "id": "req-empty",
+      "title": "No student is busy at the query",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty answer",
+      "derivationTrace": "Requirement: when no interval contains the query, the count is zero",
+      "inputExample": "{\"start\":[1,3],\"end\":[2,4],\"query\":5}",
+      "description": "Every interval closes before the query time, so the count must be zero and not an error.",
+      "testCriteria": "The output is 0.",
+      "patterns": ["interval-containment"]
+    },
+    {
+      "id": "req-single",
+      "title": "A single student with a one-moment interval",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single student",
+      "derivationTrace": "Requirement: the input may hold one student, and that interval can start and end at the same time",
+      "inputExample": "{\"start\":[6],\"end\":[6],\"query\":6}",
+      "description": "The smallest possible input, where the only interval starts and ends at the query time.",
+      "testCriteria": "The output is 1.",
+      "patterns": ["inclusive-boundary"]
+    }
+  ]
+}

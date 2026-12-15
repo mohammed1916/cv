@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem428",
+  "number": "428",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Preorder with child counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Leaves",
+    "Deep",
+    "Numeric values"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the root may be missing",
+      "inputExample": "null",
+      "description": "An empty tree must serialize to an empty string and deserialize back to nothing.",
+      "testCriteria": "The round trip must return an empty tree.",
+      "patterns": [
+        "empty-tree"
+      ]
+    },
+    {
+      "id": "req-leaf",
+      "title": "Single leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaves",
+      "derivationTrace": "Requirement: a root with no children is valid",
+      "inputExample": "{\"val\":4,\"children\":[]}",
+      "description": "One node with no children is the smallest non-empty tree.",
+      "testCriteria": "The round trip must return the same single node.",
+      "patterns": [
+        "minimum-tree"
+      ]
+    },
+    {
+      "id": "st-child-count",
+      "title": "Child counts mark the end of each node",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leaves",
+      "derivationTrace": "Child counts let the reader know when children end without separators",
+      "inputExample": "{\"val\":1,\"children\":[{\"val\":2,\"children\":[]},{\"val\":3,\"children\":[]}]}",
+      "description": "Two empty children need counts of zero to mark where each one stops.",
+      "testCriteria": "The visual must show a zero child count written for each empty child.",
+      "patterns": [
+        "child-count-prefix"
+      ]
+    },
+    {
+      "id": "st-deep",
+      "title": "Deep chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep",
+      "derivationTrace": "A chain of single children tests the preorder recursion depth",
+      "inputExample": "{\"val\":1,\"children\":[{\"val\":2,\"children\":[{\"val\":3,\"children\":[]}]}]}",
+      "description": "Each node has one child, so the output alternates value and count down the chain.",
+      "testCriteria": "The visual must show the chain written top to bottom and rebuilt in the same shape.",
+      "patterns": [
+        "preorder-serialize"
+      ]
+    },
+    {
+      "id": "st-value-looks-count",
+      "title": "Value that looks like a count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Numeric values",
+      "derivationTrace": "A value of zero must not be confused with a child count of zero",
+      "inputExample": "{\"val\":2,\"children\":[{\"val\":0,\"children\":[]}]}",
+      "description": "The value 0 and the count 0 appear in the same stream, so the format must keep them apart.",
+      "testCriteria": "The visual must show the value and count fields kept separate in the output.",
+      "patterns": [
+        "value-count-separation"
+      ]
+    }
+  ]
+}

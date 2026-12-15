@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2859",
+  "number": "2859",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Popcount each index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero bits",
+    "No match",
+    "Two bits",
+    "Single index"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-bits",
+      "title": "Index zero has no set bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero bits",
+      "derivationTrace": "Requirement: index zero has zero set bits, so it matches only when k is zero",
+      "inputExample": "{\"nums\":[5,10,1],\"k\":0}",
+      "description": "Index zero is the only index with no bits set. Only its value should be summed.",
+      "testCriteria": "Expects the value at index zero.",
+      "patterns": [
+        "popcount-index"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No index has the requested bit count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: an empty selection is a valid answer and should return zero",
+      "inputExample": "{\"nums\":[7,8],\"k\":3}",
+      "description": "Indices zero and one have popcounts zero and one. None equals three.",
+      "testCriteria": "Expects zero.",
+      "patterns": [
+        "popcount-index"
+      ]
+    },
+    {
+      "id": "str-two-bits",
+      "title": "Index with two set bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two bits",
+      "derivationTrace": "Strategy: counting bits per index exposes the first index whose binary form has two ones",
+      "inputExample": "{\"nums\":[1,2,3,4,5],\"k\":2}",
+      "description": "Index three has binary eleven, so its popcount is two. The other indices must be ignored.",
+      "testCriteria": "Checks that only index three contributes.",
+      "patterns": [
+        "popcount-index",
+        "bit-count"
+      ]
+    },
+    {
+      "id": "req-single-index",
+      "title": "One-element input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single index",
+      "derivationTrace": "Requirement: a one-element array has only index zero to consider",
+      "inputExample": "{\"nums\":[9],\"k\":0}",
+      "description": "Index zero is the only index and has zero set bits.",
+      "testCriteria": "Expects nine.",
+      "patterns": [
+        "popcount-index"
+      ]
+    }
+  ]
+}

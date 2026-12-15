@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3671",
+  "number": "3671",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate beautiful subsequences",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small Values",
+    "Single Element",
+    "Gcd Pairs",
+    "Repeats",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value gives one subsequence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: a one-element list has exactly one non-empty subsequence to check",
+      "inputExample": "[12]",
+      "description": "The smallest input tests the base of any subsequence counting logic.",
+      "testCriteria": "The trace shows one candidate and the solver result for that candidate.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-main-repeats",
+      "title": "Repeated values change the count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: repeated values create distinct index choices even though the value is the same",
+      "inputExample": "[6,6,6]",
+      "description": "Counting by index rather than value is the point; equal values must be counted by position.",
+      "testCriteria": "The trace distinguishes index choices from value choices.",
+      "patterns": [
+        "index-counting"
+      ]
+    },
+    {
+      "id": "req-value-bounds",
+      "title": "Values at the top of the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: values can reach the maximum allowed magnitude",
+      "inputExample": "[70000,35000,1]",
+      "description": "Large values stress any divisor or gcd computation the solver uses.",
+      "testCriteria": "The trace computes gcd-based checks on large values without overflow.",
+      "patterns": [
+        "bound-values"
+      ]
+    },
+    {
+      "id": "str-main-coprime",
+      "title": "Mutually coprime values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gcd Pairs",
+      "derivationTrace": "Strategy: coprime values stress the gcd-based condition on pairs",
+      "inputExample": "[2,3,5,7]",
+      "description": "Pairwise coprime values keep many subsequences eligible, which tests the accumulation path.",
+      "testCriteria": "The trace shows the gcd conditions evaluated and accumulated per subsequence.",
+      "patterns": [
+        "gcd-pairs",
+        "coprime-values"
+      ]
+    }
+  ]
+}

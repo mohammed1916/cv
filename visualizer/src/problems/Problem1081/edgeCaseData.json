@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1081",
+  "number": "1081",
+  "approaches": [
+    { "id": "main", "name": "Monotonic stack with last occurrence", "isMain": true }
+  ],
+  "tags": ["Later copy", "Already kept", "Order"],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "A string of one repeated letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already kept",
+      "derivationTrace": "Requirement: each letter appears once in the answer, so repeated copies collapse",
+      "inputExample": "{\"s\": \"aaaa\"}",
+      "description": "Every position holds the same letter, so the answer contains that letter once.",
+      "testCriteria": "The result is the single letter a.",
+      "patterns": ["monotonic-stack", "distinct-letters"]
+    },
+    {
+      "id": "strat-later-copy",
+      "title": "A larger letter is popped only if it appears again",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Later copy",
+      "derivationTrace": "Strategy: popping the top is safe only when a later copy of that letter exists to fill its place",
+      "inputExample": "{\"s\": \"ebbadcea\"}",
+      "description": "The letter e is larger than the letters after it, but e appears again at the end, so it can be removed for now and taken from its later copy. A letter with no later copy would have to stay on the stack.",
+      "testCriteria": "The output uses each letter exactly once, and it is the smallest such string in lexicographic order.",
+      "patterns": ["monotonic-stack", "last-occurrence-index"]
+    },
+    {
+      "id": "req-order",
+      "title": "Letters that appear out of order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: the answer must be lexicographically smallest, so earlier letters are not always first",
+      "inputExample": "{\"s\": \"zzyxzy\"}",
+      "description": "The letters z, y and x each appear more than once, and the smallest order differs from first appearance.",
+      "testCriteria": "The result keeps z first, since every z appears before the only x, and it places the remaining letters in the smallest order that still works.",
+      "patterns": ["monotonic-stack", "distinct-letters"]
+    }
+  ]
+}

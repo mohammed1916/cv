@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2360",
+  "number": "2360",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk from each node with visit stamps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No cycle",
+    "Self loop",
+    "Tail",
+    "Separate cycles"
+  ],
+  "cases": [
+    {
+      "id": "req-no-cycle",
+      "title": "No cycle exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No cycle",
+      "derivationTrace": "Requirement: some nodes may have no outgoing edge",
+      "inputExample": "{\"edges\":[1,2,-1]}",
+      "description": "Original case: the walk ends at a node with no exit.",
+      "testCriteria": "The solver must report that no cycle exists.",
+      "patterns": [
+        "functional-graph-walk"
+      ]
+    },
+    {
+      "id": "req-self-loop",
+      "title": "A node that points to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self loop",
+      "derivationTrace": "Requirement: an edge can point back to its own node",
+      "inputExample": "{\"edges\":[0,-1]}",
+      "description": "Original case: the smallest cycle.",
+      "testCriteria": "The solver must report a cycle of the length the self loop forms.",
+      "patterns": [
+        "functional-graph-walk",
+        "visit-stamp"
+      ]
+    },
+    {
+      "id": "str-tail",
+      "title": "A tail that leads into a cycle is not part of it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tail",
+      "derivationTrace": "Strategy: the walk from the tail enters the cycle, and only the cycle length counts",
+      "inputExample": "{\"edges\":[1,2,0,1]}",
+      "description": "Original case: node 3 leads into a three-node cycle.",
+      "testCriteria": "The cycle length must count only the nodes on the cycle, not the tail.",
+      "patterns": [
+        "functional-graph-walk",
+        "visit-stamp"
+      ]
+    },
+    {
+      "id": "str-two-cycles",
+      "title": "Separate cycles do not reuse earlier stamps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Separate cycles",
+      "derivationTrace": "Strategy: each walk gets a new stamp, so a finished component does not contaminate the next one",
+      "inputExample": "{\"edges\":[1,0,3,2]}",
+      "description": "Original case: two independent two-node cycles.",
+      "testCriteria": "The solver must measure each cycle on its own.",
+      "patterns": [
+        "functional-graph-walk",
+        "visit-stamp"
+      ]
+    }
+  ]
+}

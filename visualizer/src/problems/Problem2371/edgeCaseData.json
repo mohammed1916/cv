@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2371",
+  "number": "2371",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort cells and assign per row and column",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "Row Max",
+    "Column Max",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One cell with no neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "The grid holds one value, so the answer is just the smallest possible positive value.",
+      "inputExample": "[[7]]",
+      "description": "Checks that a lone cell is assigned the base value with no row or column constraint.",
+      "testCriteria": "Minimal grid",
+      "patterns": [
+        "greedy-choice",
+        "row-column-max"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Small value in a large row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Row Max",
+      "derivationTrace": "A cell with a small value can still be forced upward because its row already holds a large value.",
+      "inputExample": "[[5,1],[2,4]]",
+      "description": "The trace should show the row maximum lifting a cell before the column maximum is checked.",
+      "testCriteria": "Lifted by its row",
+      "patterns": [
+        "greedy-choice",
+        "row-column-max"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Both row and column raise a cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Column Max",
+      "derivationTrace": "A cell must be larger than the value already placed in its row and also larger than the value already placed in its column.",
+      "inputExample": "[[3,8,1],[9,2,4]]",
+      "description": "The solver should take the larger of the two maxima, not the sum or the first one it meets.",
+      "testCriteria": "Two constraints",
+      "patterns": [
+        "row-column-max",
+        "sorted-assignment"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Equal values in one row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Values are distinct, so the ordering is unambiguous, but two cells in different rows can end up with the same assigned number.",
+      "inputExample": "[[10,20],[30,40]]",
+      "description": "Checks that cells in different rows and columns may share an answer while cells in one row never do.",
+      "testCriteria": "Parallel assignments",
+      "patterns": [
+        "sorted-assignment",
+        "row-column-max"
+      ]
+    }
+  ]
+}

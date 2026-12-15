@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2809",
+  "number": "2809",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best reduction table by zeroing count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Zero",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-small-limit",
+      "title": "Limit already met at time zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the target may already hold before any zeroing, so time zero must be checked first",
+      "inputExample": "{\"nums1\":[1,2,3],\"nums2\":[3,3,3],\"x\":20}",
+      "description": "The starting sum is already within the limit, so the answer should not depend on any zeroing work.",
+      "testCriteria": "Solver should return the earliest time, which is zero, and not run further steps.",
+      "patterns": [
+        "early-exit",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "Growth keeps the sum above the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: each second adds growth to every value, so some inputs can never reach the target",
+      "inputExample": "{\"nums1\":[9,9],\"nums2\":[10,10],\"x\":5}",
+      "description": "Every second the total grows faster than zeroing can remove, so the visual must show that no time works.",
+      "testCriteria": "Solver must report the no-solution sentinel and show every checked time as too large.",
+      "patterns": [
+        "impossible-state",
+        "monotone-growth"
+      ]
+    },
+    {
+      "id": "req-zero-growth",
+      "title": "Zero growth rates are a trap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: nums2 may be zero, so some indices never add growth",
+      "inputExample": "{\"nums1\":[4,0,6],\"nums2\":[0,5,0],\"x\":6}",
+      "description": "Indices with zero growth should not be treated as useful for time, even though they contribute to the base sum.",
+      "testCriteria": "Solver should keep zero-growth indices in the base sum and not pick them for the time budget improvement.",
+      "patterns": [
+        "zero-growth",
+        "base-sum"
+      ]
+    },
+    {
+      "id": "strat-order-ties",
+      "title": "Equal growth rates keep a stable order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: sorting by growth with index tie-breaks decides which values are zeroed first",
+      "inputExample": "{\"nums1\":[7,2,5,1],\"nums2\":[2,2,2,2],\"x\":8}",
+      "description": "Every growth rate is the same, so the best choice depends only on the value removed at each time.",
+      "testCriteria": "Solver should choose the largest initial values for each count of zeroing operations.",
+      "patterns": [
+        "tie-break",
+        "greedy-order"
+      ]
+    }
+  ]
+}

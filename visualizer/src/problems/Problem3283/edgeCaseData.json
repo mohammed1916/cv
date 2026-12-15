@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3283",
+  "number": "3283",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bitmask minimax over captured sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Pawn",
+    "Close Pawns",
+    "Turn Parity",
+    "Corner Start"
+  ],
+  "cases": [
+    {
+      "id": "req-single-pawn",
+      "title": "One pawn to capture",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Pawn",
+      "derivationTrace": "Requirement: one pawn is one move of the knight and no choice",
+      "inputExample": "{\"kx\":0,\"ky\":0,\"positions\":[[1,2]]}",
+      "description": "With one pawn the game is a single capture.",
+      "testCriteria": "The visual must show a single capture and its knight distance.",
+      "patterns": [
+        "bfs-distance",
+        "bitmask-dp"
+      ]
+    },
+    {
+      "id": "req-close-pawns",
+      "title": "Pawns next to each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Close Pawns",
+      "derivationTrace": "Requirement: pawns can be close, so distances between them are needed as well as from the knight",
+      "inputExample": "{\"kx\":10,\"ky\":10,\"positions\":[[11,12],[12,11]]}",
+      "description": "Nearby pawns test the pawn-to-pawn distances.",
+      "testCriteria": "The visual must show distances from the knight and between the pawns.",
+      "patterns": [
+        "bfs-distance",
+        "bitmask-dp"
+      ]
+    },
+    {
+      "id": "strat-turn-parity",
+      "title": "Whose turn decides the choice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Turn Parity",
+      "derivationTrace": "Strategy: the minimax turn alternates with the number of captured pawns",
+      "inputExample": "{\"kx\":0,\"ky\":0,\"positions\":[[2,1],[1,2],[49,49]]}",
+      "description": "The player choosing the next pawn alternates, so the max and min alternate.",
+      "testCriteria": "The visual must show the choice switching between maximizing and minimizing.",
+      "patterns": [
+        "minimax-game",
+        "bitmask-dp"
+      ]
+    },
+    {
+      "id": "strat-corner-start",
+      "title": "Knight starts in a corner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corner Start",
+      "derivationTrace": "Strategy: a corner start has the longest knight distances, which tests the BFS range",
+      "inputExample": "{\"kx\":49,\"ky\":0,\"positions\":[[0,49],[48,2],[25,25]]}",
+      "description": "A corner start and far pawns test the full BFS board.",
+      "testCriteria": "The visual must show the BFS distances spread across the board.",
+      "patterns": [
+        "bfs-distance",
+        "minimax-game"
+      ]
+    }
+  ]
+}

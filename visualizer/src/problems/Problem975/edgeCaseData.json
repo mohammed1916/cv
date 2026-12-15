@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem975",
+  "number": "975",
+  "approaches": [
+    { "id": "main", "name": "Next jumps with stacks and backward DP", "isMain": true }
+  ],
+  "tags": ["Single index", "Equal values", "Chain of jumps", "Dead ends"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "The start is the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single index",
+      "derivationTrace": "Requirement: the array may have one value, so the start and the last index are the same position",
+      "inputExample": "[7]",
+      "description": "The only index is already the last index, so it counts as a good start without any jump.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": ["jump-graph", "backward-dp"]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal values decide by index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: the odd and even jump targets for equal values depend on the tie rule, so the stack order must match it",
+      "inputExample": "[2,2,2]",
+      "description": "All values are equal, so every jump is a tie, and the rule for picking the index decides which starts reach the end.",
+      "testCriteria": "The answer must match the count produced by the solver's tie rule, and must be checked by hand for this three-value array.",
+      "patterns": ["jump-graph", "monotonic-stack", "tie-handling"]
+    },
+    {
+      "id": "strat-chain",
+      "title": "Alternating jumps form a chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain of jumps",
+      "derivationTrace": "Strategy: an odd jump picks the next larger value and an even jump the next smaller, so the values must alternate to reach the end",
+      "inputExample": "[10,13,12,14,15]",
+      "description": "Each jump switches between the smallest larger value and the largest smaller value, which makes a chain that a backward pass can follow.",
+      "testCriteria": "The answer must count every start whose alternating path reaches the last index, and must match a brute-force walk.",
+      "patterns": ["jump-graph", "backward-dp", "monotonic-stack"]
+    },
+    {
+      "id": "strat-dead-end",
+      "title": "A start with no valid next jump",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dead ends",
+      "derivationTrace": "Strategy: when an odd or even jump has no target, that path ends and the start is not counted",
+      "inputExample": "[5,1,4,2,3]",
+      "description": "Some indices have no later value for one of the two jump types, so their paths stop and they cannot reach the end.",
+      "testCriteria": "The answer must exclude every start with a missing jump target, and must match a brute-force walk.",
+      "patterns": ["jump-graph", "backward-dp", "dead-end"]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1215",
+  "number": "1215",
+  "approaches": [
+    { "id": "main", "name": "Breadth-first walks from each leading digit", "isMain": true }
+  ],
+  "tags": ["Zero", "Range edge", "Digit walk"],
+  "cases": [
+    {
+      "id": "req-zero-only",
+      "title": "The range holds only zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: low can be 0, and a single digit has no neighbour, so 0 is a stepping number by itself",
+      "inputExample": "{\"low\":0,\"high\":0}",
+      "description": "The only candidate is 0, and it must be reported.",
+      "testCriteria": "The result must be [0] and the walk from the seed 0 must be reported.",
+      "patterns": ["bfs-walk", "seed-digit"]
+    },
+    {
+      "id": "strat-walk-stops-above-high",
+      "title": "A walk that climbs past high must stop",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range edge",
+      "derivationTrace": "Strategy: a walk extends only while its value stays within the range, so values above high must not be queued past the limit",
+      "inputExample": "{\"low\":100,\"high\":123}",
+      "description": "Walks starting at 1 produce 101, 121 and 123 inside the range, but longer continuations of those walks are above 123 and must stop there.",
+      "testCriteria": "The result must include 101, 121 and 123 and nothing above 123.",
+      "patterns": ["bfs-walk", "range-cutoff"]
+    },
+    {
+      "id": "strat-zero-neighbour",
+      "title": "Digit zero connects to one, not to itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digit walk",
+      "derivationTrace": "Strategy: the neighbour rule is the last digit plus or minus one, which means 0 can only extend to 1",
+      "inputExample": "{\"low\":90,\"high\":110}",
+      "description": "98 is stepping because 9 and 8 differ by one. 101 is stepping through the zero digit. 110 is not, because the two 1s differ by zero.",
+      "testCriteria": "The result must be [98, 101] in this range, and 110 must not appear.",
+      "patterns": ["bfs-walk", "adjacent-digits"]
+    }
+  ]
+}

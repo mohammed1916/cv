@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3244",
+  "number": "3244",
+  "approaches": [
+    { "id": "main", "name": "Incremental relaxation from the new road", "isMain": true }
+  ],
+  "tags": ["Direct Shortcut", "No Improvement", "Chain Propagation", "Forward Roads"],
+  "cases": [
+    {
+      "id": "strat-direct-shortcut",
+      "title": "A road that reaches the last city at once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Direct Shortcut",
+      "derivationTrace": "Strategy: the update starts at the new road's target and relaxes forward, so a road to the last city must set the answer to one",
+      "inputExample": "{\"n\":5,\"queries\":[[0,4]]}",
+      "description": "The new road jumps straight from the first city to the last, so the relaxation must reach the end immediately.",
+      "testCriteria": "The answer after this query must be one.",
+      "patterns": ["incremental-relaxation", "shortcut"]
+    },
+    {
+      "id": "strat-chain-propagation",
+      "title": "A shortcut that improves every later city",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain Propagation",
+      "derivationTrace": "Strategy: a shortcut into the middle of the chain lowers the distances of all cities after it",
+      "inputExample": "{\"n\":6,\"queries\":[[1,4]]}",
+      "description": "A road into the middle of the chain shortens the path to later cities, and the relaxation must carry that improvement forward.",
+      "testCriteria": "The solver must update the distances of cities after the target, not only the target itself.",
+      "patterns": ["incremental-relaxation", "forward-propagation"]
+    },
+    {
+      "id": "strat-no-improvement",
+      "title": "A road that gives no gain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Improvement",
+      "derivationTrace": "Strategy: a road between cities already at the same distance from the start leaves every value unchanged",
+      "inputExample": "{\"n\":4,\"queries\":[[0,1],[1,3]]}",
+      "description": "The first road repeats a chain step, so the second road is the only one that matters.",
+      "testCriteria": "The first answer must match the untouched chain, and the second answer must reflect the new road.",
+      "patterns": ["incremental-relaxation", "no-op-update"]
+    },
+    {
+      "id": "req-smallest-n",
+      "title": "The smallest allowed graph",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Forward Roads",
+      "derivationTrace": "Requirement: n is at least three and every query has u less than v, so the roads point forward",
+      "inputExample": "{\"n\":3,\"queries\":[[0,2]]}",
+      "description": "The smallest graph still needs the forward-only rule to be applied to its one extra road.",
+      "testCriteria": "The answer must be one, and the solver must reject any reversed pair before updating.",
+      "patterns": ["incremental-relaxation", "bound-check"]
+    }
+  ]
+}

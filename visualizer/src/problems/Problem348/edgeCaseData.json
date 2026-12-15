@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem348",
+  "number": "348",
+  "approaches": [
+    { "id": "main", "name": "Signed row, column and diagonal counters", "isMain": true }
+  ],
+  "tags": ["Minimal board", "Anti-diagonal", "Opponent cancels", "Row win"],
+  "cases": [
+    {
+      "id": "req-minimal",
+      "title": "The smallest board is won by one move plus one more",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimal board",
+      "derivationTrace": "Requirement: the board must be at least two by two, so a line needs two marks",
+      "inputExample": "{\"n\":2,\"moves\":[[0,0,1],[1,1,1]]}",
+      "description": "Two marks on the main diagonal complete a line on a two by two board.",
+      "testCriteria": "The solver returns 0 after the first move and 1 after the second.",
+      "patterns": ["signed-counters", "base-case"]
+    },
+    {
+      "id": "req-anti-diagonal",
+      "title": "The anti-diagonal is a winning line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Anti-diagonal",
+      "derivationTrace": "Requirement: a win may run along the anti-diagonal as well as the main diagonal",
+      "inputExample": "{\"n\":3,\"moves\":[[0,2,1],[1,1,2],[2,0,1]]}",
+      "description": "Player one's three marks sit where row plus column is constant.",
+      "testCriteria": "The solver returns 1 on the third move.",
+      "patterns": ["signed-counters", "anti-diagonal-check"]
+    },
+    {
+      "id": "req-opponent-cancels",
+      "title": "Opposing marks cancel a line count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Opponent cancels",
+      "derivationTrace": "Requirement: the counter uses +1 for player one and -1 for player two, so a mixed line does not reach plus or minus n",
+      "inputExample": "{\"n\":3,\"moves\":[[1,0,1],[1,1,2],[1,2,1]]}",
+      "description": "The row has two marks from player one and one from player two, so no player completes it.",
+      "testCriteria": "The solver returns 0 for every move, and the row counter never reaches three.",
+      "patterns": ["signed-counters", "mixed-line"]
+    },
+    {
+      "id": "strat-row-win",
+      "title": "A row completes on the last move",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Row win",
+      "derivationTrace": "Strategy: the row counter for player one reaches plus n on the winning move, which is checked in O(1)",
+      "inputExample": "{\"n\":3,\"moves\":[[1,1,1],[0,0,2],[1,0,1],[2,2,2],[1,2,1]]}",
+      "description": "Player one fills an entire row, and the win is detected on that fifth move without scanning the board.",
+      "testCriteria": "The solver returns 0 for the first four moves and 1 on the fifth.",
+      "patterns": ["signed-counters", "row-count"]
+    }
+  ]
+}

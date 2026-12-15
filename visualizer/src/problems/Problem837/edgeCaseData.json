@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem837",
+  "number": "837",
+  "approaches": [
+    { "id": "main", "name": "Sliding window of probabilities", "isMain": true }
+  ],
+  "tags": ["Threshold", "Window"],
+  "cases": [
+    {
+      "id": "req-no-draws",
+      "title": "Zero draws",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: k can be 0, so the game stops before any draw",
+      "inputExample": "{\"n\":10,\"k\":0,\"maxPts\":10}",
+      "description": "The score is already at or above k at the start, and it is zero, which is within n.",
+      "testCriteria": "The result is 1, with no window updates.",
+      "patterns": ["boundary-minimum", "sliding-window"]
+    },
+    {
+      "id": "req-always-win",
+      "title": "Every total fits under n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: when k - 1 + maxPts is at most n, no game can end above n",
+      "inputExample": "{\"n\":10,\"k\":1,\"maxPts\":10}",
+      "description": "The game stops after one draw, and the largest possible total is ten, which is within n.",
+      "testCriteria": "The result is 1, since every ending score is at most n.",
+      "patterns": ["threshold-filter", "sliding-window"]
+    },
+    {
+      "id": "strat-window-slides",
+      "title": "Old totals leave the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window",
+      "derivationTrace": "Strategy: the probability of each total is the window sum divided by maxPts, so totals outside the window must be removed",
+      "inputExample": "{\"n\":7,\"k\":5,\"maxPts\":4}",
+      "description": "Several draws are needed before the score reaches the threshold, so the window must drop old totals as it moves.",
+      "testCriteria": "The window sum must match a direct calculation at each total. Totals older than maxPts must not be counted.",
+      "patterns": ["sliding-window", "dp-probability"]
+    },
+    {
+      "id": "req-single-point",
+      "title": "Each draw is a single point",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window",
+      "derivationTrace": "Requirement: maxPts can be 1, so the window holds one previous total",
+      "inputExample": "{\"n\":5,\"k\":3,\"maxPts\":1}",
+      "description": "Each draw adds exactly one point, so the game ends exactly at k.",
+      "testCriteria": "The result is 1 because k is not above n.",
+      "patterns": ["sliding-window", "boundary-minimum"]
+    },
+    {
+      "id": "req-zero-n",
+      "title": "A limit of zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: n can be 0, so any positive draw overshoots",
+      "inputExample": "{\"n\":0,\"k\":1,\"maxPts\":5}",
+      "description": "The first draw must land somewhere from 1 to 5, and every one of those is above n.",
+      "testCriteria": "The result is 0.",
+      "patterns": ["threshold-filter", "boundary-minimum"]
+    }
+  ]
+}

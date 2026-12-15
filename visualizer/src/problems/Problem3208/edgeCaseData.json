@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3208",
+  "number": "3208",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count windows of length k with no colour change break",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Full Ring",
+    "Uniform Ring",
+    "Wrap Around"
+  ],
+  "cases": [
+    {
+      "id": "req-full-ring",
+      "title": "Window equal to the ring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Ring",
+      "derivationTrace": "Requirement: k can equal the number of tiles, so the window covers the whole circle",
+      "inputExample": "{\"colors\":[0,1,0,1,0,1],\"k\":6}",
+      "description": "The full ring is the largest window and tests the boundary of the count.",
+      "testCriteria": "The solver must count the whole ring correctly.",
+      "patterns": [
+        "circular-window",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "req-uniform-ring",
+      "title": "Uniform ring has no valid window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform Ring",
+      "derivationTrace": "Requirement: a window needs alternation inside it, so a uniform ring yields zero",
+      "inputExample": "{\"colors\":[1,1,1,1],\"k\":3}",
+      "description": "No colour changes anywhere.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": [
+        "circular-window",
+        "zero-cost-check"
+      ]
+    },
+    {
+      "id": "strat-wrap-run",
+      "title": "Run that wraps the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap Around",
+      "derivationTrace": "Strategy: a run of alternation can cross the boundary between the last and first tiles",
+      "inputExample": "{\"colors\":[0,1,0,0,1,0,1],\"k\":4}",
+      "description": "The run crosses the wrap point, which tests the circular index handling.",
+      "testCriteria": "The count must include windows that start near the end.",
+      "patterns": [
+        "circular-window",
+        "sliding-window"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3023",
+  "number": "3023",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window compare",
+      "isMain": true
+    },
+    {
+      "id": "kmp",
+      "name": "KMP over the stream"
+    }
+  ],
+  "tags": [
+    "Overlap",
+    "Start",
+    "End"
+  ],
+  "cases": [
+    {
+      "id": "overlap-prefix",
+      "title": "Pattern with a repeated prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: a window that partly matches may need to restart after the prefix repeats",
+      "inputExample": "{\"stream\":\"11101101\",\"pattern\":\"1101\"}",
+      "description": "The first partial match fails, and the true match starts later inside it.",
+      "testCriteria": "The reported start must be the first index whose window equals the pattern.",
+      "patterns": [
+        "sliding-window-match",
+        "stream-buffer"
+      ]
+    },
+    {
+      "id": "match-at-end",
+      "title": "Match only at the last bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "End",
+      "derivationTrace": "Strategy: the stream must be read until the last bit arrives",
+      "inputExample": "{\"stream\":\"000001\",\"pattern\":\"01\"}",
+      "description": "The pattern is complete only when the final bit is read.",
+      "testCriteria": "The solver must read the whole stream until the match is complete.",
+      "patterns": [
+        "sliding-window-match"
+      ]
+    },
+    {
+      "id": "single-bit",
+      "title": "One-bit pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start",
+      "derivationTrace": "Requirement: the pattern can be one bit",
+      "inputExample": "{\"stream\":\"10\",\"pattern\":\"0\"}",
+      "description": "The shortest pattern is matched at the first position it appears.",
+      "testCriteria": "The start index must be the position of that bit.",
+      "patterns": [
+        "sliding-window-match",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "kmp-overlap",
+      "title": "Overlap with the failure table",
+      "origin": "strategy",
+      "approach": "kmp",
+      "tag": "Overlap",
+      "derivationTrace": "Alternative: a failure table lets the stream matcher reuse the prefix without rereading bits",
+      "inputExample": "{\"stream\":\"1010110\",\"pattern\":\"10110\"}",
+      "description": "The failure structure of the pattern decides where the scan resumes.",
+      "testCriteria": "The KMP approach must report the same start as the window approach.",
+      "patterns": [
+        "kmp-stream",
+        "stream-buffer"
+      ]
+    }
+  ]
+}

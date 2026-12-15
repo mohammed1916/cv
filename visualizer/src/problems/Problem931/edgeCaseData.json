@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem931",
+  "number": "931",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bottom-up accumulated cost over three predecessors",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Equal costs",
+    "Boundary path"
+  ],
+  "cases": [
+    {
+      "id": "str-predecessors",
+      "title": "Each cell keeps the cheapest accumulated predecessor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary path",
+      "derivationTrace": "Each cell adds the minimum of the up-left, up and up-right accumulated costs that exist.",
+      "inputExample": "[[2,1],[3,4]]",
+      "description": "Shows the accumulated grid filling row by row with the chosen predecessor highlighted.",
+      "testCriteria": "Answer equals the minimum of the bottom row accumulated costs.",
+      "patterns": [
+        "dp-grid",
+        "neighbour-min"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single cell is its own path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "With one row and one column there is only one path.",
+      "inputExample": "[[5]]",
+      "description": "Confirms the grid returns the one value.",
+      "testCriteria": "Result equals that cell.",
+      "patterns": [
+        "dp-grid"
+      ]
+    },
+    {
+      "id": "str-ties",
+      "title": "Equal predecessor costs keep a valid path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal costs",
+      "derivationTrace": "Several predecessors can tie, and any of them yields the same accumulated cost.",
+      "inputExample": "[[1,1],[1,1]]",
+      "description": "Checks the visual does not reject a tie.",
+      "testCriteria": "Result equals the accumulated minimum, regardless of which tied cell is shown.",
+      "patterns": [
+        "dp-grid",
+        "neighbour-min"
+      ]
+    }
+  ]
+}

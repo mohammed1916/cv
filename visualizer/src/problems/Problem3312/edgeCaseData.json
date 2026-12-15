@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3312",
+  "number": "3312",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted pair gcd array answered by index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimal",
+    "Duplicates",
+    "Coprime",
+    "Last Index"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Shortest allowed array with one pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimal",
+      "derivationTrace": "Requirement: two numbers give exactly one pair, so the only query is index 0",
+      "inputExample": "{\"nums\":[1,1],\"queries\":[0]}",
+      "description": "The smallest legal input, where the whole pair list has one element.",
+      "testCriteria": "The answer must be the gcd of the single pair, and the sorted table must have one entry.",
+      "patterns": [
+        "pair-enumeration",
+        "sorted-table"
+      ]
+    },
+    {
+      "id": "str-dup",
+      "title": "Equal values repeat the same gcd",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: equal numbers produce equal gcds, so sorting must keep repeats",
+      "inputExample": "{\"nums\":[2,2,2],\"queries\":[0,2]}",
+      "description": "All pairs share the value 2, so every gcd is 2.",
+      "testCriteria": "Repeated values must appear in the sorted list as many times as there are pairs.",
+      "patterns": [
+        "sorted-table",
+        "duplicate-keys"
+      ]
+    },
+    {
+      "id": "str-coprime",
+      "title": "Coprime pairs all give one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Coprime",
+      "derivationTrace": "Strategy: pairs with no common factor contribute gcd 1, which must sort before larger values",
+      "inputExample": "{\"nums\":[200,199,197],\"queries\":[0,1,2]}",
+      "description": "Large values chosen so that every pair has gcd 1.",
+      "testCriteria": "The answers must all be 1, and the solver should explain why the sorted list is flat.",
+      "patterns": [
+        "sorted-table",
+        "gcd-pairs"
+      ]
+    },
+    {
+      "id": "str-last",
+      "title": "Last allowed query index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last Index",
+      "derivationTrace": "Strategy: the largest query index equals the number of pairs minus one, which tests the bounds of the sorted array",
+      "inputExample": "{\"nums\":[3,6,9,12,15,18,21,24,27,30],\"queries\":[44,0]}",
+      "description": "Maximum length array; the last index is the largest pair position.",
+      "testCriteria": "The solver must reach the last sorted position and must not read past the end.",
+      "patterns": [
+        "sorted-table",
+        "index-bounds"
+      ]
+    }
+  ]
+}

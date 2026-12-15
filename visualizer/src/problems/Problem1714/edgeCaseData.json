@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1714",
+  "number": "1714",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk each stride per query",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Stride",
+    "Start index",
+    "Repeats",
+    "Short array"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Stride longer than the array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stride",
+      "derivationTrace": "Requirement: step can be up to 12, which may exceed the array length, so the walk may contain only the start",
+      "inputExample": "{\"nums\":[5,1,4],\"queries\":[[0,12]]}",
+      "description": "A step longer than the remaining array means the walk visits only the starting index.",
+      "testCriteria": "The answer must be the start value alone.",
+      "patterns": [
+        "stride-walk",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Start on the last index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start index",
+      "derivationTrace": "Strategy: a start at the final index must add exactly one element and stop",
+      "inputExample": "{\"nums\":[2,7,1,8],\"queries\":[[3,1],[3,2]]}",
+      "description": "The walk begins at the end of the array, so no further index is inside the array.",
+      "testCriteria": "Both answers must equal the value at index three.",
+      "patterns": [
+        "stride-walk",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Step of one sums a suffix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stride",
+      "derivationTrace": "Strategy: step one is the boundary case where the walk covers every index from start to the end",
+      "inputExample": "{\"nums\":[9,0,3,6],\"queries\":[[0,1]]}",
+      "description": "Every index from zero onward is included, so the query is a full sum.",
+      "testCriteria": "The answer must be the total of all values.",
+      "patterns": [
+        "stride-walk",
+        "full-scan"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Same query asked twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: queries are independent, so a repeated pair gets the same answer",
+      "inputExample": "{\"nums\":[1,2,3,4,5,6],\"queries\":[[1,2],[1,2]]}",
+      "description": "Two identical queries must return identical answers with no carry between them.",
+      "testCriteria": "Both entries of the answer must be equal.",
+      "patterns": [
+        "stride-walk",
+        "independent-queries"
+      ]
+    }
+  ]
+}

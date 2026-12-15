@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3916",
+  "number": "3916",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Up and down counts over value positions with prefix sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length one",
+    "Alternation",
+    "Range size",
+    "Modulus"
+  ],
+  "cases": [
+    {
+      "id": "req-length-one",
+      "title": "Length one counts every value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length one",
+      "derivationTrace": "Requirement: length one counts every value",
+      "inputExample": "{\"n\":1,\"l\":3,\"r\":7}",
+      "description": "With a single element there are no neighbour steps, so each value in the range is a valid array.",
+      "testCriteria": "The count must equal the number of values in the range, taken modulo the constant.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-two-values",
+      "title": "Two values make one step",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range size",
+      "derivationTrace": "Strategy: two values make one step",
+      "inputExample": "{\"n\":2,\"l\":1,\"r\":2}",
+      "description": "A length-two array needs its two neighbours to differ, so the step must be counted in both directions.",
+      "testCriteria": "The up and down counts for length two must be the same as the direct count of unequal pairs.",
+      "patterns": [
+        "neighbour-difference",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-alternation-steps",
+      "title": "Steps must alternate direction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternation",
+      "derivationTrace": "Strategy: steps must alternate direction",
+      "inputExample": "{\"n\":3,\"l\":1,\"r\":3}",
+      "description": "Each new step must reverse the previous one, so the up and down arrays are coupled from one length to the next.",
+      "testCriteria": "The trace must show new up counts built only from previous down counts, and vice versa.",
+      "patterns": [
+        "alternating-states",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-single-value-range",
+      "title": "A range with one value cannot zigzag",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range size",
+      "derivationTrace": "Strategy: a range with one value cannot zigzag",
+      "inputExample": "{\"n\":4,\"l\":5,\"r\":5}",
+      "description": "If every entry is forced to the same value, no neighbour pair can differ, so the answer should be zero for length four.",
+      "testCriteria": "The final total must be zero and every transition sum must be empty.",
+      "patterns": [
+        "empty-count"
+      ]
+    },
+    {
+      "id": "req-modulus-growth",
+      "title": "The count grows past the modulus",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulus",
+      "derivationTrace": "Requirement: the count grows past the modulus",
+      "inputExample": "{\"n\":5,\"l\":1,\"r\":6}",
+      "description": "Counts grow quickly with length, so intermediate sums must be reduced modulo the constant at every step.",
+      "testCriteria": "Every displayed count must stay below the modulus, and the final total must match the reduced value.",
+      "patterns": [
+        "modular-counting",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

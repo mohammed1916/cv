@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3206",
+  "number": "3206",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count triples whose middle tile differs from both neighbours",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Uniform Ring",
+    "Wrap Around",
+    "Alternating Ring"
+  ],
+  "cases": [
+    {
+      "id": "req-uniform-ring",
+      "title": "Every tile the same colour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform Ring",
+      "derivationTrace": "Requirement: a window whose middle differs from both ends cannot exist when all colours match",
+      "inputExample": "{\"colors\":[1,1,1,1]}",
+      "description": "No colour changes means no alternating window.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": [
+        "circular-window",
+        "zero-cost-check"
+      ]
+    },
+    {
+      "id": "strat-wrap",
+      "title": "Window that crosses the end of the ring",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap Around",
+      "derivationTrace": "Strategy: the ring is circular, so windows at the end must read the first tiles",
+      "inputExample": "{\"colors\":[0,1,0,0,0]}",
+      "description": "The alternating window that wraps round tests that the index arithmetic is modular.",
+      "testCriteria": "The count must include the wrapped window.",
+      "patterns": [
+        "circular-window",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-full-alternate",
+      "title": "Ring alternates at every tile",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating Ring",
+      "derivationTrace": "Strategy: with a perfect alternation every window qualifies, so the count equals the number of tiles",
+      "inputExample": "{\"colors\":[0,1,0,1,0,1]}",
+      "description": "A fully alternating circle tests the upper bound of the count.",
+      "testCriteria": "The solver must count every position on the ring.",
+      "patterns": [
+        "circular-window",
+        "sliding-window"
+      ]
+    }
+  ]
+}

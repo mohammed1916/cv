@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3702",
+  "number": "3702",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Total XOR check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Cancel",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "all-zero",
+      "title": "All zeros have no non-zero XOR",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: when every value is zero, no non-empty subsequence has a non-zero XOR",
+      "inputExample": "[0,0,0]",
+      "description": "The only subsequences XOR to zero, so the answer is zero.",
+      "testCriteria": "The solver returns zero.",
+      "patterns": [
+        "xor-total"
+      ]
+    },
+    {
+      "id": "single-nonzero",
+      "title": "One non-zero value among zeros",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single",
+      "derivationTrace": "Strategy: a non-zero total XOR keeps the whole array",
+      "inputExample": "[0,7,0]",
+      "description": "The total XOR is non-zero, so every element is kept.",
+      "testCriteria": "The trace takes the keep branch and returns the length.",
+      "patterns": [
+        "xor-total"
+      ]
+    },
+    {
+      "id": "cancel",
+      "title": "Total XOR cancels to zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cancel",
+      "derivationTrace": "Strategy: when the total XOR is zero, dropping one non-zero value leaves a non-zero XOR",
+      "inputExample": "[6,3,5]",
+      "description": "The three values XOR to zero, so removing one non-zero value must give a non-zero result.",
+      "testCriteria": "The trace shows the drop branch and returns the length minus one.",
+      "patterns": [
+        "xor-total",
+        "branch-by-invariant"
+      ]
+    }
+  ]
+}

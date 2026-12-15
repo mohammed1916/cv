@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1840",
+  "number": "1840",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tighten caps from both sides",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Zero Cap",
+    "Tightening",
+    "Peak",
+    "Full Coverage"
+  ],
+  "cases": [
+    {
+      "id": "req-no-restrictions",
+      "title": "Only the fixed first building",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the restriction list can be empty",
+      "inputExample": "{\"n\":2,\"restrictions\":[]}",
+      "description": "Building 1 is fixed at 0, and the only other building can rise by at most one step.",
+      "testCriteria": "The answer reflects the single adjacent step from the fixed building and no other cap is applied.",
+      "patterns": [
+        "boundary-empty-caps",
+        "adjacent-step-limit"
+      ]
+    },
+    {
+      "id": "req-zero-cap",
+      "title": "A zero cap pins its neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Cap",
+      "derivationTrace": "Requirement: a cap of 0 is allowed and affects buildings on both sides",
+      "inputExample": "{\"n\":5,\"restrictions\":[[3,0]]}",
+      "description": "A zero cap forces building 3 to 0, so nearby buildings are limited by the distance to it.",
+      "testCriteria": "The trace lowers the limits on both sides of building 3 before the peak is chosen.",
+      "patterns": [
+        "cap-propagation",
+        "zero-limit"
+      ]
+    },
+    {
+      "id": "main-tightening",
+      "title": "Loose cap reduced by distance",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tightening",
+      "derivationTrace": "Strategy: a loose cap is lowered by its distance from building 1 before the peak is computed",
+      "inputExample": "{\"n\":4,\"restrictions\":[[2,10]]}",
+      "description": "Building 2 cannot exceed one, however large its listed cap is, because it sits next to building 1.",
+      "testCriteria": "The trace shows building 2 limit reduced from its listed value before the peak is computed.",
+      "patterns": [
+        "cap-propagation",
+        "two-pass-limit"
+      ]
+    },
+    {
+      "id": "main-peak",
+      "title": "Peak between two capped neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Peak",
+      "derivationTrace": "Strategy: the tallest allowed height sits between two capped buildings",
+      "inputExample": "{\"n\":6,\"restrictions\":[[3,4],[6,1]]}",
+      "description": "Between a cap of 4 and a cap of 1, the height can climb then fall, and the peak is checked on each gap.",
+      "testCriteria": "The trace checks each gap between capped buildings and the reported maximum equals the best peak.",
+      "patterns": [
+        "peak-between-caps",
+        "two-pass-limit"
+      ]
+    },
+    {
+      "id": "req-full-coverage",
+      "title": "Every building capped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Coverage",
+      "derivationTrace": "Requirement: the restriction list can cover all n minus 1 buildings",
+      "inputExample": "{\"n\":4,\"restrictions\":[[2,1],[3,2],[4,3]]}",
+      "description": "Every building from 2 onward has a cap, so no free growth is possible.",
+      "testCriteria": "All limits are applied from both sides and the result does not exceed any listed cap.",
+      "patterns": [
+        "cap-propagation",
+        "full-restriction-set"
+      ]
+    }
+  ]
+}

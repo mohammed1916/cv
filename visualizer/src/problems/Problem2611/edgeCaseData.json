@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2611",
+  "number": "2611",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by gain from switching, take k to mouse one",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Limits",
+    "Ties",
+    "Gains"
+  ],
+  "cases": [
+    {
+      "id": "req-k-zero",
+      "title": "No cheese goes to the first mouse",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: k can be zero, so every cheese goes to the second mouse",
+      "inputExample": "{\"reward1\":[3,7],\"reward2\":[9,2],\"k\":0}",
+      "description": "With k equal to zero, the first mouse eats nothing and the total is the sum of the second rewards.",
+      "testCriteria": "The visual must show every cheese assigned to mouse two.",
+      "patterns": [
+        "boundary-k"
+      ]
+    },
+    {
+      "id": "req-k-all",
+      "title": "k equals the number of cheeses",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: k can equal the cheese count, so the first mouse takes every cheese",
+      "inputExample": "{\"reward1\":[5,1,8],\"reward2\":[2,6,4],\"k\":3}",
+      "description": "When k equals the count, the first mouse takes all cheeses and no choice remains.",
+      "testCriteria": "The visual must show all cheeses on mouse one.",
+      "patterns": [
+        "boundary-k"
+      ]
+    },
+    {
+      "id": "str-tie-gains",
+      "title": "Equal gains",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: sorting by reward2 minus reward1 gives a stable order when gains tie",
+      "inputExample": "{\"reward1\":[4,4,9],\"reward2\":[4,4,1],\"k\":2}",
+      "description": "Ties in the gain must still pick exactly k cheeses for the first mouse, with no cheese counted twice.",
+      "testCriteria": "The solver must show the sorted gain order and the chosen set of size k.",
+      "patterns": [
+        "greedy-choice",
+        "sorting"
+      ]
+    }
+  ]
+}

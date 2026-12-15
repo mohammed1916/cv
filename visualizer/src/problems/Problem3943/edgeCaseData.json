@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3943",
+  "number": "3943",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recount on every type 2 query",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Pair",
+    "Empty Range Update",
+    "Repeated Values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single entries",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Pair",
+      "derivationTrace": "Requirement: nums1 and nums2 can have one entry each",
+      "inputExample": "{\"nums1\":[1],\"nums2\":[1],\"queries\":[[2,1]]}",
+      "description": "With one entry each, a type 2 query checks a single pair.",
+      "testCriteria": "The answer must reflect that one pair.",
+      "patterns": [
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "req-update",
+      "title": "Update range of one index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Range Update",
+      "derivationTrace": "Requirement: a type 1 update can cover one index",
+      "inputExample": "{\"nums1\":[2],\"nums2\":[3,4],\"queries\":[[1,0,0,5],[2,6]]}",
+      "description": "A one-index update must change only that position and the later count.",
+      "testCriteria": "The answer after the update must reflect only that position.",
+      "patterns": [
+        "frequency-count",
+        "range-update"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "Repeated values in nums2",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Values",
+      "derivationTrace": "Strategy: counts are rebuilt from nums2 at each query",
+      "inputExample": "{\"nums1\":[1,1],\"nums2\":[2,2,2],\"queries\":[[2,3],[1,0,2,1],[2,3]]}",
+      "description": "The frequency map must be rebuilt after updates, so repeated values reveal stale counts.",
+      "testCriteria": "Each type 2 answer must use the current nums2.",
+      "patterns": [
+        "frequency-count",
+        "rebuild-after-update"
+      ]
+    }
+  ]
+}

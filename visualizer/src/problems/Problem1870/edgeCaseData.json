@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1870",
+  "number": "1870",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on integer speed",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Last Hour",
+    "Tight Budget",
+    "Impossible"
+  ],
+  "cases": [
+    {
+      "id": "strat-round-up",
+      "title": "Nonfinal rides round up to whole hours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tight Budget",
+      "derivationTrace": "Ceiling of each nonfinal ride time",
+      "inputExample": "[[3,5,2],2.5]",
+      "description": "Each nonfinal ride consumes a whole hour boundary, which can cost more than its fractional distance suggests.",
+      "testCriteria": "The minimal speed must reflect the rounded-up departures, so it is larger than a fractional estimate would give.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "strat-final-fraction",
+      "title": "The final ride keeps its fractional time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last Hour",
+      "derivationTrace": "Final leg is distance over speed",
+      "inputExample": "[[4,1],3.5]",
+      "description": "The final ride is not rounded, so a small leftover budget makes the speed requirement sensitive.",
+      "testCriteria": "The search must keep the exact fractional final leg in the comparison, not round it up.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "Budget equal to nonfinal count is impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: budget must exceed the nonfinal ride count",
+      "inputExample": "[[5,5,5],2]",
+      "description": "Each nonfinal ride needs at least one whole hour, and no time is left for the final ride.",
+      "testCriteria": "The result must be the impossible signal.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-single-ride",
+      "title": "Single ride needs only the final leg",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last Hour",
+      "derivationTrace": "Requirement: no nonfinal rides",
+      "inputExample": "[[7],0.5]",
+      "description": "With one ride there are no rounded departures, so only the final leg limits the speed.",
+      "testCriteria": "The speed must be the smallest integer that finishes the single ride within the half-hour budget.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    }
+  ]
+}

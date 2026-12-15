@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2147",
+  "number": "2147",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Gap product",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Odd seats",
+    "Adjacent seats",
+    "Long gaps"
+  ],
+  "cases": [
+    {
+      "id": "req-odd",
+      "title": "An odd number of seats has no valid split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd seats",
+      "derivationTrace": "Requirement: every section needs exactly two seats, so the seat count must be even",
+      "inputExample": "SSPSS",
+      "description": "Five seats cannot be grouped in pairs, so the answer is zero.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "parity-check"
+      ]
+    },
+    {
+      "id": "req-no-seats",
+      "title": "A corridor with no seats has no valid division",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent seats",
+      "derivationTrace": "Requirement: the corridor must contain seats to divide",
+      "inputExample": "PPP",
+      "description": "Without seats there is no section to fill, so the rule fails.",
+      "testCriteria": "Output matches the reference answer for that input.",
+      "patterns": [
+        "parity-check"
+      ]
+    },
+    {
+      "id": "str-gap",
+      "title": "Long plant runs multiply the number of divider positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long gaps",
+      "derivationTrace": "Strategy: between each pair and the next, the divider can sit at any plant position in the run",
+      "inputExample": "SSPPPSSPS",
+      "description": "The run of plants between pairs contributes a factor equal to its length plus one.",
+      "testCriteria": "Output is the product of the gap counts modulo 1000000007.",
+      "patterns": [
+        "gap-product",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

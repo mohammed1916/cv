@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2560",
+  "number": "2560",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search capability with greedy skip",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Adjacency",
+    "Greedy skip",
+    "Uniform values"
+  ],
+  "cases": [
+    {
+      "id": "req-single-house",
+      "title": "Single house",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: one house can be robbed with k equal to 1",
+      "inputExample": "{\"nums\":[5],\"k\":1}",
+      "description": "The capability must reach the single value.",
+      "testCriteria": "The answer must be that house value.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-adjacent",
+      "title": "Neighbours cannot both be robbed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacency",
+      "derivationTrace": "Requirement: adjacent houses cannot both be taken",
+      "inputExample": "{\"nums\":[2,3,4],\"k\":2}",
+      "description": "The only pair of non-adjacent houses is the first and third.",
+      "testCriteria": "The capability must cover the larger of those two, not their sum.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "main-greedy-skip",
+      "title": "Greedy skip finds the threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy skip",
+      "derivationTrace": "Strategy: for a candidate capability, take the first affordable house and skip its neighbour",
+      "inputExample": "{\"nums\":[6,1,8,1,6,1],\"k\":3}",
+      "description": "The threshold depends on which cheap houses the skip walk picks.",
+      "testCriteria": "The predicate must be monotone and the search must return the smallest capability that works.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "main-uniform",
+      "title": "Uniform values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uniform values",
+      "derivationTrace": "Strategy: with equal values, the capability is that value once enough non-adjacent houses exist",
+      "inputExample": "{\"nums\":[20,20,20,20,20,20,20,20,20,20],\"k\":5}",
+      "description": "Every house has the same value, so only the count matters.",
+      "testCriteria": "The answer must equal the common value.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    }
+  ]
+}

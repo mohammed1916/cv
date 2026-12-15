@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2728",
+  "number": "2728",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Circular walk from start",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "Wraparound",
+    "Empty Street"
+  ],
+  "cases": [
+    {
+      "id": "req-single-empty",
+      "title": "Single empty cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: the circle may have one position that is empty",
+      "inputExample": "{\"street\":[0],\"start\":0}",
+      "description": "Walking one step returns to the start, which is empty.",
+      "testCriteria": "The count must be zero.",
+      "patterns": [
+        "circular-walk",
+        "single-position"
+      ]
+    },
+    {
+      "id": "req-full",
+      "title": "Every position occupied",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Street",
+      "derivationTrace": "Requirement: a full circle must count every position once",
+      "inputExample": "{\"street\":[1,1,1],\"start\":2}",
+      "description": "Each position is visited exactly once.",
+      "testCriteria": "The count must equal the length.",
+      "patterns": [
+        "circular-walk"
+      ]
+    },
+    {
+      "id": "str-wrap",
+      "title": "Walk wraps past the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wraparound",
+      "derivationTrace": "Strategy: from a start near the end, the walk continues from index zero, so positions are visited in circular order",
+      "inputExample": "{\"street\":[1,0,1,0,1],\"start\":3}",
+      "description": "The walk reaches the last index and then wraps to the first.",
+      "testCriteria": "The trace must show the wrap and count each occupied position once.",
+      "patterns": [
+        "circular-walk",
+        "wraparound"
+      ]
+    }
+  ]
+}

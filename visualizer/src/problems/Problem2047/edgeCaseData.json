@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2047",
+  "number": "2047",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Token-level validity rules",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Punctuation-only",
+    "Hyphen placement",
+    "Extra spaces"
+  ],
+  "cases": [
+    {
+      "id": "str-punct",
+      "title": "A lone punctuation token is valid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Punctuation-only",
+      "derivationTrace": "The body after removing one trailing mark is empty, which the rules allow",
+      "inputExample": "\"a . b! c,\"",
+      "description": "Some tokens consist only of a single punctuation mark.",
+      "testCriteria": "The count must include these tokens and not treat them as malformed words.",
+      "patterns": [
+        "token-classification"
+      ]
+    },
+    {
+      "id": "str-hyphen",
+      "title": "Hyphens need letters on both sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Hyphen placement",
+      "derivationTrace": "A hyphen at a token edge or doubled inside the token invalidates the word",
+      "inputExample": "\"well-made -bad co--op ok-\"",
+      "description": "Several hyphen placements appear, some valid and some not.",
+      "testCriteria": "Only the words with one interior hyphen between letters may be counted.",
+      "patterns": [
+        "token-classification"
+      ]
+    },
+    {
+      "id": "req-spaces",
+      "title": "Repeated spaces do not create empty words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Extra spaces",
+      "derivationTrace": "Splitting on runs of spaces avoids phantom tokens",
+      "inputExample": "\"  hello    world  \"",
+      "description": "Leading, trailing, and repeated spaces surround two plain words.",
+      "testCriteria": "The count must be two.",
+      "patterns": [
+        "tokenization"
+      ]
+    }
+  ]
+}

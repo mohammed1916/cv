@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1944",
+  "number": "1944",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack of visible neighbours",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Increasing",
+    "Decreasing",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single person sees nobody",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed",
+      "derivationTrace": "Requirement: with no one to the right, the count is zero",
+      "inputExample": "[5]",
+      "description": "The only person has no one in front.",
+      "testCriteria": "The result is zero.",
+      "patterns": [
+        "visible-count"
+      ]
+    },
+    {
+      "id": "str-increasing",
+      "title": "Each person blocked by the next",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Increasing",
+      "derivationTrace": "Strategy: a taller person to the right hides everyone shorter in front of them",
+      "inputExample": "[1,2,3]",
+      "description": "Each height is shorter than the next, so the stack empties at each step.",
+      "testCriteria": "Each person sees only the next taller person.",
+      "patterns": [
+        "monotonic-stack",
+        "visible-count"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Mixed heights with a tall blocker",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: the stack keeps only candidates that can still be seen",
+      "inputExample": "[10,6,8,5,11]",
+      "description": "A person between two taller people is blocked by the nearer one.",
+      "testCriteria": "The counts match the number of people each person can see in order.",
+      "patterns": [
+        "monotonic-stack",
+        "visible-count"
+      ]
+    }
+  ]
+}

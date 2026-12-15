@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3220",
+  "number": "3220",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Conditional sums per date",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero fill",
+    "Zero amount",
+    "Single row",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-only-even",
+      "title": "Date with no odd amounts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero fill",
+      "derivationTrace": "Requirement: a missing parity category becomes zero, not blank",
+      "inputExample": "{\"transactions\":[{\"transaction_id\":1,\"amount\":4,\"transaction_date\":\"2024-02-01\"},{\"transaction_id\":2,\"amount\":6,\"transaction_date\":\"2024-02-01\"}]}",
+      "description": "No odd amount exists on that date, so odd_sum must be filled with zero.",
+      "testCriteria": "The odd_sum column should read zero for that date.",
+      "patterns": [
+        "conditional-aggregation",
+        "coalesce-default"
+      ]
+    },
+    {
+      "id": "req-only-odd",
+      "title": "Date with no even amounts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero fill",
+      "derivationTrace": "Requirement: the same zero-fill rule applies to the even side",
+      "inputExample": "{\"transactions\":[{\"transaction_id\":1,\"amount\":3,\"transaction_date\":\"2024-03-09\"},{\"transaction_id\":2,\"amount\":7,\"transaction_date\":\"2024-03-09\"}]}",
+      "description": "No even amount exists on that date, so even_sum must be zero.",
+      "testCriteria": "The even_sum column should read zero.",
+      "patterns": [
+        "conditional-aggregation",
+        "coalesce-default"
+      ]
+    },
+    {
+      "id": "req-zero-amount",
+      "title": "Zero counts as even",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero amount",
+      "derivationTrace": "Requirement: zero is divisible by two, so it belongs to the even group",
+      "inputExample": "{\"transactions\":[{\"transaction_id\":1,\"amount\":0,\"transaction_date\":\"2024-04-04\"},{\"transaction_id\":2,\"amount\":5,\"transaction_date\":\"2024-04-04\"}]}",
+      "description": "The zero amount must add nothing to the sum but still classify as even.",
+      "testCriteria": "The even_sum should stay zero and the odd_sum should show five.",
+      "patterns": [
+        "conditional-aggregation",
+        "parity-test"
+      ]
+    },
+    {
+      "id": "str-date-order",
+      "title": "Two dates out of order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: output must follow date order even when input is shuffled",
+      "inputExample": "{\"transactions\":[{\"transaction_id\":1,\"amount\":2,\"transaction_date\":\"2024-06-01\"},{\"transaction_id\":2,\"amount\":9,\"transaction_date\":\"2024-05-01\"}]}",
+      "description": "The earlier date appears second in the input, so the final sort must move it first.",
+      "testCriteria": "The result should list 2024-05-01 before 2024-06-01.",
+      "patterns": [
+        "conditional-aggregation",
+        "ordering-output"
+      ]
+    }
+  ]
+}

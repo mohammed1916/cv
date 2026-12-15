@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2836",
+  "number": "2836",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary lifting jump tables for each start",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Jumps",
+    "Doubling",
+    "Cycles"
+  ],
+  "cases": [
+    {
+      "id": "req-two-step",
+      "title": "Two holders passing back and forth",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Jumps",
+      "derivationTrace": "Requirement: k can be small and receivers can point to each other",
+      "inputExample": "{\"receiver\":[1,0],\"k\":1}",
+      "description": "One pass from each holder sends the ball to the other, so each start collects its own id and the other id.",
+      "testCriteria": "The best total covers exactly one pass.",
+      "patterns": [
+        "binary-lifting",
+        "functional-graph"
+      ]
+    },
+    {
+      "id": "s-self-loop",
+      "title": "Every holder passes to itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycles",
+      "derivationTrace": "Strategy: self loops mean the jump table stays on the same node at every level",
+      "inputExample": "{\"receiver\":[0,1,2],\"k\":4}",
+      "description": "Each start keeps collecting its own id on every pass, so the sum scales with k.",
+      "testCriteria": "The best start is the largest id and the count of passes must be honoured.",
+      "patterns": [
+        "binary-lifting",
+        "self-loop"
+      ]
+    },
+    {
+      "id": "s-big-k",
+      "title": "k with many set bits near the top",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Doubling",
+      "derivationTrace": "Strategy: a large k only works if each bit of k is applied from its own jump level",
+      "inputExample": "{\"receiver\":[1,2,0],\"k\":10000000000}",
+      "description": "The pass count has many bits, so the solver must combine several powers of two and not step one pass at a time.",
+      "testCriteria": "Result must use the jump levels rather than simulating every pass.",
+      "patterns": [
+        "binary-lifting",
+        "bit-of-count"
+      ]
+    },
+    {
+      "id": "s-tail-into-cycle",
+      "title": "Path leads into a cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycles",
+      "derivationTrace": "Strategy: start nodes on a tail visit different nodes than nodes inside the cycle",
+      "inputExample": "{\"receiver\":[2,2,3,1],\"k\":3}",
+      "description": "Some starts walk into a two-node cycle and reuse ids, which a naive sum over distinct nodes would miss.",
+      "testCriteria": "Repeated ids on the cycle must be counted each pass.",
+      "patterns": [
+        "binary-lifting",
+        "functional-graph"
+      ]
+    }
+  ]
+}

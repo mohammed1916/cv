@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1238",
+  "number": "1238",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Gray code",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Bit",
+    "Wrap Around",
+    "Start Offset",
+    "Full Range"
+  ],
+  "cases": [
+    {
+      "id": "req-one-bit",
+      "title": "One bit has two codes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Bit",
+      "derivationTrace": "Requirement: n = 1 gives two values, and the wrap is a single step",
+      "inputExample": "{\"n\":1,\"start\":1}",
+      "description": "The two values differ by one bit, and the wrap also differs by one bit.",
+      "testCriteria": "The answer has two entries that start at 1.",
+      "patterns": [
+        "gray-code",
+        "xor-start"
+      ]
+    },
+    {
+      "id": "req-wrap",
+      "title": "The wrap must differ by one bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap Around",
+      "derivationTrace": "Requirement: the last value must also be one bit away from the first",
+      "inputExample": "{\"n\":2,\"start\":0}",
+      "description": "The reflected sequence ends with a value one bit from zero.",
+      "testCriteria": "Every consecutive pair, including the wrap, differs in exactly one bit.",
+      "patterns": [
+        "gray-code"
+      ]
+    },
+    {
+      "id": "strat-offset",
+      "title": "Start offset keeps the single-bit steps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start Offset",
+      "derivationTrace": "XOR with start moves every code, but a one-bit difference is unchanged",
+      "inputExample": "{\"n\":3,\"start\":5}",
+      "description": "The offset is not zero, so the solver must still shift the whole sequence.",
+      "testCriteria": "The answer starts at 5 and every step, including the wrap, changes one bit.",
+      "patterns": [
+        "gray-code",
+        "xor-start"
+      ]
+    },
+    {
+      "id": "strat-full",
+      "title": "Full range of six bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Range",
+      "derivationTrace": "The largest allowed n gives sixty-four codes that must cover every value once",
+      "inputExample": "{\"n\":6,\"start\":63}",
+      "description": "Each value from 0 to 63 must appear exactly once.",
+      "testCriteria": "The answer has 64 distinct values, starts at 63, and every step changes one bit.",
+      "patterns": [
+        "gray-code"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2648",
+  "number": "2648",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Generator holding only the last two values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "First value",
+    "Pair state",
+    "Limit"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Zero values requested",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: a count of zero produces an exhausted generator straight away",
+      "inputExample": "{\"count\":0}",
+      "description": "No values are requested.",
+      "testCriteria": "The trace must show the set-up and then done, with no yield step.",
+      "patterns": [
+        "empty-generator"
+      ]
+    },
+    {
+      "id": "req-first",
+      "title": "Only the first value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First value",
+      "derivationTrace": "Requirement: a count of one yields only the starting value",
+      "inputExample": "{\"count\":1}",
+      "description": "The smallest non-empty request.",
+      "testCriteria": "The trace must show a single yield of the starting value and then done.",
+      "patterns": [
+        "single-yield"
+      ]
+    },
+    {
+      "id": "strategy-pair",
+      "title": "Pair state advances after each yield",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair state",
+      "derivationTrace": "Strategy: the generator stores the last two values and shifts the pair after each yield",
+      "inputExample": "{\"count\":6}",
+      "description": "Several yields so the pair shift is repeated.",
+      "testCriteria": "Each yield must show the current pair, and each advance must show the new pair before the next yield.",
+      "patterns": [
+        "pair-state",
+        "yield-advance"
+      ]
+    },
+    {
+      "id": "req-limit",
+      "title": "Largest allowed count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit",
+      "derivationTrace": "Requirement: the visualization accepts up to fifteen values",
+      "inputExample": "{\"count\":15}",
+      "description": "The maximum count the visual accepts.",
+      "testCriteria": "The generator must yield exactly fifteen values and then finish.",
+      "patterns": [
+        "count-limit"
+      ]
+    }
+  ]
+}

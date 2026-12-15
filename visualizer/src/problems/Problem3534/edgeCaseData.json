@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3534",
+  "number": "3534",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary lifting over sorted order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same value",
+    "Out of range",
+    "Self query",
+    "Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-self",
+      "title": "Query to the same node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self query",
+      "derivationTrace": "Requirement: u and v may be equal, which needs zero hops",
+      "inputExample": "{\"nums\":[3,9],\"maxDiff\":1,\"queries\":[[1,1]]}",
+      "description": "A node reaches itself without moves.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "self-query"
+      ]
+    },
+    {
+      "id": "strat-even-chain",
+      "title": "Evenly spaced chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Each hop covers the same gap, so the hop count equals the number of steps",
+      "inputExample": "{\"nums\":[0,2,4,6,8],\"maxDiff\":2,\"queries\":[[0,4],[4,0]]}",
+      "description": "Each neighbour is exactly maxDiff away, so the lifting table must count steps in both directions.",
+      "testCriteria": "Both queries report the same hop count.",
+      "patterns": [
+        "binary-lifting",
+        "chain"
+      ]
+    },
+    {
+      "id": "strat-unreachable",
+      "title": "Gap larger than the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Out of range",
+      "derivationTrace": "A split between groups means no path exists",
+      "inputExample": "{\"nums\":[0,1,50,51],\"maxDiff\":2,\"queries\":[[0,3],[2,3]]}",
+      "description": "The groups are far apart, so one query fails and the other succeeds.",
+      "testCriteria": "One answer is minus one and the other is one.",
+      "patterns": [
+        "reachability"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Equal values are adjacent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same value",
+      "derivationTrace": "Equal values differ by zero, which is within any limit",
+      "inputExample": "{\"nums\":[5,5,5],\"maxDiff\":0,\"queries\":[[0,2]]}",
+      "description": "Duplicates are one step apart even with a zero allowance.",
+      "testCriteria": "The answer is one hop.",
+      "patterns": [
+        "equal-values",
+        "binary-lifting"
+      ]
+    }
+  ]
+}

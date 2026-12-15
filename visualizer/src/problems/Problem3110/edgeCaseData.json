@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3110",
+  "number": "3110",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Adjacent pair scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shortest",
+    "Repeats",
+    "Alphabet edges"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "The shortest allowed string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shortest",
+      "derivationTrace": "Requirement: length is at least 2, so there is exactly one adjacent pair",
+      "inputExample": "{\"s\":\"ab\"}",
+      "description": "The smallest input has a single pair, so the loop must run once and stop.",
+      "testCriteria": "The score is the distance between the two letters only.",
+      "patterns": [
+        "adjacent-pairs",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Repeated letters add zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: letters may repeat",
+      "inputExample": "{\"s\":\"qqqqq\"}",
+      "description": "Equal neighbours contribute no distance at all.",
+      "testCriteria": "Every adjacent difference is zero, so the total must be zero.",
+      "patterns": [
+        "adjacent-pairs",
+        "zero-contribution"
+      ]
+    },
+    {
+      "id": "req-extremes",
+      "title": "Alphabet ends are far apart",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Alphabet edges",
+      "derivationTrace": "Requirement: letters range from a to z, so differences can be as large as 25",
+      "inputExample": "{\"s\":\"azaz\"}",
+      "description": "The largest single step is between a and z, and the absolute value must handle both directions.",
+      "testCriteria": "The solver must use absolute difference, so a descending step counts the same as an ascending one.",
+      "patterns": [
+        "adjacent-pairs",
+        "absolute-difference"
+      ]
+    },
+    {
+      "id": "str-scan",
+      "title": "One pass over neighbouring pairs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shortest",
+      "derivationTrace": "Strategy: add each neighbour difference as the scan moves right",
+      "inputExample": "{\"s\":\"hello\"}",
+      "description": "Each pair is visited once and no pair is double counted.",
+      "testCriteria": "The trace must show the running total growing by one pair at a time.",
+      "patterns": [
+        "adjacent-pairs",
+        "single-pass"
+      ]
+    }
+  ]
+}

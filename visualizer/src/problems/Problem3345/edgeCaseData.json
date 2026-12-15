@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3345",
+  "number": "3345",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Upward scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already valid",
+    "Zero digit",
+    "Scan forward",
+    "Carry"
+  ],
+  "cases": [
+    {
+      "id": "req-already-valid",
+      "title": "Starting number already qualifies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already valid",
+      "derivationTrace": "Requirement: when t is one every product is divisible, so n itself is the answer",
+      "inputExample": "{\"n\":12,\"t\":1}",
+      "description": "The scan should accept the first number it checks.",
+      "testCriteria": "The trace must show one check and the answer equal to n.",
+      "patterns": [
+        "upward-scan"
+      ]
+    },
+    {
+      "id": "str-zero-digit",
+      "title": "A zero digit makes the product zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero digit",
+      "derivationTrace": "Strategy: any number with a zero digit has product zero, which is divisible by every t",
+      "inputExample": "{\"n\":10,\"t\":5}",
+      "description": "The first number with a zero digit qualifies, whatever t is.",
+      "testCriteria": "The trace must show the zero digit making the product zero and the scan ending there.",
+      "patterns": [
+        "upward-scan",
+        "digit-product"
+      ]
+    },
+    {
+      "id": "req-scan-forward",
+      "title": "Scan from a small start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Scan forward",
+      "derivationTrace": "Requirement: the search must move upward one at a time until a digit product qualifies",
+      "inputExample": "{\"n\":1,\"t\":7}",
+      "description": "Starting at one, the scan must reach seven, whose digit product is seven.",
+      "testCriteria": "The trace must show each candidate checked in order.",
+      "patterns": [
+        "upward-scan"
+      ]
+    },
+    {
+      "id": "str-carry",
+      "title": "Carry into a zero digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Carry",
+      "derivationTrace": "Strategy: moving from 99 to 100 changes several digits at once, so the product must be recomputed from scratch",
+      "inputExample": "{\"n\":99,\"t\":2}",
+      "description": "The product of 99 is odd, so the scan must cross the carry to find an even product.",
+      "testCriteria": "The trace must show the carry from 99 and the product recomputed for the new number.",
+      "patterns": [
+        "upward-scan",
+        "carry-boundary"
+      ]
+    }
+  ]
+}

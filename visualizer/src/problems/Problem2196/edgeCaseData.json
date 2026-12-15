@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2196",
+  "number": "2196",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Map nodes and find the parentless root",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single link",
+    "Input order",
+    "Root detection",
+    "Left and right"
+  ],
+  "cases": [
+    {
+      "id": "req-single-link",
+      "title": "One description builds one link",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single link",
+      "derivationTrace": "Requirement: a single row creates a parent with one left child",
+      "inputExample": "[[5,8,1]]",
+      "description": "One description links parent five to child eight on the left.",
+      "testCriteria": "The root must be five, eight must sit on its left, and eight must have no children.",
+      "patterns": [
+        "tree-build",
+        "root-detection"
+      ]
+    },
+    {
+      "id": "strat-order",
+      "title": "Rows arrive out of order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Input order",
+      "derivationTrace": "Strategy: a node must be shared when it first appears as a child and later as a parent",
+      "inputExample": "[[2,4,0],[1,2,1]]",
+      "description": "Node two is first seen as a child, then used as a parent. The same node object must serve both roles.",
+      "testCriteria": "Node two must be the same object in both positions, and the root must still be found as the node that is never a child.",
+      "patterns": [
+        "tree-build",
+        "node-map"
+      ]
+    },
+    {
+      "id": "req-root-detect",
+      "title": "The root is the only node never listed as a child",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root detection",
+      "derivationTrace": "Requirement: the root is the one parent that does not appear as a child",
+      "inputExample": "[[3,1,1],[3,2,0],[1,4,0]]",
+      "description": "Node three is never a child, so it is the root. Nodes one and two hang from it, and node four hangs from one.",
+      "testCriteria": "Node three must be returned as the root, with its left and right children in place.",
+      "patterns": [
+        "tree-build",
+        "root-detection"
+      ]
+    },
+    {
+      "id": "strat-both-sides",
+      "title": "A parent with a left and a right child",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Left and right",
+      "derivationTrace": "Strategy: left and right slots must be set separately",
+      "inputExample": "[[6,4,1],[6,9,0]]",
+      "description": "One parent has two children, one on each side. Setting one side must not overwrite the other.",
+      "testCriteria": "The left child and right child of the parent must both be present and correctly placed.",
+      "patterns": [
+        "tree-build",
+        "side-slots"
+      ]
+    }
+  ]
+}

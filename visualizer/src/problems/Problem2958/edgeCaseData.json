@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2958",
+  "number": "2958",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window frequency count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Adjacent duplicates",
+    "Exact limit",
+    "Multi step shrink",
+    "All distinct",
+    "Large k"
+  ],
+  "cases": [
+    {
+      "id": "req-adjacent-duplicates",
+      "title": "Two equal neighbours with k one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent duplicates",
+      "derivationTrace": "Requirement: when k = 1 the window may hold a value only once",
+      "inputExample": "{\"nums\":[1,1,2],\"k\":1}",
+      "description": "The adjacent pair of ones forces the window to shrink from the left before growing again.",
+      "testCriteria": "The solver must shrink the window until the repeated value is back to one.",
+      "patterns": [
+        "sliding-window",
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "req-exact-limit",
+      "title": "Value reaches exactly k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact limit",
+      "derivationTrace": "Requirement: a count equal to k is allowed, while k plus one is not",
+      "inputExample": "{\"nums\":[3,3,3,3],\"k\":3}",
+      "description": "The four equal values allow exactly three in the window, so the window must stop at length three.",
+      "testCriteria": "The solver must accept the window at its limit and reject the next value.",
+      "patterns": [
+        "sliding-window",
+        "frequency-count"
+      ]
+    },
+    {
+      "id": "str-multi-shrink",
+      "title": "One new value needs several removals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multi step shrink",
+      "derivationTrace": "Strategy: a single addition can push the count over k, so the left edge may need to move several steps",
+      "inputExample": "{\"nums\":[1,2,1,1,2,2,1],\"k\":2}",
+      "description": "The repeated value pushes the window past the limit, so the left edge must advance more than one position.",
+      "testCriteria": "The solver must keep moving the left edge until the frequency is valid again.",
+      "patterns": [
+        "sliding-window",
+        "left-edge-advance"
+      ]
+    },
+    {
+      "id": "req-all-distinct",
+      "title": "No value repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All distinct",
+      "derivationTrace": "Requirement: if every value is distinct the whole array qualifies for any k at least one",
+      "inputExample": "{\"nums\":[1,2,3,4],\"k\":1}",
+      "description": "Each value appears once, so the window never needs to shrink.",
+      "testCriteria": "The solver must return the full length.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-large-k",
+      "title": "Limit larger than the array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large k",
+      "derivationTrace": "Requirement: k can be as large as thirty, which exceeds the length of short arrays",
+      "inputExample": "{\"nums\":[5],\"k\":30}",
+      "description": "A single element cannot exceed the frequency limit, even with the largest k.",
+      "testCriteria": "The solver must return the full length of one.",
+      "patterns": [
+        "sliding-window",
+        "bounded-input"
+      ]
+    }
+  ]
+}

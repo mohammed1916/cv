@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2601",
+  "number": "2601",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Largest prime under the gap, left to right",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already increasing",
+    "Stuck start",
+    "Largest prime",
+    "Exact gap"
+  ],
+  "cases": [
+    {
+      "id": "req-increasing",
+      "title": "Already strictly increasing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already increasing",
+      "derivationTrace": "Requirement: if the list is already strictly increasing, no subtraction is needed",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "Each value is above the previous one with no change.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "greedy-smallest-result"
+      ]
+    },
+    {
+      "id": "req-stuck",
+      "title": "First repeated value cannot be fixed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stuck start",
+      "derivationTrace": "Requirement: a value that cannot drop below the previous value and cannot exceed it has no prime to use",
+      "inputExample": "{\"nums\":[1,1]}",
+      "description": "The second value equals the first and cannot be lowered by any prime.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "greedy-smallest-result"
+      ]
+    },
+    {
+      "id": "strat-prime",
+      "title": "Largest prime keeps the most room",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Largest prime",
+      "derivationTrace": "Strategy: subtract the largest prime that still leaves a value above the previous one",
+      "inputExample": "{\"nums\":[10,5]}",
+      "description": "The first value can drop by a large prime, and the choice leaves the next value a usable gap.",
+      "testCriteria": "The answer must follow the smallest-valid-result rule.",
+      "patterns": [
+        "greedy-smallest-result",
+        "prime-sieve"
+      ]
+    },
+    {
+      "id": "req-exact-gap",
+      "title": "Gap of exactly two needs prime two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact gap",
+      "derivationTrace": "Requirement: when the allowed gap is exactly two, only prime two works",
+      "inputExample": "{\"nums\":[6,4]}",
+      "description": "The second value must end at least one above the first reduced value.",
+      "testCriteria": "The solver must find the only valid prime.",
+      "patterns": [
+        "greedy-smallest-result",
+        "prime-sieve"
+      ]
+    }
+  ]
+}

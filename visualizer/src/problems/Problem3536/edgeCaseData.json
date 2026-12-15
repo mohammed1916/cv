@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3536",
+  "number": "3536",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two largest digits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Repeated",
+    "Order",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-digit",
+      "title": "Zero digit in the input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: a zero may be one of the two chosen digits",
+      "inputExample": "10",
+      "description": "The second largest digit can be zero.",
+      "testCriteria": "The product is zero.",
+      "patterns": [
+        "zero-digit"
+      ]
+    },
+    {
+      "id": "strat-repeated",
+      "title": "Repeated largest digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated",
+      "derivationTrace": "Equal digits count as two different positions",
+      "inputExample": "9999",
+      "description": "The largest and second largest are the same digit.",
+      "testCriteria": "The product is the square of that digit.",
+      "patterns": [
+        "two-largest"
+      ]
+    },
+    {
+      "id": "strat-largest-late",
+      "title": "Largest digit not first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "The largest digit appears after smaller ones, so the running pair must update",
+      "inputExample": "9120",
+      "description": "Each new digit may replace the largest or the second largest.",
+      "testCriteria": "The product uses the correct pair.",
+      "patterns": [
+        "running-max-pair"
+      ]
+    },
+    {
+      "id": "req-bound",
+      "title": "Upper bound of n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n can be as large as one billion",
+      "inputExample": "1000000000",
+      "description": "The digits are mostly zero, so only the first two positions matter.",
+      "testCriteria": "The product is zero.",
+      "patterns": [
+        "bounds"
+      ]
+    }
+  ]
+}

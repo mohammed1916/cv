@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem793",
+  "number": "793",
+  "approaches": [
+    { "id": "main", "name": "Binary search on the factorial", "isMain": true }
+  ],
+  "tags": ["Zero count", "Exact hit", "Range"],
+  "cases": [
+    {
+      "id": "req-k-zero",
+      "title": "Zero trailing zeros is still a valid target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero count",
+      "derivationTrace": "Requirement: k can be zero, and small factorials already have no trailing zeros",
+      "inputExample": "0",
+      "description": "Several small values of x share the zero count of zero, so the answer is a block rather than a single x.",
+      "testCriteria": "The solver must count every x whose trailing-zero count is exactly zero, not just the first.",
+      "patterns": ["zero-target", "block-answer"]
+    },
+    {
+      "id": "req-gap-no-solution",
+      "title": "A target the zero count jumps over",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact hit",
+      "derivationTrace": "Requirement: the zero count rises in steps, so some values of k are never hit exactly",
+      "inputExample": "5",
+      "description": "The count goes from below five to above five without landing on it, so no factorial has exactly this many zeros.",
+      "testCriteria": "The solver must report zero solutions, because the smallest x reaching k does not match k exactly.",
+      "patterns": ["gap-no-solution", "exact-hit-check"]
+    },
+    {
+      "id": "req-large-k",
+      "title": "A very large k keeps the search range bounded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range",
+      "derivationTrace": "Requirement: k is up to one billion, so the search range must be set from k and not from a fixed small limit",
+      "inputExample": "1000000000",
+      "description": "The answer x is large, and the upper bound of the search must still cover it.",
+      "testCriteria": "The solver must finish with a result inside the bounded search range, without overflowing its arithmetic.",
+      "patterns": ["large-range", "binary-search-answer"]
+    },
+    {
+      "id": "strategy-first-hit-block",
+      "title": "The smallest hit gives a block of five",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact hit",
+      "derivationTrace": "Strategy: after finding the smallest x with at least k zeros, count the x values that share its zero count",
+      "inputExample": "1",
+      "description": "The first x with one trailing zero begins a block of five values with the same count, so the block size is the answer.",
+      "testCriteria": "The solver must report the size of the block that shares the smallest matching zero count.",
+      "patterns": ["binary-search-answer", "block-answer"]
+    }
+  ]
+}

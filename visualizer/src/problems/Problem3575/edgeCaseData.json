@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3575",
+  "number": "3575",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tree DP over digit masks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Shared digits",
+    "Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-root-only",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a tree with only the root has one possible subtree, the root itself",
+      "inputExample": "{\"vals\":[5],\"par\":[-1]}",
+      "description": "The smallest tree, where the answer is determined by the root alone.",
+      "testCriteria": "The solver should report the root value as the only candidate.",
+      "patterns": [
+        "tree-dp",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strategy-shared-digits",
+      "title": "Two values share a digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared digits",
+      "derivationTrace": "Strategy: the digit masks of two chosen nodes must be disjoint, so the merge must reject overlapping masks",
+      "inputExample": "{\"vals\":[12,21,3],\"par\":[-1,0,0]}",
+      "description": "Two children whose digits overlap, so they cannot both be part of one good subtree.",
+      "testCriteria": "The solver should not combine the two siblings whose digit masks overlap.",
+      "patterns": [
+        "tree-dp",
+        "digit-mask",
+        "disjoint-merge"
+      ]
+    },
+    {
+      "id": "strategy-chain",
+      "title": "Chain of parents",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: in a chain, each subtree has only one child branch, so the merge reduces to a single path",
+      "inputExample": "{\"vals\":[1,22,333,4],\"par\":[-1,0,1,2]}",
+      "description": "A straight path where each node is the parent of the next, so the subtree sets are nested.",
+      "testCriteria": "The solver should follow the chain bottom-up and keep the best score at each level.",
+      "patterns": [
+        "tree-dp",
+        "digit-mask"
+      ]
+    },
+    {
+      "id": "req-digit-range",
+      "title": "Values at the digit limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared digits",
+      "derivationTrace": "Requirement: values go up to 999, so three-digit values must still produce valid masks",
+      "inputExample": "{\"vals\":[999,111,5],\"par\":[-1,0,0]}",
+      "description": "Maximum-size digits repeat inside a single value, which affects the mask rule.",
+      "testCriteria": "The solver should treat repeated digits inside one value as a single set bit group.",
+      "patterns": [
+        "digit-mask",
+        "tree-dp"
+      ]
+    }
+  ]
+}

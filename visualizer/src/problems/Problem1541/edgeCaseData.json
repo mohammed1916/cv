@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1541",
+  "number": "1541",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan with a counter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Open only",
+    "Unmatched close",
+    "Pairs",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-open-only",
+      "title": "An open bracket needs two closers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Open only",
+      "derivationTrace": "Requirement: each ( needs two )",
+      "inputExample": "{\"s\":\"(\"}",
+      "description": "Each opener must be followed by two closers in this rule, so a lone opener needs two insertions.",
+      "testCriteria": "The answer should be 2 and the visual should insert both closers at the end.",
+      "patterns": [
+        "close-pair-counter"
+      ]
+    },
+    {
+      "id": "req-unmatched-close",
+      "title": "A lone closer needs an opener",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unmatched close",
+      "derivationTrace": "Requirement: the string is balanced only if each closer pairs correctly",
+      "inputExample": "{\"s\":\")\"}",
+      "description": "A closer with no opener must have an opener inserted before it, and then a second closer is needed.",
+      "testCriteria": "The answer should be 2 and the visual should show the inserted opener.",
+      "patterns": [
+        "close-pair-counter",
+        "insert-opener"
+      ]
+    },
+    {
+      "id": "strat-paired-closers",
+      "title": "A complete pair needs no insertion",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs",
+      "derivationTrace": "Strategy: count openers and pair closers two at a time",
+      "inputExample": "{\"s\":\"())\"}",
+      "description": "One opener followed by two closers is already balanced under this rule.",
+      "testCriteria": "The answer should be 0 with no insertion.",
+      "patterns": [
+        "close-pair-counter"
+      ]
+    },
+    {
+      "id": "strat-odd-closer",
+      "title": "A single leftover closer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs",
+      "derivationTrace": "Strategy: a leftover single closer needs one insertion",
+      "inputExample": "{\"s\":\"())(()\"}",
+      "description": "After the scan, a single closer can remain and it needs one more closer inserted.",
+      "testCriteria": "The visual should show the odd closer and the insertion that completes its pair.",
+      "patterns": [
+        "close-pair-counter",
+        "odd-remainder"
+      ]
+    },
+    {
+      "id": "strat-mixed-openers-closers",
+      "title": "Closers before openers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: insert an opener whenever a closer has no partner",
+      "inputExample": "{\"s\":\")))((\"}",
+      "description": "Closers that appear before any opener must each be paired with insertions, while the openers at the end need their own pairs.",
+      "testCriteria": "The visual should mark each insertion that the scan adds before a closer and at the end.",
+      "patterns": [
+        "insert-opener",
+        "close-pair-counter"
+      ]
+    }
+  ]
+}

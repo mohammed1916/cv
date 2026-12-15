@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem298",
+  "number": "298",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth-first walk with run length",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parent-Child Run",
+    "Depth-First",
+    "Run Reset"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "req-single",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parent-Child Run",
+      "derivationTrace": "Requirement: a one-node tree has a run of length 1",
+      "inputExample": "[7]",
+      "description": "The only node forms a run by itself, so the answer is 1.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "boundary-check",
+        "run-length"
+      ]
+    },
+    {
+      "id": "strat-reset",
+      "title": "strat-reset",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run Reset",
+      "derivationTrace": "Strategy: a child that is not parent plus one starts a new run",
+      "inputExample": "[1,3,2]",
+      "description": "The left child 3 breaks the run, while the right child 2 extends it. The solver must keep the best run and not let a broken branch reset it.",
+      "testCriteria": "The answer is 2, from 1 then 2.",
+      "patterns": [
+        "depth-first-run",
+        "run-reset"
+      ]
+    },
+    {
+      "id": "strat-decreasing",
+      "title": "strat-decreasing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run Reset",
+      "derivationTrace": "Strategy: a decreasing child never extends a run",
+      "inputExample": "[5,4,null,3]",
+      "description": "Each child is one less than its parent, so no step counts. The solver must not measure differences in the wrong direction.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "depth-first-run",
+        "direction-check"
+      ]
+    },
+    {
+      "id": "strat-deep-run",
+      "title": "strat-deep-run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parent-Child Run",
+      "derivationTrace": "Strategy: the run must follow one path from the top down",
+      "inputExample": "[2,3,null,4,null]",
+      "description": "The path 2, 3, 4 is a consecutive run through a left-leaning chain. The run length must accumulate along that path.",
+      "testCriteria": "The answer is 3.",
+      "patterns": [
+        "depth-first-run",
+        "path-accumulation"
+      ]
+    }
+  ]
+}

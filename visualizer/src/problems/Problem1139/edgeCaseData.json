@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1139",
+  "number": "1139",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Run lengths left and up",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty grid",
+    "Single cell",
+    "Hollow interior",
+    "Diagonal only",
+    "Rectangles"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-cell",
+      "title": "A grid with no ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty grid",
+      "derivationTrace": "Requirement: if no cell is one, no square border exists",
+      "inputExample": "[[0]]",
+      "description": "The only cell is zero, so the largest square is empty.",
+      "testCriteria": "The visual must report no square and not show a candidate.",
+      "patterns": [
+        "run-length-grid",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "req-one-cell",
+      "title": "Single one is a square of side one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a one-cell square has a border made of that cell alone",
+      "inputExample": "[[1]]",
+      "description": "The one cell is its own border, so the answer is one.",
+      "testCriteria": "The visual must show a side of one.",
+      "patterns": [
+        "run-length-grid",
+        "side-one"
+      ]
+    },
+    {
+      "id": "strat-hollow",
+      "title": "Interior zero does not matter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Hollow interior",
+      "derivationTrace": "Strategy: only the border needs ones, so an inner hole is allowed",
+      "inputExample": "[[1,1,1],[1,0,1],[1,1,1]]",
+      "description": "The border is complete, although the centre cell is zero.",
+      "testCriteria": "The visual must show the full three by three border accepted despite the hole.",
+      "patterns": [
+        "run-length-grid",
+        "border-check"
+      ]
+    },
+    {
+      "id": "strat-diagonal",
+      "title": "Ones on a diagonal do not form a square",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal only",
+      "derivationTrace": "Strategy: a square needs ones along its edges, and diagonal neighbours do not supply them",
+      "inputExample": "[[1,0],[0,1]]",
+      "description": "Two diagonal ones share a corner but no edge.",
+      "testCriteria": "The visual must reject the diagonal pair and report a side of one, not two.",
+      "patterns": [
+        "run-length-grid",
+        "border-check"
+      ]
+    },
+    {
+      "id": "strat-rectangle",
+      "title": "Rectangle is not a square",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rectangles",
+      "derivationTrace": "Strategy: candidates use equal height and width, so a long rectangle is only checked as squares",
+      "inputExample": "[[1,1,1,1],[1,0,0,1]]",
+      "description": "The outer ring is a two by four rectangle, which is not a square, so only the largest square side counts.",
+      "testCriteria": "The solver must not report four, and the visual must show the candidate squares it rejected.",
+      "patterns": [
+        "run-length-grid",
+        "square-candidate"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem680",
+  "number": "680",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointers with one skip",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already palindrome",
+    "Either side works",
+    "Both skips fail",
+    "Two letters"
+  ],
+  "cases": [
+    {
+      "id": "req-already",
+      "title": "A palindrome needs no deletion",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already palindrome",
+      "derivationTrace": "Requirement: zero deletions is allowed",
+      "inputExample": "\"racecar\"",
+      "description": "Every pair of matching ends already matches, so no skip is needed.",
+      "testCriteria": "The solver answers true.",
+      "patterns": [
+        "two-pointers",
+        "one-skip"
+      ]
+    },
+    {
+      "id": "str-either",
+      "title": "Either deletion at the first mismatch works",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Either side works",
+      "derivationTrace": "Strategy: at the first mismatch, skipping the left letter and skipping the right letter are both tested",
+      "inputExample": "\"abcdba\"",
+      "description": "Deleting either c or d (the first mismatch pair) leaves a palindrome.",
+      "testCriteria": "The solver answers true.",
+      "patterns": [
+        "two-pointers",
+        "one-skip"
+      ]
+    },
+    {
+      "id": "str-both-fail",
+      "title": "Both skips fail",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both skips fail",
+      "derivationTrace": "Strategy: when both single-letter skips fail, the answer must be false",
+      "inputExample": "\"xabbc\"",
+      "description": "Skipping x leaves abbc and skipping c leaves xabb; neither is a palindrome.",
+      "testCriteria": "The solver answers false.",
+      "patterns": [
+        "two-pointers",
+        "one-skip"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "Two letters can be reduced by one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two letters",
+      "derivationTrace": "Requirement: the shortest non-trivial case still allows one deletion",
+      "inputExample": "\"ab\"",
+      "description": "Deleting either letter leaves a single letter, which is a palindrome.",
+      "testCriteria": "The solver answers true.",
+      "patterns": [
+        "two-pointers",
+        "one-skip"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2882",
+  "number": "2882",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Map of first occurrence",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicate email",
+    "Order kept",
+    "Empty table",
+    "Single row"
+  ],
+  "cases": [
+    {
+      "id": "req-duplicate-email",
+      "title": "Two rows share an address",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate email",
+      "derivationTrace": "Requirement: the first row for each address is kept and later copies are dropped",
+      "inputExample": "{\"customers\":[{\"customer_id\":1,\"name\":\"Ada\",\"email\":\"a@x.io\"},{\"customer_id\":2,\"name\":\"Ada B\",\"email\":\"a@x.io\"},{\"customer_id\":3,\"name\":\"Bo\",\"email\":\"b@x.io\"}]}",
+      "description": "The second row repeats an address already seen.",
+      "testCriteria": "The output must keep customer 1 and customer 3 only.",
+      "patterns": [
+        "hash-first-seen",
+        "dedupe"
+      ]
+    },
+    {
+      "id": "strat-order-kept",
+      "title": "The first occurrence wins even when later rows differ",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order kept",
+      "derivationTrace": "Strategy: first occurrence is decided by input position",
+      "inputExample": "{\"customers\":[{\"customer_id\":9,\"name\":\"Cy\",\"email\":\"c@x.io\"},{\"customer_id\":4,\"name\":\"Cy2\",\"email\":\"c@x.io\"}]}",
+      "description": "The earlier row has the larger identifier, so the decision depends on position, not on id.",
+      "testCriteria": "The kept row must be customer 9.",
+      "patterns": [
+        "hash-first-seen",
+        "order-preserved"
+      ]
+    },
+    {
+      "id": "req-empty-table",
+      "title": "No customers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty table",
+      "derivationTrace": "Requirement: an empty input yields an empty output",
+      "inputExample": "{\"customers\":[]}",
+      "description": "No rows to deduplicate.",
+      "testCriteria": "The output must be empty.",
+      "patterns": [
+        "hash-first-seen",
+        "empty-table"
+      ]
+    },
+    {
+      "id": "strat-single-row",
+      "title": "One row is always kept",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single row",
+      "derivationTrace": "Strategy: a single row has no earlier owner, so it is kept",
+      "inputExample": "{\"customers\":[{\"customer_id\":7,\"name\":\"Eli\",\"email\":\"e@x.io\"}]}",
+      "description": "The lookup never finds an earlier row.",
+      "testCriteria": "The output must be the single row.",
+      "patterns": [
+        "hash-first-seen",
+        "boundary"
+      ]
+    }
+  ]
+}

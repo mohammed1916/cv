@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem976",
+  "number": "976",
+  "approaches": [
+    { "id": "main", "name": "Sort and check neighbours", "isMain": true }
+  ],
+  "tags": ["No triangle", "Equal lengths", "Degenerate triple", "Upper limit"],
+  "cases": [
+    {
+      "id": "req-no-triangle",
+      "title": "No triple forms a triangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No triangle",
+      "derivationTrace": "Requirement: three lengths form a triangle only when the two shorter sides sum to more than the longest",
+      "inputExample": "{\"sides\":[1,2,3]}",
+      "description": "The only triple here fails the strict inequality, so no triangle exists and the answer is zero.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": ["triangle-inequality", "sorted-neighbours"]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal lengths form a valid triangle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal lengths",
+      "derivationTrace": "Strategy: after sorting descending, a triple of equal values satisfies the inequality and is checked like any other",
+      "inputExample": "{\"sides\":[2,1,2]}",
+      "description": "The two equal sides of 2 and the side of 1 form a valid triangle, so the perimeter is their sum.",
+      "testCriteria": "The answer must be 5.",
+      "patterns": ["triangle-inequality", "sorted-neighbours"]
+    },
+    {
+      "id": "strat-degenerate",
+      "title": "A degenerate triple is skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Degenerate triple",
+      "derivationTrace": "Strategy: when the largest triple is flat (sum equals the longest side), the check moves to the next neighbouring triple",
+      "inputExample": "{\"sides\":[3,6,2,3]}",
+      "description": "The largest triple 6, 3, 3 is flat, so it must be rejected and the next consecutive triple used.",
+      "testCriteria": "The answer must be 8, from the triple 3, 3 and 2.",
+      "patterns": ["triangle-inequality", "sorted-neighbours", "greedy-choice"]
+    },
+    {
+      "id": "req-upper",
+      "title": "Largest lengths sum to a large perimeter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper limit",
+      "derivationTrace": "Requirement: lengths go up to 1000, so the perimeter can reach 3000 and must not be capped",
+      "inputExample": "{\"sides\":[1000,1000,1000]}",
+      "description": "The largest possible values form a valid equilateral triangle, so the perimeter is at its maximum for a triple.",
+      "testCriteria": "The answer must be 3000.",
+      "patterns": ["triangle-inequality", "sorted-neighbours"]
+    }
+  ]
+}

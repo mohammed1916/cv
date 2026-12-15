@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1794",
+  "number": "1794",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairwise scan with best gap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "No match",
+    "Gap ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single matching letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: both strings may have length one",
+      "inputExample": "{\"s\":\"a\",\"t\":\"a\"}",
+      "description": "The only candidate pair has gap zero.",
+      "testCriteria": "The count is 1.",
+      "patterns": [
+        "pairwise-scan",
+        "min-gap"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No letter in common",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: pairs that do not match letters never count",
+      "inputExample": "{\"s\":\"abc\",\"t\":\"xyz\"}",
+      "description": "No pair matches, so the best gap is never set.",
+      "testCriteria": "The count is 0 and the solver does not report a gap.",
+      "patterns": [
+        "pairwise-scan",
+        "min-gap"
+      ]
+    },
+    {
+      "id": "strat-ties",
+      "title": "Several pairs tie at the smallest gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap ties",
+      "derivationTrace": "Strategy: a new smaller gap resets the count, an equal gap adds to it",
+      "inputExample": "{\"s\":\"abab\",\"t\":\"ba\"}",
+      "description": "Several matching pairs share the same minimal absolute index difference.",
+      "testCriteria": "The count includes every tied pair and no others.",
+      "patterns": [
+        "pairwise-scan",
+        "min-gap"
+      ]
+    }
+  ]
+}

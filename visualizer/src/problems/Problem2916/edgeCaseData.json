@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2916",
+  "number": "2916",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subarray enumeration with running distinct squares",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Distinct Squares",
+    "All Distinct",
+    "Repeats",
+    "Single Element"
+  ],
+  "cases": [
+    {
+      "id": "req-all-distinct",
+      "title": "All distinct values make every count grow",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Distinct",
+      "derivationTrace": "Requirement: with no repeats, every subarray length is its own distinct count",
+      "inputExample": "{\"nums\":[1,2,3,4]}",
+      "description": "Each subarray has as many distinct values as it has elements, so the squares increase steadily.",
+      "testCriteria": "The trace shows the distinct count equal to the subarray length in every frame.",
+      "patterns": [
+        "subarray-enumeration",
+        "distinct-square-sum"
+      ]
+    },
+    {
+      "id": "str-repeat-inside",
+      "title": "A repeat inside a subarray lowers its count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the set size, not the length, is squared, so repeats inside a subarray matter",
+      "inputExample": "{\"nums\":[5,5,9,5]}",
+      "description": "Subarrays containing both 5 and 9 have two distinct values rather than their full length.",
+      "testCriteria": "The trace squares the set size for each subarray, not its element count.",
+      "patterns": [
+        "subarray-enumeration",
+        "distinct-square-sum"
+      ]
+    },
+    {
+      "id": "req-single-element",
+      "title": "One element gives one term",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: a single value gives one subarray with one distinct value",
+      "inputExample": "{\"nums\":[100]}",
+      "description": "The only term is the square of one.",
+      "testCriteria": "The trace contains exactly one subarray frame.",
+      "patterns": [
+        "subarray-enumeration"
+      ]
+    }
+  ]
+}

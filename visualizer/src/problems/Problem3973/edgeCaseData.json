@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3973",
+  "number": "3973",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Card-state transfer matrices up the tree",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same node",
+    "Flip gate",
+    "Root query",
+    "Mixed cards"
+  ],
+  "cases": [
+    {
+      "id": "req-same-node",
+      "title": "Both start at the same node with the same card",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same node",
+      "derivationTrace": "Requirement: a query may give the same node to both walkers",
+      "inputExample": "{\"parent\":[-1,0],\"gates\":[[1,1,1],[1,1,1]],\"queries\":[[1,0,1,0]]}",
+      "description": "Both walkers already share the node, so no climb is needed for them to meet.",
+      "testCriteria": "Solver must treat zero climbing steps as a valid case.",
+      "patterns": [
+        "lca-query",
+        "tree-climb"
+      ]
+    },
+    {
+      "id": "req-root-query",
+      "title": "Query reaches the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root query",
+      "derivationTrace": "Requirement: the lowest common ancestor can be the root",
+      "inputExample": "{\"parent\":[-1,0],\"gates\":[[1,1,1],[1,1,1]],\"queries\":[[0,0,1,1]]}",
+      "description": "One walker must climb to node 0, so the gate at the child is used.",
+      "testCriteria": "Solver must count routes to the root correctly.",
+      "patterns": [
+        "lca-query",
+        "tree-climb"
+      ]
+    },
+    {
+      "id": "main-flip",
+      "title": "White gates flip the card",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flip gate",
+      "derivationTrace": "Strategy: a white gate flips the card, so the transfer must track both cards",
+      "inputExample": "{\"parent\":[-1,0,1],\"gates\":[[0,0,10],[0,0,10],[0,0,10]],\"queries\":[[2,0,0,1]]}",
+      "description": "Only white gates exist, so each step either keeps or flips the card.",
+      "testCriteria": "Check the matrix product against the reference path count.",
+      "patterns": [
+        "card-state",
+        "matrix-transfer"
+      ]
+    },
+    {
+      "id": "main-mixed",
+      "title": "Mixed gate colours on a chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed cards",
+      "derivationTrace": "Strategy: each node has a different gate mix, so the per-node matrices differ",
+      "inputExample": "{\"parent\":[-1,0,0],\"gates\":[[3,2,1],[1,4,2],[0,0,5]],\"queries\":[[1,1,2,0]]}",
+      "description": "Two walkers on different branches climb with different gate mixes.",
+      "testCriteria": "Solver must match the reference for both answers combined by XOR.",
+      "patterns": [
+        "card-state",
+        "matrix-transfer"
+      ]
+    }
+  ]
+}

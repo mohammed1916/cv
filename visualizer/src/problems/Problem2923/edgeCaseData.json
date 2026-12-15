@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2923",
+  "number": "2923",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row check for a win over every other team",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One Team",
+    "Last Row",
+    "Two Teams"
+  ],
+  "cases": [
+    {
+      "id": "req-one-team",
+      "title": "A single team is the champion",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One Team",
+      "derivationTrace": "Requirement: with one team there are no others to beat, so the row check passes vacuously",
+      "inputExample": "{\"grid\":[[0]]}",
+      "description": "The lone team has no opponent, so it is the champion.",
+      "testCriteria": "The trace returns the only team.",
+      "patterns": [
+        "row-scan",
+        "dominance-check"
+      ]
+    },
+    {
+      "id": "str-last-row-champion",
+      "title": "The champion can sit in the last row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last Row",
+      "derivationTrace": "Strategy: the search must check every row, not stop at the first row with a win",
+      "inputExample": "{\"grid\":[[0,1,0,0],[0,0,1,0],[1,0,0,0],[1,1,1,0]]}",
+      "description": "The first three teams form a cycle of wins, and the final team beats all of them.",
+      "testCriteria": "The trace checks each row and reports the last team as the champion.",
+      "patterns": [
+        "row-scan",
+        "dominance-check"
+      ]
+    },
+    {
+      "id": "req-two-teams",
+      "title": "Two teams with one win",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Teams",
+      "derivationTrace": "Requirement: in a two-team tournament, the team with the win is the champion",
+      "inputExample": "{\"grid\":[[0,0],[1,0]]}",
+      "description": "The second team beats the first, so its row is complete.",
+      "testCriteria": "The trace identifies the second team.",
+      "patterns": [
+        "row-scan",
+        "dominance-check"
+      ]
+    }
+  ]
+}

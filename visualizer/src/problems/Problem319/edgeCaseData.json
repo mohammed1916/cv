@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem319",
+  "number": "319",
+  "approaches": [
+    { "id": "perfect-squares", "name": "Perfect squares", "isMain": true }
+  ],
+  "tags": ["Zero", "Single Bulb", "Square Boundary", "Large n"],
+  "cases": [
+    {
+      "id": "req-zero-bulbs",
+      "title": "No bulbs means no bulbs are on",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: n can be 0, so the count of rounds and bulbs is empty",
+      "inputExample": "0",
+      "description": "With no bulbs, nothing can be switched on.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["perfect-square-count"]
+    },
+    {
+      "id": "req-single-bulb",
+      "title": "One bulb is toggled once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Bulb",
+      "derivationTrace": "Requirement: n can be 1, so only one round touches one bulb",
+      "inputExample": "1",
+      "description": "Bulb 1 is toggled once in the first round and ends on.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["divisor-parity"]
+    },
+    {
+      "id": "strat-square-boundary",
+      "title": "A bulb at n squared is still counted",
+      "origin": "strategy",
+      "approach": "perfect-squares",
+      "tag": "Square Boundary",
+      "derivationTrace": "Strategy: the count is the number of squares not above n, so the boundary value n is inclusive",
+      "inputExample": "16",
+      "description": "Bulb 16 has an odd number of divisors and is on. The boundary is the case where a square equals n exactly.",
+      "testCriteria": "The answer includes the square equal to n, so it is 4 for this input.",
+      "patterns": ["perfect-square-count", "divisor-parity"]
+    },
+    {
+      "id": "strat-large-n",
+      "title": "A large n is counted without simulating rounds",
+      "origin": "strategy",
+      "approach": "perfect-squares",
+      "tag": "Large n",
+      "derivationTrace": "Strategy: the count is the integer square root, so the answer stays fast at the upper bound",
+      "inputExample": "1000000000",
+      "description": "Simulating every round would be far too slow. The answer is the integer part of the square root of n.",
+      "testCriteria": "The answer is the integer square root of the input, and no bulb-by-bulb simulation is needed.",
+      "patterns": ["perfect-square-count"]
+    }
+  ]
+}

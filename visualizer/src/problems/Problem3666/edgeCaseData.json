@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3666",
+  "number": "3666",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BFS over zero counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already Equal",
+    "Flip Width",
+    "Unreachable",
+    "Zero Count"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Already all equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Equal",
+      "derivationTrace": "Requirement: the string may already be uniform",
+      "inputExample": "{\"s\":\"0000\",\"k\":2}",
+      "description": "A uniform string needs no flips, so the count of operations is zero.",
+      "testCriteria": "The solver must return zero operations.",
+      "patterns": [
+        "bfs-zero-count",
+        "state-space"
+      ]
+    },
+    {
+      "id": "req-k-length",
+      "title": "Flip width equals length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flip Width",
+      "derivationTrace": "Requirement: k can equal the string length",
+      "inputExample": "{\"s\":\"0110\",\"k\":4}",
+      "description": "Every operation flips the whole string, so the zero count only swaps between two values.",
+      "testCriteria": "The solver must show the two-state behaviour.",
+      "patterns": [
+        "bfs-zero-count",
+        "state-space"
+      ]
+    },
+    {
+      "id": "str-unreachable",
+      "title": "Target count is unreachable",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unreachable",
+      "derivationTrace": "Strategy: the zero count can only move by fixed steps, so some targets are never reached",
+      "inputExample": "{\"s\":\"0110\",\"k\":2}",
+      "description": "Parity or step size can block every route to a uniform string.",
+      "testCriteria": "The solver must report that the target cannot be reached.",
+      "patterns": [
+        "bfs-zero-count",
+        "unreachable-state"
+      ]
+    },
+    {
+      "id": "str-bfs",
+      "title": "Shortest route over zero counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Count",
+      "derivationTrace": "Strategy: BFS over the zero count finds the fewest operations",
+      "inputExample": "{\"s\":\"1100101\",\"k\":3}",
+      "description": "Each state is a zero count, so the search depth is the number of operations.",
+      "testCriteria": "The solver must show the BFS levels.",
+      "patterns": [
+        "bfs-zero-count",
+        "state-space"
+      ]
+    }
+  ]
+}

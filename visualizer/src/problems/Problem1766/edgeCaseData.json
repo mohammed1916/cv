@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1766",
+  "number": "1766",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DFS with an ancestor stack",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Root",
+    "Unit",
+    "Nearest",
+    "Branches",
+    "Shared factor"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A lone root has no ancestors",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root",
+      "derivationTrace": "Requirement: n can be 1 with zero edges, so the root has an empty ancestor list",
+      "inputExample": "{\"nums\":[12],\"edges\":[]}",
+      "description": "The only node is the root. There is no ancestor to test, so its answer must be the no-answer value.",
+      "testCriteria": "The answer must be -1 for the single node.",
+      "patterns": [
+        "dfs-ancestor-stack",
+        "no-answer-sentinel"
+      ]
+    },
+    {
+      "id": "req-unit-value",
+      "title": "Value 1 is coprime with everything",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unit",
+      "derivationTrace": "Requirement: gcd(1, x) = 1 for every x, so a 1 is always a valid ancestor",
+      "inputExample": "{\"nums\":[6,1,10],\"edges\":[[0,1],[1,2]]}",
+      "description": "The middle node has value 1 and sits right above a node sharing factor 2 with the root. Its own answer must still be found.",
+      "testCriteria": "The leaf must choose its nearest ancestor, which is the value-1 node, not skip past it to the root.",
+      "patterns": [
+        "gcd-check",
+        "nearest-ancestor"
+      ]
+    },
+    {
+      "id": "strat-nearest",
+      "title": "The nearest coprime ancestor wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nearest",
+      "derivationTrace": "Strategy: scan the ancestor stack from the nearest entry, so a farther coprime ancestor is never chosen first",
+      "inputExample": "{\"nums\":[4,6,9,5],\"edges\":[[0,1],[1,2],[2,3]]}",
+      "description": "On the path, node 2 (value 9) shares factor 3 with node 1 but is coprime with node 0. The scan must stop at node 0 only because node 1 fails.",
+      "testCriteria": "The answer for node 2 must be the first coprime ancestor found while walking upward, which is node 0.",
+      "patterns": [
+        "dfs-ancestor-stack",
+        "nearest-ancestor"
+      ]
+    },
+    {
+      "id": "strat-branches",
+      "title": "Sibling branches do not share ancestors",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Branches",
+      "derivationTrace": "Strategy: the ancestor stack is pushed and popped per branch, so a sibling never sees another sibling",
+      "inputExample": "{\"nums\":[6,35,4],\"edges\":[[0,1],[0,2]]}",
+      "description": "Node 1 (35) is coprime with the root (6), while node 2 (4) shares factor 2 with it. Node 2 must not pick node 1 as an ancestor.",
+      "testCriteria": "The answers must come only from the path to the root, so the sibling with value 35 cannot influence the value-4 node.",
+      "patterns": [
+        "dfs-ancestor-stack",
+        "backtrack-stack"
+      ]
+    },
+    {
+      "id": "req-shared-factor",
+      "title": "Every pair shares a factor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared factor",
+      "derivationTrace": "Requirement: values can all be even, so gcd is never 1 and every answer is -1",
+      "inputExample": "{\"nums\":[2,4,8,6],\"edges\":[[0,1],[1,2],[2,3]]}",
+      "description": "Along a path where every value is even, no ancestor is coprime with any node. The full scan must run and find nothing.",
+      "testCriteria": "All answers must be -1, and the solver must not stop early with a wrong ancestor.",
+      "patterns": [
+        "gcd-check",
+        "no-answer-sentinel"
+      ]
+    }
+  ]
+}

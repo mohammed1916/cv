@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1866",
+  "number": "1866",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dynamic programming over visible sticks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary k",
+    "Single Stick",
+    "Large Target"
+  ],
+  "cases": [
+    {
+      "id": "strat-insert-shortest",
+      "title": "Shortest stick either adds or keeps visibility",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary k",
+      "derivationTrace": "Front insertion adds one visible stick",
+      "inputExample": "[3,2]",
+      "description": "Placing the shortest stick at the front adds a visible stick, while every other slot leaves visibility unchanged.",
+      "testCriteria": "The check must show both transitions being counted, with the visible count reaching exactly the requested value.",
+      "patterns": [
+        "dp-visible-count"
+      ]
+    },
+    {
+      "id": "strat-all-visible",
+      "title": "All sticks visible allows one ordering",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Target",
+      "derivationTrace": "k equal to n leaves one ordering",
+      "inputExample": "[4,4]",
+      "description": "The only way every stick shows from the left is strictly increasing order from the left.",
+      "testCriteria": "The count must be exactly one under the modulus, since only one arrangement shows all sticks.",
+      "patterns": [
+        "dp-visible-count"
+      ]
+    },
+    {
+      "id": "req-single-stick",
+      "title": "One stick is visible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Stick",
+      "derivationTrace": "Requirement: base case",
+      "inputExample": "[1,1]",
+      "description": "With one stick there is one arrangement and it shows that stick.",
+      "testCriteria": "The count must be one.",
+      "patterns": [
+        "dp-visible-count"
+      ]
+    },
+    {
+      "id": "req-k-exceeds",
+      "title": "Visible count above n is impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary k",
+      "derivationTrace": "Requirement: no arrangement exceeds n visible sticks",
+      "inputExample": "[2,3]",
+      "description": "More visible sticks than sticks cannot occur.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "dp-visible-count"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem264",
+  "number": "264",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Three-pointer merge",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "First Term",
+    "Small Index",
+    "Upper Bound",
+    "Duplicate Products"
+  ],
+  "cases": [
+    {
+      "id": "req-first",
+      "title": "The first ugly number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First Term",
+      "derivationTrace": "Requirement: the sequence starts at 1 by definition",
+      "inputExample": "1",
+      "description": "The seed value of the sequence is returned directly without any candidate comparison.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "base-case",
+        "ordered-sequence"
+      ]
+    },
+    {
+      "id": "req-small",
+      "title": "A small index inside the early sequence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small Index",
+      "derivationTrace": "Requirement: the first few terms are all small integers, so the first pointer moves in order",
+      "inputExample": "5",
+      "description": "The early terms are consecutive small integers, and the answer comes from the first few appended values.",
+      "testCriteria": "The answer is the fifth term, which requires each earlier term to be appended exactly once.",
+      "patterns": [
+        "ordered-sequence",
+        "three-pointers"
+      ]
+    },
+    {
+      "id": "req-upper",
+      "title": "Near the upper limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper Bound",
+      "derivationTrace": "Requirement: n can reach 1690, which is the largest allowed index",
+      "inputExample": "1690",
+      "description": "The sequence must reach far enough that the candidate products are tracked for many steps.",
+      "testCriteria": "The answer is a positive integer and the pointers never skip a multiple.",
+      "patterns": [
+        "ordered-sequence",
+        "bounded-input"
+      ]
+    },
+    {
+      "id": "strat-dupe",
+      "title": "Equal products are appended once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate Products",
+      "derivationTrace": "Strategy: the number 6 can be made as 2 times 3 and as 3 times 2, so every pointer that matches the chosen value must advance",
+      "inputExample": "7",
+      "description": "A product reachable from two factors must not appear twice in the sequence, so the index advances for both pointers.",
+      "testCriteria": "No value appears twice in the sequence before index 7 is returned.",
+      "patterns": [
+        "three-pointers",
+        "dedupe-merge"
+      ]
+    }
+  ]
+}

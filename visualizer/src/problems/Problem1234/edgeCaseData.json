@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1234",
+  "number": "1234",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window on excess",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already Balanced",
+    "Single Letter",
+    "Near Balance",
+    "Shortest Window"
+  ],
+  "cases": [
+    {
+      "id": "req-balanced",
+      "title": "Already balanced needs no change",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Balanced",
+      "derivationTrace": "Requirement: when every letter count equals the target, the replacement can be empty",
+      "inputExample": "QWERRWEQ",
+      "description": "Four letters each appear twice in a string of length 8.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "sliding-window",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "req-one-letter",
+      "title": "One letter fills the whole string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: the window must contain enough copies of the letter to bring the outside count down to the target",
+      "inputExample": "QQQQQQQQ",
+      "description": "Every letter except Q is absent, so the window must cover six of the eight Q.",
+      "testCriteria": "The answer is 6.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-near",
+      "title": "One extra letter, short window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Near Balance",
+      "derivationTrace": "Shrinking the window from the left until only one Q is outside leaves a window of length 1",
+      "inputExample": "QQQWEERW",
+      "description": "Only one letter is over the target, so a single replacement is enough.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "sliding-window",
+        "shrink-while-valid"
+      ]
+    },
+    {
+      "id": "strat-short",
+      "title": "Shortest window around a repeated letter run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shortest Window",
+      "derivationTrace": "The window must contain two R letters, and the shortest one is the first pair",
+      "inputExample": "RRRRWQEQ",
+      "description": "Four R letters need two replaced, and the window grows only as far as it must.",
+      "testCriteria": "The answer is 2.",
+      "patterns": [
+        "sliding-window",
+        "shrink-while-valid"
+      ]
+    }
+  ]
+}

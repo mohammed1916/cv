@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2379",
+  "number": "2379",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Whole String",
+    "Single Block",
+    "All White",
+    "Already Black"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Window covers the whole string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole String",
+      "derivationTrace": "When k equals the length, there is only one window and it contains every block.",
+      "inputExample": "{\"blocks\":\"WBW\",\"k\":3}",
+      "description": "The answer should count all white blocks in the one window.",
+      "testCriteria": "Full length",
+      "patterns": [
+        "sliding-window",
+        "window-count"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Window of one block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Block",
+      "derivationTrace": "With k equal to one, the answer is zero if any black block exists and one otherwise.",
+      "inputExample": "{\"blocks\":\"WWBW\",\"k\":1}",
+      "description": "The solver should report the smaller count, which depends on whether a black block is present.",
+      "testCriteria": "Length one",
+      "patterns": [
+        "sliding-window",
+        "window-count"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Already has a black run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already Black",
+      "derivationTrace": "The string already contains a run of black blocks of length k, so no recolor is needed.",
+      "inputExample": "{\"blocks\":\"WBBBWW\",\"k\":3}",
+      "description": "The window that already holds the run should be the one that yields the minimum.",
+      "testCriteria": "No work needed",
+      "patterns": [
+        "sliding-window",
+        "window-min"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "All white",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All White",
+      "derivationTrace": "Every window is entirely white, so all windows tie and the count is the same at every position.",
+      "inputExample": "{\"blocks\":\"WWWWW\",\"k\":2}",
+      "description": "The trace should show equal values across windows and the answer equal to the window size.",
+      "testCriteria": "Uniform window",
+      "patterns": [
+        "sliding-window",
+        "window-min"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem693",
+  "number": "693",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan neighbouring bits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single bit",
+    "Late failure",
+    "Largest value",
+    "Alternating pattern"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "A single bit has no neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bit",
+      "derivationTrace": "Requirement: the smallest input has no pair to compare",
+      "inputExample": "1",
+      "description": "With one digit there is nothing to compare, so the check must return true.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "adjacent-compare",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-late",
+      "title": "An equal pair appears only at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late failure",
+      "derivationTrace": "Strategy: the scan stops at the first equal pair, so a late failure must still be found",
+      "inputExample": "20",
+      "description": "The binary form 10100 alternates for most of its length, then repeats a 0 at the end.",
+      "testCriteria": "The answer must be false, caught at the last pair.",
+      "patterns": [
+        "adjacent-compare",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-max",
+      "title": "The largest allowed value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest value",
+      "derivationTrace": "Requirement: the input can have 31 bits",
+      "inputExample": "2147483647",
+      "description": "The all-ones value has equal neighbours immediately.",
+      "testCriteria": "The answer must be false.",
+      "patterns": [
+        "adjacent-compare",
+        "bit-pattern"
+      ]
+    },
+    {
+      "id": "strat-long",
+      "title": "A long alternating pattern",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating pattern",
+      "derivationTrace": "Strategy: the scan must accept every neighbouring pair for a long pattern",
+      "inputExample": "1431655765",
+      "description": "This value is 1010 repeated across 31 bits, so every neighbouring pair differs.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "adjacent-compare",
+        "bit-pattern"
+      ]
+    }
+  ]
+}

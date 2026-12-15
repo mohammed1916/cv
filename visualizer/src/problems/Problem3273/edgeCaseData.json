@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3273",
+  "number": "3273",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Exchange order by ratio",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Enemy",
+    "Ceiling Attacks",
+    "Order Matters",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single-enemy",
+      "title": "One enemy has no order to choose",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Enemy",
+      "derivationTrace": "Requirement: one enemy means the order is trivial and total damage is fixed",
+      "inputExample": "{\"power\":3,\"damage\":[5],\"health\":[10]}",
+      "description": "A single enemy checks the attack count and damage product.",
+      "testCriteria": "The visual must show one enemy and its attacks needed.",
+      "patterns": [
+        "exchange-argument"
+      ]
+    },
+    {
+      "id": "req-ceiling",
+      "title": "Partial attacks round up",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ceiling Attacks",
+      "derivationTrace": "Requirement: attacks needed is health over power rounded up, so a remainder still costs a full attack",
+      "inputExample": "{\"power\":4,\"damage\":[2,7],\"health\":[9,4]}",
+      "description": "Health that does not divide evenly still needs one more attack.",
+      "testCriteria": "The visual must show the rounded-up attack count for each enemy.",
+      "patterns": [
+        "exchange-argument",
+        "ceiling-division"
+      ]
+    },
+    {
+      "id": "strat-ratio-order",
+      "title": "Sort by attacks over damage",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order Matters",
+      "derivationTrace": "Strategy: the exchange argument orders enemies by attacks needed over damage",
+      "inputExample": "{\"power\":2,\"damage\":[1,6,3],\"health\":[6,4,9]}",
+      "description": "The order changes the total, so the ratio sort must be visible.",
+      "testCriteria": "The visual must show the sorted order and the running elapsed time.",
+      "patterns": [
+        "exchange-argument",
+        "greedy-ratio-order"
+      ]
+    },
+    {
+      "id": "strat-ties",
+      "title": "Equal ratios keep any order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: equal ratios swap without changing the total, so ties are a check on the sort",
+      "inputExample": "{\"power\":1,\"damage\":[2,2],\"health\":[3,3]}",
+      "description": "Two identical enemies make every order equal.",
+      "testCriteria": "The visual must show that the total is the same for either order of tied enemies.",
+      "patterns": [
+        "exchange-argument",
+        "greedy-ratio-order"
+      ]
+    }
+  ]
+}

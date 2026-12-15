@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2772",
+  "number": "2772",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left-to-right greedy with end counter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Already",
+    "Lowered Too Far",
+    "Window Edge",
+    "Full-length Window"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Already all zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Already",
+      "derivationTrace": "Already all zeros",
+      "inputExample": "{\"nums\":[0,0,0],\"k\":1}",
+      "description": "No value needs lowering, so no operation is started.",
+      "testCriteria": "The trace must end with no operations started and answer yes.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "A position lowered too far",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lowered Too Far",
+      "derivationTrace": "A position lowered too far",
+      "inputExample": "{\"nums\":[1,0,1],\"k\":3}",
+      "description": "An earlier operation already drove the middle position below its value, and it cannot be raised back.",
+      "testCriteria": "The solver must reject this case at the position that becomes negative.",
+      "patterns": [
+        "greedy-choice",
+        "sweep-counter"
+      ]
+    },
+    {
+      "id": "strat-edge",
+      "title": "Window ends exactly at the last position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window Edge",
+      "derivationTrace": "Window ends exactly at the last position",
+      "inputExample": "{\"nums\":[0,1,1],\"k\":2}",
+      "description": "An operation that ends exactly at the boundary is allowed, because only windows past the end fail.",
+      "testCriteria": "The trace must accept the operation whose window ends exactly at the last index.",
+      "patterns": [
+        "greedy-choice",
+        "window-boundary"
+      ]
+    },
+    {
+      "id": "strat-full",
+      "title": "Window as long as the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full-length Window",
+      "derivationTrace": "Window as long as the array",
+      "inputExample": "{\"nums\":[3,3,3],\"k\":3}",
+      "description": "k equals the array length, so the only possible operation starts at index zero.",
+      "testCriteria": "The solver must place the operations at the start and check the full-length boundary.",
+      "patterns": [
+        "greedy-choice",
+        "window-boundary"
+      ]
+    }
+  ]
+}

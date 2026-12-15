@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2472",
+  "number": "2472",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Palindrome table and best-count DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length bound",
+    "Single letters",
+    "Overlap",
+    "No match"
+  ],
+  "cases": [
+    {
+      "id": "req-length",
+      "title": "k equals the whole string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length bound",
+      "derivationTrace": "Requirement: k can be as large as the length of s",
+      "inputExample": "{\"s\":\"abc\",\"k\":3}",
+      "description": "When k equals the length, only a single whole-string palindrome could qualify, so the answer depends on that one check.",
+      "testCriteria": "The solver evaluates the full string as the only length-k candidate.",
+      "patterns": [
+        "length-bound"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Every letter is a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letters",
+      "derivationTrace": "Requirement: any single character is a palindrome of length one",
+      "inputExample": "{\"s\":\"aab\",\"k\":1}",
+      "description": "With k equal to one, each position is a valid piece, so the greedy choice must still respect non-overlap.",
+      "testCriteria": "The count reflects the non-overlap rule rather than every position at once.",
+      "patterns": [
+        "single-element",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "Palindromes that share a boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: after taking a palindrome that ends at i, the next must start after i",
+      "inputExample": "{\"s\":\"racecarxabba\",\"k\":4}",
+      "description": "Two palindromes sit next to each other, and the DP must not let them overlap at the shared boundary.",
+      "testCriteria": "The table shows that a chosen palindrome moves the next allowed start past its end.",
+      "patterns": [
+        "non-overlap-dp",
+        "palindrome-table"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No palindrome of length k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: the answer may be zero",
+      "inputExample": "{\"s\":\"abcdef\",\"k\":2}",
+      "description": "No two adjacent letters match, so no palindrome of length two exists.",
+      "testCriteria": "The solver reports zero with an empty palindrome table for length two.",
+      "patterns": [
+        "empty-result"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem409",
+  "number": "409",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count and pair",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Counting",
+    "Parity",
+    "Centre"
+  ],
+  "cases": [
+    {
+      "id": "req-case",
+      "title": "Upper and lower case are different letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counting",
+      "derivationTrace": "Requirement: letters of both cases count separately",
+      "inputExample": "\"Aa\"",
+      "description": "Two letters that differ only by case cannot mirror each other, so both count as unpaired.",
+      "testCriteria": "The solver must not merge a and A into one tally; a centre should appear once.",
+      "patterns": [
+        "case-sensitive-count"
+      ]
+    },
+    {
+      "id": "st-even",
+      "title": "Every count is even",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Pairs use floor(c / 2), so even counts leave nothing over",
+      "inputExample": "\"aabbcc\"",
+      "description": "All counts are even, so the whole string can mirror and no centre is needed.",
+      "testCriteria": "The answer must equal twice the number of pairs with no centre added.",
+      "patterns": [
+        "count-pairs",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "st-centre",
+      "title": "Several odd letters, one centre",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Centre",
+      "derivationTrace": "Each odd count leaves one spare, but only one spare may sit in the middle",
+      "inputExample": "\"abcabcd\"",
+      "description": "Three letters have odd counts, yet only one centre character is allowed.",
+      "testCriteria": "The centre must be added once, not once per odd letter.",
+      "patterns": [
+        "count-pairs",
+        "centre-once"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: length 1 is allowed, and the lone letter is odd",
+      "inputExample": "\"z\"",
+      "description": "The smallest legal string has one letter, which can only be a centre.",
+      "testCriteria": "The result must be the centre-only length.",
+      "patterns": [
+        "minimum-length"
+      ]
+    }
+  ]
+}

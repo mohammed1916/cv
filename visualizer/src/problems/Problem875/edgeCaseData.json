@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem875",
+  "number": "875",
+  "approaches": [
+    { "id": "main", "name": "Binary search on the eating speed", "isMain": true }
+  ],
+  "tags": ["Single pile", "Speed bounds", "Ceiling"],
+  "cases": [
+    {
+      "id": "req-single-pile",
+      "title": "One pile spread over the hours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pile",
+      "derivationTrace": "Requirement: with one pile, the speed is the pile divided by the hours, rounded up",
+      "inputExample": "{\"piles\":[9],\"h\":3}",
+      "description": "A single pile has to be split across exactly the available hours.",
+      "testCriteria": "The solver must return the smallest speed for which the one pile finishes within h hours.",
+      "patterns": ["binary-search-answer"]
+    },
+    {
+      "id": "req-tight-hours",
+      "title": "Hours equal the number of piles",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Speed bounds",
+      "derivationTrace": "Requirement: if h equals the number of piles, each pile must finish in one hour, so speed must be the largest pile",
+      "inputExample": "{\"piles\":[2,9,4],\"h\":3}",
+      "description": "There is no slack, so the speed is forced to the largest pile.",
+      "testCriteria": "The answer must equal the largest pile, since any smaller speed needs more than one hour for that pile.",
+      "patterns": ["binary-search-answer", "bounds-maximum"]
+    },
+    {
+      "id": "req-plenty-hours",
+      "title": "Ample hours allow the slowest speed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Speed bounds",
+      "derivationTrace": "Requirement: the speed must be at least one, so the lower bound is tested too",
+      "inputExample": "{\"piles\":[1,1,2],\"h\":10}",
+      "description": "Every pile finishes easily even at the lowest allowed speed.",
+      "testCriteria": "The answer must be the lowest legal speed, one.",
+      "patterns": ["binary-search-answer", "bounds-minimum"]
+    },
+    {
+      "id": "str-ceiling",
+      "title": "Partial hours count as full hours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ceiling",
+      "derivationTrace": "Strategy: the feasibility check sums ceil(pile / mid), so a partly used hour still costs a full hour",
+      "inputExample": "{\"piles\":[5,5,5],\"h\":6}",
+      "description": "Speeds just below the answer leave a partial hour on every pile, which pushes the total over the limit.",
+      "testCriteria": "The feasibility test must round each pile up, so the search must not accept a speed that only works with fractional hours.",
+      "patterns": ["binary-search-answer", "ceiling-division"]
+    }
+  ]
+}

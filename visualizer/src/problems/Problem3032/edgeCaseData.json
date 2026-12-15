@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3032",
+  "number": "3032",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit walk with distinct-digit permutation counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Bound",
+    "Single Value Range",
+    "Repeated Digit Prefix",
+    "Length Crossing",
+    "Full Length Bound"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-bounds",
+      "title": "Both bounds are zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Bound",
+      "derivationTrace": "Requirement: the range starts at zero, so a minus one bound is the empty case",
+      "inputExample": "{\"a\":0,\"b\":0}",
+      "description": "The only number in the range is zero, which has distinct digits.",
+      "testCriteria": "The solver must count the single number zero.",
+      "patterns": [
+        "digit-walk",
+        "boundary-zero"
+      ]
+    },
+    {
+      "id": "str-single",
+      "title": "A range with equal bounds",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Value Range",
+      "derivationTrace": "Strategy: f(b) minus f(a minus 1) must cancel to the count for one number",
+      "inputExample": "{\"a\":12,\"b\":12}",
+      "description": "The subtraction isolates one value.",
+      "testCriteria": "The solver must test whether the one number has distinct digits.",
+      "patterns": [
+        "digit-walk",
+        "inclusion-subtraction"
+      ]
+    },
+    {
+      "id": "str-repeat-prefix",
+      "title": "A repeated digit stops the walk early",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Digit Prefix",
+      "derivationTrace": "Strategy: when a prefix digit repeats, the walk returns without counting larger blocks",
+      "inputExample": "{\"a\":1,\"b\":1100}",
+      "description": "The second digit repeats the first, so the walk stops at that point.",
+      "testCriteria": "The solver must not count any number that shares the repeated prefix.",
+      "patterns": [
+        "digit-walk",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-length-cross",
+      "title": "Bounds with different digit lengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Crossing",
+      "derivationTrace": "Requirement: a minus one can have fewer digits than b",
+      "inputExample": "{\"a\":100,\"b\":101}",
+      "description": "The lower bound minus one has two digits while the upper bound has three.",
+      "testCriteria": "The solver must count shorter numbers correctly when f(a minus 1) is computed.",
+      "patterns": [
+        "digit-walk",
+        "length-blocks"
+      ]
+    },
+    {
+      "id": "str-full-length",
+      "title": "Bounds spanning many digit lengths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Length Bound",
+      "derivationTrace": "Strategy: whole blocks for every shorter length are added before the digit walk",
+      "inputExample": "{\"a\":10000,\"b\":99999}",
+      "description": "The range covers all five-digit numbers and several shorter lengths.",
+      "testCriteria": "The solver must add the shorter-length blocks and then walk the top bound.",
+      "patterns": [
+        "digit-walk",
+        "length-blocks",
+        "permutation-count"
+      ]
+    }
+  ]
+}

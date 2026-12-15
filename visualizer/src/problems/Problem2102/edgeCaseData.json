@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2102",
+  "number": "2102",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted insertion with a read pointer",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Queries",
+    "Insertion"
+  ],
+  "cases": [
+    {
+      "id": "req-tie-break",
+      "title": "Equal scores are ordered by name",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal scores must rank by the smaller name, so the tie-break decides the order",
+      "inputExample": "[[\"add\", \"bo\", 5], [\"add\", \"al\", 5], [\"get\"], [\"get\"]]",
+      "description": "Two locations share a score, so the answer depends only on the name comparison.",
+      "testCriteria": "The first get must return the alphabetically smaller name; the second get returns the other one.",
+      "patterns": [
+        "tie-break-order",
+        "sorted-insertion"
+      ]
+    },
+    {
+      "id": "req-queries-catch-up",
+      "title": "Queries trail the additions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Queries",
+      "derivationTrace": "Requirement: the i-th get is only legal after at least i locations exist",
+      "inputExample": "[[\"add\", \"ax\", 9], [\"get\"], [\"add\", \"by\", 9], [\"get\"], [\"get\"]]",
+      "description": "Each get follows a fresh add, so the read pointer must keep pace with the growing list.",
+      "testCriteria": "Each get returns the next-ranked location from the list as it stands at that moment.",
+      "patterns": [
+        "read-pointer",
+        "online-queries"
+      ]
+    },
+    {
+      "id": "strat-insert-middle",
+      "title": "A new location lands between existing ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Insertion",
+      "derivationTrace": "Strategy: binary search places each add at its sorted slot, so later adds can land in the middle",
+      "inputExample": "[[\"add\", \"cy\", 7], [\"add\", \"al\", 12], [\"add\", \"bo\", 7], [\"get\"], [\"get\"], [\"get\"]]",
+      "description": "A mid-range score is inserted between a higher and a lower score, shifting entries already stored.",
+      "testCriteria": "Every get must read the list in full rank order, including the entry that was inserted in the middle.",
+      "patterns": [
+        "binary-search-insert",
+        "sorted-insertion"
+      ]
+    }
+  ]
+}

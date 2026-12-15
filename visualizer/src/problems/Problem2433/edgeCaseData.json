@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2433",
+  "number": "2433",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "XOR each value with its predecessor",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Zero Value",
+    "Large Value"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One prefix value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: with a single prefix value the original array has that value alone",
+      "inputExample": "{\"pref\":[7]}",
+      "description": "No neighbour exists, so the first original value equals the only prefix value.",
+      "testCriteria": "The answer must be the same single value and no xor step should run.",
+      "patterns": [
+        "xor-undo",
+        "prefix-difference"
+      ]
+    },
+    {
+      "id": "main-zero",
+      "title": "Zero prefix values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Value",
+      "derivationTrace": "Strategy: xor with zero leaves the value unchanged, so repeated zeros keep the original repeated",
+      "inputExample": "{\"pref\":[0,0,6]}",
+      "description": "Zero prefix entries show that equal neighbours cancel, so the restored value stays zero.",
+      "testCriteria": "The trace must show zeros restored from equal neighbours and a final value from the last nonzero prefix.",
+      "patterns": [
+        "xor-undo",
+        "prefix-difference"
+      ]
+    },
+    {
+      "id": "main-large",
+      "title": "Values across all four bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Value",
+      "derivationTrace": "Strategy: each restored value is the xor of two values that can share every bit position",
+      "inputExample": "{\"pref\":[15,0,15,8]}",
+      "description": "Values up to fifteen mean every bit position can cancel, so the neighbour xor must be done bit by bit.",
+      "testCriteria": "The answer must show each neighbour xor and the last value formed from the fourth prefix.",
+      "patterns": [
+        "xor-undo",
+        "prefix-difference"
+      ]
+    }
+  ]
+}

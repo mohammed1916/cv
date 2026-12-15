@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2304",
+  "number": "2304",
+  "approaches": [
+    { "id": "main", "name": "Row-by-row minimum over arrivals", "isMain": true }
+  ],
+  "tags": ["Single cell", "Single row", "Tied costs", "Column choice"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one-cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the grid can be a single cell, so the path is just the start cell",
+      "inputExample": "{\"grid\":[[0]],\"move_cost\":[[7]]}",
+      "description": "The path never moves, so the cost depends only on the start cell.",
+      "testCriteria": "The trace shows no move-cost lookup, since the path never leaves the start cell.",
+      "patterns": ["grid-dp", "boundary-size"]
+    },
+    {
+      "id": "req-single-row",
+      "title": "A single row has no choice of column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: a one-row grid forces every move to stay in the same row, so the path is fixed",
+      "inputExample": "{\"grid\":[[2,0,1]],\"move_cost\":[[1,2,3],[4,5,6],[7,8,9]]}",
+      "description": "Only one row exists, so the path must pass through every cell in turn and the move costs never apply.",
+      "testCriteria": "The trace shows no alternative arrivals being compared, and the cost is the sum of the cells.",
+      "patterns": ["grid-dp", "single-path"]
+    },
+    {
+      "id": "strat-tied",
+      "title": "Two arrivals with the same total cost",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tied costs",
+      "derivationTrace": "Strategy: the cheapest arrival for each cell is a minimum over the row above, so ties must not change the stored value",
+      "inputExample": "{\"grid\":[[0,1],[2,3]],\"move_cost\":[[1,1],[1,1],[1,1],[1,1]]}",
+      "description": "Every route has the same cost, so the minimum is the same whichever arrival is chosen.",
+      "testCriteria": "The trace shows the tied minimum stored once per cell and the final cost matches the common route cost.",
+      "patterns": ["grid-dp", "min-over-arrivals"]
+    },
+    {
+      "id": "strat-move-cost",
+      "title": "A cheap cell reached through an expensive move",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Column choice",
+      "derivationTrace": "Strategy: each move adds the cost keyed by the value above, so a cheap cell can still lose to a costly transition",
+      "inputExample": "{\"grid\":[[0,3],[1,2]],\"move_cost\":[[0,50],[50,0],[0,0],[0,0]]}",
+      "description": "Moving from the top-left value to the bottom row is expensive, so the path should prefer the other column when it is cheaper overall.",
+      "testCriteria": "The trace shows the move-cost lookup for each candidate transition and the chosen arrival per cell.",
+      "patterns": ["grid-dp", "transition-cost"]
+    }
+  ]
+}

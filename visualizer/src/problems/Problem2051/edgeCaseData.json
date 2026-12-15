@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2051",
+  "number": "2051",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count visits and purchases per member, then classify",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Left Join",
+    "Grouping",
+    "Thresholds",
+    "Conditional"
+  ],
+  "cases": [
+    {
+      "id": "req-no-visits",
+      "title": "A member with no visits still gets a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Left Join",
+      "derivationTrace": "Requirement: every member appears in the output, even with no matching visit rows",
+      "inputExample": "{\"Members\":[{\"member_id\":5,\"name\":\"Eve\"},{\"member_id\":6,\"name\":\"Fay\"}],\"Visits\":[{\"visit_id\":10,\"member_id\":6}],\"Purchases\":[]}",
+      "description": "Member 5 has no visit rows at all. An inner join from visits would drop that member, so the member table must drive the output.",
+      "testCriteria": "Member 5 appears exactly once with the inactive label. Member 6 appears with a non-inactive label because it has a visit.",
+      "patterns": [
+        "left-join-keep-unmatched",
+        "conditional-category"
+      ]
+    },
+    {
+      "id": "strat-unmatched-visit",
+      "title": "An unpaid visit adds to visits only",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Grouping",
+      "derivationTrace": "Strategy: the left join keeps unpaid visits, so the visit count and purchase count must be counted separately",
+      "inputExample": "{\"Members\":[{\"member_id\":1,\"name\":\"Ana\"}],\"Visits\":[{\"visit_id\":1,\"member_id\":1},{\"visit_id\":2,\"member_id\":1}],\"Purchases\":[{\"visit_id\":1,\"charged_amount\":20}]}",
+      "description": "Member 1 made two visits but only one was paid. Counting visits must include the unpaid one, while counting purchases must skip it.",
+      "testCriteria": "The member row must reflect two visits and one purchase, so the purchase rate uses both counts rather than one count for both.",
+      "patterns": [
+        "left-join-keep-unmatched",
+        "group-count"
+      ]
+    },
+    {
+      "id": "strat-threshold-edge",
+      "title": "Exactly half the visits is premium",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Thresholds",
+      "derivationTrace": "Strategy: the rate is computed as 100 times purchases over visits, and the premium rule is at or above the threshold",
+      "inputExample": "{\"Members\":[{\"member_id\":1,\"name\":\"Ana\"},{\"member_id\":2,\"name\":\"Ben\"}],\"Visits\":[{\"visit_id\":1,\"member_id\":1},{\"visit_id\":2,\"member_id\":1},{\"visit_id\":3,\"member_id\":2},{\"visit_id\":4,\"member_id\":2},{\"visit_id\":5,\"member_id\":2},{\"visit_id\":6,\"member_id\":2}],\"Purchases\":[{\"visit_id\":2,\"charged_amount\":15},{\"visit_id\":3,\"charged_amount\":9}]}",
+      "description": "Member 1 sits exactly on the premium boundary with one purchase out of two visits. Member 2 has a lower rate and should not be promoted by rounding.",
+      "testCriteria": "Member 1 lands in the premium group because the comparison is inclusive. Member 2 stays out of the premium group.",
+      "patterns": [
+        "threshold-boundary",
+        "conditional-category"
+      ]
+    },
+    {
+      "id": "req-visits-no-purchase",
+      "title": "Visits without any purchase are casual, not inactive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Conditional",
+      "derivationTrace": "Requirement: inactive means no visits; visits with zero purchases form a separate category",
+      "inputExample": "{\"Members\":[{\"member_id\":3,\"name\":\"Cy\"}],\"Visits\":[{\"visit_id\":7,\"member_id\":3}],\"Purchases\":[]}",
+      "description": "Member 3 visited but never paid. Testing this separately from a member with no visits checks that the two empty cases are not merged.",
+      "testCriteria": "Member 3 gets the casual label, not the inactive label, because it has at least one visit.",
+      "patterns": [
+        "conditional-category"
+      ]
+    }
+  ]
+}

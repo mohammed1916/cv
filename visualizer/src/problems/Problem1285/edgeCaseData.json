@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1285",
+  "number": "1285",
+  "approaches": [
+    { "id": "main", "name": "Sort and subtract position", "isMain": true }
+  ],
+  "tags": ["Single id", "Gaps", "Gap and island key"],
+  "cases": [
+    {
+      "id": "req-single-id",
+      "title": "A lone id is its own run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single id",
+      "derivationTrace": "Requirement: a run can contain one id, so its start and end are the same value",
+      "inputExample": "{\"logs\":[42]}",
+      "description": "There is only one id, so the run starts and ends at it.",
+      "testCriteria": "The result is one row with start 42 and end 42.",
+      "patterns": ["gap-island", "consecutive-run"]
+    },
+    {
+      "id": "req-gaps",
+      "title": "Breaks between ids split the runs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gaps",
+      "derivationTrace": "Requirement: a run ends where the next id is not exactly one larger",
+      "inputExample": "{\"logs\":[1,2,3,7,8,11]}",
+      "description": "The ids form three unbroken runs separated by the missing values four to six and nine to ten.",
+      "testCriteria": "The result is three rows: 1 to 3, 7 to 8, and 11 to 11.",
+      "patterns": ["gap-island", "consecutive-run"]
+    },
+    {
+      "id": "strat-unsorted-input",
+      "title": "Input order does not change the runs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap and island key",
+      "derivationTrace": "Strategy: sorting first, then subtracting each id's position, gives equal keys for each unbroken run",
+      "inputExample": "{\"logs\":[9,4,5,6,20]}",
+      "description": "After sorting, the ids four, five and six share one key, while nine and twenty each form their own run.",
+      "testCriteria": "The result is rows 4 to 6, 9 to 9 and 20 to 20, in that order.",
+      "patterns": ["gap-island", "sort-then-group"]
+    }
+  ]
+}

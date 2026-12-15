@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem336",
+  "number": "336",
+  "approaches": [
+    { "id": "main", "name": "Split and reverse lookup", "isMain": true }
+  ],
+  "tags": ["Empty word", "No pairs", "Split point", "Palindrome word"],
+  "cases": [
+    {
+      "id": "req-empty-word",
+      "title": "An empty word pairs with every palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty word",
+      "derivationTrace": "Requirement: the empty string is a palindrome, so it pairs with any palindromic word in either order",
+      "inputExample": "[\"\",\"a\"]",
+      "description": "The empty word and the single letter can be joined in both orders to make a palindrome.",
+      "testCriteria": "The solver returns both index pairs in the order that makes a palindrome.",
+      "patterns": ["split-reverse-lookup", "empty-string"]
+    },
+    {
+      "id": "req-no-pairs",
+      "title": "Unrelated words produce no pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No pairs",
+      "derivationTrace": "Requirement: a pair is valid only when the reversed part of one word is another word",
+      "inputExample": "[\"abc\",\"xyz\"]",
+      "description": "Neither word's reversed prefix or suffix matches the other word, so the answer is empty.",
+      "testCriteria": "The solver returns an empty list.",
+      "patterns": ["split-reverse-lookup", "hash-lookup"]
+    },
+    {
+      "id": "strat-split-point",
+      "title": "A palindromic prefix pairs with a reversed suffix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split point",
+      "derivationTrace": "Strategy: each split of a word is checked, and the side that is a palindrome decides which lookup applies",
+      "inputExample": "[\"ab\",\"ba\",\"aba\"]",
+      "description": "Splitting at different points finds different partner words, so each split must be tested.",
+      "testCriteria": "The solver returns every valid pair once, and the trace shows both sides of each split.",
+      "patterns": ["split-reverse-lookup", "palindrome-check"]
+    },
+    {
+      "id": "strat-palindrome-word",
+      "title": "A word that is already a palindrome pairs with its own reversal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Palindrome word",
+      "derivationTrace": "Strategy: a palindromic word and a reversed copy of it can form a pair in both orders",
+      "inputExample": "[\"ab\",\"a\"]",
+      "description": "The single letter is a palindrome, and the two-letter word reversed can complete it.",
+      "testCriteria": "The solver returns the pair that forms a palindrome, and it does not pair a word with itself.",
+      "patterns": ["split-reverse-lookup", "palindrome-check"]
+    }
+  ]
+}

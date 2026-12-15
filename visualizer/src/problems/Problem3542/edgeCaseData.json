@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3542",
+  "number": "3542",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Repeats",
+    "Pops",
+    "Gaps"
+  ],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "All zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: values may be zero, which need no operation",
+      "inputExample": "{\"nums\":[0,0,0]}",
+      "description": "Zeros are skipped entirely.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "zero-skip"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Equal values in a row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Equal values need one operation together",
+      "inputExample": "{\"nums\":[2,2,2,2]}",
+      "description": "The stack keeps one entry for the repeated value.",
+      "testCriteria": "The answer counts the run once.",
+      "patterns": [
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "strat-pop",
+      "title": "Stack pops on a smaller value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pops",
+      "derivationTrace": "A smaller value removes larger stacked values",
+      "inputExample": "{\"nums\":[3,1,3,2]}",
+      "description": "Each smaller value removes stacked values larger than it.",
+      "testCriteria": "The stack pops before pushing each new value.",
+      "patterns": [
+        "monotonic-stack",
+        "pop-larger"
+      ]
+    },
+    {
+      "id": "strat-gap-zero",
+      "title": "Zeros between values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gaps",
+      "derivationTrace": "A zero resets nothing but is skipped, so values on either side still interact",
+      "inputExample": "{\"nums\":[1,0,2,0,1]}",
+      "description": "Zeros do not clear the stack.",
+      "testCriteria": "The answer treats the zeros as no-ops.",
+      "patterns": [
+        "zero-skip",
+        "monotonic-stack"
+      ]
+    }
+  ]
+}

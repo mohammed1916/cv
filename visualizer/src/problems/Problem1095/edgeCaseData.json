@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1095",
+  "number": "1095",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search peak, then both sides",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Peak",
+    "Missing",
+    "Two slopes"
+  ],
+  "cases": [
+    {
+      "id": "req-target-is-peak",
+      "title": "The target is the peak value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Peak",
+      "derivationTrace": "Requirement: the peak can be the answer, so the peak search must return it",
+      "inputExample": "{\"mountain\":[1,3,6,9,7,4],\"target\":9}",
+      "description": "The target sits exactly at the top of the mountain.",
+      "testCriteria": "Solver returns index 3.",
+      "patterns": [
+        "binary-search-peak",
+        "peak-check"
+      ]
+    },
+    {
+      "id": "req-target-missing",
+      "title": "The target is not in the array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing",
+      "derivationTrace": "Requirement: a missing value must return -1 after both slopes are checked",
+      "inputExample": "{\"mountain\":[2,5,8,6,3],\"target\":7}",
+      "description": "Neither slope contains 7, so the search must report absence.",
+      "testCriteria": "Solver returns -1.",
+      "patterns": [
+        "binary-search-peak",
+        "not-found"
+      ]
+    },
+    {
+      "id": "str-two-slopes",
+      "title": "The same value appears on both slopes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two slopes",
+      "derivationTrace": "Strategy: search both slopes and keep the smaller index, which is the left-hand match",
+      "inputExample": "{\"mountain\":[1,4,6,4,1],\"target\":4}",
+      "description": "The value 4 appears on the rising and falling side.",
+      "testCriteria": "Solver returns index 1, the smaller of the two matches.",
+      "patterns": [
+        "binary-search-peak",
+        "smallest-index"
+      ]
+    }
+  ]
+}

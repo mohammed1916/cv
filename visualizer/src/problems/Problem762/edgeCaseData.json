@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem762",
+  "number": "762",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Popcount then primality test",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Prime",
+    "Non-prime",
+    "Range"
+  ],
+  "cases": [
+    {
+      "id": "req-single-one-bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Non-prime",
+      "derivationTrace": "Requirement: a number with one set bit has a count of 1, which is not prime",
+      "inputExample": "[1,1]",
+      "description": "The only number is a power of two with one set bit.",
+      "testCriteria": "The result is 0.",
+      "patterns": [
+        "bit-manipulation",
+        "popcount"
+      ]
+    },
+    {
+      "id": "req-prime-count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prime",
+      "derivationTrace": "Requirement: a count of two is prime",
+      "inputExample": "[3,3]",
+      "description": "The number 3 has two set bits, which is prime.",
+      "testCriteria": "The result is 1.",
+      "patterns": [
+        "bit-manipulation",
+        "popcount"
+      ]
+    },
+    {
+      "id": "str-main-range-mix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range",
+      "derivationTrace": "Strategy: the range is scanned and each popcount is tested against the prime set",
+      "inputExample": "[16,21]",
+      "description": "The range includes numbers with one, two and three set bits.",
+      "testCriteria": "The result counts only those whose popcount is 2, 3 or 5.",
+      "patterns": [
+        "bit-manipulation",
+        "popcount"
+      ]
+    },
+    {
+      "id": "str-main-prime-three",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prime",
+      "derivationTrace": "Strategy: a count of three is prime, so 21 with binary 10101 counts",
+      "inputExample": "[21,21]",
+      "description": "21 has three set bits, a prime count.",
+      "testCriteria": "The result is 1.",
+      "patterns": [
+        "bit-manipulation"
+      ]
+    }
+  ]
+}

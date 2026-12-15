@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem613",
+  "number": "613",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort then compare neighbours",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorting",
+    "Adjacency",
+    "Single Row",
+    "Negative values"
+  ],
+  "cases": [
+    {
+      "id": "req-two-points",
+      "title": "Only two positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: at least two distinct positions, so exactly one gap exists",
+      "inputExample": "{\"point\":[{\"x\":4},{\"x\":-2}]}",
+      "description": "The smallest table: two rows, with the larger value listed first.",
+      "testCriteria": "One result equals the absolute difference of the two coordinates; no sign error when the larger value comes first.",
+      "patterns": [
+        "single-pair",
+        "absolute-difference"
+      ]
+    },
+    {
+      "id": "strat-unsorted-neighbours",
+      "title": "Closest pair is not at the ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacency",
+      "derivationTrace": "Sorting places the closest candidates next to each other",
+      "inputExample": "{\"point\":[{\"x\":-7},{\"x\":12},{\"x\":0},{\"x\":3},{\"x\":9}]}",
+      "description": "Five distinct coordinates in scrambled order. The closest pair is not the first two rows, so ordering must happen before comparing.",
+      "testCriteria": "The reported gap is the smallest difference between two values that become adjacent after ordering; a far-apart pair in input order must not be reported.",
+      "patterns": [
+        "sort-then-adjacent",
+        "neighbour-gap"
+      ]
+    },
+    {
+      "id": "req-negative-cluster",
+      "title": "All coordinates negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: coordinates may be negative, so distance must use magnitude",
+      "inputExample": "{\"point\":[{\"x\":-30},{\"x\":-1},{\"x\":-4}]}",
+      "description": "Every coordinate is below zero, checking that ordering and distance still work.",
+      "testCriteria": "The smallest gap between two of the three negative coordinates is returned as a positive distance.",
+      "patterns": [
+        "negative-coordinates"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem905",
+  "number": "905",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-lane partition of evens and odds",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All odd",
+    "All even",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-all-odd",
+      "title": "All odd values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All odd",
+      "derivationTrace": "Requirement: with no evens the output equals the input multiset",
+      "inputExample": "[3,1,5]",
+      "description": "The even lane stays empty and every element belongs to the odd lane.",
+      "testCriteria": "The visual must show no swap and the same values in order.",
+      "patterns": [
+        "two-lane-partition"
+      ]
+    },
+    {
+      "id": "req-all-even",
+      "title": "All even values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All even",
+      "derivationTrace": "Requirement: with no odds the even lane must absorb everything",
+      "inputExample": "[8,2,4]",
+      "description": "Every element is already in the correct lane.",
+      "testCriteria": "The visual must show no reordering needed.",
+      "patterns": [
+        "two-lane-partition"
+      ]
+    },
+    {
+      "id": "str-mixed-swap",
+      "title": "Mixed values cross lanes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: an odd value at the left and an even at the right swap across lanes",
+      "inputExample": "[3,1,4,2]",
+      "description": "Two pointers meet an odd and an even that are on the wrong sides.",
+      "testCriteria": "The visual must swap those two and keep every value.",
+      "patterns": [
+        "two-pointers",
+        "partition-swap"
+      ]
+    },
+    {
+      "id": "req-singleton",
+      "title": "Singleton",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed",
+      "derivationTrace": "Requirement: one value is trivially partitioned",
+      "inputExample": "[6]",
+      "description": "Nothing needs moving.",
+      "testCriteria": "The visual must show the one value in place.",
+      "patterns": [
+        "two-pointers"
+      ]
+    }
+  ]
+}

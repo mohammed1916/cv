@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3183",
+  "number": "3183",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count combinations for 1, 2, 6 and at most two 4-coins",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Coins",
+    "Zero",
+    "Modulus",
+    "Limit"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Amount zero has one way",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the amount can be 0, and the empty combination makes it",
+      "inputExample": "0",
+      "description": "The empty set of coins is the only way to make zero.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "dp-counting",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-limit-fours",
+      "title": "Limit on the 4-coins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limit",
+      "derivationTrace": "Strategy: count ways for 0, 1 or 2 four-coins separately, then add",
+      "inputExample": "4",
+      "description": "Amount 4 can use one 4-coin or two 1-, 2- or 6-coin combinations with no 4-coin, so the limit matters.",
+      "testCriteria": "The solver must show the counts for 0, 1 and 2 four-coins.",
+      "patterns": [
+        "dp-counting",
+        "bounded-count"
+      ]
+    },
+    {
+      "id": "strat-six-coin",
+      "title": "A large amount with the 6-coin",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Coins",
+      "derivationTrace": "Strategy: the 6-coin can be used many times, so the unbounded count must include it",
+      "inputExample": "12",
+      "description": "Several combinations include the 6-coin, which tests the unbounded update for that coin.",
+      "testCriteria": "The solver must show the 6-coin combinations included in the count.",
+      "patterns": [
+        "dp-counting",
+        "unbounded-knapsack"
+      ]
+    },
+    {
+      "id": "req-max-amount",
+      "title": "Largest supported amount needs the modulus",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulus",
+      "derivationTrace": "Requirement: the amount can reach 200, where the count is large enough to need the modulus",
+      "inputExample": "200",
+      "description": "At the top of the supported range the count is large, so the answer is reduced modulo 1000000007.",
+      "testCriteria": "The answer must be reduced modulo 1000000007.",
+      "patterns": [
+        "dp-counting",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

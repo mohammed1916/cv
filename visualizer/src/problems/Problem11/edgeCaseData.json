@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem11",
+  "number": "11",
+  "approaches": [
+    { "id": "main", "name": "Two pointers from both ends", "isMain": true }
+  ],
+  "tags": ["Minimum size", "Short wall", "Equal heights", "Zero height"],
+  "cases": [
+    {
+      "id": "req-minimum-size",
+      "title": "Two lines is the smallest container",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum size",
+      "derivationTrace": "Requirement: the array holds at least two heights",
+      "inputExample": "[3,9]",
+      "description": "With only two walls there is exactly one pair to measure.",
+      "testCriteria": "The trace reads one area, then ends because the pointers have met.",
+      "patterns": ["two-pointers"]
+    },
+    {
+      "id": "req-zero-height",
+      "title": "A zero-height wall limits the container",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero height",
+      "derivationTrace": "Requirement: heights may be 0, so a wall can contribute no water",
+      "inputExample": "[0,5,0,4]",
+      "description": "A zero wall caps the area at zero for any pair that uses it.",
+      "testCriteria": "Pairs with a zero wall show zero area, and the pointer on the zero side still moves.",
+      "patterns": ["two-pointers", "shorter-wall-rule"]
+    },
+    {
+      "id": "strategy-short-wall",
+      "title": "The shorter wall decides which pointer moves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Short wall",
+      "derivationTrace": "Strategy: only a taller wall can raise the limit, so the shorter side moves inward",
+      "inputExample": "[2,3,10,5,7,4,8,9]",
+      "description": "The tall walls in the middle cannot be reached until the short outer walls are passed.",
+      "testCriteria": "Each move advances the pointer whose height is lower, and never the taller one.",
+      "patterns": ["two-pointers", "shorter-wall-rule"]
+    },
+    {
+      "id": "strategy-equal-heights",
+      "title": "Equal walls still move one pointer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal heights",
+      "derivationTrace": "Strategy: when both walls match, either pointer may move without losing a better pair",
+      "inputExample": "[4,4,4,4]",
+      "description": "Tied heights are a real case where the loop must still make progress.",
+      "testCriteria": "The trace moves one pointer on a tie and continues until the pointers meet.",
+      "patterns": ["two-pointers", "tie-progress"]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3884",
+  "number": "3884",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mirror index scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single character",
+    "No match",
+    "Middle character",
+    "Symmetric string",
+    "Repeated letter"
+  ],
+  "cases": [
+    {
+      "id": "single-character",
+      "title": "One character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single character",
+      "derivationTrace": "Requirement: a single character is its own mirror",
+      "inputExample": "{\"s\":\"a\"}",
+      "description": "The only index mirrors itself.",
+      "testCriteria": "The answer must be index zero.",
+      "patterns": [
+        "mirror-scan",
+        "empty-case"
+      ]
+    },
+    {
+      "id": "no-match",
+      "title": "No matching mirror pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: the answer can be -1 when no index matches its mirror",
+      "inputExample": "{\"s\":\"ab\"}",
+      "description": "Neither position matches its mirror.",
+      "testCriteria": "The result must be the no-match marker.",
+      "patterns": [
+        "mirror-scan",
+        "missing-case"
+      ]
+    },
+    {
+      "id": "middle-character",
+      "title": "Only the middle matches itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle character",
+      "derivationTrace": "Strategy: an odd-length middle always matches its own mirror",
+      "inputExample": "{\"s\":\"xyzzy\"}",
+      "description": "The first matching pair occurs at the centre.",
+      "testCriteria": "The scan must stop at the middle index.",
+      "patterns": [
+        "mirror-scan",
+        "odd-length-center"
+      ]
+    },
+    {
+      "id": "symmetric-string",
+      "title": "Palindrome",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Symmetric string",
+      "derivationTrace": "Strategy: when the string is a palindrome, the first index already matches",
+      "inputExample": "{\"s\":\"abcxba\"}",
+      "description": "The first and last characters match straight away.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "mirror-scan",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "repeated-letter",
+      "title": "Repeated letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated letter",
+      "derivationTrace": "Requirement: every mirror pair matches, so the first index wins",
+      "inputExample": "{\"s\":\"aaaa\"}",
+      "description": "All characters are equal.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "mirror-scan",
+        "early-exit"
+      ]
+    }
+  ]
+}

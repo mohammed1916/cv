@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2853",
+  "number": "2853",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Top pay per department then pair",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tied top pay",
+    "Order flip",
+    "Other department",
+    "Equal top pay"
+  ],
+  "cases": [
+    {
+      "id": "req-tied-top",
+      "title": "Two employees share the top pay",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tied top pay",
+      "derivationTrace": "Requirement: the top salary must be taken once per department even when it repeats",
+      "inputExample": "{\"Salaries\":[{\"employee_id\":1,\"employee_name\":\"Ana\",\"salary\":500,\"department\":\"Marketing\"},{\"employee_id\":2,\"employee_name\":\"Bo\",\"salary\":500,\"department\":\"Marketing\"},{\"employee_id\":3,\"employee_name\":\"Cy\",\"salary\":700,\"department\":\"Engineering\"}]}",
+      "description": "The top salary repeats in one department. The result is the gap between the two maxima, not a count of rows.",
+      "testCriteria": "Checks that a repeated maximum does not change the gap.",
+      "patterns": [
+        "group-max"
+      ]
+    },
+    {
+      "id": "str-order-flip",
+      "title": "Marketing top pay is the lower one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order flip",
+      "derivationTrace": "Strategy: an absolute difference must not depend on which department holds the higher maximum",
+      "inputExample": "{\"Salaries\":[{\"employee_id\":4,\"employee_name\":\"Di\",\"salary\":300,\"department\":\"Marketing\"},{\"employee_id\":5,\"employee_name\":\"Ed\",\"salary\":450,\"department\":\"Engineering\"}]}",
+      "description": "The pair is reversed compared with the first case. The gap must stay positive.",
+      "testCriteria": "Checks the absolute value in the difference.",
+      "patterns": [
+        "group-max",
+        "absolute-difference"
+      ]
+    },
+    {
+      "id": "req-other-dept",
+      "title": "Other departments are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Other department",
+      "derivationTrace": "Requirement: only Marketing and Engineering participate, so a larger salary elsewhere must not leak in",
+      "inputExample": "{\"Salaries\":[{\"employee_id\":6,\"employee_name\":\"Fa\",\"salary\":900,\"department\":\"Marketing\"},{\"employee_id\":7,\"employee_name\":\"Gu\",\"salary\":200,\"department\":\"Engineering\"},{\"employee_id\":8,\"employee_name\":\"Hi\",\"salary\":9999,\"department\":\"Sales\"}]}",
+      "description": "A third department holds the largest salary. The filter must drop it before the maxima are taken.",
+      "testCriteria": "Checks that the Sales row does not change the answer.",
+      "patterns": [
+        "filter-before-aggregate"
+      ]
+    },
+    {
+      "id": "str-equal-top",
+      "title": "Equal top pay in both departments",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal top pay",
+      "derivationTrace": "Strategy: when both maxima match the difference is zero, which tests the join on equal values",
+      "inputExample": "{\"Salaries\":[{\"employee_id\":9,\"employee_name\":\"Ika\",\"salary\":0,\"department\":\"Marketing\"},{\"employee_id\":10,\"employee_name\":\"Jo\",\"salary\":0,\"department\":\"Engineering\"}]}",
+      "description": "Both departments top out at zero. The join should still produce one row with a zero gap.",
+      "testCriteria": "Checks that a zero difference is returned as a row, not dropped.",
+      "patterns": [
+        "group-max",
+        "absolute-difference"
+      ]
+    }
+  ]
+}

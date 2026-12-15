@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2483",
+  "number": "2483",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix penalty sweep",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "No Y",
+    "No N",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One customer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the string can have one character",
+      "inputExample": "{\"customers\":\"Y\"}",
+      "description": "A single customer tests both candidate hours, so the sweep must handle the smallest input.",
+      "testCriteria": "The sweep compares closing before and after that one customer.",
+      "patterns": [
+        "prefix-sweep"
+      ]
+    },
+    {
+      "id": "req-noy",
+      "title": "No customer comes at a penalty hour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Y",
+      "derivationTrace": "Requirement: every customer may be N",
+      "inputExample": "{\"customers\":\"NNNN\"}",
+      "description": "When no Y appears, closing at hour zero has no penalty, so the earliest best hour is zero.",
+      "testCriteria": "The earliest hour is chosen when the penalty is zero.",
+      "patterns": [
+        "prefix-sweep",
+        "earliest-tie"
+      ]
+    },
+    {
+      "id": "req-noN",
+      "title": "Every customer is Y",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No N",
+      "derivationTrace": "Requirement: every customer may be Y",
+      "inputExample": "{\"customers\":\"YYY\"}",
+      "description": "Closing late only adds penalties for the N customers, which are absent, so the best hour is the start.",
+      "testCriteria": "The sweep keeps the penalty from the first position.",
+      "patterns": [
+        "prefix-sweep"
+      ]
+    },
+    {
+      "id": "strat-tie",
+      "title": "Earliest hour among equal penalties",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: keep the earliest hour when two hours tie",
+      "inputExample": "{\"customers\":\"YNYN\"}",
+      "description": "Two closing hours share the lowest penalty, so the tie-break decides which hour is returned.",
+      "testCriteria": "The sweep reports the earlier of the tied hours.",
+      "patterns": [
+        "earliest-tie",
+        "prefix-sweep"
+      ]
+    }
+  ]
+}

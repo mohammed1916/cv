@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3819",
+  "number": "3819",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Collect non-negative values, rotate them, write them back to their slots",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No non-negatives",
+    "Shift wraps",
+    "Zero shift",
+    "Negative slots"
+  ],
+  "cases": [
+    {
+      "id": "req-all-negative",
+      "title": "No non-negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No non-negatives",
+      "derivationTrace": "Requirement: the array is returned unchanged",
+      "inputExample": "{\"nums\":[-3,-1],\"k\":4}",
+      "description": "Every value is negative, so nothing is rotated.",
+      "testCriteria": "The output must equal the input.",
+      "patterns": [
+        "no-op"
+      ]
+    },
+    {
+      "id": "strategy-shift-wraps",
+      "title": "Shift larger than the group size",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shift wraps",
+      "derivationTrace": "Strategy: the shift is taken modulo the count of non-negative values",
+      "inputExample": "{\"nums\":[2,-1,5,-4,0],\"k\":7}",
+      "description": "The rotation amount is larger than the number of non-negative values.",
+      "testCriteria": "The solver must reduce the shift and keep every negative value in its own position.",
+      "patterns": [
+        "modulo-shift",
+        "slot-preservation"
+      ]
+    },
+    {
+      "id": "strategy-zero-shift",
+      "title": "Shift equals the group size",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero shift",
+      "derivationTrace": "Strategy: a shift that is a multiple of the group size changes nothing",
+      "inputExample": "{\"nums\":[0,-2,3],\"k\":2}",
+      "description": "The number of non-negative values divides the shift exactly.",
+      "testCriteria": "The output must match the input because the rotation is the identity.",
+      "patterns": [
+        "modulo-shift"
+      ]
+    },
+    {
+      "id": "strategy-negative-slots",
+      "title": "Negatives between non-negative values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative slots",
+      "derivationTrace": "Strategy: only the indices that hold non-negative values are rewritten",
+      "inputExample": "[-7,4,-9,6,1]",
+      "description": "Negatives split the non-negative values into separate positions.",
+      "testCriteria": "The result must place the rotated non-negatives back into their original indices, leaving the negatives fixed.",
+      "patterns": [
+        "slot-preservation"
+      ]
+    }
+  ]
+}

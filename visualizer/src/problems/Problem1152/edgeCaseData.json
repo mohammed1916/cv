@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1152",
+  "number": "1152",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort visits, then count distinct three-site subsequences per user",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Time order",
+    "Repeats",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "str-time-order",
+      "title": "Visits given out of time order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Time order",
+      "derivationTrace": "Strategy: each user's sites must be read in time order before taking subsequences, so the input order cannot matter",
+      "inputExample": "{\"visits\":[[\"amy\",9,\"x\"],[\"amy\",3,\"w\"],[\"amy\",6,\"y\"]]}",
+      "description": "One user with three visits listed in the wrong order. Sorting by time gives the only three-site pattern.",
+      "testCriteria": "The returned pattern must follow time order, not the input order.",
+      "patterns": [
+        "sort-then-scan",
+        "subsequence-triples"
+      ]
+    },
+    {
+      "id": "str-repeats",
+      "title": "Repeated pattern counted once per user",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: a set per user removes duplicate patterns before the global tally",
+      "inputExample": "{\"visits\":[[\"ana\",1,\"a\"],[\"ana\",2,\"b\"],[\"ana\",3,\"c\"],[\"ana\",4,\"a\"],[\"ana\",5,\"b\"],[\"ana\",6,\"c\"]]}",
+      "description": "The same three-site pattern appears several times in one user's history.",
+      "testCriteria": "The tally for that pattern must be one user, not the number of occurrences.",
+      "patterns": [
+        "distinct-per-user",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Tie goes to the alphabetically first pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when two patterns share the top user count, the alphabetically earlier one wins",
+      "inputExample": "{\"visits\":[[\"uma\",1,\"a\"],[\"uma\",2,\"b\"],[\"uma\",3,\"c\"],[\"uma\",4,\"d\"],[\"uri\",1,\"a\"],[\"uri\",2,\"b\"],[\"uri\",3,\"c\"],[\"uri\",4,\"d\"]]}",
+      "description": "Two users share the same four sites, so several patterns tie on user count.",
+      "testCriteria": "The winning pattern must be the alphabetically first among the tied patterns.",
+      "patterns": [
+        "tie-break",
+        "hash-count"
+      ]
+    }
+  ]
+}

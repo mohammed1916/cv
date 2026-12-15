@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2970",
+  "number": "2970",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix and suffix runs with pointers",
+      "isMain": true
+    },
+    {
+      "id": "brute-force",
+      "name": "Check every subarray",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Already Increasing",
+    "Single Element",
+    "Boundary Merge",
+    "Strict Order"
+  ],
+  "cases": [
+    {
+      "id": "req-sorted",
+      "title": "The whole array is strictly increasing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Increasing",
+      "derivationTrace": "Requirement: the increasing prefix may cover the whole array, which must not overflow the pointer logic.",
+      "inputExample": "{\"nums\":[1,2,3,4]}",
+      "description": "Every non-empty subarray can be removed and the rest stays strictly increasing, so the answer covers every subarray.",
+      "testCriteria": "The prefix pointer should reach the last index and the answer should count all subarrays.",
+      "patterns": [
+        "increasing-run",
+        "whole-array"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One element leaves an empty remainder",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: the smallest array length has to be handled by the pointer bounds.",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "Removing the only element leaves an empty array, which counts as strictly increasing.",
+      "testCriteria": "The solver must accept the empty remainder and count the single removal.",
+      "patterns": [
+        "base-case",
+        "empty-remainder"
+      ]
+    },
+    {
+      "id": "str-seam",
+      "title": "Equal values at the seam",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary Merge",
+      "derivationTrace": "Strategy: the merge compares nums[a-1] with nums[b+1] using a strict rule, so equal neighbours are the boundary case.",
+      "inputExample": "{\"nums\":[2,3,3,4]}",
+      "description": "The kept prefix ends with 3 and the suffix starts with 3. Equal values are not strictly increasing, so the merge must not join them.",
+      "testCriteria": "The merge step must skip the equal seam and count only the valid removals.",
+      "patterns": [
+        "two-pointers",
+        "prefix-suffix-merge",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "str-decreasing",
+      "title": "Strictly decreasing array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strict Order",
+      "derivationTrace": "Strategy: the prefix and suffix runs are both length one, so the scan has to cope with an almost empty prefix.",
+      "inputExample": "{\"nums\":[3,2,1]}",
+      "description": "No increasing prefix longer than one element exists, so the pointers must stop at the array edges and count only removals that leave a strictly increasing rest.",
+      "testCriteria": "Pointer movement must stop at the array boundaries, and the count must reflect only the valid removals.",
+      "patterns": [
+        "two-pointers",
+        "boundary-stop"
+      ]
+    }
+  ]
+}

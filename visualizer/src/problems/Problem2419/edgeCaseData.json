@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2419",
+  "number": "2419",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Longest run of the maximum value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Max",
+    "Full Array",
+    "Split Runs"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "A single maximum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Max",
+      "derivationTrace": "Requirement: the array can hold one element, which is always the maximum",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "The longest subarray with the largest AND is the one element.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "longest-run",
+        "max-value"
+      ]
+    },
+    {
+      "id": "str-full-array-max",
+      "title": "Every value is the maximum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Array",
+      "derivationTrace": "Strategy: when all values equal the maximum, the whole array is one run",
+      "inputExample": "{\"nums\":[3,3,3]}",
+      "description": "The top value fills the array, so the run reaches the end.",
+      "testCriteria": "The answer must equal the array length.",
+      "patterns": [
+        "longest-run",
+        "max-value"
+      ]
+    },
+    {
+      "id": "str-split-runs",
+      "title": "The maximum appears in separate runs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split Runs",
+      "derivationTrace": "Strategy: only consecutive maxima extend the run, so the longest block is the answer",
+      "inputExample": "{\"nums\":[6,7,2,7,7,1]}",
+      "description": "Two blocks of the largest value are separated by smaller values.",
+      "testCriteria": "The solver must return the length of the longer block, not the total count of the maximum.",
+      "patterns": [
+        "longest-run",
+        "run-reset"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2153",
+  "number": "2153",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive boarding chain over ordered buses",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Capacity",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No passenger arrives before any bus",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: passengers arrive after every bus, so each bus takes nobody",
+      "inputExample": "{\"Buses\":[{\"bus_id\":1,\"arrival_time\":5,\"capacity\":2}],\"Passengers\":[{\"passenger_id\":10,\"arrival_time\":9}]}",
+      "description": "A single early bus and a late passenger. The waiting pool is empty when the bus leaves.",
+      "testCriteria": "The boarding count for the bus must show that no waiting passenger was available.",
+      "patterns": [
+        "boarding-chain",
+        "running-total"
+      ]
+    },
+    {
+      "id": "main-cap",
+      "title": "Capacity limits boarding and the rest carry on",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Capacity",
+      "derivationTrace": "Strategy: each bus takes the smaller of its capacity and the waiting pool, and the leftover waits for the next bus",
+      "inputExample": "{\"Buses\":[{\"bus_id\":1,\"arrival_time\":2,\"capacity\":1},{\"bus_id\":2,\"arrival_time\":4,\"capacity\":3}],\"Passengers\":[{\"passenger_id\":7,\"arrival_time\":1},{\"passenger_id\":8,\"arrival_time\":1},{\"passenger_id\":9,\"arrival_time\":3}]}",
+      "description": "The first bus is too small for the waiting group, so the second bus must pick up the remainder.",
+      "testCriteria": "First bus carries one passenger, second bus carries the rest of those waiting at its arrival.",
+      "patterns": [
+        "boarding-chain",
+        "capacity-cap"
+      ]
+    },
+    {
+      "id": "main-tie",
+      "title": "Buses with the same arrival time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the order between tied buses is set by bus id, so the boarding chain stays deterministic",
+      "inputExample": "{\"Buses\":[{\"bus_id\":9,\"arrival_time\":3,\"capacity\":2},{\"bus_id\":4,\"arrival_time\":3,\"capacity\":2}],\"Passengers\":[{\"passenger_id\":1,\"arrival_time\":3},{\"passenger_id\":2,\"arrival_time\":2}]}",
+      "description": "Two buses share a time, so the lower bus id must be processed first and take the earlier passenger.",
+      "testCriteria": "Bus 4 is handled before bus 9 and the counts follow that order.",
+      "patterns": [
+        "boarding-chain",
+        "ordering-ties"
+      ]
+    }
+  ]
+}

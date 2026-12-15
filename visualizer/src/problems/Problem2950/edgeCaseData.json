@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2950",
+  "number": "2950",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Weight prefix matching per average",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same weight",
+    "Repeated letters",
+    "Max length",
+    "Average offset",
+    "Single letter"
+  ],
+  "cases": [
+    {
+      "id": "req-same-weight",
+      "title": "Different letters with the same key",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same weight",
+      "derivationTrace": "Requirement: letters on the same keypad key share a weight, so distinct letters can still tie",
+      "inputExample": "{\"word\":\"ab\"}",
+      "description": "Letters a and b are both on key 2, so their weights are equal and the pair has average weight 1.",
+      "testCriteria": "The solver must treat a and b as the same weight, not as distinct values.",
+      "patterns": [
+        "keypad-weight",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "str-repeated",
+      "title": "Repeated key letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: a run of one weight makes every length divisible by its own average",
+      "inputExample": "{\"word\":\"zzz\"}",
+      "description": "Repeating one letter gives a sum equal to its weight times the length, so every substring is divisible.",
+      "testCriteria": "The solver must count each substring of a constant-weight string as divisible.",
+      "patterns": [
+        "prefix-sum",
+        "divisible-average"
+      ]
+    },
+    {
+      "id": "req-max-length",
+      "title": "Longest allowed word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Max length",
+      "derivationTrace": "Requirement: the word may have up to 30 lowercase letters",
+      "inputExample": "{\"word\":\"xyzxyzxyzxyzxyzxyzxyzxyzxyzxyz\"}",
+      "description": "A thirty-letter word with a repeating pattern checks the upper bound of prefix balances.",
+      "testCriteria": "The solver must handle the full length without exceeding its prefix range.",
+      "patterns": [
+        "prefix-sum",
+        "bounded-input"
+      ]
+    },
+    {
+      "id": "str-average-offset",
+      "title": "Average changes with each quotient",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Average offset",
+      "derivationTrace": "Strategy: each possible average q is tested by subtracting q from every weight",
+      "inputExample": "{\"word\":\"acf\"}",
+      "description": "Weights 1, 2, 3 have sum 6 over length 3, so the average is 2 and only that quotient matches.",
+      "testCriteria": "The solver must find the matching quotient rather than a fixed one.",
+      "patterns": [
+        "prefix-sum",
+        "hash-map-lookup"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "Single letter weight",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a one-letter word has length one, so its weight is always divisible by its length",
+      "inputExample": "{\"word\":\"z\"}",
+      "description": "A single key-9 letter has weight 9, and 9 divided by length 1 is 9.",
+      "testCriteria": "The solver must count the single substring exactly once.",
+      "patterns": [
+        "divisible-average"
+      ]
+    }
+  ]
+}

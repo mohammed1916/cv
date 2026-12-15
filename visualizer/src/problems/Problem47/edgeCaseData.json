@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem47",
+  "number": "47",
+  "approaches": [
+    {
+      "id": "sorted-duplicate-skip",
+      "name": "Sorted backtracking with a duplicate-skip rule",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All equal",
+    "Duplicates",
+    "Single",
+    "Limit"
+  ],
+  "cases": [
+    {
+      "id": "req-all-equal",
+      "title": "Every value identical",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All equal",
+      "derivationTrace": "Requirement: identical values produce one distinct ordering",
+      "inputExample": "[2,2,2]",
+      "description": "Every position holds the same value, so every branch would repeat the same ordering.",
+      "testCriteria": "The answer contains one ordering.",
+      "patterns": [
+        "duplicate-skip"
+      ]
+    },
+    {
+      "id": "req-two-copies",
+      "title": "Equal copies in the input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: each distinct ordering appears once, even when equal values are scattered",
+      "inputExample": "[1,1,2]",
+      "description": "Two copies of 1 can swap places without changing the ordering, so only one copy may open each branch.",
+      "testCriteria": "Each distinct ordering appears exactly once in the answer.",
+      "patterns": [
+        "duplicate-skip",
+        "sorted-candidates"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a single value has one ordering",
+      "inputExample": "[0]",
+      "description": "Nothing can be rearranged.",
+      "testCriteria": "The answer is one ordering containing the value.",
+      "patterns": [
+        "trivial-case"
+      ]
+    },
+    {
+      "id": "req-largest-visual",
+      "title": "Largest size the trace view shows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit",
+      "derivationTrace": "Requirement: the solver accepts up to eight values; the trace view stops at six",
+      "inputExample": "[1,2,2,3,3,3]",
+      "description": "Repeated values in a six-value list reduce the distinct orderings far below six factorial.",
+      "testCriteria": "The answer contains only distinct orderings, and the count is far smaller than the number of position arrangements.",
+      "patterns": [
+        "duplicate-skip",
+        "backtracking-search"
+      ]
+    },
+    {
+      "id": "strat-skip-rule",
+      "title": "The skip compares with the free earlier copy",
+      "origin": "strategy",
+      "approach": "sorted-duplicate-skip",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: skip a copy only when the earlier equal copy is not in use at this depth",
+      "inputExample": "[-1,3,3]",
+      "description": "The two equal 3s must be ordered by the rule so that exactly one of their arrangements is built along each branch.",
+      "testCriteria": "The answer contains each distinct ordering once, and the skip is shown only when an earlier equal copy is free.",
+      "patterns": [
+        "duplicate-skip",
+        "used-flag-check"
+      ]
+    }
+  ]
+}

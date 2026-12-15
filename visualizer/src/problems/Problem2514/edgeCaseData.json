@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2514",
+  "number": "2514",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Multinomial per word",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letters",
+    "Repeated letters",
+    "Uniform word",
+    "Modulo"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single letter word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letters",
+      "derivationTrace": "Requirement: a one-letter word has exactly one arrangement",
+      "inputExample": "{\"s\":\"a\"}",
+      "description": "The factorial formula must give one for a word of length one.",
+      "testCriteria": "The visual must show one word and a product of one.",
+      "patterns": [
+        "multinomial-per-word",
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-repeated",
+      "title": "Repeated letters inside one word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: divide by the factorial of each repeated letter count",
+      "inputExample": "{\"s\":\"aab cc\"}",
+      "description": "Repeated letters reduce the count of distinct arrangements.",
+      "testCriteria": "The trace must show the division step for each repeated letter.",
+      "patterns": [
+        "multinomial-per-word",
+        "repeat-division"
+      ]
+    },
+    {
+      "id": "str-uniform",
+      "title": "Uniform word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uniform word",
+      "derivationTrace": "Strategy: a word with one letter type has only one arrangement",
+      "inputExample": "{\"s\":\"zzzz hi\"}",
+      "description": "A word made of one repeated letter contributes a factor of one.",
+      "testCriteria": "The factor for the uniform word must be one and the other word still counts.",
+      "patterns": [
+        "multinomial-per-word",
+        "uniform-factor"
+      ]
+    },
+    {
+      "id": "str-modulo",
+      "title": "Long word with large arrangement count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo",
+      "derivationTrace": "Strategy: reduce the running product modulo 1000000007 after each word",
+      "inputExample": "{\"s\":\"abcdefghijklmnopqrstuvwx abcdefghijklmn\"}",
+      "description": "The factorial of a 24-letter word is far above the modulus, so the reduction matters.",
+      "testCriteria": "The running product must be reduced and the displayed value must stay below the modulus.",
+      "patterns": [
+        "multinomial-per-word",
+        "modular-product"
+      ]
+    }
+  ]
+}

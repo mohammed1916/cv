@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3854",
+  "number": "3854",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two parity shapes with min-max spread",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already alternating",
+    "Negative values",
+    "Spread",
+    "Single element"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element-1",
+      "title": "One element can take either shape",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: with one element, only one shape can apply to index zero",
+      "inputExample": "{\"nums\":[10]}",
+      "description": "A single value fits one of the two parity shapes without any spread, so the result is determined by its parity.",
+      "testCriteria": "The trace evaluates both shapes and records a spread of zero for the chosen one.",
+      "patterns": [
+        "two-shapes",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "str-already-alternating-2",
+      "title": "The array already has an alternating parity pattern",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already alternating",
+      "derivationTrace": "Strategy: count the wrong-parity positions for each shape and keep the smaller count",
+      "inputExample": "{\"nums\":[2,5,4,7]}",
+      "description": "The parities already alternate in one of the shapes, so that shape costs nothing before the spread is considered.",
+      "testCriteria": "The trace shows a zero operation count for one shape.",
+      "patterns": [
+        "two-shapes",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "str-negative-values-3",
+      "title": "Negative values use the same parity rule",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: parity must be computed correctly for negative numbers",
+      "inputExample": "{\"nums\":[-3,-2,-7]}",
+      "description": "Negative integers must be classified by parity correctly, otherwise the wrong-parity count is wrong.",
+      "testCriteria": "The trace shows the parity of each negative value computed as even or odd consistently.",
+      "patterns": [
+        "two-shapes",
+        "parity-check",
+        "negative-handling"
+      ]
+    },
+    {
+      "id": "str-spread-4",
+      "title": "Wrong elements have two adjustment choices",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spread",
+      "derivationTrace": "Strategy: a wrong element can move to its neighbour below or above, then the spread is minimised",
+      "inputExample": "{\"nums\":[4,4,4]}",
+      "description": "Each wrong-parity element can move either way by one, so the spread depends on which neighbour each one takes.",
+      "testCriteria": "The trace shows the candidate pair for each wrong element and the chosen lower bound.",
+      "patterns": [
+        "two-shapes",
+        "spread-minimise"
+      ]
+    }
+  ]
+}

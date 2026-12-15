@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem433",
+  "number": "433",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first search over bank genes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No path",
+    "One step",
+    "Two steps",
+    "Bank only"
+  ],
+  "cases": [
+    {
+      "id": "req-no-bank",
+      "title": "No bank genes at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No path",
+      "derivationTrace": "Requirement: the bank may be empty, so no mutation can be made",
+      "inputExample": "AACCGGTT AACCGGTA",
+      "description": "Without intermediate genes, a one-letter change cannot reach the end gene.",
+      "testCriteria": "The result reports no reachable path.",
+      "patterns": [
+        "bfs-shortest-steps"
+      ]
+    },
+    {
+      "id": "req-one-step",
+      "title": "End gene is one change away",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One step",
+      "derivationTrace": "Requirement: the end gene must itself be in the bank to be reached",
+      "inputExample": "AAAACCCC AAAACCCA AAAACCCA",
+      "description": "A single change reaches the end, so the step count is one.",
+      "testCriteria": "The step count is one.",
+      "patterns": [
+        "bfs-shortest-steps"
+      ]
+    },
+    {
+      "id": "req-two-steps",
+      "title": "A path through two bank genes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two steps",
+      "derivationTrace": "Requirement: the shortest route may need intermediate bank genes",
+      "inputExample": "AAAAAAAA AAAAAACC AAAAAACA AAAAAACC",
+      "description": "Two separate letter changes are needed, and each intermediate gene must be in the bank.",
+      "testCriteria": "The step count is two.",
+      "patterns": [
+        "bfs-shortest-steps",
+        "bank-intermediate"
+      ]
+    },
+    {
+      "id": "str-bank-only",
+      "title": "Mutations must stay inside the bank",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bank only",
+      "derivationTrace": "Strategy: the search may only enter genes listed in the bank, so a gene that differs by two letters is not a shortcut",
+      "inputExample": "AAAAAAAA AAAAAACC AAAAAACC",
+      "description": "The end gene differs in two places, and no bank gene lies between them, so a naive two-letter jump must be rejected.",
+      "testCriteria": "The result reports no reachable path.",
+      "patterns": [
+        "bfs-shortest-steps",
+        "bank-intermediate"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2368",
+  "number": "2368",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first search from node 0 that skips restricted nodes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Restricted cut",
+    "Subtree lost",
+    "Path",
+    "Star"
+  ],
+  "cases": [
+    {
+      "id": "req-restricted-subtree",
+      "title": "A restricted node hides everything below it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Subtree lost",
+      "derivationTrace": "Requirement: the tree is connected, so a blocked node can cut off a branch",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[0,2],[1,3]],\"restricted\":[1]}",
+      "description": "Original case: node 3 is reachable only through the restricted node.",
+      "testCriteria": "The solver must not count node 3.",
+      "patterns": [
+        "restricted-bfs"
+      ]
+    },
+    {
+      "id": "str-path-cut",
+      "title": "A cut in a path removes the tail",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Restricted cut",
+      "derivationTrace": "Strategy: on a path, a restricted middle node stops the search from reaching the rest",
+      "inputExample": "{\"n\":5,\"edges\":[[0,1],[1,2],[2,3],[3,4]],\"restricted\":[2]}",
+      "description": "Original case: the path is cut at the middle.",
+      "testCriteria": "The solver must count only the nodes before the cut.",
+      "patterns": [
+        "restricted-bfs"
+      ]
+    },
+    {
+      "id": "str-star",
+      "title": "A star with several restricted leaves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "Strategy: restricted neighbours of the start are skipped while the others are still explored",
+      "inputExample": "{\"n\":5,\"edges\":[[0,1],[0,2],[0,3],[0,4]],\"restricted\":[1,3]}",
+      "description": "Original case: two leaves are blocked and two stay open.",
+      "testCriteria": "The solver must skip the blocked leaves and count the open ones.",
+      "patterns": [
+        "restricted-bfs",
+        "visited-set"
+      ]
+    },
+    {
+      "id": "req-root-only-reach",
+      "title": "Every neighbour of the root is restricted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Restricted cut",
+      "derivationTrace": "Requirement: restricted nodes can block all exits from node 0",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[0,2]],\"restricted\":[1,2]}",
+      "description": "Original case: the search cannot leave the start node.",
+      "testCriteria": "The solver must count only the start node and nothing beyond it.",
+      "patterns": [
+        "restricted-bfs"
+      ]
+    }
+  ]
+}

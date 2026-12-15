@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1469",
+  "number": "1469",
+  "approaches": [
+    { "id": "main", "name": "DFS with child count", "isMain": true }
+  ],
+  "tags": ["Shape", "Values", "Child count"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A lone root with value zero has no parent to lose a child",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Values",
+      "derivationTrace": "Requirement: a node is lonely only if its parent has exactly one child; a single root has no parent",
+      "inputExample": "{\"tree\":[0]}",
+      "description": "The only node is a root with the value zero. Zero is a real value here, not a missing child, so the test checks that it is not treated as empty.",
+      "testCriteria": "The result is an empty list. The root must not be reported as lonely.",
+      "patterns": ["child-count", "root-exception"]
+    },
+    {
+      "id": "req-right-only",
+      "title": "A single right child is lonely",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape",
+      "derivationTrace": "Requirement: a parent with one child makes that child lonely, whichever side it sits on",
+      "inputExample": "{\"tree\":[2,null,9]}",
+      "description": "The root has a missing left child and a right child with value nine. The right child is the only child, so it must be reported.",
+      "testCriteria": "The result contains 9 and nothing else.",
+      "patterns": ["child-count", "side-independence"]
+    },
+    {
+      "id": "req-chain-end",
+      "title": "The last node in a one-child chain is lonely",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape",
+      "derivationTrace": "Requirement: lonely status is checked at every depth, not only at the root",
+      "inputExample": "{\"tree\":[7,1,4,null,null,8]}",
+      "description": "The root has two children. The node with value four has a single child, eight, which is deeper in the tree and is therefore lonely. The node with value one has no children and contributes nothing.",
+      "testCriteria": "The result is exactly the value 8, found at depth two.",
+      "patterns": ["child-count", "deep-check"]
+    },
+    {
+      "id": "strat-count-not-presence",
+      "title": "Two children are both not lonely even when they look similar",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Child count",
+      "derivationTrace": "Strategy: the DFS counts children per parent; two children must not be reported as lonely",
+      "inputExample": "{\"tree\":[6,0,0]}",
+      "description": "Both children have the value zero and are present, so each parent has two children. A check that only asks whether a child exists, or that compares values, would wrongly report them.",
+      "testCriteria": "The result is an empty list because the root has two children.",
+      "patterns": ["child-count", "exact-count-check"]
+    }
+  ]
+}

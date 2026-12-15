@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3700",
+  "number": "3700",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Matrix power over up and down states",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small",
+    "Range",
+    "Power"
+  ],
+  "cases": [
+    {
+      "id": "base",
+      "title": "The smallest exponent is one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small",
+      "derivationTrace": "Requirement: n three gives exponent one, the smallest power that still applies the transition",
+      "inputExample": "{\"n\":3,\"l\":1,\"r\":2}",
+      "description": "The exponent n minus two is one at n three, which is the smallest non-trivial power.",
+      "testCriteria": "The powered transition reproduces the single step result.",
+      "patterns": [
+        "matrix-exponentiation"
+      ]
+    },
+    {
+      "id": "two-values",
+      "title": "Two values with a longer power",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Small",
+      "derivationTrace": "Strategy: a two-value range produces a small matrix, so repeated squaring is easy to verify",
+      "inputExample": "{\"n\":8,\"l\":4,\"r\":5}",
+      "description": "The transition matrix has four states, and the power must alternate between up and down states.",
+      "testCriteria": "The trace shows the matrix squared and the final sum reduced modulo the limit.",
+      "patterns": [
+        "matrix-exponentiation",
+        "repeated-squaring"
+      ]
+    },
+    {
+      "id": "wide",
+      "title": "Maximum size with a large exponent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power",
+      "derivationTrace": "Strategy: a large exponent forces many squarings of a twenty-four state matrix",
+      "inputExample": "{\"n\":12,\"l\":1,\"r\":12}",
+      "description": "The exponent is large enough that each bit of n minus two must combine the powered matrix correctly.",
+      "testCriteria": "The trace shows the power applied to the initial counts and the result reduced modulo the limit.",
+      "patterns": [
+        "matrix-exponentiation",
+        "repeated-squaring",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

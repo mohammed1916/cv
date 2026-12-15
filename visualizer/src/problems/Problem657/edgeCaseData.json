@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem657",
+  "number": "657",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Net displacement counters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "String",
+    "Simulation",
+    "Counting"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-moves",
+      "title": "No moves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counting",
+      "derivationTrace": "Requirement: moves may be empty, and the robot then stays at the origin",
+      "inputExample": "\"\"",
+      "description": "With no moves, both coordinates stay at zero.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "counter-balance"
+      ]
+    },
+    {
+      "id": "req-unbalanced",
+      "title": "One extra step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counting",
+      "derivationTrace": "Requirement: one unmatched move leaves the robot off the origin",
+      "inputExample": "\"UUDL\"",
+      "description": "Up and down cancel, but the left move has no partner.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "counter-balance"
+      ]
+    },
+    {
+      "id": "strat-axis-cancel",
+      "title": "Each axis cancels on its own",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Counting",
+      "derivationTrace": "Strategy: vertical moves must cancel, and horizontal moves must cancel, independently",
+      "inputExample": "\"UULLDRRD\"",
+      "description": "Equal counts on each pair of opposite moves are required, not just equal total steps.",
+      "testCriteria": "The solver must check both coordinates, so the answer is true only when the two pairs balance.",
+      "patterns": [
+        "counter-balance",
+        "two-axes"
+      ]
+    }
+  ]
+}

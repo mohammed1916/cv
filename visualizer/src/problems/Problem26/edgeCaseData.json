@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem26",
+  "number": "26",
+  "approaches": [
+    { "id": "main", "name": "Two indices (write slot and scan)", "isMain": true }
+  ],
+  "tags": ["Single value", "All equal", "Negative values", "Already distinct"],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value is already distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the array may have length 1",
+      "inputExample": "[4]",
+      "description": "There is nothing to compare, so the count is one and the array is unchanged.",
+      "testCriteria": "The scan has no comparison to make, and the returned count is one.",
+      "patterns": ["two-index-compact", "boundary-check"]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "A run of equal values keeps only the first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All equal",
+      "derivationTrace": "Requirement: duplicates may fill the entire array",
+      "inputExample": "[-2,-2,-2,-2]",
+      "description": "Every later value equals the last kept value, so the write slot never advances past the first.",
+      "testCriteria": "Only the first value is kept, and the write slot stays at one.",
+      "patterns": ["two-index-compact", "duplicate-skip"]
+    },
+    {
+      "id": "strategy-negative-runs",
+      "title": "Negative duplicates compact the same way",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: comparison with the last kept value works for any sorted integers",
+      "inputExample": "[-100,-100,-3,-3,0,0,100]",
+      "description": "Runs of equal negative values sit at the front, and the compare rule is the same as for positive values.",
+      "testCriteria": "Each new value is copied forward once, and the count matches the number of distinct values.",
+      "patterns": ["two-index-compact", "duplicate-skip"]
+    },
+    {
+      "id": "strategy-already-distinct",
+      "title": "No duplicates means nothing is overwritten",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already distinct",
+      "derivationTrace": "Strategy: when every value is new, the write slot and the scan index move together",
+      "inputExample": "[1,2,3,5,8]",
+      "description": "Each value is copied onto itself, so the visual should show the array staying the same.",
+      "testCriteria": "The write slot advances on every step and the array content is unchanged.",
+      "patterns": ["two-index-compact", "no-op-copy"]
+    }
+  ]
+}

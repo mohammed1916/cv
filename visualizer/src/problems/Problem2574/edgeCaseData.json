@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2574",
+  "number": "2574",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running left sum with total",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Balanced",
+    "Extreme",
+    "Right sum"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element has no neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: One element has no neighbours",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "With one element both the left and right sums are empty, so the difference is zero.",
+      "testCriteria": "The single answer must be zero.",
+      "patterns": [
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-balanced",
+      "title": "Two equal values balance exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balanced",
+      "derivationTrace": "Requirement: Two equal values balance exactly",
+      "inputExample": "{\"nums\":[3,3]}",
+      "description": "Both sides are equal at each index, so every difference should be small and symmetric.",
+      "testCriteria": "The differences must be symmetric and equal in magnitude.",
+      "patterns": [
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-extreme",
+      "title": "A very large value in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extreme",
+      "derivationTrace": "Strategy: A very large value in the middle",
+      "inputExample": "{\"nums\":[1,20,1]}",
+      "description": "A single large middle value makes the left and right sums swap sides, which tests sign handling.",
+      "testCriteria": "The difference must change sign across the large value and keep its absolute size.",
+      "patterns": [
+        "prefix-sum",
+        "total-subtraction"
+      ]
+    },
+    {
+      "id": "strat-right-sum",
+      "title": "Right sum from total minus left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Right sum",
+      "derivationTrace": "Strategy: Right sum from total minus left",
+      "inputExample": "{\"nums\":[2,5,9,1]}",
+      "description": "The right sum is taken as total minus the running left sum, so the subtraction must use the same running value at each index.",
+      "testCriteria": "Each index must show the left sum, the derived right sum, and their difference.",
+      "patterns": [
+        "prefix-sum",
+        "total-subtraction"
+      ]
+    }
+  ]
+}

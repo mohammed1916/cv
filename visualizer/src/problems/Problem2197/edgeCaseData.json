@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2197",
+  "number": "2197",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack merge while the gcd exceeds one",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No merge",
+    "Cascade",
+    "Equal values",
+    "Ones"
+  ],
+  "cases": [
+    {
+      "id": "req-no-merge",
+      "title": "Adjacent values already coprime",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No merge",
+      "derivationTrace": "Requirement: when every adjacent pair shares no factor, the list stays unchanged",
+      "inputExample": "[5,7,9]",
+      "description": "Each adjacent pair is coprime, so nothing merges.",
+      "testCriteria": "The output must equal the input order and values.",
+      "patterns": [
+        "stack-merge",
+        "coprime-check"
+      ]
+    },
+    {
+      "id": "strat-cascade",
+      "title": "One merge triggers more merges below",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cascade",
+      "derivationTrace": "Strategy: a merged value must be checked again against earlier stack entries",
+      "inputExample": "[2,3,4,6]",
+      "description": "The value six shares a factor with four, then the merged value shares factors with three and two as well, so several pops happen in a row.",
+      "testCriteria": "The stack must keep merging the new value with every earlier entry it shares a factor with, leaving one merged value.",
+      "patterns": [
+        "stack-merge",
+        "cascade-merge"
+      ]
+    },
+    {
+      "id": "strat-equal-neighbours",
+      "title": "Equal neighbours merge to the same value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: the lcm of equal values is the value itself",
+      "inputExample": "[4,4,1]",
+      "description": "Two equal fours share every factor, so their least common multiple is four, not eight.",
+      "testCriteria": "The merged result must keep a single four in place of the two fours.",
+      "patterns": [
+        "stack-merge",
+        "lcm-merge"
+      ]
+    },
+    {
+      "id": "req-ones",
+      "title": "Ones never merge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ones",
+      "derivationTrace": "Requirement: one is coprime with every value, so it never triggers a merge",
+      "inputExample": "[1,1,1]",
+      "description": "Repeated ones share only the factor one, so no pair merges.",
+      "testCriteria": "The output must stay unchanged.",
+      "patterns": [
+        "stack-merge",
+        "coprime-check"
+      ]
+    }
+  ]
+}

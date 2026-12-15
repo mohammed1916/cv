@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3494",
+  "number": "3494",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums with max gap per potion",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single wizard",
+    "Single potion",
+    "Equal times",
+    "Large gap"
+  ],
+  "cases": [
+    {
+      "id": "req-single-wizard",
+      "title": "One wizard",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single wizard",
+      "derivationTrace": "Requirement: with one wizard the potions run back to back, so the total is the sum of mana times skill",
+      "inputExample": "{\"skill\":[4],\"mana\":[2,3]}",
+      "description": "The answer must reduce to a simple sum when no other wizard can create a waiting constraint.",
+      "testCriteria": "The solver should show the start of the second potion right after the first leaves.",
+      "patterns": [
+        "prefix-sum",
+        "single-chain"
+      ]
+    },
+    {
+      "id": "req-single-potion",
+      "title": "One potion",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single potion",
+      "derivationTrace": "Requirement: with one potion there is no earlier start to wait for, so the answer is the skill-weighted finish",
+      "inputExample": "{\"skill\":[2,5,1],\"mana\":[6]}",
+      "description": "The only potion visits every wizard in turn, so the finish time is the total skill times the mana.",
+      "testCriteria": "The solver should show the total prefix multiplied by the single mana value.",
+      "patterns": [
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "str-equal",
+      "title": "Equal skill across wizards",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal times",
+      "derivationTrace": "Strategy: equal skill makes each potion wait the same amount, so the largest gap appears at one position",
+      "inputExample": "{\"skill\":[3,3,3],\"mana\":[2,2]}",
+      "description": "Identical skills remove most differences, which tests the max-over-wizards step.",
+      "testCriteria": "The solver should show the same gap for every wizard and the finish time that follows.",
+      "patterns": [
+        "max-gap-over-wizards"
+      ]
+    },
+    {
+      "id": "str-gap",
+      "title": "A slow middle wizard creates the largest gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large gap",
+      "derivationTrace": "Strategy: the start of each potion is pushed by the largest wizard gap, so the maximum must be taken over all wizards",
+      "inputExample": "{\"skill\":[1,9,2],\"mana\":[3,4,1]}",
+      "description": "A slow wizard in the middle sets the delay, which a left-to-right scan would miss if it only checked the ends.",
+      "testCriteria": "The solver should show the gap for every wizard and the one chosen as the maximum.",
+      "patterns": [
+        "max-gap-over-wizards",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

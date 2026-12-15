@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1016",
+  "number": "1016",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Look up each binary spelling",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Digit",
+    "Gap",
+    "Length Limit",
+    "Overlap"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Only the number one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: the range from 1 to n starts at one, so the shortest check is a single character",
+      "inputExample": "{\"s\":\"1\",\"n\":1}",
+      "description": "The string contains the one-digit spelling of one.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "substring-check",
+        "binary-spelling"
+      ]
+    },
+    {
+      "id": "req-gap",
+      "title": "Missing middle number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap",
+      "derivationTrace": "Requirement: every number up to n must appear, so one missing spelling makes the answer false",
+      "inputExample": "{\"s\":\"0110\",\"n\":3}",
+      "description": "The string has ones and a ten pattern but no adjacent pair of ones, so three cannot be found.",
+      "testCriteria": "The visual must stop on the first missing spelling and return false.",
+      "patterns": [
+        "substring-check",
+        "early-stop"
+      ]
+    },
+    {
+      "id": "req-length",
+      "title": "Long string of ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Limit",
+      "derivationTrace": "Requirement: the string can be up to forty characters, so the search must not depend on a short input",
+      "inputExample": "{\"s\":\"1111111111111111111111111111111111111111\",\"n\":3}",
+      "description": "Every substring is made of ones, so the spelling of two (10) can never be found.",
+      "testCriteria": "The answer must be false, and the visual must show the spelling that was missing.",
+      "patterns": [
+        "substring-check",
+        "binary-spelling"
+      ]
+    },
+    {
+      "id": "str-overlap",
+      "title": "Overlapping substrings count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: each spelling is searched inside the whole string, so overlapping positions must be allowed",
+      "inputExample": "{\"s\":\"011011\",\"n\":3}",
+      "description": "The spellings one, ten and eleven each appear, and the eleven and ten overlap in the middle.",
+      "testCriteria": "The visual must find the spelling even when it shares a character with another match.",
+      "patterns": [
+        "substring-check",
+        "binary-spelling"
+      ]
+    }
+  ]
+}

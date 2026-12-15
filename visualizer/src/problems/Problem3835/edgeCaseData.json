@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3835",
+  "number": "3835",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fix left, extend right with running spread",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Budget",
+    "Single",
+    "Spread",
+    "Cost Limit"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero budget with equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Budget",
+      "derivationTrace": "Requirement: k can be zero, and constant subarrays cost zero",
+      "inputExample": "{\"nums\":[4,4,4],\"k\":0}",
+      "description": "With k equal to zero, only subarrays with no spread may count.",
+      "testCriteria": "All six subarrays of a constant array are counted.",
+      "patterns": [
+        "zero-budget",
+        "spread-cost"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single element costs zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: one value has no spread, so it fits any k",
+      "inputExample": "{\"nums\":[1000000000],\"k\":0}",
+      "description": "The boundary value must not overflow or wrongly exceed a zero limit.",
+      "testCriteria": "The single subarray is counted.",
+      "patterns": [
+        "boundary-value",
+        "spread-cost"
+      ]
+    },
+    {
+      "id": "main-spread",
+      "title": "Sub-window that fits when the whole does not",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spread",
+      "derivationTrace": "Strategy: a window that fits stays fitting when shrunk, so counts can be built per left edge",
+      "inputExample": "{\"nums\":[1,5,2,8],\"k\":9}",
+      "description": "Some long windows exceed the budget while their shorter pieces stay inside it.",
+      "testCriteria": "Each left edge should count the right ends whose cost stays within k.",
+      "patterns": [
+        "sub-window-monotone",
+        "spread-cost"
+      ]
+    }
+  ]
+}

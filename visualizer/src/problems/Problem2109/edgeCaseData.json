@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2109",
+  "number": "2109",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Slice between space indices",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Adjacent",
+    "Slices"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "First-index space",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: a space before the very first letter tests the opening slice, which must be empty",
+      "inputExample": "{\"s\":\"tealime\",\"spaces\":[0,4]}",
+      "description": "A space before the very first letter tests the opening slice, which must be empty.",
+      "testCriteria": "The output must start with a space followed by the whole word, with no extra blank.",
+      "patterns": [
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Consecutive cut points",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent",
+      "derivationTrace": "Requirement: neighbouring indices create slices of length one; the copy step must not skip letters",
+      "inputExample": "{\"s\":\"quartz\",\"spaces\":[2,3,4]}",
+      "description": "Neighbouring indices create slices of length one; the copy step must not skip letters.",
+      "testCriteria": "Each one-letter slice must appear once, separated by a single space.",
+      "patterns": [
+        "consecutive-cuts"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Space before last letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the final letter is alone after the cut, so the tail step does the only copying",
+      "inputExample": "{\"s\":\"nimbus\",\"spaces\":[5]}",
+      "description": "The final letter is alone after the cut, so the tail step does the only copying.",
+      "testCriteria": "The last letter must be preceded by exactly one space and nothing else.",
+      "patterns": [
+        "boundary-index",
+        "tail-copy"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Single cut mid-word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Slices",
+      "derivationTrace": "Strategy: the main approach copy the letters between cut positions",
+      "inputExample": "{\"s\":\"ab\",\"spaces\":[1]}",
+      "description": "Two letters and one cut: the slice before and tail after must both be copied once.",
+      "testCriteria": "Result must be the two letters separated by one space.",
+      "patterns": [
+        "slice-and-tail"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem460",
+  "number": "460",
+  "approaches": [
+    { "id": "main", "name": "Frequency buckets with ordered lists", "isMain": true },
+    { "id": "timestamp-scan", "name": "Timestamp scan", "isMain": false }
+  ],
+  "tags": ["Zero capacity", "Update", "Tie break", "Eviction"],
+  "cases": [
+    {
+      "id": "req-zero-capacity",
+      "title": "A cache of capacity zero stores nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero capacity",
+      "derivationTrace": "Requirement: the capacity can be zero, so a put must not store anything and a get must miss",
+      "inputExample": "0 | put 1 1, get 1",
+      "description": "The put has no room, so the later get finds no key.",
+      "testCriteria": "The get returns -1.",
+      "patterns": ["lfu-frequency-buckets"]
+    },
+    {
+      "id": "req-update",
+      "title": "Updating a key counts as a use",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Update",
+      "derivationTrace": "Requirement: a put on an existing key replaces its value and increases its use count",
+      "inputExample": "2 | put 1 1, put 1 2, get 1",
+      "description": "The second put changes the value of key 1 and also raises its frequency, so the get must see the new value.",
+      "testCriteria": "The get returns 2.",
+      "patterns": ["lfu-frequency-buckets"]
+    },
+    {
+      "id": "str-tie-break",
+      "title": "The least recently used key goes first among equal frequencies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie break",
+      "derivationTrace": "Strategy: each frequency keeps its keys oldest first, so the eviction victim is the front of the lowest non-empty list",
+      "inputExample": "2 | put 4 4, put 5 5, get 5, put 6 6, get 4, get 6",
+      "description": "Key 4 is untouched at frequency one, and key 5 was used more recently. When key 6 arrives, the older frequency-one key 4 must be the victim.",
+      "testCriteria": "The get for key 4 returns -1, and the get for key 6 returns 6.",
+      "patterns": ["lfu-frequency-buckets", "lru-tie-break"]
+    },
+    {
+      "id": "alt-eviction",
+      "title": "A capacity of one evicts on every new key",
+      "origin": "strategy",
+      "approach": "timestamp-scan",
+      "tag": "Eviction",
+      "derivationTrace": "Alternative timestamp scan: the minimum (frequency, last use) is evicted, and with one slot every new key replaces the previous one",
+      "inputExample": "1 | put 7 1, put 8 2, get 7, get 8",
+      "description": "Storing key 8 must evict key 7, so key 7 is gone and key 8 remains.",
+      "testCriteria": "The get for 7 returns -1 and the get for 8 returns 2.",
+      "patterns": ["timestamp-scan", "lfu-frequency-buckets"]
+    }
+  ]
+}

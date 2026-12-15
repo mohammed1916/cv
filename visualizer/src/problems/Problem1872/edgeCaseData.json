@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1872",
+  "number": "1872",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums with backward scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Stones",
+    "Odd Length",
+    "Negative Values",
+    "Equal Totals"
+  ],
+  "cases": [
+    {
+      "id": "req-two-stones",
+      "title": "Two stones force one total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Stones",
+      "derivationTrace": "Requirement: only one legal move",
+      "inputExample": "[4,9]",
+      "description": "The only legal first move takes both stones.",
+      "testCriteria": "The score difference must equal the total of both stones.",
+      "patterns": [
+        "prefix-sum-game"
+      ]
+    },
+    {
+      "id": "strat-scan-keeps-best",
+      "title": "Backward scan keeps the best option",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Values",
+      "derivationTrace": "Compare current prefix minus opponent continuation with the best",
+      "inputExample": "[-3,1,4,-2,5]",
+      "description": "Negative prefix values can make a later candidate worse than the whole-array option, so the existing best must persist.",
+      "testCriteria": "The result must keep the best candidate across the scan, not overwrite it with a worse boundary.",
+      "patterns": [
+        "prefix-sum-game",
+        "backward-scan"
+      ]
+    },
+    {
+      "id": "strat-odd-length",
+      "title": "Odd length uses the same scan range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Length",
+      "derivationTrace": "Scan boundaries from the last legal position backward",
+      "inputExample": "[2,1,6]",
+      "description": "An odd number of stones still gives every legal boundary between the first and last positions.",
+      "testCriteria": "Each boundary must come from the same prefix list, with no off-by-one at the start or end.",
+      "patterns": [
+        "prefix-sum-game",
+        "backward-scan"
+      ]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "Equal values still use legal boundaries",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Totals",
+      "derivationTrace": "Requirement: boundaries must be legal",
+      "inputExample": "[5,5,5,5]",
+      "description": "Equal stone values make many prefix differences look alike, which can hide an off-by-one error.",
+      "testCriteria": "The result must be a value that comes from a legal boundary, consistent with the scan.",
+      "patterns": [
+        "prefix-sum-game"
+      ]
+    }
+  ]
+}

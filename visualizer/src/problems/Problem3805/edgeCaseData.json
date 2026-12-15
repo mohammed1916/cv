@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3805",
+  "number": "3805",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Gap signature counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single word",
+    "Wrap-around",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "One word has no partner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: the smallest list has one word, so no pair exists",
+      "inputExample": "{\"words\":[\"abc\"]}",
+      "description": "With one word there is nothing to compare against, so the pair count must stay at zero.",
+      "testCriteria": "The result must be 0.",
+      "patterns": [
+        "signature-count",
+        "pair-count"
+      ]
+    },
+    {
+      "id": "req-wrap",
+      "title": "Shift wraps past z",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap-around",
+      "derivationTrace": "Requirement: a cyclic shift can wrap from z to a, so the gap must be taken modulo 26",
+      "inputExample": "{\"words\":[\"yza\",\"abz\",\"cde\"]}",
+      "description": "The first two words are shifts of each other through the wrap-around point, which a plain difference would miss.",
+      "testCriteria": "The two wrapped words must be counted as similar.",
+      "patterns": [
+        "signature-count",
+        "modular-gap"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Identical words are similar",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: a word is similar to itself under a zero shift, so repeats form pairs",
+      "inputExample": "{\"words\":[\"mno\",\"mno\",\"mno\"]}",
+      "description": "Three identical words form every pair among them, so the count depends on earlier matches.",
+      "testCriteria": "The solver must add the number of earlier matches for each word.",
+      "patterns": [
+        "signature-count",
+        "pair-count"
+      ]
+    }
+  ]
+}

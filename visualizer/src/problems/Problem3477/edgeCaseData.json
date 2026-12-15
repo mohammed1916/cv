@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3477",
+  "number": "3477",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Leftmost fit scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal fit",
+    "Unplaceable",
+    "Order matters",
+    "Single slot"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Exact fit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal fit",
+      "derivationTrace": "Requirement: a basket equal to the fruit quantity is large enough",
+      "inputExample": "{\"fruits\":[4],\"baskets\":[4]}",
+      "description": "The boundary check must accept equality.",
+      "testCriteria": "The unplaced count must match the number of fruits left without a basket.",
+      "patterns": [
+        "leftmost-fit",
+        "boundary-equal"
+      ]
+    },
+    {
+      "id": "req-unplaceable",
+      "title": "Fruit larger than every remaining basket",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unplaceable",
+      "derivationTrace": "Requirement: a fruit that no unused basket can hold is counted",
+      "inputExample": "{\"fruits\":[3,5,2],\"baskets\":[4,1,2]}",
+      "description": "The second fruit has nothing large enough, which the scan must record.",
+      "testCriteria": "The count must include only the fruit that finds no basket.",
+      "patterns": [
+        "leftmost-fit",
+        "count-failures"
+      ]
+    },
+    {
+      "id": "str-order",
+      "title": "Earlier fruit takes the basket a later one needs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order matters",
+      "derivationTrace": "Strategy: fruits are processed in order, so the first fit can block a later fruit",
+      "inputExample": "{\"fruits\":[2,2],\"baskets\":[2,9]}",
+      "description": "The first fruit takes the small basket, and the second must use the large one.",
+      "testCriteria": "Both fruits must be placed and the unplaced count must be zero.",
+      "patterns": [
+        "leftmost-fit",
+        "order-dependence"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One fruit and a basket too small",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single slot",
+      "derivationTrace": "Requirement: the smallest case can have a single fruit that does not fit",
+      "inputExample": "{\"fruits\":[50],\"baskets\":[1]}",
+      "description": "There is one candidate and it is too small.",
+      "testCriteria": "The unplaced count must include the fruit that does not fit.",
+      "patterns": [
+        "base-case",
+        "count-failures"
+      ]
+    }
+  ]
+}

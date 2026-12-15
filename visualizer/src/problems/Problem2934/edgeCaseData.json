@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2934",
+  "number": "2934",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Decide the last-pair swap, then charge per index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already",
+    "Last pair",
+    "Ties",
+    "Small"
+  ],
+  "cases": [
+    {
+      "id": "req-already-maxima",
+      "title": "Last values are already maxima",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already",
+      "derivationTrace": "Both last values are the largest in their arrays, so no swap is needed",
+      "inputExample": "{\"nums1\":[1,9],\"nums2\":[2,3]}",
+      "description": "Checks that a zero-cost path is returned when the condition already holds.",
+      "testCriteria": "Solver returns zero operations.",
+      "patterns": [
+        "greedy-choice",
+        "no-op"
+      ]
+    },
+    {
+      "id": "strat-last-swap",
+      "title": "The last pair must swap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last pair",
+      "derivationTrace": "Swapping the final pair is the only way to reach both maxima, and each earlier index then costs one swap",
+      "inputExample": "{\"nums1\":[9,1,3],\"nums2\":[1,8,2]}",
+      "description": "Tests the branch that charges the swap of the last pair and the per-index costs.",
+      "testCriteria": "Solver reports the minimum over the two choices for the last pair.",
+      "patterns": [
+        "greedy-choice",
+        "two-branch-cost"
+      ]
+    },
+    {
+      "id": "strat-equal-values",
+      "title": "All values equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Equal values satisfy the maxima condition in both branches",
+      "inputExample": "{\"nums1\":[4,4,4],\"nums2\":[4,4,4]}",
+      "description": "Both branches are free, so the answer should be zero without extra swaps.",
+      "testCriteria": "Solver returns zero.",
+      "patterns": [
+        "greedy-choice",
+        "tie-handling"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2762",
+  "number": "2762",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Expand from each start, tracking distinct values and adjacent pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Equal values",
+    "Spread exactly two",
+    "Adjacent values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the input has at least one value",
+      "inputExample": "[5]",
+      "description": "One value is one valid continuous subarray. It checks the smallest case of the count.",
+      "testCriteria": "The trace must show one subarray counted.",
+      "patterns": [
+        "sliding-window",
+        "count-subarrays"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "Every value is the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: the spread between largest and smallest is zero",
+      "inputExample": "[7,7,7,7]",
+      "description": "Equal values always keep the spread at zero, so every subarray is valid. It checks that repeated values do not break the window.",
+      "testCriteria": "The trace must show each start extending to the end without rejection.",
+      "patterns": [
+        "sliding-window",
+        "count-subarrays"
+      ]
+    },
+    {
+      "id": "strat-spread-two",
+      "title": "Spread of exactly two is allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spread exactly two",
+      "derivationTrace": "Strategy: the rule compares max minus min against two",
+      "inputExample": "[3,5,4,6]",
+      "description": "A spread of two is still valid, while three is not. The example places both kinds of subarray near each other.",
+      "testCriteria": "The trace must show the subarrays with a spread of two being counted and the ones with a larger spread being excluded.",
+      "patterns": [
+        "sliding-window",
+        "spread-limit"
+      ]
+    },
+    {
+      "id": "strat-adjacent",
+      "title": "Adjacent values change the count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent values",
+      "derivationTrace": "Strategy: the subtraction in the total uses the number of adjacent pairs",
+      "inputExample": "[2,3,4,5]",
+      "description": "Values that differ by one are next to each other in sorted order, and the solver tracks those pairs. It checks the adjacent-value bookkeeping.",
+      "testCriteria": "The trace must show the adjacent-pair count rising and falling as values enter and leave the subarray.",
+      "patterns": [
+        "sliding-window",
+        "distinct-count"
+      ]
+    }
+  ]
+}

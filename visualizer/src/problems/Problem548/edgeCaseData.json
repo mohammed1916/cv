@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem548",
+  "number": "548",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums with a set of left sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Cuts",
+    "Zero",
+    "Bounds",
+    "Equal parts"
+  ],
+  "cases": [
+    {
+      "id": "req-too-short",
+      "title": "Too few values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: four non-empty parts plus three cuts",
+      "inputExample": "[1,2,3]",
+      "description": "Four non-empty parts with three excluded cut values need at least seven values.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-all-zero",
+      "title": "All zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: values can be zero",
+      "inputExample": "[0,0,0,0,0,0,0]",
+      "description": "Every part sums to zero, so any valid cut set works.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "prefix-sum",
+        "set-of-left-sums"
+      ]
+    },
+    {
+      "id": "strat-cuts-excluded",
+      "title": "Cut values are not part of a sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cuts",
+      "derivationTrace": "Strategy: for each middle cut j, remember the left sums and test the right cut k",
+      "inputExample": "[1,2,1,2,1,2,1]",
+      "description": "Cuts at indices 1, 3 and 5 are excluded, leaving four single-value parts each summing to 1.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "prefix-sum",
+        "set-of-left-sums"
+      ]
+    },
+    {
+      "id": "strat-cut-exclusion-fail",
+      "title": "Excluding the cut changes the sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal parts",
+      "derivationTrace": "Strategy: part sums come from prefix differences that skip the cut index",
+      "inputExample": "[1,1,1,1,1,1,2]",
+      "description": "The only 2 is the last value, so it cannot be a cut with a non-empty part after it.",
+      "testCriteria": "The answer is false; the case checks that a cut value is skipped when part sums are computed.",
+      "patterns": [
+        "prefix-sum"
+      ]
+    }
+  ]
+}

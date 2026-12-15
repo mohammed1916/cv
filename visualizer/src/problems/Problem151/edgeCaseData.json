@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem151",
+  "number": "151",
+  "approaches": [
+    { "id": "main", "name": "Split, reverse, join", "isMain": true }
+  ],
+  "tags": ["Spaces", "Single", "Order"],
+  "cases": [
+    {
+      "id": "req-extra-spaces",
+      "title": "Leading, trailing and repeated spaces are dropped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Spaces",
+      "derivationTrace": "Requirement: the result has single spaces and no leading or trailing spaces",
+      "inputExample": "\"  hello   brave world  \"",
+      "description": "Spaces at the ends and between words must not leak into the output.",
+      "testCriteria": "The answer is \"world brave hello\" with exactly one space between words.",
+      "patterns": ["word-split", "whitespace-normalize"]
+    },
+    {
+      "id": "req-single-word",
+      "title": "One word stays unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the input may contain just one word",
+      "inputExample": "\"sky\"",
+      "description": "Reversing a one-word list must return that same word.",
+      "testCriteria": "The answer is \"sky\".",
+      "patterns": ["word-split"]
+    },
+    {
+      "id": "str-uneven-words",
+      "title": "Words of different lengths keep their letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the split must copy each word whole, so reversing the list never reverses letters inside a word",
+      "inputExample": "\"ab  cde f\"",
+      "description": "Words of length two, three and one show that only the word order changes, not the letters inside each word.",
+      "testCriteria": "The answer is \"f cde ab\".",
+      "patterns": ["word-split", "list-reverse"]
+    }
+  ]
+}

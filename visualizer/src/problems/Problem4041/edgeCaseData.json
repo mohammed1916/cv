@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4041",
+  "number": "4041",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-element BFS reach costs and sum table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Bounds",
+    "Cost"
+  ],
+  "cases": [
+    {
+      "id": "req-single-target",
+      "title": "Smallest target from one value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the target is at least 1",
+      "inputExample": "{\"nums\":[1],\"target\":1}",
+      "description": "The value already equals the smallest target.",
+      "testCriteria": "Reach table holds cost zero for the direct match.",
+      "patterns": [
+        "bfs-reach-cost"
+      ]
+    },
+    {
+      "id": "req-target-max",
+      "title": "Maximum size and target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: up to six values with each value up to 20 and target up to 30",
+      "inputExample": "{\"nums\":[20,20,20,20,20,20],\"target\":30}",
+      "description": "The largest input size checks the table bounds and the BFS limit.",
+      "testCriteria": "Table covers all targets up to the maximum without overflow.",
+      "patterns": [
+        "bfs-reach-cost",
+        "boundary-size"
+      ]
+    },
+    {
+      "id": "req-overshoot",
+      "title": "Intermediate value above the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cost",
+      "derivationTrace": "Requirement: the search may need values above the target before halving back down",
+      "inputExample": "{\"nums\":[7],\"target\":3}",
+      "description": "Reaching the target may require passing through a larger value first.",
+      "testCriteria": "Values above the target are considered during the search.",
+      "patterns": [
+        "bfs-reach-cost"
+      ]
+    },
+    {
+      "id": "strat-bfs-levels",
+      "title": "Shortest operation counts first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cost",
+      "derivationTrace": "Strategy: expand BFS levels so the first time a value appears is its fewest operations",
+      "inputExample": "{\"nums\":[3,5],\"target\":12}",
+      "description": "Each level adds one operation; the first level that reaches a value gives its minimum cost.",
+      "testCriteria": "Each value is recorded at the first level it appears.",
+      "patterns": [
+        "bfs-reach-cost",
+        "level-order"
+      ]
+    }
+  ]
+}

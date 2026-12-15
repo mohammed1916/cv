@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1685",
+  "number": "1685",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums on each side of the index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal values",
+    "Negatives",
+    "Split point"
+  ],
+  "cases": [
+    {
+      "id": "req-all-equal",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Equal values have zero distance to each other, so every answer is zero",
+      "inputExample": "[4,4,4]",
+      "description": "With all values the same, the sum of absolute differences must be zero at every index.",
+      "testCriteria": "Every answer must be zero.",
+      "patterns": [
+        "prefix-sum",
+        "zero-distance"
+      ]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Negative values change which side is larger, so the sign must not break the split",
+      "inputExample": "[-3,-1,2]",
+      "description": "Values below zero test that the split uses value order, not the sign.",
+      "testCriteria": "The answers must match the distance sum computed from the sorted order.",
+      "patterns": [
+        "prefix-sum",
+        "sign-independent"
+      ]
+    },
+    {
+      "id": "strat-split-prefix",
+      "title": "Running prefix at each split",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split point",
+      "derivationTrace": "The left and right prefix sums are updated as the index moves across the array",
+      "inputExample": "[1,4,6,9]",
+      "description": "The split moves past each value, so the prefix update at each step must use the new left and right totals.",
+      "testCriteria": "Each answer must equal the value times the count on the left minus the prefix, plus the suffix minus the value times the count on the right.",
+      "patterns": [
+        "prefix-sum",
+        "split-update"
+      ]
+    }
+  ]
+}

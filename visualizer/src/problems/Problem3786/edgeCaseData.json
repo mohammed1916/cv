@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3786",
+  "number": "3786",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairwise BFS distances within groups",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Distinct Labels",
+    "Shared Label",
+    "Far Apart Pair"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "There are no pairs at all",
+      "inputExample": "{\"n\":1,\"edges\":[],\"group\":[4]}",
+      "description": "The smallest tree has no pair of nodes.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "single-element",
+        "no-pairs"
+      ]
+    },
+    {
+      "id": "req-distinct",
+      "title": "Every node has a different label",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct Labels",
+      "derivationTrace": "No pair shares a label",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,2]],\"group\":[1,2,3]}",
+      "description": "With distinct labels, no pair contributes.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "no-pairs",
+        "label-check"
+      ]
+    },
+    {
+      "id": "strat-shared",
+      "title": "Several nodes share a label",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Label",
+      "derivationTrace": "Only pairs with the same label add their distance",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[1,3]],\"group\":[5,5,7,5]}",
+      "description": "The strategy measures distances between each pair of same-label nodes.",
+      "testCriteria": "Each same-label pair must add its tree distance exactly once.",
+      "patterns": [
+        "pairwise-distance",
+        "bfs-from-each"
+      ]
+    },
+    {
+      "id": "req-far",
+      "title": "The two same-label nodes are far apart",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Far Apart Pair",
+      "derivationTrace": "The path between the two ends is the longest in the tree",
+      "inputExample": "{\"n\":5,\"edges\":[[0,1],[1,2],[2,3],[3,4]],\"group\":[2,1,1,1,2]}",
+      "description": "A long path makes one pair dominate the sum.",
+      "testCriteria": "The answer must include the full path length between the two ends.",
+      "patterns": [
+        "pairwise-distance",
+        "path-length"
+      ]
+    }
+  ]
+}

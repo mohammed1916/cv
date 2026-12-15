@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1593",
+  "number": "1593",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtrack over cut positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeated pieces",
+    "Single letter",
+    "Maximum cut",
+    "Dead end"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "Single letter string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a one-letter string can only be one piece",
+      "inputExample": "{\"s\":\"q\"}",
+      "description": "The only split is the whole string, so the answer is one piece.",
+      "testCriteria": "The solver must return the trivial single piece.",
+      "patterns": [
+        "backtracking",
+        "unique-set"
+      ]
+    },
+    {
+      "id": "strat-repeat-run",
+      "title": "A run of identical letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated pieces",
+      "derivationTrace": "Strategy: a skip-if-used check prevents two equal pieces, so repeated letters limit the count",
+      "inputExample": "{\"s\":\"aaaa\"}",
+      "description": "Every single-letter piece repeats, so the search must reject duplicates and try longer pieces.",
+      "testCriteria": "The solver must not count the same piece twice.",
+      "patterns": [
+        "backtracking",
+        "unique-set"
+      ]
+    },
+    {
+      "id": "strat-max-cut",
+      "title": "Many distinct pieces possible",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Maximum cut",
+      "derivationTrace": "Strategy: the search should keep the best count over all cut choices, not the first one found",
+      "inputExample": "{\"s\":\"abcabcd\"}",
+      "description": "Several cut patterns give different counts, so the best one must be kept.",
+      "testCriteria": "The returned count must be the largest achievable, not the count from the first complete split.",
+      "patterns": [
+        "backtracking",
+        "best-so-far"
+      ]
+    },
+    {
+      "id": "strat-dead-branch",
+      "title": "Branch that has to be abandoned",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dead end",
+      "derivationTrace": "Strategy: a branch that repeats a piece is undone before trying the next cut",
+      "inputExample": "{\"s\":\"aab\"}",
+      "description": "Taking \"a\" twice fails, so the search must step back and try a longer piece.",
+      "testCriteria": "The solver must undo the used piece and still find the valid split.",
+      "patterns": [
+        "backtracking",
+        "unique-set"
+      ]
+    }
+  ]
+}

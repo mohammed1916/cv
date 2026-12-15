@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3418",
+  "number": "3418",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Neutralized-count state table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Negative coins",
+    "Neutralize budget",
+    "Zero coins",
+    "Grid edge"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One cell that is negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a single negative cell can be neutralized only if the budget allows",
+      "inputExample": "{\"coins\":[[-4]]}",
+      "description": "The state table starts at the only cell with two possible states.",
+      "testCriteria": "The answer must reflect either taking the loss or neutralizing it.",
+      "patterns": [
+        "dp-state-table",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-budget",
+      "title": "Budget of two neutralizations",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Neutralize budget",
+      "derivationTrace": "Strategy: at most two robbers can be neutralized, so the third negative cell is taken",
+      "inputExample": "{\"coins\":[[-5,-5,-5]]}",
+      "description": "Three negative cells in a row and a budget of two make the state limit visible.",
+      "testCriteria": "The table must not allow a third neutralization.",
+      "patterns": [
+        "dp-state-table",
+        "state-cap"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Mixed signs in a grid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative coins",
+      "derivationTrace": "Strategy: negative cells are chosen for neutralization only when it helps the path",
+      "inputExample": "{\"coins\":[[3,-2],[-6,1]]}",
+      "description": "The best path depends on which negative cells are neutralized.",
+      "testCriteria": "The best total must come from the state table at the bottom-right corner.",
+      "patterns": [
+        "dp-state-table",
+        "path-choice"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "All zero coins",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero coins",
+      "derivationTrace": "Requirement: zero coins never change the total",
+      "inputExample": "{\"coins\":[[0,0],[0,0]]}",
+      "description": "Every state holds the same total, so only the bounds matter.",
+      "testCriteria": "The table must fill every cell without null entries at the end.",
+      "patterns": [
+        "dp-state-table",
+        "bounds"
+      ]
+    }
+  ]
+}

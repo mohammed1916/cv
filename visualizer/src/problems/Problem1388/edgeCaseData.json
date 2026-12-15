@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1388",
+  "number": "1388",
+  "approaches": [
+    { "id": "two-linear-runs", "name": "Two linear DP runs", "isMain": true }
+  ],
+  "tags": ["One Third", "Equal Slices", "Wrap Around", "Large Values"],
+  "cases": [
+    {
+      "id": "req-one-third",
+      "title": "Three slices means picking one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One Third",
+      "derivationTrace": "Requirement: the number of picks is the slice count divided by three, so with three slices the pick count is one",
+      "inputExample": "{\"slices\":[2,8,5]}",
+      "description": "The smallest valid input must choose exactly one slice. The DP's base case must return the largest single value without allowing a second pick.",
+      "testCriteria": "The answer is the largest single slice.",
+      "patterns": ["circular-no-adjacent", "pick-k-dp"]
+    },
+    {
+      "id": "req-equal-slices",
+      "title": "All slices are equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Slices",
+      "derivationTrace": "Requirement: when every slice is the same, the answer is the pick count times that value, as long as the picks can be non-adjacent",
+      "inputExample": "{\"slices\":[4,4,4,4,4,4]}",
+      "description": "With equal values, the only thing that matters is whether the chosen positions can avoid neighbours on the circle.",
+      "testCriteria": "The answer is the pick count times the shared slice value, and the chosen slices are non-adjacent on the circle.",
+      "patterns": ["circular-no-adjacent", "pick-k-dp"]
+    },
+    {
+      "id": "str-wrap",
+      "title": "The first and last slices are neighbours",
+      "origin": "strategy",
+      "approach": "two-linear-runs",
+      "tag": "Wrap Around",
+      "derivationTrace": "Strategy: the circle is split into two linear runs, one that drops the first slice and one that drops the last, so no pick can take both ends",
+      "inputExample": "{\"slices\":[7,1,1,7,1,6]}",
+      "description": "The first and last slices touch on the circle. A method that ignores the wrap would take both and violate the rule.",
+      "testCriteria": "The best answer comes from one of the two linear runs, and no returned choice contains both the first and last slice.",
+      "patterns": ["circular-no-adjacent", "two-linear-runs"]
+    },
+    {
+      "id": "str-large-values",
+      "title": "Large values with alternating small ones",
+      "origin": "strategy",
+      "approach": "two-linear-runs",
+      "tag": "Large Values",
+      "derivationTrace": "Strategy: the DP must compare sums of large values, so the running total must not overflow or lose the best option",
+      "inputExample": "{\"slices\":[1000,1,1000,1,1000,1]}",
+      "description": "Large values sit at alternating positions. The DP has to choose the alternating large slices rather than a block of small ones.",
+      "testCriteria": "The answer is built from the large alternating slices, and the total matches the solver's DP result.",
+      "patterns": ["circular-no-adjacent", "two-linear-runs"]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3151",
+  "number": "3151",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Adjacent parity scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Adjacent Pair",
+    "Early Exit"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: the array has at least one element, so there are no adjacent pairs",
+      "inputExample": "[7]",
+      "description": "With no neighbours to compare, the scan has nothing to reject.",
+      "testCriteria": "The result must be true and the trace must not invent a pair.",
+      "patterns": [
+        "adjacent-pairs",
+        "edge-length"
+      ]
+    },
+    {
+      "id": "req-pair",
+      "title": "Two numbers with the same parity",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent Pair",
+      "derivationTrace": "Requirement: one adjacent pair, both values even",
+      "inputExample": "[4,10]",
+      "description": "The smallest failing case for the pair rule.",
+      "testCriteria": "The result must be false at the first pair.",
+      "patterns": [
+        "adjacent-pairs",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "main-early",
+      "title": "Failure in the middle stops the scan",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early Exit",
+      "derivationTrace": "Strategy: the loop returns false at the first same-parity pair",
+      "inputExample": "[1,2,3,5,6,7]",
+      "description": "A clash after a long alternating prefix should stop the scan there, not continue to the end.",
+      "testCriteria": "The trace should show the pairs before the clash and then stop.",
+      "patterns": [
+        "early-exit",
+        "adjacent-pairs"
+      ]
+    },
+    {
+      "id": "main-alt",
+      "title": "Fully alternating array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent Pair",
+      "derivationTrace": "Strategy: every pair passes, so the loop reaches the final result",
+      "inputExample": "[2,7,4,9,6]",
+      "description": "A long valid case checks that the loop covers every adjacent pair.",
+      "testCriteria": "Every pair must be visited and the final answer must be true.",
+      "patterns": [
+        "adjacent-pairs",
+        "full-scan"
+      ]
+    }
+  ]
+}

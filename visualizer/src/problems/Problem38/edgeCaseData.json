@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem38",
+  "number": "38",
+  "approaches": [
+    {
+      "id": "run-length-simulation",
+      "name": "Simulate run-length reading",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Base",
+    "Runs",
+    "Growth"
+  ],
+  "cases": [
+    {
+      "id": "req-base",
+      "title": "The first term is the seed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Base",
+      "derivationTrace": "Requirement: term 1 is the given seed, so no step runs",
+      "inputExample": "1",
+      "description": "The smallest n returns the seed without reading any run.",
+      "testCriteria": "The answer is the seed term, and no run is counted.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-pair",
+      "title": "A repeated digit is counted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Runs",
+      "derivationTrace": "Requirement: a run of two equal digits is written as its count and then the digit",
+      "inputExample": "2",
+      "description": "The second term reads a single run of one digit, so the count precedes the digit.",
+      "testCriteria": "The count written before each digit equals the length of its run in the previous term.",
+      "patterns": [
+        "run-length-encoding"
+      ]
+    },
+    {
+      "id": "req-mixed",
+      "title": "Runs of different lengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Runs",
+      "derivationTrace": "Requirement: each run is read in order, and different digits start new runs",
+      "inputExample": "6",
+      "description": "The previous term mixes runs of several lengths and digits, so each run must be counted separately.",
+      "testCriteria": "Each output pair is a run count followed by its digit, in the same order the runs appear.",
+      "patterns": [
+        "run-length-encoding",
+        "string-simulation"
+      ]
+    },
+    {
+      "id": "strat-growth",
+      "title": "Long terms hit the visual budget",
+      "origin": "strategy",
+      "approach": "run-length-simulation",
+      "tag": "Growth",
+      "derivationTrace": "Strategy: each step rewrites the whole term, so the length grows and the trace stores many steps",
+      "inputExample": "30",
+      "description": "The term grows by a roughly constant factor each step, so a large n can exceed the trace budget.",
+      "testCriteria": "The answer equals the nth term; if the trace would exceed its budget, the visual reports the limit instead of a partial term.",
+      "patterns": [
+        "string-simulation",
+        "frame-budget"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem699",
+  "number": "699",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Coordinate brute force",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Touching edges",
+    "Stacked",
+    "Tall after short",
+    "Single square"
+  ],
+  "cases": [
+    {
+      "id": "req-touch",
+      "title": "Squares that only touch do not stack",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching edges",
+      "derivationTrace": "Requirement: sharing an edge is not overlap",
+      "inputExample": "[[1,2],[3,2]]",
+      "description": "The second square starts exactly where the first ends, so it lands on the ground.",
+      "testCriteria": "The running tallest heights must stay at the side length of one square.",
+      "patterns": [
+        "interval-overlap",
+        "strict-compare"
+      ]
+    },
+    {
+      "id": "req-stack",
+      "title": "A small square lands on a bigger one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stacked",
+      "derivationTrace": "Requirement: an overlap uses the top of the square below",
+      "inputExample": "[[2,5],[3,1]]",
+      "description": "The second square lands on the first, so its height is the first height plus its own side.",
+      "testCriteria": "The second height must be the first height plus one.",
+      "patterns": [
+        "interval-overlap",
+        "running-max"
+      ]
+    },
+    {
+      "id": "strat-tall",
+      "title": "A tall square after short ones keeps the record",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tall after short",
+      "derivationTrace": "Strategy: the running maximum must not drop when a shorter square lands",
+      "inputExample": "[[1,10],[2,1],[20,5]]",
+      "description": "The third square is far away, so it stays on the ground but still matters for the record.",
+      "testCriteria": "The answers must keep the tallest height reached so far after each drop.",
+      "patterns": [
+        "running-max",
+        "interval-overlap"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "One square",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single square",
+      "derivationTrace": "Requirement: the first answer is its own side",
+      "inputExample": "[[5,4]]",
+      "description": "With no other square, the result is the side length.",
+      "testCriteria": "The answer must be [4].",
+      "patterns": [
+        "interval-overlap"
+      ]
+    }
+  ]
+}

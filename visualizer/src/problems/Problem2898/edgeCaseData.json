@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2898",
+  "number": "2898",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group by price minus index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single day",
+    "Equal prices",
+    "Linear run"
+  ],
+  "cases": [
+    {
+      "id": "req-single-day",
+      "title": "One day forms one group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single day",
+      "derivationTrace": "Requirement: a list with one entry must still return that entry as its own run",
+      "inputExample": "{\"prices\":[7]}",
+      "description": "A single day is the smallest valid input and checks the grouping key on its own.",
+      "testCriteria": "The trace creates one group with one member and returns its total.",
+      "patterns": [
+        "hash-grouping",
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-equal-prices",
+      "title": "Equal prices give shifted keys",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal prices",
+      "derivationTrace": "Requirement: equal prices with increasing index give keys that differ by one, so each day falls into a different group",
+      "inputExample": "{\"prices\":[4,4,4]}",
+      "description": "Each day has a different price-minus-index key, so no two days share a group.",
+      "testCriteria": "The trace shows three separate keys and no combined total.",
+      "patterns": [
+        "hash-grouping",
+        "key-shift"
+      ]
+    },
+    {
+      "id": "strat-linear-run",
+      "title": "Rising prices by one share a key",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Linear run",
+      "derivationTrace": "Strategy: a run where price rises by exactly one per day keeps price minus index constant, so it is one group",
+      "inputExample": "{\"prices\":[1,2,3,9,2]}",
+      "description": "The first three days form a linear run and the later days break it, which the grouping key should show.",
+      "testCriteria": "The trace puts the rising days under one key and the later days under other keys, then picks the largest group total.",
+      "patterns": [
+        "hash-grouping",
+        "linear-run"
+      ]
+    }
+  ]
+}

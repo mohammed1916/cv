@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3708",
+  "number": "3708",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running Fibonacci run",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Restart",
+    "Minimum",
+    "Length"
+  ],
+  "cases": [
+    {
+      "id": "build",
+      "title": "A run that builds on itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length",
+      "derivationTrace": "Strategy: a run keeps growing while each value is the sum of the two before it",
+      "inputExample": "{\"nums\":[1,1,2,3,5,8]}",
+      "description": "Every value after the first two is a sum of the prior pair, so the run extends each step.",
+      "testCriteria": "The trace grows the run to the full length.",
+      "patterns": [
+        "fibonacci-run"
+      ]
+    },
+    {
+      "id": "restart",
+      "title": "A break restarts the run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Restart",
+      "derivationTrace": "Strategy: a single mismatch resets the run to two, and a new run can start from there",
+      "inputExample": "{\"nums\":[1,2,3,9,4,6,10]}",
+      "description": "The run breaks at nine, and a new run forms later from 4, 6 and 10.",
+      "testCriteria": "The trace shows the reset and the later run continuing.",
+      "patterns": [
+        "fibonacci-run"
+      ]
+    },
+    {
+      "id": "min",
+      "title": "Only the minimum run length exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: any two values form a run of length two, so the answer is at least two",
+      "inputExample": "{\"nums\":[4,9,1]}",
+      "description": "No triple is a Fibonacci step, so the best run is just the minimum of two.",
+      "testCriteria": "The answer is two.",
+      "patterns": [
+        "fibonacci-run"
+      ]
+    }
+  ]
+}

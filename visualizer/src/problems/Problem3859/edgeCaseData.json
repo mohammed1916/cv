@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3859",
+  "number": "3859",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-start growth with count check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Distinct count",
+    "Minimum per value",
+    "Small window"
+  ],
+  "cases": [
+    {
+      "id": "req-distinct-count-1",
+      "title": "Fewer distinct values than k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct count",
+      "derivationTrace": "Requirement: a window must contain exactly k distinct values, so too few values means no window",
+      "inputExample": "{\"nums\":[1,2],\"k\":3,\"m\":1}",
+      "description": "The whole array has only two distinct values, so no window can reach the required three.",
+      "testCriteria": "The trace shows no window frame with the distinct count equal to k.",
+      "patterns": [
+        "sliding-window",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "req-minimum-per-value-2",
+      "title": "Each value must appear at least m times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum per value",
+      "derivationTrace": "Requirement: every distinct value in the window must reach the minimum count m",
+      "inputExample": "{\"nums\":[1,1,2,2,3,3],\"k\":2,\"m\":2}",
+      "description": "Windows with two values are only counted when both values appear at least twice inside the window.",
+      "testCriteria": "The trace shows windows rejected when any value falls below m.",
+      "patterns": [
+        "sliding-window",
+        "count-threshold"
+      ]
+    },
+    {
+      "id": "str-distinct-count-3",
+      "title": "Windows that grow past k distinct values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct count",
+      "derivationTrace": "Strategy: extend the right end and count the window only when its distinct size is exactly k",
+      "inputExample": "{\"nums\":[1,2,1,3],\"k\":2,\"m\":1}",
+      "description": "Some extensions add a third distinct value, which must not be counted, while other extensions keep exactly two.",
+      "testCriteria": "The trace shows the distinct size checked at each right end.",
+      "patterns": [
+        "sliding-window",
+        "distinct-count"
+      ]
+    }
+  ]
+}

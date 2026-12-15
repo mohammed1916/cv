@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem401",
+  "number": "401",
+  "approaches": [
+    { "id": "main", "name": "Check every valid time", "isMain": true }
+  ],
+  "tags": ["Zero", "Impossible", "Mixed bits"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "No LED is lit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: n can be 0, so only the all-off time qualifies",
+      "inputExample": "0",
+      "description": "With no lit LEDs, the only time with a zero lit count is midnight.",
+      "testCriteria": "The result contains only the time with no lit LEDs.",
+      "patterns": ["bit-count-enumeration"]
+    },
+    {
+      "id": "strat-impossible",
+      "title": "More lit LEDs than any time can show",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Impossible",
+      "derivationTrace": "Strategy: the largest hour and minute bit counts cap the total, so some n values have no match",
+      "inputExample": "9",
+      "description": "The most lit LEDs any time can show is 8, so nine lit LEDs match nothing.",
+      "testCriteria": "The result is an empty list.",
+      "patterns": ["bit-count-enumeration"]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Hour and minute bits add together",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed bits",
+      "derivationTrace": "Strategy: a time matches when its hour bit count plus its minute bit count equals n",
+      "inputExample": "2",
+      "description": "Times with one hour LED and one minute LED lit, and times with two hour LEDs and no minute LEDs, both count.",
+      "testCriteria": "Every returned time has exactly two lit LEDs in total, and no time with a different count appears.",
+      "patterns": ["bit-count-enumeration"]
+    }
+  ]
+}

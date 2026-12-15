@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3636",
+  "number": "3636",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Offline blocks with rollback",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Tie break",
+    "Threshold miss",
+    "Shared block"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element, threshold one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a one-element range has that element as its mode",
+      "inputExample": "{\"nums\":[4],\"queries\":[[0,0,1]]}",
+      "description": "The only value occurs once, which meets threshold one.",
+      "testCriteria": "The answer must be 4.",
+      "patterns": [
+        "range-mode"
+      ]
+    },
+    {
+      "id": "strat-tie",
+      "title": "Equal counts pick the smaller value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie break",
+      "derivationTrace": "Strategy: the tie rule needs both counts tracked",
+      "inputExample": "{\"nums\":[3,5,3,5],\"queries\":[[0,3,2]]}",
+      "description": "Both values occur twice, so the smaller one must be chosen.",
+      "testCriteria": "The answer must be 3.",
+      "patterns": [
+        "range-mode",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "strat-threshold-miss",
+      "title": "Best value falls short of the threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold miss",
+      "derivationTrace": "Strategy: the most frequent value must still meet the threshold",
+      "inputExample": "{\"nums\":[1,2,2,3],\"queries\":[[0,3,3]]}",
+      "description": "The most frequent value occurs only twice, below the threshold of three.",
+      "testCriteria": "The answer must be -1.",
+      "patterns": [
+        "range-mode",
+        "threshold-check"
+      ]
+    },
+    {
+      "id": "strat-shared-block",
+      "title": "Queries share a left block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared block",
+      "derivationTrace": "Strategy: queries in one block are sorted by right end and rolled back between them",
+      "inputExample": "{\"nums\":[7,7,1,7,2,2],\"queries\":[[1,5,1],[0,2,2],[2,4,1]]}",
+      "description": "Queries with nearby left ends test the rollback between them and the output order.",
+      "testCriteria": "Answers must be returned in the original query order.",
+      "patterns": [
+        "offline-queries",
+        "mo-blocks"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3665",
+  "number": "3665",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DP with mirror moves",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Grid Edge",
+    "Mirror Turn",
+    "Blocked Cell",
+    "Path Count"
+  ],
+  "cases": [
+    {
+      "id": "req-min-grid",
+      "title": "Smallest grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Grid Edge",
+      "derivationTrace": "Requirement: the grid has at least two rows and two columns",
+      "inputExample": "{\"grid\":[[0,0],[0,0]]}",
+      "description": "The smallest grid checks both boundary moves without mirrors.",
+      "testCriteria": "The solver must count the plain paths.",
+      "patterns": [
+        "grid-dp",
+        "boundary-paths"
+      ]
+    },
+    {
+      "id": "req-open-path",
+      "title": "Open grid with no mirrors",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Path Count",
+      "derivationTrace": "Requirement: an all-zero grid has only ordinary moves",
+      "inputExample": "{\"grid\":[[0,0,0],[0,0,0]]}",
+      "description": "Without mirrors the count is a standard right and down path count.",
+      "testCriteria": "The solver must match the standard path count.",
+      "patterns": [
+        "grid-dp",
+        "boundary-paths"
+      ]
+    },
+    {
+      "id": "str-mirror",
+      "title": "Mirror turns the robot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mirror Turn",
+      "derivationTrace": "Strategy: a mirror cell turns the move direction, which counts as one step",
+      "inputExample": "{\"grid\":[[0,1],[0,0]]}",
+      "description": "The mirror changes the direction of the next move, so a path must follow the reflection.",
+      "testCriteria": "The solver must show the reflection as one move.",
+      "patterns": [
+        "grid-dp",
+        "mirror-reflection"
+      ]
+    },
+    {
+      "id": "str-blocked",
+      "title": "Dead end at a mirror",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocked Cell",
+      "derivationTrace": "Strategy: a mirror that sends the robot into an edge removes that path",
+      "inputExample": "{\"grid\":[[0,1,0],[1,0,0]]}",
+      "description": "Some reflections leave the grid, so those routes contribute nothing.",
+      "testCriteria": "The solver must count only routes that stay inside the grid.",
+      "patterns": [
+        "grid-dp",
+        "mirror-reflection"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3547",
+  "number": "3547",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Zigzag along a path",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two nodes",
+    "Path",
+    "Cycle"
+  ],
+  "cases": [
+    {
+      "id": "req-two-nodes",
+      "title": "Two connected nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two nodes",
+      "derivationTrace": "Requirement: the smallest connected graph has two nodes and one edge",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1]]}",
+      "description": "One edge joins the two values.",
+      "testCriteria": "The answer is the product of the two assigned values.",
+      "patterns": [
+        "path-order"
+      ]
+    },
+    {
+      "id": "strat-path",
+      "title": "Simple path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Path",
+      "derivationTrace": "A path gets the zigzag order from one end",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[2,3]]}",
+      "description": "The zigzag assignment places large and small values alternately.",
+      "testCriteria": "The total matches the zigzag assignment.",
+      "patterns": [
+        "zigzag-assignment",
+        "path-order"
+      ]
+    },
+    {
+      "id": "strat-cycle",
+      "title": "Cycle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "A cycle has no endpoints, so the start node is arbitrary",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[2,3],[3,0]]}",
+      "description": "Every node has degree two.",
+      "testCriteria": "The total is the same from any start.",
+      "patterns": [
+        "zigzag-assignment",
+        "cycle"
+      ]
+    },
+    {
+      "id": "strat-shuffled-labels",
+      "title": "Shuffled node labels",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Path",
+      "derivationTrace": "Node labels do not follow the path order",
+      "inputExample": "{\"n\":5,\"edges\":[[3,0],[0,4],[4,1],[1,2]]}",
+      "description": "The path walk must follow the edges, not the label order.",
+      "testCriteria": "The answer is unaffected by label order.",
+      "patterns": [
+        "path-order",
+        "label-independence"
+      ]
+    }
+  ]
+}

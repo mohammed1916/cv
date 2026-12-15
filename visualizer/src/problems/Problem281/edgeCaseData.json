@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem281",
+  "number": "281",
+  "approaches": [
+    { "id": "main", "name": "Queue of cursors", "isMain": true }
+  ],
+  "tags": ["Empty vector", "Both empty", "Uneven lengths", "Alternation", "Repeated values"],
+  "cases": [
+    {
+      "id": "req-empty-first",
+      "title": "The first vector starts empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty vector",
+      "derivationTrace": "Requirement: either vector can be empty, so the queue must skip it from the start",
+      "inputExample": "[[],[8,9]]",
+      "description": "Only the second vector has values, so the iterator should return them in order without an empty turn.",
+      "testCriteria": "The output must be 8 then 9, and hasNext must become false after the last value.",
+      "patterns": ["queue-cursor", "iterator-design"]
+    },
+    {
+      "id": "req-both-empty",
+      "title": "Nothing to return",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Both empty",
+      "derivationTrace": "Requirement: both vectors can be empty, so hasNext starts false",
+      "inputExample": "[[],[]]",
+      "description": "The queue holds no cursors at all, so the first hasNext check must already say there is nothing left.",
+      "testCriteria": "hasNext must return false before any call to next.",
+      "patterns": ["queue-cursor", "iterator-design"]
+    },
+    {
+      "id": "req-uneven-lengths",
+      "title": "One vector runs out first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uneven lengths",
+      "derivationTrace": "Requirement: the lengths can differ, so the longer tail must continue after the shorter one ends",
+      "inputExample": "[[10],[20,30,40,50]]",
+      "description": "The first vector is exhausted after one value, so the remaining values come from the second vector alone.",
+      "testCriteria": "The output must include all values from the long vector after the short one is exhausted.",
+      "patterns": ["queue-cursor", "iterator-design"]
+    },
+    {
+      "id": "str-alternation",
+      "title": "Alternating turns between two cursors",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternation",
+      "derivationTrace": "Strategy: next takes the front cursor and re-queues it only if it still has values",
+      "inputExample": "[[7,1],[4,2,6]]",
+      "description": "The cursor order must rotate: the first vector, then the second, and so on while both have values.",
+      "testCriteria": "The output must interleave the vectors in turn, ending with the values that remain in the longer one.",
+      "patterns": ["queue-cursor", "iterator-design"]
+    },
+    {
+      "id": "req-repeated-values",
+      "title": "Equal values in both vectors",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated values",
+      "derivationTrace": "Requirement: values need not be distinct, so every occurrence is returned",
+      "inputExample": "[[5,5],[5]]",
+      "description": "Equal values in different vectors are still separate items for the iterator.",
+      "testCriteria": "The output must contain three fives, one per position, with no value merged or dropped.",
+      "patterns": ["queue-cursor"]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2529",
+  "number": "2529",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search both sign boundaries",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Negatives",
+    "Zero",
+    "Positives",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Only negatives",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: values range over negative, zero and positive",
+      "inputExample": "{\"nums\":[-7,-3,-1]}",
+      "description": "Every value sits below zero, so the positive count must come out as zero while the negative side carries the whole answer.",
+      "testCriteria": "The answer must come from the negative count alone, with no positive side contribution.",
+      "patterns": [
+        "binary-search-boundary",
+        "sign-split"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "Zeros do not count for either side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: each boundary search finds the first index past its sign",
+      "inputExample": "{\"nums\":[-4,0,0,0,2]}",
+      "description": "Zeros sit between the signs, so a lower-bound search for positives must skip past them instead of counting them.",
+      "testCriteria": "The solver must not count zeros as positive or negative; both sides should use their own boundary.",
+      "patterns": [
+        "binary-search-boundary",
+        "sign-split"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Only zeros and positives",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Positives",
+      "derivationTrace": "Requirement: the list can start with zeros",
+      "inputExample": "{\"nums\":[0,0,1]}",
+      "description": "No negatives exist, so the negative boundary is at index zero and the larger count is the positive side.",
+      "testCriteria": "The negative count must be zero and the positive count must be taken from the upper boundary.",
+      "patterns": [
+        "binary-search-boundary"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Equal positive and negative counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: both counts can be equal",
+      "inputExample": "{\"nums\":[-2,-1,1,2]}",
+      "description": "The two counts tie, so either choice gives the same answer; the case checks that the tie is handled without an off-by-one.",
+      "testCriteria": "The answer must equal the shared count, not one more or one less.",
+      "patterns": [
+        "binary-search-boundary"
+      ]
+    }
+  ]
+}

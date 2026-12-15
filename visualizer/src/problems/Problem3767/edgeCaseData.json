@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3767",
+  "number": "3767",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort gains, then take required and positive switches",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero switches",
+    "Forced switches",
+    "Gains",
+    "Ties",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-switches",
+      "title": "No switches are required",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero switches",
+      "derivationTrace": "Requirement: k can be zero, so only positive gains may be taken",
+      "inputExample": "{\"technique1\":[2,5],\"technique2\":[9,4],\"k\":0}",
+      "description": "With no required switches, a task is moved only when its gain is positive. Here the gains are negative, so every task stays on technique two.",
+      "testCriteria": "The total should equal the sum of technique two, with no move frames.",
+      "patterns": [
+        "greedy-gain",
+        "required-count"
+      ]
+    },
+    {
+      "id": "strat-forced-negative-switch",
+      "title": "Required switches take negative gains",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forced switches",
+      "derivationTrace": "Strategy: the first k sorted gains are added regardless of sign",
+      "inputExample": "{\"technique1\":[1,2],\"technique2\":[9,9],\"k\":2}",
+      "description": "Both switches are required, so the negative gains are taken anyway.",
+      "testCriteria": "Each forced frame should be labelled as required by k, and the total should include both negative gains.",
+      "patterns": [
+        "greedy-gain",
+        "required-count"
+      ]
+    },
+    {
+      "id": "strat-positive-beyond-k",
+      "title": "Positive gains beyond the required count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gains",
+      "derivationTrace": "Strategy: after the first k gains, only positive gains are added",
+      "inputExample": "{\"technique1\":[10,8,3],\"technique2\":[1,2,1],\"k\":1}",
+      "description": "One switch is required, and the remaining positive gains are still profitable, so they should also be taken.",
+      "testCriteria": "The trace should show one required move and the following positive moves.",
+      "patterns": [
+        "greedy-gain",
+        "sorted-gains"
+      ]
+    },
+    {
+      "id": "req-equal-gains",
+      "title": "Equal gains at the cut-off",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: two tasks can have the same gain",
+      "inputExample": "{\"technique1\":[5,5],\"technique2\":[3,3],\"k\":1}",
+      "description": "Equal gains sort together, so which task is switched does not change the total.",
+      "testCriteria": "The total should not depend on which of the equal gains is taken first.",
+      "patterns": [
+        "tie-handling",
+        "sorted-gains"
+      ]
+    },
+    {
+      "id": "req-single-task",
+      "title": "One task with a required switch",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the input can contain a single task",
+      "inputExample": "{\"technique1\":[4],\"technique2\":[9],\"k\":1}",
+      "description": "The only task is switched even though the gain is negative, because k requires it.",
+      "testCriteria": "The result should be the technique one value of that task.",
+      "patterns": [
+        "edge-length",
+        "required-count"
+      ]
+    }
+  ]
+}

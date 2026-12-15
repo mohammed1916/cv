@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem750",
+  "number": "750",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair rows and count shared columns",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pairs",
+    "Empty",
+    "Shared"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: a rectangle needs two distinct rows, so one row gives nothing",
+      "inputExample": "[[1,1,1,1]]",
+      "description": "A grid with only one row cannot hold any rectangle.",
+      "testCriteria": "The answer is 0 because no pair of rows exists.",
+      "patterns": [
+        "row-pairs"
+      ]
+    },
+    {
+      "id": "req-all-zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: corners must be ones, so a zero grid has no rectangles",
+      "inputExample": "[[0,0],[0,0]]",
+      "description": "No cell holds a one, so the count must be zero.",
+      "testCriteria": "The result is 0 with no rectangle counted.",
+      "patterns": [
+        "row-pairs",
+        "counting"
+      ]
+    },
+    {
+      "id": "str-main-one-shared",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared",
+      "derivationTrace": "Strategy: a row pair with one shared column adds nothing, because two columns are needed",
+      "inputExample": "[[1,1],[1,0]]",
+      "description": "Two rows share only one column with a one; the pair must contribute zero.",
+      "testCriteria": "The row pair adds 0 and the total stays 0.",
+      "patterns": [
+        "row-pairs",
+        "pair-counting"
+      ]
+    },
+    {
+      "id": "str-main-full-share",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared",
+      "derivationTrace": "Strategy: k shared columns give k choose 2 rectangles per row pair",
+      "inputExample": "[[1,1,1],[1,1,1],[1,1,1]]",
+      "description": "Every row pair shares all three columns, so each pair contributes three rectangles.",
+      "testCriteria": "The total equals three row pairs times three column pairs.",
+      "patterns": [
+        "row-pairs",
+        "pair-counting"
+      ]
+    }
+  ]
+}

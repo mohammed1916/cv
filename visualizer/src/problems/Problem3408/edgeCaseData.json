@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3408",
+  "number": "3408",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Map plus lazy max heap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Manager",
+    "Stale Entries",
+    "Remove Then Execute",
+    "Tie Priorities"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Execute on empty manager",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Manager",
+      "derivationTrace": "Requirement: when no task remains the answer is minus one",
+      "inputExample": "{\"ops\":[[\"execTop\"]]}",
+      "description": "The heap is empty, so the result must be the sentinel value.",
+      "testCriteria": "The trace shows the sentinel and no removal.",
+      "patterns": [
+        "lazy-heap",
+        "sentinel-result"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Equal priorities",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie Priorities",
+      "derivationTrace": "Requirement: equal priorities are ordered by the larger task identifier",
+      "inputExample": "{\"ops\":[[\"add\",1,4,5],[\"add\",2,6,5],[\"execTop\"]]}",
+      "description": "The tie rule is part of the heap key and decides which task runs.",
+      "testCriteria": "The trace shows the tie resolved by task identifier.",
+      "patterns": [
+        "lazy-heap",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "strat-stale",
+      "title": "Edited priority leaves an old entry",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stale Entries",
+      "derivationTrace": "Strategy: an edit pushes a new entry and the old one is skipped when it no longer matches the map",
+      "inputExample": "{\"ops\":[[\"add\",1,5,3],[\"edit\",5,9],[\"execTop\"]]}",
+      "description": "The old entry must be discarded because the stored priority changed.",
+      "testCriteria": "The trace shows the stale entry being popped before the current one.",
+      "patterns": [
+        "lazy-heap",
+        "stale-entries"
+      ]
+    },
+    {
+      "id": "strat-remove",
+      "title": "Removed task before execution",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remove Then Execute",
+      "derivationTrace": "Strategy: a removed task must not be executed even if its heap entry is still present",
+      "inputExample": "{\"ops\":[[\"add\",2,7,4],[\"rmv\",7],[\"execTop\"]]}",
+      "description": "Removal only updates the map, so execution must check the map.",
+      "testCriteria": "The result is minus one when the only task was removed.",
+      "patterns": [
+        "lazy-heap",
+        "stale-entries"
+      ]
+    }
+  ]
+}

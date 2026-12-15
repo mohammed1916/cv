@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3398",
+  "number": "3398",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the run limit with a flip DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already Short",
+    "Single Character",
+    "Flip Budget",
+    "Limit Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One character string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Character",
+      "derivationTrace": "Requirement: a one-character string already has a longest run of one",
+      "inputExample": "\"0\"",
+      "description": "With one character the longest run cannot be smaller, so the answer is one.",
+      "testCriteria": "The search lower bound is returned immediately.",
+      "patterns": [
+        "binary-search-answer",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-zero-ops",
+      "title": "No flips allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flip Budget",
+      "derivationTrace": "Requirement: with zero operations the answer is the original longest run",
+      "inputExample": "{\"s\":\"0011100\",\"numOps\":0}",
+      "description": "The search must return the existing longest run when no changes are possible.",
+      "testCriteria": "The trace shows zero flips needed at the original run length.",
+      "patterns": [
+        "binary-search-answer",
+        "budget-zero"
+      ]
+    },
+    {
+      "id": "strat-dp",
+      "title": "Flip DP per run limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limit Bounds",
+      "derivationTrace": "Strategy: for a fixed limit, the DP keeps the fewest flips for each last character and run length",
+      "inputExample": "{\"s\":\"101010\",\"numOps\":2}",
+      "description": "Alternating characters test both character choices at each run length.",
+      "testCriteria": "The DP states show the cheapest flips for each last character and run length.",
+      "patterns": [
+        "dp-over-runs",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "strat-already",
+      "title": "Already under the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already Short",
+      "derivationTrace": "Strategy: the search should settle quickly when the string already meets the limit",
+      "inputExample": "{\"s\":\"0110\",\"numOps\":1}",
+      "description": "The original runs are already short enough, so the lowest feasible limit is reached early.",
+      "testCriteria": "The binary search narrows to the small limit without further flips.",
+      "patterns": [
+        "binary-search-answer",
+        "early-exit"
+      ]
+    }
+  ]
+}

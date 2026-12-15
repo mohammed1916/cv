@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem666",
+  "number": "666",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth-position tree walk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "Depth-First Search",
+    "Encoding"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Root only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Encoding",
+      "derivationTrace": "Requirement: a single root is itself a root-to-leaf path",
+      "inputExample": "[\"105\"]",
+      "description": "The root is a leaf, so its value is the whole path number.",
+      "testCriteria": "The total is 5.",
+      "patterns": [
+        "tree-encoding",
+        "leaf-sum"
+      ]
+    },
+    {
+      "id": "req-right-child-only",
+      "title": "Right child only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Encoding",
+      "derivationTrace": "Requirement: the right child has position 2 under its parent",
+      "inputExample": "[\"114\", \"227\"]",
+      "description": "The only path is the root to its right child, a two-digit number.",
+      "testCriteria": "The total is the number formed from the two values in order.",
+      "patterns": [
+        "tree-encoding",
+        "position-parent"
+      ]
+    },
+    {
+      "id": "strat-two-leaves",
+      "title": "Several leaves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Encoding",
+      "derivationTrace": "Strategy: walk down from the root, extend the path number by one digit at each node, and add it at each leaf",
+      "inputExample": "[\"113\", \"215\", \"227\", \"339\", \"342\"]",
+      "description": "Several branches share the root, so each path number is built separately and summed.",
+      "testCriteria": "The total must add every root-to-leaf number once, matching algorithm.js.",
+      "patterns": [
+        "tree-encoding",
+        "leaf-sum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1599",
+  "number": "1599",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulate rotations and track best profit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Never profitable",
+    "Waiting queue",
+    "Tie on profit",
+    "Zero running cost"
+  ],
+  "cases": [
+    {
+      "id": "req-never-profit",
+      "title": "Costs always exceed income",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Never profitable",
+      "derivationTrace": "Requirement: if no rotation earns a profit, the answer must say so",
+      "inputExample": "{\"customers\":[1,1],\"boardingCost\":10,\"runningCost\":1}",
+      "description": "Each boarding earns less than it costs, so no rotation is profitable.",
+      "testCriteria": "The solver must return the not-profitable answer.",
+      "patterns": [
+        "simulation",
+        "running-best"
+      ]
+    },
+    {
+      "id": "strat-waiting-queue",
+      "title": "Queue carries over between rotations",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Waiting queue",
+      "derivationTrace": "Strategy: the waiting count is the leftover after each rotation, so a large group spreads over several rotations",
+      "inputExample": "{\"customers\":[10,0,0,0],\"boardingCost\":5,\"runningCost\":3}",
+      "description": "The queue must be carried forward so later rotations board the rest.",
+      "testCriteria": "Each rotation must board at most four customers and the leftovers must roll over.",
+      "patterns": [
+        "simulation",
+        "queue-carry"
+      ]
+    },
+    {
+      "id": "strat-tie-earliest",
+      "title": "Equal profit on two rotations",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie on profit",
+      "derivationTrace": "Strategy: only a strictly better profit should replace the best rotation so far",
+      "inputExample": "{\"customers\":[0,0],\"boardingCost\":0,\"runningCost\":0}",
+      "description": "Two rotations have the same profit, so the tie rule decides the result.",
+      "testCriteria": "The returned rotation must be the earliest one that achieves the maximum.",
+      "patterns": [
+        "simulation",
+        "running-best"
+      ]
+    },
+    {
+      "id": "strat-zero-running",
+      "title": "No running cost",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero running cost",
+      "derivationTrace": "Strategy: with no running cost, profit depends only on boarding, so the best rotation is the one that boards the most",
+      "inputExample": "{\"customers\":[3,3],\"boardingCost\":4,\"runningCost\":0}",
+      "description": "Running cost is zero, so each rotation adds only its boarding income.",
+      "testCriteria": "Profit must grow with each rotation that boards customers.",
+      "patterns": [
+        "simulation",
+        "running-best"
+      ]
+    }
+  ]
+}

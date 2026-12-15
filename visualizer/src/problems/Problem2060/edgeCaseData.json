@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2060",
+  "number": "2060",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth-first search over (i, j, pending difference) states",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Digit Runs",
+    "Pending Difference",
+    "Letter Cover"
+  ],
+  "cases": [
+    {
+      "id": "req-digit-run",
+      "title": "A digit run is one number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digit Runs",
+      "derivationTrace": "Requirement: a run of digits is read as one count, so 10 means ten unknown characters",
+      "inputExample": "{\"s1\":\"10\",\"s2\":\"a\"}",
+      "description": "The run 10 must be read as a single number, not as the digits 1 and 0 separately.",
+      "testCriteria": "The search reads the full run as one skip amount. Splitting it into two skips would change the outcome.",
+      "patterns": [
+        "digit-run-parse"
+      ]
+    },
+    {
+      "id": "strat-equal-wildcards",
+      "title": "Equal wildcards cancel out",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pending Difference",
+      "derivationTrace": "Strategy: a skip on one side adds to the pending difference and a skip on the other side subtracts from it",
+      "inputExample": "{\"s1\":\"1\",\"s2\":\"1\"}",
+      "description": "Each side skips one unknown character. The pending difference should return to zero, and the search should reach the end.",
+      "testCriteria": "The search accepts the pair without needing any letters. The final state must have a zero pending difference.",
+      "patterns": [
+        "pending-difference",
+        "state-search"
+      ]
+    },
+    {
+      "id": "strat-letter-cover",
+      "title": "A letter covers a pending skip on the other side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Letter Cover",
+      "derivationTrace": "Strategy: when the pending difference is negative, a letter in s1 reduces the debt, and when positive, a letter in s2 does",
+      "inputExample": "{\"s1\":\"ab\",\"s2\":\"2\"}",
+      "description": "The digit 2 in s2 creates two pending characters that s1 must supply with its letters.",
+      "testCriteria": "The search reaches the end with a zero pending difference by letting the letters of s1 cover the skip.",
+      "patterns": [
+        "pending-difference",
+        "letter-cover"
+      ]
+    },
+    {
+      "id": "strat-letter-mismatch",
+      "title": "Aligned letters must match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Letter Cover",
+      "derivationTrace": "Strategy: when the pending difference is zero, two letters can pair only if they are equal",
+      "inputExample": "{\"s1\":\"ab\",\"s2\":\"ac\"}",
+      "description": "The second letters differ and no skip is pending, so pairing them is not allowed.",
+      "testCriteria": "The search must not accept any path that pairs b with c. It should be unable to find a full match.",
+      "patterns": [
+        "letter-match-prune"
+      ]
+    }
+  ]
+}

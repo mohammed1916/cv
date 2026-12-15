@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1132",
+  "number": "1132",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join and group in SQL",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No reports",
+    "Duplicates",
+    "Removal without report",
+    "Rounding"
+  ],
+  "cases": [
+    {
+      "id": "req-no-reports",
+      "title": "No report rows at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No reports",
+      "derivationTrace": "Requirement: the average is over days that have reports, so an empty set must not divide by zero",
+      "inputExample": "{\"actions\":[{\"user_id\":1,\"post_id\":10,\"action_date\":\"2026-01-05\",\"action\":\"view\",\"extra\":null}],\"removals\":[]}",
+      "description": "The table has activity but no spam report, so the daily percentages have no days to average.",
+      "testCriteria": "The visual must show that no day is counted and that no division is attempted.",
+      "patterns": [
+        "sql-join-group",
+        "empty-aggregate"
+      ]
+    },
+    {
+      "id": "strat-duplicate-report",
+      "title": "Two users report the same post on one day",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: count distinct reported posts per day, so a repeated report counts once",
+      "inputExample": "{\"actions\":[{\"user_id\":1,\"post_id\":10,\"action_date\":\"2026-01-05\",\"action\":\"report\",\"extra\":\"spam\"},{\"user_id\":2,\"post_id\":10,\"action_date\":\"2026-01-05\",\"action\":\"report\",\"extra\":\"spam\"}],\"removals\":[]}",
+      "description": "Two reports for the same post on the same day are one reported post for the daily count.",
+      "testCriteria": "The visual must show one distinct post in the day count, not two.",
+      "patterns": [
+        "sql-join-group",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "strat-unmatched-removal",
+      "title": "Removal with no matching report",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Removal without report",
+      "derivationTrace": "Strategy: removals must be joined to reports, so an orphan removal is ignored",
+      "inputExample": "{\"actions\":[{\"user_id\":3,\"post_id\":20,\"action_date\":\"2026-02-01\",\"action\":\"report\",\"extra\":\"spam\"}],\"removals\":[{\"post_id\":99,\"remove_date\":\"2026-02-02\"}]}",
+      "description": "A removed post that was never reported on any day must not add to the removed count.",
+      "testCriteria": "The visual must show the orphan removal being dropped by the join.",
+      "patterns": [
+        "sql-join-group",
+        "left-join-filter"
+      ]
+    },
+    {
+      "id": "strat-rounding",
+      "title": "Average needs two decimals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: the average of daily percentages is rounded at the end, not per day",
+      "inputExample": "{\"actions\":[{\"user_id\":1,\"post_id\":1,\"action_date\":\"2026-03-01\",\"action\":\"report\",\"extra\":\"spam\"},{\"user_id\":2,\"post_id\":2,\"action_date\":\"2026-03-01\",\"action\":\"report\",\"extra\":\"spam\"},{\"user_id\":3,\"post_id\":3,\"action_date\":\"2026-03-02\",\"action\":\"report\",\"extra\":\"spam\"}],\"removals\":[{\"post_id\":1,\"remove_date\":\"2026-03-03\"}]}",
+      "description": "Two days with different percentages give a mean that is not a whole number.",
+      "testCriteria": "The visual must show the unrounded mean and the final two-decimal value.",
+      "patterns": [
+        "sql-join-group",
+        "rounding"
+      ]
+    }
+  ]
+}

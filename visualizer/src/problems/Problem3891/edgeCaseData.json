@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3891",
+  "number": "3891",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-step peak dynamic programming",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Flat Runs",
+    "Adjacent Candidates",
+    "Tie Break",
+    "Short Array"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Too short for any interior peak",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short Array",
+      "derivationTrace": "Requirement: an interior index needs a neighbour on each side",
+      "inputExample": "{\"nums\":[4,9]}",
+      "description": "Two values have no interior position, so no special index can exist.",
+      "testCriteria": "The answer must be zero operations with no candidate chosen.",
+      "patterns": [
+        "peak-candidates",
+        "no-candidate"
+      ]
+    },
+    {
+      "id": "req-flat",
+      "title": "A flat run needs raises to create peaks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flat Runs",
+      "derivationTrace": "Requirement: equal neighbours never form a strict peak, so each candidate costs at least one raise",
+      "inputExample": "{\"nums\":[3,3,3,3,3]}",
+      "description": "A flat run makes every interior position a candidate that costs something to fix.",
+      "testCriteria": "The trace must show the per-index raise cost before any choice is made.",
+      "patterns": [
+        "peak-candidates",
+        "cost-per-index"
+      ]
+    },
+    {
+      "id": "strat-adjacent",
+      "title": "Neighbouring candidates cannot both be chosen",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent Candidates",
+      "derivationTrace": "Strategy: the two-step recurrence only allows picking k with k-2, so adjacent peaks are excluded",
+      "inputExample": "{\"nums\":[1,5,1,5,1,5,1]}",
+      "description": "Consecutive interior positions share a neighbour value, so picking both changes each other cost.",
+      "testCriteria": "The DP must never combine two adjacent candidates; the trace should show the skip.",
+      "patterns": [
+        "two-step-dp",
+        "peak-candidates"
+      ]
+    },
+    {
+      "id": "strat-tie",
+      "title": "Equal counts broken by lower cost",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Break",
+      "derivationTrace": "Strategy: when the count of special indices ties, prefer the smaller total raise",
+      "inputExample": "{\"nums\":[0,2,0,2,0,2,0,2,0]}",
+      "description": "Several selections reach the same count with different costs.",
+      "testCriteria": "The reported cost must be the smallest among selections with the maximum count.",
+      "patterns": [
+        "two-step-dp",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

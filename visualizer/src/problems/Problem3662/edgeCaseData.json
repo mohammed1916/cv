@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3662",
+  "number": "3662",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count then filter in order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Letter",
+    "Frequency Threshold",
+    "All Filtered",
+    "Order Kept"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single letter equal to threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: the string may be one letter",
+      "inputExample": "{\"s\":\"a\",\"k\":1}",
+      "description": "A total of one is not below k equal to one, so the letter must be removed.",
+      "testCriteria": "The solver must use strict less-than and return an empty string.",
+      "patterns": [
+        "frequency-filter",
+        "strict-threshold"
+      ]
+    },
+    {
+      "id": "req-threshold",
+      "title": "Totals just below k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Frequency Threshold",
+      "derivationTrace": "Requirement: keep letters whose total is strictly below k",
+      "inputExample": "{\"s\":\"aabbb\",\"k\":3}",
+      "description": "Two copies of a is kept, but three copies of b is not.",
+      "testCriteria": "The solver must keep the a letters and drop the b letters.",
+      "patterns": [
+        "frequency-filter",
+        "strict-threshold"
+      ]
+    },
+    {
+      "id": "str-all-filtered",
+      "title": "Every letter too frequent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Filtered",
+      "derivationTrace": "Strategy: when every total reaches k the result is empty",
+      "inputExample": "{\"s\":\"zzzz\",\"k\":2}",
+      "description": "The filter removes all occurrences, which tests the empty output path.",
+      "testCriteria": "The solver must return an empty result.",
+      "patterns": [
+        "frequency-filter",
+        "strict-threshold"
+      ]
+    },
+    {
+      "id": "str-order",
+      "title": "Original order preserved",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order Kept",
+      "derivationTrace": "Strategy: kept letters must appear in their original positions",
+      "inputExample": "{\"s\":\"abacaba\",\"k\":3}",
+      "description": "Only some letters survive, and their relative order must be unchanged.",
+      "testCriteria": "The solver must keep the surviving letters in their original order.",
+      "patterns": [
+        "frequency-filter",
+        "order-preserving-filter"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2865",
+  "number": "2865",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack prefix and suffix sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single tower",
+    "Valley",
+    "Flat caps",
+    "Rising caps"
+  ],
+  "cases": [
+    {
+      "id": "req-single-tower",
+      "title": "One tower",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single tower",
+      "derivationTrace": "Requirement: a single tower is its own peak, so the sum is its cap",
+      "inputExample": "{\"maxHeights\":[5]}",
+      "description": "With one tower the mountain shape is trivial.",
+      "testCriteria": "Expects the cap.",
+      "patterns": [
+        "peak-sum"
+      ]
+    },
+    {
+      "id": "str-valley",
+      "title": "Dip between taller caps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Valley",
+      "derivationTrace": "Strategy: a valley limits the heights on both sides, so the stacks must stop at the dip",
+      "inputExample": "{\"maxHeights\":[3,1,4,1,5]}",
+      "description": "The dip caps both sides of the peak. The sweep must respect it.",
+      "testCriteria": "Checks the left and right stack boundaries.",
+      "patterns": [
+        "peak-sum",
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "str-flat",
+      "title": "Equal caps everywhere",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flat caps",
+      "derivationTrace": "Strategy: equal caps give ties that the stack must treat consistently",
+      "inputExample": "{\"maxHeights\":[2,2,2]}",
+      "description": "Ties appear in the stack. Popping rule must be consistent.",
+      "testCriteria": "Checks tie handling.",
+      "patterns": [
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "req-rising",
+      "title": "Caps only rise",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rising caps",
+      "derivationTrace": "Requirement: when caps rise, the peak is at the right end",
+      "inputExample": "{\"maxHeights\":[1,2,3]}",
+      "description": "The best shape peaks at the last tower.",
+      "testCriteria": "Checks the far-right peak.",
+      "patterns": [
+        "peak-sum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2808",
+  "number": "2808",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Largest gap per value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Wrap Around",
+    "Two Values",
+    "All Equal"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One position needs no seconds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: a single element is already equal to itself",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "There is nothing to copy.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "single-element-base"
+      ]
+    },
+    {
+      "id": "strat-wrap",
+      "title": "Gap across the seam matters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap Around",
+      "derivationTrace": "Strategy: gaps between occurrences wrap from the last index to the first",
+      "inputExample": "{\"nums\":[1,2,3,1]}",
+      "description": "The two 1s are adjacent only across the end of the array, so the wrap gap must be counted.",
+      "testCriteria": "The answer is 1 second, not the answer from a linear gap.",
+      "patterns": [
+        "circular-gap",
+        "positions-by-value"
+      ]
+    },
+    {
+      "id": "strat-two-values",
+      "title": "Two values split the ring evenly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Values",
+      "derivationTrace": "Strategy: each value occupies every other position, so its worst gap is 2 steps",
+      "inputExample": "{\"nums\":[1,2,1,2]}",
+      "description": "Each value has two positions separated by two steps. Half the worst gap gives the seconds.",
+      "testCriteria": "The answer is 1 second.",
+      "patterns": [
+        "circular-gap",
+        "positions-by-value"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "Already equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Equal",
+      "derivationTrace": "Requirement: every position may hold the same value",
+      "inputExample": "{\"nums\":[6,6,6,6]}",
+      "description": "No change is needed.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "circular-gap"
+      ]
+    }
+  ]
+}

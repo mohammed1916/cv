@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1883",
+  "number": "1883",
+  "approaches": [
+    {
+      "id": "rhombus-top-three",
+      "name": "Enumerate centers and radii, keep the top three distinct sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Distinct",
+    "Small grid"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one-by-one grid has only radius zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: a rhombus must fit inside the grid, so only radius zero fits here",
+      "inputExample": "{\"grid\":[[42]]}",
+      "description": "The only rhombus is the center cell itself, so the answer is a single value.",
+      "testCriteria": "The result must contain exactly one sum, equal to the cell value.",
+      "patterns": [
+        "boundary-fit",
+        "rhombus-enumeration"
+      ]
+    },
+    {
+      "id": "req-distinct-sums",
+      "title": "Equal sums are counted once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct",
+      "derivationTrace": "Requirement: the answer lists distinct sums only",
+      "inputExample": "{\"grid\":[[1,1,1],[1,1,1],[1,1,1]]}",
+      "description": "Many rhombuses have the same border sum, so repeated values must not fill the top list.",
+      "testCriteria": "The output must hold distinct values only, and the trace must skip sums already in the list.",
+      "patterns": [
+        "distinct-values",
+        "top-k"
+      ]
+    },
+    {
+      "id": "str-radius-beats-cell",
+      "title": "A larger rhombus beats every single cell",
+      "origin": "strategy",
+      "approach": "rhombus-top-three",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: test every radius at each center, not only the single cell",
+      "inputExample": "{\"grid\":[[0,9,0],[9,0,9],[0,9,0]]}",
+      "description": "The center cell is zero, but the radius-one border has a large sum, so skipping larger radii would be wrong.",
+      "testCriteria": "The largest sum must come from the radius-one rhombus at the center, and the trace must show that radius being checked.",
+      "patterns": [
+        "radius-enumeration",
+        "top-k"
+      ]
+    },
+    {
+      "id": "str-fewer-than-three",
+      "title": "Fewer than three distinct sums exist",
+      "origin": "strategy",
+      "approach": "rhombus-top-three",
+      "tag": "Distinct",
+      "derivationTrace": "Strategy: the top list may hold fewer than three values, and it must not pad",
+      "inputExample": "{\"grid\":[[5,2],[3,4]]}",
+      "description": "A 2 by 2 grid has no radius-one rhombus, so only the four single cells can produce sums.",
+      "testCriteria": "The result must contain the distinct cell values in descending order with no padding.",
+      "patterns": [
+        "top-k",
+        "radius-zero-only"
+      ]
+    }
+  ]
+}

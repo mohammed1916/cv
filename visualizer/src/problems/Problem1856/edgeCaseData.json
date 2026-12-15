@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1856",
+  "number": "1856",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic minimum intervals with prefix sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Negatives",
+    "Zeros",
+    "Modulo"
+  ],
+  "cases": [
+    {
+      "id": "strat-equal-run",
+      "title": "Equal minima keep the widest span",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Stack pops define the widest eligible interval for each minimum",
+      "inputExample": "[2,2,2]",
+      "description": "Equal values never pop each other, so the widest run for that minimum must be the one that is measured.",
+      "testCriteria": "The candidate for the shared minimum must cover the whole equal run, not only one element of it.",
+      "patterns": [
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "strat-prefix-total",
+      "title": "Interval totals come from prefix differences",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Interval sum comes from prefix boundaries",
+      "inputExample": "[3,-1,4,-2]",
+      "description": "A negative element inside a candidate interval lowers its sum, so the total must be read from prefix sums rather than a local guess.",
+      "testCriteria": "Each candidate product must use the sum of its own interval; a wider span with a negative inside must not inherit a larger total.",
+      "patterns": [
+        "prefix-sum",
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "req-modulo-last",
+      "title": "Reduce only the final maximum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulo",
+      "derivationTrace": "Requirement: only the final answer is reduced",
+      "inputExample": "[1000000,1000000]",
+      "description": "Products grow beyond the modulus, so reducing candidates early could change which candidate is largest.",
+      "testCriteria": "The reported value must be the reduced form of the largest exact candidate, not a maximum of already-reduced candidates.",
+      "patterns": [
+        "modulo-final"
+      ]
+    },
+    {
+      "id": "req-zero-minimum",
+      "title": "Zero minimum does not win over a positive single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero minima give zero products",
+      "inputExample": "[0,5,0]",
+      "description": "A zero minimum makes every interval that contains it worthless, while a lone positive element stands alone.",
+      "testCriteria": "The result should come from the single positive element, not from a wide span that includes a zero minimum.",
+      "patterns": [
+        "monotonic-stack"
+      ]
+    }
+  ]
+}

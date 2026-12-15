@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem333",
+  "number": "333",
+  "approaches": [
+    { "id": "main", "name": "Postorder DP with subtree bounds", "isMain": true }
+  ],
+  "tags": ["Empty tree", "Single node", "Root fails", "Duplicate values"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "An empty tree has no BST subtree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty tree",
+      "derivationTrace": "Requirement: the answer is a node count, and an empty tree has none",
+      "inputExample": "[]",
+      "description": "With no nodes, the largest BST size is zero.",
+      "testCriteria": "The solver returns 0.",
+      "patterns": ["base-case", "postorder-dp"]
+    },
+    {
+      "id": "req-single",
+      "title": "A single node is a BST of size one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a node with no children satisfies the BST condition trivially",
+      "inputExample": "[5]",
+      "description": "The lone node has empty subtrees on both sides, so it is a valid BST.",
+      "testCriteria": "The solver returns 1.",
+      "patterns": ["base-case", "postorder-dp"]
+    },
+    {
+      "id": "strat-root-fails",
+      "title": "A failing root hides a smaller valid subtree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Root fails",
+      "derivationTrace": "Strategy: each node reports min, max and size, so a failing parent still passes up its best valid size",
+      "inputExample": "[3,4,5,1,null,2]",
+      "description": "The whole tree is not a BST, but a smaller subtree below the failing root is, so its size must be reported.",
+      "testCriteria": "The solver returns the size of the largest valid subtree below the root, not zero.",
+      "patterns": ["postorder-dp", "subtree-bounds"]
+    },
+    {
+      "id": "strat-duplicate",
+      "title": "Duplicate values break the strict ordering",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate values",
+      "derivationTrace": "Strategy: the BST test uses strict bounds, so an equal value on the left side is not allowed",
+      "inputExample": "[2,2]",
+      "description": "The left child equals its parent, so the parent cannot be the root of a BST.",
+      "testCriteria": "The solver returns 1, counting only the child node.",
+      "patterns": ["strict-bounds", "postorder-dp"]
+    }
+  ]
+}

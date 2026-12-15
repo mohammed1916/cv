@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2512",
+  "number": "2512",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bounded min-heap of students",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All students",
+    "Tie break",
+    "Repeated words",
+    "Eviction"
+  ],
+  "cases": [
+    {
+      "id": "req-all",
+      "title": "Keep every student",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All students",
+      "derivationTrace": "Requirement: k can equal the number of students, so the heap must hold all of them",
+      "inputExample": "{\"positive_feedback\":[\"bright\"],\"negative_feedback\":[\"slow\"],\"report\":[\"bright plan\",\"slow slow\"],\"student_id\":[7,3],\"k\":2}",
+      "description": "Choosing k equal to the number of reports means nobody is removed.",
+      "testCriteria": "The output must list both ids in rank order.",
+      "patterns": [
+        "bounded-heap",
+        "full-capacity"
+      ]
+    },
+    {
+      "id": "str-tie-break",
+      "title": "Equal scores",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie break",
+      "derivationTrace": "Strategy: on equal scores the smaller student id ranks higher",
+      "inputExample": "{\"positive_feedback\":[\"clear\",\"steady\"],\"negative_feedback\":[\"late\"],\"report\":[\"clear work\",\"steady work\"],\"student_id\":[9,4],\"k\":1}",
+      "description": "Both students score the same, so only the id decides which one stays in the top k.",
+      "testCriteria": "The heap comparison must prefer the smaller id when scores tie.",
+      "patterns": [
+        "bounded-heap",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "str-repeated",
+      "title": "Repeated feedback words",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated words",
+      "derivationTrace": "Strategy: each occurrence of a feedback word counts separately",
+      "inputExample": "{\"positive_feedback\":[\"bold\"],\"negative_feedback\":[\"dull\"],\"report\":[\"bold bold dull\",\"bold\"],\"student_id\":[5,6],\"k\":1}",
+      "description": "The first student repeats a positive word and a negative word; the second has one positive word.",
+      "testCriteria": "The score must count every occurrence, not each distinct word once.",
+      "patterns": [
+        "bounded-heap",
+        "occurrence-counting"
+      ]
+    },
+    {
+      "id": "str-eviction",
+      "title": "A later student replaces the weakest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Eviction",
+      "derivationTrace": "Strategy: when the heap is full, a stronger student replaces the root",
+      "inputExample": "{\"positive_feedback\":[\"good\"],\"negative_feedback\":[\"bad\"],\"report\":[\"bad bad\",\"good\",\"good good good\",\"good bad\"],\"student_id\":[1,2,3,4],\"k\":2}",
+      "description": "The early students fill the heap, and later students push out the weakest entries.",
+      "testCriteria": "The trace must show at least one replacement at the root.",
+      "patterns": [
+        "bounded-heap",
+        "heap-eviction"
+      ]
+    }
+  ]
+}

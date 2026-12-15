@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2151",
+  "number": "2151",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate groups as bitmasks and check statements",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Consistency",
+    "Contradiction",
+    "Agreement",
+    "Small"
+  ],
+  "cases": [
+    {
+      "id": "req-contra",
+      "title": "Mutual contradiction leaves one good person at most",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Contradiction",
+      "derivationTrace": "Requirement: two people who each call the other bad cannot both be good",
+      "inputExample": "[[2,0],[0,2]]",
+      "description": "Two people with opposing claims. A group containing both fails, so only one can be counted.",
+      "testCriteria": "The largest group must not contain both people, and the reported count must reflect a single valid member.",
+      "patterns": [
+        "bitmask-enumeration",
+        "consistency-check"
+      ]
+    },
+    {
+      "id": "req-agree",
+      "title": "Full agreement keeps everyone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Agreement",
+      "derivationTrace": "Requirement: every off-diagonal statement says good, so the whole group is consistent",
+      "inputExample": "[[2,1,1],[1,2,1],[1,1,2]]",
+      "description": "Everyone vouches for everyone. The largest group is the entire set.",
+      "testCriteria": "The whole set is consistent, so the reported count must cover every person.",
+      "patterns": [
+        "bitmask-enumeration",
+        "consistency-check"
+      ]
+    },
+    {
+      "id": "main-silent",
+      "title": "Silent people do not constrain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Consistency",
+      "derivationTrace": "Strategy: a 2 entry is skipped, so a person who makes no claim never breaks a group",
+      "inputExample": "[[2,0,2],[1,2,2],[2,0,2]]",
+      "description": "Some entries are no-statement, so the consistency check must ignore them rather than treat them as bad.",
+      "testCriteria": "Result counts the largest subset whose claims about members are all satisfied, with no-statement entries ignored.",
+      "patterns": [
+        "bitmask-enumeration",
+        "consistency-check"
+      ]
+    },
+    {
+      "id": "main-cycle",
+      "title": "Cyclic claims force a split",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Contradiction",
+      "derivationTrace": "Strategy: a cycle of good claims around three people has to be checked as a whole group",
+      "inputExample": "[[2,1,0],[0,2,1],[1,0,2]]",
+      "description": "Each person claims the next one is good while the one after is bad. Several subsets must be tested to find the largest valid one.",
+      "testCriteria": "The chosen group must pass every statement check, and the failing statements must be identifiable.",
+      "patterns": [
+        "bitmask-enumeration",
+        "consistency-check"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2887",
+  "number": "2887",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mask then fill with zero",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Nothing missing",
+    "All missing",
+    "Other missing cells",
+    "Single row"
+  ],
+  "cases": [
+    {
+      "id": "req-nothing-missing",
+      "title": "Every quantity is present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nothing missing",
+      "derivationTrace": "Requirement: when the mask is all false, no cell changes",
+      "inputExample": "{\"products\":[{\"name\":\"Pen\",\"quantity\":4,\"price\":2},{\"name\":\"Cup\",\"quantity\":0,\"price\":5}]}",
+      "description": "Zero is a real quantity and must not be replaced.",
+      "testCriteria": "The output must equal the input.",
+      "patterns": [
+        "missing-value-fill",
+        "mask"
+      ]
+    },
+    {
+      "id": "req-all-missing",
+      "title": "Every quantity is missing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All missing",
+      "derivationTrace": "Requirement: every row is filled with zero",
+      "inputExample": "{\"products\":[{\"name\":\"Lamp\",\"quantity\":null,\"price\":9},{\"name\":\"Desk\",\"quantity\":null,\"price\":120}]}",
+      "description": "The mask selects all rows.",
+      "testCriteria": "Both quantities must become 0.",
+      "patterns": [
+        "missing-value-fill",
+        "mask"
+      ]
+    },
+    {
+      "id": "strat-other-missing",
+      "title": "Missing price stays missing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Other missing cells",
+      "derivationTrace": "Strategy: the fill targets quantity only",
+      "inputExample": "{\"products\":[{\"name\":\"Mug\",\"quantity\":null,\"price\":null}]}",
+      "description": "A missing price must remain missing while the quantity is filled.",
+      "testCriteria": "The quantity must become 0 and the price stays null.",
+      "patterns": [
+        "missing-value-fill",
+        "column-scope"
+      ]
+    },
+    {
+      "id": "strat-single-row",
+      "title": "One row table",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single row",
+      "derivationTrace": "Strategy: the mask and the fill both work on a single row",
+      "inputExample": "{\"products\":[{\"name\":\"Kite\",\"quantity\":null,\"price\":15}]}",
+      "description": "The smallest non-empty table.",
+      "testCriteria": "The output must be one row with quantity 0.",
+      "patterns": [
+        "missing-value-fill",
+        "boundary"
+      ]
+    }
+  ]
+}

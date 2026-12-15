@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1786",
+  "number": "1786",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra from the target, then count by distance order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Direct edge",
+    "Ties",
+    "Weights",
+    "Disconnected"
+  ],
+  "cases": [
+    {
+      "id": "req-direct-edge",
+      "title": "Single edge is the only path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Direct edge",
+      "derivationTrace": "Requirement: count paths from node 1 to node n",
+      "inputExample": "{\"n\":2,\"edges\":[[1,2,4]]}",
+      "description": "The only path is the single edge. Its weight must not change the count of paths.",
+      "testCriteria": "The count must reflect the one direct step from the start to the target.",
+      "patterns": [
+        "restricted-path-count",
+        "dijkstra-distance"
+      ]
+    },
+    {
+      "id": "strat-equal-distance-blocked",
+      "title": "Equal distances block a step",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Two nodes at the same distance share an edge, but a restricted path may not use it",
+      "inputExample": "{\"n\":4,\"edges\":[[1,2,1],[1,3,1],[2,3,1],[2,4,1],[3,4,1]]}",
+      "description": "Nodes 2 and 3 are equally far from node n and share an edge. The restricted path may not step across that edge.",
+      "testCriteria": "The edge between equally distant nodes must not contribute a step.",
+      "patterns": [
+        "restricted-path-count",
+        "strict-distance"
+      ]
+    },
+    {
+      "id": "strat-weight-not-hops",
+      "title": "Distance is weighted, not hop count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Weights",
+      "derivationTrace": "A heavy edge can still be a valid step when its far end is nearer by weighted distance",
+      "inputExample": "{\"n\":4,\"edges\":[[1,4,10],[1,2,1],[2,3,1],[3,4,1]]}",
+      "description": "The restriction uses weighted distance from node n. A heavy direct edge may be valid while a light neighbour may not.",
+      "testCriteria": "Steps must be judged by weighted distance from node n, not by hop count.",
+      "patterns": [
+        "restricted-path-count",
+        "dijkstra-distance"
+      ]
+    },
+    {
+      "id": "strat-unreachable",
+      "title": "Start cannot reach the target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Disconnected",
+      "derivationTrace": "Node 1 keeps an infinite distance and is skipped in the ordering",
+      "inputExample": "{\"n\":4,\"edges\":[[1,2,1],[3,4,2]]}",
+      "description": "Node 1 has no route to node n. Its distance stays unset, so it must be skipped rather than compared as a number.",
+      "testCriteria": "The solver must report no restricted path and must not compare infinite distances incorrectly.",
+      "patterns": [
+        "restricted-path-count",
+        "unreachable-node"
+      ]
+    }
+  ]
+}

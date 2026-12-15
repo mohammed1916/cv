@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3003",
+  "number": "3003",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each single-letter change, then count greedy partitions with at most k letters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Every Change Matters",
+    "Large k",
+    "Single Letter"
+  ],
+  "cases": [
+    {
+      "id": "req-k1",
+      "title": "k equals one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Every Change Matters",
+      "inputExample": "{\"s\":\"abca\",\"k\":1}",
+      "description": "With k equal to 1, each partition holds one distinct letter, so a change can merge two runs.",
+      "testCriteria": "The solver must test changes and report the best partition count.",
+      "patterns": [
+        "greedy-partition",
+        "single-change-search"
+      ]
+    },
+    {
+      "id": "strat-large",
+      "title": "k at the maximum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large k",
+      "inputExample": "{\"s\":\"abcdef\",\"k\":26}",
+      "description": "With k at 26 the whole string fits in one partition whatever the change.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "greedy-partition"
+      ]
+    },
+    {
+      "id": "req-one-letter",
+      "title": "A single letter string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "inputExample": "{\"s\":\"a\",\"k\":1}",
+      "description": "The shortest string has one partition, and a change cannot increase that below one.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "greedy-partition"
+      ]
+    }
+  ]
+}

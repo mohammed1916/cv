@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3650",
+  "number": "3650",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra on doubled graph",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small Graph",
+    "Reversal",
+    "Cost Doubling",
+    "Unreachable"
+  ],
+  "cases": [
+    {
+      "id": "req-two-nodes",
+      "title": "Smallest graph with one edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small Graph",
+      "derivationTrace": "Requirement: at least two nodes and one edge",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1,4]]}",
+      "description": "The smallest legal graph checks that the start and target are handled without any intermediate node.",
+      "testCriteria": "The solver must return the single edge cost without reversal.",
+      "patterns": [
+        "shortest-path",
+        "dijkstra"
+      ]
+    },
+    {
+      "id": "req-reverse-needed",
+      "title": "Reversal is the only way",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reversal",
+      "derivationTrace": "Requirement: an edge may be used backwards once at twice the cost",
+      "inputExample": "{\"n\":3,\"edges\":[[1,0,2],[1,2,1]]}",
+      "description": "From node 0 no forward edge leaves, so the path must use the reversed arc of 1 to 0.",
+      "testCriteria": "The solver must use the doubled reverse arc and report its cost.",
+      "patterns": [
+        "shortest-path",
+        "reverse-arc"
+      ]
+    },
+    {
+      "id": "str-cost-doubling",
+      "title": "Direct edge beats a reversed detour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cost Doubling",
+      "derivationTrace": "Strategy: compare a direct edge with a reversed route whose cost is doubled",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,1],[1,2,6],[0,2,5]]}",
+      "description": "The cheapest route is not always the one using fewest edges, so the doubled cost has to be compared.",
+      "testCriteria": "The solver must pick the cheaper of the forward and doubled options.",
+      "patterns": [
+        "shortest-path",
+        "dijkstra",
+        "reverse-arc"
+      ]
+    },
+    {
+      "id": "str-unreachable",
+      "title": "Target has no connection",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unreachable",
+      "derivationTrace": "Strategy: the last node is not in the component of node 0",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,2]]}",
+      "description": "Reversals only help along existing edges, so a missing link means the target stays unreachable.",
+      "testCriteria": "The solver must report that the target cannot be reached.",
+      "patterns": [
+        "shortest-path",
+        "unreachable-target"
+      ]
+    }
+  ]
+}

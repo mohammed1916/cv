@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1951",
+  "number": "1951",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Self join with pair ordering",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Self join",
+    "Ties",
+    "Pair ordering",
+    "Single relation"
+  ],
+  "cases": [
+    {
+      "id": "req-tie-for-max",
+      "title": "Several pairs tie for the largest count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: every pair with the maximum count is returned, not only one",
+      "inputExample": "{\"Relations\":[{\"user_id\":1,\"follower_id\":5},{\"user_id\":2,\"follower_id\":5},{\"user_id\":1,\"follower_id\":6},{\"user_id\":2,\"follower_id\":6},{\"user_id\":3,\"follower_id\":7},{\"user_id\":4,\"follower_id\":7}]}",
+      "description": "Two different pairs each share two followers, and a third pair shares only one.",
+      "testCriteria": "Solver must return all pairs tied at the top count.",
+      "patterns": [
+        "self-join",
+        "ties-kept"
+      ]
+    },
+    {
+      "id": "strat-pair-ordering",
+      "title": "Pair appears once regardless of order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair ordering",
+      "derivationTrace": "Strategy: self join needs user_id ordering so (a,b) and (b,a) are not both counted",
+      "inputExample": "{\"Relations\":[{\"user_id\":8,\"follower_id\":3},{\"user_id\":2,\"follower_id\":3},{\"user_id\":8,\"follower_id\":4},{\"user_id\":2,\"follower_id\":4}]}",
+      "description": "Users 2 and 8 share followers 3 and 4, and they are visible from either side of the join.",
+      "testCriteria": "Solver must report the pair once, not twice.",
+      "patterns": [
+        "self-join",
+        "pair-dedup"
+      ]
+    },
+    {
+      "id": "req-single-relation",
+      "title": "One relation cannot make a pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single relation",
+      "derivationTrace": "Requirement: a pair needs two distinct users with a shared follower, so one row yields no answer",
+      "inputExample": "{\"Relations\":[{\"user_id\":1,\"follower_id\":2}]}",
+      "description": "Only one relation row exists.",
+      "testCriteria": "Solver must return an empty result without error.",
+      "patterns": [
+        "self-join",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "req-one-shared-follower",
+      "title": "Only one pair shares a follower",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: the maximum is taken over all pairs, even when that maximum is one",
+      "inputExample": "{\"Relations\":[{\"user_id\":1,\"follower_id\":9},{\"user_id\":2,\"follower_id\":9},{\"user_id\":3,\"follower_id\":9},{\"user_id\":4,\"follower_id\":8}]}",
+      "description": "Three users share one follower, so each of their pairs has the same count.",
+      "testCriteria": "Solver must return every pair from the group of three.",
+      "patterns": [
+        "self-join",
+        "ties-kept"
+      ]
+    }
+  ]
+}

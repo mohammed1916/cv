@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1772",
+  "number": "1772",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Distinct-word counts with stable sort",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Duplicates",
+    "Substring",
+    "Absent"
+  ],
+  "cases": [
+    {
+      "id": "req-tie-order",
+      "title": "Equal counts keep input order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: features with the same count keep their original relative order",
+      "inputExample": "{\"features\":[\"cat\",\"dog\",\"fish\"],\"responses\":[\"cat dog\"]}",
+      "description": "Two features share the same count, so their relative order must come from the input list, not from alphabetical order.",
+      "testCriteria": "Features with equal counts must keep their original relative order.",
+      "patterns": [
+        "stable-sort",
+        "tie-break-by-index"
+      ]
+    },
+    {
+      "id": "strat-substring-not-word",
+      "title": "A prefix of a word is not a match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Substring",
+      "derivationTrace": "Whole-word membership after splitting, so a longer word does not count for its prefix feature",
+      "inputExample": "{\"features\":[\"ab\",\"abc\"],\"responses\":[\"abc\"]}",
+      "description": "A response that contains abc must not count for the feature ab. The solver splits into words and checks membership.",
+      "testCriteria": "ab must not receive a count from the word abc.",
+      "patterns": [
+        "whole-word-match",
+        "distinct-set"
+      ]
+    },
+    {
+      "id": "strat-repeat-in-response",
+      "title": "Repeated mention inside one response",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "The distinct-word set removes repeats within a response",
+      "inputExample": "{\"features\":[\"red\",\"blue\"],\"responses\":[\"red red red blue\",\"blue\"]}",
+      "description": "A feature repeated inside one response should add at most one to its count for that response.",
+      "testCriteria": "Repeated mentions within one response must add at most one per feature.",
+      "patterns": [
+        "distinct-set",
+        "counting"
+      ]
+    },
+    {
+      "id": "strat-absent-last",
+      "title": "Feature never mentioned",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Absent",
+      "derivationTrace": "Zero counts remain in the output and fall behind positive counts",
+      "inputExample": "{\"features\":[\"zeta\",\"alpha\",\"mid\"],\"responses\":[\"mid alpha\"]}",
+      "description": "A feature with no matches still appears in the output, placed by its original position among the zero counts.",
+      "testCriteria": "Zero-count features must appear after positive counts, in their original order.",
+      "patterns": [
+        "stable-sort",
+        "zero-count"
+      ]
+    },
+    {
+      "id": "strat-per-response-count",
+      "title": "Counts are per response, not per occurrence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Each feature is counted once per response, so ranks depend on response count",
+      "inputExample": "{\"features\":[\"ab\",\"cd\",\"ef\"],\"responses\":[\"ab cd ef\",\"ef cd ab\",\"ef\"]}",
+      "description": "Features get different counts from how many responses mention them. This checks highest-first ordering.",
+      "testCriteria": "Highest count first, where each count is the number of responses that mention the feature.",
+      "patterns": [
+        "counting",
+        "stable-sort"
+      ]
+    }
+  ]
+}

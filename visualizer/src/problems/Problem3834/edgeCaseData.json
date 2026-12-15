@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3834",
+  "number": "3834",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack with cascading merges",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Cascade",
+    "No Merge",
+    "Run of Equal",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "main-cascade",
+      "title": "A merge creates a value that merges again",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cascade",
+      "derivationTrace": "Strategy: the new sum can equal the value now on top, so merges repeat",
+      "inputExample": "{\"nums\":[2,2,4,8]}",
+      "description": "Each new value merges with the top, and the merged sum then merges with the next top in the same step.",
+      "testCriteria": "The final stack is one merged value.",
+      "patterns": [
+        "cascade-merge",
+        "stack-merge"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No adjacent equal pair at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Merge",
+      "derivationTrace": "Requirement: when no neighbours match, the stack keeps every value",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "Nothing ever merges, so the output equals the input in order.",
+      "testCriteria": "The result is the original list.",
+      "patterns": [
+        "stack-merge"
+      ]
+    },
+    {
+      "id": "req-run",
+      "title": "A run of equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Run of Equal",
+      "derivationTrace": "Requirement: equal values merge in the order they arrive",
+      "inputExample": "{\"nums\":[3,3,3]}",
+      "description": "The first two merge into one value, and the third stays separate because it no longer matches the top.",
+      "testCriteria": "The stack ends with a merged value followed by the unmerged one.",
+      "patterns": [
+        "stack-merge",
+        "equal-neighbour-break"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: one value leaves the stack unchanged",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "There is nothing to compare with.",
+      "testCriteria": "The output is the single value.",
+      "patterns": [
+        "single-element"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1013",
+  "number": "1013",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running sum closing thirds",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Not Divisible",
+    "Zero Sum",
+    "Negative Values",
+    "Trailing Zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-not-div",
+      "title": "Total not divisible by three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Not Divisible",
+      "derivationTrace": "Requirement: three equal parts need the total to split into thirds",
+      "inputExample": "[1,2,3,4]",
+      "description": "The total is ten, which has no integer third, so the answer must be false without scanning further.",
+      "testCriteria": "The visual must stop at the divisibility check.",
+      "patterns": [
+        "prefix-sum",
+        "divisibility-gate"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "All zero values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Sum",
+      "derivationTrace": "Requirement: a zero total gives target zero, so every cut point that keeps pieces nonempty qualifies",
+      "inputExample": "[0,0,0]",
+      "description": "Three zeros can be split into three nonempty pieces, each with sum zero.",
+      "testCriteria": "The answer must be true, and the counting must not require nonzero values.",
+      "patterns": [
+        "prefix-sum",
+        "zero-target"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values move the running sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Values",
+      "derivationTrace": "Requirement: values can be negative, so the running sum can return to the target after going down",
+      "inputExample": "[-1,0,1,-1,0,1]",
+      "description": "Running sums can rise and fall, so the scan must count every return to the target, not only the first.",
+      "testCriteria": "The visual must follow the true running totals and must not assume they only grow.",
+      "patterns": [
+        "prefix-sum",
+        "target-count"
+      ]
+    },
+    {
+      "id": "str-trailing",
+      "title": "Trailing zeros join the last piece",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trailing Zeros",
+      "derivationTrace": "Strategy: after two cuts close, zeros at the end can extend the last piece without changing its sum",
+      "inputExample": "[1,0,1,0,1,0]",
+      "description": "The scan closes a part at each matching prefix and stops before the final index so the last piece is not empty.",
+      "testCriteria": "The visual must show where each cut closes and that the last cut stays before the final element.",
+      "patterns": [
+        "prefix-sum",
+        "cut-closing"
+      ]
+    }
+  ]
+}

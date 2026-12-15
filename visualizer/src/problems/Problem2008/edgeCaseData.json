@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2008",
+  "number": "2008",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DP over endpoints with ride tips",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dynamic Programming",
+    "Intervals",
+    "Ride Choice",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single-ride",
+      "title": "One ride only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ride Choice",
+      "derivationTrace": "Requirement: with one ride the earnings are its distance plus its tip",
+      "inputExample": "{\"n\":4,\"rides\":[[1,4,0]]}",
+      "description": "A single ride covers the whole road.",
+      "testCriteria": "The result equals the ride distance.",
+      "patterns": [
+        "dp-by-endpoint"
+      ]
+    },
+    {
+      "id": "req-distance-only",
+      "title": "All tips are zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Intervals",
+      "derivationTrace": "Requirement: a zero tip leaves only distance as earnings",
+      "inputExample": "{\"n\":6,\"rides\":[[1,3,0],[3,6,0]]}",
+      "description": "Two rides meet at point 3, so they chain without any tips.",
+      "testCriteria": "The result equals the total distance.",
+      "patterns": [
+        "dp-by-endpoint",
+        "interval-chain"
+      ]
+    },
+    {
+      "id": "main-take-or-skip",
+      "title": "Overlapping ride versus several short rides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ride Choice",
+      "derivationTrace": "Strategy: at each point the driver either skips the step or finishes a ride ending there",
+      "inputExample": "{\"n\":8,\"rides\":[[1,8,30],[2,4,5],[4,7,6]]}",
+      "description": "One long ride competes with two shorter rides that chain together.",
+      "testCriteria": "The visual must show both options at each endpoint and the best total.",
+      "patterns": [
+        "dp-by-endpoint",
+        "interval-choice"
+      ]
+    },
+    {
+      "id": "req-same-interval",
+      "title": "Two rides with the same endpoints",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: rides with identical start and end keep both tips, and only the better tip is taken",
+      "inputExample": "{\"n\":5,\"rides\":[[2,5,1],[2,5,9]]}",
+      "description": "The two rides differ only in tip, so the tip must decide the choice.",
+      "testCriteria": "The result uses the larger tip for that interval.",
+      "patterns": [
+        "interval-choice",
+        "tie-break-tip"
+      ]
+    }
+  ]
+}

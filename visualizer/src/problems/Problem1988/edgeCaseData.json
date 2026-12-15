@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1988",
+  "number": "1988",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join by capacity then minimum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Fit",
+    "Boundary",
+    "Ties",
+    "Multiple Schools"
+  ],
+  "cases": [
+    {
+      "id": "req-no-fit",
+      "title": "No score fits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Fit",
+      "derivationTrace": "Requirement: a school may have no fitting score, which gives -1",
+      "inputExample": "{\"schools\":[[1,3]],\"exam\":[[500,4]]}",
+      "description": "The only exam row needs four places, which is more than the school can take.",
+      "testCriteria": "The output must be -1 for that school.",
+      "patterns": [
+        "left-join-default",
+        "empty-group"
+      ]
+    },
+    {
+      "id": "req-boundary-capacity",
+      "title": "Capacity equals count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the comparison is inclusive",
+      "inputExample": "{\"schools\":[[2,10]],\"exam\":[[700,10]]}",
+      "description": "The school capacity matches the count exactly, so the score fits.",
+      "testCriteria": "The score must be included at the boundary.",
+      "patterns": [
+        "inclusive-boundary",
+        "join-condition"
+      ]
+    },
+    {
+      "id": "strat-lowest-fit",
+      "title": "Several fitting scores",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the cutoff is the lowest score among those that fit",
+      "inputExample": "{\"schools\":[[3,20]],\"exam\":[[900,5],[800,12],[700,25]]}",
+      "description": "Two scores fit within capacity, and the lower of those two is the cutoff.",
+      "testCriteria": "The minimum over fitting rows must be returned, not the first row.",
+      "patterns": [
+        "group-minimum",
+        "join-then-min"
+      ]
+    },
+    {
+      "id": "strat-many-schools",
+      "title": "Schools with different capacity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple Schools",
+      "derivationTrace": "Strategy: each school is grouped on its own capacity",
+      "inputExample": "{\"schools\":[[1,5],[2,50]],\"exam\":[[600,5],[400,40]]}",
+      "description": "The small school fits only the first score, and the large school fits both, so their cutoffs differ.",
+      "testCriteria": "Each school must be grouped independently with its own result row.",
+      "patterns": [
+        "group-minimum",
+        "per-group-result"
+      ]
+    }
+  ]
+}

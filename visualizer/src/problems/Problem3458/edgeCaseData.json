@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3458",
+  "number": "3458",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Block closure from first occurrence",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero K",
+    "Whole String",
+    "Nested Blocks",
+    "Overlap"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-k",
+      "title": "Zero substrings needed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero K",
+      "derivationTrace": "Requirement: choosing zero substrings is always possible",
+      "inputExample": "{\"s\":\"abcd\",\"k\":0}",
+      "description": "No block is required, so the answer is trivially yes.",
+      "testCriteria": "Answer must be true.",
+      "patterns": [
+        "trivial-case"
+      ]
+    },
+    {
+      "id": "req-whole",
+      "title": "Only the whole string is closed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole String",
+      "derivationTrace": "Requirement: a block that covers the whole string does not count",
+      "inputExample": "{\"s\":\"abab\",\"k\":1}",
+      "description": "Closing the letters a and b always spans the entire string.",
+      "testCriteria": "Answer must be false.",
+      "patterns": [
+        "exclusion-rule",
+        "block-closure"
+      ]
+    },
+    {
+      "id": "strat-nested",
+      "title": "Nested closed blocks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested Blocks",
+      "derivationTrace": "Strategy: a block grows until every letter inside has all occurrences included, so a smaller block can sit inside a larger one",
+      "inputExample": "{\"s\":\"abacbdcd\",\"k\":2}",
+      "description": "The closure of one letter can absorb others, and the scan must keep the non-nested choice.",
+      "testCriteria": "Answer must select disjoint blocks only.",
+      "patterns": [
+        "block-closure",
+        "interval-scheduling"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Overlapping candidate blocks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: chosen substrings must not overlap",
+      "inputExample": "{\"s\":\"abcabc\",\"k\":2}",
+      "description": "Two closed blocks can share positions, so only one of them may be taken.",
+      "testCriteria": "Answer must respect the disjointness requirement.",
+      "patterns": [
+        "interval-scheduling"
+      ]
+    }
+  ]
+}

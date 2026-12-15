@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2481",
+  "number": "2481",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Parity case split",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single piece",
+    "Even",
+    "Odd"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Single piece needs no cut",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single piece",
+      "derivationTrace": "Requirement: n can be one",
+      "inputExample": "{\"n\":1}",
+      "description": "A circle that is already one piece needs no cuts at all.",
+      "testCriteria": "The solver takes the first branch and reports no cuts.",
+      "patterns": [
+        "special-case"
+      ]
+    },
+    {
+      "id": "req-even",
+      "title": "Even number of pieces",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Even",
+      "derivationTrace": "Requirement: an even count of pieces can use diameters",
+      "inputExample": "{\"n\":6}",
+      "description": "Diameters meet at the centre and split the circle evenly, so half as many cuts as pieces is enough.",
+      "testCriteria": "The view shows the even branch and half the piece count.",
+      "patterns": [
+        "parity-split",
+        "halving"
+      ]
+    },
+    {
+      "id": "req-odd",
+      "title": "Odd count greater than one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd",
+      "derivationTrace": "Requirement: an odd count above one needs one cut per piece",
+      "inputExample": "{\"n\":7}",
+      "description": "A diameter cannot produce an odd split, so the cut count equals the piece count.",
+      "testCriteria": "The odd branch uses n cuts.",
+      "patterns": [
+        "parity-split"
+      ]
+    },
+    {
+      "id": "strat-two",
+      "title": "Smallest even case",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even",
+      "derivationTrace": "Strategy: the even branch also covers two pieces",
+      "inputExample": "{\"n\":2}",
+      "description": "Two pieces need one diameter, which is the boundary between the even and the single cut cases.",
+      "testCriteria": "The even branch returns the half count for the smallest even input.",
+      "patterns": [
+        "parity-split",
+        "boundary-value"
+      ]
+    }
+  ]
+}

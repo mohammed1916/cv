@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3432",
+  "number": "3432",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sum split scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two values",
+    "Even total",
+    "Odd total",
+    "Parity of total"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Two values, one split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two values",
+      "derivationTrace": "Requirement: with two values there is exactly one split and it is between them",
+      "inputExample": "{\"nums\":[1,2]}",
+      "description": "There is a single split point. Its left and right sums differ by an odd number here.",
+      "testCriteria": "The visual must show one split and report it as not counted.",
+      "patterns": [
+        "prefix-split",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-odd",
+      "title": "Odd total sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd total",
+      "derivationTrace": "Requirement: the difference of two sums has the same parity as their total",
+      "inputExample": "{\"nums\":[4,1,6]}",
+      "description": "The total is odd, so every difference is odd and no split can count.",
+      "testCriteria": "The visual must show every split with an odd difference and no counted split.",
+      "patterns": [
+        "prefix-split",
+        "parity-argument"
+      ]
+    },
+    {
+      "id": "strat-even-total",
+      "title": "Even total counts every split",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity of total",
+      "derivationTrace": "Strategy: the difference is the total minus twice the left sum, so an even total makes every split count",
+      "inputExample": "{\"nums\":[1,3,5,7,2]}",
+      "description": "An even total makes the left-right difference even at each split, so the running scan should count all of them.",
+      "testCriteria": "The visual must show the running left sum and the difference at every split, with the parity identical across splits.",
+      "patterns": [
+        "prefix-split",
+        "parity-argument"
+      ]
+    },
+    {
+      "id": "strat-running-left",
+      "title": "Running left sum at each split",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even total",
+      "derivationTrace": "Strategy: move one element at a time, updating the left sum rather than recomputing it",
+      "inputExample": "{\"nums\":[2,4,6,8]}",
+      "description": "Each step adds one value to the left side and removes it from the right, so the scan keeps both sums with one addition per step.",
+      "testCriteria": "The visual must show the left sum changing by exactly one element per step.",
+      "patterns": [
+        "prefix-sum",
+        "split-scan"
+      ]
+    }
+  ]
+}

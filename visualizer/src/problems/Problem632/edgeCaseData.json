@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem632",
+  "number": "632",
+  "approaches": [
+    { "id": "main", "name": "Min-heap of list pointers", "isMain": true }
+  ],
+  "tags": ["Ties", "Duplicates", "Exhausted List", "Window"],
+  "cases": [
+    {
+      "id": "req-shared-value",
+      "title": "Every list holds the same value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: the range may be a single point when all lists share one value",
+      "inputExample": "[[4],[4],[4]]",
+      "description": "Each list has one entry and all three entries are equal, so the tightest possible range covers that single value.",
+      "testCriteria": "The answer is the range from 4 to 4.",
+      "patterns": ["min-max-window", "tie-handling"]
+    },
+    {
+      "id": "req-duplicates-in-list",
+      "title": "Repeated values inside one list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: lists are sorted but may repeat values, so a pointer can sit on equal entries",
+      "inputExample": "[[1,2,2],[2,2,3]]",
+      "description": "Repeated entries must not block the pointer from advancing. The best window touches a value from each list with the smallest span.",
+      "testCriteria": "The answer is the range from 2 to 2, because both lists contain the value 2.",
+      "patterns": ["min-heap-pointers", "duplicate-values"]
+    },
+    {
+      "id": "strategy-advance-minimum-list",
+      "title": "Only the list holding the minimum moves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window",
+      "derivationTrace": "Strategy: advance the pointer of the list that supplies the smallest current value, since only it can raise the low end",
+      "inputExample": "[[1,50],[2,3],[4,60]]",
+      "description": "The first list has a large second value. Advancing the other lists first gives a much tighter range than moving the first list, so the algorithm must keep the minimum list moving.",
+      "testCriteria": "The answer is the range from 1 to 4.",
+      "patterns": ["min-heap-pointers", "sliding-window"]
+    },
+    {
+      "id": "strategy-stop-at-exhausted-list",
+      "title": "Stop when one list runs out",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exhausted List",
+      "derivationTrace": "Strategy: once any list has no next value, no later window can contain one of its values",
+      "inputExample": "[[1,2,3],[7]]",
+      "description": "The single-value list fixes the high end at seven. Once the first list has been stepped through its last value, no further window can cover every list.",
+      "testCriteria": "The answer is the range from 3 to 7, and the loop must stop instead of reading past the end of the one-element list.",
+      "patterns": ["min-heap-pointers", "early-termination"]
+    }
+  ]
+}

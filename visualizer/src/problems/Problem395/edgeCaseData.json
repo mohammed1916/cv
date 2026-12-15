@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem395",
+  "number": "395",
+  "approaches": [
+    { "id": "main", "name": "Split at rare characters", "isMain": true }
+  ],
+  "tags": ["Short", "Rare", "Whole valid", "Minimum k"],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "A string shorter than k has no answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short",
+      "derivationTrace": "Requirement: a valid substring needs at least k characters",
+      "inputExample": "ab,3",
+      "description": "The whole string is shorter than k, so the length check returns 0 at once.",
+      "testCriteria": "The answer is 0 with no counting.",
+      "patterns": ["rare-character-split"]
+    },
+    {
+      "id": "strat-rare-split",
+      "title": "A rare character splits the string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rare",
+      "derivationTrace": "Strategy: a character below k cannot appear in any valid substring, so cut there",
+      "inputExample": "aaabbbcc,3",
+      "description": "The letter c occurs only twice, so it splits the string into aaabbb and an empty piece.",
+      "testCriteria": "The answer is the length of the aaabbb piece, which is valid on its own.",
+      "patterns": ["rare-character-split", "recursive-split"]
+    },
+    {
+      "id": "strat-whole-valid",
+      "title": "The whole string qualifies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Whole valid",
+      "derivationTrace": "Strategy: when every count is at least k, no split is needed",
+      "inputExample": "aabbcc,2",
+      "description": "Each letter appears exactly twice, which meets k = 2, so the whole string is the answer.",
+      "testCriteria": "The answer is the full length of the string.",
+      "patterns": ["rare-character-split"]
+    },
+    {
+      "id": "req-k-one",
+      "title": "With k equal to one every character counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum k",
+      "derivationTrace": "Requirement: k can be 1, so every character already meets the count",
+      "inputExample": "xyz,1",
+      "description": "No character is rare when k is 1, so the whole string is valid.",
+      "testCriteria": "The answer is the full length of the string.",
+      "patterns": ["rare-character-split"]
+    }
+  ]
+}

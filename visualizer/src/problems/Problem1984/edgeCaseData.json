@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1984",
+  "number": "1984",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted sliding window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Pick",
+    "Whole Array",
+    "Duplicates",
+    "Unsorted Input"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "Choose a single score",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Pick",
+      "derivationTrace": "Requirement: k can be 1, so every window has zero spread",
+      "inputExample": "{\"nums\":[10,3,8],\"k\":1}",
+      "description": "Choosing one score always gives a spread of zero, so the answer is zero.",
+      "testCriteria": "The answer must be zero with no window comparison needed.",
+      "patterns": [
+        "sliding-window",
+        "single-element-window"
+      ]
+    },
+    {
+      "id": "req-k-whole",
+      "title": "Choose every score",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole Array",
+      "derivationTrace": "Requirement: k can equal the number of scores",
+      "inputExample": "{\"nums\":[4,9,1],\"k\":3}",
+      "description": "The only window is the whole sorted array, so its spread is the answer.",
+      "testCriteria": "The spread must be taken between the smallest and largest of all values.",
+      "patterns": [
+        "sliding-window",
+        "full-window"
+      ]
+    },
+    {
+      "id": "strat-duplicate-scores",
+      "title": "Repeated scores form a tight run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: equal scores sit next to each other after sorting",
+      "inputExample": "{\"nums\":[7,7,7,2,9],\"k\":3}",
+      "description": "Three sevens form a run with zero spread once the list is sorted.",
+      "testCriteria": "The window must find the run of equal values.",
+      "patterns": [
+        "sliding-window",
+        "sorted-runs"
+      ]
+    },
+    {
+      "id": "strat-unsorted",
+      "title": "Unsorted input order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted Input",
+      "derivationTrace": "Strategy: the window only works after sorting, so the input order must not matter",
+      "inputExample": "{\"nums\":[90,10,50,20,80],\"k\":2}",
+      "description": "The closest pair is not adjacent in the input, but it is adjacent after sorting.",
+      "testCriteria": "The solver must sort before sliding the window.",
+      "patterns": [
+        "sort-then-window",
+        "sliding-window"
+      ]
+    }
+  ]
+}

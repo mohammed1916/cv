@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2549",
+  "number": "2549",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Board closure by remainder rule",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Parity"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "The smallest bound stays a single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n can be 1, so no i can be added",
+      "inputExample": "{\"n\":1}",
+      "description": "With n equal to 1 the board can only ever hold one value.",
+      "testCriteria": "The solver must report a single distinct number and terminate.",
+      "patterns": [
+        "fixpoint-iteration"
+      ]
+    },
+    {
+      "id": "req-cap",
+      "title": "Largest allowed n still settles",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n up to the visualization cap, so many passes are possible",
+      "inputExample": "{\"n\":30}",
+      "description": "The upper bound produces the largest closure and the most passes.",
+      "testCriteria": "The loop must stop and every added value must lie between 1 and n.",
+      "patterns": [
+        "fixpoint-iteration",
+        "bounded-set"
+      ]
+    },
+    {
+      "id": "main-chain",
+      "title": "New values feed later passes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: a value added in one pass can unlock another value in the next pass",
+      "inputExample": "{\"n\":5}",
+      "description": "Starting from 5, some additions only become possible after another value has been added.",
+      "testCriteria": "The count must include values added in later passes, not only the first pass.",
+      "patterns": [
+        "fixpoint-iteration",
+        "set-closure"
+      ]
+    },
+    {
+      "id": "main-no-growth",
+      "title": "Even start with no legal additions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: when x mod i is never 1 for any allowed i, the fixed point is the start set",
+      "inputExample": "{\"n\":2}",
+      "description": "The board never changes, so the loop should exit after one clean pass.",
+      "testCriteria": "The answer must reflect only the starting value.",
+      "patterns": [
+        "fixpoint-iteration"
+      ]
+    }
+  ]
+}

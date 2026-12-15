@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3065",
+  "number": "3065",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count values below threshold",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "None below",
+    "All below",
+    "Negatives",
+    "Equal to threshold"
+  ],
+  "cases": [
+    {
+      "id": "req-none-below",
+      "title": "Nothing under the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "None below",
+      "derivationTrace": "Requirement: the answer is the count of values below k, which can be zero",
+      "inputExample": "{\"nums\":[9,12,15],\"k\":8}",
+      "description": "Every value is at or above the threshold.",
+      "testCriteria": "The result must be zero operations.",
+      "patterns": [
+        "threshold-count",
+        "zero-answer"
+      ]
+    },
+    {
+      "id": "req-all-below",
+      "title": "Everything under the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All below",
+      "derivationTrace": "Requirement: when every value is below k, the count equals the length",
+      "inputExample": "{\"nums\":[1,2,3,4],\"k\":10}",
+      "description": "Each value falls below the threshold.",
+      "testCriteria": "The result must equal the list length.",
+      "patterns": [
+        "threshold-count",
+        "full-count"
+      ]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: values are integers, so negatives must compare like any other value",
+      "inputExample": "{\"nums\":[-5,-1,0,3],\"k\":0}",
+      "description": "Some values are negative and fall below zero.",
+      "testCriteria": "The solver must count the negative values below the threshold.",
+      "patterns": [
+        "threshold-count",
+        "signed-comparison"
+      ]
+    },
+    {
+      "id": "strat-strict-threshold",
+      "title": "Value equal to the threshold",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal to threshold",
+      "derivationTrace": "Strategy: the scan counts strictly below k, so an equal value is excluded",
+      "inputExample": "{\"nums\":[4,4,5,3],\"k\":4}",
+      "description": "Two values sit exactly on the threshold.",
+      "testCriteria": "Equal values must not be counted; only the value 3 counts.",
+      "patterns": [
+        "threshold-count",
+        "strict-comparison"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem102",
+  "number": "102",
+  "approaches": [
+    { "id": "level-queue", "name": "Level-order queue", "isMain": true }
+  ],
+  "tags": ["Empty tree", "Single node", "Level boundary", "Skewed"],
+  "cases": [
+    {
+      "id": "req-empty-tree",
+      "title": "No root gives no rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty tree",
+      "derivationTrace": "Requirement: the tree may have no nodes",
+      "inputExample": "[]",
+      "description": "The queue starts empty, so no level is ever built.",
+      "testCriteria": "The result is an empty list and the queue is never filled.",
+      "patterns": ["empty-input", "bfs-level-queue"]
+    },
+    {
+      "id": "req-single-node",
+      "title": "One node is one row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a tree may be a single root",
+      "inputExample": "[1]",
+      "description": "The root is the only node in the only level.",
+      "testCriteria": "The result has exactly one row, holding the single value.",
+      "patterns": ["single-node", "bfs-level-queue"]
+    },
+    {
+      "id": "strat-level-boundary",
+      "title": "Freeze the size of each level",
+      "origin": "strategy",
+      "approach": "level-queue",
+      "tag": "Level boundary",
+      "derivationTrace": "Strategy: count the queue at the start of each level so children added during the level wait for the next row",
+      "inputExample": "[6,2,9,null,4,8]",
+      "description": "The root's children form row two, while the grandchildren must start row three and never join row two.",
+      "testCriteria": "The second row holds only the root's two children, and the grandchildren appear in a separate later row.",
+      "patterns": ["bfs-level-queue", "level-size-freeze"]
+    },
+    {
+      "id": "req-skewed-chain",
+      "title": "A tree with one node per level",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Skewed",
+      "derivationTrace": "Requirement: the tree can be a single path, so every level holds one value",
+      "inputExample": "[1,null,2,null,3]",
+      "description": "Each row has one node, which checks that empty levels are not created when a child is missing.",
+      "testCriteria": "Every row holds exactly one value, and no empty row is added.",
+      "patterns": ["one-sided-tree", "bfs-level-queue"]
+    }
+  ]
+}

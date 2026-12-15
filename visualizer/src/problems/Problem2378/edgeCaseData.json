@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2378",
+  "number": "2378",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tree DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Negative Weight",
+    "Star Tree",
+    "Matching Choice"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Only the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "A tree with one node has no edges, so the only valid selection is the empty one.",
+      "inputExample": "{\"parents\":[-1],\"weights\":[5]}",
+      "description": "The answer should reflect that no edge can be chosen.",
+      "testCriteria": "Trivial tree",
+      "patterns": [
+        "tree-dp",
+        "empty-selection"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Negative weights are skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Weight",
+      "derivationTrace": "An edge with a negative weight never helps the total, so the DP must be able to choose nothing for that child.",
+      "inputExample": "{\"parents\":[-1,0,0],\"weights\":[-4,-2,-7]}",
+      "description": "The trace should show the empty choice winning at every child.",
+      "testCriteria": "All negative",
+      "patterns": [
+        "tree-dp",
+        "empty-selection"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Star with one matched child",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star Tree",
+      "derivationTrace": "The root has several children, but each node may be matched to at most one of them, so only one child can be taken.",
+      "inputExample": "{\"parents\":[-1,0,0,0],\"weights\":[1,8,3,5]}",
+      "description": "The solver should pick the best single child instead of adding every child.",
+      "testCriteria": "Root competition",
+      "patterns": [
+        "tree-dp",
+        "one-match-per-node"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Chain where matching shifts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Matching Choice",
+      "derivationTrace": "In a path, taking the middle edge can block both neighbours, so the best answer may skip it.",
+      "inputExample": "{\"parents\":[-1,0,1,2],\"weights\":[2,9,4,6]}",
+      "description": "The DP state for a node matched to a child must be compared with the state that stays free.",
+      "testCriteria": "Path tradeoff",
+      "patterns": [
+        "tree-dp",
+        "free-vs-matched"
+      ]
+    }
+  ]
+}

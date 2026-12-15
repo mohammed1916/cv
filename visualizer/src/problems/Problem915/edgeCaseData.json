@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem915",
+  "number": "915",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Committed left maximum with a forward boundary",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary one",
+    "Equal values",
+    "Forced extension"
+  ],
+  "cases": [
+    {
+      "id": "req-shortest-prefix",
+      "title": "Shortest left part is one element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary one",
+      "derivationTrace": "Requirement: the shortest valid left part may be the first element alone",
+      "inputExample": "[1,5,9]",
+      "description": "The first value is already no greater than everything to its right.",
+      "testCriteria": "The visual must place the cut after the first element.",
+      "patterns": [
+        "prefix-maximum"
+      ]
+    },
+    {
+      "id": "str-equal-earliest",
+      "title": "Equal values allow the earliest cut",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: equal values satisfy the rule, so the boundary stops at the first valid position",
+      "inputExample": "[1,1,1,1]",
+      "description": "Repeated values do not force the boundary to move.",
+      "testCriteria": "The visual must cut after the first element.",
+      "patterns": [
+        "prefix-maximum"
+      ]
+    },
+    {
+      "id": "str-forced-extension",
+      "title": "A later small value forces extension",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forced extension",
+      "derivationTrace": "Strategy: a value below the committed left maximum moves the boundary forward and raises that maximum",
+      "inputExample": "[4,2,6,1,9]",
+      "description": "The early cut fails at the small value, so the left part grows to include it.",
+      "testCriteria": "The visual must extend the left part past the small value and update the left maximum.",
+      "patterns": [
+        "prefix-maximum",
+        "boundary-advance"
+      ]
+    }
+  ]
+}

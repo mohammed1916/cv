@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3344",
+  "number": "3344",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Layer growth with OR sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero limit",
+    "Tiny limit",
+    "Layer boundary",
+    "Upper limit"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-limit",
+      "title": "Zero total allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero limit",
+      "derivationTrace": "Requirement: a limit of zero allows no layer at all",
+      "inputExample": "{\"s\":0}",
+      "description": "Even the smallest layer exceeds a zero budget.",
+      "testCriteria": "The answer must be the empty size and the trace should stop before any layer is added.",
+      "patterns": [
+        "layer-growth"
+      ]
+    },
+    {
+      "id": "req-tiny-limit",
+      "title": "Tiny limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tiny limit",
+      "derivationTrace": "Requirement: a very small limit tests the first layer only",
+      "inputExample": "{\"s\":1}",
+      "description": "The first layer is judged alone against the small budget.",
+      "testCriteria": "The trace must stop at the first comparison against the limit.",
+      "patterns": [
+        "layer-growth",
+        "threshold-check"
+      ]
+    },
+    {
+      "id": "str-layer-boundary",
+      "title": "Limit just below a layer total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Layer boundary",
+      "derivationTrace": "Strategy: a limit one unit short of the next layer must stop the growth at the previous size",
+      "inputExample": "{\"s\":50}",
+      "description": "The sum of the next layer lands near the limit, so the stopping comparison must be exact.",
+      "testCriteria": "The trace must show the growth stopping at the largest layer whose total is at most the limit.",
+      "patterns": [
+        "layer-growth",
+        "threshold-check"
+      ]
+    },
+    {
+      "id": "req-upper-limit",
+      "title": "Largest allowed limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper limit",
+      "derivationTrace": "Requirement: the input range ends at 5000, so the loop must stay within bounds at the top",
+      "inputExample": "{\"s\":5000}",
+      "description": "The largest allowed budget grows many layers and tests the loop bound.",
+      "testCriteria": "The solver must terminate and never exceed the limit in its trace.",
+      "patterns": [
+        "layer-growth",
+        "loop-bound"
+      ]
+    }
+  ]
+}

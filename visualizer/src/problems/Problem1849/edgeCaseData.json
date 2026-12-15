@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1849",
+  "number": "1849",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking over the first chunk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two parts only",
+    "Leading zeros",
+    "Long numbers"
+  ],
+  "cases": [
+    {
+      "id": "req-two-chunks",
+      "title": "Minimum of two parts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two parts only",
+      "derivationTrace": "Requirement: the split must produce at least two values",
+      "inputExample": "{\"s\":\"4321\"}",
+      "description": "Without at least two chunks no descending split exists.",
+      "testCriteria": "The solver rejects a single chunk and only accepts splits with two or more chunks.",
+      "patterns": [
+        "backtracking",
+        "split-search"
+      ]
+    },
+    {
+      "id": "main-leading-zero-chunk",
+      "title": "Leading zeros in chunks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading zeros",
+      "derivationTrace": "Strategy: chunks are compared by numeric value even with zeros",
+      "inputExample": "{\"s\":\"1009\"}",
+      "description": "A chunk like zero-zero-nine must still be read as a number.",
+      "testCriteria": "Numeric comparison of chunks respects leading zeros.",
+      "patterns": [
+        "backtracking",
+        "numeric-chunks"
+      ]
+    },
+    {
+      "id": "main-long-chunk",
+      "title": "Digits beyond safe integer range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long numbers",
+      "derivationTrace": "Strategy: use arbitrary-precision integers for chunk values",
+      "inputExample": "{\"s\":\"99999999999999999998\"}",
+      "description": "A very long chunk must still decrease by exactly one in the next chunk.",
+      "testCriteria": "The solver handles the long chunk without losing precision.",
+      "patterns": [
+        "backtracking",
+        "big-integer"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2366",
+  "number": "2366",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan from the right and split into fewest parts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorted",
+    "Split",
+    "Right to left",
+    "Equal values"
+  ],
+  "cases": [
+    {
+      "id": "req-sorted",
+      "title": "An already sorted array needs no replacements",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted",
+      "derivationTrace": "Requirement: an input can already be non-decreasing",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "Original case: no value needs splitting.",
+      "testCriteria": "The solver must report no replacements.",
+      "patterns": [
+        "right-to-left-split"
+      ]
+    },
+    {
+      "id": "str-right-to-left",
+      "title": "The right neighbour sets the limit for each value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Right to left",
+      "derivationTrace": "Strategy: scanning right to left keeps the smallest part of each value as large as allowed",
+      "inputExample": "{\"nums\":[3,9,3]}",
+      "description": "Original case: a large middle value must be split so the left side fits.",
+      "testCriteria": "The solver must split the middle value so the result is non-decreasing.",
+      "patterns": [
+        "right-to-left-split",
+        "greedy-largest-part"
+      ]
+    },
+    {
+      "id": "str-equal-values",
+      "title": "Equal values need no split",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: when a value does not exceed its right neighbour, it stays whole",
+      "inputExample": "{\"nums\":[5,5,5]}",
+      "description": "Original case: all values are equal.",
+      "testCriteria": "The solver must report no replacements.",
+      "patterns": [
+        "right-to-left-split"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One value is always sorted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted",
+      "derivationTrace": "Requirement: the array can have one value",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "Original case: there is nothing to compare.",
+      "testCriteria": "The solver must report no replacements.",
+      "patterns": [
+        "right-to-left-split"
+      ]
+    }
+  ]
+}

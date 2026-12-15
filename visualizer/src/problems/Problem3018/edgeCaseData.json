@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3018",
+  "number": "3018",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Layered reachable states",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Branching",
+    "Both ends"
+  ],
+  "cases": [
+    {
+      "id": "no-query-fits",
+      "title": "First query exceeds every value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: a query needs a value at least as large as itself at one end, so no removal exists",
+      "inputExample": "{\"nums\":[1,2,3],\"queries\":[9]}",
+      "description": "The first query cannot be served by any value.",
+      "testCriteria": "The answer must report zero processed queries.",
+      "patterns": [
+        "layered-search",
+        "empty-state"
+      ]
+    },
+    {
+      "id": "both-ends-branch",
+      "title": "Front and back both qualify",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both ends",
+      "derivationTrace": "Strategy: when front and back both qualify, two states survive to the next query",
+      "inputExample": "{\"nums\":[4,1,5,2],\"queries\":[3,2]}",
+      "description": "The first query can be served from either end, and each choice leaves a different interval.",
+      "testCriteria": "The solver must keep both surviving intervals and continue from each.",
+      "patterns": [
+        "layered-search",
+        "interval-states"
+      ]
+    },
+    {
+      "id": "front-blocks-back",
+      "title": "Front removal takes the element back needs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Branching",
+      "derivationTrace": "Strategy: removing from the front may leave no qualifying value at the back",
+      "inputExample": "{\"nums\":[5,1,1,4],\"queries\":[4,5]}",
+      "description": "One removal consumes the only large value that the next query needs.",
+      "testCriteria": "The search must stop at the layer where no state remains.",
+      "patterns": [
+        "layered-search",
+        "interval-states"
+      ]
+    },
+    {
+      "id": "single-value",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: a single value can serve one query at most",
+      "inputExample": "{\"nums\":[5],\"queries\":[1]}",
+      "description": "The smallest array shows one removal and an exhausted state.",
+      "testCriteria": "The answer must count at most one query.",
+      "patterns": [
+        "boundary-length"
+      ]
+    }
+  ]
+}

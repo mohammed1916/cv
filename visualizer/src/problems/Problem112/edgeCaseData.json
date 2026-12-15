@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem112",
+  "number": "112",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Root-to-leaf running sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Size",
+    "Leaf",
+    "Sum"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-tree",
+      "title": "An empty tree has no path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Constraint: the root may be missing",
+      "inputExample": "{\"root\":[],\"target_sum\":0}",
+      "description": "No root-to-leaf path exists, even if the target is zero.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "base-case",
+        "path-sum"
+      ]
+    },
+    {
+      "id": "req-internal-target",
+      "title": "A matching internal node is not enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaf",
+      "derivationTrace": "Requirement: the path must end at a leaf",
+      "inputExample": "{\"root\":[1,2],\"target_sum\":1}",
+      "description": "The root has a sum of 1 but is not a leaf, and the only leaf sums to 3.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "leaf-check",
+        "running-sum"
+      ]
+    },
+    {
+      "id": "strat-negative",
+      "title": "Negative values change the running sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sum",
+      "derivationTrace": "The solver subtracts each node value from the remaining target",
+      "inputExample": "{\"root\":[2,3,null,4],\"target_sum\":9}",
+      "description": "The running sum must reach the target exactly at a leaf, not at an internal node.",
+      "testCriteria": "The path 2, 3, 4 sums to 9, so the answer is true.",
+      "patterns": [
+        "running-sum",
+        "dfs-backtrack-free"
+      ]
+    },
+    {
+      "id": "req-negative-target",
+      "title": "A negative target is allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sum",
+      "derivationTrace": "Constraint: the target is any integer in range",
+      "inputExample": "{\"root\":[-2,null,-3],\"target_sum\":-5}",
+      "description": "The sum can be negative, so the comparison must not assume a positive target.",
+      "testCriteria": "The answer is true for the single path -2 then -3.",
+      "patterns": [
+        "signed-sums"
+      ]
+    }
+  ]
+}

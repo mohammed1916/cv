@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4061",
+  "number": "4061",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Line check with one pivot square",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Lines",
+    "Pivot",
+    "Board"
+  ],
+  "cases": [
+    {
+      "id": "req-same-square",
+      "title": "Same square needs no move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lines",
+      "derivationTrace": "Requirement: when source and target coincide, zero moves are needed",
+      "inputExample": "{\"source\":[4,4],\"target\":[4,4]}",
+      "description": "The queen is already at the target; the visual should show no movement.",
+      "testCriteria": "Answer is zero moves.",
+      "patterns": [
+        "line-check",
+        "edge-same"
+      ]
+    },
+    {
+      "id": "str-one-line",
+      "title": "One move along a shared line",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lines",
+      "derivationTrace": "Strategy: a single move reaches any square on the same row, column or diagonal",
+      "inputExample": "{\"source\":[1,1],\"target\":[1,8]}",
+      "description": "The squares share a row with no blockers on an empty board; the visual shows one straight move.",
+      "testCriteria": "Answer is one move.",
+      "patterns": [
+        "line-check",
+        "one-move"
+      ]
+    },
+    {
+      "id": "str-pivot",
+      "title": "Two moves through a pivot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pivot",
+      "derivationTrace": "Strategy: when no line joins the squares, some pivot square shares a line with both",
+      "inputExample": "{\"source\":[2,3],\"target\":[7,5]}",
+      "description": "No row, column or diagonal joins the two squares, so a pivot must be chosen.",
+      "testCriteria": "Visual shows a pivot square on a line with both endpoints.",
+      "patterns": [
+        "pivot-search",
+        "two-moves"
+      ]
+    },
+    {
+      "id": "req-corner",
+      "title": "Corner to corner on the diagonal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lines",
+      "derivationTrace": "Requirement: opposite corners share a long diagonal, the farthest pair on the board that still needs one move",
+      "inputExample": "{\"source\":[1,1],\"target\":[8,8]}",
+      "description": "The full diagonal is one line; the visual should show a single move.",
+      "testCriteria": "Answer is one move.",
+      "patterns": [
+        "line-check",
+        "board-edge"
+      ]
+    }
+  ]
+}

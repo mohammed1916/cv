@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem751",
+  "number": "751",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Largest aligned block from each start",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Alignment",
+    "Single",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-single-address",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: n can be 1, so the cover must still produce a /32 block",
+      "inputExample": "[\"255.0.0.7\", 1]",
+      "description": "A single address becomes one full-length prefix.",
+      "testCriteria": "The output is one prefix with length 32 for that address.",
+      "patterns": [
+        "aligned-blocks",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-full-slash-24",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: a run that exactly fills an aligned block should use that block, not smaller ones",
+      "inputExample": "[\"10.0.0.0\", 256]",
+      "description": "256 addresses starting on a block boundary form one /24.",
+      "testCriteria": "The output is the single prefix covering that block.",
+      "patterns": [
+        "aligned-blocks",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-main-unaligned-start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alignment",
+      "derivationTrace": "Strategy: the start address decides the largest block that can begin there",
+      "inputExample": "[\"10.0.0.1\", 3]",
+      "description": "An odd start forces a small first block before larger aligned blocks.",
+      "testCriteria": "The cover begins with a /32 and then a /31 for the remaining addresses.",
+      "patterns": [
+        "aligned-blocks",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

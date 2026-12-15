@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem916",
+  "number": "916",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Maximum letter counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Repeated letters",
+    "No match"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "A one-letter requirement filters the words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: each word in the second list adds a letter requirement, so a single letter filters words that lack it",
+      "inputExample": "{\"words1\":[\"abc\",\"de\"],\"words2\":[\"a\"]}",
+      "description": "One required letter, with one word containing it and one not.",
+      "testCriteria": "Only words containing the letter may appear in the output, in their original order.",
+      "patterns": [
+        "letter-count-max",
+        "universal-filter"
+      ]
+    },
+    {
+      "id": "strat-max-count",
+      "title": "The maximum count per letter wins across words2",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: the combined requirement keeps the largest count of each letter, not the sum",
+      "inputExample": "{\"words1\":[\"aaxb\",\"ab\"],\"words2\":[\"aab\",\"b\"]}",
+      "description": "The second list needs two a's and one b. The first word has enough of each, while the second word lacks a second a.",
+      "testCriteria": "Only the first word may be returned. The solver must use per-letter maxima and not add the counts across words2.",
+      "patterns": [
+        "letter-count-max",
+        "universal-filter"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No word satisfies the requirement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: if no word has the required letter, the output must be empty",
+      "inputExample": "{\"words1\":[\"xyz\",\"uvw\"],\"words2\":[\"q\"]}",
+      "description": "A required letter that appears in no word.",
+      "testCriteria": "The output must be an empty list, not an error.",
+      "patterns": [
+        "letter-count-max",
+        "universal-filter"
+      ]
+    }
+  ]
+}

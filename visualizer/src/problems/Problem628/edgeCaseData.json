@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem628",
+  "number": "628",
+  "approaches": [
+    { "id": "main", "name": "Streaming top three and bottom two", "isMain": true }
+  ],
+  "tags": ["All negative", "Two negatives", "Duplicates", "Zeros", "Value limits"],
+  "cases": [
+    {
+      "id": "req-all-negative",
+      "title": "All-negative input picks the least negative three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All negative",
+      "derivationTrace": "Requirement: any three values may be negative, so the best product can be negative when no positive product exists",
+      "inputExample": "[-9,-4,-2,-1]",
+      "description": "Every product is negative, so the best answer is the one closest to zero.",
+      "testCriteria": "The solver picks the three values nearest zero, not the largest magnitudes.",
+      "patterns": ["sign-handling", "streaming-top-k"]
+    },
+    {
+      "id": "strat-two-negatives",
+      "title": "Two large negatives beat three positives",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two negatives",
+      "derivationTrace": "Strategy: the two smallest values multiplied by the largest can be the best product",
+      "inputExample": "[-10,-9,1,2]",
+      "description": "Two negatives multiply to a positive number, which the largest value then scales.",
+      "testCriteria": "The solver returns the product of the two most negative values and the largest value, not the three largest.",
+      "patterns": ["streaming-top-k", "sign-handling"]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Repeated values fill several top slots",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: tracking the top three must keep equal values as separate entries",
+      "inputExample": "[3,3,3]",
+      "description": "The same value appears three times, and all three must count toward the product.",
+      "testCriteria": "The solver returns the product of the three equal values.",
+      "patterns": ["streaming-top-k"]
+    },
+    {
+      "id": "strat-zeros",
+      "title": "Zeros can make the best product zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: when a zero is among the top or bottom values, both candidate products collapse to zero",
+      "inputExample": "[0,0,-5,4]",
+      "description": "The only positive value is 4 and the remaining candidates include zeros, so every product is zero.",
+      "testCriteria": "The solver returns zero.",
+      "patterns": ["streaming-top-k", "zero-handling"]
+    },
+    {
+      "id": "strat-value-limits",
+      "title": "Large magnitudes are multiplied exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Value limits",
+      "derivationTrace": "Strategy: the minimum-size input and extreme magnitudes must multiply without losing the sign",
+      "inputExample": "[-1000,-999,1000]",
+      "description": "Three values are the minimum size and two of them are large negatives.",
+      "testCriteria": "The solver returns 999000000.",
+      "patterns": ["sign-handling", "value-round-trip"]
+    }
+  ]
+}

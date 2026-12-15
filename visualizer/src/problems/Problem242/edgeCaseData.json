@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem242",
+  "number": "242",
+  "approaches": [
+    { "id": "count-map", "name": "Count letters with one map", "isMain": true },
+    { "id": "sort-both", "name": "Sort both strings", "isMain": false }
+  ],
+  "tags": ["Length Mismatch", "Count Mismatch", "Repeated Letter", "Sorted Comparison"],
+  "cases": [
+    {
+      "id": "req-length-mismatch",
+      "title": "Different lengths settle the answer at once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Mismatch",
+      "derivationTrace": "Requirement: an anagram uses every letter of the source, so the lengths must match",
+      "inputExample": "{\"s\": \"abc\", \"t\": \"abcd\"}",
+      "description": "The letters of t cannot be a rearrangement of s when t has an extra letter.",
+      "testCriteria": "The solver returns false from the length check.",
+      "patterns": ["letter-count"]
+    },
+    {
+      "id": "strat-same-letters-counts",
+      "title": "The same letters with different counts",
+      "origin": "strategy",
+      "approach": "count-map",
+      "tag": "Count Mismatch",
+      "derivationTrace": "Strategy: a negative net count must be detected even when every letter appears in both strings",
+      "inputExample": "{\"s\": \"aabbc\", \"t\": \"abbcc\"}",
+      "description": "Both strings use the letters a, b and c, but the counts differ. The net count for c goes negative.",
+      "testCriteria": "The solver returns false.",
+      "patterns": ["letter-count"]
+    },
+    {
+      "id": "strat-repeated-letter",
+      "title": "Repeated letters in a rearrangement",
+      "origin": "strategy",
+      "approach": "count-map",
+      "tag": "Repeated Letter",
+      "derivationTrace": "Strategy: the counts must be compared per letter, so repeated letters cannot cancel across different letters",
+      "inputExample": "{\"s\": \"aacc\", \"t\": \"caca\"}",
+      "description": "Both strings hold two a's and two c's arranged differently. Every net count must return to zero.",
+      "testCriteria": "The solver returns true.",
+      "patterns": ["letter-count"]
+    },
+    {
+      "id": "strat-sorted-alt",
+      "title": "Sorting gives the same answer",
+      "origin": "strategy",
+      "approach": "sort-both",
+      "tag": "Sorted Comparison",
+      "derivationTrace": "Strategy: sorting both strings is the reference method, so it must agree with the count map",
+      "inputExample": "{\"s\": \"listen\", \"t\": \"silent\"}",
+      "description": "Sorting puts the letters of both strings in the same order, so the comparison is a direct equality check.",
+      "testCriteria": "The sorted approach returns true, matching the count-map approach.",
+      "patterns": ["sort-compare"]
+    }
+  ]
+}

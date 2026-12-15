@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2084",
+  "number": "2084",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Keep type-zero orders and type-one orders without a type-zero customer",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Type Zero Kept",
+    "Customer Excluded",
+    "Order Output",
+    "Only Type One"
+  ],
+  "cases": [
+    {
+      "id": "req-only-type-one",
+      "title": "Only type-one orders exist",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Only Type One",
+      "derivationTrace": "Requirement: the table can contain no type-zero rows",
+      "inputExample": "{\"Orders\":[{\"order_id\":4,\"customer_id\":2,\"order_type\":1},{\"order_id\":2,\"customer_id\":1,\"order_type\":1}]}",
+      "description": "With no type-zero customer, every type-one order is kept.",
+      "testCriteria": "Both orders must be kept, in order_id order.",
+      "patterns": [
+        "row-filter",
+        "order-output"
+      ]
+    },
+    {
+      "id": "str-customer-excluded",
+      "title": "A customer with a type-zero order loses type-one orders",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Customer Excluded",
+      "derivationTrace": "Strategy: the customer set comes from type-zero rows and removes that customer from type-one rows",
+      "inputExample": "{\"Orders\":[{\"order_id\":1,\"customer_id\":6,\"order_type\":0},{\"order_id\":2,\"customer_id\":6,\"order_type\":1},{\"order_id\":3,\"customer_id\":7,\"order_type\":1}]}",
+      "description": "A type-one order from a customer who also has a type-zero order must disappear, while another customer keeps theirs.",
+      "testCriteria": "Order 2 must be dropped and orders 1 and 3 must remain.",
+      "patterns": [
+        "row-filter",
+        "anti-join"
+      ]
+    },
+    {
+      "id": "str-type-zero-kept",
+      "title": "Every type-zero row is kept",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Type Zero Kept",
+      "derivationTrace": "Strategy: type-zero rows bypass the customer check",
+      "inputExample": "{\"Orders\":[{\"order_id\":5,\"customer_id\":3,\"order_type\":0},{\"order_id\":6,\"customer_id\":3,\"order_type\":0},{\"order_id\":8,\"customer_id\":3,\"order_type\":1}]}",
+      "description": "Type-zero rows must stay even though they share the same customer.",
+      "testCriteria": "Orders 5 and 6 must remain and order 8 must be dropped.",
+      "patterns": [
+        "row-filter",
+        "anti-join"
+      ]
+    },
+    {
+      "id": "str-order-output",
+      "title": "Output follows order_id, not input order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order Output",
+      "derivationTrace": "Strategy: the result is sorted by order_id after filtering",
+      "inputExample": "{\"Orders\":[{\"order_id\":9,\"customer_id\":1,\"order_type\":0},{\"order_id\":3,\"customer_id\":2,\"order_type\":1},{\"order_id\":1,\"customer_id\":4,\"order_type\":1}]}",
+      "description": "The input can arrive in any order, and the answer must be sorted by order_id.",
+      "testCriteria": "The kept rows must appear in ascending order_id.",
+      "patterns": [
+        "order-output",
+        "row-filter"
+      ]
+    }
+  ]
+}

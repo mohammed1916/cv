@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3207",
+  "number": "3207",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort enemies and take the best trade-off with the remaining energy",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Energy",
+    "Single Enemy",
+    "Mixed Costs"
+  ],
+  "cases": [
+    {
+      "id": "req-no-energy",
+      "title": "Energy below every enemy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Energy",
+      "derivationTrace": "Requirement: an enemy can only be taken when the current energy reaches its cost",
+      "inputExample": "{\"enemies\":[5,6],\"energy\":2}",
+      "description": "Nothing is affordable, so no points are earned.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": [
+        "greedy-choice",
+        "zero-cost-check"
+      ]
+    },
+    {
+      "id": "req-single-enemy",
+      "title": "One enemy only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Enemy",
+      "derivationTrace": "Requirement: a single enemy can be taken repeatedly only if the energy allows it",
+      "inputExample": "{\"enemies\":[4],\"energy\":10}",
+      "description": "One enemy repeated tests the repeated-take arithmetic.",
+      "testCriteria": "The solver must count the repeats the energy pays for.",
+      "patterns": [
+        "greedy-choice",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "strat-mixed-costs",
+      "title": "Costs of several sizes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Costs",
+      "derivationTrace": "Strategy: take the cheapest enemy first, then spend the leftover energy on the rest",
+      "inputExample": "{\"enemies\":[7,2,9,2,4],\"energy\":13}",
+      "description": "Several cost sizes test the greedy ordering and the handling of leftover energy.",
+      "testCriteria": "The answer must come from the sorted order, not from the input order.",
+      "patterns": [
+        "greedy-choice",
+        "sort-then-take"
+      ]
+    }
+  ]
+}

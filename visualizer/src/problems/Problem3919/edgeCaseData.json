@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3919",
+  "number": "3919",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra over direct gap moves and one-cost neighbour hops",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Neighbours",
+    "Same endpoints",
+    "Gap cost",
+    "Direct jump"
+  ],
+  "cases": [
+    {
+      "id": "req-same-endpoints",
+      "title": "Start equals end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same endpoints",
+      "derivationTrace": "Requirement: start equals end",
+      "inputExample": "{\"nums\":[1,4,9],\"queries\":[[1,1]]}",
+      "description": "The start and end are the same index, so the cheapest route costs nothing and no move is needed.",
+      "testCriteria": "The stored answer for this query must be zero.",
+      "patterns": [
+        "shortest-path",
+        "trivial-query"
+      ]
+    },
+    {
+      "id": "strat-neighbour-hops",
+      "title": "Cheap neighbour hops beat a long gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Neighbours",
+      "derivationTrace": "Strategy: cheap neighbour hops beat a long gap",
+      "inputExample": "{\"nums\":[1,2,10,11],\"queries\":[[0,3]]}",
+      "description": "A chain of cheap one-cost hops between close values can be cheaper than jumping directly across a wide value gap.",
+      "testCriteria": "The trace must show a relaxation along the neighbour edge that improves the route to the end.",
+      "patterns": [
+        "dijkstra",
+        "neighbour-edge"
+      ]
+    },
+    {
+      "id": "strat-direct-jump",
+      "title": "A direct gap jump is cheaper",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Direct jump",
+      "derivationTrace": "Strategy: a direct gap jump is cheaper",
+      "inputExample": "{\"nums\":[1,3,20],\"queries\":[[0,2]]}",
+      "description": "Here the value gap between the endpoints is smaller than any hop chain, so the direct relaxation must win.",
+      "testCriteria": "The trace must show the direct move from the start to the end being used.",
+      "patterns": [
+        "dijkstra",
+        "direct-edge"
+      ]
+    },
+    {
+      "id": "req-many-queries",
+      "title": "Several queries share one graph",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap cost",
+      "derivationTrace": "Requirement: several queries share one graph",
+      "inputExample": "{\"nums\":[2,5,6,15],\"queries\":[[0,3],[3,0],[1,2]]}",
+      "description": "The neighbour links are built once and reused. Reversed queries must match in cost because the moves are symmetric.",
+      "testCriteria": "Each stored answer must come from a fresh search, and the reversed pair must give the same result.",
+      "patterns": [
+        "multi-query",
+        "symmetry-check"
+      ]
+    }
+  ]
+}

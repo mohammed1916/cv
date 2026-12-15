@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2987",
+  "number": "2987",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Overall and per-city averages",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single City",
+    "Rows Not Cities",
+    "Equal Average",
+    "Price Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single-city",
+      "title": "Every listing in one city",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single City",
+      "derivationTrace": "Requirement: with one group the comparison is between equal values.",
+      "inputExample": "{\"Listings\":[{\"listing_id\":1,\"city\":\"Porto\",\"price\":100},{\"listing_id\":2,\"city\":\"Porto\",\"price\":300}]}",
+      "description": "The city average equals the overall average, so it is not strictly above it.",
+      "testCriteria": "The result must be empty, since the single city is not above the overall average.",
+      "patterns": [
+        "average-compare",
+        "single-group"
+      ]
+    },
+    {
+      "id": "str-rows",
+      "title": "Listing count matters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rows Not Cities",
+      "derivationTrace": "Strategy: the overall average is over listings, not over cities, so a city with more rows pulls it toward its own average.",
+      "inputExample": "{\"Listings\":[{\"listing_id\":1,\"city\":\"Austin\",\"price\":100},{\"listing_id\":2,\"city\":\"Austin\",\"price\":100},{\"listing_id\":3,\"city\":\"Austin\",\"price\":100},{\"listing_id\":4,\"city\":\"Boston\",\"price\":10}]}",
+      "description": "Each listing counts once in the overall average, so Austin has more weight than Boston in the overall figure.",
+      "testCriteria": "The overall average must use all four listings, and only Austin should exceed it.",
+      "patterns": [
+        "average-compare",
+        "per-row-weight"
+      ]
+    },
+    {
+      "id": "str-equal",
+      "title": "City average equals overall",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Average",
+      "derivationTrace": "Strategy: the comparison is strictly greater than the overall average, so equality is the boundary.",
+      "inputExample": "{\"Listings\":[{\"listing_id\":1,\"city\":\"A\",\"price\":10},{\"listing_id\":2,\"city\":\"B\",\"price\":20},{\"listing_id\":3,\"city\":\"B\",\"price\":30},{\"listing_id\":4,\"city\":\"C\",\"price\":20}]}",
+      "description": "City C has exactly the overall average, so it must be excluded while B is kept.",
+      "testCriteria": "City C must not appear and B must, which tests the strict comparison.",
+      "patterns": [
+        "average-compare",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "str-close",
+      "title": "Several cities with close averages",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Price Ties",
+      "derivationTrace": "Strategy: the averages are compared before any display rounding.",
+      "inputExample": "{\"Listings\":[{\"listing_id\":1,\"city\":\"Kyoto\",\"price\":50},{\"listing_id\":2,\"city\":\"Nara\",\"price\":60},{\"listing_id\":3,\"city\":\"Nara\",\"price\":40},{\"listing_id\":4,\"city\":\"Osaka\",\"price\":55}]}",
+      "description": "Averages are close enough that rounding must not change which cities qualify.",
+      "testCriteria": "The comparison must use exact averages, not rounded ones.",
+      "patterns": [
+        "average-compare",
+        "exact-arithmetic"
+      ]
+    }
+  ]
+}

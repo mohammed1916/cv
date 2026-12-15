@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3062",
+  "number": "3062",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairwise scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum",
+    "Tie",
+    "Sweep",
+    "Long"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "Two values only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: the list has an even length of at least two, so one pair is the smallest game",
+      "inputExample": "[7,3]",
+      "description": "A single pair, the smallest legal list.",
+      "testCriteria": "The solver must show one pair and the winner for that pair.",
+      "patterns": [
+        "pair-scan",
+        "minimal-input"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Counts end level",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie",
+      "derivationTrace": "Requirement: the outcome must cover equal counts too",
+      "inputExample": "[4,9,2,8]",
+      "description": "Each team wins one pair, so the counts end equal.",
+      "testCriteria": "The result must be the tie outcome the solver defines.",
+      "patterns": [
+        "pair-scan",
+        "tie-outcome"
+      ]
+    },
+    {
+      "id": "strat-pairwise-sweep",
+      "title": "One parity takes every pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sweep",
+      "derivationTrace": "Strategy: the pairwise scan records a winner for each pair, so a one-sided run must be counted fully",
+      "inputExample": "[10,1,20,2,30,3]",
+      "description": "The first team keeps winning every pair, so the scan must not stop early.",
+      "testCriteria": "The trace must show a winner recorded for every pair and the final counts.",
+      "patterns": [
+        "pair-scan",
+        "running-count"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "Longest allowed list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long",
+      "derivationTrace": "Requirement: the limit of twelve values gives six pairs",
+      "inputExample": "[1,2,3,4,5,6,7,8,9,10,11,12]",
+      "description": "The largest allowed input with values spread across the range.",
+      "testCriteria": "The trace must have six pair steps and the final outcome.",
+      "patterns": [
+        "pair-scan",
+        "maximal-input"
+      ]
+    }
+  ]
+}

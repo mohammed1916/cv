@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1061",
+  "number": "1061",
+  "approaches": [
+    { "id": "main", "name": "Union-find keeping smallest root", "isMain": true }
+  ],
+  "tags": ["Self pair", "Unmapped letters", "Chain", "Smallest root"],
+  "cases": [
+    {
+      "id": "req-self",
+      "title": "Pairs of identical letters change nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self pair",
+      "derivationTrace": "Requirement: a letter is always equivalent to itself, so a same-letter pair must not merge anything",
+      "inputExample": "{\"s1\":\"ab\",\"s2\":\"ab\",\"baseStr\":\"zab\"}",
+      "description": "Each pair links a letter with itself, so the base string keeps its letters.",
+      "testCriteria": "The answer is zab.",
+      "patterns": ["union-find", "self-pair"]
+    },
+    {
+      "id": "req-unmapped",
+      "title": "Letters outside any pair stay the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unmapped letters",
+      "derivationTrace": "Requirement: a letter that appears in no pair is its own root",
+      "inputExample": "{\"s1\":\"a\",\"s2\":\"b\",\"baseStr\":\"xyz\"}",
+      "description": "Only a and b are linked, so x, y and z have no equivalents and come back unchanged.",
+      "testCriteria": "The answer is xyz.",
+      "patterns": ["union-find", "singleton-set"]
+    },
+    {
+      "id": "strat-chain",
+      "title": "A chain collapses to its smallest letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: merging keeps the smaller letter as root, so a chain of pairs must end at the smallest letter in the group",
+      "inputExample": "{\"s1\":\"ab\",\"s2\":\"bc\",\"baseStr\":\"cba\"}",
+      "description": "a is linked to b, and b to c, so all three share the root a.",
+      "testCriteria": "The answer is aaa.",
+      "patterns": ["union-find", "chain-merge"]
+    },
+    {
+      "id": "strat-smallest-root",
+      "title": "Reversed chain still picks the smallest letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Smallest root",
+      "derivationTrace": "Strategy: the root must be the minimum letter of its set regardless of the order the pairs are given",
+      "inputExample": "{\"s1\":\"zy\",\"s2\":\"yx\",\"baseStr\":\"zyx\"}",
+      "description": "Pairs link z to y and y to x. The group {x, y, z} must map every member to x.",
+      "testCriteria": "The answer is xxx.",
+      "patterns": ["union-find", "min-root"]
+    }
+  ]
+}

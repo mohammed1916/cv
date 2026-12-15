@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1225",
+  "number": "1225",
+  "approaches": [
+    { "id": "main", "name": "Row number minus date groups runs", "isMain": true }
+  ],
+  "tags": ["Year filter", "Gap", "State change"],
+  "cases": [
+    {
+      "id": "req-outside-year",
+      "title": "Dates outside 2019 are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Year filter",
+      "derivationTrace": "Requirement: only 2019 outcomes are reported, so dates in other years must not form runs",
+      "inputExample": "{\"failed\":[{\"fail_date\":\"2018-12-31\"}],\"succeeded\":[{\"success_date\":\"2020-01-01\"}]}",
+      "description": "Each row sits just outside the year, so a careless filter would still return them.",
+      "testCriteria": "The result must be an empty list.",
+      "patterns": ["date-filter", "run-grouping"]
+    },
+    {
+      "id": "strat-state-change",
+      "title": "A change of state starts a new run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "State change",
+      "derivationTrace": "Strategy: runs are grouped per state, so a consecutive day with another state must start a separate run",
+      "inputExample": "{\"failed\":[{\"fail_date\":\"2019-01-01\"},{\"fail_date\":\"2019-01-02\"},{\"fail_date\":\"2019-01-04\"}],\"succeeded\":[{\"success_date\":\"2019-01-03\"}]}",
+      "description": "Failed days 1 and 2 form one run, the succeeded day 3 sits between them, and failed day 4 starts a new run.",
+      "testCriteria": "The result must show three runs in date order, with the failed runs split by the succeeded day.",
+      "patterns": ["run-grouping", "state-split"]
+    },
+    {
+      "id": "strat-missing-day",
+      "title": "A missing day breaks the run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: the row number and date difference only match while days are consecutive, so a gap must split the run",
+      "inputExample": "{\"failed\":[{\"fail_date\":\"2019-03-01\"},{\"fail_date\":\"2019-03-02\"},{\"fail_date\":\"2019-03-05\"}],\"succeeded\":[]}",
+      "description": "March 3 and 4 are absent, so the failed day 5 cannot join the run that ends on day 2.",
+      "testCriteria": "The result must show two failed runs: 1 to 2 March and 5 March alone.",
+      "patterns": ["run-grouping", "gap-split"]
+    }
+  ]
+}

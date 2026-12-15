@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem737",
+  "number": "737",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Union find over words",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Chaining",
+    "Length mismatch",
+    "Equal words",
+    "Groups"
+  ],
+  "cases": [
+    {
+      "id": "strat-chain",
+      "title": "Words join through a middle word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chaining",
+      "derivationTrace": "Strategy: union-find merges groups along each pair, so two words in one group are similar even without a direct pair",
+      "inputExample": "{\"sentence1\":[\"tree\"],\"sentence2\":[\"leaf\"],\"pairs\":[[\"tree\",\"wood\"],[\"wood\",\"leaf\"]]}",
+      "description": "Original case: the two words are joined only through a middle word.",
+      "testCriteria": "The answer must be true, and the trace must show the two words sharing a group.",
+      "patterns": [
+        "union-find",
+        "transitive-groups"
+      ]
+    },
+    {
+      "id": "req-length",
+      "title": "Different lengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length mismatch",
+      "derivationTrace": "Requirement: the sentences must align word by word",
+      "inputExample": "{\"sentence1\":[\"a\",\"b\"],\"sentence2\":[\"a\"],\"pairs\":[]}",
+      "description": "Original case: the lengths differ, so no pairing exists.",
+      "testCriteria": "The answer must be false before any union work is shown.",
+      "patterns": [
+        "union-find",
+        "length-check"
+      ]
+    },
+    {
+      "id": "strat-groups",
+      "title": "A position with no shared group fails",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Groups",
+      "derivationTrace": "Strategy: each position compares group representatives, and one failing position is enough to refuse",
+      "inputExample": "{\"sentence1\":[\"a\",\"b\"],\"sentence2\":[\"c\",\"d\"],\"pairs\":[[\"a\",\"c\"]]}",
+      "description": "Original case: the first position is joined, but the second has no group.",
+      "testCriteria": "The trace must show the first position passing and the second failing.",
+      "patterns": [
+        "union-find",
+        "group-compare"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal words without pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal words",
+      "derivationTrace": "Requirement: identical words are always similar",
+      "inputExample": "{\"sentence1\":[\"same\"],\"sentence2\":[\"same\"],\"pairs\":[]}",
+      "description": "Original case: a word compared with itself needs no listed pair.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "union-find",
+        "equal-words"
+      ]
+    }
+  ]
+}

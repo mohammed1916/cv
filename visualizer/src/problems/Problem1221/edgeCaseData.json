@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1221",
+  "number": "1221",
+  "approaches": [
+    { "id": "main", "name": "Running balance, cut when it returns to zero", "isMain": true }
+  ],
+  "tags": ["Whole string", "Repeated cuts", "Nested"],
+  "cases": [
+    {
+      "id": "req-whole-string",
+      "title": "The shortest balanced string is one piece",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole string",
+      "derivationTrace": "Requirement: the string has at least two letters and is balanced, so the minimum is one piece",
+      "inputExample": "{\"s\":\"LR\"}",
+      "description": "The balance returns to zero only at the end, so the whole string is one piece.",
+      "testCriteria": "The result must be 1.",
+      "patterns": ["running-balance"]
+    },
+    {
+      "id": "strat-repeated-cuts",
+      "title": "Several balanced pieces in a row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated cuts",
+      "derivationTrace": "Strategy: each return of the balance to zero is a valid cut, so count every such return",
+      "inputExample": "{\"s\":\"LLRRLRLR\"}",
+      "description": "The first block LLRR returns to zero, then LR and LR each return to zero.",
+      "testCriteria": "The result must be 3, and the trace must show a cut after each return to zero.",
+      "patterns": ["running-balance", "count-zero-returns"]
+    },
+    {
+      "id": "strat-nested-no-cut",
+      "title": "A nested block is not cut inside",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested",
+      "derivationTrace": "Strategy: the balance can dip to a level without reaching zero, and such positions must not produce a cut",
+      "inputExample": "{\"s\":\"LLRR\"}",
+      "description": "The balance goes to 1 and to 2 before returning to 0 at the end, so the inner balanced pair is not a separate piece.",
+      "testCriteria": "The result must be 1, and no cut may be recorded at the middle position.",
+      "patterns": ["running-balance", "nested-depth"]
+    }
+  ]
+}

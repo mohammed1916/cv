@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3421",
+  "number": "3421",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Earliest and latest exam comparison",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single exam",
+    "Ties",
+    "Strict improvement",
+    "Unordered dates",
+    "Multiple subjects"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Only one exam date",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single exam",
+      "derivationTrace": "Requirement: a student and subject need at least two different exam dates",
+      "inputExample": "{\"scores\":[{\"student_id\":1,\"subject\":\"Math\",\"score\":70,\"exam_date\":\"2024-01-05\"}]}",
+      "description": "With one exam there is no earliest-to-latest comparison, so the row must not appear.",
+      "testCriteria": "The result must be empty.",
+      "patterns": [
+        "group-first-last",
+        "filter-by-count"
+      ]
+    },
+    {
+      "id": "strat-tie",
+      "title": "Same score on first and last exam",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: an equal latest score is not a strict improvement",
+      "inputExample": "{\"scores\":[{\"student_id\":2,\"subject\":\"Biology\",\"score\":80,\"exam_date\":\"2024-02-01\"},{\"student_id\":2,\"subject\":\"Biology\",\"score\":80,\"exam_date\":\"2024-03-01\"}]}",
+      "description": "Two exams with the same score give no strict gain.",
+      "testCriteria": "The pair must be excluded.",
+      "patterns": [
+        "group-first-last",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "strat-unordered",
+      "title": "Dates arrive out of order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unordered dates",
+      "derivationTrace": "Strategy: the earliest and latest are chosen by date, not by input position",
+      "inputExample": "{\"scores\":[{\"student_id\":3,\"subject\":\"Chem\",\"score\":60,\"exam_date\":\"2024-06-01\"},{\"student_id\":3,\"subject\":\"Chem\",\"score\":50,\"exam_date\":\"2024-01-01\"},{\"student_id\":3,\"subject\":\"Chem\",\"score\":75,\"exam_date\":\"2024-09-01\"}]}",
+      "description": "The first input row is the latest date, so input order would give the wrong comparison.",
+      "testCriteria": "The comparison must use the earliest and latest dates regardless of input order.",
+      "patterns": [
+        "group-first-last",
+        "ordering"
+      ]
+    },
+    {
+      "id": "strat-subjects",
+      "title": "Two subjects for one student",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple subjects",
+      "derivationTrace": "Strategy: each student and subject pair is compared separately",
+      "inputExample": "{\"scores\":[{\"student_id\":4,\"subject\":\"Math\",\"score\":40,\"exam_date\":\"2024-01-01\"},{\"student_id\":4,\"subject\":\"Math\",\"score\":55,\"exam_date\":\"2024-02-01\"},{\"student_id\":4,\"subject\":\"Art\",\"score\":90,\"exam_date\":\"2024-01-01\"},{\"student_id\":4,\"subject\":\"Art\",\"score\":70,\"exam_date\":\"2024-02-01\"}]}",
+      "description": "One subject improves and the other drops, so grouping must keep them apart.",
+      "testCriteria": "Only the improving subject may appear for this student.",
+      "patterns": [
+        "group-first-last",
+        "grouping"
+      ]
+    }
+  ]
+}

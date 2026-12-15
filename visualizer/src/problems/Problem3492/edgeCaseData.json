@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3492",
+  "number": "3492",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy fill until limit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Grid capacity",
+    "Weight limit",
+    "Zero limit",
+    "Exact fit"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-limit",
+      "title": "Limit of zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero limit",
+      "derivationTrace": "Requirement: maxWeight may be zero, so no container fits when each weight is at least one",
+      "inputExample": "{\"n\":2,\"w\":3,\"maxWeight\":0}",
+      "description": "Every container has positive weight, so a zero limit must produce a zero count.",
+      "testCriteria": "The solver should return zero and show that the first candidate fails the limit check.",
+      "patterns": [
+        "limit-check"
+      ]
+    },
+    {
+      "id": "req-grid-full",
+      "title": "Grid fills before the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Grid capacity",
+      "derivationTrace": "Requirement: the count cannot exceed n times n, so the grid is the binding limit",
+      "inputExample": "{\"n\":2,\"w\":1,\"maxWeight\":100}",
+      "description": "The weight limit is loose here, so the grid size must stop the loop.",
+      "testCriteria": "The solver should stop at the grid capacity rather than continuing past it.",
+      "patterns": [
+        "capacity-stop"
+      ]
+    },
+    {
+      "id": "str-exact",
+      "title": "Weight exactly equals the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact fit",
+      "derivationTrace": "Strategy: a container is added when the running total stays at or below the limit, so an exact fit is accepted",
+      "inputExample": "{\"n\":3,\"w\":4,\"maxWeight\":12}",
+      "description": "The boundary case where the total lands exactly on the limit must still be counted.",
+      "testCriteria": "The solver should accept the container that makes the total equal to the limit.",
+      "patterns": [
+        "greedy-choice",
+        "boundary-fit"
+      ]
+    },
+    {
+      "id": "str-weight-big",
+      "title": "A single container is heavier than the limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Weight limit",
+      "derivationTrace": "Strategy: the first container is checked before any count is taken, so one oversized weight gives zero",
+      "inputExample": "{\"n\":3,\"w\":9,\"maxWeight\":5}",
+      "description": "When the first candidate already exceeds the limit, the greedy loop must stop without counting it.",
+      "testCriteria": "The solver should report zero without adding a partial container.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    }
+  ]
+}

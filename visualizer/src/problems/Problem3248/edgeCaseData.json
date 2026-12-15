@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3248",
+  "number": "3248",
+  "approaches": [
+    { "id": "main", "name": "Track row and column, then encode", "isMain": true }
+  ],
+  "tags": ["Single Move", "Corner Finish", "Return to Start", "Largest Grid"],
+  "cases": [
+    {
+      "id": "req-single-move",
+      "title": "One move from the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Move",
+      "derivationTrace": "Requirement: commands can have a single entry, and the snake must stay inside the grid",
+      "inputExample": "{\"n\":2,\"commands\":[\"DOWN\"]}",
+      "description": "A single downward move from cell zero lands on the cell below it.",
+      "testCriteria": "The encoded index must be the row times n plus the column after one step.",
+      "patterns": ["grid-walk", "encode-index", "bound-check"]
+    },
+    {
+      "id": "strat-corner-finish",
+      "title": "The walk ends at the bottom-right cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corner Finish",
+      "derivationTrace": "Strategy: the largest encoded index comes from the bottom-right corner, which checks the row times n term",
+      "inputExample": "{\"n\":3,\"commands\":[\"RIGHT\",\"RIGHT\",\"DOWN\",\"DOWN\"]}",
+      "description": "The snake walks along the top and right edges to reach the last cell.",
+      "testCriteria": "The final index must equal row times n plus column for the bottom-right cell.",
+      "patterns": ["grid-walk", "encode-index"]
+    },
+    {
+      "id": "strat-return-start",
+      "title": "A loop that returns to cell zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Return to Start",
+      "derivationTrace": "Strategy: opposite moves cancel, so a closed loop must encode back to zero",
+      "inputExample": "{\"n\":3,\"commands\":[\"RIGHT\",\"DOWN\",\"LEFT\",\"UP\"]}",
+      "description": "The snake traces a square and ends where it started.",
+      "testCriteria": "The result must be zero.",
+      "patterns": ["grid-walk", "cancellation"]
+    },
+    {
+      "id": "req-largest-grid",
+      "title": "The largest grid and a full path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest Grid",
+      "derivationTrace": "Requirement: n goes up to 8, so the encoded index can reach 63 and must use the full n",
+      "inputExample": "{\"n\":8,\"commands\":[\"DOWN\",\"DOWN\",\"DOWN\",\"DOWN\",\"DOWN\",\"DOWN\",\"DOWN\",\"RIGHT\",\"RIGHT\",\"RIGHT\",\"RIGHT\",\"RIGHT\",\"RIGHT\",\"RIGHT\"]}",
+      "description": "The walk reaches the bottom-right corner of an eight-by-eight grid, which tests the largest encoded value.",
+      "testCriteria": "The result must be 63, computed from row seven and column seven.",
+      "patterns": ["grid-walk", "encode-index", "bound-check"]
+    }
+  ]
+}

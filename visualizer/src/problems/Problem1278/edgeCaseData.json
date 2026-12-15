@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1278",
+  "number": "1278",
+  "approaches": [
+    { "id": "main", "name": "Cost table then layered partition DP", "isMain": true }
+  ],
+  "tags": ["Full split", "Already palindrome", "Changes needed"],
+  "cases": [
+    {
+      "id": "req-full-split",
+      "title": "One letter per part costs nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full split",
+      "derivationTrace": "Requirement: k can equal the string length, so every letter can be its own palindrome",
+      "inputExample": "{\"s\":\"abc\",\"k\":3}",
+      "description": "Single letters are already palindromes, so no change is needed.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["partition-dp", "palindrome-cost"]
+    },
+    {
+      "id": "req-already-palindrome",
+      "title": "A palindrome with one part needs no change",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already palindrome",
+      "derivationTrace": "Requirement: when k is one, the whole string must be the single part",
+      "inputExample": "{\"s\":\"aba\",\"k\":1}",
+      "description": "The whole string already reads the same both ways.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["palindrome-cost", "partition-dp"]
+    },
+    {
+      "id": "strat-uneven-cut",
+      "title": "The best cut is not the most even one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Changes needed",
+      "derivationTrace": "Strategy: every part is priced separately, and the layered DP picks the cheapest combined split",
+      "inputExample": "{\"s\":\"abcd\",\"k\":2}",
+      "description": "Cutting after the first letter leaves one change for the three-letter part, while the even cut needs two changes.",
+      "testCriteria": "The answer is 1, from the cut after the first letter.",
+      "patterns": ["partition-dp", "palindrome-cost"]
+    }
+  ]
+}

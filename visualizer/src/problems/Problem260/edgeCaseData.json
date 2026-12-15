@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem260",
+  "number": "260",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "XOR split by lowest set bit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Only Uniques",
+    "Negative Values",
+    "Zero Value",
+    "Shared Lowest Bit"
+  ],
+  "cases": [
+    {
+      "id": "req-pair",
+      "title": "Two values only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Only Uniques",
+      "derivationTrace": "Requirement: the array may contain just the two unique values",
+      "inputExample": "[4,6]",
+      "description": "Both values appear once, so the XOR of everything is their XOR and the split still has to separate them.",
+      "testCriteria": "The answer contains both values, in any order.",
+      "patterns": [
+        "xor-cancellation",
+        "bit-partition"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values in the pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Values",
+      "derivationTrace": "Requirement: values may be negative, so the lowest set bit must be found with two-complement arithmetic",
+      "inputExample": "[-1,3,3,-1,8,-8]",
+      "description": "Pairs of negative numbers cancel under XOR, and the two unique values include a negative one.",
+      "testCriteria": "The answer contains 8 and -8, and the pairs cancel without leaving residue.",
+      "patterns": [
+        "xor-cancellation",
+        "two-complement-bit"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero as a unique value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Value",
+      "derivationTrace": "Requirement: zero is a valid value, and its bit pattern has no set bits",
+      "inputExample": "[0,5,0,9]",
+      "description": "One unique value is zero. It must land in the group with no set bit at the split position.",
+      "testCriteria": "The answer contains 5 and 9.",
+      "patterns": [
+        "xor-cancellation",
+        "bit-partition"
+      ]
+    },
+    {
+      "id": "strat-shared",
+      "title": "Shared bits do not hide a unique value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Lowest Bit",
+      "derivationTrace": "Strategy: the lowest bit of the XOR of the two uniques separates them, even when they share higher bits",
+      "inputExample": "[7,1,7,2,1,3]",
+      "description": "The two unique values share some bits, so the split must use the lowest bit where they differ.",
+      "testCriteria": "The answer contains 2 and 3, which requires the split bit to separate them.",
+      "patterns": [
+        "xor-cancellation",
+        "bit-partition"
+      ]
+    }
+  ]
+}

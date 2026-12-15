@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem644",
+  "number": "644",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the answer",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Negative Averages",
+    "Length At Least K",
+    "Exact Threshold"
+  ],
+  "cases": [
+    {
+      "id": "req-whole-forced",
+      "title": "The only allowed length is the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: k equal to the array length forces the subarray to be the whole array",
+      "inputExample": "{\"nums\":[1,-2,3],\"k\":3}",
+      "description": "No shorter subarray is allowed, so the search must settle on the average of all three values.",
+      "testCriteria": "The answer is 0.6667 within the solver's tolerance.",
+      "patterns": [
+        "binary-search-answer",
+        "bounds"
+      ]
+    },
+    {
+      "id": "req-negative-answer",
+      "title": "The best average is negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Averages",
+      "derivationTrace": "Requirement: when all values are negative, the search range must include negative averages",
+      "inputExample": "{\"nums\":[-4,-2,-7],\"k\":1}",
+      "description": "With k equal to one, the best subarray is the single largest value, which is negative.",
+      "testCriteria": "The answer is -2.",
+      "patterns": [
+        "binary-search-answer",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "strategy-longer-beats-short",
+      "title": "A longer window can beat a short one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length At Least K",
+      "derivationTrace": "Strategy: the feasibility check must consider every length at least k, not only length k",
+      "inputExample": "{\"nums\":[10,-1,10],\"k\":2}",
+      "description": "The length-two windows both average 4.5, but the whole array of length three averages about 6.33. A check limited to exact length k would stop at 4.5.",
+      "testCriteria": "The answer is about 6.3333, and the feasibility check must accept lengths longer than k.",
+      "patterns": [
+        "binary-search-answer",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strategy-exact-threshold",
+      "title": "The search converges onto an exact average",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Threshold",
+      "derivationTrace": "Strategy: the search must approach the true threshold from both sides and not overshoot it",
+      "inputExample": "{\"nums\":[5,5,5],\"k\":2}",
+      "description": "Every value is five, so the answer is exactly five. A search that accepts any slightly larger guess would drift above it.",
+      "testCriteria": "The answer is 5 within tolerance, and it must not report a value above 5.",
+      "patterns": [
+        "binary-search-answer",
+        "tolerance"
+      ]
+    }
+  ]
+}

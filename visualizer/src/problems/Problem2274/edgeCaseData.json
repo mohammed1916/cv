@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2274",
+  "number": "2274",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and measure gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single floor",
+    "No special",
+    "Special at ends",
+    "Adjacent specials"
+  ],
+  "cases": [
+    {
+      "id": "req-single-floor",
+      "title": "One floor range of length one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single floor",
+      "derivationTrace": "Requirement: bottom can equal top",
+      "inputExample": "{\"bottom\":6,\"top\":6,\"special\":[]}",
+      "description": "The only floor is a candidate for the longest run.",
+      "testCriteria": "The answer is 1 when no special floor sits there.",
+      "patterns": [
+        "gap-sentinels",
+        "bound-substitution"
+      ]
+    },
+    {
+      "id": "req-no-special",
+      "title": "No special floors",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No special",
+      "derivationTrace": "Requirement: the special list can be empty",
+      "inputExample": "{\"bottom\":1,\"top\":5,\"special\":[]}",
+      "description": "The whole range is one run, so its length is the answer.",
+      "testCriteria": "The result is top minus bottom plus one.",
+      "patterns": [
+        "gap-sentinels"
+      ]
+    },
+    {
+      "id": "req-ends",
+      "title": "Special floors at both ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Special at ends",
+      "derivationTrace": "Requirement: special floors can equal bottom or top",
+      "inputExample": "{\"bottom\":2,\"top\":9,\"special\":[2,9]}",
+      "description": "Sentinels just outside the range prevent counting a floor that is already special at the edge.",
+      "testCriteria": "The run excludes both edge floors.",
+      "patterns": [
+        "gap-sentinels",
+        "boundary-sentinel"
+      ]
+    },
+    {
+      "id": "strat-adjacent",
+      "title": "Neighbouring special floors give zero-length gaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent specials",
+      "derivationTrace": "Strategy: sort specials, add sentinels, and take the widest gap",
+      "inputExample": "{\"bottom\":1,\"top\":12,\"special\":[4,5,11]}",
+      "description": "Two special floors next to each other leave an empty gap, which must not reduce the best run elsewhere.",
+      "testCriteria": "The widest gap between marks is reported.",
+      "patterns": [
+        "gap-sentinels",
+        "sort-then-scan"
+      ]
+    }
+  ]
+}

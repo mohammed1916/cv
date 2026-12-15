@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2545",
+  "number": "2545",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Selection sort by exam column",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single row",
+    "Sort column",
+    "Last exam",
+    "Full sort"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One student",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: the smallest table",
+      "inputExample": "{\"score\":[[10,20]],\"k\":0}",
+      "description": "With one row there is nothing to reorder, so the table must come back unchanged.",
+      "testCriteria": "The output must contain the single student unchanged.",
+      "patterns": [
+        "sorting-by-key",
+        "selection-sort"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Sort by the first exam",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sort column",
+      "derivationTrace": "Requirement: sort by a chosen column",
+      "inputExample": "{\"score\":[[5,9],[7,1],[3,4]],\"k\":0}",
+      "description": "The first column is the sort key, so each row must move as a whole by that column.",
+      "testCriteria": "Rows must be ordered descending by the first column, with each row kept intact.",
+      "patterns": [
+        "sorting-by-key",
+        "selection-sort"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Sort by the last column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last exam",
+      "derivationTrace": "Requirement: the key column can be any exam",
+      "inputExample": "{\"score\":[[1,2,9],[4,3,6],[7,8,5]],\"k\":2}",
+      "description": "The key sits in the last column, which tests that the column index is used rather than assuming the first.",
+      "testCriteria": "The sort must use the last exam only.",
+      "patterns": [
+        "sorting-by-key",
+        "selection-sort"
+      ]
+    },
+    {
+      "id": "str-4",
+      "title": "Repeated best-row selection",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full sort",
+      "derivationTrace": "Strategy: take the highest remaining row each step",
+      "inputExample": "{\"score\":[[8,2,6],[1,9,3],[4,5,7]],\"k\":2}",
+      "description": "Selecting the best remaining row repeatedly makes each position final and tests the full ordering.",
+      "testCriteria": "The trace must show each row chosen in turn until the list is complete.",
+      "patterns": [
+        "sorting-by-key",
+        "selection-sort"
+      ]
+    }
+  ]
+}

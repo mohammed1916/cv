@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4032",
+  "number": "4032",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with prime counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Primes",
+    "Repeats",
+    "Threshold",
+    "Window"
+  ],
+  "cases": [
+    {
+      "id": "req-distinct-primes",
+      "title": "Each value adds a new prime",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Primes",
+      "derivationTrace": "Requirement: the limit counts distinct primes, not values",
+      "inputExample": "{\"nums\":[2,3,5,7],\"k\":2}",
+      "description": "Every value brings a new prime, so the window must shrink to keep the distinct count within k.",
+      "testCriteria": "Window shrinks whenever the distinct prime count exceeds k.",
+      "patterns": [
+        "sliding-window",
+        "prime-count-map"
+      ]
+    },
+    {
+      "id": "req-shared-primes",
+      "title": "Shared primes are counted once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: distinct means each prime is counted once across the whole window",
+      "inputExample": "{\"nums\":[6,10,15,30],\"k\":2}",
+      "description": "Each pair of values shares primes, so a naive count of prime factors overstates the distinct set.",
+      "testCriteria": "Repeated prime factors are counted once in the distinct set.",
+      "patterns": [
+        "sliding-window",
+        "prime-count-map"
+      ]
+    },
+    {
+      "id": "req-single-over",
+      "title": "One value may already exceed k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: a single value can have more distinct primes than k allows",
+      "inputExample": "{\"nums\":[1000,1000,999],\"k\":1}",
+      "description": "One value alone can break the limit, so the window must be empty for it.",
+      "testCriteria": "Shows the case where no window satisfies the limit at that position.",
+      "patterns": [
+        "sliding-window",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-shrink-shared",
+      "title": "Removing a value keeps shared primes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window",
+      "derivationTrace": "Strategy: shrink from the left and decrement prime counts only when they reach zero",
+      "inputExample": "{\"nums\":[2,4,3,9,2],\"k\":2}",
+      "description": "When the left value leaves, a prime it shares with a kept value must stay in the count.",
+      "testCriteria": "Prime counts decrement correctly when a shared prime still remains in the window.",
+      "patterns": [
+        "sliding-window",
+        "prime-count-map"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4017",
+  "number": "4017",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Local recomputation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Peaks",
+    "Point update",
+    "Range count"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-range",
+      "title": "The shortest allowed query range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range count",
+      "derivationTrace": "Requirement: a range query needs left less than right",
+      "inputExample": "{\"nums\":[1,2,1],\"queries\":[[1,0,2]]}",
+      "description": "A three-value array with one peak, queried over the whole array.",
+      "testCriteria": "The solver must count the single peak inside the range.",
+      "patterns": [
+        "peak-flags",
+        "range-query"
+      ]
+    },
+    {
+      "id": "str-update-neighbours",
+      "title": "Updates change neighbouring peak flags",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Point update",
+      "derivationTrace": "Strategy: after a point change, recompute the flags of its neighbours only",
+      "inputExample": "{\"nums\":[1,3,1,3,1,3,1],\"queries\":[[1,0,6],[2,2,0],[1,0,6]]}",
+      "description": "A zigzag array where one update removes a peak and the neighbours change with it.",
+      "testCriteria": "The trace must show the flags recomputed around the update and the second range answer.",
+      "patterns": [
+        "peak-flags",
+        "local-update"
+      ]
+    },
+    {
+      "id": "req-end-update",
+      "title": "Updates at the array ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Point update",
+      "derivationTrace": "Requirement: the first and last positions can never be peaks",
+      "inputExample": "{\"nums\":[0,5,0],\"queries\":[[2,0,100000],[2,2,100000],[1,0,2]]}",
+      "description": "Two updates at the ends, which must not create peaks.",
+      "testCriteria": "The end positions must never be counted as peaks in the range answer.",
+      "patterns": [
+        "peak-flags",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "req-plateau",
+      "title": "Equal neighbours are not peaks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range count",
+      "derivationTrace": "Requirement: a peak needs a strictly larger value than both neighbours",
+      "inputExample": "{\"nums\":[4,4,4,4],\"queries\":[[1,0,3],[2,1,9],[1,0,3]]}",
+      "description": "A flat array, then a change that creates a single strict peak.",
+      "testCriteria": "Flat regions must count zero peaks before the update and the new peak only after it.",
+      "patterns": [
+        "peak-flags",
+        "range-query"
+      ]
+    }
+  ]
+}

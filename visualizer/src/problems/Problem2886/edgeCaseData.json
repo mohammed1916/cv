@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2886",
+  "number": "2886",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cast float column to integer",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Whole float",
+    "Truncation",
+    "Empty table",
+    "Other columns"
+  ],
+  "cases": [
+    {
+      "id": "req-whole-float",
+      "title": "A grade that is already whole",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole float",
+      "derivationTrace": "Requirement: a whole value stored as a float becomes an integer without change",
+      "inputExample": "{\"students\":[{\"student_id\":1,\"name\":\"Ola\",\"age\":17,\"grade\":90}]}",
+      "description": "The value is 90 and the column type is float.",
+      "testCriteria": "The grade must read 90 as an integer.",
+      "patterns": [
+        "dtype-cast",
+        "whole-value"
+      ]
+    },
+    {
+      "id": "strat-truncation",
+      "title": "Negative fractions truncate toward zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Truncation",
+      "derivationTrace": "Strategy: integer cast drops the fraction toward zero, so -2.7 becomes -2",
+      "inputExample": "{\"students\":[{\"student_id\":2,\"name\":\"Ilan\",\"age\":16,\"grade\":-2.7}]}",
+      "description": "The sign is kept while the fraction is discarded.",
+      "testCriteria": "The grade must become -2.",
+      "patterns": [
+        "dtype-cast"
+      ]
+    },
+    {
+      "id": "req-empty-table",
+      "title": "No students",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty table",
+      "derivationTrace": "Requirement: an empty table keeps its columns",
+      "inputExample": "{\"students\":[]}",
+      "description": "No values to convert.",
+      "testCriteria": "The output must be empty with the same columns.",
+      "patterns": [
+        "dtype-cast",
+        "empty-table"
+      ]
+    },
+    {
+      "id": "strat-other-columns",
+      "title": "Other columns are untouched",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Other columns",
+      "derivationTrace": "Strategy: only grade changes; name and age keep their types",
+      "inputExample": "{\"students\":[{\"student_id\":3,\"name\":\"Yuki\",\"age\":15,\"grade\":59.99}]}",
+      "description": "The grade has a long fraction, and the other columns must not change.",
+      "testCriteria": "The grade must become 59 and name and age stay the same.",
+      "patterns": [
+        "dtype-cast",
+        "other-columns-kept"
+      ]
+    }
+  ]
+}

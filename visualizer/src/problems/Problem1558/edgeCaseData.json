@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1558",
+  "number": "1558",
+  "approaches": [
+    { "id": "main", "name": "Set-bit increments plus global doublings", "isMain": true }
+  ],
+  "tags": ["All zero", "Power of two", "Doubling-free", "Mixed bits"],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "An all-zero target needs no operations",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All zero",
+      "derivationTrace": "Requirement: values can be 0, so the increment count is 0 and the largest value has no doubling round",
+      "inputExample": "{\"nums\":[0,0,0]}",
+      "description": "Every element already matches the start, so the answer is zero and the doubling count must not go negative.",
+      "testCriteria": "The result is 0 and the doubling frame shows zero doublings.",
+      "patterns": ["bit-count", "doubling-rounds"]
+    },
+    {
+      "id": "strat-power-of-two",
+      "title": "A single power of two uses doublings only for its exponent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Power of two",
+      "derivationTrace": "A power of two has one set bit, so its increments are one and its doublings equal the exponent",
+      "inputExample": "{\"nums\":[8]}",
+      "description": "Eight is one increment on the target value and three doubling rounds. The trace should keep these two counts separate.",
+      "testCriteria": "The bit frame shows one set bit and the doubling frame shows three rounds.",
+      "patterns": ["bit-count", "doubling-rounds"]
+    },
+    {
+      "id": "strat-no-doubling",
+      "title": "Values of one never need a doubling",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Doubling-free",
+      "derivationTrace": "The doubling count depends on the largest bit length, and here the largest value has one bit",
+      "inputExample": "{\"nums\":[1,1,1]}",
+      "description": "Every value is one, so all work is individual increments and no global doubling is required.",
+      "testCriteria": "The result equals the increment total of three, with zero doublings.",
+      "patterns": ["bit-count", "doubling-rounds"]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Doublings follow the largest value, not the total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed bits",
+      "derivationTrace": "The set-bit total is summed over all values, but the doubling count uses only the maximum value's bit length",
+      "inputExample": "{\"nums\":[6,2,7,0]}",
+      "description": "The values have different bit patterns. The seven sets the doubling count, while the other values contribute only their set bits.",
+      "testCriteria": "The increment total is the sum of set bits across all four values, the doubling count comes from seven alone, and the final sum is shown.",
+      "patterns": ["bit-count", "doubling-rounds"]
+    }
+  ]
+}

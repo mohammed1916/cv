@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3076",
+  "number": "3076",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate substrings by length and check the others",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single string",
+    "Duplicates",
+    "Lexical tie"
+  ],
+  "cases": [
+    {
+      "id": "req-single-string",
+      "title": "A single string has no other strings to avoid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single string",
+      "derivationTrace": "Requirement: with one string, every substring is unique, so the shortest and first in order wins",
+      "inputExample": "{\"arr\":[\"abc\"]}",
+      "description": "Checks the empty-others path and the lexical tie among single characters.",
+      "testCriteria": "The answer must be the lexicographically smallest shortest substring of that one string.",
+      "patterns": [
+        "unique-substring",
+        "lexicographic-tie-break"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "An identical string blocks every substring",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: if a string appears twice, none of its substrings is unique to it",
+      "inputExample": "{\"arr\":[\"cab\",\"cab\"]}",
+      "description": "No substring can be unique, so the search must end with no answer for that string.",
+      "testCriteria": "The answer for each duplicated string must report that no unique substring exists.",
+      "patterns": [
+        "no-unique-substring",
+        "substring-containment"
+      ]
+    },
+    {
+      "id": "strat-lex",
+      "title": "Ties in length go to the smaller substring",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lexical tie",
+      "derivationTrace": "Strategy: for each length, candidates are sorted, so the first unique one is the lexicographically smallest",
+      "inputExample": "{\"arr\":[\"abc\",\"bcd\",\"cde\"]}",
+      "description": "Several substrings of the same length are unique; sorting the candidates decides the answer.",
+      "testCriteria": "The chosen substring must be the first in sorted order among unique candidates of the shortest length.",
+      "patterns": [
+        "lexicographic-tie-break",
+        "length-enumeration"
+      ]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "Shorter strings are contained in longer ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: a substring of a shorter string is also inside a longer string, so containment checks catch overlap",
+      "inputExample": "{\"arr\":[\"aaa\",\"aa\",\"a\"]}",
+      "description": "Containment, not equality, is the test; repeated letters make every substring shared.",
+      "testCriteria": "A substring is rejected whenever any other string contains it, even as part of a longer string.",
+      "patterns": [
+        "substring-containment",
+        "length-enumeration"
+      ]
+    }
+  ]
+}

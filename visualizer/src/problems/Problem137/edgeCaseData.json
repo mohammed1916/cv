@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem137",
+  "number": "137",
+  "approaches": [
+    {
+      "id": "bits",
+      "name": "Bit counts modulo three",
+      "isMain": true
+    },
+    {
+      "id": "hash",
+      "name": "Hash count",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Zero",
+    "Negative values",
+    "Triple values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single element is the answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a single element is the answer",
+      "inputExample": "{\"nums\": [7]}",
+      "description": "With one value, there are no triples to remove.",
+      "testCriteria": "The result must be that value.",
+      "patterns": [
+        "bit-count-modulo"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero as the unique value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero as the unique value",
+      "inputExample": "{\"nums\": [0,5,5,5]}",
+      "description": "Zero has no set bits, so it is easy to lose when the bit counts are read.",
+      "testCriteria": "The result must be zero, not the triple value.",
+      "patterns": [
+        "bit-count-modulo"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "A negative unique value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: a negative unique value",
+      "inputExample": "{\"nums\": [-3,-3,-3,-8]}",
+      "description": "Negative values are stored in two's complement, so their high bits must also be counted.",
+      "testCriteria": "The result must be the negative value, with every bit position handled.",
+      "patterns": [
+        "bit-count-modulo"
+      ]
+    },
+    {
+      "id": "strat-triples",
+      "title": "Triples across several bit positions",
+      "origin": "strategy",
+      "approach": "bits",
+      "tag": "Triple values",
+      "derivationTrace": "Strategy: for each bit, count how many values set it, then keep the count modulo three",
+      "inputExample": "{\"nums\": [12,12,12,4,4,4,9]}",
+      "description": "Each bit position is counted separately, so the modulo test must hold for every bit at once.",
+      "testCriteria": "The result must be the value that appears once, not a value formed from mixed bit counts.",
+      "patterns": [
+        "bit-count-modulo"
+      ]
+    },
+    {
+      "id": "strat-count",
+      "title": "Counting finds the unique value",
+      "origin": "strategy",
+      "approach": "hash",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: count occurrences in a map, then return the value with count one",
+      "inputExample": "{\"nums\": [1,1,1,-2]}",
+      "description": "The count table counts each value exactly, so a negative value is no different from a positive one.",
+      "testCriteria": "The result must be the value that appears once, here a negative number.",
+      "patterns": [
+        "hash-count-unique"
+      ]
+    }
+  ]
+}

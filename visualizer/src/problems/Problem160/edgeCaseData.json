@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem160",
+  "number": "160",
+  "approaches": [
+    { "id": "main", "name": "Two pointers that switch lists", "isMain": true }
+  ],
+  "tags": ["Disjoint", "Empty", "Same Head", "Unequal Length"],
+  "cases": [
+    {
+      "id": "req-disjoint-lists",
+      "title": "Two lists that never meet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint",
+      "derivationTrace": "Requirement: the answer is null when the lists share no node",
+      "inputExample": "{\"a\":[1,2],\"b\":[3],\"tail\":[]}",
+      "description": "Both pointers reach the end of their own list and then the other list, and they must meet at null.",
+      "testCriteria": "The returned node is null.",
+      "patterns": ["two-pointer-switch"]
+    },
+    {
+      "id": "req-empty-own-part",
+      "title": "One list is only the shared tail",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: a list can have no private nodes and still reach the shared chain",
+      "inputExample": "{\"a\":[],\"b\":[5,6],\"tail\":[7]}",
+      "description": "List a has no private nodes, so its pointer starts on the shared chain after one switch.",
+      "testCriteria": "The returned node is the shared node with value 7.",
+      "patterns": ["two-pointer-switch"]
+    },
+    {
+      "id": "req-same-head",
+      "title": "Both lists start at the shared node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Head",
+      "derivationTrace": "Requirement: the intersection can be the head itself, so no walking is needed",
+      "inputExample": "{\"a\":[],\"b\":[],\"tail\":[4,5]}",
+      "description": "Both heads are the same node, so the first comparison already finds the answer.",
+      "testCriteria": "The returned node is the head with value 4.",
+      "patterns": ["two-pointer-switch"]
+    },
+    {
+      "id": "str-unequal-length-join",
+      "title": "Unequal private parts still meet at the join",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unequal Length",
+      "derivationTrace": "Strategy: the switch makes both walks cover the same total distance, even when the private parts differ in length",
+      "inputExample": "{\"a\":[1,2,3],\"b\":[9,8,7,6,5],\"tail\":[4]}",
+      "description": "Three private nodes on one side and five on the other must still line up at the shared node after both pointers switch.",
+      "testCriteria": "The returned node is the shared node with value 4.",
+      "patterns": ["two-pointer-switch", "equal-distance-meet"]
+    }
+  ]
+}

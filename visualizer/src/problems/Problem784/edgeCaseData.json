@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem784",
+  "number": "784",
+  "approaches": [
+    { "id": "main", "name": "Backtracking over letter cases", "isMain": true }
+  ],
+  "tags": ["No Letters", "All Letters", "Mixed Characters", "Uppercase Start"],
+  "cases": [
+    {
+      "id": "req-digits",
+      "title": "A string with no letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Letters",
+      "derivationTrace": "Requirement: digits have no case, so the string has exactly one variant",
+      "inputExample": "\"2019\"",
+      "description": "Nothing branches, so the only result is the original string.",
+      "testCriteria": "The solver must return one string equal to the input.",
+      "patterns": ["backtracking-branch", "base-case"]
+    },
+    {
+      "id": "req-letters",
+      "title": "Every character is a letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Letters",
+      "derivationTrace": "Requirement: each letter has two cases, so a string of k letters has 2 to the power k variants",
+      "inputExample": "\"ab\"",
+      "description": "Two letters give four variants, covering each combination of lower and upper case.",
+      "testCriteria": "The solver must return four distinct strings.",
+      "patterns": ["backtracking-branch", "power-of-two"]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Digits pass through unchanged between letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Characters",
+      "derivationTrace": "Strategy: the recursion branches only at letters and copies digits in place",
+      "inputExample": "\"a1b\"",
+      "description": "The digit in the middle never branches, so the two letters produce four variants with the digit fixed between them.",
+      "testCriteria": "The solver must return four strings, each with the digit 1 in the middle.",
+      "patterns": ["backtracking-branch", "copy-non-letter"]
+    },
+    {
+      "id": "strat-start",
+      "title": "A leading uppercase letter still branches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uppercase Start",
+      "derivationTrace": "Strategy: the branch must consider both cases for uppercase input, not only lowercase",
+      "inputExample": "\"Q4z\"",
+      "description": "The uppercase Q and lowercase z both branch, so the four results include each case mix around the digit.",
+      "testCriteria": "The solver must produce both q and Q at the first position.",
+      "patterns": ["backtracking-branch", "case-toggle"]
+    }
+  ]
+}

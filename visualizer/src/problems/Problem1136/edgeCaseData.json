@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1136",
+  "number": "1136",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Topological layers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Independent",
+    "Cycle",
+    "Chain",
+    "Fan-in"
+  ],
+  "cases": [
+    {
+      "id": "req-independent",
+      "title": "No prerequisites at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Independent",
+      "derivationTrace": "Requirement: courses with no relations can all be taken together",
+      "inputExample": "{\"courses\":3,\"relations\":[]}",
+      "description": "Every course is ready in the first term, so one term is enough.",
+      "testCriteria": "The visual must show all courses in the first layer.",
+      "patterns": [
+        "topological-layers",
+        "kahn-queue"
+      ]
+    },
+    {
+      "id": "req-cycle",
+      "title": "Prerequisites that depend on each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle",
+      "derivationTrace": "Requirement: a cycle means some course never becomes ready",
+      "inputExample": "{\"courses\":2,\"relations\":[[1,2],[2,1]]}",
+      "description": "Course 1 needs 2 and course 2 needs 1, so neither can start.",
+      "testCriteria": "The visual must show both courses stuck and the solver must report the impossible case.",
+      "patterns": [
+        "topological-layers",
+        "cycle-detection"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "Long chain needs one term per link",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: each layer releases only the next course, so the layer count equals the chain length",
+      "inputExample": "{\"courses\":4,\"relations\":[[1,2],[2,3],[3,4]]}",
+      "description": "A straight chain forces one course per term.",
+      "testCriteria": "The visual must show four layers with one course in each.",
+      "patterns": [
+        "topological-layers",
+        "kahn-queue"
+      ]
+    },
+    {
+      "id": "strat-fan-in",
+      "title": "Many courses unlock one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fan-in",
+      "derivationTrace": "Strategy: a course is released only after its last prerequisite, so the counter drops to zero in one step",
+      "inputExample": "{\"courses\":4,\"relations\":[[1,4],[2,4],[3,4]]}",
+      "description": "Three independent courses must all finish before the last one can start.",
+      "testCriteria": "The visual must show the three courses in one layer and the last course in the next.",
+      "patterns": [
+        "topological-layers",
+        "indegree-count"
+      ]
+    }
+  ]
+}

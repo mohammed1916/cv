@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3431",
+  "number": "3431",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Required gate count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already sorted",
+    "Impossible order",
+    "Locked gates",
+    "Single swap"
+  ],
+  "cases": [
+    {
+      "id": "req-sorted",
+      "title": "Already sorted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already sorted",
+      "derivationTrace": "Requirement: when nums is already sorted no swap is needed, so no gate must open",
+      "inputExample": "{\"nums\":[1,2,3],\"locked\":[0,0,0]}",
+      "description": "The array already reads 1, 2, 3. The answer should show that no gate is needed.",
+      "testCriteria": "The visual must show zero required gates and no swap step.",
+      "patterns": [
+        "already-sorted",
+        "required-gates"
+      ]
+    },
+    {
+      "id": "req-blocked",
+      "title": "A three sits before a one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible order",
+      "derivationTrace": "Requirement: a 3 that starts before the last 1 cannot pass it through allowed swaps",
+      "inputExample": "{\"nums\":[3,1,2],\"locked\":[0,0,0]}",
+      "description": "The 3 is in front of a 1, and swaps only move values one step apart, so no set of open gates can fix the order.",
+      "testCriteria": "The visual must show the blocking pair and report that no unlock choice reaches sorted order.",
+      "patterns": [
+        "impossible-check",
+        "required-gates"
+      ]
+    },
+    {
+      "id": "strat-locked-gate",
+      "title": "Only one locked gate is needed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Locked gates",
+      "derivationTrace": "Strategy: count the gate positions between the first 3 and the last 2, then keep only the locked ones",
+      "inputExample": "{\"nums\":[2,1,3,2],\"locked\":[1,0,1,0]}",
+      "description": "The 2s and 3s must cross in the middle. Only the locked gate inside that span needs to open.",
+      "testCriteria": "The visual must show the required span and the single locked gate inside it, and the replay with that gate open.",
+      "patterns": [
+        "required-gates",
+        "interval-span"
+      ]
+    },
+    {
+      "id": "strat-one-swap",
+      "title": "One swap needs its own gate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single swap",
+      "derivationTrace": "Strategy: a single adjacent 2 then 1 needs the gate at index 0 open",
+      "inputExample": "{\"nums\":[2,1],\"locked\":[1,1]}",
+      "description": "The only swap sits at index 0, so the one locked gate there must open.",
+      "testCriteria": "The visual must show the swap at index 0 being gated and the array sorted after the replay.",
+      "patterns": [
+        "required-gates",
+        "adjacent-swap"
+      ]
+    }
+  ]
+}

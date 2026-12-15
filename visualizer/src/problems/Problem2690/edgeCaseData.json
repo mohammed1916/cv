@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2690",
+  "number": "2690",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Proxy get trap returns the name",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Chaining",
+    "Prototype names",
+    "Unusual names",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-chain",
+      "title": "Chained unknown names",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chaining",
+      "derivationTrace": "Requirement: each call returns something that can be called again, so a sequence of names must chain",
+      "inputExample": "{\"methods\":[\"alpha\",\"beta\",\"gamma\"]}",
+      "description": "Each call returns a value that accepts the next name, so an unknown chain of three calls still works.",
+      "testCriteria": "Every call returns the name it was called with, and the chain continues until the last name.",
+      "patterns": [
+        "proxy-get-trap",
+        "method-chaining"
+      ]
+    },
+    {
+      "id": "strat-own-props",
+      "title": "Names that already exist on plain objects",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prototype names",
+      "derivationTrace": "Strategy: a get trap answers every name, so built-in property names must not bypass it",
+      "inputExample": "{\"methods\":[\"toString\",\"hasOwnProperty\"]}",
+      "description": "Plain objects already have toString and hasOwnProperty; the proxy must still answer these names through its trap.",
+      "testCriteria": "The trap answers each name with that name, not the built-in method.",
+      "patterns": [
+        "proxy-get-trap",
+        "prototype-shadowing"
+      ]
+    },
+    {
+      "id": "req-odd-names",
+      "title": "Names that are not identifiers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unusual names",
+      "derivationTrace": "Requirement: method names are arbitrary strings, not only valid identifiers",
+      "inputExample": "{\"methods\":[\"123\",\"a_b$\",\"x\"]}",
+      "description": "Digit strings and names with symbols are still plain string keys and must be returned unchanged.",
+      "testCriteria": "Each name is returned exactly as written, with no conversion to a number.",
+      "patterns": [
+        "string-keys"
+      ]
+    },
+    {
+      "id": "req-limit",
+      "title": "Longest allowed run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the visualization accepts up to eight calls, so the run has an upper limit to test",
+      "inputExample": "{\"methods\":[\"m1\",\"m2\",\"m3\",\"m4\",\"m5\",\"m6\",\"m7\",\"m8\"]}",
+      "description": "Eight calls in one chain is the largest accepted run and checks that nothing is lost at the end.",
+      "testCriteria": "The eighth call returns its own name and no call is skipped.",
+      "patterns": [
+        "method-chaining",
+        "bounds-check"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1816",
+  "number": "1816",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Split and keep first k words",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Word",
+    "Whole Sentence",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "Keep only the first word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Word",
+      "derivationTrace": "Only the first word should remain, with no trailing space.",
+      "inputExample": "{\"s\":\"lamp desk chair\",\"k\":1}",
+      "description": "The returned text is exactly the first word.",
+      "testCriteria": [
+        "string-split",
+        "prefix-words"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "Keep every word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Whole Sentence",
+      "derivationTrace": "When k equals the word count, the whole sentence is returned unchanged.",
+      "inputExample": "{\"s\":\"river bend stone\",\"k\":3}",
+      "description": "The returned text equals the input sentence.",
+      "testCriteria": [
+        "string-split",
+        "prefix-words"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "A one-word sentence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "The only word is also the last word, so the boundary handling must not add or drop characters.",
+      "inputExample": "{\"s\":\"quartz\",\"k\":1}",
+      "description": "The returned text is the single word.",
+      "testCriteria": [
+        "string-split",
+        "boundary"
+      ]
+    }
+  ]
+}

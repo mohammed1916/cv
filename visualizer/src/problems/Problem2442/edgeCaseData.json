@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2442",
+  "number": "2442",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Set of values and digit reversals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Palindrome",
+    "Trailing Zero",
+    "Duplicate Result"
+  ],
+  "cases": [
+    {
+      "id": "req-palindrome",
+      "title": "Palindrome reverses to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Palindrome",
+      "derivationTrace": "Requirement: a palindrome reverses to the same number, so adding its reversal adds nothing new",
+      "inputExample": "{\"nums\":[121]}",
+      "description": "The reversal of the value is the value itself, so the set size is one.",
+      "testCriteria": "The answer must count one distinct integer and the trace must show no new entry from the reversal.",
+      "patterns": [
+        "hash-set-distinct",
+        "digit-reversal"
+      ]
+    },
+    {
+      "id": "main-trailing-zero",
+      "title": "Trailing zero disappears on reversal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trailing Zero",
+      "derivationTrace": "Strategy: reversing a number with trailing zeros drops the zeros, so the reversal is a different integer",
+      "inputExample": "{\"nums\":[10]}",
+      "description": "Reversing ten gives a value with no leading zero, so the reversal is a new integer.",
+      "testCriteria": "The trace must show the reversal as a separate entry and the answer must count both.",
+      "patterns": [
+        "hash-set-distinct",
+        "digit-reversal"
+      ]
+    },
+    {
+      "id": "main-duplicate",
+      "title": "Repeated values and reversals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate Result",
+      "derivationTrace": "Strategy: repeated inputs and their reversals may land on values already in the set",
+      "inputExample": "{\"nums\":[12,21,12]}",
+      "description": "The second occurrence of twelve adds nothing, and the reversal of twelve is already there from the first occurrence.",
+      "testCriteria": "The trace must show a lookup hit for the repeated value and the answer must count each integer once.",
+      "patterns": [
+        "hash-set-distinct",
+        "digit-reversal"
+      ]
+    }
+  ]
+}

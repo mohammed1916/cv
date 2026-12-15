@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2385",
+  "number": "2385",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tree to graph BFS",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Start At Root",
+    "Leaf Start",
+    "Single Node",
+    "Sparse Levels"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Single node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "The tree has one node, so the infection needs zero minutes to reach everything.",
+      "inputExample": "{\"root\":[4],\"start\":4}",
+      "description": "The result should be zero for the only node.",
+      "testCriteria": "Trivial tree",
+      "patterns": [
+        "bfs-spread",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Infection starts at a leaf",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leaf Start",
+      "derivationTrace": "A leaf has only one neighbour, so the spread must go up to the parent before it can cover the other side.",
+      "inputExample": "{\"root\":[1,2,3,4,null,null,5],\"start\":4}",
+      "description": "The trace should show the parent being reached first, then the rest of the tree.",
+      "testCriteria": "Leaf origin",
+      "patterns": [
+        "bfs-spread",
+        "undirected-graph"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Sparse level array with gaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sparse Levels",
+      "derivationTrace": "Null entries in the level order array mean missing children, and the distances must still follow the real edges.",
+      "inputExample": "{\"root\":[5,3,null,1,4],\"start\":3}",
+      "description": "The solver should build edges only between existing nodes and not from null slots.",
+      "testCriteria": "Gaps in levels",
+      "patterns": [
+        "bfs-spread",
+        "level-order-decode"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Start at the root of a deep branch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start At Root",
+      "derivationTrace": "Starting at the top means the answer depends only on the depth of the deepest node in the tree.",
+      "inputExample": "{\"root\":[2,1,3,null,null,4,5,6],\"start\":2}",
+      "description": "The trace should show all distances growing outward from the root.",
+      "testCriteria": "Top origin",
+      "patterns": [
+        "bfs-spread",
+        "depth-measure"
+      ]
+    }
+  ]
+}

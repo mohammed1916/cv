@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1777",
+  "number": "1777",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Conditional sum per store",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Null",
+    "Zero",
+    "Order",
+    "Sparse"
+  ],
+  "cases": [
+    {
+      "id": "req-one-row-per-product",
+      "title": "One output row per product",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sparse",
+      "derivationTrace": "Requirement: one row per product, with all store columns in that row",
+      "inputExample": "[{\"product_id\":8,\"store\":\"store3\",\"price\":15},{\"product_id\":8,\"store\":\"store1\",\"price\":14},{\"product_id\":8,\"store\":\"store2\",\"price\":13}]",
+      "description": "All three store rows for one product must collapse into one output row.",
+      "testCriteria": "Only one output row may remain for product 8.",
+      "patterns": [
+        "group-by",
+        "pivot"
+      ]
+    },
+    {
+      "id": "strat-missing-store-null",
+      "title": "Missing store shows NULL",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Null",
+      "derivationTrace": "The conditional SUM has no matching rows, so the result is NULL",
+      "inputExample": "[{\"product_id\":1,\"store\":\"store1\",\"price\":10},{\"product_id\":1,\"store\":\"store2\",\"price\":12},{\"product_id\":2,\"store\":\"store1\",\"price\":7}]",
+      "description": "Product 2 has no store2 or store3 row. Its missing cells must be NULL, not a number.",
+      "testCriteria": "Missing store cells must show NULL, and zero must not stand in for them.",
+      "patterns": [
+        "conditional-sum",
+        "null-cell"
+      ]
+    },
+    {
+      "id": "strat-zero-is-price",
+      "title": "A zero price is still a price",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "A matched row with price 0 must not be confused with a missing store",
+      "inputExample": "[{\"product_id\":3,\"store\":\"store2\",\"price\":0}]",
+      "description": "A price of 0 is a real value. The aggregate must keep it, which differs from a cell with no row.",
+      "testCriteria": "The solver must distinguish a real zero price from a missing store.",
+      "patterns": [
+        "conditional-sum",
+        "null-cell"
+      ]
+    },
+    {
+      "id": "strat-numeric-order",
+      "title": "Product ids sort as numbers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "ORDER BY product_id must compare numerically, not as text",
+      "inputExample": "[{\"product_id\":12,\"store\":\"store1\",\"price\":5},{\"product_id\":4,\"store\":\"store1\",\"price\":9},{\"product_id\":30,\"store\":\"store3\",\"price\":2}]",
+      "description": "Product ids with different digit counts test numeric rather than text ordering.",
+      "testCriteria": "Rows must follow numeric product_id order, so 4 comes before 12.",
+      "patterns": [
+        "order-by",
+        "numeric-sort"
+      ]
+    },
+    {
+      "id": "strat-single-row",
+      "title": "Smallest pivot input",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sparse",
+      "derivationTrace": "One source row still produces every store column",
+      "inputExample": "[{\"product_id\":5,\"store\":\"store2\",\"price\":21}]",
+      "description": "A one-row input is the smallest pivot. The other store columns must still exist and be NULL.",
+      "testCriteria": "All store columns must appear, with NULL for the stores that have no row.",
+      "patterns": [
+        "conditional-sum",
+        "null-cell"
+      ]
+    }
+  ]
+}

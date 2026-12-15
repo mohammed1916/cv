@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3642",
+  "number": "3642",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Conditional aggregation per book",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum reviews",
+    "Middle rating",
+    "One-sided books",
+    "Title order"
+  ],
+  "cases": [
+    {
+      "id": "req-threshold",
+      "title": "Exactly the minimum review count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum reviews",
+      "derivationTrace": "Requirement: a book with exactly min_reviews reviews is included",
+      "inputExample": "{\"min_reviews\":3,\"books\":[{\"book_id\":11,\"title\":\"Quill\"}],\"reviews\":[{\"book_id\":11,\"rating\":5},{\"book_id\":11,\"rating\":1},{\"book_id\":11,\"rating\":2}]}",
+      "description": "Three reviews meet a threshold of three, and the book has both high and low ratings.",
+      "testCriteria": "The book must appear in the result.",
+      "patterns": [
+        "group-aggregate",
+        "threshold-filter"
+      ]
+    },
+    {
+      "id": "strat-middle",
+      "title": "A middle rating excludes the book",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle rating",
+      "derivationTrace": "Strategy: a single rating of 3 disqualifies the book",
+      "inputExample": "{\"min_reviews\":2,\"books\":[{\"book_id\":12,\"title\":\"Rune\"}],\"reviews\":[{\"book_id\":12,\"rating\":5},{\"book_id\":12,\"rating\":3},{\"book_id\":12,\"rating\":1}]}",
+      "description": "The middle rating is the only reason to exclude this book.",
+      "testCriteria": "The book must not appear.",
+      "patterns": [
+        "group-aggregate",
+        "conditional-count"
+      ]
+    },
+    {
+      "id": "strat-one-sided",
+      "title": "Only high ratings",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One-sided books",
+      "derivationTrace": "Strategy: a book needs at least one low rating too",
+      "inputExample": "{\"min_reviews\":2,\"books\":[{\"book_id\":13,\"title\":\"Sable\"}],\"reviews\":[{\"book_id\":13,\"rating\":4},{\"book_id\":13,\"rating\":5}]}",
+      "description": "Enough reviews, no middle, but no low rating.",
+      "testCriteria": "The book must not appear.",
+      "patterns": [
+        "group-aggregate",
+        "conditional-count"
+      ]
+    },
+    {
+      "id": "req-title-order",
+      "title": "Two qualifying titles",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Title order",
+      "derivationTrace": "Requirement: output is ordered by title, not by book id",
+      "inputExample": "{\"min_reviews\":2,\"books\":[{\"book_id\":20,\"title\":\"Zephyr\"},{\"book_id\":21,\"title\":\"Alder\"}],\"reviews\":[{\"book_id\":20,\"rating\":5},{\"book_id\":20,\"rating\":1},{\"book_id\":21,\"rating\":4},{\"book_id\":21,\"rating\":2}]}",
+      "description": "Both books qualify, and the title order differs from the id order.",
+      "testCriteria": "Alder must come before Zephyr.",
+      "patterns": [
+        "group-aggregate",
+        "ordering"
+      ]
+    }
+  ]
+}

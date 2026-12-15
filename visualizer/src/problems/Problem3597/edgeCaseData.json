@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3597",
+  "number": "3597",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Trie of kept pieces, cutting at the first new prefix",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeat",
+    "Unique",
+    "Tail",
+    "Single letter"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "A one character string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a string of one letter has no earlier piece, so it is kept as the first piece",
+      "inputExample": "{\"s\":\"q\"}",
+      "description": "The trie is empty, so the first character creates a node and the piece is cut immediately.",
+      "testCriteria": "The result must contain exactly one piece and the trace must show a single node being created.",
+      "patterns": [
+        "first-piece"
+      ]
+    },
+    {
+      "id": "strat-repeated-letter",
+      "title": "Repeated letters need a longer piece",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeat",
+      "derivationTrace": "Strategy: a repeated letter already has a node, so the piece must grow until its prefix is new",
+      "inputExample": "{\"s\":\"aaaa\"}",
+      "description": "The first a is kept, then the second a follows the existing node and the piece grows to aa before it is new.",
+      "testCriteria": "The trace must show the walk following an existing node before a new node is created.",
+      "patterns": [
+        "unfinished-tail",
+        "trie-walk"
+      ]
+    },
+    {
+      "id": "strat-unfinished-tail",
+      "title": "The last piece is never completed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tail",
+      "derivationTrace": "Strategy: a trailing piece that still matches an earlier node is never cut and is dropped",
+      "inputExample": "{\"s\":\"aa\"}",
+      "description": "After the first a is kept, the second a walks an existing edge and the string ends before a new node appears.",
+      "testCriteria": "The unfinished tail must not appear in the result, and the trace must show it being dropped at the end.",
+      "patterns": [
+        "unfinished-tail"
+      ]
+    },
+    {
+      "id": "strat-all-distinct-letters",
+      "title": "Every character starts a new piece",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unique",
+      "derivationTrace": "Strategy: no letter repeats, so each character is its own kept piece",
+      "inputExample": "{\"s\":\"abcd\"}",
+      "description": "Each character is new at the root, so every cut happens at the same index as the character.",
+      "testCriteria": "The result must be the four single letters in order, and each cut must be shown.",
+      "patterns": [
+        "all-new-cuts",
+        "prefix-trie"
+      ]
+    },
+    {
+      "id": "strat-prefix-reuse",
+      "title": "A later piece shares a root edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeat",
+      "derivationTrace": "Strategy: the root edge for a letter is reused after a cut, so a later piece can extend the shared node",
+      "inputExample": "{\"s\":\"abab\"}",
+      "description": "The second a follows the root edge kept earlier, and b is new under that node, so the second piece is ab.",
+      "testCriteria": "The visualization must show the restart at the root and a node created under an existing edge.",
+      "patterns": [
+        "prefix-reuse"
+      ]
+    }
+  ]
+}

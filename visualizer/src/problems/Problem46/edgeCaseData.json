@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem46",
+  "number": "46",
+  "approaches": [
+    {
+      "id": "backtracking-used-flags",
+      "name": "Backtracking with a used flag per position",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Negative",
+    "Limit",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a single value has exactly one ordering",
+      "inputExample": "[0]",
+      "description": "There is only one position to fill.",
+      "testCriteria": "The answer is the single ordering that contains the value.",
+      "patterns": [
+        "trivial-case"
+      ]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: negative values are permuted like positive ones",
+      "inputExample": "[-1,2]",
+      "description": "The sign affects only the value, not how the orderings are built.",
+      "testCriteria": "Every ordering uses each value exactly once, and both orders appear.",
+      "patterns": [
+        "used-flag-check"
+      ]
+    },
+    {
+      "id": "req-largest",
+      "title": "Largest allowed list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit",
+      "derivationTrace": "Requirement: the solver accepts up to six values, and the trace view draws the same size",
+      "inputExample": "[6,1,2,3,4,5]",
+      "description": "Six distinct values produce the largest search this visual shows.",
+      "testCriteria": "The answer contains every ordering exactly once, and the trace reaches its end without a limit error.",
+      "patterns": [
+        "backtracking-search"
+      ]
+    },
+    {
+      "id": "strat-undo",
+      "title": "Undo restores the choice",
+      "origin": "strategy",
+      "approach": "backtracking-used-flags",
+      "tag": "Order",
+      "derivationTrace": "Strategy: clearing the used flag after a branch returns lets the other value be placed first",
+      "inputExample": "[3,9]",
+      "description": "Both values must take the first position in turn, which only works if the choice is undone.",
+      "testCriteria": "Both orderings are produced, and the visual shows the used flag cleared before the second branch.",
+      "patterns": [
+        "used-flag-undo"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1531",
+  "number": "1531",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DP over position, run and deletions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Runs",
+    "Run digits",
+    "Memoization"
+  ],
+  "cases": [
+    {
+      "id": "req-no-deletions",
+      "title": "Zero deletions keeps the string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: k is the deletion budget and can be zero",
+      "inputExample": "{\"s\":\"aaabb\",\"k\":0}",
+      "description": "With no deletions allowed, the whole string must be encoded as it is.",
+      "testCriteria": "The visual should keep every character and price each run once.",
+      "patterns": [
+        "run-length-encoding"
+      ]
+    },
+    {
+      "id": "req-delete-everything",
+      "title": "Deleting all characters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: k can equal the length of s",
+      "inputExample": "{\"s\":\"abc\",\"k\":3}",
+      "description": "When the budget equals the length, the encoded string can be empty.",
+      "testCriteria": "The answer should be 0, reached by deleting every character.",
+      "patterns": [
+        "deletion-budget"
+      ]
+    },
+    {
+      "id": "strat-merge-by-deleting",
+      "title": "Deleting a separator joins runs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Runs",
+      "derivationTrace": "Strategy: decide delete or keep for each character",
+      "inputExample": "{\"s\":\"aabbaa\",\"k\":2}",
+      "description": "Removing the two b characters lets the surrounding a characters form one longer run.",
+      "testCriteria": "The visual should show that the deletion choice changes the run that is priced.",
+      "patterns": [
+        "dp-run-state",
+        "deletion-choice"
+      ]
+    },
+    {
+      "id": "strat-digit-threshold",
+      "title": "Run lengths change the encoded width",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run digits",
+      "derivationTrace": "Strategy: the price of a run depends on how many digits its length has",
+      "inputExample": "{\"s\":\"aaaaaaaaaaaa\",\"k\":2}",
+      "description": "A run of ten or more characters needs two digits in its count, so the price changes at that boundary.",
+      "testCriteria": "The visual should show the count width changing when a run passes nine and ten.",
+      "patterns": [
+        "run-length-digits",
+        "dp-run-state"
+      ]
+    },
+    {
+      "id": "strat-no-merging",
+      "title": "Distinct letters stay separate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Runs",
+      "derivationTrace": "Strategy: track the last kept letter and its run length",
+      "inputExample": "{\"s\":\"abcabc\",\"k\":2}",
+      "description": "Without repeated neighbours, every kept character is its own run, so deletions only shorten the string.",
+      "testCriteria": "The visual should price each kept character as a single run.",
+      "patterns": [
+        "dp-run-state",
+        "deletion-choice"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2505",
+  "number": "2505",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subset sum reachability then OR",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All Zero",
+    "Single Value",
+    "Dense Sums"
+  ],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "All values are zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Zero",
+      "derivationTrace": "Requirement: zeros add nothing, so every reachable total is zero",
+      "inputExample": "{\"nums\":[0,0,0]}",
+      "description": "Every subset has total zero, so the answer must come from the single reachable value.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "subset-sum-reachability",
+        "zero-values"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One value only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: a single value makes two reachable totals, zero and that value",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "The reachable totals are zero and five, and their OR is five.",
+      "testCriteria": "The answer must be five.",
+      "patterns": [
+        "subset-sum-reachability",
+        "single-element"
+      ]
+    },
+    {
+      "id": "strat-dense",
+      "title": "Dense reachable totals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dense Sums",
+      "derivationTrace": "Strategy: powers of two make only even totals reachable, so the OR must never set the lowest bit",
+      "inputExample": "{\"nums\":[2,4,8]}",
+      "description": "Every total from powers of two is even, so the OR fold must stay within the higher bits and must not set bit zero.",
+      "testCriteria": "The answer must be the OR of the reachable even totals, with bit zero clear.",
+      "patterns": [
+        "subset-sum-reachability",
+        "bitwise-fold"
+      ]
+    }
+  ]
+}

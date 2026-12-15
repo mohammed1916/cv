@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4009",
+  "number": "4009",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dynamic programming over dispenser states",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Feasibility",
+    "Dispensers",
+    "Limits"
+  ],
+  "cases": [
+    {
+      "id": "req-unserved",
+      "title": "The first car may have no usable dispenser",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Feasibility",
+      "derivationTrace": "Requirement: the first car needs a dispenser with enough fuel, and otherwise nothing is served",
+      "inputExample": "{\"demand\":[5,2],\"fuel\":[3,4]}",
+      "description": "Neither dispenser can cover the first car, so the plan is empty from the start.",
+      "testCriteria": "The answer must report that the first car cannot be served, without showing any waiting.",
+      "patterns": [
+        "feasibility-check"
+      ]
+    },
+    {
+      "id": "req-exact-fuel",
+      "title": "Exactly enough fuel still counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Feasibility",
+      "derivationTrace": "Requirement: enough fuel means at least the demand, so equality is allowed",
+      "inputExample": "{\"demand\":[7],\"fuel\":[7,20]}",
+      "description": "One dispenser holds exactly the demand of the single car, which is the boundary of the fuel rule.",
+      "testCriteria": "The solver must serve the car with the exact-fit dispenser and report a single served car.",
+      "patterns": [
+        "feasibility-check",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "str-dispenser-choice",
+      "title": "Each car must pick a dispenser that trades off later cars",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dispensers",
+      "derivationTrace": "Strategy: dynamic programming keeps both dispenser states, so a locally good pick is not forced",
+      "inputExample": "{\"demand\":[4,4,4],\"fuel\":[6,5]}",
+      "description": "Three equal demands against two dispensers with different fuel levels, so the order of choices changes how many cars fit.",
+      "testCriteria": "The trace must show the dispenser states per car and the chosen dispenser for each car.",
+      "patterns": [
+        "dp-states",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-max-cars",
+      "title": "The car limit is reached",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: at most eight cars are visualised, so the full queue is a boundary",
+      "inputExample": "{\"demand\":[2,2,2,2,2,2,2,2],\"fuel\":[50,50]}",
+      "description": "Eight cars with plenty of fuel, which uses the largest allowed queue.",
+      "testCriteria": "All eight cars must appear in the schedule with no state left unserved.",
+      "patterns": [
+        "boundary-value"
+      ]
+    }
+  ]
+}

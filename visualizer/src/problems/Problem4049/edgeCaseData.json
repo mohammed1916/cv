@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4049",
+  "number": "4049",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group indices and compare consecutive gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Gaps",
+    "Repeats",
+    "Limits"
+  ],
+  "cases": [
+    {
+      "id": "req-uneven-triple",
+      "title": "A triple with uneven gaps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gaps",
+      "derivationTrace": "Requirement: a value with exactly three hits only counts when both gaps match, so test a triple whose gaps differ",
+      "inputExample": "[4,4,1,4,9,4]",
+      "description": "Value 4 is hit four times at uneven spacing; the solver must reject any window that does not repeat the same step.",
+      "testCriteria": "Answer excludes value 4 under every equal-gap window and shows which consecutive gap breaks the rule.",
+      "patterns": [
+        "equal-gap-check",
+        "hash-index-groups"
+      ]
+    },
+    {
+      "id": "req-two-hits",
+      "title": "Exactly two hits never qualify",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: a value must appear at least three times, so pairs are not enough even with a clean gap",
+      "inputExample": "[7,2,7,9,2]",
+      "description": "Two values repeat twice each. Neither reaches three hits, so the visual should show each list being skipped.",
+      "testCriteria": "Answer must not count either value; the list-length check should be visible before any gap test.",
+      "patterns": [
+        "hash-index-groups",
+        "length-threshold"
+      ]
+    },
+    {
+      "id": "str-main-gaps",
+      "title": "Gap comparison for a longer evenly spaced run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gaps",
+      "derivationTrace": "Strategy: store indices per value, then compare each neighbouring difference with the first one",
+      "inputExample": "[3,8,3,8,3,8,3]",
+      "description": "Value 3 sits at evenly spaced indices and value 8 at a similar spacing; both should be checked step by step.",
+      "testCriteria": "Solver marks both values as qualifying only if every consecutive index difference equals the first difference.",
+      "patterns": [
+        "equal-gap-check",
+        "hash-index-groups"
+      ]
+    },
+    {
+      "id": "req-large-value",
+      "title": "Large value as a dictionary key",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: values reach one billion, so the grouping must key by value rather than index into an array",
+      "inputExample": "[1000000000,5,1000000000,1000000000]",
+      "description": "A large value repeats at uneven gaps while a small value appears once; the grouping must not allocate by magnitude.",
+      "testCriteria": "Answer depends only on the grouped index lists, with no size assumption on the value.",
+      "patterns": [
+        "hash-index-groups",
+        "value-keys"
+      ]
+    }
+  ]
+}

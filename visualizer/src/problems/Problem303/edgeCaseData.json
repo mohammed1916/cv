@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem303",
+  "number": "303",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prefix Sum",
+    "Immutable Range",
+    "Inclusive Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "req-single",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Inclusive Bounds",
+      "derivationTrace": "Requirement: left and right can be equal",
+      "inputExample": "{\"nums\":[5],\"left\":0,\"right\":0}",
+      "description": "A one-value range is inclusive on both ends, so the answer is that value.",
+      "testCriteria": "The answer is 5.",
+      "patterns": [
+        "inclusive-range",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-from-start",
+      "title": "strat-from-start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix Sum",
+      "derivationTrace": "Strategy: a range starting at index zero is one prefix entry",
+      "inputExample": "{\"nums\":[1,2,3],\"left\":0,\"right\":2}",
+      "description": "The subtraction uses prefix[0] = 0, so the answer equals the total. This checks the offset.",
+      "testCriteria": "The answer is the total of all values.",
+      "patterns": [
+        "prefix-sum",
+        "inclusive-range"
+      ]
+    },
+    {
+      "id": "strat-negatives",
+      "title": "strat-negatives",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix Sum",
+      "derivationTrace": "Strategy: negative values can make a range sum smaller than its ends",
+      "inputExample": "{\"nums\":[-3,4,-1,2],\"left\":1,\"right\":2}",
+      "description": "Negative values reduce the running total, so the subtraction must still produce the correct window sum.",
+      "testCriteria": "The answer is 3.",
+      "patterns": [
+        "prefix-sum",
+        "negative-values"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2050",
+  "number": "2050",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Latest prerequisite finish propagation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Independent",
+    "Chain",
+    "Single course"
+  ],
+  "cases": [
+    {
+      "id": "str-parallel",
+      "title": "Independent courses run together",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Independent",
+      "derivationTrace": "Without prerequisites, the completion time is the longest single duration",
+      "inputExample": "{\"n\":3,\"relations\":[],\"time\":[4,2,7]}",
+      "description": "No course waits for another.",
+      "testCriteria": "The result must be the maximum duration, not the sum.",
+      "patterns": [
+        "topological-longest-path"
+      ]
+    },
+    {
+      "id": "str-chain",
+      "title": "A chain forces durations to add",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Each course starts only after its predecessor finishes",
+      "inputExample": "{\"n\":3,\"relations\":[[1,2],[2,3]],\"time\":[2,3,5]}",
+      "description": "Three courses in sequence must complete one after another.",
+      "testCriteria": "The result must be the sum of the chain durations.",
+      "patterns": [
+        "topological-longest-path",
+        "prefix-finish"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One course reports its own duration",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single course",
+      "derivationTrace": "A single node has no predecessor, so its finish is its duration",
+      "inputExample": "{\"n\":1,\"relations\":[],\"time\":[9]}",
+      "description": "The graph has one vertex and no edges.",
+      "testCriteria": "The result must be nine.",
+      "patterns": [
+        "topological-order"
+      ]
+    }
+  ]
+}

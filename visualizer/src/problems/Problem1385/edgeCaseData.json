@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1385",
+  "number": "1385",
+  "approaches": [
+    { "id": "sorted-search", "name": "Sorted search", "isMain": true },
+    { "id": "direct-comparison", "name": "Direct comparison", "isMain": false }
+  ],
+  "tags": ["Zero Distance", "All Far", "Exact Boundary", "Negative Values"],
+  "cases": [
+    {
+      "id": "req-zero-distance",
+      "title": "A distance of zero only counts unequal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Distance",
+      "derivationTrace": "Requirement: with d equal to zero, a value is far only when no second-array value is equal to it",
+      "inputExample": "{\"arr1\":[1,2,3],\"arr2\":[2,4],\"d\":0}",
+      "description": "The equal pair blocks one value, and the other values are far from every second-array entry. The boundary of zero must not be treated as a special case that skips everything.",
+      "testCriteria": "Values in the first array that equal a value in the second array are excluded, and the rest are counted.",
+      "patterns": ["distance-threshold", "count-far-values"]
+    },
+    {
+      "id": "req-all-far",
+      "title": "Every first-array value is far",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Far",
+      "derivationTrace": "Requirement: when the second array is far from everything, the answer is the length of the first array",
+      "inputExample": "{\"arr1\":[1,2],\"arr2\":[100],\"d\":5}",
+      "description": "No value in the first array is within distance five of the single second-array value, so the count covers all of them.",
+      "testCriteria": "Every value of the first array is counted.",
+      "patterns": ["distance-threshold", "count-far-values"]
+    },
+    {
+      "id": "str-exact-boundary",
+      "title": "A distance exactly equal to d is not far",
+      "origin": "strategy",
+      "approach": "sorted-search",
+      "tag": "Exact Boundary",
+      "derivationTrace": "Strategy: the nearest second-array value is found by binary search, and the comparison must be strict so that a gap equal to d disqualifies the value",
+      "inputExample": "{\"arr1\":[5,10,15],\"arr2\":[9,20,3],\"d\":2}",
+      "description": "Some first-array values sit exactly d away from a second-array value. Using greater-or-equal instead of strictly greater would change the count.",
+      "testCriteria": "A value whose nearest second-array neighbour is exactly d away is not counted, and the nearest search must return that neighbour.",
+      "patterns": ["distance-threshold", "binary-search-nearest"]
+    },
+    {
+      "id": "str-negatives",
+      "title": "Negative values in both arrays",
+      "origin": "strategy",
+      "approach": "direct-comparison",
+      "tag": "Negative Values",
+      "derivationTrace": "Strategy: the direct approach checks every pair, so the absolute difference must be correct when values are negative",
+      "inputExample": "{\"arr1\":[-8,-2,3],\"arr2\":[-5,9],\"d\":2}",
+      "description": "Distances must use the absolute value of the difference, so a negative first value and a negative second value still compare correctly.",
+      "testCriteria": "Each first-array value is compared against every second-array value using the absolute difference, and only values that clear d against all of them are counted.",
+      "patterns": ["distance-threshold", "pairwise-check"]
+    }
+  ]
+}

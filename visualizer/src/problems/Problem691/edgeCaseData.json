@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem691",
+  "number": "691",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BFS over remaining letter counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unreachable",
+    "Overshoot",
+    "Repeated letters",
+    "Absent letter"
+  ],
+  "cases": [
+    {
+      "id": "req-unreachable",
+      "title": "A target letter no sticker has",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Absent letter",
+      "derivationTrace": "Requirement: every target letter must be covered, so one missing letter makes the target impossible",
+      "inputExample": "{\"stickers\":[\"ab\"],\"target\":\"abc\"}",
+      "description": "The letter c appears in no sticker, so no number of stickers can finish the spelling.",
+      "testCriteria": "The answer must be -1.",
+      "patterns": [
+        "bfs-state-space",
+        "impossible-check"
+      ]
+    },
+    {
+      "id": "strat-overshoot",
+      "title": "Extra letters on a sticker are wasted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overshoot",
+      "derivationTrace": "Strategy: a sticker only removes as many letters as the target still needs",
+      "inputExample": "{\"stickers\":[\"aaaa\",\"b\"],\"target\":\"ab\"}",
+      "description": "The sticker aaaa covers the single a and throws away the rest, so the state after it must not go negative.",
+      "testCriteria": "The answer must be 2, with the second sticker needed for b.",
+      "patterns": [
+        "bfs-state-space",
+        "clamp-at-zero"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Letters needed twice need two stickers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letters",
+      "derivationTrace": "Strategy: the state counts remaining letters, so two copies of one letter must both be cleared",
+      "inputExample": "{\"stickers\":[\"ab\"],\"target\":\"aabb\"}",
+      "description": "One sticker covers one a and one b, so the remaining state still has counts that are not zero.",
+      "testCriteria": "The search must keep going until both copies are cleared, giving the stated count.",
+      "patterns": [
+        "bfs-state-space",
+        "letter-count-state"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One sticker spells the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overshoot",
+      "derivationTrace": "Requirement: the smallest answer can be a single sticker",
+      "inputExample": "{\"stickers\":[\"hello\",\"xyz\"],\"target\":\"lol\"}",
+      "description": "A sticker with enough of every needed letter finishes in one step.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "bfs-state-space",
+        "minimum-steps"
+      ]
+    }
+  ]
+}

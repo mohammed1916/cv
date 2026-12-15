@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3004",
+  "number": "3004",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Root the tree at node 0, then check each subtree for one colour",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Whole Tree Same",
+    "Mixed Branch"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One node and no edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "inputExample": "{\"colors\":[4],\"edges\":[]}",
+      "description": "A single node is a complete subtree of one colour.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "tree-postorder",
+        "subtree-uniform"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "A mixed subtree under a root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Branch",
+      "inputExample": "{\"colors\":[1,2,2,2],\"edges\":[[0,1],[0,2],[2,3]]}",
+      "description": "The root colour differs from one child branch, so the largest uniform subtree may be below the root.",
+      "testCriteria": "The solver must return the size of the largest complete uniform subtree, not the whole tree size.",
+      "patterns": [
+        "tree-postorder",
+        "subtree-uniform"
+      ]
+    },
+    {
+      "id": "req-same",
+      "title": "Every node the same colour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole Tree Same",
+      "inputExample": "{\"colors\":[3,3,3],\"edges\":[[0,1],[1,2]]}",
+      "description": "If every node shares one colour, the root subtree is the largest candidate.",
+      "testCriteria": "The answer must be 3.",
+      "patterns": [
+        "tree-postorder",
+        "subtree-uniform"
+      ]
+    }
+  ]
+}

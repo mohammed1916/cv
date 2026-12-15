@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3478",
+  "number": "3478",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Grouped running top-k sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal values",
+    "Strict comparison",
+    "k larger than group",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Equal nums1 values see nothing strictly smaller",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: only strictly smaller nums1 values count, so equal values contribute nothing",
+      "inputExample": "{\"nums1\":[2,2,2],\"nums2\":[5,1,3],\"k\":2}",
+      "description": "Every index has the same nums1 value, so no group is below it.",
+      "testCriteria": "Every answer must be zero.",
+      "patterns": [
+        "grouped-sweep",
+        "strict-compare"
+      ]
+    },
+    {
+      "id": "str-cap",
+      "title": "k smaller than the number of smaller values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "k larger than group",
+      "derivationTrace": "Strategy: the running list is truncated to k, so only the k largest sums are kept",
+      "inputExample": "{\"nums1\":[1,2,3,4],\"nums2\":[9,8,7,6],\"k\":2}",
+      "description": "Later groups see more earlier values than k, so the truncation must keep the right ones.",
+      "testCriteria": "Each answer must be the sum of at most two of the earlier nums2 values.",
+      "patterns": [
+        "grouped-sweep",
+        "top-k-list"
+      ]
+    },
+    {
+      "id": "req-k1",
+      "title": "Single element and k of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the smallest input has one element and k of one",
+      "inputExample": "{\"nums1\":[5],\"nums2\":[3],\"k\":1}",
+      "description": "Nothing is strictly smaller, so the answer is zero.",
+      "testCriteria": "The result must be [0].",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Ties and strict order in one sweep",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strict comparison",
+      "derivationTrace": "Strategy: groups are visited in ascending order, so a value joins the list only after its group is answered",
+      "inputExample": "{\"nums1\":[1,3,3,7],\"nums2\":[4,1,6,2],\"k\":1}",
+      "description": "The two 3 values must not see each other, but both must see the 1.",
+      "testCriteria": "The two equal nums1 entries must get the same answer.",
+      "patterns": [
+        "grouped-sweep",
+        "strict-compare"
+      ]
+    }
+  ]
+}

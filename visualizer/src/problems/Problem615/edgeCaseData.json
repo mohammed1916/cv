@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem615",
+  "number": "615",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cross-multiplied monthly comparison",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Monthly groups",
+    "Unequal group sizes",
+    "Ties",
+    "Single group"
+  ],
+  "cases": [
+    {
+      "id": "req-one-department",
+      "title": "One department, one month",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single group",
+      "derivationTrace": "Requirement: each output row is one department in one month",
+      "inputExample": "{\"employee\":[{\"id\":1,\"dept\":\"A\"}],\"salary\":[{\"employee_id\":1,\"pay_date\":\"2026-01-10\",\"amount\":4000}]}",
+      "description": "The smallest case: the department average and the company average for the month are the same value.",
+      "testCriteria": "One row for the department and month, labelled as equal rather than higher or lower.",
+      "patterns": [
+        "single-group"
+      ]
+    },
+    {
+      "id": "strat-unequal-sizes",
+      "title": "Unequal group sizes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unequal group sizes",
+      "derivationTrace": "Comparing sum times count avoids dividing by different group sizes",
+      "inputExample": "{\"employee\":[{\"id\":1,\"dept\":\"A\"},{\"id\":2,\"dept\":\"A\"},{\"id\":3,\"dept\":\"B\"}],\"salary\":[{\"employee_id\":1,\"pay_date\":\"2026-02-01\",\"amount\":9000},{\"employee_id\":2,\"pay_date\":\"2026-02-01\",\"amount\":1000},{\"employee_id\":3,\"pay_date\":\"2026-02-01\",\"amount\":3000}]}",
+      "description": "Department B has fewer payments than A, so a simple average of department averages would mislead.",
+      "testCriteria": "The higher or lower label follows the true averages computed from sums and counts for that month.",
+      "patterns": [
+        "cross-multiplied-compare",
+        "sum-and-count"
+      ]
+    },
+    {
+      "id": "req-month-split",
+      "title": "Same department, two months",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Monthly groups",
+      "derivationTrace": "Requirement: each month has its own company average",
+      "inputExample": "{\"employee\":[{\"id\":1,\"dept\":\"A\"},{\"id\":2,\"dept\":\"B\"}],\"salary\":[{\"employee_id\":1,\"pay_date\":\"2026-03-05\",\"amount\":2000},{\"employee_id\":2,\"pay_date\":\"2026-03-05\",\"amount\":8000},{\"employee_id\":1,\"pay_date\":\"2026-04-05\",\"amount\":9000},{\"employee_id\":2,\"pay_date\":\"2026-04-05\",\"amount\":1000}]}",
+      "description": "A department that is high in one month can be low in the next, so months must not be pooled.",
+      "testCriteria": "Each month is compared only with payments from that same month.",
+      "patterns": [
+        "per-group-aggregate"
+      ]
+    },
+    {
+      "id": "req-exact-tie",
+      "title": "Department equals company",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: the comparison must report equality when the averages match",
+      "inputExample": "{\"employee\":[{\"id\":1,\"dept\":\"A\"},{\"id\":2,\"dept\":\"B\"}],\"salary\":[{\"employee_id\":1,\"pay_date\":\"2026-05-01\",\"amount\":5000},{\"employee_id\":2,\"pay_date\":\"2026-05-01\",\"amount\":5000}]}",
+      "description": "Both departments have the same average as the whole company.",
+      "testCriteria": "Rows are labelled as equal, not higher or lower, with no rounding artifact.",
+      "patterns": [
+        "tie-equality"
+      ]
+    }
+  ]
+}

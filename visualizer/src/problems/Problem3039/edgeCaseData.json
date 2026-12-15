@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3039",
+  "number": "3039",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Keep the last occurrence of each top-count letter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Letter",
+    "Lower Counts Ignored",
+    "Single Top Letter",
+    "Tied Top Counts"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "Single letter string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: the minimum length, where the only letter is the top letter",
+      "inputExample": "\"a\"",
+      "description": "One letter is both the top count and the last occurrence.",
+      "testCriteria": "The solver must keep that letter.",
+      "patterns": [
+        "last-occurrence",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-lower",
+      "title": "Letters below the top count are dropped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lower Counts Ignored",
+      "derivationTrace": "Strategy: only letters whose count equals the maximum are kept",
+      "inputExample": "\"aabbc\"",
+      "description": "The single c appears less often than the top count, so it is not kept.",
+      "testCriteria": "The solver must leave out letters below the top count.",
+      "patterns": [
+        "last-occurrence",
+        "frequency-filter"
+      ]
+    },
+    {
+      "id": "str-single-top",
+      "title": "Only one letter has the top count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Top Letter",
+      "derivationTrace": "Strategy: when one letter has the top count, only its last copy survives",
+      "inputExample": "\"xyzxzz\"",
+      "description": "The letter z has the highest count and its last copy is the final character.",
+      "testCriteria": "The solver must keep only the last copy of that letter.",
+      "patterns": [
+        "last-occurrence",
+        "frequency-filter"
+      ]
+    },
+    {
+      "id": "str-tied",
+      "title": "Two letters tie for the top count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tied Top Counts",
+      "derivationTrace": "Strategy: every letter with the top count keeps its last copy, in string order",
+      "inputExample": "\"abab\"",
+      "description": "Both letters appear twice, so each contributes its last copy.",
+      "testCriteria": "The solver must keep both last copies in their original order.",
+      "patterns": [
+        "last-occurrence",
+        "tie-handling"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem946",
+  "number": "946",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Simulated stack with greedy pop",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Immediate pops",
+    "Blocked middle pop",
+    "Single element"
+  ],
+  "cases": [
+    {
+      "id": "str-greedy",
+      "title": "Pop immediately when the target is on top",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Immediate pops",
+      "derivationTrace": "Whenever the next wanted value is on top, popping it at once is the only sensible move.",
+      "inputExample": "{\"pushed\":[1,2,3],\"popped\":[2,3,1]}",
+      "description": "Shows the stack pushing and popping in step with the target.",
+      "testCriteria": "Result is true when every pop matches the stack top.",
+      "patterns": [
+        "stack-simulation",
+        "greedy-pop"
+      ]
+    },
+    {
+      "id": "str-blocked",
+      "title": "A buried value cannot be popped out of order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocked middle pop",
+      "derivationTrace": "Items below the top cannot be removed until the ones above are popped.",
+      "inputExample": "{\"pushed\":[1,2,3],\"popped\":[3,1,2]}",
+      "description": "Shows the stack refusing the blocked pop.",
+      "testCriteria": "Result is false.",
+      "patterns": [
+        "stack-simulation"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single element matches only itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "With one value the only valid pop order is that value.",
+      "inputExample": "{\"pushed\":[1],\"popped\":[1]}",
+      "description": "Checks the trivial path.",
+      "testCriteria": "Result is true.",
+      "patterns": [
+        "stack-simulation"
+      ]
+    }
+  ]
+}

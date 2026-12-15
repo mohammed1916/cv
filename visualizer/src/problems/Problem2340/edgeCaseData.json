@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2340",
+  "number": "2340",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Move leftmost minimum front, then rightmost maximum back",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already Valid",
+    "Duplicates",
+    "Equal Values"
+  ],
+  "cases": [
+    {
+      "id": "req-already-valid",
+      "title": "Already valid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Valid",
+      "derivationTrace": "Requirement: a minimum already first and a maximum already last needs no swaps",
+      "inputExample": "[1,4,2,9]",
+      "description": "The array already starts with its minimum and ends with its maximum, so the answer is zero.",
+      "testCriteria": "The swap count should be zero.",
+      "patterns": [
+        "greedy-move-extremes",
+        "zero-moves"
+      ]
+    },
+    {
+      "id": "strat-max-first",
+      "title": "Maximum sits at the front",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: move the minimum first, then recompute the maximum because the first move shifts positions",
+      "inputExample": "[9,2,1,5]",
+      "description": "The maximum sits at the front, so the minimum must travel past it, and the maximum position must be recomputed after the first move.",
+      "testCriteria": "The swap count should include both moves, with the second maximum position taken after the first move.",
+      "patterns": [
+        "greedy-move-extremes",
+        "recompute-after-shift"
+      ]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Values",
+      "derivationTrace": "Requirement: when the minimum and maximum are the same value, the leftmost minimum and rightmost maximum may need care",
+      "inputExample": "[4,4,4]",
+      "description": "Every value is both minimum and maximum, so the swap count depends only on which copies are chosen.",
+      "testCriteria": "The answer should be zero because the first element is already a minimum and the last is already a maximum.",
+      "patterns": [
+        "greedy-move-extremes",
+        "duplicate-extremes"
+      ]
+    }
+  ]
+}

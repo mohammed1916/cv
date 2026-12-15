@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem911",
+  "number": "911",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Precomputed leaders and binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single vote",
+    "Tie",
+    "Leader change",
+    "Query between votes"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One vote decides every query at or after it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single vote",
+      "derivationTrace": "Requirement: with one vote, the only candidate leads from that time onward",
+      "inputExample": "{\"persons\":[0],\"times\":[0],\"queries\":[0]}",
+      "description": "A single vote at time zero, queried at the same moment.",
+      "testCriteria": "The query must return person 0. The leader table must have an entry for the only vote.",
+      "patterns": [
+        "prefix-leader",
+        "binary-search-time"
+      ]
+    },
+    {
+      "id": "strat-tie",
+      "title": "A tie goes to the candidate who reached the count most recently",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie",
+      "derivationTrace": "Strategy: the leader is updated when a count is at least the current maximum, so a tie moves the lead to the newer vote",
+      "inputExample": "{\"persons\":[0,1],\"times\":[1,2],\"queries\":[1,2]}",
+      "description": "Two candidates with one vote each after time two. The tie rule decides the leader at that moment.",
+      "testCriteria": "The query at time 2 must report person 1, because that candidate reached the tied count most recently.",
+      "patterns": [
+        "prefix-leader",
+        "tie-break-latest"
+      ]
+    },
+    {
+      "id": "strat-leader-change",
+      "title": "The leader changes more than once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leader change",
+      "derivationTrace": "Strategy: the precomputed table must record each change, so queries between changes read the right stored leader",
+      "inputExample": "{\"persons\":[0,1,1,0,0],\"times\":[1,2,3,4,5],\"queries\":[1,2,3,4,5]}",
+      "description": "A sequence where the lead passes back and forth, and each query time matches a vote time.",
+      "testCriteria": "Each query must return the leader after the last vote at or before that time, not the overall final leader.",
+      "patterns": [
+        "prefix-leader",
+        "binary-search-time"
+      ]
+    },
+    {
+      "id": "req-between",
+      "title": "A query between votes uses the last earlier vote",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Query between votes",
+      "derivationTrace": "Requirement: a query time can fall between recorded times, so binary search must find the last vote at or before it",
+      "inputExample": "{\"persons\":[0,1,0],\"times\":[5,10,20],\"queries\":[7,10,15,25]}",
+      "description": "Queries that fall before, on, between and after the recorded vote times.",
+      "testCriteria": "Queries 7, 10, 15 and 25 must return the leaders stored after times 5, 10, 10 and 20 respectively, including the exact-match case.",
+      "patterns": [
+        "binary-search-time",
+        "prefix-leader"
+      ]
+    }
+  ]
+}

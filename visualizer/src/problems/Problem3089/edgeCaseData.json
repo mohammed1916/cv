@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3089",
+  "number": "3089",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window over each user's sorted February dates",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Boundary",
+    "Window",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "No posts at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the table may hold no rows",
+      "inputExample": "{\"posts\":[]}",
+      "description": "With no rows there is no user to report, so the output must be an empty list rather than an error.",
+      "testCriteria": "Empty report, no crash.",
+      "patterns": [
+        "empty-input"
+      ]
+    },
+    {
+      "id": "req-range",
+      "title": "Only the first 28 days count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: counting window is 1 to 28 February",
+      "inputExample": "{\"posts\":[[1,4,\"2024-02-01\"],[2,4,\"2024-02-28\"],[3,4,\"2024-02-29\"],[4,4,\"2024-03-01\"]]}",
+      "description": "Posts dated 29 February or in March sit outside the counted four weeks and must not change the peak.",
+      "testCriteria": "Only the posts on 1 and 28 February are counted for this user.",
+      "patterns": [
+        "date-range-filter"
+      ]
+    },
+    {
+      "id": "strat-window",
+      "title": "Seven consecutive days form the peak",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window",
+      "derivationTrace": "Approach: slide a 7-day window over sorted dates",
+      "inputExample": "{\"posts\":[[10,6,\"2024-02-03\"],[11,6,\"2024-02-04\"],[12,6,\"2024-02-05\"],[13,6,\"2024-02-06\"],[14,6,\"2024-02-07\"],[15,6,\"2024-02-08\"],[16,6,\"2024-02-09\"],[17,6,\"2024-02-20\"]]}",
+      "description": "Seven posts on seven adjacent days fill one full window, while a later isolated post should not raise the peak.",
+      "testCriteria": "The peak must reflect the best 7-day stretch, not the total count.",
+      "patterns": [
+        "sliding-window",
+        "sorted-dates"
+      ]
+    },
+    {
+      "id": "req-duplicate-day",
+      "title": "Several posts on one day each count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: post_id is the key, days may repeat",
+      "inputExample": "{\"posts\":[[20,8,\"2024-02-14\"],[21,8,\"2024-02-14\"],[22,8,\"2024-02-14\"]]}",
+      "description": "Distinct post_id values on the same date are separate posts, so they all add to the weekly count.",
+      "testCriteria": "The peak counts three posts, not one active day.",
+      "patterns": [
+        "multiset-count"
+      ]
+    }
+  ]
+}

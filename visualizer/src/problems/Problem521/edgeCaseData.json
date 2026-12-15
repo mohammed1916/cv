@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem521",
+  "number": "521",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare strings and use the longer length",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Identical",
+    "Prefix",
+    "Length tie",
+    "Minimum length"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "Shortest strings that differ",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: each string has at least one letter, so the shortest case is two different single letters",
+      "inputExample": "[\"a\",\"b\"]",
+      "description": "Two different one-letter strings have no shared subsequence, so the longer length (1) is the answer.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "string-compare",
+        "longest-length"
+      ]
+    },
+    {
+      "id": "strat-identical",
+      "title": "Identical strings",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Identical",
+      "derivationTrace": "Strategy: identical strings share every subsequence, so no uncommon subsequence exists",
+      "inputExample": "[\"mouse\",\"mouse\"]",
+      "description": "Any subsequence of one string is a subsequence of the other, so no uncommon subsequence exists.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "string-compare",
+        "identical-check"
+      ]
+    },
+    {
+      "id": "strat-prefix",
+      "title": "One string is a prefix of the other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix",
+      "derivationTrace": "Strategy: the longer string cannot be a subsequence of a shorter one, so the answer is its length",
+      "inputExample": "[\"sea\",\"seas\"]",
+      "description": "The longer string is not a subsequence of the shorter one, so its full length is the answer.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "string-compare",
+        "longest-length"
+      ]
+    },
+    {
+      "id": "strat-length-tie",
+      "title": "Equal length, different letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length tie",
+      "derivationTrace": "Strategy: on a length tie, either string is uncommon because neither is a subsequence of the other",
+      "inputExample": "[\"cloud\",\"clown\"]",
+      "description": "Both strings have the same length and differ, so either length works.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "string-compare",
+        "longest-length"
+      ]
+    }
+  ]
+}

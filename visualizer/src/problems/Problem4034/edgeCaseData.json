@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4034",
+  "number": "4034",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Diagonal wave search from source",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Colour",
+    "Adjacent",
+    "Long",
+    "Edge"
+  ],
+  "cases": [
+    {
+      "id": "req-colour",
+      "title": "Bishop cannot change square colour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Colour",
+      "derivationTrace": "Requirement: a bishop keeps the parity of row plus column",
+      "inputExample": "{\"source\":[1,1],\"target\":[1,2]}",
+      "description": "The target has the other colour, so no sequence of diagonal slides can reach it.",
+      "testCriteria": "The solver reports the unreachable outcome rather than a finite move count.",
+      "patterns": [
+        "colour-parity",
+        "bfs-wave"
+      ]
+    },
+    {
+      "id": "req-one-slide",
+      "title": "Target on the same diagonal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent",
+      "derivationTrace": "Requirement: a single diagonal slide can cover the whole diagonal",
+      "inputExample": "{\"source\":[4,4],\"target\":[1,1]}",
+      "description": "The target lies on the same diagonal, so one slide is enough.",
+      "testCriteria": "One wave layer reaches the target.",
+      "patterns": [
+        "bfs-wave"
+      ]
+    },
+    {
+      "id": "req-long-trip",
+      "title": "Same colour but far apart",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long",
+      "derivationTrace": "Requirement: squares of the same colour may still need several slides",
+      "inputExample": "{\"source\":[1,1],\"target\":[2,8]}",
+      "description": "Both squares share a colour but not a diagonal, so the wave must expand before reaching the target.",
+      "testCriteria": "The search continues through several layers before the target is found.",
+      "patterns": [
+        "bfs-wave",
+        "layered-search"
+      ]
+    },
+    {
+      "id": "strat-board-corner",
+      "title": "Corner-to-corner wave",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edge",
+      "derivationTrace": "Strategy: expand each wave outward and stop as soon as the target is touched",
+      "inputExample": "{\"source\":[1,8],\"target\":[8,1]}",
+      "description": "The anti-diagonal corners are reachable in one slide, testing the board edge clipping.",
+      "testCriteria": "Edge clipping stops slides at the board boundary and the target is found in the first wave.",
+      "patterns": [
+        "bfs-wave",
+        "board-boundary"
+      ]
+    }
+  ]
+}

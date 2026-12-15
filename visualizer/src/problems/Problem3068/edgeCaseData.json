@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3068",
+  "number": "3068",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted gains with parity",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Large k",
+    "No gain",
+    "Parity fix",
+    "Zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-no-gain",
+      "title": "No flip helps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No gain",
+      "derivationTrace": "Requirement: a flip is useful only when the XOR gain is positive",
+      "inputExample": "{\"nums\":[0,1],\"k\":8}",
+      "description": "Flipping each value does not raise its value.",
+      "testCriteria": "The solver must choose no flips and report the original sum.",
+      "patterns": [
+        "gain-filter",
+        "no-operation"
+      ]
+    },
+    {
+      "id": "req-zeros",
+      "title": "Zero values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero is a valid value and its gain is the XOR result itself",
+      "inputExample": "{\"nums\":[0,0,0],\"k\":3}",
+      "description": "All values are zero, so every flip gain equals k.",
+      "testCriteria": "The trace must show each gain equal to k and the chosen flips.",
+      "patterns": [
+        "gain-sort",
+        "zero-handling"
+      ]
+    },
+    {
+      "id": "strat-parity-fix",
+      "title": "Odd count of useful flips",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity fix",
+      "derivationTrace": "Strategy: flips come in pairs, so an odd number of useful gains needs the cheapest correction",
+      "inputExample": "{\"nums\":[7,2,9],\"k\":4}",
+      "description": "Taking all positive gains gives an odd count, so one gain must be dropped.",
+      "testCriteria": "The trace must show the parity check and the smallest adjustment chosen.",
+      "patterns": [
+        "greedy-choice",
+        "parity-constraint"
+      ]
+    },
+    {
+      "id": "req-large-k",
+      "title": "Large k with small values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large k",
+      "derivationTrace": "Requirement: k can be up to ten while values stay small",
+      "inputExample": "{\"nums\":[1,2,3,4],\"k\":10}",
+      "description": "The flip changes each value a lot relative to its size.",
+      "testCriteria": "The trace must show each gain computed from the XOR with k.",
+      "patterns": [
+        "gain-sort",
+        "xor-gain"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3054",
+  "number": "3054",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Parent set lookup",
+      "isMain": true
+    },
+    {
+      "id": "self-join",
+      "name": "Self-join",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Leaf",
+    "Inner",
+    "Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-single-root",
+      "title": "One node with no parent and no children",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a node with a null parent and no child rows is a root",
+      "inputExample": "{\"Tree\":[{\"N\":1,\"P\":null}]}",
+      "description": "The smallest tree: the root is also the only node.",
+      "testCriteria": "The solver must classify the node as root and not as leaf or inner.",
+      "patterns": [
+        "tree-classification",
+        "root-check"
+      ]
+    },
+    {
+      "id": "req-leaves",
+      "title": "Leaves under one root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaf",
+      "derivationTrace": "Requirement: a node with a parent and no children is a leaf",
+      "inputExample": "{\"Tree\":[{\"N\":1,\"P\":2},{\"N\":2,\"P\":null},{\"N\":3,\"P\":2}]}",
+      "description": "Two leaves share a root.",
+      "testCriteria": "Both children must be leaves and the root must be root.",
+      "patterns": [
+        "tree-classification",
+        "leaf-check"
+      ]
+    },
+    {
+      "id": "strat-parent-set-inner",
+      "title": "Inner node appears as a parent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Inner",
+      "derivationTrace": "Strategy: the parent set marks a node as inner when it appears as someone else's parent",
+      "inputExample": "{\"Tree\":[{\"N\":5,\"P\":null},{\"N\":7,\"P\":5},{\"N\":9,\"P\":7}]}",
+      "description": "The middle node has a parent and a child, so it must not be labelled a leaf.",
+      "testCriteria": "The trace must show membership in the parent set and the inner label for that node.",
+      "patterns": [
+        "parent-set",
+        "tree-classification"
+      ]
+    },
+    {
+      "id": "strat-self-join-chain",
+      "title": "Three levels of descent",
+      "origin": "strategy",
+      "approach": "self-join",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: a self-join on the child side finds each node's children one level down",
+      "inputExample": "{\"Tree\":[{\"N\":1,\"P\":null},{\"N\":2,\"P\":1},{\"N\":3,\"P\":2},{\"N\":4,\"P\":3}]}",
+      "description": "A straight chain, where each node joins with exactly one child.",
+      "testCriteria": "The solver must classify the top as root, the bottom as leaf and the middle nodes as inner.",
+      "patterns": [
+        "self-join",
+        "chain-structure"
+      ]
+    }
+  ]
+}

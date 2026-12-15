@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem12",
+  "number": "12",
+  "approaches": [
+    { "id": "main", "name": "Greedy by value table", "isMain": true }
+  ],
+  "tags": ["Minimum", "Upper bound", "Subtractive", "Repeated symbols"],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "The smallest value is a single symbol",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: the integer is at least 1",
+      "inputExample": "1",
+      "description": "The lowest legal input needs only the plainest symbol from the table.",
+      "testCriteria": "One symbol is appended and the remainder reaches zero.",
+      "patterns": ["greedy-choice"]
+    },
+    {
+      "id": "req-upper-bound",
+      "title": "The largest input uses the thousands row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper bound",
+      "derivationTrace": "Requirement: the integer is at most 3999, so the thousands and the subtractive nines must both appear",
+      "inputExample": "3999",
+      "description": "This is the edge where every row of the value table can be needed.",
+      "testCriteria": "The visual uses the thousands symbol three times and then the subtractive nine pairs.",
+      "patterns": ["greedy-choice", "value-table"]
+    },
+    {
+      "id": "strategy-subtractive",
+      "title": "A subtractive pair is chosen before its single symbols",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subtractive",
+      "derivationTrace": "Strategy: take the largest value that fits from the table, including the pair values",
+      "inputExample": "444",
+      "description": "The table includes the pair values for 400 and 40, so the greedy pass takes them directly.",
+      "testCriteria": "The visual selects the 400 pair and the 40 pair before the final 4 pair.",
+      "patterns": ["greedy-choice", "value-table"]
+    },
+    {
+      "id": "strategy-repeated",
+      "title": "Repeated symbols are emitted one step at a time",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated symbols",
+      "derivationTrace": "Strategy: the same table entry can be taken several times while the remainder still fits",
+      "inputExample": "2024",
+      "description": "The thousands and tens entries repeat, and each repeat subtracts the value again.",
+      "testCriteria": "The remainder is reduced by the same value once per repeated symbol.",
+      "patterns": ["greedy-choice", "repeat-selection"]
+    }
+  ]
+}

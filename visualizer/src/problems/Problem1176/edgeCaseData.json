@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1176",
+  "number": "1176",
+  "approaches": [
+    { "id": "main", "name": "Sliding window sum", "isMain": true }
+  ],
+  "tags": ["Window Size", "Bounds", "Score"],
+  "cases": [
+    {
+      "id": "req-window-one",
+      "title": "A window of one day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window Size",
+      "derivationTrace": "Requirement: the window holds k consecutive days, so with k equal one each day is its own window",
+      "inputExample": "{\"values\":[9,2,5],\"window\":1,\"low\":3,\"high\":8}",
+      "description": "Each single day is compared with the bounds, so the running sum must reset correctly at each step.",
+      "testCriteria": "Points come from each day separately, so the total reflects only single-day comparisons.",
+      "patterns": ["sliding-window", "single-element"]
+    },
+    {
+      "id": "req-bounds-equal",
+      "title": "Sums equal to a bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the score rules compare with the lower and upper thresholds, so the boundary sums must follow the rule as stated",
+      "inputExample": "{\"values\":[2,3,4],\"window\":2,\"low\":5,\"high\":7}",
+      "description": "The window sums land exactly on the thresholds, so the comparison operators matter.",
+      "testCriteria": "The points match the strict or inclusive rule given by the statement's score definition.",
+      "patterns": ["inclusive-boundary", "sliding-window"]
+    },
+    {
+      "id": "strat-running-total",
+      "title": "The running total must drop the day that leaves the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Score",
+      "derivationTrace": "Strategy: update the window total with one addition and one subtraction per step",
+      "inputExample": "{\"values\":[6,1,4,4,2,7,1],\"window\":3,\"low\":10,\"high\":12}",
+      "description": "If the outgoing day is not removed from the running total, every later window is wrong.",
+      "testCriteria": "Each window total matches a fresh sum of its own days, and the final points match that check.",
+      "patterns": ["sliding-window", "running-sum"]
+    }
+  ]
+}

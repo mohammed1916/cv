@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2840",
+  "number": "2840",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted letters per parity class",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity",
+    "Multisets",
+    "Strings"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "Single letter strings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Strings",
+      "derivationTrace": "Requirement: strings can have length 1",
+      "inputExample": "{\"s1\":\"a\",\"s2\":\"a\"}",
+      "description": "One position is one lane, and the letters match.",
+      "testCriteria": "Result is true.",
+      "patterns": [
+        "parity-lanes"
+      ]
+    },
+    {
+      "id": "s-lane-permute",
+      "title": "Lanes permute among themselves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: letters within a lane can be reordered by swaps",
+      "inputExample": "{\"s1\":\"abc\",\"s2\":\"cba\"}",
+      "description": "The even lane of s1 is a and c, and s2 has c and a, which sort to the same; the odd lane holds b in both.",
+      "testCriteria": "Result is true.",
+      "patterns": [
+        "parity-lanes",
+        "sorted-multiset"
+      ]
+    },
+    {
+      "id": "s-same-letters-wrong-lane",
+      "title": "Same letters in different lanes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multisets",
+      "derivationTrace": "Strategy: the same multiset in the other lane fails the check",
+      "inputExample": "{\"s1\":\"qrst\",\"s2\":\"rqts\"}",
+      "description": "All four letters appear in both strings, but the even lane of s1 holds q and s while s2 holds r and t.",
+      "testCriteria": "Result is false.",
+      "patterns": [
+        "parity-lanes",
+        "lane-compare"
+      ]
+    },
+    {
+      "id": "s-repeats",
+      "title": "Repeated letters inside lanes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: repeated letters need their counts per lane, not a single match",
+      "inputExample": "{\"s1\":\"aabbcc\",\"s2\":\"ccbbaa\"}",
+      "description": "Repeated letters within each lane must agree in count, and here they do.",
+      "testCriteria": "Result is true only if counts match per lane.",
+      "patterns": [
+        "parity-lanes",
+        "sorted-multiset"
+      ]
+    }
+  ]
+}

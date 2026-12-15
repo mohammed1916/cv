@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem484",
+  "number": "484",
+  "approaches": [
+    { "id": "main", "name": "Identity, then reverse each D run", "isMain": true }
+  ],
+  "tags": ["Ascending boundary", "Descending run", "Validation"],
+  "cases": [
+    {
+      "id": "req-all-increasing",
+      "title": "No D at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ascending boundary",
+      "derivationTrace": "Requirement: with only I, the identity permutation already matches every step",
+      "inputExample": "III",
+      "description": "Every step goes up, so no run needs reversing.",
+      "testCriteria": "The output is 1 2 3 4.",
+      "patterns": ["greedy-choice", "identity-permutation"]
+    },
+    {
+      "id": "strat-one-run",
+      "title": "One descending run is reversed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Descending run",
+      "derivationTrace": "Strategy: a maximal run of D is reversed, so its values come out smallest first within that block",
+      "inputExample": "DDI",
+      "description": "The first three positions descend, so the block of values 1 to 3 is reversed and the final I keeps 4 in place.",
+      "testCriteria": "The output is 3 2 1 4.",
+      "patterns": ["greedy-choice", "run-reversal"]
+    },
+    {
+      "id": "strat-end-run",
+      "title": "A run that reaches the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Descending run",
+      "derivationTrace": "Strategy: a D run at the end of the pattern must reverse up to the last position",
+      "inputExample": "IDD",
+      "description": "The run starts after the first I and continues to the end, so its boundary is the final position.",
+      "testCriteria": "The output is 1 4 3 2.",
+      "patterns": ["run-reversal", "boundary-index"]
+    },
+    {
+      "id": "strat-all-d",
+      "title": "All descending",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Descending run",
+      "derivationTrace": "Strategy: when every step is D, one run covers the whole permutation",
+      "inputExample": "DDDD",
+      "description": "A single block of five positions is reversed from the identity.",
+      "testCriteria": "The output is 5 4 3 2 1.",
+      "patterns": ["run-reversal"]
+    },
+    {
+      "id": "req-bad-letter",
+      "title": "A letter other than I or D",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Validation",
+      "derivationTrace": "Requirement: the pattern uses only the letters I and D",
+      "inputExample": "IXD",
+      "description": "The letter X has no meaning in the pattern.",
+      "testCriteria": "The input is rejected with the letter-set message.",
+      "patterns": ["input-validation"]
+    }
+  ]
+}

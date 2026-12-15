@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2394",
+  "number": "2394",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Round, sum, and filter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Logs",
+    "Rounding",
+    "Exact Threshold"
+  ],
+  "cases": [
+    {
+      "id": "req-no-logs",
+      "title": "An employee has no log rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Logs",
+      "derivationTrace": "Requirement: a missing session total counts as zero minutes",
+      "inputExample": "{\"Employees\":[{\"employee_id\":1,\"needed_hours\":2}],\"Logs\":[]}",
+      "description": "The only employee has never logged a session, so the total is zero.",
+      "testCriteria": "The employee qualifies because zero is below the requirement.",
+      "patterns": [
+        "left-join-default",
+        "filter-after-aggregate"
+      ]
+    },
+    {
+      "id": "str-round",
+      "title": "A short session rounds up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: each session is rounded up to a whole minute before summing",
+      "inputExample": "{\"Employees\":[{\"employee_id\":4,\"needed_hours\":1}],\"Logs\":[{\"employee_id\":4,\"in_time\":0,\"out_time\":61}]}",
+      "description": "Sixty-one seconds becomes two minutes, not one.",
+      "testCriteria": "The rounded minutes feed the total, not the raw seconds.",
+      "patterns": [
+        "ceiling-per-row",
+        "group-sum"
+      ]
+    },
+    {
+      "id": "str-exact",
+      "title": "Total equals the requirement exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Threshold",
+      "derivationTrace": "Strategy: the filter keeps only totals strictly below the requirement",
+      "inputExample": "{\"Employees\":[{\"employee_id\":9,\"needed_hours\":1}],\"Logs\":[{\"employee_id\":9,\"in_time\":0,\"out_time\":3600}]}",
+      "description": "Sixty minutes equals one hour, so the employee should not be kept.",
+      "testCriteria": "A total equal to the threshold is excluded.",
+      "patterns": [
+        "filter-after-aggregate",
+        "strict-comparison"
+      ]
+    }
+  ]
+}

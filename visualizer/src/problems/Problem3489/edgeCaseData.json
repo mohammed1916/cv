@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3489",
+  "number": "3489",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reachable subset sums per index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty queries",
+    "Zero values",
+    "Exact target",
+    "Overlap"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-entry",
+      "title": "Zero entries need no query",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero values",
+      "derivationTrace": "Requirement: an index that is already zero must stay zero, so its covering queries may be skipped",
+      "inputExample": "{\"nums\":[0,2],\"queries\":[[0,1,3],[1,1,1]]}",
+      "description": "A zero entry can be left alone, so the only question is whether the nonzero entry can be reduced exactly.",
+      "testCriteria": "The solver should show that the zero index is never a reason to use a query and that the leading prefix can stop early.",
+      "patterns": [
+        "zero-skip",
+        "prefix-minimality"
+      ]
+    },
+    {
+      "id": "req-uncovered",
+      "title": "An index no query covers blocks the answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact target",
+      "derivationTrace": "Requirement: every nonzero index needs at least one query that reaches it",
+      "inputExample": "{\"nums\":[3,1,0],\"queries\":[[0,0,3]]}",
+      "description": "Position 1 holds a nonzero value that no query covers, so no prefix can zero the array.",
+      "testCriteria": "The solver must report -1 instead of inventing a reachable state for an uncovered index.",
+      "patterns": [
+        "coverage-check",
+        "impossible-case"
+      ]
+    },
+    {
+      "id": "str-overlap",
+      "title": "Two queries share an index with different values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: each index keeps a boolean table of reachable totals, so overlapping queries combine as subset sums",
+      "inputExample": "{\"nums\":[5,0],\"queries\":[[0,0,2],[0,0,3],[0,1,1]]}",
+      "description": "Two queries hit the same index, so the reachable totals must treat their values as an optional subset rather than a sum.",
+      "testCriteria": "The solver should show a table row per index and mark the exact target as reachable only when some subset of covering values matches it.",
+      "patterns": [
+        "subset-sum-table",
+        "overlap-choice"
+      ]
+    },
+    {
+      "id": "str-long-prefix",
+      "title": "The prefix stops at the first full cover",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty queries",
+      "derivationTrace": "Strategy: the answer is the first prefix length whose queries reach every index with the exact remainder",
+      "inputExample": "{\"nums\":[1,1],\"queries\":[[0,0,1],[1,1,1],[0,1,1]]}",
+      "description": "Later queries become unnecessary once an earlier prefix already zeroes everything, so the reported length must be the smallest.",
+      "testCriteria": "The solver should choose a prefix length that is not the full list when a shorter prefix already works.",
+      "patterns": [
+        "prefix-minimality"
+      ]
+    }
+  ]
+}

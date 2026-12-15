@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1280",
+  "number": "1280",
+  "approaches": [
+    { "id": "main", "name": "Cross join then count exam rows", "isMain": true }
+  ],
+  "tags": ["Zero attempts", "Cross join", "Duplicate exams"],
+  "cases": [
+    {
+      "id": "req-unattempted-pairs",
+      "title": "A subject with no exam still gets a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero attempts",
+      "derivationTrace": "Requirement: every student is paired with every subject, including pairs that never had an exam",
+      "inputExample": "{\"students\":[{\"student_id\":3,\"student_name\":\"Ruth\"}],\"subjects\":[{\"subject_name\":\"Geology\"},{\"subject_name\":\"Music\"}],\"exams\":[{\"student_id\":3,\"subject_name\":\"Music\"}]}",
+      "description": "Ruth has no Geology exam rows, but the pair must still appear with a count of zero.",
+      "testCriteria": "Ruth's Geology row shows 0 attempts and her Music row shows 1.",
+      "patterns": ["cross-join", "left-count"]
+    },
+    {
+      "id": "req-no-exam-rows",
+      "title": "An empty exam table keeps the full grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero attempts",
+      "derivationTrace": "Requirement: the grid comes from students and subjects, so an empty exam table still produces rows",
+      "inputExample": "{\"students\":[{\"student_id\":8,\"student_name\":\"Odin\"}],\"subjects\":[{\"subject_name\":\"Art\"}],\"exams\":[]}",
+      "description": "The single student and single subject still form one pair, which has no attempts.",
+      "testCriteria": "The result is one row for Odin and Art with 0 attempts.",
+      "patterns": ["cross-join", "left-count"]
+    },
+    {
+      "id": "strat-repeated-attempts",
+      "title": "Repeated attempts add up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate exams",
+      "derivationTrace": "Strategy: the count is a count of exam rows per pair, so identical rows are each counted",
+      "inputExample": "{\"students\":[{\"student_id\":7,\"student_name\":\"Ines\"}],\"subjects\":[{\"subject_name\":\"Physics\"}],\"exams\":[{\"student_id\":7,\"subject_name\":\"Physics\"},{\"student_id\":7,\"subject_name\":\"Physics\"}]}",
+      "description": "Two identical exam rows for the same pair are two attempts, so they should not collapse into one.",
+      "testCriteria": "The Physics row shows 2 attempts.",
+      "patterns": ["cross-join", "count-rows"]
+    }
+  ]
+}

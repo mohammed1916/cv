@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1663",
+  "number": "1663",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy fill from the end",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum Sum",
+    "Maximum Sum",
+    "Single Position"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "Smallest possible value and length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Sum",
+      "derivationTrace": "Requirement: with n equal to one and k equal to one, only a single a fits",
+      "inputExample": "{\"n\":1,\"k\":1}",
+      "description": "The one slot must hold the smallest value that still reaches the total.",
+      "testCriteria": "The answer must be the single letter a.",
+      "patterns": [
+        "greedy-choice",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-maximum",
+      "title": "Every position needs the largest letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum Sum",
+      "derivationTrace": "Requirement: k equal to 26 times n leaves no room for anything but z",
+      "inputExample": "{\"n\":3,\"k\":78}",
+      "description": "Every position must be z to reach the maximum total.",
+      "testCriteria": "The answer must be the all-z string of length three.",
+      "patterns": [
+        "greedy-choice",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "st-tail-fill",
+      "title": "Largest letter that leaves room at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Position",
+      "derivationTrace": "Strategy: fill from the last position, using the largest letter that still leaves enough for the earlier positions",
+      "inputExample": "{\"n\":4,\"k\":30}",
+      "description": "The tail gets the largest value that the remaining positions can still support.",
+      "testCriteria": "The lexicographically smallest string must come from the greedy fill order.",
+      "patterns": [
+        "greedy-choice",
+        "reverse-fill"
+      ]
+    },
+    {
+      "id": "st-two-slots",
+      "title": "Two slots with a remainder",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Position",
+      "derivationTrace": "Strategy: the last slot takes what is left after reserving one a for the first slot",
+      "inputExample": "{\"n\":2,\"k\":27}",
+      "description": "The total 27 across two slots forces an unusual split at the end.",
+      "testCriteria": "The answer must keep the first slot as small as possible.",
+      "patterns": [
+        "greedy-choice",
+        "reverse-fill"
+      ]
+    }
+  ]
+}

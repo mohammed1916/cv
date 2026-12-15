@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3305",
+  "number": "3305",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Extend from each start with a consonant budget",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No vowels",
+    "Zero consonants",
+    "Between vowels"
+  ],
+  "cases": [
+    {
+      "id": "req-no-vowel",
+      "title": "No vowel appears at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No vowels",
+      "derivationTrace": "Without vowels, no substring can contain all five",
+      "inputExample": "{\"word\":\"bcdfg\",\"k\":0}",
+      "description": "Tests the all-vowels requirement on a word that cannot satisfy it.",
+      "testCriteria": "No substring is counted.",
+      "patterns": [
+        "vowel-window",
+        "zero-result"
+      ]
+    },
+    {
+      "id": "strat-zero-consonants",
+      "title": "Only vowels and k is 0",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero consonants",
+      "derivationTrace": "With k equal to 0, every counted substring must be made only of vowels",
+      "inputExample": "{\"word\":\"aeioua\",\"k\":0}",
+      "description": "Substrings with the five vowels and no consonant are counted only where all five appear.",
+      "testCriteria": "The count matches the substrings made only of vowels that contain every vowel.",
+      "patterns": [
+        "vowel-window",
+        "consonant-budget"
+      ]
+    },
+    {
+      "id": "strat-between",
+      "title": "Consonants sit between two full vowel runs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Between vowels",
+      "derivationTrace": "The consonant count must be exact, so a window that gains one more consonant stops counting",
+      "inputExample": "{\"word\":\"aeiouxaeiou\",\"k\":1}",
+      "description": "The single consonant between two full vowel runs tests the equality with k.",
+      "testCriteria": "Only windows containing exactly one consonant are counted.",
+      "patterns": [
+        "vowel-window",
+        "consonant-budget"
+      ]
+    }
+  ]
+}

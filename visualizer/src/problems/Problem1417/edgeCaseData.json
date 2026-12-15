@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1417",
+  "number": "1417",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interleave the longer and shorter groups",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal counts",
+    "One extra",
+    "Impossible",
+    "Longer first"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Equal letter and digit counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal counts",
+      "derivationTrace": "Requirement: when the counts match, either group can start",
+      "inputExample": "\"a1b2\"",
+      "description": "Original: the two groups have the same size, so the interleave can start with either.",
+      "testCriteria": "The output must alternate letters and digits with both groups fully used.",
+      "patterns": [
+        "interleave-two-sequences",
+        "group-counts"
+      ]
+    },
+    {
+      "id": "req-one-extra",
+      "title": "One extra of one kind",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One extra",
+      "derivationTrace": "Requirement: the larger group must start and end the sequence",
+      "inputExample": "\"ab1\"",
+      "description": "Original: one more letter means the output must begin with a letter.",
+      "testCriteria": "The output must alternate and begin with a letter.",
+      "patterns": [
+        "interleave-two-sequences"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "Gap greater than one is impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: alternation fails when the counts differ by two or more",
+      "inputExample": "\"abc1\"",
+      "description": "Original: three letters and one digit cannot alternate.",
+      "testCriteria": "The answer must be the empty string.",
+      "patterns": [
+        "group-counts",
+        "edge-empty-result"
+      ]
+    },
+    {
+      "id": "strat-longer-first",
+      "title": "Longer group sets the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Longer first",
+      "derivationTrace": "Strategy: put the longer group first, then take one from the shorter group each time",
+      "inputExample": "\"covid2019\"",
+      "description": "Original: the letter group is longer, so the output starts with a letter and the digits fill gaps.",
+      "testCriteria": "The output must keep each group in its original relative order.",
+      "patterns": [
+        "interleave-two-sequences",
+        "stable-order"
+      ]
+    }
+  ]
+}

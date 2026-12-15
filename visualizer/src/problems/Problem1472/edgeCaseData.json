@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1472",
+  "number": "1472",
+  "approaches": [
+    { "id": "main", "name": "Array stack with a cursor", "isMain": true }
+  ],
+  "tags": ["Visit", "Clamping", "Forward drop", "Limits"],
+  "cases": [
+    {
+      "id": "req-single-visit",
+      "title": "One visit from the homepage",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Visit",
+      "derivationTrace": "Requirement: a visit adds a page after the current one and returns no value",
+      "inputExample": "{\"homepage\":\"start.io\",\"methods\":[\"visit\"],\"args\":[[\"docs.io\"]]}",
+      "description": "The history begins with one page. A single visit should only record the new page; there is no back or forward output to report.",
+      "testCriteria": "The output list holds one null, for the visit, and the history now contains two pages.",
+      "patterns": ["cursor-history", "visit-output"]
+    },
+    {
+      "id": "req-step-clamp",
+      "title": "Steps beyond either end stop at the boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Clamping",
+      "derivationTrace": "Requirement: back and forward move at most the requested steps, never past the first or last page",
+      "inputExample": "{\"homepage\":\"x.io\",\"methods\":[\"visit\",\"back\",\"back\",\"forward\"],\"args\":[[\"y.io\"],[9],[1],[5]]}",
+      "description": "After one visit the history has two pages. Back nine stops at the homepage, a second back stays there, and forward five stops at the newest page.",
+      "testCriteria": "The outputs are null, x.io, x.io, y.io.",
+      "patterns": ["cursor-clamp", "boundary-stop"]
+    },
+    {
+      "id": "strat-forward-drop",
+      "title": "A visit after going back removes the forward pages",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forward drop",
+      "derivationTrace": "Strategy: the array is truncated after the cursor before the new page is appended",
+      "inputExample": "{\"homepage\":\"h.io\",\"methods\":[\"visit\",\"visit\",\"back\",\"visit\",\"forward\"],\"args\":[[\"a.io\"],[\"b.io\"],[2],[\"c.io\"],[1]]}",
+      "description": "After two visits and a back, the cursor sits on the homepage with two forward pages. A new visit must discard those pages, so a later forward can only reach the new page.",
+      "testCriteria": "The outputs are null, null, h.io, null, c.io. The forward after the new visit must not reach b.io.",
+      "patterns": ["array-stack", "truncate-forward"]
+    },
+    {
+      "id": "req-long-url",
+      "title": "The longest allowed page name is stored whole",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: homepage and URLs run to twenty characters, so the stored name must not be cut short",
+      "inputExample": "{\"homepage\":\"abcdefghijklmnopqrst\",\"methods\":[\"visit\",\"back\"],\"args\":[[\"u.io\"],[1]]}",
+      "description": "The homepage is twenty characters long. After a visit to a short page, going back must return the full homepage name.",
+      "testCriteria": "The outputs are null and abcdefghijklmnopqrst.",
+      "patterns": ["string-storage", "length-limit"]
+    }
+  ]
+}

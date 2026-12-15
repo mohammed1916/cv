@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1967",
+  "number": "1967",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Substring check per pattern",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Whole word",
+    "Overlaps",
+    "Repeated patterns",
+    "No match"
+  ],
+  "cases": [
+    {
+      "id": "req-whole-word",
+      "title": "Pattern equals the word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole word",
+      "derivationTrace": "Requirement: a pattern that equals the whole word is a substring",
+      "inputExample": "{\"patterns\":[\"abc\"],\"word\":\"abc\"}",
+      "description": "The pattern spans the full word.",
+      "testCriteria": "Solver must count it.",
+      "patterns": [
+        "substring-check",
+        "whole-match"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Overlapping occurrences",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlaps",
+      "derivationTrace": "Requirement: each pattern counts once if it occurs anywhere, including overlapping positions",
+      "inputExample": "{\"patterns\":[\"aa\",\"aaa\"],\"word\":\"aaaa\"}",
+      "description": "The patterns overlap inside the word.",
+      "testCriteria": "Solver must count each pattern that occurs.",
+      "patterns": [
+        "substring-check",
+        "overlap"
+      ]
+    },
+    {
+      "id": "strat-repeated-patterns",
+      "title": "Duplicate patterns in the list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated patterns",
+      "derivationTrace": "Strategy: each listed pattern is counted separately, so duplicates add to the total",
+      "inputExample": "{\"patterns\":[\"ab\",\"ab\",\"zz\"],\"word\":\"abab\"}",
+      "description": "The same pattern appears twice in the list.",
+      "testCriteria": "Solver must count the duplicate as well.",
+      "patterns": [
+        "substring-check",
+        "duplicates"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No pattern occurs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: if none of the patterns is a substring, the result is zero",
+      "inputExample": "{\"patterns\":[\"q\"],\"word\":\"xyz\"}",
+      "description": "No letter of the pattern is in the word.",
+      "testCriteria": "Solver must return zero.",
+      "patterns": [
+        "substring-check",
+        "empty-result"
+      ]
+    }
+  ]
+}

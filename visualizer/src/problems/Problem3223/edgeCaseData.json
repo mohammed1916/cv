@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3223",
+  "number": "3223",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count letters by parity",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Even count",
+    "Odd count",
+    "Distinct",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a one-letter string is already minimal",
+      "inputExample": "\"a\"",
+      "description": "The count is odd, so it leaves one letter.",
+      "testCriteria": "The result should be one.",
+      "patterns": [
+        "letter-count-parity"
+      ]
+    },
+    {
+      "id": "req-even-run",
+      "title": "Even repeated letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Even count",
+      "derivationTrace": "Requirement: an even count can reduce to two copies",
+      "inputExample": "\"aaaa\"",
+      "description": "Pairs can be removed until two copies remain.",
+      "testCriteria": "The total should be two.",
+      "patterns": [
+        "letter-count-parity"
+      ]
+    },
+    {
+      "id": "str-odd-run",
+      "title": "Odd repeated letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd count",
+      "derivationTrace": "Strategy: an odd count reduces to a single copy",
+      "inputExample": "\"aaa\"",
+      "description": "Removing pairs leaves exactly one copy.",
+      "testCriteria": "The total should be one.",
+      "patterns": [
+        "letter-count-parity",
+        "odd-even-reduction"
+      ]
+    },
+    {
+      "id": "req-distinct",
+      "title": "Every letter distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct",
+      "derivationTrace": "Requirement: distinct letters each count once",
+      "inputExample": "\"abcdefghijklmnopqrst\"",
+      "description": "Each letter has count one, so none can be paired.",
+      "testCriteria": "The total should equal the length of the string.",
+      "patterns": [
+        "letter-count-parity"
+      ]
+    },
+    {
+      "id": "str-mixed",
+      "title": "Mixed odd and even counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: sum the per-letter reductions",
+      "inputExample": "\"aabbbcc\"",
+      "description": "Each letter follows its own parity rule, so the sum combines them.",
+      "testCriteria": "The per-letter frames should show the odd and even contributions.",
+      "patterns": [
+        "letter-count-parity",
+        "odd-even-reduction"
+      ]
+    }
+  ]
+}

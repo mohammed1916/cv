@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3879",
+  "number": "3879",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth-first search over simple paths from every start",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Negative values",
+    "Repeated value",
+    "Path through root"
+  ],
+  "cases": [
+    {
+      "id": "single-node",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the only path is the node itself",
+      "inputExample": "{\"tree\":[5]}",
+      "description": "The answer is the root value alone.",
+      "testCriteria": "The result must equal the single value.",
+      "patterns": [
+        "tree-search",
+        "single-path"
+      ]
+    },
+    {
+      "id": "all-negative",
+      "title": "All values negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: values can be negative, so the best path may be a single node",
+      "inputExample": "{\"tree\":[-1,-2,-3]}",
+      "description": "Adding more nodes only lowers the sum here.",
+      "testCriteria": "The best sum must not be forced to include extra nodes.",
+      "patterns": [
+        "tree-search",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "repeated-value",
+      "title": "Repeated value blocks a path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated value",
+      "derivationTrace": "Strategy: a path may not reuse a value, so two equal values cannot both appear",
+      "inputExample": "{\"tree\":[1,1,2]}",
+      "description": "The two 1 values are adjacent, so a path through both is refused.",
+      "testCriteria": "The distinct-value check must refuse the repeat.",
+      "patterns": [
+        "distinct-path-check",
+        "tree-search"
+      ]
+    },
+    {
+      "id": "path-through-root",
+      "title": "Path climbs through the root",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Path through root",
+      "derivationTrace": "Strategy: the parent link lets a path go up and then down through another branch",
+      "inputExample": "{\"tree\":[2,3,4,null,null,5,6]}",
+      "description": "A useful path crosses from one branch to another via the root.",
+      "testCriteria": "The search must follow parent links as well as children.",
+      "patterns": [
+        "parent-links",
+        "tree-search"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2532",
+  "number": "2532",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-heap event simulation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single worker",
+    "Ties",
+    "Priority",
+    "Many boxes"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One worker, one box",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single worker",
+      "derivationTrace": "Requirement: the smallest n and k",
+      "inputExample": "{\"n\":1,\"k\":1,\"time\":[[1,1,1,1]]}",
+      "description": "A single worker must cross, pick, return and put without any queueing, so the answer is a fixed sequence of times.",
+      "testCriteria": "The timeline must show one worker completing every phase in order.",
+      "patterns": [
+        "two-heap-simulation"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Identical workers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal efficiency across workers",
+      "inputExample": "{\"n\":2,\"k\":2,\"time\":[[2,2,2,2],[2,2,2,2]]}",
+      "description": "Identical rows make every tie break on the worker index, so the simulation must be deterministic.",
+      "testCriteria": "Tie-breaking by index must be visible in the order of crossings.",
+      "patterns": [
+        "two-heap-simulation",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "str-3",
+      "title": "Lowest efficiency wins the bridge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Priority",
+      "derivationTrace": "Strategy: waiting workers ranked by efficiency",
+      "inputExample": "{\"n\":3,\"k\":2,\"time\":[[1,9,1,1],[1,1,1,9]]}",
+      "description": "The worker who is free first with the lowest efficiency should cross, so the heap ordering decides which side is served first.",
+      "testCriteria": "The solver must choose by the efficiency rule before time, and the trace must show that choice.",
+      "patterns": [
+        "two-heap-simulation",
+        "priority-queue"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Long queue on one worker",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Many boxes",
+      "derivationTrace": "Requirement: n can be large relative to workers",
+      "inputExample": "{\"n\":6,\"k\":1,\"time\":[[1,2,3,4]]}",
+      "description": "A single worker must run many round trips, so the bridge schedule is driven by repeated returns.",
+      "testCriteria": "The trace must show repeated round trips that end at the last box.",
+      "patterns": [
+        "two-heap-simulation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4070",
+  "number": "4070",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Circular distance from each digit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Wrap-around",
+    "Ties",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-wrap",
+      "title": "Digits across the wrap take the short way",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap-around",
+      "derivationTrace": "Requirement: the dial is circular, so 0 to 9 is one step and not nine",
+      "inputExample": "\"9090909090\"",
+      "description": "The first move from zero to nine should go backwards across the wrap, and the alternation keeps producing short wrap moves.",
+      "testCriteria": "The solver must charge the wrap distance (one step) for each 0-9 transition and not the linear distance.",
+      "patterns": [
+        "circular-distance"
+      ]
+    },
+    {
+      "id": "req-half-turn",
+      "title": "Exactly half the dial has two equal directions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: a move of five steps is the same either way round the ten-digit dial",
+      "inputExample": "\"5050505050\"",
+      "description": "Distance five has no shorter direction, so both directions cost the same and the answer must not depend on which one is chosen.",
+      "testCriteria": "The solver must charge five steps for each opposite-digit move and show that the direction does not change the total.",
+      "patterns": [
+        "circular-distance",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Repeated digits cost nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: the pointer already sits on a digit when that digit is repeated",
+      "inputExample": "\"1111111111\"",
+      "description": "After the first digit is reached, every repeat stays on the same position and adds no steps.",
+      "testCriteria": "The solver must show zero steps after the first move and a total equal to the single move from zero.",
+      "patterns": [
+        "state-stays-put"
+      ]
+    },
+    {
+      "id": "str-start-at-zero",
+      "title": "The first digit is measured from zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap-around",
+      "derivationTrace": "Strategy: the main approach starts the pointer at zero before the first digit",
+      "inputExample": "\"6789012345\"",
+      "description": "The first move is measured from the starting zero, so a leading digit far away on the circle is charged by its short distance.",
+      "testCriteria": "The solver must start from zero and charge the first move relative to zero, not relative to an empty position.",
+      "patterns": [
+        "running-pointer",
+        "circular-distance"
+      ]
+    }
+  ]
+}

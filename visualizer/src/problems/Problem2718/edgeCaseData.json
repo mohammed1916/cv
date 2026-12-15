@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2718",
+  "number": "2718",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reverse query pass",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overwritten Cells",
+    "Single Query",
+    "Zero Value"
+  ],
+  "cases": [
+    {
+      "id": "req-single-query",
+      "title": "One query only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Query",
+      "derivationTrace": "Requirement: a single query, so its contribution is the whole answer",
+      "inputExample": "{\"n\":2,\"m\":2,\"queries\":[[0,0,5]]}",
+      "description": "Row zero contributes its value times the number of columns, which is one query.",
+      "testCriteria": "The answer must be value times columns.",
+      "patterns": [
+        "reverse-processing",
+        "single-write"
+      ]
+    },
+    {
+      "id": "req-overwrite",
+      "title": "Later writes to a row overwrite earlier ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overwritten Cells",
+      "derivationTrace": "Requirement: a row written twice keeps only its newest value",
+      "inputExample": "{\"n\":2,\"m\":2,\"queries\":[[0,0,3],[0,0,7]]}",
+      "description": "The first write is replaced, so only the second contributes.",
+      "testCriteria": "The total must reflect the newest write only.",
+      "patterns": [
+        "reverse-processing",
+        "newest-write-wins"
+      ]
+    },
+    {
+      "id": "str-zero",
+      "title": "A zero write clears a row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Value",
+      "derivationTrace": "Strategy: process from last to first and skip rows or columns already fixed, so a zero write still shadows older writes",
+      "inputExample": "{\"n\":3,\"m\":2,\"queries\":[[1,0,4],[0,1,0],[1,0,9]]}",
+      "description": "The newest column write is 9 and the row write of 0 covers the older cell.",
+      "testCriteria": "The trace must show skipped rows and columns in reverse order.",
+      "patterns": [
+        "reverse-processing",
+        "skip-fixed-lines"
+      ]
+    }
+  ]
+}

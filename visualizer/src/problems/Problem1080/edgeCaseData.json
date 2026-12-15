@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1080",
+  "number": "1080",
+  "approaches": [
+    { "id": "main", "name": "Recursive prune with running sum", "isMain": true }
+  ],
+  "tags": ["Root removal", "Removal chain", "Leaf threshold"],
+  "cases": [
+    {
+      "id": "req-root-removed",
+      "title": "Every path is too small",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root removal",
+      "derivationTrace": "Requirement: if no root-to-leaf path reaches the limit, the whole tree is removed",
+      "inputExample": "{\"root\": [5], \"limit\": 6}",
+      "description": "The tree is a single node with value five, and the limit is six, so the only path is insufficient.",
+      "testCriteria": "The result is an empty tree.",
+      "patterns": ["dfs-recursion", "root-to-leaf-sum"]
+    },
+    {
+      "id": "strat-removal-chain",
+      "title": "An inner node goes once both children are removed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Removal chain",
+      "derivationTrace": "Strategy: a removal at a leaf can leave its parent with no children, which must then be removed as well",
+      "inputExample": "{\"root\": [1, 2, 3, 4, null, null, 5], \"limit\": 8}",
+      "description": "The left path 1-2-4 sums to seven, below the limit of eight, so leaf 4 goes, and then node 2 has no children and goes too. The right path 1-3-5 sums to nine and stays.",
+      "testCriteria": "Nodes on sufficient paths remain, and the inner node whose subtree is empty after pruning is removed.",
+      "patterns": ["dfs-recursion", "root-to-leaf-sum", "post-order-prune"]
+    },
+    {
+      "id": "req-leaf-exact",
+      "title": "A path that equals the limit exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaf threshold",
+      "derivationTrace": "Requirement: the limit is inclusive, so a leaf whose path sum equals the limit stays",
+      "inputExample": "{\"root\": [1, 0, 3], \"limit\": 1}",
+      "description": "The path through the left leaf sums to exactly the limit, while the right leaf sums to a larger total.",
+      "testCriteria": "The leaf with a sum equal to the limit is kept.",
+      "patterns": ["dfs-recursion", "root-to-leaf-sum"]
+    }
+  ]
+}

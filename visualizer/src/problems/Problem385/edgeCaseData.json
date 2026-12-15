@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem385",
+  "number": "385",
+  "approaches": [
+    { "id": "main", "name": "Explicit stack", "isMain": true }
+  ],
+  "tags": ["Single Integer", "Empty List", "Negative", "Deep Nesting"],
+  "cases": [
+    {
+      "id": "req-single-integer",
+      "title": "A bare negative integer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Integer",
+      "derivationTrace": "Requirement: the whole input can be one integer with no brackets",
+      "inputExample": "-7",
+      "description": "No list is opened, so the parser must return a single integer value.",
+      "testCriteria": "The result is the integer -7 with no list wrapper.",
+      "patterns": ["stack-parsing", "scalar-root"]
+    },
+    {
+      "id": "req-empty-list",
+      "title": "An empty list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty List",
+      "derivationTrace": "Requirement: a list can contain no items, so '[' followed by ']' must close without a value",
+      "inputExample": "[]",
+      "description": "The closing bracket arrives before any number, so no value is stored.",
+      "testCriteria": "The result is an empty list.",
+      "patterns": ["stack-parsing", "empty-container"]
+    },
+    {
+      "id": "req-negative-items",
+      "title": "Negative numbers inside a list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: '-' can start a number, so it must be read as a sign and not as a separator",
+      "inputExample": "[-1,[-22,[0]]]",
+      "description": "Each negative number starts with a minus sign that belongs to the number it precedes.",
+      "testCriteria": "The values -1 and -22 keep their signs and the zero is read as an integer inside the nested list.",
+      "patterns": ["stack-parsing", "sign-handling"]
+    },
+    {
+      "id": "strat-close-attaches-parent",
+      "title": "Closing a nested list attaches it to its parent",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep Nesting",
+      "derivationTrace": "Strategy: at each ']' the finished list is popped and appended to the list below it on the stack",
+      "inputExample": "[[[1]],2,[[3,[4]]]]",
+      "description": "Several levels close one after another, and each finished list must land in the right parent.",
+      "testCriteria": "Each popped list is appended to the correct parent, and the top-level list keeps the 2 between the two nested groups.",
+      "patterns": ["stack-parsing", "close-attaches-parent"]
+    }
+  ]
+}

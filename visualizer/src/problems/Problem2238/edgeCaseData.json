@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2238",
+  "number": "2238",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Distinct drivers left-joined to passenger ride counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Duplicates",
+    "Join"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-count",
+      "title": "Driver with no passenger rides",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Requirement: a driver who never appears as a passenger still gets a row with zero",
+      "inputExample": "{\"Rides\":[{\"ride_id\":1,\"driver_id\":10,\"passenger_id\":20}]}",
+      "description": "Driver 10 never appears as a passenger, so the count must be zero rather than missing.",
+      "testCriteria": "The output must keep driver 10 with a count of zero.",
+      "patterns": [
+        "left-join-zero",
+        "group-by"
+      ]
+    },
+    {
+      "id": "strat-self-as-passenger",
+      "title": "Same person in both roles",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Join",
+      "derivationTrace": "Strategy: a person's rides as a driver are matched against their rides as a passenger",
+      "inputExample": "{\"Rides\":[{\"ride_id\":1,\"driver_id\":1,\"passenger_id\":2},{\"ride_id\":2,\"driver_id\":2,\"passenger_id\":1},{\"ride_id\":3,\"driver_id\":2,\"passenger_id\":1}]}",
+      "description": "Two people ride with each other, so each has passenger counts from the other's driving.",
+      "testCriteria": "The trace must show the join matching driver ids to passenger ids and the counts for each driver.",
+      "patterns": [
+        "left-join-zero",
+        "group-by"
+      ]
+    },
+    {
+      "id": "req-repeated-driver",
+      "title": "One driver with many rides",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: a driver can appear in many rows, so drivers must be listed once",
+      "inputExample": "{\"Rides\":[{\"ride_id\":4,\"driver_id\":5,\"passenger_id\":6},{\"ride_id\":5,\"driver_id\":5,\"passenger_id\":7},{\"ride_id\":6,\"driver_id\":8,\"passenger_id\":5}]}",
+      "description": "Driver 5 appears twice as a driver, and also once as a passenger for driver 8.",
+      "testCriteria": "The distinct driver list must contain each driver once, and the count for driver 5 must come from passenger rows only.",
+      "patterns": [
+        "distinct-keys",
+        "group-by"
+      ]
+    }
+  ]
+}

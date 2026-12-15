@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3627",
+  "number": "3627",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and take the largest value with the value just below it",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum Size",
+    "Ties",
+    "Spread",
+    "Unsorted"
+  ],
+  "cases": [
+    {
+      "id": "req-min",
+      "title": "Smallest allowed input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Size",
+      "derivationTrace": "Requirement: three numbers form one group, so the median is the middle value of that group",
+      "inputExample": "[1,2,3]",
+      "description": "The one-group case checks that the median is the middle value after sorting.",
+      "testCriteria": "The result is the median of the single group.",
+      "patterns": [
+        "greedy-choice",
+        "sorting"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal values give a median equal to each member",
+      "inputExample": "[5,5,5,5,5,5]",
+      "description": "With no spread, every choice produces the same sum.",
+      "testCriteria": "The result is the common value times the number of groups.",
+      "patterns": [
+        "greedy-choice",
+        "sorting"
+      ]
+    },
+    {
+      "id": "main-spread",
+      "title": "Wide spread",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spread",
+      "derivationTrace": "Strategy: pairing the largest value with the second largest raises the median sum",
+      "inputExample": "[1,30,2,29,3,28]",
+      "description": "A spread-out set checks that the greedy pairing takes the largest remaining values first.",
+      "testCriteria": "The trace shows the chosen triples in descending order.",
+      "patterns": [
+        "greedy-choice",
+        "sorting"
+      ]
+    },
+    {
+      "id": "main-unsorted",
+      "title": "Unsorted input",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted",
+      "derivationTrace": "Strategy: the input order must not affect the grouping",
+      "inputExample": "[9,2,7,4,8,1,6,3,5]",
+      "description": "The sort step must reorder values before the groups are formed.",
+      "testCriteria": "The trace shows the sorted values before the groups.",
+      "patterns": [
+        "greedy-choice",
+        "sorting"
+      ]
+    }
+  ]
+}

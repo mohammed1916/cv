@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2983",
+  "number": "2983",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix letter counts per query",
+      "isMain": true
+    },
+    {
+      "id": "brute-force",
+      "name": "Brute force per query",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Already Palindrome",
+    "Edge Range",
+    "Mismatched Middle",
+    "Overlap Ranges"
+  ],
+  "cases": [
+    {
+      "id": "req-palindrome",
+      "title": "Halves already match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Palindrome",
+      "derivationTrace": "Requirement: a palindrome can still appear with a range rearrangement query.",
+      "inputExample": "{\"s\":\"abccba\",\"queries\":[[0,0,5,5]]}",
+      "description": "The halves already mirror each other, so a single query should be decided by the free ranges only.",
+      "testCriteria": "The query should resolve from the balance of letters in the free ranges.",
+      "patterns": [
+        "palindrome-halves",
+        "prefix-counts"
+      ]
+    },
+    {
+      "id": "req-edge",
+      "title": "Query touches the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge Range",
+      "derivationTrace": "Requirement: query ranges can touch the centre of the string.",
+      "inputExample": "{\"s\":\"abcdef\",\"queries\":[[2,2,3,3]]}",
+      "description": "The left range ends at the middle of the string and the right range starts at the middle. This checks the index mapping at the seam.",
+      "testCriteria": "The solver must map the right range to the reversed half correctly.",
+      "patterns": [
+        "palindrome-halves",
+        "index-mapping"
+      ]
+    },
+    {
+      "id": "str-mismatch",
+      "title": "Fixed mismatch blocks the query",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mismatched Middle",
+      "derivationTrace": "Strategy: mismatches outside the free ranges are checked first and short-circuit the query.",
+      "inputExample": "{\"s\":\"abcdca\",\"queries\":[[0,0,3,3]]}",
+      "description": "A mismatch outside both free ranges cannot be fixed, so the query must fail before counting letters.",
+      "testCriteria": "The solver must report false because a fixed mismatch remains.",
+      "patterns": [
+        "palindrome-halves",
+        "fixed-mismatch"
+      ]
+    },
+    {
+      "id": "str-overlap",
+      "title": "Free ranges overlap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap Ranges",
+      "derivationTrace": "Strategy: overlapping free ranges are where a count can go negative, so the subtraction must be exact.",
+      "inputExample": "{\"s\":\"aabbba\",\"queries\":[[0,1,3,5]]}",
+      "description": "The left and right free ranges share positions after mapping. Letters in the overlap must be removed from both sides before the comparison.",
+      "testCriteria": "The letter counts must subtract the overlap, and the answer must follow from the balance.",
+      "patterns": [
+        "prefix-counts",
+        "overlap-subtract"
+      ]
+    }
+  ]
+}

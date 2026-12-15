@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3113",
+  "number": "3113",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack counting of maximum boundaries",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Equal values",
+    "Decreasing",
+    "Separated maxima"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single element subarray",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: each single element is its own subarray, and both boundaries are that element",
+      "inputExample": "[7]",
+      "description": "The only subarray has equal boundaries that equal its maximum, so the count is one.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "monotonic-stack",
+        "boundary-count"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: every subarray has the same maximum at both ends",
+      "inputExample": "[4,4,4,4]",
+      "description": "Every subarray has boundaries equal to its maximum, so every subarray should count.",
+      "testCriteria": "The total must count all subarrays, not only the distinct ones.",
+      "patterns": [
+        "monotonic-stack",
+        "equal-values"
+      ]
+    },
+    {
+      "id": "req-decreasing",
+      "title": "Strictly decreasing values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Decreasing",
+      "derivationTrace": "Requirement: only the first element can be the maximum of a subarray that spans further",
+      "inputExample": "[5,4,3,2,1]",
+      "description": "A subarray is valid only when its left boundary is the largest value in it.",
+      "testCriteria": "The solver must count each start position once without double counting the single element case.",
+      "patterns": [
+        "monotonic-stack",
+        "boundary-count"
+      ]
+    },
+    {
+      "id": "str-stack",
+      "title": "Count pairs of equal maxima separated by smaller values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Separated maxima",
+      "derivationTrace": "Strategy: a stack keeps earlier positions with the same value, and popping smaller values keeps the count valid",
+      "inputExample": "[2,5,2,5,1,5]",
+      "description": "Equal peaks separated by smaller values must each be counted when the stack pops the values in between.",
+      "testCriteria": "The trace must show the stack keeping equal peaks and popping smaller values.",
+      "patterns": [
+        "monotonic-stack",
+        "equal-peaks"
+      ]
+    }
+  ]
+}

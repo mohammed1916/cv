@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1262",
+  "number": "1262",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Remainder DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dynamic Programming",
+    "Remainder",
+    "Greedy",
+    "Divisible Total",
+    "Empty Choice",
+    "Remainder Classes",
+    "Drop Smallest"
+  ],
+  "cases": [
+    {
+      "id": "req-already-divisible",
+      "title": "Whole array already divisible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisible Total",
+      "derivationTrace": "Requirement: an empty or full selection is allowed",
+      "inputExample": "[3,6,9]",
+      "description": "When the total is already a multiple of three, the best choice is to take everything.",
+      "testCriteria": "The answer equals the full sum.",
+      "patterns": [
+        "remainder-dp",
+        "take-all"
+      ]
+    },
+    {
+      "id": "req-empty-choice",
+      "title": "Nothing is the best choice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Choice",
+      "derivationTrace": "Requirement: the empty subset has sum zero, which is divisible by three",
+      "inputExample": "[3]",
+      "description": "A single multiple of three has no proper subset that is better than taking nothing.",
+      "testCriteria": "The answer is zero, and the empty selection is counted as valid.",
+      "patterns": [
+        "remainder-dp",
+        "empty-selection"
+      ]
+    },
+    {
+      "id": "str-remainder-classes",
+      "title": "Best sum for each remainder class",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder Classes",
+      "derivationTrace": "Strategy: a three-state table keyed by remainder",
+      "inputExample": "[1,2,4,5]",
+      "description": "Each value moves the best sum between remainder classes, so the three classes must be tracked together.",
+      "testCriteria": "The visual shows the best sum for each class after every value, and the final answer is class zero.",
+      "patterns": [
+        "remainder-dp",
+        "state-per-remainder"
+      ]
+    },
+    {
+      "id": "str-drop-smallest",
+      "title": "Dropping one value fixes the remainder",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Drop Smallest",
+      "derivationTrace": "Strategy: a state can skip a value that keeps the best sum higher",
+      "inputExample": "[2,2,1]",
+      "description": "The total has remainder one, so the best answer removes the smallest value with that remainder.",
+      "testCriteria": "The solver must consider dropping the smallest value that changes the remainder, and the answer must not include it.",
+      "patterns": [
+        "remainder-dp",
+        "drop-smallest"
+      ]
+    }
+  ]
+}

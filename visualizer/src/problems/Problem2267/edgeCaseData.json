@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2267",
+  "number": "2267",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Balance-set DP over grid cells",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bad corner",
+    "Odd length",
+    "Single cell"
+  ],
+  "cases": [
+    {
+      "id": "req-bad-corner",
+      "title": "Wrong first symbol",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bad corner",
+      "derivationTrace": "Requirement: a valid path must start with an opening symbol",
+      "inputExample": "{\"grid\":[\")(\"]}",
+      "description": "The first cell is a closing symbol, so no path can begin validly.",
+      "testCriteria": "The visual should reject the path before any DP step.",
+      "patterns": [
+        "early-reject"
+      ]
+    },
+    {
+      "id": "req-odd",
+      "title": "Path length is odd",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd length",
+      "derivationTrace": "Requirement: a path with an odd number of cells cannot balance",
+      "inputExample": "{\"grid\":[\"()(\"]}",
+      "description": "A path length that is odd has no balanced string, which the solver checks early.",
+      "testCriteria": "The visual should show the parity check failing.",
+      "patterns": [
+        "parity-check"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a single cell is valid only if it cannot be both ends",
+      "inputExample": "{\"grid\":[\"(\"]}",
+      "description": "One opening symbol cannot end at zero balance, so the check should fail.",
+      "testCriteria": "The visual should show the single cell rejected.",
+      "patterns": [
+        "balance-set"
+      ]
+    },
+    {
+      "id": "strat-balance-set",
+      "title": "Keep balances that stay nonnegative",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bad corner",
+      "derivationTrace": "Strategy: each cell keeps the set of reachable balances, dropping any that go below zero",
+      "inputExample": "{\"grid\":[\"(()\",\"())\"]}",
+      "description": "Mixed symbols test that balances branch and die when they would dip below zero.",
+      "testCriteria": "The visual should show the balance set for each cell and the final check for zero.",
+      "patterns": [
+        "balance-set",
+        "dp-over-cells"
+      ]
+    }
+  ]
+}

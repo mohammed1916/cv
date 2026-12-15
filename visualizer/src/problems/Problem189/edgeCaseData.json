@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem189",
+  "number": "189",
+  "approaches": [
+    { "id": "main", "name": "Three reversals", "isMain": true },
+    { "id": "alt", "name": "Direct placement with a copy", "isMain": false }
+  ],
+  "tags": ["Full Lap", "Zero Shift", "Single Item", "Shift Larger Than Length"],
+  "cases": [
+    {
+      "id": "req-full-lap",
+      "title": "A shift equal to the length changes nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Lap",
+      "derivationTrace": "Requirement: 0 <= k <= 100000 and k can equal n, so the reduction k mod n must turn a full lap into zero",
+      "inputExample": "{\"nums\": [3, 8, 1, 6], \"k\": 4}",
+      "description": "When k is the same as the length, every item returns to its own position. The solver should show k reducing to 0 and skip the work.",
+      "testCriteria": "The trace reports an effective k of 0, takes the early exit, and the final array equals the starting array.",
+      "patterns": ["modular-reduction", "full-lap", "early-exit"]
+    },
+    {
+      "id": "req-large-k",
+      "title": "A shift larger than the length wraps around",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shift Larger Than Length",
+      "derivationTrace": "Requirement: k can be much larger than n, so the answer depends on k mod n rather than k itself",
+      "inputExample": "{\"nums\": [5, -2, 9, 0, 4], \"k\": 13}",
+      "description": "Thirteen steps on five items is the same as three steps. The trace must use the reduced value everywhere the reversals depend on k.",
+      "testCriteria": "The effective k shown is 13 mod 5 = 3, and the reversal boundaries use 3, not 13.",
+      "patterns": ["modular-reduction", "boundary-index"]
+    },
+    {
+      "id": "strat-main-boundary",
+      "title": "The head reversal must stop at k minus one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shift Larger Than Length",
+      "derivationTrace": "Strategy: reverse all, then reverse positions 0..k-1 and k..n-1; an off-by-one here breaks the split",
+      "inputExample": "{\"nums\": [1, 2, 3, 4, 5, 6, 7], \"k\": 2}",
+      "description": "The split point is the number of items that wrap to the front. A seven-item array with k = 2 exposes an off-by-one at either side of the split.",
+      "testCriteria": "The head segment is 0..1 and the tail segment is 2..6, and the final array is the input rotated right by two places.",
+      "patterns": ["three-reversals", "boundary-index", "rotate-reversal"]
+    },
+    {
+      "id": "strat-alt-copy",
+      "title": "Copy placement needs the modulo on every index",
+      "origin": "strategy",
+      "approach": "alt",
+      "tag": "Single Item",
+      "derivationTrace": "Strategy: write item i to (i + k) mod n in a second array; without the modulo, the last items fall off the end",
+      "inputExample": "{\"nums\": [42], \"k\": 7}",
+      "description": "With one item every shift lands on the same slot. This checks that the wrapped index stays inside the array for the copy approach.",
+      "testCriteria": "Every write goes to index 0, the copy holds the single value, and the array is unchanged.",
+      "patterns": ["modular-index", "single-element", "extra-buffer"]
+    }
+  ]
+}

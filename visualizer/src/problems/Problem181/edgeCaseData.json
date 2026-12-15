@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem181",
+  "number": "181",
+  "approaches": [
+    { "id": "main", "name": "Lookup manager by id", "isMain": true }
+  ],
+  "tags": ["No Manager", "Equal Salary", "Missing Manager", "Strictly Greater"],
+  "cases": [
+    {
+      "id": "req-null-manager",
+      "title": "An employee without a manager never qualifies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Manager",
+      "derivationTrace": "Requirement: the comparison needs a manager row, so a null managerId cannot earn a report",
+      "inputExample": "[{\"id\":1,\"name\":\"Ana\",\"salary\":90,\"managerId\":null}]",
+      "description": "Ana has no manager, so there is nothing to compare against even though her salary is high.",
+      "testCriteria": "The result must be empty.",
+      "patterns": ["self-join", "null-handling"]
+    },
+    {
+      "id": "req-equal-salary",
+      "title": "An equal salary is not strictly greater",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Salary",
+      "derivationTrace": "Requirement: the report needs a strictly greater salary, so a tie with the manager does not qualify",
+      "inputExample": "[{\"id\":1,\"name\":\"Ben\",\"salary\":70,\"managerId\":2},{\"id\":2,\"name\":\"Cy\",\"salary\":70,\"managerId\":null}]",
+      "description": "Ben and his manager both earn 70, so the strict comparison must reject the row.",
+      "testCriteria": "The result must be empty.",
+      "patterns": ["self-join", "strict-comparison"]
+    },
+    {
+      "id": "strat-main-strict",
+      "title": "A higher salary than the manager is reported",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strictly Greater",
+      "derivationTrace": "Strategy: each employee is compared with the row that its managerId names",
+      "inputExample": "[{\"id\":1,\"name\":\"Dee\",\"salary\":120,\"managerId\":2},{\"id\":2,\"name\":\"Eli\",\"salary\":100,\"managerId\":null}]",
+      "description": "Dee earns more than her manager Eli, so Dee is the only name in the answer.",
+      "testCriteria": "The result must contain only Dee.",
+      "patterns": ["self-join", "lookup-by-id"]
+    },
+    {
+      "id": "strat-main-dangling",
+      "title": "A manager id with no matching row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing Manager",
+      "derivationTrace": "Strategy: the lookup by managerId can find nothing, which must not count as a match",
+      "inputExample": "[{\"id\":1,\"name\":\"Fay\",\"salary\":150,\"managerId\":77}]",
+      "description": "The managerId 77 names no employee. The lookup returns nothing and the row must be skipped.",
+      "testCriteria": "The result must be empty and the trace must show a skipped lookup.",
+      "patterns": ["self-join", "lookup-by-id", "orphan-rows"]
+    }
+  ]
+}

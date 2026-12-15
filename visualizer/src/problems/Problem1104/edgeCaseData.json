@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1104",
+  "number": "1104",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mirrored row parent",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Root",
+    "Mirrored row",
+    "Maximum"
+  ],
+  "cases": [
+    {
+      "id": "req-root",
+      "title": "The label is the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root",
+      "derivationTrace": "Requirement: the path from the root to the root is just the root",
+      "inputExample": "{\"label\":1}",
+      "description": "The label has no parent to climb to.",
+      "testCriteria": "Solver returns [1].",
+      "patterns": [
+        "row-parent",
+        "boundary"
+      ]
+    },
+    {
+      "id": "str-odd-row-mirror",
+      "title": "A label in an odd row reverses its position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mirrored row",
+      "derivationTrace": "Strategy: mirror the position within the row before halving to get the parent",
+      "inputExample": "{\"label\":10}",
+      "description": "Row four runs right to left, so the position must be mirrored before the parent is found.",
+      "testCriteria": "Solver returns [1,2,5,10].",
+      "patterns": [
+        "row-parent",
+        "mirror-position"
+      ]
+    },
+    {
+      "id": "req-largest-label",
+      "title": "The largest label is in the last row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum",
+      "derivationTrace": "Requirement: the largest label is on the deepest row, so the path must reach that depth",
+      "inputExample": "{\"label\":1000000}",
+      "description": "The label sits deep in the tree, so the path has one entry per row.",
+      "testCriteria": "Solver returns 20 labels ending in 1000000.",
+      "patterns": [
+        "row-parent",
+        "depth-bound"
+      ]
+    }
+  ]
+}

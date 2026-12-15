@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1216",
+  "number": "1216",
+  "approaches": [
+    { "id": "main", "name": "Interval table of deletion costs", "isMain": true }
+  ],
+  "tags": ["Zero budget", "Single letter", "Exact budget", "Mismatch"],
+  "cases": [
+    {
+      "id": "req-zero-budget",
+      "title": "No deletions allowed and the string is not a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero budget",
+      "derivationTrace": "Requirement: k can be 0, so the string must already be a palindrome to pass",
+      "inputExample": "{\"s\":\"abca\",\"k\":0}",
+      "description": "The ends differ and no deletion is available, so the answer is false.",
+      "testCriteria": "The table's cost for the whole string must be compared with 0, and the result must be false.",
+      "patterns": ["interval-cost", "budget-compare"]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "A single letter is always a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: s has at least one letter, and one letter is its own palindrome",
+      "inputExample": "{\"s\":\"q\",\"k\":0}",
+      "description": "The table's diagonal holds zero cost for each single letter.",
+      "testCriteria": "The result must be true with no deletions.",
+      "patterns": ["interval-cost"]
+    },
+    {
+      "id": "strat-exact-budget",
+      "title": "The budget equals the minimum deletions exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact budget",
+      "derivationTrace": "Strategy: the whole-string cost is compared with k, so an exact match must pass and one fewer must fail",
+      "inputExample": "{\"s\":\"abcdba\",\"k\":2}",
+      "description": "Removing c and d leaves the palindrome abba. The same string with budget 1 must fail.",
+      "testCriteria": "k = 2 must return true and k = 1 must return false, and the solver's whole-string cost must be 2.",
+      "patterns": ["interval-cost", "budget-compare"]
+    }
+  ]
+}

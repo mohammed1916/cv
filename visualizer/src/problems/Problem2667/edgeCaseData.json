@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2667",
+  "number": "2667",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Return a constant-returning function",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No calls",
+    "Ignored arguments",
+    "Several calls",
+    "No arguments"
+  ],
+  "cases": [
+    {
+      "id": "req-ignored",
+      "title": "Arguments are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ignored arguments",
+      "derivationTrace": "Requirement: the returned function must ignore every argument it receives",
+      "inputExample": "{\"calls\":[[1,2,3]]}",
+      "description": "The output does not depend on the passed values.",
+      "testCriteria": "The result is the same fixed string.",
+      "patterns": [
+        "constant-function",
+        "ignore-arguments"
+      ]
+    },
+    {
+      "id": "req-no-args",
+      "title": "Call with no arguments",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No arguments",
+      "derivationTrace": "Requirement: calling without arguments still returns the fixed string",
+      "inputExample": "{\"calls\":[[]]}",
+      "description": "An empty argument list is the simplest call shape.",
+      "testCriteria": "The result is the fixed string.",
+      "patterns": [
+        "constant-function",
+        "no-arguments"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Repeated calls return the same value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Several calls",
+      "derivationTrace": "Strategy: the function is stateless, so repeated calls match",
+      "inputExample": "{\"calls\":[[],[1],[2,3,4,5]]}",
+      "description": "Each call is independent; the trace should show identical results.",
+      "testCriteria": "Every call returns the same fixed string.",
+      "patterns": [
+        "constant-function",
+        "stateless"
+      ]
+    }
+  ]
+}

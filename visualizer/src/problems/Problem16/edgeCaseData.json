@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem16",
+  "number": "16",
+  "approaches": [
+    { "id": "main", "name": "Sort and two pointers", "isMain": true }
+  ],
+  "tags": ["Exact hit", "Ties", "Negative target", "Above all sums"],
+  "cases": [
+    {
+      "id": "req-exact-hit",
+      "title": "A triple can equal the target exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact hit",
+      "derivationTrace": "Requirement: the answer is the closest sum, which may be the target itself",
+      "inputExample": "{\"nums\":[1,2,3,4],\"target\":6}",
+      "description": "The target is one of the triple sums, so the gap reaches zero.",
+      "testCriteria": "The best gap becomes zero and the sum equal to the target is kept.",
+      "patterns": ["sorted-two-pointers", "best-gap"]
+    },
+    {
+      "id": "strategy-ties",
+      "title": "Two sums can be equally close",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: only a strictly smaller gap should replace the best sum found so far",
+      "inputExample": "{\"nums\":[0,2,2,4],\"target\":5}",
+      "description": "Two different triples are both one away from the target, so the trace must show how the tie is handled.",
+      "testCriteria": "The trace shows the best sum being kept when a later sum has an equal gap.",
+      "patterns": ["sorted-two-pointers", "best-gap"]
+    },
+    {
+      "id": "strategy-negative-target",
+      "title": "A negative target pulls the pointers left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative target",
+      "derivationTrace": "Strategy: a sum above the target moves the right pointer inward",
+      "inputExample": "{\"nums\":[-5,-2,1,7],\"target\":-4}",
+      "description": "Most sums start above a negative target, so the right pointer does most of the moving.",
+      "testCriteria": "The pointer moves follow the sign of sum minus target, and the closest sum is reported.",
+      "patterns": ["sorted-two-pointers", "target-direction"]
+    },
+    {
+      "id": "strategy-above-all-sums",
+      "title": "The target is above every possible sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Above all sums",
+      "derivationTrace": "Strategy: when every sum is below the target, the left pointer must keep rising",
+      "inputExample": "{\"nums\":[1,1,1,0],\"target\":100}",
+      "description": "No triple reaches the target, so the answer is the largest available sum.",
+      "testCriteria": "The left pointer advances repeatedly and the largest sum seen is kept.",
+      "patterns": ["sorted-two-pointers", "target-direction"]
+    }
+  ]
+}

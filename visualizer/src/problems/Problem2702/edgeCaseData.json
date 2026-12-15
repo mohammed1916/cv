@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2702",
+  "number": "2702",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on the operation count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Tight step",
+    "Large values",
+    "Feasibility"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the list can hold one value, so the search range must still work",
+      "inputExample": "{\"nums\":[5],\"x\":3,\"y\":1}",
+      "description": "With one value the answer depends on how the shared reduction and the single pick combine.",
+      "testCriteria": "The search finds the smallest feasible count and the trace shows the picks used.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-tight-step",
+      "title": "Shared step is nearly the single step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tight step",
+      "derivationTrace": "Requirement: when x minus y is small the count can be large, so the search range must be wide enough",
+      "inputExample": "{\"nums\":[10,10],\"x\":3,\"y\":2}",
+      "description": "The difference between the two reductions is one, so many operations may be needed.",
+      "testCriteria": "The search range covers the answer and no candidate is skipped.",
+      "patterns": [
+        "binary-search-answer",
+        "range-bounds"
+      ]
+    },
+    {
+      "id": "req-largest",
+      "title": "Largest allowed input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: the visualization accepts eight values up to 50 and x up to 10",
+      "inputExample": "{\"nums\":[50,40,30,20,10,1,25,12],\"x\":10,\"y\":1}",
+      "description": "The maximum list length, the largest values and the largest x are combined.",
+      "testCriteria": "The search finishes within the range and the picks cover every value that needs them.",
+      "patterns": [
+        "binary-search-answer",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "strat-feasible",
+      "title": "Feasibility check uses the same picks",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Feasibility",
+      "derivationTrace": "Strategy: for each candidate count, the greedy picks must match the answer check",
+      "inputExample": "{\"nums\":[7,3,9],\"x\":4,\"y\":1}",
+      "description": "Each candidate count is checked by the same greedy rule that the final answer uses.",
+      "testCriteria": "The trace shows the feasibility result for the tested counts.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-picks"
+      ]
+    }
+  ]
+}

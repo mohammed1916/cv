@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1919",
+  "number": "1919",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shared-day join filtered by existing friendships",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Canonical order",
+    "Existing friends only",
+    "Threshold",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-existing-only",
+      "title": "Only existing friends are returned",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Existing friends only",
+      "derivationTrace": "Requirement: the output lists friendships, not every pair that shares songs",
+      "inputExample": "{\"Listens\":[{\"user_id\":1,\"song_id\":1,\"day\":\"d1\"},{\"user_id\":1,\"song_id\":2,\"day\":\"d1\"},{\"user_id\":1,\"song_id\":3,\"day\":\"d1\"},{\"user_id\":2,\"song_id\":1,\"day\":\"d1\"},{\"user_id\":2,\"song_id\":2,\"day\":\"d1\"},{\"user_id\":2,\"song_id\":3,\"day\":\"d1\"},{\"user_id\":3,\"song_id\":1,\"day\":\"d1\"},{\"user_id\":3,\"song_id\":2,\"day\":\"d1\"},{\"user_id\":3,\"song_id\":3,\"day\":\"d1\"}],\"Friendship\":[{\"user1_id\":1,\"user2_id\":2}]}",
+      "description": "Three pairs share three songs, but only one pair is a friendship.",
+      "testCriteria": "Only the existing friendship should appear in the output.",
+      "patterns": [
+        "friendship-filter",
+        "join"
+      ]
+    },
+    {
+      "id": "req-threshold-two",
+      "title": "Two shared songs are not enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: the threshold is three distinct songs on a day",
+      "inputExample": "{\"Listens\":[{\"user_id\":4,\"song_id\":1,\"day\":\"d1\"},{\"user_id\":4,\"song_id\":2,\"day\":\"d1\"},{\"user_id\":5,\"song_id\":1,\"day\":\"d1\"},{\"user_id\":5,\"song_id\":2,\"day\":\"d1\"}],\"Friendship\":[{\"user1_id\":4,\"user2_id\":5}]}",
+      "description": "A friendship exists, but the pair shares only two songs.",
+      "testCriteria": "The pair should be excluded from the output.",
+      "patterns": [
+        "threshold",
+        "friendship-filter"
+      ]
+    },
+    {
+      "id": "str-canonical-order",
+      "title": "Each pair is written with the smaller id first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Canonical order",
+      "derivationTrace": "Strategy: the main approach normalises each friendship row before the join",
+      "inputExample": "{\"Listens\":[{\"user_id\":9,\"song_id\":1,\"day\":\"d1\"},{\"user_id\":9,\"song_id\":2,\"day\":\"d1\"},{\"user_id\":9,\"song_id\":3,\"day\":\"d1\"},{\"user_id\":8,\"song_id\":1,\"day\":\"d1\"},{\"user_id\":8,\"song_id\":2,\"day\":\"d1\"},{\"user_id\":8,\"song_id\":3,\"day\":\"d1\"}],\"Friendship\":[{\"user1_id\":9,\"user2_id\":8}]}",
+      "description": "The friendship row lists the larger id first, so the output must reorder it.",
+      "testCriteria": "The output row should show 8 first and 9 second.",
+      "patterns": [
+        "canonical-pair",
+        "normalise-order"
+      ]
+    },
+    {
+      "id": "req-same-day-required",
+      "title": "Shared songs on different days are not counted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: the three songs must be shared on one day",
+      "inputExample": "{\"Listens\":[{\"user_id\":6,\"song_id\":1,\"day\":\"d1\"},{\"user_id\":6,\"song_id\":2,\"day\":\"d1\"},{\"user_id\":6,\"song_id\":3,\"day\":\"d2\"},{\"user_id\":7,\"song_id\":1,\"day\":\"d1\"},{\"user_id\":7,\"song_id\":2,\"day\":\"d1\"},{\"user_id\":7,\"song_id\":3,\"day\":\"d2\"}],\"Friendship\":[{\"user1_id\":6,\"user2_id\":7}]}",
+      "description": "The friends have three shared songs in total, split across two days.",
+      "testCriteria": "The pair should not be returned because no single day reaches the threshold.",
+      "patterns": [
+        "same-day-join",
+        "threshold"
+      ]
+    }
+  ]
+}

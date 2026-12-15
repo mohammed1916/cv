@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1487",
+  "number": "1487",
+  "approaches": [
+    { "id": "main", "name": "Next-suffix map", "isMain": true }
+  ],
+  "tags": ["No repeats", "Repeats", "Length limits", "Remembered suffix"],
+  "cases": [
+    {
+      "id": "req-no-repeats",
+      "title": "Distinct names are returned unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No repeats",
+      "derivationTrace": "Requirement: a name that is not yet used keeps its exact spelling",
+      "inputExample": "{\"names\":[\"alpha\",\"beta\"]}",
+      "description": "Both names are new when they arrive, so neither should receive a suffix.",
+      "testCriteria": "The output is [alpha, beta].",
+      "patterns": ["next-suffix", "unchanged-name"]
+    },
+    {
+      "id": "req-repeated-name",
+      "title": "A name that repeats gets the smallest free suffix each time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: the first use keeps the name, and each later use takes the smallest suffix that is still free",
+      "inputExample": "{\"names\":[\"doc\",\"doc\",\"doc\"]}",
+      "description": "The same word arrives three times. The first keeps its name and the next two receive suffixes one and two in order.",
+      "testCriteria": "The output is [doc, doc1, doc2].",
+      "patterns": ["next-suffix", "repeat-name"]
+    },
+    {
+      "id": "req-longest-name",
+      "title": "The longest allowed name still receives a suffix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length limits",
+      "derivationTrace": "Requirement: names run to six letters, and the suffix is appended after the full name",
+      "inputExample": "{\"names\":[\"abcdef\",\"abcdef\"]}",
+      "description": "The name is the longest allowed. The second copy must be the full name followed by a one, not a truncated form.",
+      "testCriteria": "The output is [abcdef, abcdef1].",
+      "patterns": ["next-suffix", "length-limit"]
+    },
+    {
+      "id": "strat-remembered-suffix",
+      "title": "The next suffix for a name is remembered between uses",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remembered suffix",
+      "derivationTrace": "Strategy: a map stores the next suffix to try for each base name, so a later use continues from where the last one stopped",
+      "inputExample": "{\"names\":[\"x\",\"x\",\"x\",\"x\",\"y\",\"x\"]}",
+      "description": "The base name x appears four times in a row, then an unrelated name, then x once more. The last x must continue the count from x3 and not restart at x1.",
+      "testCriteria": "The output is [x, x1, x2, x3, y, x4].",
+      "patterns": ["next-suffix", "remembered-counter"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2374",
+  "number": "2374",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Accumulate edge scores",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Self Loop",
+    "Ties",
+    "Many Incoming",
+    "Index Order"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Every node points to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self Loop",
+      "derivationTrace": "A self edge adds a node’s index to its own score, so the winner is decided by the self scores alone.",
+      "inputExample": "{\"edges\":[0,1,2]}",
+      "description": "The trace should show each node scoring only its own index and the tie rule applied when scores coincide.",
+      "testCriteria": "Only self edges",
+      "patterns": [
+        "score-accumulation",
+        "self-loop"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Many small indices beat one large index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Many Incoming",
+      "derivationTrace": "One node receives several edges from small indices, which can beat a node that receives one edge from a large index.",
+      "inputExample": "{\"edges\":[3,3,0,0,1]}",
+      "description": "The solver must sum every incoming index, not keep only the largest.",
+      "testCriteria": "Accumulated score",
+      "patterns": [
+        "score-accumulation",
+        "max-with-tie"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Equal scores with different indices",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Two nodes can end with the same total, and the smaller index must win.",
+      "inputExample": "{\"edges\":[1,0,3,2]}",
+      "description": "The trace should show the tie check comparing indices and keeping the smaller one.",
+      "testCriteria": "Tie on the lower index",
+      "patterns": [
+        "max-with-tie",
+        "index-order"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Chain that funnels into one node",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Index Order",
+      "derivationTrace": "Each node in a chain sends its score to the next, so the final node collects a long run of values.",
+      "inputExample": "{\"edges\":[1,2,3,4,4]}",
+      "description": "The solver should move the total forward along the edges and report the node that receives the largest sum.",
+      "testCriteria": "Funnel",
+      "patterns": [
+        "score-accumulation",
+        "index-order"
+      ]
+    }
+  ]
+}

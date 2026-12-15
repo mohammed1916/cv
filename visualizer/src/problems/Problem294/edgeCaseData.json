@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem294",
+  "number": "294",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Game-tree search with a memo",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Game Tree",
+    "Memo",
+    "Winning State"
+  ],
+  "cases": [
+    {
+      "id": "req-no-move",
+      "title": "req-no-move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Winning State",
+      "derivationTrace": "Requirement: a player with no legal move loses",
+      "inputExample": "+-+",
+      "description": "The string has no adjacent plus pair, so the player to move cannot move and loses immediately.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "no-move-loss",
+        "terminal-state"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "req-single",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Winning State",
+      "derivationTrace": "Requirement: a single character cannot be flipped",
+      "inputExample": "+",
+      "description": "There is no pair to flip, so the first player loses.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "no-move-loss",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-memo",
+      "title": "strat-memo",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Memo",
+      "derivationTrace": "Strategy: the same state reached by different moves reuses one stored answer",
+      "inputExample": "+++++",
+      "description": "Different move orders can reach the same board. A memo keyed by the state should return the stored answer instead of searching again.",
+      "testCriteria": "The answer is computed once per distinct state, and it matches a full search.",
+      "patterns": [
+        "memo-by-state",
+        "game-tree-search"
+      ]
+    },
+    {
+      "id": "strat-forced",
+      "title": "strat-forced",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Winning State",
+      "derivationTrace": "Strategy: a winning move exists only if some move leaves the opponent losing",
+      "inputExample": "++++",
+      "description": "The search must check every move, and a win needs only one move that leaves the opponent in a losing state.",
+      "testCriteria": "The answer must reflect the existence of at least one winning move.",
+      "patterns": [
+        "exists-winning-move",
+        "game-tree-search"
+      ]
+    }
+  ]
+}

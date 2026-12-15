@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2350",
+  "number": "2350",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy blocks that each contain every face",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single face",
+    "Missing face",
+    "Block boundary",
+    "Partial block"
+  ],
+  "cases": [
+    {
+      "id": "req-single-face",
+      "title": "With one face every roll completes a block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single face",
+      "derivationTrace": "Requirement: k can be 1, so each roll alone contains every face",
+      "inputExample": "{\"rolls\":[1,1,1],\"k\":1}",
+      "description": "Original case: the smallest face count, where every roll is a complete block.",
+      "testCriteria": "The solver must find the first length that cannot be formed, which lies beyond the last roll.",
+      "patterns": [
+        "greedy-blocks",
+        "smallest-k"
+      ]
+    },
+    {
+      "id": "req-missing-face",
+      "title": "A face that never appears is impossible immediately",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing face",
+      "derivationTrace": "Requirement: rolls may omit some faces entirely",
+      "inputExample": "{\"rolls\":[1,2,1,2],\"k\":3}",
+      "description": "Original case: face 3 never occurs, so the face that never appears decides the answer.",
+      "testCriteria": "The answer must reflect a face that never appears, not a longer search.",
+      "patterns": [
+        "first-missing-face",
+        "greedy-blocks"
+      ]
+    },
+    {
+      "id": "str-block-boundary",
+      "title": "Blocks close exactly when the last face is found",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Block boundary",
+      "derivationTrace": "Strategy: a block closes once all k faces have been seen, and the next block starts after that roll",
+      "inputExample": "{\"rolls\":[2,1,2,2,1,1,2],\"k\":2}",
+      "description": "Original case: the faces complete a block in the middle of a run of repeats.",
+      "testCriteria": "The solver must start the next block after the completing roll, not at it.",
+      "patterns": [
+        "greedy-blocks",
+        "block-boundary"
+      ]
+    },
+    {
+      "id": "str-partial-last",
+      "title": "The last incomplete block decides the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial block",
+      "derivationTrace": "Strategy: a trailing block that misses a face gives the answer from the face it is missing",
+      "inputExample": "{\"rolls\":[1,2,3,1,2],\"k\":3}",
+      "description": "Original case: the final block has all faces but 3.",
+      "testCriteria": "The answer must come from face 3 in the unfinished last block.",
+      "patterns": [
+        "greedy-blocks",
+        "first-missing-face"
+      ]
+    }
+  ]
+}

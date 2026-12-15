@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1017",
+  "number": "1017",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Repeated division by negative two",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Powers of Two",
+    "Negative Carry",
+    "Upper Limit"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero has the single digit zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero has no digits to extract, so the function must return a special case",
+      "inputExample": "{\"n\":0}",
+      "description": "Zero is written as one digit, zero.",
+      "testCriteria": "The answer must be the string zero, not an empty string.",
+      "patterns": [
+        "base-conversion",
+        "zero-case"
+      ]
+    },
+    {
+      "id": "req-power",
+      "title": "A power of the base",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Powers of Two",
+      "derivationTrace": "Requirement: a value at a place value of negative two squared needs three digits",
+      "inputExample": "{\"n\":4}",
+      "description": "Four lands on the third place value, so the answer has a one followed by two zeros.",
+      "testCriteria": "The visual must show the remainder steps yielding digits with trailing zeros.",
+      "patterns": [
+        "base-conversion",
+        "place-value"
+      ]
+    },
+    {
+      "id": "str-carry",
+      "title": "Negative division carries",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Carry",
+      "derivationTrace": "Strategy: each step subtracts the bit before dividing by negative two, so the quotient can grow in magnitude",
+      "inputExample": "{\"n\":2}",
+      "description": "Two needs a negative place value to finish, which the step with a negative divisor produces.",
+      "testCriteria": "The visual must show the remainder bit being taken from a value that stays nonnegative.",
+      "patterns": [
+        "base-conversion",
+        "negative-divisor"
+      ]
+    },
+    {
+      "id": "req-upper",
+      "title": "Largest allowed value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper Limit",
+      "derivationTrace": "Requirement: the visualizer accepts values up to a million, so the digit count must still be logarithmic",
+      "inputExample": "{\"n\":1000000}",
+      "description": "The loop runs about the number of base digits, not about the size of n.",
+      "testCriteria": "The visual must finish in a small number of steps and the digits must read back to the same value.",
+      "patterns": [
+        "base-conversion",
+        "log-steps"
+      ]
+    }
+  ]
+}

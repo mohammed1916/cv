@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3955",
+  "number": "3955",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Build strings position by position with cost pruning",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Adjacency",
+    "Cost",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-k0",
+      "title": "Zero cost budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: k can be 0, which allows only placements with no cost",
+      "inputExample": "{\"n\":4,\"k\":0}",
+      "description": "With a zero budget, a 1 at position zero is free but a later 1 is not.",
+      "testCriteria": "Only strings whose ones have cost zero within the budget may appear.",
+      "patterns": [
+        "cost-pruning",
+        "adjacency-rule"
+      ]
+    },
+    {
+      "id": "req-max",
+      "title": "Largest k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: k can be n times n minus 1 over 2, so every valid string may qualify",
+      "inputExample": "{\"n\":4,\"k\":6}",
+      "description": "The budget is at its maximum, so the cost limit does not prune anything.",
+      "testCriteria": "The answer must include every string with no adjacent 1s.",
+      "patterns": [
+        "cost-pruning"
+      ]
+    },
+    {
+      "id": "str-adj",
+      "title": "No two adjacent ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacency",
+      "derivationTrace": "Strategy: a 1 is allowed only when the previous position is 0",
+      "inputExample": "{\"n\":3,\"k\":2}",
+      "description": "Strings like 110 must be rejected at the second character.",
+      "testCriteria": "Every returned string must have no two neighbouring 1s.",
+      "patterns": [
+        "adjacency-rule",
+        "cost-pruning"
+      ]
+    }
+  ]
+}

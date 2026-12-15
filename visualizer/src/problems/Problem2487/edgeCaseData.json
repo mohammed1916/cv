@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2487",
+  "number": "2487",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Increasing",
+    "Equal values",
+    "Pop chain"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single node list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the list can have one node",
+      "inputExample": "{\"values\":[3]}",
+      "description": "The only node has nothing to its right, so it must stay.",
+      "testCriteria": "The node is kept.",
+      "patterns": [
+        "single-element",
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "req-increasing",
+      "title": "Strictly increasing list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Increasing",
+      "derivationTrace": "Requirement: values can increase along the list",
+      "inputExample": "{\"values\":[1,2,3,4]}",
+      "description": "Every node has a larger value to its right, so the stack keeps popping at each step.",
+      "testCriteria": "The view shows each earlier node removed as the later larger value arrives.",
+      "patterns": [
+        "monotonic-stack",
+        "pop-chain"
+      ]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal values stay",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: removal needs a strictly larger value, so equal values stay",
+      "inputExample": "{\"values\":[5,5,5]}",
+      "description": "Equal neighbours do not trigger removal, which is the difference between strict and non-strict comparison.",
+      "testCriteria": "No node is removed.",
+      "patterns": [
+        "strict-comparison",
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "Peak removes a run of earlier nodes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pop chain",
+      "derivationTrace": "Strategy: a larger value pops every smaller value still on the stack",
+      "inputExample": "{\"values\":[9,2,8,1,7]}",
+      "description": "The 8 pops the 2 and the 1 is kept only until the 7 arrives, so the stack order shows which nodes survive.",
+      "testCriteria": "The stack shows the popped run for each new value.",
+      "patterns": [
+        "monotonic-stack",
+        "pop-chain"
+      ]
+    }
+  ]
+}

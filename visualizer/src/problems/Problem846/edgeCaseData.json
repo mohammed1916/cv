@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem846",
+  "number": "846",
+  "approaches": [
+    { "id": "main", "name": "Greedy from the smallest card", "isMain": true }
+  ],
+  "tags": ["Length check", "Counts", "Gap"],
+  "cases": [
+    {
+      "id": "req-group-size-one",
+      "title": "Groups of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counts",
+      "derivationTrace": "Requirement: groupSize can be 1, so every card forms its own straight",
+      "inputExample": "{\"hand\":[5,5,9],\"groupSize\":1}",
+      "description": "With groups of one, any hand splits, including repeated cards.",
+      "testCriteria": "The result is true. Each card must be consumed as its own group.",
+      "patterns": ["boundary-minimum", "greedy-choice"]
+    },
+    {
+      "id": "req-bad-length",
+      "title": "Cards do not divide into groups",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length check",
+      "derivationTrace": "Requirement: the hand length must be a multiple of groupSize",
+      "inputExample": "{\"hand\":[1,2,3,4],\"groupSize\":3}",
+      "description": "Four cards cannot form groups of three.",
+      "testCriteria": "The result is false, decided before any counting starts.",
+      "patterns": ["length-divisibility", "early-exit"]
+    },
+    {
+      "id": "strat-repeated-straights",
+      "title": "Two copies of each card",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Counts",
+      "derivationTrace": "Strategy: when the smallest card has c copies, c straights starting there are built together",
+      "inputExample": "{\"hand\":[2,2,3,3,4,4],\"groupSize\":3}",
+      "description": "The two copies of 2 must start two straights, which then use every remaining card.",
+      "testCriteria": "The result is true, and the trace must build two straights at once at value 2.",
+      "patterns": ["greedy-choice", "count-batch"]
+    },
+    {
+      "id": "strat-missing-middle",
+      "title": "A missing card in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: a straight needs every consecutive value, so one missing value fails the greedy build",
+      "inputExample": "{\"hand\":[1,2,4,5,6,8],\"groupSize\":3}",
+      "description": "The straight starting at 1 needs a 3, which is not in the hand.",
+      "testCriteria": "The result is false. The trace must stop at the value with too few copies.",
+      "patterns": ["greedy-choice", "gap-detection"]
+    }
+  ]
+}

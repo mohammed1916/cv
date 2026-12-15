@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1744",
+  "number": "1744",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums and pace windows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Day one",
+    "Pace limit",
+    "Favourite type"
+  ],
+  "cases": [
+    {
+      "id": "req-day-one",
+      "title": "Day zero with a small cap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Day one",
+      "derivationTrace": "Requirement: on day 0 you eat at least one and at most cap candies",
+      "inputExample": "{\"candies\":[3,2],\"queries\":[[0,0,1]]}",
+      "description": "The first candy type covers candy numbers 1 to 3, and day 0 can eat one.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "prefix-sum",
+        "pace-window"
+      ]
+    },
+    {
+      "id": "main-pace-too-slow",
+      "title": "Pace is too slow for the favourite type",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pace limit",
+      "derivationTrace": "Strategy: compare the candy range with the range you can eat by that day",
+      "inputExample": "{\"candies\":[4,4,4],\"queries\":[[2,1,3]]}",
+      "description": "The favourite type starts at candy 9, but by day 1 at most 6 candies have been eaten.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "prefix-sum",
+        "pace-window"
+      ]
+    },
+    {
+      "id": "main-favourite-late",
+      "title": "Favourite type comes late in the list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Favourite type",
+      "derivationTrace": "Strategy: prefix sums find where the type starts and ends",
+      "inputExample": "{\"candies\":[2,7,3],\"queries\":[[2,1,5]]}",
+      "description": "The third type starts after 9 candies, and the cap allows enough eating by day 1.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "prefix-sum",
+        "pace-window"
+      ]
+    },
+    {
+      "id": "req-exceeds-total",
+      "title": "Day beyond the total candies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pace limit",
+      "derivationTrace": "Requirement: you cannot eat past the total candies",
+      "inputExample": "{\"candies\":[20],\"queries\":[[0,60,20]]}",
+      "description": "Day 60 is well beyond the total of 20 candies, so the query fails.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "prefix-sum",
+        "pace-window"
+      ]
+    }
+  ]
+}

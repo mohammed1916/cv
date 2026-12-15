@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem527",
+  "number": "527",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Iterative prefix lengthening",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short word",
+    "Clash chain",
+    "Unique",
+    "Keep whole"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unique",
+      "derivationTrace": "Requirement: one word cannot clash with another, so its shortest abbreviation is used if shorter",
+      "inputExample": "[\"abc\"]",
+      "description": "A three-letter word abbreviated with prefix 1 is not shorter, so it stays whole.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "prefix-lengthen",
+        "keep-whole"
+      ]
+    },
+    {
+      "id": "strat-keep-short",
+      "title": "Abbreviation not shorter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Short word",
+      "derivationTrace": "Strategy: an abbreviation is used only when it is shorter than the word",
+      "inputExample": "[\"ab\",\"cd\"]",
+      "description": "Two-letter words cannot be shortened, so they must be returned unchanged.",
+      "testCriteria": "The solver returns the two words unchanged.",
+      "patterns": [
+        "prefix-lengthen",
+        "keep-whole"
+      ]
+    },
+    {
+      "id": "strat-clash-chain",
+      "title": "Clash survives several prefix lengths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Clash chain",
+      "derivationTrace": "Strategy: words that share a long prefix and suffix may clash for several rounds before they separate",
+      "inputExample": "[\"bridge\",\"bridle\"]",
+      "description": "The two words share the first four letters and the last letter, so they clash until the prefix reaches the full word and falls back to the whole word.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "prefix-lengthen",
+        "clash-group"
+      ]
+    },
+    {
+      "id": "strat-no-clash",
+      "title": "Different abbreviations at prefix 1",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unique",
+      "derivationTrace": "Strategy: when abbreviations are already distinct, no prefix is lengthened",
+      "inputExample": "[\"apple\",\"apply\"]",
+      "description": "The two words give the same first letter and count but different last letters, so no lengthening is needed.",
+      "testCriteria": "The solver returns the abbreviations built at prefix length 1.",
+      "patterns": [
+        "prefix-lengthen"
+      ]
+    }
+  ]
+}

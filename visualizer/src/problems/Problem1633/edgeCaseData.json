@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1633",
+  "number": "1633",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Distinct registrants over total users",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Join",
+    "Single User",
+    "Duplicates",
+    "Rounding"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "No registrations at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Join",
+      "derivationTrace": "Requirement: a contest with no registrations must not divide by zero, and it has no row to report",
+      "inputExample": "{\"users\":[{\"user_id\":1,\"user_name\":\"Ada\"},{\"user_id\":2,\"user_name\":\"Ben\"}],\"register\":[]}",
+      "description": "Nobody registered, so there are no contest groups to report.",
+      "testCriteria": "The result has no contest rows and no division error.",
+      "patterns": [
+        "empty-group",
+        "divisor-from-users"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One user, one contest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single User",
+      "derivationTrace": "Requirement: the total user count is the divisor, which can be one",
+      "inputExample": "{\"users\":[{\"user_id\":7,\"user_name\":\"Kai\"}],\"register\":[{\"contest_id\":300,\"user_id\":7}]}",
+      "description": "The only user registers for the only contest.",
+      "testCriteria": "The percentage is a full 100.",
+      "patterns": [
+        "divisor-from-users"
+      ]
+    },
+    {
+      "id": "str-dup",
+      "title": "Duplicate registration rows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: count distinct users per contest, so repeated rows do not inflate the numerator",
+      "inputExample": "{\"users\":[{\"user_id\":1,\"user_name\":\"Ada\"},{\"user_id\":2,\"user_name\":\"Ben\"},{\"user_id\":3,\"user_name\":\"Cy\"}],\"register\":[{\"contest_id\":10,\"user_id\":1},{\"contest_id\":10,\"user_id\":1},{\"contest_id\":10,\"user_id\":2}]}",
+      "description": "User 1 appears twice for contest 10, yet only two distinct users registered.",
+      "testCriteria": "The numerator counts distinct users, while the divisor stays the total number of users.",
+      "patterns": [
+        "distinct-count",
+        "group-by-aggregate"
+      ]
+    },
+    {
+      "id": "str-round",
+      "title": "Rounding to two decimals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: the share is one third, so rounding to two decimals must be applied to the result",
+      "inputExample": "{\"users\":[{\"user_id\":1,\"user_name\":\"Ada\"},{\"user_id\":2,\"user_name\":\"Ben\"},{\"user_id\":3,\"user_name\":\"Cy\"}],\"register\":[{\"contest_id\":5,\"user_id\":3}]}",
+      "description": "One of three users registers, a share that does not divide evenly.",
+      "testCriteria": "The percentage is rounded to two decimal places.",
+      "patterns": [
+        "rounding",
+        "group-by-aggregate"
+      ]
+    }
+  ]
+}

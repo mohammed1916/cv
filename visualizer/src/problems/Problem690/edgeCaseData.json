@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem690",
+  "number": "690",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth-first walk over subordinates",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single record",
+    "Chain",
+    "Subtree only",
+    "Negative values"
+  ],
+  "cases": [
+    {
+      "id": "req-leaf",
+      "title": "A chosen employee with no reports",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single record",
+      "derivationTrace": "Requirement: the walk can start at a node with no subordinates",
+      "inputExample": "{\"employees\":[[7,4,[]]],\"id\":7}",
+      "description": "The subtree is just the employee, so the result is their own importance.",
+      "testCriteria": "The total must equal the single importance value.",
+      "patterns": [
+        "tree-walk",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "A long chain adds every level",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: the depth-first visit must continue down each chain before backtracking",
+      "inputExample": "{\"employees\":[[1,3,[2]],[2,-2,[3]],[3,5,[4]],[4,0,[]]],\"id\":1}",
+      "description": "Each employee has one subordinate, so the recursion goes four levels deep before it returns.",
+      "testCriteria": "The total must include every level in the chain, including the negative importance.",
+      "patterns": [
+        "dfs-tree-walk",
+        "subtree-sum"
+      ]
+    },
+    {
+      "id": "strat-subtree",
+      "title": "Only the chosen subtree is counted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subtree only",
+      "derivationTrace": "Strategy: starting in the middle must skip the boss and sibling branches",
+      "inputExample": "{\"employees\":[[10,8,[20,30]],[20,2,[]],[30,6,[40]],[40,1,[]]],\"id\":30}",
+      "description": "Starting at a middle employee must count that employee and everyone below, but not the boss or a sibling.",
+      "testCriteria": "The total must equal the importance of employee 30 plus employee 40 only.",
+      "patterns": [
+        "dfs-tree-walk",
+        "subtree-sum"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Importance can be negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: values are integers, so the total can fall as it grows",
+      "inputExample": "{\"employees\":[[1,-5,[2,3]],[2,4,[]],[3,-1,[]]],\"id\":1}",
+      "description": "A negative importance reduces the total, so the sum must add signed values.",
+      "testCriteria": "The total must subtract the negative importance rather than ignore it.",
+      "patterns": [
+        "subtree-sum",
+        "signed-values"
+      ]
+    }
+  ]
+}

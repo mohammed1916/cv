@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2885",
+  "number": "2885",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mapping for column names",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty table",
+    "Column order",
+    "Repeated text",
+    "Zero age"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-table",
+      "title": "No student rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty table",
+      "derivationTrace": "Requirement: the renamed headers still apply to an empty table",
+      "inputExample": "{\"students\":[]}",
+      "description": "Only the header mapping matters.",
+      "testCriteria": "The output must keep no rows.",
+      "patterns": [
+        "column-rename",
+        "empty-table"
+      ]
+    },
+    {
+      "id": "strat-column-order",
+      "title": "Input keys are in an unusual order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Column order",
+      "derivationTrace": "Strategy: the mapping is by name, so key order does not matter",
+      "inputExample": "{\"students\":[{\"age\":18,\"last\":\"Ng\",\"first\":\"Mia\",\"id\":7}]}",
+      "description": "The object keys are not in the table order.",
+      "testCriteria": "The output must map each old name to the new name regardless of key order.",
+      "patterns": [
+        "column-rename",
+        "mapping-by-name"
+      ]
+    },
+    {
+      "id": "strat-repeated-text",
+      "title": "First and last names match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated text",
+      "derivationTrace": "Strategy: renaming never reads the values, so equal values do not interfere",
+      "inputExample": "{\"students\":[{\"id\":1,\"first\":\"Sam\",\"last\":\"Sam\",\"age\":30}]}",
+      "description": "The values in the two name columns are identical.",
+      "testCriteria": "The row must keep both values unchanged.",
+      "patterns": [
+        "column-rename",
+        "value-untouched"
+      ]
+    },
+    {
+      "id": "req-zero-age",
+      "title": "A zero age is still a value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero age",
+      "derivationTrace": "Requirement: zero is an integer and must not be dropped",
+      "inputExample": "{\"students\":[{\"id\":2,\"first\":\"Teo\",\"last\":\"Park\",\"age\":0}]}",
+      "description": "A boundary value in the age column.",
+      "testCriteria": "The age must remain 0 under the new name.",
+      "patterns": [
+        "column-rename",
+        "boundary"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3563",
+  "number": "3563",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Erasable intervals and suffix dynamic programming",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Erasable run",
+    "Alphabet neighbours",
+    "Suffix choice",
+    "Nothing erasable"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No pair can be removed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nothing erasable",
+      "derivationTrace": "Requirement: the string may keep every letter",
+      "inputExample": "{\"s\":\"ace\"}",
+      "description": "No two neighbours are alphabet neighbours, so the string is unchanged.",
+      "testCriteria": "The answer equals the input.",
+      "patterns": [
+        "no-erase",
+        "lexicographic-min"
+      ]
+    },
+    {
+      "id": "req-wrap",
+      "title": "Wrap-around pair is erasable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Alphabet neighbours",
+      "derivationTrace": "Requirement: a and z are neighbours",
+      "inputExample": "{\"s\":\"za\"}",
+      "description": "The pair removes completely, leaving the empty string.",
+      "testCriteria": "The answer is empty.",
+      "patterns": [
+        "circular-alphabet",
+        "erasable-interval"
+      ]
+    },
+    {
+      "id": "str-run",
+      "title": "Nested erasable stretch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Erasable run",
+      "derivationTrace": "Strategy: an interval is erasable when its inner stretch and the rest are erasable",
+      "inputExample": "{\"s\":\"abcb\"}",
+      "description": "Some inner stretch disappears first, and that exposes the outer letters.",
+      "testCriteria": "The erasable intervals are the ones that can vanish completely.",
+      "patterns": [
+        "interval-dp",
+        "nested-erase"
+      ]
+    },
+    {
+      "id": "str-suffix",
+      "title": "Choose the smaller suffix result",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Suffix choice",
+      "derivationTrace": "Strategy: best[i] is the smaller of keeping s[i] or erasing a stretch starting at i",
+      "inputExample": "{\"s\":\"bzay\"}",
+      "description": "Keeping a letter and erasing a stretch lead to different suffixes, and the smaller string must be chosen.",
+      "testCriteria": "The answer is the lexicographically smallest suffix built from the table.",
+      "patterns": [
+        "suffix-dp",
+        "lexicographic-min"
+      ]
+    }
+  ]
+}

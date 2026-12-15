@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem481",
+  "number": "481",
+  "approaches": [
+    { "id": "main", "name": "Generate with a read pointer", "isMain": true }
+  ],
+  "tags": ["Seed", "Run lengths", "Counting", "Bounds"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "An empty prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n can be zero, so the count of ones in an empty prefix is zero",
+      "inputExample": "0",
+      "description": "No characters are read, so no ones can be counted.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["self-describing-sequence", "empty-prefix"]
+    },
+    {
+      "id": "req-seed",
+      "title": "The seed prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Seed",
+      "derivationTrace": "Requirement: the first three characters are the fixed seed 1, 2, 2",
+      "inputExample": "3",
+      "description": "The seed already contains a single one, so a prefix of length three is counted from it alone.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["self-describing-sequence", "seed-prefix"]
+    },
+    {
+      "id": "strat-pointer",
+      "title": "The read pointer runs ahead of the writes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run lengths",
+      "derivationTrace": "Strategy: each character read tells how many copies to append, so the pointer must stay behind the end of the string",
+      "inputExample": "10",
+      "description": "The first ten characters are 1221121221, and the digits alternate in the order the run lengths name them.",
+      "testCriteria": "The answer is 5, the number of ones among those ten characters.",
+      "patterns": ["self-describing-sequence", "read-pointer"]
+    },
+    {
+      "id": "req-limit",
+      "title": "Just above the allowed size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n is at most 100000",
+      "inputExample": "100001",
+      "description": "One above the bound must be refused, not silently generated.",
+      "testCriteria": "The input is rejected with the upper-bound message.",
+      "patterns": ["input-validation"]
+    }
+  ]
+}

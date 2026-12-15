@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem226",
+  "number": "226",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive swap",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty tree",
+    "Single node",
+    "Missing child",
+    "Deep left path"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty tree",
+      "derivationTrace": "Requirement: a tree may have no nodes",
+      "inputExample": "[]",
+      "description": "There is nothing to mirror.",
+      "testCriteria": "The output is an empty level-order list.",
+      "patterns": [
+        "tree-recursion",
+        "edge-empty-input"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single root has nothing to swap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a one-node tree is its own mirror",
+      "inputExample": "[1]",
+      "description": "The root has no children to exchange.",
+      "testCriteria": "The output is [1].",
+      "patterns": [
+        "tree-recursion",
+        "edge-single-node"
+      ]
+    },
+    {
+      "id": "req-missing",
+      "title": "One child only moves side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing child",
+      "derivationTrace": "Requirement: a null child stays a null child after the swap",
+      "inputExample": "[1,2,null]",
+      "description": "The only child moves from the left slot to the right slot.",
+      "testCriteria": "The output is [1,null,2].",
+      "patterns": [
+        "swap-children",
+        "null-child-handling"
+      ]
+    },
+    {
+      "id": "main-deep",
+      "title": "A deep left path becomes a right path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep left path",
+      "derivationTrace": "Strategy: swap at every level, then recurse into the moved children",
+      "inputExample": "[5,3,null,2,null,1]",
+      "description": "A chain of left children must all move to the right. The recursion has to reach the bottom before returning.",
+      "testCriteria": "The output shows the chain on the right side, and every node is swapped exactly once.",
+      "patterns": [
+        "tree-recursion",
+        "swap-children"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem71",
+  "number": "71",
+  "approaches": [
+    { "id": "main", "name": "Stack over path components", "isMain": true }
+  ],
+  "tags": ["Root", "Separators", "Names", "Parent"],
+  "cases": [
+    {
+      "id": "req-root-parent",
+      "title": "Parent above the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root",
+      "derivationTrace": "Requirement: a parent marker at the root stays at the root",
+      "inputExample": "\"/../\"",
+      "description": "The stack is already empty, so the parent marker must not remove anything or move above the root.",
+      "testCriteria": "The simplified path is the root slash only.",
+      "patterns": ["stack-empty-guard", "root-boundary"]
+    },
+    {
+      "id": "req-separators",
+      "title": "Repeated and trailing slashes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Separators",
+      "derivationTrace": "Requirement: the path can contain doubled and trailing slashes",
+      "inputExample": "\"/x//y///z/\"",
+      "description": "Splitting on every slash produces empty pieces, which must be ignored rather than pushed as names.",
+      "testCriteria": "Empty pieces leave the stack unchanged and do not appear in the result.",
+      "patterns": ["split-and-skip", "empty-piece"]
+    },
+    {
+      "id": "req-dot-names",
+      "title": "Dots inside a name",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Names",
+      "derivationTrace": "Requirement: only a piece that is exactly two dots is a parent marker",
+      "inputExample": "\"/..hidden/file_1\"",
+      "description": "A name that starts with two dots is an ordinary directory name, so the comparison must match the whole piece.",
+      "testCriteria": "The name ..hidden is kept as a normal component.",
+      "patterns": ["exact-piece-match", "string-token-classification"]
+    },
+    {
+      "id": "strat-parent-then-push",
+      "title": "Parent marker then new directory",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parent",
+      "derivationTrace": "Strategy: each parent pops the innermost name and each name pushes one",
+      "inputExample": "\"/m/n/../k/./p\"",
+      "description": "The current-directory marker is ignored while the parent pops n, and the later names push again.",
+      "testCriteria": "The final stack holds m, k and p in order.",
+      "patterns": ["stack-simplification", "pop-then-push"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1551",
+  "number": "1551",
+  "approaches": [
+    { "id": "main", "name": "Pair deficits toward the middle target", "isMain": true }
+  ],
+  "tags": ["Smallest n", "Odd middle", "Large n"],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "A single value is already equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest n",
+      "derivationTrace": "Requirement: n is at least 1, and with n equal to 1 the array is already a single value at the target",
+      "inputExample": "1",
+      "description": "With one odd value there is no lower half, so no operations are needed.",
+      "testCriteria": "The loop never runs, and the result shown is 0.",
+      "patterns": ["target-deficit", "empty-half"]
+    },
+    {
+      "id": "req-two",
+      "title": "Two values need one operation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest n",
+      "derivationTrace": "Requirement: the array for n equal to 2 is 1 and 3, and the target is 2",
+      "inputExample": "2",
+      "description": "The lower half holds one value that must rise by one to reach the target, so the total is small and easy to check by hand.",
+      "testCriteria": "The visual shows one deficit of size 1 for the value at index 0 and the final total matches the solver.",
+      "patterns": ["target-deficit", "pair-toward-target"]
+    },
+    {
+      "id": "strat-odd-middle",
+      "title": "The middle value is not moved",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd middle",
+      "derivationTrace": "The loop runs only over the lower half using floor of n over 2, so an odd n leaves the middle index out",
+      "inputExample": "5",
+      "description": "With an odd length the middle value already equals the target. It must be left out of the sum, and the lower half is the first two indices.",
+      "testCriteria": "The trace has exactly two pair frames for indices 0 and 1, and the middle index never produces a deficit.",
+      "patterns": ["pair-toward-target", "middle-value-fixed"]
+    },
+    {
+      "id": "strat-large",
+      "title": "Large n keeps the total exact",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large n",
+      "derivationTrace": "The total grows quadratically, so the largest allowed n checks that the running sum does not lose precision",
+      "inputExample": "100",
+      "description": "At the upper bound the deficits add up to a large but still exact integer. This checks the arithmetic, not a different branch.",
+      "testCriteria": "The running total in the final frame equals the total shown by the solver for n equal to 100, and no frame shows a non-integer.",
+      "patterns": ["pair-toward-target", "arithmetic-sum"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3400",
+  "number": "3400",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shift every offset and count matches",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Equal Arrays",
+    "No Match",
+    "Wrap Around"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element each",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: with length one there is only one shift",
+      "inputExample": "{\"nums1\":[7],\"nums2\":[3]}",
+      "description": "A single shift is the only option, so the answer is zero or one.",
+      "testCriteria": "The trace shows one offset and the match test on that position.",
+      "patterns": [
+        "shift-enumeration",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-match",
+      "title": "Identical arrays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Arrays",
+      "derivationTrace": "Requirement: unshifted identical arrays match everywhere",
+      "inputExample": "{\"nums1\":[2,5,2],\"nums2\":[2,5,2]}",
+      "description": "The zero shift already matches every index, so the best count equals the length.",
+      "testCriteria": "The offset zero count equals the length.",
+      "patterns": [
+        "shift-enumeration",
+        "full-match"
+      ]
+    },
+    {
+      "id": "strat-wrap",
+      "title": "Modular index wraps the source",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap Around",
+      "derivationTrace": "Strategy: the source index is taken modulo the length so elements that move past the end reappear at the start",
+      "inputExample": "{\"nums1\":[1,2,3,4],\"nums2\":[4,1,2,3]}",
+      "description": "A rotation shows how the wrap changes which positions match.",
+      "testCriteria": "The trace shows the wrapped source index for each position.",
+      "patterns": [
+        "modular-index",
+        "shift-enumeration"
+      ]
+    },
+    {
+      "id": "strat-none",
+      "title": "No shift matches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Match",
+      "derivationTrace": "Strategy: if no pair ever agrees the best count must stay at zero, not become negative or undefined",
+      "inputExample": "{\"nums1\":[1,1,1],\"nums2\":[2,2,2]}",
+      "description": "Values never agree, so the running best should stay at its starting value.",
+      "testCriteria": "The trace keeps the best at zero for every shift.",
+      "patterns": [
+        "shift-enumeration",
+        "zero-default"
+      ]
+    }
+  ]
+}

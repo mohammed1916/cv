@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1564",
+  "number": "1564",
+  "approaches": [
+    { "id": "main", "name": "Prefix minimum ceilings with sorted boxes", "isMain": true }
+  ],
+  "tags": ["Blocked entrance", "Ceiling dip", "Smallest box first", "More boxes than rooms"],
+  "cases": [
+    {
+      "id": "req-blocked-entrance",
+      "title": "A short entrance room blocks a box that fits a taller room behind it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked entrance",
+      "derivationTrace": "Requirement: a box must pass every room before its target, so a short first room limits the rest",
+      "inputExample": "{\"boxes\":[2],\"warehouse\":[1,3]}",
+      "description": "The box is no taller than the tallest room, so the input is valid, but the entrance room is only height 1. The box cannot pass it.",
+      "testCriteria": "The result is 0 and the skip frame shows the box waiting while the capacity of the room is below it.",
+      "patterns": ["prefix-minimum", "greedy-sorted-match"]
+    },
+    {
+      "id": "strat-ceiling-dip",
+      "title": "A low ceiling blocks taller rooms behind it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ceiling dip",
+      "derivationTrace": "The capacity of each room is the minimum height seen from the entrance, so a dip lowers every later room",
+      "inputExample": "{\"boxes\":[3,3],\"warehouse\":[5,2,5]}",
+      "description": "The room after the dip is tall, but boxes must pass the dip first. Its effective capacity is 2, so the box of height 3 cannot use it.",
+      "testCriteria": "The capacities read 5, 2, 2 and the result is 0.",
+      "patterns": ["prefix-minimum", "greedy-sorted-match"]
+    },
+    {
+      "id": "strat-smallest-first",
+      "title": "Small boxes fill the shallow rooms first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Smallest box first",
+      "derivationTrace": "Sorting both lists lets each box take the smallest capacity that still fits it",
+      "inputExample": "{\"boxes\":[4,1,3],\"warehouse\":[4,4,4,1]}",
+      "description": "The room at the entrance is short, so the box of height 1 uses it, and the taller boxes move to the later rooms in order.",
+      "testCriteria": "Three boxes are placed and the result is 3.",
+      "patterns": ["prefix-minimum", "greedy-sorted-match"]
+    },
+    {
+      "id": "req-more-boxes",
+      "title": "Extra boxes are left out once the rooms run out",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "More boxes than rooms",
+      "derivationTrace": "Requirement: the boxes list can be longer than the warehouse, so the loop must stop when no room remains",
+      "inputExample": "{\"boxes\":[1,1,1,1],\"warehouse\":[3,3]}",
+      "description": "There are two rooms and four boxes, so only two can be placed. The loop must break rather than read past the room list.",
+      "testCriteria": "The result is 2 and the loop ends after the rooms are used.",
+      "patterns": ["greedy-sorted-match", "early-stop"]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1912",
+  "number": "1912",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted unrented lists per movie and one global rented list",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Price ties",
+    "Drop back",
+    "Empty movie",
+    "Report limit"
+  ],
+  "cases": [
+    {
+      "id": "req-price-tie",
+      "title": "Equal prices fall back to the shop number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Price ties",
+      "derivationTrace": "Requirement: two shops can quote the same price for one movie, so the tie rule must be exercised",
+      "inputExample": "{\"entries\":[[2,7,5],[1,7,5],[3,8,4]],\"ops\":[[\"search\",7],[\"rent\",1,7],[\"search\",7]]}",
+      "description": "Two copies of movie 7 cost the same, so the search order between shops is decided by the secondary key.",
+      "testCriteria": "After the search, the first rented copy should be the one at the lower shop number, and the next search should show the remaining copy.",
+      "patterns": [
+        "tie-break-order",
+        "sorted-lists"
+      ]
+    },
+    {
+      "id": "str-drop-reinserts",
+      "title": "A returned copy re-enters at its own price",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Drop back",
+      "derivationTrace": "Strategy: the main approach moves a copy between two sorted lists, so a drop must reinsert it at the correct position",
+      "inputExample": "{\"entries\":[[1,4,9],[2,4,3]],\"ops\":[[\"rent\",2,4],[\"search\",4],[\"drop\",2,4],[\"search\",4]]}",
+      "description": "The cheap copy is rented and then returned; it should move back to the front of the unrented list rather than being appended.",
+      "testCriteria": "The second search must list the returned copy ahead of the expensive copy, which shows removal and insertion keep price order.",
+      "patterns": [
+        "sorted-lists",
+        "remove-reinsert"
+      ]
+    },
+    {
+      "id": "req-empty-movie",
+      "title": "A movie with no free copy returns nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty movie",
+      "derivationTrace": "Requirement: a search can ask for a movie whose copies are all rented or never stocked",
+      "inputExample": "{\"entries\":[[1,9,6]],\"ops\":[[\"rent\",1,9],[\"search\",9],[\"search\",3]]}",
+      "description": "Movie 9 has one copy that is rented out and movie 3 is never stocked.",
+      "testCriteria": "Both searches should show an empty result instead of an error or a stale copy.",
+      "patterns": [
+        "empty-query"
+      ]
+    },
+    {
+      "id": "str-report-order",
+      "title": "Report sorts rented copies by price, shop, then movie",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Report limit",
+      "derivationTrace": "Strategy: the global rented list is ordered by a three-part key, so the report reads its front",
+      "inputExample": "{\"entries\":[[1,2,5],[1,3,5],[2,2,5],[2,3,1]],\"ops\":[[\"rent\",1,2],[\"rent\",1,3],[\"rent\",2,2],[\"rent\",2,3],[\"report\"]]}",
+      "description": "Four rentals share some prices, so the report must break ties by shop and then movie.",
+      "testCriteria": "The report should list at most five rented copies in the three-key order, and none of the list should be out of order.",
+      "patterns": [
+        "sorted-lists",
+        "tie-break-order"
+      ]
+    }
+  ]
+}

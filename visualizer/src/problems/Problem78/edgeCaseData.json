@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem78",
+  "number": "78",
+  "approaches": [
+    { "id": "main", "name": "Backtracking over input order", "isMain": true }
+  ],
+  "tags": ["Empty", "Single", "Range edges", "Include skip"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Empty input list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the list can be empty, and the empty subset is still a subset",
+      "inputExample": "[]",
+      "description": "The root of the recursion is the only node, so the answer holds only the empty subset.",
+      "testCriteria": "Returns one subset, the empty one.",
+      "patterns": ["subset-tree", "empty-base"]
+    },
+    {
+      "id": "req-single",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a list of length one gives two subsets",
+      "inputExample": "[0]",
+      "description": "The root records the empty subset, and one include branch adds the single value.",
+      "testCriteria": "Returns the empty subset and the subset containing the one value.",
+      "patterns": ["subset-tree", "include-skip"]
+    },
+    {
+      "id": "req-value-range-edges",
+      "title": "Smallest and largest allowed values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range edges",
+      "derivationTrace": "Requirement: values can be at both ends of the allowed range",
+      "inputExample": "[-10,10,0]",
+      "description": "Negative, positive and zero values must be kept as distinct entries in the recorded subsets.",
+      "testCriteria": "Every subset keeps its values exactly, with no reordering of the chosen elements.",
+      "patterns": ["subset-tree", "value-preservation"]
+    },
+    {
+      "id": "strat-include-skip",
+      "title": "Include and skip branches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Include skip",
+      "derivationTrace": "Strategy: each node extends the path only with later elements",
+      "inputExample": "[1,2,3]",
+      "description": "Each element is either taken or skipped by moving on to later indexes, which gives every subset exactly once.",
+      "testCriteria": "Returns each subset once, with no duplicates produced by different orders.",
+      "patterns": ["subset-tree", "index-ordered-recursion"]
+    }
+  ]
+}

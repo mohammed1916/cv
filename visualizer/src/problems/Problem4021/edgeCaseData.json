@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4021",
+  "number": "4021",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try every rotation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Rotations",
+    "Alphabet distance",
+    "Short strings"
+  ],
+  "cases": [
+    {
+      "id": "req-two-letters",
+      "title": "Two letters with wrap-around distance",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Alphabet distance",
+      "derivationTrace": "Requirement: letters wrap around the alphabet, so z is one step from a",
+      "inputExample": "{\"s\":\"az\"}",
+      "description": "The shortest string, where the only pair is distance one across the wrap.",
+      "testCriteria": "The solver must price the pair by the shorter alphabet walk.",
+      "patterns": [
+        "alphabet-distance",
+        "rotation-enumeration"
+      ]
+    },
+    {
+      "id": "str-rotations",
+      "title": "Compare rotations of the same string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rotations",
+      "derivationTrace": "Strategy: try every rotation and price the mismatched mirror pairs",
+      "inputExample": "{\"s\":\"abcab\"}",
+      "description": "A string whose best rotation is not the original one.",
+      "testCriteria": "The trace must show each rotation, its cost and the kept best.",
+      "patterns": [
+        "rotation-enumeration",
+        "alphabet-distance"
+      ]
+    },
+    {
+      "id": "req-already-palindrome",
+      "title": "A rotation that is already a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rotations",
+      "derivationTrace": "Requirement: a palindrome needs no changes at rotation zero",
+      "inputExample": "{\"s\":\"abba\"}",
+      "description": "The input is already a rotated palindrome.",
+      "testCriteria": "The answer must reflect a zero-cost rotation.",
+      "patterns": [
+        "rotation-enumeration",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "req-odd-middle",
+      "title": "An unpaired middle letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Alphabet distance",
+      "derivationTrace": "Requirement: an odd length leaves the middle letter without a partner",
+      "inputExample": "{\"s\":\"xyzxq\"}",
+      "description": "Odd length, so one letter is never paired with another.",
+      "testCriteria": "The middle letter must not add cost.",
+      "patterns": [
+        "alphabet-distance",
+        "boundary-value"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2452",
+  "number": "2452",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare each query with every dictionary word and stop early",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Distance",
+    "Early exit",
+    "Length one"
+  ],
+  "cases": [
+    {
+      "id": "req-exact-match",
+      "title": "Zero edits counts as a match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distance",
+      "derivationTrace": "Requirement: at most two edits, so an identical word is kept",
+      "inputExample": "{\"queries\":[\"abc\"],\"dictionary\":[\"abc\",\"xyz\"]}",
+      "description": "A query equal to a dictionary word has zero differences and must be included.",
+      "testCriteria": "The query must appear in the result.",
+      "patterns": [
+        "mismatch-count",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-two-exact",
+      "title": "Exactly two differing letters is still kept",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distance",
+      "derivationTrace": "Requirement: the limit is inclusive, so two mismatches pass and three do not",
+      "inputExample": "{\"queries\":[\"abcd\",\"wxyz\"],\"dictionary\":[\"abxy\",\"qrst\"]}",
+      "description": "The first query differs in two positions from one dictionary word, the second differs in all four positions from both.",
+      "testCriteria": "The solver should keep the first query and drop the second.",
+      "patterns": [
+        "mismatch-count",
+        "inclusive-limit"
+      ]
+    },
+    {
+      "id": "strat-length-one",
+      "title": "Single-letter words follow the same rule",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Length one",
+      "derivationTrace": "Strategy: the early-exit check must work when words are only one character long",
+      "inputExample": "{\"queries\":[\"a\",\"z\"],\"dictionary\":[\"b\"]}",
+      "description": "Each word has at most one mismatch, so both queries pass; the test confirms the loop does not index past the word.",
+      "testCriteria": "The result keeps both queries and does not crash on short words.",
+      "patterns": [
+        "mismatch-count",
+        "early-exit"
+      ]
+    }
+  ]
+}

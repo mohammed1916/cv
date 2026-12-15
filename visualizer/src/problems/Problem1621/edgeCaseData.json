@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1621",
+  "number": "1621",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pascal triangle binomial count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum",
+    "Single segment",
+    "Maximum",
+    "Single set"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-n",
+      "title": "Two points and one segment",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: n = 2 and k = 1 is the smallest valid input and needs only one segment",
+      "inputExample": "{\"n\":2,\"k\":1}",
+      "description": "The smallest case checks the binomial base.",
+      "testCriteria": "The answer must be the number of ways to place one segment on the points.",
+      "patterns": [
+        "binomial-dp",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "strat-slot-count",
+      "title": "Slots are n + k - 1 positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single set",
+      "derivationTrace": "Strategy: each segment uses two of n + k - 1 slots, so the count is a binomial choice",
+      "inputExample": "{\"n\":4,\"k\":2}",
+      "description": "A small set of segments exercises the slot formula.",
+      "testCriteria": "The result must be the binomial coefficient for the slot count.",
+      "patterns": [
+        "binomial-dp",
+        "slot-formula"
+      ]
+    },
+    {
+      "id": "req-max-values",
+      "title": "The largest allowed values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum",
+      "derivationTrace": "Requirement: n up to 12 and k up to 6 keep the Pascal table small but full",
+      "inputExample": "{\"n\":12,\"k\":6}",
+      "description": "The top of the allowed range checks the table size.",
+      "testCriteria": "The answer must match the binomial for the largest allowed pair.",
+      "patterns": [
+        "binomial-dp",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "strat-k-one",
+      "title": "One segment of any length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single set",
+      "derivationTrace": "Strategy: with k = 1 the count depends only on choosing two endpoints",
+      "inputExample": "{\"n\":7,\"k\":1}",
+      "description": "A single segment is the simplest strategy branch.",
+      "testCriteria": "The result must equal the count of endpoint pairs.",
+      "patterns": [
+        "binomial-dp",
+        "slot-formula"
+      ]
+    }
+  ]
+}

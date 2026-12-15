@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2857",
+  "number": "2857",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hash lookup per XOR split",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicate points",
+    "Split sum",
+    "No pairs",
+    "Single point"
+  ],
+  "cases": [
+    {
+      "id": "req-duplicates",
+      "title": "Identical points at distance zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate points",
+      "derivationTrace": "Requirement: two equal points are a valid pair when k is zero, so counts must include repeats",
+      "inputExample": "{\"points\":[[1,1],[1,1],[2,2]],\"k\":0}",
+      "description": "Two points share a coordinate pair. The distance is zero and they must be counted once as a pair.",
+      "testCriteria": "Checks the pair with matching coordinates.",
+      "patterns": [
+        "hash-count",
+        "xor-split"
+      ]
+    },
+    {
+      "id": "str-split-sum",
+      "title": "Pairs found by XOR splits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split sum",
+      "derivationTrace": "Strategy: for each split of k, the XOR of coordinates identifies a partner through a hash lookup",
+      "inputExample": "{\"points\":[[0,0],[1,0],[0,1],[1,1]],\"k\":1}",
+      "description": "Every pair differs in one bit of one coordinate. Each split must be tried for the lookup.",
+      "testCriteria": "Checks that each split a plus b equal to k is searched.",
+      "patterns": [
+        "xor-split",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "req-no-pairs",
+      "title": "No two points within reach",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No pairs",
+      "derivationTrace": "Requirement: a distance of zero with distinct points gives no pair",
+      "inputExample": "{\"points\":[[0,0],[100,100]],\"k\":0}",
+      "description": "Two distinct far points. No split matches the requested distance.",
+      "testCriteria": "Expects zero.",
+      "patterns": [
+        "hash-count"
+      ]
+    },
+    {
+      "id": "req-single-point",
+      "title": "Only one point exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single point",
+      "derivationTrace": "Requirement: a pair needs two points, so one point always gives zero",
+      "inputExample": "{\"points\":[[5,5]],\"k\":3}",
+      "description": "A single point cannot form any pair.",
+      "testCriteria": "Expects zero.",
+      "patterns": [
+        "hash-count"
+      ]
+    }
+  ]
+}

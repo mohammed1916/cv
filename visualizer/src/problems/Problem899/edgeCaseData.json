@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem899",
+  "number": "899",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rotations or full sort, chosen by k",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "k equals one",
+    "k at least two",
+    "Repeated letters"
+  ],
+  "cases": [
+    {
+      "id": "str-k-one",
+      "title": "Only rotations are allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "k equals one",
+      "derivationTrace": "Strategy: with k equal to one the only moves are rotations of the whole string",
+      "inputExample": "{\"s\":\"cba\",\"k\":1}",
+      "description": "Each reachable string is a rotation, so the answer is the smallest rotation.",
+      "testCriteria": "The visual must compare rotations only and must not show swaps of non-adjacent letters.",
+      "patterns": [
+        "rotation-scan"
+      ]
+    },
+    {
+      "id": "str-k-two",
+      "title": "Two choices allow full sorting",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "k at least two",
+      "derivationTrace": "Strategy: with two front choices any adjacent exchange is reachable, so the sorted string is reachable",
+      "inputExample": "{\"s\":\"cba\",\"k\":2}",
+      "description": "Permitted moves can reorder every letter.",
+      "testCriteria": "The visual must switch to sorting and reach the ascending arrangement.",
+      "patterns": [
+        "full-sort",
+        "rotation-scan"
+      ]
+    },
+    {
+      "id": "req-equal-letters",
+      "title": "All letters equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated letters",
+      "derivationTrace": "Requirement: a uniform string is unchanged by any move",
+      "inputExample": "{\"s\":\"aaa\",\"k\":1}",
+      "description": "Every rotation equals the original.",
+      "testCriteria": "The visual must show the same string for the answer.",
+      "patterns": [
+        "uniform-input"
+      ]
+    },
+    {
+      "id": "str-already-smallest",
+      "title": "Rotation already smallest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "k equals one",
+      "derivationTrace": "Strategy: when the current string is its own smallest rotation no move improves it",
+      "inputExample": "{\"s\":\"abc\",\"k\":1}",
+      "description": "The original string is already the minimum over rotations.",
+      "testCriteria": "The visual must confirm that no rotation beats the starting string.",
+      "patterns": [
+        "rotation-scan"
+      ]
+    }
+  ]
+}

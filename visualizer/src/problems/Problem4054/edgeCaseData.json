@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4054",
+  "number": "4054",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Anchor scan with a running blocker minimum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Blockers",
+    "Anchors",
+    "Stack"
+  ],
+  "cases": [
+    {
+      "id": "req-dip-blocks",
+      "title": "A dip between endpoints blocks the pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blockers",
+      "derivationTrace": "Requirement: a smaller value between two endpoints breaks their pair, so a dip must stop the scan",
+      "inputExample": "[2,5,1,6]",
+      "description": "Pair (2,6) is blocked by the 1 in between; the visual should show the blocker dropping below the anchor.",
+      "testCriteria": "Answer does not count the pair spanning the dip.",
+      "patterns": [
+        "blocker-scan",
+        "anchor-scan"
+      ]
+    },
+    {
+      "id": "str-equal-no-block",
+      "title": "Equal values do not block",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blockers",
+      "derivationTrace": "Strategy: the blocker only matters when it is strictly below the anchor, so an equal value keeps the pair open",
+      "inputExample": "[3,3,5]",
+      "description": "The middle value equals the left anchor and must not stop the pair from counting.",
+      "testCriteria": "Solver counts the pair as clear; the visual shows the blocker staying at the anchor level.",
+      "patterns": [
+        "blocker-scan",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "req-decreasing",
+      "title": "Strictly decreasing has no rising pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Anchors",
+      "derivationTrace": "Requirement: a pair needs a rising left to right step, so a descending list yields no candidates",
+      "inputExample": "[9,7,4,2]",
+      "description": "Every anchor sees only smaller later values; no anchor should start a valid scan.",
+      "testCriteria": "Answer is zero with every anchor ending immediately.",
+      "patterns": [
+        "anchor-scan",
+        "no-candidate"
+      ]
+    },
+    {
+      "id": "req-minimum-length",
+      "title": "Shortest allowed array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Anchors",
+      "derivationTrace": "Requirement: length three is the smallest, so only one middle value can block a pair",
+      "inputExample": "[1,4,2]",
+      "description": "A single middle value decides the only possible pair; the visual should show that one check.",
+      "testCriteria": "Answer depends only on whether the middle value drops below the left value.",
+      "patterns": [
+        "anchor-scan",
+        "edge-short"
+      ]
+    }
+  ]
+}

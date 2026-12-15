@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1548",
+  "number": "1548",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DP over walk positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single city",
+    "Exact match",
+    "Choice",
+    "Backtrack"
+  ],
+  "cases": [
+    {
+      "id": "req-single-city",
+      "title": "A single city walk",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single city",
+      "derivationTrace": "Requirement: the target path has at least one name",
+      "inputExample": "{\"n\":1,\"roads\":[],\"names\":[\"A\"],\"targetPath\":[\"A\"]}",
+      "description": "With one city and a one-step target, the walk is just that city.",
+      "testCriteria": "The answer should be cost 0 and the path should be the only city.",
+      "patterns": [
+        "walk-dp"
+      ]
+    },
+    {
+      "id": "strat-exact-match",
+      "title": "A walk that matches exactly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact match",
+      "derivationTrace": "Strategy: keep the cost of each position on the walk",
+      "inputExample": "{\"n\":3,\"roads\":[[0,1],[1,2]],\"names\":[\"A\",\"B\",\"C\"],\"targetPath\":[\"A\",\"B\",\"C\"]}",
+      "description": "The cheapest walk follows the roads whose names match the target at every step.",
+      "testCriteria": "The visual should show a cost of zero and the walk along the two roads.",
+      "patterns": [
+        "walk-dp",
+        "edit-cost"
+      ]
+    },
+    {
+      "id": "strat-mismatch-choice",
+      "title": "Choosing between two routes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Choice",
+      "derivationTrace": "Strategy: compare candidate cities at each step",
+      "inputExample": "{\"n\":4,\"roads\":[[0,1],[0,2],[2,3],[1,3]],\"names\":[\"X\",\"Y\",\"Z\",\"W\"],\"targetPath\":[\"X\",\"Z\",\"W\"]}",
+      "description": "Several neighbours can serve the same position, and the DP keeps the cheapest cost for each city.",
+      "testCriteria": "The visual should show two candidate routes and the one with the lower mismatch cost.",
+      "patterns": [
+        "walk-dp",
+        "edit-cost"
+      ]
+    },
+    {
+      "id": "strat-backtrack-walk",
+      "title": "Walking back along one road",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backtrack",
+      "derivationTrace": "Strategy: neighbours include the previous city",
+      "inputExample": "{\"n\":2,\"roads\":[[0,1]],\"names\":[\"P\",\"Q\"],\"targetPath\":[\"P\",\"Q\",\"P\"]}",
+      "description": "The roads are undirected, so the walk may go back over the same road when the target requires it.",
+      "testCriteria": "The visual should show the walk returning to the start city.",
+      "patterns": [
+        "walk-dp",
+        "backtracking"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2523",
+  "number": "2523",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sweep sorted primes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Too few primes",
+    "Smallest primes",
+    "Tie keeps earliest",
+    "No primes"
+  ],
+  "cases": [
+    {
+      "id": "req-one-prime",
+      "title": "Only one prime in range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too few primes",
+      "derivationTrace": "Requirement: a pair needs two primes, so one prime leaves no answer",
+      "inputExample": "{\"left\":10,\"right\":11}",
+      "description": "Only eleven is prime in this range, so no adjacent pair exists.",
+      "testCriteria": "The result must be the no-pair value.",
+      "patterns": [
+        "prime-sweep",
+        "no-pair"
+      ]
+    },
+    {
+      "id": "req-no-primes",
+      "title": "No primes in range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No primes",
+      "derivationTrace": "Requirement: a range of composites contains no prime",
+      "inputExample": "{\"left\":8,\"right\":10}",
+      "description": "The numbers eight, nine and ten all have a divisor other than one and themselves.",
+      "testCriteria": "The result must be the no-pair value.",
+      "patterns": [
+        "prime-sweep",
+        "no-pair"
+      ]
+    },
+    {
+      "id": "str-smallest",
+      "title": "Smallest primes at the bottom",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Smallest primes",
+      "derivationTrace": "Strategy: the sweep starts at the lowest prime and compares each new prime with the last one",
+      "inputExample": "{\"left\":2,\"right\":3}",
+      "description": "Two and three are the first adjacent pair.",
+      "testCriteria": "The answer must be the pair two and three.",
+      "patterns": [
+        "prime-sweep",
+        "adjacent-gap"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Equal gaps keep the earliest pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie keeps earliest",
+      "derivationTrace": "Strategy: a later pair replaces the answer only on a strictly smaller gap",
+      "inputExample": "{\"left\":11,\"right\":19}",
+      "description": "The primes eleven, thirteen, seventeen and nineteen produce gaps of two, four and two.",
+      "testCriteria": "The answer must keep the first pair of gap two, not the later one.",
+      "patterns": [
+        "prime-sweep",
+        "strict-improvement"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1185",
+  "number": "1185",
+  "approaches": [
+    { "id": "main", "name": "Count days from a reference", "isMain": true }
+  ],
+  "tags": ["Reference Date", "Leap Year", "Month Boundary"],
+  "cases": [
+    {
+      "id": "req-reference-date",
+      "title": "The earliest allowed date",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reference Date",
+      "derivationTrace": "Requirement: the valid range starts at 1 January 1971, which the solver uses as the reference",
+      "inputExample": "{\"day\":1,\"month\":1,\"year\":1971}",
+      "description": "The reference date itself is the start of the count, so zero days have elapsed.",
+      "testCriteria": "The answer is Friday.",
+      "patterns": ["day-count", "reference-date"]
+    },
+    {
+      "id": "req-leap-day",
+      "title": "A date after a leap day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leap Year",
+      "derivationTrace": "Requirement: years divisible by four add an extra day, so dates after February in a leap year shift by one more",
+      "inputExample": "{\"day\":1,\"month\":3,\"year\":2000}",
+      "description": "The year 2000 is a leap year, so March falls one weekday later than a non-leap year would give.",
+      "testCriteria": "The answer matches the calendar weekday for 1 March 2000, which is Wednesday.",
+      "patterns": ["leap-year", "day-count"]
+    },
+    {
+      "id": "strat-month-boundary",
+      "title": "The last day of a month before the next starts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Month Boundary",
+      "derivationTrace": "Strategy: add month lengths one at a time, so the last day of each month must roll over exactly",
+      "inputExample": "{\"day\":31,\"month\":12,\"year\":1999}",
+      "description": "The count must cross a month and year boundary without skipping a day or repeating one.",
+      "testCriteria": "The answer is the weekday of 31 December 1999, which is Friday.",
+      "patterns": ["day-count", "month-length-table"]
+    }
+  ]
+}

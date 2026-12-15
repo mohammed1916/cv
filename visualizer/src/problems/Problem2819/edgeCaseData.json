@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2819",
+  "number": "2819",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort scores and keep the smallest m",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Edges",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-m-zero",
+      "title": "No purchases requested",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edges",
+      "derivationTrace": "Requirement: m can be zero, so the loss is the empty sum",
+      "inputExample": "{\"prices\":[3,5,2],\"queries\":[[2,0]]}",
+      "description": "A query that asks for no purchases should return zero without any scoring work.",
+      "testCriteria": "Solver should return zero for that query.",
+      "patterns": [
+        "empty-selection",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-m-equals-n",
+      "title": "Buy every item",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edges",
+      "derivationTrace": "Requirement: m can equal the number of prices, so all scores are summed",
+      "inputExample": "{\"prices\":[4,4,9],\"queries\":[[1,3]]}",
+      "description": "Every item is used, so the answer is the total score at that budget.",
+      "testCriteria": "Solver should sum all scores.",
+      "patterns": [
+        "full-selection",
+        "boundary-m"
+      ]
+    },
+    {
+      "id": "strat-duplicate-prices",
+      "title": "Duplicate prices make equal scores",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: equal prices produce equal scores, so the sort and prefix sum must treat them consistently",
+      "inputExample": "{\"prices\":[6,6,6,2],\"queries\":[[3,2],[1,1]]}",
+      "description": "Repeated prices share one score, so the prefix sum over sorted scores must include each copy.",
+      "testCriteria": "Solver should count every copy of a repeated score.",
+      "patterns": [
+        "sorting",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

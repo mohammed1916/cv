@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2991",
+  "number": "2991",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group by country, then rank wineries by summed points",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Missing Places",
+    "Few Wineries"
+  ],
+  "cases": [
+    {
+      "id": "req-tie-name",
+      "title": "Equal points broken by name",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "inputExample": "{\"Wineries\":[{\"id\":1,\"country\":\"Italy\",\"points\":90,\"winery\":\"Vale\"},{\"id\":2,\"country\":\"Italy\",\"points\":90,\"winery\":\"Acre\"},{\"id\":3,\"country\":\"Italy\",\"points\":80,\"winery\":\"Mill\"}]}",
+      "description": "Two wineries with equal points must be ordered by name, so the earlier name takes the higher place.",
+      "testCriteria": "The ranking inside Italy must place Acre before Vale.",
+      "patterns": [
+        "tie-break-order",
+        "group-rank"
+      ]
+    },
+    {
+      "id": "strat-few",
+      "title": "Country with fewer than three wineries",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Few Wineries",
+      "inputExample": "{\"Wineries\":[{\"id\":4,\"country\":\"Chile\",\"points\":50,\"winery\":\"Sol\"},{\"id\":5,\"country\":\"Peru\",\"points\":70,\"winery\":\"Ruta\"},{\"id\":6,\"country\":\"Peru\",\"points\":60,\"winery\":\"Pico\"}]}",
+      "description": "A country with only one or two wineries has no third place to show, so its output must stop at the wineries it has.",
+      "testCriteria": "Chile must have one row and Peru must have two rows, with no invented third place.",
+      "patterns": [
+        "group-rank",
+        "short-group"
+      ]
+    },
+    {
+      "id": "req-sum",
+      "title": "Points sum within one country",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Places",
+      "inputExample": "{\"Wineries\":[{\"id\":7,\"country\":\"Spain\",\"points\":40,\"winery\":\"Oro\"},{\"id\":8,\"country\":\"Spain\",\"points\":45,\"winery\":\"Oro\"},{\"id\":9,\"country\":\"Spain\",\"points\":10,\"winery\":\"Sierra\"}]}",
+      "description": "Points are summed per country before ranking, so repeated names in the same country accumulate points.",
+      "testCriteria": "The total for Oro must be 85 and it must rank above Sierra.",
+      "patterns": [
+        "group-aggregate",
+        "group-rank"
+      ]
+    }
+  ]
+}

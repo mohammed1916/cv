@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem130",
+  "number": "130",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Border flood fill",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Border",
+    "Interior",
+    "Single cell",
+    "Trapped region"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A single border cell is never flipped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a single border cell is never flipped",
+      "inputExample": "{\"board\": [[\"O\"]]}",
+      "description": "The only cell is on every border, so it must survive.",
+      "testCriteria": "The lone O stays O. A solver that flips every O on an interior-only test would fail here.",
+      "patterns": [
+        "border-seed-flood-fill"
+      ]
+    },
+    {
+      "id": "req-all-border",
+      "title": "Every O connected to the border survives",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Border",
+      "derivationTrace": "Requirement: every o connected to the border survives",
+      "inputExample": "{\"board\": [[\"O\",\"O\",\"O\"],[\"O\",\"X\",\"O\"],[\"O\",\"O\",\"O\"]]}",
+      "description": "Every O touches the border through a path of Os, so none of them is enclosed.",
+      "testCriteria": "The board must come back unchanged. Only the enclosed-region question decides what flips.",
+      "patterns": [
+        "border-seed-flood-fill"
+      ]
+    },
+    {
+      "id": "req-trapped",
+      "title": "A fully enclosed O is flipped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trapped region",
+      "derivationTrace": "Requirement: a fully enclosed o is flipped",
+      "inputExample": "{\"board\": [[\"X\",\"X\",\"X\"],[\"X\",\"O\",\"X\"],[\"X\",\"X\",\"X\"]]}",
+      "description": "The single O sits inside a ring of Xs and touches no border cell.",
+      "testCriteria": "The centre O must change to X, and the surrounding Xs stay as they are.",
+      "patterns": [
+        "enclosed-region-flip"
+      ]
+    },
+    {
+      "id": "strat-tail",
+      "title": "A border O keeps its whole component alive",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Border",
+      "derivationTrace": "Strategy: start the flood fill from border Os, then flip what remains",
+      "inputExample": "{\"board\": [[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"O\",\"O\",\"X\"],[\"X\",\"X\",\"O\",\"X\"],[\"X\",\"O\",\"X\",\"X\"]]}",
+      "description": "The O in the bottom row touches the border, while the group in the middle touches no border cell. The two must be handled differently.",
+      "testCriteria": "The bottom O stays O because it is on the border. The middle group, which never reaches an edge, must flip to X.",
+      "patterns": [
+        "border-seed-flood-fill",
+        "enclosed-region-flip"
+      ]
+    }
+  ]
+}

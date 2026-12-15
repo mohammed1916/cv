@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1848",
+  "number": "1848",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan occurrences of the target",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Start on target",
+    "Equidistant",
+    "Last index"
+  ],
+  "cases": [
+    {
+      "id": "main-start-on-target",
+      "title": "Start index already holds the target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start on target",
+      "derivationTrace": "Strategy: the distance zero case is checked by comparing values at the start",
+      "inputExample": "{\"nums\":[4,2,4],\"target\":4,\"start\":0}",
+      "description": "A start on the target gives distance zero immediately.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "linear-scan",
+        "index-distance"
+      ]
+    },
+    {
+      "id": "main-equidistant",
+      "title": "Two occurrences equally far",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equidistant",
+      "derivationTrace": "Strategy: compare absolute index differences",
+      "inputExample": "{\"nums\":[1,7,3,7,9],\"target\":7,\"start\":2}",
+      "description": "Two targets are at the same distance from the start.",
+      "testCriteria": "The reported distance is the shared absolute difference.",
+      "patterns": [
+        "linear-scan",
+        "index-distance"
+      ]
+    },
+    {
+      "id": "main-last-index",
+      "title": "Only occurrence at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last index",
+      "derivationTrace": "Strategy: the full array is scanned before the answer is final",
+      "inputExample": "{\"nums\":[2,8,5,6],\"target\":6,\"start\":0}",
+      "description": "The only match is at the last index, so the scan must reach it.",
+      "testCriteria": "The distance equals the last index minus start.",
+      "patterns": [
+        "linear-scan"
+      ]
+    }
+  ]
+}

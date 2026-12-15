@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1767",
+  "number": "1767",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Expand numbered subtasks, then anti-join the log",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unexecuted task",
+    "Complete",
+    "Duplicates",
+    "Out of range",
+    "Single slot"
+  ],
+  "cases": [
+    {
+      "id": "req-unexecuted",
+      "title": "A task with no log rows is fully missing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unexecuted task",
+      "derivationTrace": "Requirement: a task can appear in Tasks with no matching Executed rows, so every numbered slot is missing",
+      "inputExample": "{\"Tasks\":[{\"task_id\":1,\"subtasks_count\":3}],\"Executed\":[]}",
+      "description": "The log is empty, so every numbered subtask of the single task must be returned.",
+      "testCriteria": "The result must list all three numbered pairs for task 1.",
+      "patterns": [
+        "recursive-expansion",
+        "anti-join"
+      ]
+    },
+    {
+      "id": "req-complete",
+      "title": "A fully executed task contributes nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Complete",
+      "derivationTrace": "Requirement: only pairs with no execution row are returned",
+      "inputExample": "{\"Tasks\":[{\"task_id\":2,\"subtasks_count\":2},{\"task_id\":3,\"subtasks_count\":1}],\"Executed\":[{\"task_id\":2,\"subtask_id\":1},{\"task_id\":2,\"subtask_id\":2}]}",
+      "description": "Task 2 is fully executed while task 3 is not. Only task 3 should appear in the output.",
+      "testCriteria": "The result must exclude every pair of task 2 and include the unexecuted pair of task 3.",
+      "patterns": [
+        "anti-join",
+        "filter-complete"
+      ]
+    },
+    {
+      "id": "strat-duplicate-log",
+      "title": "Repeated log rows do not duplicate output",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the anti-join keeps one output row per numbered slot, so duplicate execution rows must not change the answer",
+      "inputExample": "{\"Tasks\":[{\"task_id\":4,\"subtasks_count\":2}],\"Executed\":[{\"task_id\":4,\"subtask_id\":1},{\"task_id\":4,\"subtask_id\":1}]}",
+      "description": "Subtask 1 is logged twice. The left join must not repeat the missing subtask 2 row.",
+      "testCriteria": "The result must contain exactly one missing pair for task 4.",
+      "patterns": [
+        "anti-join",
+        "duplicate-log-rows"
+      ]
+    },
+    {
+      "id": "strat-out-of-range",
+      "title": "Log rows beyond the task count are ignored",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Out of range",
+      "derivationTrace": "Strategy: the expansion only creates subtask_id values up to subtasks_count, so extra log rows cannot match a slot",
+      "inputExample": "{\"Tasks\":[{\"task_id\":5,\"subtasks_count\":1}],\"Executed\":[{\"task_id\":5,\"subtask_id\":4}]}",
+      "description": "The log records subtask 4 for a task that only has one subtask. That row should not hide the real subtask 1.",
+      "testCriteria": "The result must still list subtask 1 of task 5 as missing.",
+      "patterns": [
+        "recursive-expansion",
+        "anti-join"
+      ]
+    },
+    {
+      "id": "req-single-slot",
+      "title": "A count of one needs only one expansion step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single slot",
+      "derivationTrace": "Requirement: subtasks_count can be 1, so the recursive step must stop immediately",
+      "inputExample": "{\"Tasks\":[{\"task_id\":6,\"subtasks_count\":1}],\"Executed\":[]}",
+      "description": "The recursion must produce one row and stop, leaving the stop condition in the base case.",
+      "testCriteria": "The result must contain one missing pair, subtask 1 of task 6.",
+      "patterns": [
+        "recursive-expansion",
+        "base-case-stop"
+      ]
+    }
+  ]
+}

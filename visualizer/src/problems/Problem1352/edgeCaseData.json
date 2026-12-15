@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1352",
+  "number": "1352",
+  "approaches": [
+    { "id": "multiply-last-k", "name": "Multiply the last k values each query", "isMain": true },
+    { "id": "prefix-products-since-zero", "name": "Prefix products since the last zero", "isMain": false }
+  ],
+  "tags": ["Zero in window", "Changing k", "Zero boundary"],
+  "cases": [
+    {
+      "id": "req-zero-in-window",
+      "title": "A zero inside the window makes the product zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero in window",
+      "derivationTrace": "Requirement: the product of the last k numbers includes every value in that window, so one zero in the window gives zero",
+      "inputExample": "{\"operations\":[[\"add\",3],[\"add\",0],[\"add\",5],[\"getProduct\",1],[\"getProduct\",2],[\"getProduct\",3]]}",
+      "description": "The same stream is queried with a window that misses the zero, one that just reaches it, and one that spans it.",
+      "testCriteria": "The answers must be 5, 0 and 0, in that order.",
+      "patterns": ["suffix-product", "zero-handling"]
+    },
+    {
+      "id": "str-multiply-last-k",
+      "title": "Queries with different k on a growing list",
+      "origin": "strategy",
+      "approach": "multiply-last-k",
+      "tag": "Changing k",
+      "derivationTrace": "Strategy: each query multiplies the last k entries of the current list, so later adds must change what a fixed k covers",
+      "inputExample": "{\"operations\":[[\"add\",2],[\"add\",4],[\"add\",1],[\"getProduct\",2],[\"add\",3],[\"getProduct\",4]]}",
+      "description": "The same k gives a different window after new values are added, and a larger k reaches back over all earlier values.",
+      "testCriteria": "The answers must be 4 and then 24.",
+      "patterns": ["suffix-product", "sliding-window"]
+    },
+    {
+      "id": "str-prefix-zero-boundary",
+      "title": "A window that stops just after a zero",
+      "origin": "strategy",
+      "approach": "prefix-products-since-zero",
+      "tag": "Zero boundary",
+      "derivationTrace": "Strategy: running products restart at each zero, so a window that starts after the last zero must not divide by it",
+      "inputExample": "{\"operations\":[[\"add\",0],[\"add\",7],[\"getProduct\",2],[\"add\",6],[\"getProduct\",2]]}",
+      "description": "The first query window contains the zero, so the answer is zero, and the next window begins right after it.",
+      "testCriteria": "The answers must be 0 and then 42. A solver that divides through the zero would fail the first answer.",
+      "patterns": ["prefix-product", "zero-handling"]
+    }
+  ]
+}

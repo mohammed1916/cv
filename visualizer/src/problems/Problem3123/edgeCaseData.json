@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3123",
+  "number": "3123",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra from both ends and edge tightness check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two nodes",
+    "Unique path",
+    "Multiple paths",
+    "Off path"
+  ],
+  "cases": [
+    {
+      "id": "req-two-nodes",
+      "title": "A single edge graph",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two nodes",
+      "derivationTrace": "Requirement: with two nodes, the only edge is the shortest path if it connects them",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1,4]]}",
+      "description": "The only edge is on the single path, so it must be marked.",
+      "testCriteria": "The output must include the one edge.",
+      "patterns": [
+        "shortest-path",
+        "edge-membership"
+      ]
+    },
+    {
+      "id": "req-unique",
+      "title": "A unique shortest path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unique path",
+      "derivationTrace": "Requirement: when one path is strictly shorter, only its edges qualify",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,1],[1,3,1],[0,2,5],[2,3,5]]}",
+      "description": "The short route is the only shortest path, so the longer route must be excluded.",
+      "testCriteria": "The solver must not include edges from the longer route.",
+      "patterns": [
+        "shortest-path",
+        "unique-path"
+      ]
+    },
+    {
+      "id": "req-multiple",
+      "title": "Ties between two routes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Multiple paths",
+      "derivationTrace": "Requirement: equal-length routes both count",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,2],[1,3,2],[0,2,2],[2,3,2]]}",
+      "description": "Both routes achieve the same distance, so every edge on either one should be included.",
+      "testCriteria": "The output must include edges from both tied routes.",
+      "patterns": [
+        "shortest-path",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "str-both-ends",
+      "title": "Check each edge using distances from both ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Off path",
+      "derivationTrace": "Strategy: an edge lies on a shortest path if the distance from 0 plus its length plus the distance to n-1 equals the shortest distance",
+      "inputExample": "{\"n\":5,\"edges\":[[0,1,2],[1,4,2],[0,2,9],[2,3,1],[3,4,1],[1,3,8]]}",
+      "description": "Distances from both ends decide each edge without enumerating paths.",
+      "testCriteria": "The trace must show the distance sum check for each edge.",
+      "patterns": [
+        "shortest-path",
+        "both-ends-distance"
+      ]
+    }
+  ]
+}

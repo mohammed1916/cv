@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2680",
+  "number": "2680",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each element as the one that receives all doublings",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero k",
+    "Boundary",
+    "Overlap"
+  ],
+  "cases": [
+    {
+      "id": "strat-k0",
+      "title": "No doublings allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero k",
+      "derivationTrace": "Strategy: with k equal to zero the answer is the plain OR of all elements",
+      "inputExample": "{\"nums\":[3,5,6],\"k\":0}",
+      "description": "No doubling means the candidate step should reduce to the original OR.",
+      "testCriteria": "The visualization shows the candidate loop collapsing to a single OR.",
+      "patterns": [
+        "prefix-suffix-or",
+        "choose-one-element"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: with one element, the prefix and suffix on the other side are empty",
+      "inputExample": "{\"nums\":[4],\"k\":2}",
+      "description": "The only element receives all doublings, so the other-side OR is zero.",
+      "testCriteria": "The visualization shows the empty side contributing nothing.",
+      "patterns": [
+        "prefix-suffix-or",
+        "boundary-empty"
+      ]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "Bits shared between elements",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: shifting one element can lose its overlap with the others, so each candidate is compared fully",
+      "inputExample": "{\"nums\":[8,8,1],\"k\":3}",
+      "description": "Repeated bits make the combined OR depend on which element gets the shift.",
+      "testCriteria": "The visualization shows the candidate that wins and the overlap that is lost for the others.",
+      "patterns": [
+        "prefix-suffix-or",
+        "choose-one-element"
+      ]
+    }
+  ]
+}

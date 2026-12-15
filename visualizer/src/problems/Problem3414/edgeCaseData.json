@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3414",
+  "number": "3414",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subset search up to four intervals",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Touching endpoints",
+    "Single interval",
+    "Lexicographic tie",
+    "Nested intervals",
+    "Four-interval cap"
+  ],
+  "cases": [
+    {
+      "id": "req-touching",
+      "title": "Shared endpoint counts as overlap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching endpoints",
+      "derivationTrace": "Requirement: intervals that touch at one point are not disjoint",
+      "inputExample": "{\"intervals\":[[1,3,5],[3,6,4]]}",
+      "description": "The two intervals share position 3, so they can not both be chosen.",
+      "testCriteria": "The solver must reject the pair even though neither interval is inside the other.",
+      "patterns": [
+        "interval-overlap",
+        "subset-enumeration"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One interval",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single interval",
+      "derivationTrace": "Requirement: a single interval is a valid choice",
+      "inputExample": "{\"intervals\":[[2,2,7]]}",
+      "description": "A zero-length interval still has one point and can be taken alone.",
+      "testCriteria": "The answer must include the one interval.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-tie",
+      "title": "Equal weights resolved by index order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lexicographic tie",
+      "derivationTrace": "Strategy: when scores tie, the smaller index list wins",
+      "inputExample": "{\"intervals\":[[1,1,4],[5,5,4],[9,9,4]]}",
+      "description": "Several subsets have the same total, so the tie-break decides the result.",
+      "testCriteria": "The returned index list must follow lexicographic order among equal-score choices.",
+      "patterns": [
+        "lexicographic-tie-break",
+        "subset-enumeration"
+      ]
+    },
+    {
+      "id": "strat-nested",
+      "title": "Big interval hides small ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested intervals",
+      "derivationTrace": "Strategy: taking one large interval can block several smaller ones",
+      "inputExample": "{\"intervals\":[[1,10,9],[2,3,4],[5,6,4]]}",
+      "description": "The large interval overlaps both small ones, so the choice is between one heavy interval and two lighter ones.",
+      "testCriteria": "The solver must compare subsets by total weight, not greedily by the largest interval.",
+      "patterns": [
+        "subset-enumeration",
+        "weight-comparison"
+      ]
+    },
+    {
+      "id": "strat-four-cap",
+      "title": "More than four disjoint intervals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Four-interval cap",
+      "derivationTrace": "Strategy: the cap of four must stop the search even when more disjoint intervals exist",
+      "inputExample": "{\"intervals\":[[1,1,2],[3,3,2],[5,5,2],[7,7,2],[9,9,2],[11,11,2]]}",
+      "description": "Six disjoint intervals are available, but only four may be chosen.",
+      "testCriteria": "No subset of size five or more may be returned.",
+      "patterns": [
+        "subset-enumeration",
+        "size-cap"
+      ]
+    }
+  ]
+}

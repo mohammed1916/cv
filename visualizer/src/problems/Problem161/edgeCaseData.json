@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem161",
+  "number": "161",
+  "approaches": [
+    { "id": "main", "name": "Scan to the first difference", "isMain": true }
+  ],
+  "tags": ["Equal", "Length Gap", "Insert", "Replace"],
+  "cases": [
+    {
+      "id": "req-equal-strings",
+      "title": "Equal strings are not one edit apart",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal",
+      "derivationTrace": "Requirement: exactly one edit is needed, so zero edits must return false",
+      "inputExample": "{\"s\":\"abc\",\"t\":\"abc\"}",
+      "description": "The scan finds no mismatch, and the answer must be false because no edit is performed.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["first-difference-scan"]
+    },
+    {
+      "id": "req-length-gap",
+      "title": "Lengths differ by more than one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Gap",
+      "derivationTrace": "Requirement: one edit changes the length by at most one",
+      "inputExample": "{\"s\":\"ab\",\"t\":\"abcd\"}",
+      "description": "Two inserts would be needed, so the early length check must reject the pair.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["first-difference-scan", "length-check"]
+    },
+    {
+      "id": "req-insert-at-end",
+      "title": "One insert at the end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Insert",
+      "derivationTrace": "Requirement: an insert can place the extra character after the last matching position",
+      "inputExample": "{\"s\":\"abc\",\"t\":\"abcd\"}",
+      "description": "The whole shorter string matches as a prefix, so the single edit is an insert at the end.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["first-difference-scan"]
+    },
+    {
+      "id": "str-replace-in-middle",
+      "title": "A replace is the only valid edit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Replace",
+      "derivationTrace": "Strategy: at the first mismatch of equal-length strings, the rest must match exactly after skipping one character",
+      "inputExample": "{\"s\":\"abcde\",\"t\":\"abxde\"}",
+      "description": "The first mismatch is at index two, so the single replace is forced there and the remaining tails must agree.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["first-difference-scan", "forced-edit"]
+    },
+    {
+      "id": "str-two-mismatches",
+      "title": "Two mismatches need two edits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Replace",
+      "derivationTrace": "Strategy: after one forced replace, the remaining characters must be identical, otherwise a second edit is needed",
+      "inputExample": "{\"s\":\"ab\",\"t\":\"ba\"}",
+      "description": "The first mismatch forces a replace, but the tails still differ, so one edit cannot finish the job.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["first-difference-scan", "forced-edit"]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Chunk 090 edge-case data status
+
+Folder | written | skipped (reason)
+Problem1789 | written | skipped (none)
+Problem1790 | written | skipped (none)
+Problem1791 | written | skipped (none)
+Problem1792 | written | skipped (none)
+Problem1793 | written | skipped (none)
+Problem1794 | written | skipped (none)
+Problem1795 | written | skipped (none)
+Problem1796 | written | skipped (none)
+Problem1797 | written | skipped (none)
+Problem1798 | written | skipped (none)
+Problem1799 | written | skipped (none)
+Problem1800 | written | skipped (none)
+Problem1801 | written | skipped (none)
+Problem1802 | written | skipped (none)
+Problem1803 | written | skipped (none)
+Problem1804 | written | skipped (none)
+Problem1805 | written | skipped (none)
+Problem1806 | written | skipped (none)
+Problem1807 | written | skipped (none)
+Problem1808 | written | skipped (none)
+
+Caveats: inputExample shapes for folders without algorithm.js (storyGuide-only: 1790-1793, 1796-1800, 1802, 1804-1807) were chosen from the problem signature, not checked against the family parser. Strategy approach names come from storyGuide.json strategy text. Expected outputs are not typed; testCriteria describe the check only. Validation: each file parses with node v24.

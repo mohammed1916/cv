@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem369",
+  "number": "369",
+  "approaches": [
+    { "id": "main", "name": "Single pass with a sentinel", "isMain": true }
+  ],
+  "tags": ["Carry", "All Nines", "Single Digit", "Anchor"],
+  "cases": [
+    {
+      "id": "req-all-nines",
+      "title": "Every digit is 9",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Nines",
+      "derivationTrace": "Requirement: digits are 0 to 9, so a run of 9s can make the carry leave the head of the list",
+      "inputExample": "[9,9,9]",
+      "description": "The carry has no digit that is not 9 to stop it, so the new leading 1 must come from the sentinel placed before the head.",
+      "testCriteria": "The result has one more digit than the input, starts with 1, and every original digit is 0.",
+      "patterns": ["sentinel-node", "carry-propagation"]
+    },
+    {
+      "id": "req-carry-stops-middle",
+      "title": "The carry stops in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Carry",
+      "derivationTrace": "Requirement: a non-9 digit before a run of 9s absorbs the carry",
+      "inputExample": "[1,9,8,9]",
+      "description": "The last non-9 digit is the 8. The 9 after it must become 0, while the digits before the 8 stay the same.",
+      "testCriteria": "Only the digit after the last non-9 digit is reset, and the digits before it are not changed.",
+      "patterns": ["anchor-last-non-nine", "carry-propagation"]
+    },
+    {
+      "id": "req-single-digit",
+      "title": "A single digit at the boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: the list can hold one node, which is also the head and the tail",
+      "inputExample": "[0]",
+      "description": "With one node, the anchor and the tail are the same digit, and no zeroing pass runs.",
+      "testCriteria": "The single digit increases by one and no digit is zeroed.",
+      "patterns": ["single-node-boundary"]
+    },
+    {
+      "id": "strat-anchor-tracking",
+      "title": "The anchor is the last non-9 digit, not the first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Anchor",
+      "derivationTrace": "Strategy: the scan overwrites the anchor on every non-9 digit, so the final anchor is the last one",
+      "inputExample": "[4,9,3,9,9]",
+      "description": "Two non-9 digits appear, and only the later one can stop the carry. The earlier digit 4 must not be chosen.",
+      "testCriteria": "The anchor moves to the 3 and the 4 is left unchanged; the trailing 9s become 0.",
+      "patterns": ["anchor-last-non-nine", "single-pass-scan"]
+    }
+  ]
+}

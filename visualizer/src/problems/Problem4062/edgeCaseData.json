@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4062",
+  "number": "4062",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Construct by pair transfers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Invariant",
+    "Totals",
+    "Constructive",
+    "Length Two"
+  ],
+  "cases": [
+    {
+      "id": "req-equal-arrays",
+      "title": "Equal arrays need no transfer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Invariant",
+      "derivationTrace": "Requirement: if source already matches target, no pair operation is needed",
+      "inputExample": "{\"source\":[3,-1,4],\"target\":[3,-1,4]}",
+      "description": "Arrays already match; the visual should show no transfer.",
+      "testCriteria": "Answer is the trivial construction.",
+      "patterns": [
+        "invariant-check",
+        "edge-equal"
+      ]
+    },
+    {
+      "id": "req-total-mismatch",
+      "title": "Different totals are impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Totals",
+      "derivationTrace": "Requirement: each operation keeps the pair sum, so the array total is fixed and unequal totals cannot be reached",
+      "inputExample": "{\"source\":[1,2,3],\"target\":[1,2,4]}",
+      "description": "The totals differ by one, so no sequence of pair operations can close the gap.",
+      "testCriteria": "Answer is impossible and the visual shows the total difference.",
+      "patterns": [
+        "invariant-check",
+        "total-sum"
+      ]
+    },
+    {
+      "id": "str-pair-transfer",
+      "title": "Pair transfer sets one position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Constructive",
+      "derivationTrace": "Strategy: process positions left to right, using a pair with the next position to set the current one exactly",
+      "inputExample": "{\"source\":[5,0,2],\"target\":[1,4,2]}",
+      "description": "Each step moves value between the current position and a partner, fixing one target entry at a time.",
+      "testCriteria": "Visual shows each transfer and the partner that absorbs the remainder.",
+      "patterns": [
+        "constructive-transfer",
+        "greedy-fill"
+      ]
+    },
+    {
+      "id": "req-two-element",
+      "title": "Two element arrays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Two",
+      "derivationTrace": "Requirement: with two positions, one transfer determines both values, so the only check is the total",
+      "inputExample": "{\"source\":[10,-4],\"target\":[7,-1]}",
+      "description": "Length two is the smallest case; both targets must follow from one transfer.",
+      "testCriteria": "Answer depends only on the shared total.",
+      "patterns": [
+        "constructive-transfer",
+        "edge-short"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4064",
+  "number": "4064",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Earliest start per remainder, one pass over remainders",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Remainders",
+    "One Negation",
+    "Windows"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-k-divisor",
+      "title": "Smallest divisor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Remainders",
+      "derivationTrace": "Requirement: k can be one, where every sum is divisible and the answer is the whole array",
+      "inputExample": "{\"nums\":[3,-2,8],\"k\":1}",
+      "description": "With k equal to one every window qualifies; the visual should show the full span.",
+      "testCriteria": "Answer is the full length when the one-negation rule allows it.",
+      "patterns": [
+        "prefix-remainder",
+        "edge-k-one"
+      ]
+    },
+    {
+      "id": "str-remainder-pass",
+      "title": "One pass over remainders",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One Negation",
+      "derivationTrace": "Strategy: the earliest start for each remainder is kept in both tables, so each end position reads the remainder in one pass",
+      "inputExample": "{\"nums\":[5,-5,10,-2],\"k\":5}",
+      "description": "Repeated remainders force the table to keep the earliest start, which the visual should highlight.",
+      "testCriteria": "Visual shows earliest start updates per remainder across the pass.",
+      "patterns": [
+        "prefix-remainder",
+        "earliest-start"
+      ]
+    },
+    {
+      "id": "req-negation-tie",
+      "title": "Negation at an end of the window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One Negation",
+      "derivationTrace": "Requirement: the negated element may sit at either end of the chosen window, so both boundaries must be considered",
+      "inputExample": "{\"nums\":[-4,6,-1],\"k\":6}",
+      "description": "The negated value at the start or end changes the window sum; the visual should show both placements.",
+      "testCriteria": "Answer covers windows where the negated element is first or last.",
+      "patterns": [
+        "negation-state",
+        "boundary-negation"
+      ]
+    },
+    {
+      "id": "req-small-array",
+      "title": "Length one edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Remainders",
+      "derivationTrace": "Requirement: a single value gives the only window, plus the option of negating it",
+      "inputExample": "{\"nums\":[-9],\"k\":3}",
+      "description": "Only one window exists; the negation option decides whether it qualifies.",
+      "testCriteria": "Answer reflects the single window under both settings.",
+      "patterns": [
+        "prefix-remainder",
+        "edge-single"
+      ]
+    }
+  ]
+}

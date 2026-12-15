@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2471",
+  "number": "2471",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cycle count per level",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Sorted",
+    "Cycles"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a tree can have one node",
+      "inputExample": "{\"root\":[5]}",
+      "description": "With one node every level is already sorted, so no operations are needed.",
+      "testCriteria": "The result is zero and the level view shows one trivial level.",
+      "patterns": [
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-sorted",
+      "title": "Levels already in order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted",
+      "derivationTrace": "Requirement: some trees need no operations",
+      "inputExample": "{\"root\":[1,2,3]}",
+      "description": "Each level is ascending, so every level is a fixed point of the target permutation.",
+      "testCriteria": "The solver shows no cycles longer than one.",
+      "patterns": [
+        "already-sorted"
+      ]
+    },
+    {
+      "id": "strat-cycles",
+      "title": "Reversed level splits into cycles",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycles",
+      "derivationTrace": "Strategy: the number of swaps for a level equals its length minus its cycle count",
+      "inputExample": "{\"root\":[1,3,2,7,6,5,4]}",
+      "description": "The bottom level is reversed, so its target permutation has several two-element cycles and the swap count depends on how many there are.",
+      "testCriteria": "The solver breaks the level into cycles and charges one swap less than each cycle length.",
+      "patterns": [
+        "cycle-decomposition",
+        "permutation-sort"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4065",
+  "number": "4065",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Repeat rounds over distinct values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Rounds",
+    "Counts",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-all-equal",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counts",
+      "derivationTrace": "Requirement: when every value is the same, each round removes one copy of that value",
+      "inputExample": "[5,5,5,5]",
+      "description": "A single distinct value is removed once per round; the visual should show the count dropping by one each time.",
+      "testCriteria": "Answer lists the single value once per remaining copy.",
+      "patterns": [
+        "round-simulation",
+        "single-value"
+      ]
+    },
+    {
+      "id": "str-round-order",
+      "title": "Increasing order within each round",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounds",
+      "derivationTrace": "Strategy: each round takes the distinct values in increasing order, so the result follows the round sequence",
+      "inputExample": "[3,1,3,2,1]",
+      "description": "The rounds visit the distinct values from smallest to largest each time; the visual should show each round as a row.",
+      "testCriteria": "Solver output follows the round order.",
+      "patterns": [
+        "round-simulation",
+        "sorted-distinct"
+      ]
+    },
+    {
+      "id": "req-uneven-counts",
+      "title": "Uneven counts across values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counts",
+      "derivationTrace": "Requirement: values with more copies remain after others run out, so later rounds shrink",
+      "inputExample": "[9,2,9,9,2,4]",
+      "description": "One value outlives the rest; the visual should show the shrinking distinct set.",
+      "testCriteria": "Answer keeps the trailing copies in the right rounds.",
+      "patterns": [
+        "round-simulation",
+        "count-tracking"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counts",
+      "derivationTrace": "Requirement: one element is one round, the smallest allowed input",
+      "inputExample": "[42]",
+      "description": "The only value is removed immediately.",
+      "testCriteria": "Answer is the single value.",
+      "patterns": [
+        "round-simulation",
+        "edge-single"
+      ]
+    }
+  ]
+}

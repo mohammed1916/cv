@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem482",
+  "number": "482",
+  "approaches": [
+    { "id": "main", "name": "Clean, then group from the right", "isMain": true }
+  ],
+  "tags": ["Dashes", "Short first group", "Case", "Validation"],
+  "cases": [
+    {
+      "id": "req-only-dashes",
+      "title": "A key made only of dashes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dashes",
+      "derivationTrace": "Requirement: after removing dashes, nothing may be left to group",
+      "inputExample": "---\n3",
+      "description": "Every character is a separator, so the formatted key is empty.",
+      "testCriteria": "The output is an empty string.",
+      "patterns": ["string-normalise", "empty-result"]
+    },
+    {
+      "id": "strat-short-first",
+      "title": "The leftmost group takes the remainder",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Short first group",
+      "derivationTrace": "Strategy: grouping from the right leaves any short block at the left",
+      "inputExample": "ab-cdefg\n3",
+      "description": "Seven characters in groups of three leave a single letter for the first group.",
+      "testCriteria": "The output is A-BCD-EFG.",
+      "patterns": ["group-from-right", "string-normalise"]
+    },
+    {
+      "id": "req-exact-multiple",
+      "title": "A length that divides evenly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short first group",
+      "derivationTrace": "Requirement: when the length is a multiple of k, every group is full and no short group appears",
+      "inputExample": "a-b-c-d\n2",
+      "description": "Four characters in groups of two leave no remainder.",
+      "testCriteria": "The output is AB-CD.",
+      "patterns": ["group-from-right"]
+    },
+    {
+      "id": "req-case-digits",
+      "title": "Lowercase letters and digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Case",
+      "derivationTrace": "Requirement: letters are uppercased, and digits are kept as they are",
+      "inputExample": "x9-y\n1",
+      "description": "The digit must stay a digit and be separated like any other character.",
+      "testCriteria": "The output is X-9-Y.",
+      "patterns": ["string-normalise"]
+    },
+    {
+      "id": "req-bad-char",
+      "title": "An underscore in the key",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Validation",
+      "derivationTrace": "Requirement: the key may contain only letters, digits and dashes",
+      "inputExample": "a_b\n2",
+      "description": "The underscore is outside the allowed characters.",
+      "testCriteria": "The input is rejected with the character-set message.",
+      "patterns": ["input-validation"]
+    }
+  ]
+}

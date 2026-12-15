@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2250",
+  "number": "2250",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bucket by height, sort, then count with scans",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Heights",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-edge-y0",
+      "title": "Point on the x-axis",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: y can be 0, so the lowest height bucket must be reachable",
+      "inputExample": "{\"rectangles\":[[5,1]],\"points\":[[1,0],[5,0]]}",
+      "description": "A point at height zero sits on the bottom edge, and only rectangles of height zero or more can contain it.",
+      "testCriteria": "The visual should show whether a rectangle starting at height 1 can contain a point at y = 0.",
+      "patterns": [
+        "boundary-height"
+      ]
+    },
+    {
+      "id": "req-edge-corner",
+      "title": "Point at the corner of a rectangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the containment test includes the far edges",
+      "inputExample": "{\"rectangles\":[[3,3],[2,2]],\"points\":[[3,3],[4,3]]}",
+      "description": "A point exactly on a rectangle corner tests the less-than-or-equal comparison on both axes.",
+      "testCriteria": "The solver must count the corner point for the rectangle whose far edge meets it.",
+      "patterns": [
+        "inclusive-edge"
+      ]
+    },
+    {
+      "id": "req-same-height",
+      "title": "Many rectangles with one height",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: repeated heights share one bucket",
+      "inputExample": "{\"rectangles\":[[1,4],[2,4],[3,4]],\"points\":[[2,4],[1,1]]}",
+      "description": "All rectangles land in the same bucket, which tests that the sort within a bucket is what the scan relies on.",
+      "testCriteria": "The visual should show the bucket being sorted once and then scanned from the point height upward.",
+      "patterns": [
+        "bucket-sort",
+        "sorted-suffix"
+      ]
+    },
+    {
+      "id": "strat-bucket-scan",
+      "title": "Scan heights from the point up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heights",
+      "derivationTrace": "Strategy: for each point, walk the buckets from its height upward and count lengths at least x",
+      "inputExample": "{\"rectangles\":[[4,2],[1,5],[6,1]],\"points\":[[4,1],[5,3]]}",
+      "description": "Rectangles of different heights make the point scan skip buckets below y, which is the step that is easy to get wrong.",
+      "testCriteria": "The visual must show the buckets visited for each point and stop at height 100 without visiting lower buckets.",
+      "patterns": [
+        "bucket-sort",
+        "sorted-suffix"
+      ]
+    }
+  ]
+}

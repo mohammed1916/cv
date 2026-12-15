@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1312",
+  "number": "1312",
+  "approaches": [
+    { "id": "main", "name": "Interval table over substrings", "isMain": true }
+  ],
+  "tags": ["Single letter", "Matching ends", "Mismatched ends"],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter needs nothing added",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: the string may have length 1, and then it is already a palindrome",
+      "inputExample": "{\"s\":\"q\"}",
+      "description": "The smallest input checks the base case of the table, where the answer must be zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["interval-dp", "base-case"]
+    },
+    {
+      "id": "req-already-palindrome",
+      "title": "A palindrome needs no insertions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Matching ends",
+      "derivationTrace": "Requirement: if the whole string already reads the same both ways, no insertion is needed",
+      "inputExample": "{\"s\":\"abcba\"}",
+      "description": "Every pair of matching ends peels off to a shorter matching interval, so the answer should stay zero all the way down.",
+      "testCriteria": "The answer is 0 because every matching pair closes without cost.",
+      "patterns": ["interval-dp", "matching-ends"]
+    },
+    {
+      "id": "req-mismatched-ends",
+      "title": "Two different letters at the ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mismatched ends",
+      "derivationTrace": "Requirement: when the two ends differ, one insertion must mirror one of them",
+      "inputExample": "{\"s\":\"leap\"}",
+      "description": "Four letters with no repeated pattern at the ends forces the table to take the cheaper of dropping the left or right end.",
+      "testCriteria": "The answer is 3, which is the length minus the longest palindromic subsequence of length 1.",
+      "patterns": ["interval-dp", "mismatched-ends"]
+    },
+    {
+      "id": "strat-table-fill-order",
+      "title": "Fill shorter substrings before longer ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mismatched ends",
+      "derivationTrace": "Strategy: each substring reads from smaller inner intervals, so lengths must be filled in increasing order",
+      "inputExample": "{\"s\":\"ab\"}",
+      "description": "The shortest two-letter case reads only single-letter base cases, which shows the table must already hold those values.",
+      "testCriteria": "The answer is 1, from one insertion mirroring one end, and it depends on the base cases being set first.",
+      "patterns": ["interval-dp", "fill-by-length"]
+    }
+  ]
+}

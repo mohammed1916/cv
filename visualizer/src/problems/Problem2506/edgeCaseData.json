@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2506",
+  "number": "2506",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Letter-set signature counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Anagram Sets",
+    "Single Word",
+    "No Pair"
+  ],
+  "cases": [
+    {
+      "id": "req-same-set-counts",
+      "title": "Same letters with different counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Anagram Sets",
+      "derivationTrace": "Requirement: similarity ignores repeat counts, so the signature is the set of letters",
+      "inputExample": "{\"words\":[\"ab\",\"ba\",\"aab\",\"bbab\"]}",
+      "description": "All four words share the letter set {a, b}, so every pair is similar.",
+      "testCriteria": "The count must be six pairs.",
+      "patterns": [
+        "letter-set-signature",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "strat-one-pair",
+      "title": "Only one pair shares a set",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Anagram Sets",
+      "derivationTrace": "Strategy: the signature must separate words whose letter sets differ, so only the matching pair counts",
+      "inputExample": "{\"words\":[\"go\",\"god\",\"gog\"]}",
+      "description": "The word god adds a letter, so it must not pair with the others.",
+      "testCriteria": "The count must be one.",
+      "patterns": [
+        "letter-set-signature",
+        "hash-count"
+      ]
+    },
+    {
+      "id": "req-single-word",
+      "title": "Only one word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Word",
+      "derivationTrace": "Requirement: a single word has no pair",
+      "inputExample": "{\"words\":[\"abc\"]}",
+      "description": "Pairs need two words, so the single case checks the empty count.",
+      "testCriteria": "The count must be zero.",
+      "patterns": [
+        "letter-set-signature",
+        "single-element"
+      ]
+    }
+  ]
+}

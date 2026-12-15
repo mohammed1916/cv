@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1646",
+  "number": "1646",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Build the array by rule and track maximum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "One",
+    "Quarter Index",
+    "Upper Bound"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: n equal to zero produces an array with a single entry at index zero",
+      "inputExample": "{\"n\":0}",
+      "description": "The generated array holds only its first value.",
+      "testCriteria": "The maximum is zero.",
+      "patterns": [
+        "trivial-base"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "Length one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One",
+      "derivationTrace": "Requirement: n equal to one still needs the entry at index one",
+      "inputExample": "{\"n\":1}",
+      "description": "The array has the first two entries.",
+      "testCriteria": "The maximum is one.",
+      "patterns": [
+        "trivial-base",
+        "running-max"
+      ]
+    },
+    {
+      "id": "str-quarter",
+      "title": "Quarter index rule",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Quarter Index",
+      "derivationTrace": "Strategy: values at quarter indices depend on an earlier entry, so building order matters",
+      "inputExample": "{\"n\":7}",
+      "description": "Index four and index six use the rule with half and quarter positions.",
+      "testCriteria": "The running maximum follows the built array, not a formula on n.",
+      "patterns": [
+        "build-in-order",
+        "running-max"
+      ]
+    },
+    {
+      "id": "req-upper",
+      "title": "Upper bound length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper Bound",
+      "derivationTrace": "Requirement: n can reach one hundred, so the maximum must be tracked during the build",
+      "inputExample": "{\"n\":100}",
+      "description": "The array has its full size and many entries share a value.",
+      "testCriteria": "The maximum is read from the completed array.",
+      "patterns": [
+        "build-in-order",
+        "running-max"
+      ]
+    }
+  ]
+}

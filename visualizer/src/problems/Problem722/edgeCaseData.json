@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem722",
+  "number": "722",
+  "approaches": [
+    { "id": "main", "name": "Character state machine", "isMain": true }
+  ],
+  "tags": ["Block across lines", "Line comment only", "Comment marker inside text", "Empty after comments"],
+  "cases": [
+    {
+      "id": "req-line-comment-only",
+      "title": "A line that is only a comment",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Line comment only",
+      "derivationTrace": "Requirement: a line comment ends the line, so a line made only of a comment leaves nothing to output",
+      "inputExample": "[\"int a = 1; // note\",\"// only a comment\"]",
+      "description": "The first line has code followed by a comment, and the second line is a comment alone.",
+      "testCriteria": "The first line keeps its code part with the trailing space, and the second line is dropped.",
+      "patterns": ["state-machine", "comment-strip"]
+    },
+    {
+      "id": "req-block-across-lines",
+      "title": "A block comment that spans two lines",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Block across lines",
+      "derivationTrace": "Requirement: a block comment stays open across line breaks until its closing marker, so the next line must start in comment mode",
+      "inputExample": "[\"x = 1; /* start\",\"still comment */ y = 2;\"]",
+      "description": "A block opens on the first line and closes on the second, with code after the closing marker.",
+      "testCriteria": "The first line keeps only x = 1 with its space, and the second line keeps only the code after the closing marker.",
+      "patterns": ["state-machine", "comment-strip"]
+    },
+    {
+      "id": "str-two-blocks-one-line",
+      "title": "Two block comments on one line",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Comment marker inside text",
+      "derivationTrace": "Strategy: after a block closes the scan continues on the same line, so two blocks in one line must both be removed",
+      "inputExample": "[\"a /* one */ b /* two */ c\"]",
+      "description": "The line holds two separate block comments with code between and after them.",
+      "testCriteria": "Only the code text between and after the comments remains, in the original order.",
+      "patterns": ["state-machine", "comment-strip"]
+    },
+    {
+      "id": "req-empty-after-comments",
+      "title": "Lines that become empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty after comments",
+      "derivationTrace": "Requirement: a line with nothing left after comment removal must not appear in the output",
+      "inputExample": "[\"/* only */\",\"// gone\"]",
+      "description": "Each line contains only a comment, so neither line leaves any text.",
+      "testCriteria": "The output is empty, with no blank entries.",
+      "patterns": ["state-machine", "comment-strip"]
+    }
+  ]
+}

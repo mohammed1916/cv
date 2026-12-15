@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem871",
+  "number": "871",
+  "approaches": [
+    { "id": "main", "name": "Drive on, retroactively refuel from the largest passed station", "isMain": true }
+  ],
+  "tags": ["No stops", "Unreachable", "Retroactive"],
+  "cases": [
+    {
+      "id": "req-no-stops",
+      "title": "Starting fuel covers the whole trip",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No stops",
+      "derivationTrace": "Requirement: the answer is zero when the start fuel already reaches the target",
+      "inputExample": "{\"target\":100,\"startFuel\":100,\"stations\":[[10,50]]}",
+      "description": "A station exists, but it is never needed because the car starts with enough fuel.",
+      "testCriteria": "The solver must return zero stops and must not add stations to the trip.",
+      "patterns": ["greedy-choice"]
+    },
+    {
+      "id": "req-unreachable",
+      "title": "Total fuel is never enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: when the fuel from all passed stations cannot cover a gap, the answer is impossible",
+      "inputExample": "{\"target\":100,\"startFuel\":10,\"stations\":[[10,5],[20,5]]}",
+      "description": "Even after refuelling at every station, the car runs out before the target.",
+      "testCriteria": "The solver must report that the trip is impossible.",
+      "patterns": ["max-heap-retroactive"]
+    },
+    {
+      "id": "str-retroactive",
+      "title": "Refuel from the best station already passed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Retroactive",
+      "derivationTrace": "Strategy: when fuel goes negative, take the largest station already passed, not the most recent one",
+      "inputExample": "{\"target\":100,\"startFuel\":10,\"stations\":[[10,60],[20,30],[50,40],[80,20]]}",
+      "description": "The first station is large, but the car only needs it once fuel runs out at a later point, so the choice is made retroactively.",
+      "testCriteria": "The solver must pick the largest previously passed station whenever fuel is negative, and must count each pick as one stop.",
+      "patterns": ["greedy-choice", "max-heap-retroactive"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1479",
+  "number": "1479",
+  "approaches": [
+    { "id": "main", "name": "Weekday tag then pivot totals", "isMain": true }
+  ],
+  "tags": ["Zero totals", "Zero quantity", "Dates", "Pivot"],
+  "cases": [
+    {
+      "id": "req-no-orders",
+      "title": "A category with no orders still gets a row of zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero totals",
+      "derivationTrace": "Requirement: every category appears in the result, including categories with no sales, so each weekday column is zero",
+      "inputExample": "{\"Items\":[{\"item_id\":1,\"item_name\":\"Lamp\",\"item_category\":\"Home\"}],\"Orders\":[]}",
+      "description": "One item exists in the Home category but nothing was ordered. The table must still list the category, with a zero in each of the seven weekday columns.",
+      "testCriteria": "The result has one row for Home, and all seven day totals are zero.",
+      "patterns": ["weekday-pivot", "zero-fill"]
+    },
+    {
+      "id": "req-zero-quantity",
+      "title": "An order of zero units adds nothing to the total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero quantity",
+      "derivationTrace": "Requirement: quantity may be zero, and such an order still exists but adds zero to its weekday",
+      "inputExample": "{\"Items\":[{\"item_id\":1,\"item_name\":\"Lamp\",\"item_category\":\"Home\"}],\"Orders\":[{\"order_id\":1,\"order_date\":\"2021-03-07\",\"item_id\":1,\"quantity\":0}]}",
+      "description": "The only order is for zero units on a Sunday. The row is kept, so the category appears, but Sunday's total stays zero.",
+      "testCriteria": "The Home row shows zero for every weekday, including Sunday.",
+      "patterns": ["weekday-pivot", "zero-quantity"]
+    },
+    {
+      "id": "req-leap-day",
+      "title": "A leap day is placed on its own weekday",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dates",
+      "derivationTrace": "Requirement: order dates are real calendar dates, so a leap day must be recognised and tagged with its weekday",
+      "inputExample": "{\"Items\":[{\"item_id\":2,\"item_name\":\"Rake\",\"item_category\":\"Garden\"}],\"Orders\":[{\"order_id\":1,\"order_date\":\"2024-02-29\",\"item_id\":2,\"quantity\":4}]}",
+      "description": "February twenty-ninth exists only in leap years. The order must be dated correctly and its four units counted on the weekday that date falls on.",
+      "testCriteria": "The Garden row shows four units on the weekday of 2024-02-29 and zero on the other six days.",
+      "patterns": ["weekday-pivot", "calendar-date"]
+    },
+    {
+      "id": "strat-category-pivot",
+      "title": "Orders on one weekday from two items in the same category add together",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pivot",
+      "derivationTrace": "Strategy: the pivot sums quantities by category and weekday, so two items in one category on one day must combine",
+      "inputExample": "{\"Items\":[{\"item_id\":1,\"item_name\":\"Kettle\",\"item_category\":\"Kitchen\"},{\"item_id\":2,\"item_name\":\"Toaster\",\"item_category\":\"Kitchen\"}],\"Orders\":[{\"order_id\":1,\"order_date\":\"2022-08-15\",\"item_id\":1,\"quantity\":2},{\"order_id\":2,\"order_date\":\"2022-08-15\",\"item_id\":2,\"quantity\":3},{\"order_id\":3,\"order_date\":\"2022-08-16\",\"item_id\":2,\"quantity\":1}]}",
+      "description": "Two Kitchen items are ordered on the same Monday, and one more Kitchen item is ordered the next day. The Monday cell must hold the sum of both items, not just one of them.",
+      "testCriteria": "The Kitchen row shows five on the Monday column and one on the Tuesday column, with zeros elsewhere.",
+      "patterns": ["weekday-pivot", "category-sum"]
+    }
+  ]
+}

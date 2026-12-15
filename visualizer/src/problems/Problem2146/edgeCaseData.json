@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2146",
+  "number": "2146",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BFS wave and ranking",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Blocked",
+    "Distance cap",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-blocked",
+      "title": "Walls cut off the priced items",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked",
+      "derivationTrace": "Requirement: zero cells cannot be entered",
+      "inputExample": "{\"grid\":[[1,0,2]],\"pricing\":[1,3],\"start\":[0,0],\"k\":2}",
+      "description": "The item behind the wall is unreachable, so only reachable items can be ranked.",
+      "testCriteria": "Output lists only the reachable items.",
+      "patterns": [
+        "bfs-wave",
+        "grid-walls"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Equal distance and price break by row then column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: items with equal distance and price are ordered by position",
+      "inputExample": "{\"grid\":[[2,2],[2,2]],\"pricing\":[2,2],\"start\":[0,0],\"k\":3}",
+      "description": "Several items share the same distance and price, so the position tie-break is tested.",
+      "testCriteria": "Output order follows row then column among equal items.",
+      "patterns": [
+        "bfs-wave",
+        "ranking-sort"
+      ]
+    },
+    {
+      "id": "str-k",
+      "title": "Fewer than k qualifying items returns all of them",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distance cap",
+      "derivationTrace": "Strategy: the search stops at k items after ranking, and a short list is returned as is",
+      "inputExample": "{\"grid\":[[1,3],[0,1]],\"pricing\":[2,3],\"start\":[0,1],\"k\":5}",
+      "description": "The qualifying set is smaller than k, so slicing must not pad or fail.",
+      "testCriteria": "Output has fewer than k entries and is ordered by rank.",
+      "patterns": [
+        "bfs-wave",
+        "ranking-sort"
+      ]
+    }
+  ]
+}

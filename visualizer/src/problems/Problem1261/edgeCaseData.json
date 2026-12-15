@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1261",
+  "number": "1261",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recover then set lookup",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "Set Lookup",
+    "Recovery",
+    "Missing Child",
+    "Single Node",
+    "Parent Recurrence",
+    "Lookup Miss"
+  ],
+  "cases": [
+    {
+      "id": "req-root-only-right",
+      "title": "Only a right child exists",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Child",
+      "derivationTrace": "Requirement: nulls mark absent children",
+      "inputExample": "{\"tree\":[-1,null,-1],\"targets\":[1,2]}",
+      "description": "The left child is missing, so the value of each recovered node depends only on the right branch.",
+      "testCriteria": "The recovered values include the right child and not the missing left value.",
+      "patterns": [
+        "tree-recovery",
+        "set-lookup"
+      ]
+    },
+    {
+      "id": "req-single-node",
+      "title": "A single contaminated root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: the root value is fixed at zero",
+      "inputExample": "{\"tree\":[-1],\"targets\":[0,5]}",
+      "description": "The root is recovered as zero, so only the root value is present.",
+      "testCriteria": "Target zero is found and target five is not.",
+      "patterns": [
+        "tree-recovery",
+        "set-lookup"
+      ]
+    },
+    {
+      "id": "str-recurrence",
+      "title": "Recover values level by level",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parent Recurrence",
+      "derivationTrace": "Strategy: left child is twice the parent plus one, right child is twice plus two",
+      "inputExample": "{\"tree\":[-1,-1,-1,-1,null,-1,-1],\"targets\":[3,4,7]}",
+      "description": "Each child value is derived from its parent, so a missing node in the middle of a level does not shift later values.",
+      "testCriteria": "Targets that exist in the recovered tree are reported, and absent values are not.",
+      "patterns": [
+        "tree-recovery",
+        "parent-recurrence"
+      ]
+    },
+    {
+      "id": "str-lookup-miss",
+      "title": "Targets that exist and do not",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lookup Miss",
+      "derivationTrace": "Strategy: collect all values into a set and answer each target from it",
+      "inputExample": "{\"tree\":[-1,-1,-1],\"targets\":[0,2,4]}",
+      "description": "The three-node tree recovers only the values zero, one and two, so a missing target must be reported as absent.",
+      "testCriteria": "Target four is reported as not found while zero and two are found.",
+      "patterns": [
+        "set-lookup",
+        "answer-per-target"
+      ]
+    }
+  ]
+}

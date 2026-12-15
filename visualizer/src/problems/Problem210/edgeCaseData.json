@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem210",
+  "number": "210",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Kahn's topological sort",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No edges",
+    "Cycle",
+    "Fan-in",
+    "Isolated"
+  ],
+  "cases": [
+    {
+      "id": "req-no-edges",
+      "title": "No prerequisites at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No edges",
+      "derivationTrace": "Requirement: with no constraints every course is ready at the start",
+      "inputExample": "4, []",
+      "description": "Every course has zero unfinished prerequisites, so any permutation of the courses is a valid order.",
+      "testCriteria": "The output contains every course index exactly once.",
+      "patterns": [
+        "greedy-choice",
+        "topological-sort"
+      ]
+    },
+    {
+      "id": "req-cycle",
+      "title": "A cycle blocks every course on it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cycle",
+      "derivationTrace": "Requirement: an order is impossible when prerequisites loop back",
+      "inputExample": "3, [[0,1],[1,2],[2,0]]",
+      "description": "Each course in the loop waits for another course in the loop, so none can start.",
+      "testCriteria": "The result is the empty order, not a partial list of courses.",
+      "patterns": [
+        "cycle-detection",
+        "topological-sort"
+      ]
+    },
+    {
+      "id": "main-fan-in",
+      "title": "A course waits for every prerequisite",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fan-in",
+      "derivationTrace": "Strategy: the in-degree count must reach zero, not just one",
+      "inputExample": "4, [[1,0],[2,0],[3,1],[3,2]]",
+      "description": "Course 3 needs both 1 and 2. It must enter the queue only after both are taken.",
+      "testCriteria": "The trace shows course 3 staying blocked until its count hits zero, and the order respects every edge.",
+      "patterns": [
+        "kahn-indegree",
+        "topological-sort"
+      ]
+    },
+    {
+      "id": "main-isolated",
+      "title": "Isolated courses still appear",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Isolated",
+      "derivationTrace": "Strategy: courses with no edges start in the initial queue",
+      "inputExample": "5, [[2,1]]",
+      "description": "Courses that appear in no pair are never decremented, so they must be queued at the start.",
+      "testCriteria": "The output includes the isolated courses, and course 1 comes before course 2.",
+      "patterns": [
+        "kahn-indegree",
+        "queue-initialisation"
+      ]
+    }
+  ]
+}

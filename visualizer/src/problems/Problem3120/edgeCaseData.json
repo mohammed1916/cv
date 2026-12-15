@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3120",
+  "number": "3120",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Set membership across both cases",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No special",
+    "Order",
+    "Repeats",
+    "Mixed case"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No letter appears in both cases",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No special",
+      "derivationTrace": "Requirement: a special letter needs both its lowercase and uppercase forms",
+      "inputExample": "{\"word\":\"abc\"}",
+      "description": "Only lowercase letters are present, so there is nothing to match.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "set-intersection",
+        "case-pairs"
+      ]
+    },
+    {
+      "id": "req-both",
+      "title": "A letter in both cases",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: the case order does not matter in this version",
+      "inputExample": "{\"word\":\"aBbA\"}",
+      "description": "Both forms of a and b appear, so each counts once.",
+      "testCriteria": "The count must include each special letter once.",
+      "patterns": [
+        "set-intersection",
+        "case-pairs"
+      ]
+    },
+    {
+      "id": "req-repeats",
+      "title": "Repeated characters count once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: each letter is counted as a distinct letter",
+      "inputExample": "{\"word\":\"AAbbBB\"}",
+      "description": "Repeated copies must not inflate the count.",
+      "testCriteria": "The answer must count the letter b once.",
+      "patterns": [
+        "set-intersection",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "str-sets",
+      "title": "Two sets of letters, then intersect",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed case",
+      "derivationTrace": "Strategy: collect lowercase and uppercase sets, then count the intersection",
+      "inputExample": "{\"word\":\"cCdDxX\"}",
+      "description": "The intersection is the set of letters present in both forms.",
+      "testCriteria": "The trace must show the two sets and their overlap.",
+      "patterns": [
+        "set-intersection",
+        "case-pairs"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1827",
+  "number": "1827",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy carry of the previous repaired value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already increasing",
+    "Equal run",
+    "Large prior value"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One element needs no changes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already increasing",
+      "derivationTrace": "Requirement: a length-one array is trivially strictly increasing",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "The smallest array has no adjacent pair to compare.",
+      "testCriteria": "The operation count is zero and the array is unchanged.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "main-equal-run",
+      "title": "Run of equal values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal run",
+      "derivationTrace": "Strategy: each position must exceed the repaired value before it",
+      "inputExample": "{\"nums\":[2,2,2,2]}",
+      "description": "Each repeated value must be raised by exactly one more than its predecessor.",
+      "testCriteria": "The count equals the total required increments and extra raises are not added.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "main-large-prior",
+      "title": "Large prior value forces later raises",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large prior value",
+      "derivationTrace": "Strategy: a large repaired value can push later values above their originals",
+      "inputExample": "{\"nums\":[9,1,3]}",
+      "description": "A big early value forces later positions to be raised even though they are already larger than their neighbours in value.",
+      "testCriteria": "The solver counts the forced increments for the later positions and does not lower earlier ones.",
+      "patterns": [
+        "greedy-choice",
+        "carry-forward"
+      ]
+    }
+  ]
+}

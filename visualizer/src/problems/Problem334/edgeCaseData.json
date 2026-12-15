@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem334",
+  "number": "334",
+  "approaches": [
+    { "id": "main", "name": "Two smallest candidates", "isMain": true }
+  ],
+  "tags": ["Too short", "Equal values", "Decreasing", "Late triple"],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Two numbers cannot form a triple",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too short",
+      "derivationTrace": "Requirement: a triple needs three indices, so a list shorter than three returns false",
+      "inputExample": "[1,2]",
+      "description": "Even an increasing pair has no third value to complete a triple.",
+      "testCriteria": "The solver returns false.",
+      "patterns": ["base-case", "greedy-two-minima"]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal values are not strictly increasing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: the triple must be strictly increasing, so equal values never qualify",
+      "inputExample": "[2,2,2]",
+      "description": "Three equal values fill the list, yet none is larger than the one before it.",
+      "testCriteria": "The solver returns false, and the trace never sets second to an equal value.",
+      "patterns": ["strict-comparison", "greedy-two-minima"]
+    },
+    {
+      "id": "req-decreasing",
+      "title": "A strictly decreasing list has no triple",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Decreasing",
+      "derivationTrace": "Requirement: every later value is smaller, so no value can exceed the second candidate",
+      "inputExample": "[5,4,3,2,1]",
+      "description": "The first candidate keeps shrinking, so the second candidate never gets a larger value after it.",
+      "testCriteria": "The solver returns false.",
+      "patterns": ["greedy-two-minima", "monotone-input"]
+    },
+    {
+      "id": "strat-late-triple",
+      "title": "The triple completes only at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late triple",
+      "derivationTrace": "Strategy: the scan keeps first and second, so a triple found late must be caught by the last comparison",
+      "inputExample": "[6,1,7,2,0,3]",
+      "description": "The smallest candidates change several times before the completing value appears at the end.",
+      "testCriteria": "The solver returns true once it reaches the completing value, and the trace shows first and second updating before it.",
+      "patterns": ["greedy-two-minima", "running-minimum"]
+    }
+  ]
+}

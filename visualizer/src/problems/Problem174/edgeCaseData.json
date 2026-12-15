@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem174",
+  "number": "174",
+  "approaches": [
+    { "id": "main", "name": "Reverse DP from the exit", "isMain": true }
+  ],
+  "tags": ["Single Room", "Positive Path", "Forced Minimum", "Grid Shape"],
+  "cases": [
+    {
+      "id": "req-single-room",
+      "title": "One room must still leave the knight alive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Room",
+      "derivationTrace": "Requirement: health must be at least 1 at every step, so a single damaging room still needs 1 + damage",
+      "inputExample": "[[-5]]",
+      "description": "The only room costs five health. The starting health must cover that cost and still leave one point.",
+      "testCriteria": "The answer must be the minimum health that survives the single room, never below 1.",
+      "patterns": ["reverse-dp", "health-floor"]
+    },
+    {
+      "id": "req-healing-path",
+      "title": "Healing rooms need only the minimum health",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Positive Path",
+      "derivationTrace": "Requirement: rooms that heal can never push health below 1, so the path requirement is only the floor",
+      "inputExample": "[[2,3],[1,4]]",
+      "description": "Every room on the path heals, so the knight only needs the minimum health of 1 at the start.",
+      "testCriteria": "The answer must be 1, with each cell's requirement clamped at the floor.",
+      "patterns": ["reverse-dp", "health-floor"]
+    },
+    {
+      "id": "strat-main-clamp",
+      "title": "A large heal can lower the need below one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forced Minimum",
+      "derivationTrace": "Strategy: the reverse table takes max(need, 1), so a need below 1 must be raised back to 1",
+      "inputExample": "[[100,-3],[-2,5]]",
+      "description": "Several cells heal strongly, so the computed need goes negative and the clamp has to hold it at 1.",
+      "testCriteria": "The trace must show at least one clamp step where the raw need is below 1 and the stored value becomes 1.",
+      "patterns": ["reverse-dp", "health-floor"]
+    },
+    {
+      "id": "req-single-row",
+      "title": "A single row forces one path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Grid Shape",
+      "derivationTrace": "Requirement: m and n can be 1, so the knight has only the right moves and the DP still needs the exit sentinel",
+      "inputExample": "[[-3,1,-4]]",
+      "description": "There is no downward move, so the requirement must be carried right to left along the only row.",
+      "testCriteria": "The answer must follow the single row from the exit back to the start.",
+      "patterns": ["reverse-dp", "sentinel-edges"]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1703",
+  "number": "1703",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Median-shifted window cost",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single window",
+    "Median one",
+    "Adjacent ones",
+    "Gaps"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "k equals one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single window",
+      "derivationTrace": "Requirement: k equals one",
+      "inputExample": "{\"nums\":[1,0,1,0,1],\"k\":1}",
+      "description": "A window of one needs no shifting, so the cost must be zero.",
+      "testCriteria": "The answer must be zero and the trace must show no swap.",
+      "patterns": [
+        "median-cost"
+      ]
+    },
+    {
+      "id": "strategy-median-pivot",
+      "title": "Cost measured from the middle one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Median one",
+      "derivationTrace": "Strategy: cost measured from the middle one",
+      "inputExample": "{\"nums\":[1,0,0,1,0,1,1],\"k\":3}",
+      "description": "The cost is taken around the median one, so the test checks that the middle one is the anchor.",
+      "testCriteria": "The trace must show the median one as the fixed point of the window.",
+      "patterns": [
+        "median-cost",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-adjacent-ones",
+      "title": "Ones already grouped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent ones",
+      "derivationTrace": "Requirement: ones already grouped",
+      "inputExample": "{\"nums\":[0,1,1,1,0],\"k\":3}",
+      "description": "When the ones are already together, the window needs no moves.",
+      "testCriteria": "The visual must show zero distance for every one.",
+      "patterns": [
+        "already-grouped"
+      ]
+    },
+    {
+      "id": "strategy-wide-gaps",
+      "title": "Ones spread far apart",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gaps",
+      "derivationTrace": "Strategy: ones spread far apart",
+      "inputExample": "{\"nums\":[1,0,0,0,1,0,0,0,1],\"k\":3}",
+      "description": "Wide gaps increase the sum of distances, which tests that the cost uses absolute distances to the median.",
+      "testCriteria": "The answer must match the sum of distances shown in the trace.",
+      "patterns": [
+        "median-cost"
+      ]
+    },
+    {
+      "id": "req-two-adjacent",
+      "title": "Two ones with a window of two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent ones",
+      "derivationTrace": "Requirement: two ones with a window of two",
+      "inputExample": "{\"nums\":[1,1,0,1],\"k\":2}",
+      "description": "A two-one window with one gap tests the smallest nontrivial cost.",
+      "testCriteria": "The visual must show the cost of closing one gap.",
+      "patterns": [
+        "median-cost"
+      ]
+    }
+  ]
+}

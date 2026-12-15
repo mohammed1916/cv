@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem861",
+  "number": "861",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fix leading column then flip columns",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leading column",
+    "Column flip",
+    "Ties",
+    "Single row"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: the single row must have a leading one",
+      "inputExample": "{\"grid\":[[0,1,0]]}",
+      "description": "With one row, the leading bit decides the most significant value.",
+      "testCriteria": "The row is flipped so its first bit is one; later columns only decide if they improve the sum.",
+      "patterns": [
+        "single-row",
+        "leading-bit"
+      ]
+    },
+    {
+      "id": "strat-leader-first",
+      "title": "Fix row leaders first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading column",
+      "derivationTrace": "A leading one outweighs every lower bit combined",
+      "inputExample": "{\"grid\":[[0,0,1],[1,1,0],[0,1,1]]}",
+      "description": "Rows with a zero first bit must be flipped before columns are examined.",
+      "testCriteria": "After the leader step the first column reads all ones.",
+      "patterns": [
+        "leader-first",
+        "greedy-bits"
+      ]
+    },
+    {
+      "id": "strat-column-balance",
+      "title": "Flip only helpful columns",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Column flip",
+      "derivationTrace": "Each column is flipped only when ones are fewer than half the rows",
+      "inputExample": "{\"grid\":[[1,0,1,0],[1,1,0,0],[1,0,0,1]]}",
+      "description": "After leaders are fixed, lower columns can be improved independently.",
+      "testCriteria": "No column is flipped unless it raises the total; the score is not reduced by any flip.",
+      "patterns": [
+        "column-independent",
+        "greedy-bits"
+      ]
+    },
+    {
+      "id": "req-all-ones",
+      "title": "Already maximal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: a grid that is already optimal must not be changed",
+      "inputExample": "{\"grid\":[[1,1],[1,1]]}",
+      "description": "Every bit is already one.",
+      "testCriteria": "No flip changes the score and the result equals the all-ones value.",
+      "patterns": [
+        "already-optimal"
+      ]
+    }
+  ]
+}

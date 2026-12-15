@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem57",
+  "number": "57",
+  "approaches": [
+    { "id": "main", "name": "Single pass with three zones", "isMain": true }
+  ],
+  "tags": ["Empty List", "Append Only", "Bridge Two", "Before All", "Swallow All"],
+  "cases": [
+    {
+      "id": "req-empty-list",
+      "title": "The new interval is the only interval",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty List",
+      "derivationTrace": "Requirement: the existing list can be empty, and insertion must still return the new interval",
+      "inputExample": "{\"intervals\": [], \"newInterval\": [5, 7]}",
+      "description": "No existing interval exists to compare against, so the new interval is returned unchanged.",
+      "testCriteria": "The output is [[5, 7]].",
+      "patterns": ["three-zone-scan", "interval-merge"]
+    },
+    {
+      "id": "req-append-only",
+      "title": "The new interval goes after every existing one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Append Only",
+      "derivationTrace": "Requirement: the new interval can start after all existing intervals end, with no overlap",
+      "inputExample": "{\"intervals\": [[1, 2], [3, 4]], \"newInterval\": [6, 8]}",
+      "description": "Both existing intervals end before the new one starts, so they are copied unchanged and the new interval is appended last.",
+      "testCriteria": "The output is [[1, 2], [3, 4], [6, 8]].",
+      "patterns": ["three-zone-scan"]
+    },
+    {
+      "id": "strat-bridge-two",
+      "title": "The new interval bridges two zones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bridge Two",
+      "derivationTrace": "The three-zone scan keeps the intervals before, merges the overlapping ones, then appends the rest",
+      "inputExample": "{\"intervals\": [[1, 3], [5, 6], [9, 10]], \"newInterval\": [4, 7]}",
+      "description": "The first interval ends before the new one starts, the middle one overlaps it, and the last one starts after the merged end.",
+      "testCriteria": "The output is [[1, 3], [4, 7], [9, 10]], and the trace shows the three zones in order.",
+      "patterns": ["three-zone-scan", "interval-merge"]
+    },
+    {
+      "id": "strat-before-all",
+      "title": "The new interval comes before every existing one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Before All",
+      "derivationTrace": "If the new interval ends before the first existing start, it is placed first and nothing is merged",
+      "inputExample": "{\"intervals\": [[2, 3]], \"newInterval\": [0, 1]}",
+      "description": "The new interval touches nothing, so it is placed at the front and the existing interval follows unchanged.",
+      "testCriteria": "The output is [[0, 1], [2, 3]].",
+      "patterns": ["three-zone-scan"]
+    },
+    {
+      "id": "strat-swallow-all",
+      "title": "One interval absorbs every existing one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Swallow All",
+      "derivationTrace": "A wide new interval can overlap every existing interval, so the merged block must grow through all of them",
+      "inputExample": "{\"intervals\": [[2, 3], [4, 5], [6, 7]], \"newInterval\": [0, 10]}",
+      "description": "Each existing interval lies inside the new one, so the merge must absorb all three into a single output interval.",
+      "testCriteria": "The output is [[0, 10]].",
+      "patterns": ["three-zone-scan", "running-end-max", "interval-merge"]
+    }
+  ]
+}

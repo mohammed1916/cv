@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2212",
+  "number": "2212",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Knapsack over winnable sections",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Section",
+    "Cost",
+    "Budget"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-section",
+      "title": "Alice spends everything on section zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Section",
+      "derivationTrace": "Requirement: section zero is worth no points, so leftover arrows can go there at no cost",
+      "inputExample": "{\"numArrows\":3,\"aliceArrows\":[3,0,0,0,0,0,0,0,0,0,0,0]}",
+      "description": "Bob has nothing to fear in the high sections, and unused arrows must still be placed somewhere.",
+      "testCriteria": "The visual shows the unused arrows parked in section zero and a points total that never counts it.",
+      "patterns": [
+        "zero-point-sink",
+        "leftover-placement"
+      ]
+    },
+    {
+      "id": "req-budget",
+      "title": "A limited budget picks the best sections",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: Bob has an exact arrow budget, so choices must fit within it",
+      "inputExample": "{\"numArrows\":5,\"aliceArrows\":[0,1,0,0,0,0,0,0,0,0,0,4]}",
+      "description": "Winning a high section may cost more arrows than the budget allows, forcing a different choice.",
+      "testCriteria": "The visual shows the chosen sections stay within five arrows.",
+      "patterns": [
+        "knapsack-01",
+        "budget-limit"
+      ]
+    },
+    {
+      "id": "strat-equal-cost",
+      "title": "Equal defence favours higher scores",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cost",
+      "derivationTrace": "Strategy: winning a section costs one more arrow than Alice placed there, so equal costs compare by points",
+      "inputExample": "{\"numArrows\":4,\"aliceArrows\":[0,0,0,0,0,0,0,0,0,0,2,2]}",
+      "description": "Two sections cost the same arrows and the higher scoring one should be preferred within the budget.",
+      "testCriteria": "The visual compares the two costs and selects the higher score section.",
+      "patterns": [
+        "knapsack-01",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-unguarded",
+      "title": "One arrow wins the highest unguarded section",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cost",
+      "derivationTrace": "Strategy: a section Alice left empty needs only one arrow to win",
+      "inputExample": "{\"numArrows\":1,\"aliceArrows\":[0,0,0,0,0,0,0,0,0,0,0,1]}",
+      "description": "With a single arrow, Bob should take the highest unguarded section rather than a low one.",
+      "testCriteria": "The visual shows the single arrow winning the highest section Alice did not guard.",
+      "patterns": [
+        "knapsack-01",
+        "cost-per-item"
+      ]
+    }
+  ]
+}

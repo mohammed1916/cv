@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem93",
+  "number": "93",
+  "approaches": [
+    { "id": "segment-backtrack", "name": "Backtracking over segment lengths", "isMain": true }
+  ],
+  "tags": ["Length", "Leading zero", "Octet limit"],
+  "cases": [
+    {
+      "id": "req-exact-four",
+      "title": "Four digits give one-digit octets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: an address has four octets, so the shortest valid input has exactly four digits",
+      "inputExample": "1234",
+      "description": "Each octet must take exactly one digit, so the search has a single path to check.",
+      "testCriteria": "The only address produced uses one digit per octet, and no octet is left empty.",
+      "patterns": ["minimum-length", "backtracking-segments"]
+    },
+    {
+      "id": "req-zero-octets",
+      "title": "Only a lone zero may start with zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading zero",
+      "derivationTrace": "Requirement: an octet is 0 to 255 with no leading zero, so 0 is valid alone but 00 and 01 are not",
+      "inputExample": "0000",
+      "description": "All four digits are zeros, so the solver must accept each single zero and reject any longer zero-led segment.",
+      "testCriteria": "Each octet is the single character 0, and no octet with a leading zero appears.",
+      "patterns": ["leading-zero", "backtracking-segments"]
+    },
+    {
+      "id": "req-octet-limit",
+      "title": "256 is one too large",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Octet limit",
+      "derivationTrace": "Requirement: each octet is at most 255, so a three-digit segment starting with 2 can still be too large",
+      "inputExample": "256256",
+      "description": "The first three digits form 256, which must be rejected, so the search has to use shorter segments there.",
+      "testCriteria": "No returned octet is greater than 255 or longer than three digits.",
+      "patterns": ["octet-limit", "backtracking-segments"]
+    },
+    {
+      "id": "strat-try-all-lengths",
+      "title": "Try every segment length at each step",
+      "origin": "strategy",
+      "approach": "segment-backtrack",
+      "tag": "Octet limit",
+      "derivationTrace": "Strategy: at each index try lengths one to three, reject invalid segments, and undo each choice before the next length",
+      "inputExample": "9999",
+      "description": "Longer segments such as 99 are valid, so a search that stops at the first segment would miss addresses.",
+      "testCriteria": "The solver tries lengths one to three from each start index and returns only addresses that use every digit.",
+      "patterns": ["backtracking-segments", "undo-choice"]
+    }
+  ]
+}

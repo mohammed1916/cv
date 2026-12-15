@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3402",
+  "number": "3402",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Column-wise running target",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Row",
+    "Already Increasing",
+    "Equal Run",
+    "Zero Cost"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "Single row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: with one row there is nothing above any cell, so no increments are needed",
+      "inputExample": "[[4, 1, 9]]",
+      "description": "Each column has a single cell and the strict-increase rule never applies.",
+      "testCriteria": "The total stays at zero.",
+      "patterns": [
+        "column-scan",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-already",
+      "title": "Already strictly increasing columns",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Increasing",
+      "derivationTrace": "Requirement: columns that already increase cost nothing",
+      "inputExample": "[[1, 5], [2, 6], [3, 7]]",
+      "description": "No cell is below the target, so the increments are zero.",
+      "testCriteria": "Every target equals its cell value and the total is zero.",
+      "patterns": [
+        "column-scan",
+        "already-satisfied"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal neighbours force a step up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Run",
+      "derivationTrace": "Strategy: two equal values in a column must be pushed apart, so the target is one above the previous cell",
+      "inputExample": "[[3, 3], [3, 3], [3, 3]]",
+      "description": "Repeated values force a chain of increments down each column.",
+      "testCriteria": "The trace shows each cell raised to one above the cell above it.",
+      "patterns": [
+        "column-scan",
+        "running-target"
+      ]
+    },
+    {
+      "id": "strat-zero",
+      "title": "Large values need no change",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Cost",
+      "derivationTrace": "Strategy: a cell already above the previous target keeps its value and adds zero cost",
+      "inputExample": "[[1], [9], [2]]",
+      "description": "A jump upward costs nothing, and the running target should move to that cell.",
+      "testCriteria": "The trace shows zero added cost at the jump.",
+      "patterns": [
+        "column-scan",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

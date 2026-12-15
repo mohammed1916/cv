@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1716",
+  "number": "1716",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Day by day with week counter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Week boundary",
+    "Monday reset",
+    "Partial week",
+    "Exact weeks"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Exactly two full weeks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact weeks",
+      "derivationTrace": "Requirement: a whole number of weeks ends on a Sunday with no partial week",
+      "inputExample": "14",
+      "description": "Fourteen days is two complete weeks, so the total closes on the last day of the second week.",
+      "testCriteria": "The total must include both complete weeks in full, with no partial-week deposit added.",
+      "patterns": [
+        "arithmetic-series",
+        "week-blocks"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "First Monday after a full week",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Monday reset",
+      "derivationTrace": "Strategy: the Monday amount resets to the week number, so day eight must deposit less than day seven",
+      "inputExample": "8",
+      "description": "The eighth day starts a new week and its deposit drops back, the case most likely to be mishandled.",
+      "testCriteria": "The total must show the reset, not a continued increment.",
+      "patterns": [
+        "week-blocks",
+        "reset-counter"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Stop in the middle of a week",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Partial week",
+      "derivationTrace": "Requirement: n need not be a multiple of seven, so the last week may be partial",
+      "inputExample": "13",
+      "description": "Thirteen days end partway through the second week.",
+      "testCriteria": "The total must add only the first six days of the second week.",
+      "patterns": [
+        "week-blocks",
+        "partial-block"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Last day of the first week",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Week boundary",
+      "derivationTrace": "Requirement: the seventh day is the boundary where the week index is still zero",
+      "inputExample": "7",
+      "description": "The final day of the first week, before any reset.",
+      "testCriteria": "The total must be exactly the first seven deposits, with no reset applied.",
+      "patterns": [
+        "week-blocks",
+        "boundary-check"
+      ]
+    }
+  ]
+}

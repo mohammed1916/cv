@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem782",
+  "number": "782",
+  "approaches": [
+    { "id": "main", "name": "Row and column bitmask analysis", "isMain": true }
+  ],
+  "tags": ["Already Valid", "Unbalanced", "Odd Size", "Alternating Fail"],
+  "cases": [
+    {
+      "id": "req-valid",
+      "title": "A board that is already a chessboard",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Valid",
+      "derivationTrace": "Requirement: a board already alternating in both directions needs zero swaps",
+      "inputExample": "[[0,1],[1,0]]",
+      "description": "The rows and columns already alternate and are balanced, so no swap is needed.",
+      "testCriteria": "The solver must return 0.",
+      "patterns": ["bitmask-rows", "complement-rows"]
+    },
+    {
+      "id": "req-unbalanced",
+      "title": "A board where every row is the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unbalanced",
+      "derivationTrace": "Requirement: a chessboard has exactly two distinct rows, so one repeated row cannot be fixed by swaps",
+      "inputExample": "[[0,0],[0,0]]",
+      "description": "Every row is identical, so the rows cannot be complements of each other and the board is impossible.",
+      "testCriteria": "The solver must return -1.",
+      "patterns": ["bitmask-rows", "impossible-check"]
+    },
+    {
+      "id": "strat-odd",
+      "title": "An odd size needs the majority pattern",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Size",
+      "derivationTrace": "Strategy: for odd n the two rows differ in their counts of ones, so the target pattern is forced by the majority",
+      "inputExample": "[[0,1,0],[1,0,1],[0,1,0]]",
+      "description": "The rows alternate, but the first row needs a swap to match the required parity for an odd board.",
+      "testCriteria": "The solver must choose the target with the majority count and return the swap total for that choice.",
+      "patterns": ["bitmask-rows", "parity-choice"]
+    },
+    {
+      "id": "strat-alt",
+      "title": "Balanced rows that do not alternate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating Fail",
+      "derivationTrace": "Strategy: each row must itself alternate, so a balanced complementary pair is still not enough",
+      "inputExample": "[[1,1,0,0],[1,1,0,0],[0,0,1,1],[0,0,1,1]]",
+      "description": "The rows are complements and balanced, but 1100 is not an alternating pattern, so the board can never be a chessboard.",
+      "testCriteria": "The solver must return -1 after the alternating check fails.",
+      "patterns": ["bitmask-rows", "alternating-check"]
+    }
+  ]
+}

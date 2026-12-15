@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3511",
+  "number": "3511",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort bad windows by right end and replace greedily",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Overlap",
+    "Right end",
+    "Positive"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Arrays shorter than a window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: only windows of length at least three count",
+      "inputExample": "[-3,-3]",
+      "description": "No window qualifies, so the answer must be zero even though every value is non-positive.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "window-length-floor"
+      ]
+    },
+    {
+      "id": "req-positive",
+      "title": "Already positive needs no replacement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Positive",
+      "derivationTrace": "Requirement: a window with positive sum is fine, so no replacement is needed",
+      "inputExample": "[1,2,3,4]",
+      "description": "Every window sums above zero, so the scan should find nothing to fix.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "window-sum-check"
+      ]
+    },
+    {
+      "id": "str-right-end",
+      "title": "Replacing the right end covers the most windows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Right end",
+      "derivationTrace": "Strategy: sorting by right end and replacing the right end hits the latest windows first",
+      "inputExample": "[-9,-9,-9,9,9,9]",
+      "description": "Several bad windows end at different positions, so the choice of which end to replace matters.",
+      "testCriteria": "The answer must match the greedy count of replacements.",
+      "patterns": [
+        "sort-by-right-end",
+        "greedy-interval-hit"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "One replacement hits overlapping windows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: windows overlap, so a single replaced position can satisfy several",
+      "inputExample": "[-2,1,-2,3,-2,-1]",
+      "description": "Bad windows share positions, so a replacement that is already inside a hit window must not be counted again.",
+      "testCriteria": "The answer must not count one replacement twice.",
+      "patterns": [
+        "greedy-interval-hit"
+      ]
+    }
+  ]
+}

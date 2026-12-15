@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1697",
+  "number": "1697",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Offline union-find by edge limit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Limit equal to edge",
+    "Query order",
+    "Disconnected nodes",
+    "Parallel edges",
+    "Same node"
+  ],
+  "cases": [
+    {
+      "id": "req-limit-equal",
+      "title": "Limit equal to an edge length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit equal to edge",
+      "derivationTrace": "Requirement: limit equal to an edge length",
+      "inputExample": "{\"n\":3,\"edgeList\":[[0,1,4]],\"queries\":[[0,1,4]]}",
+      "description": "The rule uses strictly shorter edges, so an edge equal to the limit must not connect the nodes.",
+      "testCriteria": "The answer must be false and the visual must show the edge excluded.",
+      "patterns": [
+        "strict-threshold"
+      ]
+    },
+    {
+      "id": "strategy-sorted-queries",
+      "title": "Queries arrive out of limit order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Query order",
+      "derivationTrace": "Strategy: queries arrive out of limit order",
+      "inputExample": "{\"n\":4,\"edgeList\":[[0,1,2],[1,2,5],[2,3,1]],\"queries\":[[0,3,6],[0,2,3],[1,3,4]]}",
+      "description": "Queries must be sorted by limit so edges join in the right order, which tests the offline step.",
+      "testCriteria": "The trace must show queries processed in limit order, and answers placed back in input order.",
+      "patterns": [
+        "offline-union-find",
+        "sorting"
+      ]
+    },
+    {
+      "id": "req-disconnected",
+      "title": "Nodes never joined",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disconnected nodes",
+      "derivationTrace": "Requirement: nodes never joined",
+      "inputExample": "{\"n\":4,\"edgeList\":[[0,1,3]],\"queries\":[[2,3,10]]}",
+      "description": "Two nodes with no edge path must stay separate regardless of the limit.",
+      "testCriteria": "The answer must show the two nodes in different components.",
+      "patterns": [
+        "offline-union-find"
+      ]
+    },
+    {
+      "id": "strategy-parallel-edges",
+      "title": "Parallel edges with different lengths",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parallel edges",
+      "derivationTrace": "Strategy: parallel edges with different lengths",
+      "inputExample": "{\"n\":3,\"edgeList\":[[0,1,9],[1,0,2],[0,1,4]],\"queries\":[[0,1,3],[0,1,5]]}",
+      "description": "Only the shortest usable edge matters, so the solver must join the short edge before answering the query.",
+      "testCriteria": "The trace must show a limit that admits one parallel edge and not the others.",
+      "patterns": [
+        "offline-union-find"
+      ]
+    },
+    {
+      "id": "req-same-node",
+      "title": "Query from a node to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same node",
+      "derivationTrace": "Requirement: query from a node to itself",
+      "inputExample": "{\"n\":2,\"edgeList\":[[0,1,1]],\"queries\":[[1,1,2]]}",
+      "description": "A node is always connected to itself, even if it has no usable edge.",
+      "testCriteria": "The answer must be true and the visual must show a single component.",
+      "patterns": [
+        "offline-union-find"
+      ]
+    }
+  ]
+}

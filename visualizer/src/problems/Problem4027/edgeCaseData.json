@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4027",
+  "number": "4027",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subset DP over last stop",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Arrivals",
+    "Subsets",
+    "Start floor"
+  ],
+  "cases": [
+    {
+      "id": "req-late-arrival",
+      "title": "On the floor but not yet arrived",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Arrivals",
+      "derivationTrace": "Requirement: a request counts only once the elevator is on its floor at or after arrival",
+      "inputExample": "{\"start\":5,\"requests\":[[10,5]]}",
+      "description": "The elevator starts on the requested floor, but the request arrives later.",
+      "testCriteria": "The solver must make the elevator wait until arrival before serving.",
+      "patterns": [
+        "arrival-wait",
+        "subset-dp"
+      ]
+    },
+    {
+      "id": "str-subset-order",
+      "title": "Choose an order over subsets",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subsets",
+      "derivationTrace": "Strategy: track the earliest time for each served subset and last stop",
+      "inputExample": "{\"start\":1,\"requests\":[[0,10],[3,2],[8,4]]}",
+      "description": "Three requests with different arrival times, so the best order depends on the subset.",
+      "testCriteria": "The trace must show subset states with their earliest times and last stop.",
+      "patterns": [
+        "subset-dp",
+        "earliest-time"
+      ]
+    },
+    {
+      "id": "req-same-floor",
+      "title": "Several requests on one floor at different times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Arrivals",
+      "derivationTrace": "Requirement: each request has its own arrival time",
+      "inputExample": "{\"start\":7,\"requests\":[[0,9],[12,9],[2,9]]}",
+      "description": "One floor with three arrival times, so the elevator may wait at that floor.",
+      "testCriteria": "The solver must serve the requests in arrival order at the same floor.",
+      "patterns": [
+        "arrival-wait",
+        "subset-dp"
+      ]
+    },
+    {
+      "id": "req-max-size",
+      "title": "Six requests, the largest subset",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Subsets",
+      "derivationTrace": "Requirement: at most six requests are allowed",
+      "inputExample": "{\"start\":10,\"requests\":[[0,1],[5,20],[30,10],[2,15],[9,3],[11,18]]}",
+      "description": "The largest allowed request set, spread across the building.",
+      "testCriteria": "All six requests must be served in the trace, with no subset left out.",
+      "patterns": [
+        "subset-dp",
+        "boundary-value"
+      ]
+    }
+  ]
+}

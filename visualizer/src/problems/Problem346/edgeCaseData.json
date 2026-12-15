@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem346",
+  "number": "346",
+  "approaches": [
+    { "id": "main", "name": "Fixed window running sum", "isMain": true }
+  ],
+  "tags": ["Window of one", "Not full", "Negative values", "Eviction"],
+  "cases": [
+    {
+      "id": "req-size-one",
+      "title": "A window of one returns each value unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window of one",
+      "derivationTrace": "Requirement: the window holds only the latest value, so each average equals that value",
+      "inputExample": "{\"size\":1,\"stream\":[4,8]}",
+      "description": "Each new value evicts the previous one immediately.",
+      "testCriteria": "The solver returns 4 and then 8.",
+      "patterns": ["fixed-window-sum", "base-case"]
+    },
+    {
+      "id": "req-not-full",
+      "title": "The average divides by the values seen so far",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Not full",
+      "derivationTrace": "Requirement: before the window fills, the divisor is the count of values actually stored",
+      "inputExample": "{\"size\":3,\"stream\":[2]}",
+      "description": "Only one value has arrived, so dividing by the full size would understate the average.",
+      "testCriteria": "The solver returns 2, not 2 divided by 3.",
+      "patterns": ["fixed-window-sum", "divisor-by-count"]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values can bring the average below zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative values",
+      "derivationTrace": "Requirement: the stream may contain negative finite numbers, so the sum can fall",
+      "inputExample": "{\"size\":2,\"stream\":[-5,5,-1]}",
+      "description": "The running sum moves up and down, and the average must follow it.",
+      "testCriteria": "The solver returns -5, then 0, then 2 (the average of 5 and -1).",
+      "patterns": ["fixed-window-sum", "signed-values"]
+    },
+    {
+      "id": "strat-eviction",
+      "title": "The oldest value leaves when the window overflows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Eviction",
+      "derivationTrace": "Strategy: the running sum subtracts the evicted value, so the window always holds only the last size values",
+      "inputExample": "{\"size\":2,\"stream\":[6,2,8,4,1]}",
+      "description": "Each new value pushes out the oldest one, so the average must use only the latest two.",
+      "testCriteria": "The solver returns 6, 4, 5, 6, 2.5, and the trace shows an eviction on every step after the second.",
+      "patterns": ["fixed-window-sum", "eviction"]
+    }
+  ]
+}

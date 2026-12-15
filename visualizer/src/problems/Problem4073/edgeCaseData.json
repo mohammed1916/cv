@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4073",
+  "number": "4073",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fast doubling over the bits of n",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small n",
+    "Powers of two",
+    "All ones"
+  ],
+  "cases": [
+    {
+      "id": "req-n-one",
+      "title": "The smallest length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small n",
+      "derivationTrace": "Requirement: n is at least one, so the single-bit path must still return a count",
+      "inputExample": "{\"n\":1}",
+      "description": "With n equal to one there is exactly one bit, so the loop runs once from the initial pair.",
+      "testCriteria": "The solver must run one step and return the answer for length one.",
+      "patterns": [
+        "bit-loop",
+        "degenerate-input"
+      ]
+    },
+    {
+      "id": "req-all-ones",
+      "title": "Every bit set",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All ones",
+      "derivationTrace": "Requirement: a binary string of all ones exercises the add-one branch every time",
+      "inputExample": "{\"n\":7}",
+      "description": "Each binary digit is one, so every step takes the add-one branch and the index moves up at each bit.",
+      "testCriteria": "The solver must show the add-one branch at every bit and never the doubling-only branch.",
+      "patterns": [
+        "bit-loop",
+        "fibonacci-doubling"
+      ]
+    },
+    {
+      "id": "req-power-two",
+      "title": "A single leading bit then zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Powers of two",
+      "derivationTrace": "Requirement: a power of two has only one set bit, so most steps only double",
+      "inputExample": "{\"n\":8}",
+      "description": "After the leading bit, every step is a doubling with no add-one, which tests the other branch repeatedly.",
+      "testCriteria": "The solver must show the doubling-only branch for each trailing zero bit.",
+      "patterns": [
+        "bit-loop",
+        "fibonacci-doubling"
+      ]
+    },
+    {
+      "id": "str-large-n",
+      "title": "Largest allowed n uses the most steps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Small n",
+      "derivationTrace": "Strategy: the main approach runs once per bit, so the largest allowed n gives the longest loop",
+      "inputExample": "{\"n\":1000000000000000}",
+      "description": "The largest allowed n has the longest bit string, so the modular arithmetic is exercised over the most steps.",
+      "testCriteria": "The solver must keep every intermediate value reduced modulo the prime and must finish without overflow.",
+      "patterns": [
+        "bit-loop",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

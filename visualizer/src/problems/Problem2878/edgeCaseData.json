@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2878",
+  "number": "2878",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count rows and columns",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty rows",
+    "Single column",
+    "Header excluded",
+    "Missing values"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-data",
+      "title": "Header only, no data rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty rows",
+      "derivationTrace": "Requirement: the data list may be empty while the column names are present",
+      "inputExample": "{\"columns\":[\"a\",\"b\"],\"data\":[]}",
+      "description": "The table has a header but no records.",
+      "testCriteria": "The size must be zero rows and two columns.",
+      "patterns": [
+        "shape-count",
+        "empty-table"
+      ]
+    },
+    {
+      "id": "strat-single-column",
+      "title": "One column wide",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single column",
+      "derivationTrace": "Strategy: a single column still counts as a second axis of the shape",
+      "inputExample": "{\"columns\":[\"only\"],\"data\":[[1],[2],[3]]}",
+      "description": "Three rows, one column.",
+      "testCriteria": "The reported size must be three rows and one column.",
+      "patterns": [
+        "shape-count",
+        "boundary"
+      ]
+    },
+    {
+      "id": "req-header-not-row",
+      "title": "The header is not a data row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Header excluded",
+      "derivationTrace": "Requirement: the column list is not counted as data",
+      "inputExample": "{\"columns\":[\"x\",\"y\",\"z\"],\"data\":[[1,2,3]]}",
+      "description": "One data row under three headers.",
+      "testCriteria": "The row count must be one, not two.",
+      "patterns": [
+        "shape-count",
+        "header-separation"
+      ]
+    },
+    {
+      "id": "strat-missing-values",
+      "title": "Null cells still count as rows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing values",
+      "derivationTrace": "Strategy: the count depends on row count, not on cell content",
+      "inputExample": "{\"columns\":[\"p\",\"q\"],\"data\":[[null,0],[0,null]]}",
+      "description": "Missing cells do not reduce the row count.",
+      "testCriteria": "The size must be two rows and two columns.",
+      "patterns": [
+        "shape-count",
+        "missing-data"
+      ]
+    }
+  ]
+}

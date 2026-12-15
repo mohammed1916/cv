@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2440",
+  "number": "2440",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Divisors of total with subtree cuts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Vertex",
+    "Uniform Values",
+    "Path Cuts"
+  ],
+  "cases": [
+    {
+      "id": "req-single-vertex",
+      "title": "One vertex, no edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Vertex",
+      "derivationTrace": "Requirement: a tree of one vertex cannot be split, so the answer is zero deletions",
+      "inputExample": "{\"nums\":[5],\"edges\":[]}",
+      "description": "With one vertex there is no edge to delete.",
+      "testCriteria": "The answer must be zero and the trace must not attempt any split.",
+      "patterns": [
+        "divisor-enumeration",
+        "subtree-sum-cut"
+      ]
+    },
+    {
+      "id": "main-uniform",
+      "title": "All values equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uniform Values",
+      "derivationTrace": "Strategy: equal values allow the largest possible number of components",
+      "inputExample": "{\"nums\":[2,2,2],\"edges\":[[0,1],[1,2]]}",
+      "description": "Every vertex has the same value, so each split can separate the tree into single vertices.",
+      "testCriteria": "The trace must test the largest component count first and must accept it.",
+      "patterns": [
+        "divisor-enumeration",
+        "subtree-sum-cut"
+      ]
+    },
+    {
+      "id": "main-path-cuts",
+      "title": "Path with unequal values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Path Cuts",
+      "derivationTrace": "Strategy: on a path, a cut is valid only where a subtree sums to the target",
+      "inputExample": "{\"nums\":[1,2,3],\"edges\":[[0,1],[1,2]]}",
+      "description": "The total must split into equal parts, and only some counts divide it, so the search tests several candidates.",
+      "testCriteria": "The trace must show skipped counts that do not divide the total and a failed split that moves to a smaller count.",
+      "patterns": [
+        "divisor-enumeration",
+        "subtree-sum-cut"
+      ]
+    }
+  ]
+}

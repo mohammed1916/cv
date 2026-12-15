@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem292",
+  "number": "292",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Multiples of four",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Losing Positions",
+    "Modulo",
+    "Game Theory"
+  ],
+  "cases": [
+    {
+      "id": "req-small",
+      "title": "req-small",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Losing Positions",
+      "derivationTrace": "Requirement: each turn removes one to three stones, so a pile of 1 to 3 is an immediate win",
+      "inputExample": "3",
+      "description": "With three stones the first player takes all of them and wins. This is the smallest winning case and checks that the rule is one to three stones.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "immediate-win",
+        "rule-bounds"
+      ]
+    },
+    {
+      "id": "strat-four",
+      "title": "strat-four",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Losing Positions",
+      "derivationTrace": "Strategy: a multiple of four is losing for the player to move",
+      "inputExample": "4",
+      "description": "Any move from four leaves one to three stones for the opponent, who then takes everything. The answer must be false.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "modulo-pattern",
+        "losing-position"
+      ]
+    },
+    {
+      "id": "strat-large",
+      "title": "strat-large",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo",
+      "derivationTrace": "Strategy: only the remainder after dividing by four matters, even at large counts",
+      "inputExample": "2147483647",
+      "description": "The largest allowed count has remainder 3 when divided by four, so the first player should win. This checks that the solver does not need to simulate the pile.",
+      "testCriteria": "The answer is true, decided by the remainder alone.",
+      "patterns": [
+        "modulo-pattern",
+        "constant-time"
+      ]
+    }
+  ]
+}

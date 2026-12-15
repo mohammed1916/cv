@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2322",
+  "number": "2322",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subtree XOR and pairwise cut scores",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tree",
+    "Cut pair",
+    "Subtree XOR"
+  ],
+  "cases": [
+    {
+      "id": "req-path",
+      "title": "A path of three nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree",
+      "derivationTrace": "Requirement: two cuts on a path leave three parts with no branching",
+      "inputExample": "{\"nums\":[1,2,3],\"edges\":[[0,1],[1,2]]}",
+      "description": "The only pair of edges gives three parts, so the score is fixed.",
+      "testCriteria": "Returns the score of the single valid removal.",
+      "patterns": [
+        "subtree-xor-pair"
+      ]
+    },
+    {
+      "id": "req-equal-parts",
+      "title": "Parts with equal XOR",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree",
+      "derivationTrace": "Requirement: when parts tie, the score is their spread",
+      "inputExample": "{\"nums\":[5,5,5,5],\"edges\":[[0,1],[0,2],[0,3]]}",
+      "description": "Every part has the same XOR, so the spread is zero.",
+      "testCriteria": "Returns 0.",
+      "patterns": [
+        "subtree-xor-pair"
+      ]
+    },
+    {
+      "id": "strat-pair",
+      "title": "Pair of removed edges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cut pair",
+      "derivationTrace": "Strategy: for each pair of edges, one is an ancestor of the other or they are siblings",
+      "inputExample": "{\"nums\":[1,5,4,6,2],\"edges\":[[0,1],[1,2],[1,3],[3,4]]}",
+      "description": "Ancestor and sibling pairs produce different part XORs, so both cases must be scored.",
+      "testCriteria": "Returns the smallest spread among all pairs of removed edges.",
+      "patterns": [
+        "subtree-xor-pair",
+        "ancestor-sibling"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1196",
+  "number": "1196",
+  "approaches": [
+    { "id": "main", "name": "Greedy by weight", "isMain": true }
+  ],
+  "tags": ["Too Heavy", "Exact Fit", "Greedy Order"],
+  "cases": [
+    {
+      "id": "req-too-heavy",
+      "title": "No apple fits at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too Heavy",
+      "derivationTrace": "Requirement: every apple is heavier than the basket limit, so the count is zero",
+      "inputExample": "{\"weight\":[5001,7000]}",
+      "description": "The first sorted apple already overflows, so the loop must stop before taking anything.",
+      "testCriteria": "No apple is taken, and the basket total stays at zero.",
+      "patterns": ["greedy-choice", "overflow-stop"]
+    },
+    {
+      "id": "req-exact-fit",
+      "title": "A total that lands exactly on the limit still counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact Fit",
+      "derivationTrace": "Requirement: the limit is inclusive, so a running total equal to 5000 is allowed",
+      "inputExample": "{\"weight\":[3000,2000]}",
+      "description": "The two apples together weigh exactly the limit. Using a strict less-than check would drop one of them.",
+      "testCriteria": "Both apples are counted. The comparison must treat the limit as allowed.",
+      "patterns": ["greedy-choice", "inclusive-limit"]
+    },
+    {
+      "id": "req-order-matters",
+      "title": "Sorting lets light apples go first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Greedy Order",
+      "derivationTrace": "Requirement: taking apples in listed order would fill the basket with the heaviest first, so the lightest must be taken first",
+      "inputExample": "{\"weight\":[4000,900,200,100]}",
+      "description": "The first listed apple is the heaviest. Taking it first would block the three lighter apples that fit together.",
+      "testCriteria": "The answer must come from the sorted order, which takes the three lightest apples. A solver that scans in input order gets a smaller count.",
+      "patterns": ["greedy-choice", "sort-then-take"]
+    },
+    {
+      "id": "strat-stop-first-overflow",
+      "title": "The first overflow ends the pass",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Fit",
+      "derivationTrace": "Strategy: after sorting, every later apple is at least as heavy, so one overflow means the rest cannot fit",
+      "inputExample": "{\"weight\":[2500,2500,2500]}",
+      "description": "Two equal apples reach the limit exactly, and the third would overflow. The loop must stop at that point rather than look for lighter apples later.",
+      "testCriteria": "The count must stop at the last apple that fits. A solver that continues after an overflow and counts a later apple would be wrong.",
+      "patterns": ["greedy-choice", "overflow-stop"]
+    }
+  ]
+}

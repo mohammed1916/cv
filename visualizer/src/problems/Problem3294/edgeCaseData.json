@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3294",
+  "number": "3294",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk prev to the head, then read next",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Head",
+    "Tail",
+    "Single node"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "List with one node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "The node is both head and tail, so the walk back and forward stop immediately",
+      "inputExample": "{\"values\":[7],\"node\":0}",
+      "description": "With no neighbours, both pointer walks must be empty and the answer is the single value.",
+      "testCriteria": "The result is a one-element array.",
+      "patterns": [
+        "pointer-walk",
+        "head-tail"
+      ]
+    },
+    {
+      "id": "req-from-head",
+      "title": "Starting node is already the head",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Head",
+      "derivationTrace": "The backward walk should take zero steps and the forward walk should read the whole list",
+      "inputExample": "{\"values\":[4,8,15,16,23,42],\"node\":0}",
+      "description": "The first pointer loop does nothing, so this tests that the forward loop is not skipped.",
+      "testCriteria": "The result has every value in head-to-tail order.",
+      "patterns": [
+        "pointer-walk",
+        "head-tail"
+      ]
+    },
+    {
+      "id": "strat-from-tail",
+      "title": "Starting node is the tail, so the walk back covers the whole list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tail",
+      "derivationTrace": "Climbing prev from the last node is the longest possible backward walk",
+      "inputExample": "{\"values\":[-99,0,99,5,-5,12],\"node\":5}",
+      "description": "The backward walk must reach the head before reading forward, and a start at the tail exercises the maximum number of steps.",
+      "testCriteria": "The output begins with the first value and matches the list order, not the walk order.",
+      "patterns": [
+        "pointer-walk",
+        "head-tail"
+      ]
+    }
+  ]
+}

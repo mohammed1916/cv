@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3968",
+  "number": "3968",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Send every wildcard along the axis with the larger current distance",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Wildcards",
+    "Zero",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-all-blank",
+      "title": "Only wildcards",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wildcards",
+      "derivationTrace": "Requirement: the string may contain only underscores, so the origin start has no fixed moves",
+      "inputExample": "____",
+      "description": "All four moves are free and can all point the same way.",
+      "testCriteria": "The answer must equal the number of wildcards.",
+      "patterns": [
+        "wildcard-direction"
+      ]
+    },
+    {
+      "id": "req-no-blank",
+      "title": "No wildcards",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: a string with no underscore has a fixed final position",
+      "inputExample": "RRUD",
+      "description": "No choice is available, so the answer is the fixed distance.",
+      "testCriteria": "The result must be the Manhattan distance of the fixed walk.",
+      "patterns": [
+        "wildcard-direction",
+        "fixed-walk"
+      ]
+    },
+    {
+      "id": "str-axis",
+      "title": "Zero x uses positive direction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: when x is zero, the wildcards go positive along x, which adds the full count",
+      "inputExample": "U_D_",
+      "description": "The fixed moves cancel on x, so the sign choice decides the extra distance.",
+      "testCriteria": "The distance must include every wildcard step, not only the ones along y.",
+      "patterns": [
+        "wildcard-direction",
+        "sign-choice"
+      ]
+    }
+  ]
+}

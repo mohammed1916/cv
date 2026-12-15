@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3336",
+  "number": "3336",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-sided gcd state DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Too few values",
+    "Two elements",
+    "Skip option",
+    "Coprime pool"
+  ],
+  "cases": [
+    {
+      "id": "req-too-few",
+      "title": "A single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too few values",
+      "derivationTrace": "Requirement: two disjoint nonempty subsequences need at least two values",
+      "inputExample": "[5]",
+      "description": "With one number no pair of disjoint nonempty subsequences exists.",
+      "testCriteria": "The answer must be zero and the trace should not create a second subsequence.",
+      "patterns": [
+        "disjoint-subsequences"
+      ]
+    },
+    {
+      "id": "req-two-equal",
+      "title": "Two equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two elements",
+      "derivationTrace": "Requirement: two equal values can each form one side, and their gcds match",
+      "inputExample": "[4,4]",
+      "description": "The only split puts each value on its own side, and both sides have the same gcd.",
+      "testCriteria": "The trace must show the state with both gcds equal to the value.",
+      "patterns": [
+        "disjoint-subsequences",
+        "gcd-state"
+      ]
+    },
+    {
+      "id": "str-skip",
+      "title": "Elements that are skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skip option",
+      "derivationTrace": "Strategy: each number can join a side or be skipped, and skipping must be counted separately",
+      "inputExample": "[1,2,3,4]",
+      "description": "Some subsequences leave out values that would change the gcd, so the skip transition matters.",
+      "testCriteria": "The trace must show skip transitions keeping the state, and join transitions updating only one gcd.",
+      "patterns": [
+        "gcd-state",
+        "include-or-skip"
+      ]
+    },
+    {
+      "id": "str-coprime-pool",
+      "title": "Pool of coprime values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Coprime pool",
+      "derivationTrace": "Strategy: values with gcd one mean few states survive, which tests the pruning of the state map",
+      "inputExample": "[2,3,5,7]",
+      "description": "Most pairs of gcds collapse to one, so the state table stays small.",
+      "testCriteria": "The trace should show the state map sized by distinct gcd pairs, not by the number of subsets.",
+      "patterns": [
+        "gcd-state",
+        "state-compression"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2498",
+  "number": "2498",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Alternating gap maximum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Stones",
+    "Alternating Gap",
+    "Long Gap"
+  ],
+  "cases": [
+    {
+      "id": "req-two-stones",
+      "title": "Only two stones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Stones",
+      "derivationTrace": "Requirement: with two stones, the only route is the direct jump",
+      "inputExample": "{\"stones\":[0,10]}",
+      "description": "The frog must make the direct jump, so the answer is that single gap.",
+      "testCriteria": "The answer must be the gap between the two stones.",
+      "patterns": [
+        "alternating-gap",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-two-apart",
+      "title": "Gaps two apart decide the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating Gap",
+      "derivationTrace": "Strategy: the frog alternates between the outer and inner stones, so the answer uses gaps two apart",
+      "inputExample": "{\"stones\":[0,4,5,11,13,14]}",
+      "description": "Comparing neighbouring gaps would be wrong here; the gaps two apart set the maximum jump.",
+      "testCriteria": "The answer must be the largest gap between stones two positions apart.",
+      "patterns": [
+        "alternating-gap",
+        "stride-two"
+      ]
+    },
+    {
+      "id": "req-long-gap-middle",
+      "title": "A long jump that skips a stone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long Gap",
+      "derivationTrace": "Requirement: the alternating route can skip a stone, so a long jump over one stone may be the answer",
+      "inputExample": "{\"stones\":[0,1,2,9]}",
+      "description": "The biggest jump between neighbouring stones is not the answer when a route can skip one stone and land on a larger gap.",
+      "testCriteria": "The answer must reflect the alternating route, not the largest single gap.",
+      "patterns": [
+        "alternating-gap",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

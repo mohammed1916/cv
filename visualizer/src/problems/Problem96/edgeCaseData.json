@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem96",
+  "number": "96",
+  "approaches": [
+    { "id": "counting-dp", "name": "Counting DP by root choice", "isMain": true }
+  ],
+  "tags": ["Small n", "Recurrence", "Bounds"],
+  "cases": [
+    {
+      "id": "req-one-key",
+      "title": "One key uses the base case",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n is at least 1, so dp[1] must be seeded and returned without any loop",
+      "inputExample": "1",
+      "description": "The loop from 2 to n never runs, so the answer comes only from the base cases.",
+      "testCriteria": "The returned count is the base-case value for one key.",
+      "patterns": ["boundary-size", "base-case"]
+    },
+    {
+      "id": "req-two-keys",
+      "title": "Two keys need both roots",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small n",
+      "derivationTrace": "Requirement: with two keys each of the two values can be the root, so both root choices must be counted",
+      "inputExample": "2",
+      "description": "This is the first size where the recurrence adds more than one term.",
+      "testCriteria": "The count includes both root choices, and it is not just the base value.",
+      "patterns": ["counting-recurrence", "root-choice"]
+    },
+    {
+      "id": "strat-product-terms",
+      "title": "Each root multiplies its two side counts",
+      "origin": "strategy",
+      "approach": "counting-dp",
+      "tag": "Recurrence",
+      "derivationTrace": "Strategy: root j contributes dp[j-1] times dp[i-j], so each product must use the sizes it actually splits into",
+      "inputExample": "4",
+      "description": "Using the wrong index for a side swaps the left and right counts and gives a different total.",
+      "testCriteria": "Each term uses dp[j-1] for the left side and dp[i-j] for the right side, and the sum is taken over every root.",
+      "patterns": ["counting-recurrence", "interval-product"]
+    },
+    {
+      "id": "req-largest-size",
+      "title": "The largest size in the constraints",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n is at most 19, so the answer is the 19th Catalan number",
+      "inputExample": "19",
+      "description": "This is the largest allowed input, and the answer must stay exact in JavaScript numbers.",
+      "testCriteria": "The returned value is exact and matches the Catalan number for 19, without floating-point rounding.",
+      "patterns": ["boundary-size", "numeric-range"]
+    }
+  ]
+}

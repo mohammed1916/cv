@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1386",
+  "number": "1386",
+  "approaches": [
+    { "id": "row-bitmask", "name": "Row bitmask", "isMain": true }
+  ],
+  "tags": ["Empty Cinema", "Center Blocked", "Aisle Seats", "Single Block"],
+  "cases": [
+    {
+      "id": "req-empty-cinema",
+      "title": "No reservations at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Cinema",
+      "derivationTrace": "Requirement: a row with no reservations has every seat free, so it seats two families regardless of the block rules",
+      "inputExample": "{\"n\":3,\"reserved_seats\":[]}",
+      "description": "Every row is empty, so the answer is the largest possible count for this number of rows. No mask check is needed.",
+      "testCriteria": "The answer must equal the count implied by every row being empty, with no block check failing.",
+      "patterns": ["row-bitmask", "block-check"]
+    },
+    {
+      "id": "req-center-blocked",
+      "title": "A reserved seat in the middle block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Center Blocked",
+      "derivationTrace": "Requirement: a seat in seats two to five and in four to seven blocks both of those blocks, leaving only the right-hand block",
+      "inputExample": "{\"n\":1,\"reserved_seats\":[[1,4]]}",
+      "description": "Seat four sits in two of the three blocks. Only the block at seats six to nine remains usable, so the row seats one family.",
+      "testCriteria": "The count for this row must reflect that only one block survives.",
+      "patterns": ["row-bitmask", "block-check"]
+    },
+    {
+      "id": "req-aisle-seats",
+      "title": "Reservations on the outer seats do not block a family",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Aisle Seats",
+      "derivationTrace": "Requirement: seats one and ten belong to no block, so reserving them leaves both end blocks usable",
+      "inputExample": "{\"n\":1,\"reserved_seats\":[[1,1],[1,10]]}",
+      "description": "The reserved seats are outside all three blocks. The row must still seat two families, which tests that the mask ignores seats outside the blocks.",
+      "testCriteria": "The count for this row must match what an empty row would give.",
+      "patterns": ["row-bitmask", "block-check"]
+    },
+    {
+      "id": "str-single-block",
+      "title": "Only the middle block survives",
+      "origin": "strategy",
+      "approach": "row-bitmask",
+      "tag": "Single Block",
+      "derivationTrace": "Strategy: each booked row is tested against three masks, and a row that breaks both end blocks must fall through to the middle block check",
+      "inputExample": "{\"n\":1,\"reserved_seats\":[[1,3],[1,8]]}",
+      "description": "One reservation breaks the left end block and another breaks the right end block. Only the middle block is left, so the count is one family.",
+      "testCriteria": "The count for this row must reflect only the surviving middle block, not both ends.",
+      "patterns": ["row-bitmask", "block-check", "fallback-block"]
+    }
+  ]
+}

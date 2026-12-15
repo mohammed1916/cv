@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2764",
+  "number": "2764",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack of the open path",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Open path",
+    "Third child",
+    "Return to ancestor"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Single node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the first pair must be the root",
+      "inputExample": "[[1,-1]]",
+      "description": "One pair with the root marker is a complete preorder. It checks the smallest valid tree.",
+      "testCriteria": "The trace must show the root accepted and the answer accepted.",
+      "patterns": [
+        "stack-tree-check"
+      ]
+    },
+    {
+      "id": "strat-return-ancestor",
+      "title": "Return to an ancestor after a subtree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Return to ancestor",
+      "derivationTrace": "Strategy: the stack holds the open path, so popping reveals the valid parent",
+      "inputExample": "[[2,-1],[1,2],[3,1],[4,2]]",
+      "description": "After finishing one branch the next node attaches to an earlier open ancestor. The stack must pop the closed path until that ancestor is on top.",
+      "testCriteria": "The trace must show the closed nodes removed and the ancestor reused as the parent of the next node.",
+      "patterns": [
+        "stack-tree-check",
+        "preorder-path"
+      ]
+    },
+    {
+      "id": "strat-third-child",
+      "title": "Parent given a third child",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Third child",
+      "derivationTrace": "Strategy: each parent can be the parent of at most two nodes",
+      "inputExample": "[[5,-1],[6,5],[7,5],[8,5]]",
+      "description": "A binary tree node has at most two children, so the third pair with the same parent makes the sequence invalid. The example shows the child count being enforced.",
+      "testCriteria": "The trace must show the rejection at the third child with the reason tied to the child count.",
+      "patterns": [
+        "stack-tree-check",
+        "child-count"
+      ]
+    },
+    {
+      "id": "req-parent-not-open",
+      "title": "Parent not yet on the path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Open path",
+      "derivationTrace": "Requirement: a parent must appear before its children in the sequence",
+      "inputExample": "[[1,-1],[3,2],[2,1]]",
+      "description": "A node cannot name a parent that is not on the open path, because the parent has not been reached yet. The example tests the order rule.",
+      "testCriteria": "The trace must show the parent check failing for a parent that has not been seen as open.",
+      "patterns": [
+        "stack-tree-check",
+        "validity-order"
+      ]
+    }
+  ]
+}

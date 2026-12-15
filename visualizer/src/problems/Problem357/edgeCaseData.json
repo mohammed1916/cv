@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem357",
+  "number": "357",
+  "approaches": [
+    { "id": "main", "name": "Extend the place choices", "isMain": true }
+  ],
+  "tags": ["Zero", "Single digit", "Pool shrink", "Upper bound"],
+  "cases": [
+    {
+      "id": "req-zero-limit",
+      "title": "The smallest exponent counts only zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the range is 0 up to 10 to the power n, which for n equal to 0 holds only the number 0",
+      "inputExample": "0",
+      "description": "With n equal to zero there is one number in range, and it has unique digits.",
+      "testCriteria": "The count is 1.",
+      "patterns": ["place-choice-product"]
+    },
+    {
+      "id": "req-one-digit-range",
+      "title": "One-digit numbers all count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: every number below ten has one digit, so none repeats a digit",
+      "inputExample": "1",
+      "description": "The range covers the single digits from zero to nine, and each one has unique digits.",
+      "testCriteria": "The count is 10.",
+      "patterns": ["place-choice-product"]
+    },
+    {
+      "id": "strat-pool-shrinks",
+      "title": "Each extra place loses one digit from the pool",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pool shrink",
+      "derivationTrace": "Strategy: the choices for each place depend on how many digits earlier places already used",
+      "inputExample": "4",
+      "description": "The first place has nine non-zero choices, and each later place has one fewer digit left than the place before. Checking the product at length four confirms the shrinking pool.",
+      "testCriteria": "The count equals the sum over lengths one to four of the unique-digit numbers of each length, and the count for length four uses the pool shrinking by one per place.",
+      "patterns": ["place-choice-product", "digit-pool-shrink"]
+    },
+    {
+      "id": "strat-upper-bound",
+      "title": "The largest allowed exponent uses all places",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Upper bound",
+      "derivationTrace": "Strategy: at n equal to eight, the pool can run out, so the product must stop at the available digits",
+      "inputExample": "8",
+      "description": "Eight places can use up to ten distinct digits. The product stops contributing once the pool is too small for another place.",
+      "testCriteria": "The count matches the cumulative sum over lengths one to eight, with no term for a length longer than the digit pool allows.",
+      "patterns": ["place-choice-product", "digit-pool-shrink"]
+    }
+  ]
+}

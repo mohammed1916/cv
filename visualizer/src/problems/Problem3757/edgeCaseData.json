@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3757",
+  "number": "3757",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Inclusion-exclusion over submasks of the total OR",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Redundant elements",
+    "Duplicates",
+    "Submasks",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "Removing the only nonzero value drops the OR",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: with one element, removing it leaves an empty OR that is smaller than the total",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "The removal of the only element lowers the strength from five to zero, so the subset is counted.",
+      "testCriteria": "The inclusion-exclusion sum should count the empty subset as a lower strength.",
+      "patterns": [
+        "inclusion-exclusion",
+        "bitwise-or"
+      ]
+    },
+    {
+      "id": "strat-covered-bits",
+      "title": "An element whose bits are covered by others is redundant",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Redundant elements",
+      "derivationTrace": "Strategy: a value whose bits appear in the rest of the OR leaves the strength unchanged when removed",
+      "inputExample": "{\"nums\":[3,1,2]}",
+      "description": "The value 1 and the value 2 are covered by the value 3 in the OR, so the removals of those values do not change the strength.",
+      "testCriteria": "Submasks that keep every bit of the total should be counted as not lower, and the trace should show the coverage.",
+      "patterns": [
+        "bit-coverage",
+        "submask-walk"
+      ]
+    },
+    {
+      "id": "strat-duplicate-values",
+      "title": "Equal values behave as separate removals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: duplicate entries are separate indexes, so removing either copy must be counted",
+      "inputExample": "{\"nums\":[6,6,6]}",
+      "description": "Each copy is its own element. Removing one copy leaves the OR unchanged, but removing all of them lowers it.",
+      "testCriteria": "The count should treat the three copies as distinct positions.",
+      "patterns": [
+        "duplicate-elements",
+        "inclusion-exclusion"
+      ]
+    },
+    {
+      "id": "strat-submask-enumeration",
+      "title": "The submask walk visits every subset of the total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Submasks",
+      "derivationTrace": "Strategy: the loop enumerates submasks of the total OR with the usual decreasing walk",
+      "inputExample": "{\"nums\":[12,10,5]}",
+      "description": "The total OR has several set bits, so the walk visits many submasks and each one must be tested against every element.",
+      "testCriteria": "Each submask frame should show the count of elements inside it and its sign.",
+      "patterns": [
+        "submask-walk",
+        "inclusion-exclusion"
+      ]
+    },
+    {
+      "id": "req-maximum-length",
+      "title": "The longest allowed input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: up to eight values, so the total number of subsets is 256",
+      "inputExample": "{\"nums\":[1,2,4,8,15,15,15,15]}",
+      "description": "The largest array exercises the power of two term and the modular reduction at the end.",
+      "testCriteria": "The answer should be reduced modulo the solver constant, and the subset power term should match the array length.",
+      "patterns": [
+        "bounded-input",
+        "modular-arithmetic"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3115",
+  "number": "3115",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two pointer scan from both ends",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single prime",
+    "Ends",
+    "Middle only",
+    "Non-prime ends"
+  ],
+  "cases": [
+    {
+      "id": "req-single-prime",
+      "title": "Only one prime in the array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single prime",
+      "derivationTrace": "Requirement: the array has at least one prime, so one prime gives distance zero",
+      "inputExample": "[1,4,6,7,9]",
+      "description": "The two prime positions coincide, so the distance is zero.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "two-pointers",
+        "single-element-answer"
+      ]
+    },
+    {
+      "id": "req-ends",
+      "title": "Primes at both ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ends",
+      "derivationTrace": "Requirement: the widest span uses the first and last primes",
+      "inputExample": "[2,3,5,8,7]",
+      "description": "The first and last prime give the largest gap.",
+      "testCriteria": "The answer must use the first and last prime positions, not a pair of adjacent primes.",
+      "patterns": [
+        "two-pointers",
+        "extremes"
+      ]
+    },
+    {
+      "id": "req-middle",
+      "title": "Primes only in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Middle only",
+      "derivationTrace": "Requirement: the non-prime ends must be skipped",
+      "inputExample": "[1,4,11,6,13,1]",
+      "description": "The span is set by the middle primes only.",
+      "testCriteria": "The solver must ignore the non-prime edges.",
+      "patterns": [
+        "two-pointers",
+        "skip-nonprime"
+      ]
+    },
+    {
+      "id": "str-scan",
+      "title": "Scan inward until a prime is found",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Non-prime ends",
+      "derivationTrace": "Strategy: each pointer moves toward the middle until it meets a prime",
+      "inputExample": "[10,2,9,9,3,8]",
+      "description": "Each side advances past non-primes, so the scan is linear.",
+      "testCriteria": "The trace must show both pointers advancing and stopping at primes.",
+      "patterns": [
+        "two-pointers",
+        "skip-nonprime"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3521",
+  "number": "3521",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Self join on category with distinct user counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero quantity",
+    "One user",
+    "Category",
+    "Threshold"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-quantity",
+      "title": "Zero quantity purchases are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero quantity",
+      "derivationTrace": "Requirement: a purchase with quantity zero does not count as bought",
+      "inputExample": "{\"product_info\":[{\"product_id\":1,\"category\":\"tea\",\"price\":5},{\"product_id\":2,\"category\":\"tea\",\"price\":7}],\"product_purchases\":[{\"user_id\":1,\"product_id\":1,\"quantity\":0},{\"user_id\":1,\"product_id\":2,\"quantity\":2},{\"user_id\":2,\"product_id\":1,\"quantity\":3},{\"user_id\":2,\"product_id\":2,\"quantity\":1}]}",
+      "description": "One user bought a product with zero quantity, which must not create a pair.",
+      "testCriteria": "The zero-quantity purchase must not count toward the pair.",
+      "patterns": [
+        "self-join",
+        "filter-before-join"
+      ]
+    },
+    {
+      "id": "req-one-user",
+      "title": "One shared buyer is not enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One user",
+      "derivationTrace": "Requirement: a pair needs at least two different users",
+      "inputExample": "{\"product_info\":[{\"product_id\":3,\"category\":\"lamp\",\"price\":9},{\"product_id\":4,\"category\":\"lamp\",\"price\":4}],\"product_purchases\":[{\"user_id\":5,\"product_id\":3,\"quantity\":1},{\"user_id\":5,\"product_id\":4,\"quantity\":1}]}",
+      "description": "A single user buying both products is below the distinct-user threshold.",
+      "testCriteria": "The answer must be empty.",
+      "patterns": [
+        "distinct-count-threshold"
+      ]
+    },
+    {
+      "id": "req-category",
+      "title": "Different categories never pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Category",
+      "derivationTrace": "Requirement: pairs are only within one category",
+      "inputExample": "{\"product_info\":[{\"product_id\":6,\"category\":\"desk\",\"price\":3},{\"product_id\":7,\"category\":\"chair\",\"price\":2}],\"product_purchases\":[{\"user_id\":8,\"product_id\":6,\"quantity\":1},{\"user_id\":8,\"product_id\":7,\"quantity\":1},{\"user_id\":9,\"product_id\":6,\"quantity\":1},{\"user_id\":9,\"product_id\":7,\"quantity\":1}]}",
+      "description": "Two users buy both products, but the categories differ.",
+      "testCriteria": "The answer must be empty.",
+      "patterns": [
+        "self-join",
+        "category-partition"
+      ]
+    },
+    {
+      "id": "str-threshold",
+      "title": "Exactly two distinct users",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Threshold",
+      "derivationTrace": "Strategy: the having-count threshold must accept exactly two users",
+      "inputExample": "{\"product_info\":[{\"product_id\":10,\"category\":\"pen\",\"price\":1},{\"product_id\":11,\"category\":\"pen\",\"price\":2}],\"product_purchases\":[{\"user_id\":12,\"product_id\":10,\"quantity\":1},{\"user_id\":12,\"product_id\":11,\"quantity\":1},{\"user_id\":13,\"product_id\":10,\"quantity\":2},{\"user_id\":13,\"product_id\":11,\"quantity\":2}]}",
+      "description": "The pair sits exactly on the threshold, so it must be kept.",
+      "testCriteria": "The pair must be returned.",
+      "patterns": [
+        "distinct-count-threshold"
+      ]
+    }
+  ]
+}

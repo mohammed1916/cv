@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1961",
+  "number": "1961",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Append and compare prefix",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact end",
+    "Overrun",
+    "Order",
+    "Early match"
+  ],
+  "cases": [
+    {
+      "id": "req-exact-join",
+      "title": "String ends exactly at a word boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact end",
+      "derivationTrace": "Requirement: the joined prefix must match the whole target string",
+      "inputExample": "{\"s\":\"catdog\",\"words\":[\"cat\",\"dog\",\"x\"]}",
+      "description": "The first two words join to the target.",
+      "testCriteria": "Solver must report true.",
+      "patterns": [
+        "prefix-join",
+        "exact-match"
+      ]
+    },
+    {
+      "id": "req-overrun",
+      "title": "Joined words pass the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overrun",
+      "derivationTrace": "Requirement: a prefix longer than the target can never match",
+      "inputExample": "{\"s\":\"catdo\",\"words\":[\"cat\",\"dogs\"]}",
+      "description": "The second word goes past the end of the target.",
+      "testCriteria": "Solver must report false.",
+      "patterns": [
+        "prefix-join",
+        "length-check"
+      ]
+    },
+    {
+      "id": "req-wrong-order",
+      "title": "Words in the wrong order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: words are joined in list order only",
+      "inputExample": "{\"s\":\"catdog\",\"words\":[\"dog\",\"cat\"]}",
+      "description": "The same words in reverse order do not form the target.",
+      "testCriteria": "Solver must report false.",
+      "patterns": [
+        "prefix-join",
+        "order-check"
+      ]
+    },
+    {
+      "id": "strat-early-match",
+      "title": "Match on a short prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early match",
+      "derivationTrace": "Strategy: the scan may stop at the first prefix that already equals the target",
+      "inputExample": "{\"s\":\"ab\",\"words\":[\"a\",\"b\",\"ab\"]}",
+      "description": "The target is reached after two words, before the list ends.",
+      "testCriteria": "Solver must report true without relying on later words.",
+      "patterns": [
+        "prefix-join",
+        "early-exit"
+      ]
+    }
+  ]
+}

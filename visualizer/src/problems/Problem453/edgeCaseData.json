@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem453",
+  "number": "453",
+  "approaches": [
+    { "id": "main", "name": "Lower everything to the minimum", "isMain": true }
+  ],
+  "tags": ["Single", "Equal", "Gap", "Negative"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single element needs no moves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the array can have length one, and it is already equal",
+      "inputExample": "7",
+      "description": "With one value, every element is already the minimum, so the gap sum is zero.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["math-formula"]
+    },
+    {
+      "id": "req-equal",
+      "title": "Equal values need no moves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal",
+      "derivationTrace": "Requirement: all elements may already be equal, which is a valid zero-move case",
+      "inputExample": "4,4,4",
+      "description": "Every element equals the minimum, so no element is above it.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["math-formula"]
+    },
+    {
+      "id": "str-gap-sum",
+      "title": "Each element's gap above the minimum adds up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: lowering every element to the minimum means each one pays its distance above it",
+      "inputExample": "1,2,3",
+      "description": "The minimum is 1, so the gaps are 0, 1 and 2. The total is the sum of those gaps.",
+      "testCriteria": "The answer is 3, which is the sum of the gaps above the minimum.",
+      "patterns": ["math-formula", "minimum-gap-sum"]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative values follow the same gap rule",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: values can be negative, so the minimum may be negative and the gaps still must be non-negative",
+      "inputExample": "-5,0,-3",
+      "description": "The minimum is -5. The gaps are 0, 5 and 2, because the sign of the minimum does not change the distances.",
+      "testCriteria": "The answer is 7.",
+      "patterns": ["math-formula", "minimum-gap-sum"]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1343",
+  "number": "1343",
+  "approaches": [
+    { "id": "main", "name": "Sliding window sum against k times threshold", "isMain": true }
+  ],
+  "tags": ["Single Window", "Whole Array", "Exact Target", "No Match", "Window Slide"],
+  "cases": [
+    {
+      "id": "req-single-window",
+      "title": "Window of length one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Window",
+      "derivationTrace": "Requirement: k can be one, so each window is a single value compared with the threshold",
+      "inputExample": "{\"arr\":[5],\"k\":1,\"threshold\":5}",
+      "description": "The only window holds the value five, which equals the threshold.",
+      "testCriteria": "The result is 1.",
+      "patterns": ["boundary-size", "sliding-window"]
+    },
+    {
+      "id": "req-whole-array",
+      "title": "Window covers the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole Array",
+      "derivationTrace": "Requirement: k can equal the array length, so there is exactly one window and no sliding step",
+      "inputExample": "{\"arr\":[2,2,2],\"k\":3,\"threshold\":2}",
+      "description": "The whole array is the only window, and its sum meets the target exactly.",
+      "testCriteria": "The result is 1, and the loop never slides.",
+      "patterns": ["boundary-size", "sliding-window"]
+    },
+    {
+      "id": "strategy-exact-target",
+      "title": "Sums that equal the target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Target",
+      "derivationTrace": "Strategy: the comparison is at least k times the threshold, so a window that matches the target exactly must count",
+      "inputExample": "{\"arr\":[4,4,4,4],\"k\":2,\"threshold\":4}",
+      "description": "Every window of two values sums to exactly eight, which is the target.",
+      "testCriteria": "The result is 3, the number of length-two windows, because each one reaches the target.",
+      "patterns": ["sliding-window", "inclusive-threshold"]
+    },
+    {
+      "id": "strategy-no-match",
+      "title": "No window reaches the target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Match",
+      "derivationTrace": "Strategy: when every window falls short, the count must stay at zero rather than being reset by a sliding step",
+      "inputExample": "{\"arr\":[1,2,3],\"k\":2,\"threshold\":10}",
+      "description": "The largest window sum is five, far below the target of twenty.",
+      "testCriteria": "The result is 0.",
+      "patterns": ["sliding-window", "empty-output"]
+    },
+    {
+      "id": "strategy-window-slide",
+      "title": "Values leave and enter the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window Slide",
+      "derivationTrace": "Strategy: each slide removes the value that leaves and adds the value that enters, so the sum must follow both changes",
+      "inputExample": "{\"arr\":[10,0,0,10,0],\"k\":2,\"threshold\":5}",
+      "description": "A large value leaves the window and returns later, so a wrong slide would miss or double count it.",
+      "testCriteria": "The result is 3, and the sums of the windows are updated by the exit and entry values each time.",
+      "patterns": ["sliding-window", "incremental-sum"]
+    }
+  ]
+}

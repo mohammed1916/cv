@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1940",
+  "number": "1940",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count appearances across arrays",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single array",
+    "No overlap",
+    "Near miss"
+  ],
+  "cases": [
+    {
+      "id": "req-single-array",
+      "title": "One array means every value is common",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single array",
+      "derivationTrace": "Requirement: with one array, every value appears in all arrays trivially",
+      "inputExample": "[[2,7,9]]",
+      "description": "The common set equals the array itself.",
+      "testCriteria": "The result lists all values in order.",
+      "patterns": [
+        "count-all"
+      ]
+    },
+    {
+      "id": "str-no-overlap",
+      "title": "Arrays with no shared value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No overlap",
+      "derivationTrace": "Strategy: the count for every value stays below the number of arrays",
+      "inputExample": "[[1,2,3],[4,5,6]]",
+      "description": "Two disjoint arrays have no value in both.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "count-appearances",
+        "empty-intersection"
+      ]
+    },
+    {
+      "id": "str-near-miss",
+      "title": "A value present in all but one array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Near miss",
+      "derivationTrace": "Strategy: a value counted in only some arrays must be excluded",
+      "inputExample": "[[1,3,5,7],[1,3,6,7],[2,3,7,8]]",
+      "description": "Value 1 appears in two arrays, value 3 in all three; the near misses must be rejected.",
+      "testCriteria": "Only values present in every array are kept.",
+      "patterns": [
+        "count-appearances",
+        "all-arrays"
+      ]
+    }
+  ]
+}

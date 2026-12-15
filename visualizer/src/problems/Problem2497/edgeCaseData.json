@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2497",
+  "number": "2497",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted positive neighbours per node",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Neighbours",
+    "Negative Centre",
+    "Large k"
+  ],
+  "cases": [
+    {
+      "id": "req-k-zero",
+      "title": "No neighbours are taken",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Neighbours",
+      "derivationTrace": "Requirement: k can be zero, so the star is only its centre",
+      "inputExample": "{\"vals\":[-3,4,5],\"edges\":[[0,1],[1,2]],\"k\":0}",
+      "description": "With k equal to zero the best star is just the best single node.",
+      "testCriteria": "The answer must be the largest node value alone.",
+      "patterns": [
+        "star-top-k",
+        "zero-budget"
+      ]
+    },
+    {
+      "id": "strat-negative-centre",
+      "title": "Negative centre with positive leaves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Centre",
+      "derivationTrace": "Strategy: a negative centre can still be worth a star if the positive neighbours outweigh it",
+      "inputExample": "{\"vals\":[1,-2,3,4],\"edges\":[[0,1],[1,2],[1,3]],\"k\":2}",
+      "description": "Only positive neighbours are added, so the test checks that negative neighbours are skipped.",
+      "testCriteria": "The answer must add only the two largest positive neighbour values to the centre.",
+      "patterns": [
+        "star-top-k",
+        "positive-filter"
+      ]
+    },
+    {
+      "id": "req-large-k",
+      "title": "k larger than the neighbour count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large k",
+      "derivationTrace": "Requirement: k can exceed the number of neighbours, so the sum stops at the available values",
+      "inputExample": "{\"vals\":[5,2,7],\"edges\":[[0,1]],\"k\":4}",
+      "description": "The node has only one neighbour, so taking more than one must not read past the list.",
+      "testCriteria": "The answer must add at most the available neighbours.",
+      "patterns": [
+        "star-top-k",
+        "bounds-check"
+      ]
+    }
+  ]
+}

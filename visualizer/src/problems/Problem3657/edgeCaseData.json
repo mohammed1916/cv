@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3657",
+  "number": "3657",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count in window then filter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary Day",
+    "Threshold",
+    "Empty Result"
+  ],
+  "cases": [
+    {
+      "id": "req-window-edge",
+      "title": "Day just outside the window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary Day",
+      "derivationTrace": "Requirement: the window covers a fixed number of days ending on the chosen date",
+      "inputExample": "{\"asOf\":10,\"window\":3,\"minOrders\":2,\"customers\":[{\"id\":1,\"name\":\"Ana\"}],\"transactions\":[{\"customer\":1,\"day\":8},{\"customer\":1,\"day\":10},{\"customer\":1,\"day\":7}]}",
+      "description": "Only two purchases fall in the three-day window, and an earlier purchase lies just outside it.",
+      "testCriteria": "The solver must count the two in-window purchases and exclude the older one.",
+      "patterns": [
+        "window-count",
+        "filter-threshold"
+      ]
+    },
+    {
+      "id": "req-threshold",
+      "title": "Exactly one short of the minimum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: a customer needs at least minOrders purchases",
+      "inputExample": "{\"asOf\":10,\"window\":5,\"minOrders\":3,\"customers\":[{\"id\":1,\"name\":\"Ana\"}],\"transactions\":[{\"customer\":1,\"day\":6},{\"customer\":1,\"day\":9}]}",
+      "description": "Two purchases in the window is one short of the minimum of three.",
+      "testCriteria": "The solver must exclude the customer.",
+      "patterns": [
+        "window-count",
+        "filter-threshold"
+      ]
+    },
+    {
+      "id": "str-no-orders",
+      "title": "Customer with no purchases",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty Result",
+      "derivationTrace": "Strategy: a customer without rows must not appear in the result",
+      "inputExample": "{\"asOf\":5,\"window\":5,\"minOrders\":1,\"customers\":[{\"id\":2,\"name\":\"Bo\"}],\"transactions\":[]}",
+      "description": "The empty result is the expected output when the window has no matching rows.",
+      "testCriteria": "The solver must return no loyal customers.",
+      "patterns": [
+        "window-count",
+        "filter-threshold"
+      ]
+    },
+    {
+      "id": "str-future",
+      "title": "Purchase after the chosen date",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary Day",
+      "derivationTrace": "Strategy: a purchase after asOf is outside the window and must not count",
+      "inputExample": "{\"asOf\":5,\"window\":5,\"minOrders\":1,\"customers\":[{\"id\":1,\"name\":\"Ana\"}],\"transactions\":[{\"customer\":1,\"day\":6}]}",
+      "description": "A future purchase is ignored even when the customer is otherwise active.",
+      "testCriteria": "The solver must exclude the day after asOf.",
+      "patterns": [
+        "window-count",
+        "date-boundary"
+      ]
+    }
+  ]
+}

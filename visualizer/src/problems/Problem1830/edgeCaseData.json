@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1830",
+  "number": "1830",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rank by letter counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Repeats",
+    "Ordering",
+    "Limits"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One letter has nothing before it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: length can be 1, so the rank loop must handle a single position",
+      "inputExample": "{\"s\":\"q\"}",
+      "description": "A one-letter string is already the smallest arrangement, so no distinct arrangement sorts before it.",
+      "testCriteria": "The answer is 0 and the trace reaches the return step without a subtraction that would go negative.",
+      "patterns": [
+        "boundary-length-one",
+        "rank-counting"
+      ]
+    },
+    {
+      "id": "req-repeats",
+      "title": "Repeated letters are one arrangement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: identical letters must not be counted as different arrangements",
+      "inputExample": "{\"s\":\"zzzz\"}",
+      "description": "Every letter is the same, so the string is the only distinct arrangement.",
+      "testCriteria": "The answer is 0; equal copies must not inflate the count.",
+      "patterns": [
+        "multinomial-count",
+        "repeated-letters"
+      ]
+    },
+    {
+      "id": "main-ordering",
+      "title": "Smaller unused letter at each position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: at each position, count arrangements that place a smaller unused letter first",
+      "inputExample": "{\"s\":\"bdca\"}",
+      "description": "Each position adds the arrangements that could start with a smaller unused letter, so the running rank grows position by position.",
+      "testCriteria": "Each position shows its added count and the final rank is the number of distinct arrangements that sort before the input.",
+      "patterns": [
+        "rank-by-position",
+        "multinomial-count"
+      ]
+    },
+    {
+      "id": "main-repeats",
+      "title": "Removing one copy before counting",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: after choosing a smaller letter, its count drops by one before the remaining arrangements are counted",
+      "inputExample": "{\"s\":\"banana\"}",
+      "description": "Repeated letters shrink the remaining arrangement count, so the trace must use the updated counts for each candidate letter.",
+      "testCriteria": "The trace uses the remaining counts after one copy of each smaller letter is tried.",
+      "patterns": [
+        "multinomial-count",
+        "repeated-letters"
+      ]
+    },
+    {
+      "id": "req-max-length",
+      "title": "Largest allowed length in reverse order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: length can reach 8, and the reverse order is the last arrangement",
+      "inputExample": "{\"s\":\"hgfedcba\"}",
+      "description": "The fully reversed string has every distinct arrangement before it except itself, so the count is large but still exact.",
+      "testCriteria": "The final rank is one less than the total number of distinct arrangements of these letters.",
+      "patterns": [
+        "boundary-max-length",
+        "rank-counting"
+      ]
+    }
+  ]
+}

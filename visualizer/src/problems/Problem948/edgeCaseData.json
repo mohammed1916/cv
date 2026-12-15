@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem948",
+  "number": "948",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-pointer greedy on sorted tokens",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Cannot buy",
+    "Buy all",
+    "Single affordable"
+  ],
+  "cases": [
+    {
+      "id": "str-trade",
+      "title": "Buy the cheapest and sell the most expensive",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single affordable",
+      "derivationTrace": "Spending power on the cheapest token and trading the most expensive token for power is the greedy step.",
+      "inputExample": "{\"power\":10,\"tokens\":[5,3]}",
+      "description": "Shows the power and score meters moving at each trade.",
+      "testCriteria": "Best score is recorded before any sale lowers it.",
+      "patterns": [
+        "two-pointers",
+        "greedy-trade"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "Insufficient power buys nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cannot buy",
+      "derivationTrace": "No token can be played face up without enough power.",
+      "inputExample": "{\"power\":1,\"tokens\":[5,9]}",
+      "description": "Checks the score stays at zero.",
+      "testCriteria": "Score is zero.",
+      "patterns": [
+        "greedy-trade"
+      ]
+    },
+    {
+      "id": "req-all",
+      "title": "Enough power to buy every token",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Buy all",
+      "derivationTrace": "When all tokens are affordable the score equals the number of tokens.",
+      "inputExample": "{\"power\":100,\"tokens\":[1,2,3]}",
+      "description": "Confirms the face-up path is taken for every token.",
+      "testCriteria": "Score equals the token count.",
+      "patterns": [
+        "greedy-trade"
+      ]
+    }
+  ]
+}

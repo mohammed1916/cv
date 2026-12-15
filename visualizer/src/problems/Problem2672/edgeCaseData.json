@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2672",
+  "number": "2672",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track equal adjacent pairs per query",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overwrite",
+    "Boundary",
+    "Neutral"
+  ],
+  "cases": [
+    {
+      "id": "strat-overwrite",
+      "title": "A query repaints an already colored cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overwrite",
+      "derivationTrace": "Strategy: remove the old pairs formed by the cell before recoloring, then add the new ones",
+      "inputExample": "{\"n\":4,\"queries\":[[1,5],[2,5],[1,5]]}",
+      "description": "Re-applying the same color must not count the pair twice.",
+      "testCriteria": "The visualization shows the old contribution removed before the new one is added.",
+      "patterns": [
+        "pair-count",
+        "neighbor-update"
+      ]
+    },
+    {
+      "id": "req-ends",
+      "title": "Query at the first and last index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: index 0 and index n-1 have only one neighbour",
+      "inputExample": "{\"n\":3,\"queries\":[[0,2],[2,2]]}",
+      "description": "End positions must not look left or right past the array.",
+      "testCriteria": "The visualization shows only one neighbour being checked at each end.",
+      "patterns": [
+        "neighbor-update",
+        "boundary-ends"
+      ]
+    },
+    {
+      "id": "strat-no-change",
+      "title": "Recolor a cell with an unchanged neighbourhood",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Neutral",
+      "derivationTrace": "Strategy: a query that creates no new equal pair must leave the count unchanged",
+      "inputExample": "{\"n\":5,\"queries\":[[0,1],[4,2],[2,3]]}",
+      "description": "Coloring into a region with no matching neighbours is a valid step with no effect.",
+      "testCriteria": "The visualization shows the pair count staying put after such a query.",
+      "patterns": [
+        "pair-count",
+        "neighbor-update"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1432",
+  "number": "1432",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try the best and worst replacements",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All nines",
+    "Leading one",
+    "First digit"
+  ],
+  "cases": [
+    {
+      "id": "req-all-nines",
+      "title": "Every digit is already nine",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All nines",
+      "derivationTrace": "Requirement: no substitution can raise the largest value",
+      "inputExample": "{\"num\":9999}",
+      "description": "If no digit differs from nine, the largest value is the number itself.",
+      "testCriteria": "The largest value equals the input, and the smallest value is found from the first digit.",
+      "patterns": [
+        "digit-substitution"
+      ]
+    },
+    {
+      "id": "str-first-digit-not-one",
+      "title": "Smallest value starts by replacing the first digit with one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First digit",
+      "derivationTrace": "Strategy: a leading digit other than one is the best substitution for the minimum",
+      "inputExample": "{\"num\":9288}",
+      "description": "Replacing the leading digit with one removes the leading-zero issue and lowers the value the most.",
+      "testCriteria": "The smallest value keeps the same length and starts with one.",
+      "patterns": [
+        "digit-substitution",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-leading-one",
+      "title": "Leading one uses a later digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading one",
+      "derivationTrace": "Strategy: when the first digit is one, the best minimum replaces the first digit that is neither zero nor one",
+      "inputExample": "{\"num\":1213}",
+      "description": "Because the leading digit must stay non-zero, the minimum comes from a later digit.",
+      "testCriteria": "The smallest value is found by replacing the first later digit that is not zero or one.",
+      "patterns": [
+        "digit-substitution",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

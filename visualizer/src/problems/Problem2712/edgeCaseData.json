@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2712",
+  "number": "2712",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Boundary cost greedy",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Uniform String",
+    "Alternating",
+    "Single Character"
+  ],
+  "cases": [
+    {
+      "id": "req-uniform",
+      "title": "A uniform string needs no flips",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform String",
+      "derivationTrace": "Requirement: a string with one repeated character has no boundary to pay for",
+      "inputExample": "\"0000\"",
+      "description": "With no neighbouring pair that differs, the cost is zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "boundary-cost",
+        "no-boundary"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Character",
+      "derivationTrace": "Requirement: the string may have length one, which has no boundaries at all",
+      "inputExample": "\"1\"",
+      "description": "There is nothing to make equal, so the cost is zero.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "boundary-cost"
+      ]
+    },
+    {
+      "id": "str-alternating",
+      "title": "Every neighbour pair differs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: each boundary contributes the cheaper of its prefix or suffix, so alternating input forces many boundary payments",
+      "inputExample": "\"010101\"",
+      "description": "Every adjacent pair is a boundary, and the answer is the sum of the cheaper side at each one.",
+      "testCriteria": "The trace must add one cost per boundary and never count a boundary twice.",
+      "patterns": [
+        "boundary-cost",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

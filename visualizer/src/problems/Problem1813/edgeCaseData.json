@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1813",
+  "number": "1813",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Common prefix and suffix match",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prefix Insert",
+    "Suffix Insert",
+    "Two Gaps"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "The insertion is at the start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix Insert",
+      "derivationTrace": "The shorter sentence is covered by a common suffix after the inserted leading word.",
+      "inputExample": "{\"sentence1\":\"ana ben\",\"sentence2\":\"cal ana ben\"}",
+      "description": "The result is true.",
+      "testCriteria": [
+        "prefix-suffix-match",
+        "single-gap"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "The insertion is at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Suffix Insert",
+      "derivationTrace": "The shorter sentence is covered by a common prefix and the extra words follow it.",
+      "inputExample": "{\"sentence1\":\"ada bo\",\"sentence2\":\"ada bo eve\"}",
+      "description": "The result is true.",
+      "testCriteria": [
+        "prefix-suffix-match",
+        "single-gap"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Two separate insertions are needed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Gaps",
+      "derivationTrace": "Two unmatched blocks cannot be produced by one contiguous insertion, so the prefix and suffix must leave two gaps.",
+      "inputExample": "{\"sentence1\":\"x y z\",\"sentence2\":\"x q y r z\"}",
+      "description": "The result is false.",
+      "testCriteria": [
+        "prefix-suffix-match",
+        "two-gap-reject"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem393",
+  "number": "393",
+  "approaches": [
+    { "id": "main", "name": "Count owed continuation bytes", "isMain": true }
+  ],
+  "tags": ["Ascii", "Multi-byte", "Invalid", "Truncated"],
+  "cases": [
+    {
+      "id": "req-ascii",
+      "title": "One-byte characters need no continuation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ascii",
+      "derivationTrace": "Requirement: a byte with a 0 top bit is a complete one-byte character",
+      "inputExample": "[72,105]",
+      "description": "Two one-byte values with a 0 top bit form a complete sequence.",
+      "testCriteria": "The answer is true and nothing is left owed.",
+      "patterns": ["bit-pattern-check", "pending-count"]
+    },
+    {
+      "id": "strat-four-byte",
+      "title": "A four-byte lead expects three continuations",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multi-byte",
+      "derivationTrace": "Strategy: the lead byte sets the owed count, and each continuation reduces it by one",
+      "inputExample": "[240,159,152,128]",
+      "description": "A lead byte with the pattern 11110 is followed by three bytes that begin with 10.",
+      "testCriteria": "The answer is true only when all three continuation bytes are read.",
+      "patterns": ["bit-pattern-check", "pending-count"]
+    },
+    {
+      "id": "strat-bad-continuation",
+      "title": "A continuation byte with the wrong prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Invalid",
+      "derivationTrace": "Strategy: an owed byte must start with 10, so any other top bits fail the check",
+      "inputExample": "[194,65]",
+      "description": "The lead byte of a two-byte character is followed by a plain ASCII byte.",
+      "testCriteria": "The answer is false at the second byte.",
+      "patterns": ["bit-pattern-check", "pending-count"]
+    },
+    {
+      "id": "req-truncated",
+      "title": "The data may end in the middle of a character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Truncated",
+      "derivationTrace": "Requirement: the sequence must not stop while bytes are still owed",
+      "inputExample": "[228,189]",
+      "description": "A three-byte lead is followed by only one continuation, so one byte is still owed at the end.",
+      "testCriteria": "The answer is false because the final character is incomplete.",
+      "patterns": ["pending-count"]
+    }
+  ]
+}

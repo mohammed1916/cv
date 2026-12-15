@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3167",
+  "number": "3167",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Merge letter frequencies then emit alphabetically",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Group",
+    "Repeated Letter",
+    "Multi Digit Frequency"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Group",
+      "derivationTrace": "Requirement: one group needs no merging and only reorders nothing",
+      "inputExample": "\"a3\"",
+      "description": "The minimal compressed string checks the output format.",
+      "testCriteria": "The output must be that one group written back.",
+      "patterns": [
+        "group-merge",
+        "edge-single"
+      ]
+    },
+    {
+      "id": "req-absent",
+      "title": "Letters appear only once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Letter",
+      "derivationTrace": "Requirement: a letter with a single group is copied as-is",
+      "inputExample": "\"c1b2a5\"",
+      "description": "No letter is repeated, so the merge should only sort.",
+      "testCriteria": "The output must be the groups sorted alphabetically with their frequencies.",
+      "patterns": [
+        "group-merge",
+        "alphabetical-order"
+      ]
+    },
+    {
+      "id": "main-merge",
+      "title": "Same letter in several groups",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Letter",
+      "derivationTrace": "Strategy: frequencies for a letter add up across groups before output",
+      "inputExample": "\"b2a1b5a4\"",
+      "description": "Two letters each appear twice, so the merge step must add their totals.",
+      "testCriteria": "Each letter must appear once with the sum of its frequencies.",
+      "patterns": [
+        "group-merge",
+        "frequency-sum"
+      ]
+    },
+    {
+      "id": "main-digits",
+      "title": "Multi-digit frequency",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multi Digit Frequency",
+      "derivationTrace": "Strategy: frequencies are parsed as whole numbers, not single digits",
+      "inputExample": "\"z12y9z3\"",
+      "description": "A two-digit count must not be split into two groups.",
+      "testCriteria": "The parsed frequency must be the full number, and the merged total must add correctly.",
+      "patterns": [
+        "group-merge",
+        "number-parsing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1160",
+  "number": "1160",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count letters per word against the bag",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeated letter",
+    "Exact fit",
+    "Reuse across words",
+    "Missing letter"
+  ],
+  "cases": [
+    {
+      "id": "req-repeat",
+      "title": "Word needs more copies than the bag holds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated letter",
+      "derivationTrace": "Requirement: each letter may be used at most as often as it appears in chars",
+      "inputExample": "{\"words\":[\"aab\"],\"chars\":\"abc\"}",
+      "description": "The word needs two copies of a, but the bag holds only one.",
+      "testCriteria": "The word must not be counted, so the total is zero.",
+      "patterns": [
+        "letter-count",
+        "capacity-check"
+      ]
+    },
+    {
+      "id": "req-exact",
+      "title": "Word uses every letter exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact fit",
+      "derivationTrace": "Requirement: using each letter once and no more is allowed",
+      "inputExample": "{\"words\":[\"cab\"],\"chars\":\"abc\"}",
+      "description": "The word uses the whole bag once.",
+      "testCriteria": "The word must be counted with its full length.",
+      "patterns": [
+        "letter-count",
+        "capacity-check"
+      ]
+    },
+    {
+      "id": "str-no-carry",
+      "title": "Letters do not carry between words",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reuse across words",
+      "derivationTrace": "Strategy: each word starts from the full bag, so one word cannot consume letters needed by another",
+      "inputExample": "{\"words\":[\"ab\",\"ba\"],\"chars\":\"ab\"}",
+      "description": "Both words can be formed from the same bag. Each one is judged on its own.",
+      "testCriteria": "The total must add the length of both words.",
+      "patterns": [
+        "letter-count",
+        "fresh-supply-per-word"
+      ]
+    },
+    {
+      "id": "req-missing",
+      "title": "Letter absent from the bag",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing letter",
+      "derivationTrace": "Requirement: a letter missing from chars has zero supply, so any word containing it fails",
+      "inputExample": "{\"words\":[\"xyz\"],\"chars\":\"abc\"}",
+      "description": "The word uses letters that the bag never contains.",
+      "testCriteria": "The total must be zero.",
+      "patterns": [
+        "letter-count",
+        "capacity-check"
+      ]
+    }
+  ]
+}

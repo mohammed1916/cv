@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3790",
+  "number": "3790",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track remainders of the all-ones numbers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small modulus",
+    "Impossible",
+    "Early stop"
+  ],
+  "cases": [
+    {
+      "id": "req-small-k",
+      "title": "Smallest allowed modulus",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small modulus",
+      "derivationTrace": "Requirement: k starts at 2, so the loop must handle the tiniest modulus",
+      "inputExample": "{\"k\":2}",
+      "description": "Every all-ones number in this case has the same remainder, so the search must end without a hit.",
+      "testCriteria": "The solver must report that no all-ones number is divisible by k.",
+      "patterns": [
+        "remainder-tracking",
+        "cycle-detection"
+      ]
+    },
+    {
+      "id": "req-three",
+      "title": "A modulus that divides 111",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Early stop",
+      "derivationTrace": "Requirement: the answer can be a short number, so the search should stop at the first hit",
+      "inputExample": "{\"k\":3}",
+      "description": "The third all-ones number is the first one divisible by this modulus, so later lengths must not be checked.",
+      "testCriteria": "The solver must stop at the first length whose remainder is zero.",
+      "patterns": [
+        "early-exit",
+        "remainder-tracking"
+      ]
+    },
+    {
+      "id": "req-even",
+      "title": "An even modulus",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: an all-ones number is always odd, so an even k can never divide it",
+      "inputExample": "{\"k\":10}",
+      "description": "Every all-ones number ends in 1, so a modulus with factor 2 or 5 can never give remainder 0.",
+      "testCriteria": "The solver must return the no-answer value rather than searching for a match.",
+      "patterns": [
+        "impossible-case",
+        "remainder-tracking"
+      ]
+    },
+    {
+      "id": "strat-remainder",
+      "title": "Remainder update reuses the previous value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early stop",
+      "derivationTrace": "Strategy: each new all-ones number is the previous one times 10 plus 1, taken modulo k",
+      "inputExample": "{\"k\":37}",
+      "description": "The remainder must be updated from the previous remainder instead of building the large number.",
+      "testCriteria": "The trace must show each remainder derived from the one before it, never a full big number.",
+      "patterns": [
+        "remainder-tracking",
+        "modular-update"
+      ]
+    }
+  ]
+}

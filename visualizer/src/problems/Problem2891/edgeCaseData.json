@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2891",
+  "number": "2891",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter then project in one chain",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Sort order",
+    "Empty result"
+  ],
+  "cases": [
+    {
+      "id": "req-boundary",
+      "title": "A weight exactly at the limit is excluded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the cut is strictly more than the limit, so equality must fail the filter",
+      "inputExample": "{\"animals\":[{\"name\":\"Tern\",\"species\":\"bird\",\"age\":3,\"weight\":100},{\"name\":\"Yak\",\"species\":\"ox\",\"age\":5,\"weight\":101}]}",
+      "description": "Two animals sit on either side of the threshold; only the one strictly above it should appear.",
+      "testCriteria": "The trace drops the row at exactly the limit and keeps only the row above it.",
+      "patterns": [
+        "filter-chain",
+        "strict-threshold"
+      ]
+    },
+    {
+      "id": "req-order",
+      "title": "Heaviest first, with a clear order between heavy animals",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sort order",
+      "derivationTrace": "Requirement: the output must be sorted by weight descending after the filter",
+      "inputExample": "{\"animals\":[{\"name\":\"Mole\",\"species\":\"rodent\",\"age\":1,\"weight\":2},{\"name\":\"Bison\",\"species\":\"ox\",\"age\":7,\"weight\":900},{\"name\":\"Elk\",\"species\":\"deer\",\"age\":4,\"weight\":350},{\"name\":\"Orca\",\"species\":\"whale\",\"age\":12,\"weight\":4000}]}",
+      "description": "Several heavy animals appear out of order in the input. The sort has to run over only the survivors of the filter.",
+      "testCriteria": "Only the three heavy animals remain and they appear from heaviest to lightest; the light row is never in the output.",
+      "patterns": [
+        "filter-chain",
+        "sort-descending"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No animal passes the filter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty result",
+      "derivationTrace": "Requirement: when nothing is heavy enough the chain must still return an empty list, not an error",
+      "inputExample": "{\"animals\":[{\"name\":\"Finch\",\"species\":\"bird\",\"age\":2,\"weight\":3},{\"name\":\"Newt\",\"species\":\"amphibian\",\"age\":1,\"weight\":1}]}",
+      "description": "Every row fails the filter, so the projection has nothing to read.",
+      "testCriteria": "The trace shows every row rejected and the final list empty.",
+      "patterns": [
+        "filter-chain",
+        "empty-result"
+      ]
+    }
+  ]
+}

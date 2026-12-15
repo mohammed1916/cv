@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1739",
+  "number": "1739",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pyramid count plus extra floor boxes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single box",
+    "Pyramid",
+    "Leftover boxes",
+    "Large input"
+  ],
+  "cases": [
+    {
+      "id": "req-one-box",
+      "title": "Single box",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single box",
+      "derivationTrace": "Requirement: one box must touch the floor",
+      "inputExample": "1",
+      "description": "One box needs the floor, so the answer is 1.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "pyramid-count"
+      ]
+    },
+    {
+      "id": "main-perfect-pyramid",
+      "title": "Boxes make a perfect pyramid",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pyramid",
+      "derivationTrace": "Strategy: largest full pyramid, then add floor boxes for any leftover",
+      "inputExample": "10",
+      "description": "Ten boxes form a complete pyramid of height 3, which uses six floor boxes.",
+      "testCriteria": "The answer is 6.",
+      "patterns": [
+        "pyramid-count",
+        "floor-count"
+      ]
+    },
+    {
+      "id": "main-leftover",
+      "title": "One leftover box needs extra floor support",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leftover boxes",
+      "derivationTrace": "Strategy: leftover boxes are placed by adding the cheapest next floor box",
+      "inputExample": "11",
+      "description": "After the height-3 pyramid one box remains, which needs one more floor box.",
+      "testCriteria": "The answer is 7.",
+      "patterns": [
+        "pyramid-count",
+        "floor-count"
+      ]
+    },
+    {
+      "id": "req-large-room",
+      "title": "Large count of boxes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large input",
+      "derivationTrace": "Requirement: counts up to one billion must still finish with the same pyramid logic",
+      "inputExample": "1000000000",
+      "description": "The loop finds the largest pyramid in few steps and then adds the leftover floor boxes.",
+      "testCriteria": "The answer is a positive integer and the trace has a finite number of frames.",
+      "patterns": [
+        "pyramid-count"
+      ]
+    }
+  ]
+}

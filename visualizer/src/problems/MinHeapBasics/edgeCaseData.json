@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "folder": "MinHeapBasics",
+  "number": "B5",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sift up on push, sift down on pop",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Heap",
+    "Priority Queue",
+    "Duplicates",
+    "Empty",
+    "Negative Values"
+  ],
+  "cases": [
+    {
+      "id": "strat-sift-up",
+      "title": "Newly pushed smaller value rises",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heap",
+      "derivationTrace": "Strategy: a pushed value moves toward the root while its parent is larger",
+      "inputExample": "{\"operations\":[[\"push\",8],[\"push\",5],[\"push\",2]]}",
+      "description": "Each push is appended at the bottom and repaired upward.",
+      "testCriteria": "After the last push the new value sits above larger parents and the root is the minimum.",
+      "patterns": [
+        "sift-up"
+      ]
+    },
+    {
+      "id": "strat-sift-down",
+      "title": "Removing the root repairs the tree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heap",
+      "derivationTrace": "Strategy: the displaced last element sinks until both children are no smaller",
+      "inputExample": "{\"operations\":[[\"push\",6],[\"push\",1],[\"push\",4],[\"push\",3],[\"pop\"],[\"pop\"]]}",
+      "description": "A pop removes the root and moves the last element into its place before sifting down.",
+      "testCriteria": "After each pop the root is the smallest remaining value, so successive pops are nondecreasing.",
+      "patterns": [
+        "sift-down"
+      ]
+    },
+    {
+      "id": "req-empty-pop",
+      "title": "Pop on an empty heap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: popping nothing must not corrupt the structure",
+      "inputExample": "{\"operations\":[[\"pop\"]]}",
+      "description": "There is no root to remove.",
+      "testCriteria": "The output shows the empty marker and the heap stays empty without an error.",
+      "patterns": [
+        "empty-pop"
+      ]
+    },
+    {
+      "id": "req-duplicate-priority",
+      "title": "Duplicate priorities",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: equal priorities are both stored",
+      "inputExample": "{\"operations\":[[\"push\",3],[\"push\",3],[\"pop\"],[\"pop\"]]}",
+      "description": "Two entries with the same priority must both be returned.",
+      "testCriteria": "Both copies are extracted, and the order between equal priorities is not checked.",
+      "patterns": [
+        "multiset-heap"
+      ]
+    },
+    {
+      "id": "req-negative-priority",
+      "title": "Negative priority surfaces first",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Values",
+      "derivationTrace": "Requirement: priorities are ordered numerically, including negatives",
+      "inputExample": "{\"operations\":[[\"push\",0],[\"push\",-5],[\"pop\"]]}",
+      "description": "A negative value is smaller than zero and must reach the root.",
+      "testCriteria": "The first pop returns the negative value.",
+      "patterns": [
+        "signed-priority"
+      ]
+    }
+  ]
+}

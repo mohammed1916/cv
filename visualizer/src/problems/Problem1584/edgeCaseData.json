@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1584",
+  "number": "1584",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Grow the tree by cheapest Manhattan edge",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single point",
+    "Two points",
+    "Greedy growth"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Single point",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single point",
+      "derivationTrace": "Requirement: at least one point is given",
+      "inputExample": "{\"points\":[[0,0]]}",
+      "description": "No edge is needed, so the cost is 0.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "Two points at the same x",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two points",
+      "derivationTrace": "Requirement: two points give exactly one edge",
+      "inputExample": "{\"points\":[[0,0],[0,5]]}",
+      "description": "The only Manhattan distance is 5.",
+      "testCriteria": "The answer must be 5.",
+      "patterns": [
+        "mst-growth"
+      ]
+    },
+    {
+      "id": "str-grow",
+      "title": "Cheapest edge grows the tree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy growth",
+      "derivationTrace": "Strategy: always add the cheapest edge that reaches a new point",
+      "inputExample": "{\"points\":[[1,1],[4,1],[1,6],[-2,-3]]}",
+      "description": "The closest unconnected point is attached each round until all points are included.",
+      "testCriteria": "The trace must show the edge chosen at each step.",
+      "patterns": [
+        "mst-growth",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

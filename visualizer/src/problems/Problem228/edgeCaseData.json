@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem228",
+  "number": "228",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single pass with run boundaries",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty list",
+    "Single value",
+    "Gap",
+    "Crosses zero",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "No values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty list",
+      "derivationTrace": "Requirement: the list may be empty",
+      "inputExample": "[]",
+      "description": "There are no ranges to write.",
+      "testCriteria": "The output is an empty list.",
+      "patterns": [
+        "run-boundaries",
+        "edge-empty-input"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single value run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a run of one is written as the value alone",
+      "inputExample": "[7]",
+      "description": "One value forms a range with equal start and end.",
+      "testCriteria": "The output is the single string for 7, not 7->7.",
+      "patterns": [
+        "run-boundaries",
+        "single-value-format"
+      ]
+    },
+    {
+      "id": "req-gap",
+      "title": "A gap splits the runs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap",
+      "derivationTrace": "Requirement: runs stop where consecutive values stop differing by one",
+      "inputExample": "[0,2,3,5]",
+      "description": "The gap between 0 and 2 starts a new run.",
+      "testCriteria": "The output has three entries with the ranges written in ascending order.",
+      "patterns": [
+        "run-boundaries",
+        "gap-split"
+      ]
+    },
+    {
+      "id": "main-zero",
+      "title": "A run crosses zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Crosses zero",
+      "derivationTrace": "Strategy: the run check must treat negative and positive values the same way",
+      "inputExample": "[-2,-1,0,1,4]",
+      "description": "The first four values form one run, and the value 4 starts a new one.",
+      "testCriteria": "The output is a range from -2 to 1 followed by the single value 4.",
+      "patterns": [
+        "run-boundaries",
+        "single-pass-scan"
+      ]
+    },
+    {
+      "id": "main-bounds",
+      "title": "32-bit extremes stay separate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: the difference check must not overflow for the largest and smallest values",
+      "inputExample": "[-2147483648,2147483647]",
+      "description": "The two values are far apart, so they must be written as two separate single values.",
+      "testCriteria": "The output lists both values and does not join them into one range.",
+      "patterns": [
+        "run-boundaries",
+        "edge-integer-bounds"
+      ]
+    }
+  ]
+}

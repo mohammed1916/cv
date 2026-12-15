@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2845",
+  "number": "2845",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix residue counts with a frequency table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Residues",
+    "Prefix",
+    "Modulo"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "No element matches the residue",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Residues",
+      "derivationTrace": "Requirement: no value may have the given residue",
+      "inputExample": "{\"nums\":[1,2,3],\"modulo\":5,\"k\":4}",
+      "description": "No element satisfies the residue test, so no interesting subarray can form.",
+      "testCriteria": "Result is zero.",
+      "patterns": [
+        "prefix-residue-count"
+      ]
+    },
+    {
+      "id": "s-k-zero",
+      "title": "Residue zero everywhere",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo",
+      "derivationTrace": "Strategy: when k is zero, the target residue is the current residue itself",
+      "inputExample": "{\"nums\":[0,5,10],\"modulo\":5,\"k\":0}",
+      "description": "Every value matches residue zero, so the prefix residue steps every time and the target residue moves with it.",
+      "testCriteria": "The count must follow the stepping prefix.",
+      "patterns": [
+        "prefix-residue-count",
+        "modular-counting"
+      ]
+    },
+    {
+      "id": "s-wraparound",
+      "title": "Residue wraps around the modulus",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo",
+      "derivationTrace": "Strategy: the prefix residue must wrap at the modulus rather than grow",
+      "inputExample": "{\"nums\":[3,3,3,3],\"modulo\":3,\"k\":0}",
+      "description": "Each matching value advances the residue, and the residue cycles through zero, one and two repeatedly.",
+      "testCriteria": "Wrap-around must be applied at each step.",
+      "patterns": [
+        "prefix-residue-count",
+        "modular-counting"
+      ]
+    },
+    {
+      "id": "s-mixed-k",
+      "title": "Non-zero k with mixed values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix",
+      "derivationTrace": "Strategy: the target residue is shifted back by k before the lookup",
+      "inputExample": "{\"nums\":[4,9,6,1],\"modulo\":4,\"k\":2}",
+      "description": "Some values match residue two and some do not, so the lookup shift by k changes which earlier prefixes count.",
+      "testCriteria": "The lookup must use the shifted residue.",
+      "patterns": [
+        "prefix-residue-count"
+      ]
+    }
+  ]
+}

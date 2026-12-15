@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2199",
+  "number": "2199",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Index keywords then match whole words",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No match",
+    "Shared word",
+    "Case and whole words",
+    "Multiple topics"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "A post with no keyword gets the fallback label",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: a post whose words match no keyword has no topic",
+      "inputExample": "{\"Keywords\":[{\"topic_id\":1,\"word\":\"alpha\"}],\"Posts\":[{\"post_id\":1,\"content\":\"beta gamma\"},{\"post_id\":2,\"content\":\"alpha beta\"}]}",
+      "description": "Post one shares no word with any keyword, so it must show the Ambiguous label. Post two matches topic one.",
+      "testCriteria": "Post one must show the fallback label, and post two must show topic one.",
+      "patterns": [
+        "join-match",
+        "left-join-fallback"
+      ]
+    },
+    {
+      "id": "strat-whole-word",
+      "title": "Only whole words match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Case and whole words",
+      "derivationTrace": "Strategy: the match must compare whole words, ignoring letter case",
+      "inputExample": "{\"Keywords\":[{\"topic_id\":2,\"word\":\"art\"}],\"Posts\":[{\"post_id\":3,\"content\":\"Art artist\"}]}",
+      "description": "The capitalised word matches the keyword, but the longer word that merely starts with it must not match.",
+      "testCriteria": "The post must be matched through the capitalised whole word, and the longer word must contribute nothing.",
+      "patterns": [
+        "join-match",
+        "whole-word-match"
+      ]
+    },
+    {
+      "id": "strat-multiple-topics",
+      "title": "One word belongs to two topics",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple topics",
+      "derivationTrace": "Strategy: a word listed under several topics gives every topic, sorted and joined",
+      "inputExample": "{\"Keywords\":[{\"topic_id\":5,\"word\":\"node\"},{\"topic_id\":2,\"word\":\"node\"},{\"topic_id\":7,\"word\":\"graph\"}],\"Posts\":[{\"post_id\":9,\"content\":\"graph node\"}]}",
+      "description": "The word node belongs to two topics, and graph belongs to a third. The post contains both words.",
+      "testCriteria": "The topic list must contain each topic once, in ascending order, with no repeats.",
+      "patterns": [
+        "join-match",
+        "group-concat-distinct"
+      ]
+    },
+    {
+      "id": "req-shared-topic",
+      "title": "Two keywords from one topic give one topic",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared word",
+      "derivationTrace": "Requirement: a topic must appear once per post even when several of its keywords match",
+      "inputExample": "{\"Keywords\":[{\"topic_id\":4,\"word\":\"loop\"},{\"topic_id\":4,\"word\":\"array\"}],\"Posts\":[{\"post_id\":6,\"content\":\"loop over array\"}]}",
+      "description": "Both keywords match the same post, and both belong to topic four.",
+      "testCriteria": "Topic four must appear once for the post.",
+      "patterns": [
+        "join-match",
+        "group-concat-distinct"
+      ]
+    }
+  ]
+}

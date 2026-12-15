@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1212",
+  "number": "1212",
+  "approaches": [
+    { "id": "main", "name": "Per-side point table, summed and joined to teams", "isMain": true }
+  ],
+  "tags": ["Idle team", "Draw", "Tie order", "Guest side"],
+  "cases": [
+    {
+      "id": "req-idle-team",
+      "title": "A team with no matches still appears with zero points",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Idle team",
+      "derivationTrace": "Requirement: every team is listed, including teams that have not played",
+      "inputExample": "{\"teams\":[{\"team_id\":1,\"team_name\":\"Lions\"},{\"team_id\":2,\"team_name\":\"Owls\"},{\"team_id\":3,\"team_name\":\"Kites\"}],\"matches\":[{\"match_id\":10,\"host_team\":1,\"guest_team\":2,\"host_goals\":2,\"guest_goals\":0}]}",
+      "description": "Kites never play, so a plain join from matches would drop them. The team must still appear with 0.",
+      "testCriteria": "Kites must appear in the output with num_points equal to 0.",
+      "patterns": ["left-join-default", "points-table"]
+    },
+    {
+      "id": "strat-draw-gives-one",
+      "title": "A draw gives both sides one point",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Draw",
+      "derivationTrace": "Strategy: the points rule has three branches, and the equal-goals branch must feed both teams",
+      "inputExample": "{\"teams\":[{\"team_id\":4,\"team_name\":\"Hares\"},{\"team_id\":7,\"team_name\":\"Foxes\"}],\"matches\":[{\"match_id\":1,\"host_team\":4,\"guest_team\":7,\"host_goals\":1,\"guest_goals\":1}]}",
+      "description": "Equal goals give each side one point, so both rows must show 1.",
+      "testCriteria": "Both Hares and Foxes must show num_points 1.",
+      "patterns": ["points-table", "draw-branch"]
+    },
+    {
+      "id": "strat-guest-win-tie-order",
+      "title": "A guest win counts, and equal points sort by team id",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Guest side",
+      "derivationTrace": "Strategy: the guest side uses its own comparison, and the ordering needs a second key",
+      "inputExample": "{\"teams\":[{\"team_id\":9,\"team_name\":\"Ants\"},{\"team_id\":3,\"team_name\":\"Bees\"}],\"matches\":[{\"match_id\":2,\"host_team\":9,\"guest_team\":3,\"host_goals\":0,\"guest_goals\":2}]}",
+      "description": "Bees win away and get 3 points. The team list is given with id 9 first, so the output order must come from the sort, not from the input order.",
+      "testCriteria": "Bees must show 3 points and the row order must follow the sort rule in algorithm.js.",
+      "patterns": ["points-table", "guest-side-rule", "sort-tie-break"]
+    }
+  ]
+}

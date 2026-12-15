@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2156",
+  "number": "2156",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Rolling hash from the right with a sliding window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Modulo",
+    "Window",
+    "First match",
+    "Letters"
+  ],
+  "cases": [
+    {
+      "id": "req-whole",
+      "title": "Window equals the whole string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window",
+      "derivationTrace": "Requirement: k equals the length of s, so there is exactly one window to test",
+      "inputExample": "{\"s\":\"abc\",\"power\":3,\"modulo\":100,\"k\":3,\"hashValue\":0}",
+      "description": "A single window. The rolling update never runs, so the base hash must be right on its own.",
+      "testCriteria": "With k equal to the length, the only window tested must be the whole string.",
+      "patterns": [
+        "rolling-hash",
+        "window-slide"
+      ]
+    },
+    {
+      "id": "main-wrap",
+      "title": "Hash values wrap around the modulus",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo",
+      "derivationTrace": "Strategy: with a small modulus the running hash wraps and the subtraction must stay non-negative",
+      "inputExample": "{\"s\":\"zzzz\",\"power\":2,\"modulo\":7,\"k\":2,\"hashValue\":0}",
+      "description": "Small modulus forces wrap-around during every slide. The negative-correction step must keep the value in range.",
+      "testCriteria": "Hash comparisons stay within 0 to modulo minus one at every window.",
+      "patterns": [
+        "rolling-hash",
+        "modular-arithmetic"
+      ]
+    },
+    {
+      "id": "main-first",
+      "title": "Several windows match the hash",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First match",
+      "derivationTrace": "Strategy: the window is scanned from the right, so the answer keeps moving left and the leftmost match wins",
+      "inputExample": "{\"s\":\"aaaaa\",\"power\":5,\"modulo\":11,\"k\":2,\"hashValue\":10}",
+      "description": "Many windows of identical letters share a hash. The reported substring must be the leftmost one that matches.",
+      "testCriteria": "The returned substring must be the leftmost window whose hash matches the target.",
+      "patterns": [
+        "rolling-hash",
+        "window-slide"
+      ]
+    },
+    {
+      "id": "main-letters",
+      "title": "Letter values run from one to twenty six",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Letters",
+      "derivationTrace": "Strategy: each letter maps to its position in the alphabet, so the letter z contributes 26",
+      "inputExample": "{\"s\":\"zyx\",\"power\":2,\"modulo\":50,\"k\":3,\"hashValue\":0}",
+      "description": "Checks that the largest letter value is encoded correctly and not as zero.",
+      "testCriteria": "The hash uses 26 for z, 25 for y and 24 for x.",
+      "patterns": [
+        "rolling-hash",
+        "character-encoding"
+      ]
+    }
+  ]
+}

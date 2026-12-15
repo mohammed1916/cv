@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1958",
+  "number": "1958",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Eight-direction ray walk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Eight directions",
+    "Edge stop",
+    "Short line",
+    "Minimum length"
+  ],
+  "cases": [
+    {
+      "id": "req-diagonal-capture",
+      "title": "Diagonal line closed by own piece",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Eight directions",
+      "derivationTrace": "Requirement: a line in any of the eight directions counts when it ends at an own piece",
+      "inputExample": "{\"board\":[\"B.......\",\".W......\",\"..B.....\",\"........\",\"........\",\"........\",\"........\",\"........\"],\"rMove\":0,\"cMove\":0,\"color\":\"B\"}",
+      "description": "A diagonal of opponent pieces ends at the mover.",
+      "testCriteria": "Solver must report legal.",
+      "patterns": [
+        "ray-walk",
+        "eight-directions"
+      ]
+    },
+    {
+      "id": "req-edge-stop",
+      "title": "Line runs off the board",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge stop",
+      "derivationTrace": "Requirement: a ray that reaches the edge without an own piece is not a capture",
+      "inputExample": "{\"board\":[\".WW.....\",\"........\",\"........\",\"........\",\"........\",\"........\",\"........\",\"........\"],\"rMove\":0,\"cMove\":0,\"color\":\"B\"}",
+      "description": "Opponent pieces reach the edge with no closing piece.",
+      "testCriteria": "Solver must report illegal.",
+      "patterns": [
+        "ray-walk",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "req-short-line",
+      "title": "Only one opponent piece",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short line",
+      "derivationTrace": "Requirement: the line needs at least three cells including the move",
+      "inputExample": "{\"board\":[\"........\",\"........\",\"........\",\"........\",\".....WB.\",\"........\",\"........\",\"........\"],\"rMove\":4,\"cMove\":4,\"color\":\"W\"}",
+      "description": "One opponent piece is between the move and an own piece.",
+      "testCriteria": "Solver must report illegal.",
+      "patterns": [
+        "ray-walk",
+        "minimum-length"
+      ]
+    },
+    {
+      "id": "strat-minimum-length",
+      "title": "Exactly three cells",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Minimum length",
+      "derivationTrace": "Strategy: the boundary of the three-cell rule is checked with a legal line of exact length",
+      "inputExample": "{\"board\":[\"........\",\"........\",\"........\",\"........\",\"W.......\",\"B.......\",\"B.......\",\"........\"],\"rMove\":7,\"cMove\":0,\"color\":\"W\"}",
+      "description": "Two opponent pieces then an own piece make the smallest legal line.",
+      "testCriteria": "Solver must report legal.",
+      "patterns": [
+        "ray-walk",
+        "minimum-length"
+      ]
+    }
+  ]
+}

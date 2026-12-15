@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3162",
+  "number": "3162",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pairwise divisibility count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Match",
+    "Factor Boundary",
+    "Repeated Values"
+  ],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "No pair satisfies the rule",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Match",
+      "derivationTrace": "Requirement: if no divisibility holds, the count is zero",
+      "inputExample": "{\"nums1\":[2,4],\"nums2\":[3],\"k\":1}",
+      "description": "The zero result must still show each pair being rejected.",
+      "testCriteria": "The count must be zero.",
+      "patterns": [
+        "pair-enumeration",
+        "zero-count"
+      ]
+    },
+    {
+      "id": "req-factor",
+      "title": "Factor exactly at the boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Factor Boundary",
+      "derivationTrace": "Requirement: nums2[j] times k can equal nums1[i] exactly",
+      "inputExample": "{\"nums1\":[6,12],\"nums2\":[2,3],\"k\":1}",
+      "description": "Exact divisibility (remainder zero) is the boundary check.",
+      "testCriteria": "Pairs whose product exactly divides must be counted.",
+      "patterns": [
+        "pair-enumeration",
+        "divisibility"
+      ]
+    },
+    {
+      "id": "main-repeat",
+      "title": "Repeated values in both arrays",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Values",
+      "derivationTrace": "Strategy: duplicate values create multiple pairs, each counted separately",
+      "inputExample": "{\"nums1\":[4,4,8],\"nums2\":[2,2],\"k\":2}",
+      "description": "Duplicates should each count as their own index pair.",
+      "testCriteria": "Every index pair must be counted, not just distinct values.",
+      "patterns": [
+        "pair-enumeration",
+        "duplicates"
+      ]
+    },
+    {
+      "id": "main-k",
+      "title": "Larger multiplier k",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Factor Boundary",
+      "derivationTrace": "Strategy: nums2[j] times k is the divisor, so k changes which pairs pass",
+      "inputExample": "{\"nums1\":[10,20,30],\"nums2\":[1,5],\"k\":3}",
+      "description": "The same arrays with a different k give different counts, so the divisor must include k.",
+      "testCriteria": "The divisor must be nums2 value times k, checked against each nums1 value.",
+      "patterns": [
+        "pair-enumeration",
+        "multiplier"
+      ]
+    }
+  ]
+}

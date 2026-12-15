@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3160",
+  "number": "3160",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two hash maps for ball color and color counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repaint Same Color",
+    "Last Ball Leaves",
+    "Ball Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-ball",
+      "title": "Ball numbered zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ball Zero",
+      "derivationTrace": "Requirement: balls are numbered from zero, so the first key is valid",
+      "inputExample": "{\"limit\":3,\"queries\":[[0,1],[0,2]]}",
+      "description": "The lower bound of the ball id is the key used for the first insert.",
+      "testCriteria": "The first repaint must move the colour count from one colour to another.",
+      "patterns": [
+        "hash-maps",
+        "boundary-key"
+      ]
+    },
+    {
+      "id": "req-same",
+      "title": "Repaint to the colour already held",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repaint Same Color",
+      "derivationTrace": "Requirement: repainting to the same colour must not change the distinct count",
+      "inputExample": "{\"limit\":4,\"queries\":[[1,3],[1,3]]}",
+      "description": "The second query changes nothing; the distinct count must stay put.",
+      "testCriteria": "The distinct count after the second query must equal the count after the first.",
+      "patterns": [
+        "hash-maps",
+        "idempotent-update"
+      ]
+    },
+    {
+      "id": "main-leave",
+      "title": "Last ball of a colour leaves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last Ball Leaves",
+      "derivationTrace": "Strategy: when a colour count drops to zero the distinct count falls by one",
+      "inputExample": "{\"limit\":3,\"queries\":[[0,5],[1,5],[2,6],[1,6]]}",
+      "description": "Moving the last ball out of a colour should remove that colour from the distinct count.",
+      "testCriteria": "The trace must show the colour count reaching zero and the distinct count decreasing.",
+      "patterns": [
+        "hash-maps",
+        "count-decrement"
+      ]
+    },
+    {
+      "id": "main-many",
+      "title": "Many balls share one colour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repaint Same Color",
+      "derivationTrace": "Strategy: moving one ball at a time keeps the per-colour count consistent",
+      "inputExample": "{\"limit\":5,\"queries\":[[0,2],[1,2],[2,2],[3,4],[0,4]]}",
+      "description": "Several balls join one colour and then leave, so counts must rise and fall together.",
+      "testCriteria": "The trace must end with the counts matching the final colouring.",
+      "patterns": [
+        "hash-maps",
+        "count-tracking"
+      ]
+    }
+  ]
+}

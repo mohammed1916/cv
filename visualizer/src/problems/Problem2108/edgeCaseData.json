@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2108",
+  "number": "2108",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-pointer palindrome check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Odd length",
+    "Even length",
+    "Empty result",
+    "Late match"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "A one letter word is a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd length",
+      "derivationTrace": "Requirement: a single letter reads the same both ways",
+      "inputExample": "[\"q\"]",
+      "description": "The only word has no pair of ends to mismatch.",
+      "testCriteria": "The answer is that single word.",
+      "patterns": [
+        "two-pointer-palindrome"
+      ]
+    },
+    {
+      "id": "req-none-found",
+      "title": "No word reads the same both ways",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty result",
+      "derivationTrace": "Requirement: when no word is a palindrome, the answer is an empty string",
+      "inputExample": "[\"ab\", \"cd\"]",
+      "description": "Every word fails at its first comparison.",
+      "testCriteria": "The answer must be the empty string, not a word.",
+      "patterns": [
+        "two-pointer-palindrome",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "strat-late-match",
+      "title": "The first palindrome is not the first word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late match",
+      "derivationTrace": "Strategy: stop at the first word whose pointers meet without a mismatch",
+      "inputExample": "[\"abc\", \"xyzyx\", \"aa\"]",
+      "description": "The first word fails at its first comparison, and the second word is the first to pass.",
+      "testCriteria": "The scan must skip the failing word and return the second word, not the later palindrome.",
+      "patterns": [
+        "two-pointer-palindrome",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "strat-even-length",
+      "title": "Even length palindrome",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even length",
+      "derivationTrace": "Strategy: the pointers must cross, not only meet, for an even length word",
+      "inputExample": "[\"abba\", \"aba\"]",
+      "description": "The first word has an even length, so the pointers pass each other rather than meeting on a letter.",
+      "testCriteria": "The even-length word must be accepted as a palindrome.",
+      "patterns": [
+        "two-pointer-palindrome"
+      ]
+    }
+  ]
+}

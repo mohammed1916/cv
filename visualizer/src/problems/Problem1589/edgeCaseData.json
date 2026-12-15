@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1589",
+  "number": "1589",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Difference array with greedy pairing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unused positions",
+    "Coverage",
+    "Bounds",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-uncovered",
+      "title": "Uncovered positions add nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unused positions",
+      "derivationTrace": "Requirement: a position no request touches has coverage zero",
+      "inputExample": "{\"nums\":[5,0,7],\"requests\":[[1,1]]}",
+      "description": "A large value at a position with zero coverage must not be counted. Only the covered positions should be paired.",
+      "testCriteria": "The answer must ignore positions whose coverage count is zero.",
+      "patterns": [
+        "zero-coverage",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Overlapping requests stack",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Coverage",
+      "derivationTrace": "Requirement: every request adds one to each position in its range",
+      "inputExample": "{\"nums\":[2,9,4,1],\"requests\":[[0,3],[0,3],[2,3]]}",
+      "description": "Overlapping ranges must add up, so the two heavy requests raise the counts of the shared right side.",
+      "testCriteria": "The coverage counts must show the stacked totals, not just one per position.",
+      "patterns": [
+        "difference-array",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-end-edge",
+      "title": "Difference array closes at the last index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: the difference array writes an end marker one past each range, so the last index needs room",
+      "inputExample": "{\"nums\":[3,8],\"requests\":[[1,1],[0,1]]}",
+      "description": "A request that ends at the final position is the boundary case for the closing marker.",
+      "testCriteria": "The final position must receive its own coverage and not fall outside the array.",
+      "patterns": [
+        "difference-array",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "strat-equal-counts",
+      "title": "Equal counts with equal values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: sorting counts and values separately must still pair the largest with the largest",
+      "inputExample": "{\"nums\":[4,4,4],\"requests\":[[0,1],[0,0]]}",
+      "description": "Repeated values and repeated counts make the pairing order ambiguous, but the sum should not change.",
+      "testCriteria": "Any tie-break order must give the same total as the sorted pairing.",
+      "patterns": [
+        "greedy-choice",
+        "sort-pairing"
+      ]
+    }
+  ]
+}

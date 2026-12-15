@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1639",
+  "number": "1639",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Column-by-column prefix table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Column",
+    "Repeated Letters",
+    "Impossible Letter",
+    "Column Order"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One letter target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Column",
+      "derivationTrace": "Requirement: a one letter target can be taken from any column that has that letter",
+      "inputExample": "{\"words\":[\"a\"],\"target\":\"a\"}",
+      "description": "The only word has one column with the letter.",
+      "testCriteria": "The count is the number of matching cells.",
+      "patterns": [
+        "column-scan",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "A letter that never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible Letter",
+      "derivationTrace": "Requirement: when a target letter has no matching column, the count is zero",
+      "inputExample": "{\"words\":[\"ab\",\"cd\"],\"target\":\"ae\"}",
+      "description": "Letter e never appears in any word.",
+      "testCriteria": "The result is zero.",
+      "patterns": [
+        "zero-count"
+      ]
+    },
+    {
+      "id": "str-column-order",
+      "title": "Letters must come from increasing columns",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Column Order",
+      "derivationTrace": "Strategy: columns are consumed left to right, so the target cannot take letters from earlier columns",
+      "inputExample": "{\"words\":[\"ba\",\"ab\"],\"target\":\"ab\"}",
+      "description": "The letters a and b appear in opposite orders across the two words.",
+      "testCriteria": "The count reflects only left-to-right column choices.",
+      "patterns": [
+        "prefix-table",
+        "ordered-columns"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "Repeated letters in a column",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Letters",
+      "derivationTrace": "Strategy: each column can supply the same letter from several words, and each choice counts separately",
+      "inputExample": "{\"words\":[\"aa\",\"ab\"],\"target\":\"aa\"}",
+      "description": "Column zero offers the letter a from both words, and that repetition multiplies the choices.",
+      "testCriteria": "Each separate word choice is counted, not one per distinct letter.",
+      "patterns": [
+        "prefix-table",
+        "multiplicity"
+      ]
+    }
+  ]
+}

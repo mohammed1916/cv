@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1803",
+  "number": "1803",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Trie walk counting below limit",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal values",
+    "Boundary",
+    "Empty range"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Equal values never form a valid pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: low is at least one, and equal values xor to zero",
+      "inputExample": "{\"nums\":[4,4,4],\"low\":1,\"high\":10}",
+      "description": "Duplicates produce xor zero, which lies below the range, so they must be excluded.",
+      "testCriteria": "The count only includes pairs with distinct values.",
+      "patterns": [
+        "trie-count-below",
+        "xor-range"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One element has no pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty range",
+      "derivationTrace": "Requirement: a pair needs two indices i less than j",
+      "inputExample": "{\"nums\":[9],\"low\":1,\"high\":50}",
+      "description": "Only one index exists, so the answer is zero.",
+      "testCriteria": "The count is 0 and the trace does not search an empty trie.",
+      "patterns": [
+        "trie-count-below"
+      ]
+    },
+    {
+      "id": "strat-boundary",
+      "title": "Range endpoints are both counted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: subtract the count below low from the count below high plus one, so both endpoints are included",
+      "inputExample": "{\"nums\":[1,2,3,4],\"low\":2,\"high\":3}",
+      "description": "Pairs whose xor equals low or high sit exactly on the subtraction boundary.",
+      "testCriteria": "Pairs with xor exactly 2 or 3 are included and nothing else.",
+      "patterns": [
+        "trie-count-below",
+        "xor-range"
+      ]
+    },
+    {
+      "id": "strat-large",
+      "title": "Mixed values across the range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the trie walk must follow bits of values up to 50 and compare to a limit up to 60",
+      "inputExample": "{\"nums\":[50,13,7,42,21],\"low\":5,\"high\":40}",
+      "description": "Several xor results straddle the limit and rely on the bit-by-bit comparison.",
+      "testCriteria": "The answer matches counting each pair directly.",
+      "patterns": [
+        "trie-count-below",
+        "xor-range"
+      ]
+    }
+  ]
+}

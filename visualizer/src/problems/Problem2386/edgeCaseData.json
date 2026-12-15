@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2386",
+  "number": "2386",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and heap expansion",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "k Equals One",
+    "Negatives",
+    "Zero Value",
+    "Largest k"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "k equal to one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "k Equals One",
+      "derivationTrace": "The first subset sum is the largest one, which is the sum of the positive values.",
+      "inputExample": "{\"nums\":[3,-1,2],\"k\":1}",
+      "description": "The answer should equal the best subset sum, which the heap must reach first.",
+      "testCriteria": "Largest first",
+      "patterns": [
+        "heap-expansion",
+        "k-smallest-sums"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "All negative values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negatives",
+      "derivationTrace": "Every value is negative, so the sum of positives is zero and the expansion must work from the empty subset upward.",
+      "inputExample": "{\"nums\":[-3,-1,-2],\"k\":3}",
+      "description": "The trace should show the heap order of subset sums with the empty set as the starting point.",
+      "testCriteria": "No positives",
+      "patterns": [
+        "heap-expansion",
+        "empty-subset"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Zero among the values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Value",
+      "derivationTrace": "A zero adds a subset sum that equals an existing one, so the k-th value may repeat.",
+      "inputExample": "{\"nums\":[0,4,-4],\"k\":4}",
+      "description": "The solver should count equal sums from different subsets as separate entries in the order.",
+      "testCriteria": "Repeated sums",
+      "patterns": [
+        "heap-expansion",
+        "duplicate-sums"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "k near the total number of subsets",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Largest k",
+      "derivationTrace": "With k close to two to the power of the length, the answer comes from the smallest subset sums, so the expansion must reach the far end.",
+      "inputExample": "{\"nums\":[5,-2,7,1],\"k\":16}",
+      "description": "The trace should show the expansion running long enough to reach the last subset.",
+      "testCriteria": "Far end",
+      "patterns": [
+        "heap-expansion",
+        "k-smallest-sums"
+      ]
+    }
+  ]
+}

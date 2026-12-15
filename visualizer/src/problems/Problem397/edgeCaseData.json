@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem397",
+  "number": "397",
+  "approaches": [
+    { "id": "main", "name": "Greedy on the low two bits", "isMain": true }
+  ],
+  "tags": ["Minimum", "Special three", "Low bits", "Large"],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "n is already 1",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: n can be 1, which needs zero replacements",
+      "inputExample": "1",
+      "description": "The loop never runs when n is already the target.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["greedy-choice"]
+    },
+    {
+      "id": "strat-three",
+      "title": "The value 3 is an exception",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Special three",
+      "derivationTrace": "Strategy: for n = 3, adding 1 leads to 4, which is not better than subtracting",
+      "inputExample": "3",
+      "description": "Subtracting first gives 2 and then 1, which is shorter than the add rule would give.",
+      "testCriteria": "The answer is the count reached by subtracting 1, not by adding.",
+      "patterns": ["greedy-choice", "low-bit-rule"]
+    },
+    {
+      "id": "strat-low-bits",
+      "title": "Low two bits pick the direction",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Low bits",
+      "derivationTrace": "Strategy: an odd n with n mod 4 equal to 1 subtracts, and one with n mod 4 equal to 3 adds",
+      "inputExample": "7",
+      "description": "Both directions for 7 lead to the same short path, which checks the mod 4 rule.",
+      "testCriteria": "The answer is the minimum count, which the greedy choice must reach.",
+      "patterns": ["greedy-choice", "low-bit-rule"]
+    },
+    {
+      "id": "req-max-int",
+      "title": "The largest allowed n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large",
+      "derivationTrace": "Requirement: n can be 2^31 - 1, so n + 1 must not overflow a 32-bit integer",
+      "inputExample": "2147483647",
+      "description": "The add step on the largest value must not wrap around.",
+      "testCriteria": "The solver handles n + 1 without overflow and returns the minimum count.",
+      "patterns": ["greedy-choice", "low-bit-rule"]
+    }
+  ]
+}

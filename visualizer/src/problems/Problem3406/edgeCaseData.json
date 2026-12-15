@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3406",
+  "number": "3406",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two moving starts compare suffixes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Friend",
+    "Uniform Word",
+    "Repeated Block",
+    "Decreasing Run"
+  ],
+  "cases": [
+    {
+      "id": "req-one-friend",
+      "title": "One friend",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Friend",
+      "derivationTrace": "Requirement: with one friend the largest piece is the full word",
+      "inputExample": "{\"word\":\"yzxy\",\"numFriends\":1}",
+      "description": "The answer is the whole word and the starts never need to move.",
+      "testCriteria": "The early return gives the word unchanged.",
+      "patterns": [
+        "two-pointers",
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-uniform",
+      "title": "All letters equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform Word",
+      "derivationTrace": "Requirement: when all letters match, the moving starts must stop without looping",
+      "inputExample": "{\"word\":\"aaaa\",\"numFriends\":2}",
+      "description": "Equal characters make both starts advance together until the end.",
+      "testCriteria": "The trace shows the shared offset growing and the answer is the full uniform run.",
+      "patterns": [
+        "two-pointers",
+        "uniform-input"
+      ]
+    },
+    {
+      "id": "strat-repeat",
+      "title": "Repeated block between starts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Block",
+      "derivationTrace": "Strategy: a repeated block between two candidate starts forces a jump past the whole block",
+      "inputExample": "{\"word\":\"bcbcbd\",\"numFriends\":2}",
+      "description": "The inner match length decides how far the losing start can skip.",
+      "testCriteria": "The trace shows the losing start jumping past the block.",
+      "patterns": [
+        "two-pointers",
+        "suffix-compare"
+      ]
+    },
+    {
+      "id": "strat-decreasing",
+      "title": "Decreasing letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Decreasing Run",
+      "derivationTrace": "Strategy: when a later letter is smaller, the earlier start cannot win and the other start must advance",
+      "inputExample": "{\"word\":\"dcba\",\"numFriends\":2}",
+      "description": "The first character is the largest, so one start should win immediately.",
+      "testCriteria": "The trace shows one start being kept and the other discarded.",
+      "patterns": [
+        "two-pointers",
+        "suffix-compare"
+      ]
+    }
+  ]
+}

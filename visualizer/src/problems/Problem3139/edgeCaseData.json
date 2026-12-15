@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3139",
+  "number": "3139",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Candidate targets near balance",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Equal",
+    "Pairs cheaper",
+    "Singles cheaper",
+    "Balance point"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "Single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: nums can have one entry",
+      "inputExample": "{\"nums\":[4],\"cost1\":3,\"cost2\":1}",
+      "description": "No other value needs raising, so the cost is zero.",
+      "testCriteria": "The answer should be zero.",
+      "patterns": [
+        "target-candidate-scan"
+      ]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "All values already equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal",
+      "derivationTrace": "Requirement: equal values need no steps",
+      "inputExample": "{\"nums\":[5,5,5],\"cost1\":2,\"cost2\":7}",
+      "description": "The target is the value itself, so no deficits exist.",
+      "testCriteria": "The answer should be zero.",
+      "patterns": [
+        "target-candidate-scan"
+      ]
+    },
+    {
+      "id": "req-pairs-cheaper",
+      "title": "Paired steps are cheaper",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pairs cheaper",
+      "derivationTrace": "Requirement: a pair costs cost2 and lifts two values, so it wins when cost2 is less than twice cost1",
+      "inputExample": "{\"nums\":[1,9],\"cost1\":5,\"cost2\":1}",
+      "description": "Two large deficits can be closed by pairs at a low price.",
+      "testCriteria": "The solver should choose the paired plan.",
+      "patterns": [
+        "target-candidate-scan",
+        "pair-versus-single"
+      ]
+    },
+    {
+      "id": "req-singles-cheaper",
+      "title": "Single steps are cheaper",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Singles cheaper",
+      "derivationTrace": "Requirement: when cost2 is high, single steps are better",
+      "inputExample": "{\"nums\":[1,9],\"cost1\":1,\"cost2\":10}",
+      "description": "Single steps cost less than pairs, so the plan should use singles only.",
+      "testCriteria": "The solver should report the single-step plan.",
+      "patterns": [
+        "target-candidate-scan",
+        "pair-versus-single"
+      ]
+    },
+    {
+      "id": "strat-balance-point",
+      "title": "Balance point target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Balance point",
+      "derivationTrace": "Strategy: the candidate targets near the balance point are checked",
+      "inputExample": "{\"nums\":[2,6,6,9],\"cost1\":4,\"cost2\":3}",
+      "description": "The best target sits near where the largest deficit fits within the others, and the solver checks a few nearby targets.",
+      "testCriteria": "The trace should show the candidates tried and the cheapest one.",
+      "patterns": [
+        "target-candidate-scan",
+        "balance-point"
+      ]
+    }
+  ]
+}

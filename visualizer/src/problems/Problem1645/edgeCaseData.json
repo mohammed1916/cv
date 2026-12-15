@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1645",
+  "number": "1645",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monthly drivers joined versus accepted drivers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Year Boundary",
+    "Late Join",
+    "Join Month End",
+    "Distinct Drivers"
+  ],
+  "cases": [
+    {
+      "id": "req-out-year",
+      "title": "Ride outside the year",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Year Boundary",
+      "derivationTrace": "Requirement: only requests in the reporting year count, so an outside ride cannot affect any month",
+      "inputExample": "{\"Drivers\":[{\"driver_id\":1,\"join_date\":\"2020-02-29\"}],\"Rides\":[{\"ride_id\":1,\"user_id\":5,\"requested_at\":\"2021-01-01\"}],\"AcceptedRides\":[{\"ride_id\":1,\"driver_id\":1,\"ride_distance\":8,\"ride_duration\":4}]}",
+      "description": "The only ride falls in the following year.",
+      "testCriteria": "No reported month counts that ride.",
+      "patterns": [
+        "date-window",
+        "year-boundary"
+      ]
+    },
+    {
+      "id": "str-leap",
+      "title": "Leap day join",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Join Month End",
+      "derivationTrace": "Strategy: a driver who joins on the last day of a month is counted for that month",
+      "inputExample": "{\"Drivers\":[{\"driver_id\":3,\"join_date\":\"2020-02-29\"}],\"Rides\":[{\"ride_id\":4,\"user_id\":9,\"requested_at\":\"2020-02-20\"}],\"AcceptedRides\":[{\"ride_id\":4,\"driver_id\":3,\"ride_distance\":12,\"ride_duration\":9}]}",
+      "description": "February ends on a leap day in 2020, so the join date is a month end.",
+      "testCriteria": "The driver is counted in the month of joining.",
+      "patterns": [
+        "month-end-date",
+        "leap-year"
+      ]
+    },
+    {
+      "id": "str-distinct",
+      "title": "Repeat accepts in one month",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct Drivers",
+      "derivationTrace": "Strategy: repeated accepted rides by one driver in one month are counted once",
+      "inputExample": "{\"Drivers\":[{\"driver_id\":1,\"join_date\":\"2020-01-03\"},{\"driver_id\":2,\"join_date\":\"2020-01-20\"}],\"Rides\":[{\"ride_id\":1,\"user_id\":1,\"requested_at\":\"2020-01-05\"},{\"ride_id\":2,\"user_id\":2,\"requested_at\":\"2020-01-09\"}],\"AcceptedRides\":[{\"ride_id\":1,\"driver_id\":1,\"ride_distance\":5,\"ride_duration\":4},{\"ride_id\":2,\"driver_id\":1,\"ride_distance\":6,\"ride_duration\":5}]}",
+      "description": "Driver one accepts two January rides.",
+      "testCriteria": "Driver one appears once in the January distinct count.",
+      "patterns": [
+        "distinct-count",
+        "group-by-aggregate"
+      ]
+    },
+    {
+      "id": "str-late-join",
+      "title": "Driver joins after the requests",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Late Join",
+      "derivationTrace": "Strategy: a driver who joins late is excluded from earlier months even if rides exist",
+      "inputExample": "{\"Drivers\":[{\"driver_id\":4,\"join_date\":\"2020-12-31\"}],\"Rides\":[{\"ride_id\":8,\"user_id\":2,\"requested_at\":\"2020-03-01\"}],\"AcceptedRides\":[{\"ride_id\":8,\"driver_id\":4,\"ride_distance\":3,\"ride_duration\":2}]}",
+      "description": "Driver four joins only at year end, after the March request.",
+      "testCriteria": "March does not count that driver as joined.",
+      "patterns": [
+        "join-month-filter",
+        "date-window"
+      ]
+    }
+  ]
+}

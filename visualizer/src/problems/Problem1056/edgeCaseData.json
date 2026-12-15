@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1056",
+  "number": "1056",
+  "approaches": [
+    { "id": "main", "name": "Digit mapping and reverse compare", "isMain": true }
+  ],
+  "tags": ["Zero digits", "Self-rotating", "Six and nine", "Bad digit", "Single digit"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero rotates to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero digits",
+      "derivationTrace": "Requirement: 0 is a valid digit that maps to itself, so the rotated number equals the original",
+      "inputExample": "0",
+      "description": "Rotating 0 gives 0, so the rotated number is not different.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["digit-rotation", "edge-zero"]
+    },
+    {
+      "id": "strat-self",
+      "title": "Palindromic rotation is not confusing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Self-rotating",
+      "derivationTrace": "Strategy: the rotated value is compared with the original, so a number that rotates to itself must return false",
+      "inputExample": "1001",
+      "description": "Each digit maps to itself and the order reverses to the same pattern, so the rotated value equals 1001.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["digit-rotation", "compare-with-original"]
+    },
+    {
+      "id": "strat-six-nine",
+      "title": "Six and nine swap roles",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Six and nine",
+      "derivationTrace": "Strategy: 6 and 9 are each other's rotation, so they must be read in reverse order when rebuilding the number",
+      "inputExample": "69",
+      "description": "Reading from the last digit gives 9 becomes 6 first, then 6 becomes 9, so the rotated number is 96.",
+      "testCriteria": "The answer is true, because 96 differs from 69.",
+      "patterns": ["digit-rotation", "reverse-build"]
+    },
+    {
+      "id": "strat-bad",
+      "title": "A digit with no rotation rejects the number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bad digit",
+      "derivationTrace": "Strategy: digits 2, 3, 4, 5 and 7 have no 180-degree form, so the scan must stop as soon as one appears",
+      "inputExample": "23",
+      "description": "The last digit 3 has no rotation, so the check ends before the leading 2 is considered.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["digit-rotation", "early-reject"]
+    },
+    {
+      "id": "req-single",
+      "title": "One digit that changes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: a single valid digit is the smallest input, and 6 turns into 9",
+      "inputExample": "6",
+      "description": "A one-digit number is confusing when its rotation is a different digit.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["digit-rotation", "edge-single-element"]
+    }
+  ]
+}

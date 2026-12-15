@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3135",
+  "number": "3135",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Longest shared run table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No overlap",
+    "Identical",
+    "Length gap",
+    "Shared run",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-no-overlap",
+      "title": "No letters in common",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No overlap",
+      "derivationTrace": "Requirement: strings may share no letters, so the trimmed core is empty",
+      "inputExample": "{\"s\":\"abc\",\"t\":\"xyz\"}",
+      "description": "Nothing can be kept, so every character must be removed or added.",
+      "testCriteria": "The cost should show the full removal and insertion path.",
+      "patterns": [
+        "longest-common-run"
+      ]
+    },
+    {
+      "id": "req-identical",
+      "title": "Identical strings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical",
+      "derivationTrace": "Requirement: equal strings need no changes",
+      "inputExample": "{\"s\":\"same\",\"t\":\"same\"}",
+      "description": "The whole string is a shared run, so the trimmed core covers both strings.",
+      "testCriteria": "The trace should show the full-length run.",
+      "patterns": [
+        "longest-common-run"
+      ]
+    },
+    {
+      "id": "req-length-gap",
+      "title": "Very different lengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length gap",
+      "derivationTrace": "Requirement: one string can be much shorter than the other",
+      "inputExample": "{\"s\":\"a\",\"t\":\"abc\"}",
+      "description": "The shorter string contributes one shared character, and the rest must be added.",
+      "testCriteria": "The solver should treat the single letter as the run and count the extra characters.",
+      "patterns": [
+        "longest-common-run"
+      ]
+    },
+    {
+      "id": "strat-shared-run",
+      "title": "Longest shared substring chosen",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared run",
+      "derivationTrace": "Strategy: the table keeps the length of the current common run and takes the best value",
+      "inputExample": "{\"s\":\"xabcy\",\"t\":\"pabcq\"}",
+      "description": "The shared core abc is the longest run, so the remaining characters at each end are counted.",
+      "testCriteria": "The answer should follow from the best run in the table.",
+      "patterns": [
+        "longest-common-run",
+        "run-table"
+      ]
+    },
+    {
+      "id": "req-repeats",
+      "title": "Repeated letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: repeated letters can match in several places",
+      "inputExample": "{\"s\":\"aaaa\",\"t\":\"aa\"}",
+      "description": "Several places match, but only the longest run counts, which tests that the best run is kept.",
+      "testCriteria": "The solver should pick the longest run, not the first match.",
+      "patterns": [
+        "longest-common-run"
+      ]
+    }
+  ]
+}

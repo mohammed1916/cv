@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1394",
+  "number": "1394",
+  "approaches": [
+    { "id": "main", "name": "Count map", "isMain": true }
+  ],
+  "tags": ["No Lucky Value", "Single Lucky Value", "Largest Qualifier", "Negative Value"],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "No value equals its own count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Lucky Value",
+      "derivationTrace": "Requirement: when no value qualifies, the answer is -1",
+      "inputExample": "{\"arr\":[2,4,4,4]}",
+      "description": "The value 2 appears once and 4 appears three times, so neither matches its count.",
+      "testCriteria": "The answer is -1.",
+      "patterns": ["frequency-map", "count-equals-value"]
+    },
+    {
+      "id": "req-single-lucky",
+      "title": "A value that occurs once qualifies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Lucky Value",
+      "derivationTrace": "Requirement: a value of 1 is lucky when it occurs exactly once",
+      "inputExample": "{\"arr\":[7,1,6]}",
+      "description": "The only qualifying value is 1, reached because its count is 1. The other values appear once but are not 1.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["frequency-map", "count-equals-value"]
+    },
+    {
+      "id": "strategy-largest",
+      "title": "Several values qualify and the largest wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Largest Qualifier",
+      "derivationTrace": "Strategy: after counting, keep the largest key whose count matches it",
+      "inputExample": "{\"arr\":[3,3,3,2,2,5]}",
+      "description": "Both 3 (three copies) and 2 (two copies) are lucky. Taking the first match in input order would return the wrong one.",
+      "testCriteria": "The answer is 3.",
+      "patterns": ["frequency-map", "largest-qualifier"]
+    },
+    {
+      "id": "strategy-negative",
+      "title": "Negative values can never be lucky",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Value",
+      "derivationTrace": "Strategy: counts are never negative, so a negative key cannot equal its count",
+      "inputExample": "{\"arr\":[-2,-2,4]}",
+      "description": "The value -2 appears twice, but a count is never negative, so it does not qualify.",
+      "testCriteria": "The answer is -1.",
+      "patterns": ["frequency-map", "count-equals-value"]
+    }
+  ]
+}

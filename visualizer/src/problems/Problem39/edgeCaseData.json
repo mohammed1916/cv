@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem39",
+  "number": "39",
+  "approaches": [
+    {
+      "id": "backtracking-with-reuse",
+      "name": "Backtracking with reuse",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No match",
+    "Reuse",
+    "Overshoot",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No combination reaches the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: the list of combinations can be empty",
+      "inputExample": "[[3,5],4]",
+      "description": "Every sum from these candidates skips the target, so no path is recorded.",
+      "testCriteria": "The answer is an empty list of combinations.",
+      "patterns": [
+        "no-solution"
+      ]
+    },
+    {
+      "id": "req-reuse-one",
+      "title": "One candidate repeated",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reuse",
+      "derivationTrace": "Requirement: a candidate may be used any number of times",
+      "inputExample": "[[4],12]",
+      "description": "The only candidate must be reused to reach the target exactly.",
+      "testCriteria": "The answer contains the repeated candidate the exact number of times needed to reach the target.",
+      "patterns": [
+        "reuse-same-index"
+      ]
+    },
+    {
+      "id": "req-overshoot",
+      "title": "Every branch overshoots",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overshoot",
+      "derivationTrace": "Requirement: a sum past the target cannot become a valid combination",
+      "inputExample": "[[2,6],5]",
+      "description": "Every sum from these candidates is even, so the odd target is passed over and each branch must stop.",
+      "testCriteria": "The answer is empty, and the search abandons each sum once it passes the target.",
+      "patterns": [
+        "overshoot-prune"
+      ]
+    },
+    {
+      "id": "req-order",
+      "title": "Candidates given out of order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: each combination must appear once regardless of the input order",
+      "inputExample": "[[5,3,2],8]",
+      "description": "The unsorted candidates must still produce each combination once, in a stable order.",
+      "testCriteria": "Each combination appears once and the candidates are used in sorted order inside each combination.",
+      "patterns": [
+        "sorted-candidates",
+        "combination-dedup-by-index"
+      ]
+    },
+    {
+      "id": "strat-mixed-reuse",
+      "title": "Reuse then a larger candidate",
+      "origin": "strategy",
+      "approach": "backtracking-with-reuse",
+      "tag": "Reuse",
+      "derivationTrace": "Strategy: after a reused candidate returns, the search must continue at the same index or move on to the next candidate",
+      "inputExample": "[[2,4,5],9]",
+      "description": "A combination mixes a reused small candidate with a larger one, so both the stay-at-index and move-on branches are needed.",
+      "testCriteria": "Each combination found is a multiset of candidates summing to the target, with no repeated order of the same multiset.",
+      "patterns": [
+        "reuse-same-index",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

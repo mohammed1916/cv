@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2079",
+  "number": "2079",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk forward and return to refill when needed",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact Capacity",
+    "Mid-row Refill",
+    "Single Plant",
+    "Large Need"
+  ],
+  "cases": [
+    {
+      "id": "req-single-plant",
+      "title": "One plant only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Plant",
+      "derivationTrace": "Requirement: there can be one plant",
+      "inputExample": "{\"plants\":[2],\"capacity\":2}",
+      "description": "A single plant needs one forward walk and no refill trip.",
+      "testCriteria": "The steps must equal the distance to that plant.",
+      "patterns": [
+        "walk-and-refill",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "str-exact-capacity",
+      "title": "Exact capacity needs no refill",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact Capacity",
+      "derivationTrace": "Strategy: refill only when remaining water is strictly insufficient",
+      "inputExample": "{\"plants\":[2,2,2],\"capacity\":6}",
+      "description": "Water that exactly covers the plants must not trigger a return trip.",
+      "testCriteria": "The total must be the plain walk, with no 2*i return added.",
+      "patterns": [
+        "walk-and-refill",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "str-mid-refill",
+      "title": "A refill happens partway along the row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mid-row Refill",
+      "derivationTrace": "Strategy: the refill cost depends on the index of the plant that runs out",
+      "inputExample": "{\"plants\":[1,4,1,3],\"capacity\":5}",
+      "description": "The trip back to the river depends on the position where the can runs dry, so the test must cover a refill after the first plant.",
+      "testCriteria": "The step total must include the return trip of twice the plant index at exactly the refill point.",
+      "patterns": [
+        "walk-and-refill",
+        "refill-cost"
+      ]
+    },
+    {
+      "id": "str-large-need",
+      "title": "A large need causes repeated refills",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Need",
+      "derivationTrace": "Strategy: several refills accumulate their own return costs",
+      "inputExample": "{\"plants\":[3,3,3,3],\"capacity\":4}",
+      "description": "Each refill adds a separate round trip, so the answer must add every return rather than only the first.",
+      "testCriteria": "The total must include each refill trip that the rule triggers.",
+      "patterns": [
+        "walk-and-refill",
+        "refill-cost"
+      ]
+    }
+  ]
+}

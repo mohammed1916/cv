@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem192",
+  "number": "192",
+  "approaches": [
+    { "id": "main", "name": "Split, sort, count runs, rank", "isMain": true }
+  ],
+  "tags": ["Ties", "Repeated Words", "Single Word", "Blank Input"],
+  "cases": [
+    {
+      "id": "req-blank",
+      "title": "A file with only whitespace has no words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blank Input",
+      "derivationTrace": "Requirement: the output lists words, so a file with none must print nothing",
+      "inputExample": "   \n\n  \n",
+      "description": "Blank lines and spaces produce no tokens after splitting. The pipeline must print nothing rather than an empty count line.",
+      "testCriteria": "The split produces zero words, no count lines are printed, and the trace ends without a ranking step.",
+      "patterns": ["word-count-sort", "empty-input"]
+    },
+    {
+      "id": "req-single",
+      "title": "One distinct word prints one line",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Word",
+      "derivationTrace": "Requirement: a text can repeat one word many times, which should give exactly one output line",
+      "inputExample": "echo\necho\necho",
+      "description": "All tokens fall into a single run after sorting. The count is the run length and the output has one line.",
+      "testCriteria": "There is one run of length 3, and the printed output is one line with the word and the count 3.",
+      "patterns": ["word-count-sort", "run-length-count"]
+    },
+    {
+      "id": "strat-ties",
+      "title": "Equal counts need the ranking rule applied to all of them",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: after counting runs, the sort by count must keep tied words in a defined order",
+      "inputExample": "pear apple pear fig apple",
+      "description": "Two words appear twice and one appears once. The ranking step must place the two tied words before the single word, and the tie order must follow the solver's own rule.",
+      "testCriteria": "The highest counts come first, the single word comes last, and the trace shows the tie resolved by the stated rule.",
+      "patterns": ["word-count-sort", "tie-breaking"]
+    },
+    {
+      "id": "strat-adjacent",
+      "title": "Equal words must be adjacent before counting",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Words",
+      "derivationTrace": "Strategy: a run of equal words is counted only after sorting places the copies next to each other",
+      "inputExample": "kiwi plum kiwi lime plum kiwi",
+      "description": "The copies of kiwi are spread through the input. Without sorting, a single pass that counts only neighbours would split them.",
+      "testCriteria": "After sorting, the three kiwi entries form one run of length 3, and plum forms a run of length 2.",
+      "patterns": ["word-count-sort", "adjacent-runs"]
+    }
+  ]
+}

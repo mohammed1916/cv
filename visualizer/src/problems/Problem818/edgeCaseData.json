@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem818",
+  "number": "818",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DP over positions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Target One",
+    "Powers of Two",
+    "Backtrack",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-target-one",
+      "title": "Target one takes one step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target One",
+      "derivationTrace": "Requirement: a single accelerate reaches position one",
+      "inputExample": "1",
+      "description": "The smallest target needs one accelerate instruction.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "position-dp",
+        "minimum-target"
+      ]
+    },
+    {
+      "id": "req-power-of-two",
+      "title": "A power of two needs no back-off",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Powers of Two",
+      "derivationTrace": "Requirement: doubling speed three times reaches four with no reverse",
+      "inputExample": "4",
+      "description": "Positions one, two and four are reached by accelerating only.",
+      "testCriteria": "The answer must be 3.",
+      "patterns": [
+        "position-dp",
+        "power-of-two"
+      ]
+    },
+    {
+      "id": "str-overshoot-back",
+      "title": "Overshoot then reverse",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backtrack",
+      "derivationTrace": "Strategy: the DP compares overshooting and reversing against a direct approach",
+      "inputExample": "6",
+      "description": "Six is not a power of two, so the best path overshoots and then backs off.",
+      "testCriteria": "The answer must come from the overshoot-and-reverse branch, not from brute stepping.",
+      "patterns": [
+        "position-dp",
+        "overshoot-reverse"
+      ]
+    },
+    {
+      "id": "req-large-target",
+      "title": "The largest target stays within bounds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the visualization caps targets at 2000, so the table must cover that range",
+      "inputExample": "2000",
+      "description": "The table must extend to the maximum target without running out of positions.",
+      "testCriteria": "The solver must return a finite answer for the largest allowed target.",
+      "patterns": [
+        "position-dp",
+        "bounds-check"
+      ]
+    }
+  ]
+}

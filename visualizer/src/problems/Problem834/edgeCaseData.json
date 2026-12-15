@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem834",
+  "number": "834",
+  "approaches": [
+    { "id": "main", "name": "Two DFS passes with rerooting", "isMain": true },
+    { "id": "bfs", "name": "BFS from every node", "isMain": false }
+  ],
+  "tags": ["Single node", "Path", "Star", "Reroot"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "One node and no edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: n can be 1, so the tree has no edges and every distance sum is zero",
+      "inputExample": "{\"n\":1,\"edges\":[]}",
+      "description": "The only node has no other nodes to reach.",
+      "testCriteria": "The output is [0]. No recursive step should add to the root.",
+      "patterns": ["boundary-minimum", "tree-rerooting"]
+    },
+    {
+      "id": "req-path",
+      "title": "A straight path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Path",
+      "derivationTrace": "Requirement: any tree is allowed, and a path is the deepest shape for distance changes",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[2,3]]}",
+      "description": "Moving the root along a path changes the distance sum by a large, uneven amount at each step.",
+      "testCriteria": "The downward pass must update each child from its parent. Each value must match a direct distance sum.",
+      "patterns": ["tree-rerooting", "subtree-size"]
+    },
+    {
+      "id": "strat-leaf-root",
+      "title": "Root at a leaf of a star",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "Strategy: rooting at node 0 makes the upward pass gather everything, then the downward pass must move to the centre",
+      "inputExample": "{\"n\":5,\"edges\":[[0,2],[2,1],[2,3],[2,4]]}",
+      "description": "Node 0 is a leaf, so the first pass only sees the centre's subtree from above. The downward pass must reach all the other leaves.",
+      "testCriteria": "Each leaf's total must include the other three leaves through the centre, which the rerooting update provides.",
+      "patterns": ["tree-rerooting", "subtree-size"]
+    },
+    {
+      "id": "alt-bfs-branch",
+      "title": "Branching tree checked independently",
+      "origin": "strategy",
+      "approach": "bfs",
+      "tag": "Reroot",
+      "derivationTrace": "Strategy (BFS alternative): every node's distance sum is computed directly from its own search",
+      "inputExample": "{\"n\":6,\"edges\":[[0,1],[1,2],[1,3],[3,4],[3,5]]}",
+      "description": "Several subtrees hang from different nodes, so the BFS result must agree with the rerooting answer.",
+      "testCriteria": "Each total from the BFS alternative must equal the rerooting result for the same node.",
+      "patterns": ["bfs-per-source", "tree-rerooting"]
+    }
+  ]
+}

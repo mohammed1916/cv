@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1308",
+  "number": "1308",
+  "approaches": [
+    { "id": "main", "name": "Window running sum", "isMain": true }
+  ],
+  "tags": ["Single gender", "Repeated days", "Ordering", "Mixed genders"],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One score row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single gender",
+      "derivationTrace": "Requirement: the table may hold a single row, so the only running total is that row's points",
+      "inputExample": "{\"scores\":[{\"player_name\":\"Lia\",\"gender\":\"female\",\"day\":\"2020-05-01\",\"score_points\":3}]}",
+      "description": "One daily group produces one running total, which equals its own points.",
+      "testCriteria": "A single running-total row is returned with the points of that row.",
+      "patterns": ["running-total", "group-then-accumulate"]
+    },
+    {
+      "id": "req-repeated-day",
+      "title": "Several rows on the same day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated days",
+      "derivationTrace": "Requirement: a gender can have many rows on one day, and they must be summed before the running total",
+      "inputExample": "{\"scores\":[{\"player_name\":\"Ned\",\"gender\":\"male\",\"day\":\"2020-06-01\",\"score_points\":4},{\"player_name\":\"Oz\",\"gender\":\"male\",\"day\":\"2020-06-01\",\"score_points\":6},{\"player_name\":\"Pam\",\"gender\":\"male\",\"day\":\"2020-06-02\",\"score_points\":1}]}",
+      "description": "Two rows share the first day, so that day's total is 10 before the next day adds on top of it.",
+      "testCriteria": "The daily group for the first day combines both rows, and the next day's running total starts from that combined value.",
+      "patterns": ["running-total", "group-by-day"]
+    },
+    {
+      "id": "strat-input-order",
+      "title": "Running totals follow day order, not input order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: the running total is built after sorting by gender and day, so the input order must not matter",
+      "inputExample": "{\"scores\":[{\"player_name\":\"Quin\",\"gender\":\"female\",\"day\":\"2020-07-03\",\"score_points\":5},{\"player_name\":\"Rae\",\"gender\":\"female\",\"day\":\"2020-07-01\",\"score_points\":2},{\"player_name\":\"Sol\",\"gender\":\"female\",\"day\":\"2020-07-02\",\"score_points\":8}]}",
+      "description": "The rows arrive as 3rd, 1st, 2nd. The running total must still add the 1st day before the 2nd and the 3rd.",
+      "testCriteria": "The running totals increase in day order, so the value for the latest day equals the sum of all three rows.",
+      "patterns": ["running-total", "sort-before-accumulate"]
+    },
+    {
+      "id": "strat-mixed-genders",
+      "title": "Two genders keep separate totals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed genders",
+      "derivationTrace": "Strategy: the running total is kept per gender, so one gender's points never carry into the other's",
+      "inputExample": "{\"scores\":[{\"player_name\":\"Tia\",\"gender\":\"female\",\"day\":\"2020-08-01\",\"score_points\":10},{\"player_name\":\"Uri\",\"gender\":\"male\",\"day\":\"2020-08-01\",\"score_points\":3},{\"player_name\":\"Vic\",\"gender\":\"male\",\"day\":\"2020-08-02\",\"score_points\":4}]}",
+      "description": "The female total is 10 and the male total is 3, then 7 on the next male day. Carrying one total into the other gender would give wrong values.",
+      "testCriteria": "The male running totals start from zero and reach 3 and then 7, unaffected by the female row.",
+      "patterns": ["running-total", "partition-by-key"]
+    }
+  ]
+}

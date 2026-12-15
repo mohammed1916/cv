@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2930",
+  "number": "2930",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Capped counts for l, e and t",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum",
+    "Repeats",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "Exactly the minimum length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "leet needs four letters, so the shortest valid length is the first one with any answer",
+      "inputExample": "4",
+      "description": "The only way to meet the requirement is a permutation of the required letters plus a free remainder of zero letters.",
+      "testCriteria": "Solver returns a nonzero count for the minimum length.",
+      "patterns": [
+        "capped-count-dp",
+        "minimum-length"
+      ]
+    },
+    {
+      "id": "req-below-minimum",
+      "title": "Length below the requirement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Fewer letters than the target substring cannot contain it, so the count is zero",
+      "inputExample": "3",
+      "description": "Tests the early exit where the required letters cannot fit.",
+      "testCriteria": "Solver returns zero.",
+      "patterns": [
+        "capped-count-dp",
+        "impossible-state"
+      ]
+    },
+    {
+      "id": "strat-repeat-e",
+      "title": "A repeated letter in the free part",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "The e state is capped at two, so extra e letters must not change the requirement",
+      "inputExample": "5",
+      "description": "Checks that a second e is counted as already satisfied rather than as a new requirement.",
+      "testCriteria": "Solver counts arrangements where e appears twice and l and t appear once.",
+      "patterns": [
+        "capped-count-dp",
+        "state-cap"
+      ]
+    },
+    {
+      "id": "req-large-length",
+      "title": "Upper length bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large",
+      "derivationTrace": "Length 40 tests that the state transitions keep counts exact with many free letters",
+      "inputExample": "40",
+      "description": "Multiplying by the 23 free letters at each step must stay exact.",
+      "testCriteria": "Solver returns the exact count at the largest permitted length.",
+      "patterns": [
+        "capped-count-dp",
+        "exact-arithmetic"
+      ]
+    }
+  ]
+}

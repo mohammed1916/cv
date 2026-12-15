@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2097",
+  "number": "2097",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Hierholzer Euler trail",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single pair",
+    "Start vertex",
+    "Cycle",
+    "Splice excursions"
+  ],
+  "cases": [
+    {
+      "id": "req-single-pair",
+      "title": "One pair forms the arrangement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pair",
+      "derivationTrace": "Requirement: every pair is used once in a continuous chain",
+      "inputExample": "{\"pairs\":[[3,4]]}",
+      "description": "A single directed pair is already a valid arrangement.",
+      "testCriteria": "The arrangement should contain that pair and the visual should show one edge.",
+      "patterns": [
+        "euler-trail",
+        "edge-once"
+      ]
+    },
+    {
+      "id": "strategy-cycle",
+      "title": "Closed cycle starts anywhere on it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: when every vertex balances, any starting vertex on the cycle works",
+      "inputExample": "{\"pairs\":[[1,2],[2,3],[3,1]]}",
+      "description": "The pairs form a loop, so the trail can start at any vertex.",
+      "testCriteria": "The arrangement should use all three pairs in a continuous loop; the visual should not repeat an edge.",
+      "patterns": [
+        "euler-trail",
+        "hierholzer"
+      ]
+    },
+    {
+      "id": "strategy-start-vertex",
+      "title": "Start has one more outgoing edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start vertex",
+      "derivationTrace": "Strategy: the start is the vertex with out-degree one greater than in-degree",
+      "inputExample": "{\"pairs\":[[5,6],[6,7],[7,8]]}",
+      "description": "Only the first vertex has one more outgoing edge than incoming, so it must start the trail.",
+      "testCriteria": "The visual should begin at vertex five and end at vertex eight.",
+      "patterns": [
+        "euler-trail",
+        "degree-balance"
+      ]
+    },
+    {
+      "id": "strategy-splice-excursion",
+      "title": "Side loop spliced into the main trail",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Splice excursions",
+      "derivationTrace": "Strategy: reversing postorder inserts each stuck excursion into the trail",
+      "inputExample": "{\"pairs\":[[1,2],[2,1],[2,3],[3,4]]}",
+      "description": "A detour that returns to a visited vertex must be inserted where it was discovered.",
+      "testCriteria": "The visual should show the excursion spliced in and every pair used exactly once.",
+      "patterns": [
+        "hierholzer",
+        "splice-excursions"
+      ]
+    },
+    {
+      "id": "strategy-repeated-vertex",
+      "title": "Vertex visited several times",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: a vertex can appear in the trail more than once without repeating its edges",
+      "inputExample": "{\"pairs\":[[4,5],[5,4],[4,6]]}",
+      "description": "The vertex four appears at two points, each time with a different outgoing edge.",
+      "testCriteria": "Check each pair appears once even though the vertex recurs.",
+      "patterns": [
+        "edge-once",
+        "hierholzer"
+      ]
+    }
+  ]
+}

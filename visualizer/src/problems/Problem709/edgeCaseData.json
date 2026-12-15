@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem709",
+  "number": "709",
+  "approaches": [
+    { "id": "main", "name": "Character shift", "isMain": true }
+  ],
+  "tags": ["Boundaries", "Unchanged", "Repetition"],
+  "cases": [
+    {
+      "id": "req-letter-edges",
+      "title": "Characters just outside the letter range stay put",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: only capital letters change, so the characters on either side of A to Z must be left alone",
+      "inputExample": "\"@AZ[`az{\"",
+      "description": "The two letters at the ends of the capital range change, while the neighbouring symbols @, [, backtick and brace stay exactly as typed.",
+      "testCriteria": "Only A and Z change, giving a and z. The symbols @, [, ` and { and the lowercase letters a and z do not move.",
+      "patterns": ["ascii-offset", "boundary-values"]
+    },
+    {
+      "id": "req-no-capitals",
+      "title": "A string with no capitals comes back unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unchanged",
+      "derivationTrace": "Requirement: non-letters and lowercase letters are copied through, so a string with none of them to change must be returned as it is",
+      "inputExample": "\"n0 sp4ce, ok?\"",
+      "description": "Every character is already lowercase, a digit, a space or punctuation, so the shift never applies.",
+      "testCriteria": "The output is identical to the input, character for character.",
+      "patterns": ["ascii-offset", "string-scan"]
+    },
+    {
+      "id": "str-mixed-punctuation",
+      "title": "Digits and punctuation between capitals keep their places",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unchanged",
+      "derivationTrace": "Strategy: the shift is applied per character, so separators between capitals must not shift position",
+      "inputExample": "\"ID-7Q/B 9!\"",
+      "description": "Capitals are separated by hyphens, a slash, digits and a space, which checks that the output keeps the original positions.",
+      "testCriteria": "Each capital letter becomes its lowercase form in place, and the hyphen, slash, digit, space and exclamation mark remain in their original order.",
+      "patterns": ["ascii-offset", "string-scan"]
+    },
+    {
+      "id": "req-repeated-run",
+      "title": "A long run of one capital letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repetition",
+      "derivationTrace": "Requirement: each character is handled on its own, so a repeated capital must be converted every time",
+      "inputExample": "\"QQQQQQQQQQ\"",
+      "description": "Ten identical capitals test that no position is skipped or merged while the output builds up.",
+      "testCriteria": "All ten characters become lowercase q, and the output length is ten.",
+      "patterns": ["ascii-offset", "string-scan"]
+    }
+  ]
+}

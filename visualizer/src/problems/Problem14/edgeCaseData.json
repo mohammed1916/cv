@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem14",
+  "number": "14",
+  "approaches": [
+    { "id": "main", "name": "Horizontal scanning", "isMain": true }
+  ],
+  "tags": ["Empty string", "Single word", "Shorter word", "Full match", "Divergence"],
+  "cases": [
+    {
+      "id": "req-empty-string",
+      "title": "An empty word ends the search at once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty string",
+      "derivationTrace": "Requirement: each word may have length 0, so the first word can be empty",
+      "inputExample": "{\"strs\":[\"\",\"abc\"]}",
+      "description": "The longest possible prefix is the empty first word, so no column is worth scanning.",
+      "testCriteria": "The trace reports an empty prefix before comparing any other column.",
+      "patterns": ["horizontal-scan"]
+    },
+    {
+      "id": "req-single-word",
+      "title": "One word is its own prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single word",
+      "derivationTrace": "Requirement: the list holds at least one string, so a single word must be handled",
+      "inputExample": "{\"strs\":[\"solo\"]}",
+      "description": "With nothing to compare against, the whole word is the common prefix.",
+      "testCriteria": "No column is rejected and the full word is shown as the prefix.",
+      "patterns": ["horizontal-scan"]
+    },
+    {
+      "id": "strategy-shorter-word",
+      "title": "A short word stops the scan before a mismatch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shorter word",
+      "derivationTrace": "Strategy: a column is valid only while every word still has a character there",
+      "inputExample": "{\"strs\":[\"mirror\",\"mirth\",\"mir\"]}",
+      "description": "The third word runs out at column three, which ends the prefix even though the first two still agree.",
+      "testCriteria": "The scan stops at the column where the short word has no character, and the prefix is the three shared letters.",
+      "patterns": ["horizontal-scan", "bounds-check"]
+    },
+    {
+      "id": "strategy-divergence",
+      "title": "The first differing column ends the prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Divergence",
+      "derivationTrace": "Strategy: stop at the first column where any word differs from the first word",
+      "inputExample": "{\"strs\":[\"tide\",\"tile\",\"time\"]}",
+      "description": "The first two letters agree in every word, then the third letter splits them.",
+      "testCriteria": "The scan reaches the third column, finds a mismatch, and returns the two shared letters.",
+      "patterns": ["horizontal-scan", "first-mismatch"]
+    },
+    {
+      "id": "strategy-full-match",
+      "title": "Every column matches the first word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full match",
+      "derivationTrace": "Strategy: if no column fails, the prefix is the whole first word",
+      "inputExample": "{\"strs\":[\"lantern\",\"lantern\"]}",
+      "description": "Identical words leave no mismatch, so the scan walks to the end of the first word.",
+      "testCriteria": "Every column is accepted and the result equals the first word.",
+      "patterns": ["horizontal-scan"]
+    }
+  ]
+}

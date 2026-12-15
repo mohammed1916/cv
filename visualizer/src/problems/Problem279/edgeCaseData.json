@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem279",
+  "number": "279",
+  "approaches": [
+    { "id": "main", "name": "Bottom-up dynamic programming", "isMain": true }
+  ],
+  "tags": ["Perfect square", "Smallest n", "Greedy trap", "Upper visual bound", "Needs several squares"],
+  "cases": [
+    {
+      "id": "req-perfect-square",
+      "title": "The number is already a square",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Perfect square",
+      "derivationTrace": "Requirement: when n is a square, one term is enough",
+      "inputExample": "49",
+      "description": "The table should find the single square term rather than a longer sum.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": ["dp-unbounded-choice"]
+    },
+    {
+      "id": "req-smallest-n",
+      "title": "The smallest allowed input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest n",
+      "derivationTrace": "Requirement: n starts at 1, so the table base case must be correct",
+      "inputExample": "1",
+      "description": "The table starts at zero, and n = 1 is the first real entry.",
+      "testCriteria": "The answer must be 1, since 1 is itself a square.",
+      "patterns": ["dp-unbounded-choice"]
+    },
+    {
+      "id": "str-greedy-trap",
+      "title": "Taking the largest square first is not optimal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy trap",
+      "derivationTrace": "Strategy: dp[i] considers every square, so it finds a shorter sum that a greedy choice misses",
+      "inputExample": "18",
+      "description": "The largest square below 18 leads to a longer sum, while two equal squares give a shorter one.",
+      "testCriteria": "The solver must return 2, which the table reaches by considering the smaller square, not the greedy one.",
+      "patterns": ["dp-unbounded-choice", "greedy-counterexample"]
+    },
+    {
+      "id": "req-upper-visual",
+      "title": "The largest input the page draws",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper visual bound",
+      "derivationTrace": "Requirement: the page shows n up to 100, which is the edge of the visual table",
+      "inputExample": "100",
+      "description": "This is the largest value the visual accepts; the official range is larger, so the table logic must not depend on the cap.",
+      "testCriteria": "The solver must return a value consistent with its table for n = 100.",
+      "patterns": ["dp-unbounded-choice"]
+    },
+    {
+      "id": "str-several-squares",
+      "title": "A number that needs more than two squares",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Needs several squares",
+      "derivationTrace": "Strategy: the minimum uses dp over all smaller values, so it can require three or more terms",
+      "inputExample": "7",
+      "description": "Seven is not a square and not a sum of two squares, so the table must look further.",
+      "testCriteria": "The answer must be the table's minimum for 7, which is greater than 2.",
+      "patterns": ["dp-unbounded-choice"]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1154",
+  "number": "1154",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Add month lengths before the given month",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leap year",
+    "Century rule",
+    "Year boundaries"
+  ],
+  "cases": [
+    {
+      "id": "req-leap-day",
+      "title": "Leap day adds one to February",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leap year",
+      "derivationTrace": "Requirement: a date after February in a leap year must include the extra day",
+      "inputExample": "2024-03-01",
+      "description": "The first of March in a leap year. February contributes twenty-nine days, not twenty-eight.",
+      "testCriteria": "The result must include the leap day, one more than the non-leap count for the same date.",
+      "patterns": [
+        "date-arithmetic",
+        "leap-rule"
+      ]
+    },
+    {
+      "id": "req-century",
+      "title": "Century year that is not a leap year",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Century rule",
+      "derivationTrace": "Requirement: years divisible by one hundred are leap years only when divisible by four hundred",
+      "inputExample": "2100-03-01",
+      "description": "The same calendar position as a leap year, but 2100 is a century that is not divisible by four hundred.",
+      "testCriteria": "February must have twenty-eight days, so the result is one less than in a leap year.",
+      "patterns": [
+        "date-arithmetic",
+        "leap-rule"
+      ]
+    },
+    {
+      "id": "req-first-day",
+      "title": "First day of the year",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Year boundaries",
+      "derivationTrace": "Requirement: day one is January first, so no month lengths are added",
+      "inputExample": "1999-01-01",
+      "description": "The first date of a year, where the loop over earlier months does nothing.",
+      "testCriteria": "The result must be one.",
+      "patterns": [
+        "date-arithmetic",
+        "edge-empty-loop"
+      ]
+    },
+    {
+      "id": "str-year-end",
+      "title": "Last day of a non-leap year",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Year boundaries",
+      "derivationTrace": "Strategy: summing all eleven earlier month lengths plus the day gives the total for a year-end date",
+      "inputExample": "2023-12-31",
+      "description": "December thirty-first. The loop must add every earlier month, February included at its non-leap length.",
+      "testCriteria": "The result must equal the number of days in that year.",
+      "patterns": [
+        "date-arithmetic",
+        "month-length-sum"
+      ]
+    }
+  ]
+}

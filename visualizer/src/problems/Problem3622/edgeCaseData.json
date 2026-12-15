@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3622",
+  "number": "3622",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single pass over digits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Digit",
+    "Zero Digit",
+    "Large Digits"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: a one-digit number has the digit as both sum and product",
+      "inputExample": "{\"n\":1}",
+      "description": "The sum and product of one digit are the same value, which tests the one-pass setup.",
+      "testCriteria": "The result reports whether 1 is divisible by its digit sum plus product.",
+      "patterns": [
+        "digit-scan"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero digit makes the product zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Digit",
+      "derivationTrace": "Requirement: any zero digit makes the product zero, so only the sum matters",
+      "inputExample": "{\"n\":10}",
+      "description": "A zero digit must not break the product accumulation.",
+      "testCriteria": "The check uses the digit sum alone.",
+      "patterns": [
+        "digit-scan"
+      ]
+    },
+    {
+      "id": "main-large",
+      "title": "Many digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Digits",
+      "derivationTrace": "Strategy: the product can grow large, so the check should be exact integer arithmetic",
+      "inputExample": "{\"n\":99999}",
+      "description": "Long numbers of nines give a large product, which tests that the arithmetic stays exact.",
+      "testCriteria": "The trace shows the digit sum and product and the final divisibility test.",
+      "patterns": [
+        "digit-scan"
+      ]
+    }
+  ]
+}

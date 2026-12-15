@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem720",
+  "number": "720",
+  "approaches": [
+    { "id": "main", "name": "Set of buildable words", "isMain": true }
+  ],
+  "tags": ["Prefix missing", "Tie in length", "Single letters"],
+  "cases": [
+    {
+      "id": "req-missing-prefix",
+      "title": "Long words with no buildable prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prefix missing",
+      "derivationTrace": "Requirement: every word must be built one letter at a time, so a word whose shorter prefix is absent cannot count",
+      "inputExample": "{\"words\":[\"xap\",\"xa\"]}",
+      "description": "The words form a chain that starts at a letter which is not in the list.",
+      "testCriteria": "The solver must return no word, because no word has a buildable first letter.",
+      "patterns": ["prefix-set", "boundary-values"]
+    },
+    {
+      "id": "req-tie-in-length",
+      "title": "Two buildable words of the same length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie in length",
+      "derivationTrace": "Requirement: among words of equal longest length, the answer is the one that comes first alphabetically",
+      "inputExample": "{\"words\":[\"ko\",\"k\",\"kop\",\"kopa\",\"kopb\"]}",
+      "description": "Two four-letter words are both buildable, and only the alphabetically first should be returned.",
+      "testCriteria": "The answer must be the alphabetically smaller of the two longest buildable words.",
+      "patterns": ["prefix-set", "tie-break-alphabetical"]
+    },
+    {
+      "id": "str-skipped-long-word",
+      "title": "A long word that is skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix missing",
+      "derivationTrace": "Strategy: the set is built shortest first, so a long word whose parent was never added must be skipped even when it is long",
+      "inputExample": "{\"words\":[\"q\",\"qu\",\"qua\",\"qubz\",\"quark\"]}",
+      "description": "The word quark has a prefix quar that is not in the list, and qubz has a prefix qub that is absent.",
+      "testCriteria": "Both long words are skipped, and the answer is the longest word whose full chain exists.",
+      "patterns": ["prefix-set", "boundary-values"]
+    },
+    {
+      "id": "req-single-letters",
+      "title": "Only single-letter words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letters",
+      "derivationTrace": "Requirement: every single letter can be built from the empty prefix, so one-letter words are always buildable",
+      "inputExample": "{\"words\":[\"y\",\"x\"]}",
+      "description": "Both words are one letter long, so both are buildable and the tie is broken alphabetically.",
+      "testCriteria": "The answer must be the alphabetically smaller of the two single letters.",
+      "patterns": ["prefix-set", "tie-break-alphabetical"]
+    }
+  ]
+}

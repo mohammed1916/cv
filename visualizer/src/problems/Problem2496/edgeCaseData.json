@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2496",
+  "number": "2496",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit check then max",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Digit Only",
+    "Letters",
+    "Leading Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-leading-zero",
+      "title": "Digits with a leading zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading Zero",
+      "derivationTrace": "Requirement: a digit-only string is worth its number, so leading zeros must not add length",
+      "inputExample": "{\"strs\":[\"007\",\"ab\"]}",
+      "description": "The digit string is worth its numeric value, not its length, which is the difference the leading zeros test.",
+      "testCriteria": "The value must be the numeric value of the digit string.",
+      "patterns": [
+        "digit-check",
+        "string-value"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Mixed letters and digits use length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Letters",
+      "derivationTrace": "Strategy: a string with any letter is worth its length, even when digits are present",
+      "inputExample": "{\"strs\":[\"a1\",\"99\",\"zzz\"]}",
+      "description": "The mixed string must be scored by length, so the test checks that the digit test is applied to the whole string.",
+      "testCriteria": "The answer must be the largest value among the three scores.",
+      "patterns": [
+        "digit-check",
+        "max-scan"
+      ]
+    },
+    {
+      "id": "req-nine-digits",
+      "title": "Longest digit string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digit Only",
+      "derivationTrace": "Requirement: the longest allowed digit string has nine characters, so its value is at most nine digits",
+      "inputExample": "{\"strs\":[\"999999999\",\"abcdefghi\"]}",
+      "description": "The nine-digit value and the nine-letter length are close, so the comparison must use the actual values.",
+      "testCriteria": "The answer must be the larger of the numeric value and the length.",
+      "patterns": [
+        "digit-check",
+        "max-scan"
+      ]
+    }
+  ]
+}

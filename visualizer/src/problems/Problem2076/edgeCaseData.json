@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2076",
+  "number": "2076",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Disjoint sets with restricted-pair check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Restriction Violation",
+    "Already Connected",
+    "Chain Merge",
+    "No Restrictions"
+  ],
+  "cases": [
+    {
+      "id": "req-no-restrictions",
+      "title": "No restrictions at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Restrictions",
+      "derivationTrace": "Requirement: the restriction list can be empty",
+      "inputExample": "{\"n\":3,\"restrictions\":[],\"requests\":[[0,1],[1,2]]}",
+      "description": "With no restrictions, every request is accepted.",
+      "testCriteria": "Every answer must be accepted.",
+      "patterns": [
+        "disjoint-set",
+        "constraint-check"
+      ]
+    },
+    {
+      "id": "str-restricted-bridge",
+      "title": "A restricted pair blocks a merge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Restriction Violation",
+      "derivationTrace": "Strategy: a request is rejected when a restricted pair would connect across the two components",
+      "inputExample": "{\"n\":4,\"restrictions\":[[0,2]],\"requests\":[[0,1],[1,2]]}",
+      "description": "Merging the components of the request endpoints can join the restricted pair, which must be refused.",
+      "testCriteria": "The second request must be refused, and the first must be accepted.",
+      "patterns": [
+        "disjoint-set",
+        "constraint-check"
+      ]
+    },
+    {
+      "id": "str-already-connected",
+      "title": "A request inside one component is accepted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already Connected",
+      "derivationTrace": "Strategy: no merge happens when the endpoints already share a root",
+      "inputExample": "{\"n\":4,\"restrictions\":[[0,3]],\"requests\":[[0,1],[1,2],[0,2]]}",
+      "description": "A request between people already connected does not change any component and must be accepted.",
+      "testCriteria": "The third request must be accepted because it only confirms an existing connection.",
+      "patterns": [
+        "disjoint-set",
+        "already-connected"
+      ]
+    },
+    {
+      "id": "str-chain-merge",
+      "title": "A chain of accepted merges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain Merge",
+      "derivationTrace": "Strategy: after each accepted merge the components grow, so later checks see the larger sets",
+      "inputExample": "{\"n\":5,\"restrictions\":[[0,4]],\"requests\":[[0,1],[2,3],[1,2],[3,4]]}",
+      "description": "A later request can be safe alone but violate a restriction once earlier merges have joined components.",
+      "testCriteria": "The check must use updated roots: the request that would connect the restricted pair through the chain must be refused.",
+      "patterns": [
+        "disjoint-set",
+        "constraint-check"
+      ]
+    }
+  ]
+}

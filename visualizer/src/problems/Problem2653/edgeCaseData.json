@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2653",
+  "number": "2653",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with sorted negatives",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Few negatives",
+    "Duplicates",
+    "Window",
+    "Magnitude"
+  ],
+  "cases": [
+    {
+      "id": "req-few-negatives",
+      "title": "Window with fewer negatives than x",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Few negatives",
+      "derivationTrace": "Requirement: a window may contain fewer than x negative values, so the answer is a default",
+      "inputExample": "{\"nums\":[4,-1,2,5],\"k\":2,\"x\":2}",
+      "description": "The first window holds only one negative, so there is no x-th negative to report.",
+      "testCriteria": "The window reports the default value for that position.",
+      "patterns": [
+        "sliding-window",
+        "rank-query"
+      ]
+    },
+    {
+      "id": "req-equal-magnitudes",
+      "title": "Equal values in the window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: repeated negative values must each count in the rank by magnitude",
+      "inputExample": "{\"nums\":[-3,-3,-3,1],\"k\":3,\"x\":2}",
+      "description": "Duplicates matter because the x-th position can fall on a repeated value.",
+      "testCriteria": "The rank is read correctly when several equal negatives fall in one window.",
+      "patterns": [
+        "sliding-window",
+        "duplicates"
+      ]
+    },
+    {
+      "id": "strat-slide",
+      "title": "Window moves past a negative value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window",
+      "derivationTrace": "Strategy: a value must leave the counts exactly when it drops out of the window",
+      "inputExample": "{\"nums\":[-2,-5,1,-4,3],\"k\":3,\"x\":1}",
+      "description": "Each slide removes one value and adds another, so the counts must track the exact window.",
+      "testCriteria": "Each window reports the x-th smallest negative value, with the removed value no longer counted.",
+      "patterns": [
+        "sliding-window",
+        "count-update"
+      ]
+    }
+  ]
+}

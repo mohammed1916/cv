@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3085",
+  "number": "3085",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each lowest allowed count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Zero k",
+    "Spread counts"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "A one-letter word is already special",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: one letter has only one count, so the window contains it",
+      "inputExample": "{\"word\":\"a\",\"k\":0}",
+      "description": "The smallest word needs no deletions.",
+      "testCriteria": "The answer must be zero deletions.",
+      "patterns": [
+        "minimum-size",
+        "target-low-count"
+      ]
+    },
+    {
+      "id": "req-zero-k",
+      "title": "With k at zero, counts must be equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero k",
+      "derivationTrace": "Requirement: k zero means every letter that remains must have the same count",
+      "inputExample": "{\"word\":\"aabbbc\",\"k\":0}",
+      "description": "Forces the solver to choose one shared count for all kept letters.",
+      "testCriteria": "The chosen target must be the same for all letters that remain.",
+      "patterns": [
+        "exact-band",
+        "target-low-count"
+      ]
+    },
+    {
+      "id": "strat-spread",
+      "title": "Spread counts need trimming from above and below",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Spread counts",
+      "derivationTrace": "Strategy: for each lowest allowed count, letters below it are removed and letters above it plus k are trimmed",
+      "inputExample": "{\"word\":\"aaaaabbbcc\",\"k\":1}",
+      "description": "Counts spread across a range; trying each target shows which one is cheapest.",
+      "testCriteria": "The minimum over all target counts must be returned.",
+      "patterns": [
+        "target-low-count",
+        "band-cost"
+      ]
+    },
+    {
+      "id": "req-already",
+      "title": "A word already inside the band",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: when every count is within k of the lowest, no deletions are needed",
+      "inputExample": "{\"word\":\"abab\",\"k\":2}",
+      "description": "The counts already fit the allowed band.",
+      "testCriteria": "The answer must be zero when the word is already special.",
+      "patterns": [
+        "zero-cost-band",
+        "band-cost"
+      ]
+    }
+  ]
+}

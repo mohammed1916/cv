@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem955",
+  "number": "955",
+  "approaches": [
+    { "id": "main", "name": "Column scan with settled pairs", "isMain": true }
+  ],
+  "tags": ["Single row", "Tie breaking", "Deletion", "Settled pairs"],
+  "cases": [
+    {
+      "id": "req-single-string",
+      "title": "One string never needs a deletion",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: a list of one string is always in order, so no column may be deleted",
+      "inputExample": "[\"q\"]",
+      "description": "With only one string there are no adjacent pairs to compare, so every column is kept.",
+      "testCriteria": "The solver must return 0 deletions.",
+      "patterns": ["column-scan", "base-case"]
+    },
+    {
+      "id": "req-tie-carries",
+      "title": "A tie carries forward to a later column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie breaking",
+      "derivationTrace": "Requirement: a column only matters for pairs that are still tied, so a pair ordered by an earlier column is no longer checked",
+      "inputExample": "[\"xa\",\"xb\",\"ya\"]",
+      "description": "The first column settles the second pair (x is before y) but leaves the first pair tied. The second column only has to be ordered for the still-tied first pair, and it is.",
+      "testCriteria": "The solver must keep both columns and return 0 deletions, showing that settled pairs are ignored by later columns.",
+      "patterns": ["settled-pairs", "tie-breaking"]
+    },
+    {
+      "id": "strat-main-tie-break-delete",
+      "title": "A column that breaks an unsettled tie is deleted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deletion",
+      "derivationTrace": "Strategy: keep a column only when every still-tied pair is in order in it, and mark pairs it strictly orders as settled",
+      "inputExample": "[\"ab\",\"cb\",\"ca\"]",
+      "description": "The first column is kept and settles the first pair. In the second column the still-tied pair reads b then a, which is out of order, so that column is deleted.",
+      "testCriteria": "The solver must return exactly 1 deletion, and the trace must show the second column being deleted rather than kept.",
+      "patterns": ["column-scan", "greedy-choice", "settled-pairs"]
+    },
+    {
+      "id": "req-all-deleted",
+      "title": "Every column is out of order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Deletion",
+      "derivationTrace": "Requirement: when the strings are reversed in every column before any pair is settled, every column must be deleted",
+      "inputExample": "[\"mm\",\"aa\",\"ab\"]",
+      "description": "The first column reads m, a, a which is out of order, and the second column reads m, a, b which is also out of order while no pair is settled yet.",
+      "testCriteria": "The solver must return 2 deletions, the number of columns, and keep none.",
+      "patterns": ["column-scan", "settled-pairs"]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3631",
+  "number": "3631",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Insertion sort by score then id",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single threat",
+    "Ties",
+    "Reverse order",
+    "Zero scores"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single threat stays put",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single threat",
+      "derivationTrace": "Requirement: one item needs no comparison",
+      "inputExample": "[[9,4,1]]",
+      "description": "A list of one threat is already sorted.",
+      "testCriteria": "The output must be that one threat with no reordering.",
+      "patterns": [
+        "insertion-sort"
+      ]
+    },
+    {
+      "id": "strat-tie-break",
+      "title": "Equal scores break by smaller id",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the comparator must fall back to the id when scores match",
+      "inputExample": "[[8,2,1],[3,1,3],[5,0,4]]",
+      "description": "Two threats share a score, so the id rule decides their order.",
+      "testCriteria": "The solver must place the smaller id ahead when scores are equal.",
+      "patterns": [
+        "insertion-sort",
+        "tie-break-by-id"
+      ]
+    },
+    {
+      "id": "strat-reverse",
+      "title": "Every new item moves to the front",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reverse order",
+      "derivationTrace": "Strategy: each insertion shifts the whole sorted prefix",
+      "inputExample": "[[1,1,0],[2,2,0],[3,3,0]]",
+      "description": "The input is in worst-case order for insertion, so every earlier entry moves.",
+      "testCriteria": "The sorted result must be complete and the shifts must not drop any threat.",
+      "patterns": [
+        "insertion-sort"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero severity and exploitability",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero scores",
+      "derivationTrace": "Requirement: a score of zero is valid and ties still need the id rule",
+      "inputExample": "[[4,0,0],[6,0,0]]",
+      "description": "Both scores are zero, so only the id can separate them.",
+      "testCriteria": "Threat 4 must come before threat 6.",
+      "patterns": [
+        "tie-break-by-id"
+      ]
+    }
+  ]
+}

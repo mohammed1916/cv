@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2244",
+  "number": "2244",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count each difficulty and split into groups of two and three",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Impossible",
+    "Remainder",
+    "Counts"
+  ],
+  "cases": [
+    {
+      "id": "req-single-occurrence",
+      "title": "A difficulty appears once",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: a difficulty that appears once cannot be grouped",
+      "inputExample": "{\"tasks\":[4,4,5]}",
+      "description": "The difficulty 5 appears only once, so no rounds can finish all tasks.",
+      "testCriteria": "The result must be the impossible value, and the trace must find the single count.",
+      "patterns": [
+        "count-groups",
+        "impossible-check"
+      ]
+    },
+    {
+      "id": "strat-count-five",
+      "title": "Five needs a three and a two",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder",
+      "derivationTrace": "Strategy: a count of five is split as a group of three plus a group of two",
+      "inputExample": "{\"tasks\":[2,2,2,2,2]}",
+      "description": "Five identical tasks cannot be split into only twos or only threes.",
+      "testCriteria": "The trace must show the split of five into groups of three and two, and the round count must match.",
+      "patterns": [
+        "count-groups",
+        "remainder-split"
+      ]
+    },
+    {
+      "id": "strat-count-four",
+      "title": "Four can be split two ways",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder",
+      "derivationTrace": "Strategy: a count of four is best split as two groups of two",
+      "inputExample": "{\"tasks\":[7,7,7,7]}",
+      "description": "Four identical tasks can be split as 2 plus 2, but 3 plus 1 is not allowed because a group of one is invalid.",
+      "testCriteria": "The trace must choose two groups of two, not three plus one.",
+      "patterns": [
+        "count-groups",
+        "remainder-split"
+      ]
+    },
+    {
+      "id": "req-mixed-counts",
+      "title": "Several difficulties together",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Counts",
+      "derivationTrace": "Requirement: each difficulty is counted separately, and totals are added up",
+      "inputExample": "{\"tasks\":[1,1,1,2,2,2,2,2,9,9]}",
+      "description": "Three different counts must each be split, and the rounds are summed.",
+      "testCriteria": "The trace must show each difficulty counted, and the total must be the sum of its own rounds.",
+      "patterns": [
+        "count-groups"
+      ]
+    }
+  ]
+}

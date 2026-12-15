@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1852",
+  "number": "1852",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding occurrence map",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window length one",
+    "Last copy removed",
+    "All equal"
+  ],
+  "cases": [
+    {
+      "id": "req-window-one",
+      "title": "Each window has one element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window length one",
+      "derivationTrace": "Requirement: a window of length one has exactly one distinct value",
+      "inputExample": "{\"nums\":[3,1,3],\"k\":1}",
+      "description": "Every answer must be one.",
+      "testCriteria": "Each reported count equals one.",
+      "patterns": [
+        "sliding-window",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "main-last-copy-removed",
+      "title": "A value leaves but another copy remains",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last copy removed",
+      "derivationTrace": "Strategy: delete a key only when its count reaches zero",
+      "inputExample": "{\"nums\":[1,2,1,3],\"k\":3}",
+      "description": "Removing one copy must not drop the value from the distinct count while another copy stays.",
+      "testCriteria": "The count for the next window keeps the value that still appears.",
+      "patterns": [
+        "sliding-window",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "main-all-equal",
+      "title": "Every value identical",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All equal",
+      "derivationTrace": "Strategy: a window of identical values has one distinct value",
+      "inputExample": "{\"nums\":[6,6,6,6],\"k\":2}",
+      "description": "Repeated identical values must collapse to one distinct count per window.",
+      "testCriteria": "Every window reports one.",
+      "patterns": [
+        "sliding-window"
+      ]
+    }
+  ]
+}

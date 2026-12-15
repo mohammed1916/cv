@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem673",
+  "number": "673",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "LIS DP with counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Strictly decreasing",
+    "Duplicates",
+    "Tied lengths",
+    "Negative values"
+  ],
+  "cases": [
+    {
+      "id": "req-decreasing",
+      "title": "Decreasing values give length one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Strictly decreasing",
+      "derivationTrace": "Requirement: an increasing subsequence can use only one value here",
+      "inputExample": "[5,4,3,2,1]",
+      "description": "Each value is its own longest subsequence, so every position has length one.",
+      "testCriteria": "The solver returns the number of positions as the count.",
+      "patterns": [
+        "lis-dp-with-counts"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Duplicates are not increasing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: \"strictly\" increasing forbids equal neighbours in a subsequence",
+      "inputExample": "[2,2,2]",
+      "description": "Equal values cannot extend each other, so the longest length is one.",
+      "testCriteria": "The solver counts three subsequences of length one.",
+      "patterns": [
+        "lis-dp-with-counts",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Two routes reach the same length",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tied lengths",
+      "derivationTrace": "Strategy: when two earlier values reach the same length, their counts are added",
+      "inputExample": "[1,3,2,4]",
+      "description": "The value 4 can extend a 3 or a 2, and both routes give length three through the same counts.",
+      "testCriteria": "The solver counts both length-three subsequences ending at 4.",
+      "patterns": [
+        "lis-dp-with-counts"
+      ]
+    },
+    {
+      "id": "str-negative",
+      "title": "Negative values are compared normally",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Strategy: the comparison rule must not depend on sign",
+      "inputExample": "[-2,-5,-1,-6,0]",
+      "description": "Values such as -5 and -1 extend in the same way as positive values would.",
+      "testCriteria": "The solver follows the numeric order, including values below zero.",
+      "patterns": [
+        "lis-dp-with-counts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem35",
+  "number": "35",
+  "approaches": [
+    {
+      "id": "shrinking-window-search",
+      "name": "Binary search with a shrinking window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Edges",
+    "Insert",
+    "Found"
+  ],
+  "cases": [
+    {
+      "id": "req-front",
+      "title": "Smaller than every value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edges",
+      "derivationTrace": "Requirement: a target below the first value is inserted at index zero",
+      "inputExample": "{\"nums\":[2,5,8],\"target\":0}",
+      "description": "The target is smaller than every value, so its insertion point is the front of the list.",
+      "testCriteria": "The answer is zero, and the window closes at the first index.",
+      "patterns": [
+        "insertion-point"
+      ]
+    },
+    {
+      "id": "req-end",
+      "title": "Larger than every value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edges",
+      "derivationTrace": "Requirement: a target above the last value is inserted after it",
+      "inputExample": "{\"nums\":[2,5,8],\"target\":10}",
+      "description": "The target is larger than every value, so the window moves past the last index.",
+      "testCriteria": "The answer is the length of the list.",
+      "patterns": [
+        "insertion-point"
+      ]
+    },
+    {
+      "id": "req-found",
+      "title": "Target already present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Found",
+      "derivationTrace": "Requirement: an existing value returns its own index",
+      "inputExample": "{\"nums\":[1,3,5,7],\"target\":5}",
+      "description": "The target is present, so the search must return its index rather than the next one.",
+      "testCriteria": "The answer is the index of the existing value.",
+      "patterns": [
+        "bound-search"
+      ]
+    },
+    {
+      "id": "req-gap",
+      "title": "Target between two values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Insert",
+      "derivationTrace": "Requirement: a missing target goes before the first larger value",
+      "inputExample": "{\"nums\":[1,3,5,7],\"target\":4}",
+      "description": "The target is absent between 3 and 5, so its insertion point is the index of 5.",
+      "testCriteria": "The answer is the index of the first value larger than the target.",
+      "patterns": [
+        "insertion-point"
+      ]
+    },
+    {
+      "id": "strat-window-close",
+      "title": "The window closes on the last comparison",
+      "origin": "strategy",
+      "approach": "shrinking-window-search",
+      "tag": "Found",
+      "derivationTrace": "Strategy: the window closes when lo passes hi, and lo is the insertion index",
+      "inputExample": "{\"nums\":[1,2],\"target\":2}",
+      "description": "The match is the last candidate, so the window must close with lo on that index rather than one past it.",
+      "testCriteria": "The answer is the index of the matched value, and the window's final lo equals that index.",
+      "patterns": [
+        "window-close",
+        "insertion-point"
+      ]
+    }
+  ]
+}

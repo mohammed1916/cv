@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2128",
+  "number": "2128",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row-shape normalisation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Complement",
+    "Mismatch",
+    "First bit"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "All zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: a grid with no ones is already clear, so no flips are needed",
+      "inputExample": "[[0,0],[0,0]]",
+      "description": "A grid with no ones is already clear, so no flips are needed.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "row-normalise"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Complementary rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Complement",
+      "derivationTrace": "Requirement: rows that differ only by complement share one normalised shape, so the flips can clear them together",
+      "inputExample": "[[1,0],[1,0],[0,1]]",
+      "description": "Rows that differ only by complement share one normalised shape, so the flips can clear them together.",
+      "testCriteria": "The answer must be true, and the trace must show each row normalising to the same shape.",
+      "patterns": [
+        "row-normalise",
+        "complement-match"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Two different shapes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mismatch",
+      "derivationTrace": "Requirement: the first row normalises to a different pattern from the second, so no sequence of flips clears both",
+      "inputExample": "[[1,0],[0,0]]",
+      "description": "The first row normalises to a different pattern from the second, so no sequence of flips clears both.",
+      "testCriteria": "The answer must be false, and the trace must show the mismatching row.",
+      "patterns": [
+        "row-normalise"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Normalise on the first bit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "First bit",
+      "derivationTrace": "Strategy: the main approach xor each row with its first bit",
+      "inputExample": "[[1,1,0],[0,0,1]]",
+      "description": "The main approach XORs each row with its first bit, so the comparison uses that bit as the anchor.",
+      "testCriteria": "The trace must show both rows normalising to the same pattern.",
+      "patterns": [
+        "row-normalise"
+      ]
+    }
+  ]
+}

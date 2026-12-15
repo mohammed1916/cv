@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem501",
+  "number": "501",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "In-order count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "In-order",
+    "Ties",
+    "Null placeholders",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "In-order",
+      "derivationTrace": "Requirement: a single node is the only mode",
+      "inputExample": "[1]",
+      "description": "The only value is its own mode.",
+      "testCriteria": "The result is the single value one.",
+      "patterns": [
+        "in-order-count"
+      ]
+    },
+    {
+      "id": "req-tie-modes",
+      "title": "Tie keeps every mode",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: every value that reaches the top count is a mode",
+      "inputExample": "[1,null,2]",
+      "description": "Both values appear once, so both are modes.",
+      "testCriteria": "The result contains one and two, in sorted order.",
+      "patterns": [
+        "in-order-count",
+        "tie-modes"
+      ]
+    },
+    {
+      "id": "str-null-placeholders",
+      "title": "Nulls do not shift children",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Null placeholders",
+      "derivationTrace": "Strategy: each present node consumes the next two entries, so null placeholders keep the parent links correct",
+      "inputExample": "[3,1,4,null,null,2,null]",
+      "description": "Null entries must be skipped as children without moving later nodes onto the wrong parent.",
+      "testCriteria": "The four values each appear once, so the result lists all four in sorted order.",
+      "patterns": [
+        "in-order-count",
+        "level-order-parse"
+      ]
+    },
+    {
+      "id": "req-duplicate-root",
+      "title": "Duplicates on both sides",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: repeated values on both sides still count together",
+      "inputExample": "[2,2,2]",
+      "description": "The root and both children carry the same value.",
+      "testCriteria": "The count is three and the only mode is two.",
+      "patterns": [
+        "in-order-count",
+        "count-map"
+      ]
+    }
+  ]
+}

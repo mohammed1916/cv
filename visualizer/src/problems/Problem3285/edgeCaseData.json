@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3285",
+  "number": "3285",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left neighbour check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Threshold Equal",
+    "First Index",
+    "No Stable",
+    "Mixed Heights"
+  ],
+  "cases": [
+    {
+      "id": "req-threshold-equal",
+      "title": "Left neighbour equal to the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold Equal",
+      "derivationTrace": "Requirement: the rule is strictly taller than the threshold, so an equal height does not count",
+      "inputExample": "{\"height\":[4,5,1],\"threshold\":4}",
+      "description": "An equal value is the boundary of the rule.",
+      "testCriteria": "The visual must show the equal neighbour failing the check.",
+      "patterns": [
+        "neighbour-check"
+      ]
+    },
+    {
+      "id": "req-first-index",
+      "title": "The first mountain is never stable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First Index",
+      "derivationTrace": "Requirement: index 0 has no left neighbour, so it is never checked",
+      "inputExample": "{\"height\":[9,1,1],\"threshold\":3}",
+      "description": "The first index has no left neighbour.",
+      "testCriteria": "The visual must show index 0 excluded from the check.",
+      "patterns": [
+        "neighbour-check"
+      ]
+    },
+    {
+      "id": "strat-no-stable",
+      "title": "No mountain passes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Stable",
+      "derivationTrace": "Strategy: when every left neighbour is low, the result is empty",
+      "inputExample": "{\"height\":[1,2,3],\"threshold\":10}",
+      "description": "A high threshold empties the result.",
+      "testCriteria": "The visual must show the empty result.",
+      "patterns": [
+        "neighbour-check"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Mixed heights",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Heights",
+      "derivationTrace": "Strategy: a mix of high and low neighbours tests the check at each index",
+      "inputExample": "{\"height\":[10,2,8,3,15,4],\"threshold\":5}",
+      "description": "Alternating heights show each index checked separately.",
+      "testCriteria": "The visual must show each index checked against its own left neighbour.",
+      "patterns": [
+        "neighbour-check"
+      ]
+    }
+  ]
+}

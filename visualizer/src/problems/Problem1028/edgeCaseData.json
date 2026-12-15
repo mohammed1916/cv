@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1028",
+  "number": "1028",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack of ancestors by depth",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Two Children",
+    "Multi-digit Value",
+    "Stack Pop"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single value with no dashes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a value with no leading dashes is the root at depth zero",
+      "inputExample": "{\"traversal\":\"5\"}",
+      "description": "The traversal has one node and no children.",
+      "testCriteria": "The tree must be a single root with empty children.",
+      "patterns": [
+        "stack-rebuild",
+        "depth-zero-root"
+      ]
+    },
+    {
+      "id": "req-children",
+      "title": "Two children under one root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Children",
+      "derivationTrace": "Requirement: values at the next depth attach to the nearest ancestor, first left then right",
+      "inputExample": "{\"traversal\":\"7-3--1-9\"}",
+      "description": "The value one has depth two under three, and nine returns to depth one under the root.",
+      "testCriteria": "The visual must place the first child on the left and the second on the right.",
+      "patterns": [
+        "stack-rebuild",
+        "child-slots"
+      ]
+    },
+    {
+      "id": "req-multi",
+      "title": "Multi-digit values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Multi-digit Value",
+      "derivationTrace": "Requirement: a value can have several digits, and the dashes only give its depth",
+      "inputExample": "{\"traversal\":\"10-20--30\"}",
+      "description": "Each value is read as a full number before its depth is applied.",
+      "testCriteria": "The visual must show the full values, not single digits.",
+      "patterns": [
+        "stack-rebuild",
+        "depth-parsing"
+      ]
+    },
+    {
+      "id": "str-pop",
+      "title": "Stack pops to the right depth",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stack Pop",
+      "derivationTrace": "Strategy: before each node is attached, the stack is popped until only its parent depth remains",
+      "inputExample": "{\"traversal\":\"1-2--3---4-5--6\"}",
+      "description": "Depth three is followed by a shallower value, so the stack must pop back before attaching it.",
+      "testCriteria": "The visual must show the stack shrinking when a shallower value arrives.",
+      "patterns": [
+        "stack-rebuild",
+        "stack-pop"
+      ]
+    }
+  ]
+}

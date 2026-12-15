@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3064",
+  "number": "3064",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bit probing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest",
+    "Full width",
+    "Single high bit",
+    "Alternating"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "Lowest value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest",
+      "derivationTrace": "Requirement: the hidden value can be as small as 1",
+      "inputExample": "1",
+      "description": "Only bit zero is set.",
+      "testCriteria": "The solver must recover 1 with the oracle answers shown.",
+      "patterns": [
+        "bit-probe",
+        "minimal-input"
+      ]
+    },
+    {
+      "id": "req-full-width",
+      "title": "Largest allowed value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full width",
+      "derivationTrace": "Requirement: the upper limit uses 30 bits",
+      "inputExample": "1073741823",
+      "description": "Every probed bit position is set.",
+      "testCriteria": "The solver must probe all 30 positions and recover the value.",
+      "patterns": [
+        "bit-probe",
+        "maximal-input"
+      ]
+    },
+    {
+      "id": "strat-single-high-bit",
+      "title": "Only a high bit set",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single high bit",
+      "derivationTrace": "Strategy: each probe checks one bit, so a value with only a high bit set must still be found",
+      "inputExample": "536870912",
+      "description": "A single bit far from the low positions.",
+      "testCriteria": "The trace must show the probes that reveal the one set bit.",
+      "patterns": [
+        "bit-probe",
+        "power-of-two"
+      ]
+    },
+    {
+      "id": "strat-alternating",
+      "title": "Alternating bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: the probes answer each bit independently, so an alternating pattern is a fair test of the per-bit logic",
+      "inputExample": "699050",
+      "description": "Every other bit is set.",
+      "testCriteria": "The solver must set exactly the bits that the oracle confirms.",
+      "patterns": [
+        "bit-probe",
+        "per-bit-independence"
+      ]
+    }
+  ]
+}

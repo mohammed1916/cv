@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1163",
+  "number": "1163",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two candidate starts with skip-ahead",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Equal prefix",
+    "Descending",
+    "Skip block"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One-character string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: when there is only one start, that suffix is the answer",
+      "inputExample": "{\"s\":\"a\"}",
+      "description": "The only substring is the string itself.",
+      "testCriteria": "The answer must be the single letter.",
+      "patterns": [
+        "two-candidate-compare",
+        "edge-length"
+      ]
+    },
+    {
+      "id": "str-equal-prefix",
+      "title": "Candidates share a long prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal prefix",
+      "derivationTrace": "Strategy: while the two suffixes match, the comparison continues and the later letter decides",
+      "inputExample": "{\"s\":\"abab\"}",
+      "description": "Two suffixes begin with the same letters. The difference appears after the shared run.",
+      "testCriteria": "The answer must be the suffix that wins after the shared prefix, which tests that matching letters do not end the comparison.",
+      "patterns": [
+        "two-candidate-compare",
+        "prefix-match"
+      ]
+    },
+    {
+      "id": "req-descending",
+      "title": "Descending letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Descending",
+      "derivationTrace": "Requirement: with strictly decreasing letters, the whole string is the largest suffix",
+      "inputExample": "{\"s\":\"zyx\"}",
+      "description": "Each later letter is smaller, so the first suffix is largest.",
+      "testCriteria": "The answer must be the full string.",
+      "patterns": [
+        "two-candidate-compare",
+        "lexicographic-order"
+      ]
+    },
+    {
+      "id": "str-skip",
+      "title": "Losing block is skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skip block",
+      "derivationTrace": "Strategy: when the challenger beats the current start at a mismatch, the current start and its neighbours in the block are discarded together",
+      "inputExample": "{\"s\":\"cacb\"}",
+      "description": "The start at index zero has a smaller letter than the challenger at the mismatch, so the block of starts is skipped.",
+      "testCriteria": "The answer must come from the later start, which tests that the skip does not drop the winner.",
+      "patterns": [
+        "two-candidate-compare",
+        "skip-ahead"
+      ]
+    }
+  ]
+}

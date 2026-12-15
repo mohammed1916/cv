@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem449",
+  "number": "449",
+  "approaches": [
+    { "id": "main", "name": "Preorder with value bounds", "isMain": true }
+  ],
+  "tags": ["Empty", "Shape", "Bounds"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "An empty tree round-trips to an empty string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the number of nodes can be zero, so the serialized form must handle no values",
+      "inputExample": "[]",
+      "description": "With no nodes, the output list is empty and the joined string is empty. Reading an empty string must return no root rather than a node holding a missing value.",
+      "testCriteria": "The serialized text is empty and deserializing that empty text returns an empty tree.",
+      "patterns": ["preorder-serialize", "bounds-rebuild"]
+    },
+    {
+      "id": "req-chain",
+      "title": "A one-sided chain keeps its order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape",
+      "derivationTrace": "Requirement: the tree can be any shape, including a chain where every node has only a left child",
+      "inputExample": "[6,2,null,1]",
+      "description": "Every node except the last has one left child and no right child. The preorder string runs straight down the chain, and each rebuilt value must stay below its ancestor.",
+      "testCriteria": "The rebuilt tree has the same left-only chain of four nodes, with no extra right children.",
+      "patterns": ["preorder-serialize", "bounds-rebuild"]
+    },
+    {
+      "id": "str-right-gap",
+      "title": "A value from a later subtree is not consumed early",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: reading a value while the bounds are still tight must reject it and leave it for the right subtree",
+      "inputExample": "[10,5,15,null,null,12,20]",
+      "description": "After 5 is placed as the left child, the next value 15 is above both bounds that the empty children of 5 receive, so both return empty and leave 15 for the right side of 10.",
+      "testCriteria": "The deserializer returns the original shape, with 12 as the left child of 15 and 20 as the right child of 15.",
+      "patterns": ["bounds-rebuild", "preorder-serialize"]
+    }
+  ]
+}

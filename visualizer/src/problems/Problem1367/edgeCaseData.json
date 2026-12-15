@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1367",
+  "number": "1367",
+  "approaches": [
+    { "id": "start-at-every-node", "name": "Start at every node", "isMain": true }
+  ],
+  "tags": ["Single value", "Direction", "Restart", "Shared value"],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "A one-value list and a one-node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: a list of one value matches any tree node with that value",
+      "inputExample": "{\"head\":[5],\"root\":{\"val\":5,\"left\":null,\"right\":null}}",
+      "description": "The list is a single node and the tree is a single node with the same value.",
+      "testCriteria": "The solver must report a match.",
+      "patterns": ["path-match", "tree-walk"]
+    },
+    {
+      "id": "req-direction",
+      "title": "The list must follow the child direction",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Direction",
+      "derivationTrace": "Requirement: the list must read downward from a node, so the reverse order of a parent-child pair does not match",
+      "inputExample": "{\"head\":[2,1],\"root\":{\"val\":1,\"left\":{\"val\":2,\"left\":null,\"right\":null},\"right\":null}}",
+      "description": "The tree has 1 above 2, but the list asks for 2 followed by 1, which is not a downward path.",
+      "testCriteria": "The solver must report no match.",
+      "patterns": ["path-match", "tree-walk"]
+    },
+    {
+      "id": "str-restart-match",
+      "title": "A failed start must not stop the search",
+      "origin": "strategy",
+      "approach": "start-at-every-node",
+      "tag": "Restart",
+      "derivationTrace": "Strategy: from each node, try to match the whole list, and if the match fails, move on to the next start",
+      "inputExample": "{\"head\":[1,1,2],\"root\":{\"val\":1,\"left\":{\"val\":1,\"left\":null,\"right\":{\"val\":2,\"left\":null,\"right\":null}},\"right\":{\"val\":1,\"left\":null,\"right\":null}}}",
+      "description": "The match fails from the root because its left path breaks, but it succeeds from the left child.",
+      "testCriteria": "The solver must report a match, so an early stop at the root is wrong.",
+      "patterns": ["path-match", "restart-search"]
+    },
+    {
+      "id": "req-shared-value",
+      "title": "Repeated values in the tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared value",
+      "derivationTrace": "Requirement: several tree nodes can share a value, so each start must be tested rather than only the first match of the value",
+      "inputExample": "{\"head\":[3,3],\"root\":{\"val\":3,\"left\":{\"val\":3,\"left\":null,\"right\":null},\"right\":{\"val\":4,\"left\":null,\"right\":null}}}",
+      "description": "The first node with value 3 is the root, whose child also has value 3, so the list matches.",
+      "testCriteria": "The solver must report a match.",
+      "patterns": ["path-match", "restart-search"]
+    }
+  ]
+}

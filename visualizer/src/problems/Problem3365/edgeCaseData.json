@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3365",
+  "number": "3365",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count blocks in a bag and check the target",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Block",
+    "Repeated Blocks",
+    "Order Matters",
+    "Mismatch"
+  ],
+  "cases": [
+    {
+      "id": "single-block",
+      "title": "Blocks of length one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Block",
+      "derivationTrace": "k equals one, so each letter is a block",
+      "inputExample": "{\"s\":\"ab\",\"t\":\"ba\",\"k\":1}",
+      "description": "Single letters can be rearranged freely.",
+      "testCriteria": "The solver must accept a rearrangement of single-letter blocks.",
+      "patterns": [
+        "block-bag",
+        "counter-check"
+      ]
+    },
+    {
+      "id": "repeated-blocks",
+      "title": "Repeated blocks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Blocks",
+      "derivationTrace": "Two blocks repeat in s and t",
+      "inputExample": "{\"s\":\"aabbaa\",\"t\":\"aaaabb\",\"k\":2}",
+      "description": "The bag must hold the same blocks with the same counts.",
+      "testCriteria": "The solver must count repeats correctly.",
+      "patterns": [
+        "block-bag",
+        "counter-check"
+      ]
+    },
+    {
+      "id": "order-matters",
+      "title": "Blocks must stay whole",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order Matters",
+      "derivationTrace": "Blocks are the same letters but in a different internal order",
+      "inputExample": "{\"s\":\"abcabc\",\"t\":\"cbaabc\",\"k\":3}",
+      "description": "A block must be taken as a whole, so its internal order matters.",
+      "testCriteria": "The solver must reject t when its blocks are not in the bag.",
+      "patterns": [
+        "block-bag",
+        "counter-check"
+      ]
+    },
+    {
+      "id": "mismatch",
+      "title": "Different block counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mismatch",
+      "derivationTrace": "Blocks in s and t differ in count",
+      "inputExample": "{\"s\":\"abab\",\"t\":\"aabb\",\"k\":2}",
+      "description": "The bag cannot supply the blocks of t.",
+      "testCriteria": "The solver must return false.",
+      "patterns": [
+        "block-bag",
+        "counter-check"
+      ]
+    }
+  ]
+}

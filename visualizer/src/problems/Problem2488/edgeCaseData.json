@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2488",
+  "number": "2488",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with sorted middle",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "k at max",
+    "Largest value",
+    "Even length"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: nums can have one entry",
+      "inputExample": "{\"nums\":[1],\"k\":1}",
+      "description": "The only subarray is the element itself, so its median is the element.",
+      "testCriteria": "The solver counts the single subarray when its middle equals k.",
+      "patterns": [
+        "single-element",
+        "sorted-middle"
+      ]
+    },
+    {
+      "id": "req-kmax",
+      "title": "k equals n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "k at max",
+      "derivationTrace": "Requirement: k can equal the length of nums",
+      "inputExample": "{\"nums\":[2,1,3],\"k\":3}",
+      "description": "k is the largest value in the permutation, so only subarrays containing it can have it as median.",
+      "testCriteria": "The window check looks at sorted middles that contain the maximum.",
+      "patterns": [
+        "sorted-middle",
+        "window-check"
+      ]
+    },
+    {
+      "id": "req-largest",
+      "title": "Largest value is in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest value",
+      "derivationTrace": "Requirement: k can be at either end of the sorted order",
+      "inputExample": "{\"nums\":[1,2,3,4],\"k\":4}",
+      "description": "The largest value can be a median only in windows where it sits at the top of the sorted order, which tests the middle index.",
+      "testCriteria": "The solver checks the sorted middle index rather than the unsorted position.",
+      "patterns": [
+        "sorted-middle",
+        "middle-index"
+      ]
+    },
+    {
+      "id": "strat-even",
+      "title": "Even window length uses the upper middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even length",
+      "derivationTrace": "Strategy: for even length the sorted middle is at index length divided by two",
+      "inputExample": "{\"nums\":[3,1,4,2],\"k\":2}",
+      "description": "An even window has two central values, so the chosen index decides whether k counts as the median.",
+      "testCriteria": "The trace uses the index length divided by two in the sorted window.",
+      "patterns": [
+        "sorted-middle",
+        "middle-index"
+      ]
+    }
+  ]
+}

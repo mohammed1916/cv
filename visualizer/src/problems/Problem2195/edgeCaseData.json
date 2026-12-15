@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2195",
+  "number": "2195",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fill gaps from the smallest value upward",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Gap budget",
+    "Start at one",
+    "Tail after maximum"
+  ],
+  "cases": [
+    {
+      "id": "req-start-no-gap",
+      "title": "Values start at one with no gap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Start at one",
+      "derivationTrace": "Requirement: the first free number is just past the largest value when nothing is missing",
+      "inputExample": "{\"nums\":[1,2,3],\"k\":2}",
+      "description": "The list fills one through three, so the first free numbers are four and five.",
+      "testCriteria": "The chosen values must start immediately after the largest present value.",
+      "patterns": [
+        "gap-scan",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-budget-inside-gap",
+      "title": "The budget runs out inside the first gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap budget",
+      "derivationTrace": "Strategy: take the smallest free values first and stop exactly when k values are used",
+      "inputExample": "{\"nums\":[6,7],\"k\":3}",
+      "description": "The first gap spans one through five, which holds more free numbers than the budget of three.",
+      "testCriteria": "The solver must take exactly three values from the start of the gap and must not look beyond it.",
+      "patterns": [
+        "gap-scan",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Repeated values do not use up gaps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: duplicate values must be removed before the gap scan",
+      "inputExample": "{\"nums\":[3,3,3,1],\"k\":2}",
+      "description": "The value three appears three times, but it occupies only one slot on the number line.",
+      "testCriteria": "Duplicates must not be counted as separate gaps. The two free values chosen must be the first two free numbers on the line.",
+      "patterns": [
+        "gap-scan",
+        "dedupe-first"
+      ]
+    },
+    {
+      "id": "req-tail",
+      "title": "Only the tail beyond the maximum is free",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tail after maximum",
+      "derivationTrace": "Requirement: when no gap exists below the maximum, all added values come after it",
+      "inputExample": "{\"nums\":[1],\"k\":4}",
+      "description": "Only one is present, so all four added values are consecutive numbers past one.",
+      "testCriteria": "The answer must use consecutive values after the maximum, with no value below one used twice.",
+      "patterns": [
+        "gap-scan",
+        "tail-sum"
+      ]
+    }
+  ]
+}

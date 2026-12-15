@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2222",
+  "number": "2222",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count alternating triples around each middle building",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single type",
+    "Middle building",
+    "Too few"
+  ],
+  "cases": [
+    {
+      "id": "req-single-type",
+      "title": "All buildings share one type",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single type",
+      "derivationTrace": "Requirement: a triple needs both types, so a uniform row has no valid choice",
+      "inputExample": "\"00000\"",
+      "description": "Every position is the same type, so the count must be zero and the visual should not invent a triple.",
+      "testCriteria": "The total stays at zero and no middle position gains a contribution.",
+      "patterns": [
+        "type-alternation"
+      ]
+    },
+    {
+      "id": "req-one-triple",
+      "title": "Exactly one alternating triple",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Middle building",
+      "derivationTrace": "Requirement: the smallest nonempty pattern that alternates is three buildings",
+      "inputExample": "\"010\"",
+      "description": "Only the middle building has opposite-type endpoints, so a single contribution of one should be visible.",
+      "testCriteria": "The result shows exactly one selection with the middle building at position two.",
+      "patterns": [
+        "middle-count"
+      ]
+    },
+    {
+      "id": "st-endpoints",
+      "title": "Middle building with unequal side counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle building",
+      "derivationTrace": "Strategy: each position multiplies opposite-type counts on its left and right",
+      "inputExample": "\"0110100\"",
+      "description": "A middle position with several opposite-type endpoints on one side should multiply, not add, the choices.",
+      "testCriteria": "Each middle position's contribution equals its left count times its right count.",
+      "patterns": [
+        "prefix-sum",
+        "opposite-count"
+      ]
+    },
+    {
+      "id": "req-two-buildings",
+      "title": "Two buildings cannot form a triple",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Too few",
+      "derivationTrace": "Requirement: fewer than three buildings yields no selection",
+      "inputExample": "\"01\"",
+      "description": "The loop over middle positions should have no valid positions and report zero.",
+      "testCriteria": "The answer is zero and the visual should show no middle position qualifying.",
+      "patterns": [
+        "bounds"
+      ]
+    }
+  ]
+}

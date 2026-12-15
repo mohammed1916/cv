@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2416",
+  "number": "2416",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Trie with prefix pass counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Word",
+    "Duplicates",
+    "Prefix Chain",
+    "Disjoint"
+  ],
+  "cases": [
+    {
+      "id": "req-single-word",
+      "title": "One word scores against itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Word",
+      "derivationTrace": "Requirement: a word counts its own prefixes, so one word still has a score",
+      "inputExample": "{\"words\":[\"abc\"]}",
+      "description": "With one word, every prefix is counted exactly once.",
+      "testCriteria": "The score must equal the sum of prefix counts for that word alone.",
+      "patterns": [
+        "trie-prefix-counts",
+        "self-count"
+      ]
+    },
+    {
+      "id": "str-duplicate-words",
+      "title": "Identical words count each other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: each copy adds to the pass count of its prefixes",
+      "inputExample": "{\"words\":[\"ab\",\"ab\",\"ab\"]}",
+      "description": "Three identical words share every prefix three times.",
+      "testCriteria": "The solver must count the repeated words at every prefix node.",
+      "patterns": [
+        "trie-prefix-counts",
+        "pass-count"
+      ]
+    },
+    {
+      "id": "str-prefix-chain",
+      "title": "Words that are prefixes of each other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix Chain",
+      "derivationTrace": "Strategy: a short word is a prefix of longer words, so its shared prefixes are counted from the longer ones too",
+      "inputExample": "{\"words\":[\"a\",\"ab\",\"abc\"]}",
+      "description": "The short word contributes to the scores of longer words.",
+      "testCriteria": "The solver must add the contribution of the shorter prefix word to longer words.",
+      "patterns": [
+        "trie-prefix-counts",
+        "prefix-sharing"
+      ]
+    },
+    {
+      "id": "req-disjoint-words",
+      "title": "Words with no shared prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint",
+      "derivationTrace": "Requirement: words can start with different letters, so the trie branches at the root",
+      "inputExample": "{\"words\":[\"xy\",\"zz\"]}",
+      "description": "No prefix is shared, so each word scores only on its own path.",
+      "testCriteria": "Each score must come only from its own letters.",
+      "patterns": [
+        "trie-prefix-counts",
+        "branching"
+      ]
+    }
+  ]
+}

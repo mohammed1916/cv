@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2717",
+  "number": "2717",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Move 1 and n to the ends",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already Ordered",
+    "Shared Swap",
+    "Two Elements"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Two elements in reverse order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Elements",
+      "derivationTrace": "Requirement: the smallest case has length two, so the moves must still be counted",
+      "inputExample": "{\"nums\":[2,1]}",
+      "description": "One adjacent swap puts 1 at the front and also ends the sort.",
+      "testCriteria": "The trace must show one swap and the result must be the number of swaps.",
+      "patterns": [
+        "swap-to-ends",
+        "minimum-swaps"
+      ]
+    },
+    {
+      "id": "req-already",
+      "title": "Already semi-ordered",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Ordered",
+      "derivationTrace": "Requirement: the target can already hold, so no swap is needed",
+      "inputExample": "{\"nums\":[1,3,2,4]}",
+      "description": "Index positions of 1 and n already match the ends.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "swap-to-ends"
+      ]
+    },
+    {
+      "id": "str-shared",
+      "title": "One swap serves both ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Swap",
+      "derivationTrace": "Strategy: when 1 sits after n, moving 1 forward and n backward overlaps, so one fewer swap is needed",
+      "inputExample": "{\"nums\":[3,4,2,1]}",
+      "description": "Moving 1 to the front passes n, so the total is one less than the naive sum.",
+      "testCriteria": "The trace must show the overlap adjustment and the reduced count.",
+      "patterns": [
+        "swap-to-ends",
+        "overlap-adjustment"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1027",
+  "number": "1027",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DP table by last index and difference",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Constant Run",
+    "Negative Difference",
+    "Repeated Values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: a single element is already an arithmetic subsequence",
+      "inputExample": "[5]",
+      "description": "One value forms a subsequence of length one.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "dp-difference-table",
+        "length-one"
+      ]
+    },
+    {
+      "id": "req-constant",
+      "title": "Constant run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Constant Run",
+      "derivationTrace": "Requirement: equal values have difference zero, so every element extends the chain",
+      "inputExample": "[7,7,7,7]",
+      "description": "All values can be chosen with difference zero.",
+      "testCriteria": "The answer must count the whole array.",
+      "patterns": [
+        "dp-difference-table",
+        "zero-difference"
+      ]
+    },
+    {
+      "id": "str-negative",
+      "title": "Descending chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Difference",
+      "derivationTrace": "Strategy: the table key is the signed difference, so decreasing chains are tracked too",
+      "inputExample": "[3,-2,-7,-12,0]",
+      "description": "The first four values form a chain with difference minus five.",
+      "testCriteria": "The visual must record the negative difference and extend the chain through each later index.",
+      "patterns": [
+        "dp-difference-table",
+        "signed-difference"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "Repeated values alongside a chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Values",
+      "derivationTrace": "Strategy: repeated values create a zero difference that must not replace a longer chain with step two",
+      "inputExample": "[2,4,4,6]",
+      "description": "The chain two, four, six has difference two, while the repeated four adds only a zero-difference chain.",
+      "testCriteria": "The visual must keep the two-step chain separate from the zero-difference entries.",
+      "patterns": [
+        "dp-difference-table",
+        "table-keys"
+      ]
+    }
+  ]
+}

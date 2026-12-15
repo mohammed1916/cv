@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1374",
+  "number": "1374",
+  "approaches": [
+    { "id": "one-letter-then-pad", "name": "Fill one letter then pad", "isMain": true }
+  ],
+  "tags": ["Odd Length", "Even Length", "Smallest Even", "Boundary Length"],
+  "cases": [
+    {
+      "id": "req-length-one",
+      "title": "The shortest odd length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd Length",
+      "derivationTrace": "Requirement: one letter repeated n times has an odd count when n is odd, so no second letter is needed",
+      "inputExample": "{\"n\":1}",
+      "description": "A single character is the smallest valid output and the odd branch must return exactly one letter.",
+      "testCriteria": "The output has length one and that one character occurs an odd number of times.",
+      "patterns": ["parity-construction", "single-letter"]
+    },
+    {
+      "id": "req-smallest-even",
+      "title": "The smallest even length needs two letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest Even",
+      "derivationTrace": "Requirement: an even length cannot be one letter with an even count, so a second letter with count one is needed",
+      "inputExample": "{\"n\":2}",
+      "description": "Two different letters, each used once, is the only pattern that satisfies the rule at the smallest even length.",
+      "testCriteria": "The output has length two, and the two characters are different, each with an odd count.",
+      "patterns": ["parity-construction", "two-letter-pad"]
+    },
+    {
+      "id": "req-max-even",
+      "title": "The largest even length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary Length",
+      "derivationTrace": "Requirement: the largest allowed length tests that the padding letter count stays odd when n minus one is odd",
+      "inputExample": "{\"n\":500}",
+      "description": "At the top of the range the main letter takes n minus one copies, which is odd, and one more letter fills the last slot.",
+      "testCriteria": "The output has length 500 and every character that appears has an odd count.",
+      "patterns": ["parity-construction", "two-letter-pad"]
+    },
+    {
+      "id": "str-odd-large",
+      "title": "A large odd length keeps one letter",
+      "origin": "strategy",
+      "approach": "one-letter-then-pad",
+      "tag": "Odd Length",
+      "derivationTrace": "Strategy: the odd branch fills the whole output with one letter, so no padding branch should run",
+      "inputExample": "{\"n\":99}",
+      "description": "A large odd length should not produce a second letter, because any extra letter would break the odd count of the first.",
+      "testCriteria": "The output uses only one distinct character.",
+      "patterns": ["parity-construction", "single-letter"]
+    }
+  ]
+}

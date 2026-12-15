@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1656",
+  "number": "1656",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Slot array with pointer release",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Gap",
+    "Immediate Release",
+    "Full Run"
+  ],
+  "cases": [
+    {
+      "id": "req-gap",
+      "title": "Nothing releases while an early id is missing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap",
+      "derivationTrace": "Requirement: the release starts at id 1, so later ids wait behind the missing first slot",
+      "inputExample": "{\"n\":4,\"inserts\":[[2,\"bb\"],[3,\"cc\"]]}",
+      "description": "Ids 2 and 3 are stored but the pointer stays at 1 because slot 1 is empty.",
+      "testCriteria": "Each insert must return an empty chunk.",
+      "patterns": [
+        "order-release",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-first-release",
+      "title": "The first id releases immediately",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Immediate Release",
+      "derivationTrace": "Requirement: when id 1 arrives, the consecutive run from 1 is released at once",
+      "inputExample": "{\"n\":3,\"inserts\":[[1,\"a\"]]}",
+      "description": "The first insert completes the run that starts at the pointer.",
+      "testCriteria": "The first chunk must contain exactly the single stored value.",
+      "patterns": [
+        "order-release",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "st-full-run",
+      "title": "Last missing id releases the whole stream",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Run",
+      "derivationTrace": "Strategy: the pointer advances over the whole stored run only when the missing slot is filled",
+      "inputExample": "{\"n\":5,\"inserts\":[[5,\"e\"],[3,\"c\"],[1,\"a\"],[4,\"d\"],[2,\"b\"]]}",
+      "description": "Inserts out of order store slots, then the final insert of id 2 releases the entire run from 1 to 5.",
+      "testCriteria": "Chunks must appear only when the run is complete, with pointer order preserved.",
+      "patterns": [
+        "order-release",
+        "pointer-advance"
+      ]
+    },
+    {
+      "id": "st-pause-at-gap",
+      "title": "Release pauses at a later gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: after releasing a run, the pointer waits at the next empty slot",
+      "inputExample": "{\"n\":6,\"inserts\":[[4,\"dd\"],[1,\"a\"],[6,\"zz\"],[2,\"b\"]]}",
+      "description": "Ids 1 and 2 release, then the pointer stops because id 3 is still missing.",
+      "testCriteria": "Ids 4 and 6 must not be released until id 3 arrives.",
+      "patterns": [
+        "order-release",
+        "pointer-advance"
+      ]
+    }
+  ]
+}

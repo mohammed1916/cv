@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem756",
+  "number": "756",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row-by-row backtracking with failed-row memo",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single block",
+    "No rule",
+    "Memo",
+    "Branch"
+  ],
+  "cases": [
+    {
+      "id": "req-single-block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single block",
+      "derivationTrace": "Requirement: a bottom row of one block is already the apex",
+      "inputExample": "[\"A\", []]",
+      "description": "With one block there is nothing to build above.",
+      "testCriteria": "The result is true.",
+      "patterns": [
+        "backtracking-memo"
+      ]
+    },
+    {
+      "id": "req-no-rule",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No rule",
+      "derivationTrace": "Requirement: a row with a pair that has no allowed top must fail",
+      "inputExample": "[\"AB\", []]",
+      "description": "No permitted top exists above the pair, so the pyramid cannot be built.",
+      "testCriteria": "The result is false.",
+      "patterns": [
+        "backtracking-memo"
+      ]
+    },
+    {
+      "id": "str-main-memo-dead-row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Memo",
+      "derivationTrace": "Strategy: a row that fails once is remembered so the search does not repeat its work",
+      "inputExample": "[\"ABC\", [\"ABD\",\"BCE\",\"DEA\",\"CCD\"]]",
+      "description": "Some intermediate rows can be reached by several choices but none completes; memoising them avoids repeats.",
+      "testCriteria": "The result is false and the failed rows are recorded for reuse.",
+      "patterns": [
+        "backtracking-memo",
+        "memoization"
+      ]
+    },
+    {
+      "id": "str-main-branch-choice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Branch",
+      "derivationTrace": "Strategy: a choice at one pair must backtrack when a later pair has no permitted top",
+      "inputExample": "[\"AB\", [\"ABC\",\"ABD\"]]",
+      "description": "Two tops are allowed above the same pair, and each leads to a different next row.",
+      "testCriteria": "The result is true after trying the first top and taking it.",
+      "patterns": [
+        "backtracking-memo"
+      ]
+    }
+  ]
+}

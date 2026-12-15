@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1049",
+  "number": "1049",
+  "approaches": [
+    { "id": "main", "name": "Subset sum table", "isMain": true }
+  ],
+  "tags": ["Single stone", "Heavy stone", "Odd total", "Even split"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One stone cannot be balanced",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single stone",
+      "derivationTrace": "Requirement: at least one stone, so the second group can be empty",
+      "inputExample": "[8]",
+      "description": "With only one stone, the best split puts it alone, so the leftover weight is the stone itself.",
+      "testCriteria": "The answer equals the single weight, 8.",
+      "patterns": ["subset-sum", "edge-single-element"]
+    },
+    {
+      "id": "strat-heavy",
+      "title": "A stone above half the total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heavy stone",
+      "derivationTrace": "Strategy: the table only tracks sums up to half the total, so a stone heavier than half must be ignored by the table",
+      "inputExample": "[20,3,4]",
+      "description": "The 20 stone is heavier than half of the total 27. Its loop never runs, and the other two stones decide the split.",
+      "testCriteria": "The answer is 13. The reachable sums up to 13 are 0, 3, 4 and 7, so the best is 7 and 27 - 14 = 13.",
+      "patterns": ["subset-sum", "bound-by-half-total"]
+    },
+    {
+      "id": "strat-odd",
+      "title": "Odd total cannot split evenly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd total",
+      "derivationTrace": "Strategy: half is rounded down, so an odd total must still find the closest reachable sum below it",
+      "inputExample": "[1,2,4]",
+      "description": "The total 7 has half 3. The reachable sums up to 3 include 3 (1 + 2), so the groups differ by one.",
+      "testCriteria": "The answer is 1, from 7 - 2 * 3.",
+      "patterns": ["subset-sum", "bound-by-half-total"]
+    },
+    {
+      "id": "req-even",
+      "title": "A perfect split leaves nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Even split",
+      "derivationTrace": "Requirement: stones can repeat in weight, and the groups may have equal sums",
+      "inputExample": "[6,6,6,6]",
+      "description": "Two groups of two equal stones each reach the same sum, so no weight remains.",
+      "testCriteria": "The answer is 0, because the reachable sum 12 equals half of the total 24.",
+      "patterns": ["subset-sum", "exact-half-target"]
+    }
+  ]
+}

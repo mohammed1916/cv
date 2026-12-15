@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1817",
+  "number": "1817",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Distinct minutes per user bucket",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeat Minute",
+    "Single Minute",
+    "Last Bucket"
+  ],
+  "cases": [
+    {
+      "id": "str-1",
+      "title": "One user repeats one minute",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeat Minute",
+      "derivationTrace": "Repeated logs in one minute must count once, so the user lands in the bucket for one distinct minute.",
+      "inputExample": "{\"logs\":[[7,3],[7,3],[7,3]],\"k\":3}",
+      "description": "The bucket for one minute has one user and the bucket for three has none.",
+      "testCriteria": [
+        "set-dedupe",
+        "bucket-count"
+      ]
+    },
+    {
+      "id": "str-2",
+      "title": "Every user is active once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Minute",
+      "derivationTrace": "Each user has one distinct minute, so all users fall into the first bucket.",
+      "inputExample": "{\"logs\":[[1,1],[2,4],[3,9]],\"k\":4}",
+      "description": "The bucket for one minute holds every user and the other buckets stay empty.",
+      "testCriteria": [
+        "set-dedupe",
+        "bucket-count"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "One user fills the largest bucket",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last Bucket",
+      "derivationTrace": "A user with as many distinct minutes as k must be counted in the last bucket.",
+      "inputExample": "{\"logs\":[[5,1],[5,2],[5,3],[6,1]],\"k\":3}",
+      "description": "The last bucket holds exactly the user with three distinct minutes.",
+      "testCriteria": [
+        "set-dedupe",
+        "bucket-count",
+        "boundary"
+      ]
+    }
+  ]
+}

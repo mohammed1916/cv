@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem301",
+  "number": "301",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count the budget, then backtrack",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Budget",
+    "Backtracking",
+    "Distinct Results"
+  ],
+  "cases": [
+    {
+      "id": "req-valid",
+      "title": "req-valid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: an already valid string needs zero removals",
+      "inputExample": "(ab)",
+      "description": "The parentheses match, so the removal budget is zero and the only result is the original string.",
+      "testCriteria": "The only result is (ab).",
+      "patterns": [
+        "budget-zero",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "req-no-letters",
+      "title": "req-no-letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget",
+      "derivationTrace": "Requirement: an all-bracket string can reduce to the empty string",
+      "inputExample": "))((",
+      "description": "Every bracket must be removed to make the result valid, so the empty string is the only possible result.",
+      "testCriteria": "The only result is the empty string.",
+      "patterns": [
+        "budget-count",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "strat-distinct",
+      "title": "strat-distinct",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct Results",
+      "derivationTrace": "Strategy: the same result can arise from different removal choices",
+      "inputExample": "a(b))c)",
+      "description": "Removing either of the two closing brackets after b gives the same string, a(b)c. The search must list each result once.",
+      "testCriteria": "Each distinct result appears exactly once.",
+      "patterns": [
+        "dedupe-results",
+        "backtracking-budget"
+      ]
+    },
+    {
+      "id": "strat-budget",
+      "title": "strat-budget",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Budget",
+      "derivationTrace": "Strategy: the search must spend exactly the counted budget",
+      "inputExample": "(a(b))((",
+      "description": "Two unmatched opening brackets remain at the end. Searches that remove too few or too many brackets are invalid and must be pruned.",
+      "testCriteria": "Every result removes exactly the counted number of brackets.",
+      "patterns": [
+        "budget-count",
+        "prune-on-budget"
+      ]
+    }
+  ]
+}

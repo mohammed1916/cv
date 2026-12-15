@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2170",
+  "number": "2170",
+  "approaches": [
+    { "id": "main", "name": "Best value per index parity", "isMain": true }
+  ],
+  "tags": ["Single Element", "Odd Length", "Tie Conflict", "Uniform"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value needs no change",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: the array can have length one, so the odd-index class is empty",
+      "inputExample": "[4]",
+      "description": "With one element there are no neighbours to compare, so nothing has to change.",
+      "testCriteria": "The solver reports zero changes and does not fail on an empty index class.",
+      "patterns": ["parity-classes", "empty-class"]
+    },
+    {
+      "id": "req-odd-length",
+      "title": "Unequal class sizes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd Length",
+      "derivationTrace": "Requirement: an odd length gives one parity class more members than the other",
+      "inputExample": "[1,2,3,4,5]",
+      "description": "The even-index class has three members and the odd-index class has two, so the best value for each class depends on its own size.",
+      "testCriteria": "The trace must count members per class separately and the change count must use those two sizes.",
+      "patterns": ["parity-classes", "frequency-count"]
+    },
+    {
+      "id": "strat-uniform",
+      "title": "All values equal forces a split",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uniform",
+      "derivationTrace": "Strategy: the two classes must end with different values, so the best choice needs two distinct candidates",
+      "inputExample": "[5,5,5,5,5]",
+      "description": "Keeping every value would break the rule that neighbours differ, so one class has to switch to another value.",
+      "testCriteria": "The trace must show that the two chosen values differ and the change count reflects one whole class being rewritten.",
+      "patterns": ["parity-classes", "top-two-selection"]
+    },
+    {
+      "id": "strat-tie-conflict",
+      "title": "Both classes want the same top value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Conflict",
+      "derivationTrace": "Strategy: if the most common value is the same for both classes, the second-best value on one side must be used",
+      "inputExample": "[5,5,5,6,5,5]",
+      "description": "Value 5 is most common in both classes, so the best pair must give one class its runner-up value.",
+      "testCriteria": "The solver must not pick the same value for both classes and the trace must show the runner-up being considered.",
+      "patterns": ["parity-classes", "top-two-selection"]
+    }
+  ]
+}

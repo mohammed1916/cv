@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2470",
+  "number": "2470",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Extend each start with running LCM",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Growth",
+    "Early stop",
+    "No match"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value equal to k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a subarray can be one element",
+      "inputExample": "{\"nums\":[6],\"k\":6}",
+      "description": "A one-element array is the smallest subarray, so the only candidate is the value itself.",
+      "testCriteria": "The solver counts the one candidate and checks it against k.",
+      "patterns": [
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-growth",
+      "title": "LCM grows past the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Growth",
+      "derivationTrace": "Requirement: extending a subarray can only keep or grow the LCM",
+      "inputExample": "{\"nums\":[3,4,6],\"k\":12}",
+      "description": "The running LCM rises as elements are added, so the mix of matching and overshooting extensions is the test.",
+      "testCriteria": "Subarrays whose LCM overshoots k must not be counted.",
+      "patterns": [
+        "lcm-growth",
+        "running-lcm"
+      ]
+    },
+    {
+      "id": "strat-stop",
+      "title": "Stop extending once LCM exceeds k",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early stop",
+      "derivationTrace": "Strategy: a start index can stop early when the running LCM passes k",
+      "inputExample": "{\"nums\":[2,1,2,4],\"k\":2}",
+      "description": "The inner loop should break after the LCM passes k, so later extensions are never examined for that start.",
+      "testCriteria": "Each start index shows its extensions until the LCM becomes larger than k.",
+      "patterns": [
+        "early-termination",
+        "running-lcm"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No subarray hits k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: the answer may be zero",
+      "inputExample": "{\"nums\":[5,5],\"k\":2}",
+      "description": "Every element is a multiple of five and k is two, so no LCM can equal k.",
+      "testCriteria": "The solver reports that no subarray qualifies.",
+      "patterns": [
+        "empty-result"
+      ]
+    }
+  ]
+}

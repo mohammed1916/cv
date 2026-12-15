@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem65",
+  "number": "65",
+  "approaches": [
+    { "id": "main", "name": "Flag scan", "isMain": true }
+  ],
+  "tags": ["Lone Sign", "Lone Dot", "Exponent Digits", "Signed Exponent", "Sign Mid-String"],
+  "cases": [
+    {
+      "id": "req-lone-sign",
+      "title": "A sign with no digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lone Sign",
+      "derivationTrace": "Requirement: a number needs at least one digit, so a lone sign is invalid",
+      "inputExample": "+",
+      "description": "The sign is accepted at the start, but the scan ends with no digit seen.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["flag-scan", "required-digit"]
+    },
+    {
+      "id": "req-lone-dot",
+      "title": "A dot with no digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lone Dot",
+      "derivationTrace": "Requirement: a decimal point alone is not a number",
+      "inputExample": ".",
+      "description": "The dot is allowed once, but without a digit before or after it the scan must reject it.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["flag-scan", "required-digit"]
+    },
+    {
+      "id": "req-exponent-digits",
+      "title": "An exponent marker with no exponent digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exponent Digits",
+      "derivationTrace": "Requirement: after the exponent letter there must be at least one digit",
+      "inputExample": "1e",
+      "description": "The base is valid, but the exponent is empty, so the whole string is invalid.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["flag-scan", "required-digit"]
+    },
+    {
+      "id": "strat-signed-exponent",
+      "title": "A sign after the exponent letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Signed Exponent",
+      "derivationTrace": "The flag scan must allow one sign directly after the exponent letter, and only there",
+      "inputExample": "2e-10",
+      "description": "The minus sign follows the exponent letter, which is its one allowed place, so the scan must accept it and then find digits.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["flag-scan", "state-machine"]
+    },
+    {
+      "id": "strat-sign-mid-string",
+      "title": "A sign in the middle of the digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sign Mid-String",
+      "derivationTrace": "A sign is only valid at the start or immediately after the exponent letter, so a sign in the digits must be rejected",
+      "inputExample": "12-3",
+      "description": "The digits are fine, but the minus sign appears where the flag state no longer allows a sign.",
+      "testCriteria": "The answer is false, and the trace rejects the character at the minus sign.",
+      "patterns": ["flag-scan", "state-machine"]
+    }
+  ]
+}

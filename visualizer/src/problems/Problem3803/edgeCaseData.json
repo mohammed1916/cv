@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3803",
+  "number": "3803",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Grow prefixes with a set",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Repeats",
+    "All distinct"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: the shortest string has one letter, so the first prefix is the whole string",
+      "inputExample": "{\"s\":\"a\"}",
+      "description": "A one-letter prefix has one distinct letter, which matches its length modulo 3.",
+      "testCriteria": "The count must be 1.",
+      "patterns": [
+        "prefix-set",
+        "residue-check"
+      ]
+    },
+    {
+      "id": "req-repeats",
+      "title": "Repeated letters keep the distinct count low",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: letters can repeat, so the distinct count can stay small while the length grows",
+      "inputExample": "{\"s\":\"aaaaaa\"}",
+      "description": "Every prefix has one distinct letter, so only prefixes whose length is 1 modulo 3 match.",
+      "testCriteria": "The trace must show the distinct count staying at one as the prefixes grow.",
+      "patterns": [
+        "prefix-set",
+        "residue-check"
+      ]
+    },
+    {
+      "id": "req-all-distinct",
+      "title": "Every letter is new",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All distinct",
+      "derivationTrace": "Requirement: each new letter raises the distinct count, so matches depend on the growing set",
+      "inputExample": "{\"s\":\"abcdefghijklmnopqrstuvwxyz\"}",
+      "description": "The distinct count grows by one at every step, so the match rule is tested at every prefix.",
+      "testCriteria": "The trace must show the set growing with each prefix.",
+      "patterns": [
+        "prefix-set",
+        "residue-check"
+      ]
+    }
+  ]
+}

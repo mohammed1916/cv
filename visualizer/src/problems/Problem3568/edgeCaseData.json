@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3568",
+  "number": "3568",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first search over position, energy and remaining litter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No litter",
+    "Out of energy",
+    "Reset refill",
+    "Litter mask"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "Classroom without litter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No litter",
+      "derivationTrace": "Requirement: zero litter is possible",
+      "inputExample": "{\"classroom\":[\"S..\"],\"energy\":1}",
+      "description": "Nothing needs collecting, so no steps are required.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "no-target",
+        "zero-answer"
+      ]
+    },
+    {
+      "id": "req-stranded",
+      "title": "Energy runs out before the litter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Out of energy",
+      "derivationTrace": "Requirement: the answer can be -1",
+      "inputExample": "{\"classroom\":[\"SL.L\"],\"energy\":1}",
+      "description": "The first litter is reachable but the second needs more energy than is available.",
+      "testCriteria": "The search reports that the task cannot be completed.",
+      "patterns": [
+        "energy-limit",
+        "unreachable"
+      ]
+    },
+    {
+      "id": "req-reset",
+      "title": "A reset cell restores energy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reset refill",
+      "derivationTrace": "Requirement: reset cells refill energy to its starting value",
+      "inputExample": "{\"classroom\":[\"SRLLL\"],\"energy\":1}",
+      "description": "Energy refills at the reset cell, which makes the litter beyond it reachable.",
+      "testCriteria": "The answer uses the refill to reach all litter.",
+      "patterns": [
+        "energy-reset",
+        "bfs-state"
+      ]
+    },
+    {
+      "id": "str-mask",
+      "title": "Litter collected in any order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Litter mask",
+      "derivationTrace": "Strategy: the state holds a bit mask of the litter still on the floor",
+      "inputExample": "{\"classroom\":[\"SL.\",\"XLL\"],\"energy\":2}",
+      "description": "Several routes collect the same cells in different orders, so the mask keeps the states apart.",
+      "testCriteria": "The search explores each (cell, energy, remaining litter) state once.",
+      "patterns": [
+        "bitmask-state",
+        "bfs-state"
+      ]
+    }
+  ]
+}

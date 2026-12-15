@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2662",
+  "number": "2662",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dijkstra over start, target and road endpoints",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Direct walk",
+    "One-way road",
+    "Costly road",
+    "Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-direct",
+      "title": "Walking is best",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Direct walk",
+      "derivationTrace": "Requirement: a special road can be more expensive than the Manhattan walk",
+      "inputExample": "{\"start\":[0,0],\"target\":[3,3],\"special_roads\":[[3,3,4,4,30]]}",
+      "description": "The road cost is higher than walking, so the shortest path ignores it.",
+      "testCriteria": "The answer equals the direct Manhattan distance.",
+      "patterns": [
+        "dijkstra",
+        "manhattan-edge"
+      ]
+    },
+    {
+      "id": "req-one-way",
+      "title": "Roads only go one direction",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One-way road",
+      "derivationTrace": "Requirement: a special road runs from its first point to its second only",
+      "inputExample": "{\"start\":[0,0],\"target\":[5,5],\"special_roads\":[[5,5,1,1,1]]}",
+      "description": "The road starts at the target side and cannot help the walk from start.",
+      "testCriteria": "The road must not shorten the path in the forward direction.",
+      "patterns": [
+        "dijkstra",
+        "directed-edge"
+      ]
+    },
+    {
+      "id": "strat-chain",
+      "title": "Two roads chained together",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: the best route can use one road to reach the start of another",
+      "inputExample": "{\"start\":[0,0],\"target\":[10,10],\"special_roads\":[[1,0,2,0,1],[2,0,9,9,3]]}",
+      "description": "The search must combine walk and road edges as one graph.",
+      "testCriteria": "The output matches the cheapest chain found by Dijkstra.",
+      "patterns": [
+        "dijkstra",
+        "graph-chaining"
+      ]
+    }
+  ]
+}

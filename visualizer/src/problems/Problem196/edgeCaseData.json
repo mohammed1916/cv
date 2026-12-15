@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem196",
+  "number": "196",
+  "approaches": [
+    { "id": "main", "name": "Compare with smaller-id twins", "isMain": true }
+  ],
+  "tags": ["Unique Emails", "Three Copies", "Id Order", "Empty Table"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "An empty table deletes nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Table",
+      "derivationTrace": "Requirement: a Person table can have no rows, and the delete must then affect zero rows",
+      "inputExample": "[]",
+      "description": "With no rows there is no twin to find. The delete statement must simply finish.",
+      "testCriteria": "The trace has no comparisons and the final table is empty.",
+      "patterns": ["duplicate-removal", "empty-input"]
+    },
+    {
+      "id": "req-all-unique",
+      "title": "Distinct emails keep every row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unique Emails",
+      "derivationTrace": "Requirement: only rows with a repeated email are removed, so a table of unique emails must be unchanged",
+      "inputExample": "[{\"id\": 1, \"email\": \"a@example.test\"}, {\"id\": 2, \"email\": \"b@example.test\"}]",
+      "description": "Each row finds no earlier row with the same email, so nothing is deleted.",
+      "testCriteria": "Every row is kept and the trace shows no delete.",
+      "patterns": ["duplicate-removal", "no-match"]
+    },
+    {
+      "id": "strat-three-copies",
+      "title": "Three copies keep only the smallest id",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Three Copies",
+      "derivationTrace": "Strategy: a row is deleted when a smaller-id row has the same email, so the smallest id of each email survives",
+      "inputExample": "[{\"id\": 9, \"email\": \"c@example.test\"}, {\"id\": 4, \"email\": \"c@example.test\"}, {\"id\": 7, \"email\": \"c@example.test\"}]",
+      "description": "Three rows share one email. Rows 9 and 7 each have a smaller-id twin, so both must go, leaving only row 4.",
+      "testCriteria": "Rows 7 and 9 are deleted and row 4 remains.",
+      "patterns": ["duplicate-removal", "smaller-id-survives"]
+    },
+    {
+      "id": "strat-id-order",
+      "title": "Insertion order does not decide which row survives",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Id Order",
+      "derivationTrace": "Strategy: the comparison uses the id column, not the position of the row in the table",
+      "inputExample": "[{\"id\": 2, \"email\": \"d@example.test\"}, {\"id\": 1, \"email\": \"d@example.test\"}]",
+      "description": "The row with id 2 appears first in the input. The solver must still keep id 1 because it is the smaller id.",
+      "testCriteria": "Row 2 is deleted and row 1 remains, even though row 2 is listed first.",
+      "patterns": ["duplicate-removal", "key-order"]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem263",
+  "number": "263",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Divide out 2, 3, 5",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Negative",
+    "One",
+    "Other Prime",
+    "Mixed Factors"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero is not ugly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: ugly numbers are positive, so zero is rejected before any division",
+      "inputExample": "0",
+      "description": "Zero cannot be divided by the allowed factors to reach one, and the solver must reject it up front.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "early-rejection"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "Negative numbers are rejected",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: the definition covers positive integers only",
+      "inputExample": "-6",
+      "description": "The absolute value has only allowed factors, but the sign alone should make the answer false.",
+      "testCriteria": "The answer is false even though the magnitude only has factors 2 and 3.",
+      "patterns": [
+        "early-rejection",
+        "sign-check"
+      ]
+    },
+    {
+      "id": "req-one",
+      "title": "One is ugly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One",
+      "derivationTrace": "Requirement: the empty product counts as ugly by definition",
+      "inputExample": "1",
+      "description": "No division is needed, and the remaining value is already one.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-other",
+      "title": "A different prime fails",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Other Prime",
+      "derivationTrace": "Requirement: any prime factor beyond 2, 3, 5 makes the number not ugly",
+      "inputExample": "49",
+      "description": "49 has only the prime 7 as a factor, so dividing out 2, 3 and 5 leaves a value above one.",
+      "testCriteria": "The answer is false and the leftover value is shown as not one.",
+      "patterns": [
+        "divide-out-factors"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Repeated allowed factors are removed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Factors",
+      "derivationTrace": "Strategy: each allowed factor is divided out repeatedly, in the order 2, 3, 5",
+      "inputExample": "90",
+      "description": "The number has a square of 3 and a single 2 and 5, so the repeated division must run more than once for 3.",
+      "testCriteria": "The answer is true because the value reaches one after all allowed factors are removed.",
+      "patterns": [
+        "divide-out-factors",
+        "repeated-division"
+      ]
+    }
+  ]
+}

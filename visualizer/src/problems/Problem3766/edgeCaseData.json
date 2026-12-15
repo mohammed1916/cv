@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3766",
+  "number": "3766",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Nearest binary palindrome per element",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already palindrome",
+    "Tie distance",
+    "Lower bound",
+    "Accumulation",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-already-palindrome",
+      "title": "A value whose binary form is a palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already palindrome",
+      "derivationTrace": "Requirement: an element may already be a binary palindrome",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "Five is 101 in binary, which reads the same both ways, so the cost for that element is zero.",
+      "testCriteria": "The cost frame should report zero distance.",
+      "patterns": [
+        "binary-palindrome",
+        "zero-cost"
+      ]
+    },
+    {
+      "id": "strat-tie-both-sides",
+      "title": "Lower and upper candidates at the same distance",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie distance",
+      "derivationTrace": "Strategy: the search checks the lower and upper candidates at each distance, so a tie is resolved by the same cost",
+      "inputExample": "{\"nums\":[6]}",
+      "description": "Six is 110 in binary. Both five and seven are binary palindromes at distance one, so either side gives the same cost.",
+      "testCriteria": "The check frame should accept at distance one, and the cost should not depend on which side is recorded.",
+      "patterns": [
+        "binary-palindrome",
+        "nearest-search"
+      ]
+    },
+    {
+      "id": "strat-lower-bound-positive",
+      "title": "The lower candidate must stay positive",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lower bound",
+      "derivationTrace": "Strategy: the lower candidate is accepted only when it is at least one",
+      "inputExample": "{\"nums\":[2]}",
+      "description": "Two is 10 in binary, so the nearest palindrome is one below it, which is still positive and valid.",
+      "testCriteria": "The lower-candidate check should pass only for values at least one.",
+      "patterns": [
+        "binary-palindrome",
+        "bounded-search"
+      ]
+    },
+    {
+      "id": "req-sum-accumulates",
+      "title": "Costs add across elements",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Accumulation",
+      "derivationTrace": "Requirement: the answer is the total over all elements",
+      "inputExample": "{\"nums\":[2,9,14]}",
+      "description": "Each element has its own nearest palindrome, and the total is their sum.",
+      "testCriteria": "The running total should grow by each element cost in order.",
+      "patterns": [
+        "accumulate-costs",
+        "nearest-search"
+      ]
+    },
+    {
+      "id": "req-upper-end-values",
+      "title": "Values near the upper limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: values can be as large as 200",
+      "inputExample": "{\"nums\":[200,1,200]}",
+      "description": "The repeated large values and the one check the cost search over a wider range of binary lengths.",
+      "testCriteria": "Each element should be checked independently, and the one should cost zero.",
+      "patterns": [
+        "bounded-search",
+        "accumulate-costs"
+      ]
+    }
+  ]
+}

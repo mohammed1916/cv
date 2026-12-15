@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2901",
+  "number": "2901",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DP over predecessor chains",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Different lengths",
+    "Equal groups",
+    "Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "Single letters differ by one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: one-letter words of the same length can differ by exactly one letter, so they chain",
+      "inputExample": "{\"words\":[\"a\",\"b\"],\"groups\":[0,1]}",
+      "description": "The shortest words test the one-letter difference rule in its simplest form.",
+      "testCriteria": "The trace links the two words as a chain of length two.",
+      "patterns": [
+        "dp-predecessor",
+        "hamming-one"
+      ]
+    },
+    {
+      "id": "req-length-mismatch",
+      "title": "Words of different length never chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Different lengths",
+      "derivationTrace": "Requirement: a predecessor must have equal length, so a longer word cannot follow a shorter one",
+      "inputExample": "{\"words\":[\"ab\",\"abc\",\"ad\"],\"groups\":[0,1,1]}",
+      "description": "The middle word is longer, which blocks a chain through it, and the last two groups are equal, which blocks the last link.",
+      "testCriteria": "The trace shows the chain breaking at the length mismatch and the equal group pair.",
+      "patterns": [
+        "dp-predecessor",
+        "validity-check"
+      ]
+    },
+    {
+      "id": "req-equal-groups",
+      "title": "Equal neighbouring groups block a link",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal groups",
+      "derivationTrace": "Requirement: consecutive chosen words must have different groups, so equal groups cannot link",
+      "inputExample": "{\"words\":[\"ab\",\"ac\"],\"groups\":[1,1]}",
+      "description": "The two words are one letter apart, but the groups match, so they cannot form a chain.",
+      "testCriteria": "The trace leaves both words as separate chains of length one.",
+      "patterns": [
+        "dp-predecessor",
+        "group-alternation"
+      ]
+    },
+    {
+      "id": "strat-chain-table",
+      "title": "The predecessor table recovers the chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: store the best predecessor for each index, then walk back from the best end to rebuild the chain",
+      "inputExample": "{\"words\":[\"bab\",\"bbb\",\"bcb\"],\"groups\":[0,1,0]}",
+      "description": "Three words form one alternating chain, so the back-walk should reproduce all three.",
+      "testCriteria": "The trace updates the predecessor table at each step and the final walk-back lists the chain in order.",
+      "patterns": [
+        "dp-predecessor",
+        "backtrack-table"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1544",
+  "number": "1544",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack reduction",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Stack",
+    "Case pairs",
+    "Cancellation",
+    "Cascade"
+  ],
+  "cases": [
+    {
+      "id": "req-no-pairs",
+      "title": "Letters with no matching pair stay",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Case pairs",
+      "derivationTrace": "Requirement: remove only pairs that match in value and differ in case",
+      "inputExample": "abc",
+      "description": "When no neighbours differ only by case, nothing is removed.",
+      "testCriteria": "The result should equal the input and the stack should only grow.",
+      "patterns": [
+        "stack-reduction"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "One letter is already great",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Case pairs",
+      "derivationTrace": "Requirement: input has at least one letter",
+      "inputExample": "x",
+      "description": "A single letter has no neighbour, so it stays.",
+      "testCriteria": "The result should be the same letter.",
+      "patterns": [
+        "stack-reduction"
+      ]
+    },
+    {
+      "id": "strat-full-cancel",
+      "title": "Pairs cancel in sequence",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cancellation",
+      "derivationTrace": "Strategy: pop when the top letter cancels the new one",
+      "inputExample": "aAbB",
+      "description": "Each adjacent pair cancels, and the stack empties after the second pair.",
+      "testCriteria": "The visual should show two cancellations and an empty result.",
+      "patterns": [
+        "stack-reduction",
+        "cancel-pair"
+      ]
+    },
+    {
+      "id": "strat-cascade",
+      "title": "A removal exposes a new pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cascade",
+      "derivationTrace": "Strategy: a pop can reveal a new cancelling pair",
+      "inputExample": "abBAcd",
+      "description": "Removing bB makes a and A neighbours, which then cancel in turn.",
+      "testCriteria": "The visual should show the cascade and the final string cd.",
+      "patterns": [
+        "stack-reduction",
+        "cancel-cascade"
+      ]
+    },
+    {
+      "id": "strat-same-case-kept",
+      "title": "Same-case neighbours do not cancel",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Case pairs",
+      "derivationTrace": "Strategy: the cancel test needs different case",
+      "inputExample": "aaBB",
+      "description": "Repeated letters of one case are not a cancelling pair, so the stack keeps them.",
+      "testCriteria": "The result should stay aaBB and no pop should occur.",
+      "patterns": [
+        "stack-reduction"
+      ]
+    }
+  ]
+}

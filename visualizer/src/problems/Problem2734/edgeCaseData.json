@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2734",
+  "number": "2734",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shift the first non-a run back by one",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All a",
+    "Leading run",
+    "Stop at a",
+    "Single letter"
+  ],
+  "cases": [
+    {
+      "id": "req-all-a",
+      "title": "A string of only a must change one letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All a",
+      "derivationTrace": "Requirement: exactly one substring must be shifted, so a string of a alone changes its last letter",
+      "inputExample": "\"aaaa\"",
+      "description": "Every letter is a, so the only option is shifting a late run to z.",
+      "testCriteria": "The answer must show the forced change at the end and the wrap to z.",
+      "patterns": [
+        "forced-change",
+        "wrap-around"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single letter b becomes a",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a one-letter substring shifts to the previous letter",
+      "inputExample": "\"b\"",
+      "description": "Shifting b back one gives a, the smallest possible single letter.",
+      "testCriteria": "The answer must show the one-letter shift.",
+      "patterns": [
+        "greedy-shift"
+      ]
+    },
+    {
+      "id": "strategy-leading",
+      "title": "Skip leading a letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading run",
+      "derivationTrace": "Strategy: the shift starts at the first letter that is not a",
+      "inputExample": "\"aacbc\"",
+      "description": "The leading a letters are already minimal, so the shift starts at the c.",
+      "testCriteria": "The trace must start at the first non-a index.",
+      "patterns": [
+        "greedy-shift",
+        "first-non-a"
+      ]
+    },
+    {
+      "id": "strategy-stop-at-a",
+      "title": "Stop when the next a appears",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stop at a",
+      "derivationTrace": "Strategy: shifting past an a would lower it to z, which is worse, so the run ends there",
+      "inputExample": "\"bab\"",
+      "description": "The first b becomes a and the run stops before the next a.",
+      "testCriteria": "The trace must end the shifted run at the second letter.",
+      "patterns": [
+        "greedy-shift"
+      ]
+    }
+  ]
+}

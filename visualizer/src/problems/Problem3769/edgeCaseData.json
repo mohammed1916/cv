@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3769",
+  "number": "3769",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by reflected binary key",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Ties",
+    "Trailing Zeros",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-tie",
+      "title": "Different values with the same reflection",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Two values can share a reflection; the original value breaks the tie",
+      "inputExample": "{\"nums\":[2,1,4]}",
+      "description": "Several values reflect to the same number, so the secondary key decides their order.",
+      "testCriteria": "Tied reflections are ordered by the original value, ascending.",
+      "patterns": [
+        "tie-break",
+        "custom-sort-key"
+      ]
+    },
+    {
+      "id": "strat-trailing",
+      "title": "Trailing zeros disappear when reversed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Trailing Zeros",
+      "derivationTrace": "The reflection of a value with trailing zeros has fewer bits, so it sorts earlier",
+      "inputExample": "{\"nums\":[8,3,6]}",
+      "description": "Reversing the binary string turns trailing zeros into leading zeros, which the integer conversion drops.",
+      "testCriteria": "The key must be computed from the reversed bit string, not from the original value.",
+      "patterns": [
+        "custom-sort-key",
+        "bit-reversal"
+      ]
+    },
+    {
+      "id": "req-bounds",
+      "title": "Largest allowed value with a single bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Powers of two and the maximum value both get reflected",
+      "inputExample": "{\"nums\":[1000,512,1]}",
+      "description": "Values near the upper limit have long bit strings, so the reflection can be far from the value itself.",
+      "testCriteria": "Every value is reflected from its own binary digits, with no fixed width.",
+      "patterns": [
+        "bit-reversal",
+        "single-pass-key"
+      ]
+    }
+  ]
+}

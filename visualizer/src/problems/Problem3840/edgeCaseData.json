@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3840",
+  "number": "3840",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-state DP tracking the previous house",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same Colour",
+    "Zero Amount",
+    "Single House",
+    "Colour Switch"
+  ],
+  "cases": [
+    {
+      "id": "main-same",
+      "title": "Neighbours of the same colour cannot both be taken",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same Colour",
+      "derivationTrace": "Strategy: when colours match, only the skip state may carry from the previous house",
+      "inputExample": "{\"nums\":[5,6,5],\"colors\":[1,1,1]}",
+      "description": "All houses share a colour, so the rule is the plain no-adjacent rule.",
+      "testCriteria": "The answer must not take two adjacent houses.",
+      "patterns": [
+        "dp-two-state",
+        "no-adjacent-take"
+      ]
+    },
+    {
+      "id": "main-switch",
+      "title": "Colour switch allows taking both neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Colour Switch",
+      "derivationTrace": "Strategy: a different colour lets the robbed state carry forward",
+      "inputExample": "{\"nums\":[4,9,4,7],\"colors\":[1,2,1,2]}",
+      "description": "Adjacent houses differ in colour, so the take state from the previous house is allowed.",
+      "testCriteria": "The DP must use the take state when colours differ.",
+      "patterns": [
+        "dp-two-state",
+        "colour-switch"
+      ]
+    },
+    {
+      "id": "main-zero",
+      "title": "Zero amounts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Amount",
+      "derivationTrace": "Strategy: zero-value houses should not break the state machine",
+      "inputExample": "{\"nums\":[0,0],\"colors\":[1,2]}",
+      "description": "Robbing a zero house yields zero, so the choice must still be well defined.",
+      "testCriteria": "The answer is zero and no negative infinity leaks out.",
+      "patterns": [
+        "dp-two-state",
+        "zero-value"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single house",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single House",
+      "derivationTrace": "Requirement: one house can be robbed with nothing before it",
+      "inputExample": "{\"nums\":[9],\"colors\":[3]}",
+      "description": "The only choice is to rob the one house or to skip it.",
+      "testCriteria": "The answer is the house amount.",
+      "patterns": [
+        "dp-two-state",
+        "single-element"
+      ]
+    }
+  ]
+}

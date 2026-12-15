@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2321",
+  "number": "2321",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two Kadane passes over element differences",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Subarray",
+    "Direction",
+    "Single swap"
+  ],
+  "cases": [
+    {
+      "id": "req-no-gain",
+      "title": "Identical arrays",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single swap",
+      "derivationTrace": "Requirement: when arrays match, swapping changes nothing",
+      "inputExample": "{\"nums1\":[4,4,4],\"nums2\":[4,4,4]}",
+      "description": "Every difference is zero, so the best splice keeps the original sum.",
+      "testCriteria": "Returns 12.",
+      "patterns": [
+        "kadane-differences"
+      ]
+    },
+    {
+      "id": "req-whole-swap",
+      "title": "Swapping the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Direction",
+      "derivationTrace": "Requirement: the splice can cover every index",
+      "inputExample": "{\"nums1\":[1,2],\"nums2\":[9,8]}",
+      "description": "Taking the whole second array is a valid interval choice.",
+      "testCriteria": "Returns 17.",
+      "patterns": [
+        "kadane-differences"
+      ]
+    },
+    {
+      "id": "strat-both",
+      "title": "Both splice directions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Direction",
+      "derivationTrace": "Strategy: run a maximum-subarray pass on each direction of differences",
+      "inputExample": "{\"nums1\":[60,60,60],\"nums2\":[10,90,10]}",
+      "description": "The best gain comes from the second array in one direction and the first array in the other.",
+      "testCriteria": "Returns the larger total over both directions.",
+      "patterns": [
+        "kadane-differences",
+        "two-directions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1440",
+  "number": "1440",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join variables then compare",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Operators",
+    "Same name",
+    "Ties",
+    "Empty input"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-expressions",
+      "title": "No expressions to evaluate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty input",
+      "derivationTrace": "Requirement: the expression list can be empty",
+      "inputExample": "{\"Variables\":[{\"name\":\"x\",\"value\":1}],\"Expressions\":[]}",
+      "description": "With no expressions, the result is an empty table.",
+      "testCriteria": "The output has no rows.",
+      "patterns": [
+        "join-lookup"
+      ]
+    },
+    {
+      "id": "str-operator-set",
+      "title": "Each operator is checked separately",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Operators",
+      "derivationTrace": "Strategy: the comparison must use the operator on each row, so less-than, greater-than, and equality give different results",
+      "inputExample": "{\"Variables\":[{\"name\":\"x\",\"value\":2},{\"name\":\"y\",\"value\":5}],\"Expressions\":[{\"left_operand\":\"x\",\"operator\":\"<\",\"right_operand\":\"y\"},{\"left_operand\":\"x\",\"operator\":\">\",\"right_operand\":\"y\"},{\"left_operand\":\"x\",\"operator\":\"=\",\"right_operand\":\"y\"}]}",
+      "description": "The same operands must give three different results depending on the operator.",
+      "testCriteria": "Output values are true, false, false in row order.",
+      "patterns": [
+        "join-lookup",
+        "comparison"
+      ]
+    },
+    {
+      "id": "str-tie-values",
+      "title": "Different names with equal values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: operands are compared by value, so two names with the same value are equal",
+      "inputExample": "{\"Variables\":[{\"name\":\"x\",\"value\":3},{\"name\":\"y\",\"value\":3}],\"Expressions\":[{\"left_operand\":\"x\",\"operator\":\"=\",\"right_operand\":\"y\"},{\"left_operand\":\"x\",\"operator\":\">\",\"right_operand\":\"y\"}]}",
+      "description": "Two different names can hold the same value, which should make equality true and greater-than false.",
+      "testCriteria": "Equality is true and greater-than is false.",
+      "patterns": [
+        "join-lookup",
+        "comparison"
+      ]
+    },
+    {
+      "id": "req-same-name",
+      "title": "Same variable on both sides",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same name",
+      "derivationTrace": "Requirement: an operand can be the same variable twice",
+      "inputExample": "{\"Variables\":[{\"name\":\"x\",\"value\":4}],\"Expressions\":[{\"left_operand\":\"x\",\"operator\":\"=\",\"right_operand\":\"x\"}]}",
+      "description": "A variable compared with itself is always equal.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "join-lookup"
+      ]
+    }
+  ]
+}

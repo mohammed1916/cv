@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem874",
+  "number": "874",
+  "approaches": [
+    { "id": "main", "name": "Step-by-step simulation with an obstacle set", "isMain": true }
+  ],
+  "tags": ["Obstacle", "Turns", "Partial move"],
+  "cases": [
+    {
+      "id": "req-blocked",
+      "title": "Obstacle directly ahead",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Obstacle",
+      "derivationTrace": "Requirement: a move into an obstacle is not made, so the robot stays put",
+      "inputExample": "{\"commands\":[5],\"obstacles\":[[0,2]]}",
+      "description": "The robot faces north and the obstacle sits on its first step, so no movement happens.",
+      "testCriteria": "The robot must not enter the obstacle cell and the tracked maximum must stay at the start.",
+      "patterns": ["simulation"]
+    },
+    {
+      "id": "req-turns-only",
+      "title": "Only turns, no movement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Turns",
+      "derivationTrace": "Requirement: turn commands change direction but do not move the robot",
+      "inputExample": "{\"commands\":[-1,-1,-2],\"obstacles\":[]}",
+      "description": "Turning alone never changes position, so the result depends only on the starting point.",
+      "testCriteria": "The robot must end at the origin and the answer must reflect that no cell beyond the origin was reached.",
+      "patterns": ["simulation"]
+    },
+    {
+      "id": "str-partial",
+      "title": "A blocked move stops only that command",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial move",
+      "derivationTrace": "Strategy: the repeat loop breaks on an obstacle, but the next command still runs",
+      "inputExample": "{\"commands\":[4,-1,4],\"obstacles\":[[0,2]]}",
+      "description": "The first move stops early at the obstacle, then the robot turns and moves freely in a new direction.",
+      "testCriteria": "The solver must stop the current command at the obstacle and continue with the next command from the new position and direction.",
+      "patterns": ["simulation", "obstacle-set"]
+    }
+  ]
+}

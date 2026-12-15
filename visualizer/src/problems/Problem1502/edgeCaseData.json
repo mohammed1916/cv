@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1502",
+  "number": "1502",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort and check gaps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All equal",
+    "Negative values",
+    "Duplicates",
+    "Gap mismatch"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All equal",
+      "derivationTrace": "Requirement: a progression with zero common difference is still arithmetic",
+      "inputExample": "{\"arr\":[5,5,5]}",
+      "description": "Every adjacent gap is zero after sorting.",
+      "testCriteria": "Returns true.",
+      "patterns": [
+        "sort-gaps",
+        "zero-difference"
+      ]
+    },
+    {
+      "id": "str-neg",
+      "title": "Negative values with a regular gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Sorting puts the negatives first, and the common gap is checked from the smallest pair",
+      "inputExample": "{\"arr\":[-7,5,1,-3]}",
+      "description": "Sorted, the values are -7, -3, 1, 5 with gap 4.",
+      "testCriteria": "Returns true.",
+      "patterns": [
+        "sort-gaps",
+        "sign-handling"
+      ]
+    },
+    {
+      "id": "str-dup",
+      "title": "Duplicates break the progression",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Two copies of a value force a zero gap, which differs from the gap later on",
+      "inputExample": "{\"arr\":[4,2,4,2]}",
+      "description": "Sorted, the values are 2, 2, 4, 4: the first gap is zero and the second is 2.",
+      "testCriteria": "Returns false.",
+      "patterns": [
+        "sort-gaps",
+        "gap-mismatch"
+      ]
+    },
+    {
+      "id": "str-gap",
+      "title": "Single mismatched gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap mismatch",
+      "derivationTrace": "One unequal gap at the far end is enough to reject the sequence",
+      "inputExample": "{\"arr\":[1,3,6]}",
+      "description": "The gaps are 2 and 3.",
+      "testCriteria": "Returns false.",
+      "patterns": [
+        "sort-gaps",
+        "gap-mismatch"
+      ]
+    }
+  ]
+}

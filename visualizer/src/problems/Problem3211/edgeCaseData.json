@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3211",
+  "number": "3211",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtrack by appending bits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Forbidden",
+    "Prune",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-length-one",
+      "title": "Length one keeps both bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: a string of length one has no adjacent pair, so both symbols are allowed",
+      "inputExample": "1",
+      "description": "With no neighbour there is no adjacent zero pair to avoid.",
+      "testCriteria": "The answer should list both one-character strings.",
+      "patterns": [
+        "backtrack-prefix"
+      ]
+    },
+    {
+      "id": "req-length-two",
+      "title": "Two zeros are the only forbidden pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Forbidden",
+      "derivationTrace": "Requirement: the only forbidden pattern at length two is 00",
+      "inputExample": "2",
+      "description": "Every length-two string except the one with two zeros is valid.",
+      "testCriteria": "The emitted strings should exclude the pair with two adjacent zeros.",
+      "patterns": [
+        "backtrack-prefix",
+        "forbidden-pattern"
+      ]
+    },
+    {
+      "id": "str-zero-prune",
+      "title": "Zero after zero is pruned",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prune",
+      "derivationTrace": "Strategy: once a prefix ends in 0, the search must skip appending another 0",
+      "inputExample": "5",
+      "description": "Pruning cuts whole branches early, so the skip frames should appear before any deeper extension.",
+      "testCriteria": "Skip frames should appear only after a prefix ends in 0, and no emitted string should contain 00.",
+      "patterns": [
+        "backtrack-prefix",
+        "prune-early"
+      ]
+    },
+    {
+      "id": "req-upper-bound",
+      "title": "Largest allowed length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the visualization accepts lengths up to eight, so the number of outputs must stay visible",
+      "inputExample": "8",
+      "description": "The branching grows quickly, which tests how the answer list and frames scale.",
+      "testCriteria": "The answer count should match the count reached by the recursion, and the frame sequence should still finish.",
+      "patterns": [
+        "backtrack-prefix"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2714",
+  "number": "2714",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Settle states by cost with free hops",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Hops",
+    "Same Endpoint",
+    "Unreachable"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-hops",
+      "title": "No free hops are available",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Hops",
+      "derivationTrace": "Requirement: k can be zero, so every edge must be paid for",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,4],[1,2,6]],\"source\":0,\"destination\":2,\"k\":0}",
+      "description": "With no free hops the route is a plain shortest path.",
+      "testCriteria": "The answer must equal the ordinary shortest path cost.",
+      "patterns": [
+        "dijkstra",
+        "free-hop-budget"
+      ]
+    },
+    {
+      "id": "req-same-node",
+      "title": "Source equals destination",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Endpoint",
+      "derivationTrace": "Requirement: the start and goal can coincide, so an empty route is valid",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1,7]],\"source\":1,\"destination\":1,\"k\":1}",
+      "description": "Standing still costs nothing.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-unreachable",
+      "title": "Destination cannot be reached",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: the graph may be disconnected, so the answer needs a sentinel",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,2]],\"source\":0,\"destination\":2,\"k\":2}",
+      "description": "No path exists even with free hops, so the solver reports the impossible case.",
+      "testCriteria": "The solver must report unreachable, not a numeric cost.",
+      "patterns": [
+        "unreachable-sentinel"
+      ]
+    },
+    {
+      "id": "str-free-edge",
+      "title": "Spending a free hop on the expensive edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Hops",
+      "derivationTrace": "Strategy: states are (node, free hops used), so a free hop can skip the costliest edge of a cheap-looking route",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,1],[1,2,50],[2,3,1],[0,3,30]],\"source\":0,\"destination\":3,\"k\":1}",
+      "description": "Paying 30 on the direct edge beats paying the 50 edge, and a free hop on the 50 edge is better still.",
+      "testCriteria": "The trace must show states with different hop counts settled separately.",
+      "patterns": [
+        "dijkstra",
+        "layered-states",
+        "free-hop-budget"
+      ]
+    }
+  ]
+}

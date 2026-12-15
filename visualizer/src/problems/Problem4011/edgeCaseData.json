@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4011",
+  "number": "4011",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left-end scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity",
+    "Ratio",
+    "Boundaries"
+  ],
+  "cases": [
+    {
+      "id": "req-no-odd",
+      "title": "Without any odd value nothing qualifies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: a counted subarray needs an odd value",
+      "inputExample": "{\"nums\":[2,4,6],\"a\":1,\"b\":1}",
+      "description": "Every value is even, so no subarray has the odd element the rule needs.",
+      "testCriteria": "The solver must report zero qualifying subarrays.",
+      "patterns": [
+        "parity-count"
+      ]
+    },
+    {
+      "id": "req-single-odd",
+      "title": "A single odd value is a valid subarray",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: the shortest subarray has one element, and it can satisfy the ratio with zero evens",
+      "inputExample": "{\"nums\":[3],\"a\":1,\"b\":2}",
+      "description": "One odd value and no even values, the smallest possible case.",
+      "testCriteria": "The single subarray must be counted under the ratio test.",
+      "patterns": [
+        "parity-count",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "str-left-scan",
+      "title": "Extend each left end and keep even and odd counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ratio",
+      "derivationTrace": "Strategy: fix the left end and extend right while keeping counts, so the ratio is checked without division",
+      "inputExample": "{\"nums\":[1,2,4,3,6],\"a\":2,\"b\":3}",
+      "description": "A mixed array where several left ends qualify at different right ends.",
+      "testCriteria": "The trace must show the even and odd counts for each extension and the comparison that decides each subarray.",
+      "patterns": [
+        "left-end-scan",
+        "prefix-counts"
+      ]
+    },
+    {
+      "id": "req-ratio-equal",
+      "title": "A ratio equal to the bound",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ratio",
+      "derivationTrace": "Requirement: the comparison is at most, so equal ratios count",
+      "inputExample": "{\"nums\":[2,1,2,1],\"a\":2,\"b\":1}",
+      "description": "Several subarrays hit exactly the allowed ratio, which tests the non-strict comparison.",
+      "testCriteria": "Subarrays at exactly the bound must be counted and shown as qualifying.",
+      "patterns": [
+        "boundary-value",
+        "left-end-scan"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem850",
+  "number": "850",
+  "approaches": [
+    { "id": "main", "name": "Sweep x slabs and merge y-intervals", "isMain": true }
+  ],
+  "tags": ["Overlap", "Shared edges", "Modulo"],
+  "cases": [
+    {
+      "id": "req-overlap",
+      "title": "Overlap is counted once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: the union area must not count the shared region twice",
+      "inputExample": "[[0,0,2,2],[1,1,3,3]]",
+      "description": "Two squares overlap in a unit square. Adding their areas directly would overcount that region.",
+      "testCriteria": "The answer is 7, not 8.",
+      "patterns": ["union-area", "sweep-line"]
+    },
+    {
+      "id": "req-touching",
+      "title": "Touching edges add no area",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared edges",
+      "derivationTrace": "Requirement: rectangles that only share a boundary contribute their own areas once and nothing extra",
+      "inputExample": "[[0,0,2,1],[2,0,4,1]]",
+      "description": "The two rectangles meet along x = 2. The shared edge has zero width, so the areas simply add.",
+      "testCriteria": "The answer is 4, and the duplicated x edge does not create an empty slab with area.",
+      "patterns": ["union-area", "sweep-line"]
+    },
+    {
+      "id": "strat-nested-slab",
+      "title": "A small rectangle inside a large one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: in each slab the y-intervals are merged, so a nested interval adds nothing",
+      "inputExample": "[[0,0,4,4],[1,1,2,2]]",
+      "description": "The inner rectangle lies fully inside the outer one. Within each slab its interval is absorbed by the outer interval.",
+      "testCriteria": "The answer is 16, the outer area alone.",
+      "patterns": ["union-area", "interval-merge"]
+    },
+    {
+      "id": "req-large-coordinates",
+      "title": "The area needs modular reduction",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulo",
+      "derivationTrace": "Requirement: coordinates reach 1e9, so the area can exceed 1e18 and must be reported modulo 1e9+7",
+      "inputExample": "[[0,0,1000000000,1000000000]]",
+      "description": "A single very large square forces the solver to handle products of two billion-scale values.",
+      "testCriteria": "The answer equals 1e18 reduced modulo 1000000007, computed without precision loss (the solver uses BigInt).",
+      "patterns": ["modular-arithmetic", "big-integer"]
+    }
+  ]
+}

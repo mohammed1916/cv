@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem994",
+  "number": "994",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Multi-source BFS by minute",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Fresh",
+    "Unreachable",
+    "Multiple Sources",
+    "Single Cell"
+  ],
+  "cases": [
+    {
+      "id": "req-no-fresh",
+      "title": "No fresh orange at the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Fresh",
+      "derivationTrace": "Requirement: the grid may have no fresh orange, which needs zero minutes",
+      "inputExample": "[[0,2]]",
+      "description": "The loop must stop before any minute passes, because no fresh orange is left to rot.",
+      "testCriteria": "The answer must be 0 minutes.",
+      "patterns": [
+        "multi-source-bfs",
+        "minute-layers"
+      ]
+    },
+    {
+      "id": "req-blocked-fresh",
+      "title": "A fresh orange cut off by empty cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: empty cells block spread, so a fresh orange can be unreachable and the answer is -1",
+      "inputExample": "[[2,0,1]]",
+      "description": "The rotten orange cannot cross the empty middle cell, so the fresh orange never receives rot.",
+      "testCriteria": "The answer must be -1 because one fresh orange remains when the queue empties.",
+      "patterns": [
+        "multi-source-bfs",
+        "minute-layers"
+      ]
+    },
+    {
+      "id": "strat-multi-source",
+      "title": "Several sources spread in the same minute",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple Sources",
+      "derivationTrace": "Strategy: every initial rotten orange enters the queue together, so each frontier spreads at the same time",
+      "inputExample": "[[2,1,1,2],[1,1,2,1]]",
+      "description": "Two separate rotten oranges start in different corners, and their frontiers meet in the middle.",
+      "testCriteria": "The answer must be the number of minutes for the slowest fresh orange, not the sum of the separate spreads.",
+      "patterns": [
+        "multi-source-bfs",
+        "minute-layers"
+      ]
+    },
+    {
+      "id": "req-single-fresh",
+      "title": "A single fresh orange with no rot",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: a grid of one fresh cell has no source, so the answer must be -1",
+      "inputExample": "[[1]]",
+      "description": "The queue starts empty, so no minute can begin and the fresh orange stays fresh.",
+      "testCriteria": "The answer must be -1 because there is no rotten orange to start the spread.",
+      "patterns": [
+        "multi-source-bfs",
+        "minute-layers"
+      ]
+    }
+  ]
+}

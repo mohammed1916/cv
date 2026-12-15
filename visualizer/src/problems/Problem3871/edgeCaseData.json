@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3871",
+  "number": "3871",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sum of group sizes with exact big integers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Thresholds",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "small-threshold",
+      "title": "Small value with one threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Thresholds",
+      "derivationTrace": "Requirement: the first threshold must still work at the bottom of the range",
+      "inputExample": "{\"n\":1000}",
+      "description": "Only the group starting at 1000 contributes.",
+      "testCriteria": "The count must match the single group and not overshoot.",
+      "patterns": [
+        "threshold-loop",
+        "empty-case"
+      ]
+    },
+    {
+      "id": "large-odd-value",
+      "title": "Large value with many digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large values",
+      "derivationTrace": "Strategy: the sum of runs grows past the safe Number range, so the big-integer accumulation is required",
+      "inputExample": "{\"n\":123456789012345}",
+      "description": "Many thresholds apply, and the total is large enough that plain floating point could lose digits.",
+      "testCriteria": "The total must be exact, not rounded.",
+      "patterns": [
+        "bigint-accumulation",
+        "geometric-groups"
+      ]
+    },
+    {
+      "id": "upper-bound-exact",
+      "title": "Upper bound exactly 10^15",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: n can be exactly 10^15, which sits on the top threshold",
+      "inputExample": "{\"n\":1000000000000000}",
+      "description": "The top threshold equals n, so its run contributes one number.",
+      "testCriteria": "The top boundary must be included and the group multiplication must not overflow.",
+      "patterns": [
+        "bigint-accumulation",
+        "boundary-inclusive"
+      ]
+    }
+  ]
+}

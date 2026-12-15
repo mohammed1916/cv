@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1322",
+  "number": "1322",
+  "approaches": [
+    { "id": "main", "name": "Count actions per ad, then sort by rate", "isMain": true }
+  ],
+  "tags": ["Zero clicks", "Ties", "Single ad"],
+  "cases": [
+    {
+      "id": "req-zero-views",
+      "title": "Ads with only ignored actions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero clicks",
+      "derivationTrace": "Requirement: ignored actions do not count, so an ad with only ignored rows has no clicks or views and needs a zero-safe rate",
+      "inputExample": "{\"Ads\":[{\"ad_id\":9,\"action\":\"Ignored\"},{\"ad_id\":4,\"action\":\"Ignored\"}]}",
+      "description": "Both ads have no clicks and no views, so the rate division must not fail and the output must still include them.",
+      "testCriteria": "Two rows, both with rate 0, ordered by ad id ascending.",
+      "patterns": ["group-count", "zero-denominator"]
+    },
+    {
+      "id": "req-tie-order",
+      "title": "Equal rates ordered by ad id",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: rows are sorted by rate descending and then by ad id, so ties need a fixed secondary order",
+      "inputExample": "{\"Ads\":[{\"ad_id\":8,\"action\":\"Clicked\"},{\"ad_id\":8,\"action\":\"Viewed\"},{\"ad_id\":3,\"action\":\"Clicked\"},{\"ad_id\":3,\"action\":\"Viewed\"}]}",
+      "description": "Two ads with the same click-through rate check that the secondary sort by ad id is applied.",
+      "testCriteria": "Both ads have rate 50.00, and ad 3 is listed before ad 8.",
+      "patterns": ["group-count", "sort-rate-then-id"]
+    },
+    {
+      "id": "req-single-clicked",
+      "title": "A single click gives a full rate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single ad",
+      "derivationTrace": "Requirement: one clicked row and no views gives 100 percent, rounded to two decimals",
+      "inputExample": "{\"Ads\":[{\"ad_id\":3,\"action\":\"Clicked\"}]}",
+      "description": "The smallest non-empty table checks the rounding and percent scale of the rate.",
+      "testCriteria": "One row for ad 3 with rate 100.00.",
+      "patterns": ["group-count", "percent-scale"]
+    },
+    {
+      "id": "strat-rate-sort",
+      "title": "Higher rate ranks first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: counts are grouped first, then the rate is computed and sorted, so the sort must happen after the division",
+      "inputExample": "{\"Ads\":[{\"ad_id\":2,\"action\":\"Viewed\"},{\"ad_id\":2,\"action\":\"Viewed\"},{\"ad_id\":2,\"action\":\"Clicked\"},{\"ad_id\":5,\"action\":\"Viewed\"},{\"ad_id\":5,\"action\":\"Clicked\"}]}",
+      "description": "Ad 5 has the higher rate even though ad 2 has more views, which tests that the sort uses the rate and not the raw counts.",
+      "testCriteria": "Ad 5 with rate 50.00 is listed before ad 2 with rate 33.33.",
+      "patterns": ["group-count", "sort-by-computed-rate"]
+    }
+  ]
+}

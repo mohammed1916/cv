@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1418",
+  "number": "1418",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Nested count table with sorted headers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single order",
+    "Numeric sort",
+    "Zero cell",
+    "Column order"
+  ],
+  "cases": [
+    {
+      "id": "req-single-order",
+      "title": "One order makes one row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single order",
+      "derivationTrace": "Requirement: a single order creates one table row with one count",
+      "inputExample": "[[\"Ari\",\"3\",\"Pie\"]]",
+      "description": "Original: the smallest input still needs the header and one data row.",
+      "testCriteria": "The output must list the header and one row with count one in the correct column.",
+      "patterns": [
+        "group-count",
+        "table-output"
+      ]
+    },
+    {
+      "id": "req-numeric-tables",
+      "title": "Table numbers sort as numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Numeric sort",
+      "derivationTrace": "Requirement: table 2 comes before table 10",
+      "inputExample": "[[\"Ari\",\"10\",\"Pie\"],[\"Ben\",\"2\",\"Soup\"]]",
+      "description": "Original: text sorting would put ten before two, which is wrong.",
+      "testCriteria": "Rows must follow numeric table order.",
+      "patterns": [
+        "group-count",
+        "numeric-sort"
+      ]
+    },
+    {
+      "id": "req-zero-cell",
+      "title": "Missing dish count is zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero cell",
+      "derivationTrace": "Requirement: a dish not ordered at a table still appears as a column with zero",
+      "inputExample": "[[\"Ari\",\"1\",\"Pie\"],[\"Ben\",\"2\",\"Soup\"]]",
+      "description": "Original: each table row must have every dish column.",
+      "testCriteria": "Zero must appear where a table did not order a dish.",
+      "patterns": [
+        "group-count",
+        "sparse-table"
+      ]
+    },
+    {
+      "id": "strat-column-order",
+      "title": "Dish columns are sorted alphabetically",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Column order",
+      "derivationTrace": "Strategy: collect distinct dishes, sort them, and use that order for every row",
+      "inputExample": "[[\"Ari\",\"5\",\"Soup\"],[\"Ben\",\"5\",\"Pie\"],[\"Cy\",\"6\",\"Tea\"]]",
+      "description": "Original: the same dish order must be used in the header and every row.",
+      "testCriteria": "Columns must be in alphabetical order in the header and the data rows.",
+      "patterns": [
+        "group-count",
+        "stable-column-order"
+      ]
+    }
+  ]
+}

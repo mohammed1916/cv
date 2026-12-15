@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2448",
+  "number": "2448",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Weighted median from sorted pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Heavy Cost",
+    "Tie Half",
+    "Equal Values"
+  ],
+  "cases": [
+    {
+      "id": "req-heavy-cost",
+      "title": "One heavy weight dominates",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Heavy Cost",
+      "derivationTrace": "Requirement: when one cost is larger than all others together, the target must be its value",
+      "inputExample": "{\"nums\":[1,50,3],\"cost\":[1,100,1]}",
+      "description": "The largest value carries most of the cost weight, so the cheapest target sits on it.",
+      "testCriteria": "The answer must use the heavy value as target and the trace must show the running cost crossing half there.",
+      "patterns": [
+        "weighted-median",
+        "sorted-pairs"
+      ]
+    },
+    {
+      "id": "main-tie-half",
+      "title": "Running cost hits exactly half",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Half",
+      "derivationTrace": "Strategy: when the running cost reaches exactly half the total, that value is the target",
+      "inputExample": "{\"nums\":[2,8],\"cost\":[5,5]}",
+      "description": "The first value alone accounts for half of the total cost, so the scan stops there.",
+      "testCriteria": "The trace must stop at the first value and must not move on to the second.",
+      "patterns": [
+        "weighted-median",
+        "sorted-pairs"
+      ]
+    },
+    {
+      "id": "main-equal-values",
+      "title": "Equal values make cost zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Values",
+      "derivationTrace": "Strategy: when all values are the same, any cost weighting gives a zero total",
+      "inputExample": "{\"nums\":[7,7,7],\"cost\":[2,3,4]}",
+      "description": "Every distance to the target is zero, so the sum of costs is zero no matter which weight leads.",
+      "testCriteria": "The answer must be zero and the trace must show zero distance contributions.",
+      "patterns": [
+        "weighted-median",
+        "sorted-pairs"
+      ]
+    }
+  ]
+}

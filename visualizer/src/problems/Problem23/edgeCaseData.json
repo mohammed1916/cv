@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem23",
+  "number": "23",
+  "approaches": [
+    { "id": "main", "name": "Min-heap over list heads", "isMain": true },
+    { "id": "pairwise", "name": "Merge lists pairwise", "isMain": false }
+  ],
+  "tags": ["Empty list", "Empty inner list", "Ties", "Many lists", "Pairwise rounds"],
+  "cases": [
+    {
+      "id": "req-no-lists",
+      "title": "No input lists gives no output",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty list",
+      "derivationTrace": "Requirement: k can be 0, so the heap must start empty and stay empty",
+      "inputExample": "[]",
+      "description": "With no lists there are no heads to compare, so the output is the empty list.",
+      "testCriteria": "The heap is never filled and the result is empty.",
+      "patterns": ["heap-merge", "base-case"]
+    },
+    {
+      "id": "req-empty-inner",
+      "title": "Empty lists add nothing to the heap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty inner list",
+      "derivationTrace": "Requirement: an individual list may be empty while others are not",
+      "inputExample": "[[],[2,5],[]]",
+      "description": "Only the non-empty list should contribute a head, and the rest is merged as normal.",
+      "testCriteria": "The empty lists are never pushed, and the output equals the non-empty list.",
+      "patterns": ["heap-merge", "skip-empty-source"]
+    },
+    {
+      "id": "strategy-ties",
+      "title": "Equal heads from different lists",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the heap pops the smallest head, and equal heads can come from different lists",
+      "inputExample": "[[1,4,4],[1,3,4],[2,2]]",
+      "description": "Several heads share the same value, so the pop order among them must still give a sorted output.",
+      "testCriteria": "Equal heads may be popped in either order, and the output stays sorted.",
+      "patterns": ["heap-merge", "tie-order"]
+    },
+    {
+      "id": "strategy-many-lists",
+      "title": "Each pop pushes the next node from its list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Many lists",
+      "derivationTrace": "Strategy: after popping from one list, its next node replaces it in the heap",
+      "inputExample": "[[2,9],[1,4,7],[3],[0,8]]",
+      "description": "Four lists of different lengths keep the heap busy and show that it never holds more than one head per list.",
+      "testCriteria": "Each pop is followed by a push from the same list, and the heap size never exceeds the number of lists.",
+      "patterns": ["heap-merge", "pop-push-cycle"]
+    },
+    {
+      "id": "strategy-pairwise-rounds",
+      "title": "Pairwise merging rewrites nodes in rounds",
+      "origin": "strategy",
+      "approach": "pairwise",
+      "tag": "Pairwise rounds",
+      "derivationTrace": "Strategy: merge the lists two at a time, then merge the results again until one remains",
+      "inputExample": "[[1,6],[2,3],[4,5]]",
+      "description": "Three lists need two rounds, and the second round merges a list that was already built in the first.",
+      "testCriteria": "The trace shows each round merging pairs, with the odd list carried into the next round.",
+      "patterns": ["divide-merge", "pairwise-rounds"]
+    }
+  ]
+}

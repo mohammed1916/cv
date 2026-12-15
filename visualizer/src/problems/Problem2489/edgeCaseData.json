@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2489",
+  "number": "2489",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix key counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prefix Key",
+    "Ratio",
+    "Single Symbol"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-start",
+      "title": "Empty prefix counts as a key",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prefix Key",
+      "derivationTrace": "Requirement: a substring can start at position one, so the empty prefix must be in the key table from the start",
+      "inputExample": "{\"s\":\"0110\",\"num1\":1,\"num2\":1}",
+      "description": "The first symbol already forms a valid substring, so the table must hold the empty prefix before the scan begins.",
+      "testCriteria": "The count must include substrings that begin at index zero.",
+      "patterns": [
+        "prefix-key-counting",
+        "empty-prefix"
+      ]
+    },
+    {
+      "id": "strat-unequal-weights",
+      "title": "Unequal weights change the key",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ratio",
+      "derivationTrace": "Strategy: the key must be a weighted difference, so num1 and num2 must both appear in it",
+      "inputExample": "{\"s\":\"1001011\",\"num1\":2,\"num2\":3}",
+      "description": "Weights of two and three make the key differ from a plain zeros-minus-ones count, which is where a wrong key would fail.",
+      "testCriteria": "The answer must follow the requested ratio, not the simple balance of zeros and ones.",
+      "patterns": [
+        "prefix-key-counting",
+        "weighted-key"
+      ]
+    },
+    {
+      "id": "req-single-symbol",
+      "title": "A string of one symbol type",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Symbol",
+      "derivationTrace": "Requirement: an all-zero string never returns to an earlier key when a one is required",
+      "inputExample": "{\"s\":\"0000\",\"num1\":1,\"num2\":1}",
+      "description": "Every prefix shares the same key shape, so the answer depends only on how many equal-key pairs exist, which is a clean check for the key arithmetic.",
+      "testCriteria": "The count must be zero when no ones are present and the ratio needs ones.",
+      "patterns": [
+        "prefix-key-counting",
+        "degenerate-input"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1980",
+  "number": "1980",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Diagonal flip",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Row",
+    "Diagonal",
+    "Uniqueness"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "Requirement: the list may contain a single string of length one",
+      "inputExample": "[\"0\"]",
+      "description": "The only diagonal bit is zero, so the answer must flip it to one.",
+      "testCriteria": "The answer must be the one-bit string that differs from the given row.",
+      "patterns": [
+        "diagonal-flip"
+      ]
+    },
+    {
+      "id": "strat-mixed-diagonal",
+      "title": "Mixed diagonal bits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal",
+      "derivationTrace": "Strategy: each diagonal bit is flipped into the answer",
+      "inputExample": "[\"000\",\"010\",\"101\"]",
+      "description": "The diagonal reads zero, one, one, so the answer is built from the flipped bits at each position.",
+      "testCriteria": "The answer must differ from every string at its own diagonal position.",
+      "patterns": [
+        "diagonal-flip",
+        "anti-diagonal-proof"
+      ]
+    },
+    {
+      "id": "strat-two-rows",
+      "title": "Two rows differing everywhere",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uniqueness",
+      "derivationTrace": "Strategy: the flip guarantees difference from each row at its diagonal index",
+      "inputExample": "[\"10\",\"01\"]",
+      "description": "Both rows differ from each other in every bit, and the diagonal flip still avoids both.",
+      "testCriteria": "The answer must not equal either of the two rows.",
+      "patterns": [
+        "diagonal-flip",
+        "uniqueness-proof"
+      ]
+    },
+    {
+      "id": "req-five-rows",
+      "title": "Longer list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniqueness",
+      "derivationTrace": "Requirement: n strings of length n must all be distinct",
+      "inputExample": "[\"11111\",\"00000\",\"10101\",\"01010\",\"11011\"]",
+      "description": "Five distinct rows of length five; the flip must avoid all of them.",
+      "testCriteria": "The output must be length five and differ from all five rows.",
+      "patterns": [
+        "diagonal-flip",
+        "square-list"
+      ]
+    }
+  ]
+}

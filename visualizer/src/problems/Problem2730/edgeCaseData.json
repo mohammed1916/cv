@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2730",
+  "number": "2730",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window with the last equal pair",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Adjacent pairs",
+    "Single pair",
+    "Long run",
+    "Single character"
+  ],
+  "cases": [
+    {
+      "id": "req-run",
+      "title": "A long run allows only three in a window",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long run",
+      "derivationTrace": "Requirement: at most one equal adjacent pair, so a run of equal digits limits the window",
+      "inputExample": "{\"s\": \"5555555\"}",
+      "description": "A run of identical digits contains many equal adjacent pairs, so the best window must be cut short.",
+      "testCriteria": "The answer must keep a window with exactly one equal pair and report its length.",
+      "patterns": [
+        "sliding-window",
+        "run-limit"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A single digit is the smallest valid answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single character",
+      "derivationTrace": "Requirement: any string of length one has no adjacent pair",
+      "inputExample": "{\"s\": \"7\"}",
+      "description": "A one-character string is trivially semi-repetitive, so the answer is its full length.",
+      "testCriteria": "The answer must show the window covering the only character.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strategy-reset",
+      "title": "Moving the start past the older pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single pair",
+      "derivationTrace": "Strategy: when a second equal pair appears, the start jumps past the first one",
+      "inputExample": "{\"s\": \"1122334455\"}",
+      "description": "Several separated equal pairs force the window start to move forward each time a new pair arrives.",
+      "testCriteria": "The trace must show the start moving past the earlier pair and the best length updating.",
+      "patterns": [
+        "sliding-window",
+        "last-pair-marker"
+      ]
+    },
+    {
+      "id": "strategy-no-pairs",
+      "title": "No equal neighbours at all",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent pairs",
+      "derivationTrace": "Strategy: with no equal neighbours the window never needs to shrink",
+      "inputExample": "{\"s\": \"0123\"}",
+      "description": "Every adjacent digit differs, so the whole string is one valid window.",
+      "testCriteria": "The answer must keep growing the window to the full length.",
+      "patterns": [
+        "sliding-window"
+      ]
+    }
+  ]
+}

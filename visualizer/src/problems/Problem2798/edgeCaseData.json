@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2798",
+  "number": "2798",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count at least target",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "No Match",
+    "Zero Target",
+    "Limits"
+  ],
+  "cases": [
+    {
+      "id": "req-boundary",
+      "title": "Equal hours meet the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: at least target means equality counts",
+      "inputExample": "{\"hours\":[4,5,5,6],\"target\":5}",
+      "description": "Two entries equal the target exactly and must be counted.",
+      "testCriteria": "Both values equal to the target are included, along with larger values.",
+      "patterns": [
+        "inclusive-threshold"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "Nobody reaches the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Match",
+      "derivationTrace": "Requirement: the count can be zero",
+      "inputExample": "{\"hours\":[1,2],\"target\":9}",
+      "description": "Every value is below the target.",
+      "testCriteria": "The count is zero.",
+      "patterns": [
+        "inclusive-threshold"
+      ]
+    },
+    {
+      "id": "strat-zero-target",
+      "title": "A zero target counts every entry",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Target",
+      "derivationTrace": "Strategy: with target 0 every non-negative value passes the test",
+      "inputExample": "{\"hours\":[0,0,3],\"target\":0}",
+      "description": "Zero values must not be skipped just because they are zero.",
+      "testCriteria": "All three entries are counted.",
+      "patterns": [
+        "inclusive-threshold",
+        "linear-count"
+      ]
+    },
+    {
+      "id": "req-limits",
+      "title": "Largest allowed values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limits",
+      "derivationTrace": "Requirement: values and target may reach 100000",
+      "inputExample": "{\"hours\":[100000],\"target\":100000}",
+      "description": "A single maximum value that equals the target.",
+      "testCriteria": "The count is one.",
+      "patterns": [
+        "inclusive-threshold"
+      ]
+    }
+  ]
+}

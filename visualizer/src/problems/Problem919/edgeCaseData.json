@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem919",
+  "number": "919",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Queue of nodes with open slots",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single root",
+    "Insert order",
+    "Full level"
+  ],
+  "cases": [
+    {
+      "id": "req-single-root",
+      "title": "A single root takes its first child",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single root",
+      "derivationTrace": "Requirement: a one-node tree has an open left slot, so the first insert must attach there",
+      "inputExample": "{\"tree\":[5],\"ops\":[[\"insert\",8],[\"get_root\"]]}",
+      "description": "The smallest tree with one insert and a root query.",
+      "testCriteria": "The insert must attach as the left child of 5, and get_root must return the same root value.",
+      "patterns": [
+        "level-order-queue",
+        "complete-tree-slot"
+      ]
+    },
+    {
+      "id": "strat-first-open",
+      "title": "Inserts fill the first open slot in level order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Insert order",
+      "derivationTrace": "Strategy: the queue front is the earliest node with a free child slot, so the first insert goes left of the front node",
+      "inputExample": "{\"tree\":[10,20,30],\"ops\":[[\"insert\",40],[\"insert\",50],[\"get_root\"]]}",
+      "description": "A three-node tree whose two children are both full in the first level, so new nodes go to the next level in order.",
+      "testCriteria": "Insert 40 must become a child of 20 and insert 50 the other child of 20. The root must remain 10.",
+      "patterns": [
+        "level-order-queue",
+        "complete-tree-slot"
+      ]
+    },
+    {
+      "id": "strat-fill-level",
+      "title": "Filling a partly built level",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full level",
+      "derivationTrace": "Strategy: once a node receives both children it leaves the queue, so the next insert moves to the following node",
+      "inputExample": "{\"tree\":[1,2,3,4,5,6],\"ops\":[[\"insert\",7],[\"insert\",8],[\"get_root\"]]}",
+      "description": "A six-node tree with node three missing its right child, so the queue must hand out the right slot first, then the next level.",
+      "testCriteria": "Insert 7 must attach to node 3 on the right and insert 8 to node 4 on the left. The queue must drop full nodes correctly.",
+      "patterns": [
+        "level-order-queue",
+        "complete-tree-slot"
+      ]
+    }
+  ]
+}

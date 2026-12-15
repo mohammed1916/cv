@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2119",
+  "number": "2119",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two reversals and compare",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Trailing zero",
+    "No trailing zero",
+    "Upper limit"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "The number zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero has one digit, so reversing it twice must return the same value",
+      "inputExample": "0",
+      "description": "Zero has one digit, so reversing it twice must return the same value.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "digit-reverse"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Trailing zero is lost",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trailing zero",
+      "derivationTrace": "Requirement: the first reversal drops the trailing zero, and the second reversal cannot restore it",
+      "inputExample": "1040",
+      "description": "The first reversal drops the trailing zero, and the second reversal cannot restore it.",
+      "testCriteria": "The answer must be false, and the trace must show the lost zero.",
+      "patterns": [
+        "digit-reverse",
+        "trailing-zero"
+      ]
+    },
+    {
+      "id": "req-3",
+      "title": "Ordinary number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No trailing zero",
+      "derivationTrace": "Requirement: without a trailing zero, the two reversals restore every digit",
+      "inputExample": "2019",
+      "description": "Without a trailing zero, the two reversals restore every digit.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "digit-reverse"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Largest allowed value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper limit",
+      "derivationTrace": "Requirement: the largest input has a long run of trailing zeros, which tests the reversal of many zeros",
+      "inputExample": "1000000",
+      "description": "The largest input has a long run of trailing zeros, which tests the reversal of many zeros.",
+      "testCriteria": "The answer must be false, and the trace must show the reversal stopping at the first non-zero digit.",
+      "patterns": [
+        "digit-reverse",
+        "trailing-zero"
+      ]
+    }
+  ]
+}

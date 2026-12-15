@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "folder": "LinearSearchBasics",
+  "number": "B2",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan candidates in order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Search",
+    "Array",
+    "Duplicates",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "strat-first-match",
+      "title": "Earliest match wins among duplicates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: return at the first equal position",
+      "inputExample": "{\"nums\":[6,1,6,3],\"target\":6}",
+      "description": "Once a match is found the scan stops, so later copies are not reported.",
+      "testCriteria": "The returned position holds the target and no later position is checked after the match.",
+      "patterns": [
+        "early-exit"
+      ]
+    },
+    {
+      "id": "strat-late-match",
+      "title": "Match near the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Search",
+      "derivationTrace": "Strategy: every earlier position is rejected first",
+      "inputExample": "{\"nums\":[4,9,2,8,5],\"target\":5}",
+      "description": "No sorting is used, so every earlier position must be checked before the late match.",
+      "testCriteria": "Each earlier position is shown as checked and rejected before the match is reached.",
+      "patterns": [
+        "full-scan"
+      ]
+    },
+    {
+      "id": "req-absent",
+      "title": "No candidate matches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Search",
+      "derivationTrace": "Requirement: a miss must scan every position once",
+      "inputExample": "{\"nums\":[10,-3,7],\"target\":0}",
+      "description": "Without a match the loop runs to the end of the array.",
+      "testCriteria": "Every position is checked once and the not-found result appears after the loop.",
+      "patterns": [
+        "not-found"
+      ]
+    },
+    {
+      "id": "req-sign-values",
+      "title": "Zero and negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Search",
+      "derivationTrace": "Requirement: values compare by equality only",
+      "inputExample": "{\"nums\":[0,-1,0],\"target\":-1}",
+      "description": "Zero and negative values are ordinary numbers and must not be treated as sentinels.",
+      "testCriteria": "Only positions equal to the target are accepted; zeros are rejected as non-matches.",
+      "patterns": [
+        "value-equality"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: no candidates means no comparisons",
+      "inputExample": "{\"nums\":[],\"target\":3}",
+      "description": "The loop body never runs.",
+      "testCriteria": "The visual shows no comparisons and reports not-found.",
+      "patterns": [
+        "empty-input"
+      ]
+    }
+  ]
+}

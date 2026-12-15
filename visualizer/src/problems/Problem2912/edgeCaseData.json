@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2912",
+  "number": "2912",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count moves into each class relative to the destination",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Grid",
+    "Single Cell",
+    "Same Row",
+    "Zero Moves",
+    "Other Cell"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one-cell grid has no move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: with one cell, no jump lands on a different cell, so any positive move count leaves no route",
+      "inputExample": "{\"n\":1,\"m\":1,\"k\":1,\"source\":[1,1],\"destination\":[1,1]}",
+      "description": "The only cell is both source and destination, and a move needs a different target cell.",
+      "testCriteria": "The trace shows that no move is possible and the count for one move is empty.",
+      "patterns": [
+        "class-counting",
+        "boundary-grid"
+      ]
+    },
+    {
+      "id": "req-same-row",
+      "title": "A same-row destination is one jump away",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Row",
+      "derivationTrace": "Requirement: a single jump along the row reaches the destination cell directly",
+      "inputExample": "{\"n\":1,\"m\":3,\"k\":1,\"source\":[1,1],\"destination\":[1,3]}",
+      "description": "The source sits in the destination row, so it belongs to the row class and reaches the destination in one jump.",
+      "testCriteria": "The trace places the source in the same-row class and counts one way.",
+      "patterns": [
+        "class-counting",
+        "row-column-move"
+      ]
+    },
+    {
+      "id": "str-zero-moves",
+      "title": "Zero moves only when source is destination",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Moves",
+      "derivationTrace": "Strategy: the count for zero moves is one at the destination and zero everywhere else",
+      "inputExample": "{\"n\":2,\"m\":2,\"k\":0,\"source\":[1,2],\"destination\":[1,2]}",
+      "description": "With no moves allowed, only the destination counts, so the source-equals-destination case must show exactly one route.",
+      "testCriteria": "The trace shows a single route with zero moves.",
+      "patterns": [
+        "class-counting",
+        "zero-step-base"
+      ]
+    },
+    {
+      "id": "str-other-class-two-moves",
+      "title": "A diagonal source needs an intermediate cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Other Cell",
+      "derivationTrace": "Strategy: a cell in neither the destination row nor column reaches the destination only through a two-step route",
+      "inputExample": "{\"n\":3,\"m\":3,\"k\":2,\"source\":[1,1],\"destination\":[2,2]}",
+      "description": "The source is in the other class, so the route must pass through a row or column cell that shares a line with the destination.",
+      "testCriteria": "The trace routes through a row or column intermediate and counts the two-move paths.",
+      "patterns": [
+        "class-counting",
+        "intermediate-cell"
+      ]
+    }
+  ]
+}

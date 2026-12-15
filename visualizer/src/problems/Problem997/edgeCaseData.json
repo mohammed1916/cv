@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem997",
+  "number": "997",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "In-degree and out-degree count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Person",
+    "No Judge",
+    "Outgoing Trust",
+    "Judge Trusted By All"
+  ],
+  "cases": [
+    {
+      "id": "req-single-person",
+      "title": "Only one person in town",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Person",
+      "derivationTrace": "Requirement: n can be 1 with no trust pairs, and that person is the judge",
+      "inputExample": "{\"n\":1,\"trust\":[]}",
+      "description": "The judge needs n - 1 = 0 trusters and no outgoing trust, which holds for the only person.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "degree-count",
+        "judge-check"
+      ]
+    },
+    {
+      "id": "req-mutual-trust",
+      "title": "Two people trust each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Judge",
+      "derivationTrace": "Requirement: two people who trust each other both have outgoing trust, so neither can be the judge",
+      "inputExample": "{\"n\":2,\"trust\":[[1,2],[2,1]]}",
+      "description": "Each person has one outgoing edge, which rules both out.",
+      "testCriteria": "The answer must be -1.",
+      "patterns": [
+        "degree-count",
+        "judge-check"
+      ]
+    },
+    {
+      "id": "strat-outgoing-disqualifies",
+      "title": "Everyone trusts the candidate, but the candidate trusts someone",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Outgoing Trust",
+      "derivationTrace": "Strategy: the judge must have zero outgoing trust, so a candidate with an outgoing edge is rejected even if its in-degree is right",
+      "inputExample": "{\"n\":3,\"trust\":[[1,3],[2,3],[3,1]]}",
+      "description": "Person 3 has in-degree two, which is the right count, but 3 trusts person 1.",
+      "testCriteria": "The answer must be -1, showing that the out-degree check cannot be skipped.",
+      "patterns": [
+        "degree-count",
+        "judge-check"
+      ]
+    },
+    {
+      "id": "strat-judge-found",
+      "title": "The judge is the one person nobody leaves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Judge Trusted By All",
+      "derivationTrace": "Strategy: one pass over the pairs gives every in-degree and out-degree, and the matching person is the judge",
+      "inputExample": "{\"n\":4,\"trust\":[[4,2],[1,2],[3,2]]}",
+      "description": "Three people trust person 2, and person 2 trusts nobody, so the single pass finds it.",
+      "testCriteria": "The answer must be 2.",
+      "patterns": [
+        "degree-count",
+        "judge-check"
+      ]
+    }
+  ]
+}

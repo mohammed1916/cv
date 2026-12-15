@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem713",
+  "number": "713",
+  "approaches": [
+    { "id": "main", "name": "Sliding window", "isMain": true }
+  ],
+  "tags": ["k at most one", "Single large value", "Long run of ones", "Repeated shrink"],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "A limit of one can never be beaten",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "k at most one",
+      "derivationTrace": "Requirement: every value is at least one, so every product is at least one and cannot be strictly below k when k is one",
+      "inputExample": "{\"nums\":[2,3,4],\"k\":1}",
+      "description": "With k equal to one, the strict limit rules out every subarray.",
+      "testCriteria": "No subarray may be counted, because no window can qualify.",
+      "patterns": ["sliding-window", "boundary-values"]
+    },
+    {
+      "id": "req-single-too-big",
+      "title": "One value already reaches the limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single large value",
+      "derivationTrace": "Requirement: the window must be shrunk until it is valid, so a single value that is already too large must be dropped entirely",
+      "inputExample": "{\"nums\":[30,2,3],\"k\":10}",
+      "description": "The first value alone is not below the limit, while the later values are small enough to form valid windows.",
+      "testCriteria": "The window is emptied past the large value, and only subarrays made of the 2 and 3 are counted.",
+      "patterns": ["sliding-window", "two-pointers"]
+    },
+    {
+      "id": "str-ones-run",
+      "title": "A run of ones does not change the product",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long run of ones",
+      "derivationTrace": "Strategy: the window only shrinks when the product grows, so 1s on the right should keep extending the window without any shrinking",
+      "inputExample": "{\"nums\":[1,1,1,2],\"k\":3}",
+      "description": "Three ones sit before a two, so every window ending at the ones stays valid.",
+      "testCriteria": "Each index adds the full window length, so the ones are counted in every window that ends on them.",
+      "patterns": ["sliding-window", "two-pointers"]
+    },
+    {
+      "id": "str-repeated-shrink",
+      "title": "Several drops from the left in one step",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated shrink",
+      "derivationTrace": "Strategy: a single new value can force more than one left drop, so the shrink step must repeat until the product is below k",
+      "inputExample": "{\"nums\":[2,3,5,2],\"k\":30}",
+      "description": "Adding the last 2 pushes the product past the limit, so several values must leave the window from the left.",
+      "testCriteria": "The window shrinks more than once at the final index before its count is added.",
+      "patterns": ["sliding-window", "two-pointers"]
+    }
+  ]
+}

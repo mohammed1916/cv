@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1543",
+  "number": "1543",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "SQL normalise and group",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Normalise",
+    "Months",
+    "Grouping",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "req-mixed-case-names",
+      "title": "Case differences are one product",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Normalise",
+      "derivationTrace": "Requirement: product names are compared without case",
+      "inputExample": "{\"sales\":[{\"sale_id\":1,\"product_name\":\"BLUE pen\",\"sale_date\":\"2023-01-04\"},{\"sale_id\":2,\"product_name\":\"blue PEN\",\"sale_date\":\"2023-01-19\"}]}",
+      "description": "Two names that differ only by case should be grouped as one product after normalising.",
+      "testCriteria": "The visual should show both rows in one group with a count of two.",
+      "patterns": [
+        "normalise-text",
+        "group-by-month"
+      ]
+    },
+    {
+      "id": "req-two-months",
+      "title": "Same product in two months",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Months",
+      "derivationTrace": "Requirement: the result is per product and month",
+      "inputExample": "{\"sales\":[{\"sale_id\":3,\"product_name\":\"Desk\",\"sale_date\":\"2023-02-10\"},{\"sale_id\":4,\"product_name\":\"Desk\",\"sale_date\":\"2023-03-02\"}]}",
+      "description": "Grouping uses both the product and the month, so one product can appear twice.",
+      "testCriteria": "The visual should show two separate month groups for the same product.",
+      "patterns": [
+        "group-by-month"
+      ]
+    },
+    {
+      "id": "strat-padded-name",
+      "title": "Surrounding spaces are removed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Normalise",
+      "derivationTrace": "Strategy: trim and lowercase before the group key",
+      "inputExample": "{\"sales\":[{\"sale_id\":5,\"product_name\":\"  Lamp \",\"sale_date\":\"2022-11-30\"},{\"sale_id\":6,\"product_name\":\"lamp\",\"sale_date\":\"2022-11-08\"}]}",
+      "description": "Trimming removes the padding so both rows match the same product.",
+      "testCriteria": "The visual should show the trimmed name and a single group.",
+      "patterns": [
+        "normalise-text",
+        "trim-before-group"
+      ]
+    },
+    {
+      "id": "strat-same-month-count",
+      "title": "Several sales in one month add up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Grouping",
+      "derivationTrace": "Strategy: count rows in each group",
+      "inputExample": "{\"sales\":[{\"sale_id\":7,\"product_name\":\"Mug\",\"sale_date\":\"2021-05-01\"},{\"sale_id\":8,\"product_name\":\"MUG\",\"sale_date\":\"2021-05-30\"},{\"sale_id\":9,\"product_name\":\"Mug\",\"sale_date\":\"2021-05-15\"}]}",
+      "description": "Each row counts once in its month group, so three rows give a count of three.",
+      "testCriteria": "The visual should show one group with a count of three.",
+      "patterns": [
+        "group-by-month",
+        "count-per-group"
+      ]
+    },
+    {
+      "id": "req-empty-list",
+      "title": "No sales means no groups",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the sales list can be empty",
+      "inputExample": "{\"sales\":[]}",
+      "description": "An empty input should produce an empty result without errors.",
+      "testCriteria": "The visual should show no groups and no rows.",
+      "patterns": [
+        "empty-input"
+      ]
+    }
+  ]
+}

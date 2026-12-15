@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3301",
+  "number": "3301",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy from the largest limit down",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal limits",
+    "Single tower",
+    "Forced heights"
+  ],
+  "cases": [
+    {
+      "id": "req-single-tower",
+      "title": "One tower",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single tower",
+      "derivationTrace": "Without neighbours, the tower takes its own limit",
+      "inputExample": "[9]",
+      "description": "The only tower has no competitor, so the greedy choice should simply be its limit.",
+      "testCriteria": "The total is driven entirely by that one limit.",
+      "patterns": [
+        "greedy-descending",
+        "single-item"
+      ]
+    },
+    {
+      "id": "strat-equal-limits",
+      "title": "Many towers with the same limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal limits",
+      "derivationTrace": "Equal limits force a descending run, so the greedy must step down one at a time",
+      "inputExample": "[1,1,1,1]",
+      "description": "Each tower after the first must be capped by the height above it, which can drop to zero.",
+      "testCriteria": "The total counts each allowed height once and respects uniqueness.",
+      "patterns": [
+        "greedy-descending",
+        "unique-values"
+      ]
+    },
+    {
+      "id": "strat-mixed-limits",
+      "title": "Limits in mixed order with duplicates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forced heights",
+      "derivationTrace": "Sorting first reveals which towers are forced below their limit",
+      "inputExample": "[4,4,9,2,2,7]",
+      "description": "Some towers must sit below their own limit to stay unique, which tests the min rule.",
+      "testCriteria": "Heights are unique and the total is the greedy maximum.",
+      "patterns": [
+        "greedy-descending",
+        "unique-values"
+      ]
+    }
+  ]
+}

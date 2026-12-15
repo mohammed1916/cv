@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem25",
+  "number": "25",
+  "approaches": [
+    { "id": "main", "name": "Group-by-group relinking", "isMain": true }
+  ],
+  "tags": ["Partial group", "Exact groups", "k equals one", "Whole list"],
+  "cases": [
+    {
+      "id": "req-partial-tail",
+      "title": "A short final group is left in order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Partial group",
+      "derivationTrace": "Requirement: a final group with fewer than k nodes stays as it is",
+      "inputExample": "{\"list\":[3,1,4,1,5,9,2],\"k\":3}",
+      "description": "Seven nodes with k = 3 leave one node after the complete groups.",
+      "testCriteria": "The complete groups are reversed, and the single leftover node keeps its original order at the end.",
+      "patterns": ["group-reverse", "k-ahead-check"]
+    },
+    {
+      "id": "req-k-equals-one",
+      "title": "A group of one changes nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "k equals one",
+      "derivationTrace": "Requirement: k can be 1, so every group has a single node",
+      "inputExample": "{\"list\":[6,2,8],\"k\":1}",
+      "description": "Reversing a single node leaves the list exactly as it was.",
+      "testCriteria": "Each group is reversed trivially and the output equals the input order.",
+      "patterns": ["group-reverse", "identity-case"]
+    },
+    {
+      "id": "strategy-exact-groups",
+      "title": "Two complete groups with no leftover",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact groups",
+      "derivationTrace": "Strategy: the k-th node ahead must exist for each group before it is reversed",
+      "inputExample": "{\"list\":[10,20,30,40,50,60],\"k\":3}",
+      "description": "The list length is a multiple of k, so the final group is complete too.",
+      "testCriteria": "Both groups are reversed and joined, and the last group's check still succeeds.",
+      "patterns": ["group-reverse", "k-ahead-check"]
+    },
+    {
+      "id": "strategy-whole-list",
+      "title": "The whole list is one group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Whole list",
+      "derivationTrace": "Strategy: when k equals the length, the k-th node check finds the final node",
+      "inputExample": "{\"list\":[4,7,1],\"k\":3}",
+      "description": "There is exactly one complete group, which is the entire list.",
+      "testCriteria": "The k-th node is found at the tail, the whole list is reversed, and the new head is the old tail.",
+      "patterns": ["group-reverse", "k-ahead-check"]
+    }
+  ]
+}

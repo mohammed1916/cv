@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem204",
+  "number": "204",
+  "approaches": [
+    { "id": "main", "name": "Sieve of Eratosthenes", "isMain": true },
+    { "id": "alt", "name": "Trial division per number", "isMain": false }
+  ],
+  "tags": ["Strict Bound", "Tiny Input", "Square Boundary", "Large Bound"],
+  "cases": [
+    {
+      "id": "req-tiny",
+      "title": "Nothing is below zero, one, or two",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tiny Input",
+      "derivationTrace": "Requirement: n can be 0, and the count is of primes strictly less than n, so the answer is 0",
+      "inputExample": "0",
+      "description": "The range of candidates is empty or contains only 1, which is not prime. The sieve should not mark anything or count anything.",
+      "testCriteria": "The count is 0 for n = 0 and n = 1, and no composite marking happens.",
+      "patterns": ["sieve", "empty-range"]
+    },
+    {
+      "id": "req-strict",
+      "title": "The bound itself is not counted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Strict Bound",
+      "derivationTrace": "Requirement: the count is strictly less than n, so n = 2 must give 0",
+      "inputExample": "2",
+      "description": "The number 2 is prime but is not below 2. The candidate range must stop before n.",
+      "testCriteria": "The count is 0 and 2 is not counted.",
+      "patterns": ["sieve", "strict-bound"]
+    },
+    {
+      "id": "strat-square-start",
+      "title": "Marking starts at the square of the prime",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Square Boundary",
+      "derivationTrace": "Strategy: for prime i, multiples below i*i were already marked by smaller primes, so marking starts at i*i",
+      "inputExample": "30",
+      "description": "The number 4 is the first composite that the prime 2 marks at its square. The count below 30 must treat 2, 3, 5 and so on as survivors.",
+      "testCriteria": "The trace marks 4 from prime 2 and starts the mark for prime 3 at 9, then reports the survivors below 30.",
+      "patterns": ["sieve", "square-start"]
+    },
+    {
+      "id": "strat-alt-square-limit",
+      "title": "Trial division stops at the square root",
+      "origin": "strategy",
+      "approach": "alt",
+      "tag": "Square Boundary",
+      "derivationTrace": "Strategy: a composite k has a divisor d with d*d <= k, so testing divisors beyond the root adds nothing",
+      "inputExample": "49",
+      "description": "The number 49 has the divisor 7 whose square equals 49 exactly. The test must include the equal case, or the square would be counted as prime.",
+      "testCriteria": "The trace tests divisors up to 7 inclusive and reports 49 as not prime.",
+      "patterns": ["trial-division", "square-root-limit"]
+    },
+    {
+      "id": "strat-visual-max",
+      "title": "The largest traced bound stays inside the visual limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Bound",
+      "derivationTrace": "Strategy: the sieve work is O(n log log n), so the trace checks that marking finishes before the final count",
+      "inputExample": "200",
+      "description": "This is the largest bound the teaching trace accepts. It shows the whole marking pass and the final tally.",
+      "testCriteria": "The sieve runs over the whole array, and the count is taken only after the last prime's marking step.",
+      "patterns": ["sieve", "count-after-marking"]
+    }
+  ]
+}

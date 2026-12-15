@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1480",
+  "number": "1480",
+  "approaches": [
+    { "id": "main", "name": "Prefix sum", "isMain": true }
+  ],
+  "tags": ["Single value", "Signs", "Bounds", "Zeros"],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "A single negative value is its own running sum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the output has the same length as the input, so one value gives one running sum",
+      "inputExample": "[-7]",
+      "description": "The array has one element, and the running sum is that element itself, including its sign.",
+      "testCriteria": "The result is [-7].",
+      "patterns": ["prefix-sum", "minimum-size"]
+    },
+    {
+      "id": "req-mixed-signs",
+      "title": "Positive and negative values can cancel",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Signs",
+      "derivationTrace": "Requirement: values range from negative to positive, so the running total can fall and rise",
+      "inputExample": "[-3,5,-4,-2]",
+      "description": "The running total goes down, up, down again. Each entry must reflect the total so far, not only the value at that index.",
+      "testCriteria": "The result is [-3, 2, -2, -4].",
+      "patterns": ["prefix-sum", "signed-accumulation"]
+    },
+    {
+      "id": "req-value-bounds",
+      "title": "Large values stay within the running total's range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: each value is at most one thousand in absolute size, so the running total can reach a few thousand",
+      "inputExample": "[1000,1000,-1000]",
+      "description": "The total climbs to two thousand and then falls back. The final output should show the peak as well as the return.",
+      "testCriteria": "The result is [1000, 2000, 1000].",
+      "patterns": ["prefix-sum", "value-range"]
+    },
+    {
+      "id": "strat-zero-values",
+      "title": "Zeros repeat the previous running sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: the accumulator is carried forward, so a zero must output the same total as the entry before it",
+      "inputExample": "[0,0,4,0]",
+      "description": "Leading and interleaved zeros should not reset the accumulator. The entries after the four must keep the total of four.",
+      "testCriteria": "The result is [0, 0, 4, 4].",
+      "patterns": ["prefix-sum", "carry-forward"]
+    }
+  ]
+}

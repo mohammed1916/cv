@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3200",
+  "number": "3200",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each starting colour and alternate the rows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Colour",
+    "Equal Counts",
+    "Unequal Counts"
+  ],
+  "cases": [
+    {
+      "id": "req-no-blue",
+      "title": "No blue balls",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Colour",
+      "derivationTrace": "Requirement: with no blue balls, the only colour pattern is one red row",
+      "inputExample": "{\"red\":5,\"blue\":0}",
+      "description": "Row two would need a blue ball, so the height stops at one.",
+      "testCriteria": "The solver must stop at the first row.",
+      "patterns": [
+        "alternating-colour-rows",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No balls at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Colour",
+      "derivationTrace": "Requirement: with no balls, no row can be built",
+      "inputExample": "{\"red\":0,\"blue\":0}",
+      "description": "The empty supply tests the base of the height search.",
+      "testCriteria": "The solver must report height zero.",
+      "patterns": [
+        "alternating-colour-rows",
+        "zero-cost-check"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal supplies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Counts",
+      "derivationTrace": "Strategy: with equal counts, the two starting colours give the same rows, so either start must be tried",
+      "inputExample": "{\"red\":4,\"blue\":4}",
+      "description": "Equal supplies test that the two starting colours are both evaluated.",
+      "testCriteria": "The answer must come from the better of the two starts.",
+      "patterns": [
+        "alternating-colour-rows",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-unequal",
+      "title": "Lopsided supplies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unequal Counts",
+      "derivationTrace": "Strategy: the start that uses the larger supply first usually goes further",
+      "inputExample": "{\"red\":10,\"blue\":3}",
+      "description": "A lopsided pair checks that the greedy height grows from the correct starting colour.",
+      "testCriteria": "The solver must pick the start that reaches the greater height.",
+      "patterns": [
+        "alternating-colour-rows",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

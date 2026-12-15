@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2704",
+  "number": "2704",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Strict comparison in a closure",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Type mismatch",
+    "Negated check",
+    "Equal values",
+    "Many checks"
+  ],
+  "cases": [
+    {
+      "id": "req-type",
+      "title": "Number and string with the same look",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Type mismatch",
+      "derivationTrace": "Requirement: comparison is strict, so 5 and \"5\" are not equal",
+      "inputExample": "{\"value\":5,\"checks\":[[\"toBe\",\"5\"]]}",
+      "description": "The value is a number and the expected value is a string with the same digits, which must fail a strict check.",
+      "testCriteria": "The check throws with a message rather than passing.",
+      "patterns": [
+        "closure-assertion",
+        "strict-equality"
+      ]
+    },
+    {
+      "id": "req-not-to-be",
+      "title": "Negated check fails on equal values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negated check",
+      "derivationTrace": "Requirement: notToBe passes when the values differ",
+      "inputExample": "{\"value\":\"5\",\"checks\":[[\"notToBe\",\"5\"],[\"toBe\",\"5\"]]}",
+      "description": "The first check should fail because the values are equal; the second check is a positive assertion that would pass if reached.",
+      "testCriteria": "The trace shows the first check throwing and the run stops there.",
+      "patterns": [
+        "closure-assertion",
+        "strict-equality"
+      ]
+    },
+    {
+      "id": "strat-falsy",
+      "title": "Zero is not false",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: strict equality never converts between zero and false",
+      "inputExample": "{\"value\":0,\"checks\":[[\"toBe\",false]]}",
+      "description": "Zero and false are falsy but not strictly equal, so the assertion must fail.",
+      "testCriteria": "The check throws and the message names the failed comparison.",
+      "patterns": [
+        "strict-equality",
+        "falsy-values"
+      ]
+    },
+    {
+      "id": "req-many",
+      "title": "Several checks in order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Many checks",
+      "derivationTrace": "Requirement: up to eight checks run in sequence on one value",
+      "inputExample": "{\"value\":true,\"checks\":[[\"toBe\",true],[\"notToBe\",false],[\"toBe\",true],[\"notToBe\",\"true\"]]}",
+      "description": "The checks run in order, and the last one compares a boolean against a string.",
+      "testCriteria": "Each check is evaluated in order and the last one passes because true and the string true differ.",
+      "patterns": [
+        "closure-assertion",
+        "check-sequence"
+      ]
+    }
+  ]
+}

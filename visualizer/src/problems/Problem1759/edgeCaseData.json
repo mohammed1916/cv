@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1759",
+  "number": "1759",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Extend runs of equal characters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Counting",
+    "String"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counting",
+      "derivationTrace": "Requirement: one character forms one substring",
+      "inputExample": "\"z\"",
+      "description": "The only substring is the character itself.",
+      "testCriteria": "The count must be one.",
+      "patterns": "run-length-count"
+    },
+    {
+      "id": "strat-run",
+      "title": "One uninterrupted run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Counting",
+      "derivationTrace": "Strategy: a run of length r contributes r*(r+1)/2 substrings",
+      "inputExample": "\"aaaa\"",
+      "description": "The run adds one, then two, then three, and so on.",
+      "testCriteria": "The visual must show the growing suffix length and the running total.",
+      "patterns": "run-length-count"
+    },
+    {
+      "id": "req-distinct",
+      "title": "All characters distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counting",
+      "derivationTrace": "Requirement: each character is a separate run",
+      "inputExample": "\"abc\"",
+      "description": "Each position contributes exactly one substring.",
+      "testCriteria": "The count must equal the string length.",
+      "patterns": "run-length-count"
+    }
+  ]
+}

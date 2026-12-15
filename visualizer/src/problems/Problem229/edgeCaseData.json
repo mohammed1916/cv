@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem229",
+  "number": "229",
+  "approaches": [
+    { "id": "main", "name": "Boyer-Moore with two candidates", "isMain": true }
+  ],
+  "tags": ["Threshold", "Two Candidates", "Cancellation", "Verification", "Single Element"],
+  "cases": [
+    {
+      "id": "req-threshold-none",
+      "title": "No value clears the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: a value must occur more than n/3 times, so with n = 7 it needs at least 3 copies",
+      "inputExample": "[1,1,2,2,3,3,4]",
+      "description": "Every value appears exactly twice, which is below the bar for a length-7 array. The answer list must be empty.",
+      "testCriteria": "The solver returns an empty list, and no value is reported just because it has the most occurrences.",
+      "patterns": ["majority-threshold"]
+    },
+    {
+      "id": "req-two-candidates",
+      "title": "Two values can both clear the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Candidates",
+      "derivationTrace": "Requirement: at most two values can each exceed n/3, so two vote slots are enough",
+      "inputExample": "[5,5,5,1,2,2,2,2]",
+      "description": "Two distinct values each fill more than a third of the array. Both must be returned, in ascending order.",
+      "testCriteria": "The solver returns both values sorted ascending, and neither is dropped when the second slot is in use.",
+      "patterns": ["boyer-moore-voting", "majority-threshold"]
+    },
+    {
+      "id": "req-threshold-exact",
+      "title": "Exactly one third is not enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: the comparison is strictly greater than n/3, so a value at exactly n/3 is excluded",
+      "inputExample": "[4,4,4,9,8,7]",
+      "description": "The value 4 occurs three times in an array of six, which is exactly n/2 and above one third, so it must be kept. Changing the array to make a value sit exactly at n/3 checks the strict inequality.",
+      "testCriteria": "A value whose count equals n/3 exactly is excluded, and one just above it is kept.",
+      "patterns": ["majority-threshold"]
+    },
+    {
+      "id": "strat-verify-discards",
+      "title": "A surviving candidate can still fail the check",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Verification",
+      "derivationTrace": "Strategy: the voting pass only proposes candidates, so the verification pass must reject a candidate that fails",
+      "inputExample": "[1,2,3]",
+      "description": "Each value is distinct, so the voting pass ends with candidates that have no real majority. The verification count must drop them.",
+      "testCriteria": "The solver returns an empty list even though candidate slots were filled during the scan.",
+      "patterns": ["candidate-verification", "boyer-moore-voting"]
+    },
+    {
+      "id": "strat-single-element",
+      "title": "A single element is its own majority",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Element",
+      "derivationTrace": "Strategy: with one element the only slot takes it and the verification count is one, which exceeds n/3",
+      "inputExample": "[7]",
+      "description": "The smallest array still has to pass through the voting and verification steps.",
+      "testCriteria": "The solver returns the single value.",
+      "patterns": ["boyer-moore-voting", "candidate-verification"]
+    }
+  ]
+}

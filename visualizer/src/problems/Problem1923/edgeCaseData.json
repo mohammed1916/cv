@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1923",
+  "number": "1923",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on length with rolling hash windows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single path",
+    "Disjoint paths",
+    "Hash check",
+    "Whole path"
+  ],
+  "cases": [
+    {
+      "id": "req-single-path",
+      "title": "One path is its own common subpath",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single path",
+      "derivationTrace": "Requirement: a single path is trivially shared with itself, so its full length is the answer",
+      "inputExample": "[[3,1,4,1]]",
+      "description": "With only one path, every window of that path is common, so the longest window is the whole path.",
+      "testCriteria": "The solver should return the full length of the one path.",
+      "patterns": [
+        "binary-search-answer",
+        "whole-path"
+      ]
+    },
+    {
+      "id": "req-disjoint",
+      "title": "Paths with no shared city have no common subpath",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint paths",
+      "derivationTrace": "Requirement: a common subpath needs at least one shared city, so disjoint paths give zero",
+      "inputExample": "[[0,1],[2,3]]",
+      "description": "The two paths have no city in common, so no window of length one exists in both.",
+      "testCriteria": "The result should be zero.",
+      "patterns": [
+        "empty-intersection"
+      ]
+    },
+    {
+      "id": "str-verify-hash",
+      "title": "Hash matches are checked by direct comparison",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Hash check",
+      "derivationTrace": "Strategy: the main approach confirms each rolling-hash match by comparing the windows cell by cell",
+      "inputExample": "[[1,2,3,4],[2,3,4,1],[3,4,1,2]]",
+      "description": "Different windows can share a hash value, so a hit is only accepted after the direct comparison.",
+      "testCriteria": "The trace should show a hash hit followed by a verification step before the window is kept.",
+      "patterns": [
+        "rolling-hash",
+        "verify-match"
+      ]
+    },
+    {
+      "id": "req-identical-paths",
+      "title": "Identical paths share their whole length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole path",
+      "derivationTrace": "Requirement: when all paths are the same, the answer equals the common length",
+      "inputExample": "[[2,0,1],[2,0,1]]",
+      "description": "Both paths are equal, so the longest shared window is the full path.",
+      "testCriteria": "The binary search should reach the full length.",
+      "patterns": [
+        "binary-search-answer",
+        "whole-path"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1929",
+  "number": "1929",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Write both halves",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Values",
+    "Copy"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single value still needs its copy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the array holds at least one value, so the smallest input has length one",
+      "inputExample": "[7]",
+      "description": "The smallest input. The result must hold the value twice, not once.",
+      "testCriteria": "Result has two entries, both equal to the single input value.",
+      "patterns": [
+        "copy-twice",
+        "minimum-length"
+      ]
+    },
+    {
+      "id": "str-extremes",
+      "title": "Extreme values survive the copy unchanged",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Values",
+      "derivationTrace": "Strategy: copy each value by index, so bounds must not be altered",
+      "inputExample": "[-1000,0,1000]",
+      "description": "Values at both ends of the allowed range are copied as-is, with no clamping or sign change.",
+      "testCriteria": "Each position in the second half equals the same position in the first half.",
+      "patterns": [
+        "copy-twice",
+        "index-mirror"
+      ]
+    },
+    {
+      "id": "str-repeats",
+      "title": "Repeated values map to separate slots",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Values",
+      "derivationTrace": "Strategy: the index, not the value, decides where each copy lands",
+      "inputExample": "[4,4,4,2]",
+      "description": "Equal values must not be merged. Each index keeps its own slot in both halves.",
+      "testCriteria": "The output length is double the input and the repeated values appear at every index in each half.",
+      "patterns": [
+        "index-mirror"
+      ]
+    }
+  ]
+}

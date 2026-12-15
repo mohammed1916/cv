@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1670",
+  "number": "1670",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Front and back halves that rebalance",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Halves",
+    "Rebalance",
+    "Empty side"
+  ],
+  "cases": [
+    {
+      "id": "req-single-middle",
+      "title": "Middle pop on a single item",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Halves",
+      "derivationTrace": "With one item, the middle is that item and both halves shift to empty",
+      "inputExample": "[[\"pushBack\",4],[\"popMiddle\"]]",
+      "description": "A single value is both the only front item and the only back item, so a middle removal empties the structure.",
+      "testCriteria": "After the pop, the structure must read as empty and the next push must still work.",
+      "patterns": [
+        "half-balance",
+        "empty-state"
+      ]
+    },
+    {
+      "id": "req-middle-insert-even",
+      "title": "Middle insert while the halves are even",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Halves",
+      "derivationTrace": "An even count puts the new value at the seam between the halves",
+      "inputExample": "[[\"pushBack\",5],[\"pushBack\",6],[\"pushMiddle\",7],[\"popFront\"]]",
+      "description": "Two values exist, so the middle insert goes exactly between them and the front pop removes the original first value.",
+      "testCriteria": "The middle insert must place 7 between 5 and 6, and the front pop must remove 5 only.",
+      "patterns": [
+        "middle-insert",
+        "half-balance"
+      ]
+    },
+    {
+      "id": "strat-back-drain-rebalance",
+      "title": "Front moves back when the back half empties",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rebalance",
+      "derivationTrace": "The back half must be refilled from the front when pops leave it short",
+      "inputExample": "[[\"pushBack\",1],[\"pushBack\",2],[\"pushBack\",3],[\"popBack\"],[\"popFront\"]]",
+      "description": "Popping from the back until the back half is short forces the rebalance step, which must not lose the remaining front value.",
+      "testCriteria": "The answer must keep the surviving value on the correct side after each pop, with no value duplicated.",
+      "patterns": [
+        "half-rebalance",
+        "deque-pair"
+      ]
+    }
+  ]
+}

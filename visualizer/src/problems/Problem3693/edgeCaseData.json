@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3693",
+  "number": "3693",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shortest-path DP over steps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Costs",
+    "Jumps"
+  ],
+  "cases": [
+    {
+      "id": "one",
+      "title": "One step needs one jump",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n equal one, so only a jump of length one is possible",
+      "inputExample": "{\"n\":1,\"costs\":[5]}",
+      "description": "The jump from zero has length one, so the cost is the step cost plus one squared.",
+      "testCriteria": "The solver returns the step cost plus one.",
+      "patterns": [
+        "shortest-path-dp"
+      ]
+    },
+    {
+      "id": "small-far",
+      "title": "Long jumps can be expensive",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Jumps",
+      "derivationTrace": "Strategy: a jump of length d adds d squared, so one long jump may lose to several short ones",
+      "inputExample": "{\"n\":3,\"costs\":[10000,10000,1]}",
+      "description": "Landing on the last step by a long jump pays a large squared penalty, while short steps avoid it.",
+      "testCriteria": "The trace compares candidates from the three previous steps and keeps the smaller one.",
+      "patterns": [
+        "shortest-path-dp",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "flat",
+      "title": "Equal costs still prefer short jumps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Costs",
+      "derivationTrace": "Strategy: with equal costs the squared jump length decides",
+      "inputExample": "{\"n\":4,\"costs\":[1,1,1,1]}",
+      "description": "The step costs match, so only the jump penalty differs between paths.",
+      "testCriteria": "The final dp value reflects the cheapest sequence of short jumps.",
+      "patterns": [
+        "shortest-path-dp"
+      ]
+    }
+  ]
+}

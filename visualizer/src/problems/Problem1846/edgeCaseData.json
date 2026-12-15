@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1846",
+  "number": "1846",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort then cap each value by the previous plus one",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Equal values",
+    "Gap constraint"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One value must become one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the first position can be reduced to one",
+      "inputExample": "{\"nums\":[9]}",
+      "description": "The first value is the only constraint.",
+      "testCriteria": "The result is one.",
+      "patterns": [
+        "greedy-cap"
+      ]
+    },
+    {
+      "id": "main-equal-values",
+      "title": "Repeated equal values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal values",
+      "derivationTrace": "Strategy: each position is capped by the previous repaired value plus one",
+      "inputExample": "{\"nums\":[5,5,5,5]}",
+      "description": "Equal values must become a staircase, not all stay large.",
+      "testCriteria": "The largest value is limited by the staircase cap, not by the original repeated value.",
+      "patterns": [
+        "greedy-cap",
+        "sort-first"
+      ]
+    },
+    {
+      "id": "main-large-gap",
+      "title": "Large gap between sorted values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap constraint",
+      "derivationTrace": "Strategy: a large jump is capped by the repaired value before it",
+      "inputExample": "{\"nums\":[1,100,3,50]}",
+      "description": "A big original value must not exceed the cap from its predecessor.",
+      "testCriteria": "The largest final value respects the step limit between neighbours.",
+      "patterns": [
+        "greedy-cap",
+        "sort-first"
+      ]
+    }
+  ]
+}

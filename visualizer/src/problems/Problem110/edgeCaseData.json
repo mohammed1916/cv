@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem110",
+  "number": "110",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bottom-up height with -1 sentinel",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Size",
+    "Imbalance"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "An empty tree is balanced",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Constraint: the tree may have zero nodes",
+      "inputExample": "[]",
+      "description": "With no nodes, every subtree height is zero and no imbalance can occur.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "base-case",
+        "height-recursion"
+      ]
+    },
+    {
+      "id": "req-skew",
+      "title": "A skewed chain is unbalanced",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Imbalance",
+      "derivationTrace": "Constraint: a left chain can differ by more than one at the root",
+      "inputExample": "[1,2,null,3]",
+      "description": "Heights differ by more than one at the upper node even though every node exists.",
+      "testCriteria": "The answer is false and the sentinel propagates up.",
+      "patterns": [
+        "sentinel-propagation",
+        "height-difference"
+      ]
+    },
+    {
+      "id": "strat-sentinel",
+      "title": "A deep imbalance stops the climb",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Imbalance",
+      "derivationTrace": "traceBalance returns -1 and parents check for it before comparing heights",
+      "inputExample": "[1,2,2,3,null,null,3,4,null,null,4]",
+      "description": "The imbalance sits low in the tree and must be reported at the root.",
+      "testCriteria": "The trace shows the -1 result reaching the root, and the final answer is false.",
+      "patterns": [
+        "bottom-up-recursion",
+        "sentinel-propagation"
+      ]
+    },
+    {
+      "id": "req-null-gap",
+      "title": "Null gaps must not add height",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Constraint: level-order input may contain null children",
+      "inputExample": "[4,1,null,null,2]",
+      "description": "Missing children count as height zero and must not be treated as nodes.",
+      "testCriteria": "The tree is balanced and no null is counted as a level.",
+      "patterns": [
+        "null-children",
+        "height-recursion"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1959",
+  "number": "1959",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Block partition DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero resizes",
+    "Full splits",
+    "Block partition",
+    "Equal values"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-resizes",
+      "title": "No resize allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero resizes",
+      "derivationTrace": "Requirement: with k equal to zero, the whole sequence is one block sized by its maximum",
+      "inputExample": "{\"nums\":[4,9,2,7],\"k\":0}",
+      "description": "One capacity must cover all demands.",
+      "testCriteria": "Solver must size the single block by the maximum.",
+      "patterns": [
+        "block-partition",
+        "zero-budget"
+      ]
+    },
+    {
+      "id": "req-full-splits",
+      "title": "Each element gets its own block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full splits",
+      "derivationTrace": "Requirement: with the most allowed resizes, every element can have a block of its own",
+      "inputExample": "{\"nums\":[6,1,8],\"k\":2}",
+      "description": "Splits everywhere leave no waste.",
+      "testCriteria": "Solver must return zero wasted space.",
+      "patterns": [
+        "block-partition",
+        "full-budget"
+      ]
+    },
+    {
+      "id": "strat-single-resize",
+      "title": "One resize between two large values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Block partition",
+      "derivationTrace": "Strategy: the DP must choose the single split point that minimises waste",
+      "inputExample": "{\"nums\":[3,12,4,11,2],\"k\":1}",
+      "description": "A split near the larger values avoids wasting space on the small ones.",
+      "testCriteria": "Solver must compare every split point.",
+      "patterns": [
+        "block-partition",
+        "dp-split"
+      ]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "All demands equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: equal values give no waste however the blocks are cut",
+      "inputExample": "{\"nums\":[5,5,5,5],\"k\":1}",
+      "description": "Every block has the same maximum as its members.",
+      "testCriteria": "Solver must return zero.",
+      "patterns": [
+        "block-partition",
+        "no-waste"
+      ]
+    }
+  ]
+}

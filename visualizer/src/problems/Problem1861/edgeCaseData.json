@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1861",
+  "number": "1861",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Gravity settling then rotation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Obstacles",
+    "Empty Row",
+    "Stacked Column"
+  ],
+  "cases": [
+    {
+      "id": "strat-obstacle-reset",
+      "title": "Obstacles create separate packing boundaries",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Obstacles",
+      "derivationTrace": "Reset the free position at every obstacle",
+      "inputExample": "[\"#*#.#\"]",
+      "description": "Each obstacle separates a segment, and stones can only pack against the nearest boundary on their side.",
+      "testCriteria": "Stones on each side of an obstacle must settle against that obstacle, so the rotated cells must show independent segments.",
+      "patterns": [
+        "row-packing"
+      ]
+    },
+    {
+      "id": "strat-rotate-coordinates",
+      "title": "Rotation swaps dimensions and moves the bottom",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stacked Column",
+      "derivationTrace": "Rotation maps the settled row index to the final column",
+      "inputExample": "[\"#\",\"#\",\"#\"]",
+      "description": "A single-column box becomes a single row after clockwise rotation, so the stones must align along the bottom of the rotated shape.",
+      "testCriteria": "The output must have the swapped dimensions, and each stone must appear in the rotated bottom row.",
+      "patterns": [
+        "rotate-grid"
+      ]
+    },
+    {
+      "id": "req-empty-row",
+      "title": "Empty rows stay empty after rotation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Row",
+      "derivationTrace": "Requirement: stone count is preserved",
+      "inputExample": "[\"...\",\"#..\"]",
+      "description": "A row with no stones must not add stones to the rotated columns.",
+      "testCriteria": "The rotated box must keep an empty column wherever the original row was empty, and the total stone count must match.",
+      "patterns": [
+        "row-packing",
+        "rotate-grid"
+      ]
+    }
+  ]
+}

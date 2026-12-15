@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2264",
+  "number": "2264",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window of three digits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Window",
+    "Zero block",
+    "No match"
+  ],
+  "cases": [
+    {
+      "id": "req-short",
+      "title": "Shortest valid input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window",
+      "derivationTrace": "Requirement: the string has at least three digits, so one window is the whole input",
+      "inputExample": "{\"num\":\"777\"}",
+      "description": "A string of length three tests the only window case.",
+      "testCriteria": "The visual should show one window and select it.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-zero-block",
+      "title": "Triple zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero block",
+      "derivationTrace": "Requirement: 000 is a valid all-same window and can be the answer",
+      "inputExample": "{\"num\":\"1000\"}",
+      "description": "The zero window tests string comparison because 000 is the only candidate.",
+      "testCriteria": "The visual should show 000 selected as the largest window.",
+      "patterns": [
+        "sliding-window",
+        "string-compare"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No triple run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: when no three digits are equal, there is no answer",
+      "inputExample": "{\"num\":\"12123\"}",
+      "description": "The answer must be the empty result when every window has a mismatch.",
+      "testCriteria": "The visual should show every window rejected and the empty answer.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-largest-window",
+      "title": "Keep the largest window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window",
+      "derivationTrace": "Strategy: check each three-digit window and keep the largest one that is all one digit",
+      "inputExample": "{\"num\":\"6699996\"}",
+      "description": "Several runs of equal digits test that the comparison picks the largest value, not the last.",
+      "testCriteria": "The visual should show each window and the best one updated only when larger.",
+      "patterns": [
+        "sliding-window",
+        "string-compare"
+      ]
+    }
+  ]
+}

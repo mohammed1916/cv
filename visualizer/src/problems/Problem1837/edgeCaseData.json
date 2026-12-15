@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1837",
+  "number": "1837",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Repeated remainder and integer division",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Single digit",
+    "Base boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero has digit sum zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: n can be zero, and the loop must not run forever",
+      "inputExample": "{\"n\":0,\"k\":7}",
+      "description": "The number has no nonzero digit, so the loop body never runs.",
+      "testCriteria": "The sum is zero.",
+      "patterns": [
+        "digit-extraction"
+      ]
+    },
+    {
+      "id": "main-single-digit",
+      "title": "n smaller than base",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single digit",
+      "derivationTrace": "Strategy: one remainder and one zero quotient finish the loop",
+      "inputExample": "{\"n\":4,\"k\":9}",
+      "description": "The number is already a single digit in the target base.",
+      "testCriteria": "The sum equals n itself.",
+      "patterns": [
+        "digit-extraction"
+      ]
+    },
+    {
+      "id": "main-base-two",
+      "title": "Smallest base with many digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Base boundary",
+      "derivationTrace": "Strategy: each division removes one base-k digit",
+      "inputExample": "{\"n\":37,\"k\":2}",
+      "description": "Binary-style digits give the longest digit sequence for the smallest base.",
+      "testCriteria": "The sum equals the count of binary ones in the representation.",
+      "patterns": [
+        "digit-extraction",
+        "base-conversion"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2834",
+  "number": "2834",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy smallest-first with partner skip",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Pairs",
+    "Boundary",
+    "Large values"
+  ],
+  "cases": [
+    {
+      "id": "req-target-one",
+      "title": "Target one blocks only the value zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: target can be 1, whose partner for 1 is 0",
+      "inputExample": "{\"n\":3,\"target\":1}",
+      "description": "Candidate 1 has partner 0, which is not positive, so the first values are all taken.",
+      "testCriteria": "Chosen values are 1, 2, 3.",
+      "patterns": [
+        "greedy-choice",
+        "partner-skip"
+      ]
+    },
+    {
+      "id": "s-partner-chain",
+      "title": "A chain of skipped partners",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pairs",
+      "derivationTrace": "Strategy: candidates 4 to 6 are skipped because 3, 2 and 1 were already taken",
+      "inputExample": "{\"n\":4,\"target\":7}",
+      "description": "Candidates 1 to 3 are taken, so 4, 5 and 6 are skipped, and 7 is the first value with partner 0 to be taken.",
+      "testCriteria": "The trace must show the three skips before the value 7.",
+      "patterns": [
+        "greedy-choice",
+        "partner-skip"
+      ]
+    },
+    {
+      "id": "req-large-sum",
+      "title": "Sum stays far below the modulus",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large values",
+      "derivationTrace": "Requirement: the modulus only matters at a very large sum, which n up to 20 cannot reach",
+      "inputExample": "{\"n\":20,\"target\":40}",
+      "description": "Even with the largest allowed n, the sum is small, so the modulus does not change the answer.",
+      "testCriteria": "The reduced result equals the raw sum.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    }
+  ]
+}

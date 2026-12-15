@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem338",
+  "number": "338",
+  "approaches": [
+    { "id": "main", "name": "Shift and add the last bit", "isMain": true }
+  ],
+  "tags": ["Zero", "Powers of two", "Upper bound", "Odd and even"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero has no set bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the output starts at index 0, which must be zero",
+      "inputExample": "0",
+      "description": "The only value is zero, so the answer is a single zero.",
+      "testCriteria": "The solver returns [0].",
+      "patterns": ["base-case", "dp-shift-reuse"]
+    },
+    {
+      "id": "req-powers",
+      "title": "A power of two has exactly one set bit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Powers of two",
+      "derivationTrace": "Requirement: powers of two are the boundaries where a new leading bit first appears",
+      "inputExample": "8",
+      "description": "The count jumps to one at each power of two, which is where a new leading bit appears.",
+      "testCriteria": "The solver's entry for 8 is 1.",
+      "patterns": ["dp-shift-reuse", "bit-boundary"]
+    },
+    {
+      "id": "req-upper",
+      "title": "The upper visual bound still uses the same reuse",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper bound",
+      "derivationTrace": "Requirement: the recurrence must hold at the largest value the view accepts",
+      "inputExample": "20",
+      "description": "The largest visual input checks that every entry still reuses an earlier one.",
+      "testCriteria": "The solver returns 21 entries and the last entry is correct.",
+      "patterns": ["dp-shift-reuse"]
+    },
+    {
+      "id": "strat-odd-even",
+      "title": "Odd and even indices differ by the last bit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd and even",
+      "derivationTrace": "Strategy: dp[i] equals dp[i >> 1] plus the lowest bit, so odd and even indices take different paths",
+      "inputExample": "7",
+      "description": "Odd numbers add one bit on top of their halved value, while even numbers reuse it unchanged.",
+      "testCriteria": "The solver returns the correct entry for each of 0 to 7, and the trace shows the lowest-bit add.",
+      "patterns": ["dp-shift-reuse", "lowest-bit"]
+    }
+  ]
+}

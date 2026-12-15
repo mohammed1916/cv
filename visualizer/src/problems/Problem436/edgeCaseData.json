@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem436",
+  "number": "436",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort starts and binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Self",
+    "No match",
+    "Exact match",
+    "Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-self",
+      "title": "An interval can match itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self",
+      "derivationTrace": "Requirement: a start equal to its own end counts as at or after the end",
+      "inputExample": "[[5,5]]",
+      "description": "The only interval starts exactly at its end, so it is its own right interval.",
+      "testCriteria": "The answer for index zero is index zero.",
+      "patterns": [
+        "lower-bound-search"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No start is late enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: when no start is at or after an end, the answer is a missing value",
+      "inputExample": "[[1,2],[0,0]]",
+      "description": "The first interval ends at two, and no start is two or later except the second interval, whose start is zero, so it has no match.",
+      "testCriteria": "The first answer is missing while the second points to index zero.",
+      "patterns": [
+        "lower-bound-search"
+      ]
+    },
+    {
+      "id": "req-exact",
+      "title": "Start equals end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact match",
+      "derivationTrace": "Requirement: the search is for a start at or after the end, so equal values count",
+      "inputExample": "[[1,4],[2,3],[3,4]]",
+      "description": "The second interval ends at three, and the third starts at three.",
+      "testCriteria": "The answer for index one is index two.",
+      "patterns": [
+        "lower-bound-search"
+      ]
+    },
+    {
+      "id": "str-chain-of-matches",
+      "title": "Each end matches the next start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: the lower bound must find the first start after the end, not any later start",
+      "inputExample": "[[3,4],[2,3],[1,2]]",
+      "description": "Choosing the largest start instead of the first would point each interval too far along the chain.",
+      "testCriteria": "Each interval points to the interval that starts at its end, in the chain order.",
+      "patterns": [
+        "lower-bound-search",
+        "sorted-index-map"
+      ]
+    }
+  ]
+}

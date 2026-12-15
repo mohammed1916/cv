@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1246",
+  "number": "1246",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "Adjacent Pair",
+    "Nested Palindrome",
+    "Equal Ends"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One value costs one move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: a single element is a palindrome that removes in one move",
+      "inputExample": "[7]",
+      "description": "The range has one cell.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "dp-table",
+        "interval-dp"
+      ]
+    },
+    {
+      "id": "req-adjacent",
+      "title": "Two equal neighbours go together",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent Pair",
+      "derivationTrace": "Requirement: an equal adjacent pair is a palindrome, so it clears in one move",
+      "inputExample": "[3,3]",
+      "description": "The whole array is one palindrome.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "dp-table",
+        "interval-dp"
+      ]
+    },
+    {
+      "id": "strat-nested",
+      "title": "A nested palindrome clears in one move",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested Palindrome",
+      "derivationTrace": "The whole range is itself a palindrome, so the table keeps the single-move option",
+      "inputExample": "[1,2,1]",
+      "description": "Removing the middle first is not needed when the whole range is a palindrome.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "dp-table",
+        "interval-dp"
+      ]
+    },
+    {
+      "id": "strat-equal-ends",
+      "title": "Equal ends after the middle is cleared",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Ends",
+      "derivationTrace": "Clearing the middle value first leaves two equal ends that form a palindrome",
+      "inputExample": "[1,4,2,1]",
+      "description": "Removing 4 alone leaves [1,2,1], which is one more move.",
+      "testCriteria": "The answer is 2.",
+      "patterns": [
+        "dp-table",
+        "interval-dp"
+      ]
+    }
+  ]
+}

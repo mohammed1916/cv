@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1145",
+  "number": "1145",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subtree size counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Root chosen",
+    "Dominant region",
+    "Null placeholders"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Tree with one node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the tree can have one node, which is odd, so the rule applies",
+      "inputExample": "{\"tree\":[1],\"x\":1}",
+      "description": "The first player colours the only node and the second player has no region to take.",
+      "testCriteria": "The visual must show zero nodes in every region and a loss for the second player.",
+      "patterns": [
+        "subtree-counts",
+        "region-split"
+      ]
+    },
+    {
+      "id": "strat-root-chosen",
+      "title": "Root as the chosen node",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Root chosen",
+      "derivationTrace": "Strategy: when x is the root, the parent region is empty and the two children form the regions",
+      "inputExample": "{\"tree\":[1,2,3],\"x\":1}",
+      "description": "Choosing the root splits the tree into its two subtrees only.",
+      "testCriteria": "The visual must show the two child regions and the comparison with half the nodes.",
+      "patterns": [
+        "subtree-counts",
+        "region-split"
+      ]
+    },
+    {
+      "id": "strat-dominant",
+      "title": "One region holds most nodes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dominant region",
+      "derivationTrace": "Strategy: if one region holds more than half the nodes, the second player takes it",
+      "inputExample": "{\"tree\":[1,2,3,4,5,6,7],\"x\":2}",
+      "description": "The left subtree of node 2 has two nodes while the parent side has four, which is more than half of seven.",
+      "testCriteria": "The visual must show the parent region as the largest and the win.",
+      "patterns": [
+        "subtree-counts",
+        "majority-region"
+      ]
+    },
+    {
+      "id": "strat-null-gaps",
+      "title": "Null entries keep positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Null placeholders",
+      "derivationTrace": "Strategy: nulls hold the place of missing children, so positions still decide the structure",
+      "inputExample": "{\"tree\":[2,1,3,null,null,null,null],\"x\":2}",
+      "description": "Missing children are marked by null, which keeps the root in place while the subtrees are read.",
+      "testCriteria": "The visual must show the empty positions and count only real nodes.",
+      "patterns": [
+        "subtree-counts",
+        "level-order-input"
+      ]
+    }
+  ]
+}

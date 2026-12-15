@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1339",
+  "number": "1339",
+  "approaches": [
+    { "id": "main", "name": "Subtree sums and best single cut", "isMain": true }
+  ],
+  "tags": ["Minimum Tree", "Skewed Tree", "Root Excluded", "Missing Children"],
+  "cases": [
+    {
+      "id": "req-two-nodes",
+      "title": "Smallest tree with one edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Tree",
+      "derivationTrace": "Requirement: a tree needs at least two nodes for one edge to exist, so the only cut separates the two nodes",
+      "inputExample": "{\"tree\":[1,2]}",
+      "description": "Cutting the only edge leaves the child alone on one side and the root alone on the other, so the product is the child's value times the root's value.",
+      "testCriteria": "The result is 2.",
+      "patterns": ["tree-edge-cut", "boundary-size"]
+    },
+    {
+      "id": "strategy-skewed-chain",
+      "title": "A chain where each subtree is nested",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skewed Tree",
+      "derivationTrace": "Strategy: each subtree sum is taken from one bottom-up pass, so a long chain must still produce every nested sum correctly",
+      "inputExample": "{\"tree\":[1,null,2,null,3]}",
+      "description": "Each node has only one child, so the subtree sums form a nested chain whose cuts differ in size.",
+      "testCriteria": "The result matches the best cut over the nested subtree sums, with the root's own edge skipped.",
+      "patterns": ["subtree-sum", "tree-dfs"]
+    },
+    {
+      "id": "strategy-root-not-cut",
+      "title": "The root has no edge above it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Root Excluded",
+      "derivationTrace": "Strategy: only edges below the root are candidate cuts, so the root's whole-tree sum must not be used as a split product",
+      "inputExample": "{\"tree\":[5,3,7]}",
+      "description": "The root's total is the full tree, which would multiply by zero, so the best product must come from one of the child subtrees.",
+      "testCriteria": "The result is 56, from cutting the edge to the node with value seven.",
+      "patterns": ["subtree-sum", "root-exclusion"]
+    },
+    {
+      "id": "req-missing-child",
+      "title": "Node with only one child slot filled",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Children",
+      "derivationTrace": "Requirement: null entries in the level-order array mean missing children, which must not be counted as nodes",
+      "inputExample": "{\"tree\":[4,null,6]}",
+      "description": "The root has a left slot that is empty and a right child, so the tree has two nodes.",
+      "testCriteria": "The result is 24, the product of the two parts after cutting the edge to six: 6 times 4.",
+      "patterns": ["level-order-build", "null-children"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1953",
+  "number": "1953",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cap the largest, then sum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dominant project",
+    "Balanced",
+    "Boundary",
+    "Single project"
+  ],
+  "cases": [
+    {
+      "id": "req-dominant-project",
+      "title": "One project outweighs the rest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dominant project",
+      "derivationTrace": "Requirement: consecutive weeks cannot repeat a project, so the largest is capped at the other total plus one",
+      "inputExample": "[9,2,2]",
+      "description": "The largest project has far more milestones than the rest combined, so its excess must be dropped.",
+      "testCriteria": "Solver must cap the largest project rather than report the full sum.",
+      "patterns": [
+        "cap-largest",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-balanced",
+      "title": "Projects of equal size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balanced",
+      "derivationTrace": "Requirement: when no project dominates, every milestone can be scheduled",
+      "inputExample": "[3,3,3]",
+      "description": "No project is large enough to force idle weeks.",
+      "testCriteria": "Solver must return the full total.",
+      "patterns": [
+        "cap-largest",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-boundary-cap",
+      "title": "Largest equals rest plus one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: the cap is exactly rest plus one, so the largest project is at the limit but not over it",
+      "inputExample": "[5,4]",
+      "description": "The largest project matches the threshold, so nothing needs dropping.",
+      "testCriteria": "Solver must treat the boundary as valid and return the full total.",
+      "patterns": [
+        "cap-largest",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "req-single-project",
+      "title": "Only one project",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single project",
+      "derivationTrace": "Requirement: with one project, no two consecutive weeks can differ, so only one week is possible",
+      "inputExample": "[7]",
+      "description": "A single project allows exactly one week.",
+      "testCriteria": "Solver must return one.",
+      "patterns": [
+        "cap-largest",
+        "edge-value"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4046",
+  "number": "4046",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cheapest-first search with turn count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tiny",
+    "Zero",
+    "Turns"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "Start is the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tiny",
+      "derivationTrace": "Requirement: the grid can be one cell",
+      "inputExample": "{\"grid\":[[5]],\"k\":0}",
+      "description": "The start and corner are the same cell, so the path is trivial.",
+      "testCriteria": "Shows the trivial path without any turn.",
+      "patterns": [
+        "cheapest-first-turns"
+      ]
+    },
+    {
+      "id": "req-straight-row",
+      "title": "One row needs no turn",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Turns",
+      "derivationTrace": "Requirement: a single row can be crossed with zero turns",
+      "inputExample": "{\"grid\":[[1,2,3]],\"k\":0}",
+      "description": "A straight path needs no turn, so k equal to zero is enough.",
+      "testCriteria": "Path is found with zero turns used.",
+      "patterns": [
+        "cheapest-first-turns"
+      ]
+    },
+    {
+      "id": "req-turn-needed",
+      "title": "Corner needs one turn",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Turns",
+      "derivationTrace": "Requirement: the corner is not on the start row or column",
+      "inputExample": "{\"grid\":[[1,9],[1,1]],\"k\":0}",
+      "description": "Reaching the opposite corner needs a turn, so zero allowed turns cannot reach it.",
+      "testCriteria": "The search reports the target as unreachable with zero turns.",
+      "patterns": [
+        "cheapest-first-turns",
+        "turn-budget"
+      ]
+    },
+    {
+      "id": "req-zero-costs",
+      "title": "Zero-cost cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: cell values can be zero",
+      "inputExample": "{\"grid\":[[0,0],[0,0]],\"k\":1}",
+      "description": "All cells cost zero, so the cost is zero for any path that the turn budget allows.",
+      "testCriteria": "Cost stays zero and the turn budget is still respected.",
+      "patterns": [
+        "cheapest-first-turns"
+      ]
+    },
+    {
+      "id": "strat-cheap-detour",
+      "title": "Detour with an extra turn",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Turns",
+      "derivationTrace": "Strategy: the cheapest path may spend one extra turn to avoid expensive cells, so the state must include turns used",
+      "inputExample": "{\"grid\":[[1,9,1],[1,9,1],[1,1,1]],\"k\":1}",
+      "description": "A search that ignores turns would pick the wrong route; the state carries direction and turns used.",
+      "testCriteria": "The state keeps direction and turns used, so the detour is found.",
+      "patterns": [
+        "cheapest-first-turns",
+        "turn-budget",
+        "dijkstra-state"
+      ]
+    }
+  ]
+}

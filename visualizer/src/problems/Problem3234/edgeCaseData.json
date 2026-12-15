@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3234",
+  "number": "3234",
+  "approaches": [
+    { "id": "main", "name": "Expand from each start with a zero limit", "isMain": true }
+  ],
+  "tags": ["All Ones", "Zero Limit", "Single Character", "Early Break"],
+  "cases": [
+    {
+      "id": "strat-early-break",
+      "title": "Too many zeros stops the expansion",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early Break",
+      "derivationTrace": "Strategy: once zeros squared exceeds the length, no longer end can be dominant, so the inner loop can stop",
+      "inputExample": "{\"s\":\"0001110\"}",
+      "description": "A run of zeros pushes the zero count past the square root of the length, which should cut off the inner loop.",
+      "testCriteria": "The solver's answer must count only substrings that still satisfy the dominance rule after the break point.",
+      "patterns": ["expand-from-start", "early-termination"]
+    },
+    {
+      "id": "strat-all-ones",
+      "title": "Every substring of ones is dominant",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All Ones",
+      "derivationTrace": "Strategy: with no zeros, the square of the zero count is zero and every ones count passes",
+      "inputExample": "{\"s\":\"1111\"}",
+      "description": "Every substring contains only ones, so the dominance condition holds for all of them.",
+      "testCriteria": "The answer must equal the number of non-empty substrings of the string.",
+      "patterns": ["expand-from-start", "all-substrings"]
+    },
+    {
+      "id": "strat-single-zero",
+      "title": "A single zero needs two ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Limit",
+      "derivationTrace": "Strategy: one zero means the ones must reach one, so a lone zero is never dominant",
+      "inputExample": "{\"s\":\"0\"}",
+      "description": "A one-character string with a zero has zero ones, which is below the required one.",
+      "testCriteria": "The solver must return zero for a lone zero.",
+      "patterns": ["expand-from-start", "single-character"]
+    },
+    {
+      "id": "req-single-one",
+      "title": "A lone one is dominant",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Character",
+      "derivationTrace": "Requirement: the string may be one character long, and a single one has zero zeros",
+      "inputExample": "{\"s\":\"1\"}",
+      "description": "The shortest string with a one is dominant by the rule with zero zeros.",
+      "testCriteria": "The answer must be one.",
+      "patterns": ["expand-from-start", "bound-check"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1966",
+  "number": "1966",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix max and suffix min",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Sorted",
+    "Local dip",
+    "Reverse sorted"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One element is trivially searchable",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a one-element array has one candidate and it is always found",
+      "inputExample": "[5]",
+      "description": "The only element is the answer.",
+      "testCriteria": "Solver must return one.",
+      "patterns": [
+        "prefix-max-suffix-min",
+        "edge-value"
+      ]
+    },
+    {
+      "id": "req-sorted",
+      "title": "Already sorted distinct values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted",
+      "derivationTrace": "Requirement: in a sorted array every position is searchable",
+      "inputExample": "[1,2,3,4]",
+      "description": "Every element sits between smaller and larger values.",
+      "testCriteria": "Solver must count every element.",
+      "patterns": [
+        "prefix-max-suffix-min",
+        "sorted-input"
+      ]
+    },
+    {
+      "id": "strat-local-dip",
+      "title": "Single dip breaks some positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Local dip",
+      "derivationTrace": "Strategy: a position is searchable only when all earlier values are below it and all later values above it",
+      "inputExample": "[2,1,3,5,4]",
+      "description": "A local dip on the left excludes some positions while others remain valid.",
+      "testCriteria": "Solver must use prefix maxima and suffix minima to decide each position.",
+      "patterns": [
+        "prefix-max-suffix-min",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "req-reverse-sorted",
+      "title": "Reverse sorted values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reverse sorted",
+      "derivationTrace": "Requirement: in a reversed array only the ends can satisfy the prefix and suffix test",
+      "inputExample": "[4,3,2,1]",
+      "description": "Interior positions fail the ordering test.",
+      "testCriteria": "Solver must count the ends only.",
+      "patterns": [
+        "prefix-max-suffix-min",
+        "edge-value"
+      ]
+    }
+  ]
+}

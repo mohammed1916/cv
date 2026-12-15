@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2377",
+  "number": "2377",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by several columns",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Tie Break",
+    "Single Row",
+    "Name Order",
+    "Medal Order"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Single country",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Row",
+      "derivationTrace": "A table with one row needs no ordering, but the output must still keep every column.",
+      "inputExample": "{\"Olympic\":[{\"country\":\"Arlen\",\"gold_medals\":1,\"silver_medals\":0,\"bronze_medals\":0}]}",
+      "description": "The result should contain the single row unchanged.",
+      "testCriteria": "One row",
+      "patterns": [
+        "sql-order-by",
+        "sort-keys"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Gold ties broken by silver",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Medal Order",
+      "derivationTrace": "Two countries have the same gold count, so the silver count decides which comes first.",
+      "inputExample": "{\"Olympic\":[{\"country\":\"Brevia\",\"gold_medals\":2,\"silver_medals\":1,\"bronze_medals\":0},{\"country\":\"Corvo\",\"gold_medals\":2,\"silver_medals\":3,\"bronze_medals\":0}]}",
+      "description": "The sort order must consult silver after gold and before bronze.",
+      "testCriteria": "Second key",
+      "patterns": [
+        "sql-order-by",
+        "sort-keys"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Full medal tie broken by name",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Break",
+      "derivationTrace": "Gold, silver and bronze are all equal, so only the country name remains to order the rows.",
+      "inputExample": "{\"Olympic\":[{\"country\":\"Yarrow\",\"gold_medals\":1,\"silver_medals\":1,\"bronze_medals\":1},{\"country\":\"Delmar\",\"gold_medals\":1,\"silver_medals\":1,\"bronze_medals\":1}]}",
+      "description": "The name must sort alphabetically within the tied medal counts.",
+      "testCriteria": "Name fallback",
+      "patterns": [
+        "sql-order-by",
+        "name-tiebreak"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Bronze decides after two ties",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Name Order",
+      "derivationTrace": "Two countries match on gold and silver, so the bronze column is the final numeric key before the name.",
+      "inputExample": "{\"Olympic\":[{\"country\":\"Fenwick\",\"gold_medals\":3,\"silver_medals\":2,\"bronze_medals\":4},{\"country\":\"Galo\",\"gold_medals\":3,\"silver_medals\":2,\"bronze_medals\":1}]}",
+      "description": "The trace should show bronze separating the rows before any name comparison.",
+      "testCriteria": "Third key",
+      "patterns": [
+        "sql-order-by",
+        "sort-keys"
+      ]
+    }
+  ]
+}

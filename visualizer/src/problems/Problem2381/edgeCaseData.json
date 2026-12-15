@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2381",
+  "number": "2381",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Difference array",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overlap",
+    "Wrap Around",
+    "Backward Shift",
+    "Cancel Out"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Shift at a single position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "A range of one letter gets exactly one net move, which checks both endpoints of the difference array.",
+      "inputExample": "{\"s\":\"abc\",\"shifts\":[[1,1,1]]}",
+      "description": "Only the middle letter should change, and the trace should show the start and end marks landing on the same index.",
+      "testCriteria": "Single cell range",
+      "patterns": [
+        "difference-array",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Forward and backward cancel",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cancel Out",
+      "derivationTrace": "Two overlapping shifts with opposite directions leave a net shift of zero on the shared letters.",
+      "inputExample": "{\"s\":\"xyzw\",\"shifts\":[[0,2,1],[1,3,0]]}",
+      "description": "The trace should show the running net dropping back to zero where they overlap.",
+      "testCriteria": "Opposite net",
+      "patterns": [
+        "difference-array",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Wrap past z",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap Around",
+      "derivationTrace": "A backward shift from the letter a should wrap to z, and the modular arithmetic must not go negative.",
+      "inputExample": "{\"s\":\"aaaz\",\"shifts\":[[0,2,0]]}",
+      "description": "The solver should wrap the letters at the start of the alphabet correctly.",
+      "testCriteria": "Backward wrap",
+      "patterns": [
+        "difference-array",
+        "modular-wrap"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Overlapping forward shifts accumulate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backward Shift",
+      "derivationTrace": "Several shifts touching the same letter add together, so the net can exceed one step.",
+      "inputExample": "{\"s\":\"mnop\",\"shifts\":[[0,3,1],[1,2,1],[2,2,0]]}",
+      "description": "The trace should show the running net rising and falling through the overlaps.",
+      "testCriteria": "Stacked moves",
+      "patterns": [
+        "difference-array",
+        "multiple-ranges"
+      ]
+    }
+  ]
+}

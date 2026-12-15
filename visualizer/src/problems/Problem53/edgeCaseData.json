@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem53",
+  "number": "53",
+  "approaches": [
+    { "id": "main", "name": "Kadane running sum", "isMain": true }
+  ],
+  "tags": ["All Negative", "Single Value", "Restart", "Extend Segment"],
+  "cases": [
+    {
+      "id": "req-all-negative",
+      "title": "Every value is negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Negative",
+      "derivationTrace": "Requirement: the subarray must be non-empty, so an all-negative input cannot return zero",
+      "inputExample": "[-3, -1, -4]",
+      "description": "Restarting at zero on every negative value would wrongly report zero. The answer must be the largest single element.",
+      "testCriteria": "The answer is -1, the largest single value, and not 0.",
+      "patterns": ["kadane-running-sum", "non-empty-subarray"]
+    },
+    {
+      "id": "req-single-value",
+      "title": "One value is the whole answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: n can be 1, so the running sum must start from the only element",
+      "inputExample": "[7]",
+      "description": "With one element there is no choice to make, so the answer is that element.",
+      "testCriteria": "The answer is 7.",
+      "patterns": ["kadane-running-sum"]
+    },
+    {
+      "id": "strat-restart-after-negative-prefix",
+      "title": "A negative prefix is dropped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Restart",
+      "derivationTrace": "A running sum that falls below zero can only lower later sums, so the scan restarts from the next index",
+      "inputExample": "[4, -10, 3, 2]",
+      "description": "After the 4 and the -10, the running sum is negative, so the best segment starts again at 3.",
+      "testCriteria": "The answer is 5, from the segment 3 and 2, and the trace shows a restart at the value 3.",
+      "patterns": ["kadane-running-sum", "restart-on-negative-prefix"]
+    },
+    {
+      "id": "strat-extend-segment",
+      "title": "A dip that a later gain recovers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Extend Segment",
+      "derivationTrace": "A small negative value should be absorbed when the running sum stays positive",
+      "inputExample": "[2, -1, 2, 3]",
+      "description": "The running sum dips to 1 but stays positive, so the segment continues through the dip instead of restarting.",
+      "testCriteria": "The answer is 6, covering the whole array, and the trace shows no restart.",
+      "patterns": ["kadane-running-sum"]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3596",
+  "number": "3596",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shortest path with alternating move parity",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Single line",
+    "Parity",
+    "Dead end"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "A one by one grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the start cell is also the destination, so the answer is only its entry cost",
+      "inputExample": "{\"rows\":1,\"cols\":1}",
+      "description": "No moves are needed, so the cheapest cost is the entry cost of the one cell.",
+      "testCriteria": "The trace must settle the start cell as the corner and return its cost without any relaxation.",
+      "patterns": [
+        "start-is-goal"
+      ]
+    },
+    {
+      "id": "req-two-cells-line",
+      "title": "Two cells in a row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single line",
+      "derivationTrace": "Requirement: a single move from the first cell reaches the destination",
+      "inputExample": "{\"rows\":1,\"cols\":2}",
+      "description": "The first move is to the right, which is allowed from an even parity state.",
+      "testCriteria": "The visualization must show one relaxation toward the right cell and then settle it as the corner.",
+      "patterns": [
+        "single-move-goal"
+      ]
+    },
+    {
+      "id": "strat-parity-dead-end",
+      "title": "Alternation traps the search",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dead end",
+      "derivationTrace": "Strategy: after a forward move the next move must go back, so the search can loop instead of advancing",
+      "inputExample": "{\"rows\":2,\"cols\":2}",
+      "description": "From a forward state the only allowed next moves return toward the start, so the corner may never be reached.",
+      "testCriteria": "The trace must show the unsettled states running out and the answer must come from that exhaustion, not from a guess.",
+      "patterns": [
+        "alternation-dead-end"
+      ]
+    },
+    {
+      "id": "strat-larger-grid-parity",
+      "title": "A larger grid under the same rule",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: parity is tracked per cell, so the same cell can be reached in two different states",
+      "inputExample": "{\"rows\":3,\"cols\":3}",
+      "description": "Each cell holds two states, one for an even and one for an odd move count, and the search must keep both.",
+      "testCriteria": "The visualization must show two parity entries for a cell when both are reached, and must not merge them.",
+      "patterns": [
+        "parity-state",
+        "two-states-per-cell"
+      ]
+    }
+  ]
+}

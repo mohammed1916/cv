@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3426",
+  "number": "3426",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair distance times combinations",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum cells",
+    "Single row",
+    "Full grid",
+    "k equals two",
+    "Large k"
+  ],
+  "cases": [
+    {
+      "id": "req-two-cells",
+      "title": "Two cells only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum cells",
+      "derivationTrace": "Requirement: m times n must be at least two and k must be at least two",
+      "inputExample": "{\"m\":1,\"n\":2,\"k\":2}",
+      "description": "With exactly two cells there is one arrangement and one pair.",
+      "testCriteria": "The answer must be the single pair distance.",
+      "patterns": [
+        "pair-sum-formula",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-k-two",
+      "title": "k equals two",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "k equals two",
+      "derivationTrace": "Strategy: with two pieces there are no other pieces to place, so the multiplier is one",
+      "inputExample": "{\"m\":2,\"n\":2,\"k\":2}",
+      "description": "The combination term for the remaining pieces is C of cells minus two, choose zero.",
+      "testCriteria": "The multiplier must be one.",
+      "patterns": [
+        "pair-sum-formula",
+        "combinatorics"
+      ]
+    },
+    {
+      "id": "strat-row",
+      "title": "Single row of cells",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single row",
+      "derivationTrace": "Strategy: with one row only the column part of the distance sum contributes",
+      "inputExample": "{\"m\":1,\"n\":5,\"k\":3}",
+      "description": "The row part of the pair-distance total is zero, so only column gaps matter.",
+      "testCriteria": "The row part must contribute nothing.",
+      "patterns": [
+        "pair-sum-formula",
+        "separable-sum"
+      ]
+    },
+    {
+      "id": "req-full",
+      "title": "Full grid of nine cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full grid",
+      "derivationTrace": "Requirement: k equal to m times n means every cell is used",
+      "inputExample": "{\"m\":3,\"n\":3,\"k\":9}",
+      "description": "Only one arrangement exists, so the binomial term is one.",
+      "testCriteria": "The answer must equal the pairwise distance total over the full grid.",
+      "patterns": [
+        "pair-sum-formula",
+        "combinatorics"
+      ]
+    }
+  ]
+}

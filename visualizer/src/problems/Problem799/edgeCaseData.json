@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem799",
+  "number": "799",
+  "approaches": [
+    { "id": "main", "name": "Row-by-row simulation", "isMain": true }
+  ],
+  "tags": ["Capacity", "Overflow", "Edges"],
+  "cases": [
+    {
+      "id": "req-top-glass-clamped",
+      "title": "The top glass holds at most one unit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Capacity",
+      "derivationTrace": "Requirement: a glass holds one unit, so the query answer can never exceed one",
+      "inputExample": "{\"poured\":5,\"query_row\":0,\"query_glass\":0}",
+      "description": "Five units enter the top glass, but it can only hold one, so the answer must be clamped.",
+      "testCriteria": "The solver must return a full glass, not the amount poured.",
+      "patterns": ["capacity-clamp"]
+    },
+    {
+      "id": "req-nothing-poured",
+      "title": "No champagne means an empty glass",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overflow",
+      "derivationTrace": "Requirement: zero units poured produce zero overflow at every row",
+      "inputExample": "{\"poured\":0,\"query_row\":3,\"query_glass\":1}",
+      "description": "Nothing spills anywhere, so the queried glass stays empty.",
+      "testCriteria": "The solver must return zero.",
+      "patterns": ["no-overflow"]
+    },
+    {
+      "id": "req-edge-glass",
+      "title": "The side glass receives only half of the overflow",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edges",
+      "derivationTrace": "Requirement: a glass on the left edge has only one parent, so it takes half of that parent's excess",
+      "inputExample": "{\"poured\":2,\"query_row\":2,\"query_glass\":0}",
+      "description": "The left edge glass is fed by a single full glass above it, so it receives half of the spill.",
+      "testCriteria": "The solver must return the half-share from the single parent, clamped by the capacity rule if needed.",
+      "patterns": ["edge-glass-halving", "even-split"]
+    },
+    {
+      "id": "req-deep-saturation",
+      "title": "A deep glass far from the spill fills completely",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Capacity",
+      "derivationTrace": "Requirement: large pours keep overflowing through many rows, so deep glasses can fill to the clamp",
+      "inputExample": "{\"poured\":100000,\"query_row\":99,\"query_glass\":99}",
+      "description": "A very large pour keeps spilling down the edge, so the deepest edge glass should be full.",
+      "testCriteria": "The solver must return a full glass for this deep edge position, within the 0 to 1 range.",
+      "patterns": ["deep-saturation", "capacity-clamp"]
+    },
+    {
+      "id": "strategy-exact-full-no-spill",
+      "title": "A row with one exact unit does not overflow",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overflow",
+      "derivationTrace": "Strategy: overflow is computed only above one unit, so an amount of exactly one spills nothing",
+      "inputExample": "{\"poured\":2,\"query_row\":1,\"query_glass\":1}",
+      "description": "The top glass has two units, so one spills and splits evenly, giving a fractional fill in the row below.",
+      "testCriteria": "The solver must send half of the single unit of overflow to the queried glass.",
+      "patterns": ["even-split", "overflow-threshold"]
+    }
+  ]
+}

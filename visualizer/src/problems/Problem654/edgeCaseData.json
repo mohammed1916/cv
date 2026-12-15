@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem654",
+  "number": "654",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Recursive range maximum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Recursion",
+    "Tree",
+    "Divide and Conquer",
+    "Range"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range",
+      "derivationTrace": "Requirement: a range of one value is a leaf",
+      "inputExample": "[7]",
+      "description": "The only value becomes the root with no children.",
+      "testCriteria": "The tree is a single node.",
+      "patterns": [
+        "base-case"
+      ]
+    },
+    {
+      "id": "req-sorted-chain",
+      "title": "Ascending input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range",
+      "derivationTrace": "Requirement: each step can leave all remaining values on one side",
+      "inputExample": "[1, 2, 3, 4]",
+      "description": "Every range splits as a chain, so the depth equals the length.",
+      "testCriteria": "The root is the largest value, and each subtree is built from the remaining range.",
+      "patterns": [
+        "range-recursion",
+        "worst-case-depth"
+      ]
+    },
+    {
+      "id": "strat-max-splits",
+      "title": "Largest value splits the range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range",
+      "derivationTrace": "Strategy: the maximum becomes the root, and the left and right parts recurse",
+      "inputExample": "[2, 7, 4, 9, 1]",
+      "description": "The maximum at each level decides both the root and where the ranges split.",
+      "testCriteria": "The solver must place values left of the maximum in the left subtree and the rest in the right.",
+      "patterns": [
+        "range-recursion",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

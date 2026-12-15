@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem821",
+  "number": "821",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two sweeps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Edge Positions",
+    "Single Occurrence",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-target-at-edges",
+      "title": "Edge positions use one side only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge Positions",
+      "derivationTrace": "Requirement: an occurrence at an end has no neighbour on one side",
+      "inputExample": "{\"s\":\"abcabc\",\"c\":\"a\"}",
+      "description": "The first position is the target, and the distances from the left end are not available.",
+      "testCriteria": "The output must start with 0 and the first distance must be measured from the right occurrence.",
+      "patterns": [
+        "two-sweeps",
+        "edge-distance"
+      ]
+    },
+    {
+      "id": "req-single-occurrence",
+      "title": "One occurrence gives a V shape",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Occurrence",
+      "derivationTrace": "Requirement: with one target the distances grow away from it on both sides",
+      "inputExample": "{\"s\":\"xyz\",\"c\":\"y\"}",
+      "description": "The only target sits in the middle.",
+      "testCriteria": "The output must be [1,0,1].",
+      "patterns": [
+        "two-sweeps",
+        "single-target"
+      ]
+    },
+    {
+      "id": "str-two-sweeps",
+      "title": "Two sweeps keep the smaller distance",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: sweep left and right, then keep the smaller distance at each index",
+      "inputExample": "{\"s\":\"zzzqzzzqzz\",\"c\":\"q\"}",
+      "description": "Several targets appear, so each index must choose its nearest one.",
+      "testCriteria": "The output must match a direct nearest-target check at every index.",
+      "patterns": [
+        "two-sweeps",
+        "nearest-target"
+      ]
+    },
+    {
+      "id": "req-all-target",
+      "title": "A string of only the target is all zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: when every position equals c the distance is zero everywhere",
+      "inputExample": "{\"s\":\"aaaa\",\"c\":\"a\"}",
+      "description": "Every index is a target.",
+      "testCriteria": "The output must be [0,0,0,0].",
+      "patterns": [
+        "two-sweeps",
+        "all-target"
+      ]
+    }
+  ]
+}

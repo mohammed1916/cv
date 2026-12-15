@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1086",
+  "number": "1086",
+  "approaches": [
+    { "id": "main", "name": "Min-heap of five best scores per student", "isMain": true }
+  ],
+  "tags": ["Replacement", "Equal to smallest", "Floor average"],
+  "cases": [
+    {
+      "id": "req-replace-smallest",
+      "title": "A higher score replaces the smallest kept score",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Replacement",
+      "derivationTrace": "Requirement: only the five highest scores count, so a sixth higher score pushes out the lowest of the five",
+      "inputExample": "[[1,50],[1,60],[1,70],[1,80],[1,90],[1,95]]",
+      "description": "Student 1 has six scores. The 50 is the one that should leave the kept set.",
+      "testCriteria": "The average is computed from 60, 70, 80, 90 and 95, which is 79 after flooring.",
+      "patterns": ["heap-top-k", "replace-min"]
+    },
+    {
+      "id": "strat-equal-smallest",
+      "title": "A score equal to the smallest kept score is skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal to smallest",
+      "derivationTrace": "Strategy: a score must be strictly larger than the heap minimum to replace it, so an equal score is not swapped in",
+      "inputExample": "[[2,40],[2,41],[2,42],[2,43],[2,44],[2,40]]",
+      "description": "The sixth score equals the smallest kept score, so the heap is unchanged.",
+      "testCriteria": "The kept five are 40 through 44 (one 40 from the first record), and the sixth 40 leaves the sum unchanged.",
+      "patterns": ["heap-top-k", "replace-min"]
+    },
+    {
+      "id": "req-floor-average",
+      "title": "The average uses integer division",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Floor average",
+      "derivationTrace": "Requirement: the answer for each student is the integer part of the average of their five kept scores",
+      "inputExample": "[[3,10],[3,20],[3,20],[3,20],[3,21]]",
+      "description": "Five scores sum to ninety-one, so the average is 18.2, which must be reported as 18.",
+      "testCriteria": "The reported average for student 3 is an integer, with the fraction removed.",
+      "patterns": ["heap-top-k", "integer-average"]
+    }
+  ]
+}

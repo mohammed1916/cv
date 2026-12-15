@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2086",
+  "number": "2086",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Right-first greedy scan",
+      "isMain": true
+    },
+    {
+      "id": "bitmask",
+      "name": "Exhaustive bitmask check",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Adjacent Free Cell",
+    "Chain",
+    "Blocked Both Sides",
+    "Edge Hamster"
+  ],
+  "cases": [
+    {
+      "id": "req-lone-hamster",
+      "title": "A lone hamster with no empty neighbour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Blocked Both Sides",
+      "derivationTrace": "Requirement: a hamster can be surrounded by walls or the edge",
+      "inputExample": "{\"hamsters\":\"H\"}",
+      "description": "With no empty adjacent cell the answer is impossible.",
+      "testCriteria": "The answer must be -1.",
+      "patterns": [
+        "greedy-choice",
+        "impossible-check"
+      ]
+    },
+    {
+      "id": "str-right-first-chain",
+      "title": "Sharing one bucket along a chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: the right neighbour is preferred because it can serve the next hamster",
+      "inputExample": "{\"hamsters\":\"H.H.H\"}",
+      "description": "A right-first scan must reuse placements that feed two hamsters.",
+      "testCriteria": "The count must equal the minimum for the chain, not one bucket per hamster.",
+      "patterns": [
+        "greedy-choice",
+        "shared-bucket"
+      ]
+    },
+    {
+      "id": "str-left-fallback",
+      "title": "The right side is blocked, so the left is used",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blocked Both Sides",
+      "derivationTrace": "Strategy: the left empty cell is used only when the right cell is not empty",
+      "inputExample": "{\"hamsters\":\".HH.\"}",
+      "description": "The first hamster needs the left cell because the right cell is a hamster.",
+      "testCriteria": "The answer must follow the fallback rule and still satisfy both hamsters.",
+      "patterns": [
+        "greedy-choice",
+        "fallback-choice"
+      ]
+    },
+    {
+      "id": "str-edge-hamster",
+      "title": "A hamster at the edge only has one side",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edge Hamster",
+      "derivationTrace": "Strategy: the boundary removes one neighbour from consideration",
+      "inputExample": "{\"hamsters\":\"H..HH\"}",
+      "description": "Edge cells have only one neighbour, which changes the choice.",
+      "testCriteria": "The answer must match the greedy count for this layout, and the bitmask reference must agree.",
+      "patterns": [
+        "greedy-choice",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "alt-bitmask-small",
+      "title": "Exhaustive check on a short row",
+      "origin": "strategy",
+      "approach": "bitmask",
+      "tag": "Chain",
+      "derivationTrace": "Alternative: enumerate every placement subset of empty cells and keep the smallest feasible",
+      "inputExample": "{\"hamsters\":\"H.HH.\"}",
+      "description": "The bitmask approach is a reference for small rows; the test checks that it agrees with the main greedy answer on a case with a shared bucket and a forced placement.",
+      "testCriteria": "Both approaches must return the same minimum, or both must return -1.",
+      "patterns": [
+        "exhaustive-check",
+        "reference-agreement"
+      ]
+    }
+  ]
+}

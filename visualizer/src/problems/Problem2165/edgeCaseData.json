@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2165",
+  "number": "2165",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort digits and move the first non-zero digit forward",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Negatives",
+    "Single digit"
+  ],
+  "cases": [
+    {
+      "id": "req-zeros",
+      "title": "Many zeros",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zeros must not lead, so the first non-zero digit moves to the front",
+      "inputExample": "1000234",
+      "description": "Several zeros sort to the front. The first non-zero digit must be brought before them.",
+      "testCriteria": "The output must not start with zero, and the first non-zero digit must lead.",
+      "patterns": [
+        "sort-digits",
+        "leading-zero"
+      ]
+    },
+    {
+      "id": "req-neg",
+      "title": "Negative input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: for a negative number the magnitude's digits are arranged so the value is as small as possible, which means the largest digits first",
+      "inputExample": "-520",
+      "description": "Negative values reverse the rearrangement. The digit order must be the largest possible magnitude.",
+      "testCriteria": "The negative result must use the largest magnitude arrangement of the digits.",
+      "patterns": [
+        "sort-digits",
+        "sign-handling"
+      ]
+    },
+    {
+      "id": "main-single",
+      "title": "Single digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single digit",
+      "derivationTrace": "Strategy: a one-digit number has no leading zero issue, so the sorted digit is returned as is",
+      "inputExample": "7",
+      "description": "The smallest input. The leading-zero rule does not apply.",
+      "testCriteria": "A one-digit input must be returned unchanged.",
+      "patterns": [
+        "sort-digits",
+        "leading-zero"
+      ]
+    }
+  ]
+}

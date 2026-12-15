@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1373",
+  "number": "1373",
+  "approaches": [
+    { "id": "post-order-bounds", "name": "Post-order with bounds", "isMain": true }
+  ],
+  "tags": ["All Negative", "Invalid Root", "Strict Order", "Whole Tree"],
+  "cases": [
+    {
+      "id": "req-all-negative",
+      "title": "Every value is negative",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Negative",
+      "derivationTrace": "Requirement: an empty subtree counts as a BST with sum zero, so the best answer is never below zero",
+      "inputExample": "{\"tree\":[-3,-7,-1]}",
+      "description": "No non-empty subtree has a positive sum. The empty-tree baseline must win over every negative candidate.",
+      "testCriteria": "The answer must be the empty-subtree baseline, not a negative sum.",
+      "patterns": ["post-order-dp", "empty-subtree-baseline"]
+    },
+    {
+      "id": "req-single-node",
+      "title": "A single node is its own BST",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole Tree",
+      "derivationTrace": "Requirement: a node with empty children satisfies both bound checks, so its own value is a candidate",
+      "inputExample": "{\"tree\":[4]}",
+      "description": "A one-node tree tests that the node's low and high bounds are set from the node itself.",
+      "testCriteria": "The answer equals the node's value.",
+      "patterns": ["post-order-dp", "bounds-check"]
+    },
+    {
+      "id": "str-invalid-root",
+      "title": "The root fails but a child subtree is valid",
+      "origin": "strategy",
+      "approach": "post-order-bounds",
+      "tag": "Invalid Root",
+      "derivationTrace": "Strategy: when a node fails the bounds check, its children are still evaluated and their best sums stay in play",
+      "inputExample": "{\"tree\":[10,5,-2,1,6]}",
+      "description": "The root breaks the order, but the left subtree is still a valid BST. Reporting every subtree as invalid would lose it.",
+      "testCriteria": "The answer comes from a valid subtree below the root, not from zero or the whole tree.",
+      "patterns": ["post-order-dp", "bounds-check"]
+    },
+    {
+      "id": "str-strict",
+      "title": "A child equal to its parent is not a BST",
+      "origin": "strategy",
+      "approach": "post-order-bounds",
+      "tag": "Strict Order",
+      "derivationTrace": "Strategy: the check is strict on both sides, so a duplicate value at the boundary must make the subtree invalid",
+      "inputExample": "{\"tree\":[3,3,4]}",
+      "description": "The left child equals its parent, which breaks the strict inequality. Accepting it would add a sum that the definition forbids.",
+      "testCriteria": "The subtree with the duplicate is rejected, and the answer does not include its sum.",
+      "patterns": ["post-order-dp", "strict-bounds"]
+    }
+  ]
+}

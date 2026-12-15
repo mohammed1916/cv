@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3331",
+  "number": "3331",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Nearest same-letter ancestor then subtree sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single node",
+    "Same letter chain",
+    "No match",
+    "Skipped ancestor"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "Single node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the root has no parent, so it keeps its own size",
+      "inputExample": "{\"parent\":[-1],\"s\":\"a\"}",
+      "description": "With only one node there is nothing to move, and the subtree size is one.",
+      "testCriteria": "The solver must return a one-element answer without looking for an ancestor.",
+      "patterns": [
+        "tree-reparent"
+      ]
+    },
+    {
+      "id": "str-same-chain",
+      "title": "Chain of identical letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same letter chain",
+      "derivationTrace": "Strategy: each node finds its nearest same-letter ancestor at the immediate parent, so the chain collapses level by level",
+      "inputExample": "{\"parent\":[-1,0,1,2],\"s\":\"aaaa\"}",
+      "description": "Every node is moved under its direct parent, so the subtree sizes build up from the bottom of the chain.",
+      "testCriteria": "The trace must show each node reattached to its predecessor and sizes summed from the leaf upward.",
+      "patterns": [
+        "tree-reparent",
+        "bottom-up-sum"
+      ]
+    },
+    {
+      "id": "str-no-match",
+      "title": "Star with no repeated letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No match",
+      "derivationTrace": "Strategy: when no ancestor shares a letter, the original parent stays and nothing moves",
+      "inputExample": "{\"parent\":[-1,0,0,0],\"s\":\"abcd\"}",
+      "description": "Leaves with distinct letters from the root keep the root as parent, so the tree is unchanged.",
+      "testCriteria": "The answer must match the original subtree sizes; the trace should show no reattachment.",
+      "patterns": [
+        "tree-reparent"
+      ]
+    },
+    {
+      "id": "str-skipped-ancestor",
+      "title": "Match several levels up",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skipped ancestor",
+      "derivationTrace": "Strategy: a node skips intermediate ancestors with other letters and attaches to the nearest match above",
+      "inputExample": "{\"parent\":[-1,0,1,1,0],\"s\":\"abcaa\"}",
+      "description": "Node 3 has letter a and its nearest same-letter ancestor is the root, skipping nodes with letters b and c.",
+      "testCriteria": "The trace must show node 3 attached to node 0 and the other nodes unaffected.",
+      "patterns": [
+        "tree-reparent",
+        "nearest-ancestor-stack"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem84",
+  "number": "84",
+  "approaches": [
+    { "id": "main", "name": "Monotonic stack sweep", "isMain": true }
+  ],
+  "tags": ["Single bar", "Zero height", "Flush at end", "Pop taller"],
+  "cases": [
+    {
+      "id": "req-single-bar",
+      "title": "One bar",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bar",
+      "derivationTrace": "Requirement: the histogram can have one bar",
+      "inputExample": "[5]",
+      "description": "The only rectangle is the bar itself, and it is found by the final flush.",
+      "testCriteria": "Returns the bar height as the area.",
+      "patterns": ["monotonic-stack", "final-flush"]
+    },
+    {
+      "id": "req-zero-height",
+      "title": "Zero-height bars",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero height",
+      "derivationTrace": "Requirement: a bar can have height zero, which splits the histogram",
+      "inputExample": "[0,0,7]",
+      "description": "A zero bar cannot extend any rectangle, so the stack must not carry it forward.",
+      "testCriteria": "The area uses only the nonzero bar.",
+      "patterns": ["monotonic-stack", "zero-boundary"]
+    },
+    {
+      "id": "req-increasing-flush",
+      "title": "Steadily rising bars",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Flush at end",
+      "derivationTrace": "Requirement: no bar may be shorter than the one after it",
+      "inputExample": "[1,2,3,4]",
+      "description": "Nothing is popped during the sweep, so every rectangle is measured in the final flush at the right end.",
+      "testCriteria": "The best area is found after the sweep, from the flushed stack.",
+      "patterns": ["monotonic-stack", "final-flush"]
+    },
+    {
+      "id": "strat-pop-taller",
+      "title": "Taller bar is popped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pop taller",
+      "derivationTrace": "Strategy: a bar taller than the current one cannot extend past the current bar",
+      "inputExample": "[6,2,5,4,5,1,6]",
+      "description": "Several taller bars are popped in turn, and each rectangle's width ends just before the bar that pops it.",
+      "testCriteria": "Each popped bar's width ends at the bar that caused the pop.",
+      "patterns": ["monotonic-stack", "pop-width-measure"]
+    }
+  ]
+}

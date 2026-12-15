@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem448",
+  "number": "448",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Mark by sign",
+      "isMain": true
+    },
+    {
+      "id": "set",
+      "name": "Set membership",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single",
+    "Full set",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single value present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the array may have length one",
+      "inputExample": "[1]",
+      "description": "The only value is present, so nothing is missing.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "sign-marking"
+      ]
+    },
+    {
+      "id": "req-full-set",
+      "title": "Every value present",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full set",
+      "derivationTrace": "Requirement: when all values one to n appear, no number is missing",
+      "inputExample": "[1,2,3]",
+      "description": "Each position is marked, so no positive slot remains.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "sign-marking"
+      ]
+    },
+    {
+      "id": "req-repeats",
+      "title": "Repeats leave gaps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: repeated values leave other numbers missing",
+      "inputExample": "[5,5,1,1,3]",
+      "description": "Only one, three and five appear, so two and four are missing.",
+      "testCriteria": "The result lists two and four.",
+      "patterns": [
+        "sign-marking",
+        "repeat-marks"
+      ]
+    },
+    {
+      "id": "str-repeat-mark",
+      "title": "A second mark must not restore a slot",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: marking the same slot again must not make it look unmarked",
+      "inputExample": "[5,5,1,1,3]",
+      "description": "A repeat negates a slot that is already negative, so the logic must not flip it back to positive.",
+      "testCriteria": "The missing values are still two and four.",
+      "patterns": [
+        "sign-marking",
+        "repeat-marks"
+      ]
+    },
+    {
+      "id": "alt-set-repeats",
+      "title": "Set membership with heavy repetition",
+      "origin": "strategy",
+      "approach": "set",
+      "tag": "Repeats",
+      "derivationTrace": "Alternative strategy: collect the seen values in a set and check each number from one to n",
+      "inputExample": "[6,1,6,2,6,6]",
+      "description": "The set method should agree with marking even when one value repeats many times.",
+      "testCriteria": "The result lists three, four and five.",
+      "patterns": [
+        "set-membership"
+      ]
+    }
+  ]
+}

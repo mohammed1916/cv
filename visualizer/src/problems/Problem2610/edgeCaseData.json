@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2610",
+  "number": "2610",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy rows by occurrence index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeats",
+    "Counts",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-all-same",
+      "title": "One value repeated",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: a row may not repeat a value, so identical values must spread across rows",
+      "inputExample": "[4,4,4,4]",
+      "description": "Every copy of the same value must land in a different row.",
+      "testCriteria": "The visual must show one row per copy and no row holding two copies.",
+      "patterns": [
+        "row-spread",
+        "duplicate-count"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the smallest legal input has one element and one row",
+      "inputExample": "[8]",
+      "description": "A single value forms a single row.",
+      "testCriteria": "The result must be one row containing that value.",
+      "patterns": [
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-skewed-counts",
+      "title": "Uneven multiplicities",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Counts",
+      "derivationTrace": "Strategy: the k-th copy of a value goes to row k, so the row count equals the largest multiplicity",
+      "inputExample": "[1,2,2,3,3,3]",
+      "description": "The most frequent value sets how many rows are needed, and rarer values fill the early rows.",
+      "testCriteria": "The solver must show each occurrence index mapped to a row and rows that stay free of repeats.",
+      "patterns": [
+        "occurrence-index",
+        "hash-count"
+      ]
+    }
+  ]
+}

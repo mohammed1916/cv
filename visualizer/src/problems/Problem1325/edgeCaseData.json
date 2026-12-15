@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1325",
+  "number": "1325",
+  "approaches": [
+    { "id": "main", "name": "Post-order removal of target leaves", "isMain": true }
+  ],
+  "tags": ["Single node", "Cascade", "No match"],
+  "cases": [
+    {
+      "id": "req-single-root",
+      "title": "A root that is itself the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a lone root is a leaf, so if its value is the target it is removed and the tree is empty",
+      "inputExample": "{\"root\":[1],\"target\":1}",
+      "description": "The root is both the first and last node, so removal must produce an empty tree.",
+      "testCriteria": "The answer is an empty tree.",
+      "patterns": ["post-order-prune", "empty-result"]
+    },
+    {
+      "id": "req-cascade",
+      "title": "Removing a leaf exposes its parent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cascade",
+      "derivationTrace": "Requirement: after a child is deleted, the parent may become a leaf with the target value and must be checked again",
+      "inputExample": "{\"root\":[1,2,null,2],\"target\":2}",
+      "description": "The lower 2 is removed first, then the 2 above it becomes a leaf and is removed too, so the cascade must reach two levels.",
+      "testCriteria": "The answer is the tree with only the root value 1.",
+      "patterns": ["post-order-prune", "cascade-removal"]
+    },
+    {
+      "id": "req-no-match",
+      "title": "The target is absent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: when no leaf matches, the tree must come back unchanged",
+      "inputExample": "{\"root\":[1,2,3],\"target\":4}",
+      "description": "A full three-node tree with a target that never appears must be returned as it was.",
+      "testCriteria": "The answer is the same tree, 1, 2, 3 in level order.",
+      "patterns": ["post-order-prune", "no-change"]
+    },
+    {
+      "id": "strat-root-after-children",
+      "title": "The root is checked after its children",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cascade",
+      "derivationTrace": "Strategy: children are pruned first, so the root is judged only when it has no children left",
+      "inputExample": "{\"root\":[2,2,2],\"target\":2}",
+      "description": "Both children are target leaves and the root has the same value, so the root must be removed once its children are gone.",
+      "testCriteria": "The answer is an empty tree.",
+      "patterns": ["post-order-prune", "children-before-parent"]
+    }
+  ]
+}

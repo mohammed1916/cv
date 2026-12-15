@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3812",
+  "number": "3812",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Leaf-up greedy that toggles a parent edge whenever a child still differs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No change",
+    "Root parity",
+    "Path",
+    "Star"
+  ],
+  "cases": [
+    {
+      "id": "req-identical",
+      "title": "Start already equals target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No change",
+      "derivationTrace": "Requirement: zero toggles is valid",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1]],\"start\":\"01\",\"target\":\"01\"}",
+      "description": "No node differs, so the chosen edge list is empty.",
+      "testCriteria": "The result is an empty list with no edge marked.",
+      "patterns": [
+        "empty-answer"
+      ]
+    },
+    {
+      "id": "req-parity-impossible",
+      "title": "A single mismatch at the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Root parity",
+      "derivationTrace": "Requirement: each toggle flips two endpoints, so odd total mismatch is impossible",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1]],\"start\":\"00\",\"target\":\"10\"}",
+      "description": "Only one node differs, and every toggle changes two nodes, so the parity can never be fixed.",
+      "testCriteria": "The answer must be the impossible sentinel, and the trace must say the root still differs.",
+      "patterns": [
+        "parity-check"
+      ]
+    },
+    {
+      "id": "strategy-path-leaf",
+      "title": "Mismatch at the far end of a path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Path",
+      "derivationTrace": "Strategy: the deepest mismatch is fixed by its parent edge first",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[2,3]],\"start\":\"0000\",\"target\":\"0011\"}",
+      "description": "Two adjacent nodes at the far end differ, so the toggle chain must propagate upward.",
+      "testCriteria": "The trace must process the deepest node first and carry the flip to its parent.",
+      "patterns": [
+        "leaf-up",
+        "path-propagation"
+      ]
+    },
+    {
+      "id": "strategy-star-hub",
+      "title": "Hub node absorbs every leaf toggle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "Strategy: each mismatched leaf flips the hub, so the hub must be rechecked at the end",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[0,2],[0,3]],\"start\":\"0110\",\"target\":\"0000\"}",
+      "description": "Two leaves differ and both toggles pass through the hub, which must end up matching.",
+      "testCriteria": "The solver must toggle each mismatched leaf edge and then verify the root is clean.",
+      "patterns": [
+        "hub-recheck"
+      ]
+    }
+  ]
+}

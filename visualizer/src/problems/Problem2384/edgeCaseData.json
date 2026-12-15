@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2384",
+  "number": "2384",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count digits and mirror",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Only Zeros",
+    "Leading Zero",
+    "Single Digit",
+    "Odd Middle"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "A single digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "One digit can only be used as the middle, so the palindrome is that digit when it is not zero.",
+      "inputExample": "{\"num\":\"7\"}",
+      "description": "The result should be the digit itself, which tests the odd-length path with no pairs.",
+      "testCriteria": "Minimal input",
+      "patterns": [
+        "digit-count",
+        "odd-middle"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Only zeros",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Only Zeros",
+      "derivationTrace": "Any palindrome built from zeros alone would have a leading zero, so the answer must collapse to a single zero.",
+      "inputExample": "{\"num\":\"0000\"}",
+      "description": "The solver must not return a string of zeros with leading zeros.",
+      "testCriteria": "Zero collapse",
+      "patterns": [
+        "digit-count",
+        "leading-zero"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Zeros cannot lead",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leading Zero",
+      "derivationTrace": "Zeros are plentiful, but the outside pairs must not start with zero, so they can only sit in the middle of the mirror.",
+      "inputExample": "{\"num\":\"1200\"}",
+      "description": "The trace should show zeros placed in the interior of the palindrome and not at the outer edge.",
+      "testCriteria": "Interior zeros",
+      "patterns": [
+        "digit-count",
+        "leading-zero"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Odd count with a large middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Middle",
+      "derivationTrace": "The largest digit that has an odd count is placed in the centre, which changes the answer more than the pairs do.",
+      "inputExample": "{\"num\":\"99999\"}",
+      "description": "The solver should place the odd leftover in the middle and mirror the remaining pairs.",
+      "testCriteria": "Odd centre",
+      "patterns": [
+        "digit-count",
+        "odd-middle"
+      ]
+    }
+  ]
+}

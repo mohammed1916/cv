@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem55",
+  "number": "55",
+  "approaches": [
+    { "id": "main", "name": "Greedy farthest reach", "isMain": true }
+  ],
+  "tags": ["Single Element", "Zero Trap", "Farthest Reach"],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "The start is already the last index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: the array can have length 1, so the last index is the start",
+      "inputExample": "[0]",
+      "description": "No jump is needed, even though the only jump length is zero.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["greedy-farthest-reach"]
+    },
+    {
+      "id": "req-zero-stuck",
+      "title": "A zero at the start blocks everything",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Trap",
+      "derivationTrace": "Requirement: a jump length of zero means no move from that index",
+      "inputExample": "[0, 2]",
+      "description": "The first index allows no movement, so the scan can never reach the second index.",
+      "testCriteria": "The answer is false, and the farthest reach stays at index 0.",
+      "patterns": ["greedy-farthest-reach", "zero-trap"]
+    },
+    {
+      "id": "strat-zero-trap-mid",
+      "title": "A reachable zero that closes the route",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Trap",
+      "derivationTrace": "Greedy reach only fails when the farthest index is stuck on a zero with no further reach",
+      "inputExample": "[1, 0, 1, 0]",
+      "description": "Index 1 is reachable but jumps nowhere, and index 2 is never reached because the farthest reach stays at 1.",
+      "testCriteria": "The answer is false, and the trace shows the farthest reach stalling at index 1.",
+      "patterns": ["greedy-farthest-reach", "zero-trap"]
+    },
+    {
+      "id": "strat-farthest-reach",
+      "title": "A long jump from an early index covers the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Farthest Reach",
+      "derivationTrace": "Tracking the farthest reach lets a single early index cover later indices without checking each jump",
+      "inputExample": "[1, 4, 0, 2, 0, 3]",
+      "description": "Index 1 can jump far enough to cover index 5, so every index in between is also reachable.",
+      "testCriteria": "The answer is true, and the farthest reach grows past the last index.",
+      "patterns": ["greedy-farthest-reach"]
+    },
+    {
+      "id": "strat-farthest-stalls",
+      "title": "The reach stops before the last index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Farthest Reach",
+      "derivationTrace": "If the scan reaches an index beyond the farthest reach, the last index cannot be reached",
+      "inputExample": "[2, 0, 1, 0, 0]",
+      "description": "The farthest reach reaches index 3, but index 4 lies beyond it, so the end is unreachable.",
+      "testCriteria": "The answer is false, and the trace reports the farthest reach before the scan passes it.",
+      "patterns": ["greedy-farthest-reach"]
+    }
+  ]
+}

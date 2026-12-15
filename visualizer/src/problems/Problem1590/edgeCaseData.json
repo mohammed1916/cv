@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1590",
+  "number": "1590",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix remainder with shortest removable window",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Whole array",
+    "No removal possible",
+    "Prefix remainder",
+    "Repeated remainders"
+  ],
+  "cases": [
+    {
+      "id": "req-divisible-total",
+      "title": "Total already divisible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole array",
+      "derivationTrace": "Requirement: the removal may be empty when the total is already divisible",
+      "inputExample": "{\"nums\":[4,8,2],\"p\":7}",
+      "description": "The total is already a multiple of p, so no subarray should need to be removed.",
+      "testCriteria": "The answer must be the zero-length case, not a longer window.",
+      "patterns": [
+        "prefix-sum",
+        "remainder-match"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "Only a whole-array removal would work",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No removal possible",
+      "derivationTrace": "Requirement: the removed subarray must be proper, so it cannot be the entire array",
+      "inputExample": "{\"nums\":[3,5],\"p\":7}",
+      "description": "Removing the whole array is not allowed, and no shorter window fixes the remainder.",
+      "testCriteria": "The solver must report that no valid removal exists.",
+      "patterns": [
+        "prefix-sum",
+        "remainder-match"
+      ]
+    },
+    {
+      "id": "strat-prefix-hit",
+      "title": "A short window matches the needed remainder",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix remainder",
+      "derivationTrace": "Strategy: store the latest index of each prefix remainder and look up the one that leaves the right residue",
+      "inputExample": "{\"nums\":[1,2,3,4,5],\"p\":4}",
+      "description": "The needed remainder is found by a single lookup into the stored prefix positions.",
+      "testCriteria": "The chosen window must be the shortest one with the required remainder.",
+      "patterns": [
+        "prefix-sum",
+        "remainder-lookup"
+      ]
+    },
+    {
+      "id": "strat-wrap-repeat",
+      "title": "Repeated prefix remainders",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated remainders",
+      "derivationTrace": "Strategy: several prefixes share a remainder, so the latest occurrence must win for the shortest window",
+      "inputExample": "{\"nums\":[6,3,5,2],\"p\":9}",
+      "description": "Equal prefix remainders produce several candidate windows, and only the nearest pair should be kept.",
+      "testCriteria": "The window length must come from the latest stored position for each remainder.",
+      "patterns": [
+        "prefix-sum",
+        "remainder-lookup"
+      ]
+    }
+  ]
+}

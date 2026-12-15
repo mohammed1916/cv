@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem772",
+  "number": "772",
+  "approaches": [
+    { "id": "main", "name": "Recursive-descent evaluation", "isMain": true }
+  ],
+  "tags": ["Parentheses", "Truncation", "Precedence", "Associativity"],
+  "cases": [
+    {
+      "id": "req-nested",
+      "title": "Nested parentheses around a single number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parentheses",
+      "derivationTrace": "Requirement: parentheses may nest to any depth within the length limit",
+      "inputExample": "\"((2))\"",
+      "description": "Two levels of brackets wrap one digit, so the parser must recurse twice before reading the number.",
+      "testCriteria": "The solver must return 2 and must not treat the inner brackets as an error.",
+      "patterns": ["recursive-descent", "parentheses"]
+    },
+    {
+      "id": "req-truncate",
+      "title": "Division truncates toward zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Truncation",
+      "derivationTrace": "Requirement: integer division discards the fraction, so 7/2 is 3 before the multiplication",
+      "inputExample": "\"(7/2)*2\"",
+      "description": "The division is done first and loses its remainder, so the result is 6, not 7.",
+      "testCriteria": "The solver must return 6 by truncating the quotient inside the bracket.",
+      "patterns": ["recursive-descent", "integer-division"]
+    },
+    {
+      "id": "strat-prec",
+      "title": "Multiplication and division bind before addition",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Precedence",
+      "derivationTrace": "Strategy: the term level handles * and /, and the expression level handles + and -",
+      "inputExample": "\"14-3/2*2+1\"",
+      "description": "The 3/2 and times 2 happen inside the term before the outer subtraction and addition.",
+      "testCriteria": "The solver must evaluate 3/2*2 as one term, then apply 14 minus that term plus 1.",
+      "patterns": ["recursive-descent", "precedence-levels"]
+    },
+    {
+      "id": "strat-assoc",
+      "title": "Subtraction chains group from the left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Associativity",
+      "derivationTrace": "Strategy: the expression loop folds each operator into the running value from left to right",
+      "inputExample": "\"20-4-3-(1+1)\"",
+      "description": "Each subtraction must apply to the running total, so the grouping matters for the final value.",
+      "testCriteria": "The solver must subtract left to right and must not regroup the chain as 20 minus the rest.",
+      "patterns": ["recursive-descent", "left-fold"]
+    }
+  ]
+}

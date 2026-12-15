@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem942",
+  "number": "942",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy low and high markers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Only increases",
+    "Only decreases",
+    "One relation"
+  ],
+  "cases": [
+    {
+      "id": "str-markers",
+      "title": "The smallest or largest unused value is always safe",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One relation",
+      "derivationTrace": "Each instruction picks the low or high marker, which keeps the next step valid.",
+      "inputExample": "\"DI\"",
+      "description": "Shows the low and high markers closing in on the number line.",
+      "testCriteria": "The output is a permutation that matches each instruction.",
+      "patterns": [
+        "two-pointers",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-increase",
+      "title": "Only increases consume the low marker",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Only increases",
+      "derivationTrace": "Every step takes the smallest unused value.",
+      "inputExample": "\"III\"",
+      "description": "Checks the values rise in order.",
+      "testCriteria": "Output is strictly increasing.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-decrease",
+      "title": "Only decreases consume the high marker",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Only decreases",
+      "derivationTrace": "Every step takes the largest unused value.",
+      "inputExample": "\"DDD\"",
+      "description": "Checks the values fall in order.",
+      "testCriteria": "Output is strictly decreasing.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    }
+  ]
+}

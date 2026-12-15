@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3755",
+  "number": "3755",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix XOR and balance hash",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prefix",
+    "Parity",
+    "Repeats",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-first-prefix-match",
+      "title": "A subarray that starts at index zero matches the empty prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prefix",
+      "derivationTrace": "Requirement: a subarray may begin at the first element, so the empty prefix key must be stored",
+      "inputExample": "{\"nums\":[2,3,1,6]}",
+      "description": "When the running XOR and balance return to zero from the start, the match is against the empty prefix at position zero.",
+      "testCriteria": "The map should be seeded with the zero key before any element is read.",
+      "patterns": [
+        "prefix-xor",
+        "hash-first-occurrence"
+      ]
+    },
+    {
+      "id": "req-all-even-no-repeat",
+      "title": "Only even values never repeat a balance key",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: the balance grows by one per even value, so it can never return to an earlier value",
+      "inputExample": "{\"nums\":[2,4,6,8]}",
+      "description": "Every element is even, so the balance is strictly increasing and no key can repeat. The solver should leave the best length unchanged.",
+      "testCriteria": "No match frame should appear, and the best length should stay at its starting value.",
+      "patterns": [
+        "balance-counter",
+        "hash-first-occurrence"
+      ]
+    },
+    {
+      "id": "strat-keep-first-position",
+      "title": "A repeated key keeps its earliest position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: the first index for each key is recorded, so later matches measure the longest gap",
+      "inputExample": "{\"nums\":[1,2,1,2,1,2]}",
+      "description": "The key (xor, balance) repeats after the prefix pattern cycles. Later matches must measure from the first recorded position, not the most recent one.",
+      "testCriteria": "Each match frame should compare against the stored first index, and the best value should use the largest gap found.",
+      "patterns": [
+        "hash-first-occurrence",
+        "prefix-xor"
+      ]
+    },
+    {
+      "id": "req-odd-only",
+      "title": "Odd values make the balance fall",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: odd values subtract one from the balance",
+      "inputExample": "{\"nums\":[1,3,5]}",
+      "description": "The balance keeps decreasing, so the keys are distinct, and the parity rule is isolated from the XOR rule.",
+      "testCriteria": "Each key should be recorded once, with no repeated match.",
+      "patterns": [
+        "balance-counter",
+        "parity-argument"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "One element gives two prefix keys",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the array can have a single element",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "The prefix pair runs over only one step, so a match is impossible unless the key repeats immediately.",
+      "testCriteria": "The result should reflect only the empty prefix and the one prefix after the element.",
+      "patterns": [
+        "edge-length",
+        "prefix-xor"
+      ]
+    }
+  ]
+}

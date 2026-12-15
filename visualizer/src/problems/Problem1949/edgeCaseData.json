@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1949",
+  "number": "1949",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Self join on shared neighbours",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Shared neighbours",
+    "Threshold",
+    "Symmetry",
+    "Sparse pairs"
+  ],
+  "cases": [
+    {
+      "id": "req-threshold-exact",
+      "title": "Exactly three shared friends qualifies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: a pair needs at least three mutual friends, so a pair with exactly three is the boundary",
+      "inputExample": "{\"friendship\":[[1,2],[1,3],[1,4],[1,5],[2,3],[2,4],[2,5]]}",
+      "description": "Pair 1 and 2 are friends and share three neighbours, which sits right on the threshold.",
+      "testCriteria": "Solver must include the pair at the boundary value and not only pairs above it.",
+      "patterns": [
+        "threshold-count",
+        "mutual-neighbours"
+      ]
+    },
+    {
+      "id": "req-two-shared",
+      "title": "Two shared friends is one short",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: pairs with fewer than three mutual friends are excluded",
+      "inputExample": "{\"friendship\":[[1,2],[1,3],[1,4],[2,3],[2,4]]}",
+      "description": "The pair 1 and 2 shares only two neighbours, one below the limit.",
+      "testCriteria": "Solver must leave this pair out.",
+      "patterns": [
+        "threshold-count",
+        "mutual-neighbours"
+      ]
+    },
+    {
+      "id": "strat-both-directions",
+      "title": "Each friendship is listed once in the input",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Symmetry",
+      "derivationTrace": "Strategy: the self join must match a pair in both directions, since input rows store only the smaller id first",
+      "inputExample": "{\"friendship\":[[1,6],[1,2],[2,6],[2,3],[3,6],[3,4],[4,6]]}",
+      "description": "Every edge appears once with the smaller id first, so the join has to see each friendship in both orders.",
+      "testCriteria": "Solver must treat each friendship as symmetric and count shared neighbours for both endpoints.",
+      "patterns": [
+        "self-join",
+        "symmetry-both-ways"
+      ]
+    },
+    {
+      "id": "req-disjoint-edge",
+      "title": "Edge with no shared friend",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: an edge whose endpoints have no common friend never qualifies",
+      "inputExample": "{\"friendship\":[[1,2],[3,4]]}",
+      "description": "Two separate friendships with no mutual friends.",
+      "testCriteria": "Solver must return no pairs.",
+      "patterns": [
+        "threshold-count",
+        "empty-result"
+      ]
+    }
+  ]
+}

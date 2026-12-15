@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1211",
+  "number": "1211",
+  "approaches": [
+    { "id": "main", "name": "Group rows by query name, then average the ratios", "isMain": true }
+  ],
+  "tags": ["Nulls", "Threshold", "Rounding", "Grouping"],
+  "cases": [
+    {
+      "id": "req-null-name",
+      "title": "Rows without a query name are left out",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nulls",
+      "derivationTrace": "Requirement: query_name can be null, and those rows do not belong to any group",
+      "inputExample": "{\"queries\":[{\"query_name\":null,\"result\":\"lost\",\"position\":1,\"rating\":1},{\"query_name\":\"alpha\",\"result\":\"won\",\"position\":2,\"rating\":5}]}",
+      "description": "The null row must not appear in the output. Only the named group remains.",
+      "testCriteria": "The output must contain one row for alpha and no row for a null name.",
+      "patterns": ["null-filter", "group-aggregate"]
+    },
+    {
+      "id": "req-threshold-three",
+      "title": "A rating of exactly three is not poor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: poor means a rating below 3, so 3 sits on the boundary and must be excluded",
+      "inputExample": "{\"queries\":[{\"query_name\":\"beta\",\"result\":\"a\",\"position\":1,\"rating\":3},{\"query_name\":\"beta\",\"result\":\"b\",\"position\":2,\"rating\":2}]}",
+      "description": "One row sits on the boundary and one is clearly poor. The poor percentage must count only the second row.",
+      "testCriteria": "The poor percentage for beta must be the share of rows below 3, with the rating of 3 not counted.",
+      "patterns": ["threshold-share", "group-aggregate"]
+    },
+    {
+      "id": "strat-fractional-average",
+      "title": "Average the ratio, not the raw rating",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: quality divides each rating by its position before averaging, so the division must happen per row",
+      "inputExample": "{\"queries\":[{\"query_name\":\"gamma\",\"result\":\"x\",\"position\":3,\"rating\":4},{\"query_name\":\"gamma\",\"result\":\"y\",\"position\":2,\"rating\":5}]}",
+      "description": "The two ratios are 4/3 and 5/2. Averaging first and dividing later would give a different number.",
+      "testCriteria": "The quality value must be the mean of the two per-row ratios, rounded to two decimals.",
+      "patterns": ["group-aggregate", "rounding-two-places"]
+    }
+  ]
+}

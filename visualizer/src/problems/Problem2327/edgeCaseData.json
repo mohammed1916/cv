@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2327",
+  "number": "2327",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sliding window of earlier learners",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Days",
+    "Window",
+    "Forgetting"
+  ],
+  "cases": [
+    {
+      "id": "req-delay-one",
+      "title": "Share on the next day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Days",
+      "derivationTrace": "Requirement: with delay one, a new learner shares the secret the next day",
+      "inputExample": "{\"n\":3,\"delay\":1,\"forget\":2}",
+      "description": "The window of sharers is tight.",
+      "testCriteria": "Returns the count of people who still know it after the final day.",
+      "patterns": [
+        "day-window-count"
+      ]
+    },
+    {
+      "id": "req-forget-immediately",
+      "title": "Forget as soon as allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Forgetting",
+      "derivationTrace": "Requirement: a person forgets on the forget day, so the window closes early",
+      "inputExample": "{\"n\":5,\"delay\":1,\"forget\":2}",
+      "description": "Only the first day of learners is still aware on the last day.",
+      "testCriteria": "Returns a small count after five days.",
+      "patterns": [
+        "day-window-count",
+        "forget-boundary"
+      ]
+    },
+    {
+      "id": "strat-window",
+      "title": "Sliding sum of sharers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window",
+      "derivationTrace": "Strategy: keep new sharers per day as a running sum over the delay window",
+      "inputExample": "{\"n\":8,\"delay\":2,\"forget\":5}",
+      "description": "The sum over earlier days must add and subtract at the boundary of the delay and forget windows.",
+      "testCriteria": "Returns the number of people still aware after eight days, modulo 1000000007.",
+      "patterns": [
+        "day-window-count",
+        "sliding-window"
+      ]
+    }
+  ]
+}

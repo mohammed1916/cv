@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1910",
+  "number": "1910",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Stack-based removal of the pattern",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overlapping Matches",
+    "Nested Collapse",
+    "No Match"
+  ],
+  "cases": [
+    {
+      "id": "strat-stack-collapse",
+      "title": "A removal reveals a new match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested Collapse",
+      "derivationTrace": "Strategy: after each removal, the stack exposes a new match that must be removed too",
+      "inputExample": "{\"text\":\"abcdbcd\",\"part\":\"bcd\"}",
+      "description": "The visual shows a removal that joins two neighbours into a fresh occurrence. The stack keeps the joined text under review.",
+      "testCriteria": "The result must reflect the repeated removal of newly formed occurrences.",
+      "patterns": [
+        "stack-removal",
+        "repeated-collapse"
+      ]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "Overlapping occurrences",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlapping Matches",
+      "derivationTrace": "Strategy: a pattern that overlaps itself is detected only when its characters are pushed in order",
+      "inputExample": "{\"text\":\"aaaa\",\"part\":\"aa\"}",
+      "description": "The visual compares each new character with the pattern's tail. Overlapping windows should be handled in order.",
+      "testCriteria": "The result must be the string with all removable occurrences removed, with no leftover characters.",
+      "patterns": [
+        "stack-removal"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "The pattern never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Match",
+      "derivationTrace": "Requirement: the text is returned unchanged when the pattern is absent",
+      "inputExample": "{\"text\":\"xyz\",\"part\":\"ab\"}",
+      "description": "Nothing is removed, so the visual should show the original text.",
+      "testCriteria": "The result must equal the input.",
+      "patterns": [
+        "empty-result"
+      ]
+    },
+    {
+      "id": "req-whole-string",
+      "title": "The whole text is one match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested Collapse",
+      "derivationTrace": "Requirement: the result may be empty when the text is exactly the pattern",
+      "inputExample": "{\"text\":\"qq\",\"part\":\"qq\"}",
+      "description": "The entire text is a match, so the visual should end with nothing left.",
+      "testCriteria": "The result must be the empty string.",
+      "patterns": [
+        "boundary-size"
+      ]
+    }
+  ]
+}

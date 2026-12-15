@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3655",
+  "number": "3655",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk each query by stride",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Stride",
+    "Large Value",
+    "Range Update"
+  ],
+  "cases": [
+    {
+      "id": "req-stride-one",
+      "title": "Stride of one covers the range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stride",
+      "derivationTrace": "Requirement: k can be one, touching every index",
+      "inputExample": "{\"nums\":[4,5,6],\"queries\":[[0,2,1,2]]}",
+      "description": "A unit stride walks the whole range, so every value in it is multiplied.",
+      "testCriteria": "The solver must update all indices in the range.",
+      "patterns": [
+        "range-update",
+        "stride-walk"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Large starting value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Value",
+      "derivationTrace": "Requirement: values and multipliers can be large",
+      "inputExample": "{\"nums\":[1000000000],\"queries\":[[0,0,1,100000]]}",
+      "description": "Large values stress the modular arithmetic at the boundary of the constraints.",
+      "testCriteria": "The solver must reduce the product correctly under the modulus.",
+      "patterns": [
+        "modular-multiply",
+        "range-update"
+      ]
+    },
+    {
+      "id": "str-gap",
+      "title": "Stride skips inside the range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stride",
+      "derivationTrace": "Strategy: a stride of two visits only the first, third and fifth index",
+      "inputExample": "{\"nums\":[1,1,1,1,1],\"queries\":[[0,4,2,3]]}",
+      "description": "Indices between the stride points must stay unchanged.",
+      "testCriteria": "The solver must show which indices are touched.",
+      "patterns": [
+        "range-update",
+        "stride-walk"
+      ]
+    },
+    {
+      "id": "str-overlap",
+      "title": "Overlapping updates compound",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range Update",
+      "derivationTrace": "Strategy: a later query multiplies a value that an earlier query already changed",
+      "inputExample": "{\"nums\":[2,3,5],\"queries\":[[0,2,1,4],[1,2,2,7]]}",
+      "description": "Order of queries changes the result on shared indices.",
+      "testCriteria": "The solver must apply queries in order.",
+      "patterns": [
+        "range-update",
+        "modular-multiply"
+      ]
+    }
+  ]
+}

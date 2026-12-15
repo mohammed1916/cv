@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem770",
+  "number": "770",
+  "approaches": [
+    { "id": "main", "name": "Sparse polynomial map with recursive-descent parse", "isMain": true }
+  ],
+  "tags": ["Cancellation", "Substitution", "Monomial Keys", "Nested Signs"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Terms that cancel leave an empty result",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Cancellation",
+      "derivationTrace": "Requirement: the output lists only nonzero coefficients, so a full cancellation must produce no terms",
+      "inputExample": "{\"expression\":\"(a + b) - (b + a)\",\"evalvars\":[],\"evalints\":[]}",
+      "description": "Two expansions match term for term, so every coefficient drops to zero and the output is empty.",
+      "testCriteria": "The solver must return an empty polynomial rather than terms with zero coefficients.",
+      "patterns": ["polynomial-map", "zero-cancellation"]
+    },
+    {
+      "id": "strat-subst",
+      "title": "Substitution turns a letter into a constant",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Substitution",
+      "derivationTrace": "Strategy: evaluated variables are folded in during expansion, so the remaining terms only hold free letters",
+      "inputExample": "{\"expression\":\"x*y + x\",\"evalvars\":[\"x\"],\"evalints\":[3]}",
+      "description": "Replacing x by 3 keeps y as the only free letter and merges the constant part into the y term.",
+      "testCriteria": "The solver must substitute x before combining terms, so no x appears in the output.",
+      "patterns": ["polynomial-map", "substitution"]
+    },
+    {
+      "id": "strat-keys",
+      "title": "Reordered letters in one product share a key",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Monomial Keys",
+      "derivationTrace": "Strategy: a monomial key sorts its letters, so b*a*a and a*a*b are the same term",
+      "inputExample": "{\"expression\":\"b*a*a + a*a*b + a*b\",\"evalvars\":[],\"evalints\":[]}",
+      "description": "The first two terms are the same monomial written in different orders, so they add to two a*a*b, and a*b stays separate.",
+      "testCriteria": "The solver must merge the reordered products and keep a*b as its own term.",
+      "patterns": ["polynomial-map", "canonical-key"]
+    },
+    {
+      "id": "strat-nested",
+      "title": "A minus sign outside parentheses flips inner terms",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Nested Signs",
+      "derivationTrace": "Strategy: subtraction of a parenthesised polynomial negates every term inside it",
+      "inputExample": "{\"expression\":\"m - (m - n) * 2\",\"evalvars\":[\"n\"],\"evalints\":[5]}",
+      "description": "After substituting n as 5, the inner difference is m minus 5, and subtracting twice that changes the sign of each inner term.",
+      "testCriteria": "The solver must apply the negation to every term of the nested sum, including constants.",
+      "patterns": ["recursive-descent", "polynomial-map"]
+    }
+  ]
+}

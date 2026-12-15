@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3479",
+  "number": "3479",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Max segment tree descent for leftmost capacity",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leftmost choice",
+    "No basket",
+    "Equal capacity",
+    "Single"
+  ],
+  "cases": [
+    {
+      "id": "req-equal-cap",
+      "title": "Equal fruits and baskets",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal capacity",
+      "derivationTrace": "Requirement: equal capacities must all be used in order",
+      "inputExample": "{\"fruits\":[2,2,2],\"baskets\":[2,2,2]}",
+      "description": "Each fruit takes the next basket, so the tree must clear each leaf in turn.",
+      "testCriteria": "The unplaced count must match the number of fruits left without a basket.",
+      "patterns": [
+        "segment-tree",
+        "leftmost-descent"
+      ]
+    },
+    {
+      "id": "str-leftmost",
+      "title": "Leftmost sufficient basket, not the tightest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leftmost choice",
+      "derivationTrace": "Strategy: the descent picks the leftmost basket at least as large, even if a later one fits better",
+      "inputExample": "{\"fruits\":[3,1],\"baskets\":[1,4,3]}",
+      "description": "The first fruit could fit the 3 basket, but the leftmost sufficient basket is the 4.",
+      "testCriteria": "The second fruit must then use the leftmost remaining basket of size at least one.",
+      "patterns": [
+        "segment-tree",
+        "leftmost-descent"
+      ]
+    },
+    {
+      "id": "req-none",
+      "title": "No basket holds the fruit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No basket",
+      "derivationTrace": "Requirement: when the tree maximum is below the fruit, the fruit is counted",
+      "inputExample": "{\"fruits\":[9,9],\"baskets\":[1,2]}",
+      "description": "The largest capacity is below every fruit quantity.",
+      "testCriteria": "The unplaced count must include every fruit no basket can hold.",
+      "patterns": [
+        "segment-tree",
+        "count-failures"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single fruit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the smallest case uses one fruit and one basket",
+      "inputExample": "{\"fruits\":[7],\"baskets\":[7]}",
+      "description": "The one leaf is an exact match.",
+      "testCriteria": "The result must be zero unplaced.",
+      "patterns": [
+        "base-case"
+      ]
+    }
+  ]
+}

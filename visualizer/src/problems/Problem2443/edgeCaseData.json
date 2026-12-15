@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2443",
+  "number": "2443",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Check each candidate up to num",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Palindrome Sum",
+    "No Solution"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero is its own reverse",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: zero plus its reversal is zero, so the first candidate satisfies the equation",
+      "inputExample": "{\"num\":0}",
+      "description": "The first candidate already satisfies the equation.",
+      "testCriteria": "The answer must be true and the trace must end on the first candidate.",
+      "patterns": [
+        "candidate-search",
+        "digit-reversal"
+      ]
+    },
+    {
+      "id": "main-symmetric",
+      "title": "A symmetric pair of digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Palindrome Sum",
+      "derivationTrace": "Strategy: a candidate and its reversal can add to the number, so the scan stops at the first success",
+      "inputExample": "{\"num\":22}",
+      "description": "Eleven plus its reversal gives twenty-two, so the scan stops at eleven instead of running on.",
+      "testCriteria": "The trace must show a successful candidate and must stop the scan there.",
+      "patterns": [
+        "candidate-search",
+        "digit-reversal"
+      ]
+    },
+    {
+      "id": "main-no-solution",
+      "title": "Odd number with no candidate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Solution",
+      "derivationTrace": "Strategy: a number that no candidate and reversal sum can reach keeps the search running to its limit",
+      "inputExample": "{\"num\":1}",
+      "description": "Checking all candidates from zero gives sums that skip the target, so the answer is false.",
+      "testCriteria": "The answer must be false and the trace must show every candidate tried.",
+      "patterns": [
+        "candidate-search",
+        "digit-reversal"
+      ]
+    }
+  ]
+}

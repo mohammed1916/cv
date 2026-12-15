@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem361",
+  "number": "361",
+  "approaches": [
+    { "id": "main", "name": "Segment counts reused per cell", "isMain": true }
+  ],
+  "tags": ["Wall blocks", "No enemies", "Shared segment", "Empty cell only"],
+  "cases": [
+    {
+      "id": "req-wall-blocks",
+      "title": "A wall stops the blast in its direction",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wall blocks",
+      "derivationTrace": "Requirement: the bomb's reach in each direction stops at the first wall",
+      "inputExample": "[[\"E\",\"W\",\"E\"],[\"0\",\"0\",\"0\"],[\"E\",\"W\",\"E\"]]",
+      "description": "An empty cell in the middle row sees the enemies above and below it in its column. The walls in the top and bottom middle cells stop the column count at the first wall in each direction.",
+      "testCriteria": "The best bomb position counts only the enemies that its own row and column segments reach before a wall.",
+      "patterns": ["segment-counts", "wall-blocks-segment"]
+    },
+    {
+      "id": "req-no-enemies",
+      "title": "A grid without enemies gives zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No enemies",
+      "derivationTrace": "Requirement: the answer is the most enemies destroyed, which can be zero",
+      "inputExample": "[[\"0\",\"W\"],[\"0\",\"0\"]]",
+      "description": "The grid has empty cells and a wall but no enemy, so every bomb placement destroys nothing.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["segment-counts"]
+    },
+    {
+      "id": "req-empty-cell-only",
+      "title": "The bomb must sit on an empty cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty cell only",
+      "derivationTrace": "Requirement: the bomb is placed only on an empty cell, never on an enemy or a wall",
+      "inputExample": "[[\"E\",\"E\",\"E\"],[\"E\",\"E\",\"E\"]]",
+      "description": "Every cell holds an enemy, so no bomb spot exists. The solver must not count an enemy cell as a placement.",
+      "testCriteria": "The solver reports zero, not a count taken from an enemy cell.",
+      "patterns": ["segment-counts"]
+    },
+    {
+      "id": "strat-shared-segment",
+      "title": "A row segment is counted once for all cells in it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared segment",
+      "derivationTrace": "Strategy: the enemies of a row segment are the same for every empty cell in that segment, so the count is computed once and reused",
+      "inputExample": "[[\"0\",\"E\",\"0\",\"0\"],[\"E\",\"0\",\"0\",\"E\"],[\"0\",\"E\",\"0\",\"0\"]]",
+      "description": "Several empty cells share the same row segment and column segment. Each one must read the stored count rather than recounting the enemies.",
+      "testCriteria": "The answer matches the best empty cell, using the stored segment counts for its row and column.",
+      "patterns": ["segment-counts", "reuse-segment-count"]
+    }
+  ]
+}

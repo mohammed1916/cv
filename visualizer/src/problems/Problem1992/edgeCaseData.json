@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1992",
+  "number": "1992",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan for top-left corners and extend",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Grid",
+    "Rectangles",
+    "Corners",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "req-no-farmland",
+      "title": "All cells are forest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: with no farmland cell there are no groups to report",
+      "inputExample": "[[0,0],[0,0]]",
+      "description": "A grid without any farmland cell should yield no groups.",
+      "testCriteria": "The result is empty and no corner is marked.",
+      "patterns": [
+        "grid-scan"
+      ]
+    },
+    {
+      "id": "req-single-cell",
+      "title": "One cell of farmland",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Corners",
+      "derivationTrace": "Requirement: a group can be one cell, so its top-left and bottom-right corner are the same",
+      "inputExample": "[[1]]",
+      "description": "The smallest possible group sits in a 1 by 1 grid.",
+      "testCriteria": "The group reports the same top, left, bottom and right coordinate.",
+      "patterns": [
+        "grid-scan",
+        "corner-detection"
+      ]
+    },
+    {
+      "id": "main-separate-groups",
+      "title": "Diagonal groups that touch only at corners",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rectangles",
+      "derivationTrace": "Strategy: a new group starts only at a top-left corner, so diagonal neighbours are separate groups",
+      "inputExample": "[[1,0,1],[0,0,1],[0,0,0]]",
+      "description": "Two groups meet only at a corner position, which must not merge them.",
+      "testCriteria": "Each rectangle must be reported once with its own bounds.",
+      "patterns": [
+        "corner-detection",
+        "rectangle-extend"
+      ]
+    },
+    {
+      "id": "req-full-grid",
+      "title": "Whole grid is one rectangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rectangles",
+      "derivationTrace": "Requirement: a fully filled rectangle is one group that touches every edge",
+      "inputExample": "[[1,1,1],[1,1,1]]",
+      "description": "The group reaches the outer edges on all sides, so the scan must not run past the grid.",
+      "testCriteria": "One group spanning the full grid is reported and no index is out of range.",
+      "patterns": [
+        "boundary-check",
+        "rectangle-extend"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem664",
+  "number": "664",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval DP with merged turns",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dynamic Programming",
+    "String",
+    "Interval"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Interval",
+      "derivationTrace": "Requirement: a one-letter target needs one turn",
+      "inputExample": "\"a\"",
+      "description": "The printer writes the only letter in one turn.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "interval-dp"
+      ]
+    },
+    {
+      "id": "req-repeated-letters",
+      "title": "All letters the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Interval",
+      "derivationTrace": "Requirement: a run of equal letters is printed in one turn",
+      "inputExample": "\"aaaa\"",
+      "description": "Every letter can join the first turn.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "interval-dp",
+        "run-merge"
+      ]
+    },
+    {
+      "id": "strat-merge-match",
+      "title": "A later match joins an earlier turn",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interval",
+      "derivationTrace": "Strategy: when s[k] equals s[i], the two turns can merge",
+      "inputExample": "\"aba\"",
+      "description": "The second a can be printed in the same turn as the first, with b written over it.",
+      "testCriteria": "The solver must merge the match and give the cheaper total from algorithm.js.",
+      "patterns": [
+        "interval-dp",
+        "match-merge"
+      ]
+    }
+  ]
+}

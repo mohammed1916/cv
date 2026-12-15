@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1826",
+  "number": "1826",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try each dropped index",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum length",
+    "Drop position",
+    "Repeats",
+    "Final value"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "Shortest allowed readings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum length",
+      "derivationTrace": "Requirement: readings have at least two values, so the smallest input must still be handled",
+      "inputExample": "{\"sensor1\":[3,5],\"sensor2\":[3,9]}",
+      "description": "Two readings each, with a difference only in the last position.",
+      "testCriteria": "The solver must decide which sensor is faulty without an out-of-range index.",
+      "patterns": [
+        "brute-force-candidates",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "req-drop-first",
+      "title": "Dropped reading at the front",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Drop position",
+      "derivationTrace": "Requirement: one slot may be dropped at any index, including the first",
+      "inputExample": "{\"sensor1\":[9,1,2,3],\"sensor2\":[1,2,3,8]}",
+      "description": "The faulty reading is one that lost its leading value, so the other readings line up one slot later.",
+      "testCriteria": "The explanation must test a drop at index zero.",
+      "patterns": [
+        "brute-force-candidates",
+        "drop-index"
+      ]
+    },
+    {
+      "id": "strat-repeated-values",
+      "title": "Repeated values allow several drops",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: testing every dropped index can find more than one valid explanation when values repeat",
+      "inputExample": "{\"sensor1\":[4,4,6],\"sensor2\":[4,4,4]}",
+      "description": "Repeated values make several drop positions look alike.",
+      "testCriteria": "The solver must follow its own rule for ties and must not depend on the order in which indices are tried.",
+      "patterns": [
+        "brute-force-candidates",
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "strat-final-free",
+      "title": "Final value is free",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Final value",
+      "derivationTrace": "Strategy: the last reading of the faulty sensor is an arbitrary replacement, so it must not be checked",
+      "inputExample": "{\"sensor1\":[1,2,3],\"sensor2\":[1,2,50]}",
+      "description": "Only the final value of sensor two disagrees with the other reading.",
+      "testCriteria": "The final value must not block the explanation.",
+      "patterns": [
+        "brute-force-candidates",
+        "free-final-value"
+      ]
+    }
+  ]
+}

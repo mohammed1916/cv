@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3280",
+  "number": "3280",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Convert each part to binary",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leap Day",
+    "Single Digit",
+    "Year Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-leap-day",
+      "title": "A leap day in a leap year",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leap Day",
+      "derivationTrace": "Requirement: the input must be a valid calendar date, so day 29 in February only exists in leap years",
+      "inputExample": "{\"date\":\"2096-02-29\"}",
+      "description": "The day field can be 29 only in a leap year.",
+      "testCriteria": "The visual must show the day converted to binary without losing a digit.",
+      "patterns": [
+        "binary-conversion"
+      ]
+    },
+    {
+      "id": "req-single-digit",
+      "title": "Single-digit month and day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: no leading zeros in the binary parts",
+      "inputExample": "{\"date\":\"1900-01-01\"}",
+      "description": "Small month and day values test the no-leading-zero rule.",
+      "testCriteria": "The visual must show the month and day with no leading zero.",
+      "patterns": [
+        "binary-conversion"
+      ]
+    },
+    {
+      "id": "strat-year-boundary",
+      "title": "Largest allowed year",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Year Boundary",
+      "derivationTrace": "Strategy: converting each part separately makes the year boundary an independent check",
+      "inputExample": "{\"date\":\"2100-12-31\"}",
+      "description": "The largest year and last day test the widest binary parts.",
+      "testCriteria": "The visual must show each part converted and joined with dashes.",
+      "patterns": [
+        "binary-conversion"
+      ]
+    }
+  ]
+}

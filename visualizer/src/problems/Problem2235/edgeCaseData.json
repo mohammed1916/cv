@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2235",
+  "number": "2235",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Add the two integers directly",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "Negative",
+    "Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-both-minimum",
+      "title": "Most negative pair",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: both inputs can reach -100",
+      "inputExample": "{\"num1\":-100,\"num2\":-100}",
+      "description": "The sum sits at the lower end of the possible range.",
+      "testCriteria": "The result must be -200, with the trace showing a single addition.",
+      "patterns": [
+        "direct-sum"
+      ]
+    },
+    {
+      "id": "strat-cancelling-pair",
+      "title": "Opposite values cancel",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative",
+      "derivationTrace": "Strategy: a value and its negative produce zero",
+      "inputExample": "{\"num1\":57,\"num2\":-57}",
+      "description": "Signs cancel, so the sum must be exactly zero.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "direct-sum",
+        "sign-cancellation"
+      ]
+    },
+    {
+      "id": "strat-zero-identity",
+      "title": "Zero leaves the other value unchanged",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: adding zero should return the other input",
+      "inputExample": "{\"num1\":0,\"num2\":100}",
+      "description": "Zero is the additive identity.",
+      "testCriteria": "The result must equal the nonzero input.",
+      "patterns": [
+        "direct-sum"
+      ]
+    },
+    {
+      "id": "req-mixed-signs",
+      "title": "Positive and negative",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Negative",
+      "derivationTrace": "Requirement: inputs can have different signs, so the result can be negative",
+      "inputExample": "{\"num1\":-3,\"num2\":10}",
+      "description": "A positive value larger in magnitude keeps the result positive.",
+      "testCriteria": "The result must be seven, and the trace should show the sign of the larger magnitude.",
+      "patterns": [
+        "direct-sum"
+      ]
+    }
+  ]
+}

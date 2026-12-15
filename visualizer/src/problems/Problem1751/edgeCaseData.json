@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1751",
+  "number": "1751",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted-by-end DP over attendance count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overlap",
+    "Capacity",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-shared-day",
+      "title": "Two events share one day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: days are inclusive, so an event ending on day d blocks one starting on day d",
+      "inputExample": "{\"events\":[[2,2,5],[2,3,7]],\"k\":1}",
+      "description": "Both events touch day 2. With k at 1 only one may be kept, so the test checks that a shared endpoint counts as a conflict.",
+      "testCriteria": "The answer must show the choice between the two values, not their sum.",
+      "patterns": [
+        "inclusive-endpoints",
+        "take-or-skip"
+      ]
+    },
+    {
+      "id": "strat-touching",
+      "title": "Back-to-back events are compatible",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: prev[i] counts events whose end is strictly before the start of event i",
+      "inputExample": "{\"events\":[[1,3,4],[4,6,5]],\"k\":2}",
+      "description": "The second event starts on the day the first ends, which is the boundary where a strict comparison matters.",
+      "testCriteria": "Both events must be attendable, so the solver must count the end-day boundary as strictly before the start.",
+      "patterns": [
+        "prefix-compatible",
+        "sorted-by-end"
+      ]
+    },
+    {
+      "id": "req-capacity",
+      "title": "The attendance cap is the binding limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Capacity",
+      "derivationTrace": "Requirement: at most k events may be attended, so the dp column index j is the cap",
+      "inputExample": "{\"events\":[[1,2,3],[3,4,8],[5,6,6],[7,8,2]],\"k\":1}",
+      "description": "Four separated events are all compatible, yet k is 1. The best single event must be chosen even though others could also fit.",
+      "testCriteria": "The solver must respect k and not attend every compatible event.",
+      "patterns": [
+        "attendance-cap",
+        "take-or-skip"
+      ]
+    },
+    {
+      "id": "strat-ties",
+      "title": "Equal end days keep a stable order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: sorting by end day makes the prefix count valid, and events that share an end day sit next to each other",
+      "inputExample": "{\"events\":[[2,4,3],[1,4,9],[5,5,1]],\"k\":2}",
+      "description": "Two events end on day 4 and one starts on day 5. The order within the tied end day must not change which prefix is counted as compatible.",
+      "testCriteria": "The table must treat the day-5 event as compatible with the tied day-4 events only through the prefix count, and the final answer must match the best pair.",
+      "patterns": [
+        "sorted-by-end",
+        "prefix-compatible"
+      ]
+    }
+  ]
+}

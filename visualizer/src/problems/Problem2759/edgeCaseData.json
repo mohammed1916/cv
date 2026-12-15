@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2759",
+  "number": "2759",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bracket depth scan with a parse step",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Nested depth",
+    "Strings with brackets",
+    "Numbers",
+    "Whitespace"
+  ],
+  "cases": [
+    {
+      "id": "req-deep-nesting",
+      "title": "Several levels of nesting",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested depth",
+      "derivationTrace": "Requirement: the text is valid JSON with nested arrays",
+      "inputExample": "[[[1]],[[2,[3]]]]",
+      "description": "Nested containers return the depth to zero only at the end of the text. The example tests that the depth counter rises and falls correctly.",
+      "testCriteria": "The trace must show the depth reaching a maximum inside the nest and returning to zero at the close.",
+      "patterns": [
+        "bracket-depth",
+        "stack-parse"
+      ]
+    },
+    {
+      "id": "strat-brackets-in-string",
+      "title": "Brackets inside a string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Strings with brackets",
+      "derivationTrace": "Strategy: quotes switch the scanner into a mode where brackets are plain text",
+      "inputExample": "{\"label\":\"[open, close]\",\"count\":2}",
+      "description": "Brackets and commas inside a string must not count as structure. A scanner that ignores quotes would wrongly change depth.",
+      "testCriteria": "The trace must show the characters inside the quoted text not changing the depth.",
+      "patterns": [
+        "bracket-depth",
+        "string-aware-scan"
+      ]
+    },
+    {
+      "id": "req-number-forms",
+      "title": "Negative and exponent numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Numbers",
+      "derivationTrace": "Requirement: JSON numbers may include a minus sign and an exponent",
+      "inputExample": "{\"ratio\":-1.5e2,\"ok\":true}",
+      "description": "Numbers can carry a sign, a decimal part and an exponent. The parser must keep these values intact instead of splitting them at the minus sign.",
+      "testCriteria": "The trace must show the number token read as one value with the same sign and magnitude.",
+      "patterns": [
+        "token-scan"
+      ]
+    },
+    {
+      "id": "req-whitespace",
+      "title": "Spaces around every token",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whitespace",
+      "derivationTrace": "Requirement: whitespace is allowed around any token",
+      "inputExample": "  [ null , false ]  ",
+      "description": "Extra spaces around brackets, commas and literals must be ignored. This checks that the scan skips whitespace between tokens.",
+      "testCriteria": "The trace must show the spaces skipped and the two literal values produced in order.",
+      "patterns": [
+        "token-scan"
+      ]
+    }
+  ]
+}

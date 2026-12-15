@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2850",
+  "number": "2850",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking with Manhattan cost pruning",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Balanced",
+    "Single pile",
+    "Center pile",
+    "Two sources"
+  ],
+  "cases": [
+    {
+      "id": "req-balanced",
+      "title": "Every cell already holds one stone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balanced",
+      "derivationTrace": "Requirement: nine stones on nine cells with no surplus, so no move is needed",
+      "inputExample": "{\"grid\":[[1,1,1],[1,1,1],[1,1,1]]}",
+      "description": "The grid is already spread out. The search has nothing to place and the cost must be zero.",
+      "testCriteria": "Expects zero moves and no empty cells to fill.",
+      "patterns": [
+        "empty-search"
+      ]
+    },
+    {
+      "id": "str-corner-pile",
+      "title": "All surplus stones start in one corner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single pile",
+      "derivationTrace": "Strategy: pruning cuts a branch once its partial cost reaches the best total, so a corner pile tests deep pruning",
+      "inputExample": "{\"grid\":[[9,0,0],[0,0,0],[0,0,0]]}",
+      "description": "Eight surplus stones must be matched with eight empty cells, and many pairings are far away. Pruning should keep the search small.",
+      "testCriteria": "Checks the minimum total distance that the pruned search finds.",
+      "patterns": [
+        "backtracking-prune",
+        "manhattan-cost"
+      ]
+    },
+    {
+      "id": "req-center-pile",
+      "title": "Pile in the middle of the grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Center pile",
+      "derivationTrace": "Requirement: the centre cell has the shortest reach to every other cell, so distances are small and symmetric",
+      "inputExample": "{\"grid\":[[0,0,0],[0,9,0],[0,0,0]]}",
+      "description": "Every stone must leave the centre and fill a neighbour or a corner. Distances vary by cell position.",
+      "testCriteria": "Checks that distances use the row and column gaps, not the cell index.",
+      "patterns": [
+        "manhattan-cost"
+      ]
+    },
+    {
+      "id": "str-two-sources",
+      "title": "Two piles with different surpluses",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two sources",
+      "derivationTrace": "Strategy: stones are matched in order of their cell index, so two sources exercise the used-cell bookkeeping",
+      "inputExample": "{\"grid\":[[2,0,0],[0,0,0],[0,0,7]]}",
+      "description": "Two piles with different surpluses compete for the same empty cells. A cell already used must not be filled again.",
+      "testCriteria": "Checks that each empty cell is used at most once in the best assignment.",
+      "patterns": [
+        "used-cell-tracking"
+      ]
+    }
+  ]
+}

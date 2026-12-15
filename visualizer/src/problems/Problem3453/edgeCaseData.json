@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3453",
+  "number": "3453",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bisection on the split height",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Overlap",
+    "Single Square",
+    "Stacked Heights",
+    "Fractional Answer"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One square splits evenly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Square",
+      "derivationTrace": "Requirement: one square has area split at its vertical midpoint",
+      "inputExample": "{\"squares\":[[0,0,2]]}",
+      "description": "The answer sits halfway up the only square.",
+      "testCriteria": "Answer must lie at the midpoint of the square height.",
+      "patterns": [
+        "bisection-on-answer"
+      ]
+    },
+    {
+      "id": "req-overlap",
+      "title": "Overlapping squares add area twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: the totals are sums of squares, not a union",
+      "inputExample": "{\"squares\":[[0,0,2],[1,1,2]]}",
+      "description": "The overlap is counted in both areas, so the split height must follow the sum.",
+      "testCriteria": "Answer must use summed area, matching the statement rule.",
+      "patterns": [
+        "area-sum",
+        "bisection-on-answer"
+      ]
+    },
+    {
+      "id": "req-stacked",
+      "title": "Squares at different heights",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Stacked Heights",
+      "derivationTrace": "Requirement: the lower square fills the target before the upper one starts",
+      "inputExample": "{\"squares\":[[0,0,1],[5,4,3]]}",
+      "description": "The split falls in a gap or inside the second square depending on the sizes.",
+      "testCriteria": "Answer must place the split correctly across the gap.",
+      "patterns": [
+        "piecewise-area"
+      ]
+    },
+    {
+      "id": "strat-fraction",
+      "title": "Non-integer answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Fractional Answer",
+      "derivationTrace": "Strategy: bisection returns a real height rather than a grid line",
+      "inputExample": "{\"squares\":[[0,0,4],[6,3,1]]}",
+      "description": "The answer is not a whole number, so the solver must return a fraction within tolerance.",
+      "testCriteria": "Answer must be a real value close to the exact split.",
+      "patterns": [
+        "bisection-on-answer",
+        "floating-tolerance"
+      ]
+    }
+  ]
+}

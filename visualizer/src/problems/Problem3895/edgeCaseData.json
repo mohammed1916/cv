@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3895",
+  "number": "3895",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Repeated division digit scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Repeated Digits",
+    "Zero Digit",
+    "Large Values"
+  ],
+  "cases": [
+    {
+      "id": "req-repeat",
+      "title": "A digit repeated inside one number counts each time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Digits",
+      "derivationTrace": "Requirement: every occurrence counts, so a number with the digit twice adds two",
+      "inputExample": "{\"nums\":[2222],\"digit\":2}",
+      "description": "Four copies of the same digit in a single value.",
+      "testCriteria": "The total must count all four occurrences, not one per number.",
+      "patterns": [
+        "digit-extraction",
+        "per-number-count"
+      ]
+    },
+    {
+      "id": "req-zero-digit",
+      "title": "Zero inside larger numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Digit",
+      "derivationTrace": "Requirement: zeros in the middle or end of a value are real digits and must be counted",
+      "inputExample": "{\"nums\":[1000000,101],\"digit\":0}",
+      "description": "Zeros in the tail of a number are easy to skip if the loop stops at the first non-zero digit.",
+      "testCriteria": "Every zero in both values must be counted, including the trailing ones.",
+      "patterns": [
+        "digit-extraction",
+        "zero-handling"
+      ]
+    },
+    {
+      "id": "strat-remainder",
+      "title": "Extract from the last digit using remainder and division",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Values",
+      "derivationTrace": "Strategy: take value mod 10, then divide by 10 until the value is zero",
+      "inputExample": "{\"nums\":[1000000,999999,7],\"digit\":9}",
+      "description": "Large values exercise the full loop length and the remainder step.",
+      "testCriteria": "The trace must show remainder extraction and division for each number; the total must add per-number counts.",
+      "patterns": [
+        "digit-extraction",
+        "remainder-scan"
+      ]
+    },
+    {
+      "id": "req-absent",
+      "title": "Digit that never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Digits",
+      "derivationTrace": "Requirement: a digit absent from every number gives a total of zero",
+      "inputExample": "{\"nums\":[13,57],\"digit\":8}",
+      "description": "No value contains the target digit.",
+      "testCriteria": "The total must be zero and every local count must be zero.",
+      "patterns": [
+        "digit-extraction",
+        "per-number-count"
+      ]
+    }
+  ]
+}

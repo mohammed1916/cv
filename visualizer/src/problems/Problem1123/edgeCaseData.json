@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1123",
+  "number": "1123",
+  "approaches": [
+    { "id": "main", "name": "Post-order depth comparison", "isMain": true }
+  ],
+  "tags": ["Single Branch", "Tie Depth", "Deepest Single Leaf"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A tree with only a root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Branch",
+      "derivationTrace": "Requirement: the tree has at least one node, and the root is a leaf when it has no children",
+      "inputExample": "[4]",
+      "description": "The root is the only leaf and the deepest one, so it is its own lowest common ancestor.",
+      "testCriteria": "The answer is node 4.",
+      "patterns": ["post-order", "deepest-leaf"]
+    },
+    {
+      "id": "req-tie-depth",
+      "title": "Two deepest leaves in different branches",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie Depth",
+      "derivationTrace": "Requirement: when the deepest leaves sit at the same depth on both sides, the current node is the common ancestor",
+      "inputExample": "[8,3,10,1,null,null,12]",
+      "description": "Leaves 1 and 12 are both two levels below the root, one on each side. The root is their lowest common ancestor.",
+      "testCriteria": "The answer is node 8.",
+      "patterns": ["post-order", "deepest-leaf"]
+    },
+    {
+      "id": "strat-deep-single-leaf",
+      "title": "One deepest leaf down a single path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deepest Single Leaf",
+      "derivationTrace": "Strategy: when only one side reaches the maximum depth, its result is passed up unchanged",
+      "inputExample": "[1,2,3,4]",
+      "description": "Only one leaf is at the greatest depth, so no pair of equal-depth leaves exists. The result should be that leaf, passed up through its ancestors.",
+      "testCriteria": "The answer is node 4.",
+      "patterns": ["post-order", "deepest-leaf"]
+    }
+  ]
+}

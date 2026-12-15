@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2584",
+  "number": "2584",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix primes reach to the right",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two values",
+    "Shared prime",
+    "Prime reach",
+    "Large value"
+  ],
+  "cases": [
+    {
+      "id": "req-two-values",
+      "title": "Two values with no shared prime",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two values",
+      "derivationTrace": "Requirement: Two values with no shared prime",
+      "inputExample": "{\"nums\":[2,3]}",
+      "description": "The only split is after the first value, and their prime sets do not overlap.",
+      "testCriteria": "The split index must be zero.",
+      "patterns": [
+        "prime-reach",
+        "coprime-split"
+      ]
+    },
+    {
+      "id": "req-shared-prime",
+      "title": "Every split shares a prime",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared prime",
+      "derivationTrace": "Requirement: Every split shares a prime",
+      "inputExample": "{\"nums\":[2,4,8]}",
+      "description": "All values contain the prime 2, so every prefix and suffix share it and no valid split exists.",
+      "testCriteria": "The answer must report that no split works.",
+      "patterns": [
+        "prime-reach",
+        "coprime-split"
+      ]
+    },
+    {
+      "id": "strat-prime-reach",
+      "title": "A prime that reaches far to the right",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prime reach",
+      "derivationTrace": "Strategy: A prime that reaches far to the right",
+      "inputExample": "{\"nums\":[2,5,3,7,11]}",
+      "description": "The prime 2 at the start reaches no further, but the later primes must be tracked until the split point.",
+      "testCriteria": "The chosen split must respect the furthest reach of each prime seen so far.",
+      "patterns": [
+        "prime-reach",
+        "coprime-split"
+      ]
+    },
+    {
+      "id": "strat-large-value",
+      "title": "A large value with several primes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large value",
+      "derivationTrace": "Strategy: A large value with several primes",
+      "inputExample": "{\"nums\":[60,1,59,2]}",
+      "description": "60 contributes primes 2, 3 and 5 at once, so the reach of each prime must be updated together.",
+      "testCriteria": "The shared prime 2 must block the split that it would otherwise allow.",
+      "patterns": [
+        "prime-reach",
+        "coprime-split"
+      ]
+    }
+  ]
+}

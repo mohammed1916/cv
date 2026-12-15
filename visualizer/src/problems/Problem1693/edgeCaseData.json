@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1693",
+  "number": "1693",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group rows then count distinct sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single row",
+    "Repeated values",
+    "Group key",
+    "Date order"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One sale row makes one group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: one sale row makes one group",
+      "inputExample": "[{\"date_id\":\"2026-02-14\",\"make_name\":\"kiwi\",\"lead_id\":3,\"partner_id\":5}]",
+      "description": "One row produces one group whose distinct counts are both one.",
+      "testCriteria": "The output must contain one group with a lead count and a partner count of one.",
+      "patterns": [
+        "composite-key-group"
+      ]
+    },
+    {
+      "id": "strategy-repeated-pair",
+      "title": "Repeated rows must not inflate counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Strategy: repeated rows must not inflate counts",
+      "inputExample": "[{\"date_id\":\"2026-03-01\",\"make_name\":\"fig\",\"lead_id\":2,\"partner_id\":4},{\"date_id\":\"2026-03-01\",\"make_name\":\"fig\",\"lead_id\":2,\"partner_id\":4}]",
+      "description": "Two identical rows should count one lead and one partner, which tests the distinct-set step.",
+      "testCriteria": "The visual must show a repeated row merging into the same set entries.",
+      "patterns": [
+        "distinct-set-count"
+      ]
+    },
+    {
+      "id": "req-same-date-two-makes",
+      "title": "Same date, two makes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Group key",
+      "derivationTrace": "Requirement: same date, two makes",
+      "inputExample": "[{\"date_id\":\"2026-04-10\",\"make_name\":\"oak\",\"lead_id\":1,\"partner_id\":1},{\"date_id\":\"2026-04-10\",\"make_name\":\"pine\",\"lead_id\":1,\"partner_id\":2}]",
+      "description": "The grouping key is the date and make together, so one date can yield two separate groups.",
+      "testCriteria": "The visual must show two groups for one date.",
+      "patterns": [
+        "composite-key-group"
+      ]
+    },
+    {
+      "id": "strategy-many-partners",
+      "title": "One lead with several partners",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated values",
+      "derivationTrace": "Strategy: one lead with several partners",
+      "inputExample": "[{\"date_id\":\"2026-05-05\",\"make_name\":\"yam\",\"lead_id\":4,\"partner_id\":1},{\"date_id\":\"2026-05-05\",\"make_name\":\"yam\",\"lead_id\":4,\"partner_id\":2},{\"date_id\":\"2026-05-05\",\"make_name\":\"yam\",\"lead_id\":4,\"partner_id\":3}]",
+      "description": "Leads and partners are counted separately, so one lead with many partners gives one lead count and several partner counts.",
+      "testCriteria": "The answer must show one distinct lead and three distinct partners for the group.",
+      "patterns": [
+        "distinct-set-count"
+      ]
+    },
+    {
+      "id": "req-year-boundary",
+      "title": "Dates across the year end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Date order",
+      "derivationTrace": "Requirement: dates across the year end",
+      "inputExample": "[{\"date_id\":\"2026-12-31\",\"make_name\":\"lime\",\"lead_id\":6,\"partner_id\":2},{\"date_id\":\"2027-01-01\",\"make_name\":\"lime\",\"lead_id\":6,\"partner_id\":2}]",
+      "description": "Dates on either side of the year end are different groups even when the make matches.",
+      "testCriteria": "The visual must keep the two dates in separate groups.",
+      "patterns": [
+        "composite-key-group"
+      ]
+    }
+  ]
+}

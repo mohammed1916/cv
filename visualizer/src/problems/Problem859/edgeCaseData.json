@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem859",
+  "number": "859",
+  "approaches": [
+    { "id": "main", "name": "Compare lengths, then the mismatch positions", "isMain": true }
+  ],
+  "tags": ["Length", "Repeated letter", "Single swap"],
+  "cases": [
+    {
+      "id": "req-length-mismatch",
+      "title": "Different lengths can never match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: a swap keeps the length, so unequal strings are rejected at once",
+      "inputExample": "{\"s\":\"ab\",\"goal\":\"abc\"}",
+      "description": "The strings differ in length, so no number of swaps can produce the goal.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["length-check", "mismatch-positions"]
+    },
+    {
+      "id": "strat-equal-with-repeat",
+      "title": "Equal strings with a repeated letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letter",
+      "derivationTrace": "Strategy: when the strings are equal, a swap is possible only between two equal letters",
+      "inputExample": "{\"s\":\"aabc\",\"goal\":\"aabc\"}",
+      "description": "Swapping the two a's leaves the string unchanged, so the goal is reachable.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["repeat-letter", "mismatch-positions"]
+    },
+    {
+      "id": "strat-equal-no-repeat",
+      "title": "Equal strings with all letters distinct",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letter",
+      "derivationTrace": "Strategy: with no repeated letter, every swap changes the string",
+      "inputExample": "{\"s\":\"abc\",\"goal\":\"abc\"}",
+      "description": "Every swap changes two positions, so the equal strings cannot be reached.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["repeat-letter", "mismatch-positions"]
+    },
+    {
+      "id": "strat-cross-match",
+      "title": "Exactly two positions that cross-match",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single swap",
+      "derivationTrace": "Strategy: two mismatches are fixed by one swap only if each letter matches the other position",
+      "inputExample": "{\"s\":\"abcd\",\"goal\":\"acbd\"}",
+      "description": "The two differing positions hold b and c in opposite order, so one swap fixes both.",
+      "testCriteria": "The answer is true.",
+      "patterns": ["mismatch-positions", "single-swap"]
+    }
+  ]
+}

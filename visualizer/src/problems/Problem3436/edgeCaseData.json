@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3436",
+  "number": "3436",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Regex filter then sort",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single user",
+    "Leading digit",
+    "Other domain",
+    "Local characters",
+    "Sort order"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "One matching user",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single user",
+      "derivationTrace": "Teaching rule: a matching email is kept with its user id",
+      "inputExample": "{\"users\":[{\"user_id\":4,\"email\":\"nina@example.com\"}]}",
+      "description": "A single row with a valid local part and the teaching domain should be kept unchanged.",
+      "testCriteria": "The visual must show the row passing the check and appearing in the output.",
+      "patterns": [
+        "row-filter",
+        "pattern-match"
+      ]
+    },
+    {
+      "id": "req-digit",
+      "title": "Local part starts with a digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading digit",
+      "derivationTrace": "Teaching rule: the local part must begin with a letter",
+      "inputExample": "{\"users\":[{\"user_id\":7,\"email\":\"7sam@example.com\"}]}",
+      "description": "The address is otherwise right but starts with a digit, so the teaching rule rejects it.",
+      "testCriteria": "The visual must name the first character as the failing reason.",
+      "patterns": [
+        "row-filter",
+        "pattern-match"
+      ]
+    },
+    {
+      "id": "strat-domain",
+      "title": "Other domain is rejected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Other domain",
+      "derivationTrace": "Strategy: the domain must match exactly, so a similar domain is excluded",
+      "inputExample": "{\"users\":[{\"user_id\":2,\"email\":\"ana@example.org\"},{\"user_id\":1,\"email\":\"ben@example.com\"}]}",
+      "description": "Only the exact domain passes. The second row shows the kept case and the first shows a near miss.",
+      "testCriteria": "The visual must show the domain comparison for each row.",
+      "patterns": [
+        "row-filter",
+        "pattern-match"
+      ]
+    },
+    {
+      "id": "strat-chars",
+      "title": "Disallowed character in local part",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Local characters",
+      "derivationTrace": "Strategy: dots, underscores and hyphens are allowed in the local part but a plus sign is not",
+      "inputExample": "{\"users\":[{\"user_id\":3,\"email\":\"a.b_c-d@example.com\"},{\"user_id\":5,\"email\":\"x+y@example.com\"}]}",
+      "description": "The first local part uses allowed punctuation and passes. The second uses a plus sign and fails.",
+      "testCriteria": "The visual must highlight the first character outside the allowed set.",
+      "patterns": [
+        "row-filter",
+        "pattern-match"
+      ]
+    },
+    {
+      "id": "strat-sort",
+      "title": "Output order follows user id",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sort order",
+      "derivationTrace": "Strategy: the kept rows are sorted by user id, not by email text",
+      "inputExample": "{\"users\":[{\"user_id\":9,\"email\":\"zed@example.com\"},{\"user_id\":2,\"email\":\"amy@example.com\"}]}",
+      "description": "Both rows pass, and the email order is opposite to the id order, so the sort key is visible.",
+      "testCriteria": "The visual must show the output ordered by user id.",
+      "patterns": [
+        "row-filter",
+        "sort-output"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3196",
+  "number": "3196",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Partition DP over alternating costs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Negative Values",
+    "Alternating Signs"
+  ],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "One element only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: the smallest array has a single piece, whose cost is its own value",
+      "inputExample": "[-7]",
+      "description": "The only split is the whole array, so the cost is the element.",
+      "testCriteria": "The solver must return that single cost.",
+      "patterns": [
+        "interval-dp-partition",
+        "boundary-index"
+      ]
+    },
+    {
+      "id": "strat-split-choice",
+      "title": "Splitting beats one long piece",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating Signs",
+      "derivationTrace": "Strategy: each piece alternates its sign starting with plus, so splitting can restart the sign pattern",
+      "inputExample": "[1,-1,1,-1]",
+      "description": "One long piece and several short pieces give different alternating sums, so the DP has to compare them.",
+      "testCriteria": "The answer must come from the best partition, not from the whole array alone.",
+      "patterns": [
+        "interval-dp-partition",
+        "alternating-sign-sum"
+      ]
+    },
+    {
+      "id": "req-all-negative",
+      "title": "Only negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Values",
+      "derivationTrace": "Requirement: values can be negative, so a piece may lose value and splitting may cost less",
+      "inputExample": "[-3,-2,-5,-1]",
+      "description": "Every value is negative, which tests that the DP does not assume non-negative sums.",
+      "testCriteria": "The solver must keep the best of all partitions even when every candidate is negative.",
+      "patterns": [
+        "interval-dp-partition",
+        "alternating-sign-sum"
+      ]
+    }
+  ]
+}

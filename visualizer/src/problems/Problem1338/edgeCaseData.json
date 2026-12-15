@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1338",
+  "number": "1338",
+  "approaches": [
+    { "id": "main", "name": "Greedy by largest frequency", "isMain": true }
+  ],
+  "tags": ["Minimum Length", "Frequency Order", "Equal Counts", "Single Value"],
+  "cases": [
+    {
+      "id": "req-minimum-length",
+      "title": "Shortest allowed array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Length",
+      "derivationTrace": "Requirement: the array has an even length of at least two, so removing half means removing one entry of the pair",
+      "inputExample": "[1,1]",
+      "description": "Choosing the value removes both of its copies, which is the whole array and clearly at least half, so one value is enough.",
+      "testCriteria": "The result is 1.",
+      "patterns": ["boundary-size", "greedy-choice"]
+    },
+    {
+      "id": "strategy-frequency-first",
+      "title": "The most frequent value is taken first",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Frequency Order",
+      "derivationTrace": "Strategy: each chosen value removes all of its copies, so the greedy order is by count from largest to smallest",
+      "inputExample": "[1,1,1,2,2,3]",
+      "description": "Value one has three copies, which alone removes exactly half of the six entries.",
+      "testCriteria": "The result is 1, because choosing value one first already reaches the half mark.",
+      "patterns": ["greedy-choice", "hash-map-count"]
+    },
+    {
+      "id": "strategy-equal-counts",
+      "title": "Every value has the same count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Counts",
+      "derivationTrace": "Strategy: when counts tie, every choice removes the same amount, so the loop must keep adding values until half is gone",
+      "inputExample": "[1,2,3,4,5,6]",
+      "description": "Each value appears once, so each pick removes one entry and several picks are needed to reach half.",
+      "testCriteria": "The result is 3, which is half of six distinct entries.",
+      "patterns": ["greedy-choice", "tie-counts"]
+    },
+    {
+      "id": "req-single-value",
+      "title": "One value repeated everywhere",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: the array may contain only one distinct value, so one choice removes the whole array",
+      "inputExample": "[7,7,7,7]",
+      "description": "All entries are the same value, so choosing it once removes everything.",
+      "testCriteria": "The result is 1.",
+      "patterns": ["duplicate-values", "greedy-choice"]
+    }
+  ]
+}

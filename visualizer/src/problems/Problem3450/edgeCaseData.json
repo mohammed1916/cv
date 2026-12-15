@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3450",
+  "number": "3450",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Distinct count per bench, then maximum",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Empty Table",
+    "Ties",
+    "Multiple Benches"
+  ],
+  "cases": [
+    {
+      "id": "req-duplicates",
+      "title": "Repeated pairs count once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: the same student and bench pair can appear more than once",
+      "inputExample": "{\"students\":[{\"student_id\":1,\"bench_id\":\"A\"},{\"student_id\":1,\"bench_id\":\"A\"},{\"student_id\":2,\"bench_id\":\"A\"}]}",
+      "description": "Repeated rows must not inflate the bench count.",
+      "testCriteria": "Answer must count each student once per bench.",
+      "patterns": [
+        "dedupe-pairs",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "No rows at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Table",
+      "derivationTrace": "Requirement: the table may hold no rows",
+      "inputExample": "{\"students\":[]}",
+      "description": "With no benches there is no largest count.",
+      "testCriteria": "Answer must follow the teaching rule for an empty table without crashing.",
+      "patterns": [
+        "empty-input"
+      ]
+    },
+    {
+      "id": "strat-multi-bench",
+      "title": "One student on two benches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple Benches",
+      "derivationTrace": "Strategy: grouping is by bench, so one student contributes to each bench they appear at",
+      "inputExample": "{\"students\":[{\"student_id\":7,\"bench_id\":\"B\"},{\"student_id\":7,\"bench_id\":\"C\"},{\"student_id\":8,\"bench_id\":\"C\"}]}",
+      "description": "A student is counted separately for every bench, so bench C has two students.",
+      "testCriteria": "Answer must count the same student on different benches independently.",
+      "patterns": [
+        "group-by-count"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Two benches with the same count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: maximum over groups can be reached by several groups",
+      "inputExample": "{\"students\":[{\"student_id\":1,\"bench_id\":\"X\"},{\"student_id\":2,\"bench_id\":\"X\"},{\"student_id\":3,\"bench_id\":\"Y\"},{\"student_id\":4,\"bench_id\":\"Y\"}]}",
+      "description": "Two benches share the top count, so the maximum must not depend on which one is seen first.",
+      "testCriteria": "Answer must return the shared maximum value once.",
+      "patterns": [
+        "max-over-groups"
+      ]
+    }
+  ]
+}

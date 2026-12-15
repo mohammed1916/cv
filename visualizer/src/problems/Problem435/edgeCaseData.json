@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem435",
+  "number": "435",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy by earliest end",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Touching",
+    "Nested",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One interval",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a single interval never overlaps anything",
+      "inputExample": "[[1,2]]",
+      "description": "Nothing needs removing.",
+      "testCriteria": "The number of removals is zero.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-touching",
+      "title": "Touching endpoints do not overlap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching",
+      "derivationTrace": "Requirement: an end equal to the next start counts as no overlap",
+      "inputExample": "[[1,2],[2,3],[3,4]]",
+      "description": "Each interval ends exactly where the next begins, so all are kept.",
+      "testCriteria": "The number of removals is zero.",
+      "patterns": [
+        "greedy-choice",
+        "touching-endpoints"
+      ]
+    },
+    {
+      "id": "req-nested",
+      "title": "One interval contains the others",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested",
+      "derivationTrace": "Requirement: a long interval overlaps several short ones and must be the one removed",
+      "inputExample": "[[1,10],[2,3],[4,5],[6,7]]",
+      "description": "Keeping the three short intervals is better than keeping the long one.",
+      "testCriteria": "The number of removals is one, and the long interval is the removed one.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "str-end-not-start",
+      "title": "Sorting by start picks the wrong interval",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: sort by end time, not start, because the earliest start may be the longest interval",
+      "inputExample": "[[1,100],[11,22],[1,11],[2,12]]",
+      "description": "Sorting by start would keep the long interval first and remove useful ones.",
+      "testCriteria": "The number of removals is two.",
+      "patterns": [
+        "greedy-choice",
+        "sort-by-end"
+      ]
+    }
+  ]
+}

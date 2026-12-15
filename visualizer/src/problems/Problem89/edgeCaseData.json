@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem89",
+  "number": "89",
+  "approaches": [
+    { "id": "reflect", "name": "Binary-reflected reflection", "isMain": true },
+    { "id": "closed-form", "name": "Closed form i XOR (i >> 1)", "isMain": false }
+  ],
+  "tags": ["Bounds", "Adjacency", "Reflection"],
+  "cases": [
+    {
+      "id": "req-min-size",
+      "title": "The smallest input still has a join",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: n is at least 1, so the shortest run has two codes and one neighbour pair",
+      "inputExample": "1",
+      "description": "With one bit the sequence is just two codes. This checks that the reflection round runs exactly once.",
+      "testCriteria": "The result has two entries, starts with 0, and the two entries differ in exactly one bit.",
+      "patterns": ["boundary-size", "bit-flip-neighbours"]
+    },
+    {
+      "id": "strat-reverse-copy",
+      "title": "The mirrored half must be reversed",
+      "origin": "strategy",
+      "approach": "reflect",
+      "tag": "Adjacency",
+      "derivationTrace": "Strategy: append the existing codes in reverse so the join between the two halves stays one bit apart",
+      "inputExample": "2",
+      "description": "Appending the mirrored half in forward order would put a code next to one that differs in two bits at the join. Reversal keeps every step a single bit.",
+      "testCriteria": "Every adjacent pair differs in exactly one bit, including the pair where the original half meets the mirrored half.",
+      "patterns": ["bit-reflection", "reflect-reverse"]
+    },
+    {
+      "id": "req-visual-max",
+      "title": "The longest walkthrough run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the walkthrough stops at n = 8, so the longest run covers every code below 256",
+      "inputExample": "8",
+      "description": "A long run checks that the list doubles each round and that the new bit is set only on the mirrored copies.",
+      "testCriteria": "Every value is distinct and lies between 0 and 2^n - 1, and the top bit is set only in the second half of the list.",
+      "patterns": ["boundary-size", "bit-flip-neighbours"]
+    },
+    {
+      "id": "strat-closed-form-agree",
+      "title": "The closed form must match at every index",
+      "origin": "strategy",
+      "approach": "closed-form",
+      "tag": "Reflection",
+      "derivationTrace": "Strategy: the i-th code is i XOR (i shifted right by one), so every index has to agree with the reflected list",
+      "inputExample": "3",
+      "description": "Checking only the first and last codes misses mistakes in the middle, so this case compares every index.",
+      "testCriteria": "For each index i, the value equals i XOR (i >> 1), and the final value is a single set bit.",
+      "patterns": ["closed-form-check", "bit-flip-neighbours"]
+    }
+  ]
+}

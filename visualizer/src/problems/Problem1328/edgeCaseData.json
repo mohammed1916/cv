@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1328",
+  "number": "1328",
+  "approaches": [
+    { "id": "main", "name": "Change the first non-a in the left half", "isMain": true }
+  ],
+  "tags": ["Single letter", "Odd length", "All a in left half"],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "A one-letter palindrome cannot be broken",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a single letter has no other palindrome form, so the answer is the empty string",
+      "inputExample": "{\"text\":\"a\"}",
+      "description": "Changing the only letter leaves nothing that is not a palindrome, so the empty answer is the defined result.",
+      "testCriteria": "The answer is the empty string.",
+      "patterns": ["greedy-palindrome", "empty-answer"]
+    },
+    {
+      "id": "req-odd-length",
+      "title": "Odd length with the middle letter left alone",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd length",
+      "derivationTrace": "Requirement: the middle letter of an odd palindrome cannot break it, so only the left half is searched",
+      "inputExample": "{\"text\":\"aba\"}",
+      "description": "The only left-half position is index 0, which is already a, so the last letter must change instead.",
+      "testCriteria": "The answer is abb.",
+      "patterns": ["greedy-palindrome", "last-letter-change"]
+    },
+    {
+      "id": "req-first-non-a",
+      "title": "The first non-a letter in the left half",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All a in left half",
+      "derivationTrace": "Requirement: the smallest change is the first letter in the left half that is not a, set to a",
+      "inputExample": "{\"text\":\"abba\"}",
+      "description": "The left half starts with a and then b, so changing b to a gives the smallest result that is no longer a palindrome.",
+      "testCriteria": "The answer is aaba.",
+      "patterns": ["greedy-palindrome", "first-non-a"]
+    },
+    {
+      "id": "strat-all-a-left",
+      "title": "The left half is all a, so the last letter changes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All a in left half",
+      "derivationTrace": "Strategy: when the left half is all a, changing a left letter cannot help, so the last letter becomes b",
+      "inputExample": "{\"text\":\"aaaa\"}",
+      "description": "Every left-half letter is a, so the search finds nothing and falls back to changing the final letter.",
+      "testCriteria": "The answer is aaab.",
+      "patterns": ["greedy-palindrome", "fallback-last-letter"]
+    }
+  ]
+}

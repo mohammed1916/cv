@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem488",
+  "number": "488",
+  "approaches": [
+    { "id": "main", "name": "Search over insertions with memo", "isMain": true }
+  ],
+  "tags": ["Impossible", "Collapse", "Memo", "Validation"],
+  "cases": [
+    {
+      "id": "req-hand-limit",
+      "title": "A hand larger than the visual allows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Validation",
+      "derivationTrace": "Requirement: the hand holds between one and five balls",
+      "inputExample": "{\"board\":\"RRGG\",\"hand\":\"RRRRRR\"}",
+      "description": "Six balls in hand is one more than the allowed count.",
+      "testCriteria": "The input is rejected with the hand-size message.",
+      "patterns": ["input-validation"]
+    },
+    {
+      "id": "req-impossible",
+      "title": "A colour missing from the hand",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: the board must be cleared with the balls held, and a colour not in hand cannot help",
+      "inputExample": "{\"board\":\"RRYY\",\"hand\":\"B\"}",
+      "description": "Only blue balls can be inserted, and no blue insertion can join the reds or yellows.",
+      "testCriteria": "The answer is -1.",
+      "patterns": ["search-with-memo", "dead-end"]
+    },
+    {
+      "id": "strat-chain-collapse",
+      "title": "A collapse that joins two neighbours",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Collapse",
+      "derivationTrace": "Strategy: removing a run can bring two equal balls together, which must collapse again",
+      "inputExample": "{\"board\":\"RRBBR\",\"hand\":\"B\"}",
+      "description": "Inserting one blue into the blue pair makes a run of three, which clears and brings the two outer reds together into a second run.",
+      "testCriteria": "The answer is 1, because a single insertion clears the whole row through the chain.",
+      "patterns": ["collapse-chain", "search-with-memo"]
+    },
+    {
+      "id": "strat-memo",
+      "title": "The same state reached by different insertions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Memo",
+      "derivationTrace": "Strategy: sorting the hand makes equal hands share one memo key",
+      "inputExample": "{\"board\":\"RBYYBR\",\"hand\":\"BY\"}",
+      "description": "Inserting the same colours in a different order reaches the same row and hand, so the memo must reuse the result.",
+      "testCriteria": "The answer matches a second, unmemoised search on this small input.",
+      "patterns": ["search-with-memo", "sorted-key"]
+    },
+    {
+      "id": "req-bad-colour",
+      "title": "A colour outside the allowed set",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Validation",
+      "derivationTrace": "Requirement: balls are R, Y, B, G or W only",
+      "inputExample": "{\"board\":\"RPY\",\"hand\":\"R\"}",
+      "description": "The letter P is not a ball colour in this game.",
+      "testCriteria": "The input is rejected with the colour message.",
+      "patterns": ["input-validation"]
+    }
+  ]
+}

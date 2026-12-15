@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem659",
+  "number": "659",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy extend or start runs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Greedy",
+    "Counting",
+    "Sorted Array"
+  ],
+  "cases": [
+    {
+      "id": "req-gap-breaks-run",
+      "title": "A missing middle value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Greedy",
+      "derivationTrace": "Requirement: a run needs each consecutive value, so a gap cannot be bridged",
+      "inputExample": "[1, 2, 4, 5, 6]",
+      "description": "The value 3 is missing, so the runs starting at 1 and 4 cannot both be completed.",
+      "testCriteria": "The answer is false.",
+      "patterns": [
+        "greedy-choice",
+        "consecutive-run"
+      ]
+    },
+    {
+      "id": "req-two-runs",
+      "title": "Two separate runs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Greedy",
+      "derivationTrace": "Requirement: a valid split can use several subsequences",
+      "inputExample": "[1, 2, 3, 5, 6, 7]",
+      "description": "Each value of length three or more forms a subsequence on its own.",
+      "testCriteria": "The answer is true.",
+      "patterns": [
+        "greedy-choice",
+        "consecutive-run"
+      ]
+    },
+    {
+      "id": "strat-prefer-extend",
+      "title": "Extend before starting",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy",
+      "derivationTrace": "Strategy: extend an existing run when possible; start a new run only when no run ends just before the value",
+      "inputExample": "[1, 2, 3, 3, 4, 4, 5, 5]",
+      "description": "Repeated values can extend a run or start a new one, and the choice changes whether all values fit.",
+      "testCriteria": "The solver must extend runs first, as in algorithm.js, and the trace must show the choice made at each value.",
+      "patterns": [
+        "greedy-choice",
+        "count-map"
+      ]
+    }
+  ]
+}

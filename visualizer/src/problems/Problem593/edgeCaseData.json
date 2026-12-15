@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem593",
+  "number": "593",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted squared pairwise distances",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Degenerate",
+    "Rectangle",
+    "Rotated",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-coincident",
+      "title": "Coincident points are never a square",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Degenerate",
+      "derivationTrace": "Requirement: four distinct corners are needed, so a zero side length must fail",
+      "inputExample": "[[0,0],[0,0],[0,0],[0,0]]",
+      "description": "Original case: every distance is zero. The smallest side must be positive.",
+      "testCriteria": "Result is false.",
+      "patterns": [
+        "zero-side-guard"
+      ]
+    },
+    {
+      "id": "req-rectangle",
+      "title": "A non-square rectangle fails the equal-side test",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rectangle",
+      "derivationTrace": "Requirement: four equal sides are required, not only right angles",
+      "inputExample": "[[0,0],[2,0],[2,1],[0,1]]",
+      "description": "Original case: opposite sides match but adjacent sides differ.",
+      "testCriteria": "Result is false.",
+      "patterns": [
+        "equal-sides-check"
+      ]
+    },
+    {
+      "id": "strat-rotated",
+      "title": "A rotated square passes the diagonal rule",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rotated",
+      "derivationTrace": "Strategy: after sorting six squared distances, the four smallest must be equal and the two largest must equal twice the side",
+      "inputExample": "[[1,0],[0,1],[-1,0],[0,-1]]",
+      "description": "Original case: a diamond with no axis-aligned sides. Its diagonals are longer than its sides by the right ratio.",
+      "testCriteria": "Result is true.",
+      "patterns": [
+        "sorted-distances",
+        "diagonal-ratio"
+      ]
+    },
+    {
+      "id": "strat-shuffled",
+      "title": "Input order does not change the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: sorting removes the dependence on which point is labelled first",
+      "inputExample": "[[1,1],[0,0],[1,0],[0,1]]",
+      "description": "Original case: a unit square with its corners listed in a scrambled order.",
+      "testCriteria": "Result is true.",
+      "patterns": [
+        "order-independence"
+      ]
+    }
+  ]
+}

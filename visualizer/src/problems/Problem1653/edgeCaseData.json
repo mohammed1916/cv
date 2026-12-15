@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1653",
+  "number": "1653",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix split cost scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Only One Letter",
+    "Split Point",
+    "Alternating"
+  ],
+  "cases": [
+    {
+      "id": "req-one-letter-b",
+      "title": "Only one letter type is already balanced",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Only One Letter",
+      "derivationTrace": "Requirement: a string of only b has no a before b pair, so no deletion is needed",
+      "inputExample": "{\"s\":\"bbbb\"}",
+      "description": "Every split point gives zero cost because there is no a to move past a b.",
+      "testCriteria": "The answer must be zero deletions.",
+      "patterns": [
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-two-letter",
+      "title": "Smallest string that needs a deletion",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Split Point",
+      "derivationTrace": "Requirement: the two letters are in the wrong order, so at least one deletion is needed",
+      "inputExample": "{\"s\":\"ba\"}",
+      "description": "The only split must either remove the leading b or the trailing a.",
+      "testCriteria": "The answer must be one deletion.",
+      "patterns": [
+        "prefix-sum",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "st-alternating",
+      "title": "Alternating letters need a cut in the middle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: at each split, cost is the count of b before it plus the count of a after it",
+      "inputExample": "{\"s\":\"babbaaba\"}",
+      "description": "The cheapest split sits where the running b count and remaining a count balance, not at either end.",
+      "testCriteria": "The minimum over all split points must be reported, including the split at the start.",
+      "patterns": [
+        "prefix-sum",
+        "dp-split-cost"
+      ]
+    },
+    {
+      "id": "st-dense-a-tail",
+      "title": "Many a letters at the tail",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: the split must consider the a letters that follow earlier b letters",
+      "inputExample": "{\"s\":\"aabbab\"}",
+      "description": "Two b letters appear before a late a, so the cheapest split keeps the early a letters and deletes the late ones.",
+      "testCriteria": "The solver must compare costs at each split rather than assuming the first split is best.",
+      "patterns": [
+        "prefix-sum",
+        "dp-split-cost"
+      ]
+    }
+  ]
+}

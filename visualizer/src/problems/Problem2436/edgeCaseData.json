@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2436",
+  "number": "2436",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy grow until the running gcd is one",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Contains One",
+    "Greedy Cut",
+    "Single Value"
+  ],
+  "cases": [
+    {
+      "id": "req-contains-one",
+      "title": "A value of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Contains One",
+      "derivationTrace": "Requirement: a value of one has gcd one with every subarray that contains it, so no valid split exists",
+      "inputExample": "[1,2]",
+      "description": "Any subarray that includes the one has a gcd of one, so the answer is impossible.",
+      "testCriteria": "The answer must be the impossible value and the trace must stop at the one.",
+      "patterns": [
+        "greedy-cut",
+        "gcd-chain"
+      ]
+    },
+    {
+      "id": "main-cut",
+      "title": "Cut when the gcd falls to one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy Cut",
+      "derivationTrace": "Strategy: grow the current subarray while the gcd stays above one, then start a new one",
+      "inputExample": "[6,10,3]",
+      "description": "The first two values share a factor, but adding the third drops the gcd to one, so a cut is needed.",
+      "testCriteria": "The trace must show the running gcd dropping to one and the new subarray starting at the failing value.",
+      "patterns": [
+        "greedy-cut",
+        "gcd-chain"
+      ]
+    },
+    {
+      "id": "main-restart",
+      "title": "Each new subarray restarts the gcd",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy Cut",
+      "derivationTrace": "Strategy: after a cut the running gcd restarts from the new value, not from the old gcd",
+      "inputExample": "[2,3,4]",
+      "description": "Several cuts happen in a row, and each new subarray begins with only its first value.",
+      "testCriteria": "The trace must restart the gcd after every cut and must not carry the previous gcd forward.",
+      "patterns": [
+        "greedy-cut",
+        "gcd-chain"
+      ]
+    },
+    {
+      "id": "req-single-group",
+      "title": "All values share a factor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: when every value shares a factor above one, one subarray is enough",
+      "inputExample": "[9,6]",
+      "description": "Both values are divisible by three, so the whole array can stay in one subarray.",
+      "testCriteria": "The answer must be a single subarray and the trace must never cut.",
+      "patterns": [
+        "greedy-cut",
+        "gcd-chain"
+      ]
+    }
+  ]
+}

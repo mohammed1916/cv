@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem466",
+  "number": "466",
+  "approaches": [
+    { "id": "main", "name": "Table over s2 positions", "isMain": true }
+  ],
+  "tags": ["No match", "Single letter", "Repeats", "Pointer carry"],
+  "cases": [
+    {
+      "id": "req-no-match",
+      "title": "A missing letter means no copies of s2",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: s2 may use letters that s1 never contains, so the pointer can never advance and the answer is zero",
+      "inputExample": "abc,3,xyz,2",
+      "description": "No letter of s2 appears in s1, so the first required character is never found.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["string-table", "pointer-advance"]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "A single shared letter completes once per copy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: both strings can have length one, so the smallest case must still produce a count",
+      "inputExample": "a,1,a,1",
+      "description": "One copy of s1 is one copy of s2, so the count is one.",
+      "testCriteria": "The answer is 1.",
+      "patterns": ["string-table"]
+    },
+    {
+      "id": "req-repeats",
+      "title": "Repeated s2 copies inside one s1 copy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: one copy of s1 can contain several full copies of s2, and n2 = 1 then returns the whole count",
+      "inputExample": "aaa,3,aa,1",
+      "description": "Nine a letters give four full copies of aa, and with n2 equal to one, the answer is four.",
+      "testCriteria": "The answer is 4.",
+      "patterns": ["string-table", "pointer-advance"]
+    },
+    {
+      "id": "str-pointer-carry",
+      "title": "A partial match carries into the next copy of s1",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pointer carry",
+      "derivationTrace": "Strategy: the table must record where the s2 pointer lands after each copy of s1, so a match that starts in one copy and finishes in the next is counted",
+      "inputExample": "acb,4,ab,2",
+      "description": "Each copy of acb completes one ab and leaves the pointer waiting for a, which the next copy supplies. Four copies therefore complete four copies of ab, and with n2 equal to two the answer is four divided by two.",
+      "testCriteria": "The answer is 2.",
+      "patterns": ["string-table", "pointer-advance"]
+    }
+  ]
+}

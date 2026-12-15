@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1994",
+  "number": "1994",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bitmask DP over distinct prime sets",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bitmask",
+    "Primes",
+    "Ones",
+    "Squarefree"
+  ],
+  "cases": [
+    {
+      "id": "req-only-ones",
+      "title": "Only ones in the array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ones",
+      "derivationTrace": "Requirement: each 1 can join or stay out of any subset without changing the product",
+      "inputExample": "[1,1,1]",
+      "description": "With only ones every non-empty subset is good, so the count depends only on the number of ones.",
+      "testCriteria": "The count matches the number of non-empty subsets of the ones.",
+      "patterns": [
+        "ones-free-choice",
+        "subset-count"
+      ]
+    },
+    {
+      "id": "req-not-squarefree",
+      "title": "Squares of a prime are never good",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Squarefree",
+      "derivationTrace": "Requirement: a value with a squared prime factor cannot be part of a good subset",
+      "inputExample": "[4,4,4,2]",
+      "description": "Repeated squares of 2 are excluded, leaving only the value 2 as a possible good choice.",
+      "testCriteria": "Values with repeated primes are skipped and the count stays small.",
+      "patterns": [
+        "squarefree-filter"
+      ]
+    },
+    {
+      "id": "main-prime-overlap",
+      "title": "Shared primes block combinations",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Primes",
+      "derivationTrace": "Strategy: two values can join together only when their prime bit masks do not overlap",
+      "inputExample": "[6,10,15,2,3]",
+      "description": "Several values share 2, 3 or 5, so the bitmask must reject combinations that repeat a prime.",
+      "testCriteria": "The visual must show which masks overlap and which transitions are allowed.",
+      "patterns": [
+        "prime-bitmask-dp",
+        "subset-dp"
+      ]
+    },
+    {
+      "id": "req-prime-and-one",
+      "title": "Primes with ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ones",
+      "derivationTrace": "Requirement: ones multiply the count by two for every one, on top of the prime subsets",
+      "inputExample": "[30,29,1,1]",
+      "description": "A squarefree product of three primes mixes with a prime alone and two ones.",
+      "testCriteria": "The ones must scale the count without changing which prime subsets are valid.",
+      "patterns": [
+        "ones-free-choice",
+        "prime-bitmask-dp"
+      ]
+    }
+  ]
+}

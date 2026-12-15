@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem612",
+  "number": "612",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Closest pair by squared distance",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two points",
+    "Pair once",
+    "Rounding"
+  ],
+  "cases": [
+    {
+      "id": "req-two-points",
+      "title": "Two points give one candidate pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two points",
+      "derivationTrace": "Requirement: with two distinct points there is exactly one pair to compare",
+      "description": "The only unordered pair is the two points, so the answer is their single distance.",
+      "testCriteria": "The visual should show one candidate pair and the distance rounded at the end.",
+      "patterns": [
+        "single-pair"
+      ],
+      "inputExample": "{\"points\":[{\"x\":0,\"y\":0},{\"x\":3,\"y\":4}]}"
+    },
+    {
+      "id": "str-pair-once",
+      "title": "Each unordered pair is compared once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair once",
+      "derivationTrace": "Strategy: compare unordered pairs and keep the smallest squared distance",
+      "description": "Each pair should be examined one time, and the comparison uses squared distances to avoid early square roots.",
+      "testCriteria": "The visual should show each pair once and keep only the smallest squared value.",
+      "patterns": [
+        "unordered-pairs"
+      ],
+      "inputExample": "{\"points\":[{\"x\":1,\"y\":1},{\"x\":4,\"y\":1},{\"x\":-2,\"y\":5}]}"
+    },
+    {
+      "id": "str-later-pair",
+      "title": "The closest pair is not the first pair",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pair once",
+      "derivationTrace": "Strategy: keep a running minimum across all pairs",
+      "description": "The first pair is far apart, so the running minimum must be replaced when a later pair is closer.",
+      "testCriteria": "The visual should update the kept pair when it finds the closer later pair.",
+      "patterns": [
+        "running-minimum"
+      ],
+      "inputExample": "{\"points\":[{\"x\":0,\"y\":0},{\"x\":10,\"y\":0},{\"x\":10,\"y\":1}]}"
+    },
+    {
+      "id": "str-round-end",
+      "title": "Rounding happens only on the final distance",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: take one square root at the end and round once",
+      "description": "The closest squared distance is not a perfect square, so the final root produces a fraction that must be rounded once.",
+      "testCriteria": "The visual should show the squared value, then one root, then the two-decimal result.",
+      "patterns": [
+        "round-last"
+      ],
+      "inputExample": "{\"points\":[{\"x\":0,\"y\":0},{\"x\":1,\"y\":2},{\"x\":5,\"y\":5}]}"
+    }
+  ]
+}

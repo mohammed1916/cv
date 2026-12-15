@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1247",
+  "number": "1247",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count mismatch pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal Strings",
+    "Impossible Parity",
+    "Matched Pairs",
+    "Mixed Leftover"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Equal strings need no swaps",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Strings",
+      "derivationTrace": "Requirement: with no mismatches the answer is zero",
+      "inputExample": "[\"xy\",\"xy\"]",
+      "description": "Every position already matches.",
+      "testCriteria": "The answer is 0.",
+      "patterns": [
+        "mismatch-count"
+      ]
+    },
+    {
+      "id": "req-parity",
+      "title": "An odd mismatch count is impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible Parity",
+      "derivationTrace": "Requirement: each swap changes the mismatch count by an even amount, so an odd total cannot reach zero",
+      "inputExample": "[\"xx\",\"yx\"]",
+      "description": "Only one position differs.",
+      "testCriteria": "The answer is -1.",
+      "patterns": [
+        "mismatch-count",
+        "parity-check"
+      ]
+    },
+    {
+      "id": "strat-pair",
+      "title": "Two matched pairs cost one swap each",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Matched Pairs",
+      "derivationTrace": "Each xy mismatch pairs with a yx mismatch, so one swap fixes two positions",
+      "inputExample": "[\"xxyy\",\"yyxx\"]",
+      "description": "Two mismatches of each kind lie in different positions.",
+      "testCriteria": "The answer is 2.",
+      "patterns": [
+        "mismatch-count",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-leftover",
+      "title": "One of each kind is left over",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Leftover",
+      "derivationTrace": "After pairing as many as possible, one xy and one yx remain, and they cost two swaps",
+      "inputExample": "[\"xyx\",\"yxx\"]",
+      "description": "The mismatches do not pair up evenly within one kind.",
+      "testCriteria": "The answer is 2.",
+      "patterns": [
+        "mismatch-count",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3166",
+  "number": "3166",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-car aggregate over parking stays",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Minutes",
+    "Tie Lot",
+    "Single Stay"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One stay for one car",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Stay",
+      "derivationTrace": "Requirement: one transaction gives one total and one lot",
+      "inputExample": "{\"ParkingTransactions\":[{\"transaction_id\":1,\"car_id\":10,\"lot_id\":3,\"entry_time\":60,\"exit_time\":120,\"fee_paid\":4}]}",
+      "description": "The minimal group checks the aggregation path.",
+      "testCriteria": "The car must appear once with the duration and fee of that stay.",
+      "patterns": [
+        "aggregate-per-group",
+        "edge-single"
+      ]
+    },
+    {
+      "id": "req-short",
+      "title": "Very short stay",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Minutes",
+      "derivationTrace": "Requirement: a stay of one minute is valid since exit is after entry",
+      "inputExample": "{\"ParkingTransactions\":[{\"transaction_id\":2,\"car_id\":11,\"lot_id\":1,\"entry_time\":500,\"exit_time\":501,\"fee_paid\":0}]}",
+      "description": "The shortest allowed stay checks the rate average where minutes are small.",
+      "testCriteria": "The row must be counted, not dropped for a small duration.",
+      "patterns": [
+        "aggregate-per-group",
+        "short-duration"
+      ]
+    },
+    {
+      "id": "main-lot",
+      "title": "Car parks in two lots",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie Lot",
+      "derivationTrace": "Strategy: the lot with the most time is chosen per car, and ties need a stated rule",
+      "inputExample": "{\"ParkingTransactions\":[{\"transaction_id\":3,\"car_id\":12,\"lot_id\":4,\"entry_time\":0,\"exit_time\":60,\"fee_paid\":2},{\"transaction_id\":4,\"car_id\":12,\"lot_id\":5,\"entry_time\":100,\"exit_time\":160,\"fee_paid\":3}]}",
+      "description": "Two lots with equal time test the lot-choice rule.",
+      "testCriteria": "The trace must show the chosen lot and the rule that picked it.",
+      "patterns": [
+        "aggregate-per-group",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "main-rate",
+      "title": "Average hourly rate from totals",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Minutes",
+      "derivationTrace": "Strategy: the average is total fees over total hours, not an average of per-stay rates",
+      "inputExample": "{\"ParkingTransactions\":[{\"transaction_id\":5,\"car_id\":13,\"lot_id\":2,\"entry_time\":0,\"exit_time\":30,\"fee_paid\":5},{\"transaction_id\":6,\"car_id\":13,\"lot_id\":2,\"entry_time\":200,\"exit_time\":500,\"fee_paid\":1}]}",
+      "description": "Mixing a short expensive stay with a long cheap one shows the difference between the two averages.",
+      "testCriteria": "The rate must come from the summed fees and summed minutes.",
+      "patterns": [
+        "aggregate-per-group",
+        "weighted-average"
+      ]
+    }
+  ]
+}

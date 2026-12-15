@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1652",
+  "number": "1652",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Ring window sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Shift",
+    "Wraparound",
+    "Negative Shift"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-shift",
+      "title": "Zero shift replaces every value with zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Shift",
+      "derivationTrace": "Requirement: k equal to zero means no window, so every output is zero",
+      "inputExample": "{\"code\":[5,7,1,4],\"k\":0}",
+      "description": "The window is empty at every position, so the decrypted ring is all zeros.",
+      "testCriteria": "Every position must report zero; a window that accidentally includes the centre fails.",
+      "patterns": [
+        "sliding-window",
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A one-element ring has no neighbours",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Shift",
+      "derivationTrace": "Requirement: with length 1, the only allowed k is 0",
+      "inputExample": "{\"code\":[-6],\"k\":0}",
+      "description": "The ring has one value and no neighbour window, so the output is zero.",
+      "testCriteria": "The output must be a single zero, not the value itself.",
+      "patterns": [
+        "boundary-case"
+      ]
+    },
+    {
+      "id": "st-wrap-forward",
+      "title": "Forward window wraps past the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wraparound",
+      "derivationTrace": "Strategy: indices are taken modulo n, so a forward window crosses from the last index to the first",
+      "inputExample": "{\"code\":[3,8,2,6,5],\"k\":-4}",
+      "description": "Negative k reads the four values before each index on the ring, wrapping past index zero.",
+      "testCriteria": "Each output must use modular neighbours; a plain slice without wrapping fails at the start.",
+      "patterns": [
+        "sliding-window",
+        "modular-index"
+      ]
+    },
+    {
+      "id": "st-negative-shift",
+      "title": "Backward window with a positive shift",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Shift",
+      "derivationTrace": "Strategy: positive k reads the next k values, which may include the starting position when k is large",
+      "inputExample": "{\"code\":[9,-1,4],\"k\":2}",
+      "description": "Negative values in the ring still sum normally, and the forward window must not double-count its start.",
+      "testCriteria": "The sums must follow the signed values exactly, including the negative entry.",
+      "patterns": [
+        "sliding-window",
+        "modular-index"
+      ]
+    }
+  ]
+}

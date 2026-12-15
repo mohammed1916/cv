@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1464",
+  "number": "1464",
+  "approaches": [
+    { "id": "two-largest", "name": "Track the two largest", "isMain": true },
+    { "id": "pair-scan", "name": "Try every pair", "isMain": false },
+    { "id": "sort-take-two", "name": "Sort, then take two", "isMain": false }
+  ],
+  "tags": ["Equal values", "Ones contribute zero", "Largest not first", "Repeated maximum"],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Two equal values must be different positions",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: the two elements must come from different positions, even when they hold the same value",
+      "inputExample": "[3,3]",
+      "description": "Both values are equal, so the answer is the product of two copies of two, and not a case of using one value twice.",
+      "testCriteria": "The output is 4.",
+      "patterns": ["two-largest", "distinct-positions"]
+    },
+    {
+      "id": "req-ones",
+      "title": "Reduced ones give zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ones contribute zero",
+      "derivationTrace": "Requirement: each value is reduced by one before multiplying, so a value of one contributes zero",
+      "inputExample": "[1,1]",
+      "description": "Both reduced values are zero, so the product is zero.",
+      "testCriteria": "The output is 0.",
+      "patterns": ["two-largest", "boundary-value"]
+    },
+    {
+      "id": "req-largest-not-first",
+      "title": "The best pair is not at the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest not first",
+      "derivationTrace": "Requirement: the two largest values may appear anywhere in the array",
+      "inputExample": "[2,9,5,1]",
+      "description": "The best pair uses the nine and the five, which are not the first two values.",
+      "testCriteria": "The output is 32, from the reduced values of eight and four.",
+      "patterns": ["two-largest"]
+    },
+    {
+      "id": "strat-repeated-max",
+      "title": "A repeated maximum counts as two elements",
+      "origin": "strategy",
+      "approach": "pair-scan",
+      "tag": "Repeated maximum",
+      "derivationTrace": "Strategy: the pair scan compares positions, so two equal maxima at different indexes are a valid pair",
+      "inputExample": "[7,2,7]",
+      "description": "The largest value appears twice. A running-maximum update that only replaces on a strictly larger value must still keep the second copy as the runner-up.",
+      "testCriteria": "The output is 36, from two reduced values of six.",
+      "patterns": ["two-largest", "repeated-maximum"]
+    }
+  ]
+}

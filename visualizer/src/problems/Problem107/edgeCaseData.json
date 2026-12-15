@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem107",
+  "number": "107",
+  "approaches": [
+    { "id": "level-then-reverse", "name": "Level-order then reverse", "isMain": true }
+  ],
+  "tags": ["Empty tree", "Single level", "Level reversal", "Skewed"],
+  "cases": [
+    {
+      "id": "req-empty-tree",
+      "title": "No root gives no levels",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty tree",
+      "derivationTrace": "Requirement: the tree may have no nodes",
+      "inputExample": "[]",
+      "description": "No level is collected, so the reverse step reverses an empty list.",
+      "testCriteria": "The result is an empty list.",
+      "patterns": ["empty-input", "bfs-level-queue"]
+    },
+    {
+      "id": "req-single-node",
+      "title": "One level needs no reordering",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single level",
+      "derivationTrace": "Requirement: a single root forms one level, and reversing one level changes nothing",
+      "inputExample": "[3]",
+      "description": "The result must hold exactly one row, which is the root.",
+      "testCriteria": "The result has one row with the single value.",
+      "patterns": ["single-node", "bfs-level-queue"]
+    },
+    {
+      "id": "strat-level-reversal",
+      "title": "Reverse the levels, keep each level's order",
+      "origin": "strategy",
+      "approach": "level-then-reverse",
+      "tag": "Level reversal",
+      "derivationTrace": "Strategy: collect levels top to bottom, then reverse the list of levels without reversing the values inside each level",
+      "inputExample": "[2,5,7,null,8,null,4]",
+      "description": "Three levels have two values in the middle level and two at the bottom, so a solver that reverses the values as well gets the wrong rows.",
+      "testCriteria": "The deepest level comes first, and the values within each level keep left-to-right order.",
+      "patterns": ["bfs-level-queue", "reverse-level-list"]
+    },
+    {
+      "id": "req-left-chain",
+      "title": "A left chain reverses to a bottom-up list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Skewed",
+      "derivationTrace": "Requirement: a path-shaped tree produces one value per level, so the reversal must be exact",
+      "inputExample": "[1,2,null,3]",
+      "description": "Each level has one value, so the output is the chain read from the bottom up.",
+      "testCriteria": "The levels come out from the deepest node to the root, one value per row.",
+      "patterns": ["one-sided-tree", "reverse-level-list"]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2356",
+  "number": "2356",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Distinct count per teacher with GROUP BY",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicate rows",
+    "Shared subject",
+    "Single teacher"
+  ],
+  "cases": [
+    {
+      "id": "str-duplicates",
+      "title": "Repeated rows and departments do not add subjects",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate rows",
+      "derivationTrace": "Strategy: COUNT(DISTINCT subject_id) per teacher ignores repeated rows and other columns",
+      "inputExample": "{\"Teacher\":[[1,2,3],[1,2,3],[1,2,4]]}",
+      "description": "Original case: the same subject appears in several rows, with a second department.",
+      "testCriteria": "The count for teacher 1 must count the subject once despite the repeats.",
+      "patterns": [
+        "count-distinct",
+        "group-by"
+      ]
+    },
+    {
+      "id": "req-single-row",
+      "title": "A teacher with one row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single teacher",
+      "derivationTrace": "Requirement: a teacher can appear once",
+      "inputExample": "{\"Teacher\":[[5,9,1]]}",
+      "description": "Original case: the smallest table.",
+      "testCriteria": "The result must list teacher 5 with a count equal to its distinct subjects.",
+      "patterns": [
+        "count-distinct",
+        "group-by"
+      ]
+    },
+    {
+      "id": "str-shared",
+      "title": "Two teachers with the same subject are counted separately",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared subject",
+      "derivationTrace": "Strategy: grouping is per teacher, so a shared subject counts for each teacher",
+      "inputExample": "{\"Teacher\":[[1,7,1],[2,7,1]]}",
+      "description": "Original case: one subject, two teachers.",
+      "testCriteria": "Each teacher must get its own count of one.",
+      "patterns": [
+        "count-distinct",
+        "group-by"
+      ]
+    }
+  ]
+}

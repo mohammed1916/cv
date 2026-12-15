@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3058",
+  "number": "3058",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Neighbour set intersection",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Isolated pair",
+    "Shared neighbour",
+    "Star"
+  ],
+  "cases": [
+    {
+      "id": "req-isolated-pair",
+      "title": "Pair with no other friends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated pair",
+      "derivationTrace": "Requirement: a pair with no shared neighbour has no mutual friend",
+      "inputExample": "{\"Friends\":[{\"user_id1\":1,\"user_id2\":2}]}",
+      "description": "The only friendship has no other neighbours on either side.",
+      "testCriteria": "The pair must appear in the result.",
+      "patterns": [
+        "neighbour-set",
+        "empty-intersection"
+      ]
+    },
+    {
+      "id": "strat-shared-neighbour",
+      "title": "One shared friend",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared neighbour",
+      "derivationTrace": "Strategy: intersecting the two neighbour sets detects any shared friend",
+      "inputExample": "{\"Friends\":[{\"user_id1\":1,\"user_id2\":2},{\"user_id1\":1,\"user_id2\":3},{\"user_id1\":2,\"user_id2\":3}]}",
+      "description": "Users 1 and 2 both know user 3, so the pair has a mutual friend.",
+      "testCriteria": "The trace must show the intersection containing the shared user and the pair excluded.",
+      "patterns": [
+        "set-intersection",
+        "neighbour-set"
+      ]
+    },
+    {
+      "id": "req-star",
+      "title": "Hub with many leaves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Star",
+      "derivationTrace": "Requirement: every pair of leaves shares the hub, so only hub pairs can be checked",
+      "inputExample": "{\"Friends\":[{\"user_id1\":9,\"user_id2\":1},{\"user_id1\":9,\"user_id2\":2},{\"user_id1\":9,\"user_id2\":3}]}",
+      "description": "A central user with three friends; each hub-leaf pair shares no other friend.",
+      "testCriteria": "Each listed hub-leaf pair must be checked against the neighbour sets, with no false shared friend found.",
+      "patterns": [
+        "hub-structure",
+        "neighbour-set"
+      ]
+    }
+  ]
+}

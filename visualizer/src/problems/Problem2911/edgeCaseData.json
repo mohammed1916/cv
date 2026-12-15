@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2911",
+  "number": "2911",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Precomputed semi-palindrome costs with partition DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Partition",
+    "Boundary",
+    "Short Parts"
+  ],
+  "cases": [
+    {
+      "id": "req-maximum-k",
+      "title": "Maximum k forces pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: k can be at most half the length, so at the limit every part has length two",
+      "inputExample": "{\"s\":\"abcdab\",\"k\":3}",
+      "description": "Each part must be a pair, so every pair is judged alone; a pair of equal letters costs nothing and a mismatched pair costs one change.",
+      "testCriteria": "The trace shows three length-two parts and a cost for each mismatched pair.",
+      "patterns": [
+        "partition-dp",
+        "pair-cost"
+      ]
+    },
+    {
+      "id": "req-already-semi",
+      "title": "A string that is already semi-palindromic needs no change",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short Parts",
+      "derivationTrace": "Requirement: the cost of a part is zero when some divisor layout already makes it a semi-palindrome",
+      "inputExample": "{\"s\":\"abab\",\"k\":1}",
+      "description": "With divisor 2 the positions of equal residue read as aa and bb, so the whole string costs nothing.",
+      "testCriteria": "The trace records a zero cost for the full string.",
+      "patterns": [
+        "semi-palindrome-cost",
+        "divisor-layout"
+      ]
+    },
+    {
+      "id": "str-single-part",
+      "title": "One part covers the whole string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: with k equal to one, the DP reads only the cost of the full substring",
+      "inputExample": "{\"s\":\"xyzzyx\",\"k\":1}",
+      "description": "The DP must not try splits when k is one; the full string is itself a palindrome and therefore costs nothing.",
+      "testCriteria": "The trace uses a single part spanning all indices and no split boundary.",
+      "patterns": [
+        "partition-dp",
+        "single-part"
+      ]
+    }
+  ]
+}

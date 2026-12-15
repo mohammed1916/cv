@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3465",
+  "number": "3465",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Regex pattern filter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Glued Text",
+    "Lowercase Letters",
+    "Boundary Match",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-glued",
+      "title": "Serial glued to a letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Glued Text",
+      "derivationTrace": "Requirement: the serial must stand alone, not touch another letter or digit",
+      "inputExample": "{\"products\":[{\"product_id\":1,\"product_name\":\"A\",\"description\":\"XSN-1234-AB\"}]}",
+      "description": "The serial is preceded by a letter, so it does not stand alone.",
+      "testCriteria": "Answer must exclude the product.",
+      "patterns": [
+        "boundary-match",
+        "regex-filter"
+      ]
+    },
+    {
+      "id": "req-lowercase",
+      "title": "Lowercase prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Lowercase Letters",
+      "derivationTrace": "Requirement: the prefix SN is case sensitive in this teaching rule",
+      "inputExample": "{\"products\":[{\"product_id\":2,\"product_name\":\"B\",\"description\":\"sn-1234-ab\"}]}",
+      "description": "The letters are lowercase, so the pattern does not hold.",
+      "testCriteria": "Answer must exclude the product.",
+      "patterns": [
+        "regex-filter"
+      ]
+    },
+    {
+      "id": "req-punctuation",
+      "title": "Serial inside punctuation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary Match",
+      "derivationTrace": "Requirement: parentheses and full stops count as a boundary",
+      "inputExample": "{\"products\":[{\"product_id\":3,\"product_name\":\"C\",\"description\":\"Serial (SN-0001-QX).\"}]}",
+      "description": "Punctuation on both sides still isolates the serial.",
+      "testCriteria": "Answer must include the product.",
+      "patterns": [
+        "boundary-match"
+      ]
+    },
+    {
+      "id": "strat-order",
+      "title": "Output sorted by product id",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the kept rows are returned by product_id regardless of input order",
+      "inputExample": "{\"products\":[{\"product_id\":9,\"product_name\":\"Z\",\"description\":\"SN-0002-AB\"},{\"product_id\":2,\"product_name\":\"Y\",\"description\":\"SN-0003-CD\"}]}",
+      "description": "Both rows match, and the output order is the only thing to check.",
+      "testCriteria": "Answer must list product 2 before product 9.",
+      "patterns": [
+        "order-by",
+        "regex-filter"
+      ]
+    }
+  ]
+}

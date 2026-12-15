@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3078",
+  "number": "3078",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Slide the pattern with a letter-to-digit mapping",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Literal digits",
+    "Letter bijection",
+    "No match"
+  ],
+  "cases": [
+    {
+      "id": "req-one-cell",
+      "title": "A one-cell pattern matches any cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Literal digits",
+      "derivationTrace": "Requirement: a 1 by 1 pattern is the smallest window",
+      "inputExample": "{\"board\":[[7]],\"pattern\":[\"a\"]}",
+      "description": "Checks the window loop on the smallest board and a single letter mapping.",
+      "testCriteria": "The window must match at the only position, with the letter mapped to the single digit.",
+      "patterns": [
+        "minimum-size",
+        "letter-digit-mapping"
+      ]
+    },
+    {
+      "id": "req-literal-only",
+      "title": "A pattern of digits only must match exactly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Literal digits",
+      "derivationTrace": "Requirement: literal digits in the pattern must equal the board digits, with no mapping involved",
+      "inputExample": "{\"board\":[[1,2],[3,4]],\"pattern\":[\"5\"]}",
+      "description": "No cell equals the literal, so no window matches.",
+      "testCriteria": "The answer must report no match when no cell equals the literal digit.",
+      "patterns": [
+        "literal-match",
+        "no-match"
+      ]
+    },
+    {
+      "id": "strat-injective",
+      "title": "Two letters cannot share one digit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Letter bijection",
+      "derivationTrace": "Strategy: a letter already mapped to a digit must keep it, and a new letter may not reuse a digit used by another letter or a literal",
+      "inputExample": "{\"board\":[[1,2,1],[2,1,2]],\"pattern\":[\"ab\",\"ba\"]}",
+      "description": "Repeated digits on the board test that different letters map to different digits.",
+      "testCriteria": "A window is rejected when two distinct letters would map to the same digit.",
+      "patterns": [
+        "letter-digit-mapping",
+        "injective-mapping"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "Distinct letters need distinct digits on a uniform board",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: a uniform board offers only one digit, so two distinct letters cannot both map",
+      "inputExample": "{\"board\":[[0,0],[0,0]],\"pattern\":[\"ab\"]}",
+      "description": "Shows the injective rule in the simplest possible way.",
+      "testCriteria": "The answer must report no match because two letters cannot share a single digit.",
+      "patterns": [
+        "injective-mapping",
+        "no-match"
+      ]
+    }
+  ]
+}

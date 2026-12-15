@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1742",
+  "number": "1742",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit-sum bucket counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Range edges",
+    "Ties",
+    "Repeated box"
+  ],
+  "cases": [
+    {
+      "id": "req-single-ball",
+      "title": "One ball in range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Range edges",
+      "derivationTrace": "Requirement: the range may contain one ball",
+      "inputExample": "{\"lowLimit\":5,\"highLimit\":5}",
+      "description": "A single ball fills one box, so the largest count is 1.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "digit-sum-bucket"
+      ]
+    },
+    {
+      "id": "main-tie-boxes",
+      "title": "Several boxes with equal counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: count each digit-sum box and take the maximum",
+      "inputExample": "{\"lowLimit\":10,\"highLimit\":12}",
+      "description": "Balls 10, 11 and 12 go to boxes 1, 2 and 3, so the maximum is shared.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "digit-sum-bucket",
+        "max-count"
+      ]
+    },
+    {
+      "id": "main-carry-boundary",
+      "title": "Range crosses a hundred",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Range edges",
+      "derivationTrace": "Strategy: digit sums of 100 and above use the same rule",
+      "inputExample": "{\"lowLimit\":95,\"highLimit\":105}",
+      "description": "The range crosses from two digits into three digits, so the digit sum must be computed correctly.",
+      "testCriteria": "The answer is 1 and each box is counted once.",
+      "patterns": [
+        "digit-sum-bucket"
+      ]
+    },
+    {
+      "id": "req-repeated-box",
+      "title": "Two balls share a box",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated box",
+      "derivationTrace": "Requirement: balls with the same digit sum share a box",
+      "inputExample": "{\"lowLimit\":19,\"highLimit\":28}",
+      "description": "Balls 19 and 28 both have digit sum 10, so that box holds two balls.",
+      "testCriteria": "The answer is 2.",
+      "patterns": [
+        "digit-sum-bucket",
+        "max-count"
+      ]
+    }
+  ]
+}

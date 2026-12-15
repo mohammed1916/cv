@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3340",
+  "number": "3340",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Alternating index sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two digits",
+    "Zeros",
+    "Index parity",
+    "Odd length"
+  ],
+  "cases": [
+    {
+      "id": "req-two-digits",
+      "title": "Two digits that differ",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two digits",
+      "derivationTrace": "Requirement: the shortest string has one digit at an even index and one at an odd index",
+      "inputExample": "{\"num\":\"12\"}",
+      "description": "The even-index sum is the first digit and the odd-index sum is the second, so they differ.",
+      "testCriteria": "The answer must be the not-balanced result, with both sums visible in the trace.",
+      "patterns": [
+        "index-parity-sum"
+      ]
+    },
+    {
+      "id": "req-zeros",
+      "title": "All zero digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zeros contribute nothing, so any zero string balances",
+      "inputExample": "{\"num\":\"00\"}",
+      "description": "Both sums are zero, so the string is balanced regardless of length.",
+      "testCriteria": "The trace must show both sums at zero.",
+      "patterns": [
+        "index-parity-sum"
+      ]
+    },
+    {
+      "id": "str-index-parity",
+      "title": "Balanced by position, not value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Index parity",
+      "derivationTrace": "Strategy: a string can balance even though neighbouring digits are not equal",
+      "inputExample": "{\"num\":\"1331\"}",
+      "description": "The sums are taken over index parity, so the pattern of repeated digits must be read by position.",
+      "testCriteria": "The trace must show the even-index digits and odd-index digits separately.",
+      "patterns": [
+        "index-parity-sum",
+        "position-split"
+      ]
+    },
+    {
+      "id": "str-odd-length",
+      "title": "Odd length string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd length",
+      "derivationTrace": "Strategy: an odd length gives one more digit on the even side, so a tie needs the extra digit to be zero",
+      "inputExample": "{\"num\":\"123\"}",
+      "description": "The even side holds one more position than the odd side in an odd-length string.",
+      "testCriteria": "The trace must show the two sums computed over the correct positions with no off-by-one.",
+      "patterns": [
+        "index-parity-sum",
+        "off-by-one"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1594",
+  "number": "1594",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track largest and smallest product per cell",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single cell",
+    "Zero cell",
+    "Negative flip",
+    "Negative total"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "Single negative cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: a 1 by 1 grid has one path whose product is the cell value",
+      "inputExample": "{\"grid\":[[-3]]}",
+      "description": "The only path is the single cell, so the answer is its value.",
+      "testCriteria": "The answer must be negative and not clamped to zero.",
+      "patterns": [
+        "dp-min-max",
+        "path-product"
+      ]
+    },
+    {
+      "id": "req-zero-cell",
+      "title": "Zero blocks a path",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero cell",
+      "derivationTrace": "Requirement: a path through a zero has product zero",
+      "inputExample": "{\"grid\":[[0,-1],[-2,0]]}",
+      "description": "Every route here passes a zero, so the best non-negative product is zero.",
+      "testCriteria": "The answer must be zero, not a negative product.",
+      "patterns": [
+        "dp-min-max",
+        "path-product"
+      ]
+    },
+    {
+      "id": "strat-flip-sign",
+      "title": "Two negatives make a positive",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative flip",
+      "derivationTrace": "Strategy: keep the smallest product so far because a later negative can turn it into the largest",
+      "inputExample": "{\"grid\":[[-2,4],[-3,1]]}",
+      "description": "The route through the negative lower cell gives a larger value than the route that multiplies the first negative by 4.",
+      "testCriteria": "The solver must keep both extremes, so the best positive route is found.",
+      "patterns": [
+        "dp-min-max",
+        "sign-flip"
+      ]
+    },
+    {
+      "id": "strat-all-negative",
+      "title": "Every path is negative",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative total",
+      "derivationTrace": "Strategy: when all paths are negative, the answer is the least negative product",
+      "inputExample": "{\"grid\":[[-1,-1],[-1,-1]]}",
+      "description": "Each path multiplies an odd number of negatives, so no path is non-negative.",
+      "testCriteria": "The solver must return the negative product instead of reporting no path.",
+      "patterns": [
+        "dp-min-max",
+        "sign-flip"
+      ]
+    }
+  ]
+}

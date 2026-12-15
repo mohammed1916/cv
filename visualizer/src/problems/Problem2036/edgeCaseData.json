@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2036",
+  "number": "2036",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-state alternating dynamic programming",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sign alternation",
+    "Negative values",
+    "Reset"
+  ],
+  "cases": [
+    {
+      "id": "single-negative",
+      "title": "Single negative element",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "When every value is negative, the best nonempty subarray is the largest single element.",
+      "inputExample": "[-3]",
+      "description": "There is only one candidate subarray with sum -3.",
+      "testCriteria": "The answer must be the single value.",
+      "patterns": [
+        "two-state-dp",
+        "nonempty-constraint"
+      ]
+    },
+    {
+      "id": "all-negative-pick-best",
+      "title": "All negative with alternation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative values",
+      "derivationTrace": "Adding a second element always lowers the alternating sum when both are negative.",
+      "inputExample": "[-1,-2,-3]",
+      "description": "The best choice is one element, so extending never helps.",
+      "testCriteria": "The solver must keep the single best element rather than restart a longer subarray.",
+      "patterns": [
+        "two-state-dp",
+        "nonempty-constraint"
+      ]
+    },
+    {
+      "id": "plus-minus-reset",
+      "title": "A reset is better than continuing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sign alternation",
+      "derivationTrace": "Starting over at a large value can beat continuing a subarray whose alternating sum has already dropped.",
+      "inputExample": "[1,-2,3,-4]",
+      "description": "Continuing from the early values loses value, while a fresh start at 3 keeps a larger sum.",
+      "testCriteria": "The solver must track both states and allow a restart.",
+      "patterns": [
+        "two-state-dp",
+        "reset-state"
+      ]
+    }
+  ]
+}

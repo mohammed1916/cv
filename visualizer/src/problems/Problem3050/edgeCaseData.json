@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3050",
+  "number": "3050",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate topping triples",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Size",
+    "Ties",
+    "Ordering"
+  ],
+  "cases": [
+    {
+      "id": "req-two-toppings",
+      "title": "Fewer than three toppings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Size",
+      "derivationTrace": "Requirement: a pizza needs three different toppings",
+      "inputExample": "{\"Toppings\":[{\"topping_name\":\"olive\",\"cost\":1},{\"topping_name\":\"basil\",\"cost\":2}]}",
+      "description": "Only two toppings exist, so no three-topping pizza can be formed.",
+      "testCriteria": "The result must be empty, with no pizza row.",
+      "patterns": [
+        "combination-count",
+        "empty-result"
+      ]
+    },
+    {
+      "id": "req-equal-totals",
+      "title": "Equal totals with different names",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: rows must be ordered by total cost, then by pizza name",
+      "inputExample": "{\"Toppings\":[{\"topping_name\":\"cheese\",\"cost\":2},{\"topping_name\":\"ham\",\"cost\":3},{\"topping_name\":\"corn\",\"cost\":4},{\"topping_name\":\"pepper\",\"cost\":1},{\"topping_name\":\"tuna\",\"cost\":5}]}",
+      "description": "Several triples share the same total cost, so their order depends on the name tie-break.",
+      "testCriteria": "The solver output must order equal totals by the pizza name rule it uses.",
+      "patterns": [
+        "tie-break-ordering",
+        "sorted-output"
+      ]
+    },
+    {
+      "id": "strat-enumerate-all",
+      "title": "Every triple is generated once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: enumerate combinations, not permutations, so each set appears once",
+      "inputExample": "{\"Toppings\":[{\"topping_name\":\"mushroom\",\"cost\":3},{\"topping_name\":\"onion\",\"cost\":2},{\"topping_name\":\"beef\",\"cost\":5},{\"topping_name\":\"egg\",\"cost\":1}]}",
+      "description": "Four toppings give four triples; reordering the same three toppings must not create duplicate rows.",
+      "testCriteria": "The trace must show each combination generated once and the total equal to the sum of its three costs.",
+      "patterns": [
+        "combinations",
+        "no-duplicates"
+      ]
+    }
+  ]
+}

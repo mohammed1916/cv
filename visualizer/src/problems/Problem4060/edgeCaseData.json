@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4060",
+  "number": "4060",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit walk with a parity table",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Digit Length",
+    "Parity",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single-number",
+      "title": "Single number range",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: when l equals r the range is one integer, so the count is a single parity check",
+      "inputExample": "{\"l\":7,\"r\":7}",
+      "description": "One number is checked directly; the visual should show the digit walk on a single value.",
+      "testCriteria": "Answer reflects only that number.",
+      "patterns": [
+        "digit-dp",
+        "parity-table",
+        "edge-single"
+      ]
+    },
+    {
+      "id": "req-digit-length",
+      "title": "Range across digit lengths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digit Length",
+      "derivationTrace": "Requirement: the range may span one-digit, two-digit and longer numbers, so shorter lengths must be added separately",
+      "inputExample": "{\"l\":8,\"r\":123}",
+      "description": "The walk must combine complete shorter lengths with the bounded top length.",
+      "testCriteria": "Visual shows the split between complete lengths and the bounded part.",
+      "patterns": [
+        "digit-dp",
+        "length-split"
+      ]
+    },
+    {
+      "id": "str-prefix-smaller",
+      "title": "Smaller prefix can finish with any parity",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: when a digit is lowered, the remaining positions are free and any parity count can be completed in a known number of ways",
+      "inputExample": "{\"l\":1,\"r\":1000}",
+      "description": "Lowering a digit frees the rest of the number, so the table of completions should be used.",
+      "testCriteria": "Visual shows the parity table lookup for each lowered prefix.",
+      "patterns": [
+        "digit-dp",
+        "parity-table"
+      ]
+    },
+    {
+      "id": "req-upper-limit",
+      "title": "Upper limit near the maximum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: the bound may reach ten to the twelfth, so the digit count is at the top of the range",
+      "inputExample": "{\"l\":999999999999,\"r\":1000000000000}",
+      "description": "A near-maximum range with a power of ten at the end; the walk should handle the longest length.",
+      "testCriteria": "Answer uses only the bounded walk without overflow.",
+      "patterns": [
+        "digit-dp",
+        "large-bounds"
+      ]
+    }
+  ]
+}

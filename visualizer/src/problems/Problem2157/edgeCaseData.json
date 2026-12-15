@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2157",
+  "number": "2157",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Letter bitmasks joined by one-letter edits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Replacement",
+    "Components",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One word forms its own group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a one-word list has one group and that group has one member",
+      "inputExample": "[\"a\"]",
+      "description": "The smallest input. The union structure must still report one component of size one.",
+      "testCriteria": "A single word must form a single group of size one.",
+      "patterns": [
+        "letter-bitmask",
+        "union-find"
+      ]
+    },
+    {
+      "id": "main-replace",
+      "title": "Replacement joins two words",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Replacement",
+      "derivationTrace": "Strategy: swapping one letter for another is a neighbour in the mask graph, so both words belong to one group",
+      "inputExample": "[\"ab\",\"ac\",\"d\"]",
+      "description": "Two words differ by a single replaced letter, while the third word shares no letters.",
+      "testCriteria": "Two groups are reported, with the sizes of the joined pair and the lone word.",
+      "patterns": [
+        "letter-bitmask",
+        "union-find"
+      ]
+    },
+    {
+      "id": "main-dup",
+      "title": "Words with identical letter sets",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: words with the same letter set are the same mask, so they share one node and count together",
+      "inputExample": "[\"abc\",\"cba\",\"bca\",\"xyz\"]",
+      "description": "Anagram-like words map to one node, so the group size must count them all.",
+      "testCriteria": "Words with the same letter set must be counted together in one group.",
+      "patterns": [
+        "letter-bitmask",
+        "duplicate-collapse"
+      ]
+    },
+    {
+      "id": "main-chain",
+      "title": "Chain of edits links distant words",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Components",
+      "derivationTrace": "Strategy: connected components are merged transitively, so a chain of single edits forms one group",
+      "inputExample": "[\"a\",\"ab\",\"abc\",\"xyz\"]",
+      "description": "Each word is one addition away from the next, forming one long component. The last word is separate.",
+      "testCriteria": "Two groups: the chain of three and the lone word.",
+      "patterns": [
+        "letter-bitmask",
+        "union-find"
+      ]
+    }
+  ]
+}

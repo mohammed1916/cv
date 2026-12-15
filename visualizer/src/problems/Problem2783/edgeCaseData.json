@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2783",
+  "number": "2783",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left join with capped counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No Passengers",
+    "Over Capacity",
+    "Zero Capacity"
+  ],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "Flight with no passengers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Passengers",
+      "derivationTrace": "Flight with no passengers",
+      "inputExample": "{\"flights\":[{\"flight_id\":7,\"capacity\":3}],\"passengers\":[]}",
+      "description": "A flight without bookings must still appear in the result, so the join must be a left join from flights.",
+      "testCriteria": "The result must include the flight with zero booked and zero waitlisted.",
+      "patterns": [
+        "sql-left-join",
+        "coalesce-default"
+      ]
+    },
+    {
+      "id": "strat-over",
+      "title": "More bookings than seats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Over Capacity",
+      "derivationTrace": "More bookings than seats",
+      "inputExample": "{\"flights\":[{\"flight_id\":4,\"capacity\":2}],\"passengers\":[{\"passenger_id\":1,\"flight_id\":4},{\"passenger_id\":2,\"flight_id\":4},{\"passenger_id\":3,\"flight_id\":4}]}",
+      "description": "Seats are capped at capacity and the excess must go to the waitlist count.",
+      "testCriteria": "The booked count must stop at capacity and the waitlist must hold the difference.",
+      "patterns": [
+        "sql-aggregation",
+        "capped-count"
+      ]
+    },
+    {
+      "id": "strat-zero-cap",
+      "title": "Zero capacity with a booking",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Capacity",
+      "derivationTrace": "Zero capacity with a booking",
+      "inputExample": "{\"flights\":[{\"flight_id\":5,\"capacity\":0}],\"passengers\":[{\"passenger_id\":9,\"flight_id\":5}]}",
+      "description": "With no seats, every booking becomes waitlisted and none is booked.",
+      "testCriteria": "The booked count must be zero and the waitlist must equal the passenger count.",
+      "patterns": [
+        "sql-aggregation",
+        "capped-count"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3951",
+  "number": "3951",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Merge intervals into blocks and charge the block length",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Intervals",
+    "Touching",
+    "Boundary"
+  ],
+  "cases": [
+    {
+      "id": "req-brightness",
+      "title": "Brightness equal to bulb count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: brightness can equal bulbs, so the ceiling division must still round up",
+      "inputExample": "{\"bulbs\":5,\"brightness\":5,\"intervals\":[[0,2],[3,5],[9,9]]}",
+      "description": "Every bulb is needed to reach full brightness, so the per-unit need is the largest it can be.",
+      "testCriteria": "The need per time unit must be the ceiling of brightness over three.",
+      "patterns": [
+        "ceiling-cost",
+        "interval-merge"
+      ]
+    },
+    {
+      "id": "str-touch",
+      "title": "Touching intervals merge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Touching",
+      "derivationTrace": "Strategy: merge when a start is at most the previous end, so touching intervals form one block",
+      "inputExample": "{\"bulbs\":4,\"brightness\":2,\"intervals\":[[0,2],[2,4],[6,6]]}",
+      "description": "The first two intervals share time 2, so they must be charged as one block and not twice.",
+      "testCriteria": "Time 2 must be counted once in the total.",
+      "patterns": [
+        "interval-merge",
+        "block-charge"
+      ]
+    },
+    {
+      "id": "str-single",
+      "title": "Single-point interval",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: a block of length one still costs the full need once",
+      "inputExample": "{\"bulbs\":1,\"brightness\":1,\"intervals\":[[40,40]]}",
+      "description": "The smallest brightness and a one-unit interval at the far end of the range.",
+      "testCriteria": "The energy must equal the per-unit need for that one time.",
+      "patterns": [
+        "interval-merge",
+        "block-charge"
+      ]
+    }
+  ]
+}

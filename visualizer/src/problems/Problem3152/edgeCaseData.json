@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3152",
+  "number": "3152",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix count of clashing neighbours",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Index",
+    "Shared Endpoint",
+    "Prefix Offset"
+  ],
+  "cases": [
+    {
+      "id": "req-single-index",
+      "title": "Query on one index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Index",
+      "derivationTrace": "Requirement: from equals to, so there are no adjacent pairs inside the range",
+      "inputExample": "{\"nums\":[2,5,8],\"queries\":[[1,1]]}",
+      "description": "A one-element range is trivially special and tests the subtraction at equal bounds.",
+      "testCriteria": "The query must report special.",
+      "patterns": [
+        "prefix-count",
+        "edge-range"
+      ]
+    },
+    {
+      "id": "req-clash-boundary",
+      "title": "Clash at the range edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared Endpoint",
+      "derivationTrace": "Requirement: a clashing pair that touches a query boundary still counts",
+      "inputExample": "{\"nums\":[1,3,4,6],\"queries\":[[0,2],[2,3]]}",
+      "description": "Two queries share index 2; the pair (2,3) sits on the boundary of the second range.",
+      "testCriteria": "Each query must be judged on its own range, and the shared endpoint must not leak between them.",
+      "patterns": [
+        "prefix-count",
+        "shared-endpoint"
+      ]
+    },
+    {
+      "id": "main-offset",
+      "title": "Prefix offset from a later start",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix Offset",
+      "derivationTrace": "Strategy: the answer subtracts bad[from] so earlier clashes are ignored",
+      "inputExample": "{\"nums\":[2,4,1,3,5],\"queries\":[[2,4],[0,4]]}",
+      "description": "The same array is asked with two starts. Correct subtraction separates them.",
+      "testCriteria": "The two answers must differ only where the pair counts differ.",
+      "patterns": [
+        "prefix-count",
+        "range-subtraction"
+      ]
+    },
+    {
+      "id": "main-all-clash",
+      "title": "Every adjacent pair clashes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prefix Offset",
+      "derivationTrace": "Strategy: the prefix increases at every step, so any range longer than one fails",
+      "inputExample": "{\"nums\":[1,3,5,7],\"queries\":[[0,3],[1,2]]}",
+      "description": "A maximally clashing array shows the prefix count growing without a reset.",
+      "testCriteria": "Ranges longer than one must be marked not special.",
+      "patterns": [
+        "prefix-count",
+        "all-clash"
+      ]
+    }
+  ]
+}

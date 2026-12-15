@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1436",
+  "number": "1436",
+  "approaches": [
+    {
+      "id": "departures-set",
+      "name": "Set of departures",
+      "isMain": true
+    },
+    {
+      "id": "brute-scan",
+      "name": "Brute force scan",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "One road",
+    "Repeated arrival",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-one-road",
+      "title": "One road only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One road",
+      "derivationTrace": "Requirement: a single pair gives one departure and one destination",
+      "inputExample": "[[\"A\",\"B\"]]",
+      "description": "The departing city is A, so B has no outgoing road and is the destination.",
+      "testCriteria": "The answer is the arrival city of that road.",
+      "patterns": [
+        "set-membership"
+      ]
+    },
+    {
+      "id": "str-order-independent",
+      "title": "Roads given out of order",
+      "origin": "strategy",
+      "approach": "departures-set",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the departure set must be built before arrivals are checked, whatever the input order",
+      "inputExample": "[[\"B\",\"C\"],[\"A\",\"B\"]]",
+      "description": "The arrival at B appears first in the list, but B departs later, so the check must look at all departures.",
+      "testCriteria": "The destination is C, not B.",
+      "patterns": [
+        "set-membership",
+        "two-pass"
+      ]
+    },
+    {
+      "id": "str-repeated-arrival",
+      "title": "A city arrives more than once",
+      "origin": "strategy",
+      "approach": "brute-scan",
+      "tag": "Repeated arrival",
+      "derivationTrace": "Strategy: a repeated arrival must not be mistaken for the destination when it departs elsewhere",
+      "inputExample": "[[\"A\",\"C\"],[\"B\",\"C\"],[\"C\",\"D\"]]",
+      "description": "City C is reached twice but also departs, so only D qualifies.",
+      "testCriteria": "The destination is D.",
+      "patterns": [
+        "set-membership",
+        "brute-check"
+      ]
+    }
+  ]
+}

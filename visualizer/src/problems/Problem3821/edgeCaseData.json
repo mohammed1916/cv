@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3821",
+  "number": "3821",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Place set bits from the highest position using binomial counts",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "First value",
+    "Single bit",
+    "Maximum k",
+    "Top bit"
+  ],
+  "cases": [
+    {
+      "id": "req-first-value",
+      "title": "Smallest index with k bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First value",
+      "derivationTrace": "Requirement: the first rank must select the smallest matching integer",
+      "inputExample": "{\"n\":1,\"k\":2}",
+      "description": "The rank is the first, so the answer is the smallest integer with the required popcount.",
+      "testCriteria": "The trace must place the bits from the lowest feasible positions.",
+      "patterns": [
+        "rank-to-bits"
+      ]
+    },
+    {
+      "id": "req-single-bit",
+      "title": "Exactly one bit set",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bit",
+      "derivationTrace": "Requirement: with one set bit each rank is a power of two",
+      "inputExample": "{\"n\":5,\"k\":1}",
+      "description": "With k equal to one, the candidates are only powers of two.",
+      "testCriteria": "The answer must be a power of two, selected by the rank.",
+      "patterns": [
+        "binomial-placement"
+      ]
+    },
+    {
+      "id": "req-maximum-k",
+      "title": "Largest allowed number of set bits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Maximum k",
+      "derivationTrace": "Requirement: the visualization caps k at six",
+      "inputExample": "{\"n\":20,\"k\":6}",
+      "description": "The largest k allowed produces a large binomial table.",
+      "testCriteria": "The placement must stay inside the allowed range and never choose a position that is too high.",
+      "patterns": [
+        "binomial-placement"
+      ]
+    },
+    {
+      "id": "strategy-top-bit-boundary",
+      "title": "Rank passes a binomial boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Top bit",
+      "derivationTrace": "Strategy: the highest set bit is the largest c with C(c, k) at most the remaining rank",
+      "inputExample": "{\"n\":7,\"k\":2}",
+      "description": "The rank is just past the count of two-bit numbers that fit below a given top position.",
+      "testCriteria": "The solver must move the top bit up at the right boundary and subtract the counted block.",
+      "patterns": [
+        "binomial-placement",
+        "rank-to-bits"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "InsertionSortBasics",
+  "number": "B13",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shift larger values into the sorted prefix",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Array",
+    "Sorting",
+    "Stability",
+    "Duplicates",
+    "Sorted Input",
+    "Empty"
+  ],
+  "cases": [
+    {
+      "id": "strat-shift",
+      "title": "Key shifts larger values right",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Array",
+      "derivationTrace": "Strategy: hold the key and shift larger prefix values one slot",
+      "inputExample": "{\"nums\":[5,2,4,6,1]}",
+      "description": "Each new key compares leftward against the sorted prefix and opens a hole where it belongs.",
+      "testCriteria": "Shifted values move exactly one slot right, and the key lands where the prefix allows.",
+      "patterns": [
+        "sorted-prefix",
+        "hole-insertion"
+      ]
+    },
+    {
+      "id": "strat-equal-stable",
+      "title": "Equal values keep their order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stability",
+      "derivationTrace": "Strategy: stop shifting at an equal value",
+      "inputExample": "{\"nums\":[3,1,3,2]}",
+      "description": "An equal value is not greater than the key, so the earlier copy stays in front.",
+      "testCriteria": "The later equal value never moves past an earlier equal value.",
+      "patterns": [
+        "stable-shift-rule"
+      ]
+    },
+    {
+      "id": "req-sorted",
+      "title": "Already sorted input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted Input",
+      "derivationTrace": "Requirement: no inversions means no shifts",
+      "inputExample": "{\"nums\":[1,2,3,4]}",
+      "description": "Every key is already at or after its predecessor.",
+      "testCriteria": "No shifts occur on any pass and the visual shows each key staying in place.",
+      "patterns": [
+        "no-inversions"
+      ]
+    },
+    {
+      "id": "req-reverse",
+      "title": "Reverse-sorted input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorting",
+      "derivationTrace": "Requirement: maximum inversions force the most shifts",
+      "inputExample": "{\"nums\":[9,7,4,1]}",
+      "description": "Every key must pass all earlier values, which is the quadratic worst case.",
+      "testCriteria": "The trace shows the largest number of shifts for this length, with the input sorted at the end.",
+      "patterns": [
+        "worst-case"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: playback must not mutate the source input",
+      "inputExample": "{\"nums\":[]}",
+      "description": "Nothing is sorted, but the demo should still start cleanly.",
+      "testCriteria": "The visual shows an empty result and the original input is unchanged.",
+      "patterns": [
+        "copy-on-playback"
+      ]
+    }
+  ]
+}

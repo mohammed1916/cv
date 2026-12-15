@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1329",
+  "number": "1329",
+  "approaches": [
+    { "id": "main", "name": "Sort each diagonal in place", "isMain": true }
+  ],
+  "tags": ["Shape", "Duplicates", "Diagonal Start"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "One cell is already sorted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape",
+      "derivationTrace": "Requirement: the grid may be as small as one by one, so there is one diagonal of length one",
+      "inputExample": "{\"mat\":[[5]]}",
+      "description": "A single cell forms its own diagonal. The sort must leave it untouched and return the same grid.",
+      "testCriteria": "The result is the same single value, with no swap or index error.",
+      "patterns": ["diagonal-grouping", "boundary-size"]
+    },
+    {
+      "id": "req-wide-rectangle",
+      "title": "Wide grid with more columns than rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape",
+      "derivationTrace": "Requirement: rows and columns can differ, so some diagonals start only in the top row",
+      "inputExample": "{\"mat\":[[9,4,7,1],[2,8,3,6]]}",
+      "description": "Two rows and four columns give diagonals that start along the top row and one start in the left column. Each must stay inside the grid.",
+      "testCriteria": "Every diagonal is sorted within its own cells, and no value crosses to another diagonal.",
+      "patterns": ["diagonal-grouping", "rectangular-grid"]
+    },
+    {
+      "id": "strategy-minimum-mid-diagonal",
+      "title": "The smallest value sits in the middle of a diagonal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Diagonal Start",
+      "derivationTrace": "Strategy: each diagonal is sorted and written back, so the start cell must receive the smallest value even when it is not there yet",
+      "inputExample": "{\"mat\":[[8,2,3],[4,1,5],[6,7,9]]}",
+      "description": "The main diagonal starts at 8 and holds 1 in its middle, so the minimum must move to the top-left corner.",
+      "testCriteria": "After sorting, the top-left cell holds the smallest value of its diagonal, and the other diagonals stay sorted.",
+      "patterns": ["diagonal-grouping", "sort-in-place"]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "All values are equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: values are integers that may repeat, so sorting a diagonal of equal values must still be stable in result",
+      "inputExample": "{\"mat\":[[2,2],[2,2]]}",
+      "description": "Every diagonal holds equal values, so sorting changes nothing even though each diagonal is visited.",
+      "testCriteria": "The output grid matches the input grid exactly.",
+      "patterns": ["duplicate-values", "diagonal-grouping"]
+    },
+    {
+      "id": "req-single-column",
+      "title": "Tall grid with a single column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shape",
+      "derivationTrace": "Requirement: one column means every diagonal has length one and starts in the left column",
+      "inputExample": "{\"mat\":[[1],[9],[3],[7]]}",
+      "description": "A single column has no diagonal longer than one cell, so the sort should return the grid unchanged.",
+      "testCriteria": "The output equals the input, and no diagonal reads outside the single column.",
+      "patterns": ["boundary-size", "diagonal-grouping"]
+    }
+  ]
+}

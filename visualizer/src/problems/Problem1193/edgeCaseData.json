@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1193",
+  "number": "1193",
+  "approaches": [
+    { "id": "main", "name": "Group by month and country", "isMain": true }
+  ],
+  "tags": ["Approved Only", "Month Boundary", "NULL Country", "Ordering"],
+  "cases": [
+    {
+      "id": "req-declined-only",
+      "title": "A group with only declined rows still appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Approved Only",
+      "derivationTrace": "Requirement: the group is keyed by month and country, so every transaction creates a row whether or not it was approved",
+      "inputExample": "{\"transactions\":[{\"id\":1,\"country\":\"FR\",\"state\":\"declined\",\"amount\":50,\"trans_date\":\"2020-03-01\"}]}",
+      "description": "The approved columns have no matching rows. Conditional sums should give zero rather than disappear from the output.",
+      "testCriteria": "One row for 2020-03 and FR appears, with total count 1, approved count 0 and approved amount 0.",
+      "patterns": ["conditional-aggregation", "group-by-keys"]
+    },
+    {
+      "id": "req-month-boundary",
+      "title": "Dates at the end and start of months split into two groups",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Month Boundary",
+      "derivationTrace": "Requirement: the month key is taken from the date, so 2020-01-31 and 2020-02-01 must land in different months",
+      "inputExample": "{\"transactions\":[{\"id\":1,\"country\":\"US\",\"state\":\"approved\",\"amount\":100,\"trans_date\":\"2020-01-31\"},{\"id\":2,\"country\":\"US\",\"state\":\"approved\",\"amount\":200,\"trans_date\":\"2020-02-01\"}]}",
+      "description": "The two rows are one day apart but belong to different calendar months.",
+      "testCriteria": "Two separate month rows for US, each with its own single approved transaction.",
+      "patterns": ["date-bucketing", "group-by-keys"]
+    },
+    {
+      "id": "req-null-country",
+      "title": "A NULL country forms its own group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "NULL Country",
+      "derivationTrace": "Requirement: NULL is a country value for grouping, so rows without a country are counted and not dropped",
+      "inputExample": "{\"transactions\":[{\"id\":1,\"country\":null,\"state\":\"approved\",\"amount\":300,\"trans_date\":\"2020-02-10\"},{\"id\":2,\"country\":\"DE\",\"state\":\"approved\",\"amount\":100,\"trans_date\":\"2020-02-11\"}]}",
+      "description": "The NULL country is a separate key. An inner-equality comparison on country would drop it.",
+      "testCriteria": "A separate row for the NULL country exists for 2020-02 with its amount, and it is listed after the named country.",
+      "patterns": ["null-group-key", "group-by-keys"]
+    },
+    {
+      "id": "strat-ordering",
+      "title": "Months sort before countries inside each month",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: sort by month first, then by country with NULL last, which is the ordering the approach relies on",
+      "inputExample": "{\"transactions\":[{\"id\":1,\"country\":\"US\",\"state\":\"approved\",\"amount\":10,\"trans_date\":\"2021-07-04\"},{\"id\":2,\"country\":null,\"state\":\"approved\",\"amount\":5,\"trans_date\":\"2021-07-09\"},{\"id\":3,\"country\":\"BR\",\"state\":\"declined\",\"amount\":7,\"trans_date\":\"2021-07-15\"}]}",
+      "description": "Three rows in one month: a named country, a NULL country and a declined row for another country. The order must be by country inside the month, with the NULL country last.",
+      "testCriteria": "The BR row appears before US, and the NULL-country row comes after US. The BR row still counts with zero approved amount.",
+      "patterns": ["null-group-key", "ordered-output"]
+    }
+  ]
+}

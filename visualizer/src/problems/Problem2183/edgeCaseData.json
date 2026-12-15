@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2183",
+  "number": "2183",
+  "approaches": [
+    { "id": "main", "name": "Group values by gcd with k and match complements", "isMain": true }
+  ],
+  "tags": ["Unit k", "Single Element", "Shared Factor", "Complement Groups"],
+  "cases": [
+    {
+      "id": "req-unit-k",
+      "title": "k of one divides every product",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unit k",
+      "derivationTrace": "Requirement: k can be one, so every pair of positions qualifies",
+      "inputExample": "{\"nums\":[2,3,5],\"k\":1}",
+      "description": "Each product is divisible by one, so the answer counts all position pairs.",
+      "testCriteria": "The solver must count all three pairs and the trace must show every gcd group matching.",
+      "patterns": ["gcd-grouping", "unit-divisor"]
+    },
+    {
+      "id": "req-single-element",
+      "title": "One position has no pairs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: the array can have length one, which gives no pair of positions",
+      "inputExample": "{\"nums\":[6],\"k\":6}",
+      "description": "A single value cannot form a pair with another position.",
+      "testCriteria": "The solver reports zero pairs without iterating over any group combination.",
+      "patterns": ["gcd-grouping", "empty-result"]
+    },
+    {
+      "id": "strat-shared-factor",
+      "title": "Values that share part of k",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Factor",
+      "derivationTrace": "Strategy: only the gcd of each value with k matters, so values with the same gcd fall into one group",
+      "inputExample": "{\"nums\":[2,3,4,6],\"k\":6}",
+      "description": "Several values share a gcd with six, so the groups are small and the complementary matching is easy to see.",
+      "testCriteria": "The trace must show each value mapped to its gcd with k and pairs counted only between complementary groups.",
+      "patterns": ["gcd-grouping", "complement-match"]
+    },
+    {
+      "id": "strat-complement-groups",
+      "title": "Complementary groups on both sides",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Complement Groups",
+      "derivationTrace": "Strategy: a pair works when the gcd groups multiply to a multiple of k, so each group must find its complement",
+      "inputExample": "{\"nums\":[3,5,9,15],\"k\":15}",
+      "description": "The values have gcd groups that pair up with complements, and some pairs are counted only once.",
+      "testCriteria": "The trace must avoid counting the same pair twice and must show which complementary groups produce each counted pair.",
+      "patterns": ["gcd-grouping", "complement-match"]
+    }
+  ]
+}

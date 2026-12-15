@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2751",
+  "number": "2751",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort by position, then stack the right-movers",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same direction",
+    "Collision chain",
+    "Equal health",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-mixed-order",
+      "title": "Robots given out of position order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Order",
+      "derivationTrace": "Requirement: positions are not given in sorted order, and robots only interact in one direction",
+      "inputExample": "{\"positions\":[10,1],\"healths\":[1,20],\"directions\":\"LR\"}",
+      "description": "The input lists robots out of position order, and a left-mover to the right of a right-mover never meets it. The solver must sort before deciding who can meet.",
+      "testCriteria": "The trace must sort by position first and show that the pair never collides, so both robots survive with their health.",
+      "patterns": [
+        "sorting",
+        "stack-collisions"
+      ]
+    },
+    {
+      "id": "req-same-direction",
+      "title": "Robots moving the same way never meet",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same direction",
+      "derivationTrace": "Requirement: only an opposing pair can collide",
+      "inputExample": "{\"positions\":[3,9,5],\"healths\":[4,2,7],\"directions\":\"RRL\"}",
+      "description": "Two right-movers never collide with each other, so they only pass through the stack until a left-mover arrives. The example checks that same-direction robots stay alive.",
+      "testCriteria": "The trace must show right-movers being pushed and left-movers resolving against the stack from the top.",
+      "patterns": [
+        "stack-collisions"
+      ]
+    },
+    {
+      "id": "strat-collision-chain",
+      "title": "A left-mover fights several right-movers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Collision chain",
+      "derivationTrace": "Strategy: the closest surviving right-mover is always on top of the stack",
+      "inputExample": "{\"positions\":[1,4,6,8],\"healths\":[3,2,5,1],\"directions\":\"RRLL\"}",
+      "description": "One strong left-mover has to fight the nearest right-mover first, then the next, which is exactly the stack order. This tests that the top of the stack is the right target.",
+      "testCriteria": "The trace must show each collision with the top of the stack, the health reductions, and the removal of the defeated robot.",
+      "patterns": [
+        "stack-collisions",
+        "sorting"
+      ]
+    },
+    {
+      "id": "strat-equal-health",
+      "title": "Equal health destroys both robots",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal health",
+      "derivationTrace": "Strategy: the tie case is a separate branch in the collision loop",
+      "inputExample": "{\"positions\":[2,5],\"healths\":[6,6],\"directions\":\"RL\"}",
+      "description": "With equal health both robots are removed, and the stack must pop without pushing anything back. It checks the tie branch.",
+      "testCriteria": "The trace must show both robots removed and the final survivor list empty for this pair.",
+      "patterns": [
+        "stack-collisions",
+        "tie-handling"
+      ]
+    }
+  ]
+}

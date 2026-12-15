@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3028",
+  "number": "3028",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running position",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Never returns",
+    "Zero steps",
+    "Alternating"
+  ],
+  "cases": [
+    {
+      "id": "never-returns",
+      "title": "Steps never return to zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Never returns",
+      "derivationTrace": "Requirement: a sequence can move away and never come back",
+      "inputExample": "{\"nums\":[1,1,1]}",
+      "description": "The running position only grows.",
+      "testCriteria": "The count must be zero.",
+      "patterns": [
+        "running-prefix",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "zero-steps",
+      "title": "Zero steps count as returns",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero steps",
+      "derivationTrace": "Strategy: a zero step leaves the position at zero, so it counts as a return each time",
+      "inputExample": "{\"nums\":[0,0,3,-3]}",
+      "description": "Zero steps keep the ant on the boundary.",
+      "testCriteria": "The solver must count every step that ends at zero, including repeated zeros.",
+      "patterns": [
+        "running-prefix",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "alternating",
+      "title": "Back and forth on every step",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: a sequence that alternates sign returns after each pair of steps",
+      "inputExample": "{\"nums\":[1,-1,1,-1]}",
+      "description": "Each pair of steps brings the position back to zero.",
+      "testCriteria": "The count must include each return to zero.",
+      "patterns": [
+        "running-prefix",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "single-step",
+      "title": "One step",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Never returns",
+      "derivationTrace": "Requirement: one non-zero step cannot return",
+      "inputExample": "{\"nums\":[4]}",
+      "description": "The shortest input has one move.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "boundary-length"
+      ]
+    }
+  ]
+}

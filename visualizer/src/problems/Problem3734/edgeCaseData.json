@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3734",
+  "number": "3734",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Build the palindrome from the target half, then step to the next half arrangement",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No palindrome",
+    "Middle letter",
+    "Direct candidate",
+    "Next arrangement",
+    "No larger half"
+  ],
+  "cases": [
+    {
+      "id": "req-three-odd",
+      "title": "Three letters with odd counts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No palindrome",
+      "derivationTrace": "Requirement: a palindrome allows at most one letter with an odd count",
+      "inputExample": "{\"s\":\"abc\",\"target\":\"aaa\"}",
+      "description": "Three odd counts rule out every palindrome before any search starts.",
+      "testCriteria": "The solver must report that no palindrome exists.",
+      "patterns": [
+        "palindrome-half",
+        "early-rejection"
+      ]
+    },
+    {
+      "id": "req-odd-middle",
+      "title": "One odd letter sits in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Middle letter",
+      "derivationTrace": "Requirement: the single odd letter must be placed in the middle of the palindrome",
+      "inputExample": "{\"s\":\"aabba\",\"target\":\"aabab\"}",
+      "description": "The odd letter is fixed in the centre, and the half letters are arranged around it.",
+      "testCriteria": "The result must keep the middle letter at the centre position.",
+      "patterns": [
+        "palindrome-half",
+        "middle-letter"
+      ]
+    },
+    {
+      "id": "strat-direct-candidate",
+      "title": "Target half already gives a palindrome",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Direct candidate",
+      "derivationTrace": "Strategy: first try the palindrome built from the target first half, since it may already be above the target",
+      "inputExample": "{\"s\":\"aabb\",\"target\":\"abaa\"}",
+      "description": "If the mirrored target half is a valid arrangement and is greater, the search stops at the first candidate.",
+      "testCriteria": "The solver must return the directly built palindrome when it qualifies.",
+      "patterns": [
+        "palindrome-half",
+        "greedy-candidate"
+      ]
+    },
+    {
+      "id": "strat-next-arrangement",
+      "title": "Step to the next half arrangement",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Next arrangement",
+      "derivationTrace": "Strategy: keep a prefix of the target half, raise one letter, then fill the rest with the smallest letters",
+      "inputExample": "{\"s\":\"aabbcc\",\"target\":\"abzzzz\"}",
+      "description": "The direct candidate fails, so the search keeps a prefix and raises the next letter.",
+      "testCriteria": "The result must be the smallest palindrome above the target, found by the next arrangement step.",
+      "patterns": [
+        "next-permutation-greater",
+        "palindrome-half"
+      ]
+    },
+    {
+      "id": "req-no-larger-half",
+      "title": "No half arrangement can exceed the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No larger half",
+      "derivationTrace": "Requirement: when no arrangement of the half letters is above the target half, no answer exists",
+      "inputExample": "{\"s\":\"abcabc\",\"target\":\"cbbzzz\"}",
+      "description": "Every prefix attempt runs out of letters or larger choices.",
+      "testCriteria": "The solver must return the empty answer.",
+      "patterns": [
+        "palindrome-half",
+        "early-rejection"
+      ]
+    }
+  ]
+}

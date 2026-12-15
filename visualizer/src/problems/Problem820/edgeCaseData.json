@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem820",
+  "number": "820",
+  "approaches": [
+    {
+      "id": "suffix-removal",
+      "name": "Remove suffix words",
+      "isMain": true
+    },
+    {
+      "id": "reversed-trie",
+      "name": "Reversed-word trie",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Suffixes",
+    "Duplicates",
+    "Single Letter"
+  ],
+  "cases": [
+    {
+      "id": "req-duplicate-words",
+      "title": "Duplicates count once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: a repeated word needs only one encoding",
+      "inputExample": "[\"time\",\"time\"]",
+      "description": "Two identical entries share one encoded word.",
+      "testCriteria": "The encoded length must be 5, for time followed by the hash mark.",
+      "patterns": [
+        "duplicate-word",
+        "encoding-length"
+      ]
+    },
+    {
+      "id": "req-suffix-containment",
+      "title": "A suffix word is absorbed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Suffixes",
+      "derivationTrace": "Requirement: a word that is a suffix of another word adds no encoding",
+      "inputExample": "[\"me\",\"time\",\"item\"]",
+      "description": "Me is a suffix of both time and item, so it is absorbed.",
+      "testCriteria": "The encoded length must count only time and item with their hash marks.",
+      "patterns": [
+        "suffix-containment",
+        "encoding-length"
+      ]
+    },
+    {
+      "id": "str-suffix-removal",
+      "title": "Remove suffixes from the set",
+      "origin": "strategy",
+      "approach": "suffix-removal",
+      "tag": "Suffixes",
+      "derivationTrace": "Strategy: remove every proper suffix of each word from the set of kept words",
+      "inputExample": "[\"ab\",\"b\"]",
+      "description": "The second word is a suffix of the first, so only ab is kept.",
+      "testCriteria": "The answer must be 3.",
+      "patterns": [
+        "suffix-containment",
+        "suffix-removal"
+      ]
+    },
+    {
+      "id": "str-reversed-trie",
+      "title": "Reversed words share a trie prefix",
+      "origin": "strategy",
+      "approach": "reversed-trie",
+      "tag": "Single Letter",
+      "derivationTrace": "Strategy: insert reversed words and sum the lengths of the leaves",
+      "inputExample": "[\"a\",\"bcd\",\"cd\"]",
+      "description": "Reversed cd is a prefix of reversed bcd, so only the longer word and the single letter remain.",
+      "testCriteria": "The answer must be 6.",
+      "patterns": [
+        "reversed-trie",
+        "suffix-containment"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3198",
+  "number": "3198",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Group by state and join the city names",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single City",
+    "Same Name",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "req-single-city",
+      "title": "State with one city",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single City",
+      "derivationTrace": "Requirement: a state with one city must still appear in the result with that one name",
+      "inputExample": "{\"Cities\":[{\"state\":\"Ohio\",\"city\":\"Akron\"}]}",
+      "description": "The aggregate of a single row should be that row, with no extra separator.",
+      "testCriteria": "The output must list the one city for the one state.",
+      "patterns": [
+        "group-by-aggregate",
+        "string-join"
+      ]
+    },
+    {
+      "id": "req-same-name",
+      "title": "Same city name in two states",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Name",
+      "derivationTrace": "Requirement: grouping is by state, so an identical city name in another state must not merge",
+      "inputExample": "{\"Cities\":[{\"state\":\"Ohio\",\"city\":\"Dayton\"},{\"state\":\"Texas\",\"city\":\"Dayton\"}]}",
+      "description": "The two rows share a city name but belong to different states, which tests the grouping key.",
+      "testCriteria": "Each state must keep its own list, and the names must not be combined across states.",
+      "patterns": [
+        "group-by-aggregate",
+        "grouping-key"
+      ]
+    },
+    {
+      "id": "strat-order-inside-group",
+      "title": "Unordered input inside one state",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the joined names are ordered by city inside each state, so input order must not show",
+      "inputExample": "{\"Cities\":[{\"state\":\"Iowa\",\"city\":\"Waterloo\"},{\"state\":\"Iowa\",\"city\":\"Ames\"},{\"state\":\"Maine\",\"city\":\"Bangor\"}]}",
+      "description": "Reverse alphabetical input in one state checks that the ordering is applied within the group.",
+      "testCriteria": "The joined text for each state must list its cities in sorted order.",
+      "patterns": [
+        "group-by-aggregate",
+        "string-join"
+      ]
+    }
+  ]
+}

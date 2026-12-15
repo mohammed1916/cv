@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2219",
+  "number": "2219",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single prefix and suffix pass",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Negative Values",
+    "Single Element",
+    "Tie"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: with one value, the prefix and suffix at index zero are both that value",
+      "inputExample": "[-7]",
+      "description": "The only index has prefix and suffix equal to the same value.",
+      "testCriteria": "The visual shows one index and the score equal to that value.",
+      "patterns": [
+        "prefix-suffix",
+        "single-pass"
+      ]
+    },
+    {
+      "id": "req-negative",
+      "title": "All negative values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Values",
+      "derivationTrace": "Requirement: the score takes the larger side, which may still be negative",
+      "inputExample": "[-3,-2,-1]",
+      "description": "Every prefix and suffix is negative, so the best score is the least negative choice.",
+      "testCriteria": "The visual shows negative prefix and suffix totals and the larger one chosen at each index.",
+      "patterns": [
+        "prefix-suffix",
+        "max-of-two"
+      ]
+    },
+    {
+      "id": "strat-tie",
+      "title": "Prefix and suffix tie",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie",
+      "derivationTrace": "Strategy: when both sides are equal at an index, the score is that shared value",
+      "inputExample": "[2,0,2]",
+      "description": "At the middle index the prefix and suffix match, which is where a tie should be handled cleanly.",
+      "testCriteria": "The visual marks the tie and the score taken from either side.",
+      "patterns": [
+        "prefix-suffix",
+        "single-pass"
+      ]
+    },
+    {
+      "id": "req-extremes",
+      "title": "Largest magnitudes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative Values",
+      "derivationTrace": "Requirement: values up to the limit must not overflow the running totals",
+      "inputExample": "[100,-100,100,-100,100,-100,100,-100,100,-100,100,-100]",
+      "description": "The running prefix swings between large positive and negative totals.",
+      "testCriteria": "The visual shows the running totals at the limit and the best index chosen.",
+      "patterns": [
+        "prefix-suffix",
+        "running-total"
+      ]
+    }
+  ]
+}

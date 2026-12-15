@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1413",
+  "number": "1413",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Running minimum of prefix sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All positive",
+    "Deep dip",
+    "Zero",
+    "Running low"
+  ],
+  "cases": [
+    {
+      "id": "req-all-positive",
+      "title": "Every prefix stays positive",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All positive",
+      "derivationTrace": "Requirement: the running sum never drops, so the smallest start is one",
+      "inputExample": "[2, 3, 1]",
+      "description": "Original: no lift is needed when every step adds.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "prefix-sum",
+        "running-minimum"
+      ]
+    },
+    {
+      "id": "req-deep-dip",
+      "title": "A deep early dip sets the start",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Deep dip",
+      "derivationTrace": "Requirement: the start must cover the lowest prefix sum",
+      "inputExample": "[-3, -7, 4]",
+      "description": "Original: the dip happens before the sum recovers.",
+      "testCriteria": "The answer must cover the most negative prefix so that every step stays at least one.",
+      "patterns": [
+        "running-minimum",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-zero-steps",
+      "title": "Zero steps keep the sum at zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: a zero step neither helps nor hurts the running sum",
+      "inputExample": "[0, 0]",
+      "description": "Original: the lowest prefix is zero, so only the mandatory one is needed.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "edge-zero"
+      ]
+    },
+    {
+      "id": "strat-running-low",
+      "title": "Track the lowest running total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Running low",
+      "derivationTrace": "Strategy: keep the minimum of the running total and lift the start by its deficit",
+      "inputExample": "[5, -5, -2, 10]",
+      "description": "Original: the sum returns to zero, then falls below it, which sets the lift.",
+      "testCriteria": "The answer must come from the lowest prefix, not from the final sum.",
+      "patterns": [
+        "running-minimum",
+        "prefix-sum"
+      ]
+    }
+  ]
+}

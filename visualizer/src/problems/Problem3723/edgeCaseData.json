@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3723",
+  "number": "3723",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fill with nines, one remainder digit, then zeros",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Impossible",
+    "Full nines",
+    "Zeros fill",
+    "Remainder placement"
+  ],
+  "cases": [
+    {
+      "id": "impossible-sum",
+      "title": "Sum exceeds the largest possible total",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible",
+      "derivationTrace": "Requirement: num digits can add to at most 9 times num",
+      "inputExample": "{\"num\":2,\"sum\":19}",
+      "description": "Two digits can reach at most 18, so no number exists.",
+      "testCriteria": "The answer must be the empty string.",
+      "patterns": [
+        "digit-budget",
+        "greedy-extremes"
+      ]
+    },
+    {
+      "id": "full-nines",
+      "title": "Sum equals the maximum",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full nines",
+      "derivationTrace": "Requirement: a sum of 9 times num forces every digit to be nine",
+      "inputExample": "{\"num\":3,\"sum\":27}",
+      "description": "The only way to reach the sum is every digit equal to nine.",
+      "testCriteria": "The answer must be three nines.",
+      "patterns": [
+        "digit-budget",
+        "greedy-extremes"
+      ]
+    },
+    {
+      "id": "zeros-fill",
+      "title": "Small sum with many digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros fill",
+      "derivationTrace": "Strategy: after placing the nines and the remainder, the rest are zeros",
+      "inputExample": "{\"num\":4,\"sum\":1}",
+      "description": "The sum is one, so one digit is one and the remaining digits must be zero.",
+      "testCriteria": "The solver must pad with zeros to reach the required length.",
+      "patterns": [
+        "digit-budget",
+        "greedy-extremes"
+      ]
+    },
+    {
+      "id": "remainder-placement",
+      "title": "Remainder sits after the nines",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder placement",
+      "derivationTrace": "Strategy: the nines come first, then the remainder digit, then zeros",
+      "inputExample": "{\"num\":3,\"sum\":10}",
+      "description": "One nine and one remainder digit fill the sum, so the arrangement order determines the largest squares.",
+      "testCriteria": "The solver must place the remainder after the nines and before the zeros.",
+      "patterns": [
+        "digit-budget",
+        "greedy-extremes"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3276",
+  "number": "3276",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Value-ordered row bitmask DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "Repeated Values",
+    "Shared Row",
+    "Full Rows"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "One cell is the whole answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: a single cell is a valid selection and must be scored",
+      "inputExample": "{\"grid\":[[7]]}",
+      "description": "The smallest grid checks the base of the DP.",
+      "testCriteria": "The visual must show a single selected cell and its score.",
+      "patterns": [
+        "bitmask-dp"
+      ]
+    },
+    {
+      "id": "req-repeated-values",
+      "title": "The same value cannot be chosen twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Values",
+      "derivationTrace": "Requirement: no two selected cells can share a value",
+      "inputExample": "{\"grid\":[[5,5],[5,5]]}",
+      "description": "Four equal values give a choice of at most one.",
+      "testCriteria": "The visual must show that only one cell with value 5 is selected.",
+      "patterns": [
+        "bitmask-dp",
+        "group-by-value"
+      ]
+    },
+    {
+      "id": "strat-row-conflict",
+      "title": "Rows cannot be reused",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared Row",
+      "derivationTrace": "Strategy: the bitmask records rows already used, so cells sharing a row must conflict",
+      "inputExample": "{\"grid\":[[2,8,4],[8,3,1],[6,6,9]]}",
+      "description": "Several cells in one row compete for the same row slot.",
+      "testCriteria": "The visual must show the row mask update when a cell is taken.",
+      "patterns": [
+        "bitmask-dp",
+        "group-by-value"
+      ]
+    },
+    {
+      "id": "strat-full-rows",
+      "title": "Every row is used",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full Rows",
+      "derivationTrace": "Strategy: a full-size grid tests the mask at its largest",
+      "inputExample": "{\"grid\":[[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]]}",
+      "description": "The largest grid tests every row bit at once.",
+      "testCriteria": "The visual must show the row mask reaching its full value.",
+      "patterns": [
+        "bitmask-dp"
+      ]
+    }
+  ]
+}

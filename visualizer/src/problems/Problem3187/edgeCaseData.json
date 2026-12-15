@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3187",
+  "number": "3187",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Fenwick tree of peak marks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Peaks",
+    "Boundaries",
+    "Updates",
+    "Counting"
+  ],
+  "cases": [
+    {
+      "id": "req-no-peaks",
+      "title": "A monotone array has no peaks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Peaks",
+      "derivationTrace": "Requirement: the first and last positions can never be peaks, so an increasing array has none inside",
+      "inputExample": "{\"nums\":[1,2,3,4],\"queries\":[[1,0,3]]}",
+      "description": "No interior position is larger than both neighbours, so the count is zero.",
+      "testCriteria": "The answer must be 0.",
+      "patterns": [
+        "fenwick-tree",
+        "peak-marks"
+      ]
+    },
+    {
+      "id": "strat-update-create",
+      "title": "An update creates a peak",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Updates",
+      "derivationTrace": "Strategy: after a value changes, only its position and its two neighbours need their peak status rechecked",
+      "inputExample": "{\"nums\":[2,1,2,1,2],\"queries\":[[1,0,4],[2,2,5],[1,0,4]]}",
+      "description": "Raising the middle value turns a neighbourhood into a peak, and the count must reflect that before and after the update.",
+      "testCriteria": "The two count answers must differ and the solver must show the three rechecked positions.",
+      "patterns": [
+        "fenwick-tree",
+        "local-recheck"
+      ]
+    },
+    {
+      "id": "req-boundary-query",
+      "title": "A range that touches the ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundaries",
+      "derivationTrace": "Requirement: a count query can start at 0 or end at n-1, where peaks are impossible",
+      "inputExample": "{\"nums\":[5,1,5,1,5],\"queries\":[[1,0,0],[1,0,4]]}",
+      "description": "The first query covers only a boundary position, and the second covers the whole array.",
+      "testCriteria": "The solver must show boundary positions are excluded and the full range counts only interior peaks.",
+      "patterns": [
+        "fenwick-tree",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strat-single-position",
+      "title": "A count over one interior position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Counting",
+      "derivationTrace": "Strategy: a prefix difference with equal endpoints reads one position only",
+      "inputExample": "{\"nums\":[1,3,2,4,1],\"queries\":[[1,1,1],[1,2,2]]}",
+      "description": "Single-position queries test that the prefix difference selects exactly one cell.",
+      "testCriteria": "The solver must show the single-cell difference for each query.",
+      "patterns": [
+        "fenwick-tree",
+        "prefix-difference"
+      ]
+    }
+  ]
+}

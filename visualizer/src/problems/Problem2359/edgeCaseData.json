@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2359",
+  "number": "2359",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk both starts and compare distances",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No shared node",
+    "Cycle",
+    "Same start",
+    "Shared path"
+  ],
+  "cases": [
+    {
+      "id": "req-no-meeting",
+      "title": "Two starts that never share a node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No shared node",
+      "derivationTrace": "Requirement: the answer is the no-meeting case when no node is reachable from both starts",
+      "inputExample": "{\"edges\":[1,-1,-1],\"first\":1,\"second\":2}",
+      "description": "Original case: each start reaches only itself.",
+      "testCriteria": "The solver must report that no shared node exists.",
+      "patterns": [
+        "functional-graph-walk"
+      ]
+    },
+    {
+      "id": "str-cycle",
+      "title": "Walks around a cycle do not run forever",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: a walk stops at a node already seen, so a cycle is handled by the visited set",
+      "inputExample": "{\"edges\":[1,2,3,1],\"first\":0,\"second\":2}",
+      "description": "Original case: the starts lead into a three-node cycle.",
+      "testCriteria": "The solver must terminate and compare the distances on the cycle.",
+      "patterns": [
+        "functional-graph-walk",
+        "visited-stop"
+      ]
+    },
+    {
+      "id": "req-same-start",
+      "title": "Both starts are the same node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same start",
+      "derivationTrace": "Requirement: first and second may be equal",
+      "inputExample": "{\"edges\":[1,-1],\"first\":0,\"second\":0}",
+      "description": "Original case: the distances from the two starts are identical.",
+      "testCriteria": "The solver must return the shared start node.",
+      "patterns": [
+        "functional-graph-walk"
+      ]
+    },
+    {
+      "id": "str-shared-path",
+      "title": "Shared nodes lie on a common path and the nearest meeting point wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared path",
+      "derivationTrace": "Strategy: after the walks meet, the shared nodes form one path whose larger distance grows, so the first shared node has the smallest maximum",
+      "inputExample": "{\"edges\":[3,3,4,4,-1],\"first\":0,\"second\":1}",
+      "description": "Original case: both walks enter node 3 and then continue to node 4.",
+      "testCriteria": "The solver must return node 3, the shared node with the smaller larger distance, not node 4.",
+      "patterns": [
+        "functional-graph-walk",
+        "shared-path"
+      ]
+    }
+  ]
+}

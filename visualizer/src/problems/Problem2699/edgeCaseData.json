@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2699",
+  "number": "2699",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Set unknown edges high, then lower them",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No unknown edge",
+    "Impossible target",
+    "Exact target",
+    "Several unknown edges"
+  ],
+  "cases": [
+    {
+      "id": "req-fixed",
+      "title": "No unknown edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No unknown edge",
+      "derivationTrace": "Requirement: an input can have no -1 edges, so there is nothing to choose",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,2],[1,2,3]],\"source\":0,\"destination\":2,\"target\":5}",
+      "description": "With no -1 edges the answer depends only on whether the fixed shortest distance already equals the target.",
+      "testCriteria": "The trace checks the fixed distance and reports the result without changing any weight.",
+      "patterns": [
+        "weight-search",
+        "no-op-case"
+      ]
+    },
+    {
+      "id": "req-impossible",
+      "title": "Target below a fixed route",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Impossible target",
+      "derivationTrace": "Requirement: a fixed edge can already exceed the target",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,-1],[1,2,4]],\"source\":0,\"destination\":2,\"target\":2}",
+      "description": "The fixed edge of weight 4 alone is larger than the target, so no positive weight for the unknown edge can work.",
+      "testCriteria": "The result is the empty answer, and the trace explains why.",
+      "patterns": [
+        "weight-search",
+        "infeasible-check"
+      ]
+    },
+    {
+      "id": "strat-exact",
+      "title": "Direct edge is a competitor",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact target",
+      "derivationTrace": "Strategy: lower one unknown edge until the route through it becomes the exact shortest distance",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,-1],[1,2,2],[0,2,5]],\"source\":0,\"destination\":2,\"target\":3}",
+      "description": "The direct edge of weight 5 competes with the route through the unknown edge, so the unknown weight must make that route the shortest and exact.",
+      "testCriteria": "The trace shows the chosen weight and that the shortest distance equals the target.",
+      "patterns": [
+        "weight-search",
+        "dijkstra-recheck"
+      ]
+    },
+    {
+      "id": "req-several",
+      "title": "Two unknown edges on one route",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Several unknown edges",
+      "derivationTrace": "Requirement: several -1 edges can lie on the same route, so the order of tuning matters",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,-1],[1,3,-1],[0,2,1],[2,3,1]],\"source\":0,\"destination\":3,\"target\":5}",
+      "description": "Both unknown edges lie on the route through node 1, and the second choice depends on the first.",
+      "testCriteria": "The trace tunes the edges in input order and checks the distance after each change.",
+      "patterns": [
+        "weight-search",
+        "dijkstra-recheck"
+      ]
+    }
+  ]
+}

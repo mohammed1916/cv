@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem776",
+  "number": "776",
+  "approaches": [
+    { "id": "main", "name": "Recursive split by target", "isMain": true }
+  ],
+  "tags": ["Empty Side", "Target Node Kept", "Subtree Reattach", "Single Node"],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Target below every value leaves one side empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Side",
+      "derivationTrace": "Requirement: the smaller tree keeps values at most the target, which can be empty",
+      "inputExample": "{\"arr\":[5,3,7],\"target\":0}",
+      "description": "No value is at most zero, so the smaller tree is empty and the larger tree keeps the whole shape.",
+      "testCriteria": "The solver must return an empty first tree and an unchanged second tree.",
+      "patterns": ["bst-split", "recursive-split"]
+    },
+    {
+      "id": "req-kept",
+      "title": "The target value stays in the smaller tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target Node Kept",
+      "derivationTrace": "Requirement: the smaller tree holds values at most the target, so equality stays on that side",
+      "inputExample": "{\"arr\":[8,4,12,2,6,10,14],\"target\":6}",
+      "description": "The node with value 6 must stay in the smaller tree, even though it is equal to the target.",
+      "testCriteria": "The solver must include 6 in the smaller tree and exclude 8 and 10 from it.",
+      "patterns": ["bst-split", "inclusive-bound"]
+    },
+    {
+      "id": "strat-subtree",
+      "title": "A subtree moves as one unit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subtree Reattach",
+      "derivationTrace": "Strategy: when a node goes to one side, its whole subtree on that side is split recursively and reattached",
+      "inputExample": "{\"arr\":[10,5,15,null,null,12,20],\"target\":13}",
+      "description": "The 15 node goes to the larger side, but its left child 12 belongs to the smaller side and must be reattached there.",
+      "testCriteria": "The solver must move 12 into the smaller tree while keeping 15 and 20 in the larger tree.",
+      "patterns": ["bst-split", "subtree-reattach"]
+    },
+    {
+      "id": "strat-single",
+      "title": "A single node tree",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Node",
+      "derivationTrace": "Strategy: the recursion has a base case for null, and a lone root tests that base case on both sides",
+      "inputExample": "{\"arr\":[7],\"target\":7}",
+      "description": "The only node equals the target, so it goes to the smaller tree and the larger tree is empty.",
+      "testCriteria": "The solver must return a one-node smaller tree and an empty larger tree.",
+      "patterns": ["bst-split", "base-case"]
+    }
+  ]
+}

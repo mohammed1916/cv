@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3485",
+  "number": "3485",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix count table with removal",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two words",
+    "Shared prefix",
+    "Full removal",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Two words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two words",
+      "derivationTrace": "Requirement: two words means removing one leaves a single word, which is its own prefix",
+      "inputExample": "{\"words\":[\"ab\",\"cd\"],\"k\":1}",
+      "description": "After removal only one word remains, so the answer is its length or the largest shared prefix of a group of one.",
+      "testCriteria": "The result must not depend on which word is removed beyond the stated rule.",
+      "patterns": [
+        "prefix-count",
+        "base-case"
+      ]
+    },
+    {
+      "id": "str-shared",
+      "title": "Prefix shared by several words",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shared prefix",
+      "derivationTrace": "Strategy: the prefix counts are decremented for the removed word and then the longest count of at least k is taken",
+      "inputExample": "{\"words\":[\"abc\",\"abd\",\"abe\"],\"k\":2}",
+      "description": "The shared prefix of two remaining words is longer than the prefix shared by all three.",
+      "testCriteria": "The answer must reflect the longest prefix that k words still share.",
+      "patterns": [
+        "prefix-count",
+        "trie-removal"
+      ]
+    },
+    {
+      "id": "req-dupes",
+      "title": "Duplicate words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: equal words share every prefix, so they must count together",
+      "inputExample": "{\"words\":[\"aa\",\"aa\",\"b\"],\"k\":2}",
+      "description": "Two identical words keep every prefix at count two.",
+      "testCriteria": "The answer for removals of the unique word must reflect the duplicates.",
+      "patterns": [
+        "prefix-count",
+        "duplicate-words"
+      ]
+    },
+    {
+      "id": "req-full",
+      "title": "k is one less than the number of words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full removal",
+      "derivationTrace": "Requirement: k can be as large as the words minus one, which pushes the prefix threshold to its maximum",
+      "inputExample": "{\"words\":[\"x\",\"xy\",\"xyz\",\"xyzw\"],\"k\":3}",
+      "description": "The threshold leaves only the longest shared chain.",
+      "testCriteria": "The result must be the longest prefix that three words still share.",
+      "patterns": [
+        "prefix-count",
+        "threshold"
+      ]
+    }
+  ]
+}

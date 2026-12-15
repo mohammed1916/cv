@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2559",
+  "number": "2559",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix counts of vowel-bounded words",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Bounds",
+    "No match",
+    "Mixed ranges",
+    "Boundary indices"
+  ],
+  "cases": [
+    {
+      "id": "req-single-vowel",
+      "title": "Single letter vowel word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: a one letter word is both its first and last letter",
+      "inputExample": "{\"words\":[\"aeiou\"],\"queries\":[[0,0]]}",
+      "description": "The only word starts and ends with a vowel.",
+      "testCriteria": "The query must count it.",
+      "patterns": [
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No word qualifies",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: words may start or end with consonants",
+      "inputExample": "{\"words\":[\"bcd\",\"xyz\"],\"queries\":[[0,1]]}",
+      "description": "Neither word starts and ends with a vowel.",
+      "testCriteria": "The answer for the range must be zero.",
+      "patterns": [
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "main-mixed",
+      "title": "Ranges that include and exclude words",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed ranges",
+      "derivationTrace": "Strategy: subtract prefix counts for each query range",
+      "inputExample": "{\"words\":[\"ae\",\"ba\",\"ob\",\"ouo\",\"e\"],\"queries\":[[0,4],[1,3],[4,4]]}",
+      "description": "Some ranges include qualifying words and some exclude them.",
+      "testCriteria": "Each query must reflect only its own range.",
+      "patterns": [
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "main-endpoints",
+      "title": "Query endpoints at word boundaries",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary indices",
+      "derivationTrace": "Strategy: the prefix array has one extra slot, so indices must be shifted",
+      "inputExample": "{\"words\":[\"a\",\"z\",\"a\",\"o\"],\"queries\":[[2,2],[0,3]]}",
+      "description": "The query endpoints are exact word indices.",
+      "testCriteria": "Off-by-one errors at either end would change the answer.",
+      "patterns": [
+        "prefix-sum"
+      ]
+    }
+  ]
+}

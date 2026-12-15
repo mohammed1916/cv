@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1839",
+  "number": "1839",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Run segmentation with distinct vowel count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing vowel",
+    "Descending break",
+    "Long run"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-vowel",
+      "title": "A required vowel never appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing vowel",
+      "derivationTrace": "Requirement: all five vowels must be present in one valid run",
+      "inputExample": "{\"word\":\"eeeioouu\"}",
+      "description": "Only four vowel types appear, so no run can qualify.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "vowel-run",
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "main-descending-break",
+      "title": "Descending vowel starts a new run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Descending break",
+      "derivationTrace": "Strategy: a smaller vowel than the previous one breaks the run",
+      "inputExample": "{\"word\":\"uoaeiaeiou\"}",
+      "description": "The break must reset the run; the counting restarts at the descending vowel.",
+      "testCriteria": "Each segment is checked only inside its nondecreasing stretch.",
+      "patterns": [
+        "vowel-run",
+        "run-reset"
+      ]
+    },
+    {
+      "id": "main-long-run",
+      "title": "Long repeated vowel block before the full order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long run",
+      "derivationTrace": "Strategy: count distinct groups within a nondecreasing run",
+      "inputExample": "{\"word\":\"aaaaaeeiiioouuu\"}",
+      "description": "A long block of one vowel must not inflate the distinct count.",
+      "testCriteria": "The reported length equals the full valid run and includes the repeated block.",
+      "patterns": [
+        "vowel-run",
+        "distinct-count"
+      ]
+    }
+  ]
+}

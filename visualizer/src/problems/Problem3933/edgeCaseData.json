@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3933",
+  "number": "3933",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Neighbourhood scan for each cell",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "Zeros",
+    "Rectangular"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single cell",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: a 1 by 1 matrix has no neighbours to beat it",
+      "inputExample": "{\"matrix\":[[0]]}",
+      "description": "With one cell there is nothing to compare against, so the count depends only on the zero rule.",
+      "testCriteria": "The solver must handle a matrix with no neighbours.",
+      "patterns": [
+        "neighbourhood-scan"
+      ]
+    },
+    {
+      "id": "req-zeros",
+      "title": "All zero cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero-valued cells are skipped",
+      "inputExample": "{\"matrix\":[[0,0],[0,0]]}",
+      "description": "Zeros never count, so the answer must be zero even when every cell looks locally maximal.",
+      "testCriteria": "The count must not include zero-valued cells.",
+      "patterns": [
+        "zero-skip"
+      ]
+    },
+    {
+      "id": "str-rect",
+      "title": "Non-square grid bounds",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rectangular",
+      "derivationTrace": "Strategy: the scan window must clip at both edges",
+      "inputExample": "{\"matrix\":[[2,0,1]]}",
+      "description": "The window for each cell is clipped by the grid edges, which differs between rows and columns.",
+      "testCriteria": "The scan must respect rectangular bounds on all four sides.",
+      "patterns": [
+        "neighbourhood-scan",
+        "edge-clipping"
+      ]
+    }
+  ]
+}

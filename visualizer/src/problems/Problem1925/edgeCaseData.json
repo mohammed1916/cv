@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1925",
+  "number": "1925",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Brute-force pair check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary c",
+    "Order matters",
+    "Scaled triples",
+    "Small limit"
+  ],
+  "cases": [
+    {
+      "id": "req-boundary-c",
+      "title": "A hypotenuse equal to n is included",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary c",
+      "derivationTrace": "Requirement: c can equal n exactly, so the limit is inclusive",
+      "inputExample": "5",
+      "description": "The triple with c equal to five is counted when five is the limit.",
+      "testCriteria": "The visual should count pairs whose c lands exactly on the limit.",
+      "patterns": [
+        "inclusive-limit",
+        "pair-check"
+      ]
+    },
+    {
+      "id": "str-order-counted",
+      "title": "Swapped pairs count as separate answers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order matters",
+      "derivationTrace": "Strategy: the pair loops visit both (a, b) and (b, a), so each swap is counted",
+      "inputExample": "10",
+      "description": "A triple with unequal legs appears twice in the grid of pairs.",
+      "testCriteria": "The trace should show a symmetric pair of cells both marked.",
+      "patterns": [
+        "ordered-pairs",
+        "pair-check"
+      ]
+    },
+    {
+      "id": "req-scaled",
+      "title": "Multiples of a triple also count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Scaled triples",
+      "derivationTrace": "Requirement: scaling a valid triple gives another valid triple, so the scaled versions must appear",
+      "inputExample": "20",
+      "description": "A small triple and its multiples all fit under the limit.",
+      "testCriteria": "The visual should show a scaled triple appearing in the grid.",
+      "patterns": [
+        "scaling",
+        "pair-check"
+      ]
+    },
+    {
+      "id": "req-smallest-n",
+      "title": "The smallest limit allows no triples",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small limit",
+      "derivationTrace": "Requirement: with n equal to one no triple of positive values fits",
+      "inputExample": "1",
+      "description": "The grid is one cell and it does not hold a triple.",
+      "testCriteria": "The count should stay at zero.",
+      "patterns": [
+        "boundary-size"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem754",
+  "number": "754",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Accumulate steps until parity matches",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero",
+    "Negative",
+    "Parity"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: a target of zero needs no steps",
+      "inputExample": "[0]",
+      "description": "Starting at zero already reaches the target.",
+      "testCriteria": "The result is 0.",
+      "patterns": [
+        "greedy-parity"
+      ]
+    },
+    {
+      "id": "req-exact-triangle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Parity",
+      "derivationTrace": "Requirement: the sum of the first k steps can equal the target exactly",
+      "inputExample": "[6]",
+      "description": "1 + 2 + 3 equals 6, so three steps suffice.",
+      "testCriteria": "The result is 3.",
+      "patterns": [
+        "greedy-parity",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "str-main-parity-fix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity",
+      "derivationTrace": "Strategy: the sum must differ from the target by an even number, so an extra step can fix the parity",
+      "inputExample": "[2]",
+      "description": "Sums 1 and 3 overshoot or miss with the wrong parity; the fourth or later step must correct it.",
+      "testCriteria": "The result is 3, where the sum 6 differs from 2 by an even amount.",
+      "patterns": [
+        "greedy-parity",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-negative-symmetry",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Requirement: the target can be negative, and the walk is symmetric in sign",
+      "inputExample": "[-5]",
+      "description": "A negative target uses the same steps as its absolute value.",
+      "testCriteria": "The result equals the result for 5.",
+      "patterns": [
+        "greedy-parity"
+      ]
+    }
+  ]
+}

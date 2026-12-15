@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3608",
+  "number": "3608",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Reverse union by decreasing time with component counts per threshold",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No edges",
+    "Threshold",
+    "Ties",
+    "Single component"
+  ],
+  "cases": [
+    {
+      "id": "req-no-edges",
+      "title": "No cables at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No edges",
+      "derivationTrace": "Requirement: with no edges every node is its own component, so any k up to n is reached at time zero",
+      "inputExample": "{\"n\":3,\"edges\":[],\"k\":1}",
+      "description": "The sweep has no edge times to process, and the count at time zero is the number of nodes.",
+      "testCriteria": "The answer must be zero and the trace must show the initial count being checked.",
+      "patterns": [
+        "no-edge-baseline"
+      ]
+    },
+    {
+      "id": "req-k-equals-n",
+      "title": "Every node must be separate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: k equal to n is only met when no edge is kept, so the answer is at the lowest time",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,4],[1,2,9]],\"k\":3}",
+      "description": "Three components are reached only at time zero, because any kept edge merges two of them.",
+      "testCriteria": "The result must be time zero and the sweep must show the count falling as each threshold is passed.",
+      "patterns": [
+        "k-equals-n"
+      ]
+    },
+    {
+      "id": "strat-same-time-batch",
+      "title": "Edges with equal times are added together",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: all edges sharing one time are unioned before the component count is recorded",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,5],[2,3,5]],\"k\":2}",
+      "description": "Both edges have time five, so the count recorded for the group must come after both unions, not between them.",
+      "testCriteria": "The count at each time must reflect the whole group and the answer must use that recorded count.",
+      "patterns": [
+        "same-time-batch"
+      ]
+    },
+    {
+      "id": "strat-single-component-k-one",
+      "title": "Every edge kept still meets k of one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single component",
+      "derivationTrace": "Strategy: with k equal to one, the zero-time count is always enough, so the answer is trivially zero",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,2],[1,2,7],[2,3,7]],\"k\":1}",
+      "description": "Even the fully connected graph has one component, which meets k of one, so the scan should stop at the first check.",
+      "testCriteria": "The answer must be zero and the trace must show the first threshold check succeeding.",
+      "patterns": [
+        "trivial-threshold"
+      ]
+    }
+  ]
+}

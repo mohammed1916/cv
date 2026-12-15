@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1043",
+  "number": "1043",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DP over prefixes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Limit",
+    "Choice",
+    "Zeros"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "Block length one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit",
+      "derivationTrace": "Requirement: with k equal to one every block is a single value",
+      "inputExample": "{\"arr\":[3,8,2],\"k\":1}",
+      "description": "Each block is one element, so the result is the plain sum of the array.",
+      "testCriteria": "The answer is the sum of all values.",
+      "patterns": [
+        "prefix-dp"
+      ]
+    },
+    {
+      "id": "req-k-full",
+      "title": "k equals the length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Limit",
+      "derivationTrace": "Requirement: the whole array may form one block",
+      "inputExample": "{\"arr\":[1,9,4],\"k\":3}",
+      "description": "The whole array can be one block, whose value is its maximum times its length.",
+      "testCriteria": "The answer equals the maximum multiplied by the array length.",
+      "patterns": [
+        "prefix-dp"
+      ]
+    },
+    {
+      "id": "str-short-tail",
+      "title": "Short last block wins",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Choice",
+      "derivationTrace": "Strategy: a short final block can beat a long one",
+      "inputExample": "{\"arr\":[10,1,1,1],\"k\":2}",
+      "description": "Splitting off a short last block can keep a large value from being repeated across many positions. The solver must try every allowed final block length.",
+      "testCriteria": "The answer considers short final blocks as well as full-length ones.",
+      "patterns": [
+        "prefix-dp",
+        "block-length-choice"
+      ]
+    },
+    {
+      "id": "str-zeros",
+      "title": "All zeros",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros",
+      "derivationTrace": "Strategy: zero values contribute nothing",
+      "inputExample": "{\"arr\":[0,0,0],\"k\":2}",
+      "description": "Every block has maximum zero, so every partition scores zero.",
+      "testCriteria": "The reported total is zero.",
+      "patterns": [
+        "prefix-dp"
+      ]
+    }
+  ]
+}

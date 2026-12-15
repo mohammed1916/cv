@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem40",
+  "number": "40",
+  "approaches": [
+    {
+      "id": "sorted-skip-duplicates",
+      "name": "Sorted backtracking with duplicate skipping",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "No match",
+    "Single use"
+  ],
+  "cases": [
+    {
+      "id": "req-duplicate-values",
+      "title": "Equal values give one combination",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: each distinct combination appears once even when equal candidates exist",
+      "inputExample": "[[1,1,2],3]",
+      "description": "Two copies of the same value can each complete the sum, which would otherwise repeat the combination.",
+      "testCriteria": "The combination appears once in the answer, not once per copy of the repeated value.",
+      "patterns": [
+        "duplicate-skip"
+      ]
+    },
+    {
+      "id": "req-single-use",
+      "title": "A candidate is not reused",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single use",
+      "derivationTrace": "Requirement: each index may be used at most once",
+      "inputExample": "[[2],4]",
+      "description": "The only candidate would have to be reused to reach the target, which this problem forbids.",
+      "testCriteria": "The answer is empty, and the search does not reuse the candidate's index.",
+      "patterns": [
+        "single-use-index"
+      ]
+    },
+    {
+      "id": "req-below-all",
+      "title": "Target below every candidate",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: when the target is smaller than all candidates, no combination exists",
+      "inputExample": "[[3,4,6],2]",
+      "description": "Every candidate exceeds the target, so the first include branch already overshoots.",
+      "testCriteria": "The answer is empty.",
+      "patterns": [
+        "no-solution"
+      ]
+    },
+    {
+      "id": "strat-skip-run",
+      "title": "A run of equal values is skipped",
+      "origin": "strategy",
+      "approach": "sorted-skip-duplicates",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: after excluding one copy, every equal value that follows is skipped at that depth",
+      "inputExample": "[[2,5,2,1,2],5]",
+      "description": "Three equal values sit together after sorting, so excluding one copy must skip the rest of the run.",
+      "testCriteria": "Each combination appears once, and the skipped copies do not produce extra copies of the same combination.",
+      "patterns": [
+        "duplicate-skip",
+        "sorted-candidates"
+      ]
+    }
+  ]
+}

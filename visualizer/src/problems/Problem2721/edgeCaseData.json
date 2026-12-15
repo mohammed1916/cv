@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2721",
+  "number": "2721",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Parallel tasks with ordered results",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Rejection",
+    "Single Task",
+    "Equal Delays"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One task only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Task",
+      "derivationTrace": "Requirement: a single task still needs its result placed in the output slot",
+      "inputExample": "[{\"id\":\"x\",\"ms\":0}]",
+      "description": "A single resolved task gives a one-element result.",
+      "testCriteria": "The output must hold that one result.",
+      "patterns": [
+        "promise-all",
+        "ordered-results"
+      ]
+    },
+    {
+      "id": "req-rejection",
+      "title": "An early rejection decides the outcome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rejection",
+      "derivationTrace": "Requirement: the first rejection in time settles the whole batch",
+      "inputExample": "[{\"id\":\"p\",\"ms\":40},{\"id\":\"q\",\"ms\":5,\"fail\":true},{\"id\":\"r\",\"ms\":10}]",
+      "description": "The fast failure wins even though other tasks are still running.",
+      "testCriteria": "The outcome must be the failure from the earliest rejection.",
+      "patterns": [
+        "promise-all",
+        "first-rejection"
+      ]
+    },
+    {
+      "id": "str-equal-delay",
+      "title": "Equal delays keep input order in the result",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Delays",
+      "derivationTrace": "Strategy: the output slot is fixed by input index, not by finish order",
+      "inputExample": "[{\"id\":\"m\",\"ms\":25},{\"id\":\"n\",\"ms\":25}]",
+      "description": "Both tasks finish together, yet their results stay in input order.",
+      "testCriteria": "The trace must show each result written to its own input slot.",
+      "patterns": [
+        "ordered-results",
+        "slot-by-index"
+      ]
+    }
+  ]
+}

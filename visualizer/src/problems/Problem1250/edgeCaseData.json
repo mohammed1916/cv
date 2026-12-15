@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1250",
+  "number": "1250",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "GCD of all values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Math",
+    "Gcd",
+    "Early Stop",
+    "Divisibility",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-all-multiples",
+      "title": "Every value shares a factor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisibility",
+      "derivationTrace": "Requirement: a combination of multiples of d is a multiple of d",
+      "inputExample": "[4,8,12]",
+      "description": "All values are multiples of 4, so no integer combination can reach one.",
+      "testCriteria": "The answer is false, and the running gcd never drops below the shared factor.",
+      "patterns": [
+        "gcd-fold",
+        "shared-factor"
+      ]
+    },
+    {
+      "id": "req-large-bound",
+      "title": "Largest allowed value with a coprime partner",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: values range up to one billion",
+      "inputExample": "[9,1000000000,7]",
+      "description": "The largest allowed value appears with a value that is coprime to it, so the gcd must reach one exactly.",
+      "testCriteria": "The answer is true, and the arithmetic stays exact at the upper bound.",
+      "patterns": [
+        "gcd-fold",
+        "bounds-check"
+      ]
+    },
+    {
+      "id": "str-early-stop",
+      "title": "Stop once the running gcd is one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early Stop",
+      "derivationTrace": "Strategy: gcd(a, b) = 1 means any further values cannot change the answer",
+      "inputExample": "[10,21,35]",
+      "description": "The running gcd drops to one before the last value is read, so the loop can return early.",
+      "testCriteria": "The answer is true, and the visual must show the remaining value is never needed.",
+      "patterns": [
+        "gcd-fold",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "str-single-value",
+      "title": "A single value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Bounds",
+      "derivationTrace": "Strategy: the fold starts from zero, so the first value becomes the gcd",
+      "inputExample": "[2]",
+      "description": "With one element, the running gcd is that element itself.",
+      "testCriteria": "The answer is false for any value above one.",
+      "patterns": [
+        "gcd-fold"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem559",
+  "number": "559",
+  "approaches": [
+    { "id": "main", "name": "Recursive depth", "isMain": true }
+  ],
+  "tags": ["Empty tree", "Single node", "Uneven branches", "Wide fan-out"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "An empty tree has depth zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty tree",
+      "derivationTrace": "Requirement: the tree can have no nodes, and the depth must still be defined",
+      "inputExample": "[]",
+      "description": "There is no root to count, so the recursion must stop at the first check.",
+      "testCriteria": "The result is 0, and the solver must not read a root that does not exist.",
+      "patterns": ["recursion-depth", "base-case"]
+    },
+    {
+      "id": "req-single",
+      "title": "A lone root counts as one level",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the depth counts nodes on the path from the root to a leaf, and the root is a node",
+      "inputExample": "[1]",
+      "description": "A root with no children is the whole path, so the depth is the root alone.",
+      "testCriteria": "The result is 1, not 0, because the root itself is counted.",
+      "patterns": ["recursion-depth", "base-case"]
+    },
+    {
+      "id": "req-uneven",
+      "title": "The deepest branch decides",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uneven branches",
+      "derivationTrace": "Requirement: the answer is the longest root-to-leaf path, so a short sibling branch must not win",
+      "inputExample": "[1,null,2,3,null,4]",
+      "description": "One child of the root is a leaf while the other continues one level further, so the longer branch must be kept.",
+      "testCriteria": "The result counts the longer chain 1, 2, 4, and a shorter sibling must not reduce it.",
+      "patterns": ["recursion-depth", "max-of-children"]
+    },
+    {
+      "id": "strat-main-fanout",
+      "title": "Many children at one level",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wide fan-out",
+      "derivationTrace": "Strategy: each node takes the maximum over all its children, however many there are",
+      "inputExample": "[1,null,2,3,4,null,5,null,6]",
+      "description": "The root has three children, and only one of them has a child of its own, so the maximum must come from the right branch.",
+      "testCriteria": "The solver must compare all children of the root before it returns, not stop at the first child.",
+      "patterns": ["recursion-depth", "max-of-children"]
+    }
+  ]
+}

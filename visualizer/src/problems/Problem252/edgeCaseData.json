@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem252",
+  "number": "252",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort then compare neighbours",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Touching",
+    "No Meetings",
+    "Unsorted Input",
+    "Nested"
+  ],
+  "cases": [
+    {
+      "id": "req-touching",
+      "title": "Back-to-back meetings do not conflict",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Touching",
+      "derivationTrace": "Requirement: a meeting that starts exactly when the other ends is allowed",
+      "inputExample": "[[1,3],[3,5]]",
+      "description": "The second meeting starts at the moment the first finishes, so the comparison must be strict.",
+      "testCriteria": "The answer is true because the end time equal to the next start is not an overlap.",
+      "patterns": [
+        "interval-boundary",
+        "neighbour-overlap"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "No meetings to attend",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Meetings",
+      "derivationTrace": "Requirement: an empty schedule has no conflicts",
+      "inputExample": "[]",
+      "description": "With no meetings, the loop over neighbouring pairs never runs.",
+      "testCriteria": "The answer is true and no comparison frame is needed.",
+      "patterns": [
+        "neighbour-overlap"
+      ]
+    },
+    {
+      "id": "strat-unsorted",
+      "title": "Overlap appears only after sorting",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unsorted Input",
+      "derivationTrace": "Strategy: the input order hides the conflict, so sorting by start time must come first",
+      "inputExample": "[[8,10],[2,4],[3,9]]",
+      "description": "Before sorting, the pairs look scattered. After sorting, the meeting starting at 3 overlaps the one starting at 2.",
+      "testCriteria": "The answer is false, so the check must run on the sorted order rather than the input order.",
+      "patterns": [
+        "sort-then-scan",
+        "neighbour-overlap"
+      ]
+    },
+    {
+      "id": "req-nested",
+      "title": "A nested meeting still conflicts",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested",
+      "derivationTrace": "Requirement: one meeting may sit entirely inside another, which is still an overlap",
+      "inputExample": "[[1,10],[2,3]]",
+      "description": "The short meeting lies completely within the long one. Comparing only ends would miss this.",
+      "testCriteria": "The answer is false because the nested start is before the outer end.",
+      "patterns": [
+        "neighbour-overlap",
+        "interval-boundary"
+      ]
+    }
+  ]
+}

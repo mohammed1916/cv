@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2302",
+  "number": "2302",
+  "approaches": [
+    { "id": "main", "name": "Sliding window over sum and length", "isMain": true }
+  ],
+  "tags": ["Single element", "Threshold", "Large product", "Shrink"],
+  "cases": [
+    {
+      "id": "req-single-element",
+      "title": "A single element at the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the array has at least one value, so a one-element subarray is the smallest case",
+      "inputExample": "{\"nums\":[1],\"k\":1}",
+      "description": "The only subarray has score equal to its value times one, so the comparison with k is decided by a single value.",
+      "testCriteria": "The trace checks the single window against the strict limit, with no shrink step needed.",
+      "patterns": ["sliding-window", "strict-threshold"]
+    },
+    {
+      "id": "req-strict",
+      "title": "A subarray whose score equals k is excluded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold",
+      "derivationTrace": "Requirement: the score must be strictly below k, so a score equal to k does not count",
+      "inputExample": "{\"nums\":[3,1,2],\"k\":6}",
+      "description": "Several subarrays sit right at the limit, and only those strictly below should be counted.",
+      "testCriteria": "The trace shows the window being shrunk when the score is not below k, and equal scores are not counted.",
+      "patterns": ["sliding-window", "strict-threshold"]
+    },
+    {
+      "id": "strat-shrink",
+      "title": "A large early value forces the window to shrink",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shrink",
+      "derivationTrace": "Strategy: the score grows with both sum and length, so when the window exceeds k the left edge must move until it is valid again",
+      "inputExample": "{\"nums\":[20,1,1,1],\"k\":25}",
+      "description": "A large first value pushes the score over the limit, so the window must shed it before counting later subarrays.",
+      "testCriteria": "The trace shows the left edge advancing past the large value and the count being taken from the shrunken window.",
+      "patterns": ["sliding-window", "shrink-until-valid"]
+    },
+    {
+      "id": "strat-large-k",
+      "title": "A large threshold where every subarray qualifies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large product",
+      "derivationTrace": "Strategy: when k exceeds every possible score the window never shrinks, so the count must cover all subarrays",
+      "inputExample": "{\"nums\":[2,3,4],\"k\":500}",
+      "description": "The highest score here is far below the threshold, so every subarray should be counted.",
+      "testCriteria": "The trace shows no shrink step, and the count equals the total number of subarrays of the array.",
+      "patterns": ["sliding-window", "all-valid"]
+    }
+  ]
+}

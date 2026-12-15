@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem983",
+  "number": "983",
+  "approaches": [
+    { "id": "main", "name": "DP over days", "isMain": true }
+  ],
+  "tags": ["Single day", "Pass covers many days", "Equal pass prices", "Gap between trips"],
+  "cases": [
+    {
+      "id": "req-single-day",
+      "title": "A single travel day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single day",
+      "derivationTrace": "Requirement: the list of travel days may hold one day, and then the cheapest one-day pass is the answer",
+      "inputExample": "{\"days\":[1],\"costs\":[2,7,15]}",
+      "description": "One trip needs one pass, and the one-day pass is the cheapest option here.",
+      "testCriteria": "The answer must be 2.",
+      "patterns": ["interval-dp", "cheapest-cover"]
+    },
+    {
+      "id": "strat-long-pass",
+      "title": "A longer pass covers a cluster of days",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pass covers many days",
+      "derivationTrace": "Strategy: the seven-day and thirty-day passes look back over a window of earlier days, so the DP must consider the best earlier total at each window start",
+      "inputExample": "{\"days\":[2,5,8,12,20,33,41,47,55,60],\"costs\":[3,8,20]}",
+      "description": "The trips are spread so that some longer passes cover a group of days, and the DP must weigh them against single-day passes.",
+      "testCriteria": "The answer must match the cheapest total from a brute-force search over pass choices for these days.",
+      "patterns": ["interval-dp", "cheapest-cover", "window-lookback"]
+    },
+    {
+      "id": "strat-equal-prices",
+      "title": "Equal pass prices",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal pass prices",
+      "derivationTrace": "Strategy: when all three passes cost the same, the cheapest choice uses the longest pass that covers the most trips",
+      "inputExample": "{\"days\":[4,9,10,11],\"costs\":[1,1,1]}",
+      "description": "Every pass costs the same, so the longest pass that covers all trips is the cheapest route, not one pass per day.",
+      "testCriteria": "The answer must be 1: one thirty-day pass started on day 4 covers every travel day.",
+      "patterns": ["interval-dp", "cheapest-cover"]
+    },
+    {
+      "id": "strat-gap",
+      "title": "A large gap between trips",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap between trips",
+      "derivationTrace": "Strategy: a gap longer than the pass window makes the DP reset to the earlier best cost",
+      "inputExample": "{\"days\":[1,30,31,60],\"costs\":[2,7,15]}",
+      "description": "The trips sit in two clusters far apart, so the DP must restart its window at the second cluster.",
+      "testCriteria": "The answer must match a brute-force search over pass choices for these days.",
+      "patterns": ["interval-dp", "cheapest-cover", "window-lookback"]
+    }
+  ]
+}

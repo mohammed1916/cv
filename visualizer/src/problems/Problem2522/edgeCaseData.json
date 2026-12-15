@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2522",
+  "number": "2522",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix DP over pieces",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Forbidden zeros",
+    "Whole string",
+    "Split needed",
+    "Zeros inside"
+  ],
+  "cases": [
+    {
+      "id": "req-leading-zero",
+      "title": "Zeros block every split",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Forbidden zeros",
+      "derivationTrace": "Requirement: a piece cannot start with zero, so some positions can never begin a piece",
+      "inputExample": "{\"s\":\"1001\",\"k\":10}",
+      "description": "Positions with zero cannot start a piece, and the only piece that can start at one is too large to cover the rest.",
+      "testCriteria": "The answer must be the impossible value.",
+      "patterns": [
+        "prefix-dp",
+        "leading-zero-rule"
+      ]
+    },
+    {
+      "id": "str-whole",
+      "title": "Whole string fits in one piece",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Whole string",
+      "derivationTrace": "Strategy: the full string is one candidate partition with a single piece",
+      "inputExample": "{\"s\":\"314\",\"k\":1000}",
+      "description": "The entire string is below the limit and starts with a nonzero digit.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "prefix-dp",
+        "single-piece"
+      ]
+    },
+    {
+      "id": "str-split",
+      "title": "Split is required",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Split needed",
+      "derivationTrace": "Strategy: the prefix table combines two pieces to meet the limit",
+      "inputExample": "{\"s\":\"1234\",\"k\":34}",
+      "description": "The whole string exceeds the limit, so the table must try every split point.",
+      "testCriteria": "The trace must show the dp value update at the split.",
+      "patterns": [
+        "prefix-dp",
+        "split-point"
+      ]
+    },
+    {
+      "id": "str-zeros-inside",
+      "title": "Zeros inside a piece are allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros inside",
+      "derivationTrace": "Strategy: only the first digit of a piece is restricted",
+      "inputExample": "{\"s\":\"1010\",\"k\":10}",
+      "description": "Zeros in the middle of a piece are fine, so two pieces of ten work.",
+      "testCriteria": "The trace must allow the piece that contains an inner zero.",
+      "patterns": [
+        "prefix-dp",
+        "leading-zero-rule"
+      ]
+    }
+  ]
+}

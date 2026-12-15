@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1473",
+  "number": "1473",
+  "approaches": [
+    { "id": "main", "name": "DP over house, colour and neighbourhood count", "isMain": true }
+  ],
+  "tags": ["Pre-painted", "Target limits", "Single house", "Colour switch"],
+  "cases": [
+    {
+      "id": "req-fixed-houses",
+      "title": "Pre-painted houses cost nothing and set the groups",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pre-painted",
+      "derivationTrace": "Requirement: a house that is already painted keeps its colour at no cost",
+      "inputExample": "{\"houses\":[1,2],\"cost\":[[1,1],[1,1]],\"m\":2,\"n\":2,\"target\":2}",
+      "description": "Both houses are pre-painted with different colours, so each starts a neighbourhood and no paint is bought. The answer should be zero even though every cost entry is one.",
+      "testCriteria": "The result is 0.",
+      "patterns": ["dp-neighbourhood", "fixed-cell"]
+    },
+    {
+      "id": "req-impossible-target",
+      "title": "A target that needs more colours than exist is impossible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Target limits",
+      "derivationTrace": "Requirement: two neighbourhoods need two different colours next to each other, and only one colour exists here",
+      "inputExample": "{\"houses\":[0,0],\"cost\":[[1],[1]],\"m\":2,\"n\":1,\"target\":2}",
+      "description": "There are two houses and one colour, so every neighbouring pair shares a colour and only one neighbourhood can form. A target of two must give the failure value.",
+      "testCriteria": "The result is -1.",
+      "patterns": ["dp-neighbourhood", "impossible-state"]
+    },
+    {
+      "id": "req-single-house",
+      "title": "A single house takes its cheapest colour",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single house",
+      "derivationTrace": "Requirement: with one house the target is one neighbourhood and the answer is the minimum cost in any colour",
+      "inputExample": "{\"houses\":[0],\"cost\":[[7,3,12]],\"m\":1,\"n\":3,\"target\":1}",
+      "description": "One unpainted house can take any of three colours. The cheapest one is colour two at cost three.",
+      "testCriteria": "The result is 3.",
+      "patterns": ["dp-base-case", "minimum-colour"]
+    },
+    {
+      "id": "strat-colour-switch",
+      "title": "Exactly one colour change across three houses",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Colour switch",
+      "derivationTrace": "Strategy: the DP chooses where to start a new neighbourhood, so a path with one switch must be priced against paths with zero or two switches",
+      "inputExample": "{\"houses\":[0,0,0],\"cost\":[[5,1],[2,9],[4,4]],\"m\":3,\"n\":2,\"target\":2}",
+      "description": "Three unpainted houses with two colours can form two neighbourhoods in two ways with exactly one switch. The cheapest of the valid colourings must be found, not the cheapest colour for each house alone.",
+      "testCriteria": "The result is 7, from the colour sequence two, one, one.",
+      "patterns": ["dp-neighbourhood", "transition-choice"]
+    }
+  ]
+}

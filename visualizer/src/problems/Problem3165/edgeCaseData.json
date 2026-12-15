@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3165",
+  "number": "3165",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Skip and take DP after each point update",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Element",
+    "Adjacent Update",
+    "Negative Values"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: with one value, the choice is only take or skip",
+      "inputExample": "{\"nums\":[5],\"queries\":[[0,-3]]}",
+      "description": "The smallest array checks the base of the take/skip states.",
+      "testCriteria": "The answer must follow from the single value after the update.",
+      "patterns": [
+        "take-skip-dp",
+        "edge-length"
+      ]
+    },
+    {
+      "id": "req-adjacent",
+      "title": "Update creates an adjacent pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Adjacent Update",
+      "derivationTrace": "Requirement: after an update two neighbours may both want to be taken, so only one can",
+      "inputExample": "{\"nums\":[4,1,6],\"queries\":[[1,7]]}",
+      "description": "The update makes the middle value compete with its neighbours.",
+      "testCriteria": "The chosen sum must not include two adjacent positions.",
+      "patterns": [
+        "take-skip-dp",
+        "non-adjacent"
+      ]
+    },
+    {
+      "id": "main-negative",
+      "title": "All values negative",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Values",
+      "derivationTrace": "Strategy: negative values make the best sum depend on whether taking nothing is allowed",
+      "inputExample": "{\"nums\":[-2,-5,-1],\"queries\":[[2,-4]]}",
+      "description": "Every value hurts the sum, so the empty-selection rule decides the answer.",
+      "testCriteria": "The solver must use the empty-selection rule it documents, and the trace should show it.",
+      "patterns": [
+        "take-skip-dp",
+        "empty-selection"
+      ]
+    },
+    {
+      "id": "main-resolve",
+      "title": "Repeated point updates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Adjacent Update",
+      "derivationTrace": "Strategy: each query re-solves from scratch, so the trace must recompute after every update",
+      "inputExample": "{\"nums\":[3,-1,5,2,-4,6],\"queries\":[[0,-2],[4,8],[2,-5]]}",
+      "description": "Three updates in sequence should each trigger a full re-solve.",
+      "testCriteria": "The final sum must reflect all three updates in order.",
+      "patterns": [
+        "take-skip-dp",
+        "point-update"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1971",
+  "number": "1971",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first search from the source",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Isolated",
+    "Connectivity",
+    "Self"
+  ],
+  "cases": [
+    {
+      "id": "req-isolated",
+      "title": "Separate component",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated",
+      "derivationTrace": "Requirement: the graph may contain vertices with no edges to the source",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1]],\"source\":2,\"destination\":3}",
+      "description": "The source has no edges, so the search reaches only itself and the destination is never found.",
+      "testCriteria": "The search must end with no path and must not loop on the isolated source.",
+      "patterns": [
+        "graph-bfs",
+        "isolated-vertex"
+      ]
+    },
+    {
+      "id": "req-same-vertex",
+      "title": "Source equals destination",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self",
+      "derivationTrace": "Requirement: source and destination may be the same vertex",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,2]],\"source\":1,\"destination\":1}",
+      "description": "The destination is the source itself, so a path of length zero exists.",
+      "testCriteria": "The answer must be yes and the visit must stop on the first step.",
+      "patterns": [
+        "trivial-path"
+      ]
+    },
+    {
+      "id": "strat-reverse-edges",
+      "title": "Undirected edges used both ways",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Connectivity",
+      "derivationTrace": "Strategy: each edge is added to both endpoints before the search",
+      "inputExample": "{\"n\":3,\"edges\":[[2,1],[1,0]],\"source\":0,\"destination\":2}",
+      "description": "Edges are listed against the direction of travel, so the adjacency must hold both directions.",
+      "testCriteria": "The search must find the path even though every stored edge points the other way.",
+      "patterns": [
+        "undirected-adjacency",
+        "graph-bfs"
+      ]
+    }
+  ]
+}

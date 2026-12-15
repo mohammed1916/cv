@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem800",
+  "number": "800",
+  "approaches": [
+    { "id": "main", "name": "Nearest shorthand per channel", "isMain": true },
+    { "id": "try-all", "name": "Try all shorthand values", "isMain": false }
+  ],
+  "tags": ["Channels", "Extremes", "Rounding"],
+  "cases": [
+    {
+      "id": "req-black-stays",
+      "title": "Black is already a shorthand color",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Extremes",
+      "derivationTrace": "Requirement: a shorthand color is a valid answer when the input already matches one",
+      "inputExample": "\"#000000\"",
+      "description": "Every channel is zero, which is a shorthand value, so the answer is the same color.",
+      "testCriteria": "The solver must return the same color.",
+      "patterns": ["extreme-channel", "exact-shorthand"]
+    },
+    {
+      "id": "req-round-near-black",
+      "title": "A small channel rounds down to zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rounding",
+      "derivationTrace": "Requirement: the nearest shorthand value is chosen by distance, so eight rounds to zero rather than seventeen",
+      "inputExample": "\"#080808\"",
+      "description": "Each channel is eight, which is closer to zero than to seventeen.",
+      "testCriteria": "The solver must return the shorthand color with every channel set to zero.",
+      "patterns": ["nearest-rounding"]
+    },
+    {
+      "id": "req-channels-independent",
+      "title": "Each channel is rounded separately",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Channels",
+      "derivationTrace": "Requirement: red, green and blue can each pick a different shorthand digit",
+      "inputExample": "\"#1f2e3d\"",
+      "description": "The three channels land on three different shorthand digits, so the output must combine them independently.",
+      "testCriteria": "The solver must choose a separate nearest digit for each channel and combine them in order.",
+      "patterns": ["independent-channels", "nearest-rounding"]
+    },
+    {
+      "id": "strategy-try-all-near-white",
+      "title": "Searching all candidates finds the top shorthand value",
+      "origin": "strategy",
+      "approach": "try-all",
+      "tag": "Extremes",
+      "derivationTrace": "Strategy: the candidate search must include the largest shorthand value for each channel",
+      "inputExample": "\"#fefefe\"",
+      "description": "Each channel is just below full brightness, so the search must reach the top candidate to find the nearest one.",
+      "testCriteria": "The solver must pick the full-brightness shorthand value for each channel.",
+      "patterns": ["candidate-search", "extreme-channel"]
+    }
+  ]
+}

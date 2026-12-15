@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1501",
+  "number": "1501",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join and compare averages",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Both sides",
+    "Equal average",
+    "Unmatched prefix",
+    "Strict comparison"
+  ],
+  "cases": [
+    {
+      "id": "str-both",
+      "title": "Callee side counts too",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both sides",
+      "derivationTrace": "Each call contributes to the caller's country and to the callee's country",
+      "inputExample": "{\"Person\":[{\"id\":1,\"name\":\"Ana\",\"phone_number\":\"44-111\"},{\"id\":2,\"name\":\"Bo\",\"phone_number\":\"91-222\"}],\"Country\":[{\"name\":\"Norland\",\"country_code\":\"44\"},{\"name\":\"Solia\",\"country_code\":\"91\"}],\"Calls\":[{\"caller_id\":1,\"callee_id\":2,\"duration\":30}]}",
+      "description": "A single call from one country to another gives both countries a call side.",
+      "testCriteria": "Output includes a country only when its average beats the overall average.",
+      "patterns": [
+        "sql-filter-join",
+        "both-sides"
+      ]
+    },
+    {
+      "id": "str-equal",
+      "title": "Average equal to overall is excluded",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal average",
+      "derivationTrace": "The condition is strictly greater, so a country that matches the overall mean is not returned",
+      "inputExample": "{\"Person\":[{\"id\":1,\"name\":\"Cy\",\"phone_number\":\"44-900\"},{\"id\":2,\"name\":\"Di\",\"phone_number\":\"91-901\"}],\"Country\":[{\"name\":\"Norland\",\"country_code\":\"44\"},{\"name\":\"Solia\",\"country_code\":\"91\"}],\"Calls\":[{\"caller_id\":1,\"callee_id\":2,\"duration\":10},{\"caller_id\":2,\"callee_id\":1,\"duration\":10}]}",
+      "description": "Both countries have the same average as the whole table.",
+      "testCriteria": "Neither country is returned.",
+      "patterns": [
+        "sql-filter-join",
+        "strict-comparison"
+      ]
+    },
+    {
+      "id": "str-prefix",
+      "title": "Unmatched phone prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unmatched prefix",
+      "derivationTrace": "A person whose prefix matches no country has no country and is not joined",
+      "inputExample": "{\"Person\":[{\"id\":1,\"name\":\"Ed\",\"phone_number\":\"55-777\"},{\"id\":2,\"name\":\"Fay\",\"phone_number\":\"44-778\"}],\"Country\":[{\"name\":\"Norland\",\"country_code\":\"44\"}],\"Calls\":[{\"caller_id\":1,\"callee_id\":2,\"duration\":50},{\"caller_id\":2,\"callee_id\":1,\"duration\":5}]}",
+      "description": "The first person's prefix belongs to no listed country.",
+      "testCriteria": "Only countries from matched residents can appear; the unmatched caller does not add a country.",
+      "patterns": [
+        "sql-filter-join",
+        "left-out-residents"
+      ]
+    }
+  ]
+}

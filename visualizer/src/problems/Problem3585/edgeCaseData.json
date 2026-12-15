@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3585",
+  "number": "3585",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk the tree path to the weighted median",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two nodes",
+    "LCA",
+    "Same node",
+    "Heavy edge"
+  ],
+  "cases": [
+    {
+      "id": "req-two-nodes",
+      "title": "Two-node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two nodes",
+      "derivationTrace": "Requirement: with two nodes the path is a single edge, and the median is one of its ends",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1,5]],\"queries\":[[0,1]]}",
+      "description": "The smallest tree, where only one edge lies on the path.",
+      "testCriteria": "The solver should report one of the two endpoints as the median.",
+      "patterns": [
+        "tree-path",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strategy-lca-walk",
+      "title": "Path climbs through the LCA",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "LCA",
+      "derivationTrace": "Strategy: the path between two nodes goes up to their lowest common ancestor and then down, so both sides must be walked",
+      "inputExample": "{\"n\":5,\"edges\":[[0,1,2],[0,2,3],[1,3,4],[2,4,1]],\"queries\":[[3,4]]}",
+      "description": "The query endpoints sit on different branches under the same ancestor.",
+      "testCriteria": "The solver should include nodes from both sides of the LCA in the walk.",
+      "patterns": [
+        "tree-path",
+        "lca-walk"
+      ]
+    },
+    {
+      "id": "req-same-node",
+      "title": "Query from a node to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same node",
+      "derivationTrace": "Requirement: when both query endpoints are the same node, the path contains only that node",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,2],[1,2,6]],\"queries\":[[1,1]]}",
+      "description": "Both ends of the query are identical, so the path is trivial.",
+      "testCriteria": "The solver should return that node as the median.",
+      "patterns": [
+        "tree-path",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "strategy-heavy-edge",
+      "title": "One edge holds most of the weight",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heavy edge",
+      "derivationTrace": "Strategy: a heavy edge can push the half-weight point onto its far end, so the walk must stop there",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,1],[1,2,15],[2,3,1]],\"queries\":[[0,3]]}",
+      "description": "Most of the total weight sits on one edge in the middle of the path.",
+      "testCriteria": "The solver should stop at the node where the cumulative weight first reaches half.",
+      "patterns": [
+        "tree-path",
+        "weight-prefix"
+      ]
+    }
+  ]
+}

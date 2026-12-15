@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3843",
+  "number": "3843",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-pass count, then scan in order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Value",
+    "No Unique Count",
+    "Order",
+    "Tie of Counts"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: one value has a count of one and is the only one with that count",
+      "inputExample": "{\"nums\":[4]}",
+      "description": "With one element, the frequency count is unique by definition.",
+      "testCriteria": "The answer is that single value.",
+      "patterns": [
+        "hash-count",
+        "single-element"
+      ]
+    },
+    {
+      "id": "main-none",
+      "title": "No value has a unique count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "No Unique Count",
+      "derivationTrace": "Strategy: when every count is shared, the sentinel is returned",
+      "inputExample": "{\"nums\":[1,1,2,2]}",
+      "description": "Both values appear twice, so their counts are shared.",
+      "testCriteria": "The sentinel is returned.",
+      "patterns": [
+        "hash-count",
+        "sentinel-answer"
+      ]
+    },
+    {
+      "id": "main-order",
+      "title": "First in array order, not smallest value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the scan follows array order, so the first qualifying value wins",
+      "inputExample": "{\"nums\":[5,3,3,5,5,9]}",
+      "description": "Several values have unique counts, and the one that appears first in the array must be chosen.",
+      "testCriteria": "The first value in array order with a unique count is returned.",
+      "patterns": [
+        "hash-count",
+        "array-order-scan"
+      ]
+    },
+    {
+      "id": "main-tie",
+      "title": "Counts shared by two values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tie of Counts",
+      "derivationTrace": "Strategy: a count that two values share does not identify either value",
+      "inputExample": "{\"nums\":[1,1,2,2,3,3,3]}",
+      "description": "The two-count pair is excluded, so the scan must skip past it to the unique three-count value.",
+      "testCriteria": "The answer comes from the unique count, not the first repeated value.",
+      "patterns": [
+        "hash-count",
+        "frequency-of-frequency"
+      ]
+    }
+  ]
+}

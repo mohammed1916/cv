@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2295",
+  "number": "2295",
+  "approaches": [
+    { "id": "main", "name": "Position map updated per operation", "isMain": true }
+  ],
+  "tags": ["Single value", "Chain replace", "Repeated slot", "Position lookup"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single value replaced repeatedly",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the array may have one element and the operations may all target it",
+      "inputExample": "{\"nums\":[8],\"operations\":[[8,2],[2,5],[5,9]]}",
+      "description": "The only slot changes three times in a row, so each operation must find the slot that the previous one created.",
+      "testCriteria": "The trace shows the position entry following the value through each replacement, and the final array holds the last value at that slot.",
+      "patterns": ["hash-position-map", "chained-updates"]
+    },
+    {
+      "id": "req-distinct",
+      "title": "Starting values are distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Position lookup",
+      "derivationTrace": "Requirement: the starting numbers are distinct, so each value maps to exactly one index",
+      "inputExample": "{\"nums\":[1,2,4,6],\"operations\":[[1,3],[3,7]]}",
+      "description": "Each old value identifies one slot, so a map from value to index is enough to locate it in constant time.",
+      "testCriteria": "The trace shows a single map lookup per operation, and the final array reflects each replacement at its slot.",
+      "patterns": ["hash-position-map", "constant-lookup"]
+    },
+    {
+      "id": "strat-chain",
+      "title": "A value that is replaced and then replaced again",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain replace",
+      "derivationTrace": "Strategy: the map must be updated after each operation, so a later operation sees the new value rather than the original",
+      "inputExample": "{\"nums\":[5,3],\"operations\":[[5,9],[9,4]]}",
+      "description": "The first operation creates a value that the second operation then replaces, so stale map entries would give the wrong slot.",
+      "testCriteria": "The final array reflects both replacements in order and the map no longer holds the first replaced value.",
+      "patterns": ["hash-position-map", "chained-updates"]
+    },
+    {
+      "id": "strat-reuse",
+      "title": "A value removed earlier is used again later",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated slot",
+      "derivationTrace": "Strategy: the map entry for an old value is deleted when it is replaced, so a later operation on that old value must be treated correctly",
+      "inputExample": "{\"nums\":[2,6,10],\"operations\":[[6,4],[4,6]]}",
+      "description": "After the first operation the old value 6 is gone, then the second operation introduces it again in the same slot.",
+      "testCriteria": "The trace shows the map entry for 6 being re-created at its original slot, and the final array reflects that slot.",
+      "patterns": ["hash-position-map", "delete-and-reinsert"]
+    }
+  ]
+}

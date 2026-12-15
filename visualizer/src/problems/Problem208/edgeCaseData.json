@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem208",
+  "number": "208",
+  "approaches": [
+    { "id": "main", "name": "Trie with a child map per node", "isMain": true },
+    { "id": "alt", "name": "Stored word list", "isMain": false }
+  ],
+  "tags": ["Prefix Is Not Word", "Word End On Inner Node", "Empty Trie", "Missing Branch", "Repeated Insert"],
+  "cases": [
+    {
+      "id": "req-empty-trie",
+      "title": "A new trie answers no to every query",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Trie",
+      "derivationTrace": "Requirement: the structure starts empty, so every search and prefix check must fail",
+      "inputExample": "search apple\nstartsWith a",
+      "description": "Before any insert there is no root child. Both queries must return false without an error.",
+      "testCriteria": "Both answers are false, and the root has no children in the trace.",
+      "patterns": ["trie-child-map", "empty-structure"]
+    },
+    {
+      "id": "req-prefix-not-word",
+      "title": "A stored prefix is not a stored word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prefix Is Not Word",
+      "derivationTrace": "Requirement: search checks the end flag, while startsWith only checks that the path exists",
+      "inputExample": "insert apple\nsearch app\nstartsWith app\nsearch apple",
+      "description": "The path for app exists because of apple, but app was never inserted. The two queries must give different answers.",
+      "testCriteria": "search app is false, startsWith app is true, and search apple is true.",
+      "patterns": ["trie-child-map", "word-end-flag"]
+    },
+    {
+      "id": "strat-end-flag",
+      "title": "A word can end inside a longer word's path",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Word End On Inner Node",
+      "derivationTrace": "Strategy: insert marks the final node of the word, and that node may already have children",
+      "inputExample": "insert apple\ninsert app\nsearch app\nstartsWith appl",
+      "description": "Inserting app marks an existing node as a word end. The node for app already has children from apple.",
+      "testCriteria": "search app is true after the second insert, and startsWith appl is true.",
+      "patterns": ["trie-child-map", "word-end-flag", "shared-prefix"]
+    },
+    {
+      "id": "strat-missing-branch",
+      "title": "A query fails at the first missing letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing Branch",
+      "derivationTrace": "Strategy: search and startsWith walk the existing children and stop at the first letter that has no child",
+      "inputExample": "insert cat\nstartsWith car\nsearch cab",
+      "description": "The c and a nodes exist, but there is no r or b child. Both queries must fail at that letter.",
+      "testCriteria": "startsWith car and search cab are both false, and the trace stops at the missing letter.",
+      "patterns": ["trie-child-map", "missing-child"]
+    },
+    {
+      "id": "strat-alt-repeat",
+      "title": "A repeated insert does not change the answer",
+      "origin": "strategy",
+      "approach": "alt",
+      "tag": "Repeated Insert",
+      "derivationTrace": "Strategy: the word list must not double count or fail when the same word is inserted twice",
+      "inputExample": "insert go\ninsert go\nsearch go",
+      "description": "The stored list holds go twice. Search must still return true, and the list scan must not depend on the duplicate.",
+      "testCriteria": "search go is true, and the trace shows the duplicate stored without changing the answer.",
+      "patterns": ["word-list-scan", "duplicate-insert"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem391",
+  "number": "391",
+  "approaches": [
+    { "id": "main", "name": "Area plus corner parity", "isMain": true }
+  ],
+  "tags": ["Empty", "Gap", "Overlap", "Corners"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "No rectangles cover nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the list may be empty, and an empty list cannot tile a region",
+      "inputExample": "[]",
+      "description": "There is no bounding box to fill, so the check must fail rather than report a cover.",
+      "testCriteria": "The answer is false.",
+      "patterns": ["area-check", "corner-parity"]
+    },
+    {
+      "id": "strat-gap",
+      "title": "A missing piece leaves a gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: tile areas must sum to the box area, so a missing tile shows up in the area test",
+      "inputExample": "[[0,0,1,1],[1,0,2,1],[0,1,1,2]]",
+      "description": "Three tiles make an L-shaped region with a hole in the top right of a 2 by 2 box.",
+      "testCriteria": "The total area is smaller than the box area, so the answer is false.",
+      "patterns": ["area-check", "corner-parity"]
+    },
+    {
+      "id": "strat-tiling-corners",
+      "title": "Shared interior corners cancel",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corners",
+      "derivationTrace": "Strategy: an interior corner is shared by two tiles and toggles off, so only the four box corners remain",
+      "inputExample": "[[0,0,1,2],[1,0,2,1],[1,1,2,2]]",
+      "description": "Three tiles fill a 2 by 2 box exactly. The interior corner points are each toggled twice.",
+      "testCriteria": "The answer is true, and only the four outer corners stay in the set.",
+      "patterns": ["area-check", "corner-parity"]
+    },
+    {
+      "id": "strat-overlap-area",
+      "title": "An overlap inflates the area sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: overlapping tiles add extra area, so the area comparison catches them",
+      "inputExample": "[[0,0,2,1],[0,0,1,2],[1,1,2,2]]",
+      "description": "The first two tiles overlap in one square, so the total area is larger than the box.",
+      "testCriteria": "The answer is false because the area sum is larger than the box area.",
+      "patterns": ["area-check", "corner-parity"]
+    }
+  ]
+}

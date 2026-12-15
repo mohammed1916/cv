@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1353",
+  "number": "1353",
+  "approaches": [
+    { "id": "greedy-min-heap", "name": "Greedy with min-heap", "isMain": true }
+  ],
+  "tags": ["Single day", "Soonest end", "Gap days", "Overlap"],
+  "cases": [
+    {
+      "id": "req-single-day",
+      "title": "Several events on one day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single day",
+      "derivationTrace": "Requirement: one attendee can take at most one event on a given day",
+      "inputExample": "{\"events\":[[1,1],[1,1],[1,1]]}",
+      "description": "All events open and close on day one, so the day can hold only one of them.",
+      "testCriteria": "The solver must return 1.",
+      "patterns": ["greedy-choice", "heap-open-events"]
+    },
+    {
+      "id": "str-soonest-end",
+      "title": "Take the event that ends first, not the one that starts first",
+      "origin": "strategy",
+      "approach": "greedy-min-heap",
+      "tag": "Soonest end",
+      "derivationTrace": "Strategy: each day the heap keeps the open events ordered by end day, so the earliest ending event is attended first",
+      "inputExample": "{\"events\":[[1,4],[1,1]]}",
+      "description": "Both events are open on day one, but taking the long one first wastes day two's chance for the short one.",
+      "testCriteria": "The solver must return 2, because the short event is taken on day one and the long one on day two.",
+      "patterns": ["greedy-choice", "heap-open-events"]
+    },
+    {
+      "id": "req-gap-days",
+      "title": "Events far apart in time",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Gap days",
+      "derivationTrace": "Requirement: days with no open events are skipped without counting them",
+      "inputExample": "{\"events\":[[1,1],[10,10]]}",
+      "description": "The two events are separated by empty days, which the walk must jump over.",
+      "testCriteria": "The solver must return 2.",
+      "patterns": ["greedy-choice", "day-sweep"]
+    },
+    {
+      "id": "req-overlap-chain",
+      "title": "Overlapping events with a shared end",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Overlap",
+      "derivationTrace": "Requirement: events may overlap, and two events can share an end day",
+      "inputExample": "{\"events\":[[1,3],[2,3],[3,3]]}",
+      "description": "Three events all end by day three, so the walk can attend at most three of them, one per day.",
+      "testCriteria": "The solver must return 3.",
+      "patterns": ["greedy-choice", "heap-open-events"]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem431",
+  "number": "431",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "First child as left, siblings as right",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Siblings",
+    "Deep"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A lone root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a tree may be just one node with no children",
+      "inputExample": "5",
+      "description": "The root has no first child, so the binary root has no left or right link.",
+      "testCriteria": "The result is one binary node with the same value and no links.",
+      "patterns": [
+        "binary-encoding"
+      ]
+    },
+    {
+      "id": "req-siblings",
+      "title": "Many children under one root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Siblings",
+      "derivationTrace": "Requirement: a node may have many children, all of which must be recoverable",
+      "inputExample": "1->2,3,4",
+      "description": "The first child is the left link; each later sibling hangs off the right link of the previous one.",
+      "testCriteria": "The left link of 1 leads to 2, then right links lead to 3 and 4.",
+      "patterns": [
+        "binary-encoding",
+        "sibling-chain"
+      ]
+    },
+    {
+      "id": "req-deep",
+      "title": "A chain of single children",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Deep",
+      "derivationTrace": "Requirement: depth can be large, so the encoding must not depend on a wide root",
+      "inputExample": "1->2->3->4",
+      "description": "Each node has one child, so every level becomes a left link only.",
+      "testCriteria": "The encoded tree is a left-leaning chain of four values.",
+      "patterns": [
+        "binary-encoding",
+        "deep-chain"
+      ]
+    },
+    {
+      "id": "str-anchor-moves",
+      "title": "Each child group hangs under the previous group end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Siblings",
+      "derivationTrace": "Strategy: the anchor moves to the last child of each group before the next group is attached",
+      "inputExample": "1->2,3->4,5",
+      "description": "If the anchor stayed at the root, 4 and 5 would wrongly become children of 1.",
+      "testCriteria": "Node 4 hangs under 3 (the last child of the first group), and 5 follows as its sibling.",
+      "patterns": [
+        "binary-encoding",
+        "anchor-tracking"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1303",
+  "number": "1303",
+  "approaches": [
+    { "id": "main", "name": "Count per team, then join", "isMain": true }
+  ],
+  "tags": ["Singleton team", "Single team", "Interleaved rows", "Sorted output"],
+  "cases": [
+    {
+      "id": "req-singleton-team",
+      "title": "An employee alone on their team",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Singleton team",
+      "derivationTrace": "Requirement: a team can have exactly one member, and that member's team size is one",
+      "inputExample": "{\"employee\":[{\"employee_id\":3,\"team_id\":8}]}",
+      "description": "The only row forms a group of one, so the count lookup returns one.",
+      "testCriteria": "The single employee is listed with a team size of one.",
+      "patterns": ["group-count", "join-lookup"]
+    },
+    {
+      "id": "req-single-team",
+      "title": "Every row shares one team",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single team",
+      "derivationTrace": "Requirement: all employees may belong to the same team, so every row gets the same count",
+      "inputExample": "{\"employee\":[{\"employee_id\":21,\"team_id\":1},{\"employee_id\":22,\"team_id\":1},{\"employee_id\":23,\"team_id\":1}]}",
+      "description": "The team count is computed once and then reused for each row, so every row shows the same size.",
+      "testCriteria": "The count frame reports one group of all rows, and each attached row shows that same size.",
+      "patterns": ["group-count", "join-lookup"]
+    },
+    {
+      "id": "strat-interleaved-rows",
+      "title": "Teams interleave in the input",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interleaved rows",
+      "derivationTrace": "Strategy: the count map keys on team_id, so rows from one team need not be adjacent",
+      "inputExample": "{\"employee\":[{\"employee_id\":9,\"team_id\":2},{\"employee_id\":4,\"team_id\":5},{\"employee_id\":7,\"team_id\":2},{\"employee_id\":1,\"team_id\":5},{\"employee_id\":6,\"team_id\":5}]}",
+      "description": "Two teams take turns in the input list. Counting by key rather than by neighbouring rows keeps each team's size correct.",
+      "testCriteria": "Each team's total is built from all its rows regardless of their positions, and each employee gets the total of their own team.",
+      "patterns": ["group-count", "hash-count"]
+    },
+    {
+      "id": "strat-sorted-output",
+      "title": "Output order follows employee id",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorted output",
+      "derivationTrace": "Strategy: the query returns rows ordered by employee_id, which differs from the input order",
+      "inputExample": "{\"employee\":[{\"employee_id\":30,\"team_id\":4},{\"employee_id\":10,\"team_id\":4},{\"employee_id\":20,\"team_id\":9}]}",
+      "description": "The input lists id 30 first, but the output must start with the smallest id.",
+      "testCriteria": "Rows are attached in ascending employee_id order, and the done frame lists them in that order.",
+      "patterns": ["group-count", "sort-by-key"]
+    }
+  ]
+}

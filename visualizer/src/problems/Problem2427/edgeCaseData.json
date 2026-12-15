@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2427",
+  "number": "2427",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Test each candidate up to the smaller value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Unit",
+    "Equal",
+    "Coprime",
+    "Divisor"
+  ],
+  "cases": [
+    {
+      "id": "req-unit-inputs",
+      "title": "Both values are one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unit",
+      "derivationTrace": "Requirement: the smallest allowed value is one, and one divides everything",
+      "inputExample": "{\"a\":1,\"b\":1}",
+      "description": "The only candidate is one.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "divisor-scan",
+        "bounded-enumeration"
+      ]
+    },
+    {
+      "id": "str-equal-values",
+      "title": "Equal inputs share all their factors",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal",
+      "derivationTrace": "Strategy: when a equals b, every factor of a is common",
+      "inputExample": "{\"a\":12,\"b\":12}",
+      "description": "Both numbers have the same divisors, so the scan counts all of them.",
+      "testCriteria": "The answer must equal the number of divisors of 12.",
+      "patterns": [
+        "divisor-scan",
+        "bounded-enumeration"
+      ]
+    },
+    {
+      "id": "str-coprime-pair",
+      "title": "Coprime values share only one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Coprime",
+      "derivationTrace": "Strategy: coprime numbers have only one as a common factor",
+      "inputExample": "{\"a\":25,\"b\":49}",
+      "description": "The two numbers share no prime factor.",
+      "testCriteria": "The answer must be one.",
+      "patterns": [
+        "divisor-scan",
+        "coprime-check"
+      ]
+    },
+    {
+      "id": "req-divisor-pair",
+      "title": "One value divides the other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisor",
+      "derivationTrace": "Requirement: if a divides b, the common factors are exactly the divisors of a",
+      "inputExample": "{\"a\":60,\"b\":36}",
+      "description": "The smaller value bounds the scan, and the common factors are those of the smaller value that also divide the larger one.",
+      "testCriteria": "The answer must count the shared divisors and not stop at the smaller value.",
+      "patterns": [
+        "divisor-scan",
+        "bounded-enumeration"
+      ]
+    }
+  ]
+}

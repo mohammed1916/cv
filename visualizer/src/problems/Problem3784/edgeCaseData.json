@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3784",
+  "number": "3784",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Keep the costliest letter",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Letter",
+    "Tie In Totals",
+    "Dominant Letter",
+    "Uniform String"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Nothing is deleted when only one letter exists",
+      "inputExample": "{\"s\":\"a\",\"cost\":[9]}",
+      "description": "The smallest string has one letter, which is kept.",
+      "testCriteria": "The answer must be zero deletions.",
+      "patterns": [
+        "single-element"
+      ]
+    },
+    {
+      "id": "req-tie",
+      "title": "Two letters have the same total cost",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tie In Totals",
+      "derivationTrace": "Either letter can be kept with the same total deletion cost",
+      "inputExample": "{\"s\":\"abab\",\"cost\":[1,1,2,2]}",
+      "description": "When two letters tie, the result must be the same whichever is kept.",
+      "testCriteria": "The deletion cost must equal the total minus the tied best sum.",
+      "patterns": [
+        "tie-break",
+        "letter-sums"
+      ]
+    },
+    {
+      "id": "strat-dominant",
+      "title": "One letter has the largest total cost",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Dominant Letter",
+      "derivationTrace": "Summing cost per letter reveals the letter to keep",
+      "inputExample": "{\"s\":\"zzyzx\",\"cost\":[2,9,1,4,6]}",
+      "description": "The strategy sums cost for each letter and keeps the largest total.",
+      "testCriteria": "The answer must be total cost minus the largest letter total.",
+      "patterns": [
+        "letter-sums",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-uniform",
+      "title": "Every character is the same",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform String",
+      "derivationTrace": "Nothing needs to be deleted",
+      "inputExample": "{\"s\":\"qqqq\",\"cost\":[1,2,3,4]}",
+      "description": "A string with one letter has a single sum that is the whole total.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "letter-sums",
+        "no-deletion"
+      ]
+    }
+  ]
+}

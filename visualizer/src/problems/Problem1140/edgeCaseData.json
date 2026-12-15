@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1140",
+  "number": "1140",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Memoised minimax over state",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single pile",
+    "Two piles",
+    "Limit growth",
+    "Equal piles",
+    "Long tail"
+  ],
+  "cases": [
+    {
+      "id": "req-single-pile",
+      "title": "One pile is taken whole",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pile",
+      "derivationTrace": "Requirement: with one pile the first player takes everything",
+      "inputExample": "[5]",
+      "description": "No choice exists, so the first player keeps the single pile.",
+      "testCriteria": "The visual must show one move that takes the whole row.",
+      "patterns": [
+        "minimax-memo",
+        "state-index-limit"
+      ]
+    },
+    {
+      "id": "req-two-piles",
+      "title": "Two piles with a large second pile",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two piles",
+      "derivationTrace": "Requirement: the first player can take one or two piles on the first move",
+      "inputExample": "[1,100]",
+      "description": "The first move can take both piles, so the choice is easy to check.",
+      "testCriteria": "The visual must show both options and the larger total.",
+      "patterns": [
+        "minimax-memo",
+        "state-index-limit"
+      ]
+    },
+    {
+      "id": "strat-limit-grows",
+      "title": "Limit doubles after a large take",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Limit growth",
+      "derivationTrace": "Strategy: after taking x piles the limit becomes max of the old limit and x, so later choices widen",
+      "inputExample": "[2,7,3,4,5,6]",
+      "description": "Taking two piles early lets the next player take more, so the table must track the growing limit.",
+      "testCriteria": "The visual must show the limit update and its effect on the next options.",
+      "patterns": [
+        "minimax-memo",
+        "limit-growth"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal piles give ties",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal piles",
+      "derivationTrace": "Strategy: when every pile is the same, many choices tie, so the memo must not change the answer",
+      "inputExample": "[4,4,4,4]",
+      "description": "Every option gives a similar score, which tests the memo table.",
+      "testCriteria": "The visual must show ties resolved consistently.",
+      "patterns": [
+        "minimax-memo",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "strat-long-tail",
+      "title": "Large first pile then many small ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long tail",
+      "derivationTrace": "Strategy: the suffix total must be subtracted correctly across a long tail",
+      "inputExample": "[9,1,1,1,1,1,1,1]",
+      "description": "The first pile is large, but the rest of the row can still change the outcome.",
+      "testCriteria": "The visual must show the suffix sums and the best split.",
+      "patterns": [
+        "minimax-memo",
+        "suffix-sum"
+      ]
+    }
+  ]
+}

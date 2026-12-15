@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1901",
+  "number": "1901",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search over the middle column",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Middle Column",
+    "Border",
+    "Plateau"
+  ],
+  "cases": [
+    {
+      "id": "strat-column-max",
+      "title": "Pick the middle column's maximum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Middle Column",
+      "derivationTrace": "Strategy: find the largest cell in the middle column and compare it with its left and right neighbours",
+      "inputExample": "{\"grid\":[[1,2,3],[4,9,5],[7,8,6]]}",
+      "description": "The visual splits the grid by its middle column and compares the column maximum with the cells to its sides. The search moves toward the side with a larger neighbour.",
+      "testCriteria": "The returned cell must be strictly greater than all of its orthogonal neighbours.",
+      "patterns": [
+        "binary-search-matrix",
+        "column-max"
+      ]
+    },
+    {
+      "id": "req-border-peak",
+      "title": "The peak sits on the border",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Border",
+      "derivationTrace": "Requirement: a peak can be on the first or last row, where some neighbours do not exist",
+      "inputExample": "{\"grid\":[[9,1],[2,3]]}",
+      "description": "A corner peak has fewer neighbours. The visual should show the search stopping at the border cell.",
+      "testCriteria": "The solver must accept a border cell whose existing neighbours are all smaller.",
+      "patterns": [
+        "boundary-cell"
+      ]
+    },
+    {
+      "id": "req-one-row",
+      "title": "A single row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Border",
+      "derivationTrace": "Requirement: a single row reduces the problem to one dimension",
+      "inputExample": "{\"grid\":[[1,5,2,8,3]]}",
+      "description": "With one row the peak is a value greater than its left and right neighbours.",
+      "testCriteria": "The solver must return a valid peak position within that row.",
+      "patterns": [
+        "boundary-size"
+      ]
+    },
+    {
+      "id": "strat-plateau-check",
+      "title": "Equal neighbours block a peak",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Plateau",
+      "derivationTrace": "Strategy: a plateau is not a peak because the comparison is strict",
+      "inputExample": "{\"grid\":[[4,4],[4,5]]}",
+      "description": "The visual shows neighbouring equal values. A cell tied with a neighbour cannot be the answer.",
+      "testCriteria": "The returned cell must not be a cell with an equal neighbour.",
+      "patterns": [
+        "strict-comparison"
+      ]
+    }
+  ]
+}

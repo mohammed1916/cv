@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem205",
+  "number": "205",
+  "approaches": [
+    { "id": "main", "name": "Two maps checked in one pass", "isMain": true },
+    { "id": "alt", "name": "Pairwise comparison", "isMain": false }
+  ],
+  "tags": ["Repeated Letter", "Reverse Clash", "Same Letter", "Equal Strings"],
+  "cases": [
+    {
+      "id": "req-same-letter",
+      "title": "One repeated letter can map to one target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Letter",
+      "derivationTrace": "Requirement: a letter may repeat in s, and each copy must map to the same letter in t",
+      "inputExample": "aaa\nbbb",
+      "description": "Every position maps a to b consistently, so the answer is true even though the letter repeats.",
+      "testCriteria": "Both maps record a to b and b to a once, and no conflict is raised.",
+      "patterns": ["two-maps", "repeated-letter"]
+    },
+    {
+      "id": "req-equal",
+      "title": "Identical strings map each letter to itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Strings",
+      "derivationTrace": "Requirement: s and t can be the same string, which is always a valid one-for-one mapping",
+      "inputExample": "abcab\nabcab",
+      "description": "Each letter maps to itself. The check must succeed without a conflict.",
+      "testCriteria": "The answer is true, and every map entry is a letter to itself.",
+      "patterns": ["two-maps", "identity-mapping"]
+    },
+    {
+      "id": "strat-forward-clash",
+      "title": "A later repeat with a different target is rejected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Letter",
+      "derivationTrace": "Strategy: the s-to-t map must keep its first mapping for each letter",
+      "inputExample": "abca\nxyzy",
+      "description": "The first a maps to x, but the last a maps to y. The forward map must reject this.",
+      "testCriteria": "The trace reports a conflict at the last position and the answer is false.",
+      "patterns": ["two-maps", "forward-conflict"]
+    },
+    {
+      "id": "strat-reverse-clash",
+      "title": "Two source letters cannot share one target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reverse Clash",
+      "derivationTrace": "Strategy: the t-to-s map catches cases where the forward map alone looks consistent",
+      "inputExample": "abc\nxxz",
+      "description": "a and b map to different letters in the forward direction, but both map to x. The reverse map must reject it.",
+      "testCriteria": "The forward map has no conflict, the reverse map finds x paired with both a and b, and the answer is false.",
+      "patterns": ["two-maps", "reverse-conflict"]
+    },
+    {
+      "id": "strat-alt-pairs",
+      "title": "Pairwise comparison catches the same clash",
+      "origin": "strategy",
+      "approach": "alt",
+      "tag": "Reverse Clash",
+      "derivationTrace": "Strategy: comparing every pair of positions checks both directions at once",
+      "inputExample": "abc\nxxz",
+      "description": "The pair of positions 0 and 1 has different letters in s but the same letter in t, which is the clash the pairwise check looks for.",
+      "testCriteria": "The pair (0, 1) fails the check, and the answer is false.",
+      "patterns": ["pairwise-compare", "reverse-conflict"]
+    }
+  ]
+}

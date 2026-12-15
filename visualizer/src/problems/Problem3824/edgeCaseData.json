@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3824",
+  "number": "3824",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search on k with a ceiling-division cost check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Equal values",
+    "Cost threshold",
+    "Large spread"
+  ],
+  "cases": [
+    {
+      "id": "req-single-value",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the smallest k with a single element is one",
+      "inputExample": "{\"nums\":[1]}",
+      "description": "The only value needs one operation for any k.",
+      "testCriteria": "The search must return the smallest k that satisfies the cost rule.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: equal values share the same ceiling cost",
+      "inputExample": "{\"nums\":[9,9,9,9,9,9]}",
+      "description": "Every value contributes the same ceiling term.",
+      "testCriteria": "The search must converge on the same answer for each equal element.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "strategy-threshold-monotone",
+      "title": "Cost check is monotone in k",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cost threshold",
+      "derivationTrace": "Strategy: a larger k lowers the cost and raises the bound, so the predicate turns true once",
+      "inputExample": "{\"nums\":[3,8,15,22]}",
+      "description": "Several values sit in different ceiling bands, so the predicate changes only once.",
+      "testCriteria": "The trace must show a single switch from failing to passing as the range narrows.",
+      "patterns": [
+        "binary-search-answer",
+        "monotone-predicate"
+      ]
+    },
+    {
+      "id": "strategy-large-spread",
+      "title": "Wide range of values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large spread",
+      "derivationTrace": "Strategy: the search range starts at the maximum plus the length",
+      "inputExample": "{\"nums\":[60,1,30,7,22,60,3,15,8,40,50,2]}",
+      "description": "The values span almost the full allowed range.",
+      "testCriteria": "The search bounds must cover the maximum value and still find the smallest valid k.",
+      "patterns": [
+        "binary-search-answer"
+      ]
+    }
+  ]
+}

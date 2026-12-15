@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3967",
+  "number": "3967",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Try every root with post-order finish and keep the earliest",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Star",
+    "Chain"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: the tree may have one node, so the answer is that node's base time",
+      "inputExample": "{\"baseTime\":[6],\"edges\":[]}",
+      "description": "The only root is also a leaf.",
+      "testCriteria": "The answer must equal the base time of the single node.",
+      "patterns": [
+        "root-sweep",
+        "single-node"
+      ]
+    },
+    {
+      "id": "str-star",
+      "title": "Star with a hub",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Star",
+      "derivationTrace": "Strategy: the best root can be a leaf, not only the hub",
+      "inputExample": "{\"baseTime\":[9,1,2,3],\"edges\":[[0,1],[0,2],[0,3]]}",
+      "description": "Rooting at a leaf changes which children set the finish.",
+      "testCriteria": "The minimum over all roots must be returned, not just the hub root.",
+      "patterns": [
+        "root-sweep",
+        "earliest-latest"
+      ]
+    },
+    {
+      "id": "str-chain",
+      "title": "Chain where the root choice changes the answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain",
+      "derivationTrace": "Strategy: a chain has a different finish time from each end",
+      "inputExample": "{\"baseTime\":[3,1,4,2],\"edges\":[[0,1],[1,2],[2,3]]}",
+      "description": "Each end of the chain has a single child, so the answers differ.",
+      "testCriteria": "The earliest root finish must be chosen across all nodes.",
+      "patterns": [
+        "root-sweep",
+        "chain-shape"
+      ]
+    }
+  ]
+}

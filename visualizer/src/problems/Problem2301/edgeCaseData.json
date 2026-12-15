@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2301",
+  "number": "2301",
+  "approaches": [
+    { "id": "main", "name": "Sliding window with replacement lookup", "isMain": true }
+  ],
+  "tags": ["No mappings", "Non-transitive", "Identity mapping", "Repeated letter"],
+  "cases": [
+    {
+      "id": "req-no-mappings",
+      "title": "No replacements at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No mappings",
+      "derivationTrace": "Requirement: the mapping list may be empty, so the plain substring check must still work",
+      "inputExample": "{\"s\":\"fool\",\"sub\":\"ol\",\"mappings\":[]}",
+      "description": "With no replacements allowed, each position must match exactly.",
+      "testCriteria": "The result reflects an exact substring check, and the trace never consults a mapping.",
+      "patterns": ["sliding-window", "exact-match-fallback"]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "A single character with a single replacement",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No mappings",
+      "derivationTrace": "Requirement: sub can be one letter and the mappings can hold one pair",
+      "inputExample": "{\"s\":\"xq\",\"sub\":\"a\",\"mappings\":[[\"a\",\"q\"]]}",
+      "description": "The only candidate positions are the two single characters, and one of them is replaceable.",
+      "testCriteria": "The trace checks each one-character window against the single mapping.",
+      "patterns": ["sliding-window", "replacement-lookup"]
+    },
+    {
+      "id": "strat-chain-not-transitive",
+      "title": "Replacements do not chain",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Non-transitive",
+      "derivationTrace": "Strategy: each sub letter may be replaced by the letters listed for it directly, so a replacement of a replacement must not be applied",
+      "inputExample": "{\"s\":\"c\",\"sub\":\"a\",\"mappings\":[[\"a\",\"b\"],[\"b\",\"c\"]]}",
+      "description": "The letter a can become b, and b can become c, but a does not become c through b.",
+      "testCriteria": "The trace shows the lookup for a yielding only b, and the answer follows the direct mapping only.",
+      "patterns": ["sliding-window", "direct-lookup-only"]
+    },
+    {
+      "id": "strat-same-letter",
+      "title": "A mapping from a letter to itself",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Identity mapping",
+      "derivationTrace": "Strategy: a pair that maps a letter to itself is harmless and must not create a false match or break a real one",
+      "inputExample": "{\"s\":\"xbc\",\"sub\":\"bc\",\"mappings\":[[\"b\",\"b\"],[\"c\",\"x\"]]}",
+      "description": "The identity pair for b keeps the exact letter, while the pair for c provides the only real replacement.",
+      "testCriteria": "The trace shows the identity entry matching the letter it already equals, with no duplicate counting.",
+      "patterns": ["sliding-window", "identity-mapping"]
+    },
+    {
+      "id": "strat-repeat-letter",
+      "title": "The same sub letter appears more than once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated letter",
+      "derivationTrace": "Strategy: each sub position is checked independently, so a letter repeated in sub must be replaced the same way each time",
+      "inputExample": "{\"s\":\"xyzy\",\"sub\":\"aa\",\"mappings\":[[\"a\",\"y\"]]}",
+      "description": "Both characters of sub are a, so both window positions must be replaced to y for a match.",
+      "testCriteria": "The trace checks both sub positions for each window and applies the same mapping to each.",
+      "patterns": ["sliding-window", "replacement-lookup"]
+    }
+  ]
+}

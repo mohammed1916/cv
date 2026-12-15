@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2616",
+  "number": "2616",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search the gap with greedy pairing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No pairs",
+    "Duplicates",
+    "Full pairing"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-pairs",
+      "title": "No pairs requested",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No pairs",
+      "derivationTrace": "Requirement: p can be zero, so the answer is the empty selection",
+      "inputExample": "{\"nums\":[9,2,5],\"p\":0}",
+      "description": "With no pairs required, no gap constrains the choice.",
+      "testCriteria": "The visual must show no pair chosen.",
+      "patterns": [
+        "boundary-p"
+      ]
+    },
+    {
+      "id": "req-duplicates",
+      "title": "Repeated values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: equal values form pairs with a gap of zero",
+      "inputExample": "{\"nums\":[3,3,3,3],\"p\":2}",
+      "description": "Repeated values give zero-gap pairs, so the search must accept a zero bound.",
+      "testCriteria": "The visual must show zero-gap pairs.",
+      "patterns": [
+        "binary-search-answer",
+        "zero-gap"
+      ]
+    },
+    {
+      "id": "str-full-pairing",
+      "title": "Pairs use every number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Full pairing",
+      "derivationTrace": "Strategy: with p at half the length, every number must be paired with a neighbour in sorted order",
+      "inputExample": "{\"nums\":[10,1,4,7,2,8],\"p\":3}",
+      "description": "The greedy pass must place all six numbers into three disjoint adjacent pairs.",
+      "testCriteria": "The solver must show the sorted array and all adjacent pairs marked.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

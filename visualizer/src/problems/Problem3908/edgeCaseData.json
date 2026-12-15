@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3908",
+  "number": "3908",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Decimal digit scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Value",
+    "Leading Digit",
+    "Repeated Target",
+    "Large Input"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "The number zero contains the digit zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Value",
+      "derivationTrace": "Requirement: zero is written as a single 0 digit, so target zero is found",
+      "inputExample": "{\"n\":0,\"x\":0}",
+      "description": "Zero has one decimal digit, which is the target.",
+      "testCriteria": "The result must be true for zero and the trace must show one digit scanned.",
+      "patterns": [
+        "decimal-scan",
+        "zero-representation"
+      ]
+    },
+    {
+      "id": "req-absent",
+      "title": "Target digit absent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading Digit",
+      "derivationTrace": "Requirement: a digit not present anywhere in n gives a false result",
+      "inputExample": "{\"n\":2468,\"x\":9}",
+      "description": "Every digit of n is even, so the target never appears.",
+      "testCriteria": "The result must be false and no match frame should be marked.",
+      "patterns": [
+        "decimal-scan",
+        "absent-target"
+      ]
+    },
+    {
+      "id": "strat-scan",
+      "title": "Scan the string of digits once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Target",
+      "derivationTrace": "Strategy: write n in decimal and scan it once, stopping as soon as the target appears",
+      "inputExample": "{\"n\":101,\"x\":0}",
+      "description": "The target appears in the middle of the scan, so the check must run in order.",
+      "testCriteria": "The trace must show the scan index where the target is first seen.",
+      "patterns": [
+        "decimal-scan",
+        "early-stop"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Largest allowed n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Input",
+      "derivationTrace": "Requirement: the largest n has six digits and the scan must still terminate",
+      "inputExample": "{\"n\":100000,\"x\":1}",
+      "description": "The upper bound of n has a single one followed by zeros.",
+      "testCriteria": "The trace must scan all six digits and the answer must reflect the single one.",
+      "patterns": [
+        "decimal-scan",
+        "large-input"
+      ]
+    }
+  ]
+}

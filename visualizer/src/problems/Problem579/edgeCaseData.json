@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem579",
+  "number": "579",
+  "approaches": [
+    { "id": "main", "name": "Rolling three-month window sums", "isMain": true }
+  ],
+  "tags": ["Window", "Ordering", "Gap"],
+  "cases": [
+    {
+      "id": "req-latest-month-skipped",
+      "title": "The latest month never appears in the output",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Window",
+      "derivationTrace": "Requirement: each employee's latest recorded month is excluded from the output",
+      "inputExample": "[{\"id\":1,\"month\":1,\"salary\":20},{\"id\":1,\"month\":3,\"salary\":40}]",
+      "description": "Employee 1 has two recorded months. The later one is the latest and must be dropped, which leaves only month 1 as a candidate.",
+      "testCriteria": "Only the earlier month can appear, and the latest month is absent.",
+      "patterns": ["latest-row-exclusion"]
+    },
+    {
+      "id": "strat-gap-month",
+      "title": "A missing month inside the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gap",
+      "derivationTrace": "Strategy: the window for a month sums the rows that exist among that month and the two before it",
+      "inputExample": "[{\"id\":2,\"month\":1,\"salary\":10},{\"id\":2,\"month\":4,\"salary\":30},{\"id\":2,\"month\":5,\"salary\":50}]",
+      "description": "Months 2 and 3 are missing. The window for month 4 covers months 2 to 4, so only month 4's salary is added. Month 5 is the latest and is dropped.",
+      "testCriteria": "The month 4 total equals only the salary of the rows that exist in its window, with the missing months adding nothing.",
+      "patterns": ["sliding-month-window", "missing-rows-zero"]
+    },
+    {
+      "id": "req-output-order",
+      "title": "Output order is id ascending, then month descending",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ordering",
+      "derivationTrace": "Requirement: the result is ordered by employee id and then by month in descending order",
+      "inputExample": "[{\"id\":3,\"month\":2,\"salary\":5},{\"id\":1,\"month\":2,\"salary\":8},{\"id\":1,\"month\":3,\"salary\":1},{\"id\":1,\"month\":4,\"salary\":9}]",
+      "description": "Rows arrive out of order. The solver must sort the kept rows by id, and within one employee by the later month first.",
+      "testCriteria": "Employee 1 rows appear before employee 3, and within employee 1 the higher month comes first.",
+      "patterns": ["final-sort-keys"]
+    }
+  ]
+}

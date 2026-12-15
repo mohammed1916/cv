@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem968",
+  "number": "968",
+  "approaches": [
+    { "id": "main", "name": "Greedy from the leaves", "isMain": true }
+  ],
+  "tags": ["Single node", "Chain", "Leaves", "Complete tree"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A lone root needs its own camera",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a root with no neighbours can only be watched by a camera placed on it",
+      "inputExample": "[0]",
+      "description": "The root has no parent or children, so the only way to watch it is a camera on the root.",
+      "testCriteria": "The solver must return 1.",
+      "patterns": ["tree-dp-states", "base-case"]
+    },
+    {
+      "id": "req-chain",
+      "title": "A chain of four nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Chain",
+      "derivationTrace": "Requirement: a camera covers its parent and children, so a chain can be covered with a camera every second node",
+      "inputExample": "[1,2,null,3,null,null,null,4]",
+      "description": "A camera on the node above the leaf covers the leaf and the node above it. The root still needs one more camera.",
+      "testCriteria": "The solver must return 2.",
+      "patterns": ["tree-dp-states", "greedy-from-leaves"]
+    },
+    {
+      "id": "req-leaves-need-cover",
+      "title": "Leaves are covered by the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaves",
+      "derivationTrace": "Requirement: leaves can only be watched by their parent or themselves, so a camera at the root covers its two children",
+      "inputExample": "[1,2,3]",
+      "description": "Both leaves are unwatched, so a single camera on the root covers the root and both leaves.",
+      "testCriteria": "The solver must return 1.",
+      "patterns": ["tree-dp-states", "greedy-from-leaves"]
+    },
+    {
+      "id": "strat-main-complete-tree",
+      "title": "Parents of leaves get the cameras",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Complete tree",
+      "derivationTrace": "Strategy: decide each node after its children, placing a camera on a parent whenever a child still needs one",
+      "inputExample": "[1,2,3,4,5,6,7]",
+      "description": "The four leaves each need watching, so the two nodes above them receive cameras. Those cameras also cover the root.",
+      "testCriteria": "The solver must return 2, and the trace must show cameras placed on the parents of the leaves rather than on the leaves.",
+      "patterns": ["tree-dp-states", "post-order", "greedy-from-leaves"]
+    }
+  ]
+}

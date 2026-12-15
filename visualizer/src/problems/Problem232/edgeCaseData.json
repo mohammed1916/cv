@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem232",
+  "number": "232",
+  "approaches": [
+    { "id": "main", "name": "Two stacks with lazy transfer", "isMain": true }
+  ],
+  "tags": ["Empty Queue", "Transfer Timing", "Ordering"],
+  "cases": [
+    {
+      "id": "req-empty-after-pop",
+      "title": "The queue is empty after its only value leaves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Queue",
+      "derivationTrace": "Requirement: empty must report true only when both stacks hold nothing",
+      "inputExample": "[[\"push\", 5], [\"pop\"], [\"empty\"]]",
+      "description": "After one push and one pop, the queue holds nothing, so the empty check must report true.",
+      "testCriteria": "The solver reports true for the final empty operation.",
+      "patterns": ["two-stacks-queue"]
+    },
+    {
+      "id": "strat-transfer-once",
+      "title": "Values move across only when the outbox runs dry",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Transfer Timing",
+      "derivationTrace": "Strategy: the inbox is poured into the outbox only when the outbox is empty, so one transfer should serve several pops",
+      "inputExample": "[[\"push\", 1], [\"push\", 2], [\"peek\"], [\"push\", 3], [\"pop\"], [\"pop\"], [\"pop\"]]",
+      "description": "The peek forces the first transfer. A later push lands in the inbox and must wait its turn behind the values already in the outbox.",
+      "testCriteria": "The pops return the values in first-in, first-out order: the first pushed value first, the later one last.",
+      "patterns": ["two-stacks-queue", "lazy-transfer"]
+    },
+    {
+      "id": "strat-no-retransfer",
+      "title": "A new push does not reorder values already in the outbox",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ordering",
+      "derivationTrace": "Strategy: values left in the outbox must keep their order even after a new push goes to the inbox",
+      "inputExample": "[[\"push\", 7], [\"push\", 8], [\"pop\"], [\"push\", 9], [\"peek\"]]",
+      "description": "After the first pop, one value remains in the outbox. The later push must not be moved in front of it.",
+      "testCriteria": "The peek returns the value that was pushed before 9, not 9 itself.",
+      "patterns": ["two-stacks-queue", "lazy-transfer"]
+    },
+    {
+      "id": "strat-empty-with-inbox-only",
+      "title": "Only the inbox holds values",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty Queue",
+      "derivationTrace": "Strategy: the empty check must look at both stacks, since a value may sit only in the inbox",
+      "inputExample": "[[\"push\", 4], [\"empty\"]]",
+      "description": "No transfer has happened yet, so the value is still in the inbox. The empty check must report false.",
+      "testCriteria": "The solver reports false, which shows the check covers the inbox as well as the outbox.",
+      "patterns": ["two-stacks-queue"]
+    }
+  ]
+}

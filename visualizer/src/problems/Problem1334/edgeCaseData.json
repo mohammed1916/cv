@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1334",
+  "number": "1334",
+  "approaches": [
+    { "id": "main", "name": "Floyd-Warshall, then count within threshold", "isMain": true }
+  ],
+  "tags": ["Ties", "Indirect Routes", "Threshold Boundary", "Unreachable"],
+  "cases": [
+    {
+      "id": "req-no-neighbours",
+      "title": "Threshold too small for every road",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: when no city is within the threshold, every count is zero, so the tie rule decides the answer",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1,1]],\"threshold\":0}",
+      "description": "Every count is zero, so the city chosen depends only on the tie rule that keeps the later index when counts are equal.",
+      "testCriteria": "The result is the largest index, which is city 2.",
+      "patterns": ["tie-break", "all-pairs-shortest-path"]
+    },
+    {
+      "id": "strategy-indirect-route",
+      "title": "A city is reached only through a stepping stone",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Indirect Routes",
+      "derivationTrace": "Strategy: each city added as a pivot lets routes pass through it, so a two-road path must be found after the pivot is processed",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,2],[1,2,2],[2,3,9]],\"threshold\":4}",
+      "description": "City two is not a direct neighbour of city zero, but the route through city one costs four, which is within the threshold.",
+      "testCriteria": "City zero counts city two through the indirect route, so the counts reflect shortest paths rather than direct roads only.",
+      "patterns": ["floyd-warshall", "pivot-relaxation"]
+    },
+    {
+      "id": "req-threshold-equal",
+      "title": "Distance exactly at the threshold",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Threshold Boundary",
+      "derivationTrace": "Requirement: a city is counted when its shortest distance is at most the threshold, so an equal distance counts",
+      "inputExample": "{\"n\":2,\"edges\":[[0,1,5]],\"threshold\":5}",
+      "description": "The only road has weight five and the threshold is five, so each city has one neighbour.",
+      "testCriteria": "Both cities count one neighbour, and the tie rule returns city one.",
+      "patterns": ["threshold-inclusive", "tie-break"]
+    },
+    {
+      "id": "req-unreachable-pair",
+      "title": "Cities with no path between them",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: the graph may be disconnected, so infinite distances must never be counted as within the threshold",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1,1],[2,3,1]],\"threshold\":3}",
+      "description": "Two separate pairs of cities form two components, so each city has exactly one neighbour and the cross-component distances stay infinite.",
+      "testCriteria": "Every count is one, the infinite distances are never counted, and the tie rule returns city three.",
+      "patterns": ["disconnected-graph", "infinity-handling"]
+    }
+  ]
+}

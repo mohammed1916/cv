@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3744",
+  "number": "3744",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Subtract whole expanded blocks until the index lands inside one",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "First position",
+    "Last position",
+    "Space separator",
+    "Inside a block",
+    "Walk across words"
+  ],
+  "cases": [
+    {
+      "id": "req-first-char",
+      "title": "First character of one word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First position",
+      "derivationTrace": "Requirement: k can be zero, which must map to the first character of the first word",
+      "inputExample": "{\"words\":[\"ab\"],\"k\":0}",
+      "description": "The first block of the first word is its first character.",
+      "testCriteria": "The solver must return the first character of the first word.",
+      "patterns": [
+        "block-skipping",
+        "index-walk"
+      ]
+    },
+    {
+      "id": "req-last-char",
+      "title": "Last character of one word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Last position",
+      "derivationTrace": "Requirement: the largest valid k points into the final block",
+      "inputExample": "{\"words\":[\"abc\"],\"k\":5}",
+      "description": "The final block is the last part of the expanded word.",
+      "testCriteria": "The solver must return the last character.",
+      "patterns": [
+        "block-skipping",
+        "boundary-last"
+      ]
+    },
+    {
+      "id": "strat-space-separator",
+      "title": "Separator between expanded words",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Space separator",
+      "derivationTrace": "Strategy: a single space sits between expanded words and must be recognised",
+      "inputExample": "{\"words\":[\"ab\",\"c\"],\"k\":3}",
+      "description": "The separator takes one position, and the walk must spot it before moving to the next word.",
+      "testCriteria": "The solver must return the separator character.",
+      "patterns": [
+        "block-skipping",
+        "separator-handling"
+      ]
+    },
+    {
+      "id": "req-inside-block",
+      "title": "Index inside a longer block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Inside a block",
+      "derivationTrace": "Requirement: an index can fall inside a later block of one word, not at its start",
+      "inputExample": "{\"words\":[\"xyz\"],\"k\":4}",
+      "description": "The third block of this word covers the middle positions, so the index lands inside it.",
+      "testCriteria": "The solver must step through the block and return the right letter.",
+      "patterns": [
+        "block-skipping",
+        "index-walk"
+      ]
+    },
+    {
+      "id": "strat-walk-words",
+      "title": "Walk across several words",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Walk across words",
+      "derivationTrace": "Strategy: subtract each whole word and its separator before entering the word that holds the index",
+      "inputExample": "{\"words\":[\"abc\",\"de\",\"f\"],\"k\":9}",
+      "description": "The index is far enough that several words must be skipped first.",
+      "testCriteria": "The solver must subtract each earlier word and separator before choosing the letter.",
+      "patterns": [
+        "block-skipping",
+        "index-walk"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2866",
+  "number": "2866",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Monotonic stack prefix and suffix sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single tower",
+    "Valley",
+    "Flat caps",
+    "Rising caps"
+  ],
+  "cases": [
+    {
+      "id": "req-single-tower",
+      "title": "One tower",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single tower",
+      "derivationTrace": "Requirement: a single tower is its own peak, so the sum is its cap",
+      "inputExample": "{\"maxHeights\":[6]}",
+      "description": "With one tower the mountain shape is trivial.",
+      "testCriteria": "Expects the cap.",
+      "patterns": [
+        "peak-sum"
+      ]
+    },
+    {
+      "id": "str-valley",
+      "title": "Dip between taller caps",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Valley",
+      "derivationTrace": "Strategy: the stack records how far each side extends, and a dip ends that extension",
+      "inputExample": "{\"maxHeights\":[4,2,5,2,6]}",
+      "description": "The dip caps both sides of the peak. The reused sum must stop at the dip.",
+      "testCriteria": "Checks the stack boundary reuse.",
+      "patterns": [
+        "peak-sum",
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "str-flat",
+      "title": "Equal caps everywhere",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flat caps",
+      "derivationTrace": "Strategy: equal caps test whether the stacks pop on ties",
+      "inputExample": "{\"maxHeights\":[3,3,3,3]}",
+      "description": "Ties appear in both directions. The sums must still be consistent.",
+      "testCriteria": "Checks tie handling.",
+      "patterns": [
+        "monotonic-stack"
+      ]
+    },
+    {
+      "id": "req-rising",
+      "title": "Caps only rise",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Rising caps",
+      "derivationTrace": "Requirement: rising caps make the left stack carry the full answer",
+      "inputExample": "{\"maxHeights\":[1,3,6]}",
+      "description": "The best peak is the last tower, so the left sweep carries the sum.",
+      "testCriteria": "Checks the far-right peak.",
+      "patterns": [
+        "peak-sum"
+      ]
+    }
+  ]
+}

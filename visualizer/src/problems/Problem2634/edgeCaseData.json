@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2634",
+  "number": "2634",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Keep each element whose test passes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Sign",
+    "Empty",
+    "Index source"
+  ],
+  "cases": [
+    {
+      "id": "req-boundary",
+      "title": "Equal value and index is dropped",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the aboveIndex test is strict, so a value equal to its index fails",
+      "inputExample": "{\"arr\":[0,2,1,5],\"fn\":\"aboveIndex\"}",
+      "description": "Some values sit exactly on their index and others sit clearly above or below it.",
+      "testCriteria": "Elements equal to their index must show a skip verdict, and only strictly larger values may be kept.",
+      "patterns": [
+        "strict-comparison",
+        "index-predicate"
+      ]
+    },
+    {
+      "id": "req-sign",
+      "title": "Negative values under a positive test",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sign",
+      "derivationTrace": "Requirement: the positive test must reject zero and every negative value",
+      "inputExample": "{\"arr\":[-5,-1,0,4],\"fn\":\"positive\"}",
+      "description": "Only one value passes; the rest are zero or below.",
+      "testCriteria": "Zero and negatives must show skip verdicts and the trace must keep only the positive value.",
+      "patterns": [
+        "sign-handling",
+        "predicate-filter"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "Empty input gives an empty result",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: an empty list has no elements to test",
+      "inputExample": "{\"arr\":[],\"fn\":\"even\"}",
+      "description": "No elements at all.",
+      "testCriteria": "The trace must show the start and result with no check steps.",
+      "patterns": [
+        "empty-input"
+      ]
+    },
+    {
+      "id": "strategy-source-index",
+      "title": "Index refers to the source list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Index source",
+      "derivationTrace": "Strategy: the index passed to the test is the position in the original array, not the count of kept items",
+      "inputExample": "{\"arr\":[9,1,8,2,7],\"fn\":\"aboveIndex\"}",
+      "description": "Several kept items sit at source positions that differ from their position in the kept list.",
+      "testCriteria": "Each test must use the original index of the element, so the verdicts must match the source positions.",
+      "patterns": [
+        "source-index",
+        "filter-with-index"
+      ]
+    }
+  ]
+}

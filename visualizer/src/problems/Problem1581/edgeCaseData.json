@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1581",
+  "number": "1581",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Visits without matching transactions",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Matched",
+    "Unmatched",
+    "Repeated customer",
+    "Empty side"
+  ],
+  "cases": [
+    {
+      "id": "req-matched",
+      "title": "Every visit has a transaction",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Matched",
+      "derivationTrace": "Requirement: a visit may have a matching transaction",
+      "inputExample": "{\"visits\":[{\"visit_id\":1,\"customer_id\":10}],\"transactions\":[{\"transaction_id\":5,\"visit_id\":1}]}",
+      "description": "The anti-join removes the only visit, so no customer remains.",
+      "testCriteria": "The output must be empty.",
+      "patterns": [
+        "anti-join"
+      ]
+    },
+    {
+      "id": "req-missed",
+      "title": "Two visits, one with no transaction",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unmatched",
+      "derivationTrace": "Requirement: some visit ids have no transaction row",
+      "inputExample": "{\"visits\":[{\"visit_id\":2,\"customer_id\":20},{\"visit_id\":3,\"customer_id\":30}],\"transactions\":[{\"transaction_id\":7,\"visit_id\":3}]}",
+      "description": "Visit 2 has no transaction, so customer 20 is returned.",
+      "testCriteria": "The output must list only customer 20.",
+      "patterns": [
+        "anti-join"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "Same customer with two visits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated customer",
+      "derivationTrace": "Strategy: count each unmatched visit, not each customer once",
+      "inputExample": "{\"visits\":[{\"visit_id\":4,\"customer_id\":40},{\"visit_id\":5,\"customer_id\":40},{\"visit_id\":6,\"customer_id\":41}],\"transactions\":[{\"transaction_id\":8,\"visit_id\":6}]}",
+      "description": "Customer 40 has two unmatched visits, which the output must show as one customer with a count.",
+      "testCriteria": "The trace must show both visits being checked.",
+      "patterns": [
+        "anti-join",
+        "group-count"
+      ]
+    },
+    {
+      "id": "req-empty",
+      "title": "No transactions at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty side",
+      "derivationTrace": "Requirement: the transaction table may be empty",
+      "inputExample": "{\"visits\":[{\"visit_id\":9,\"customer_id\":90}],\"transactions\":[]}",
+      "description": "With no transactions, every visit is unmatched.",
+      "testCriteria": "The output must include customer 90.",
+      "patterns": [
+        "anti-join"
+      ]
+    }
+  ]
+}

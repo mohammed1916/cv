@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3447",
+  "number": "3447",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "First index sieve over multiples",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No divisor",
+    "Earliest index wins",
+    "Group one",
+    "Multiple divisors"
+  ],
+  "cases": [
+    {
+      "id": "req-none",
+      "title": "No element divides the group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No divisor",
+      "derivationTrace": "Requirement: a group with no dividing element gets -1",
+      "inputExample": "{\"groups\":[6],\"elements\":[4,5]}",
+      "description": "Neither 4 nor 5 divides 6, so the group has no valid element.",
+      "testCriteria": "The visual must show the group receiving -1.",
+      "patterns": [
+        "divisor-index",
+        "no-match"
+      ]
+    },
+    {
+      "id": "req-earliest",
+      "title": "Repeated element value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Earliest index wins",
+      "derivationTrace": "Requirement: when several elements qualify, the earliest index is returned",
+      "inputExample": "{\"groups\":[4,2],\"elements\":[2,4,2]}",
+      "description": "The value 2 appears twice, but its first appearance is the one that counts. The 4 also qualifies for group 4.",
+      "testCriteria": "The visual must show the earliest qualifying index for each group.",
+      "patterns": [
+        "divisor-index",
+        "first-occurrence"
+      ]
+    },
+    {
+      "id": "strat-group-one",
+      "title": "Group one is divided by everything",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Group one",
+      "derivationTrace": "Strategy: every element divides 1 only if it is 1, so the sieve must handle that case",
+      "inputExample": "{\"groups\":[1,3],\"elements\":[7,3,9]}",
+      "description": "Only the value 1 divides the group of size 1, so the group of size 1 gets -1 unless there is a 1.",
+      "testCriteria": "The visual must show the sieve marking only exact multiples.",
+      "patterns": [
+        "divisor-index",
+        "sieve-multiples"
+      ]
+    },
+    {
+      "id": "strat-shared",
+      "title": "Several divisors for one group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple divisors",
+      "derivationTrace": "Strategy: each value marks its multiples, and a group keeps the smallest index among its marks",
+      "inputExample": "{\"groups\":[12,10],\"elements\":[5,6,4,6]}",
+      "description": "The group of 12 has two divisors at different indices, and the smaller index must win. The group of 10 has one.",
+      "testCriteria": "The visual must show each mark and the minimum index kept for the group.",
+      "patterns": [
+        "divisor-index",
+        "sieve-multiples"
+      ]
+    }
+  ]
+}

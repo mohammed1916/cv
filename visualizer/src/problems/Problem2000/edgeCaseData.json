@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2000",
+  "number": "2000",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Find first occurrence, then two-pointer reverse",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Two Pointers",
+    "String",
+    "First Occurrence"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-character",
+      "title": "Character is absent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First Occurrence",
+      "derivationTrace": "Requirement: when ch is not in the word, nothing is reversed",
+      "inputExample": "{\"word\":\"abcd\",\"ch\":\"z\"}",
+      "description": "The search finds no boundary, so the word is returned unchanged.",
+      "testCriteria": "The output equals the input word.",
+      "patterns": [
+        "find-boundary",
+        "no-change-case"
+      ]
+    },
+    {
+      "id": "req-first-letter",
+      "title": "Character is the first letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First Occurrence",
+      "derivationTrace": "Requirement: a boundary at index 0 reverses a prefix of length one, which changes nothing",
+      "inputExample": "{\"word\":\"qwerty\",\"ch\":\"q\"}",
+      "description": "The prefix is only the first character, so the word stays the same.",
+      "testCriteria": "The result is the original word.",
+      "patterns": [
+        "find-boundary",
+        "no-change-case"
+      ]
+    },
+    {
+      "id": "main-inner-reverse",
+      "title": "Reverse a middle prefix",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Pointers",
+      "derivationTrace": "Strategy: the two pointers move inward from the boundary and the start, reversing only that prefix",
+      "inputExample": "{\"word\":\"zyxwvutsr\",\"ch\":\"v\"}",
+      "description": "The boundary sits in the middle, so the rest of the word must stay in its place.",
+      "testCriteria": "The visual must swap pairs only up to the boundary.",
+      "patterns": [
+        "two-pointers",
+        "reverse-prefix"
+      ]
+    },
+    {
+      "id": "req-repeated-character",
+      "title": "Character appears again later",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "First Occurrence",
+      "derivationTrace": "Requirement: only the first occurrence sets the boundary, later copies are ignored",
+      "inputExample": "{\"word\":\"aabbaab\",\"ch\":\"b\"}",
+      "description": "The letter appears several times, which tests that the first match is used.",
+      "testCriteria": "Reversal stops at the first b, and the later b characters are unchanged.",
+      "patterns": [
+        "find-boundary",
+        "first-match"
+      ]
+    }
+  ]
+}

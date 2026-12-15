@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2323",
+  "number": "2323",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort both lists and pair in order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Sorting",
+    "Pairing",
+    "Ceiling"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "One job and one worker",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pairing",
+      "derivationTrace": "Requirement: with one pair, its ceiling is the whole answer",
+      "inputExample": "{\"jobs\":[7],\"workers\":[3]}",
+      "description": "The single ceiling of seven divided by three is the answer.",
+      "testCriteria": "Returns 3.",
+      "patterns": [
+        "sort-pair-ceiling"
+      ]
+    },
+    {
+      "id": "req-equal-speed",
+      "title": "Equal worker speeds",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pairing",
+      "derivationTrace": "Requirement: with identical speeds, the largest job sets the time",
+      "inputExample": "{\"jobs\":[2,9,4],\"workers\":[3,3,3]}",
+      "description": "Pairing order does not matter here, so the maximum ceiling decides.",
+      "testCriteria": "Returns 3.",
+      "patterns": [
+        "sort-pair-ceiling"
+      ]
+    },
+    {
+      "id": "strat-sorted",
+      "title": "Largest job to the fastest worker",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sorting",
+      "derivationTrace": "Strategy: sort jobs and workers, match them in order, and report the largest ceiling",
+      "inputExample": "{\"jobs\":[10,3,7],\"workers\":[2,8,5]}",
+      "description": "Matching the largest job with the largest speed minimises the worst finish time.",
+      "testCriteria": "Returns the largest ceiling after sorted pairing.",
+      "patterns": [
+        "sort-pair-ceiling",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

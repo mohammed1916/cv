@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3077",
+  "number": "3077",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Two-state DP over open and closed subarrays",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Negatives",
+    "Alternating sign",
+    "Full partition"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One element with one subarray",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the smallest case has one element and k equal to one",
+      "inputExample": "{\"nums\":[5],\"k\":1}",
+      "description": "The single subarray is the element itself, so the weight is checked on the first position.",
+      "testCriteria": "The strength must be the element multiplied by the weight for the first subarray.",
+      "patterns": [
+        "minimum-size",
+        "sign-weights"
+      ]
+    },
+    {
+      "id": "req-all-negative",
+      "title": "All negative values with odd weights",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: negative values change the best choice when weights alternate sign",
+      "inputExample": "{\"nums\":[-3,-1,-4],\"k\":1}",
+      "description": "Shows that a single negative subarray must still be chosen when k is one.",
+      "testCriteria": "The solver must choose the subarray that gives the highest weighted strength even when every sum is negative.",
+      "patterns": [
+        "sign-weights",
+        "two-state-dp"
+      ]
+    },
+    {
+      "id": "strat-alt",
+      "title": "Alternating signs reward the right subarray split",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating sign",
+      "derivationTrace": "Strategy: the j-th subarray is weighted by alternating sign and the remaining count, so the open and closed states must both be tracked",
+      "inputExample": "{\"nums\":[4,-2,6,-5,3],\"k\":2}",
+      "description": "Mixed signs test whether the open and closed states are kept separate.",
+      "testCriteria": "The DP must allow each subarray to be opened or closed independently at each element.",
+      "patterns": [
+        "two-state-dp",
+        "sign-weights"
+      ]
+    },
+    {
+      "id": "req-full-partition",
+      "title": "Exactly k subarrays from k elements",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full partition",
+      "derivationTrace": "Requirement: when k equals the length, each element is its own subarray",
+      "inputExample": "{\"nums\":[2,-1,3],\"k\":3}",
+      "description": "The only valid split uses every element separately.",
+      "testCriteria": "The answer must reflect one subarray per element with the weights applied in order.",
+      "patterns": [
+        "exact-count-partition",
+        "two-state-dp"
+      ]
+    }
+  ]
+}

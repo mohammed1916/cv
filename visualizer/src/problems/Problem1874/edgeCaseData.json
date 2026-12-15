@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1874",
+  "number": "1874",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Opposite-order pairing",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal Values",
+    "Single Pair",
+    "Reversal"
+  ],
+  "cases": [
+    {
+      "id": "strat-opposite-rank",
+      "title": "Opposite ranks give the smaller sum",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reversal",
+      "derivationTrace": "Sort one ascending and the other descending",
+      "inputExample": "[[3,1,5],[2,4,6]]",
+      "description": "Pairing the smallest with the largest keeps large values away from each other.",
+      "testCriteria": "The total must be no larger than the same-order pairing, so the check should compare the two orderings.",
+      "patterns": [
+        "greedy-choice",
+        "sorted-pairing"
+      ]
+    },
+    {
+      "id": "strat-unsorted",
+      "title": "Unsorted input still pairs by rank",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reversal",
+      "derivationTrace": "Ranks are sorted before pairing",
+      "inputExample": "[[9,1,4,6],[3,8,2,5]]",
+      "description": "Input order must not matter, because the pairing depends on value ranks only.",
+      "testCriteria": "Shuffling the inputs must not change the result.",
+      "patterns": [
+        "greedy-choice",
+        "sorted-pairing"
+      ]
+    },
+    {
+      "id": "req-single-pair",
+      "title": "One pair has one product",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Pair",
+      "derivationTrace": "Requirement: base case",
+      "inputExample": "[[7],[3]]",
+      "description": "With one pair there is no alternative pairing.",
+      "testCriteria": "The result must be the single product.",
+      "patterns": [
+        "sorted-pairing"
+      ]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "Equal values give the same total for any pairing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Values",
+      "derivationTrace": "Requirement: ties do not change the total",
+      "inputExample": "[[2,2,2],[2,2,2]]",
+      "description": "Every pair has the same product, so the arrangement cannot change the total.",
+      "testCriteria": "The result must be the same for every pairing, equal to the sum of the products.",
+      "patterns": [
+        "sorted-pairing"
+      ]
+    }
+  ]
+}

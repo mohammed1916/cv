@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3172",
+  "number": "3172",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Join each text to its signup email and filter by calendar day",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dates",
+    "Join",
+    "Duplicates",
+    "Boundaries"
+  ],
+  "cases": [
+    {
+      "id": "req-same-day",
+      "title": "A verification on signup day does not count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dates",
+      "derivationTrace": "Requirement: the verification must fall on the day after signup, not the same day",
+      "inputExample": "{\"Emails\":[{\"email_id\":1,\"user_id\":10,\"signup_date\":\"2026-01-05\"}],\"Texts\":[{\"text_id\":1,\"email_id\":1,\"signup_action\":\"Verified\",\"action_date\":\"2026-01-05\"}]}",
+      "description": "The only verified text happens on the signup day, so the user must not be listed.",
+      "testCriteria": "The result must be empty for this data.",
+      "patterns": [
+        "date-offset-filter",
+        "sql-join"
+      ]
+    },
+    {
+      "id": "strat-month-boundary",
+      "title": "A date that crosses a month boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundaries",
+      "derivationTrace": "Strategy: adding one day must roll from the last day of a month into the next month",
+      "inputExample": "{\"Emails\":[{\"email_id\":2,\"user_id\":20,\"signup_date\":\"2026-01-31\"}],\"Texts\":[{\"text_id\":2,\"email_id\":2,\"signup_action\":\"Verified\",\"action_date\":\"2026-02-01\"}]}",
+      "description": "The next calendar day after 31 January is 1 February, which is a common place for string-based date logic to go wrong.",
+      "testCriteria": "The user must be listed, and the solver must show the date arithmetic that makes the match.",
+      "patterns": [
+        "date-offset-filter",
+        "calendar-rollover"
+      ]
+    },
+    {
+      "id": "strat-duplicate-user",
+      "title": "One user with two qualifying emails appears once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: several matching rows for one user collapse into one output row",
+      "inputExample": "{\"Emails\":[{\"email_id\":3,\"user_id\":30,\"signup_date\":\"2026-03-10\"},{\"email_id\":4,\"user_id\":30,\"signup_date\":\"2026-04-02\"}],\"Texts\":[{\"text_id\":3,\"email_id\":3,\"signup_action\":\"Verified\",\"action_date\":\"2026-03-11\"},{\"text_id\":4,\"email_id\":4,\"signup_action\":\"Verified\",\"action_date\":\"2026-04-03\"}]}",
+      "description": "The same user qualifies twice through two signups, so the output must still list them once.",
+      "testCriteria": "The user identifier must appear exactly once in the result.",
+      "patterns": [
+        "distinct-output",
+        "sql-join"
+      ]
+    },
+    {
+      "id": "req-other-action",
+      "title": "Non-verified actions on the right day are ignored",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dates",
+      "derivationTrace": "Requirement: only the Verified action qualifies, even when its date is right",
+      "inputExample": "{\"Emails\":[{\"email_id\":5,\"user_id\":40,\"signup_date\":\"2026-05-07\"}],\"Texts\":[{\"text_id\":5,\"email_id\":5,\"signup_action\":\"Reset\",\"action_date\":\"2026-05-08\"}]}",
+      "description": "A different action happens on the right day, so the row must be filtered by its action text.",
+      "testCriteria": "The result must be empty.",
+      "patterns": [
+        "filter-by-label",
+        "sql-join"
+      ]
+    }
+  ]
+}

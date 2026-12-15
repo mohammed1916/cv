@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem17",
+  "number": "17",
+  "approaches": [
+    { "id": "main", "name": "Backtracking over the keypad", "isMain": true }
+  ],
+  "tags": ["Empty input", "Single digit", "Seven and nine", "Four digits"],
+  "cases": [
+    {
+      "id": "req-empty-input",
+      "title": "No digits means no combinations to build",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty input",
+      "derivationTrace": "Requirement: the digit string may be empty, so the search must handle zero levels",
+      "inputExample": "",
+      "description": "With no digit levels there is no letter to append, so the search never records a path.",
+      "testCriteria": "The visual shows no combination being recorded and returns an empty result.",
+      "patterns": ["backtracking", "base-case"]
+    },
+    {
+      "id": "req-single-digit",
+      "title": "One digit gives one letter per branch",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: a one-digit input is the smallest non-empty case",
+      "inputExample": "5",
+      "description": "Each letter of the digit's key becomes its own complete combination.",
+      "testCriteria": "Each letter is appended, recorded, and then undone before the next letter.",
+      "patterns": ["backtracking", "undo-choice"]
+    },
+    {
+      "id": "strategy-seven-nine",
+      "title": "The widest keys branch the most",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Seven and nine",
+      "derivationTrace": "Strategy: keys 7 and 9 each carry four letters, so each level branches four ways",
+      "inputExample": "79",
+      "description": "The two widest keys produce sixteen combinations, showing the four-way branching clearly.",
+      "testCriteria": "The first letter of the first key is fully explored before the next letter of that key is tried.",
+      "patterns": ["backtracking", "undo-choice"]
+    },
+    {
+      "id": "strategy-four-digits",
+      "title": "The deepest allowed search",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Four digits",
+      "derivationTrace": "Strategy: four levels is the problem's limit, so the undo step must return to shared prefixes repeatedly",
+      "inputExample": "7979",
+      "description": "Four levels of four-way choices produce many combinations, so the trace must stay readable at depth.",
+      "testCriteria": "The path reaches full length at depth four, and each undo returns to the correct shared prefix.",
+      "patterns": ["backtracking", "undo-choice", "depth-limit"]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem668",
+  "number": "668",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search counting products",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Binary Search",
+    "Math",
+    "Counting"
+  ],
+  "cases": [
+    {
+      "id": "req-single-row",
+      "title": "One row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counting",
+      "derivationTrace": "Requirement: m can be 1, so the table is one row",
+      "inputExample": "{\"m\": 1, \"n\": 5, \"k\": 3}",
+      "description": "Only one row of products exists, so the answer is the k-th column value.",
+      "testCriteria": "The answer is 3.",
+      "patterns": [
+        "binary-search-answer",
+        "single-row"
+      ]
+    },
+    {
+      "id": "req-smallest-k",
+      "title": "First value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Counting",
+      "derivationTrace": "Requirement: k can be 1, the smallest product",
+      "inputExample": "{\"m\": 3, \"n\": 4, \"k\": 1}",
+      "description": "The smallest entry is always 1 times 1.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "binary-search-answer",
+        "boundary-k"
+      ]
+    },
+    {
+      "id": "strat-count-rows",
+      "title": "Count each row by division",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Counting",
+      "derivationTrace": "Strategy: for each row, count the products no larger than mid by one division",
+      "inputExample": "{\"m\": 4, \"n\": 4, \"k\": 16}",
+      "description": "The largest entry in the table is the answer when k equals m times n.",
+      "testCriteria": "The answer must equal the largest product, and the counting must match the row division in algorithm.js.",
+      "patterns": [
+        "binary-search-answer",
+        "row-counting"
+      ]
+    }
+  ]
+}

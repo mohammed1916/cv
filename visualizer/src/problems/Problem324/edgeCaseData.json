@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem324",
+  "number": "324",
+  "approaches": [
+    { "id": "sort-split-interleave", "name": "Sort, split, and interleave reversed halves", "isMain": true }
+  ],
+  "tags": ["Short", "Two Values", "Odd Length", "Duplicate Middle"],
+  "cases": [
+    {
+      "id": "req-two-values",
+      "title": "Two values must go in the required order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Values",
+      "derivationTrace": "Requirement: the pattern starts with a less-than comparison, so the smaller value must come first",
+      "inputExample": "{\"nums\": [2, 1]}",
+      "description": "Only one arrangement satisfies the first comparison.",
+      "testCriteria": "The output is [1, 2].",
+      "patterns": ["wiggle-order"]
+    },
+    {
+      "id": "req-short-equal-pair",
+      "title": "Duplicate values need a valid pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate Middle",
+      "derivationTrace": "Requirement: equal values must not sit next to each other in a way that breaks the strict pattern",
+      "inputExample": "{\"nums\": [1, 1, 2, 2]}",
+      "description": "Two copies of each value must be split across the wiggle so every neighbour pair is strict.",
+      "testCriteria": "The output alternates less-than and greater-than between neighbours.",
+      "patterns": ["sort-split-interleave"]
+    },
+    {
+      "id": "strat-duplicate-middle",
+      "title": "Equal values at the midpoint go to opposite halves",
+      "origin": "strategy",
+      "approach": "sort-split-interleave",
+      "tag": "Duplicate Middle",
+      "derivationTrace": "Strategy: after sorting, the split point can fall between equal values, so the reversed halves must place them on opposite sides",
+      "inputExample": "{\"nums\": [4, 5, 5, 5, 6, 6]}",
+      "description": "Three copies of 5 cross the middle. Interleaving the reversed halves keeps each equal pair separated.",
+      "testCriteria": "Every adjacent pair is strictly ordered in the required direction.",
+      "patterns": ["sort-split-interleave", "wiggle-order"]
+    },
+    {
+      "id": "strat-odd-length",
+      "title": "An odd length leaves the extra value in the smaller half",
+      "origin": "strategy",
+      "approach": "sort-split-interleave",
+      "tag": "Odd Length",
+      "derivationTrace": "Strategy: with an odd count, the split must decide which half gets the extra value",
+      "inputExample": "{\"nums\": [3, 1, 2]}",
+      "description": "The middle value must end in the correct position of the pattern without breaking the first comparison.",
+      "testCriteria": "The output satisfies less-than, greater-than across all neighbouring pairs.",
+      "patterns": ["sort-split-interleave", "wiggle-order"]
+    }
+  ]
+}

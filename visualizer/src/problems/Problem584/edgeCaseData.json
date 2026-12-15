@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem584",
+  "number": "584",
+  "approaches": [
+    { "id": "main", "name": "Filter with NULL-aware predicate", "isMain": true }
+  ],
+  "tags": ["NULL handling", "Predicate", "Empty result"],
+  "cases": [
+    {
+      "id": "req-null-referee-kept",
+      "title": "A NULL referee is kept by an explicit test",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "NULL handling",
+      "derivationTrace": "Requirement: a customer with no referee must be kept, and NULL does not compare equal to the target",
+      "inputExample": "{\"refereeId\":2,\"customers\":[{\"id\":1,\"name\":\"Ada\",\"referee_id\":null},{\"id\":2,\"name\":\"Bo\",\"referee_id\":2}]}",
+      "description": "Ada has no referee at all. A plain inequality test would drop her, so the NULL case must be tested on its own.",
+      "testCriteria": "Ada is in the output and Bo is not.",
+      "patterns": ["null-predicate"]
+    },
+    {
+      "id": "strat-target-excluded",
+      "title": "Rows referred by the target are removed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Predicate",
+      "derivationTrace": "Strategy: one pass keeps rows where referee_id is NULL or differs from the target",
+      "inputExample": "{\"refereeId\":5,\"customers\":[{\"id\":1,\"name\":\"Cy\",\"referee_id\":3},{\"id\":2,\"name\":\"Di\",\"referee_id\":5},{\"id\":3,\"name\":\"Ed\",\"referee_id\":null},{\"id\":4,\"name\":\"Flo\",\"referee_id\":5}]}",
+      "description": "Two rows point at the target, one points at someone else, and one has no referee. Only the rows that are not referred by the target should remain.",
+      "testCriteria": "Cy and Ed are in the output, and Di and Flo are not.",
+      "patterns": ["filter-single-pass"]
+    },
+    {
+      "id": "req-all-referred",
+      "title": "Every customer was referred by the target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty result",
+      "derivationTrace": "Requirement: the filter can remove every row, which must give an empty result",
+      "inputExample": "{\"refereeId\":4,\"customers\":[{\"id\":1,\"name\":\"Cy\",\"referee_id\":4},{\"id\":2,\"name\":\"Di\",\"referee_id\":4}]}",
+      "description": "All customers point at referee 4, so nothing should survive.",
+      "testCriteria": "The output is empty.",
+      "patterns": ["empty-filter-result"]
+    }
+  ]
+}

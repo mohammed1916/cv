@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3259",
+  "number": "3259",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Best ending on each drink with a one-hour switch",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single hour",
+    "Switch penalty",
+    "Identical drinks",
+    "Start hour",
+    "Two hours"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "One hour only",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single hour",
+      "derivationTrace": "Requirement: with one hour the answer is the better single drink",
+      "inputExample": "{\"energy_drink_a\":[5],\"energy_drink_b\":[9]}",
+      "description": "With one hour no switch is possible, so the table has only its first row.",
+      "testCriteria": "The trace should show the two starting values and pick the larger one.",
+      "patterns": [
+        "dp-two-states",
+        "base-row"
+      ]
+    },
+    {
+      "id": "str-switch",
+      "title": "A switch skips one hour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Switch penalty",
+      "derivationTrace": "Strategy: a switch from drink A at hour i to drink B at hour i + 1 costs the hour in between, so the look-back is two hours",
+      "inputExample": "{\"energy_drink_a\":[9,1,9,1],\"energy_drink_b\":[1,9,1,9]}",
+      "description": "Each switch loses the hour between, so the best route alternates with gaps.",
+      "testCriteria": "The trace should show the look-back to two hours earlier when a switch is considered.",
+      "patterns": [
+        "dp-two-states",
+        "switch-look-back"
+      ]
+    },
+    {
+      "id": "req-same",
+      "title": "Identical drinks",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical drinks",
+      "derivationTrace": "Requirement: both drinks are the same, so switching never gains anything",
+      "inputExample": "{\"energy_drink_a\":[2,3,4],\"energy_drink_b\":[2,3,4]}",
+      "description": "Equal drinks test whether the table ties cleanly.",
+      "testCriteria": "Both states should reach the same totals at each hour.",
+      "patterns": [
+        "dp-two-states",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "str-start",
+      "title": "The first hour must be chosen",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start hour",
+      "derivationTrace": "Strategy: the first hour has no previous drink, so the start is taken from the better first value",
+      "inputExample": "{\"energy_drink_a\":[1,9],\"energy_drink_b\":[8,1]}",
+      "description": "The opening choice sets the starting state for the rest of the table.",
+      "testCriteria": "The trace should show the first row taking the larger opening value on each drink.",
+      "patterns": [
+        "dp-two-states",
+        "base-row"
+      ]
+    },
+    {
+      "id": "req-two",
+      "title": "Two hours with a possible switch",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two hours",
+      "derivationTrace": "Requirement: two hours is the smallest case where a switch can happen",
+      "inputExample": "{\"energy_drink_a\":[4,4],\"energy_drink_b\":[1,9]}",
+      "description": "Two hours tests the first switch with the minimum look-back.",
+      "testCriteria": "The trace should show the switch option at the second hour.",
+      "patterns": [
+        "dp-two-states",
+        "switch-look-back"
+      ]
+    }
+  ]
+}

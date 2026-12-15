@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3379",
+  "number": "3379",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Move by steps around the circle",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero steps",
+    "Negative steps",
+    "Wrap",
+    "Single element"
+  ],
+  "cases": [
+    {
+      "id": "req-zero-step",
+      "title": "Zero steps keep the value at its index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero steps",
+      "derivationTrace": "Requirement: a value of 0 moves the index by zero",
+      "inputExample": "[0,4,-2]",
+      "description": "A zero move is the identity, which is a natural boundary.",
+      "testCriteria": "The result at that index is the value at the same index.",
+      "patterns": [
+        "modular-wrap"
+      ]
+    },
+    {
+      "id": "req-negative-wrap",
+      "title": "Negative steps wrap to the left",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative steps",
+      "derivationTrace": "Requirement: negative steps move left around the circle",
+      "inputExample": "[-1,2,-3,1]",
+      "description": "Moving left past index 0 must wrap to the end, which needs a non-negative remainder.",
+      "testCriteria": "Each negative move lands on the correct wrapped index.",
+      "patterns": [
+        "modular-wrap",
+        "non-negative-remainder"
+      ]
+    },
+    {
+      "id": "req-single-element",
+      "title": "One element always lands on itself",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: the array may have length 1",
+      "inputExample": "[5]",
+      "description": "Every move on a single circle returns to index 0.",
+      "testCriteria": "The output is the single value.",
+      "patterns": [
+        "modular-wrap"
+      ]
+    },
+    {
+      "id": "str-step-longer",
+      "title": "A step larger than the length wraps more than once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrap",
+      "derivationTrace": "Strategy: the landing index is taken modulo the length, so several laps collapse to one remainder",
+      "inputExample": "[12,-13,5]",
+      "description": "Steps larger than the length are reduced before the lookup.",
+      "testCriteria": "The landing index is reduced modulo the length, so multi-lap moves are handled.",
+      "patterns": [
+        "modular-wrap"
+      ]
+    }
+  ]
+}

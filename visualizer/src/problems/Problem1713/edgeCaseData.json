@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1713",
+  "number": "1713",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Map to target positions, longest increasing run by binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No overlap",
+    "Duplicates",
+    "Order",
+    "Full match"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "No shared value at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No overlap",
+      "derivationTrace": "Requirement: when no array value is in the target, every target element must be inserted",
+      "inputExample": "{\"target\":[1,2],\"arr\":[5,6]}",
+      "description": "The array has nothing in common with the target, so the answer is the full target length.",
+      "testCriteria": "The check is that no array value can be kept, so every target value must be counted as an insertion.",
+      "patterns": [
+        "lis-positions",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Repeated value in the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the mapping keeps one target position per value, so repeats in arr must not extend the run twice",
+      "inputExample": "{\"target\":[2,1],\"arr\":[2,2,2]}",
+      "description": "Three copies of the same value can only contribute once to a subsequence of the target.",
+      "testCriteria": "The answer must count the value once, leaving one insertion for the missing order.",
+      "patterns": [
+        "lis-positions",
+        "duplicate-handling"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Reversed order keeps only one element",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the strictly increasing run on target positions must reject a decreasing sequence",
+      "inputExample": "{\"target\":[1,2,3],\"arr\":[3,2,1]}",
+      "description": "The array is the target reversed, so only one element can be kept in increasing order.",
+      "testCriteria": "The run length must be one, giving two insertions.",
+      "patterns": [
+        "lis-positions",
+        "strictly-increasing"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "Target is already a subsequence",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full match",
+      "derivationTrace": "Requirement: when the target already appears in order, no insertion is needed",
+      "inputExample": "{\"target\":[4,1,3],\"arr\":[4,9,1,3]}",
+      "description": "The array contains the target in order with an extra value in between.",
+      "testCriteria": "The solver must report that no value is missing, so nothing is added.",
+      "patterns": [
+        "lis-positions",
+        "subsequence-check"
+      ]
+    }
+  ]
+}

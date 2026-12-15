@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2048",
+  "number": "2048",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Enumerate balanced digit multisets by length",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero input",
+    "Already balanced",
+    "Long input"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero has a smallest balanced successor",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero input",
+      "derivationTrace": "The smallest positive balanced number is above zero, so the search must start there",
+      "inputExample": "{\"n\":0}",
+      "description": "The lowest possible input is an edge for the length search.",
+      "testCriteria": "The returned value must be the smallest balanced integer greater than zero.",
+      "patterns": [
+        "digit-counts"
+      ]
+    },
+    {
+      "id": "str-next",
+      "title": "An already balanced input still needs a larger value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already balanced",
+      "derivationTrace": "The search must exclude the input itself and find the next arrangement",
+      "inputExample": "{\"n\":22}",
+      "description": "The input happens to satisfy the balance rule.",
+      "testCriteria": "The result must be strictly greater than the input.",
+      "patterns": [
+        "permutation-enumeration",
+        "strictly-greater"
+      ]
+    },
+    {
+      "id": "req-long",
+      "title": "Inputs with many digits move to a longer length",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long input",
+      "derivationTrace": "When no same-length arrangement exceeds n, the length must increase",
+      "inputExample": "{\"n\":7777}",
+      "description": "Every same-length balanced arrangement is at or below the input.",
+      "testCriteria": "The result must be found at the first feasible longer length and be the smallest such value.",
+      "patterns": [
+        "length-search"
+      ]
+    }
+  ]
+}

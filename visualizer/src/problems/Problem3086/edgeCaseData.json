@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3086",
+  "number": "3086",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Standing index with distance costs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single one",
+    "No changes",
+    "Changes only",
+    "Standing on one"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "Picking one one at minimum size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single one",
+      "derivationTrace": "Requirement: the smallest valid input has two values and k equal to one",
+      "inputExample": "{\"nums\":[1,0],\"k\":1,\"maxChanges\":0}",
+      "description": "The standing index already holds a one, so no moves are needed.",
+      "testCriteria": "The answer must be zero moves for a standing index on the one.",
+      "patterns": [
+        "minimum-size",
+        "standing-index-enumeration"
+      ]
+    },
+    {
+      "id": "req-no-changes",
+      "title": "No changes allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No changes",
+      "derivationTrace": "Requirement: with maxChanges at zero, only adjacent swaps can bring ones together",
+      "inputExample": "{\"nums\":[0,1,1,0,1],\"k\":3,\"maxChanges\":0}",
+      "description": "Every collected one must come by swapping an existing one toward the standing index.",
+      "testCriteria": "The moves must come only from swaps with existing ones.",
+      "patterns": [
+        "adjacent-swap-cost",
+        "standing-index-enumeration"
+      ]
+    },
+    {
+      "id": "strat-create",
+      "title": "Creating a one costs one more than the distance",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Changes only",
+      "derivationTrace": "Strategy: an empty cell at distance d costs d plus one, because creating a one takes one move before walking",
+      "inputExample": "{\"nums\":[0,0,0,0,0,0],\"k\":2,\"maxChanges\":2}",
+      "description": "The creation cost is what separates the empty-cell and existing-one choices.",
+      "testCriteria": "The solver must use the creation cost for empty cells rather than the walking cost alone.",
+      "patterns": [
+        "creation-cost",
+        "standing-index-enumeration"
+      ]
+    },
+    {
+      "id": "strat-standing",
+      "title": "Each standing index is tried",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Standing on one",
+      "derivationTrace": "Strategy: try every index as the standing position, then take the cheapest combination of nearby ones and empty cells",
+      "inputExample": "{\"nums\":[1,1,0,0,1,0,1],\"k\":4,\"maxChanges\":1}",
+      "description": "The best standing index is not always the first one, so every index must be tested.",
+      "testCriteria": "The minimum over all standing indices must be returned.",
+      "patterns": [
+        "standing-index-enumeration",
+        "creation-cost"
+      ]
+    }
+  ]
+}

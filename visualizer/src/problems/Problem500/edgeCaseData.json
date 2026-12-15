@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem500",
+  "number": "500",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Row set membership",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Case folding",
+    "Row sets",
+    "Single letter",
+    "Cross-row"
+  ],
+  "cases": [
+    {
+      "id": "req-mixed-case",
+      "title": "Mixed case in one row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Case folding",
+      "derivationTrace": "Requirement: letter case must not change row membership",
+      "inputExample": "[\"ALaSkA\",\"ask\"]",
+      "description": "Both words use only letters of the middle row once case is ignored.",
+      "testCriteria": "Both words qualify, which shows the comparison ignores case.",
+      "patterns": [
+        "row-membership",
+        "case-fold"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "Single letters always qualify",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a one-letter word uses one row, so it always qualifies",
+      "inputExample": "[\"q\",\"m\"]",
+      "description": "Each word has one letter, so it fits one row.",
+      "testCriteria": "Both single letters qualify, one from the top row and one from the bottom.",
+      "patterns": [
+        "row-membership"
+      ]
+    },
+    {
+      "id": "str-cross-row",
+      "title": "Word spanning two rows fails",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cross-row",
+      "derivationTrace": "Strategy: every letter must match the row of the first letter, so one stray letter rejects the word",
+      "inputExample": "[\"quest\",\"type\"]",
+      "description": "The first word mixes top and middle rows, so the check must reject it; the second stays on the top row.",
+      "testCriteria": "Only the second word qualifies.",
+      "patterns": [
+        "row-membership",
+        "all-letters-same-set"
+      ]
+    }
+  ]
+}

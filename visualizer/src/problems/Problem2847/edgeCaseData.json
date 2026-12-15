@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2847",
+  "number": "2847",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy peel of digit factors from 9 down to 2",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Factors",
+    "Greedy",
+    "Impossible"
+  ],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "Product of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Factors",
+      "derivationTrace": "Requirement: n can be 1, which needs no digits",
+      "inputExample": "1",
+      "description": "With no factors to peel, the smallest number is the single digit one.",
+      "testCriteria": "The answer is the one-digit result.",
+      "patterns": [
+        "greedy-factor-peel"
+      ]
+    },
+    {
+      "id": "s-prime-leftover",
+      "title": "A prime above the digit range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Impossible",
+      "derivationTrace": "Strategy: any leftover after peeling digits 2 to 9 means no digit product exists",
+      "inputExample": "11",
+      "description": "The prime 11 has no digit factor, so peeling leaves a remainder and the answer is impossible.",
+      "testCriteria": "The impossible value is returned.",
+      "patterns": [
+        "greedy-factor-peel",
+        "leftover-check"
+      ]
+    },
+    {
+      "id": "s-peel-order",
+      "title": "Large digit peeled before small ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy",
+      "derivationTrace": "Strategy: peeling 8 before 5 keeps the digit count smallest",
+      "inputExample": "1000",
+      "description": "Peeling from the largest digit uses fewer digits than splitting into small factors, and the sorted digits give the smallest number.",
+      "testCriteria": "The output digits must be sorted ascending.",
+      "patterns": [
+        "greedy-factor-peel",
+        "digit-sort"
+      ]
+    },
+    {
+      "id": "s-nine",
+      "title": "Repeated factor of nine",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Greedy",
+      "derivationTrace": "Strategy: 72 is 9 times 8, so the peel takes 9 first and then the remaining 8",
+      "inputExample": "72",
+      "description": "The peel removes a 9, leaves an 8, and the sorted pair yields the smallest number.",
+      "testCriteria": "Digits are sorted with the smaller one first.",
+      "patterns": [
+        "greedy-factor-peel",
+        "digit-sort"
+      ]
+    }
+  ]
+}

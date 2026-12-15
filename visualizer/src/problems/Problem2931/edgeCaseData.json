@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2931",
+  "number": "2931",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Ascending global purchase order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Ties",
+    "Interleave",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "req-single-shop",
+      "title": "One shop, one item per row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "A single price is multiplied by day one",
+      "inputExample": "[[9]]",
+      "description": "Confirms the day counter starts at one and the answer is just the price.",
+      "testCriteria": "Solver returns the single price times one.",
+      "patterns": [
+        "greedy-choice",
+        "day-multiplier"
+      ]
+    },
+    {
+      "id": "strat-ties",
+      "title": "Equal prices across shops",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "When prices tie, buying either first gives the same total, so the order among ties must not change the sum",
+      "inputExample": "[[5,5],[5,5]]",
+      "description": "Checks that tied items are placed in consecutive days without double counting.",
+      "testCriteria": "Solver total matches the sum over ascending prices with days 1 to 4.",
+      "patterns": [
+        "greedy-choice",
+        "tie-handling"
+      ]
+    },
+    {
+      "id": "strat-interleave",
+      "title": "Cheap items hidden at the end of each shop",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interleave",
+      "derivationTrace": "Each shop lists its cheapest item last, so the global ascending order must pull items from different shops",
+      "inputExample": "[[20,2],[10,1],[7,3]]",
+      "description": "Forces the solver to merge the tails of several shops instead of taking whole shops in order.",
+      "testCriteria": "Solver buys in ascending global order and the trace shows items moving between shops.",
+      "patterns": [
+        "greedy-choice",
+        "multi-list-merge"
+      ]
+    },
+    {
+      "id": "req-max-grid",
+      "title": "Largest allowed grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large",
+      "derivationTrace": "Four shops of four items each gives the largest number of purchase days",
+      "inputExample": "[[20,15,10,5],[19,14,9,4],[18,13,8,3],[17,12,7,2]]",
+      "description": "Tests the day multiplier at the top of the constraint range.",
+      "testCriteria": "Solver total equals the ascending-order sum for sixteen days.",
+      "patterns": [
+        "greedy-choice",
+        "exact-arithmetic"
+      ]
+    }
+  ]
+}

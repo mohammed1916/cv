@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2019",
+  "number": "2019",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Interval evaluation over all parenthesisations",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Digit",
+    "Products",
+    "Other Orders",
+    "Repeated Answers"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "Single digit expression",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: the expression can be one digit with no operators",
+      "inputExample": "{\"s\":\"9\",\"answers\":[0,9]}",
+      "description": "There is nothing to evaluate, so only the digit itself is the correct value.",
+      "testCriteria": "Only the matching answer may earn points.",
+      "patterns": [
+        "grading",
+        "single-value"
+      ]
+    },
+    {
+      "id": "req-2",
+      "title": "Products with the same value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Products",
+      "derivationTrace": "Requirement: multiplication alone can give a result that many orders share",
+      "inputExample": "{\"s\":\"2*3*4\",\"answers\":[24,9]}",
+      "description": "Every grouping of pure products gives the same value, so the exact answer is easy to confirm.",
+      "testCriteria": "The exact answer must earn the full points and the other value must earn no more than the reachable points.",
+      "patterns": [
+        "grading",
+        "interval-dp"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Reachable only in another order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Other Orders",
+      "derivationTrace": "Strategy: a wrong answer can still be reachable when the operators are grouped differently",
+      "inputExample": "{\"s\":\"1+2*3\",\"answers\":[7,9,1]}",
+      "description": "One answer is the correct value, one is reachable with a different grouping, and one is not reachable.",
+      "testCriteria": "The three answers must receive the full, partial and zero grades in that order.",
+      "patterns": [
+        "interval-dp",
+        "grading"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Repeated answers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Answers",
+      "derivationTrace": "Strategy: each student answer is graded separately, even when values repeat",
+      "inputExample": "{\"s\":\"1+1+1\",\"answers\":[3,3,3]}",
+      "description": "The same value appears several times in the answers list, and each entry must be graded on its own.",
+      "testCriteria": "Each duplicate must be graded independently and summed.",
+      "patterns": [
+        "interval-dp",
+        "grading"
+      ]
+    }
+  ]
+}

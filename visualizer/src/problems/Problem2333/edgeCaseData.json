@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2333",
+  "number": "2333",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search the cut level, then spend leftover on the cut",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero Difference",
+    "Leftover Budget",
+    "Large Budget"
+  ],
+  "cases": [
+    {
+      "id": "req-no-budget",
+      "title": "No operations at all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Difference",
+      "derivationTrace": "Requirement: with k1 and k2 both zero, the answer is the plain sum of squared differences",
+      "inputExample": "{\"nums1\":[1,2,3],\"nums2\":[3,2,1],\"k1\":0,\"k2\":0}",
+      "description": "The arrays are unchanged, so the result is the original cost with no adjustments.",
+      "testCriteria": "The output should equal the squared differences of the unchanged arrays.",
+      "patterns": [
+        "budget-zero"
+      ]
+    },
+    {
+      "id": "req-odd-leftover",
+      "title": "Leftover budget on a single pair",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leftover Budget",
+      "derivationTrace": "Requirement: a single difference that is not fully removed can absorb an odd leftover step",
+      "inputExample": "{\"nums1\":[4],\"nums2\":[0],\"k1\":1,\"k2\":1}",
+      "description": "One difference of 4 with two operations leaves a difference of 2, so the squared cost is 4.",
+      "testCriteria": "The result should reflect the difference after both operations, not a rounded or double-counted value.",
+      "patterns": [
+        "binary-search-answer",
+        "leftover-spend"
+      ]
+    },
+    {
+      "id": "strat-large-budget",
+      "title": "Budget bigger than total deviation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large Budget",
+      "derivationTrace": "Strategy: the binary search level falls to zero when the budget can clear every difference",
+      "inputExample": "{\"nums1\":[5,1],\"nums2\":[1,4],\"k1\":10,\"k2\":10}",
+      "description": "The total deviation is smaller than the combined budget, so every difference can be removed.",
+      "testCriteria": "The sum of squares should be zero, showing the search level bottoms out at zero.",
+      "patterns": [
+        "binary-search-answer",
+        "budget-exceeds-total"
+      ]
+    },
+    {
+      "id": "req-equal-arrays",
+      "title": "Arrays already equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Difference",
+      "derivationTrace": "Requirement: when every difference is zero, spare budget must not create negative differences",
+      "inputExample": "{\"nums1\":[7,7],\"nums2\":[7,7],\"k1\":3,\"k2\":0}",
+      "description": "All pairs match already, so extra operations cannot lower the cost below zero.",
+      "testCriteria": "The answer should stay at zero, not go negative.",
+      "patterns": [
+        "budget-zero",
+        "nonnegative-cost"
+      ]
+    }
+  ]
+}

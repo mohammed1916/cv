@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2357",
+  "number": "2357",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count distinct positive values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zeros",
+    "Duplicates",
+    "Single value"
+  ],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "Nothing to subtract",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: entries can already be zero",
+      "inputExample": "{\"nums\":[0,0,0]}",
+      "description": "Original case: no positive entry exists.",
+      "testCriteria": "The solver must report no operations.",
+      "patterns": [
+        "distinct-positive"
+      ]
+    },
+    {
+      "id": "str-duplicates",
+      "title": "Repeated values are removed in one operation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: each distinct positive value needs exactly one subtraction round",
+      "inputExample": "{\"nums\":[5,5,3,3,8]}",
+      "description": "Original case: values repeat in unsorted order.",
+      "testCriteria": "The count must equal the number of distinct positive values, not the number of entries.",
+      "patterns": [
+        "distinct-positive",
+        "set-count"
+      ]
+    },
+    {
+      "id": "req-single-value",
+      "title": "A single positive value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the array can contain one positive entry",
+      "inputExample": "{\"nums\":[7]}",
+      "description": "Original case: one subtraction clears the array.",
+      "testCriteria": "The solver must return one.",
+      "patterns": [
+        "distinct-positive"
+      ]
+    },
+    {
+      "id": "req-mixed-zero",
+      "title": "Zeros are ignored in the count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: zero entries never need removal",
+      "inputExample": "{\"nums\":[0,2,0,4]}",
+      "description": "Original case: zeros sit between positive values.",
+      "testCriteria": "The count must ignore zeros and count only distinct positive values.",
+      "patterns": [
+        "distinct-positive"
+      ]
+    }
+  ]
+}

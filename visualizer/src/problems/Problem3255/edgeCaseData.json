@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3255",
+  "number": "3255",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Current run length scanned once",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element windows",
+    "Whole array window",
+    "Long run",
+    "Run reset",
+    "Equal neighbours"
+  ],
+  "cases": [
+    {
+      "id": "req-k1",
+      "title": "Windows of one element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element windows",
+      "derivationTrace": "Requirement: k equals 1, so each window power is the value itself",
+      "inputExample": "{\"nums\":[3,9,4],\"k\":1}",
+      "description": "With k of 1 the run length never has to be compared.",
+      "testCriteria": "Each window should report its own value.",
+      "patterns": [
+        "run-length-scan",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "req-all",
+      "title": "One window covers the whole array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole array window",
+      "derivationTrace": "Requirement: k equals the length, so one window is read from the final run length",
+      "inputExample": "{\"nums\":[1,2,3,4],\"k\":4}",
+      "description": "The one window reads the run length at the last index.",
+      "testCriteria": "The trace should read the run length once at the end.",
+      "patterns": [
+        "run-length-scan",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "str-long",
+      "title": "A run longer than the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Long run",
+      "derivationTrace": "Strategy: scan once and keep the length of the current rising run",
+      "inputExample": "{\"nums\":[1,2,3,4,5,9],\"k\":3}",
+      "description": "The run length can exceed k, so each window must still see a full run and not the total run.",
+      "testCriteria": "Windows inside the long run should pass, and the window that includes 9 should fail.",
+      "patterns": [
+        "consecutive-run",
+        "run-length-scan"
+      ]
+    },
+    {
+      "id": "str-reset",
+      "title": "A break resets the run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Run reset",
+      "derivationTrace": "Strategy: scan once and keep the length of the current rising run",
+      "inputExample": "{\"nums\":[4,5,1,2,3],\"k\":2}",
+      "description": "After the break at 1 the run length starts again from one.",
+      "testCriteria": "The trace should show the run length dropping back to 1 at the break.",
+      "patterns": [
+        "consecutive-run",
+        "run-length-scan"
+      ]
+    },
+    {
+      "id": "str-equal",
+      "title": "Equal neighbours reset the run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal neighbours",
+      "derivationTrace": "Strategy: scan once and keep the length of the current rising run",
+      "inputExample": "{\"nums\":[2,2,3,4],\"k\":3}",
+      "description": "A repeated value resets the run, so the first windows fail.",
+      "testCriteria": "The trace should show the run length reset to 1 at the repeated value.",
+      "patterns": [
+        "consecutive-run",
+        "run-length-scan"
+      ]
+    }
+  ]
+}

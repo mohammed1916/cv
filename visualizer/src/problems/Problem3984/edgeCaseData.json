@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3984",
+  "number": "3984",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Kadane scan for each candidate divisor",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single value",
+    "Divisor range",
+    "Negative weights",
+    "Ties"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: the array can have one value",
+      "inputExample": "[1]",
+      "description": "The only value is not divisible by two, so its weight is negative.",
+      "testCriteria": "Solver must handle a negative best.",
+      "patterns": [
+        "kadane-scan",
+        "divisor-scan"
+      ]
+    },
+    {
+      "id": "req-all-div",
+      "title": "Every value divisible",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisor range",
+      "derivationTrace": "Requirement: divisors range up to one past the largest value",
+      "inputExample": "[2,4,6]",
+      "description": "With divisor two every value earns its value, so the whole array wins.",
+      "testCriteria": "Solver must find the full sum.",
+      "patterns": [
+        "kadane-scan",
+        "divisor-scan"
+      ]
+    },
+    {
+      "id": "main-mix",
+      "title": "Mixed divisibility",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative weights",
+      "derivationTrace": "Strategy: non-divisible values subtract, so the best slice may skip some values",
+      "inputExample": "[3,5,9,2]",
+      "description": "The best slice depends on which values are divisible by each candidate.",
+      "testCriteria": "Check the answer against the reference scan.",
+      "patterns": [
+        "kadane-scan",
+        "divisor-scan"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal scores for two divisors",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: two divisors can give the same best score",
+      "inputExample": "[4,4]",
+      "description": "Divisors two and four give the same score, so the first one found is kept.",
+      "testCriteria": "Solver must report the score consistently.",
+      "patterns": [
+        "kadane-scan",
+        "tie-break"
+      ]
+    }
+  ]
+}

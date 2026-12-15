@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem316",
+  "number": "316",
+  "approaches": [
+    { "id": "monotonic-stack-last-positions", "name": "Monotonic stack with last positions", "isMain": true }
+  ],
+  "tags": ["Single Letter", "Already Sorted", "Repeated Run", "Last Occurrence"],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "One letter is its own answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Letter",
+      "derivationTrace": "Requirement: the string can have length 1",
+      "inputExample": "{\"s\": \"a\"}",
+      "description": "The only letter is kept.",
+      "testCriteria": "The answer is the single letter.",
+      "patterns": ["monotonic-stack"]
+    },
+    {
+      "id": "req-already-sorted",
+      "title": "Sorted distinct letters are kept whole",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Sorted",
+      "derivationTrace": "Requirement: no letter repeats, so nothing can be removed",
+      "inputExample": "{\"s\": \"abcd\"}",
+      "description": "Each letter is unique and already in order, so the stack never pops.",
+      "testCriteria": "The answer equals the input string.",
+      "patterns": ["monotonic-stack"]
+    },
+    {
+      "id": "strat-pop-blocked",
+      "title": "A letter is kept when it has no later copy",
+      "origin": "strategy",
+      "approach": "monotonic-stack-last-positions",
+      "tag": "Last Occurrence",
+      "derivationTrace": "Strategy: a larger stack top is popped only when its last position is still ahead; otherwise it must stay",
+      "inputExample": "{\"s\": \"bcab\"}",
+      "description": "The c sits above a smaller a, but c has no later copy, so it cannot be removed to make room.",
+      "testCriteria": "The trace keeps c on the stack when the smaller letter arrives, and the answer uses each letter once.",
+      "patterns": ["monotonic-stack", "last-occurrence-index"]
+    },
+    {
+      "id": "strat-pop-allowed",
+      "title": "A larger letter is removed when it repeats later",
+      "origin": "strategy",
+      "approach": "monotonic-stack-last-positions",
+      "tag": "Last Occurrence",
+      "derivationTrace": "Strategy: the top is popped only when it is larger and its last position is later, so it can be restored",
+      "inputExample": "{\"s\": \"ecbaec\"}",
+      "description": "The early e is larger than the letters that follow it and appears again later, so the stack can drop it and bring it back at its later position.",
+      "testCriteria": "The answer has one copy of each letter, and the early e is absent from the result.",
+      "patterns": ["monotonic-stack", "lexicographic-greedy"]
+    },
+    {
+      "id": "strat-repeated-run",
+      "title": "A run of one letter keeps a single copy",
+      "origin": "strategy",
+      "approach": "monotonic-stack-last-positions",
+      "tag": "Repeated Run",
+      "derivationTrace": "Strategy: the skip branch must treat every repeat after the first as a duplicate",
+      "inputExample": "{\"s\": \"aaaa\"}",
+      "description": "All copies share one letter, so the stack should hold one copy and skip the rest.",
+      "testCriteria": "The answer is a single a.",
+      "patterns": ["monotonic-stack", "already-kept-skip"]
+    }
+  ]
+}

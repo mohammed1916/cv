@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1277",
+  "number": "1277",
+  "approaches": [
+    { "id": "main", "name": "Largest square ending at each cell", "isMain": true }
+  ],
+  "tags": ["Zeros", "Single row", "Full ones", "Neighbour minimum"],
+  "cases": [
+    {
+      "id": "req-all-zero",
+      "title": "No ones means no squares",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zeros",
+      "derivationTrace": "Requirement: a square counts only when every cell in it is one",
+      "inputExample": "{\"matrix\":[[0,0],[0,0]]}",
+      "description": "No cell can be the corner of any square, so nothing is counted.",
+      "testCriteria": "The count is 0.",
+      "patterns": ["square-dp", "all-ones-square"]
+    },
+    {
+      "id": "req-single-row",
+      "title": "A single row only has unit squares",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single row",
+      "derivationTrace": "Requirement: a square of side two needs two rows, so a one-row grid only supports side one",
+      "inputExample": "{\"matrix\":[[1,1,1]]}",
+      "description": "Each one is its own unit square, and nothing larger fits.",
+      "testCriteria": "The count is 3.",
+      "patterns": ["square-dp", "boundary-row"]
+    },
+    {
+      "id": "req-full-block",
+      "title": "A full block contributes every size",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full ones",
+      "derivationTrace": "Requirement: a square may be any size, so a filled block counts each size at its bottom-right corner",
+      "inputExample": "{\"matrix\":[[1,1],[1,1]]}",
+      "description": "The block holds four unit squares and one two-by-two square.",
+      "testCriteria": "The count is 5.",
+      "patterns": ["square-dp", "all-ones-square"]
+    },
+    {
+      "id": "strat-neighbour-minimum",
+      "title": "The largest square needs the smallest neighbour",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Neighbour minimum",
+      "derivationTrace": "Strategy: a cell's best square side is one more than the minimum of its top, left and top-left neighbours",
+      "inputExample": "{\"matrix\":[[0,1,1],[1,1,1],[1,1,1]]}",
+      "description": "The zero in the corner blocks the square that would start there, so the minimum over three neighbours must be used.",
+      "testCriteria": "The count is 11.",
+      "patterns": ["square-dp", "neighbour-minimum"]
+    }
+  ]
+}

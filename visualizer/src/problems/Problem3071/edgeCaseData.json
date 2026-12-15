@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3071",
+  "number": "3071",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count cell classes and pick two values",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Smallest grid",
+    "Tied counts",
+    "Center"
+  ],
+  "cases": [
+    {
+      "id": "req-smallest",
+      "title": "The 3 by 3 grid is the smallest case",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest grid",
+      "derivationTrace": "Requirement: the grid is odd-sized from 3 upward, so the Y shape is defined on a 3 by 3 board",
+      "inputExample": "[[1,0,1],[2,1,2],[2,1,2]]",
+      "description": "The Y arms and stem must both be classified on the smallest odd board.",
+      "testCriteria": "Each cell must be assigned to the Y set or the rest, and the two chosen values must differ.",
+      "patterns": [
+        "region-count",
+        "distinct-value-pair"
+      ]
+    },
+    {
+      "id": "req-all-same",
+      "title": "A uniform grid still needs two different values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest grid",
+      "derivationTrace": "Requirement: the two target values must differ, so a uniform grid needs one change somewhere",
+      "inputExample": "[[2,2,2],[2,2,2],[2,2,2]]",
+      "description": "Forces the solver to choose a second value rather than keep the grid unchanged.",
+      "testCriteria": "The solver must recognise that the chosen values differ and report the required changes.",
+      "patterns": [
+        "distinct-value-pair",
+        "region-count"
+      ]
+    },
+    {
+      "id": "strat-ties",
+      "title": "Tied counts make several value pairs equally good",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Tied counts",
+      "derivationTrace": "Strategy: enumerate all ordered pairs of target values and take the cheapest; ties must not change the minimum",
+      "inputExample": "[[1,1,0,0,1],[0,1,1,1,0],[1,0,2,0,1],[1,2,1,2,2],[0,1,0,1,1]]",
+      "description": "Several pairs can share the minimum cost; the answer depends only on the count, not which pair is picked.",
+      "testCriteria": "The minimum must be taken over all valid ordered pairs of distinct values.",
+      "patterns": [
+        "enumerate-pairs",
+        "region-count"
+      ]
+    },
+    {
+      "id": "strat-center",
+      "title": "The center cell belongs to the Y set",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Center",
+      "derivationTrace": "Strategy: the center is part of both the stem and the join, so it must be counted once in the Y region",
+      "inputExample": "[[0,1,2],[2,1,0],[1,1,1]]",
+      "description": "The center appears in the stem and the arms meeting point; double counting it changes the minimum.",
+      "testCriteria": "The Y region must include the center cell exactly once.",
+      "patterns": [
+        "region-count",
+        "center-cell"
+      ]
+    }
+  ]
+}

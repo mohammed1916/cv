@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3229",
+  "number": "3229",
+  "approaches": [
+    { "id": "main", "name": "Rises and falls of the required change", "isMain": true }
+  ],
+  "tags": ["Opposite Signs", "Equal Neighbours", "Zero Change", "Single Element"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One index needs no pairing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: lengths can be as short as one, so the difference list may hold a single value",
+      "inputExample": "{\"nums\":[5],\"target\":[1]}",
+      "description": "With one entry, the answer is just the size of that one change, split into increments or decrements.",
+      "testCriteria": "The solver must count a lone decrease as a decrement cost and not treat it as zero.",
+      "patterns": ["rises-and-falls", "greedy-choice"]
+    },
+    {
+      "id": "strat-opposite",
+      "title": "Opposite signs never share an operation",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Opposite Signs",
+      "derivationTrace": "Strategy: an increment and a decrement at adjacent indices cannot be merged, so the two running tallies stay separate",
+      "inputExample": "{\"nums\":[2,8,5],\"target\":[7,3,9]}",
+      "description": "The required changes alternate in sign, so every step starts a new run in the opposite direction.",
+      "testCriteria": "The solver must add the increment and decrement costs separately instead of cancelling them.",
+      "patterns": ["rises-and-falls", "sign-runs"]
+    },
+    {
+      "id": "strat-equal-run",
+      "title": "A flat run of equal needs is paid once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal Neighbours",
+      "derivationTrace": "Strategy: when neighbouring differences are equal, the previous rise already covers the next index",
+      "inputExample": "{\"nums\":[1,1,1,1],\"target\":[3,3,3,3]}",
+      "description": "Every index needs the same increase, so only the first index adds to the running count.",
+      "testCriteria": "The solver's total must not grow for indices after the first in an equal run.",
+      "patterns": ["difference-array", "rises-and-falls"]
+    },
+    {
+      "id": "strat-zero-reset",
+      "title": "A zero change breaks a run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Change",
+      "derivationTrace": "Strategy: a zero difference resets the previous up and down values, so the next run is charged from scratch",
+      "inputExample": "{\"nums\":[4,2,6],\"target\":[4,5,6]}",
+      "description": "The middle index needs a rise, the outer indices need nothing, which shows a zero gap between two positive needs.",
+      "testCriteria": "The solver must not carry the previous need across an index that needs no change.",
+      "patterns": ["difference-array", "reset-on-zero"]
+    },
+    {
+      "id": "req-bounds",
+      "title": "Extreme values at both ends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "derivationTrace": "Requirement: values range from 1 to 20, so the largest possible change is 19 in either direction",
+      "inputExample": "{\"nums\":[1,20],\"target\":[20,1]}",
+      "description": "Two opposite extreme changes check that the answer is not capped by the value range.",
+      "testCriteria": "The solver must report the full size of both large opposite changes.",
+      "patterns": ["rises-and-falls", "bound-check"]
+    }
+  ]
+}

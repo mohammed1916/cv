@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2365",
+  "number": "2365",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track each task last day and jump the calendar",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single task",
+    "Exact gap",
+    "Minimum space",
+    "Calendar jump"
+  ],
+  "cases": [
+    {
+      "id": "req-single-task",
+      "title": "One task needs no wait",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single task",
+      "derivationTrace": "Requirement: a single task has no earlier occurrence",
+      "inputExample": "{\"tasks\":[1],\"space\":3}",
+      "description": "Original case: nothing repeats, so the calendar only advances by one day.",
+      "testCriteria": "The solver must return the number of days with no waiting.",
+      "patterns": [
+        "calendar-jump"
+      ]
+    },
+    {
+      "id": "str-exact-gap",
+      "title": "A repeat lands exactly on the allowed gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact gap",
+      "derivationTrace": "Strategy: the next day is last day plus space plus one, so a repeat at that point needs no extra wait",
+      "inputExample": "{\"tasks\":[1,2,1],\"space\":2}",
+      "description": "Original case: the repeat of task 1 is two days after its earlier run, one day short of what space 2 requires, so the calendar must advance.",
+      "testCriteria": "The solver must not jump past the earliest valid day.",
+      "patterns": [
+        "calendar-jump",
+        "gap-boundary"
+      ]
+    },
+    {
+      "id": "str-space-one",
+      "title": "Space one allows back-to-back repeats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Minimum space",
+      "derivationTrace": "Strategy: a space of one lets the same task run on consecutive days",
+      "inputExample": "{\"tasks\":[4,4,4],\"space\":1}",
+      "description": "Original case: the same task repeats three times with the smallest space.",
+      "testCriteria": "The solver must place each repeat on the next day.",
+      "patterns": [
+        "calendar-jump",
+        "gap-boundary"
+      ]
+    },
+    {
+      "id": "str-calendar-jump",
+      "title": "A long wait forces a jump over idle days",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Calendar jump",
+      "derivationTrace": "Strategy: when a repeat is too early, the calendar moves forward to the first valid day",
+      "inputExample": "{\"tasks\":[1,1,2,1],\"space\":3}",
+      "description": "Original case: the second and third repeats must both wait.",
+      "testCriteria": "The solver must advance the calendar rather than count every idle day one by one.",
+      "patterns": [
+        "calendar-jump"
+      ]
+    }
+  ]
+}

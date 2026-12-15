@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem914",
+  "number": "914",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Frequencies share a group size through their gcd",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Coprime",
+    "Identical cards",
+    "Singleton"
+  ],
+  "cases": [
+    {
+      "id": "str-coprime",
+      "title": "Coprime frequencies",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Coprime",
+      "derivationTrace": "Strategy: frequencies with gcd one share no divisor of at least two",
+      "inputExample": "{\"deck\":[1,1,1,2,2,2,2,2]}",
+      "description": "Counts three and five have no common divisor above one.",
+      "testCriteria": "The visual must report that no group size of at least two works.",
+      "patterns": [
+        "gcd-frequency"
+      ]
+    },
+    {
+      "id": "req-identical-cards",
+      "title": "All cards identical",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical cards",
+      "derivationTrace": "Requirement: one value with count six can be grouped in several ways",
+      "inputExample": "{\"deck\":[5,5,5,5,5,5]}",
+      "description": "Any divisor of six that is at least two works.",
+      "testCriteria": "The visual must show a valid grouping exists.",
+      "patterns": [
+        "gcd-frequency"
+      ]
+    },
+    {
+      "id": "str-shared-divisor",
+      "title": "Shared divisor across counts",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Coprime",
+      "derivationTrace": "Strategy: counts four and two share a divisor of two",
+      "inputExample": "{\"deck\":[3,3,3,3,4,4]}",
+      "description": "Each frequency is divisible by two, so pairs form valid groups.",
+      "testCriteria": "The visual must report a valid group size and confirm each count divides it.",
+      "patterns": [
+        "gcd-frequency"
+      ]
+    },
+    {
+      "id": "req-singleton-deck",
+      "title": "Singleton deck",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Singleton",
+      "derivationTrace": "Requirement: one card cannot form a group of at least two",
+      "inputExample": "{\"deck\":[9]}",
+      "description": "The only frequency is one, which has no valid divisor at least two.",
+      "testCriteria": "The visual must report that no valid grouping exists.",
+      "patterns": [
+        "gcd-frequency"
+      ]
+    }
+  ]
+}

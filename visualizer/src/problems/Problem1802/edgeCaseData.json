@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1802",
+  "number": "1802",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search peak with arithmetic sums",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Budget of ones",
+    "Boundary index",
+    "Large peak"
+  ],
+  "cases": [
+    {
+      "id": "req-ones",
+      "title": "Budget only covers all ones",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Budget of ones",
+      "derivationTrace": "Requirement: the smallest legal array is all ones",
+      "inputExample": "{\"n\":4,\"index\":1,\"maxSum\":4}",
+      "description": "The budget equals n, so the peak can only be one.",
+      "testCriteria": "The searched peak is one.",
+      "patterns": [
+        "binary-search-answer",
+        "arithmetic-series"
+      ]
+    },
+    {
+      "id": "req-edge",
+      "title": "Peak at the boundary index",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary index",
+      "derivationTrace": "Requirement: index zero has only one descending side",
+      "inputExample": "{\"n\":5,\"index\":0,\"maxSum\":12}",
+      "description": "Only the right side descends, so the sum formula changes.",
+      "testCriteria": "The check uses one side only.",
+      "patterns": [
+        "binary-search-answer",
+        "arithmetic-series"
+      ]
+    },
+    {
+      "id": "strat-spend",
+      "title": "One position takes most of the budget",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Large peak",
+      "derivationTrace": "Strategy: the largest feasible peak is found by binary search over the value",
+      "inputExample": "{\"n\":6,\"index\":2,\"maxSum\":30}",
+      "description": "A big peak at the middle index uses most of the budget, and the cheapest neighbours are ones.",
+      "testCriteria": "The search returns the greatest feasible peak under the budget.",
+      "patterns": [
+        "binary-search-answer",
+        "arithmetic-series"
+      ]
+    }
+  ]
+}

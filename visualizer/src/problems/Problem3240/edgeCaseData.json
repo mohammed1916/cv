@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3240",
+  "number": "3240",
+  "approaches": [
+    { "id": "main", "name": "Orbit groups with a mod-four counter", "isMain": true }
+  ],
+  "tags": ["Centre Cell", "Orbit Size", "Mod Four", "Uniform Grid"],
+  "cases": [
+    {
+      "id": "strat-centre-orbit",
+      "title": "A centre cell forms an orbit of size one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Centre Cell",
+      "derivationTrace": "Strategy: with odd sides, the centre is its own mirror under all four symmetries, so its orbit has one cell",
+      "inputExample": "{\"grid\":[[0,1,0],[1,1,0],[0,0,1]]}",
+      "description": "The centre cell is fixed by every mirror, so its orbit contributes a single cell with a cost of either zero or one.",
+      "testCriteria": "The solver must treat the centre as a one-cell group and not double count it.",
+      "patterns": ["orbit-grouping", "centre-fixed-point"]
+    },
+    {
+      "id": "strat-mod-four",
+      "title": "The total of ones must reach a multiple of four",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mod Four",
+      "derivationTrace": "Strategy: the counted ones must end divisible by four, so orbit sizes are tracked modulo four",
+      "inputExample": "{\"grid\":[[1,0],[0,1]]}",
+      "description": "The grid has two ones, which is not a multiple of four, so the solver must change the count.",
+      "testCriteria": "The solver's final grid must have a count of ones divisible by four, and the flips must be minimal for that goal.",
+      "patterns": ["orbit-grouping", "modular-dp"]
+    },
+    {
+      "id": "strat-uniform-ones",
+      "title": "A grid already full of ones",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uniform Grid",
+      "derivationTrace": "Strategy: when the grid is all ones, the palindrome condition holds and the mod four check depends on the cell count",
+      "inputExample": "{\"grid\":[[1,1],[1,1]]}",
+      "description": "Every cell is one, so the solver must decide whether the existing count already meets the mod four rule.",
+      "testCriteria": "The answer must reflect the count of four ones, which already satisfies the rule.",
+      "patterns": ["orbit-grouping", "uniform-input"]
+    },
+    {
+      "id": "req-size-limit",
+      "title": "The largest allowed grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Orbit Size",
+      "derivationTrace": "Requirement: sides go up to 6, so the orbit loop must handle full four-cell groups and smaller edge groups",
+      "inputExample": "{\"grid\":[[0,1,0,0,1,0],[1,0,0,0,0,1],[0,0,1,1,0,0],[0,0,1,1,0,0],[1,0,0,0,0,1],[0,1,0,0,1,0]]}",
+      "description": "A six-by-six grid has only full orbits of size four, so the group logic runs many times.",
+      "testCriteria": "The solver must finish within its limits and give a non-negative answer.",
+      "patterns": ["orbit-grouping", "bound-check"]
+    }
+  ]
+}

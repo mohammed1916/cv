@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1888",
+  "number": "1888",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Doubled string sliding window over both patterns",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Wraparound",
+    "Window",
+    "Odd Length"
+  ],
+  "cases": [
+    {
+      "id": "strat-double-window",
+      "title": "Window across the doubled string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Window",
+      "derivationTrace": "Strategy: slide a window of the original length across the doubled string",
+      "inputExample": "{\"s\":\"10101\"}",
+      "description": "The doubled string contains every rotation as a window. The visual should slide the window one step and update the two pattern counts.",
+      "testCriteria": "The solver must consider the rotated windows without rebuilding the string for each rotation.",
+      "patterns": [
+        "sliding-window",
+        "doubled-string"
+      ]
+    },
+    {
+      "id": "req-already-alternating",
+      "title": "Already alternating in a rotation",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wraparound",
+      "derivationTrace": "Requirement: a rotation that already alternates needs no flips",
+      "inputExample": "{\"s\":\"0101\"}",
+      "description": "The string is already alternating, so one window should have zero mismatches for one of the patterns.",
+      "testCriteria": "The answer must be zero.",
+      "patterns": [
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-odd-length",
+      "title": "Odd length changes the pattern pairing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Length",
+      "derivationTrace": "Strategy: for odd length, the wrap-around joins the two ends with the same pattern",
+      "inputExample": "{\"s\":\"111000\"}",
+      "description": "Odd and even lengths behave differently around the wrap-around. The visual should show which pattern a window matches after the slide.",
+      "testCriteria": "The solver's result must reflect the wraparound and not treat the string as linear.",
+      "patterns": [
+        "sliding-window",
+        "wraparound"
+      ]
+    },
+    {
+      "id": "req-single-char",
+      "title": "A single character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd Length",
+      "derivationTrace": "Requirement: a length-one string is always alternating",
+      "inputExample": "{\"s\":\"1\"}",
+      "description": "Any single character is alternating, so the smallest input checks the window bounds.",
+      "testCriteria": "The result must be zero flips.",
+      "patterns": [
+        "boundary-size"
+      ]
+    }
+  ]
+}

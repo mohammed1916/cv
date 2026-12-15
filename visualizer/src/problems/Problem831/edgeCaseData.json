@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem831",
+  "number": "831",
+  "approaches": [
+    { "id": "main", "name": "Branch on the format", "isMain": true }
+  ],
+  "tags": ["Email", "Phone", "Digits", "Case"],
+  "cases": [
+    {
+      "id": "req-short-name",
+      "title": "A two-letter name",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Email",
+      "derivationTrace": "Requirement: the local name has at least two letters, so first and last letter are always distinct",
+      "inputExample": "\"ab@cd.ef\"",
+      "description": "The shortest allowed name keeps both of its letters and has the five masking stars between them.",
+      "testCriteria": "The masked name keeps the first and last letter and inserts exactly five stars, with the domain unchanged.",
+      "patterns": ["email-mask", "boundary-minimum"]
+    },
+    {
+      "id": "req-local-phone",
+      "title": "Exactly ten digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Phone",
+      "derivationTrace": "Requirement: a phone number with ten digits has no country code",
+      "inputExample": "\"555-010-2736\"",
+      "description": "Dashes are separators only; the ten digits form a local number.",
+      "testCriteria": "The result is the local mask with no plus prefix. Separators must not be copied.",
+      "patterns": ["phone-mask", "digit-filter"]
+    },
+    {
+      "id": "strat-country",
+      "title": "One extra digit is a country code",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Digits",
+      "derivationTrace": "Strategy: digits beyond ten become the country-code stars",
+      "inputExample": "\"+1 800 555 0199\"",
+      "description": "Eleven digits leave one leading digit for the country code, which the mask replaces with one star.",
+      "testCriteria": "The result starts with a plus sign, one star, a dash, then the masked local number. The original plus sign is not copied.",
+      "patterns": ["phone-mask", "digit-filter"]
+    },
+    {
+      "id": "strat-mixed-case",
+      "title": "Mixed case in an email",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Case",
+      "derivationTrace": "Strategy: the whole address is lowercased before the name is split",
+      "inputExample": "\"LeEt@GmAil.Com\"",
+      "description": "Letters appear in both the name and the domain in mixed case.",
+      "testCriteria": "Every letter in the output is lowercase, and the domain is lowercased too.",
+      "patterns": ["email-mask", "case-normalise"]
+    },
+    {
+      "id": "req-max-digits",
+      "title": "Thirteen digits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digits",
+      "derivationTrace": "Requirement: a phone number can carry up to three extra digits before the local part",
+      "inputExample": "\"+123 456 789 0123\"",
+      "description": "The largest allowed digit count gives three stars in the country-code prefix.",
+      "testCriteria": "The prefix has exactly three stars, and the last four digits stay visible.",
+      "patterns": ["phone-mask", "digit-filter"]
+    }
+  ]
+}

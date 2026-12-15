@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2173",
+  "number": "2173",
+  "approaches": [
+    { "id": "main", "name": "Ordered walk with a running win streak", "isMain": true }
+  ],
+  "tags": ["No Wins", "Draw Breaks", "Single Match", "Interleaved Players"],
+  "cases": [
+    {
+      "id": "req-no-wins",
+      "title": "A player with no wins still appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No Wins",
+      "derivationTrace": "Requirement: every player in the match log should appear in the output, even with zero wins",
+      "inputExample": "{\"matches\":[{\"player_id\":1,\"match_day\":1,\"result\":\"Lose\"},{\"player_id\":2,\"match_day\":1,\"result\":\"Draw\"}]}",
+      "description": "Neither player wins a match, so the longest run should be zero for both rather than a missing row.",
+      "testCriteria": "The output must contain both players with a zero streak, and the trace must show the coalesced default.",
+      "patterns": ["sql-window-order", "coalesce-default"]
+    },
+    {
+      "id": "req-draw-breaks",
+      "title": "A draw ends a run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Draw Breaks",
+      "derivationTrace": "Requirement: only consecutive wins count, so a draw between two wins must reset the run",
+      "inputExample": "{\"matches\":[{\"player_id\":3,\"match_day\":1,\"result\":\"Win\"},{\"player_id\":3,\"match_day\":2,\"result\":\"Win\"},{\"player_id\":3,\"match_day\":3,\"result\":\"Draw\"},{\"player_id\":3,\"match_day\":4,\"result\":\"Win\"}]}",
+      "description": "Two wins, a draw, then one win: the longest run is two, not three.",
+      "testCriteria": "The trace must show the streak resetting on the draw and the reported longest value must be the maximum of the separate runs.",
+      "patterns": ["sql-window-order", "run-reset"]
+    },
+    {
+      "id": "strat-single-match",
+      "title": "A single win is a run of one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Match",
+      "derivationTrace": "Strategy: the walk starts a new run at each win, so a lone win must still count as length one",
+      "inputExample": "{\"matches\":[{\"player_id\":4,\"match_day\":5,\"result\":\"Win\"}]}",
+      "description": "The only match is a win, so the streak should be one rather than zero.",
+      "testCriteria": "The trace must show the streak incrementing from zero to one on that match.",
+      "patterns": ["sql-window-order", "run-counter"]
+    },
+    {
+      "id": "strat-interleaved",
+      "title": "Players interleave and must be kept apart",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interleaved Players",
+      "derivationTrace": "Strategy: the streak must be tracked per player, so rows from other players must not extend a run",
+      "inputExample": "{\"matches\":[{\"player_id\":5,\"match_day\":1,\"result\":\"Win\"},{\"player_id\":6,\"match_day\":1,\"result\":\"Lose\"},{\"player_id\":5,\"match_day\":2,\"result\":\"Win\"},{\"player_id\":6,\"match_day\":2,\"result\":\"Win\"}]}",
+      "description": "Player 5 wins twice in a row while player 6 loses once and then wins once, so their runs must not mix.",
+      "testCriteria": "The trace must keep a separate streak per player id, and each player's longest value must reflect only its own rows.",
+      "patterns": ["sql-window-order", "partition-by-key"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1507",
+  "number": "1507",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Split and map",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single-digit day",
+    "Leap day",
+    "Year boundary",
+    "Month name"
+  ],
+  "cases": [
+    {
+      "id": "req-pad",
+      "title": "Single-digit day is padded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single-digit day",
+      "derivationTrace": "Requirement: output uses two-digit days and months",
+      "inputExample": "{\"date\":\"1st Jan 1900\"}",
+      "description": "The day has one digit and must gain a leading zero.",
+      "testCriteria": "Returns 1900-01-01.",
+      "patterns": [
+        "split-and-map",
+        "zero-padding"
+      ]
+    },
+    {
+      "id": "str-leap",
+      "title": "Leap day",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leap day",
+      "derivationTrace": "The month name maps to 02 and the day keeps both digits",
+      "inputExample": "{\"date\":\"29th Feb 2016\"}",
+      "description": "A valid calendar date with the ordinal suffix removed.",
+      "testCriteria": "Returns 2016-02-29.",
+      "patterns": [
+        "split-and-map",
+        "month-lookup"
+      ]
+    },
+    {
+      "id": "str-year",
+      "title": "Upper year bound",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Year boundary",
+      "derivationTrace": "The parser accepts years up to 2100, so the last year must map correctly",
+      "inputExample": "{\"date\":\"21st Dec 2100\"}",
+      "description": "The largest accepted year, with a two-digit day.",
+      "testCriteria": "Returns 2100-12-21.",
+      "patterns": [
+        "split-and-map",
+        "range-check"
+      ]
+    },
+    {
+      "id": "str-august",
+      "title": "Month name at the end of the year",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Month name",
+      "derivationTrace": "The mapping table must include the late-year months, not only the first half",
+      "inputExample": "{\"date\":\"31st Aug 2020\"}",
+      "description": "A month after June, with a two-digit day.",
+      "testCriteria": "Returns 2020-08-31.",
+      "patterns": [
+        "split-and-map",
+        "month-lookup"
+      ]
+    }
+  ]
+}

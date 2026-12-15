@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem341",
+  "number": "341",
+  "approaches": [
+    { "id": "main", "name": "Explicit stack of list items", "isMain": true }
+  ],
+  "tags": ["Empty lists", "Single integer", "Deep nesting"],
+  "cases": [
+    {
+      "id": "req-empty-lists",
+      "title": "Empty lists are skipped until an integer appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty lists",
+      "derivationTrace": "Requirement: hasNext must return true only when an integer is still available",
+      "inputExample": "[[],[1]]",
+      "description": "The iterator must pass the empty list before it reaches the integer.",
+      "testCriteria": "The solver's first next call returns 1, and hasNext is false after it.",
+      "patterns": ["explicit-stack", "lazy-expansion"]
+    },
+    {
+      "id": "req-only-nested-empty",
+      "title": "A list holding only empty lists has no elements",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty lists",
+      "derivationTrace": "Requirement: an iterator over no integers must report hasNext as false from the start",
+      "inputExample": "[[[]]]",
+      "description": "The structure has depth but no integer, so the first hasNext call should already be false.",
+      "testCriteria": "The solver's first hasNext returns false.",
+      "patterns": ["explicit-stack", "empty-container"]
+    },
+    {
+      "id": "req-single",
+      "title": "One integer is returned once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single integer",
+      "derivationTrace": "Requirement: each integer is returned exactly once, so a single value must not repeat",
+      "inputExample": "[5]",
+      "description": "After the value is read, the stack must be empty.",
+      "testCriteria": "The solver returns 5 and then reports no more elements.",
+      "patterns": ["explicit-stack", "base-case"]
+    },
+    {
+      "id": "strat-deep-stack",
+      "title": "Items are read in order from a nested stack",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep nesting",
+      "derivationTrace": "Strategy: the stack holds the remaining items in reverse, so the next item to read is always on top",
+      "inputExample": "[1,[2,[3]],4]",
+      "description": "The iterator enters a nested list, reads its integer, and returns to the outer list in the right order.",
+      "testCriteria": "The solver returns 1, 2, 3, 4 in that order.",
+      "patterns": ["explicit-stack", "lazy-expansion"]
+    }
+  ]
+}

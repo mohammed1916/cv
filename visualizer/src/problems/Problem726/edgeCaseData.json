@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem726",
+  "number": "726",
+  "approaches": [
+    { "id": "main", "name": "Stack of counts", "isMain": true }
+  ],
+  "tags": ["Nested groups", "Multiplier digits", "Repeated atoms"],
+  "cases": [
+    {
+      "id": "req-single-atom",
+      "title": "A single element with no count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Multiplier digits",
+      "derivationTrace": "Requirement: an element without a number counts as one, and the count is not printed when it is one",
+      "inputExample": "\"Xe\"",
+      "description": "The formula is one element with no subscript.",
+      "testCriteria": "The output shows the element name without any count.",
+      "patterns": ["stack-of-counts", "boundary-values"]
+    },
+    {
+      "id": "req-nested-groups",
+      "title": "Nested groups with multipliers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Nested groups",
+      "derivationTrace": "Requirement: an inner group multiplies its counts before they join the outer group, so each level has its own multiplier",
+      "inputExample": "\"Mg3(Fe2(PO4)5)\"",
+      "description": "A group sits inside another group, and each has its own multiplier after the closing bracket.",
+      "testCriteria": "Each element's total count combines every enclosing multiplier, and the output is sorted by element name.",
+      "patterns": ["stack-of-counts", "nested-multiplier"]
+    },
+    {
+      "id": "str-merge-repeated-atoms",
+      "title": "One element appears in several places",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated atoms",
+      "derivationTrace": "Strategy: each element adds into one count per level, so repeated appearances must merge into a single total",
+      "inputExample": "\"ZnZn2Zn\"",
+      "description": "The same element name appears three times at the same level.",
+      "testCriteria": "The output lists Zn once, with the summed count.",
+      "patterns": ["stack-of-counts", "count-merge"]
+    },
+    {
+      "id": "req-group-without-count",
+      "title": "A group with no multiplier",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Multiplier digits",
+      "derivationTrace": "Requirement: a closing bracket with no digit after it multiplies by one, so its atoms pass up unchanged",
+      "inputExample": "\"Bz(Ca)\"",
+      "description": "The group has no number after it, so the atoms inside keep their count of one.",
+      "testCriteria": "Ca and Bz each appear with a count of one, and no multiplier digit is shown.",
+      "patterns": ["stack-of-counts", "nested-multiplier"]
+    }
+  ]
+}

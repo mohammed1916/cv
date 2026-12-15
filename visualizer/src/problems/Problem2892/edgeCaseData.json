@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2892",
+  "number": "2892",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy grouping by running product",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Oversized value",
+    "Chain break"
+  ],
+  "cases": [
+    {
+      "id": "req-single-large",
+      "title": "A value above k never joins a group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Oversized value",
+      "derivationTrace": "Requirement: a single value can exceed k, so it must stay as its own final length",
+      "inputExample": "{\"nums\":[9],\"k\":4}",
+      "description": "The only value is already larger than the limit, so no group can be opened with it as a product.",
+      "testCriteria": "The trace leaves the one element unchanged and the final length is one.",
+      "patterns": [
+        "greedy-choice",
+        "single-element"
+      ]
+    },
+    {
+      "id": "strat-equal-limit",
+      "title": "Product equal to k is still allowed",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Strategy: extend the open group only while running product times the next value is at most k",
+      "inputExample": "{\"nums\":[2,3,4],\"k\":6}",
+      "description": "The first two values multiply exactly to k, so they may merge, but the next value would overflow the limit.",
+      "testCriteria": "The trace shows the merge at the exact limit and then a closed group when the next value is tested.",
+      "patterns": [
+        "greedy-choice",
+        "running-product"
+      ]
+    },
+    {
+      "id": "strat-chain-break",
+      "title": "A break closes the group and starts a new one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Chain break",
+      "derivationTrace": "Strategy: when the next value overflows, close the group and open a new one with that value",
+      "inputExample": "{\"nums\":[1,1,8,2],\"k\":8}",
+      "description": "Ones can be absorbed cheaply, but the eight starts a new group. The trace should make the reset visible.",
+      "testCriteria": "The trace shows the running product reset when the group closes and a fresh product start at the overflowing value.",
+      "patterns": [
+        "greedy-choice",
+        "group-reset"
+      ]
+    }
+  ]
+}

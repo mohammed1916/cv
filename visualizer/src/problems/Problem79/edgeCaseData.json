@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem79",
+  "number": "79",
+  "approaches": [
+    { "id": "main", "name": "Depth-first search with cell marking", "isMain": true }
+  ],
+  "tags": ["Single cell", "No reuse", "Backtrack", "Length"],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "One-cell board",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single cell",
+      "derivationTrace": "Requirement: the board can be one cell and the word can be one letter",
+      "inputExample": "{\"board\":[[\"a\"]],\"word\":\"a\"}",
+      "description": "The search starts and finishes in the same cell, so the whole-word check happens immediately.",
+      "testCriteria": "Reports a match when the letter agrees.",
+      "patterns": ["grid-dfs", "single-cell"]
+    },
+    {
+      "id": "req-no-reuse",
+      "title": "Repeated letter needs two cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No reuse",
+      "derivationTrace": "Requirement: a cell cannot be used twice in one path",
+      "inputExample": "{\"board\":[[\"a\",\"b\"],[\"c\",\"d\"]],\"word\":\"aa\"}",
+      "description": "The word repeats a letter that appears only once on the board, so the search must not step back onto the same cell.",
+      "testCriteria": "Does not accept a path that revisits the starting cell.",
+      "patterns": ["grid-dfs", "visited-marking"]
+    },
+    {
+      "id": "strat-dead-end-unmark",
+      "title": "Dead end is unmarked",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backtrack",
+      "derivationTrace": "Strategy: a failed branch unmarks its cell so another path can use it",
+      "inputExample": "{\"board\":[[\"c\",\"a\"],[\"a\",\"b\"]],\"word\":\"cab\"}",
+      "description": "One branch uses a cell and fails, so the cell must be released before the other branch tries it.",
+      "testCriteria": "A failed branch leaves no marks behind for the next start cell.",
+      "patterns": ["grid-dfs", "backtrack-unmark"]
+    },
+    {
+      "id": "req-word-longer-than-board",
+      "title": "Word longer than available cells",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the word can be longer than the number of cells on the board",
+      "inputExample": "{\"board\":[[\"x\",\"y\"],[\"z\",\"w\"]],\"word\":\"xyzwx\"}",
+      "description": "The word needs five distinct cell visits, but only four exist, so no path can succeed.",
+      "testCriteria": "Reports no match without running out of cells.",
+      "patterns": ["grid-dfs", "length-prune"]
+    }
+  ]
+}

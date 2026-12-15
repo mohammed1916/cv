@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem314",
+  "number": "314",
+  "approaches": [
+    { "id": "bfs-column-keys", "name": "BFS with column keys", "isMain": true },
+    { "id": "dfs-depth-sorted-columns", "name": "DFS with depth-sorted columns", "isMain": false }
+  ],
+  "tags": ["Empty Tree", "Single Column", "Left Skew", "Same Column Order"],
+  "cases": [
+    {
+      "id": "req-empty-tree",
+      "title": "An empty tree has no columns",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Tree",
+      "derivationTrace": "Requirement: the tree can have zero nodes, so the output must be an empty list",
+      "inputExample": "{\"tree\": []}",
+      "description": "With no root there is no column to create.",
+      "testCriteria": "The output is an empty list and the trace shows no visits.",
+      "patterns": ["bfs-level-order"]
+    },
+    {
+      "id": "req-single-node",
+      "title": "A single node makes one column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Column",
+      "derivationTrace": "Requirement: the root alone sits in column 0",
+      "inputExample": "{\"tree\": [1]}",
+      "description": "One node fills one column and nothing else.",
+      "testCriteria": "The output is one column holding only the root value.",
+      "patterns": ["column-buckets"]
+    },
+    {
+      "id": "strat-left-skew",
+      "title": "A left-leaning chain spreads across negative columns",
+      "origin": "strategy",
+      "approach": "bfs-column-keys",
+      "tag": "Left Skew",
+      "derivationTrace": "Strategy: each left child moves one column left, so the BFS keys go 0, -1, -2",
+      "inputExample": "{\"tree\": [1, 2, null, 3]}",
+      "description": "Every node in the chain sits in its own column, so the output runs from the deepest column on the left to the root.",
+      "testCriteria": "The output lists three columns, each with one value, ordered from the most negative column to column zero.",
+      "patterns": ["bfs-level-order", "column-buckets"]
+    },
+    {
+      "id": "strat-same-column-depth",
+      "title": "Nodes in one column are ordered by depth",
+      "origin": "strategy",
+      "approach": "bfs-column-keys",
+      "tag": "Same Column Order",
+      "derivationTrace": "Strategy: a deeper node in column 0 must come after the root in that column, which breadth-first order guarantees",
+      "inputExample": "{\"tree\": [5, 4, 6, null, 2, null, null, 1]}",
+      "description": "The node 2 sits lower in the same column as the root. The column must list the root first, then 2.",
+      "testCriteria": "Column zero lists the root before the deeper node in that column.",
+      "patterns": ["bfs-level-order", "column-buckets"]
+    },
+    {
+      "id": "strat-dfs-depth-sort",
+      "title": "Depth sorting keeps the same column order",
+      "origin": "strategy",
+      "approach": "dfs-depth-sorted-columns",
+      "tag": "Same Column Order",
+      "derivationTrace": "Strategy: the DFS method records column and depth, then sorts, so ties inside one depth must keep left-to-right order",
+      "inputExample": "{\"tree\": [2, 1, 3, null, 4, null, 5]}",
+      "description": "Two nodes share column zero at different depths, and two nodes share the same depth in different columns. The sort must respect both.",
+      "testCriteria": "The output matches the BFS answer for the same tree.",
+      "patterns": ["dfs-sort-by-column-depth", "column-buckets"]
+    }
+  ]
+}

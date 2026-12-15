@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem688",
+  "number": "688",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "DP over board probabilities",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Zero moves",
+    "Corner start",
+    "Single square",
+    "Mass leaves board"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "Zero moves keeps the knight on the board",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero moves",
+      "derivationTrace": "Requirement: zero moves is valid, so the start square alone gives probability one",
+      "inputExample": "{\"n\":3,\"k\":0,\"row\":1,\"column\":1}",
+      "description": "The knight has not moved, so it is certainly on the board.",
+      "testCriteria": "The solver returns 1.",
+      "patterns": [
+        "probability-dp",
+        "board-mass"
+      ]
+    },
+    {
+      "id": "req-corner",
+      "title": "A corner start has few moves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Corner start",
+      "derivationTrace": "Requirement: a corner square has two legal knight moves on a three by three board",
+      "inputExample": "{\"n\":3,\"k\":1,\"row\":0,\"column\":0}",
+      "description": "Each of the two legal moves has probability one eighth, so two of them remain on the board.",
+      "testCriteria": "The solver returns 0.25.",
+      "patterns": [
+        "probability-dp",
+        "board-mass"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "A one-square board has no moves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single square",
+      "derivationTrace": "Requirement: n can be one, and then every knight move leaves the board",
+      "inputExample": "{\"n\":1,\"k\":3,\"row\":0,\"column\":0}",
+      "description": "There is no other square, so any move takes the knight off the board.",
+      "testCriteria": "The solver returns 0.",
+      "patterns": [
+        "probability-dp",
+        "board-mass"
+      ]
+    },
+    {
+      "id": "str-leave",
+      "title": "Probability that leaves the board is lost",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mass leaves board",
+      "derivationTrace": "Strategy: mass moving off the board must not be counted again on later steps",
+      "inputExample": "{\"n\":3,\"k\":2,\"row\":0,\"column\":1}",
+      "description": "Some of the mass from the first move leaves the board and only the remaining squares continue.",
+      "testCriteria": "The solver returns a value below one, and the total equals the mass still on the board.",
+      "patterns": [
+        "probability-dp",
+        "board-mass"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2517",
+  "number": "2517",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search with greedy picks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal prices",
+    "Duplicates",
+    "Take all",
+    "Two items"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "All prices equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal prices",
+      "derivationTrace": "Requirement: when every price is the same, any two candies differ by zero",
+      "inputExample": "{\"price\":[5,5,5],\"k\":2}",
+      "description": "No gap is possible between equal prices.",
+      "testCriteria": "The answer must be zero and the greedy count must not loop.",
+      "patterns": [
+        "binary-search-answer",
+        "greedy-count"
+      ]
+    },
+    {
+      "id": "str-duplicates",
+      "title": "Duplicate prices in a sorted list",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the greedy pick skips duplicates because their gap is zero",
+      "inputExample": "{\"price\":[1,3,3,8,10],\"k\":3}",
+      "description": "The duplicate values cannot both be picked for any positive gap.",
+      "testCriteria": "The greedy count must pick only one of the equal prices.",
+      "patterns": [
+        "binary-search-answer",
+        "duplicate-skip"
+      ]
+    },
+    {
+      "id": "str-take-all",
+      "title": "Basket takes every candy",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Take all",
+      "derivationTrace": "Strategy: when k equals the number of prices, the answer is the smallest adjacent gap bound",
+      "inputExample": "{\"price\":[2,4,9,11],\"k\":4}",
+      "description": "The greedy count must use every candy, so the gap is limited by the closest pair.",
+      "testCriteria": "The final answer must match the minimum gap between sorted neighbours.",
+      "patterns": [
+        "binary-search-answer",
+        "full-basket"
+      ]
+    },
+    {
+      "id": "str-extremes",
+      "title": "Two candies at the extremes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two items",
+      "derivationTrace": "Strategy: the search range runs from zero to the full spread",
+      "inputExample": "{\"price\":[1,50],\"k\":2}",
+      "description": "The only pair spans the entire range of prices.",
+      "testCriteria": "The upper bound of the search must equal the spread and the answer must reach it.",
+      "patterns": [
+        "binary-search-answer",
+        "full-spread"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3066",
+  "number": "3066",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Min-heap combine",
+      "isMain": true
+    },
+    {
+      "id": "two-sorted-queues",
+      "name": "Two sorted queues",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Already done",
+    "One step",
+    "Cascade",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-already-done",
+      "title": "Every value already reaches k",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already done",
+      "derivationTrace": "Requirement: no operation is needed when every number is at least k",
+      "inputExample": "{\"nums\":[5,6],\"k\":2}",
+      "description": "Both values already meet the threshold.",
+      "testCriteria": "The result must be zero operations.",
+      "patterns": [
+        "threshold-check",
+        "zero-operations"
+      ]
+    },
+    {
+      "id": "req-one-step",
+      "title": "One combine finishes it",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One step",
+      "derivationTrace": "Requirement: combining the two smallest values can reach k in one step",
+      "inputExample": "{\"nums\":[1,2],\"k\":4}",
+      "description": "Combining 1 and 2 gives 2 * 1 + 2 = 4.",
+      "testCriteria": "The result must be one operation with the heap ending at the threshold.",
+      "patterns": [
+        "min-heap",
+        "single-combine"
+      ]
+    },
+    {
+      "id": "strat-cascade",
+      "title": "Repeated combines of the new value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cascade",
+      "derivationTrace": "Strategy: the pushed value can become the smallest again, so the heap must be re-read each time",
+      "inputExample": "{\"nums\":[2,3,9,7],\"k\":20}",
+      "description": "The newly pushed value keeps being the minimum for several rounds.",
+      "testCriteria": "The trace must show the heap re-read after every push and the count of operations matching the number of combines.",
+      "patterns": [
+        "min-heap",
+        "repeated-combine"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Equal values in the queues",
+      "origin": "strategy",
+      "approach": "two-sorted-queues",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: two queues must handle equal values without losing one",
+      "inputExample": "{\"nums\":[4,4,4],\"k\":9}",
+      "description": "Several identical values meet in both queues.",
+      "testCriteria": "The trace must show each equal value consumed exactly once.",
+      "patterns": [
+        "two-queues",
+        "duplicate-values"
+      ]
+    }
+  ]
+}

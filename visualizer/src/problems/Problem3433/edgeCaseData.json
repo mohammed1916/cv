@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3433",
+  "number": "3433",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Ordered event replay",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same timestamp",
+    "Offline return",
+    "Id mentions",
+    "Repeated mention"
+  ],
+  "cases": [
+    {
+      "id": "req-same-time",
+      "title": "Offline and message at one timestamp",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same timestamp",
+      "derivationTrace": "Requirement: an OFFLINE event and a message can share a timestamp, so the replay must choose an order",
+      "inputExample": "{\"numberOfUsers\":2,\"events\":[[\"MESSAGE\",\"5\",\"ALL\"],[\"OFFLINE\",\"5\",\"1\"],[\"MESSAGE\",\"5\",\"HERE\"]]}",
+      "description": "Both messages happen at time 5, and one user goes offline at the same time. The replay order decides whether that user receives the HERE mention.",
+      "testCriteria": "The visual must show the order chosen for the shared timestamp and why the offline user is or is not counted.",
+      "patterns": [
+        "event-order",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "req-return",
+      "title": "Return exactly at the boundary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Offline return",
+      "derivationTrace": "Requirement: a user who goes offline returns after a fixed delay, and the return time itself counts",
+      "inputExample": "{\"numberOfUsers\":3,\"events\":[[\"OFFLINE\",\"2\",\"0\"],[\"MESSAGE\",\"62\",\"HERE\"],[\"MESSAGE\",\"63\",\"HERE\"]]}",
+      "description": "The user goes offline at 2 and is back at 62. A HERE mention at exactly that time must include them.",
+      "testCriteria": "The visual must show the return boundary and the count changing between the two HERE messages.",
+      "patterns": [
+        "event-order",
+        "time-window"
+      ]
+    },
+    {
+      "id": "strat-id-tokens",
+      "title": "Mention lists name several users",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Id mentions",
+      "derivationTrace": "Strategy: a message value is a list of user tokens, and each token adds one to that user",
+      "inputExample": "{\"numberOfUsers\":3,\"events\":[[\"MESSAGE\",\"10\",\"id0 id2\"],[\"MESSAGE\",\"11\",\"id2\"],[\"MESSAGE\",\"12\",\"ALL\"]]}",
+      "description": "Each token raises one user count. The ALL message then adds one to every user.",
+      "testCriteria": "The visual must show the token parsing and the per-user counts after each event.",
+      "patterns": [
+        "token-parse",
+        "event-replay"
+      ]
+    },
+    {
+      "id": "strat-repeat-token",
+      "title": "Repeated token in one message",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated mention",
+      "derivationTrace": "Strategy: the solver counts every listed token, so a repeated token adds twice",
+      "inputExample": "{\"numberOfUsers\":2,\"events\":[[\"MESSAGE\",\"7\",\"id1 id1\"]]}",
+      "description": "A repeated id in one message is counted once per listing. The visual must show the count the solver computes, and make the repetition visible.",
+      "testCriteria": "The visual must show both tokens being processed and the user count rising by the number of tokens.",
+      "patterns": [
+        "token-parse",
+        "event-replay"
+      ]
+    }
+  ]
+}

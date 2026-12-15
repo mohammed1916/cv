@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1500",
+  "number": "1500",
+  "approaches": [
+    {
+      "id": "scan",
+      "name": "Scan for the smallest free id",
+      "isMain": true
+    },
+    {
+      "id": "heap",
+      "name": "Min-heap of freed ids",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Reuse smallest id",
+    "Holders ascending",
+    "Requester gains",
+    "Leave clears"
+  ],
+  "cases": [
+    {
+      "id": "str-reuse",
+      "title": "A departed id is reused",
+      "origin": "strategy",
+      "approach": "scan",
+      "tag": "Reuse smallest id",
+      "derivationTrace": "After id 1 leaves, the next join takes the smallest free positive id, which is 1 again",
+      "inputExample": "{\"ops\":[[\"join\",[1]],[\"join\",[2]],[\"leave\",1],[\"join\",[3]],[\"request\",2,3]]}",
+      "description": "The id freed by leave is handed to the next joiner before any new id is used.",
+      "testCriteria": "The join after the leave gets id 1, and the request lists holders in ascending order.",
+      "patterns": [
+        "id-pool",
+        "smallest-free"
+      ]
+    },
+    {
+      "id": "str-heap",
+      "title": "Freed ids come back in order",
+      "origin": "strategy",
+      "approach": "heap",
+      "tag": "Reuse smallest id",
+      "derivationTrace": "The heap must return the smallest of several freed ids, not the most recent one",
+      "inputExample": "{\"ops\":[[\"join\",[1]],[\"join\",[2]],[\"join\",[3]],[\"leave\",3],[\"leave\",1],[\"join\",[4]]]}",
+      "description": "Ids 3 and 1 are freed; the heap must return 1 before 3.",
+      "testCriteria": "The join after both leaves gets id 1.",
+      "patterns": [
+        "id-pool",
+        "min-heap"
+      ]
+    },
+    {
+      "id": "req-holders",
+      "title": "Requester gains a copy",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Requester gains",
+      "derivationTrace": "Requirement: a request returns current holders, and the requester gains the chunk if another user had it",
+      "inputExample": "{\"ops\":[[\"join\",[7]],[\"join\",[8]],[\"request\",2,7],[\"request\",1,7]]}",
+      "description": "User 2 requests chunk 7 held by user 1; afterwards both users hold it.",
+      "testCriteria": "The first request lists [1]; the second lists [1,2] in ascending order.",
+      "patterns": [
+        "chunk-ownership",
+        "holders-sorted"
+      ]
+    },
+    {
+      "id": "str-leave",
+      "title": "A leaving user stops sharing",
+      "origin": "strategy",
+      "approach": "scan",
+      "tag": "Leave clears",
+      "derivationTrace": "Leave removes the user from every chunk owner list",
+      "inputExample": "{\"ops\":[[\"join\",[6]],[\"join\",[6]],[\"leave\",1],[\"request\",2,6]]}",
+      "description": "User 1 left, so only user 2 remains as a holder of chunk 6.",
+      "testCriteria": "The request lists only the remaining holder.",
+      "patterns": [
+        "chunk-ownership",
+        "leave-cleanup"
+      ]
+    }
+  ]
+}

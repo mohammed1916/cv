@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2245",
+  "number": "2245",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix factor counts of 2s and 5s along each row and column",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Corner",
+    "Single",
+    "Line",
+    "Factors"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "One cell grid",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Single",
+      "derivationTrace": "Requirement: the smallest grid is a single cell, and the path is that one cell",
+      "inputExample": "{\"grid\":[[1000]]}",
+      "description": "A single cell contributes its own factors of two and five with no corner.",
+      "testCriteria": "The result must count the trailing zeros of that one value.",
+      "patterns": [
+        "factor-counts"
+      ]
+    },
+    {
+      "id": "req-straight-line",
+      "title": "No corner in a single row",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Line",
+      "derivationTrace": "Requirement: a path can be straight, so a row alone is valid",
+      "inputExample": "{\"grid\":[[2,5,2,5]]}",
+      "description": "The best path runs along the row without any turn.",
+      "testCriteria": "The trace must show the path along the row and no corner cell.",
+      "patterns": [
+        "prefix-factor-counts",
+        "corner-path"
+      ]
+    },
+    {
+      "id": "strat-corner-choice",
+      "title": "Turn at the best cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corner",
+      "derivationTrace": "Strategy: a corner joins one row segment and one column segment at a shared cell",
+      "inputExample": "{\"grid\":[[4,5,2],[1,2,5],[8,1,2]]}",
+      "description": "The best corner is where a row and a column both carry useful factors.",
+      "testCriteria": "The trace must show each corner candidate with its row and column prefix counts.",
+      "patterns": [
+        "prefix-factor-counts",
+        "corner-path"
+      ]
+    },
+    {
+      "id": "req-no-fives",
+      "title": "Grid with no factor of five",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Factors",
+      "derivationTrace": "Requirement: a path can have no five at all, so its zeros must be zero",
+      "inputExample": "{\"grid\":[[2,2],[2,2]]}",
+      "description": "Only twos are present, so the number of trailing zeros is limited by the five count, which is zero.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "factor-counts"
+      ]
+    }
+  ]
+}

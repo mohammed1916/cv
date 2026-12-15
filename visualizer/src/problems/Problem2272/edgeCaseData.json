@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2272",
+  "number": "2272",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Kadane's algorithm for each letter pair",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "Must include",
+    "Reset"
+  ],
+  "cases": [
+    {
+      "id": "req-one-letter",
+      "title": "Only one letter type",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: a string can use a single letter, so no pair exists",
+      "inputExample": "{\"s\":\"a\"}",
+      "description": "With one distinct letter there is no pair of letters, and the variance is zero.",
+      "testCriteria": "The result is 0.",
+      "patterns": [
+        "letter-pair-scan"
+      ]
+    },
+    {
+      "id": "req-must-include",
+      "title": "The chosen pair must both appear",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Must include",
+      "derivationTrace": "Requirement: variance uses two letters that both occur in the substring",
+      "inputExample": "{\"s\":\"aabb\"}",
+      "description": "A substring made only of the first letter has no second letter and must not count as a variance.",
+      "testCriteria": "Substrings must include both letters of the pair.",
+      "patterns": [
+        "letter-pair-scan",
+        "kadane"
+      ]
+    },
+    {
+      "id": "strat-reset",
+      "title": "Kadane resets when the running value drops",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reset",
+      "derivationTrace": "Strategy: restart the running difference whenever it falls below zero",
+      "inputExample": "{\"s\":\"abbbaa\"}",
+      "description": "Once a prefix lowers the difference below zero, starting fresh after it gives a better substring.",
+      "testCriteria": "The scan records the best difference for each ordered pair.",
+      "patterns": [
+        "kadane",
+        "letter-pair-scan"
+      ]
+    },
+    {
+      "id": "strat-long-run",
+      "title": "Long run after a reset",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Reset",
+      "derivationTrace": "Strategy: a long run of one letter after a dip must still be captured",
+      "inputExample": "{\"s\":\"aaaabbbbbbbbb\"}",
+      "description": "The best substring for a pair can begin after a dip, so the reset must not discard the later run.",
+      "testCriteria": "The maximum over all pairs and positions is recorded.",
+      "patterns": [
+        "kadane",
+        "letter-pair-scan"
+      ]
+    }
+  ]
+}

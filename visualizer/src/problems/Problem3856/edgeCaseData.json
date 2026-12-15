@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3856",
+  "number": "3856",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backward trim",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No trailing vowel",
+    "Vowel run",
+    "Interior vowels"
+  ],
+  "cases": [
+    {
+      "id": "req-no-trailing-vowel-1",
+      "title": "The last letter is not a vowel",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No trailing vowel",
+      "derivationTrace": "Requirement: the walk stops at the first character from the end, so no trimming can happen",
+      "inputExample": "{\"s\":\"kqz\"}",
+      "description": "The last letter is a consonant, so the backward scan stops immediately and the string is returned whole.",
+      "testCriteria": "The trace shows zero moves of the end pointer.",
+      "patterns": [
+        "backward-scan",
+        "trim-suffix"
+      ]
+    },
+    {
+      "id": "str-vowel-run-2",
+      "title": "Every letter is a vowel",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Vowel run",
+      "derivationTrace": "Strategy: keep moving left while vowels are found, so the whole string can disappear",
+      "inputExample": "{\"s\":\"aeiou\"}",
+      "description": "Every character is a vowel, so the backward scan reaches the start and the trimmed result is empty.",
+      "testCriteria": "The trace shows the end pointer reaching zero.",
+      "patterns": [
+        "backward-scan",
+        "trim-suffix"
+      ]
+    },
+    {
+      "id": "str-interior-vowels-3",
+      "title": "Vowels in the middle are kept",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interior vowels",
+      "derivationTrace": "Strategy: stop at the first consonant from the end, leaving earlier vowels untouched",
+      "inputExample": "{\"s\":\"abcde\"}",
+      "description": "The trailing e is removed, but the scan must not continue past the d, so the earlier a is kept.",
+      "testCriteria": "The trace shows the scan stopping at d and the a remaining in the result.",
+      "patterns": [
+        "backward-scan",
+        "trim-suffix"
+      ]
+    }
+  ]
+}

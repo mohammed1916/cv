@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3138",
+  "number": "3138",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shortest divisor that works",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Prime length",
+    "Uniform",
+    "Divisors",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-prime-length",
+      "title": "Prime length leaves only the whole word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Prime length",
+      "derivationTrace": "Requirement: a prime length has only divisors 1 and itself",
+      "inputExample": "\"abcde\"",
+      "description": "Only length 1 and length 5 are candidates, and neither splits the string into anagram blocks.",
+      "testCriteria": "The answer should be the full length.",
+      "patterns": [
+        "divisor-scan"
+      ]
+    },
+    {
+      "id": "req-uniform",
+      "title": "All letters equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Uniform",
+      "derivationTrace": "Requirement: a single repeated letter forms anagram blocks of any size",
+      "inputExample": "\"aaaaaa\"",
+      "description": "Every block is the same letter, so the shortest length works.",
+      "testCriteria": "The answer should be 1.",
+      "patterns": [
+        "divisor-scan"
+      ]
+    },
+    {
+      "id": "req-divisor-blocks",
+      "title": "Several divisors work",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Divisors",
+      "derivationTrace": "Requirement: the length must be a multiple of the block length",
+      "inputExample": "\"abbaab\"",
+      "description": "Length 2 and length 3 both split into anagram blocks, so the shortest one must be chosen.",
+      "testCriteria": "The solver should return the smaller divisor.",
+      "patterns": [
+        "divisor-scan"
+      ]
+    },
+    {
+      "id": "strat-shortest-first",
+      "title": "Trying divisors from smallest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: check divisors in increasing order and stop at the first that works",
+      "inputExample": "\"abcabc\"",
+      "description": "The block of three repeats, so the first working divisor is three.",
+      "testCriteria": "The trace should show smaller divisors failing before the success.",
+      "patterns": [
+        "divisor-scan",
+        "greedy-choice"
+      ]
+    }
+  ]
+}

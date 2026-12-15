@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem965",
+  "number": "965",
+  "approaches": [
+    { "id": "main", "name": "Stack walk comparing with root", "isMain": true }
+  ],
+  "tags": ["Single node", "Leaf mismatch", "Missing child", "Deep mismatch"],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A lone root is univalued",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: with one node there is nothing to differ from the root",
+      "inputExample": "{\"tree\":[5]}",
+      "description": "The only node is the root, so every node matches it.",
+      "testCriteria": "The solver must return true.",
+      "patterns": ["tree-traversal", "base-case"]
+    },
+    {
+      "id": "req-leaf-mismatch",
+      "title": "A single leaf holds a different value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaf mismatch",
+      "derivationTrace": "Requirement: every node must equal the root, so one differing leaf makes the tree not univalued",
+      "inputExample": "{\"tree\":[1,1,1,1,null,null,2]}",
+      "description": "Most nodes are 1, but the rightmost leaf holds 2 and sits deep in the right branch.",
+      "testCriteria": "The solver must return false.",
+      "patterns": ["tree-traversal", "value-comparison"]
+    },
+    {
+      "id": "req-missing-child",
+      "title": "Missing children are not compared",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing child",
+      "derivationTrace": "Requirement: a null slot is absence, not a value, so it must not be compared with the root",
+      "inputExample": "{\"tree\":[7,7,null,7]}",
+      "description": "The tree is a short chain on the left, and the empty right slot is skipped rather than treated as a mismatch.",
+      "testCriteria": "The solver must return true.",
+      "patterns": ["tree-traversal", "null-sentinel"]
+    },
+    {
+      "id": "strat-main-deep-mismatch",
+      "title": "A mismatch at depth three is still found",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep mismatch",
+      "derivationTrace": "Strategy: push every child onto a stack and compare each popped node with the root, so deep nodes are reached too",
+      "inputExample": "{\"tree\":[3,3,3,3,3,3,null,null,4]}",
+      "description": "The mismatch sits three levels below the root on the left branch, so the search must go past the first two levels.",
+      "testCriteria": "The solver must return false, and the trace must reach the deep node before deciding.",
+      "patterns": ["tree-traversal", "early-exit"]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2493",
+  "number": "2493",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bipartite layering per component",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Odd Cycle",
+    "Isolated Nodes",
+    "Components"
+  ],
+  "cases": [
+    {
+      "id": "req-odd-cycle",
+      "title": "Odd cycle blocks any grouping",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Odd Cycle",
+      "derivationTrace": "Requirement: each group must be a bipartite layer, so an odd cycle has no layering",
+      "inputExample": "{\"n\":3,\"edges\":[[1,2],[2,3],[3,1]]}",
+      "description": "A triangle cannot be split into layers where neighbours sit in different groups.",
+      "testCriteria": "The answer must be the impossible marker.",
+      "patterns": [
+        "bipartite-layering",
+        "odd-cycle"
+      ]
+    },
+    {
+      "id": "strat-isolated",
+      "title": "Isolated nodes count as groups",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Isolated Nodes",
+      "derivationTrace": "Strategy: each component adds its best layer count, and a lone node adds one",
+      "inputExample": "{\"n\":5,\"edges\":[[1,2]]}",
+      "description": "Mixing one edge with three isolated nodes checks that every component is counted once.",
+      "testCriteria": "The total must add one group per isolated node and the best layering of the edge pair.",
+      "patterns": [
+        "bipartite-layering",
+        "component-sum"
+      ]
+    },
+    {
+      "id": "req-path-chain",
+      "title": "Path gives one group per node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Components",
+      "derivationTrace": "Requirement: a path has a layering for each starting node, and the best start adds the most layers",
+      "inputExample": "{\"n\":4,\"edges\":[[1,2],[2,3],[3,4]]}",
+      "description": "Starting from an end of the path gives the most layers, which is the case the best-start search must find.",
+      "testCriteria": "The answer must be the number of layers from the best start.",
+      "patterns": [
+        "bipartite-layering",
+        "best-start"
+      ]
+    }
+  ]
+}

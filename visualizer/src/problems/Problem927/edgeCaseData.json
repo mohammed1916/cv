@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem927",
+  "number": "927",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Ones split and match",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No ones",
+    "Zeros tail",
+    "Not divisible",
+    "Dense ones"
+  ],
+  "cases": [
+    {
+      "id": "req-no-ones",
+      "title": "No ones means every split is empty",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No ones",
+      "derivationTrace": "Requirement: with zero ones, any valid split works because every part is all zeros",
+      "inputExample": "[0,0,0]",
+      "description": "An array with no ones at all.",
+      "testCriteria": "The solver must return a valid pair of indices whose three parts are equal, here all zero-length patterns.",
+      "patterns": [
+        "ones-partition",
+        "boundary-check"
+      ]
+    },
+    {
+      "id": "req-not-divisible",
+      "title": "The count of ones is not divisible by three",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Not divisible",
+      "derivationTrace": "Requirement: each part needs the same number of ones, so the total must divide by three",
+      "inputExample": "[1,0,1,0]",
+      "description": "Two ones, which cannot be split into three equal parts.",
+      "testCriteria": "The solver must report that no split exists, without a false pair of indices.",
+      "patterns": [
+        "ones-partition",
+        "divisibility-check"
+      ]
+    },
+    {
+      "id": "strat-tail-zeros",
+      "title": "Trailing zeros must match in every part",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zeros tail",
+      "derivationTrace": "Strategy: the zeros after the last one are shared by all three parts, so the first and second starts must leave that many zeros",
+      "inputExample": "[1,0,1,0,1,0]",
+      "description": "Three ones spaced evenly with one trailing zero, so each part must end with the same zero.",
+      "testCriteria": "The solver must find the first split where each part matches the others, including the trailing zero.",
+      "patterns": [
+        "ones-partition",
+        "match-suffix"
+      ]
+    },
+    {
+      "id": "req-dense-ones",
+      "title": "Ones with no zeros between them",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dense ones",
+      "derivationTrace": "Requirement: when the ones are adjacent, each part is fixed and the split points are forced",
+      "inputExample": "[1,1,1]",
+      "description": "Three consecutive ones with no zeros, the tightest case for the split rule.",
+      "testCriteria": "The solver must return the only valid indices, one per part, and not overlap the parts.",
+      "patterns": [
+        "ones-partition",
+        "boundary-check"
+      ]
+    }
+  ]
+}

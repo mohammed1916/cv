@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem783",
+  "number": "783",
+  "approaches": [
+    { "id": "main", "name": "In-order walk with consecutive differences", "isMain": true }
+  ],
+  "tags": ["Two Nodes", "Skewed Chain", "Inorder Neighbours", "Zero Value"],
+  "cases": [
+    {
+      "id": "req-two",
+      "title": "Two nodes give one difference",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Two Nodes",
+      "derivationTrace": "Requirement: the tree has at least two nodes, so the minimum over pairs exists",
+      "inputExample": "[2,1]",
+      "description": "The only pair of values is 1 and 2, so the answer is their difference.",
+      "testCriteria": "The solver must return 1.",
+      "patterns": ["inorder-walk", "adjacent-difference"]
+    },
+    {
+      "id": "req-skew",
+      "title": "A skewed chain of right children",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Skewed Chain",
+      "derivationTrace": "Requirement: a valid search tree can degenerate into a chain, where in-order still lists values in order",
+      "inputExample": "[1,null,2,null,null,null,3]",
+      "description": "Each node has only a right child, so the in-order walk is a straight run of consecutive values.",
+      "testCriteria": "The solver must return 1, the smallest step along the chain.",
+      "patterns": ["inorder-walk", "degenerate-tree"]
+    },
+    {
+      "id": "strat-neighbours",
+      "title": "The closest values are not parent and child",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Inorder Neighbours",
+      "derivationTrace": "Strategy: the closest pair is always adjacent in sorted order, even when they are not linked in the tree",
+      "inputExample": "[90,40,100,null,null,95]",
+      "description": "The in-order walk puts 90 next to 95, a pair that is not a parent-child link, and their gap is the minimum.",
+      "testCriteria": "The solver must return 5, found by comparing consecutive in-order values rather than tree edges.",
+      "patterns": ["inorder-walk", "adjacent-difference"]
+    },
+    {
+      "id": "strat-zero",
+      "title": "Zero is a valid value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Value",
+      "derivationTrace": "Strategy: the previous-value sentinel must not confuse a real value 0 with the empty start",
+      "inputExample": "[0,null,4]",
+      "description": "The first in-order value is 0, which must still be compared with 4 rather than treated as a missing previous value.",
+      "testCriteria": "The solver must return 4 and must not skip the value 0.",
+      "patterns": ["inorder-walk", "sentinel-guard"]
+    }
+  ]
+}

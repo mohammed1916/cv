@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3730",
+  "number": "3730",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Zigzag between highest and lowest unvisited blocks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Zero",
+    "Alternation",
+    "Ties",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-single-block",
+      "title": "One block",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: at least one block exists and the first jump starts from the ground",
+      "inputExample": "[7]",
+      "description": "With one block there is exactly one jump, from the ground to that block.",
+      "testCriteria": "The solver must handle a list of length one without a second jump.",
+      "patterns": [
+        "zigzag-extremes",
+        "boundary-single"
+      ]
+    },
+    {
+      "id": "req-zero-heights",
+      "title": "All blocks at ground level",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: heights can be 0, so a jump can earn nothing",
+      "inputExample": "[0,0,0]",
+      "description": "Every jump has zero drop, so the total stays zero.",
+      "testCriteria": "The solver must return the zero-drop total without special casing.",
+      "patterns": [
+        "zigzag-extremes"
+      ]
+    },
+    {
+      "id": "strat-zigzag-order",
+      "title": "Alternating extremes beat sorted order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternation",
+      "derivationTrace": "Strategy: take the highest, then the lowest, then the highest again, so each jump spans the widest gap left",
+      "inputExample": "[1,2,3,10]",
+      "description": "A plain ascending walk earns small squares. Alternating between the two ends earns larger squared drops.",
+      "testCriteria": "The solver must choose alternating picks and not the sorted order.",
+      "patterns": [
+        "zigzag-extremes",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Repeated heights",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: heights may repeat, so the chosen block can tie with another",
+      "inputExample": "[5,5,5,5]",
+      "description": "Ties mean some picks earn nothing, but the alternation must still consume every block exactly once.",
+      "testCriteria": "The solver must visit every block once even when several heights are equal.",
+      "patterns": [
+        "zigzag-extremes",
+        "ties"
+      ]
+    },
+    {
+      "id": "req-height-bounds",
+      "title": "Height bounds with the ground",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: heights range from 0 to 50, and the ground is height 0",
+      "inputExample": "[50,0,50,0]",
+      "description": "Blocks at the lowest and highest allowed heights sit next to the ground level.",
+      "testCriteria": "The solver must treat a block of height 0 as a normal block, distinct from the ground start.",
+      "patterns": [
+        "bounds",
+        "zigzag-extremes"
+      ]
+    }
+  ]
+}

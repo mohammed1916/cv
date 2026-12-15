@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2620",
+  "number": "2620",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Closure over a counter with a call count",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single call",
+    "Upper bound",
+    "Negative start"
+  ],
+  "cases": [
+    {
+      "id": "req-single-call",
+      "title": "Only one call",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single call",
+      "derivationTrace": "Requirement: one call is the smallest legal number of calls",
+      "inputExample": "{\"init\":-3,\"calls\":1}",
+      "description": "The first call returns the starting value only.",
+      "testCriteria": "The visual must show a single returned value.",
+      "patterns": [
+        "closure-state"
+      ]
+    },
+    {
+      "id": "req-upper-bound",
+      "title": "Maximum call count",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper bound",
+      "derivationTrace": "Requirement: ten calls is the maximum in this visualization",
+      "inputExample": "{\"init\":20,\"calls\":10}",
+      "description": "Each call moves the closure state forward once, so the sequence must stay in order.",
+      "testCriteria": "The visual must show ten ordered calls.",
+      "patterns": [
+        "closure-state",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-negative-start",
+      "title": "Negative start value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative start",
+      "derivationTrace": "Strategy: the state is stored in the closure and not recomputed",
+      "inputExample": "{\"init\":-5,\"calls\":4}",
+      "description": "The counter must keep its state between calls and move correctly through negative values.",
+      "testCriteria": "The solver must show state carried between calls.",
+      "patterns": [
+        "closure-state"
+      ]
+    }
+  ]
+}

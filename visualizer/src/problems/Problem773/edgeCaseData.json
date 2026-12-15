@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem773",
+  "number": "773",
+  "approaches": [
+    { "id": "main", "name": "Breadth-first search over board states", "isMain": true }
+  ],
+  "tags": ["Already Solved", "Unreachable", "Blank Position", "Shortest Path"],
+  "cases": [
+    {
+      "id": "req-solved",
+      "title": "The board is already in the target state",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already Solved",
+      "derivationTrace": "Requirement: the target arrangement is the sorted board with the blank in the last cell",
+      "inputExample": "[[1,2,3],[4,5,0]]",
+      "description": "No slide is needed, so the answer is zero moves.",
+      "testCriteria": "The solver must return 0 without expanding any move.",
+      "patterns": ["bfs-state-space", "target-state"]
+    },
+    {
+      "id": "req-parity",
+      "title": "One swap of two tiles cannot be solved",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: a slide is a move of the blank, which keeps the permutation parity, so one tile swap flips it",
+      "inputExample": "[[2,1,3],[4,5,0]]",
+      "description": "Two tiles are exchanged relative to the target, and no sequence of slides can undo an odd exchange.",
+      "testCriteria": "The solver must exhaust the reachable states and return the unreachable result, not loop forever.",
+      "patterns": ["bfs-state-space", "parity-invariant"]
+    },
+    {
+      "id": "strat-blank-top",
+      "title": "Blank in the middle of the top row",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Blank Position",
+      "derivationTrace": "Strategy: the blank has three neighbours here, so the visited set must prune repeated boards",
+      "inputExample": "[[1,0,3],[4,2,5]]",
+      "description": "The blank can slide left, right or down, so several paths reach the same board and the visited set matters.",
+      "testCriteria": "The solver must report a finite move count and must not revisit a board already in the queue.",
+      "patterns": ["bfs-state-space", "visited-set"]
+    },
+    {
+      "id": "strat-layers",
+      "title": "Start in a corner, far from the target",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shortest Path",
+      "derivationTrace": "Strategy: each slide costs one move, so the first time the target is dequeued it is optimal",
+      "inputExample": "[[0,1,2],[3,4,5]]",
+      "description": "The blank starts in the corner with the most distant route to the target, so the BFS layers matter.",
+      "testCriteria": "The solver must return the minimal number of slides, found on the first dequeue of the target.",
+      "patterns": ["bfs-state-space", "shortest-path-layers"]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1452",
+  "number": "1452",
+  "approaches": [
+    { "id": "main", "name": "Bitmask subset check", "isMain": true }
+  ],
+  "tags": ["Duplicate lists", "Disjoint lists", "Superset late"],
+  "cases": [
+    {
+      "id": "req-duplicates",
+      "title": "Identical lists remove each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate lists",
+      "derivationTrace": "Requirement: a list is removed when another person's list contains all of it, and two identical lists contain each other",
+      "inputExample": "{\"favorite_companies\":[[\"ai\",\"ml\"],[\"ai\",\"ml\"],[\"ops\"]]}",
+      "description": "The first two people have the same list, so each one is contained in the other and both must be removed. The third person has an unrelated list and stays.",
+      "testCriteria": "Only the index of the third person is returned.",
+      "patterns": ["bitmask-subset", "duplicate-handling"]
+    },
+    {
+      "id": "req-disjoint",
+      "title": "Completely separate lists all stay",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disjoint lists",
+      "derivationTrace": "Requirement: when no list is a subset of another, every index is kept",
+      "inputExample": "{\"favorite_companies\":[[\"x\"],[\"y\"]]}",
+      "description": "Neither list contains the other, so both people keep their place in the answer, in increasing index order.",
+      "testCriteria": "The output is both indexes, in order.",
+      "patterns": ["bitmask-subset"]
+    },
+    {
+      "id": "strat-late-superset",
+      "title": "A superset found after its subsets still removes them",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Superset late",
+      "derivationTrace": "Strategy: compare every mask with every other mask, so the superset can come last in the input",
+      "inputExample": "{\"favorite_companies\":[[\"a\"],[\"b\"],[\"a\",\"b\",\"c\"]]}",
+      "description": "The two short lists appear first, and the full list appears last. A single left-to-right pass that only checks earlier entries would miss the superset's effect.",
+      "testCriteria": "Both short lists are removed because the last list contains them, and only the last index is returned.",
+      "patterns": ["bitmask-subset", "all-pairs-check"]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3034",
+  "number": "3034",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare each window with the pattern",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Full Length Window",
+    "Flat Run",
+    "Early Mismatch",
+    "Large Values",
+    "Overlapping Windows"
+  ],
+  "cases": [
+    {
+      "id": "req-full-window",
+      "title": "Pattern as long as the array allows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Length Window",
+      "derivationTrace": "Requirement: the pattern has n minus one entries, so only one window exists",
+      "inputExample": "{\"nums\":[1,2,2,1],\"pattern\":[1,0,-1]}",
+      "description": "The single window spans the whole array.",
+      "testCriteria": "The solver must test exactly one window.",
+      "patterns": [
+        "window-compare",
+        "boundary-length"
+      ]
+    },
+    {
+      "id": "str-flat",
+      "title": "A flat run matches zero differences",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Flat Run",
+      "derivationTrace": "Strategy: equal neighbours must match zero entries of the pattern",
+      "inputExample": "{\"nums\":[5,5,5,5],\"pattern\":[0,0]}",
+      "description": "Every adjacent difference is zero, so the zero pattern matches each window.",
+      "testCriteria": "The solver must count every window of the flat run.",
+      "patterns": [
+        "window-compare",
+        "sign-encoding"
+      ]
+    },
+    {
+      "id": "str-early-mismatch",
+      "title": "A mismatch at the first step ends the window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Early Mismatch",
+      "derivationTrace": "Strategy: stop comparing a window at its first wrong sign",
+      "inputExample": "{\"nums\":[1,3,2,2,4],\"pattern\":[1,-1,0]}",
+      "description": "Several windows fail at their first or second step.",
+      "testCriteria": "The solver must stop each failing window early and continue scanning.",
+      "patterns": [
+        "window-compare",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-large-values",
+      "title": "Large values do not change the signs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Values",
+      "derivationTrace": "Requirement: values up to 1e9 only matter through their order",
+      "inputExample": "{\"nums\":[1000000000,1,1000000000],\"pattern\":[-1,1]}",
+      "description": "The large values compare by order, so the signs are down then up.",
+      "testCriteria": "The solver must compare magnitudes and not overflow the sign test.",
+      "patterns": [
+        "sign-encoding",
+        "boundary-value"
+      ]
+    },
+    {
+      "id": "str-overlap",
+      "title": "Overlapping windows are both counted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlapping Windows",
+      "derivationTrace": "Strategy: every start index is tested independently, so windows may share elements",
+      "inputExample": "{\"nums\":[1,2,1,2,1],\"pattern\":[1,-1]}",
+      "description": "Adjacent windows share an interior element.",
+      "testCriteria": "The solver must count each start index that matches.",
+      "patterns": [
+        "window-compare",
+        "overlap"
+      ]
+    }
+  ]
+}

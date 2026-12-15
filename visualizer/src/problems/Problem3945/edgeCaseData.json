@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3945",
+  "number": "3945",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Digit tally score",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Digit",
+    "Repeated Digits",
+    "Large Input"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: n can be 1",
+      "inputExample": "{\"n\":1}",
+      "description": "A single digit has one tally and must score as that digit alone.",
+      "testCriteria": "The answer must follow one digit only.",
+      "patterns": [
+        "digit-count"
+      ]
+    },
+    {
+      "id": "req-large",
+      "title": "Largest allowed n",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large Input",
+      "derivationTrace": "Requirement: n can be 1000000000",
+      "inputExample": "{\"n\":1000000000}",
+      "description": "The solver must count digits of a 10-digit number without assuming a small input.",
+      "testCriteria": "The answer must be produced without a timeout.",
+      "patterns": [
+        "digit-count"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "Repeated digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Digits",
+      "derivationTrace": "Strategy: each digit contributes to the tally by its count",
+      "inputExample": "{\"n\":1011}",
+      "description": "Repeated digits raise the tally, so the score depends on counts rather than distinct digits alone.",
+      "testCriteria": "The answer must reflect repeat counts.",
+      "patterns": [
+        "digit-count"
+      ]
+    }
+  ]
+}

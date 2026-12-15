@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2933",
+  "number": "2933",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted times per name in sliding triples",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Boundary",
+    "Duplicates",
+    "Order",
+    "Midnight"
+  ],
+  "cases": [
+    {
+      "id": "req-hour-boundary",
+      "title": "Exactly one hour apart",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Three accesses at 09:00, 09:30 and 10:00 span exactly sixty minutes, which the rule excludes",
+      "inputExample": "{\"access_times\":[[\"ann\",\"0900\"],[\"ann\",\"0930\"],[\"ann\",\"1000\"]]}",
+      "description": "A span of exactly 60 minutes must not count, so the name should be left out.",
+      "testCriteria": "Solver does not list the employee for this input.",
+      "patterns": [
+        "sorted-window",
+        "strict-span"
+      ]
+    },
+    {
+      "id": "strat-duplicate-times",
+      "title": "Repeated stamps in one minute",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Equal stamps have a zero span, so three of them count as a period",
+      "inputExample": "{\"access_times\":[[\"bo\",\"1200\"],[\"bo\",\"1200\"],[\"bo\",\"1200\"]]}",
+      "description": "Sorting keeps duplicates; the triple check must accept them.",
+      "testCriteria": "Solver lists the employee.",
+      "patterns": [
+        "sorted-window",
+        "duplicates"
+      ]
+    },
+    {
+      "id": "strat-unsorted-input",
+      "title": "Records arrive out of time order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "The windows only make sense after each name’s times are sorted",
+      "inputExample": "{\"access_times\":[[\"cy\",\"1030\"],[\"cy\",\"0900\"],[\"cy\",\"0945\"]]}",
+      "description": "The stamps span 09:00 to 10:30 in input order, so sorting is the only thing that makes the window valid.",
+      "testCriteria": "Solver sorts each name and finds the 09:00 to 09:45 window.",
+      "patterns": [
+        "sorted-window",
+        "group-by-key"
+      ]
+    },
+    {
+      "id": "strat-no-midnight-wrap",
+      "title": "A late and an early time must not join",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Midnight",
+      "derivationTrace": "The day does not wrap, so 23:50 and 00:05 are far apart rather than ten minutes apart",
+      "inputExample": "{\"access_times\":[[\"di\",\"2350\"],[\"di\",\"2359\"],[\"di\",\"0005\"]]}",
+      "description": "The early stamp must not be treated as after midnight.",
+      "testCriteria": "Solver does not list the employee.",
+      "patterns": [
+        "sorted-window",
+        "no-wrap"
+      ]
+    }
+  ]
+}

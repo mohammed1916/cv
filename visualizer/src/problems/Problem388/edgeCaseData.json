@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem388",
+  "number": "388",
+  "approaches": [
+    { "id": "main", "name": "Depth-indexed path lengths", "isMain": true }
+  ],
+  "tags": ["Single File", "No File", "Depth", "Sibling Reset"],
+  "cases": [
+    {
+      "id": "req-single-file",
+      "title": "A file at the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single File",
+      "derivationTrace": "Requirement: a file can sit directly at the top level with no slash before it",
+      "inputExample": "[\"notes.txt\"]",
+      "description": "The path is just the file name, so the length is the length of that name.",
+      "testCriteria": "The answer equals the character count of the single name.",
+      "patterns": ["depth-stack", "root-file"]
+    },
+    {
+      "id": "req-only-directories",
+      "title": "A tree with directories and no files",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No File",
+      "derivationTrace": "Requirement: directories never count as file paths, so a file-free tree has no answer",
+      "inputExample": "[\"alpha\",\"\\tbeta\",\"\\t\\tgamma\"]",
+      "description": "Every line is a directory, so the lengths are tracked but none of them is reported.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["depth-stack", "directory-only"]
+    },
+    {
+      "id": "req-deep-file",
+      "title": "A file several levels down",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Depth",
+      "derivationTrace": "Requirement: nesting is shown by tabs, and each level adds a slash and its name to the path",
+      "inputExample": "[\"root\",\"\\tmid\",\"\\t\\tleaf.md\"]",
+      "description": "The file's absolute path includes both directory names and one slash for each separator.",
+      "testCriteria": "The answer counts the directory names, the file name, and the slashes between them.",
+      "patterns": ["depth-stack", "path-length-sum"]
+    },
+    {
+      "id": "strat-depth-reset",
+      "title": "A shallower line resets deeper entries",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sibling Reset",
+      "derivationTrace": "Strategy: the stored length at each depth is overwritten when a new line arrives at that depth, so older deeper entries must not leak",
+      "inputExample": "[\"top\",\"\\tx\",\"\\t\\ty.z\",\"\\tw.q\"]",
+      "description": "After the first file, a sibling at depth 1 starts a new branch, so the deeper stored length from the first branch must not be reused.",
+      "testCriteria": "The longest path is taken from the correct branch, and the second file's length does not include the first branch's directory.",
+      "patterns": ["depth-stack", "stale-depth-entry"]
+    }
+  ]
+}

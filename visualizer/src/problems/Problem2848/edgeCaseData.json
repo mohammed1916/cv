@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2848",
+  "number": "2848",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Difference array then a sweep over points",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Intervals",
+    "Coverage",
+    "Difference array"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One car covering one point",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Coverage",
+      "derivationTrace": "Requirement: a start can equal its end",
+      "inputExample": "[[5,5]]",
+      "description": "A single-point interval covers exactly one point.",
+      "testCriteria": "Count is one.",
+      "patterns": [
+        "difference-array",
+        "interval-coverage"
+      ]
+    },
+    {
+      "id": "s-overlap",
+      "title": "Overlapping intervals count each point once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Coverage",
+      "derivationTrace": "Strategy: a point covered twice must still count once",
+      "inputExample": "[[1,4],[2,6],[3,3]]",
+      "description": "The intervals overlap heavily, so the sweep must count each covered point once, not once per car.",
+      "testCriteria": "The count equals the size of the union.",
+      "patterns": [
+        "difference-array",
+        "interval-coverage"
+      ]
+    },
+    {
+      "id": "s-touching",
+      "title": "Touching intervals leave no gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Intervals",
+      "derivationTrace": "Strategy: the end-plus-one update must cancel exactly, so touching intervals join without a gap",
+      "inputExample": "[[10,20],[21,30]]",
+      "description": "The first car ends at 20 and the second starts at 21, so the difference update at 21 must be correct.",
+      "testCriteria": "Every point from 10 to 30 is counted.",
+      "patterns": [
+        "difference-array",
+        "boundary-update"
+      ]
+    },
+    {
+      "id": "s-edge-100",
+      "title": "Interval at the top of the range",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Intervals",
+      "derivationTrace": "Strategy: an interval ending at 100 writes to index 101, which must be in the array",
+      "inputExample": "[[100,100],[1,1]]",
+      "description": "The end-plus-one update at 101 must be stored, or the sweep would not cancel correctly.",
+      "testCriteria": "Two points are counted, one at each end of the range.",
+      "patterns": [
+        "difference-array",
+        "boundary-update"
+      ]
+    }
+  ]
+}

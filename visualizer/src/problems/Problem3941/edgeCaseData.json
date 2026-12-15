@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3941",
+  "number": "3941",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Score distinct characters by kind",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Character",
+    "Symbols",
+    "Repeats"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One character",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Character",
+      "derivationTrace": "Requirement: the password can be 1 character",
+      "inputExample": "a",
+      "description": "A single distinct character must produce exactly its own score.",
+      "testCriteria": "The answer must match one character.",
+      "patterns": [
+        "distinct-set"
+      ]
+    },
+    {
+      "id": "req-symbols",
+      "title": "Only symbols",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Symbols",
+      "derivationTrace": "Requirement: the allowed symbols are ! @ # $",
+      "inputExample": "!@#$",
+      "description": "Each symbol is distinct, so the score must count every one of them.",
+      "testCriteria": "Every distinct symbol must be scored.",
+      "patterns": [
+        "distinct-set",
+        "character-class"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "Repeats do not score twice",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: each distinct character is counted once",
+      "inputExample": "aA0aA0",
+      "description": "Repeated characters must be counted once in the set, not once per occurrence.",
+      "testCriteria": "The score must match distinct characters only.",
+      "patterns": [
+        "distinct-set"
+      ]
+    }
+  ]
+}

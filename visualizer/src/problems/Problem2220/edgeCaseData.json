@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2220",
+  "number": "2220",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "XOR and popcount of differing bits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal inputs",
+    "Single bit",
+    "High bits",
+    "XOR scan"
+  ],
+  "cases": [
+    {
+      "id": "req-equal-inputs",
+      "title": "Identical numbers",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal inputs",
+      "derivationTrace": "Requirement: matching bits require no flip",
+      "inputExample": "{\"start\":13,\"goal\":13}",
+      "description": "Equal start and goal need no changes.",
+      "testCriteria": "The result should be zero and the visual should show no differing position.",
+      "patterns": [
+        "xor-difference",
+        "popcount"
+      ]
+    },
+    {
+      "id": "strategy-single-bit",
+      "title": "One differing position",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single bit",
+      "derivationTrace": "Strategy: a single set bit in the XOR is exactly one flip",
+      "inputExample": "{\"start\":8,\"goal\":9}",
+      "description": "The inputs differ only in the least significant position.",
+      "testCriteria": "The result should be one flip, and the XOR should mark one position.",
+      "patterns": [
+        "xor-difference",
+        "popcount"
+      ]
+    },
+    {
+      "id": "strategy-high-bits",
+      "title": "Far apart high positions",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "High bits",
+      "derivationTrace": "Strategy: the scan must cover every bit position up to the highest set bit",
+      "inputExample": "{\"start\":1,\"goal\":1024}",
+      "description": "The two numbers differ at a high position many steps from the lowest bit.",
+      "testCriteria": "Check the scan reaches the high position and counts it once.",
+      "patterns": [
+        "xor-difference",
+        "bit-scan"
+      ]
+    },
+    {
+      "id": "strategy-zero-to-max-bits",
+      "title": "Start zero against a full bit pattern",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "XOR scan",
+      "derivationTrace": "Strategy: the count equals the set bits of the goal when start is zero",
+      "inputExample": "{\"start\":0,\"goal\":7}",
+      "description": "Each set bit of the goal is a differing position.",
+      "testCriteria": "The result should equal the number of set bits in the goal.",
+      "patterns": [
+        "popcount",
+        "xor-difference"
+      ]
+    },
+    {
+      "id": "req-all-bits-differ",
+      "title": "Every compared bit differs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "XOR scan",
+      "derivationTrace": "Requirement: each differing position contributes one flip",
+      "inputExample": "{\"start\":10,\"goal\":5}",
+      "description": "Two values whose binary forms are complementary in their low bits flip at every position.",
+      "testCriteria": "The result should count each differing bit once, and the visual should highlight the full XOR.",
+      "patterns": [
+        "xor-difference",
+        "popcount"
+      ]
+    }
+  ]
+}

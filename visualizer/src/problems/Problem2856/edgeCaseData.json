@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2856",
+  "number": "2856",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Majority check on sorted runs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Majority",
+    "Balanced pairs",
+    "Single element",
+    "Uniform"
+  ],
+  "cases": [
+    {
+      "id": "str-majority",
+      "title": "One value fills more than half",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Majority",
+      "derivationTrace": "Strategy: a value that occupies more than half the slots cannot be paired away, so the leftover equals the excess",
+      "inputExample": "{\"nums\":[1,1,1,1,2,3]}",
+      "description": "The value one appears four times out of six. Each removal pair must include another value.",
+      "testCriteria": "Checks that the leftover is the excess over the other values.",
+      "patterns": [
+        "majority-check",
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "req-balanced",
+      "title": "Values spread across the array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Balanced pairs",
+      "derivationTrace": "Requirement: when no value is a majority, leftover length is only the parity of n",
+      "inputExample": "{\"nums\":[1,1,2,2,3,3]}",
+      "description": "Three values each appear twice. Pairs can be removed until zero or one remains.",
+      "testCriteria": "Expects parity of six, which is zero.",
+      "patterns": [
+        "parity-rule"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: one element can never be paired, so the length stays one",
+      "inputExample": "{\"nums\":[5]}",
+      "description": "No pair exists. The leftover is the element itself.",
+      "testCriteria": "Expects one.",
+      "patterns": [
+        "parity-rule"
+      ]
+    },
+    {
+      "id": "str-uniform",
+      "title": "All values equal",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Uniform",
+      "derivationTrace": "Strategy: a run covering the whole array is the strongest majority, so the leftover is the parity of its length",
+      "inputExample": "{\"nums\":[0,0,0,0,0]}",
+      "description": "All five values match. Removals cannot reduce a single value below its parity.",
+      "testCriteria": "Expects one, the parity of five.",
+      "patterns": [
+        "majority-check"
+      ]
+    }
+  ]
+}

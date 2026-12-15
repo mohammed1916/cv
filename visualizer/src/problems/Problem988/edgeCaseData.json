@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem988",
+  "number": "988",
+  "approaches": [
+    { "id": "main", "name": "DFS building strings upward", "isMain": true }
+  ],
+  "tags": ["Single leaf", "Equal leaf strings", "Leaf reads upward", "Deep chain"],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A lone root is also a leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single leaf",
+      "derivationTrace": "Requirement: the tree may have one node, which is the root and also the only leaf",
+      "inputExample": "[0]",
+      "description": "The root is the only leaf, so its string is just its own letter.",
+      "testCriteria": "The result must be \"a\".",
+      "patterns": ["tree-string", "leaf-to-root"]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Leaves give equal strings",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal leaf strings",
+      "derivationTrace": "Strategy: when two leaves give the same string, either one is the answer and the comparison must still be correct",
+      "inputExample": "[0,0,0]",
+      "description": "Both leaves read the same letters from leaf to root, so the candidates tie.",
+      "testCriteria": "The result must be \"aa\".",
+      "patterns": ["tree-string", "leaf-to-root", "lexicographic-min"]
+    },
+    {
+      "id": "strat-upward",
+      "title": "The string is read from the leaf upward",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leaf reads upward",
+      "derivationTrace": "Strategy: the string starts at the leaf and ends at the root, so the root letter comes last",
+      "inputExample": "[25,0,1]",
+      "description": "The two leaves read as az and bz when built upward, so the order of letters matters.",
+      "testCriteria": "The result must be \"az\", not \"za\".",
+      "patterns": ["tree-string", "leaf-to-root", "lexicographic-min"]
+    },
+    {
+      "id": "strat-deep",
+      "title": "A deep chain produces one long string",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Deep chain",
+      "derivationTrace": "Strategy: a single leaf at depth three must build its string across each ancestor in turn",
+      "inputExample": "[7,null,4,null,null,2]",
+      "description": "The only leaf sits three levels below the root, so its string collects three letters as the walk goes up.",
+      "testCriteria": "The result must be \"ceh\".",
+      "patterns": ["tree-string", "leaf-to-root"]
+    }
+  ]
+}

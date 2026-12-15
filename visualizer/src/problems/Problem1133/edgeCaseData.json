@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1133",
+  "number": "1133",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count then scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No unique value",
+    "Single entry",
+    "Repeats above",
+    "Zero"
+  ],
+  "cases": [
+    {
+      "id": "req-none-unique",
+      "title": "Every value repeats",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No unique value",
+      "derivationTrace": "Requirement: when no value appears once the answer is the sentinel minus one",
+      "inputExample": "{\"nums\":[2,2,5,5]}",
+      "description": "Each value occurs twice, so the scan never finds a single count.",
+      "testCriteria": "The visual must show the full scan finishing without a match and return the sentinel.",
+      "patterns": [
+        "frequency-count",
+        "sentinel-result"
+      ]
+    },
+    {
+      "id": "req-single-entry",
+      "title": "Single entry is its own answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single entry",
+      "derivationTrace": "Requirement: a length of one is allowed and that value is unique",
+      "inputExample": "{\"nums\":[17]}",
+      "description": "The only value occurs once, so it is the answer.",
+      "testCriteria": "The visual must count one value and return it immediately.",
+      "patterns": [
+        "frequency-count",
+        "single-element"
+      ]
+    },
+    {
+      "id": "strat-repeats-above",
+      "title": "Larger repeated value is skipped",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats above",
+      "derivationTrace": "Strategy: scan from the largest value down and skip any with count above one",
+      "inputExample": "{\"nums\":[9,9,3,1]}",
+      "description": "The largest value 9 repeats, so the scan must move past it to the next unique value.",
+      "testCriteria": "The visual must show 9 being skipped and the answer coming from the smaller unique value.",
+      "patterns": [
+        "frequency-count",
+        "descending-scan"
+      ]
+    },
+    {
+      "id": "strat-zero-value",
+      "title": "Zero counts as a value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero",
+      "derivationTrace": "Strategy: zero is a legal value, so it must be counted like any other",
+      "inputExample": "{\"nums\":[0,4,4,0,2]}",
+      "description": "Zero appears twice and must not be treated as a missing value; the unique value is 2.",
+      "testCriteria": "The solver must return 2, and the visual must show zero as a counted key.",
+      "patterns": [
+        "frequency-count",
+        "zero-handling"
+      ]
+    }
+  ]
+}

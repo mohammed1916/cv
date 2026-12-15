@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2602",
+  "number": "2602",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums split at each query value",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Exact hit",
+    "Below all",
+    "Above all",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-exact",
+      "title": "Query equals an existing value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Exact hit",
+      "derivationTrace": "Requirement: a value already equal to the query costs nothing for that element",
+      "inputExample": "{\"nums\":[4,4],\"queries\":[4]}",
+      "description": "Both numbers already equal the query.",
+      "testCriteria": "The cost must be zero.",
+      "patterns": [
+        "prefix-sum",
+        "split-point"
+      ]
+    },
+    {
+      "id": "req-below",
+      "title": "Query below every number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Below all",
+      "derivationTrace": "Requirement: all numbers must be lowered, so every element pays the lowering cost",
+      "inputExample": "{\"nums\":[6,8],\"queries\":[1]}",
+      "description": "The target sits under the whole list.",
+      "testCriteria": "The cost must total the lowering work.",
+      "patterns": [
+        "prefix-sum",
+        "split-point"
+      ]
+    },
+    {
+      "id": "strat-above",
+      "title": "Query above every number",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Above all",
+      "derivationTrace": "Strategy: when the split is at the end, all numbers are raised",
+      "inputExample": "{\"nums\":[1,2],\"queries\":[9]}",
+      "description": "The target sits above the whole list, so only raising costs apply.",
+      "testCriteria": "The total must come from the raising side alone.",
+      "patterns": [
+        "prefix-sum",
+        "split-point"
+      ]
+    },
+    {
+      "id": "req-dup",
+      "title": "Repeated numbers each pay",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: every copy of a value is an element, so duplicates add their own cost",
+      "inputExample": "{\"nums\":[3,3,9],\"queries\":[3,8]}",
+      "description": "Two copies of a value sit below the second query and both must move.",
+      "testCriteria": "Each copy must be counted.",
+      "patterns": [
+        "prefix-sum",
+        "split-point"
+      ]
+    }
+  ]
+}

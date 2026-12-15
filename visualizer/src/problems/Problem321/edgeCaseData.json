@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem321",
+  "number": "321",
+  "approaches": [
+    { "id": "split-monotonic-stack-merge", "name": "Try every split with a monotonic stack and merge", "isMain": true }
+  ],
+  "tags": ["Single Source", "Full Length", "Leading Zero", "Equal Digits", "Tie Break"],
+  "cases": [
+    {
+      "id": "req-single-source",
+      "title": "One array can supply every digit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Source",
+      "derivationTrace": "Requirement: k can be filled from only one array when the other contributes zero digits",
+      "inputExample": "{\"nums1\": [9], \"nums2\": [1, 8], \"k\": 2}",
+      "description": "The largest two-digit result takes the 9 from the first array and the 8 from the second.",
+      "testCriteria": "The result is the largest two digits that keep the order inside each array.",
+      "patterns": ["split-enumeration", "greedy-merge"]
+    },
+    {
+      "id": "req-full-length",
+      "title": "The result can take all of k digits from one side",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Length",
+      "derivationTrace": "Requirement: k can equal the length of one array, so the whole answer comes from that array",
+      "inputExample": "{\"nums1\": [3, 4, 6], \"nums2\": [9], \"k\": 3}",
+      "description": "The split that takes all three digits from the first array must still be considered.",
+      "testCriteria": "The candidate with all three digits from nums1 is evaluated and can win.",
+      "patterns": ["split-enumeration", "monotonic-stack-subsequence"]
+    },
+    {
+      "id": "strat-leading-zero",
+      "title": "A result can start with zero digits",
+      "origin": "strategy",
+      "approach": "split-monotonic-stack-merge",
+      "tag": "Leading Zero",
+      "derivationTrace": "Strategy: the merge compares digit sequences directly, so zeros stay as ordinary digits",
+      "inputExample": "{\"nums1\": [0, 0], \"nums2\": [0], \"k\": 2}",
+      "description": "All digits are zero, so every candidate is the same. The answer is a two-digit string of zeros.",
+      "testCriteria": "The output is 00, and no digit is dropped to avoid a leading zero.",
+      "patterns": ["greedy-merge", "split-enumeration"]
+    },
+    {
+      "id": "strat-equal-digits-tie",
+      "title": "Equal digits need the merge tie rule",
+      "origin": "strategy",
+      "approach": "split-monotonic-stack-merge",
+      "tag": "Equal Digits",
+      "derivationTrace": "Strategy: when the next digits match, the merge must look at the rest of each suffix to choose a side",
+      "inputExample": "{\"nums1\": [5, 5], \"nums2\": [5, 5], \"k\": 3}",
+      "description": "Every digit is five, so the choice depends on which suffix is longer, and the merge rule decides which side to take from.",
+      "testCriteria": "The output is 555, and the merge does not drop any digit from either side.",
+      "patterns": ["greedy-merge", "monotonic-stack-subsequence"]
+    },
+    {
+      "id": "strat-tie-break-split",
+      "title": "Two splits can tie and the best one wins",
+      "origin": "strategy",
+      "approach": "split-monotonic-stack-merge",
+      "tag": "Tie Break",
+      "derivationTrace": "Strategy: the best candidate is compared lexicographically across all splits, so a later split can replace an earlier one",
+      "inputExample": "{\"nums1\": [6, 7], \"nums2\": [6, 0, 4], \"k\": 5}",
+      "description": "Several splits give candidates that start with the same digits. The comparison must keep the larger full candidate.",
+      "testCriteria": "The output is the lexicographically largest candidate over all valid splits.",
+      "patterns": ["split-enumeration", "greedy-merge"]
+    }
+  ]
+}

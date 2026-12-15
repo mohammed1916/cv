@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1880",
+  "number": "1880",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Decimal digit accumulation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leading Zeros",
+    "Near Match",
+    "Unequal Length"
+  ],
+  "cases": [
+    {
+      "id": "strat-sum-check",
+      "title": "Near matches are rejected",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Near Match",
+      "derivationTrace": "Accumulate each word as decimal digits",
+      "inputExample": "[\"ab\",\"cd\",\"ef\"]",
+      "description": "Two addends can be close to the target without matching it, so the comparison must be exact.",
+      "testCriteria": "The equality result must come from exact numeric addition and comparison, and a near match must be rejected.",
+      "patterns": [
+        "digit-accumulation"
+      ]
+    },
+    {
+      "id": "strat-length-mismatch",
+      "title": "Unequal lengths use place value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Unequal Length",
+      "derivationTrace": "Value equals 10 times prior value plus digit",
+      "inputExample": "[\"a\",\"bj\",\"jb\"]",
+      "description": "Words of different lengths must be placed by their positions, not compared as text.",
+      "testCriteria": "Each word must be converted by place value, so a shorter word is not treated as a different base.",
+      "patterns": [
+        "digit-accumulation"
+      ]
+    },
+    {
+      "id": "req-leading-zero-letters",
+      "title": "Leading zero letters add nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading Zeros",
+      "derivationTrace": "Requirement: leading zeros are value-neutral",
+      "inputExample": "[\"aja\",\"ab\",\"jj\"]",
+      "description": "The letter a maps to zero, so leading a letters must not change the numeric value.",
+      "testCriteria": "Leading zero letters must not change the numeric value of the word.",
+      "patterns": [
+        "digit-accumulation"
+      ]
+    },
+    {
+      "id": "req-all-zeros",
+      "title": "All-zero words compare equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leading Zeros",
+      "derivationTrace": "Requirement: zero words are valid",
+      "inputExample": "[\"a\",\"a\",\"a\"]",
+      "description": "Every word maps to zero, so the sum equals the target.",
+      "testCriteria": "The result must be true.",
+      "patterns": [
+        "digit-accumulation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2032",
+  "number": "2032",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Set membership counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Disjoint",
+    "Overlap"
+  ],
+  "cases": [
+    {
+      "id": "duplicates-inside-one-array",
+      "title": "Repeats inside one array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Repeated values inside one array must count once for that array.",
+      "inputExample": "{\"nums1\":[1,1,1],\"nums2\":[2],\"nums3\":[3]}",
+      "description": "The value 1 appears three times in one array but is present in only one set.",
+      "testCriteria": "The value 1 must not be returned; counting raw occurrences fails.",
+      "patterns": [
+        "set-membership"
+      ]
+    },
+    {
+      "id": "overlap-two-arrays-exactly",
+      "title": "Overlap of exactly two arrays",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "A value present in exactly two of the three sets must be returned.",
+      "inputExample": "{\"nums1\":[1,2],\"nums2\":[2,3],\"nums3\":[3]}",
+      "description": "Value 2 is in the first two arrays and value 3 is in the last two arrays.",
+      "testCriteria": "Both values with exactly two memberships must be returned.",
+      "patterns": [
+        "set-membership"
+      ]
+    },
+    {
+      "id": "disjoint-arrays",
+      "title": "Three disjoint arrays",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Disjoint",
+      "derivationTrace": "No value appears in two arrays, so nothing qualifies.",
+      "inputExample": "{\"nums1\":[1],\"nums2\":[2],\"nums3\":[3]}",
+      "description": "The answer should be empty when no value has two memberships.",
+      "testCriteria": "The solver must return an empty result, not a placeholder.",
+      "patterns": [
+        "set-membership",
+        "empty-result"
+      ]
+    }
+  ]
+}

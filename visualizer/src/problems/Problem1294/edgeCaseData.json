@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1294",
+  "number": "1294",
+  "approaches": [
+    { "id": "main", "name": "Filter then average", "isMain": true }
+  ],
+  "tags": ["Missing country", "Boundary labels", "Date filter"],
+  "cases": [
+    {
+      "id": "req-missing-country",
+      "title": "A country with no November reading",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing country",
+      "derivationTrace": "Requirement: a country may have readings only outside the month, so it has no average to label",
+      "inputExample": "{\"countries\":[{\"country_id\":1,\"country_name\":\"Peru\"},{\"country_id\":2,\"country_name\":\"Oman\"}],\"weather\":[{\"country_id\":1,\"weather_state\":18,\"day\":\"2019-10-31\"},{\"country_id\":2,\"weather_state\":20,\"day\":\"2019-11-15\"}]}",
+      "description": "Peru's only reading falls on the last day of October. The filter removes it, so Peru has no group to average.",
+      "testCriteria": "Peru does not appear in the result rows, and Oman is labelled from its single November reading.",
+      "patterns": ["filter-by-date", "group-average", "join-lookup"]
+    },
+    {
+      "id": "strat-boundary-labels",
+      "title": "Averages exactly on a limit",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary labels",
+      "derivationTrace": "Strategy: the label rule compares the average with 15 and 25, so the comparison inclusivity matters",
+      "inputExample": "{\"countries\":[{\"country_id\":3,\"country_name\":\"Fiji\"},{\"country_id\":4,\"country_name\":\"Ghana\"}],\"weather\":[{\"country_id\":3,\"weather_state\":14,\"day\":\"2019-11-01\"},{\"country_id\":3,\"weather_state\":16,\"day\":\"2019-11-30\"},{\"country_id\":4,\"weather_state\":24,\"day\":\"2019-11-10\"},{\"country_id\":4,\"weather_state\":26,\"day\":\"2019-11-20\"}]}",
+      "description": "Fiji averages exactly 15 and Ghana averages exactly 25. Each lands on a boundary that belongs to one label only.",
+      "testCriteria": "Fiji is labelled Cold because 15 is included in the cold band, and Ghana is labelled Hot because 25 is included in the hot band.",
+      "patterns": ["threshold-label", "boundary-equality"]
+    },
+    {
+      "id": "strat-outside-dates-ignored",
+      "title": "Readings outside November do not move the average",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Date filter",
+      "derivationTrace": "Strategy: the average is taken only over kept readings, so filtering must happen before the average",
+      "inputExample": "{\"countries\":[{\"country_id\":5,\"country_name\":\"Ireland\"}],\"weather\":[{\"country_id\":5,\"weather_state\":20,\"day\":\"2019-11-05\"},{\"country_id\":5,\"weather_state\":50,\"day\":\"2019-12-05\"}]}",
+      "description": "A December reading of 50 would pull the average into the hot band if it were included. The filter has to exclude it first.",
+      "testCriteria": "Only the November reading contributes, so Ireland is labelled from 20 and not from the mixed average.",
+      "patterns": ["filter-by-date", "group-average"]
+    }
+  ]
+}

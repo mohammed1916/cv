@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1495",
+  "number": "1495",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter then join",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicate airings",
+    "Series excluded",
+    "Date boundary",
+    "Not kid-friendly"
+  ],
+  "cases": [
+    {
+      "id": "req-dup",
+      "title": "Same movie airs twice in June",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicate airings",
+      "derivationTrace": "Requirement: list distinct titles, so repeated June airings produce one row",
+      "inputExample": "{\"content\":[{\"content_id\":1,\"title\":\"Harbor Lights\",\"Kids_content\":\"Y\",\"content_type\":\"Movies\"}],\"tv_program\":[{\"program_date\":\"2020-06-03\",\"content_id\":1,\"channel\":\"Alpha\"},{\"program_date\":\"2020-06-19\",\"content_id\":1,\"channel\":\"Beta\"}]}",
+      "description": "Two June airings of one kids movie should still return its title once.",
+      "testCriteria": "The output has a single row for Harbor Lights.",
+      "patterns": [
+        "sql-filter-join",
+        "distinct-output"
+      ]
+    },
+    {
+      "id": "str-series",
+      "title": "Kids series are excluded",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Series excluded",
+      "derivationTrace": "The filter on content_type removes the series before the join",
+      "inputExample": "{\"content\":[{\"content_id\":2,\"title\":\"Tidepool Friends\",\"Kids_content\":\"Y\",\"content_type\":\"Series\"},{\"content_id\":3,\"title\":\"Meadow Club\",\"Kids_content\":\"Y\",\"content_type\":\"Movies\"}],\"tv_program\":[{\"program_date\":\"2020-06-10\",\"content_id\":2,\"channel\":\"Alpha\"},{\"program_date\":\"2020-06-11\",\"content_id\":3,\"channel\":\"Alpha\"}]}",
+      "description": "The series aired in June but must not appear in the result.",
+      "testCriteria": "Only Meadow Club is returned.",
+      "patterns": [
+        "sql-filter-join",
+        "predicate-filter"
+      ]
+    },
+    {
+      "id": "str-edge",
+      "title": "June boundary dates",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Date boundary",
+      "derivationTrace": "The range is inclusive of June 1 and exclusive of July 1, so both edges need checking",
+      "inputExample": "{\"content\":[{\"content_id\":4,\"title\":\"Lantern Run\",\"Kids_content\":\"Y\",\"content_type\":\"Movies\"},{\"content_id\":5,\"title\":\"Paper Boats\",\"Kids_content\":\"Y\",\"content_type\":\"Movies\"}],\"tv_program\":[{\"program_date\":\"2020-05-31\",\"content_id\":4,\"channel\":\"Gamma\"},{\"program_date\":\"2020-07-01\",\"content_id\":5,\"channel\":\"Gamma\"}]}",
+      "description": "Both airings fall just outside June.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "sql-filter-join",
+        "date-range"
+      ]
+    },
+    {
+      "id": "str-adult",
+      "title": "Movie that is not kid-friendly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Not kid-friendly",
+      "derivationTrace": "Kids_content must be Y, so an adult movie in June is filtered out",
+      "inputExample": "{\"content\":[{\"content_id\":6,\"title\":\"Night Ferry\",\"Kids_content\":\"N\",\"content_type\":\"Movies\"}],\"tv_program\":[{\"program_date\":\"2020-06-07\",\"content_id\":6,\"channel\":\"Delta\"}]}",
+      "description": "The airing is in range but the content fails the kids condition.",
+      "testCriteria": "The result is empty.",
+      "patterns": [
+        "sql-filter-join",
+        "predicate-filter"
+      ]
+    }
+  ]
+}

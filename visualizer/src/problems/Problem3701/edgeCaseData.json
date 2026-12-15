@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3701",
+  "number": "3701",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Single signed pass",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Sign",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "one",
+      "title": "One value is added once",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: index zero is even, so one value is added",
+      "inputExample": "[42]",
+      "description": "The only element sits at an even index, so the answer is that element.",
+      "testCriteria": "The total equals the element with a plus sign.",
+      "patterns": [
+        "signed-pass"
+      ]
+    },
+    {
+      "id": "swing",
+      "title": "Large and small values alternate",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Sign",
+      "derivationTrace": "Strategy: the sign flips at each index, so the odd positions subtract large values",
+      "inputExample": "[100,1,100,1]",
+      "description": "Every odd position subtracts a value, so the total should swing down by the large values.",
+      "testCriteria": "The trace alternates the sign at each frame.",
+      "patterns": [
+        "signed-pass"
+      ]
+    },
+    {
+      "id": "pair",
+      "title": "Equal neighbours cancel",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Requirement: two equal values at adjacent indices cancel out",
+      "inputExample": "[5,5]",
+      "description": "Two equal values with opposite signs give zero.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "signed-pass"
+      ]
+    }
+  ]
+}

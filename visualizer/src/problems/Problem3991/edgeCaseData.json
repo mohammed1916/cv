@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3991",
+  "number": "3991",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Breadth-first search over arrangements",
+      "isMain": true
+    },
+    {
+      "id": "bidirectional-bfs",
+      "name": "Bidirectional breadth-first search"
+    },
+    {
+      "id": "iterative-deepening",
+      "name": "Iterative deepening with a budget table"
+    }
+  ],
+  "tags": [
+    "Sorted",
+    "Unreachable",
+    "Shortest"
+  ],
+  "cases": [
+    {
+      "id": "req-one-element",
+      "title": "A single element is already sorted",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted",
+      "derivationTrace": "A one-element permutation is the target itself",
+      "inputExample": "{\"nums\":[0],\"pre\":[1]}",
+      "description": "The search must return zero without any reversal.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "already-sorted"
+      ]
+    },
+    {
+      "id": "req-sorted-input",
+      "title": "Sorted input with usable prefixes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Sorted",
+      "derivationTrace": "Sorted input starts at the target, so no move is needed",
+      "inputExample": "{\"nums\":[0,1,2],\"pre\":[2,3]}",
+      "description": "The starting arrangement equals the target, which must short-circuit the search.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "already-sorted",
+        "early-exit"
+      ]
+    },
+    {
+      "id": "req-unreachable",
+      "title": "Only one reversal length that cannot escape",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "With only length two, the arrangement cycles between two states",
+      "inputExample": "{\"nums\":[2,1,0],\"pre\":[2]}",
+      "description": "Reversing the first two items only swaps between two arrangements, so the target is never reached.",
+      "testCriteria": "The solver's answer must agree with the rule in this description for this input.",
+      "patterns": [
+        "unreachable",
+        "cycle-detection"
+      ]
+    },
+    {
+      "id": "str-shortest-main",
+      "title": "Two lengths on a reversed array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shortest",
+      "derivationTrace": "A reversed array needs more than one step, so the breadth-first layers matter",
+      "inputExample": "{\"nums\":[3,2,1,0],\"pre\":[2,4]}",
+      "description": "Breadth-first search finds the first layer that reaches the target, which gives the fewest reversals.",
+      "testCriteria": "The answer must be the minimum number of reversals.",
+      "patterns": [
+        "bfs-states",
+        "shortest-moves"
+      ]
+    },
+    {
+      "id": "str-bidirectional-alt",
+      "title": "A mixed permutation for the two-sided search",
+      "origin": "strategy",
+      "approach": "bidirectional-bfs",
+      "tag": "Shortest",
+      "derivationTrace": "Searching from both ends meets in the middle of the reversal graph",
+      "inputExample": "{\"nums\":[2,0,3,1],\"pre\":[3,4,2]}",
+      "description": "The bidirectional alternative must meet at the same depth as the main search.",
+      "testCriteria": "The alternative must return the same fewest count as the main search.",
+      "patterns": [
+        "bidirectional-search",
+        "shortest-moves"
+      ]
+    }
+  ]
+}

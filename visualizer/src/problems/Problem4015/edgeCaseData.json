@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem4015",
+  "number": "4015",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth scan",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Depth",
+    "Tree shape",
+    "Single node"
+  ],
+  "cases": [
+    {
+      "id": "req-single-node",
+      "title": "A tree with only the root",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: the root alone is a valid tree with one node",
+      "inputExample": "{\"parent\":[-1],\"nums\":[5]}",
+      "description": "The smallest tree, where the root is also the deepest node.",
+      "testCriteria": "The weighted sum must equal the single value times its one level.",
+      "patterns": [
+        "tree-depth"
+      ]
+    },
+    {
+      "id": "str-depth-weight",
+      "title": "Weight each node by the levels at or below it",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Depth",
+      "derivationTrace": "Strategy: compute depths from the root, then use height minus depth plus one as the weight",
+      "inputExample": "{\"parent\":[-1,0,0,1,1],\"nums\":[3,1,4,1,5]}",
+      "description": "A small branching tree where nodes at different depths get different weights.",
+      "testCriteria": "The trace must show each node depth and the weight used for each node.",
+      "patterns": [
+        "tree-depth",
+        "weighted-sum"
+      ]
+    },
+    {
+      "id": "req-chain",
+      "title": "A straight path of nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree shape",
+      "derivationTrace": "Requirement: a path gives every node a distinct depth",
+      "inputExample": "{\"parent\":[-1,0,1,2,3],\"nums\":[2,2,2,2,2]}",
+      "description": "Each node has exactly one child, so depths run from zero to the last node.",
+      "testCriteria": "The depth of each node must increase by one along the chain.",
+      "patterns": [
+        "tree-depth",
+        "path-shape"
+      ]
+    },
+    {
+      "id": "req-star",
+      "title": "A star with many leaves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tree shape",
+      "derivationTrace": "Requirement: all leaves share the same depth",
+      "inputExample": "{\"parent\":[-1,0,0,0,0,0],\"nums\":[1,2,3,4,5,6]}",
+      "description": "The root has five leaf children, so the height is one for every leaf.",
+      "testCriteria": "Each leaf must get the same weight, and the root must get weight with the full height.",
+      "patterns": [
+        "tree-depth",
+        "weighted-sum"
+      ]
+    }
+  ]
+}

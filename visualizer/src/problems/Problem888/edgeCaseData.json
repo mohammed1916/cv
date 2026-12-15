@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem888",
+  "number": "888",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Match totals with a partner-size lookup",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal totals",
+    "Single bars",
+    "Lookup"
+  ],
+  "cases": [
+    {
+      "id": "str-partner-lookup",
+      "title": "Partner found by lookup",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lookup",
+      "derivationTrace": "Strategy: the required partner size is fixed by the total difference, so look it up instead of testing pairs",
+      "inputExample": "{\"A\":[1,2],\"B\":[2,3]}",
+      "description": "The gap between the two totals dictates exactly which size must cross from one box to the other.",
+      "testCriteria": "The visual must name a partner size, find it in the other box, and show both totals equal after the exchange.",
+      "patterns": [
+        "hash-lookup",
+        "difference-target"
+      ]
+    },
+    {
+      "id": "req-equal-totals",
+      "title": "Totals already equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal totals",
+      "derivationTrace": "Requirement: a zero difference means the exchanged bars must have the same size",
+      "inputExample": "{\"A\":[2,4],\"B\":[1,5]}",
+      "description": "When the totals already match the target partner size is the bar itself.",
+      "testCriteria": "The visual must show a zero required difference and select an equal-size pair.",
+      "patterns": [
+        "zero-difference"
+      ]
+    },
+    {
+      "id": "req-one-bar",
+      "title": "One bar in each box",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single bars",
+      "derivationTrace": "Requirement: each box holds exactly one bar so the only choice is a single pair",
+      "inputExample": "{\"A\":[1],\"B\":[2]}",
+      "description": "No search is needed when each side has one candidate.",
+      "testCriteria": "The visual must show one swap and the resulting totals must match.",
+      "patterns": [
+        "single-candidate"
+      ]
+    },
+    {
+      "id": "str-repeated-sizes",
+      "title": "Repeated sizes in one box",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Lookup",
+      "derivationTrace": "Strategy: membership of a size in the other box is enough, duplicates do not change the answer",
+      "inputExample": "{\"A\":[3,3,1],\"B\":[2,2]}",
+      "description": "Repeated values in a box should not create extra or missing partners.",
+      "testCriteria": "The lookup must treat repeated sizes consistently and must not report a partner that is absent from the other box.",
+      "patterns": [
+        "hash-lookup"
+      ]
+    }
+  ]
+}

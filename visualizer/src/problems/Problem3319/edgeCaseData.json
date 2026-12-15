@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3319",
+  "number": "3319",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Bottom-up subtree measurement",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Node",
+    "Perfect Root",
+    "Skewed",
+    "Missing Positions"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single node is a perfect subtree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: one node is a perfect tree of height zero, so the list has one size",
+      "inputExample": "{\"tree\":[1],\"k\":1}",
+      "description": "The smallest tree.",
+      "testCriteria": "The answer must be size 1 for the only perfect subtree.",
+      "patterns": [
+        "subtree-measure",
+        "post-order"
+      ]
+    },
+    {
+      "id": "str-perfect",
+      "title": "Perfect root with many perfect subtrees",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Perfect Root",
+      "derivationTrace": "Strategy: a full tree has perfect subtrees at every level, so the sizes repeat by level",
+      "inputExample": "{\"tree\":[1,2,3,4,5,6,7],\"k\":2}",
+      "description": "A complete binary tree whose perfect subtrees appear at every level.",
+      "testCriteria": "The trace must list each perfect subtree size and the k-th largest value.",
+      "patterns": [
+        "subtree-measure",
+        "sorted-sizes"
+      ]
+    },
+    {
+      "id": "str-skewed",
+      "title": "Skewed tree has few perfect subtrees",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Skewed",
+      "derivationTrace": "Strategy: a chain of one-child nodes is never perfect above the leaf",
+      "inputExample": "{\"tree\":[1,2,null,3,null,4],\"k\":1}",
+      "description": "A branch that goes one way with missing children.",
+      "testCriteria": "The solver must not count the unbalanced nodes as perfect.",
+      "patterns": [
+        "subtree-measure",
+        "perfect-check"
+      ]
+    },
+    {
+      "id": "str-k",
+      "title": "k larger than the count",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Missing Positions",
+      "derivationTrace": "Strategy: when k exceeds the number of perfect subtrees, the answer has no valid position",
+      "inputExample": "{\"tree\":[1,2,3],\"k\":3}",
+      "description": "Few perfect subtrees with a k that is too large.",
+      "testCriteria": "The solver must report that the position does not exist.",
+      "patterns": [
+        "subtree-measure",
+        "bounds-check"
+      ]
+    }
+  ]
+}

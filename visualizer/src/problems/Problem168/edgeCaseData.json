@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem168",
+  "number": "168",
+  "approaches": [
+    { "id": "main", "name": "Bijective base-26 with a shift", "isMain": true }
+  ],
+  "tags": ["Boundary", "Carry", "Upper Limit", "Two Letters"],
+  "cases": [
+    {
+      "id": "req-last-single-letter",
+      "title": "The last one-letter column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: 26 is the last single-letter title, so it must not carry into two letters",
+      "inputExample": "26",
+      "description": "Subtracting one first makes the remainder land on the last letter with no leftover column.",
+      "testCriteria": "The answer is \"Z\".",
+      "patterns": ["bijective-base26"]
+    },
+    {
+      "id": "req-first-two-letter",
+      "title": "The first two-letter column",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Carry",
+      "derivationTrace": "Requirement: 27 is the first two-letter title, so the shift must produce a second letter",
+      "inputExample": "27",
+      "description": "Without the subtract-one shift the remainder would be wrong; this case checks that the carry creates the leading letter.",
+      "testCriteria": "The answer is \"AA\".",
+      "patterns": ["bijective-base26"]
+    },
+    {
+      "id": "req-upper-limit",
+      "title": "The largest allowed column number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Upper Limit",
+      "derivationTrace": "Requirement: the input can be as large as 2^31 - 1, so the loop must handle many letters",
+      "inputExample": "2147483647",
+      "description": "The title is long, so the test checks that every remainder is written and reversed correctly.",
+      "testCriteria": "The answer is the solver's seven-letter title, checked against the bijective base-26 expansion of the input.",
+      "patterns": ["bijective-base26", "digit-loop"]
+    },
+    {
+      "id": "str-three-letter-start",
+      "title": "The first three-letter column",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Letters",
+      "derivationTrace": "Strategy: 702 is the last two-letter title and 703 must roll over into three letters",
+      "inputExample": "703",
+      "description": "The shift makes each carry move one place left, so the first three-letter title appears exactly at this boundary.",
+      "testCriteria": "The answer is \"AAA\".",
+      "patterns": ["bijective-base26", "carry-boundary"]
+    }
+  ]
+}

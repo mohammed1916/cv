@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3497",
+  "number": "3497",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "SQL join with trial and paid aggregation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Trial only",
+    "Paid before trial",
+    "Rounding",
+    "Multiple users"
+  ],
+  "cases": [
+    {
+      "id": "req-trial-only",
+      "title": "A user with only trial rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Trial only",
+      "derivationTrace": "Requirement: a user with no paid row cannot convert, so the user must not appear in the report",
+      "inputExample": "{\"user_activity\":[{\"user_id\":7,\"activity_date\":\"2026-01-01\",\"activity_type\":\"trial\",\"activity_duration\":5}]}",
+      "description": "A trial with no later paid row is not a conversion, so the output for this user should be empty.",
+      "testCriteria": "The solver should show the join producing no row for this user.",
+      "patterns": [
+        "inner-join",
+        "conversion-filter"
+      ]
+    },
+    {
+      "id": "req-same-day",
+      "title": "Paid on the same day as trial",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Paid before trial",
+      "derivationTrace": "Requirement: a paid row must fall after the first trial row to count, so a same-day row needs an explicit rule",
+      "inputExample": "{\"user_activity\":[{\"user_id\":8,\"activity_date\":\"2026-02-10\",\"activity_type\":\"trial\",\"activity_duration\":4},{\"user_id\":8,\"activity_date\":\"2026-02-10\",\"activity_type\":\"paid\",\"activity_duration\":6}]}",
+      "description": "This input tests the strict comparison in the conversion rule rather than an inclusive one.",
+      "testCriteria": "The solver should show whether the same-day paid row is excluded by the strict date comparison.",
+      "patterns": [
+        "strict-date-compare"
+      ]
+    },
+    {
+      "id": "str-avg",
+      "title": "Two-decimal average",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Rounding",
+      "derivationTrace": "Strategy: averages are computed per user and rounded to two decimals at the end",
+      "inputExample": "{\"user_activity\":[{\"user_id\":9,\"activity_date\":\"2026-03-01\",\"activity_type\":\"trial\",\"activity_duration\":3},{\"user_id\":9,\"activity_date\":\"2026-03-05\",\"activity_type\":\"paid\",\"activity_duration\":4},{\"user_id\":9,\"activity_date\":\"2026-03-07\",\"activity_type\":\"paid\",\"activity_duration\":5}]}",
+      "description": "Multiple paid rows force the duration average to be taken per user, which then needs rounding.",
+      "testCriteria": "The solver should show the averaged value for the user with the rounding applied once.",
+      "patterns": [
+        "group-average",
+        "round-two-decimals"
+      ]
+    },
+    {
+      "id": "str-many",
+      "title": "Several users in one report",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Multiple users",
+      "derivationTrace": "Strategy: the first-trial subquery is grouped by user, so each user is evaluated separately",
+      "inputExample": "{\"user_activity\":[{\"user_id\":1,\"activity_date\":\"2026-04-01\",\"activity_type\":\"trial\",\"activity_duration\":2},{\"user_id\":2,\"activity_date\":\"2026-04-02\",\"activity_type\":\"trial\",\"activity_duration\":8},{\"user_id\":2,\"activity_date\":\"2026-04-09\",\"activity_type\":\"paid\",\"activity_duration\":10}]}",
+      "description": "One user converts and one does not, which checks that the grouping keeps them apart.",
+      "testCriteria": "The solver should show only the converted user in the output.",
+      "patterns": [
+        "group-by-user",
+        "conversion-filter"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3457",
+  "number": "3457",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort then alternate picks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum Size",
+    "Ties",
+    "Even Days Discard",
+    "Odd Days"
+  ],
+  "cases": [
+    {
+      "id": "req-min-size",
+      "title": "Smallest valid input",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Size",
+      "derivationTrace": "Requirement: the count is a multiple of four, so four is the smallest legal input",
+      "inputExample": "[1,2,3,4]",
+      "description": "One odd day and one even day consume the four pizzas.",
+      "testCriteria": "Answer must follow the odd and even rules exactly.",
+      "patterns": [
+        "greedy-choice",
+        "minimal-input"
+      ]
+    },
+    {
+      "id": "req-ties",
+      "title": "Equal weights",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: equal weights make the choice of which pizza to discard irrelevant to the sum",
+      "inputExample": "[5,5,5,5,5,5,5,5]",
+      "description": "Every pick has the same weight, so the total depends only on counts.",
+      "testCriteria": "Answer must not depend on the order of equal weights.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    },
+    {
+      "id": "strat-discard",
+      "title": "Even day discards the second heaviest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even Days Discard",
+      "derivationTrace": "Strategy: the even day throws away the next pizza after the odd picks",
+      "inputExample": "[10,1,9,8,2,7,3,4]",
+      "description": "The discarded pizza is the heaviest remaining one, so the choice matters for the sum.",
+      "testCriteria": "Answer must show the discard before the gain on even days.",
+      "patterns": [
+        "greedy-choice",
+        "sort-then-pick"
+      ]
+    },
+    {
+      "id": "strat-odd-heavy",
+      "title": "Heaviest pizza on odd days",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd Days",
+      "derivationTrace": "Strategy: odd days take the heaviest unused pizza",
+      "inputExample": "[50,1,40,2]",
+      "description": "The largest value is always taken on the first odd day.",
+      "testCriteria": "Answer must include the heaviest pizza in the total.",
+      "patterns": [
+        "greedy-choice"
+      ]
+    }
+  ]
+}

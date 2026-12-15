@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3525",
+  "number": "3525",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Segment tree of remainder counts with point updates",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Persistence",
+    "Leaf",
+    "Modulus",
+    "Start"
+  ],
+  "cases": [
+    {
+      "id": "req-persist",
+      "title": "An update stays for later queries",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Persistence",
+      "derivationTrace": "Requirement: each query overwrites one value permanently",
+      "inputExample": "{\"nums\":[2,3,4,5],\"k\":3,\"queries\":[[1,6,0,0],[0,2,0,1]]}",
+      "description": "The second query must see the earlier overwrite, which tests point-update persistence.",
+      "testCriteria": "The second answer must use the updated array.",
+      "patterns": [
+        "point-update",
+        "segment-tree"
+      ]
+    },
+    {
+      "id": "req-leaf",
+      "title": "Single element array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaf",
+      "derivationTrace": "Requirement: a one-element array is a single leaf prefix",
+      "inputExample": "{\"nums\":[4],\"k\":2,\"queries\":[[0,5,0,1]]}",
+      "description": "The tree has only one leaf, so the start index is the only position.",
+      "testCriteria": "The answer must count the one end position.",
+      "patterns": [
+        "segment-tree"
+      ]
+    },
+    {
+      "id": "str-start",
+      "title": "Start in the middle of the array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Start",
+      "derivationTrace": "Strategy: nodes covering start onward must be selected without including earlier positions",
+      "inputExample": "{\"nums\":[1,2,3,4,5],\"k\":4,\"queries\":[[2,3,2,0]]}",
+      "description": "The query starts partway, so the descent must skip earlier nodes.",
+      "testCriteria": "The answer must count only end positions at or after start.",
+      "patterns": [
+        "segment-tree",
+        "range-query"
+      ]
+    },
+    {
+      "id": "req-modulus",
+      "title": "Modulus five with a zero product",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Modulus",
+      "derivationTrace": "Requirement: a zero value makes every later product zero modulo k",
+      "inputExample": "{\"nums\":[3,5,7],\"k\":5,\"queries\":[[0,10,0,0],[2,2,0,0]]}",
+      "description": "A value that is a multiple of k makes every product that includes it zero modulo k, so the remainder counts collapse.",
+      "testCriteria": "The answer must reflect the zero remainder for every end position that includes the multiple.",
+      "patterns": [
+        "remainder-merge"
+      ]
+    }
+  ]
+}

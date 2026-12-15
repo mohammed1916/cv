@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3235",
+  "number": "3235",
+  "approaches": [
+    { "id": "main", "name": "Wall of touching circles", "isMain": true }
+  ],
+  "tags": ["Corner Covered", "Wall Chain", "Separated Circles", "Edge Touch"],
+  "cases": [
+    {
+      "id": "strat-corner-covered",
+      "title": "A circle covers the start corner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corner Covered",
+      "derivationTrace": "Strategy: a corner inside any circle is blocked before any wall search begins",
+      "inputExample": "{\"x\":4,\"y\":4,\"circles\":[[1,1,2]]}",
+      "description": "The circle is centred near the origin and its radius reaches the start corner.",
+      "testCriteria": "The solver must return false immediately and show the covering circle as the reason.",
+      "patterns": ["circle-barrier", "early-exit"]
+    },
+    {
+      "id": "strat-chain-wall",
+      "title": "Two overlapping circles form a wall",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wall Chain",
+      "derivationTrace": "Strategy: a circle on the near edges and a circle on the far edges that overlap block every path between corners",
+      "inputExample": "{\"x\":6,\"y\":6,\"circles\":[[0,3,3],[3,6,3]]}",
+      "description": "Each circle touches one pair of walls, and the two overlap, so the barrier connects them.",
+      "testCriteria": "The solver must follow the overlap and report that the far corner is unreachable.",
+      "patterns": ["circle-barrier", "graph-reachability"]
+    },
+    {
+      "id": "strat-separated",
+      "title": "Circles that do not overlap leave a gap",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Separated Circles",
+      "derivationTrace": "Strategy: two circles that touch walls but do not overlap leave a passage between them",
+      "inputExample": "{\"x\":8,\"y\":8,\"circles\":[[0,4,1],[8,4,1]]}",
+      "description": "The circles sit far apart, so no chain can connect the two sides.",
+      "testCriteria": "The solver must not merge circles that only come close, and must report the corner reachable.",
+      "patterns": ["circle-barrier", "exact-distance-check"]
+    },
+    {
+      "id": "req-edge-touch",
+      "title": "A circle tangent to a wall",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Edge Touch",
+      "derivationTrace": "Requirement: circles and the rectangle use integer coordinates, so a tangent contact is an exact squared-distance equality",
+      "inputExample": "{\"x\":5,\"y\":5,\"circles\":[[2,5,2]]}",
+      "description": "The circle just reaches the top wall, so whether tangency counts as touching decides the wall search.",
+      "testCriteria": "The solver must apply the inclusive comparison used by its distance test and show the result consistently.",
+      "patterns": ["circle-barrier", "exact-distance-check", "tangent-case"]
+    }
+  ]
+}

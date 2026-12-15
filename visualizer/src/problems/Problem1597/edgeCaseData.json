@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1597",
+  "number": "1597",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Shunting-yard style stack build",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single number",
+    "Precedence",
+    "Left association",
+    "Parentheses"
+  ],
+  "cases": [
+    {
+      "id": "req-single-number",
+      "title": "Expression is one number",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single number",
+      "derivationTrace": "Requirement: an expression with no operators is a single leaf",
+      "inputExample": "\"42\"",
+      "description": "The tree is one node and nothing needs to be combined.",
+      "testCriteria": "The root must be the number itself.",
+      "patterns": [
+        "shunting-yard",
+        "operator-stack"
+      ]
+    },
+    {
+      "id": "strat-precedence",
+      "title": "Multiplication binds before addition",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Precedence",
+      "derivationTrace": "Strategy: a multiply waits on the stack only if the operator below has lower precedence",
+      "inputExample": "\"2+3*4\"",
+      "description": "The multiplication must become a subtree under the addition.",
+      "testCriteria": "The tree must group 3 and 4 before combining with 2.",
+      "patterns": [
+        "shunting-yard",
+        "operator-stack"
+      ]
+    },
+    {
+      "id": "strat-left-assoc",
+      "title": "Equal precedence associates left",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Left association",
+      "derivationTrace": "Strategy: when the incoming operator has equal precedence, combine the waiting one first",
+      "inputExample": "\"8/2/2\"",
+      "description": "Equal-precedence division must group from the left.",
+      "testCriteria": "The root must combine the first two operands before the last one.",
+      "patterns": [
+        "shunting-yard",
+        "operator-stack"
+      ]
+    },
+    {
+      "id": "strat-parens",
+      "title": "Parentheses form barriers",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parentheses",
+      "derivationTrace": "Strategy: an opening parenthesis is pushed as a barrier that stops lower-precedence pops",
+      "inputExample": "\"(1+2)*(3-4)\"",
+      "description": "Each parenthesised group must become its own subtree before the outer multiply.",
+      "testCriteria": "The root must be the multiplication whose children are the two grouped subtrees.",
+      "patterns": [
+        "shunting-yard",
+        "operator-stack"
+      ]
+    }
+  ]
+}

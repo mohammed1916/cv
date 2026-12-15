@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem639",
+  "number": "639",
+  "approaches": [
+    { "id": "main", "name": "Linear DP over positions", "isMain": true }
+  ],
+  "tags": ["Zero", "Star", "Two-Digit", "Modulo"],
+  "cases": [
+    {
+      "id": "req-leading-zero",
+      "title": "A lone zero cannot be decoded",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the digit 0 has no letter of its own, so a zero must pair with the digit before it",
+      "inputExample": "\"06\"",
+      "description": "The first character is zero and cannot stand alone. The pair 06 is also not a valid code, so no decoding exists.",
+      "testCriteria": "The answer is 0.",
+      "patterns": ["zero-handling", "impossible-state"]
+    },
+    {
+      "id": "req-star-alone",
+      "title": "A single star has nine readings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Star",
+      "derivationTrace": "Requirement: a star stands for any digit from one to nine, and zero is excluded",
+      "inputExample": "\"*\"",
+      "description": "The star can be any letter from A to I, so there are nine decodings and none for zero.",
+      "testCriteria": "The answer is 9.",
+      "patterns": ["wildcard-digit", "base-case"]
+    },
+    {
+      "id": "strategy-star-pair-branch",
+      "title": "A star can join a digit into a two-digit code",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two-Digit",
+      "derivationTrace": "Strategy: at each position add the single-character branch and, when the previous digit allows it, the two-character branch",
+      "inputExample": "\"1*\"",
+      "description": "The one before the star allows every pair from ten to nineteen, so the two-character branch adds nine more readings to the single-character branch.",
+      "testCriteria": "The answer is 18.",
+      "patterns": ["linear-dp", "two-digit-branch"]
+    },
+    {
+      "id": "strategy-pair-limit",
+      "title": "A two is limited to pairs up to twenty-six",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two-Digit",
+      "derivationTrace": "Strategy: after a two, the second character can only be a digit from zero to six for a valid pair",
+      "inputExample": "\"2*\"",
+      "description": "After a two, only the pairs twenty through twenty-six are valid, so the pair branch contributes six readings instead of nine.",
+      "testCriteria": "The answer is 15.",
+      "patterns": ["linear-dp", "two-digit-branch"]
+    },
+    {
+      "id": "strategy-long-modulo",
+      "title": "Long star runs need the modulus",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Modulo",
+      "derivationTrace": "Strategy: each prefix count grows by a factor near fifteen, so every addition must reduce modulo 1e9+7",
+      "inputExample": "\"****************************************\"",
+      "description": "Forty stars produce counts far beyond the modulus, so the running values must be reduced at each step.",
+      "testCriteria": "The answer must equal the linear recurrence reduced modulo 1000000007 at every position.",
+      "patterns": ["linear-dp", "modular-arithmetic"]
+    }
+  ]
+}

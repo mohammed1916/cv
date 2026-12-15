@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2941",
+  "number": "2941",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Distinct gcd groups per right end",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length",
+    "Gcd",
+    "Large"
+  ],
+  "cases": [
+    {
+      "id": "req-whole-array",
+      "title": "Only the full array is long enough",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "When k equals the array length, only one subarray qualifies",
+      "inputExample": "{\"nums\":[5,2,7],\"k\":3}",
+      "description": "Checks the lower length bound on the only candidate.",
+      "testCriteria": "Solver answers using the whole array.",
+      "patterns": [
+        "gcd-grouping",
+        "length-bound"
+      ]
+    },
+    {
+      "id": "strat-gcd-collapse",
+      "title": "Equal values keep one gcd group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gcd",
+      "derivationTrace": "All subarrays share one gcd, so the groups should collapse to one entry per right end",
+      "inputExample": "{\"nums\":[6,6,6,6],\"k\":1}",
+      "description": "Tests that repeated gcds do not create extra groups.",
+      "testCriteria": "Solver result equals the best gcd times sum over subarrays.",
+      "patterns": [
+        "gcd-grouping",
+        "group-merge"
+      ]
+    },
+    {
+      "id": "strat-group-merge",
+      "title": "Distinct gcds merge as the scan moves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Gcd",
+      "derivationTrace": "Each new value can merge older groups whose gcd shrinks",
+      "inputExample": "{\"nums\":[8,12,6,9,15],\"k\":2}",
+      "description": "Exercises the merge of groups when the running gcd changes.",
+      "testCriteria": "Solver result matches the brute-force maximum over length-two and longer subarrays.",
+      "patterns": [
+        "gcd-grouping",
+        "prefix-sum"
+      ]
+    },
+    {
+      "id": "req-large-values",
+      "title": "Large values and a long subarray",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large",
+      "derivationTrace": "Large gcd times sum products need exact integer arithmetic",
+      "inputExample": "{\"nums\":[1000,1000,999],\"k\":2}",
+      "description": "Checks the product does not lose precision.",
+      "testCriteria": "Solver returns the exact maximum.",
+      "patterns": [
+        "gcd-grouping",
+        "exact-arithmetic"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem59",
+  "number": "59",
+  "approaches": [
+    { "id": "main", "name": "Shrinking boundaries", "isMain": true }
+  ],
+  "tags": ["Smallest Board", "Center Cell", "Even Side"],
+  "cases": [
+    {
+      "id": "req-smallest-board",
+      "title": "A one-cell matrix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest Board",
+      "derivationTrace": "Requirement: n is at least 1, so the single cell must receive the value 1",
+      "inputExample": "1",
+      "description": "The first side fills the only cell, and the boundaries must then cross without writing again.",
+      "testCriteria": "The output is the one-by-one matrix holding 1.",
+      "patterns": ["boundary-shrink", "spiral-fill"]
+    },
+    {
+      "id": "strat-even-side",
+      "title": "Even side has no single center cell",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even Side",
+      "derivationTrace": "With an even side, the last filled values form a two-cell gap rather than one center cell",
+      "inputExample": "4",
+      "description": "The boundaries meet between rows and columns, so the fill must stop cleanly without a half-filled ring.",
+      "testCriteria": "All 16 cells hold the values 1 to 16 once each, with no cell left empty and no value written twice.",
+      "patterns": ["boundary-shrink", "spiral-fill"]
+    },
+    {
+      "id": "strat-odd-center",
+      "title": "The center cell is filled last",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Center Cell",
+      "derivationTrace": "With an odd side, the innermost remaining cell is the center and receives the final value",
+      "inputExample": "5",
+      "description": "After every outer ring is filled, one center cell is left, and it takes the largest value.",
+      "testCriteria": "The center cell holds 25, and every value from 1 to 25 appears once.",
+      "patterns": ["boundary-shrink", "spiral-fill"]
+    }
+  ]
+}

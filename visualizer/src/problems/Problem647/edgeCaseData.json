@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem647",
+  "number": "647",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Expand around centres",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Character",
+    "Whole String",
+    "Even Centres",
+    "Stop Early"
+  ],
+  "cases": [
+    {
+      "id": "req-single-character",
+      "title": "One character is one palindrome",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Character",
+      "derivationTrace": "Requirement: a single character is a palindrome of length one",
+      "inputExample": "\"a\"",
+      "description": "The only substring is the character itself, so the count is one.",
+      "testCriteria": "The answer is 1.",
+      "patterns": [
+        "base-case",
+        "odd-centre"
+      ]
+    },
+    {
+      "id": "req-repeated-letter",
+      "title": "A run of equal letters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Whole String",
+      "derivationTrace": "Requirement: every substring of a constant string is a palindrome, so the count is the number of substrings",
+      "inputExample": "\"aaaa\"",
+      "description": "Each of the ten substrings of four equal letters reads the same in both directions.",
+      "testCriteria": "The answer is 10.",
+      "patterns": [
+        "center-expansion",
+        "full-match"
+      ]
+    },
+    {
+      "id": "strategy-even-centre",
+      "title": "An even length centre is counted",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Even Centres",
+      "derivationTrace": "Strategy: an even-length palindrome has its centre between two characters, which must be tried as well",
+      "inputExample": "\"abba\"",
+      "description": "The even centre in the middle yields two palindromes, bb and abba, that odd centres alone would miss.",
+      "testCriteria": "The answer is 6.",
+      "patterns": [
+        "center-expansion",
+        "even-centre"
+      ]
+    },
+    {
+      "id": "strategy-stop-on-mismatch",
+      "title": "Expansion stops at the first mismatch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Stop Early",
+      "derivationTrace": "Strategy: expansion from a centre must stop as soon as the two ends differ",
+      "inputExample": "\"abcdcb\"",
+      "description": "The centre at the d expands to cdc and then bcdcb, and then stops at the edge of the string. Expansion from other centres stops at the first mismatched pair, and continuing past it would count invalid substrings.",
+      "testCriteria": "The answer is 8.",
+      "patterns": [
+        "center-expansion",
+        "early-termination"
+      ]
+    }
+  ]
+}

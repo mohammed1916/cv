@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1709",
+  "number": "1709",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Lead the next visit, then group max",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Date ends",
+    "Single visit",
+    "Ordering",
+    "Interleaved users"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One visit runs to the end date",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single visit",
+      "derivationTrace": "Requirement: the last visit of each user is measured to 2021-01-01, so a lone visit still needs a window",
+      "inputExample": "{\"UserVisits\":[{\"user_id\":7,\"visit_date\":\"2020-12-30\"}]}",
+      "description": "A user with a single visit has no next visit, so the only window is from that visit to the end date.",
+      "testCriteria": "The answer for user 7 must be the number of days from 2020-12-30 to 2021-01-01.",
+      "patterns": [
+        "window-to-end",
+        "sorted-consecutive-pairs"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "A visit on the end date gives a zero window",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Date ends",
+      "derivationTrace": "Strategy: LEAD is NULL for the final row, so the end-date fallback is applied to a row that already sits on that date",
+      "inputExample": "{\"UserVisits\":[{\"user_id\":3,\"visit_date\":\"2020-06-01\"},{\"user_id\":3,\"visit_date\":\"2021-01-01\"}]}",
+      "description": "The second visit falls exactly on the end date, so its trailing window is empty while the gap before it is the candidate.",
+      "testCriteria": "The result for user 3 must come from the June gap, not from the zero-length tail window.",
+      "patterns": [
+        "window-to-end",
+        "zero-length-window"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Rows from different users are interleaved",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interleaved users",
+      "derivationTrace": "Strategy: the partition must reset at each user boundary, so the sort by user then date is tested with scrambled input",
+      "inputExample": "{\"UserVisits\":[{\"user_id\":2,\"visit_date\":\"2020-03-10\"},{\"user_id\":1,\"visit_date\":\"2020-09-01\"},{\"user_id\":2,\"visit_date\":\"2020-01-05\"},{\"user_id\":1,\"visit_date\":\"2020-02-01\"}]}",
+      "description": "Rows arrive out of order and two users share the table, so a window must never cross from one user into another.",
+      "testCriteria": "Each user result must use only that user visits; the end-date fallback must apply to each user last visit.",
+      "patterns": [
+        "partition-by-key",
+        "sorted-consecutive-pairs"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "The largest gap sits in the middle",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Date ends",
+      "derivationTrace": "Requirement: the biggest window is a maximum over all windows, not the final one",
+      "inputExample": "{\"UserVisits\":[{\"user_id\":5,\"visit_date\":\"2020-01-01\"},{\"user_id\":5,\"visit_date\":\"2020-01-03\"},{\"user_id\":5,\"visit_date\":\"2020-11-01\"},{\"user_id\":5,\"visit_date\":\"2020-11-02\"}]}",
+      "description": "The longest run of days is a middle gap, so a solver that only looks at the tail window would be wrong.",
+      "testCriteria": "The answer must be the middle gap in days, which is larger than the tail window.",
+      "patterns": [
+        "maximum-of-gaps",
+        "sorted-consecutive-pairs"
+      ]
+    }
+  ]
+}

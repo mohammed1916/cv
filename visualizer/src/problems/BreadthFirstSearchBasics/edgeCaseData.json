@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "folder": "BreadthFirstSearchBasics",
+  "number": "B10",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Layered queue from the start vertex",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Graph",
+    "Breadth-First Search",
+    "Cycle",
+    "Disconnected",
+    "Single Vertex",
+    "Repeated Edge"
+  ],
+  "cases": [
+    {
+      "id": "strat-layers",
+      "title": "Layers appear in distance order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Breadth-First Search",
+      "derivationTrace": "Strategy: a FIFO queue expands the nearest vertices first",
+      "inputExample": "{\"n\":5,\"edges\":[[0,3],[3,1],[0,2],[2,4]],\"start\":0}",
+      "description": "Vertices at distance one are queued before anything at distance two is expanded.",
+      "testCriteria": "Distances are nondecreasing in visiting order, and each vertex gets the length of its shortest path.",
+      "patterns": [
+        "layered-queue",
+        "shortest-edge-count"
+      ]
+    },
+    {
+      "id": "strat-cycle",
+      "title": "A cycle does not reschedule a vertex",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycle",
+      "derivationTrace": "Strategy: mark a vertex when it is queued",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1],[1,2],[2,0],[2,3]],\"start\":3}",
+      "description": "The triangle creates a loop back to already-discovered vertices.",
+      "testCriteria": "No vertex is queued twice; the visual shows skipped already-discovered neighbours.",
+      "patterns": [
+        "visited-on-enqueue"
+      ]
+    },
+    {
+      "id": "req-disconnected",
+      "title": "Unreachable vertices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Disconnected",
+      "derivationTrace": "Requirement: a start can only reach its own component",
+      "inputExample": "{\"n\":4,\"edges\":[[0,1]],\"start\":2}",
+      "description": "Vertices outside the start's component have no path from the start.",
+      "testCriteria": "Unreachable vertices keep an empty distance and are not drawn with a finite distance.",
+      "patterns": [
+        "unreachable-vertex"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single vertex with no edges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Vertex",
+      "derivationTrace": "Requirement: the start is the only vertex",
+      "inputExample": "{\"n\":1,\"edges\":[],\"start\":0}",
+      "description": "The adjacency list is empty, so the queue empties after one step.",
+      "testCriteria": "The start has distance zero and no other vertex is reported.",
+      "patterns": [
+        "trivial-graph"
+      ]
+    },
+    {
+      "id": "req-repeated-edge",
+      "title": "Repeated undirected edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Edge",
+      "derivationTrace": "Requirement: an undirected edge listed twice is still one connection",
+      "inputExample": "{\"n\":3,\"edges\":[[0,1],[1,0],[1,2]],\"start\":0}",
+      "description": "The duplicate edge must not change any distance or queue a vertex twice.",
+      "testCriteria": "Distances match a graph with one copy of each edge.",
+      "patterns": [
+        "duplicate-edge"
+      ]
+    }
+  ]
+}

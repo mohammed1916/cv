@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3390",
+  "number": "3390",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-team streak counter over time-sorted passes",
+      "isMain": true
+    },
+    {
+      "id": "sql",
+      "name": "Run grouping with window sums",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single Team",
+    "Ties in Time",
+    "Team Reset",
+    "Empty Team"
+  ],
+  "cases": [
+    {
+      "id": "req-one-team",
+      "title": "One team with an unbroken chain",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Team",
+      "derivationTrace": "Requirement: every pass stays inside one team, so one run covers all passes",
+      "inputExample": "{\"teams\":{\"red\":[\"a\",\"b\",\"c\"]},\"passes\":[[\"a\",1,\"b\"],[\"b\",2,\"c\"]]}",
+      "description": "A single team whose passes never leave it should report a streak equal to the number of its passes.",
+      "testCriteria": "The streak counter climbs with each pass and the reported best equals the number of passes.",
+      "patterns": [
+        "running-streak",
+        "single-group"
+      ]
+    },
+    {
+      "id": "strat-reset",
+      "title": "Outside pass resets the sender run",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Team Reset",
+      "derivationTrace": "Strategy: a pass to another team ends the sender team run but not the run of the receiver",
+      "inputExample": "{\"teams\":{\"blue\":[\"p\",\"q\"],\"gold\":[\"r\"]},\"passes\":[[\"p\",1,\"q\"],[\"p\",2,\"r\"],[\"p\",3,\"q\"]]}",
+      "description": "One pass leaves the team and resets its streak; the next in-team pass starts a new count from one.",
+      "testCriteria": "The trace shows the streak returning to zero on the outside pass and the best staying at the earlier peak.",
+      "patterns": [
+        "running-streak",
+        "reset-on-break"
+      ]
+    },
+    {
+      "id": "strat-ties",
+      "title": "Passes sharing a timestamp",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties in Time",
+      "derivationTrace": "Strategy: sorting by time must keep the original order between equal timestamps, or the streak changes",
+      "inputExample": "{\"teams\":{\"one\":[\"x\",\"y\"]},\"passes\":[[\"x\",5,\"y\"],[\"y\",5,\"x\"],[\"x\",4,\"y\"]]}",
+      "description": "Two passes share a time value and the input order is part of the sorted result, so the trace must show a stable order.",
+      "testCriteria": "The sorted order is displayed and the streak uses that exact order.",
+      "patterns": [
+        "stable-sort",
+        "time-ordering"
+      ]
+    },
+    {
+      "id": "strat-sql",
+      "title": "Window sums group consecutive passes",
+      "origin": "strategy",
+      "approach": "sql",
+      "tag": "Team Reset",
+      "derivationTrace": "Alternative: the SQL route labels each pass as kept or broken, then groups kept passes into runs with a running sum",
+      "inputExample": "{\"teams\":{\"green\":[\"m\",\"n\"],\"tan\":[\"o\"]},\"passes\":[[\"m\",1,\"n\"],[\"n\",2,\"m\"],[\"m\",3,\"o\"]]}",
+      "description": "The window sum over broken passes gives a run id, so each run can be counted with a single aggregate.",
+      "testCriteria": "The labelled table and run ids are shown, and the largest run per team matches the streak approach.",
+      "patterns": [
+        "running-streak",
+        "window-grouping"
+      ]
+    }
+  ]
+}

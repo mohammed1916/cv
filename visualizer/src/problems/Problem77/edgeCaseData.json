@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem77",
+  "number": "77",
+  "approaches": [
+    { "id": "main", "name": "Backtracking over increasing values", "isMain": true }
+  ],
+  "tags": ["Smallest k", "Full range", "Pruning"],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "Groups of size one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest k",
+      "derivationTrace": "Requirement: k can be 1, so every single value is its own group",
+      "inputExample": "{\"n\":5,\"k\":1}",
+      "description": "The path reaches its target length at the first choice, so each candidate is recorded and undone immediately.",
+      "testCriteria": "Returns one group for each value from 1 to n.",
+      "patterns": ["backtracking", "record-at-depth"]
+    },
+    {
+      "id": "req-k-equals-n",
+      "title": "Group uses every value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full range",
+      "derivationTrace": "Requirement: k can equal n",
+      "inputExample": "{\"n\":3,\"k\":3}",
+      "description": "There is exactly one group, and every candidate must be taken with no slack for skipping.",
+      "testCriteria": "Returns the single group containing all values in order.",
+      "patterns": ["backtracking", "no-slack-pruning"]
+    },
+    {
+      "id": "strat-bound-prunes",
+      "title": "Loop bound removes hopeless branches",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Pruning",
+      "derivationTrace": "Strategy: stop extending when too few candidates remain to reach k values",
+      "inputExample": "{\"n\":6,\"k\":4}",
+      "description": "Near the end of the range the remaining candidates cannot fill the group, so those branches are cut.",
+      "testCriteria": "Every returned group has exactly k values, and no pruned branch produces one.",
+      "patterns": ["backtracking", "candidate-bound-pruning"]
+    }
+  ]
+}

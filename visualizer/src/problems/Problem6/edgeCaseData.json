@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem6",
+  "number": "6",
+  "approaches": [
+    { "id": "main", "name": "Row buckets with a direction flag", "isMain": true }
+  ],
+  "tags": ["One row", "Direction turns", "Short", "Punctuation", "Long rows"],
+  "cases": [
+    {
+      "id": "req-one-row",
+      "title": "One row leaves the text unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One row",
+      "derivationTrace": "Requirement: with one row the zigzag never moves, so the output equals the input.",
+      "inputExample": "\"abcdef\"\n1",
+      "description": "The row count is one, so every character lands in the same bucket in order.",
+      "testCriteria": "The output is abcdef.",
+      "patterns": ["row-buckets", "early-return"]
+    },
+    {
+      "id": "strat-turn-every-step",
+      "title": "Two rows flip direction every character",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Direction turns",
+      "derivationTrace": "Strategy: at each boundary row the direction flag flips, so with two rows the buckets alternate by parity.",
+      "inputExample": "\"abcdefg\"\n2",
+      "description": "Two rows mean every step is a turn, so the top row takes the even positions and the bottom row takes the odd ones.",
+      "testCriteria": "The output is acegbdf.",
+      "patterns": ["row-buckets", "direction-flag"]
+    },
+    {
+      "id": "req-single-character",
+      "title": "One character with several rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short",
+      "derivationTrace": "Requirement: the string may be a single character even when many rows are requested.",
+      "inputExample": "\"a\"\n3",
+      "description": "Only the top row receives a character, and the other buckets stay empty.",
+      "testCriteria": "The output is a.",
+      "patterns": ["row-buckets"]
+    },
+    {
+      "id": "req-punctuation",
+      "title": "Commas and periods are ordinary characters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Punctuation",
+      "derivationTrace": "Requirement: the allowed characters include commas and periods, and they move with the zigzag like letters.",
+      "inputExample": "\"a,b.c\"\n3",
+      "description": "The punctuation takes a row position like any letter, so it appears in the output at the place its row determines.",
+      "testCriteria": "The output is ac,.b: row 0 holds a and c, row 1 holds the comma and the period, and row 2 holds b.",
+      "patterns": ["row-buckets"]
+    },
+    {
+      "id": "req-rows-exceed-length",
+      "title": "More rows than characters",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Long rows",
+      "derivationTrace": "Requirement: the row count may exceed the string length, so the zigzag never reaches the bottom.",
+      "inputExample": "\"hello\"\n9",
+      "description": "Each character occupies its own row and the rows are joined top to bottom, which gives the original order.",
+      "testCriteria": "The output is hello.",
+      "patterns": ["row-buckets", "early-return"]
+    }
+  ]
+}

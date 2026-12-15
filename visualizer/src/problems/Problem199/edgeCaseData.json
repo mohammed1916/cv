@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem199",
+  "number": "199",
+  "approaches": [
+    { "id": "main", "name": "Level-order BFS", "isMain": true }
+  ],
+  "tags": ["Empty Tree", "Single Node", "Left-Only Chain", "Hidden Subtree"],
+  "cases": [
+    {
+      "id": "req-empty",
+      "title": "An empty tree has no visible nodes",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty Tree",
+      "derivationTrace": "Requirement: the root can be null, and then there is nothing to see from the right",
+      "inputExample": "[]",
+      "description": "With no root, the level loop never starts. The answer must be an empty list.",
+      "testCriteria": "The trace has no levels and the result is empty.",
+      "patterns": ["level-order-bfs", "empty-input"]
+    },
+    {
+      "id": "req-single",
+      "title": "A single root is its own right view",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Node",
+      "derivationTrace": "Requirement: a tree with one node has one level, whose last node is the root",
+      "inputExample": "[-7]",
+      "description": "The only level has only one node, so it is both the first and last node dequeued.",
+      "testCriteria": "The result contains exactly the root value.",
+      "patterns": ["level-order-bfs", "single-element"]
+    },
+    {
+      "id": "strat-hidden-left",
+      "title": "A left child is visible when the right side is missing",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Left-Only Chain",
+      "derivationTrace": "Strategy: the last node of each level is visible, even if it is a left child with no right sibling",
+      "inputExample": "[1, 2, null, 3, null, null, null, 4]",
+      "description": "The tree is a chain of left children. Each level has one node, so every node must appear in the result.",
+      "testCriteria": "The result lists the chain from top to bottom, with each level's only node included.",
+      "patterns": ["level-order-bfs", "last-of-level"]
+    },
+    {
+      "id": "strat-deep-right",
+      "title": "A deeper node on the right side can hide a shallower one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Hidden Subtree",
+      "derivationTrace": "Strategy: only the rightmost node of each level counts, so a node on the left at a deeper level can still be visible",
+      "inputExample": "[5, 3, 8, null, 4, 7]",
+      "description": "Node 4 is on the left at the third level, but node 7 is further right at the same level and is the one visible from the right.",
+      "testCriteria": "At the third level the trace keeps 7 and does not keep 4, and the result runs from the root down through the rightmost nodes.",
+      "patterns": ["level-order-bfs", "last-of-level", "rightmost-per-level"]
+    }
+  ]
+}

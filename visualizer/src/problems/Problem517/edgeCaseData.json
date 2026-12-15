@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem517",
+  "number": "517",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix balance with peak flow",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single machine",
+    "Already even",
+    "Indivisible total",
+    "Concentrated load"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single machine",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single machine",
+      "derivationTrace": "Requirement: one machine has no neighbour, so no dress needs to move",
+      "inputExample": "[5]",
+      "description": "The average equals the only count, so no boundary carries any flow.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "prefix-balance",
+        "boundary-flow"
+      ]
+    },
+    {
+      "id": "strat-already-even",
+      "title": "Already balanced machines",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Already even",
+      "derivationTrace": "Strategy: when every count equals the average, all prefix balances are zero",
+      "inputExample": "[2,2,2]",
+      "description": "Every prefix balance stays at zero, so the answer must be zero moves.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "prefix-balance"
+      ]
+    },
+    {
+      "id": "strat-indivisible",
+      "title": "Total does not split evenly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Indivisible total",
+      "derivationTrace": "Strategy: the average must be a whole number, otherwise the task is impossible",
+      "inputExample": "[1,2,3,4]",
+      "description": "The total is 10 across 4 machines, so the average is not an integer.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "prefix-balance",
+        "divisibility-check"
+      ]
+    },
+    {
+      "id": "strat-concentrated",
+      "title": "All load on one end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Concentrated load",
+      "derivationTrace": "Strategy: a pile at one end must pass through every boundary, so the peak boundary sets the answer",
+      "inputExample": "[0,0,8,0]",
+      "description": "All dresses start on machine 3. The boundary flows and the machine surplus both matter, and the solver takes the larger requirement.",
+      "testCriteria": "The solver returns the peak required flow from its own balance table, not a sum of all flows.",
+      "patterns": [
+        "prefix-balance",
+        "peak-flow"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1553",
+  "number": "1553",
+  "approaches": [
+    { "id": "main", "name": "Memoized halving and thirding", "isMain": true }
+  ],
+  "tags": ["Smallest n", "Odd remainder", "Memo reuse", "Large n"],
+  "cases": [
+    {
+      "id": "req-one",
+      "title": "One orange takes one day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Smallest n",
+      "derivationTrace": "Requirement: n is at least 1, and the base case returns the count directly for 0 or 1",
+      "inputExample": "{\"n\":1}",
+      "description": "A single orange can be eaten in one day, and no halving or thirding applies.",
+      "testCriteria": "The first frame is a base frame and the result is 1.",
+      "patterns": ["base-case", "memoized-dp"]
+    },
+    {
+      "id": "strat-odd-remainder",
+      "title": "An odd count pays one day before halving",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Odd remainder",
+      "derivationTrace": "The half branch adds n mod 2 for the day spent eating one orange, so odd counts need that extra term",
+      "inputExample": "{\"n\":10}",
+      "description": "Ten is even, but halving then leads to five, which is odd. The trace should show the remainder cost at the odd step.",
+      "testCriteria": "A frame shows the remainder term for an odd value, and the stored value for five is used by the parent call.",
+      "patterns": ["divide-by-two-or-three", "memoized-dp"]
+    },
+    {
+      "id": "strat-memo-reuse",
+      "title": "Shared subproblems are reused",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Memo reuse",
+      "derivationTrace": "Halving and thirding both reach the same smaller counts, so the memo map must answer repeats",
+      "inputExample": "{\"n\":36}",
+      "description": "Several branches reach the same smaller count. The second visit should read the stored value instead of recursing again.",
+      "testCriteria": "At least one reuse frame appears, and it reports the value already stored for that count.",
+      "patterns": ["memoized-dp", "divide-by-two-or-three"]
+    },
+    {
+      "id": "req-upper",
+      "title": "The largest count stays within the memo limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Large n",
+      "derivationTrace": "Requirement: n goes up to 2000, so the memo must cover every reachable smaller count",
+      "inputExample": "{\"n\":2000}",
+      "description": "The number of distinct subproblems is far smaller than the depth of plain recursion, so the memo keeps the trace manageable.",
+      "testCriteria": "The run finishes, the memo holds entries for reached counts only, and the final result is returned.",
+      "patterns": ["memoized-dp", "upper-bound"]
+    }
+  ]
+}

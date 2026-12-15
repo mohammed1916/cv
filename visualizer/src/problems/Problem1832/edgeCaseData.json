@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1832",
+  "number": "1832",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Set of distinct lowercase letters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Missing letter",
+    "Repeats",
+    "Exact coverage"
+  ],
+  "cases": [
+    {
+      "id": "req-missing-one",
+      "title": "One letter absent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing letter",
+      "derivationTrace": "Requirement: every one of the 26 letters must appear",
+      "inputExample": "{\"sentence\":\"abcdefghijklmnopqrstuvwxy\"}",
+      "description": "Twenty-five distinct letters are present, so one letter is still missing.",
+      "testCriteria": "The result is false because coverage is one short.",
+      "patterns": [
+        "distinct-count"
+      ]
+    },
+    {
+      "id": "main-repeats",
+      "title": "Many repeats of a few letters",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeats",
+      "derivationTrace": "Strategy: repeated letters do not increase distinct coverage",
+      "inputExample": "{\"sentence\":\"aaaaaaaaaabbbbbbbb\"}",
+      "description": "Long text with very few distinct letters must not pass.",
+      "testCriteria": "The result is false; repeated occurrences are not counted as coverage.",
+      "patterns": [
+        "distinct-count",
+        "set-coverage"
+      ]
+    },
+    {
+      "id": "main-exact-coverage",
+      "title": "Every letter appears once",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Exact coverage",
+      "derivationTrace": "Strategy: exactly twenty-six distinct letters is sufficient",
+      "inputExample": "{\"sentence\":\"qwertyuiopasdfghjklzxcvbnm\"}",
+      "description": "A minimal sentence containing each letter exactly once is the boundary of the check.",
+      "testCriteria": "The result is true with no letter missing.",
+      "patterns": [
+        "set-coverage"
+      ]
+    }
+  ]
+}

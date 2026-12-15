@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3005",
+  "number": "3005",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Tally values, find the largest tally, sum the values that reach it",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "All Tied",
+    "Single Element",
+    "One Winner"
+  ],
+  "cases": [
+    {
+      "id": "req-all-tied",
+      "title": "Every value appears equally often",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "All Tied",
+      "inputExample": "[1,2,3,1,2,3]",
+      "description": "When all values share the highest tally, every element counts.",
+      "testCriteria": "The answer must be 6.",
+      "patterns": [
+        "frequency-count",
+        "max-tally"
+      ]
+    },
+    {
+      "id": "strat-one",
+      "title": "One value beats the rest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "One Winner",
+      "inputExample": "[4,4,4,5,5]",
+      "description": "Only the value with the highest tally should contribute its occurrences.",
+      "testCriteria": "The answer must be 3.",
+      "patterns": [
+        "frequency-count",
+        "max-tally"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Element",
+      "inputExample": "[5]",
+      "description": "A single element has the maximum tally of one.",
+      "testCriteria": "The answer must be 1.",
+      "patterns": [
+        "frequency-count"
+      ]
+    }
+  ]
+}

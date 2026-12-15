@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem528",
+  "number": "528",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums with binary search",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single weight",
+    "Heavy weight",
+    "Interval boundary",
+    "Equal weights"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One weight",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single weight",
+      "derivationTrace": "Requirement: the list may hold one weight, so every pick returns index 0",
+      "inputExample": "[5]",
+      "description": "With one interval, every target lands in it and the answer is always 0.",
+      "testCriteria": "The solver result matches the value that algorithm.js gives for this input.",
+      "patterns": [
+        "prefix-sum-search"
+      ]
+    },
+    {
+      "id": "strat-equal",
+      "title": "Equal weights",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal weights",
+      "derivationTrace": "Strategy: equal weights give equal interval widths, so each index is equally likely",
+      "inputExample": "[1,1,1]",
+      "description": "Each index owns one integer in the prefix range, so the binary search must split them evenly.",
+      "testCriteria": "The solver returns an index in range for each target, using its own interval table.",
+      "patterns": [
+        "prefix-sum-search",
+        "binary-search-boundary"
+      ]
+    },
+    {
+      "id": "strat-heavy",
+      "title": "One heavy weight",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Heavy weight",
+      "derivationTrace": "Strategy: a large weight owns most of the range, so most targets land on it",
+      "inputExample": "[1,9]",
+      "description": "Index 1 owns nine of the ten integers, so the search must reach the right side for most targets.",
+      "testCriteria": "The solver returns index 1 for targets 1 to 9 in its own table.",
+      "patterns": [
+        "prefix-sum-search"
+      ]
+    },
+    {
+      "id": "strat-boundary",
+      "title": "Target on an interval edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interval boundary",
+      "derivationTrace": "Strategy: a target equal to a prefix value belongs to the next index, not the one before",
+      "inputExample": "[3,1,2]",
+      "description": "The prefix values are 3, 4 and 6. The target 3 is the first value of index 1 and must not return index 0.",
+      "testCriteria": "The solver returns the first index whose prefix is greater than the target.",
+      "patterns": [
+        "prefix-sum-search",
+        "binary-search-boundary"
+      ]
+    }
+  ]
+}

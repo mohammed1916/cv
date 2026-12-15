@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2936",
+  "number": "2936",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search for run boundaries",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Runs",
+    "Boundary",
+    "Negative"
+  ],
+  "cases": [
+    {
+      "id": "req-single-run",
+      "title": "The whole array is one run",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "A constant array has one block, so the boundary search must stop at the array end",
+      "inputExample": "{\"values\":[7,7,7]}",
+      "description": "Checks that the search does not overshoot the last index.",
+      "testCriteria": "Solver reports one block.",
+      "patterns": [
+        "binary-search-boundary",
+        "run-count"
+      ]
+    },
+    {
+      "id": "req-all-distinct",
+      "title": "Every value is different",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Runs",
+      "derivationTrace": "Each position starts a new block, so the boundary search must repeat at every step",
+      "inputExample": "{\"values\":[-3,-1,0,2]}",
+      "description": "Checks the maximum number of queries and blocks.",
+      "testCriteria": "Solver reports four blocks.",
+      "patterns": [
+        "binary-search-boundary",
+        "run-count"
+      ]
+    },
+    {
+      "id": "strat-boundary-jump",
+      "title": "Equal values straddle a boundary",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Boundary",
+      "derivationTrace": "Binary search for the end of a run must land on the last equal value, not the first different one",
+      "inputExample": "{\"values\":[-20,-20,0,0,0,20]}",
+      "description": "Tests the boundary rule on a run that is not at either edge.",
+      "testCriteria": "Solver reports three blocks with the right run lengths.",
+      "patterns": [
+        "binary-search-boundary",
+        "hidden-array-query"
+      ]
+    },
+    {
+      "id": "req-negative-start",
+      "title": "Negative values at the front",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negative",
+      "derivationTrace": "Negative values sort before zero, so the first run starts at index zero with a negative value",
+      "inputExample": "{\"values\":[-5,-5,-1,-1,4]}",
+      "description": "Checks that negative and positive runs are handled the same way.",
+      "testCriteria": "Solver reports three blocks.",
+      "patterns": [
+        "binary-search-boundary",
+        "negative-values"
+      ]
+    }
+  ]
+}

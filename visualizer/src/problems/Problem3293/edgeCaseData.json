@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3293",
+  "number": "3293",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Match category discount with a default of zero",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No discount",
+    "Half cent",
+    "Whole cents"
+  ],
+  "cases": [
+    {
+      "id": "req-no-discount",
+      "title": "Category without a discount row",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No discount",
+      "derivationTrace": "Requirement: a product with no matching category discount keeps its price",
+      "inputExample": "{\"products\":[[1,\"toys\",500]],\"discounts\":[]}",
+      "description": "The final price should equal the original price.",
+      "testCriteria": "The visual shows the default discount of zero.",
+      "patterns": [
+        "left-join-default"
+      ]
+    },
+    {
+      "id": "req-half-cent",
+      "title": "A discount that lands on a half cent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Half cent",
+      "derivationTrace": "Requirement: the final price is held in whole cents and rounded half up",
+      "inputExample": "{\"products\":[[1,\"food\",105]],\"discounts\":[[\"food\",15]]}",
+      "description": "The rounding should follow the half-up rule shown in the teaching model.",
+      "testCriteria": "The rounded cents value matches the half-up result.",
+      "patterns": [
+        "rounding"
+      ]
+    },
+    {
+      "id": "st-whole-cents",
+      "title": "Whole-cent arithmetic",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Whole cents",
+      "derivationTrace": "Strategy: multiply in cents before rounding",
+      "inputExample": "{\"products\":[[1,\"food\",1999]]}",
+      "description": "Computing in cents avoids floating-point drift.",
+      "testCriteria": "The final cents value is an integer.",
+      "patterns": [
+        "integer-cents"
+      ]
+    }
+  ]
+}

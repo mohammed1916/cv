@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2758",
+  "number": "2758",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Calendar day rollover",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Month end",
+    "Leap day",
+    "Year end",
+    "Calendar"
+  ],
+  "cases": [
+    {
+      "id": "req-month-end",
+      "title": "Last day of a month",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Month end",
+      "derivationTrace": "Requirement: the next day must cross into the following month",
+      "inputExample": "{\"date\":\"2027-04-30\"}",
+      "description": "The last day of a thirty-day month must roll to the first day of the next month. It checks the month boundary.",
+      "testCriteria": "The trace must show the day reset to one and the month increasing by one.",
+      "patterns": [
+        "calendar-rollover"
+      ]
+    },
+    {
+      "id": "req-leap-day",
+      "title": "Day before a leap day",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leap day",
+      "derivationTrace": "Requirement: February length depends on the year",
+      "inputExample": "{\"date\":\"2028-02-28\"}",
+      "description": "In a leap year February has an extra day, so the day after the 28th is the 29th. It checks the leap-year rule.",
+      "testCriteria": "The trace must show the result still in February.",
+      "patterns": [
+        "calendar-rollover",
+        "leap-year"
+      ]
+    },
+    {
+      "id": "strat-century",
+      "title": "Century year is not a leap year",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Leap day",
+      "derivationTrace": "Strategy: the leap-year test needs the century exception",
+      "inputExample": "{\"date\":\"1900-02-28\"}",
+      "description": "Years divisible by 100 are leap years only when also divisible by 400, so 1900 has no February 29. The example separates the century rule from the simple divisible-by-four rule.",
+      "testCriteria": "The trace must show the leap-year test rejecting 1900 and the rollover going straight to March.",
+      "patterns": [
+        "calendar-rollover",
+        "leap-year"
+      ]
+    },
+    {
+      "id": "req-year-end",
+      "title": "Last day of the year",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Year end",
+      "derivationTrace": "Requirement: the next day must cross into the next year",
+      "inputExample": "{\"date\":\"2026-12-31\"}",
+      "description": "The last day of December must roll to January first of the next year. It is the widest rollover in the calendar.",
+      "testCriteria": "The trace must show both the month and year changing together.",
+      "patterns": [
+        "calendar-rollover"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3401",
+  "number": "3401",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Walk each chain in parallel until it closes or breaks",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Self Gift",
+    "Open Chain",
+    "Duplicate Totals",
+    "Single Row"
+  ],
+  "cases": [
+    {
+      "id": "req-self",
+      "title": "A person gives to themselves",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Self Gift",
+      "derivationTrace": "Requirement: a gift from a person to the same person forms a loop of length one",
+      "inputExample": "{\"rows\":[[\"a\",\"a\",5]]}",
+      "description": "A self-loop is a closed chain and should be reported with one hop.",
+      "testCriteria": "The walk closes immediately and the reported hop count is one.",
+      "patterns": [
+        "cycle-detection",
+        "self-loop"
+      ]
+    },
+    {
+      "id": "req-open",
+      "title": "Chain that never returns",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Open Chain",
+      "derivationTrace": "Requirement: a chain that ends at a person with no outgoing gift is not a loop",
+      "inputExample": "{\"rows\":[[\"a\",\"b\",2],[\"b\",\"c\",3]]}",
+      "description": "Both walks run out and neither should be counted.",
+      "testCriteria": "No closed loop is recorded and the output is empty.",
+      "patterns": [
+        "cycle-detection",
+        "open-path"
+      ]
+    },
+    {
+      "id": "strat-dedupe",
+      "title": "Same length and total combined",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicate Totals",
+      "derivationTrace": "Strategy: two different cycles with the same hop count and total must appear once in the output",
+      "inputExample": "{\"rows\":[[\"a\",\"b\",2],[\"b\",\"c\",2],[\"c\",\"a\",2],[\"d\",\"e\",1],[\"e\",\"f\",1],[\"f\",\"d\",1]]}",
+      "description": "Each walk starting in a loop reports the same pair, so duplicates must be removed.",
+      "testCriteria": "The output lists each pair once and the numbering is contiguous.",
+      "patterns": [
+        "dedupe-results",
+        "cycle-detection"
+      ]
+    },
+    {
+      "id": "strat-sort",
+      "title": "Sorting by length and then total",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Single Row",
+      "derivationTrace": "Strategy: the output is ordered by hops then total, both descending, and a single row must still be numbered from one",
+      "inputExample": "{\"rows\":[[\"x\",\"x\",9]]}",
+      "description": "A single closed chain still goes through the sort and numbering.",
+      "testCriteria": "The single result is numbered one.",
+      "patterns": [
+        "sort-output",
+        "cycle-detection"
+      ]
+    }
+  ]
+}

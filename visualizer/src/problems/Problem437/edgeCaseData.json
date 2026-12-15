@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem437",
+  "number": "437",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Prefix sums on the current branch",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single",
+    "Negatives",
+    "Zero",
+    "Backtrack"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "Single node equal to target",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a path may be one node",
+      "inputExample": "{\"tree\":[5],\"target\":5}",
+      "description": "The root alone is the only downward path.",
+      "testCriteria": "The count is one.",
+      "patterns": [
+        "prefix-sum-tree"
+      ]
+    },
+    {
+      "id": "req-negatives",
+      "title": "Negative values in paths",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Negatives",
+      "derivationTrace": "Requirement: node values may be negative, so sums can fall as well as rise",
+      "inputExample": "{\"tree\":[4,-1,null,-2,null,3],\"target\":1}",
+      "description": "Sums can return to the target after dropping, so a prefix count must not assume growth.",
+      "testCriteria": "The count covers both matching paths, including the ones starting below the root.",
+      "patterns": [
+        "prefix-sum-tree",
+        "negative-values"
+      ]
+    },
+    {
+      "id": "req-zero-target",
+      "title": "Zero target with zero values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero",
+      "derivationTrace": "Requirement: the target may be zero, and zero values create many matches",
+      "inputExample": "{\"tree\":[0,0,0],\"target\":0}",
+      "description": "Every node and every parent child pair sums to zero, so each counts.",
+      "testCriteria": "The count is the number of downward zero-sum paths in the three-node tree.",
+      "patterns": [
+        "prefix-sum-tree"
+      ]
+    },
+    {
+      "id": "str-backtrack-counts",
+      "title": "Leaving a branch removes its prefix sums",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Backtrack",
+      "derivationTrace": "Strategy: after the left subtree is finished, its running sums must not match paths in the right subtree",
+      "inputExample": "{\"tree\":[1,2,3],\"target\":3}",
+      "description": "A running sum from the left branch must not be counted on the right branch.",
+      "testCriteria": "The count is two: the right child alone and the root with its left child.",
+      "patterns": [
+        "prefix-sum-tree",
+        "backtrack-map"
+      ]
+    }
+  ]
+}

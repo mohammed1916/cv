@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem237",
+  "number": "237",
+  "approaches": [
+    { "id": "main", "name": "Copy the next value and skip it", "isMain": true }
+  ],
+  "tags": ["Tail Excluded", "Second To Last", "Shift Values", "Two Nodes"],
+  "cases": [
+    {
+      "id": "req-not-tail",
+      "title": "The node to delete is never the tail",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Tail Excluded",
+      "derivationTrace": "Requirement: a successor always exists, so the copy-then-skip trick is always possible",
+      "inputExample": "{\"list\": [4, 5, 1, 9], \"node\": 5}",
+      "description": "The node holding 5 has a successor, which is the source of the copied value. Without that successor the trick could not run.",
+      "testCriteria": "The solver removes 5 and leaves the other values in their order.",
+      "patterns": ["copy-next-delete"]
+    },
+    {
+      "id": "strat-second-to-last",
+      "title": "The removed successor is the tail",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Second To Last",
+      "derivationTrace": "Strategy: copying the successor into the node and then skipping it removes the tail, so the list shrinks at its end",
+      "inputExample": "{\"list\": [7, 3, 8], \"node\": 3}",
+      "description": "The node before the tail is deleted. Its value is overwritten by the tail value, and the old tail is then unlinked.",
+      "testCriteria": "The resulting chain reads 7, 8, so the tail value is kept under the new node.",
+      "patterns": ["copy-next-delete"]
+    },
+    {
+      "id": "strat-negative-value",
+      "title": "A negative value is copied like any other",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Shift Values",
+      "derivationTrace": "Strategy: the copy step must not treat negative values differently from positive ones",
+      "inputExample": "{\"list\": [2, 6, -1, 4], \"node\": -1}",
+      "description": "The deleted node holds a negative value and its successor holds a positive value, so the copy changes the sign of the stored value.",
+      "testCriteria": "The solver's chain reads 2, 6, 4 after the deletion.",
+      "patterns": ["copy-next-delete"]
+    },
+    {
+      "id": "strat-two-nodes",
+      "title": "The shortest list that the rule allows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Two Nodes",
+      "derivationTrace": "Strategy: with two nodes the first node is deleted by copying the second, leaving a single node",
+      "inputExample": "{\"list\": [10, 20], \"node\": 10}",
+      "description": "The smallest valid chain has two nodes. After the deletion one node must remain.",
+      "testCriteria": "The solver returns a one-node chain holding 20.",
+      "patterns": ["copy-next-delete"]
+    }
+  ]
+}

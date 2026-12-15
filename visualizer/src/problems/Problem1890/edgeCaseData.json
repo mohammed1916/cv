@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1890",
+  "number": "1890",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Filter the year window then take the latest event per user",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Date Range",
+    "Boundary Dates",
+    "Missing Users"
+  ],
+  "cases": [
+    {
+      "id": "strat-filter-then-max",
+      "title": "Filter first, then take the latest",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Date Range",
+      "derivationTrace": "Strategy: keep only events inside the year window, then keep the maximum time per user",
+      "inputExample": "{\"LoginEvents\":[{\"user_id\":1,\"event_time\":\"2020-03-01 10:00:00\"},{\"user_id\":1,\"event_time\":\"2021-01-01 00:00:00\"}]}",
+      "description": "The visual shows a user with one in-range event and one event after the window. Only the in-range event should be considered.",
+      "testCriteria": "The result must use the in-window event for that user and ignore the later one.",
+      "patterns": [
+        "window-filter",
+        "group-max"
+      ]
+    },
+    {
+      "id": "req-boundary-days",
+      "title": "Events on the first and last day of the year",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary Dates",
+      "derivationTrace": "Requirement: the window includes both its first and last day in full",
+      "inputExample": "{\"LoginEvents\":[{\"user_id\":2,\"event_time\":\"2020-01-01 00:00:00\"},{\"user_id\":2,\"event_time\":\"2020-12-31 23:59:59\"}]}",
+      "description": "Both edges of the year must count. The visual should highlight the last second of the year as in range.",
+      "testCriteria": "The reported latest time must be the 31 December event, which checks an inclusive upper bound.",
+      "patterns": [
+        "window-filter"
+      ]
+    },
+    {
+      "id": "req-no-2020-login",
+      "title": "A user with no login in the year",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing Users",
+      "derivationTrace": "Requirement: a user who only logged in outside 2020 should not appear with an invented time",
+      "inputExample": "{\"LoginEvents\":[{\"user_id\":3,\"event_time\":\"2019-06-15 08:00:00\"},{\"user_id\":4,\"event_time\":\"2020-05-05 09:00:00\"}]}",
+      "description": "The visual separates an out-of-window user from one in the window. The output should contain only the users with an in-window event.",
+      "testCriteria": "The user with no in-window event must be absent from the result.",
+      "patterns": [
+        "window-filter"
+      ]
+    },
+    {
+      "id": "strat-same-day",
+      "title": "Two events on the same day",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Date Range",
+      "derivationTrace": "Strategy: compare full timestamps, not just dates",
+      "inputExample": "{\"LoginEvents\":[{\"user_id\":5,\"event_time\":\"2020-07-04 06:00:00\"},{\"user_id\":5,\"event_time\":\"2020-07-04 18:30:00\"}]}",
+      "description": "Both events share a date. The visual should show the later time winning on the time-of-day comparison.",
+      "testCriteria": "The reported time must be the later timestamp on that date.",
+      "patterns": [
+        "group-max"
+      ]
+    }
+  ]
+}

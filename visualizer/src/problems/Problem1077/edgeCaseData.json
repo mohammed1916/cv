@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1077",
+  "number": "1077",
+  "approaches": [
+    { "id": "main", "name": "Compare each row with its project maximum", "isMain": true }
+  ],
+  "tags": ["Ties", "Per group", "Shared employee"],
+  "cases": [
+    {
+      "id": "req-tie-in-project",
+      "title": "Two employees tie for the greatest experience",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Ties",
+      "derivationTrace": "Requirement: every employee in a project with the top experience value is kept",
+      "inputExample": "{\"Project\": [{\"project_id\": 1, \"employee_id\": 11}, {\"project_id\": 1, \"employee_id\": 12}], \"Employee\": [{\"employee_id\": 11, \"experience_years\": 6}, {\"employee_id\": 12, \"experience_years\": 6}]}",
+      "description": "Both members of project 1 have six years, which is the project's maximum.",
+      "testCriteria": "Both project 1 rows appear in the output.",
+      "patterns": ["max-per-group", "max-with-ties"]
+    },
+    {
+      "id": "strat-per-project",
+      "title": "The maximum is per project, not global",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Per group",
+      "derivationTrace": "Strategy: each row is compared only with the maximum of its own project",
+      "inputExample": "{\"Project\": [{\"project_id\": 1, \"employee_id\": 21}, {\"project_id\": 1, \"employee_id\": 22}, {\"project_id\": 2, \"employee_id\": 23}], \"Employee\": [{\"employee_id\": 21, \"experience_years\": 2}, {\"employee_id\": 22, \"experience_years\": 9}, {\"employee_id\": 23, \"experience_years\": 4}]}",
+      "description": "Employee 23 has less experience than the global top value, but is the top of project 2, so project 2 must still report them.",
+      "testCriteria": "Employee 22 and employee 23 appear; employee 21 does not.",
+      "patterns": ["max-per-group"]
+    },
+    {
+      "id": "req-shared-employee",
+      "title": "One employee on two projects",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Shared employee",
+      "derivationTrace": "Requirement: an employee assigned to two projects is reported under each one where they are the top",
+      "inputExample": "{\"Project\": [{\"project_id\": 4, \"employee_id\": 31}, {\"project_id\": 5, \"employee_id\": 31}, {\"project_id\": 5, \"employee_id\": 32}], \"Employee\": [{\"employee_id\": 31, \"experience_years\": 5}, {\"employee_id\": 32, \"experience_years\": 1}]}",
+      "description": "Employee 31 is the only member of project 4 and the top of project 5, so both rows with employee 31 are returned.",
+      "testCriteria": "The output has the row for project 4 and employee 31, and the row for project 5 and employee 31.",
+      "patterns": ["max-per-group", "self-join-compare"]
+    }
+  ]
+}

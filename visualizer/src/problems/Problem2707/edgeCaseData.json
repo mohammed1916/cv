@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2707",
+  "number": "2707",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Dynamic programming over prefixes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Partial word",
+    "Overlap",
+    "Repeated word",
+    "No match"
+  ],
+  "cases": [
+    {
+      "id": "req-partial",
+      "title": "Word matches only a prefix",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Partial word",
+      "derivationTrace": "Requirement: a dictionary word must match exactly, not only the start",
+      "inputExample": "{\"s\":\"leetc\",\"dictionary\":[\"lee\"]}",
+      "description": "The word lee matches the start of the text but the last letters do not complete the required pieces.",
+      "testCriteria": "The trace shows the leftover letters rather than using the partial match.",
+      "patterns": [
+        "prefix-dp",
+        "dictionary-match"
+      ]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "Choices that overlap in text",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: for each prefix, try every dictionary word that ends there and keep the cheapest leftover",
+      "inputExample": "{\"s\":\"abcabc\",\"dictionary\":[\"abc\",\"ca\"]}",
+      "description": "Two words can match at different positions, so the best choice for one prefix may not be the best overall.",
+      "testCriteria": "The trace shows the best leftover count for each prefix.",
+      "patterns": [
+        "prefix-dp",
+        "dictionary-match"
+      ]
+    },
+    {
+      "id": "req-repeat",
+      "title": "Same word used twice",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated word",
+      "derivationTrace": "Requirement: a dictionary word can be used at several positions",
+      "inputExample": "{\"s\":\"aaaa\",\"dictionary\":[\"aa\"]}",
+      "description": "The word aa can be used at two separate places in the text.",
+      "testCriteria": "The trace shows the word used at two positions.",
+      "patterns": [
+        "prefix-dp",
+        "dictionary-match"
+      ]
+    },
+    {
+      "id": "req-no-match",
+      "title": "No dictionary word appears",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No match",
+      "derivationTrace": "Requirement: if no word matches, every character is leftover",
+      "inputExample": "{\"s\":\"xyz\",\"dictionary\":[\"ab\"]}",
+      "description": "None of the dictionary words occur in the text.",
+      "testCriteria": "Every character is counted as leftover and the DP still fills every prefix.",
+      "patterns": [
+        "prefix-dp",
+        "no-op-case"
+      ]
+    }
+  ]
+}

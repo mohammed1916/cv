@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3886",
+  "number": "3886",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Divisor enumeration with block rotation check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single element",
+    "Already sorted",
+    "Duplicates",
+    "Block rotation",
+    "Prime length"
+  ],
+  "cases": [
+    {
+      "id": "single-element",
+      "title": "One element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single element",
+      "derivationTrace": "Requirement: a single value is trivially sorted",
+      "inputExample": "{\"nums\":[4]}",
+      "description": "The only divisor of one is one itself.",
+      "testCriteria": "The divisor sum must reflect one block.",
+      "patterns": [
+        "divisor-blocks",
+        "empty-case"
+      ]
+    },
+    {
+      "id": "already-sorted",
+      "title": "Already sorted array",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already sorted",
+      "derivationTrace": "Requirement: an array that is already sorted passes every divisor",
+      "inputExample": "{\"nums\":[1,2,3,4]}",
+      "description": "Every block size works with no rotation.",
+      "testCriteria": "Every divisor must be counted.",
+      "patterns": [
+        "divisor-blocks",
+        "rotation-check"
+      ]
+    },
+    {
+      "id": "duplicates",
+      "title": "Duplicate values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Duplicates",
+      "derivationTrace": "Requirement: equal values make several rotations look correct",
+      "inputExample": "{\"nums\":[2,2,1,1]}",
+      "description": "Equal values allow more than one matching rotation.",
+      "testCriteria": "The rotation check must accept any matching rotation.",
+      "patterns": [
+        "rotation-check",
+        "duplicate-values"
+      ]
+    },
+    {
+      "id": "block-rotation",
+      "title": "Block rotation within divisors",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Block rotation",
+      "derivationTrace": "Strategy: each divisor splits the array into blocks that rotate independently",
+      "inputExample": "{\"nums\":[3,1,2,6,4,5]}",
+      "description": "Some block sizes work after rotating each block, others do not.",
+      "testCriteria": "Each block must be checked against its own sorted slice.",
+      "patterns": [
+        "divisor-blocks",
+        "rotation-check"
+      ]
+    },
+    {
+      "id": "prime-length",
+      "title": "Prime length array",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Prime length",
+      "derivationTrace": "Strategy: a prime length has only two divisors, so the check is small",
+      "inputExample": "{\"nums\":[5,3,1,2,4]}",
+      "description": "Only block size one and the full length need checking.",
+      "testCriteria": "Only the two divisors of the length are tested.",
+      "patterns": [
+        "divisor-blocks",
+        "prime-length"
+      ]
+    }
+  ]
+}

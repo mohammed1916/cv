@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2720",
+  "number": "2720",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Degree count with SQL join",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty Table",
+    "Isolated User",
+    "Reversed Pair"
+  ],
+  "cases": [
+    {
+      "id": "req-isolated",
+      "title": "A user with no friends",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Isolated User",
+      "derivationTrace": "Requirement: a user can appear in neither column, so the set of users must come from both columns",
+      "inputExample": "{\"Friends\":[{\"user1\":1,\"user2\":2}]}",
+      "description": "A user absent from the friendship table is not counted.",
+      "testCriteria": "The result must list only users that appear in the table.",
+      "patterns": [
+        "sql-union-users",
+        "degree-count"
+      ]
+    },
+    {
+      "id": "req-reversed",
+      "title": "Same pair listed in both orders",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reversed Pair",
+      "derivationTrace": "Requirement: a pair stored as (a,b) and (b,a) must count as one friendship per direction",
+      "inputExample": "{\"Friends\":[{\"user1\":1,\"user2\":2},{\"user1\":2,\"user2\":1}]}",
+      "description": "Each direction contributes one friend for each user.",
+      "testCriteria": "Both users must show one friend each.",
+      "patterns": [
+        "sql-union-users",
+        "bidirectional-count"
+      ]
+    },
+    {
+      "id": "str-hub",
+      "title": "One user connected to all others",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Empty Table",
+      "derivationTrace": "Strategy: count friends in both directions, then divide by the number of distinct users",
+      "inputExample": "{\"Friends\":[{\"user1\":5,\"user2\":1},{\"user1\":5,\"user2\":2},{\"user1\":5,\"user2\":3}]}",
+      "description": "The hub has the largest degree and the leaves have one each.",
+      "testCriteria": "The trace must show the hub count and the divisor from distinct users.",
+      "patterns": [
+        "sql-join",
+        "degree-count"
+      ]
+    }
+  ]
+}

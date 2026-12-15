@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem139",
+  "number": "139",
+  "approaches": [
+    {
+      "id": "prefix",
+      "name": "Prefix dynamic programming",
+      "isMain": true
+    },
+    {
+      "id": "bfs",
+      "name": "Breadth-first over positions",
+      "isMain": false
+    }
+  ],
+  "tags": [
+    "Single character",
+    "Dead end",
+    "Reuse word",
+    "Long chain",
+    "Shared prefix"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "A single character in the dictionary",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single character",
+      "derivationTrace": "Requirement: a single character in the dictionary",
+      "inputExample": "{\"s\": \"a\", \"wordDict\": [\"a\"]}",
+      "description": "The string is one word, so the only question is whether it is in the dictionary.",
+      "testCriteria": "The answer must be true.",
+      "patterns": [
+        "prefix-dp-breakable"
+      ]
+    },
+    {
+      "id": "req-dead-end",
+      "title": "A prefix matches but the rest does not",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Dead end",
+      "derivationTrace": "Requirement: a prefix matches but the rest does not",
+      "inputExample": "{\"s\": \"catsx\", \"wordDict\": [\"cats\",\"cat\"]}",
+      "description": "Both cats and cat are words, but no word covers the final x.",
+      "testCriteria": "The answer must be false, because a matching prefix alone is not enough.",
+      "patterns": [
+        "prefix-dp-breakable"
+      ]
+    },
+    {
+      "id": "req-reuse",
+      "title": "The same word is used several times",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reuse word",
+      "derivationTrace": "Requirement: the same word is used several times",
+      "inputExample": "{\"s\": \"aaaa\", \"wordDict\": [\"a\",\"aa\"]}",
+      "description": "The dictionary may be reused any number of times.",
+      "testCriteria": "The answer must be true, using repeated copies of a short word.",
+      "patterns": [
+        "prefix-dp-breakable"
+      ]
+    },
+    {
+      "id": "strat-long",
+      "title": "A long chain of pieces",
+      "origin": "strategy",
+      "approach": "prefix",
+      "tag": "Long chain",
+      "derivationTrace": "Strategy: dp[i] is true when some dp[j] is true and s[j:i] is a dictionary word",
+      "inputExample": "{\"s\": \"applepenapple\", \"wordDict\": [\"apple\",\"pen\"]}",
+      "description": "The string must be split at several boundaries, and each boundary depends on an earlier one.",
+      "testCriteria": "The answer must be true, found through the chain of breakable prefixes.",
+      "patterns": [
+        "prefix-dp-breakable"
+      ]
+    },
+    {
+      "id": "strat-shared",
+      "title": "Shared prefixes in different splits",
+      "origin": "strategy",
+      "approach": "bfs",
+      "tag": "Shared prefix",
+      "derivationTrace": "Strategy: from each reachable position, jump by every dictionary word that matches",
+      "inputExample": "{\"s\": \"abcab\", \"wordDict\": [\"ab\",\"abc\",\"c\",\"cab\"]}",
+      "description": "Two different splits start with the same letters, so the search reaches the same position more than once.",
+      "testCriteria": "The position after each word must be visited once, and the search must still find a complete split.",
+      "patterns": [
+        "bfs-reachable-positions"
+      ]
+    }
+  ]
+}

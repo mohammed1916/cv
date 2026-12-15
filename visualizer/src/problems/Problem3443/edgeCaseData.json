@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3443",
+  "number": "3443",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-corner greedy counting",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No changes",
+    "Full budget",
+    "Cancelling moves",
+    "Partial budget"
+  ],
+  "cases": [
+    {
+      "id": "req-zero",
+      "title": "No changes allowed",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No changes",
+      "derivationTrace": "Requirement: k can be zero, so the walk is fixed",
+      "inputExample": "{\"s\":\"NNEEWS\",\"k\":0}",
+      "description": "Without changes the answer is the farthest the walk gets from the origin at any step.",
+      "testCriteria": "The visual must show the fixed walk and the Manhattan distance at each step.",
+      "patterns": [
+        "corner-counting",
+        "zero-budget"
+      ]
+    },
+    {
+      "id": "req-full",
+      "title": "Budget covers every away move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full budget",
+      "derivationTrace": "Requirement: with enough changes every away move can be turned into a helpful one",
+      "inputExample": "{\"s\":\"SSSEEE\",\"k\":3}",
+      "description": "The budget is enough to turn every move that points away from the chosen corner.",
+      "testCriteria": "The visual must show the helpful count rising by two for each change.",
+      "patterns": [
+        "corner-counting",
+        "budget-gain"
+      ]
+    },
+    {
+      "id": "strat-cancel",
+      "title": "Opposite moves cancel",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cancelling moves",
+      "derivationTrace": "Strategy: a prefix whose helpful and harmful moves are equal cannot be farther than its length allows",
+      "inputExample": "{\"s\":\"NSNSEW\",\"k\":1}",
+      "description": "Opposite moves cancel out, so the reach is limited by the steps taken so far. The visual must show that cap.",
+      "testCriteria": "The visual must show the min with steps capping the reach.",
+      "patterns": [
+        "corner-counting",
+        "prefix-balance"
+      ]
+    },
+    {
+      "id": "strat-partial",
+      "title": "Budget smaller than harmful moves",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Partial budget",
+      "derivationTrace": "Strategy: a limited budget converts only some away moves, so the gain is capped by k",
+      "inputExample": "{\"s\":\"NNNEEESSW\",\"k\":2}",
+      "description": "Only two changes are available, so not every away move can be fixed. The visual must show the cap applied at each step.",
+      "testCriteria": "The visual must show the budget being used up and the reach stopping growing.",
+      "patterns": [
+        "corner-counting",
+        "budget-gain"
+      ]
+    }
+  ]
+}

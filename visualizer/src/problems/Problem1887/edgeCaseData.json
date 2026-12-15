@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1887",
+  "number": "1887",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort distinct levels and count lowering steps",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Duplicates",
+    "Distinct Levels",
+    "Single Value"
+  ],
+  "cases": [
+    {
+      "id": "strat-level-groups",
+      "title": "Groups at the top move down together",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Distinct Levels",
+      "derivationTrace": "Strategy: the tallest distinct level is lowered to the next one, moving its whole group",
+      "inputExample": "{\"values\":[5,3,3,1,5]}",
+      "description": "Equal values form a group that lowers together. The visual should show each group sliding to the next level and the running count increasing once per group move.",
+      "testCriteria": "The step count must count group moves, not individual elements.",
+      "patterns": [
+        "sorted-levels",
+        "group-step"
+      ]
+    },
+    {
+      "id": "req-all-equal",
+      "title": "All values already equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Value",
+      "derivationTrace": "Requirement: no level needs to be lowered when there is only one distinct value",
+      "inputExample": "{\"values\":[4,4,4,4]}",
+      "description": "With one level the operation count is zero. The visual should show nothing to lower.",
+      "testCriteria": "The solver must return zero steps.",
+      "patterns": [
+        "sorted-levels"
+      ]
+    },
+    {
+      "id": "strat-long-gap",
+      "title": "A large gap between two levels",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: the lowering target is the next smaller distinct value, not the value minus one",
+      "inputExample": "{\"values\":[10,10,10,1]}",
+      "description": "The step goes straight to the next smaller distinct value. This case separates that rule from decrementing by one.",
+      "testCriteria": "The count must be a single group move, showing that the step jumps to the next existing level.",
+      "patterns": [
+        "sorted-levels",
+        "group-step"
+      ]
+    },
+    {
+      "id": "req-many-levels",
+      "title": "Several distinct levels need repeated lowering",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Distinct Levels",
+      "derivationTrace": "Requirement: each distinct level above the minimum must be lowered at least once",
+      "inputExample": "{\"values\":[1,2,3,4,5]}",
+      "description": "Each step removes one distinct top level. The visual should show the count growing with the number of distinct values above the smallest.",
+      "testCriteria": "The solver's count must match the number of times a top group is lowered until all values are equal.",
+      "patterns": [
+        "sorted-levels"
+      ]
+    }
+  ]
+}

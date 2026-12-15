@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1723",
+  "number": "1723",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Backtracking with peak pruning",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single worker",
+    "Equal loads",
+    "Largest job",
+    "Each job alone"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "One worker does all jobs",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single worker",
+      "derivationTrace": "Requirement: with k equal to one, the peak is the total of all job times",
+      "inputExample": "{\"jobs\":[5,3,8],\"k\":1}",
+      "description": "Only one worker exists, so every job lands on it.",
+      "testCriteria": "The answer must be the sum of all job times, since one worker carries everything.",
+      "patterns": [
+        "backtracking",
+        "load-sum"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "One job per worker",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Each job alone",
+      "derivationTrace": "Strategy: when k equals the job count, each worker takes one job and the peak is the largest job",
+      "inputExample": "{\"jobs\":[7,2,9],\"k\":3}",
+      "description": "Each worker gets exactly one job, so the answer is the maximum.",
+      "testCriteria": "The answer must equal the largest job time.",
+      "patterns": [
+        "backtracking",
+        "largest-item-bound"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Equal jobs split evenly",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal loads",
+      "derivationTrace": "Strategy: identical jobs should be spread so the loads match, and pruning must not discard the balanced split",
+      "inputExample": "{\"jobs\":[4,4,4,4],\"k\":2}",
+      "description": "Four equal jobs over two workers give two each, which tests the pruning bound.",
+      "testCriteria": "The answer must match the balanced split of the equal jobs, which the pruning must not cut away.",
+      "patterns": [
+        "backtracking",
+        "peak-pruning"
+      ]
+    },
+    {
+      "id": "req-4",
+      "title": "One job dominates",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Largest job",
+      "derivationTrace": "Requirement: the peak can never be below the largest single job",
+      "inputExample": "{\"jobs\":[60,1,1,1,1],\"k\":3}",
+      "description": "A single long job sets the floor for the answer no matter how the small jobs are spread.",
+      "testCriteria": "The answer must be at least the largest job, and spreading the small jobs must not lower it below that floor.",
+      "patterns": [
+        "backtracking",
+        "largest-item-bound"
+      ]
+    }
+  ]
+}

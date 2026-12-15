@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3361",
+  "number": "3361",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Per-letter cost table with a wrap-around walk",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Same Letter",
+    "Wrap Around",
+    "Zero Cost",
+    "Mixed Moves"
+  ],
+  "cases": [
+    {
+      "id": "same-letter",
+      "title": "Identical strings",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Same Letter",
+      "derivationTrace": "s and t already match, so no move is needed",
+      "inputExample": "{\"s\":\"abc\",\"t\":\"abc\",\"nextCost\":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],\"previousCost\":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5]}",
+      "description": "Every letter is already in place.",
+      "testCriteria": "The solver must return zero distance.",
+      "patterns": [
+        "letter-cost",
+        "bounds"
+      ]
+    },
+    {
+      "id": "wrap-around",
+      "title": "Move across the alphabet wrap",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Wrap Around",
+      "derivationTrace": "z moves forward to a",
+      "inputExample": "{\"s\":\"z\",\"t\":\"a\",\"nextCost\":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],\"previousCost\":[50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50]}",
+      "description": "The forward move from z wraps to a and is cheaper here.",
+      "testCriteria": "The solver must use the wrap from z to a and not the long backward route.",
+      "patterns": [
+        "letter-cost",
+        "wrap-around"
+      ]
+    },
+    {
+      "id": "mixed-moves",
+      "title": "Each letter has different costs",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed Moves",
+      "derivationTrace": "Two letters, each with cheap and expensive directions",
+      "inputExample": "{\"s\":\"ab\",\"t\":\"ba\",\"nextCost\":[1,9,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7],\"previousCost\":[6,4,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]}",
+      "description": "Each letter can choose its direction, and the choice changes the total.",
+      "testCriteria": "The solver must pick the cheaper direction per letter.",
+      "patterns": [
+        "letter-cost",
+        "prefix-sum-cost"
+      ]
+    },
+    {
+      "id": "zero-cost",
+      "title": "A free move",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero Cost",
+      "derivationTrace": "The forward cost of q is zero",
+      "inputExample": "{\"s\":\"q\",\"t\":\"w\",\"nextCost\":[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,0,8,8,8,8,8,8,8,8,8],\"previousCost\":[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]}",
+      "description": "A zero cost is a valid cost and must not be treated as missing.",
+      "testCriteria": "The solver must use the zero cost as-is.",
+      "patterns": [
+        "letter-cost",
+        "bounds"
+      ]
+    }
+  ]
+}

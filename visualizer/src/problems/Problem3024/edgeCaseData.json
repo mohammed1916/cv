@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3024",
+  "number": "3024",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort then compare",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Degenerate",
+    "Equal sides",
+    "Order"
+  ],
+  "cases": [
+    {
+      "id": "degenerate",
+      "title": "Sides sum exactly to the third",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Degenerate",
+      "derivationTrace": "Strategy: when the two shorter sides equal the longest, there is no triangle",
+      "inputExample": "[1,2,3]",
+      "description": "The triangle inequality holds with equality, so the shape is flat.",
+      "testCriteria": "The result must report that no triangle exists.",
+      "patterns": [
+        "triangle-inequality",
+        "sorted-sides"
+      ]
+    },
+    {
+      "id": "equilateral",
+      "title": "All sides equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal sides",
+      "derivationTrace": "Requirement: three equal sides form one shape",
+      "inputExample": "[5,5,5]",
+      "description": "Every equal-side test passes.",
+      "testCriteria": "The result must name the equal-sided type.",
+      "patterns": [
+        "sorted-sides"
+      ]
+    },
+    {
+      "id": "unsorted-isosceles",
+      "title": "Isosceles with the repeat at the end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Order",
+      "derivationTrace": "Strategy: the repeated side may sit anywhere in the input, so sorting must come first",
+      "inputExample": "[7,3,7]",
+      "description": "The input order hides the equal pair.",
+      "testCriteria": "The classification must not depend on the input order.",
+      "patterns": [
+        "sorted-sides"
+      ]
+    },
+    {
+      "id": "scalene",
+      "title": "All sides different",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal sides",
+      "derivationTrace": "Strategy: distinct valid sides give the scalene type",
+      "inputExample": "[2,3,4]",
+      "description": "Three different lengths all satisfy the inequality.",
+      "testCriteria": "The result must name the scalene type.",
+      "patterns": [
+        "sorted-sides"
+      ]
+    }
+  ]
+}

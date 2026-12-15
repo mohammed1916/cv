@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2655",
+  "number": "2655",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort covered ranges and sweep a cursor",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Empty",
+    "Full cover",
+    "Overlap",
+    "Same left"
+  ],
+  "cases": [
+    {
+      "id": "req-empty-list",
+      "title": "No covered ranges",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the list of covered ranges may be empty, so the whole span is one gap",
+      "inputExample": "{\"n\":3,\"ranges\":[]}",
+      "description": "With nothing covered, the sweep must emit the entire span as a single range.",
+      "testCriteria": "The output is one range from 0 to n minus 1.",
+      "patterns": [
+        "sort-then-sweep",
+        "empty-input"
+      ]
+    },
+    {
+      "id": "req-full-cover",
+      "title": "Ranges cover every position",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full cover",
+      "derivationTrace": "Requirement: a range can span the whole span, leaving no gap",
+      "inputExample": "{\"n\":5,\"ranges\":[[0,4]]}",
+      "description": "The cursor ends past the last position, so no trailing gap is produced.",
+      "testCriteria": "The output is an empty list.",
+      "patterns": [
+        "sort-then-sweep",
+        "full-cover"
+      ]
+    },
+    {
+      "id": "strat-overlap",
+      "title": "Overlapping and touching ranges",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Overlap",
+      "derivationTrace": "Strategy: the cursor must move to the furthest covered end, not just the latest start",
+      "inputExample": "{\"n\":10,\"ranges\":[[0,3],[1,5],[7,8]]}",
+      "description": "A range nested inside another must not pull the cursor backward.",
+      "testCriteria": "The gaps are only between the furthest covered positions.",
+      "patterns": [
+        "sort-then-sweep",
+        "cursor-max"
+      ]
+    },
+    {
+      "id": "strat-same-left",
+      "title": "Two ranges share a left end",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same left",
+      "derivationTrace": "Strategy: with the same left end, the sorted order must keep the wider range effective",
+      "inputExample": "{\"n\":6,\"ranges\":[[2,2],[2,4],[0,0]]}",
+      "description": "Ranges with the same start depend on the secondary sort by end.",
+      "testCriteria": "The gap list matches a sweep that uses the furthest end among equal starts.",
+      "patterns": [
+        "sort-then-sweep",
+        "tie-break"
+      ]
+    }
+  ]
+}

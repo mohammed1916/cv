@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1808",
+  "number": "1808",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy split into threes",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Small",
+    "Remainder one",
+    "Remainder two"
+  ],
+  "cases": [
+    {
+      "id": "req-small",
+      "title": "Budget of one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Small",
+      "derivationTrace": "Requirement: the smallest budget has a single prime factor",
+      "inputExample": "{\"prime_factors\":1}",
+      "description": "One factor cannot be split into more than one part.",
+      "testCriteria": "The count is 1.",
+      "patterns": [
+        "integer-break",
+        "greedy-split"
+      ]
+    },
+    {
+      "id": "strat-rem1",
+      "title": "Remainder one uses two twos",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder one",
+      "derivationTrace": "Strategy: a leftover of one is replaced by two parts of two",
+      "inputExample": "{\"prime_factors\":4}",
+      "description": "Four factors break into two twos, which beats a three and a one.",
+      "testCriteria": "The answer uses the two-part split.",
+      "patterns": [
+        "integer-break",
+        "greedy-split"
+      ]
+    },
+    {
+      "id": "strat-rem2",
+      "title": "Remainder two keeps a two",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder two",
+      "derivationTrace": "Strategy: a leftover of two stays as a part of two",
+      "inputExample": "{\"prime_factors\":5}",
+      "description": "Five factors split into a three and a two.",
+      "testCriteria": "The answer uses one three and one two.",
+      "patterns": [
+        "integer-break",
+        "greedy-split"
+      ]
+    },
+    {
+      "id": "req-max",
+      "title": "Largest allowed budget",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Remainder one",
+      "derivationTrace": "Requirement: the maximum input is 60, the largest split the trace must display",
+      "inputExample": "{\"prime_factors\":60}",
+      "description": "The largest budget creates the longest run of threes.",
+      "testCriteria": "The product is computed modulo 1000000007.",
+      "patterns": [
+        "integer-break",
+        "greedy-split"
+      ]
+    }
+  ]
+}

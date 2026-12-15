@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3635",
+  "number": "3635",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Pair enumeration in both orders",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single pair",
+    "Opening after finish",
+    "Both orders",
+    "Equal end"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One land and one water ride",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single pair",
+      "derivationTrace": "Requirement: the only pair has two orders to compare",
+      "inputExample": "{\"land\":[[3,2]],\"water\":[[1,4]]}",
+      "description": "The earliest finish is the better of the two orders for the one pair.",
+      "testCriteria": "The solver must report the better of the two orders.",
+      "patterns": [
+        "pair-enumeration",
+        "both-orders"
+      ]
+    },
+    {
+      "id": "strat-wait-open",
+      "title": "Second ride opens after the first ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Opening after finish",
+      "derivationTrace": "Strategy: when the second ride opens late, its start is its opening time, not the end of the first ride",
+      "inputExample": "{\"land\":[[0,5]],\"water\":[[2,1]]}",
+      "description": "The water ride opens after the land ride ends in one order, so the later opening sets the start.",
+      "testCriteria": "The finish must use the later of the two times.",
+      "patterns": [
+        "waiting-allowed"
+      ]
+    },
+    {
+      "id": "strat-both-orders",
+      "title": "Best pair is in the water-first order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Both orders",
+      "derivationTrace": "Strategy: the minimum may come from either loop",
+      "inputExample": "{\"land\":[[4,1],[0,3]],\"water\":[[1,2],[6,1]]}",
+      "description": "Several pairs and both orders exist, so the solver must check each loop.",
+      "testCriteria": "The minimum must come from the correct loop.",
+      "patterns": [
+        "both-orders",
+        "pair-enumeration"
+      ]
+    },
+    {
+      "id": "strat-equal-end",
+      "title": "Ride ends exactly when the other opens",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal end",
+      "derivationTrace": "Strategy: an equal time means no extra wait",
+      "inputExample": "{\"land\":[[2,2]],\"water\":[[4,1]]}",
+      "description": "The land ride ends at 4 and the water ride opens at 4.",
+      "testCriteria": "The finish must be 5 with no added wait.",
+      "patterns": [
+        "waiting-allowed"
+      ]
+    }
+  ]
+}

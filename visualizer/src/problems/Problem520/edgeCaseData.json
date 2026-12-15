@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem520",
+  "number": "520",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Three capital patterns",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single letter",
+    "All upper",
+    "Title case",
+    "Mixed"
+  ],
+  "cases": [
+    {
+      "id": "req-single-letter",
+      "title": "Single letter in either case",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single letter",
+      "derivationTrace": "Requirement: length 1 is allowed, and both a single capital and a single lowercase letter are valid patterns",
+      "inputExample": "A",
+      "description": "One letter is both all upper and all lower, so either check accepts it.",
+      "testCriteria": "The solver accepts the word.",
+      "patterns": [
+        "case-pattern-check"
+      ]
+    },
+    {
+      "id": "strat-all-upper",
+      "title": "Every letter capital",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "All upper",
+      "derivationTrace": "Strategy: the all-upper pattern must accept a long word without a title-case exception",
+      "inputExample": "USA",
+      "description": "All letters are capitals, so the first pattern matches.",
+      "testCriteria": "The solver accepts the word through the all-upper check.",
+      "patterns": [
+        "case-pattern-check"
+      ]
+    },
+    {
+      "id": "strat-title",
+      "title": "Capital then lowercase",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Title case",
+      "derivationTrace": "Strategy: a single leading capital followed by lowercase letters is valid",
+      "inputExample": "Google",
+      "description": "Only the first letter is capital, so the title-case check passes.",
+      "testCriteria": "The solver accepts the word through the title-case check.",
+      "patterns": [
+        "case-pattern-check"
+      ]
+    },
+    {
+      "id": "strat-mixed",
+      "title": "Capital inside the word",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed",
+      "derivationTrace": "Strategy: a capital after a lowercase letter, or a lowercase first letter followed by a capital, is invalid",
+      "inputExample": "FlaG",
+      "description": "The word has a capital inside it after lowercase letters, so no pattern matches.",
+      "testCriteria": "The solver rejects the word.",
+      "patterns": [
+        "case-pattern-check",
+        "reject-mixed"
+      ]
+    }
+  ]
+}

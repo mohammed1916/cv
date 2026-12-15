@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2592",
+  "number": "2592",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sorted values matched to the smallest unbeaten",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal values",
+    "Single value",
+    "Duplicates",
+    "Zero bound"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "All values equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: strictly greater is needed, so equal values never beat each other",
+      "inputExample": "[7,7,7,7]",
+      "description": "Every position holds the same value, so no permutation can gain anything.",
+      "testCriteria": "The greatness must be zero.",
+      "patterns": [
+        "sorted-greedy-match"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "Single value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single value",
+      "derivationTrace": "Requirement: with one element there is nothing to compare against",
+      "inputExample": "[5]",
+      "description": "The smallest case where no candidate can beat another value.",
+      "testCriteria": "The greatness must be zero.",
+      "patterns": [
+        "sorted-greedy-match"
+      ]
+    },
+    {
+      "id": "strat-dup",
+      "title": "Duplicates block some beats",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: a candidate must beat the smallest value not yet beaten, and duplicates of that value must be skipped",
+      "inputExample": "[1,1,2,2,3]",
+      "description": "Repeated small values sit at the front of the sorted order and only some candidates can overtake them.",
+      "testCriteria": "The answer must reflect the skip-on-tie rule of the greedy match.",
+      "patterns": [
+        "sorted-greedy-match",
+        "two-pointers"
+      ]
+    },
+    {
+      "id": "req-zero",
+      "title": "Zero as the smallest value",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Zero bound",
+      "derivationTrace": "Requirement: zero is a valid value and is the smallest possible starting point",
+      "inputExample": "[0,0,99]",
+      "description": "Zero pairs with a large value at the end, which is the only real beat available.",
+      "testCriteria": "The solver must handle zero without special casing.",
+      "patterns": [
+        "sorted-greedy-match"
+      ]
+    }
+  ]
+}

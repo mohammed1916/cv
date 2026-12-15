@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2343",
+  "number": "2343",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Sort trimmed suffixes per query",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Full Width",
+    "Index Tie",
+    "Single Digit Trim"
+  ],
+  "cases": [
+    {
+      "id": "req-full-width",
+      "title": "Trim equals the full width",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Full Width",
+      "derivationTrace": "Requirement: keeping every digit means the ordering is the plain numeric order of the strings",
+      "inputExample": "{\"nums\":[\"102\",\"473\",\"251\",\"814\"],\"queries\":[[2,3]]}",
+      "description": "With trim equal to the width, the trimmed value is the whole number, so the ordering is by full value.",
+      "testCriteria": "The chosen index should match the second smallest full value.",
+      "patterns": [
+        "sort-trimmed",
+        "full-width"
+      ]
+    },
+    {
+      "id": "strat-index-tie",
+      "title": "Equal trimmed values use the index",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Index Tie",
+      "derivationTrace": "Strategy: when trimmed suffixes tie, the smaller original index comes first",
+      "inputExample": "{\"nums\":[\"91\",\"21\",\"11\"],\"queries\":[[1,1],[3,1]]}",
+      "description": "The last digits are equal for two entries, so the tie-break by original index decides which is first.",
+      "testCriteria": "The answers should follow the index order for tied trimmed values.",
+      "patterns": [
+        "sort-trimmed",
+        "stable-index-tie"
+      ]
+    },
+    {
+      "id": "req-single-digit-trim",
+      "title": "Only the last digit is kept",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit Trim",
+      "derivationTrace": "Requirement: a trim of one keeps only the final digit, so many values can tie",
+      "inputExample": "{\"nums\":[\"1234\",\"5674\",\"9999\"],\"queries\":[[2,1]]}",
+      "description": "Only the final digits matter, so the second query answer depends on digit-level comparison.",
+      "testCriteria": "The answer should be the index found by sorting final digits with index tie-breaks.",
+      "patterns": [
+        "sort-trimmed",
+        "digit-compare"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2790",
+  "number": "2790",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Binary search with feasibility check",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum",
+    "Single Type",
+    "Triangle Bound",
+    "Per-Type Cap"
+  ],
+  "cases": [
+    {
+      "id": "req-minimum",
+      "title": "A single slot gives one group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum",
+      "derivationTrace": "Requirement: one value with limit 1 can fill only the size-1 group",
+      "inputExample": "{\"usageLimits\":[1]}",
+      "description": "Only one item exists in total, so only one group of size 1 can be formed.",
+      "testCriteria": "The answer is the number of groups that fit, with no group of size 2 accepted.",
+      "patterns": [
+        "single-element-base",
+        "binary-search-answer"
+      ]
+    },
+    {
+      "id": "req-single-type",
+      "title": "One value type cannot fill a second group",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Type",
+      "derivationTrace": "Requirement: groups need distinct values, so one type supports at most one item per group",
+      "inputExample": "{\"usageLimits\":[10]}",
+      "description": "Even with a large limit, every group can take only one copy of this value, so groups of size 2 are impossible.",
+      "testCriteria": "The feasibility check must cap each value count at the group count, giving one group.",
+      "patterns": [
+        "per-type-cap",
+        "feasibility-check"
+      ]
+    },
+    {
+      "id": "strat-triangle",
+      "title": "Total exactly fills a triangle",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Triangle Bound",
+      "derivationTrace": "Strategy: groups 1 and 2 need 3 items in total, which equals the sum of limits",
+      "inputExample": "{\"usageLimits\":[1,1,1]}",
+      "description": "The total matches the first triangular number for two groups, so the binary search must test the exact boundary.",
+      "testCriteria": "The search accepts two groups and rejects three.",
+      "patterns": [
+        "binary-search-answer",
+        "triangle-number-bound"
+      ]
+    },
+    {
+      "id": "strat-per-type-cap",
+      "title": "A large limit is capped per group",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Per-Type Cap",
+      "derivationTrace": "Strategy: each value contributes at most t copies across t groups",
+      "inputExample": "{\"usageLimits\":[5,1,1]}",
+      "description": "The value with limit 5 cannot contribute more than one copy to each group beyond the group count, so the cap matters.",
+      "testCriteria": "The check uses min(limit, t) per value, so the large limit does not inflate the count.",
+      "patterns": [
+        "per-type-cap",
+        "feasibility-check"
+      ]
+    }
+  ]
+}

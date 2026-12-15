@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem956",
+  "number": "956",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Track difference between two supports",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Dynamic Programming",
+    "State",
+    "Difference"
+  ],
+  "cases": [
+    {
+      "id": "req-equal",
+      "title": "Equal rods give a full match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "State",
+      "derivationTrace": "Requirement: when rods pair exactly, both supports reach the same height",
+      "inputExample": "[2,2]",
+      "description": "Two equal rods can form matching supports directly.",
+      "testCriteria": "The reported height must equal the shared rod length.",
+      "patterns": "difference-state"
+    },
+    {
+      "id": "req-none",
+      "title": "No nonempty balance yields zero",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "State",
+      "derivationTrace": "Requirement: if no balanced pair of supports exists, the height is zero",
+      "inputExample": "[1,2,4]",
+      "description": "Supports cannot be balanced with the given rods, so the answer is zero.",
+      "testCriteria": "The result must be zero rather than a partial height.",
+      "patterns": "difference-state"
+    },
+    {
+      "id": "strat-shorter",
+      "title": "Keep the best shorter support per difference",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "State",
+      "derivationTrace": "Strategy: for each difference, only the best shorter-support height matters",
+      "inputExample": "[1,2,3,6]",
+      "description": "Several routes can reach the same difference; only the tallest shorter support is kept.",
+      "testCriteria": "The visual table must show one best value per difference and the chosen route.",
+      "patterns": "difference-state"
+    }
+  ]
+}

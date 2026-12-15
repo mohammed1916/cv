@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1330",
+  "number": "1330",
+  "approaches": [
+    { "id": "main", "name": "Boundary flips plus best interior pair", "isMain": true }
+  ],
+  "tags": ["Length", "Equal Values", "Extremes", "Interior Gain"],
+  "cases": [
+    {
+      "id": "req-two-values",
+      "title": "Only two values",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: the array has at least two values, so there is exactly one adjacent pair and no interior boundary",
+      "inputExample": "{\"nums\":[-5,9]}",
+      "description": "With two values, reversing any block changes nothing useful because the only edge is already the whole base value.",
+      "testCriteria": "The answer equals the base sum of adjacent differences for this pair, with no extra gain.",
+      "patterns": ["boundary-edge-change", "greedy-choice"]
+    },
+    {
+      "id": "strategy-end-flip",
+      "title": "Flipping a prefix gains the most",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interior Gain",
+      "derivationTrace": "Strategy: a prefix or suffix reversal changes only one edge, so the scan compares the new edge against the old one at every boundary",
+      "inputExample": "{\"nums\":[1,100,2,3]}",
+      "description": "Early boundaries give losing flips and a later boundary gives a small gain, so the scan must keep the best gain seen rather than the most recent one.",
+      "testCriteria": "The final answer includes the best end-flip gain, and an interior candidate that is smaller does not overwrite it.",
+      "patterns": ["boundary-edge-change", "greedy-choice"]
+    },
+    {
+      "id": "strategy-interior-pair",
+      "title": "An interior block beats both ends",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Interior Gain",
+      "derivationTrace": "Strategy: an interior reversal changes two edges, so its gain is twice the gap between the largest lower value and the smallest upper value",
+      "inputExample": "{\"nums\":[1,2,10,11]}",
+      "description": "The lower values of the middle pairs are high while the upper values are low, so reversing the middle block gains more than any end flip.",
+      "testCriteria": "The result includes twice the difference between the running bounds, which is larger than the best end-flip gain here.",
+      "patterns": ["interior-block-gain", "running-bounds"]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "All values are equal",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal Values",
+      "derivationTrace": "Requirement: values can repeat, so every adjacent difference can be zero and no reversal gains anything",
+      "inputExample": "{\"nums\":[4,4,4]}",
+      "description": "Every difference is zero, so the base value is zero and no reversal can increase it.",
+      "testCriteria": "The answer is zero.",
+      "patterns": ["duplicate-values", "boundary-edge-change"]
+    },
+    {
+      "id": "req-extreme-bounds",
+      "title": "Values at both limits",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Extremes",
+      "derivationTrace": "Requirement: values may reach the absolute limit of one hundred thousand, so differences can be as large as two hundred thousand",
+      "inputExample": "{\"nums\":[-100000,100000,-100000]}",
+      "description": "The alternating extremes make every difference large, which checks that the arithmetic does not overflow the expected range.",
+      "testCriteria": "The answer is computed without any clipping and matches the base sum plus the best gain.",
+      "patterns": ["extreme-values", "boundary-edge-change"]
+    }
+  ]
+}

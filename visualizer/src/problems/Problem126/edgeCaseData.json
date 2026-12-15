@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem126",
+  "number": "126",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "BFS layers with parent links",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Reachability",
+    "Layers",
+    "Bounds"
+  ],
+  "cases": [
+    {
+      "id": "req-no-path",
+      "title": "No route gives an empty result",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reachability",
+      "derivationTrace": "Requirement: return all shortest sequences, or none when unreachable",
+      "inputExample": "{\"beginWord\":\"map\",\"endWord\":\"zoo\",\"wordList\":[\"mop\",\"mat\"]}",
+      "description": "The end word is not reachable from the start through the list, so the result must be empty.",
+      "testCriteria": "The result is [].",
+      "patterns": [
+        "unreachable",
+        "bfs-layers"
+      ]
+    },
+    {
+      "id": "req-end-missing",
+      "title": "The end word must be in the list",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Reachability",
+      "derivationTrace": "Requirement: the end word must appear in wordList",
+      "inputExample": "{\"beginWord\":\"cab\",\"endWord\":\"cad\",\"wordList\":[\"cat\",\"car\"]}",
+      "description": "A missing end word cannot be reached as a node.",
+      "testCriteria": "The result is [].",
+      "patterns": [
+        "unreachable",
+        "set-membership"
+      ]
+    },
+    {
+      "id": "strat-parents",
+      "title": "Parent links keep every shortest route",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Layers",
+      "derivationTrace": "Each edge into the next layer is kept, then walked back from the end word",
+      "inputExample": "{\"beginWord\":\"map\",\"endWord\":\"pin\",\"wordList\":[\"mip\",\"pip\",\"pin\",\"pop\"]}",
+      "description": "Parent links must record the single shortest route, and the walk back must rebuild it.",
+      "testCriteria": "The result is one sequence, map, mip, pip, pin, of length 4.",
+      "patterns": [
+        "bfs-layers",
+        "parent-links"
+      ]
+    },
+    {
+      "id": "req-letter-count",
+      "title": "Word length has a limit",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Bounds",
+      "derivationTrace": "Constraint: words have 1 to 5 letters",
+      "inputExample": "{\"beginWord\":\"abcdef\",\"endWord\":\"abcdeg\",\"wordList\":[\"abcdeg\"]}",
+      "description": "Words longer than five letters break the visual trace limit.",
+      "testCriteria": "The parser rejects the input and asks for 1 to 5 letters.",
+      "patterns": [
+        "input-validation"
+      ]
+    }
+  ]
+}

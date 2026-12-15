@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem893",
+  "number": "893",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Key each word by sorted even and odd letters",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Parity classes",
+    "Identical words",
+    "Same letters"
+  ],
+  "cases": [
+    {
+      "id": "str-parity-swap",
+      "title": "Swaps stay inside parity classes",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity classes",
+      "derivationTrace": "Strategy: a swap of equal-parity positions keeps each letter in its class, so sorted class letters form the key",
+      "inputExample": "[\"qwer\",\"ewrq\"]",
+      "description": "Two words can match when each parity class holds the same letters in a different order.",
+      "testCriteria": "The visual must place the two words in the same group.",
+      "patterns": [
+        "parity-signature",
+        "sorted-key"
+      ]
+    },
+    {
+      "id": "str-same-letters-diff-parity",
+      "title": "Same letters, different parity split",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Parity classes",
+      "derivationTrace": "Strategy: equal letter counts are not enough when the parity split differs",
+      "inputExample": "[\"abab\",\"aabb\"]",
+      "description": "Both words use the same letters, but the even positions hold different letters.",
+      "testCriteria": "The visual must keep them in separate groups.",
+      "patterns": [
+        "parity-signature"
+      ]
+    },
+    {
+      "id": "req-single-letter",
+      "title": "Single-letter words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical words",
+      "derivationTrace": "Requirement: one-character words have no swappable pairs, so only identical words group together",
+      "inputExample": "[\"a\",\"b\",\"a\"]",
+      "description": "Each distinct letter forms its own group.",
+      "testCriteria": "The visual must show two groups, one with both copies of the letter a.",
+      "patterns": [
+        "identity-grouping"
+      ]
+    },
+    {
+      "id": "req-identical-words",
+      "title": "Repeated identical words",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Identical words",
+      "derivationTrace": "Requirement: identical words always share a key",
+      "inputExample": "[\"zz\",\"zz\",\"zz\"]",
+      "description": "Identical inputs need no swaps and always collapse into one group.",
+      "testCriteria": "The visual must show one group containing all three words.",
+      "patterns": [
+        "identity-grouping"
+      ]
+    }
+  ]
+}

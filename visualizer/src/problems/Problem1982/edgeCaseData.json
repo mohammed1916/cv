@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1982",
+  "number": "1982",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Peel subset sums by element guess",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "One Element",
+    "Zero Element",
+    "Negative Element",
+    "Duplicates"
+  ],
+  "cases": [
+    {
+      "id": "req-one-element",
+      "title": "One hidden element",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "One Element",
+      "derivationTrace": "Requirement: n can be 1, so the sums list has two values",
+      "inputExample": "{\"n\":1,\"sums\":[0,5]}",
+      "description": "The only element is five, and the sums are zero and five.",
+      "testCriteria": "The recovered array must be the single element.",
+      "patterns": [
+        "subset-sum-peeling",
+        "base-case"
+      ]
+    },
+    {
+      "id": "strat-zero-element",
+      "title": "Zero as an element",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero Element",
+      "derivationTrace": "Strategy: a zero element doubles each sum without changing it",
+      "inputExample": "{\"n\":2,\"sums\":[0,0,0,0]}",
+      "description": "Two zero elements make every subset sum zero, so the peeling must handle a zero step.",
+      "testCriteria": "The zero branch must halve the multiset by pairs without failing.",
+      "patterns": [
+        "subset-sum-peeling",
+        "zero-step"
+      ]
+    },
+    {
+      "id": "strat-negative-element",
+      "title": "Negative element",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Negative Element",
+      "derivationTrace": "Strategy: a negative element reverses which sums are the smaller half",
+      "inputExample": "{\"n\":2,\"sums\":[-1,0,1,2]}",
+      "description": "The hidden elements are minus one and two, so the sums include negative values and the peel order changes.",
+      "testCriteria": "The solver must place negative values correctly while peeling.",
+      "patterns": [
+        "subset-sum-peeling",
+        "signed-peel"
+      ]
+    },
+    {
+      "id": "strat-duplicate-sums",
+      "title": "Duplicate subset sums",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Duplicates",
+      "derivationTrace": "Strategy: two equal elements create a repeated sum",
+      "inputExample": "{\"n\":2,\"sums\":[0,1,1,2]}",
+      "description": "Two hidden elements both equal one, so the sum one appears twice and must be removed twice.",
+      "testCriteria": "The multiset counts must be consumed correctly, not treated as a set.",
+      "patterns": [
+        "subset-sum-peeling",
+        "multiset-counts"
+      ]
+    }
+  ]
+}

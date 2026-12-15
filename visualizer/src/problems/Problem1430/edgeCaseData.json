@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1430",
+  "number": "1430",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Depth-first matching",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Leaf end",
+    "Inner end",
+    "Wrong branch",
+    "Single node"
+  ],
+  "cases": [
+    {
+      "id": "req-leaf-end",
+      "title": "The array must end at a leaf",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Leaf end",
+      "derivationTrace": "Requirement: the final array value must sit on a node with no children",
+      "inputExample": "{\"tree\":[1,2,3,null,4],\"arr\":[1,2,4]}",
+      "description": "A matching path whose last value is on a leaf is the only accepted ending.",
+      "testCriteria": "The solver accepts the path that ends at a leaf.",
+      "patterns": [
+        "root-to-leaf",
+        "tree-dfs"
+      ]
+    },
+    {
+      "id": "req-inner-end",
+      "title": "Array ends on an inner node",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Inner end",
+      "derivationTrace": "Requirement: an array that stops above a leaf is not a root-to-leaf sequence",
+      "inputExample": "{\"tree\":[1,2,3,null,4],\"arr\":[1,2]}",
+      "description": "The values match down to node 2, but node 2 still has a child, so the sequence is too short.",
+      "testCriteria": "The solver rejects this case.",
+      "patterns": [
+        "root-to-leaf",
+        "tree-dfs"
+      ]
+    },
+    {
+      "id": "str-wrong-branch",
+      "title": "Backtrack out of a wrong branch",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Wrong branch",
+      "derivationTrace": "Strategy: try the left child, fail, then return and try the right child",
+      "inputExample": "{\"tree\":[1,2,3,null,4],\"arr\":[1,3,4]}",
+      "description": "The first matching child is on the wrong side; the search must fall back to the other child before giving up.",
+      "testCriteria": "The solver accepts only sequences that fit a single real path.",
+      "patterns": [
+        "backtracking",
+        "tree-dfs"
+      ]
+    },
+    {
+      "id": "req-single-node",
+      "title": "Single-node tree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single node",
+      "derivationTrace": "Requirement: a one-node tree is a leaf, so a one-value array can match it",
+      "inputExample": "{\"tree\":[7],\"arr\":[7]}",
+      "description": "The root is also the leaf, so the path ends immediately.",
+      "testCriteria": "The solver returns true.",
+      "patterns": [
+        "root-to-leaf"
+      ]
+    }
+  ]
+}

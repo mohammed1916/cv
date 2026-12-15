@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1985",
+  "number": "1985",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Length then lexicographic order",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Length Order",
+    "Same Length",
+    "Repeated Values"
+  ],
+  "cases": [
+    {
+      "id": "req-k-one",
+      "title": "Largest is the longest",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Order",
+      "derivationTrace": "Requirement: decimal strings without leading zeros compare by value",
+      "inputExample": "{\"nums\":[\"9\",\"10\",\"2\"],\"k\":1}",
+      "description": "The longest string is the largest number, so length must be compared before characters.",
+      "testCriteria": "The answer must be the two-digit string, not the largest character sequence.",
+      "patterns": [
+        "length-then-lex",
+        "string-numeric-order"
+      ]
+    },
+    {
+      "id": "req-k-equals-n",
+      "title": "Smallest of all",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length Order",
+      "derivationTrace": "Requirement: k can equal the number of strings",
+      "inputExample": "{\"nums\":[\"5\",\"12\"],\"k\":2}",
+      "description": "The second largest of two values is the smallest one, which is the shorter string.",
+      "testCriteria": "The answer must be the smaller value.",
+      "patterns": [
+        "length-then-lex",
+        "kth-from-end"
+      ]
+    },
+    {
+      "id": "strat-same-length",
+      "title": "Same length, different digits",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Same Length",
+      "derivationTrace": "Strategy: when lengths match, character order decides",
+      "inputExample": "{\"nums\":[\"40\",\"99\",\"11\",\"75\"],\"k\":2}",
+      "description": "All values have two digits, so only the character comparison separates them.",
+      "testCriteria": "The ordering must use the character comparison inside equal-length groups.",
+      "patterns": [
+        "length-then-lex",
+        "lexicographic-tie"
+      ]
+    },
+    {
+      "id": "strat-duplicates",
+      "title": "Repeated value counts separately",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Values",
+      "derivationTrace": "Strategy: equal strings occupy separate positions in the sorted list",
+      "inputExample": "{\"nums\":[\"8\",\"8\",\"100\"],\"k\":2}",
+      "description": "Two identical strings take two positions, so the second largest is the duplicate eight.",
+      "testCriteria": "The solver must count duplicates as separate entries.",
+      "patterns": [
+        "length-then-lex",
+        "duplicate-positions"
+      ]
+    }
+  ]
+}

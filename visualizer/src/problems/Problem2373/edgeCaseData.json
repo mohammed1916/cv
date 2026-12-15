@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2373",
+  "number": "2373",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Scan 3 by 3 windows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Minimum Size",
+    "Edge Maximum",
+    "Ties",
+    "Corner Window"
+  ],
+  "cases": [
+    {
+      "id": "req-1",
+      "title": "The smallest grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Minimum Size",
+      "derivationTrace": "A 3 by 3 grid has exactly one window, so every cell is part of the same single answer.",
+      "inputExample": "{\"grid\":[[9,1,1],[1,1,1],[1,1,1]]}",
+      "description": "The result should be one value, and the trace should cover the only window.",
+      "testCriteria": "One window",
+      "patterns": [
+        "window-scan",
+        "sliding-window"
+      ]
+    },
+    {
+      "id": "strat-2",
+      "title": "Maximum on the window edge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Edge Maximum",
+      "derivationTrace": "The largest value sits at an edge of the window, not at its centre, so a centre-only shortcut would miss it.",
+      "inputExample": "{\"grid\":[[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]]}",
+      "description": "The solver must compare all nine values under each window position.",
+      "testCriteria": "Edge winner",
+      "patterns": [
+        "window-scan",
+        "brute-force-window"
+      ]
+    },
+    {
+      "id": "strat-3",
+      "title": "Duplicate maxima across windows",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "The same large value can belong to several overlapping windows, so the answer grid repeats it.",
+      "inputExample": "{\"grid\":[[1,1,1,1],[1,50,1,1],[1,1,1,1],[1,1,1,1]]}",
+      "description": "Each window that contains the peak should report it, and windows without it should not.",
+      "testCriteria": "Shared peak",
+      "patterns": [
+        "window-scan",
+        "overlap"
+      ]
+    },
+    {
+      "id": "strat-4",
+      "title": "Maximum in a corner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Corner Window",
+      "derivationTrace": "A corner value belongs to only one window, which checks the boundary of the result grid.",
+      "inputExample": "{\"grid\":[[1,1,1],[1,1,1],[1,1,99]]}",
+      "description": "The result should show the corner value appearing exactly where its only window lies.",
+      "testCriteria": "Single window corner",
+      "patterns": [
+        "window-scan",
+        "boundary"
+      ]
+    }
+  ]
+}

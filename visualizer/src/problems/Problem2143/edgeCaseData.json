@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2143",
+  "number": "2143",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Difference tally DP",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Equal sums",
+    "Single index",
+    "Mixed signs"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One index gives only two choices",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single index",
+      "derivationTrace": "Requirement: with one index, the sums are nums1[0] or nums2[0]",
+      "inputExample": "{\"nums1\":[3],\"nums2\":[3]}",
+      "description": "Equal values at one index make both choices give the same difference of zero.",
+      "testCriteria": "Output counts both choices that tie.",
+      "patterns": [
+        "difference-dp"
+      ]
+    },
+    {
+      "id": "req-zeros",
+      "title": "Zero values keep the difference unchanged",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Mixed signs",
+      "derivationTrace": "Requirement: a zero element changes neither sum",
+      "inputExample": "{\"nums1\":[0,0],\"nums2\":[0,0]}",
+      "description": "Every path has difference zero, so the count grows with the number of paths.",
+      "testCriteria": "The count reflects every way of choosing across the two indices.",
+      "patterns": [
+        "difference-dp",
+        "counting-paths"
+      ]
+    },
+    {
+      "id": "str-tally",
+      "title": "Ways that cancel out are counted together",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Mixed signs",
+      "derivationTrace": "Strategy: each difference value keeps a tally of the ways that reach it, and the zero tally is added at each index",
+      "inputExample": "{\"nums1\":[1,2,3],\"nums2\":[3,2,1]}",
+      "description": "Different difference values merge when the chosen sums reach the same balance.",
+      "testCriteria": "The running total equals the number of index choices that end at difference zero.",
+      "patterns": [
+        "difference-dp",
+        "hash-count"
+      ]
+    }
+  ]
+}

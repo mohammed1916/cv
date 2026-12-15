@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2283",
+  "number": "2283",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Count then compare",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single digit",
+    "Matching",
+    "Zero digit",
+    "Length limit"
+  ],
+  "cases": [
+    {
+      "id": "req-single",
+      "title": "One digit string",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single digit",
+      "derivationTrace": "Requirement: the string can have length 1",
+      "inputExample": "\"0\"",
+      "description": "The digit at index 0 is 0, but the count of 0 is 1, so the check fails.",
+      "testCriteria": "The result is false.",
+      "patterns": [
+        "digit-count"
+      ]
+    },
+    {
+      "id": "req-match",
+      "title": "A string that satisfies the rule",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Matching",
+      "derivationTrace": "Requirement: some strings satisfy the rule and some do not",
+      "inputExample": "\"2020\"",
+      "description": "Each index is checked against its own count, so a match in one position must not hide a mismatch in another.",
+      "testCriteria": "The result is true only when every index matches.",
+      "patterns": [
+        "digit-count"
+      ]
+    },
+    {
+      "id": "strat-zero",
+      "title": "Repeated zeros fail at index zero",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Zero digit",
+      "derivationTrace": "Strategy: count occurrences of the index digit and compare with the digit at that index",
+      "inputExample": "\"00\"",
+      "description": "The count of digit 0 is 2 while the stored digit at index 0 is 0, which fails.",
+      "testCriteria": "The solver reports false.",
+      "patterns": [
+        "digit-count",
+        "frequency-compare"
+      ]
+    },
+    {
+      "id": "req-ten",
+      "title": "Ten digits, all distinct",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length limit",
+      "derivationTrace": "Requirement: the length can reach ten digits",
+      "inputExample": "\"0123456789\"",
+      "description": "Every digit appears once, so no index matches the digit stored there.",
+      "testCriteria": "The result is false.",
+      "patterns": [
+        "digit-count"
+      ]
+    }
+  ]
+}

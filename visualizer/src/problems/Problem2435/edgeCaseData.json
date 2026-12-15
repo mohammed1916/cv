@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2435",
+  "number": "2435",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Remainder counts per cell",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Cell",
+    "Remainder Zero",
+    "Right And Down"
+  ],
+  "cases": [
+    {
+      "id": "req-single-cell",
+      "title": "One cell grid",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Cell",
+      "derivationTrace": "Requirement: the only path is the single cell, so its value alone decides divisibility",
+      "inputExample": "{\"grid\":[[5]],\"k\":5}",
+      "description": "The only path has a sum equal to the cell value, so the remainder check is direct.",
+      "testCriteria": "The answer must come from one cell only and must test its remainder against zero.",
+      "patterns": [
+        "remainder-dp",
+        "grid-paths"
+      ]
+    },
+    {
+      "id": "main-zero-cells",
+      "title": "All zero cells",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Remainder Zero",
+      "derivationTrace": "Strategy: every path sum has remainder zero when all cells are zero, so every path is counted",
+      "inputExample": "{\"grid\":[[0,0,0],[0,0,0]],\"k\":10}",
+      "description": "Zero cells keep every running remainder at zero, so each step inherits the same count.",
+      "testCriteria": "The trace must show every cell keeping its count in the zero remainder.",
+      "patterns": [
+        "remainder-dp",
+        "grid-paths"
+      ]
+    },
+    {
+      "id": "main-merge",
+      "title": "Two predecessors merge",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Right And Down",
+      "derivationTrace": "Strategy: a cell receives counts from the cell above and the cell to its left",
+      "inputExample": "{\"grid\":[[2,3,4],[1,9,5]],\"k\":4}",
+      "description": "Several cells are reached from two directions, so their remainder counts must be added.",
+      "testCriteria": "The trace must show each cell combining counts from both predecessors with the shift of its own value.",
+      "patterns": [
+        "remainder-dp",
+        "grid-paths"
+      ]
+    }
+  ]
+}

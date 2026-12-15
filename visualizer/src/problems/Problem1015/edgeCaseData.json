@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1015",
+  "number": "1015",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Remainder walk over repunits",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Single Digit",
+    "Not Coprime",
+    "Repeated Remainder",
+    "Upper Limit"
+  ],
+  "cases": [
+    {
+      "id": "req-k1",
+      "title": "k equals one",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single Digit",
+      "derivationTrace": "Requirement: any number divides by one, so the first repunit already works",
+      "inputExample": "{\"k\":1}",
+      "description": "The one-digit repunit is one, which is divisible by one.",
+      "testCriteria": "The answer must be length one.",
+      "patterns": [
+        "remainder-walk",
+        "length-search"
+      ]
+    },
+    {
+      "id": "req-not-coprime",
+      "title": "Factor of ten has no answer",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Not Coprime",
+      "derivationTrace": "Requirement: a repunit ends in one, so no repunit can end in zero and be divisible by ten",
+      "inputExample": "{\"k\":10}",
+      "description": "Every repunit ends in digit one, so none is divisible by ten.",
+      "testCriteria": "The answer must be -1, reached after the remainder repeats.",
+      "patterns": [
+        "remainder-walk",
+        "cycle-detection"
+      ]
+    },
+    {
+      "id": "str-repeat",
+      "title": "Remainder repeats means no answer",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Repeated Remainder",
+      "derivationTrace": "Strategy: a remainder seen before means the walk will cycle, so the search stops with -1",
+      "inputExample": "{\"k\":2}",
+      "description": "Two never divides a repunit, so the remainder walk must detect the repeat and stop.",
+      "testCriteria": "The visual must show the repeated remainder and end with -1.",
+      "patterns": [
+        "remainder-walk",
+        "cycle-detection"
+      ]
+    },
+    {
+      "id": "str-upper",
+      "title": "Largest allowed k",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Upper Limit",
+      "derivationTrace": "Strategy: test the largest k accepted by the visualizer so the walk length stays within the set",
+      "inputExample": "{\"k\":200}",
+      "description": "The walk must still finish quickly because remainders are kept only from zero to k minus one.",
+      "testCriteria": "The result must match the solver and the visual must show at most k distinct remainders.",
+      "patterns": [
+        "remainder-walk",
+        "bounded-state"
+      ]
+    }
+  ]
+}

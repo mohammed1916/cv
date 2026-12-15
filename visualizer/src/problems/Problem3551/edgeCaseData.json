@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3551",
+  "number": "3551",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Cycle decomposition of the target permutation",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Already sorted",
+    "Ties",
+    "Cycles",
+    "Digit sum vs value"
+  ],
+  "cases": [
+    {
+      "id": "req-sorted",
+      "title": "Input already in target order",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Already sorted",
+      "derivationTrace": "Requirement: the swap count can be zero",
+      "inputExample": "{\"nums\":[1,2,3]}",
+      "description": "Digit sums already increase, so every element sits in its target place.",
+      "testCriteria": "The answer is zero.",
+      "patterns": [
+        "cycle-count",
+        "fixed-points"
+      ]
+    },
+    {
+      "id": "str-tie",
+      "title": "Equal digit sums fall back to value",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Ties",
+      "derivationTrace": "Strategy: the target order breaks digit-sum ties by value",
+      "inputExample": "{\"nums\":[12,21,3]}",
+      "description": "All three have digit sum 3, so the target order is decided only by value.",
+      "testCriteria": "The cycle of misplaced positions is counted with the value tie-break applied.",
+      "patterns": [
+        "tie-break",
+        "cycle-count"
+      ]
+    },
+    {
+      "id": "str-cycles",
+      "title": "Several independent cycles",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Cycles",
+      "derivationTrace": "Strategy: each cycle of length L costs L minus one swaps",
+      "inputExample": "{\"nums\":[2,1,4,3]}",
+      "description": "Two disjoint pairs are swapped, so two cycles each cost one swap.",
+      "testCriteria": "The total adds the cost of each cycle separately.",
+      "patterns": [
+        "cycle-count",
+        "permutation"
+      ]
+    },
+    {
+      "id": "req-digitvalue",
+      "title": "Digit sum and value disagree",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Digit sum vs value",
+      "derivationTrace": "Requirement: sort key is digit sum, not numeric value",
+      "inputExample": "{\"nums\":[10,9,100]}",
+      "description": "10 and 100 share digit sum 1, while 9 has a larger digit sum; the target order differs from plain numeric order.",
+      "testCriteria": "The target uses digit sum first, then value.",
+      "patterns": [
+        "sort-key",
+        "digit-sum"
+      ]
+    }
+  ]
+}

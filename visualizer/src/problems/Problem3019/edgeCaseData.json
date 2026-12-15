@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3019",
+  "number": "3019",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Compare neighbours ignoring case",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Case",
+    "Single",
+    "Alternating"
+  ],
+  "cases": [
+    {
+      "id": "case-equal",
+      "title": "Same letter in different case",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Case",
+      "derivationTrace": "Strategy: letters that differ only in case use the same key, so they are not a change",
+      "inputExample": "\"aA\"",
+      "description": "Two neighbours spell the same key with different capitals.",
+      "testCriteria": "The count must not include this pair.",
+      "patterns": [
+        "adjacent-pair-scan",
+        "case-folding"
+      ]
+    },
+    {
+      "id": "alternating-case",
+      "title": "Every neighbour changes key",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Alternating",
+      "derivationTrace": "Strategy: each adjacent pair that differs in letter after folding counts once",
+      "inputExample": "\"AbBa\"",
+      "description": "Some neighbours share a key and some do not.",
+      "testCriteria": "The solver must count only the pairs whose folded letters differ.",
+      "patterns": [
+        "adjacent-pair-scan",
+        "case-folding"
+      ]
+    },
+    {
+      "id": "single-letter",
+      "title": "One letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single",
+      "derivationTrace": "Requirement: a single letter has no neighbour pair",
+      "inputExample": "\"x\"",
+      "description": "The shortest input has no pair to compare.",
+      "testCriteria": "The result must be zero.",
+      "patterns": [
+        "boundary-length"
+      ]
+    }
+  ]
+}

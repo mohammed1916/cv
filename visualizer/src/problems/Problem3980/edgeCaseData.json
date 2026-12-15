@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem3980",
+  "number": "3980",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Left-to-right state DP over clearing pairs",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "No-op",
+    "Pair boundary",
+    "Unreachable",
+    "Last index"
+  ],
+  "cases": [
+    {
+      "id": "req-same",
+      "title": "Strings already match",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "No-op",
+      "derivationTrace": "Requirement: the two strings can be identical, requiring no operations",
+      "inputExample": "{\"s1\":\"0101\",\"s2\":\"0101\"}",
+      "description": "No change is needed.",
+      "testCriteria": "Solver must return zero.",
+      "patterns": [
+        "left-to-right-dp",
+        "no-op"
+      ]
+    },
+    {
+      "id": "req-pair-ends",
+      "title": "Clear a pair at the edge",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Pair boundary",
+      "derivationTrace": "Requirement: a clear operation uses two adjacent ones at the string edges",
+      "inputExample": "{\"s1\":\"11\",\"s2\":\"00\"}",
+      "description": "The pair covers the whole string, so one clear operation finishes it.",
+      "testCriteria": "Solver must count one operation.",
+      "patterns": [
+        "left-to-right-dp",
+        "pair-clear"
+      ]
+    },
+    {
+      "id": "req-unreachable",
+      "title": "A lone one cannot be cleared",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Unreachable",
+      "derivationTrace": "Requirement: a single one cannot be removed by a pair clear, so some targets are impossible",
+      "inputExample": "{\"s1\":\"1\",\"s2\":\"0\"}",
+      "description": "No pair of adjacent ones exists.",
+      "testCriteria": "Solver must return -1.",
+      "patterns": [
+        "unreachable",
+        "pair-clear"
+      ]
+    },
+    {
+      "id": "main-last",
+      "title": "Trailing one needs a partner",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last index",
+      "derivationTrace": "Strategy: the final index has no right neighbour, so the DP must reject a pair starting there",
+      "inputExample": "{\"s1\":\"0001\",\"s2\":\"1000\"}",
+      "description": "The trailing one cannot be cleared, so the target is unreachable.",
+      "testCriteria": "Solver must return -1 and not start a pair past the end.",
+      "patterns": [
+        "left-to-right-dp",
+        "boundary"
+      ]
+    }
+  ]
+}

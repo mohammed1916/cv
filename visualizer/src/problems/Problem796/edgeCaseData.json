@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem796",
+  "number": "796",
+  "approaches": [
+    { "id": "main", "name": "Try every shift", "isMain": true },
+    { "id": "search-doubled", "name": "Search in s + s", "isMain": false }
+  ],
+  "tags": ["Length", "Empty", "Repeats", "Last shift", "Seam"],
+  "cases": [
+    {
+      "id": "req-different-lengths",
+      "title": "Different lengths never rotate into each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Length",
+      "derivationTrace": "Requirement: a rotation keeps the number of letters, so unequal lengths cannot match",
+      "inputExample": "{\"s\":\"abc\",\"goal\":\"abcd\"}",
+      "description": "The goal has one more letter than s, so no shift can make them equal.",
+      "testCriteria": "The solver must return false, ideally at the length check before any rotation is built.",
+      "patterns": ["length-check"]
+    },
+    {
+      "id": "req-both-empty",
+      "title": "Two empty strings are rotations of each other",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty",
+      "derivationTrace": "Requirement: the empty string is its own rotation, so the zero-length case must be a match",
+      "inputExample": "{\"s\":\"\",\"goal\":\"\"}",
+      "description": "Both strings are empty, so there is nothing to shift, and they already agree.",
+      "testCriteria": "The solver must return true without an invalid loop or an out-of-range slice.",
+      "patterns": ["empty-string"]
+    },
+    {
+      "id": "req-periodic-match",
+      "title": "A repeating pattern matches at a non-zero shift",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeats",
+      "derivationTrace": "Requirement: a periodic string can match its goal after a shift that is smaller than its length",
+      "inputExample": "{\"s\":\"abab\",\"goal\":\"baba\"}",
+      "description": "Shifting by one letter gives the goal, even though the string repeats itself.",
+      "testCriteria": "The solver must return true at the first shift that produces the goal.",
+      "patterns": ["periodic-string", "early-match"]
+    },
+    {
+      "id": "strategy-last-shift",
+      "title": "The only matching shift is the last one",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Last shift",
+      "derivationTrace": "Strategy: the loop must reach the final shift, so the bound on the loop must be exact",
+      "inputExample": "{\"s\":\"abcde\",\"goal\":\"eabcd\"}",
+      "description": "The goal is produced only by moving the final letter to the front, so the scan must include the last shift.",
+      "testCriteria": "The solver must find the match at the last shift and not stop one step early.",
+      "patterns": ["loop-bound", "rotation-shift"]
+    },
+    {
+      "id": "strategy-seam-match",
+      "title": "A match that straddles the doubled string seam",
+      "origin": "strategy",
+      "approach": "search-doubled",
+      "tag": "Seam",
+      "derivationTrace": "Strategy: the goal must be found in s + s even when it starts in the first copy and ends in the second",
+      "inputExample": "{\"s\":\"abcde\",\"goal\":\"cdeab\"}",
+      "description": "The goal crosses the join between the two copies of s, which is the only place a rotation of this kind can appear.",
+      "testCriteria": "The solver must find the goal across the seam in the doubled string.",
+      "patterns": ["doubled-string-search", "seam-match"]
+    }
+  ]
+}

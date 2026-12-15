@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1792",
+  "number": "1792",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Greedy by largest marginal gain",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Perfect classes",
+    "Single class",
+    "Equal ratios"
+  ],
+  "cases": [
+    {
+      "id": "req-perfect",
+      "title": "Perfect classes gain nothing",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Perfect classes",
+      "derivationTrace": "Requirement: a class with pass equal to total has zero gain",
+      "inputExample": "{\"classes\":[[3,3],[1,1]],\"extraStudents\":4}",
+      "description": "Every class already passes everyone, so extra students change nothing.",
+      "testCriteria": "The average stays at 1 and the trace does not reassign students.",
+      "patterns": [
+        "greedy-choice",
+        "heap-gain"
+      ]
+    },
+    {
+      "id": "req-single",
+      "title": "One class takes every extra student",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Single class",
+      "derivationTrace": "Requirement: with one class all extra students go to it",
+      "inputExample": "{\"classes\":[[1,4]],\"extraStudents\":3}",
+      "description": "With one class, the greedy loop must keep assigning to the same class.",
+      "testCriteria": "The class ratio is updated after each assignment.",
+      "patterns": [
+        "greedy-choice",
+        "heap-gain"
+      ]
+    },
+    {
+      "id": "strat-equal-ratio",
+      "title": "Equal ratios, unequal gains",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Equal ratios",
+      "derivationTrace": "Strategy: the gain depends on class size, so equal starting ratios can rank differently",
+      "inputExample": "{\"classes\":[[1,2],[2,4]],\"extraStudents\":1}",
+      "description": "Both classes start at one half, but the small class gains more from one student.",
+      "testCriteria": "The single extra student goes to the class with the smaller total.",
+      "patterns": [
+        "greedy-choice",
+        "heap-gain"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem2879",
+  "number": "2879",
+  "approaches": [
+    {
+      "id": "main",
+      "name": "Take the first three rows",
+      "isMain": true
+    }
+  ],
+  "tags": [
+    "Short table",
+    "Boundary",
+    "Original order",
+    "Empty table"
+  ],
+  "cases": [
+    {
+      "id": "req-short-table",
+      "title": "Fewer than three rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short table",
+      "derivationTrace": "Requirement: a table with fewer than three rows returns all of them",
+      "inputExample": "{\"rows\":[{\"id\":4},{\"id\":9}]}",
+      "description": "Only two rows exist, so nothing is cut.",
+      "testCriteria": "The output must hold both rows.",
+      "patterns": [
+        "row-slice",
+        "head"
+      ]
+    },
+    {
+      "id": "req-boundary-three",
+      "title": "Exactly three rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Boundary",
+      "derivationTrace": "Requirement: the limit is three, so the boundary must be inclusive",
+      "inputExample": "{\"rows\":[{\"id\":1},{\"id\":2},{\"id\":3}]}",
+      "description": "The table is exactly the size of the limit.",
+      "testCriteria": "All three rows must be kept.",
+      "patterns": [
+        "row-slice",
+        "boundary"
+      ]
+    },
+    {
+      "id": "strat-original-order",
+      "title": "Rows keep their input order",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Original order",
+      "derivationTrace": "Strategy: the first three rows are taken in their existing order, not sorted",
+      "inputExample": "{\"rows\":[{\"id\":8,\"tag\":\"b\"},{\"id\":2,\"tag\":\"a\"},{\"id\":5,\"tag\":\"c\"},{\"id\":1,\"tag\":\"d\"}]}",
+      "description": "The id values are unsorted, so sorting would change the answer.",
+      "testCriteria": "The output must be the first three rows as given.",
+      "patterns": [
+        "row-slice",
+        "order-preserved"
+      ]
+    },
+    {
+      "id": "req-empty-table",
+      "title": "A table with no rows",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Empty table",
+      "derivationTrace": "Requirement: an empty input returns an empty table",
+      "inputExample": "{\"rows\":[]}",
+      "description": "No rows exist to show.",
+      "testCriteria": "The result must be empty.",
+      "patterns": [
+        "row-slice",
+        "empty-table"
+      ]
+    }
+  ]
+}

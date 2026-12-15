@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem1178",
+  "number": "1178",
+  "approaches": [
+    { "id": "main", "name": "Letter bitmask subsets", "isMain": true }
+  ],
+  "tags": ["Missing First Letter", "Repeated Letters", "Subset Enumeration"],
+  "cases": [
+    {
+      "id": "req-first-letter-required",
+      "title": "A word without the puzzle's first letter",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Missing First Letter",
+      "derivationTrace": "Requirement: every valid word must contain the puzzle's first letter, so words without it cannot count for that puzzle",
+      "inputExample": "{\"words\":[\"bcd\",\"abc\"],\"puzzles\":[\"abcdefg\"]}",
+      "description": "One word has only letters from the puzzle but misses the first letter. It must be ignored for that puzzle.",
+      "testCriteria": "Only the word containing the first letter is counted, so the answer is 1.",
+      "patterns": ["letter-bitmask", "required-letter"]
+    },
+    {
+      "id": "req-repeated-letters",
+      "title": "Repeated letters in a word",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Repeated Letters",
+      "derivationTrace": "Requirement: a word can repeat letters, but its bitmask records each letter only once",
+      "inputExample": "{\"words\":[\"aaaabbb\",\"ab\"],\"puzzles\":[\"abcdefg\"]}",
+      "description": "Two words are different in length but the same as sets, so they must be counted the same way.",
+      "testCriteria": "Both words count for the puzzle, so the answer is 2.",
+      "patterns": ["letter-bitmask", "set-semantics"]
+    },
+    {
+      "id": "strat-subset-lookup",
+      "title": "Subsets of a puzzle that include its first letter",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Subset Enumeration",
+      "derivationTrace": "Strategy: enumerate the subsets of the six remaining puzzle letters, then add the first letter to each",
+      "inputExample": "{\"words\":[\"abcd\",\"bcde\",\"dcba\",\"eeee\",\"aceg\"],\"puzzles\":[\"abcdefg\",\"aceghik\"]}",
+      "description": "The lookup must consider every subset that contains the first letter, including the subset that contains only that letter.",
+      "testCriteria": "Each puzzle's count matches a direct check of which words are subsets of it and contain its first letter.",
+      "patterns": ["subset-enumeration", "letter-bitmask", "count-map"]
+    }
+  ]
+}

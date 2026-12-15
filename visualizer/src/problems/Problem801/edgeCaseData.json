@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "folder": "Problem801",
+  "number": "801",
+  "approaches": [
+    { "id": "main", "name": "Two-state DP", "isMain": true }
+  ],
+  "tags": ["Short input", "Equal values", "Forced swap"],
+  "cases": [
+    {
+      "id": "req-already-increasing",
+      "title": "Both arrays already rise",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Short input",
+      "derivationTrace": "Requirement: zero swaps is valid when both arrays are already strictly increasing",
+      "inputExample": "{\"a\":[1,3],\"b\":[2,4]}",
+      "description": "Each array is strictly increasing with no swap, so the cost should be zero.",
+      "testCriteria": "The solver must return zero swaps.",
+      "patterns": ["no-swap-needed"]
+    },
+    {
+      "id": "req-equal-values",
+      "title": "Repeated values force a swap pattern",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Equal values",
+      "derivationTrace": "Requirement: strictly increasing means equal neighbours cannot both stay, so some positions must swap",
+      "inputExample": "{\"a\":[0,0,0],\"b\":[0,0,0]}",
+      "description": "Every value is equal, so no keep-only run can be strictly increasing, and swaps are required.",
+      "testCriteria": "The solver must return a positive count, showing that the equal values cannot all be kept.",
+      "patterns": ["equal-values", "forced-swap"]
+    },
+    {
+      "id": "req-forced-swap-index",
+      "title": "One index must swap to break a descent",
+      "origin": "requirements",
+      "approach": null,
+      "tag": "Forced swap",
+      "derivationTrace": "Requirement: when a value does not exceed its predecessor, the pair at that index must change",
+      "inputExample": "{\"a\":[0,2,1],\"b\":[3,4,5]}",
+      "description": "The third value of a does not exceed the second, so a swap is the only way to keep a increasing.",
+      "testCriteria": "The solver must count the swap that fixes the descent, and any further swaps it needs.",
+      "patterns": ["forced-swap", "descent-fix"]
+    },
+    {
+      "id": "strategy-min-of-both-states",
+      "title": "The cheaper state can come from either previous state",
+      "origin": "strategy",
+      "approach": "main",
+      "tag": "Forced swap",
+      "derivationTrace": "Strategy: each position takes the minimum over the valid transitions from both previous states",
+      "inputExample": "{\"a\":[1,4,3,6],\"b\":[2,3,5,7]}",
+      "description": "Some transitions are valid only from the swapped state and others only from the kept state, so the minimum must combine them.",
+      "testCriteria": "The solver must take the minimum over every valid transition into each state, not just the first one it finds.",
+      "patterns": ["two-state-min", "forced-swap"]
+    }
+  ]
+}
